@@ -1129,8 +1129,7 @@ are welcome, but let's not overdo, because I still have to finish the game and b
 
 On the proposal (nine things, 17 to 25, and a first few people): **"all"**. On its measure (a thing at least every
 15 m): **"I cannot say without playing, but I feel like it can be even denser. With various density of obstacles, also.
-And with the obstacles not breaking each other's sequence."** On who builds it: **"You don't build anything, you make
-the detailed plan"** (so this is the plan; the session that wrote it changed nothing in the game). A checkpoint at deck
+And with the obstacles not breaking each other's sequence."** A checkpoint at deck
 5's trunk door: "Yes". The laundry cart that stops the lunch on deck 4: "c", left as it is. Writing it here: "ok".
 
 **Later the same day**, of the plan's "crew at work bounce her, passengers only hold her back": **"I would like all of
