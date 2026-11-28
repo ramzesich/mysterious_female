@@ -16,8 +16,8 @@ corrections a thing), the lessons in `CLAUDE.md`, and what went wrong in writing
   (the horn's panel, the balconies' hop over the rail), a link never walked as given, or a thing moved unasked.
 - **Part 11's things were built one at a time**, each with its own questions and its own play: quick each (25 to 50
   minutes), but about forty corrections in all, and the same kinds came back from thing to thing (a depth against a
-  door, a few px, a hop that was not fair, a pace) because each was mended where it was found and not looked for in
-  the things still to come.
+  door, a few px, a hop that was not fair, a pace): nobody measured the next thing for what the last one had been
+  corrected on.
 - **About half of those corrections could have been measured before the user played** (the first eight to twelve rows
   of the table below); the other half were the user's taste (a place, a look, a pace) and cost a round each only
   because they were asked one by one or not asked at all.
@@ -26,8 +26,8 @@ corrections a thing), the lessons in `CLAUDE.md`, and what went wrong in writing
   answered. Each was a claim made from the data or from memory and not looked at in the running game.
 
 So the method has four ideas: **a walk is built as one batch; the user is asked once and shown once for each walk;
-everything that can be measured is measured before they see it; a correction on one thing is carried to all the rest
-before they are shown.**
+everything that can be measured is measured before they see it; a correction is mended where the user made it, and
+where else it might hold is offered to them, never applied unasked.**
 
 ## Every step ends, and begins, the same way
 
@@ -38,9 +38,14 @@ next but what is in the repo:
 - **A step ends with:** what was made, shown in the chat with its file paths and its link; the user's check; then the
   commit (the art's sources and job ids, the code, the tests, the log), the memory note, and the line "safe to
   compact", with what the next step is.
-- **A step begins with:** the log's head read again (where the round stands, the user's choices so far, "carried
-  forward"), §7f's row for each thing of the step, and this file's table. Nothing is taken from memory of an earlier
+- **A step begins with:** the log's head read again (where the round stands, the user's choices and corrections so
+  far), §7f's row for each thing of the step, and this file's table. Nothing is taken from memory of an earlier
   step: the context may have been compacted since.
+- **A correction stays where it was made** (the user, on this method's first draft, which made every correction a
+  rule for the whole round: "I would not make that a rule, unless I say in my correction something that indicates that
+  it should be a general thing. Sometimes you made such assumptions based on my corrections is a specific scenario and
+  applied them were they were less relevant."). It is general only when their words say so ("everywhere", "all of
+  them", "always").
 - **So the log holds the state**, not the conversation: at its head, the step that is next and what it needs; every
   choice the user made, in their words, the moment it is made; every measured number a later step rests on (a thing's
   final metres, a hop's sweep, a pace); where each picture shown lies in the repo.
@@ -58,8 +63,8 @@ of that step, or a step of its own if it is long): six. The buffet's mock-up and
 
 **0. Set up, once.** The latest `main` on a branch and worktree of its own, its own port and test folder. Open
 `docs/part-11-round-3-log.md`: at its head **where the round stands** (the step that is next, what it needs) and a
-list, **"carried forward"**: every correction the user makes, as a rule, checked off against every thing of the round
-still to be shown. Under them the user's words as given, then for each walk what was decided, measured, changed and
+list, **"the user's corrections"**: each in their words, the thing it was made on, whether they said it holds
+elsewhere, and what was offered and answered. Under them the user's words as given, then for each walk what was decided, measured, changed and
 spent.
 
 **1. The tools, before the first thing** (half a day; they pay for themselves on the first walk):
@@ -135,9 +140,11 @@ and a thrown tangerine, a start place for each new spot, the tests' cases.
 - what was measured, in a few lines, and what could not be (motion, pace, sound: theirs);
 - every decision taken without them, each in its own line.
 
-**9. The fix round.** Each correction becomes a rule or a constant, never a nudge at one spot; a check in a test; a
-line in "carried forward"; **and it is applied at once to every thing of the round not yet shown.** Where a fix could
-be two different things, the question is put before it is made. A new picture where a patch would show.
+**9. The fix round.** Each correction is mended **on the thing it was made on**, with a check in a test, and written
+into the log in the user's words. It is not turned into a rule for other things. **In the same reply, in one line, the
+other things of the round where the same might hold are named and offered** ("the same on 27 and 30?"); they are
+changed only on the user's yes, or where the correction's own words made it general. Where a fix could be two different
+things, the question is put before it is made. A new picture where a patch would show.
 
 **10. Close the walk** on the user's word: the documents §7f names, the log's head and its table of generations, the
 memory note, a commit, "safe to compact"; then the next walk's preview. After the last: `main` fetched and taken in,
@@ -170,7 +177,12 @@ the merge and the push on the user's word.
 | 21 | A link that does not put the thing in front of her | the ladder "10 m from" its link | The link walked as given: the thing on the screen, her not in its lane |
 | 22 | A claim not looked at | a soaking where she swims; a question the code answered | Nothing is written into a plan, a message or a question from the data or from memory alone: the running game first |
 
-A new kind of correction is added here with its check when the user makes it.
+**The table says what to look at, not what to change.** Where a thing plainly fails a row (feet off the floor, a head
+through a sign, a hop no take-off clears, a link that misses), it is mended before the user sees it. Where the row
+came of the user's taste on another thing (a wash, a pace, a size, a place, a look), the thing is shown as the plan
+has it, with the doubt named beside it: what they said of one thing is not assumed of the next.
+
+A new kind of correction is added here, with its check, when the user makes it.
 
 ## What it should cost
 

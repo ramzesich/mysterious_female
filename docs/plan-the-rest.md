@@ -1312,8 +1312,8 @@ first, as deck 9 aft's two sprinklers; a fourth in the line). Nothing more is pl
 **How it is built: `docs/fill-method.md`** (the user, 2026-11-28: "come up with a method to implement this proposal,
 step by step. By rechecking yourself and thus minimizing our cycles of back and forth"; and "After each step I will
 still have to verify and we will still have to commit and compact the context"): a walk built as one batch, one
-preview and one play for each, every measurable thing measured first, a correction carried to all that is not yet
-shown; eleven steps, each ending at the user with a commit, each begun from the log alone. Read it before the first
+preview and one play for each, every measurable thing measured first, a correction mended where it was made and only
+offered elsewhere; eleven steps, each ending at the user with a commit, each begun from the log alone. Read it before the first
 thing is placed.
 
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
