@@ -1281,7 +1281,7 @@ builds of it). **Every passenger bounces her; deck 11's queue alone only holds h
   load. Crew at work stay `PEOPLE` (N2, N3).
 - **Her answers**, all built: a hop (swept for each figure, as the porter's was), a wait for the pause or the turn, her
   cry (they stand aside), the dash (she is through, they spin), a tangerine at their feet.
-- **Three guards, proposed, not yet the user's word:** no bump for a second after she steps out of a door, a checkpoint
+- **Three guards (the user, 2026-11-28, with 33 and 34 as written: "All approved."):** no bump for a second after she steps out of a door, a checkpoint
   or a close-up; a passenger facing her while she stands still stops and turns, so that an E inside a round is no trap;
   no bouncer placed before its hop is swept.
 - **The ways a passenger gets in her way, offered for the review:** the stroll (N1); the stop at the wall with the back
@@ -1308,6 +1308,13 @@ steps out of a door whose card she may not have yet: look at how that reads.
 **If it still runs thin after the user's play** ("I cannot say without playing"): the floor kept free above is where
 more goes, people first; and a second thing of a kind a deck has only once (a second wet strip out of step with the
 first, as deck 9 aft's two sprinklers; a fourth in the line). Nothing more is planned before that play.
+
+**How it is built: `docs/fill-method.md`** (the user, 2026-11-28: "come up with a method to implement this proposal,
+step by step. By rechecking yourself and thus minimizing our cycles of back and forth"; and "After each step I will
+still have to verify and we will still have to commit and compact the context"): a walk built as one batch, one
+preview and one play for each, every measurable thing measured first, a correction carried to all that is not yet
+shown; eleven steps, each ending at the user with a commit, each begun from the log alone. Read it before the first
+thing is placed.
 
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
 order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the user plays from the start to near-catch

@@ -1,0 +1,179 @@
+# Filling a walk: the method
+
+How a batch of things is placed on a stretch of the ship, from the plan to the user's approval, with as few rounds
+between the user and the builder as it can be done in. Written 2026-11-28 for part 11's third round
+(`docs/plan-the-rest.md` §7f: twenty things on decks 5, 6, 7, 10 and 11), on the user's word: "come up with a method to
+implement this proposal, step by step. By rechecking yourself and thus minimizing our cycles of back and forth".
+
+**Where it comes from:** `docs/sequence-remake-plan.md` (the seven remakes and their twenty-six kinds of correction),
+the log of part 11's first two rounds (`docs/progress-decisions.md`, 2026-11-26 to 28: twenty-two things, about two
+corrections a thing), the lessons in `CLAUDE.md`, and what went wrong in writing the third round itself.
+
+## What the last two weeks show
+
+- **A remake went best with a record first, one preview stop, a self-check, one play stop:** near-catches 2, 4 and 6
+  were approved on their first play. The ones that went round again had something built that the user had not seen
+  (the horn's panel, the balconies' hop over the rail), a link never walked as given, or a thing moved unasked.
+- **Part 11's things were built one at a time**, each with its own questions and its own play: quick each (25 to 50
+  minutes), but about forty corrections in all, and the same kinds came back from thing to thing (a depth against a
+  door, a few px, a hop that was not fair, a pace) because each was mended where it was found and not looked for in
+  the things still to come.
+- **About half of those corrections could have been measured before the user played** (the first eight to twelve rows
+  of the table below); the other half were the user's taste (a place, a look, a pace) and cost a round each only
+  because they were asked one by one or not asked at all.
+- **Writing the third round, three mistakes of one kind:** a thing proposed where it cannot be (a soaking in a pool she
+  swims through), the doors across the decks left out of a count, a question put to the user that the code already
+  answered. Each was a claim made from the data or from memory and not looked at in the running game.
+
+So the method has four ideas: **a walk is built as one batch; the user is asked once and shown once for each walk;
+everything that can be measured is measured before they see it; a correction on one thing is carried to all the rest
+before they are shown.**
+
+## Every step ends, and begins, the same way
+
+The user, on this method: **"After each step I will still have to verify and we will still have to commit and compact
+the context."** So the work is cut into **steps that each end at the user**, and nothing is carried from one to the
+next but what is in the repo:
+
+- **A step ends with:** what was made, shown in the chat with its file paths and its link; the user's check; then the
+  commit (the art's sources and job ids, the code, the tests, the log), the memory note, and the line "safe to
+  compact", with what the next step is.
+- **A step begins with:** the log's head read again (where the round stands, the user's choices so far, "carried
+  forward"), §7f's row for each thing of the step, and this file's table. Nothing is taken from memory of an earlier
+  step: the context may have been compacted since.
+- **So the log holds the state**, not the conversation: at its head, the step that is next and what it needs; every
+  choice the user made, in their words, the moment it is made; every measured number a later step rests on (a thing's
+  final metres, a hop's sweep, a pace); where each picture shown lies in the repo.
+- **Nothing that a later step needs lives outside the repo:** the tools of step 1 are in `tools/`, the roughs, the
+  tries and the chosen art in `assets/source/` with a README of their jobs, the strips shown in the log's own folder.
+- **A step is small enough for one context:** one walk's preview, or one walk's build with its checks. The buffet is
+  two steps of its own.
+
+**The steps of this round, each ending at the user: eleven.** The tools (1). Then for each of the three walks, **its
+preview** (steps 2 to 5 below: the user chooses) and **its build** (steps 6 to 9: the user plays; a fix round is part
+of that step, or a step of its own if it is long): six. The buffet's mock-up and its build: two. The close: one. Deck
+10's vacuum goes with deck 7's walk.
+
+## The steps
+
+**0. Set up, once.** The latest `main` on a branch and worktree of its own, its own port and test folder. Open
+`docs/part-11-round-3-log.md`: at its head **where the round stands** (the step that is next, what it needs) and a
+list, **"carried forward"**: every correction the user makes, as a rule, checked off against every thing of the round
+still to be shown. Under them the user's words as given, then for each walk what was decided, measured, changed and
+spent.
+
+**1. The tools, before the first thing** (half a day; they pay for themselves on the first walk):
+
+- `tools/check_corridors.py` made the measure (§7f's test 1): each stretch in the order she walks it, the things in
+  her way, the gaps, each thing's span by its kind, and every pair of spans over the same floor. Run after every
+  placement; it must list none.
+- A strip of any stretch at the game's own pixels, from the renderer's snapshot, a deck cut open, with pictures not
+  yet in the game laid in at their places (`textures.addBase64`): the preview's picture and the play stop's.
+- A sweep of take-offs: her hop against a thing standing, coming and going, hands free and with each load whose way
+  it is on; it gives how many take-offs of how many clear it.
+- A walk played with real keys and recorded: from a start link to a place, a frame every tenth of a second, her state
+  beside each; both ways, and with a load.
+- The `loads` playtest (§7f's test 2), first for the lunch, the pills and the tea.
+
+**The step's end:** the user is shown the measure's table for the ship as it is and one strip (deck 5), so that they
+see what the later stops will look like; the tools committed.
+
+**2. For each walk, look before anything is made** (deck 5, then deck 6, then decks 7 and 10, then deck 11's buffet).
+For every thing of the walk, in the running game, not from the data:
+
+- The spot shot at the game's size, and every built piece within 2 m of it listed (doors, plates, props, pickups,
+  people, what E acts on), with the deck above and below at that metre.
+- Its metres set against those pieces; where the plan's spot does not hold, the nearest that keeps its span, and the
+  change written down. `check_corridors.py` after each.
+- What it is at that spot **in each state of the story** it lives through (its `until` and `after`, the regions that
+  open, a load in her hands), and what she is doing there (walking, swimming, on stairs, stepping out of a door).
+- **Three questions asked of each thing before a pixel is made:** could such a thing stand here on a real ship; what
+  holds it up and what is behind it; what will she be doing when she meets it, from each side.
+
+**3. Rough everything at its size, on one strip.** Each new thing as a flat shape of its size at its place, beside
+her, on the walk's strip. Measured there, before any generation: its height against her 59 px and against a load's hop
+(a standing thing 25 px at the most with a flat top; a low one 16 by 23 px or 12 by 28), its span on the floor, the
+free floor each side.
+
+**4. Make the art** (PixelLab freely, as the standing rules have it). Two or three looks where the look is open, one
+where the plan fixes it. Each checked before it is shown: frame by frame for a clip; a person's head against the ruler
+(`check_people.py --heads`) before any clip of theirs; at the game's size in its place, not only enlarged; beside what
+stands round it for its wash; every other copy of the same kind of thing in sight in the same art.
+
+**5. One preview stop for the walk.** One message, nothing of it built yet:
+
+- the walk's strip with every new thing in its place, at the game's pixels;
+- each thing enlarged beside her, once;
+- every choice that is the user's, numbered, each with its picture and with what would be taken if they say nothing:
+  a look of two or three, a place where two are sensible, a pace where it is a matter of feel (as a GIF);
+- **anything that goes beyond the plan, in a line of its own**, with its rough;
+- what was moved from the plan's metres, and why.
+
+Letters and numbers are never shared between two choices. Before a question is asked, the game is looked at for its
+answer.
+
+**The step's end:** the user's choices written into the log in their words; the art's sources, tries and job ids, the
+roughs and the strip committed (nothing placed in the game yet); "safe to compact"; next, this walk's build.
+
+**6. Build the whole walk**: the data, the options, each thing's mishap and sounds, its answers to her cry, her dash
+and a thrown tangerine, a start place for each new spot, the tests' cases.
+
+**7. Check it twice before the user sees it.**
+
+- **The first pass, thing by thing, against the table below:** every row a number or a picture, kept in the log. A row
+  that cannot be measured (how a pace feels, a sound) is written down as the user's to judge.
+- **The second pass, the walk as a player:** from her door or the walk's own start, with real keys and no teleport,
+  recorded; forward and back; with each load whose way it is; once again after a hit by each new thing (where she
+  comes back, and what she meets on the way back); once after a reload. Then the strips are read whole, each thing's
+  row in the plan beside them: whatever differs from the plan is mended or goes into the stop's message.
+- The scenarios the walk touches, `check_overlaps.py`, `check_corridors.py`, `boot`. Never the whole suite unasked.
+
+**8. One play stop for the walk.** One message:
+
+- the link, walked exactly as given, from the walk's start and from the game's start;
+- the recorded strip of her walk and a GIF of each new gag from each side;
+- what was measured, in a few lines, and what could not be (motion, pace, sound: theirs);
+- every decision taken without them, each in its own line.
+
+**9. The fix round.** Each correction becomes a rule or a constant, never a nudge at one spot; a check in a test; a
+line in "carried forward"; **and it is applied at once to every thing of the round not yet shown.** Where a fix could
+be two different things, the question is put before it is made. A new picture where a patch would show.
+
+**10. Close the walk** on the user's word: the documents §7f names, the log's head and its table of generations, the
+memory note, a commit, "safe to compact"; then the next walk's preview. After the last: `main` fetched and taken in,
+the merge and the push on the user's word.
+
+## The table: what the user has corrected on a placed thing, and the check that finds it first
+
+| # | The kind | In the user's words | The check before they see it |
+|---|---|---|---|
+| 1 | It is not where such a thing would be | "a suitcase belongs in a cabin corridor or the atrium" | Step 2's three questions; two places shown at the preview where two are sensible |
+| 2 | Its look | "generate different forts. They also have to be higher"; "all of the balloons should match" | Two or three looks at the preview; every copy of its kind in sight in one art |
+| 3 | It stands out of its place, or is lost in it | "make the background props less washed out"; the stage "pops out too much" | Beside its neighbours at the game's size; its place's wash (`tools/wash_levels.py`) |
+| 4 | Its depth against a door, a person, a cart, a rail | "obscured by the door"; "This guy should obscure" | A shot with someone walking past it and with her in front of it and beyond it, at every depth it meets |
+| 5 | Seen from somewhere else | "dimming, when on decks above or below, the hull, outside" | Her on the deck above and below at that metre, in the rooms beside it, the outside view (O) |
+| 6 | A few px off | "shifted down by two"; "shift her 2 pixels up" | Its lowest row against the floor's strip and against what it stands on; her picture's 1 px sink for anything drawn in front of her |
+| 7 | Its size next to her; a head | "The kids look enormous"; the big heads "again" | The rough at step 3; the head ruler for every figure |
+| 8 | It never meets her at a run; its tell is not seen | "can run past them without even realizing they would move" | Recorded at a run from both sides: the tell on the screen before she is in reach, the thing at its worst as she gets there |
+| 9 | Its pace | "Reduce the delay between the steam cycles" | A GIF at the preview with the number named; said to be theirs |
+| 10 | A hop that is not fair | "like I'm hitting some wall above them"; "caught in mid air" | The sweep of take-offs; its touch by what is drawn, not by its box |
+| 11 | The hit does not fit its side | "If she is hit from the back ..." | The hit made from each side, standing and running, each recorded |
+| 12 | People who vanish, or move in step | "They just disappear, that doesn't make any sense ... Also, not in sync" | A minute of them recorded: nobody gone without a place to go, no two in step, nobody through anybody |
+| 13 | A motion that is not the thing's | "The balls have lines, so they should turn. The light has to stay still" | Ask of each moving thing what moves on the real one, and what does not |
+| 14 | Something added that they had not seen | "No gusts there"; "I don't like the panels" | Step 5's line of its own; nothing beyond the plan is built first |
+| 15 | A thing moved or mended unasked | "Wait, why Bumbot doesn't run by the pool?" | Findings are offered with a picture; what was moved is said in its own line |
+| 16 | A sign's words | "the player is the crew" | A sign that stops her gives a reason; every new sign shown beside the old ones |
+| 17 | A gag that reads as mischief | "This is not the spirit of the game" | Her built falls first; a gag of its own only where the user asks |
+| 18 | A slip in the art | the apron on his back; "a double dish"; "not the door handle mount" | Step 4, frame by frame, and what the thing shares with the world's own picture of it |
+| 19 | A load meets it | "she cannot jump high when loaded" | The sweep with each load; the `loads` playtest; a wait never taken inside another thing's span |
+| 20 | It breaks another's sequence | "the obstacles not breaking each other's sequence" | `check_corridors.py` lists no pair; step 7's walk as a player, every gag watched to its end for what it runs through |
+| 21 | A link that does not put the thing in front of her | the ladder "10 m from" its link | The link walked as given: the thing on the screen, her not in its lane |
+| 22 | A claim not looked at | a soaking where she swims; a question the code answered | Nothing is written into a plan, a message or a question from the data or from memory alone: the running game first |
+
+A new kind of correction is added here with its check when the user makes it.
+
+## What it should cost
+
+Two checks from the user for a walk when it goes well (the preview's choices, the play's word), a third where the play
+finds something: eleven steps, so eleven checks, commits and places to compact, for the twenty things, against about
+two rounds a thing in the first two rounds. The time is §7f's guess, with half a day more for step 1.
