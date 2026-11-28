@@ -98,9 +98,14 @@ made and what it cost goes into the log and is said at each stop.
    - Run the scenarios touched, with a new check for each decision, and the overlap check.
 9. **Play stop.** The user gets the link, the strip and a GIF, with a plain note that motion and sound are theirs to
    judge.
-10. **Fix rounds.** Each correction becomes a numbered decision with the user's words, a constant or rule instead of
-    a one-off nudge, a check in the test, and a look for the rest of its kind. Where a fix is better made by a new
-    picture or clip than by a patch, it is generated.
+10. **Fix rounds.** Each correction becomes a numbered decision with the user's words and a check in the test, and is
+    mended **where the user made it**: a constant with its reason in the code, not a bare nudge, but **not a rule for
+    other things, scenes or decks** (the user, 2026-11-28: "I would not make that a rule, unless I say in my correction
+    something that indicates that it should be a general thing. Sometimes you made such assumptions based on my
+    corrections is a specific scenario and applied them were they were less relevant."). The rest of its kind is looked
+    for and **offered in the same reply, in one line**; it is changed only on the user's yes, or where their words made
+    the correction general. A plain fault (feet off the floor, an overlap that makes no sense) is still mended wherever
+    it is found. Where a fix is better made by a new picture or clip than by a patch, it is generated.
 11. **Close on the user's approval.** Update the documents and the lessons (the log's table of generations and their
     job ids among them), commit, take `main` into the branch (fetch it: it may have moved), merge and push on the
     user's word, remove the worktree.
@@ -113,7 +118,9 @@ first tries: each start picture was a sheet's own frame, each key clip pinned to
 ## The kinds of correction
 
 Nearly every correction the user made on playing the remakes is one of these. None shows in a still or a test;
-all can be looked for before the user plays (step 8). The first nine came of the shaft and the pool, the next three
+all can be looked for before the user plays (step 8). **A kind says what to look at, not what to change** (2026-11-28):
+a plain fault found that way is mended; where the kind came of the user's taste on another scene (a wash, a pace, a
+size), the new scene is shown as it was planned, with the doubt named. The first nine came of the shaft and the pool, the next three
 of near-catch 1, two of near-catch 3, the last two of near-catch 4 (seen on its preview).
 
 | Kind | The shaft | The pool |
