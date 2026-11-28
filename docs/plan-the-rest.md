@@ -59,7 +59,7 @@ findings that decide something were checked again by hand (the list in §11).
 | 8 (§7c) | What she can use: does it stand out? A comparison across the game, then the user's rule (added 2026-11-19). **Built 2026-11-23 by the Refinement session** (branch `refinement`, `e621d5b`, `cefcf4c`): the pulse where E would act, and doors washed like their neighbours: not to be built again | The user's word | Small to medium | None |
 | 9 (§7d) | **Built 2026-11-25** (90 generations; the robot made again with it). The tangerines' seats: twelve placements that make no sense mended, three props for them; the total stays 56 (added 2026-11-19) | The user's word; the design session's audit | Medium | About 20 to 25 (the design session's guess) |
 | 10 (§7e) | **Built 2026-11-26** (20 generations; the four door tries all used, the user's). The checkpoints: 19 places from 26 (23 from 32 as the game counts them), six doors that stand wrong mended, two door props, never back behind a shut door (added 2026-11-19) | The user's word; the design session's audit | Medium | About 20 (the design session's guess) |
-| 11 (§7f) | The empty stretches: sixteen obstacles on the walks where nothing can catch her, twelve of them things already built, placed anew; six ends given a purpose, so that every long run has both; the rule "nothing is used twice" dropped (added 2026-11-21, two rounds). **Both rounds built 2026-11-28. A third round planned 2026-11-28, not built** (the user's play from the start to near-catch 3: "everything feel very much empty"): the main way of regions 1 to 3 filled by turns dense and quiet, eighteen things, a checkpoint and two checks, about 140 generations more | The user's word; the design session's audits | Large | About 80 (the design session's guess) |
+| 11 (§7f) | The empty stretches: sixteen obstacles on the walks where nothing can catch her, twelve of them things already built, placed anew; six ends given a purpose, so that every long run has both; the rule "nothing is used twice" dropped (added 2026-11-21, two rounds). **Both rounds built 2026-11-28. A third round planned 2026-11-28, not built** (the user's play from the start to near-catch 3: "everything feel very much empty"): the main way of regions 1 to 3 filled by turns dense and quiet, twenty things (deck 11's buffet with its stalls among them), a checkpoint and two checks, about 225 generations more | The user's word; the design session's audits | Large | About 80 (the design session's guess) |
 | 12 (§7g) | "Washie, washie, happy, happy!": the crewman with the sanitizer at the Garden Café's door by the aft lifts (deck 11), the user's and his wife's own joke: a first meeting that cannot be missed, their duet, foamy paw prints past him, a tangerine washed and tossed back, the song stuck in her head (added 2026-11-21) | The user's word | Medium | About 25 to 30 (the design session's guess) |
 | 13 (§7h) | **Built 2026-11-25, in the balconies' remake (`docs/balconies-remake-log.md`).** The balconies' doors: the five ajar balcony doors (decks 8 to 10, region 7) do not look like doors at all; made to read as doors (added 2026-11-23) | The user's word | Small to medium | A few (a picture of a balcony door) |
 | 14 (§7i) | What is still drawn in code, generated: first the last three rooms (the lifeboat's inside generated without its portholes, they pasted back; **built 2026-11-25**), then the small placeholder props, the bubbles' pictograms, the venues' furniture and fittings, the decks' walls and carpets, and last the architecture (added 2026-11-25) | The user's word; the building session's survey of the code | Large | About 3,100 with fixes (the building session's estimate from its history), the architecture's 450 of it last and the least certain |
@@ -1133,6 +1133,16 @@ And with the obstacles not breaking each other's sequence."** On who builds it: 
 the detailed plan"** (so this is the plan; the session that wrote it changed nothing in the game). A checkpoint at deck
 5's trunk door: "Yes". The laundry cart that stops the lunch on deck 4: "c", left as it is. Writing it here: "ok".
 
+**Later the same day**, of the plan's "crew at work bounce her, passengers only hold her back": **"I would like all of
+the passengers bounce her, except for the queue on deck 11."** Of a load among them: "They are already turning away
+when she carries something. Check it." (checked, below). The gallery's three too: "Yes". And of deck 11's queue: **"What
+if we redecorate the buffet? Put various food stalls there, by the walls, and they would turn with their backs to the
+screen in order to inspect the stalls, pick up food dishes for their trays. This is to be implemented randomly, out of
+sync between them."** Its flow: "One way, from the stalls to some place where they are dispersed to the sitting tables.
+That doesn't necessarily have to be implemented fully, but it should hint somehow and look acceptable." Their trays:
+"start with the stop and reach alone". The room: "You decide how to redecorate, based on the general idea." The same
+in the gallery: "Yes, they would turn their backs to us while admiring a picture or something like that."
+
 **What was measured** (from `maps/world.json`, the map and the running game, stepped; her run is 136 px a second, her
 jump 65 px high and 103 px long at a run, a load's hop 24 px high and 61 px long, all measured in the game):
 
@@ -1169,8 +1179,8 @@ jump 65 px high and 103 px long at a run, a load's hop 24 px high and 61 px long
 - **PixelLab:** 7,861.6 generations left on 2026-11-28 (`get_balance`), the cycle refilled on 2026-12-24.
 
 **What this round is:** eight of the nine things the user took (24 went, below), seven more small ones, three of the
-people given a way of being in hers, one checkpoint and two checks. All on the way she must walk in regions 1 to 3, but
-one line of data on deck 10. From region 4 on nothing more is planned until the user has played that far and the people
+people given a way of being in hers, the gallery's three made over (33), deck 11's buffet with its stalls (34), one
+checkpoint and two checks. All on the way she must walk in regions 1 to 3, but 25 on deck 10 and 34 on deck 11. From region 4 on nothing more is planned until the user has played that far and the people
 are reviewed: what is thin there is rooms of people again (the Garden Cafe, Champs, the Spinnaker, Entourage, the spa).
 
 **The measure, three rules.**
@@ -1209,7 +1219,7 @@ are reviewed: what is thin there is rooms of people again (the Garden Cafe, Cham
 | People who hold her back (a line, browsers) | Their stretch | `QUEUES` |
 | Someone walking who bounces her (the waiter's 10f) | The round and 0.5 m each end | `PEOPLE` `walk`, `touch` |
 
-**The eighteen.** Metres are measured against what is built there today (the doors across the decks, the stairs, the
+**The twenty.** Metres are measured against what is built there today (the doors across the decks, the stairs, the
 lifts, the trunks, every E and every pickup) and the whole layout is clear by the rules above; the builder still sets
 each against the pieces drawn at its spot, looks at it enlarged beside her, and shows it before it is tested. The spans
 are the fourth column. "No hit" is a thing that only stops or slows her; the rest are her gag and her checkpoint.
@@ -1218,7 +1228,7 @@ are the fourth column. "No hit" is a thing that only stops or slows her; the res
 |---|---|---|---|---|---|---|
 | 17 | Deck 5, the atrium floor, 88.4 to 90.2 m | **The photographer's flash catches her.** His session at the stairs' foot is a sign and a rope today. Every 6 s his flash goes: between him (87.9 m) and the couple (90.4 m) she stops and strikes her pose for a second, the screen whites. No hit. Until region 3, as he is | The Photo Studio's flash (deck 6) | Its zone. The atrium's stairs' foot (89.5 m) is used only from region 3, when he has gone | Nothing: the studio's flash leaves a load alone (`story.flash`) | `FLASH` a table of two; its tell his camera raised (look at his `idle2`; else a small glow at his flash, 0.7 s). The white only while she is on deck 5 inside (the atrium is open above: the lesson of 2026-11-20). No art |
 | 18 | Deck 5, the midship lobby, 103.7 to 105.3 m | **The cleaner's floor is wet.** She mops by the stairs' foot (106.1 m). The strip forward of her shines wet for about 3.5 s, dries for about 3 s, by turns; run onto wet, "Slipped!", the slide, the sit. Standing on it or hopped, nothing. Until region 3, as she is | The casino's chips (scenario 1) on a clock | The strip. The door at 102 m is 1.7 m forward, the midship stairs' head (107 m) 1.7 m aft | She waits for it to dry | A small class on `Spill`'s rule; the shine drawn by rule as the pool deck's puddle (on the floor's face, a darker rim, glints: flat by nature); her mop's stroke its tell; `MISHAPS.mop`; `MOP` in the config, tuned in play. No art |
-| 19 | Deck 5, Shore excursions' desk: three, at 116.2, 119.1 and 122.0 m | **A line at the desk.** Three passengers wait for the agent (115.3 m), each with a thing of the day out (a folded brochure, a sun hat, a camera on its strap). Bodies she cannot walk through, never a hit: a hop each, 2.9 m apart as the gallery's; her cry turns them aside | The buffet queue | 115.7 to 122.5 m. The trunk's door, a checkpoint now, is 3.2 m aft | For crew with a tray they turn aside and let her by (the queue's own rule) | Three new passengers (pro characters in the cast's style, 10 each; a breathing idle each, 3; `check_people.py --heads` before the clips: about 40); a standing line in `Queue` (no shuffle) |
+| 19 | Deck 5, Shore excursions' desk: three, at 116.2, 119.1 and 122.0 m | **A line at the desk.** Three passengers wait for the agent (115.3 m), each with a thing of the day out (a folded brochure, a sun hat, a camera on its strap). **Passengers: they bounce her** (the user): run into, her gag by her side and theirs (below) and her checkpoint. A hop each, 2.9 m apart as the gallery's; her cry turns them aside | The gallery's three (`QUEUES`) | 115.7 to 122.5 m. The trunk's door, a checkpoint now, is 3.2 m aft | They turn their backs and let a load by, as every `QUEUES` person does (checked in the game) | Three new passengers (pro characters in the cast's style, 10 each; a breathing idle each, 3; `check_people.py --heads` before the clips: about 40); a standing line in `Queue` (no shuffle); the bounce (below) |
 | 20 | Deck 5, 127.6 to 132.0 m, between the trunk's door and the brochure stand | **A boy's remote-control car.** He stands by the wall map with the controller; the car runs to and fro across her lane at about 2 m a second, a pause at each end. Run into: she trips (25a, 25b: the built falls). Her cry: he starts, the car stands 3 s | The gym balls (the suitcase's code with a picture of its own) | 127.2 to 132.5 m. 2.4 m aft of the trunk's door (stepping out of it is never a hit), 1.5 m short of the brochure stand (book 6, 134 m) | A load's hop clears it: **swept with the lunch before it is placed** (take-offs against the car coming and going, as the porter's hop was; too few, it is slower or lower) | The car at its size, about 16 x 9 px, not Bumbot's toy car (5 to 10); the boy, a pro character, and his thumbs' idle (13); `ROLLERS` with `thing: "car"`: driven, not the ship's roll (a steady pace, a pause, a quick turn); `MISHAPS.car`. A gag of its own only if the user asks |
 | 21 | Deck 5, La Cucina, the flame at about 157.6 m by the lady's window table | **Pasta flamed at the table.** A waiter at a small trolley flames pasta in a wheel of cheese; the flare goes up as she comes, with his flourish before it. In it: sooty, blinking, a cough (19, as built) | Teppanyaki's flares, which stay the harder meeting (two, out of step) | The flame 156.8 to 158.4 m, its span 155.8 to 159.4; her coming read from 153.8 and 161.4, nothing else between. The barrel drawn at 157 m moves or goes. La Cucina's photo (154.25 m, late) is 2.5 m from the flame | She waits out the flourish and the flame (a lull of 2.5 s after) | The waiter with his trolley, one picture of the two (pro, 10), his flourish (3 to 5); a line of `FLARES` |
 | 22 | Deck 6, the Library, 170.1 to 172.8 m, in front of the bookcase between the first two groups of chairs | **The Library's step stool rolls with the ship**, slowly, a creak at each end. Run into: 25a, 25b | The suitcase's code | 169.9 to 173.0 m: clear by 1.5 m of every chair she can sit in (168.4 and 174.5 m) | No load comes by | The stool at its size, about 16 x 14 px (5); `ROLLERS` with `thing: "stool"`; `MISHAPS.stool` |
@@ -1232,13 +1242,15 @@ are the fourth column. "No hit" is a thing that only stops or slows her; the res
 | 30 | Deck 6, the theatre's aisle, about 233.5 m | **The band's flight case** left in the aisle for the rehearsal. A hop; no hit | The standing carts | 232.4 to 234.6 m. The popcorn's patch ends at 227.4 m; the trunk's door (240.2 m) and near-catch 3's line (244.1 m) are clear | The pills: she lands on it | One picture, no taller than 25 px (5); `SOLIDS` |
 | 31 | Deck 7, Tradewinds, about 183.1 m | **A carton of duty-free on a dolly.** A hop; no hit | The standing carts | 182.0 to 184.2 m. 1.8 m short of the door at 186 m, 1.6 m from the puff's span | No load comes by | One picture, 20 px tall (5); `SOLIDS` |
 | 32 | Deck 7, Magnum's, about 123.5 m | **A leather footstool** of the club chairs, out in her way. A hop; no hit | The standing carts | 122.4 to 124.6 m. 4.4 m aft of the trunk's door | No load comes by | One picture, 14 px tall (5); `SOLIDS` |
-| N1 | Deck 5, the atrium floor, 93 to 97.5 m | **Two passengers strolling**, each over a stretch of their own (93 to 95.1 and 95.4 to 97.5 m), out of step: bodies that hold her back, a hop at the gap, no hit. **Until the lunch is delivered**; then the red suitcase has that floor (93.4 to 97 m), as built | The gallery's browsers (`QUEUES` with `roam`) | 92.5 to 98.0 m. The glass lift (92.2 m) is not used in region 1 | They let a tray by | Who: deck 6's couple at the atrium's rail (`amb_couple_6_her`, `amb_couple_6_him`), down on deck 5 until the lunch and at their rail from region 2 on; a walk each (the walking template in skeleton-v3, 3 each; heads checked). `until` on a `QUEUES` entry |
+| N1 | Deck 5, the atrium floor, 93 to 97.5 m | **Two passengers strolling**, each over a stretch of their own (93 to 95.1 and 95.4 to 97.5 m), out of step. **Passengers: they bounce her** (the user); a hop, or a wait for the gap. **Until the lunch is delivered**; then the red suitcase has that floor (93.4 to 97 m), as built | The gallery's browsers (`QUEUES` with `roam`) | 92.5 to 98.0 m. The glass lift (92.2 m) is not used in region 1 | They turn their backs and let a load by | Who: deck 6's couple at the atrium's rail (`amb_couple_6_her`, `amb_couple_6_him`), down on deck 5 until the lunch and at their rail from region 2 on; a walk each (the walking template in skeleton-v3, 3 each; heads checked). `until` on a `QUEUES` entry |
 | N2 | Deck 6, the Windjammer, 140 to 147 m | **The barmaid brings cocktails round**, from her bar to the sofa's table and back, a pause at each end. Bumped into: she bounces off her and sits (10f), the tray steadied, as the waiter's | Deck 5's waiter (`walk`, `touch`, `steady`) | 139.5 to 147.5 m. The promenade's door (138 m) and the model ship (149 m) are clear; the bar's tangerine (143 m) is taken in passing | No load comes by | `amb_barman_wj` given the walk: one clip of her with the tray on her raised hand (an edit of her stand, then the clip: about 10; her hand measured in every frame) |
 | N3 | Deck 6, the theatre's aisle, 208 to 220 m | **An usher walks the aisle.** Bumped into: 10f, as off the breakfast stewardess with her hands empty | The same | 207.5 to 220.5 m. The foyer's door, a checkpoint, is 2.2 m forward; the popcorn's patch 4.3 m aft, room to wait in | The pills: "Excuse me!!!" stands her aside for 3 s, or she waits at the foyer for her to turn | Who: the cast's `stewardess` (a figure with `idle` and `walk`, placed nowhere today): look at her first, she must read as an usher; a line of `PEOPLE`. No art if she does |
+| 33 | Deck 6, the Photo Gallery, 150.3 to 158.8 m (built) | **The three browsers made over** (the user: "they would turn their backs to us while admiring a picture"). Each walks along the photo wall, stops at a photo with their back to us for 2 to 4.5 s, and walks on, out of step as now. **At a photo they are out of her lane** and she passes in front; **walking, they bounce her** (they held her until now) | Themselves (`haz_gallery`) | Their stretch, as built. The Library's door, a checkpoint, is 2.1 m aft: a hit costs a few steps once it is lit | They turn their backs and let a load by: **checked 2026-11-28**, the pills, the lunch and the tea carried through both ways in 3.1 s, never stopped. No delivery's own way comes here; only the pills can, by a detour | A back view for each (`gallery_a`, `gallery_b`, `gallery_e` have none: an edit of each one's stand, 5 each); the stop at a photo in `Queue`'s `roam`; the bounce (below); `region2`'s checks of them written again |
+| 34 | Deck 11, the Garden Cafe, 160 to 183 m (the queue, built) | **The buffet with its stalls** (the user's idea; the room the plan's to decide). **Five stalls along the wall**, at 169.0, 171.6, 174.2, 176.8 and 179.4 m, under the windows as the three counters stand today, which become three of them (hot dishes, salads, juices); bread and pastry, and fruit and dessert, are new. **One way, aft to forward** (it runs the other way today): the six come out from behind the Ice Cream Bar (181.5 m), a stack of trays on its forward end, walk the stalls, and end at **the seating**: the three tables forward of the stalls (161 to 167.5 m), behind a waist-high planter with its opening at 167.8 m. Through it they go behind the planter and are gone among the tables, where two diners sit with their trays: the hint; nobody is shown sitting down. **At each stall each of them, about six times in ten, stops and turns their back to us for 2 to 4.5 s, reaching at the stall, then walks on: every draw their own, no two in step.** At a stall they are out of her lane and she passes in front; walking, they hold her back: **the one line that only holds** (the user) | Itself (`haz_queue`) | 167.8 to 181.5 m: today's stretch but for 0.6 m. The cold room's door (183.5 m) stays 2 m clear; the cafe's door (160 m) is beyond the seating. **Nobody walks through anybody:** a walker passes in front of whoever stands at a stall and never stops at one that is taken; someone leaves a stall only when no walker is within a metre | The cone and the canister: they turn their backs and let her by, as now | A third way of moving in `Queue` (`stalls`: the stops, the draws from the seeded random, the two rules beside); the five stalls in one style, side-on, after a look at photos of the real Garden Cafe (about 40); the planter, the trays' stack, two seated diners on the room's own chairs (about 20); a reach at the stall from each one's back view (6), or a bob by rule. **A mock-up of the whole screen first**, over a real shot, approved before any of it is built. Their trays do not fill: "start with the stop and reach alone" |
 
 **The walks as they will be, the moves in the order she meets them** (the built things in italics):
 
-- **Deck 5, aft from the forward stairs** (171 m; four things today, twelve then, one every 14 m; seven can hit):
+- **Deck 5, aft from the forward stairs** (171 m; four things today, twelve then, one every 14 m; nine can hit):
   **a rush, the atrium:** *the cafe's tangerine*, 26 the bag (a hop), 17 the flash (a tell), N1 the two strolling
   (people); 18 the wet floor (a pulse); **steady:** 19 the line (people), the trunk's lamp, 20 the car (a thing that
   moves); **a breath:** *book 6, the desk's flags*, then 27 the wine (a hop); **a set piece:** 21 the flamed pasta (a
@@ -1246,34 +1258,46 @@ are the fourth column. "No hit" is a thing that only stops or slows her; the res
   stairs and the Seven Seas' door; **a rush:** *the three lots of plates*; near-catch 1. Back with the lunch: the
   plates, the waiter, 21 (a wait), 27 (onto it), 20 (a hop), 19 (they let her by), 18 (a wait), N1 (they let her by),
   26 (onto it); 17 asks nothing of a load.
-- **Deck 6, aft from the trunk** (125 m; three things today, nine then, one every 14 m; four can hit): 28 the basket (a
+- **Deck 6, aft from the trunk** (125 m; three things today, nine then, one every 14 m; five can hit): 28 the basket (a
   hop), *the studio's flash* (a tell), N2 the barmaid (someone walking), *the browsers* (people); the Library's door;
   **quiet, the Library:** 22 the stool (a thing that moves), 29 the books (a hop), *the reading chairs*; near-catch 2;
   **a breath**, the aft stairs and the foyer; **a rush, the aisle:** N3 the usher (someone walking), *the popcorn* (a
-  pulse), 30 the flight case (a hop); near-catch 3, *and the lamp after it*. The barmaid and the browsers are both
-  people in her way, one after the other: one bounces her and one holds her; if in play they read as the same move,
-  the barmaid's round is what goes.
+  pulse), 30 the flight case (a hop); near-catch 3, *and the lamp after it*. The barmaid and the browsers (33) are both
+  people who bounce her, one after the other: one walks a round with her tray, the three stop at their photos; if in
+  play they read as the same move, the barmaid's round is what goes.
 - **Deck 7, forward from the aft stairs** (81 m; four things today, seven then, one every 12 m; five can hit): **a
   breath**, the Arcade and its checkpoint; 31 the carton (a hop), 23 the perfume (a pulse); *the casino's chips* (a
   pulse, three) *and its jackpot*; *the painting* (people walking); 32 the footstool (a hop); the trunk.
 
-**The people** (the user's review of the fillers comes later; this is what was counted on, and three of them planned
-now). Three ways a person gets in her way, each built already:
+**The people** (the user's review of the fillers comes later; this is what is settled for it, and what this round
+builds of it). **Every passenger bounces her; deck 11's queue alone only holds her back** (the user, 2026-11-28).
 
-- **They walk her lane and bounce her** (the waiter's 10f, her checkpoint): her cry stands them aside for 3 s, a
-  tangerine at their feet stops them. **Proposed for the review, not yet the user's word: crew at work bounce her,
-  passengers only hold her back.** With some fifty walkers a hit from each would make a deck a run of checkpoints.
-- **They hold her back** (the queue's rule): bodies to hop at the gaps, never a hit; they let a tray by.
-- **They act across her lane** (the photographer's flash, the cleaner's mop, the flamed pasta, the perfume; as the DJ's
-  fog, the popcorn, Teppanyaki's chefs): the person stays where they are and their doing is the obstacle.
+- **The bounce:** her gag by her side and by who was moving, the jogger's pictures of her alone: spun like a top (9a),
+  shoved onto her belly (9c), bounced off a back (9d, the waiter's 10f); then her checkpoint. Bowled back (9b) plays the
+  jogger's own apology: until a passenger has a clip for it, 10f stands in. `MISHAPS.passenger`.
+- **With a load they turn their backs and let her by.** Built for every `QUEUES` person (within 62 px of her, any load;
+  at her cry too, for 3 s) and checked in the game on 2026-11-28 (33's row). So **a passenger who bounces is a `QUEUES`
+  person with the hold swapped for the bounce**, never a `PEOPLE` walker: the porter, the waiter and the jogger spill a
+  load. Crew at work stay `PEOPLE` (N2, N3).
+- **Her answers**, all built: a hop (swept for each figure, as the porter's was), a wait for the pause or the turn, her
+  cry (they stand aside), the dash (she is through, they spin), a tangerine at their feet.
+- **Three guards, proposed, not yet the user's word:** no bump for a second after she steps out of a door, a checkpoint
+  or a close-up; a passenger facing her while she stands still stops and turns, so that an E inside a round is no trap;
+  no bouncer placed before its hop is swept.
+- **The ways a passenger gets in her way, offered for the review:** the stroll (N1); the stop at the wall with the back
+  turned, out of her lane meanwhile (33, 34: the user's); a standing line (19); the step back from a wall into her lane,
+  with a tell; the turn-about (deck 4's lost tourist); out of a door; a pair to clear in one jump; someone laden (deck
+  8's bags lady); a chair pushed back by someone seated. And a person whose doing crosses her lane while they stay put
+  (the photographer's flash, the cleaner's mop, the flamed pasta, the perfume; as the DJ's fog, the popcorn,
+  Teppanyaki's chefs).
 
-N1 to N3 above are the first of them. (The proposal's N4, Magnum's barman on a round, went: his way from the bar to
-the chairs crosses the trunk's door, which she steps out of; 32 has Magnum's instead.) **Floor kept free for the
-review**, clear of every span above: deck 5, 111.5 to 115.5 m (the agent at his desk), 159.5 to 164.5 m (La Cucina's
-aft half) and 203.5 to 218 m (the Seven Seas' door: the maitre d', a busboy); deck 6, the aisle at 220.5 to 224.8 and
-228.3 to 232.4 m; deck 7, Magnum's at 124.3 to 128.5 m and the casino's floor at 155.2 to 165.9 m. Between the Seven
-Seas' lots of plates nothing tall and nobody: her ride on a tray runs there. The seated (the diners, the audience, the
-casino's players) can only answer her.
+(The proposal's N4, Magnum's barman on a round, went: his way from the bar to the chairs crosses the trunk's door,
+which she steps out of; 32 has Magnum's instead.) **Floor kept free for the review**, clear of every span above: deck 5,
+111.5 to 115.5 m (the agent at his desk), 159.5 to 164.5 m (La Cucina's aft half) and 203.5 to 218 m (the Seven Seas'
+door: the maitre d', a busboy); deck 6, the aisle at 220.5 to 224.8 and 228.3 to 232.4 m; deck 7, Magnum's at 124.3 to
+128.5 m and the casino's floor at 155.2 to 165.9 m. Between the Seven Seas' lots of plates nothing tall and nobody: her
+ride on a tray runs there. The seated (the diners, the audience, the casino's players) can only answer her, or push a
+chair back.
 
 **A checkpoint: the lamp over the midships trunk's door on deck 5** (125.2 m; the user: "Yes"), as deck 9's trunk has
 (`"cp_5_trunk": (5, 125.2, "inside", False, "trunk:midships")`): twenty-one places then, 25 as the game counts them.
@@ -1287,8 +1311,8 @@ first, as deck 9 aft's two sprinklers; a fourth in the line). Nothing more is pl
 
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
 order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the user plays from the start to near-catch
-1 and back with the lunch. Then deck 6 (28, N2, 22, 29, N3, 30), and a stop. Then deck 7 (31, 23, 32) and deck 10 (25),
-and a stop. Every new picture is shown enlarged and approved before it is placed, as always.
+1 and back with the lunch. Then deck 6 (28, N2, 22, 29, N3, 30, and 33), and a stop. Then deck 7 (31, 23, 32) and
+deck 10 (25), and a stop. Then deck 11's buffet (34): its mock-up, the user's word, the build, and a stop. Every new picture is shown enlarged and approved before it is placed, as always.
 
 **Tests.** (1) **`tools/check_corridors.py` made the measure:** for each stretch of the main way in the order she
 walks it, the things in her way, the gaps, and every pair of spans over the same floor (the table of spans above, by
@@ -1296,24 +1320,24 @@ kind); it must list none. (2) **A playtest that carries a load down its way** (`
 player with that load can, and it fails where she is stopped: first the three ways this round touches (the lunch by
 deck 5 and by the forward and the midship stairs; the pills; the tea), then the other seven as time allows. (3) A case
 in `mishaps` for each new thing that can hit (the wet floor, the car, La Cucina's flare, the stool, the perfume, the
-barmaid, the usher, deck 10's vacuum), with none on her and with two; `region1` (the flash, the line with a tray and
-without, the two strolling gone after the lunch, the lamp), `region2` (deck 6's), `region3` (deck 7's; the pills past
-the usher and over the flight case), `region6` or `region7`, whichever walks deck 10's hallway (its vacuum), `boot`; `tools/check_overlaps.py` lists nothing; a
-start place for each new spot (`docs/start-links.md`).
+barmaid, the usher, deck 10's vacuum, a passenger's bounce from each side), with none on her and with two; `region1`
+(the flash, the line with a tray and without, the two strolling gone after the lunch, the lamp), `region2` (deck 6's), `region3` (deck 7's; the pills past
+the usher and over the flight case), `region6` or `region7`, whichever walks deck 10's hallway (its vacuum), `region6` (the buffet: held by one walking, past one at a stall, the cone and the canister let by, nobody through
+anybody over a minute of it), `boot`; `tools/check_overlaps.py` lists nothing; a start place for each new spot (`docs/start-links.md`).
 
 **The documents, as each is built:** `GAME_DESIGN.md` §5.5 (the twenty-first checkpoint), §5.8, §6.1.3 (regions 1 to
 3's lines; the lunch's way by deck 5), §6.1.7; `docs/population.md` §2.5, §2.9, each deck's rows, and §4's rule with
 its measure; `CLAUDE.md`'s table for each new class or option; `docs/progress-decisions.md`.
 
-**The art and the time.** About 140 generations: the line's three passengers 40, the boy and his car about 20, La
+**The art and the time.** About 225 generations: the buffet about 70, the gallery's three back views 15, the line's three passengers 40, the boy and his car about 20, La
 Cucina's waiter about 15, the barmaid's walk 10, the shopper's spray 7, the two strolling 6, seven small pictures and
 the stool 5 each. Part 11's first two rounds were built at 25 to 50 minutes a thing, the user's play included: on that
-pace the eighteen are about a day and a half, the two checks half a day.
+pace the twenty are about two days (the buffet half a day of them), the two checks half a day.
 
 **The date** (the user: "the current ETA is off, I think, the actual progress was faster"). The second round's "likely
 end near the 25th" gave part 11 five working days; it took two (26 to 28 November), with the horn's remake, the hull's
-top review, the key cards and book 15 beside it. On that pace, a guess: this round two days, part 12 one, the rest of
-the people two or three, part 14's small props and pictograms (groups 2 and 3) two, §10's steps two: nine or ten
+top review, the key cards and book 15 beside it. On that pace, a guess: this round two and a half days, part 12 one, the rest of
+the people two or three, part 14's small props and pictograms (groups 2 and 3) two, §10's steps two: about ten
 working days, content-complete near the 8th to the 10th of December if the days go as the last eleven went, and about
 three weeks for the beta. Part 14's venues, walls and architecture (groups 4 to 6) are seven to nine days more: beside
 the beta, or cut to what looks wrong.
