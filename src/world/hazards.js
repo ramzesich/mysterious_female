@@ -435,7 +435,8 @@ export class Queue {
         const offsets = def.gaps ?? [0, 46, 92, 300, 346, 392];
         this.people = def.who.map((who, i) => {
             // (`inWay`: in her way, so in full colour, src/highlight.js's `restPeople`; `blocking` says it frame by frame.)
-            const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.x0, y: def.y, route: 'inside', face: def.face ?? 1, owned: true, dy: def.dy ?? 0, inWay: true });
+            // (`faces`: each their own way: two who talk face each other.)
+            const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.x0, y: def.y, route: 'inside', face: def.faces?.[i] ?? def.face ?? 1, owned: true, dy: def.dy ?? 0, inWay: true });
             if (p) p.along = (this.len * 0.2 + offsets[i % offsets.length] + Math.floor(i / offsets.length) * 520) % this.len;
             // (`stand`: a standing line, each at their own place, px along: the three at Shore excursions' desk.)
             if (p && def.stand) p.x = def.x0 + offsets[i % offsets.length];
@@ -659,8 +660,11 @@ export class Queue {
         const s = this.scene, her = s.player, d = this.def;
         {
             if (!p.blocking || !here(s, d)) return;
-            const dx = her.x - p.x, reach = PLAYER.bodyWidth / 2 + 8;
-            if (Math.abs(dx) < reach && her.y > d.y - 42 && Math.abs(her.y - d.y) < 60) {
+            // (`over`, `reach`: two who stand talking, 24 px apart, are one hop: clear with her feet 30 px up and 4 px
+            // round each, her jump is over them for 29 px of take-offs, as over one person alone, 31. Measured: her feet
+            // are over 42 px for 61 px of a jump, over 30 px for 75.)
+            const dx = her.x - p.x, reach = PLAYER.bodyWidth / 2 + (d.reach ?? 8);
+            if (Math.abs(dx) < reach && her.y > d.y - (d.over ?? 42) && Math.abs(her.y - d.y) < 60) {
                 // (`bounce`: a passenger run into is her gag and her checkpoint, the user, 2026-11-28: "all of the
                 // passengers bounce her, except for the queue on deck 11". Only when she comes at them, and not in
                 // her first second out of a door; else she is held at their side as before.)

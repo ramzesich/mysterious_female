@@ -7761,6 +7761,23 @@ def scenario_region1__fill(b):
     ok &= check(why == "" and b.eval(f"!{S}.lastMishap") and b.eval(f"!{P}.amb_host && !!{P}.haz_host_5_1?.on"),
                 "a hop over the Seven Seas' host", (why, b.eval(f"{S}.lastMishap")))
 
+    # Restaurant Reservations' two, talking forward of the desk (the user, 2026-11-29: "Make them obstacles, but place
+    # them so that I can pass them"): one hop over the two; run into, 10f; a load and they turn their backs.
+    b.teleport(exact_x(136.4), D5)
+    wait(0.4)
+    b.eval(f"{S}.lastMishap = null")
+    why = walk_to(b, 5, 141.0, hops=[139.0 - 56 / 48], limit=10)
+    two = b.eval(f"[{P}.haz_talk_5_1.x, {P}.haz_talk_5_2.x, {P}.haz_talk_5_1.dir, {P}.haz_talk_5_2.dir]")
+    ok &= check(why == "" and b.eval(f"!{S}.lastMishap") and two[1] - two[0] == 24 and two[2] == 1 and two[3] == -1,
+                "the wife and the clerk face each other 24 px apart: one hop over the two", (why, two, b.eval(f"{S}.lastMishap")))
+    b.teleport(exact_x(141.6), D5)
+    wait(0.3)
+    b.eval(f"{W}.carryBox.take('lunch'); {S}.lastMishap = null")
+    wait(0.3)
+    why = walk_to(b, 5, 137.0, limit=10)
+    ok &= check(why == "" and carrying(b) == "lunch", "with the lunch: they turn their backs and she is by", (why, carrying(b)))
+    b.eval(f"{W}.carryBox.drop()")
+
     # 37: the ice swan's puddle (the wet floor's code, wet for good).
     pud = mv("haz_puddle_5")
 

@@ -27,6 +27,10 @@ build, its play.
 - **Built and in the game** (below, "Step 3, the first build"): the photographer, the lady (the gentleman gone), the
   cleaner and the Seven Seas' host stand in her way; the swan's puddle (37); the linen (38), the water (40), the bags
   (41); the wife and the clerk of 35; the car in front of the boy; the fourth poster.
+- **Since then (2026-11-29, the user's two words, below "The pair at the desk, the wheel again"):** the wife and the
+  clerk are a talking pair in her way forward of the desk (`haz_talk_5`, built); the wheel's first clip is turned down
+  ("its dark grey label changes forms"): four new candidates shown, W1 to W4, the user's to choose. The husband's beat
+  must now end forward of the pair: 134.4 to 137.2 m is offered.
 - **Awaited:** the user's word on the two clips (`docs/part-11-round-3/clips/pacer-walk.gif`, `wheel-rolls.gif`); then
   the husband placed (`QUEUES` `haz_pacer_5`: 135.2 to 138.6 m, `roam`, `bounce`, `slide` 4.5; the cast's `res_pacer`
   is built with his `walk`) and the wheel (`ROLLERS` with a `thing` of its own, its sixteen pictures from
@@ -100,6 +104,10 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
   because now he is in the background 5. Yes 6. A wheel of parmesan 7. Yes, but that will need the same checks. Write
   those to the plan, we'll do the checks in accordance with their relevant steps." Then, shown the host in the game:
   "Yes, the host is an obstacle too".
+- 2026-11-29, shown the husband's GIF (a frame of it attached): "Move both of them to the left side of the desk,
+  conversing. Make them obstacles, but place them so that I can pass them". (Read as the wife and the clerk: the
+  husband is in her way already; said so to the user.) And of the wheel: "Parmesan: rolling, its dark grey label
+  changes forms. Let's regenerate candidates, show me".
 - 2026-11-29, after I had said "safe to compact" at the preview's commit: "Now give me the link to test it in the game,
   as we agreed, at the end of each step"; then: "We have a misunderstanding. Nothing is placed in the game yet, so why
   do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed
@@ -561,3 +569,22 @@ than 42 px up; with a load within 62 px they turn their back and she passes; her
   disc (its outline, rim and shading still; its ring of dots and its label drawn again at each angle:
   `step3_clips.py`), as `clips/wheel-rolls.gif`, `clips/wheel-frames.png`.
 - **Spent on step 3 so far:** 58 generations (five things 25, three people 30, a walk 3).
+
+### The pair at the desk, the wheel again (2026-11-29)
+
+- **`haz_talk_5`** (`QUEUES`): the wife (138.75 m, facing aft) and the clerk (139.25 m, facing forward), 24 px apart,
+  forward of the desk; `faces` (each their own way), `over` 30 and `reach` 4 (`Queue.hold`: clear with her feet 30 px
+  up and 4 px round each). Out of `PEOPLE`: `amb_res_wife`, `amb_res_clerk` (the layer `under` stays in the code,
+  unused). The clerk's back view cleaned of his lectern (by colour, then his legs' columns): for his back to a load.
+- **Measured:** her jump: 110 px long, her feet over 42 px for 61 px of it, over 30 px for 75. The pair swept
+  (`walk.py sweep 5 139.0`): every take-off from 40 to 84 px short of their middle gets by, both ways (36: 10f). Coming
+  down on the far half of the last of them she is set down beyond him, as with one person: the line's own rule.
+- **Tests:** `region1.fill` (one hop over the two; with the lunch they turn their backs), `boot`, `loads`, `highlight`
+  pass; `check_overlaps.py` 0. Seen in the game: `step3-look.png`.
+- **The wheel:** the first clip drew its rectangular label again at each of sixteen angles: another shape each time
+  (the user saw it). Candidates whose marks are small pictures moved round the middle, never redrawn
+  (`step3_wheels.py`; `clips/wheel-candidates.gif`, `wheel-candidates.png`;
+  `assets/source/things/tries/step3/wheels/`): W1 a round cream sticker with a red middle and a ring of dots; W2 a red
+  wax seal, a brand mark across from it, the ring; W3 two rings of dots, no label; W4 a new disc with a plain face
+  (`cheese-plain.png`, job `3bd3cdac`, 5 generations) and the sticker. 63 generations on step 3 so far.
+

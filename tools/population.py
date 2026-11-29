@@ -457,10 +457,8 @@ PEOPLE = {
     # (The photographer, the lady he photographs and the cleaner stand in her way since 2026-11-29, each a standing line
     # of one: `haz_photo_5`, `haz_posed_5`, `haz_cleaner_5` in `QUEUES`. The gentleman who posed with the lady is gone:
     # the user, "one of the people, whom he photographs, should go".)
-    # Restaurant Reservations (part 11's third round, 35): a wife books a table, her back to us, a clerk behind the
-    # desk; her husband paces with his phone, `haz_pacer_5` in `QUEUES`.
-    "amb_res_wife": dict(at=(5, 139.55), who="res_wife", pose="back"),
-    "amb_res_clerk": dict(at=(5, 141.05), who="res_clerk", face=-1, layer="under"),
+    # (Restaurant Reservations, part 11's third round, 35: the wife and the clerk talk at the desk's forward side, in
+    # her way, `haz_talk_5` in `QUEUES`; her husband paces with his phone, `haz_pacer_5`, when his clip is approved.)
     # (He serves the two diners' tables, 2 and 4, and clears them on his next round, the way he faces each: forward
     # at table 2, aft at table 4 (`serve`: the table's m, his facing; `WAITER` in src/config.js; his clip
     # assets/ship/waiter/). Bumped into: she bounces off him and sits, as off the lady in her bathrobe, 10f, and he
@@ -1149,6 +1147,11 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_cleaner_5": (5, 106.1, 106.3, 0, ["cleaner"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "idle": "mop",
                                                              "until": "region:3"}),
           "haz_host_5": (5, 205.3, 205.5, 0, ["maitre"], {"stand": True, "gaps": [0], "bounce": True, "face": -1}),
+          # (Restaurant Reservations' two, the user, 2026-11-29, of the wife at the desk and the clerk at its aft end:
+          # "Move both of them to the left side of the desk, conversing. Make them obstacles, but place them so that I
+          # can pass them": face to face 24 px apart, forward of the desk, one hop over the two, `over` and `reach`.)
+          "haz_talk_5": (5, 138.75, 139.25, 0, ["res_wife", "res_clerk"], {"stand": True, "gaps": [0, 24], "faces": [1, -1], "bounce": True,
+                                                                         "over": 30, "reach": 4}),
           "haz_line_5": (5, 111.8, 123.0, 0.3, ["agent", "line_a", "line_b", "line_c"],
                          {"browse": [[10, 120, 0.5, 72], [163, 264, 0.46, 221], [288, 379, 0.52, 317], [403, 518, 0.44, 490]], "bounce": True, "slide": 4.5})}
 # Room-service trays left on a hallway's floor (`haz_trays`): id: (deck, from m, to m, the "Do Not
