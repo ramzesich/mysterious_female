@@ -185,9 +185,9 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 |---|---|---|---|
 | `blk_search` | Forward core, flight 5-6 | The security officer's rope, "SEARCH IN PROGRESS", and the officer at it (`riv_rope`, deck 5) | Region 2 opens |
 | `rdr_midships_trunk` | Decks 4 and 5, 125, the midships crew trunk's doors | Blue | The Deck card: region 1's way up into Bliss |
-| `blk_cleaner` | Midship core, flight 5-6 | The cleaner mopping, a cone, "WET FLOOR" | Region 3 opens |
+| `haz_cleaner_5` (was `blk_cleaner`) | Midship core, flight 5-6 | The cleaner mopping, a cone, "WET FLOOR"; **in her way since 2026-11-29** (a standing line of one: a hop over her, 10f, her back to a load) | Region 3 opens |
 | `blk_rehearsal` | Aft core, flight 5-6 | A rope, "REHEARSAL IN PROGRESS" | Region 3 opens |
-| `blk_photographer` | The atrium's stairs, 5-6, on deck 5 at 86 | The photographer, a backdrop across the stairs | Region 3 opens |
+| `haz_photo_5` (was `blk_photographer`) | The atrium's stairs, 5-6, on deck 5 at 87.9 | The photographer, a backdrop across the stairs; **in her way since 2026-11-29**, as the lady he photographs (`haz_posed_5`, 90.4 m; the gentleman is gone) | Region 3 opens |
 | `blk_florist` | Forward core, flight 7-8 | The florist's buckets of flowers for the wedding, "DELIVERY" | Region 5 opens |
 | `blk_auction` | Midship core, flight 7-8 | The Art Gallery's auction crates, "ART AUCTION" | Region 4 opens |
 | `blk_scenery` | Aft core, flight 7-8 | The theatre's scenery flats, "SCENERY MOVE" | Region 4 opens |
@@ -368,7 +368,7 @@ character, built in step 1 (the user, 2026-11-13).
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
 | 84 | `amb_reception` | Guest Services' receptionist | `static` | A character |
-| 86 | `blk_photographer` | The photographer and his backdrop at the curving stairs' foot | `block(region 3)`; he poses passengers (`amb_posers`, a couple) | Three characters |
+| 87.9, 90.4 | `haz_photo_5`, `haz_posed_5` | The photographer and the lady he photographs at the curving stairs' foot, his flash between them (the user, 2026-11-29: both in her way, "one of the people, whom he photographs, should go") | `block(region 3)`; two hops in a row; her pose in the flash between them | Two characters |
 | 88-100 | `amb_trio` | A string trio on the atrium floor (optional) | `static`, a play loop | Three characters |
 | 90 | `tan_5_cafe` | The café's fruit bowl | | |
 | 92 | `sec_lift_glimpse` | The glass elevator at deck 5: the car's panel lights 5 only | | Built |
@@ -405,7 +405,7 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 203 | `amb_host` | The host at the welcome counter | `static` | A character |
+| 205.3 | `haz_host_5` (was `amb_host`) | The host at the welcome counter, **in her way** (the user, 2026-11-29: "Yes, the host is an obstacle too") | A standing line of one: a hop, 10f, his back to a load | A character |
 | 210-240 | `amb_diners_7s` | Three tables of diners | `static` | Characters |
 | 247.2 | `prop_bowl_7s`, `tan_5_bowl_1` to `_3` | The fruit bowl on the pass's counter's forward end, knocked off it by Bumbot | Its clip of the fall; three tangerines roll to 244.1, 244.7 and 245.3 during `bb_1` | |
 | 249.4 | `src_lunch` | The pass's counter by the galley's door (246.8 to 249.6 m): the officer's lunch under its cloche, there from the start | `source(lunch)` hers after `bb_1`; off the counter while she carries it, a fresh one if she is left without it, none after `lunch` | A tray |
@@ -1084,3 +1084,27 @@ the knock at the captain's door.
    people.
 4. The number of tangerines (41 placed) and whether the galley's and the service station's
    breakables should hide them or the dash should stay for shortcuts only.
+
+### Part 11's third round, step 3: deck 5 aft of the car and deck 4 on the lunch's ways (2026-11-29)
+
+Built on the user's "all" and approved ("All approved"); the log is `docs/part-11-round-3-log.md`.
+
+| m | id | What | Behaviour | With the lunch |
+|---|---|---|---|---|
+| 5: 122.0 | `poster-sail` | A fourth travel poster, right of the orchid | The fourth of those who browse the wall stops at it | |
+| 5: 134.4 to 137.2 | `haz_pacer_5` | A husband paces with his phone at his ear | Walking, he bounces her (9a head-on, else 10f); a hop | He turns his back |
+| 5: 138.75, 139.25 | `haz_talk_5` | His wife and the reservations clerk talk, face to face, forward of the desk | A standing line of two, 24 px apart: one hop over both (clear with her feet 30 px up); 10f | They turn their backs |
+| 5: 160.6 to 163.4 | `haz_wheel_5` | A wheel of parmesan with a slice cut out rolls with the ship | 25a at her front, 25b at her back; 20 px across, 14 px high for her | A hop as it comes (five take-offs of thirteen standing still, as the car) |
+| 5: 177.0 to 177.6 | `haz_puddle_5` | The ice swan drips: a puddle in front of it, never dry | Run onto: 1, the built slip; stood on or hopped, nothing | A hop |
+| 5: 195.2 | `haz_linen_5` | Clean table linen on a dolly, in the aft lobby | A standing thing; she lands on it | She lands on it |
+| 5: 205.3 | `haz_host_5` | The Seven Seas' host | In her way (above) | He turns his back |
+| 4: 84.6 | `haz_water_4` | Crates of bottled water on a dolly | A standing thing | She lands on it |
+| 4: 78.3 | `haz_bags_4` | Bags waiting for the porter by the forward lift | A standing thing | She lands on it |
+
+**The lunch's ways** (all three flights between decks 4 and 5 are open): by the forward stairs (`loads`) and by the
+midship stairs (`loads.midship`: the dog's lead, the cart, the water, the bags, the porter) it passes; **by the aft
+stairs it ends at deck 4's laundry cart** (144.9 m, 44 px: no take-off clears it with a load), left so on the user's
+word (D1). **The measure** (`tools/check_corridors.py --walks 4 5`): on her first walk along deck 5 the longest way
+with nothing in it is 12.7 m (the host to the first plates; it was 26), a thing every 7 m from the forward stairs to
+near-catch 1. Hits: `wheel` 25a/25b, `mop` for the puddle, `passenger` for everyone standing or pacing
+(`region1.fill`).

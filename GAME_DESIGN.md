@@ -831,9 +831,21 @@ The word is **"scare"**, never "death", on screen and in the code alike.
   into, it is her gag and her checkpoint: head-on into one walking at her she is spun like a top (9a), into one
   standing or into a back she bounces off and sits (10f). Only when she comes at them: one who walks at her standing
   still stops and turns; no bump in her first second out of a door. With a load in her hands, or at her cry, they turn
-  their backs and let her by. One stopped at a picture with their back to us is out of her way. **Open (the user,
-  2026-11-29: "No distinction between the NPC's that are passable and the NPC's that are not"):** a way of telling the
-  two kinds apart, to be chosen from mock-ups (`docs/part-11-round-3/deck5-passable.png`).
+  their backs and let her by. One stopped at a picture with their back to us is out of her way.
+  **Decided, built 2026-11-29 (the user, of four mock-ups: "Let's take D. The rule is: they have to get the same wash
+  as the props in that same location as they are. Because it varies."):** whoever is not in her way is washed as the
+  props where they stand are (the nearest washed prop on their floor, a guest cabin corridor's doors, the place's level;
+  in a room the room's; nothing in La Cucina, Bliss and Cagney's, whose props keep their own colours); in full colour
+  are those her body meets while they are in her way, those she has business with, and the rival. Someone getting out
+  of her way (at a picture, at a table, stood aside) is washed over a fifth of a second (`restPeople` in
+  `src/highlight.js`).
+  **Those who stand in her way (the user, 2026-11-29: "I wanted to turn them into an obstacle ... the cleaning lady,
+  the greeting person at the restaurant, and basically all who were standing there"):** on deck 5 the photographer and
+  the lady he photographs (the gentleman who posed with her is gone), the cleaner, the Seven Seas' host, the wife and
+  the clerk talking at Restaurant Reservations (one hop over the two), each a standing line who bounces her (10f), is
+  cleared over the head and turns their back to a load; the husband paces there with his phone. Left as they were: the
+  boy with the remote (his car passes in front of him) and La Cucina's waiter. Decks 6, 7 and 10 follow in their steps,
+  each after the same checks in the running game (`docs/plan-the-rest.md` §7f).
 - **All of these are in:** seagulls, a kid with a water pistol, a robot vacuum cleaner, a strict
   security officer, a waiter with a tray who doesn't look where he's going, a sliding deck chair on
   wet tiles, steam vents in the engine room, an old lady guarding her sunbed. More may come later.

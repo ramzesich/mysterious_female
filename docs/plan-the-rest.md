@@ -1114,7 +1114,7 @@ roughly five spare days before the 23rd of December; this takes the rest and abo
 The audit's map and panoramas were made by scripts outside the repo (the obstacles' places from `maps/world.json` and
 the map; each stretch shot tile by tile through `playtest.Browser`, a deck cut open by `viewOverride`); not kept.
 
-### The third round: the main way of regions 1 to 3 filled, by turns dense and quiet (the user, 2026-11-28; being built from 2026-11-29: `docs/part-11-round-3-log.md`; **deck 5 built and approved 2026-11-29**)
+### The third round: the main way of regions 1 to 3 filled, by turns dense and quiet (the user, 2026-11-28; being built from 2026-11-29: `docs/part-11-round-3-log.md`; **deck 5 built and approved 2026-11-29; who is in her way, deck 5 aft and deck 4 built and approved the same day**)
 
 **The user, 2026-11-28, after playing `main` (`e97f678a`) "properly, as a player would, from the start of the game" to
 near-catch 3:** "Up to this point (and perhaps, further on, but I stopped playing here), everything feel very much empty.

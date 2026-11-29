@@ -159,10 +159,13 @@ OWN_COLOURS = {"massage-gun", "plant-pot", "massage-pad", "robot", "splash-pillo
 OWN_COLOURS |= {f"gym-ball-{c}-{i:02d}" for c in ("purple", "blue") for i in range(32)}
 # (Part 11's third round, deck 5, 2026-11-29: generated at their size with the game's own props as their style, approved as drawn.)
 OWN_COLOURS |= {"linen-dolly", "water-crates", "porter-bags"}     # (part 11's third round, 38, 40, 41)
+# La Cucina's wheel of parmesan (36): sixteen pictures of a turn, tools/build_cheese_wheel.py, each on the disc's canvas.
+WHEEL = {f"cheese-wheel-{i:02d}" for i in range(16)}
+OWN_COLOURS |= WHEEL
 OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}     # (`rc-car` is Bumbot's own toy car, a thing to find)
 # Pictures kept on their whole canvas, not trimmed to what is drawn: the half of a thing drawn behind her that must stand
 # where its front half stands (the fort's tunnel openings' dark, `pillow-fort-back`, and the fort itself, cut to one box: 2026-11-27).
-KEEP_CANVAS = {"pillow-fort", "pillow-fort-back"}
+KEEP_CANVAS = {"pillow-fort", "pillow-fort-back"} | WHEEL
 # A thing's twin with its light off: name -> (the lit thing, how far its reds are darkened toward a dull red).
 DIM = {"warning-light-off": ("warning-light", 0.75)}
 # Background things washed toward the wall behind them, as tools/wash_levels.py washes the ship's pieces: name ->

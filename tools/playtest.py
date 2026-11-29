@@ -7853,6 +7853,23 @@ def scenario_region1__fill(b):
     wait(1.0)
     ok &= check(b.eval(f"{car}.x") == x0, "her cry: the car stands", (x0, b.eval(f"{car}.x")))
 
+    # 36: La Cucina's wheel of parmesan, rolling with the ship (the balls' code, its own pictures and size).
+    wheel = mv("haz_wheel_5")
+    ok &= check(b.eval(f"(m => m.sprite.frame.name.startsWith('cheese-wheel-') && m.hop === 14 && m.sprite.width === 20)({wheel})"),
+                "the wheel: its own sixteen pictures, 20 px across, 14 px high for her", b.eval(f"(m => [m.sprite.frame.name, m.hop, m.sprite.width])({wheel})"))
+    names = set()
+    b.teleport(exact_x(166.5), D5)
+    for _ in range(24):
+        wait(0.2)
+        names.add(b.eval(f"{wheel}.sprite.frame.name"))
+    ok &= check(len(names) >= 8, "it turns as it rolls: its pictures in turn", sorted(names))
+
+    def wheel_at_her():
+        b.teleport(exact_x(162.0), D5)
+        # (Rolling aft at her front from the middle of its roll, she facing it.)
+        b.eval(f"(m => {{ m.phase = Math.PI * 0.35; {S}.player.setFlipX(true); }})({wheel})")
+    ok &= both(b, "the wheel rolls into her front (25a)", wheel_at_her, "25a", None, within=6)
+
     # 21: La Cucina's flare.
     fl = f"{W}.movers.find(m => m.def && m.def.id === 'haz_flare_5')"
     ok &= check(b.eval(f"!!{fl}") and b.eval(f"!!{W}.people.byId.amb_cucina_waiter?.on"), "La Cucina's waiter at his trolley, his pan a flare")
@@ -7952,14 +7969,16 @@ def scenario_loads(b):
     # (she waits for it to dry), the flash (nothing with a load), the bag (onto it).
     mv = lambda mid: f"{S}.world.movers.find(m => m.def && m.def.id === '{mid}')"
     solid = lambda sid: (b.eval(f"{S}.world.solids.find(t => t.id === '{sid}').zone.x") - 480) / 48
-    fl, car, mop = mv("haz_flare_5"), mv("haz_car_5"), mv("haz_mop_5")
+    fl, car, mop, wheel = mv("haz_flare_5"), mv("haz_car_5"), mv("haz_mop_5"), mv("haz_wheel_5")
     lull = f"(f => f.phase({S}.time.now)[0] === 'calm' && {S}.time.now < f.coolUntil - 2000)({fl})"      # (within half a second of a flame's end: the next is 2.1 s after it)
+    # (The wheel of parmesan: she waits aft of its roll for it to be coming at her, in the forward half, and hops it.)
+    rolling = f"(m => Math.sin(m.phase) > 0.3 && m.x < m.mid)({wheel})"
     coming = f"(c => c.way > 0 && {S}.time.now >= c.haltUntil && c.x > {exact_x(128.6)} && c.x < {exact_x(130.6)})({car})"
     dry = f"(q => q.state === 'dry' && q.phase({S}.time.now)[1] < 0.7)({mop})"
     why = walk_to(b, 5, (hx + 4 - 480) / 48, limit=240, excuse=["haz_waiter"],
                   hops=[(x - 480) / 48 + HOP for x in plates] + [solid("haz_wine_5") + ONTO, solid("haz_bag_5") + ONTO, solid("haz_linen_5") + ONTO,
                         177.3 + HOP],
-                  waits=[(160.9, lull, 20), (132.9, coming, 20), (106.9, dry, 12)], live_hops=[(f"{car}.x", 44)])
+                  waits=[(164.6, rolling, 14), (160.9, lull, 20), (132.9, coming, 20), (106.9, dry, 12)], live_hops=[(f"{car}.x", 44), (f"{wheel}.x", 40)])
     ok &= check(why == "" and carrying(b) == "lunch",
                 "the lunch along deck 5 to the forward stairs' head: the plates hopped, the waiter asked aside, the flame waited out, onto the wine, "
                 "the car hopped, the line and the strollers letting her by, the wet floor waited out, onto the bag", why)

@@ -1472,8 +1472,11 @@ const turned = (B, rolled) => String(((Math.round(rolled / B.r / (2 * Math.PI) *
 Roller.BALL = { half: 12, hop: 24, r: 12, frames: 32, frame: (look, rolled) => `gym-ball-${look}-${turned(Roller.BALL, rolled)}` };
 Roller.ballFrame = Roller.BALL.frame;
 // La Cucina's wheel of parmesan (part 11's third round, 36): 20 px across, sixteen pictures over a turn, its rim and
-// light still, its marks moved round its middle.
-Roller.WHEEL = { half: 10, hop: 20, r: 10, frames: 16, frame: (look, rolled) => `cheese-wheel-${turned(Roller.WHEEL, rolled)}` };
+// light still, its marks moved round its middle (tools/build_cheese_wheel.py). **Its height for her is 14 px, not its
+// picture's 19:** the lunch is carried through La Cucina, and a load's hop peaks at 24 px. Standing still, swept
+// (2026-11-29): at 20 px one take-off of thirteen cleared it with the lunch, at 14 px five (28 to 44 px short of its
+// middle), as the car; hands free ten of thirteen at any height. With a load her feet cross its top 5 px, in front of it.
+Roller.WHEEL = { half: 10, hop: 14, r: 10, frames: 16, frame: (look, rolled) => `cheese-wheel-${turned(Roller.WHEEL, rolled)}` };
 
 // The dog's lead (the dog and its owner made together, the user, 2026-11-17: "the lady and the dog
 // are loosely connected, the leash looks weird and glitches on its connecting ends"): where it

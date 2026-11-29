@@ -1254,6 +1254,10 @@ ROLLERS = {"haz_suitcase_4": (4, 38.5, 45.5, 1.6),
            # front of the rower and the bench, short of the trainer (100 m). A hit is "Bumped", her sit-down (25).
            "haz_gymball_1": (11, 90.6, 94.2, 1.4, {"thing": "gymball", "look": "purple"}),
            "haz_gymball_2": (11, 96.3, 99.3, 1.4, {"thing": "gymball", "look": "blue"}),
+           # Part 11's third round (36): La Cucina's wheel of parmesan, loose, rolling with the ship between the two
+           # diners' tables (the user, 2026-11-29: "A wheel of parmesan"; "add a cut out triangle, like a cheese wheel
+           # has"). `thing: "wheel"`: the balls' code, its own pictures (tools/build_cheese_wheel.py). 25a, 25b.
+           "haz_wheel_5": (5, 160.6, 163.4, 0.9, {"thing": "wheel"}),
            # Part 11's third round (20): a boy's remote-control car on deck 5, between the trunk's door and the
            # brochure stand. `thing: "car"`: driven, not rolling with the ship (a steady 2 m a second, a pause at each
            # end, turned the way it goes); 14 px with its antenna, a load's hop clears it; her cry stops it 3 s.

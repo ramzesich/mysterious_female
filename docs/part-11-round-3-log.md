@@ -14,39 +14,26 @@ build, its play.
 | 0 | Set-up: the branch, the worktree, this log | done, 2026-11-29 |
 | 1 | The tools | done 2026-11-29: the user's "Yes"; committed `a4bddb38` |
 | 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **done 2026-11-29: the user's "Approved" after three looks in the game.** Ten corrections (the table below). The documents written, committed |
-| 2b | **Telling who is in her way from who is not** (the user's issue 2) | **built 2026-11-29, shown; the user's review in the game awaited.** The user: "Let's take D. The rule is: they have to get the same wash as the props in that same location as they are. Because it varies." And the lady at the orchid: "hang another picture for her to admire, right to the flower": four tries shown (P1 to P4), the user's to choose, not placed |
-| 3 | **The stretches still empty** (the user, 2026-11-29: "Plan and build them as a next step after this one, thus pushing all the following steps in the plan further"; "Yes, let's plan that"): deck 5 aft of the car, and deck 4 with the lunch ("at least two ways should still be manageable") | **the plan proposed 2026-11-29** (seven things, 35 to 41, roughed on the strips; the aft way's dead end, D1 to D3): the user's answers awaited. Then the art, the preview, the build, the play |
+| 2b | **Telling who is in her way from who is not** | **done 2026-11-29**: the user's D with their rule (the place's own wash); approved with step 3 ("All approved") |
+| 3 | **The stretches still empty**: deck 5 aft of the car, deck 4 on the lunch's ways; and those who stood on deck 5 made obstacles | **done 2026-11-29: "All approved"** (things 35 to 38, 40, 41; 39 became the host standing; the poster). Twelve corrections in all (the table below). The documents written, committed |
 | 4 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
 | 5 | Decks 7 and 10's walk (31, 23, 32; 25) | |
 | 6 | The buffet (34): mock-up, build, play | |
 | 7 | The close: the documents, `main` taken in, the merge on the user's word | |
 
-**What the next step needs** (step 3 is under way: its first build is in the game, two clips shown as GIFs
-2026-11-29):
+**What the next step needs** (step 4, deck 6's walk: 28, N2, 22, 29, N3, 30, 33):
 
-- **Built and in the game** (below, "Step 3, the first build"): the photographer, the lady (the gentleman gone), the
-  cleaner and the Seven Seas' host stand in her way; the swan's puddle (37); the linen (38), the water (40), the bags
-  (41); the wife and the clerk of 35; the car in front of the boy; the fourth poster.
-- **Latest (2026-11-29, below "The husband placed, the wheel with its slice"):** the husband is in the game
-  (`haz_pacer_5`); the wheel is W3 with a slice cut out, **shown as a GIF, not placed: on the user's word** its sixteen
-  pictures go into `assets/source/things/cheese-wheel-NN.png` (from `tries/step3/wheels/W5/`; `OWN_COLOURS`), then
-  `ROLLERS` `"haz_wheel_5": (5, 160.6, 163.4, 0.9, {"thing": "wheel"})` (the roller's code, `MISHAPS.wheel` and its
-  pick are in), its cases in `region1.fill` and its hop in `loads` (a live hop, as the car's), and the step's play.
-- **Since then (2026-11-29, the user's two words, below "The pair at the desk, the wheel again"):** the wife and the
-  clerk are a talking pair in her way forward of the desk (`haz_talk_5`, built); the wheel's first clip is turned down
-  ("its dark grey label changes forms"): four new candidates shown, W1 to W4, the user's to choose. The husband's beat
-  must now end forward of the pair: 134.4 to 137.2 m is offered.
-- **Awaited:** the user's word on the two clips (`docs/part-11-round-3/clips/pacer-walk.gif`, `wheel-rolls.gif`); then
-  the husband placed (`QUEUES` `haz_pacer_5`: 135.2 to 138.6 m, `roam`, `bounce`, `slide` 4.5; the cast's `res_pacer`
-  is built with his `walk`) and the wheel (`ROLLERS` with a `thing` of its own, its sixteen pictures from
-  `assets/source/things/tries/step3/wheel/` into `assets/source/things/`, `OWN_COLOURS`, `Roller`'s frame by the px
-  rolled as the gym balls', 25a and 25b), their tests, and the play of the whole step in the game.
-- **39** (the host walking a beat) is not built: the user made him a standing obstacle ("Yes, the host is an obstacle
-  too"); the beat stays on offer.
-- **Decks 6, 7 and 10:** those who stand there become obstacles too, each checked first as deck 5's were (§7f, "Those
-  who stand in her way").
-- The step's close then: `GAME_DESIGN.md` (§5.8, §6.1.3), `docs/population.md` (deck 4's and deck 5's rows, §2.9),
-  `CLAUDE.md` (the lessons), `docs/start-links.md` if a place is added, the memory.
+- **The user has not yet seen the wheel of parmesan in the game** (approved as a GIF, placed after): its link was given
+  at the close (`?play&at=cucina`, walk aft past the flame).
+- **First, the six checks of §7f's "Those who stand in her way"** for everyone standing in her lane on deck 6 (the
+  Photo Studio's photographer, the barmaid, the model ship's guest, the DJ, the librarian is `npc_`), in the running
+  game (`docs/part-11-round-3/standing_proto.py` is the pattern), and what they give told to the user before anyone is
+  made an obstacle. Then the walk's look, roughs, art, one preview stop, the clips as GIFs, the build, the play.
+- **What deck 5 taught** (the lessons in `CLAUDE.md`, 2026-11-29): a thing on a load's way against the load's hop
+  before its picture is shown (deck 6: the pills' way, the theatre's aisle); every way a load can take walked; marks on
+  a turning thing moved, not redrawn (22, the Library's step stool rolls); a start place by a new walker's beat.
+- **Offered and not taken up:** the host walking a beat (39 as first proposed); `placeLevel`'s mix-up at deck 8 to
+  10's atrium (a thing she can use there may pulse down to the balconies' 20%).
 - The worktree's game is served by `python tools/serve.py 8002` in `../mysterious_female-fill` (a background task of
   two hours at the most: say so when it stops).
 
@@ -115,7 +102,8 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
   husband is in her way already; said so to the user.) And of the wheel: "Parmesan: rolling, its dark grey label
   changes forms. Let's regenerate candidates, show me".
 - 2026-11-29, to the wheels and the husband's clip: "1. Use W3 as a base, add a cut out triangle, like a cheese wheel
-  has. 2. Approved".
+  has. 2. Approved". Then: "The husband, the wife and the clerk one pixel down". Then, shown them lowered and the
+  wheel's GIF with its slice: "All approved".
 - 2026-11-29, after I had said "safe to compact" at the preview's commit: "Now give me the link to test it in the game,
   as we agreed, at the end of each step"; then: "We have a misunderstanding. Nothing is placed in the game yet, so why
   do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed
@@ -610,3 +598,18 @@ than 42 px up; with a load within 62 px they turn their back and she passes; her
 - **Tests:** `region1.fill` (he paces 134 px; head-on into him 9a; a hop over him standing), `boot`, `loads` (the
   lunch past him and the two: they turn their backs), `highlight`, `region6` pass; `check_overlaps.py` 0.
 
+### The wheel placed, the step closed (2026-11-29; the user: "All approved")
+
+- **`haz_wheel_5`** (`ROLLERS`, `thing: "wheel"`): 160.6 to 163.4 m, 0.9 m/s at its fastest; its sixteen pictures by
+  `tools/build_cheese_wheel.py` (W3 with its slice), `KEEP_CANVAS` and `OWN_COLOURS` in the things' build.
+- **Measured before it was kept, the wheel held still** (a sweep of thirteen take-offs each way): hands free ten of
+  thirteen at any height; **with the lunch one of thirteen at its picture's 20 px**, four at 16, five at 14 and at 12.
+  So `Roller.WHEEL.hop` is 14: with a load her feet cross its top 5 px, in front of it. Said to the user.
+- **Tests:** `region1.fill` (its pictures, its turning, 25a at her front), `loads` on three seeds (the lunch waits aft
+  of its roll for it to come and hops it), `loads.midship`, `boot`, `highlight`, `deck4`, `lang`, `region6`, `mishaps`,
+  `region1`, `dash`, `throw` pass (29 scenarios); `check_overlaps.py` 0; `check_corridors.py` NEW: 0.
+- **The measure after the step:** her first walk along deck 5, the forward stairs to near-catch 1: twenty-two things,
+  the longest way with nothing 12.7 m (26 before the step; 104 before the round). Deck 4's midship way: 11 m at the
+  most (22.7).
+- **Spent on steps 2b and 3:** 83 generations (the poster's tries 20, five things 25, three people 30, a walk 3, a
+  plain disc 5); 7,677.6 left (`get_balance`). Seen in the game: `docs/part-11-round-3/wheel-placed.png`.
