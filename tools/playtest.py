@@ -1908,16 +1908,33 @@ def scenario_deck4(b):
     # The climb itself: two steps up by jumps (a new game, the feather back on its shelf).
     b.open("?reset&play&cards=all")
     steps = b.eval(f"['climb_0', 'climb_1'].map(id => {W}.solids.find(t => t.id === id).x)")
+    # (Not from the floor: a jump at the shelf from aft of it peaks 1 px short of its top, and the physics had lifted
+    # her onto it from 15 of 24 take-offs, no climb needed; found measuring F8, 2026-11-29. The shelf holds her only
+    # from above.)
+    reached = []
+    for off in (40, 52, 64, 76):
+        b.teleport(steps[1] + off + 110, D4)
+        wait(0.3)
+        b.key("left", True)
+        end = now() + 2.5
+        while b.state()["x"] > steps[1] + off and now() < end:
+            wait(1 / 60)
+        b.key("space", True)
+        wait(1.1)
+        b.key("left", False)
+        b.key("space", False)
+        wait(0.3)
+        reached.append(round(D4 - b.state()["y"]))
+    ok &= check(66 not in reached, "a jump from the floor does not reach the shelf", reached)
     b.teleport(steps[0] - 40, D4)
     wait(0.3)
     heights = []
     for i, sx in enumerate(steps):
-        # (To the shelf from the cart's far edge: from its middle the jump falls short, the user's
-        # harder gap, 2026-11-17.)
+        # (To the shelf from the pillows' aft half: the two pillows in the cart's place, F8, 2026-11-29.)
         if i:
             b.key("right", True)
             end = now() + 1.5
-            while b.state()["x"] < steps[0] + 16 and now() < end:
+            while b.state()["x"] < steps[0] + 4 and now() < end:
                 wait(0.01)
         b.key("space", True)
         hold_until(b, "right", lambda st: st["x"] >= sx - 2, timeout=1.5)
@@ -1925,7 +1942,7 @@ def scenario_deck4(b):
         b.key("space", False)
         wait(0.5)
         heights.append(round(D4 - b.state()["y"]))
-    ok &= check(heights == [41, 66], "up the climb by jumps: the laundry cart, the shelf", heights)
+    ok &= check(heights == [10, 66], "up the climb by jumps: the two pillows, the shelf", heights)
     b.tap("e")
     wait(0.3)
     ok &= check("keep:cat:feather" in keeps(), "the feather taken up there", keeps())
@@ -8107,7 +8124,8 @@ def scenario_loads__midship(b):
     """1b, the lunch by its second way (the user, 2026-11-29: "at least two ways should still be manageable"): down the
     midship stairs and forward along deck 4 to the gangway's officer. On the way: the dog's lead (a hop where it sags),
     the cart at 90 m (onto it), the water crates (onto them), the bags by the lift (onto them), the porter (a wait).
-    (The third way, down the aft stairs, ends at deck 4's laundry cart with a load: left so, the user's D1.)"""
+    (The third way, down the aft stairs: its laundry cart is two pillows since 2026-11-29, `loads.pillows`; 15 m on,
+    the lady in her bathrobe does not make way for a load.)"""
     S = MS
     b.open("?reset&play&at=pass5&did=bb1", start=None)
     wait(1.0)
@@ -8132,6 +8150,31 @@ def scenario_loads__midship(b):
     while now() < end and "deck" not in save_list(b, "cards"):
         wait(0.2)
     ok &= check("deck" in save_list(b, "cards") and carrying(b) is None, "his lunch delivered: the Deck card", (save_list(b, "cards"), carrying(b)))
+    return ok
+
+
+def scenario_loads__pillows(b):
+    """Deck 4's two pillows under the feather's shelf, in the laundry cart's place (F8, the user's play, 2026-11-29:
+    "Let's replace the cart with something low she can low-hop over"; "Make a low stack of two pillows instead"): with
+    the lunch, going forward under the shelf, onto them once clear of it and off; going aft the same. (The cart, 44 px,
+    stopped every take-off.) The whole way down the aft stairs is not walked here: 15 m on, the lady in her bathrobe
+    does not make way for a load."""
+    S = MS
+    b.open("?reset&play&at=deck4-aft&did=bb1", start=None)
+    wait(1.0)
+    # (The vacuum that crosses this stretch held forward of it: the pillows are what is measured.)
+    b.eval(f"(v => {{ v.minX = {exact_x(119)}; v.maxX = {exact_x(124)}; v.sprite.x = {exact_x(120)}; }})({S}.vacuums[0])")
+    at = (b.eval(f"{S}.world.solids.find(t => t.id === 'climb_0').zone.x") - 480) / 48
+    frame = b.eval(f"{S}.world.solids.find(t => t.id === 'climb_0').items[0].frame.name")
+    ok = check(frame == "pillow-pair" and abs(at - 145.0) < 0.05, "two pillows stand where the laundry cart stood", (frame, at))
+    b.eval(f"{S}.world.carryBox.take('lunch')")
+    b.teleport(exact_x(149.5), D4)
+    wait(0.6)
+    why = walk_to(b, 4, 142.6, hops=[at + ONTO], limit=12)
+    ok &= check(why == "" and carrying(b) == "lunch", "the lunch going forward: under the shelf, onto the pillows and off", (why, carrying(b)))
+    why = walk_to(b, 4, 149.5, hops=[at - ONTO], limit=12)
+    ok &= check(why == "" and carrying(b) == "lunch", "and going aft", (why, carrying(b)))
+    b.eval(f"{S}.world.carryBox.drop()")
     return ok
 
 

@@ -1289,7 +1289,14 @@ BREAKFASTS = {"haz_breakfast_5": (5, [44.9, 48.9, 52.9], "roomservice")}      # 
 # (The room-service cart before it taken out, and the two moved a metre forward: the user,
 # 2026-11-17; then 0.8 m further apart, for a harder jump across, each by half: the user. From
 # the floor to the laundry cart's towels is one jump.)
-CLIMB = dict(deck=4, steps=[(144.9, "thing:laundry-cart"), (146.37, "shelf")], shelf=66)
+# (**Two pillows in the cart's place since 2026-11-29** (F8, the user's play: "Let's replace the cart with something
+# low she can low-hop over ... But make it so that she still can normal-jump from it to the shelf"; "Make a low stack
+# of two pillows instead"): the cart, 44 px, ended the lunch's way down the aft stairs. The pillows, 31 x 13, their body
+# 25 x 10: with the lunch she hops onto them and off; from 13 of 17 spots on their top a jump lands on the shelf
+# (lower is better: her jump off them is cut by the ceiling, and from a 14 px body only 9 of 17 reach it). 0.1 m aft of
+# the cart's place. The shelf holds her only from above (`onto` in src/world/world.js): it had been reached from the
+# floor aft of it.)
+CLIMB = dict(deck=4, steps=[(145.0, "thing:pillow-pair"), (146.37, "shelf")], shelf=66)
 # The knitting lady on deck 5 (§4.2): on her own armchair in the corridor, a little forward of her
 # cabin's door (the user, 2026-11-16), her basket beside her with the wool.
 # (`chair`: its back's edge, against the deck's forward end wall, which runs to 23.33 m; the basket

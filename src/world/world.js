@@ -3128,7 +3128,20 @@ export class World {
         }
         for (const t of this.lows) s.physics.add.collider(p, t.zone, null, () => t.route === s.route);
         // (`through`: one that a lunge goes past, the breakfast trolley.)
-        for (const t of this.solids) s.physics.add.collider(p, t.zone, null, () => t.route === s.route && !(t.through && s.isLunging()));
+        // (A shelf on the wall holds her only when she comes down onto it, and stops her head from under it. At the very
+        // top of a jump from the floor her feet are 1 px short of its top, inside its thickness, and the physics lifted
+        // her onto it: the feather's shelf on deck 4 was reached from the floor aft of it, from 15 of 24 take-offs,
+        // with no climb; found measuring F8, 2026-11-29. Met from the side within its thickness she is stopped at its
+        // end, as at a wall's, and comes down.)
+        const onto = (t) => {
+            if (t.kind !== 'shelf') return true;
+            const b = p.body, z = t.zone.body;
+            if (b.prev.y + b.height <= z.top + 0.25 || b.prev.y >= z.bottom - 1) return true;
+            b.x = b.center.x < z.center.x ? z.left - b.width : z.right;
+            b.velocity.x = 0;
+            return false;
+        };
+        for (const t of this.solids) s.physics.add.collider(p, t.zone, null, () => t.route === s.route && !(t.through && s.isLunging()) && onto(t));
         for (const r of this.robots ?? []) r.addCollider(p);
         // The lunge goes through a breakable, and it is gone for good.
         for (const t of this.breakables) {

@@ -1248,6 +1248,14 @@ Lessons learned (2026-11-29, the porter's gags after the user's play, F1):
   their place and state from the game itself (the round's `f3_who` listing: id, metre, wash, whether in her way), then
   match. It also showed the correction's whole kind at once: the two paper stewards were the only walkers still washed
   and passable, and the user took both.
+- **A ledge a few px over her jump's top is tried from the floor** (F8: the feather's shelf, 66 px up, her jump 65:
+  at the top of a jump from the floor her feet were inside its thickness and the physics lifted her onto it, from 15
+  of 24 take-offs; the climb under it had never been needed, and `deck4` only tried E from the floor). A `shelf` holds
+  her only from above now (`onto` in src/world/world.js). A new ledge: a sweep of jumps at it from the floor, both sides.
+- **A thing she jumps off is measured against the ceiling too:** lower was better for reaching the shelf (from a body
+  10 px tall 13 of 17 spots, from 14 px 9), because her jump is cut by the ceiling and she must be over the shelf's
+  edge soon after. And **a way opened for a load is walked to its end** before it is called open: past the cart's
+  place the lady in her bathrobe spilled the lunch every time, and a vacuum patrols across her.
 - **A gag is as big as what hit her** (F6, the user: "the spin will be played when only someone runs into her, or
   something approximately her size or bigger, moves relatively fast into her. And the lamp in the theater"): I had
   given the spin (9a) to a head-on meeting with anyone walking. A walker, or anyone standing, is the bounce (10f). A

@@ -159,6 +159,9 @@ OWN_COLOURS = {"massage-gun", "plant-pot", "massage-pad", "robot", "splash-pillo
 OWN_COLOURS |= {f"gym-ball-{c}-{i:02d}" for c in ("purple", "blue") for i in range(32)}
 # (Part 11's third round, deck 5, 2026-11-29: generated at their size with the game's own props as their style, approved as drawn.)
 OWN_COLOURS |= {"linen-dolly", "water-crates", "porter-bags"}     # (part 11's third round, 38, 40, 41)
+# (The two pillows under the feather's shelf on deck 4, in the laundry cart's place: F8, the user's play, 2026-11-29;
+# generated at their size with the delivery's pillows as the style, `tries/f8/`.)
+OWN_COLOURS |= {"pillow-pair"}
 # La Cucina's wheel of parmesan (36): sixteen pictures of a turn, tools/build_cheese_wheel.py, each on the disc's canvas.
 WHEEL = {f"cheese-wheel-{i:02d}" for i in range(16)}
 OWN_COLOURS |= WHEEL

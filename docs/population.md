@@ -1105,8 +1105,10 @@ Built on the user's "all" and approved ("All approved"); the log is `docs/part-1
 
 **The lunch's ways** (all three flights between decks 4 and 5 are open): by the forward stairs (`loads`) and by the
 midship stairs (`loads.midship`: the dog's lead, the cart, the water, the bags, the porter) it passes; **by the aft
-stairs it ends at deck 4's laundry cart** (144.9 m, 44 px: no take-off clears it with a load), left so on the user's
-word (D1). **The measure** (`tools/check_corridors.py --walks 4 5`): on her first walk along deck 5 the longest way
+stairs it ended at deck 4's laundry cart** (144.9 m, 44 px: no take-off cleared it with a load; left so on the user's
+D1). **After their play (F8, 2026-11-29) two pillows stand in the cart's place** (`pillow-pair`, 145.0 m, 31 x 13 px:
+the lunch hops onto them and off; from them a jump reaches the feather's shelf, which now holds her only from above:
+it had been reached from the floor), `loads.pillows`. **The measure** (`tools/check_corridors.py --walks 4 5`): on her first walk along deck 5 the longest way
 with nothing in it is 12.7 m (the host to the first plates; it was 26), a thing every 7 m from the forward stairs to
 near-catch 1. Hits: `wheel` 25a/25b, `mop` for the puddle, `passenger` for everyone standing or pacing
 (`region1.fill`).
