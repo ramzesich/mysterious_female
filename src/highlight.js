@@ -40,7 +40,19 @@ const TRUNK_ALONE = 0.2;    // a trunk's door with no background door and no pro
 const SKIP_DOORS = /^(roof|balcony|bookcase)$/;   // a room's doors left as they are: the lifeboat's hatch, the
                                                   // balconies' (the user: to be worked on), the nook's bookcase (muted)
 const ROOM_WALLS = { 'cabin-8206': 0xece3cf, 'linen-room': 0xdfe8e2 };   // (draw_cabin.py's, draw_linen.py's WALL)
-// Figures never change (the user: "People shall not change tones at all"), nor Bumbot.
+// Figures never pulse (the user: "People shall not change tones at all"), nor Bumbot.
+//
+// **The people at rest** (the user, 2026-11-29, of four mock-ups in the game: "No distinction between the NPC's that
+// are passable and the NPC's that are not"; "Let's take D. The rule is: they have to get the same wash as the props in
+// that same location as they are. Because it varies."): whoever is not in her way is washed as the props where they
+// stand are (`restPeople`, `figureLevel`: the nearest washed prop on their floor, a guest cabin corridor's doors, the
+// place's level; in a room the room's 30% toward its wall; nothing where the place keeps its props' own colours, La
+// Cucina, Bliss, Cagney's). In full colour: whoever her body meets (a person's `touch`, a line's `blocking` frame by
+// frame, a mover's own figures, `inWay`), while they are in her way (stood aside, serving a table or at a picture
+// with their back to us they are washed, eased over PEOPLE_EASE); whoever she has business with (`npc_`, anyone with
+// a wish over their head); the rival; anyone in a doorway (the room's dark's).
+const PEOPLE_EASE = 220;    // ms, a figure's wash coming or going as they get in or out of her way
+const BUSINESS = /^(npc|riv)_/;
 const FIGURES = /^(people|bumbot|her|court|reading|drill|gags|towels)/;
 // Things whose picture is a map piece (their own `items` hold none, or a small thing on it): the piece's name
 // without its wash's suffix (or a texture's key), found where the thing stands.
@@ -309,6 +321,80 @@ export class Highlight {
         }
     }
 
+    // --- The people at rest: whoever is not in her way, washed like the props where they stand -----------------------
+    // Is this figure drawn in full colour, now?
+    inHerWay(p) {
+        if (p.door) return true;
+        if (BUSINESS.test(p.id) || p.bubble) return true;
+        if (p.blocking !== undefined) return !!p.blocking;
+        if (p.inWay !== undefined) return !!p.inWay;
+        return !!p.touch && !p.aside && !p.busy;
+    }
+
+    // The washed props standing on a floor, each [its middle, its foot, its level, whether it stands outside the ship's
+    // side], and the guest cabins' background doors (35%): listed once. (Outside: the balconies' furniture stands on the
+    // same floor lines as the decks inside, a few px from deck 8's atrium: by its depth, the outside's.)
+    floorProps() {
+        if (!this.props) {
+            this.props = []; this.cabinDoors = [];
+            for (const o of this.find(o => o.texture.key === 'shipart' && /-(bg|w20|lt|w6)$/.test(o.frame.name))) {
+                const b = o.getBounds(), name = o.frame.name;
+                if (/^door-cabin/.test(name)) this.cabinDoors.push([b.centerX, b.bottom]);
+                else if (!/^(door|railing)/.test(name)) this.props.push([b.centerX, b.bottom, SUFFIX[Object.keys(SUFFIX).find(k => name.endsWith(k))], o.depth >= this.s.DEPTH.exterior]);
+            }
+        }
+        return this.props;
+    }
+
+    // How far a figure is washed where they stand, and toward what: { x, k, wall }, kept until they have walked on.
+    figureLevel(p) {
+        const c = p.washAt;
+        if (c && Math.abs(c.x - p.x) < 48) return c;
+        const s = this.s, L = this.levels;
+        let k, wall = WALL;
+        if (p.route !== 'inside' && p.route !== 'promenade') {
+            const key = p.route === 'cabin' ? 'cabin-8206' : p.route === 'linen' ? 'linen-room' : p.route === 'chapel' ? 'chapel-room' : `room-${p.route}`;
+            k = ROOM_WASH;
+            if (s.textures.exists(key)) wall = this.wallOf(key);
+        } else {
+            const by = (a, b) => Math.abs(a[0] - p.x) - Math.abs(b[0] - p.x);
+            const out = p.route === 'promenade';
+            const prop = this.floorProps().filter(q => q[3] === out && Math.abs(q[1] - p.y) < 10 && Math.abs(q[0] - p.x) < 96).sort(by)[0];
+            const deck = Math.round(s.deckAt(p.y - 2));
+            const place = L?.places.find(([d, a, b]) => d === deck && p.x >= a && p.x < b);
+            if (place && place[3] === 0) k = 0;                                 // (a place in its props' own colours)
+            else if (prop) k = prop[2];
+            else if (this.cabinDoors.some(q => Math.abs(q[1] - p.y) < 10 && Math.abs(q[0] - p.x) < 200)) k = SUFFIX['-bg'];
+            else if (!L) k = 0.2;
+            else if (p.route === 'promenade' && deck >= 8) k = L.balconies / 100;
+            else k = (place ? place[3] : (L.decks[deck] ?? L.default)) / 100;
+        }
+        return (p.washAt = { x: p.x, k, wall });
+    }
+
+    // Each figure's pictures (themselves, what goes along with them, the waiter's own picture at a table) and their
+    // wash, eased to where it should be.
+    restPeople(delta) {
+        const P = this.s.world?.people;
+        if (!P) return;
+        for (const p of P.list) {
+            if (!p.on || !p.sprite?.scene) continue;
+            const lv = this.figureLevel(p), want = this.peopleOff || this.inHerWay(p) ? 0 : lv.k;
+            if (!want && !p.washed) continue;
+            const step = lv.k * delta / PEOPLE_EASE;
+            p.washK = p.washed ? (p.washK < want ? Math.min(want, p.washK + step) : Math.max(want, p.washK - step)) : want;
+            p.washed = true;
+            for (const o of [...p.items, p.serveSprite]) {
+                if (!o?.scene || !o.texture || o.type === 'Graphics') continue;
+                let r = this.rest.get(o);
+                if (!r) this.rest.set(o, r = { over: this.copy(o, lv.wall), k: 0, wall: lv.wall, figure: true });
+                if (r.wall !== lv.wall) r.over.setTint(r.wall = lv.wall);
+                r.k = p.washK;
+                if (r.over.depth !== o.depth + 0.0005) r.over.setDepth(o.depth + 0.0005);
+            }
+        }
+    }
+
     // The washes at rest follow their doors (a door opened, shut, slid, shown or hidden); one pulsing is the pulse's.
     // A picture taken away (a book picked up) takes its wash with it.
     restSync() {
@@ -515,7 +601,7 @@ export class Highlight {
 
     update(time, delta) {
         if (!this.restDone && this.s.world && this.s.rooms?.length) this.restDoors();
-        if (this.restDone) this.restBooks();
+        if (this.restDone) { this.restBooks(); this.restPeople(delta); }
         this.restSync();
         const tg = this.target();
         let key = tg?.key ?? null;

@@ -1529,8 +1529,9 @@ export class Fetcher {
         // (Her cabin's door standing open behind her.)
         world.add([s.add.image(def.x, def.y, 'shipart', 'door-cabin-ajar').setOrigin(0.5, 1).setDepth(D.decor + 0.1)]);
         this.owner = world.people.add({ id: `${def.id}_owner`, who: def.who, x: def.x, y: def.y, route: 'inside', face: 1,
-                                        idle: 'idle', layer: 'back', owned: true });
-        this.dog = world.people.add({ id: `${def.id}_dog`, who: 'dog', x: def.x + 60, y: def.y, route: 'inside', face: 1, owned: true });
+                                        idle: 'idle', layer: 'back', owned: true, inWay: true });
+        // (`inWay`: the lead between them is in her way: both in full colour, src/highlight.js's `restPeople`.)
+        this.dog = world.people.add({ id: `${def.id}_dog`, who: 'dog', x: def.x + 60, y: def.y, route: 'inside', face: 1, owned: true, inWay: true });
         // (Over the dog: from behind it the lead runs along its back to the collar, as in their picture;
         // and under her, so that her fist closes over its end.)
         this.lead = s.add.graphics().setDepth(D.props + 0.06);
@@ -2081,7 +2082,7 @@ export class Breakfast {
         this.def = def;             // { doors: [x], y, who }
         this.i = 0;                 // the door she is at, or going to
         this.dir = 1;
-        this.p = world.people.add({ id: def.id, who: def.who, x: def.doors[0] - 80, y: def.y, route: 'inside', face: 1, owned: true });
+        this.p = world.people.add({ id: def.id, who: def.who, x: def.doors[0] - 80, y: def.y, route: 'inside', face: 1, owned: true, inWay: true });
         this.cartX = def.doors[0] - 46;
         this.x = this.cartX - HANDLE;
         // (Under her, a hair below her depth: her hands are on its handle.)

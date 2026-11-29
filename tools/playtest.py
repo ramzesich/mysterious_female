@@ -7945,6 +7945,45 @@ def scenario_loads__tea(b):
     return ok
 
 
+def scenario_highlight__people(b):
+    """Whoever is not in her way is washed as the props where they stand are (step 2b of part 11's third round; the
+    user, 2026-11-29: "they have to get the same wash as the props in that same location as they are. Because it
+    varies."): a browser at their poster and one walking, the boy with the remote, the porter, the officer, deck 8's
+    35%, La Cucina's none."""
+    S = MS
+    H = f"{S}.highlight"
+    b.open("?reset&play&at=atrium-floor", start=None)
+    wait(0.8)
+    b.eval(f"{S}.scareContact = () => null")
+    b.teleport(exact_x(119.6), D5)
+    wait(0.6)
+    line = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_line_5')"
+    hold = (f"(() => {{ const q = {line}, t = {S}.time.now; q.people.forEach((p, i) => {{ p.lookUntil = i % 2 ? 0 : t + 600000;"
+            f" p.waitUntil = i % 2 ? t + 600000 : 0; p.x = i % 2 ? p.stop + 30 : p.stop; p.dir = -1; }}); }})()")
+    for _ in range(4):
+        b.eval(hold)
+        wait(0.2)
+    of = lambda pid: b.eval(f"(p => p ? [{H}.inHerWay(p), {H}.figureLevel(p).k, Math.round(({H}.rest.get(p.sprite)?.over.alpha ?? 0) * 100) / 100,"
+                            f" {H}.rest.get(p.sprite)?.over.visible ?? false] : null)({S}.world.people.byId['{pid}'])")
+    at, walking = of("haz_line_5_1"), of("haz_line_5_2")
+    ok = check(at == [False, 0.2, 0.2, True], "at their poster, their back to us: out of her way, washed 20% as the posters' wall's props", at)
+    ok &= check(walking[0] is True and walking[2] == 0, "walking, in her way: in full colour", walking)
+    # (Back in her way: the wash eases off, it is not switched.)
+    b.eval(f"(q => {{ q.people[0].lookUntil = 0; q.people[0].waitUntil = {S}.time.now + 600000; }})({line})")
+    wait(0.1)
+    mid = of("haz_line_5_1")
+    wait(0.5)
+    ok &= check(0 < mid[2] < 0.2 and of("haz_line_5_1")[2] == 0, "turned to walk on: the wash eases off within a quarter of a second", (mid, of("haz_line_5_1")))
+    boy, porter, officer = of("amb_rc_boy"), of("haz_porter"), of("npc_officer")
+    ok &= check(boy[0] is False and boy[2] == boy[1] > 0, "the boy with the remote: not in her way, washed as his place", boy)
+    ok &= check(porter[0] is True and porter[2] == 0 and officer[0] is True and officer[2] == 0,
+                "the porter (her body meets him) and the officer (she has business with him): in full colour", (porter, officer))
+    lady, flame = of("amb_bagslady"), of("amb_cucina_waiter")
+    ok &= check(lady[1] == 0.35 and lady[2] == 0.35, "deck 8's atrium: washed 35%, as its props", lady)
+    ok &= check(flame[0] is False and flame[1] == 0 and flame[2] == 0, "La Cucina keeps its props' own colours: nobody washed there", flame)
+    return ok
+
+
 # A scenario's cases (docs/plan-fast-tests.md §3.5): `scenario_region4__towels` is `region4.towels`, a
 # function that starts from a prepared state (`enter_regionN`, `?at=`) and checks one thing. A new
 # check goes in as a case of its own; `region4` runs the old scenario and every case of it.

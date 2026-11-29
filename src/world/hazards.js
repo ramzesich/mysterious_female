@@ -434,7 +434,8 @@ export class Queue {
         // (`gaps`: their own spacing, px along the line: the gallery's three browsers, spread along its photo wall.)
         const offsets = def.gaps ?? [0, 46, 92, 300, 346, 392];
         this.people = def.who.map((who, i) => {
-            const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.x0, y: def.y, route: 'inside', face: def.face ?? 1, owned: true, dy: def.dy ?? 0 });
+            // (`inWay`: in her way, so in full colour, src/highlight.js's `restPeople`; `blocking` says it frame by frame.)
+            const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.x0, y: def.y, route: 'inside', face: def.face ?? 1, owned: true, dy: def.dy ?? 0, inWay: true });
             if (p) p.along = (this.len * 0.2 + offsets[i % offsets.length] + Math.floor(i / offsets.length) * 520) % this.len;
             // (`stand`: a standing line, each at their own place, px along: the three at Shore excursions' desk.)
             if (p && def.stand) p.x = def.x0 + offsets[i % offsets.length];

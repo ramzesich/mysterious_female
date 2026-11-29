@@ -186,7 +186,7 @@ export class Tag {
         this.scene = world.scene;
         this.def = def;             // { id, x: the middle, y, x0, x1, until }
         const add = (who, x, face) => world.people.add({ id: `${def.id}_${who.slice(7)}`, who, x, y: def.y, route: 'inside',
-                                                         face, owned: true, layer: 'back', until: def.until });
+                                                         face, owned: true, layer: 'back', until: def.until, inWay: true });
         this.kids = [add('splash_runner', def.x0 + 150, 1), add('splash_chaser', def.x0 + 40, 1)].filter(Boolean);
         this.lead = 0;              // who is ahead
         this.phase = 'chase';

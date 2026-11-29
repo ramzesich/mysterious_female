@@ -316,6 +316,10 @@ SM = room_door("smcabin")
 WALKS = [
     ("Region 1: her door to near-catch 1, by deck 5", (1, ()), [(3, 90.0, 95.6), (4, 95.6, 75.3), (5, 79.0, 250.6)], ""),
     ("Region 1: back with the lunch to the gangway", (1, ("bb1",)), [(5, 249.4, 79.0), (4, 75.3, 66.2)], "the lunch"),
+    # (Its two other ways down, all three flights being open: the user, 2026-11-29, "Deck 4, when I come back with the
+    # lunch, is also very empty"; "at least two ways should still be manageable".)
+    ("Region 1: back with the lunch, down the midship stairs", (1, ("bb1",)), [(5, 249.4, 107.0), (4, 103.3, 66.2)], "the lunch"),
+    ("Region 1: back with the lunch, down the aft stairs", (1, ("bb1",)), [(5, 249.4, 199.0), (4, 195.3, 66.2)], "the lunch"),
     ("Region 1 to 2: the gangway to the midships trunk", (2, ("bb1", "lunch")), [(4, 66.2, 125.2)], ""),
     ("Region 2: deck 6 from the trunk to near-catch 2", (2, ("bb1", "lunch")), [(6, 125.2, 195.0)], ""),
     ("Region 3: the theatre to near-catch 3", (3, ("bb1", "lunch", "bb2")), [(6, 195.0, 250.7)], ""),

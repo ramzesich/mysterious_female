@@ -14,28 +14,21 @@ build, its play.
 | 0 | Set-up: the branch, the worktree, this log | done, 2026-11-29 |
 | 1 | The tools | done 2026-11-29: the user's "Yes"; committed `a4bddb38` |
 | 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **done 2026-11-29: the user's "Approved" after three looks in the game.** Ten corrections (the table below). The documents written, committed |
-| 2b | **NEXT. Telling who is in her way from who is not** (the user's issue 2; four mock-ups in `docs/part-11-round-3/deck5-passable.png`) | a post-step: "after I compact when we finish this step" (the user) |
-| 3 | **The stretches still empty** (the user, 2026-11-29: "Plan and build them as a next step after this one, thus pushing all the following steps in the plan further"): deck 5 aft of the car, and deck 4 with the lunch ("at least two ways should still be manageable") | to be planned, previewed and built |
+| 2b | **Telling who is in her way from who is not** (the user's issue 2) | **built 2026-11-29, shown; the user's review in the game awaited.** The user: "Let's take D. The rule is: they have to get the same wash as the props in that same location as they are. Because it varies." And the lady at the orchid: "hang another picture for her to admire, right to the flower": four tries shown (P1 to P4), the user's to choose, not placed |
+| 3 | **The stretches still empty** (the user, 2026-11-29: "Plan and build them as a next step after this one, thus pushing all the following steps in the plan further"; "Yes, let's plan that"): deck 5 aft of the car, and deck 4 with the lunch ("at least two ways should still be manageable") | **the plan proposed 2026-11-29** (seven things, 35 to 41, roughed on the strips; the aft way's dead end, D1 to D3): the user's answers awaited. Then the art, the preview, the build, the play |
 | 4 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
 | 5 | Decks 7 and 10's walk (31, 23, 32; 25) | |
 | 6 | The buffet (34): mock-up, build, play | |
 | 7 | The close: the documents, `main` taken in, the merge on the user's word | |
 
-**What the next step needs** (2b, telling who is in her way from who is not; a post-step the user asked for after
-they compact):
+**What the next step needs** (the user's answers to step 2b's review and to step 3's plan; both shown 2026-11-29):
 
-- The user's words: "No distinction between the NPC's that are passable and the NPC's that are not" (correction 4).
-- The four mock-ups, drawn in the running game at the posters' wall: `docs/part-11-round-3/deck5-passable.png`, made by
-  `docs/part-11-round-3/deck5_passable.py`: A as now; B a shadow under whoever is in her way; C a shadow and 3 px
-  nearer us; D whoever is not in her way washed 30% like the props. I recommended D (the game's own rule for props;
-  it changes the look of about a hundred people; those she can speak to with E would stay in full colour). The user has
-  not chosen. Show the picture again as a link, ask, build what they choose, show it in the game.
-- A person's state changes (a browser is in her way walking, out of it at a picture): whatever is chosen follows
-  `p.blocking` frame by frame.
-- Then step 3, the stretches still empty: deck 5 aft of the car (15 m from the car to the wine, 11 m from the flame to
-  the waiter's room, his 23 m room, 26 m from it to the plates) and deck 4 on the lunch's walk, by the forward stairs
-  and by the midship stairs ("at least two ways should still be manageable"): look, preview, clips as GIFs, build,
-  play, as deck 5 went. `tools/check_corridors.py --walks 4 5` lists what is there.
+- **2b is built** (below, "Step 2b"): to be reviewed in the game at `?play&at=atrium-floor`. If approved: the documents
+  (`GAME_DESIGN.md` §5.8's open line, `CLAUDE.md`'s row for `src/highlight.js`), the poster chosen placed
+  (`put(5, 122.0, "poster-<name>-bg", 46)`, a piece in `tools/build_ship_art.py`, the fourth browser's picture 490 px
+  along in `QUEUES`), `region1.fill`'s case for her.
+- **Step 3's plan** (below, "Step 3: the look and the plan"): the user's word on things 35 to 41 and on D1 to D3; then
+  the art (PixelLab freely), one preview stop with every thing in its place, the clips as GIFs, the build, the play.
 - The worktree's game is served by `python tools/serve.py 8002` in `../mysterious_female-fill` (a background task of
   two hours at the most: say so when it stops).
 
@@ -83,6 +76,10 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
   1. Screenshot: when I threw my tangerine on the waiter, the sign on the wall started to show through his head. 2. The
   walk animation of the people you added looks faster than their actual movement. 3. Decrease the delay between the
   pasta flames."
+- 2026-11-29, after the compact: "Our items to do now, in order: 1. **Telling who is in her way from who is not.**
+  Let's take D. The rule is: they have to get the same wash as the props in that same location as they are. Because it
+  varies. 2. The lady that admires the pot flower rather than a picture: hang another picture for her to admire, right
+  to the flower. 3. **The stretches still empty.** Yes, let's plan that."
 - 2026-11-29, after I had said "safe to compact" at the preview's commit: "Now give me the link to test it in the game,
   as we agreed, at the end of each step"; then: "We have a misunderstanding. Nothing is placed in the game yet, so why
   do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed
@@ -384,4 +381,84 @@ apart: side by side at the ends of their stretches they are longer than her jump
 The fourth browser keeps the orchid ("It is fine now"). The lunch on deck 4: "at least two ways should still be
 manageable": the forward stairs' way is walked by `loads`; the midship stairs' way (deck 4 from 103 m forward: the dog,
 the cart at 90 m) is to be walked with the lunch in step 3, where deck 4 gets its things.
+
+### Step 2b: whoever is not in her way is washed like the props where they stand (2026-11-29)
+
+- **The rule, in `src/highlight.js`** (`restPeople`, `inHerWay`, `figureLevel`, `floorProps`): every figure of the
+  people's list gets a copy of each of its pictures filled with the wall's colour over it (the doors' wash at rest, the
+  same mechanism: `rest`, `restSync`), at the level of **the nearest washed prop standing on their floor within 96 px**
+  (inside props for someone inside, the outside's for someone outside: deck 8's atrium first took the balconies'
+  furniture's 20%, which stands on the same floor line a few px away; found by the test, mended), else 35% by a guest
+  cabin's background door within 200 px, else the place's level (`tools/wash_levels.py`); in a room 30% toward the
+  room's wall; **nothing where the place keeps its props' own colours** (La Cucina, Bliss, Cagney's).
+- **In full colour:** whoever her body meets, while they are in her way (a person's `touch`; a line's `blocking`, frame
+  by frame; the figures of a mover that hits her, `inWay`: the lines' people, the breakfast stewardess, the dog and its
+  owner, the two kids at tag); whoever she has business with (`npc_` ids, anyone with a wish over their head); the
+  rival (`riv_`); anyone in a doorway. A figure getting out of her way (a browser at a poster, the waiter at a table,
+  someone stood aside) is washed over 220 ms, and back.
+- **Washed by the rule, said to the user:** the owners of things that hit her but who do not themselves (the
+  photographer, the cleaner with her mop, the boy with the remote, the kids of the pillow siege, the paper round's
+  man), the wedding party (its bride and groom are `amb_` in the walk and the ceremony, `npc_` at the photo), the
+  dancers, the audience on the people's sheet. The court's players are washed 12% on their own sheet already.
+- **Numbers:** the posters' wall, the atrium floor, the boy 20%; deck 8's atrium, deck 4's cabin corridor 35%; the
+  casino 20%; the theatre's sitters are map pieces, already 12%; La Cucina 0.
+- **Shown:** `docs/part-11-round-3/step2b-wash.png` (six places, before and now; `step2b_look.py`).
+- **Tests:** `highlight.people` (new: at a poster 20%, walking 0, the ease, the boy, the porter and the officer, deck 8's
+  35%, La Cucina's none); `boot`, `highlight`, `region1.fill`, `deck4`, `loads`, `lang`, `region9` pass;
+  `check_overlaps.py` 0. The link walked as given: `?play&at=atrium-floor`.
+- **Offered, not mended:** `placeLevel` (what a thing she can use pulses down to) has the same mix-up at deck 8 to 10's
+  atrium: it may take the balconies' 20% for the deck's 35%.
+
+### The fourth poster (2026-11-29; the user's to choose)
+
+Four tries at 24 x 28 with the game's own fjord poster as the style (`create_image_pro_flash`, 5 generations each, 20 in
+all): `assets/source/ship/poster-4/tries/` (`sail` job `80d9831c`, `mountains` `2a70c7b1`, `lighthouse` `e6cd3d9a`,
+`aurora` `c7c6a2bc`), each cut to the posters' 22 px (`-cut.png`: the white column either side off) and washed 20% for
+the preview (`-w20.png`). Shown at 122.0 m, right of the orchid (121.0 m), the lady in front of it:
+`docs/part-11-round-3/poster4-tries.png` (P1 to P4), `poster4-tries-large.png`. Not placed. 7,740.6 left.
+
+### Step 3: the look and the plan (2026-11-29; proposed, nothing made)
+
+**The lunch's ways down** (all three flights between decks 4 and 5 are open from the start; walked with real keys, the
+lunch in her hands, `walk_to`):
+
+- **The forward stairs** (deck 5 to 79 m, deck 4 75.3 to 66.2 m): `loads` walks it; passes.
+- **The midship stairs** (deck 5 to 107 m, deck 4 103.3 to 66.2 m): passes, three runs of three: the dog's lead hopped
+  where it sags, onto the cart at 90 m and off, the porter waited out.
+- **The aft stairs** (deck 5 to 199 m, deck 4 195.3 to 66.2 m): **a dead end with a load.** Onto the towel trolley at
+  182 m and off; the towel stack at 169.6 m waited out (stop short, it falls in front of her; run past, the lunch is
+  lost); **the laundry cart at 144.9 m, 44 px tall, cannot be passed** (`walk.py sweep 4 144.9 --load lunch`: stopped at
+  every take-off, her feet 24 px up at the most). 50 m from the stairs.
+- The measure has the two other ways now (`WALKS` in `tools/check_corridors.py`).
+- **A hit with the lunch loses it**, and a fresh one stands at the pass (249 m): aft of about 187 m she comes back at
+  the galley's door beside it, forward of that at the trunk (125 m) or on deck 4, 125 to 180 m from the pass. So the
+  things proposed on the lunch's way are ones that cannot hit a load, or are easy with one.
+
+**The stretches** (the measure and the strips `deck5-132-250`, `deck4-56-200`): deck 5: 132.5 to 147.1 m (Restaurant
+Reservations, its desk unmanned), 159.1 to 169.7 (La Cucina's aft half), the waiter's room 169.7 to 192.7, 192.7 to
+218.7 (the aft lobby, the Seven Seas' door); deck 4: 88.9 to 66.2 m (the cabin corridor's forward end, the forward
+lobby, the gangway's hall, with the porter).
+
+**Proposed** (roughed at their size: `step3-roughs-deck5.png`, `step3-roughs-deck4.png`, `-deck4-cart.png`;
+`step3_roughs.py`):
+
+| # | Where | What | Its kind (the code reused) | With the lunch |
+|---|---|---|---|---|
+| 35 | Deck 5, Restaurant Reservations, 135.2 to 138.6 m | A husband paces with his phone at his ear while his wife books a table (she at the desk, 139.6 m, her back to us; a clerk behind it). He bounces her | N1's strollers (`QUEUES`, `roam`, `bounce`) | He turns his back, as the strollers |
+| 36 | Deck 5, La Cucina, 160.6 to 163.4 m | An empty wine bottle rolls with the ship between the two diners' tables. Run into: 25a, 25b | The car's and the gym balls' (`ROLLERS`) | A hop as it comes |
+| 37 | Deck 5, the Seven Seas, 176.6 to 178.0 m | The ice swan drips: a puddle on the floor in front of it. Run onto: "Slipped!" (1) | The casino's chips (`SPILLS`), the wet patch's drawing | A hop, or a stop on it |
+| 38 | Deck 5, the aft lobby, 195.2 m | Clean table linen on a low dolly, come up by the lift. A hop; no hit | The standing carts (`SOLIDS`) | She lands on it |
+| 39 | Deck 5, the Seven Seas' door, 203.4 to 210.5 m | The host walks his beat between his podium and the first tables. Bumped into: 10f | N3's usher (`walk`, `touch`); his own figure, a walk made | "Excuse me!!!", or a wait for his turn |
+| 40 | Deck 4, 84.6 m | Crates of bottled water for the cabins on a dolly. A hop; no hit | `SOLIDS` | She lands on it |
+| 41 | Deck 4, by the forward lift, 78.3 m | Bags waiting for the porter. A hop; no hit | `SOLIDS` | She lands on it |
+
+Moved while roughing: 38 from 197.4 m (1.6 m from the head of the flight down) to 195.2; 41 was two people just aboard
+in the gangway's hall with their bag: no wall is free there (the extinguisher, the checkpoint's door), so the bag alone
+by the lift. The floor at 159.5 to 164.5 and 203.5 to 218 m had been kept free for the people's review: 36 and 39 are
+on it, said to the user.
+
+**The aft way's dead end, the user's to choose:** D1 leave it (two ways pass); D2 a low laundry basket aft of the cart,
+so that a load steps up onto the cart and over (basket 20 px, cart 41: both within a load's 24 px hop; it also lets
+her reach the feather's shelf without the cart); D3 the cart and its shelf moved to about 191 m, where she sees the
+block from the stairs.
 
