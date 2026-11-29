@@ -520,6 +520,7 @@ export const MISHAPS = {
     dnd: {},                // a "Do Not Disturb" door
     balcony: {},            // the occupied balcony
     gymball: {},            // the gym's balls rolling with the ship (deck 11)
+    carrier: {},            // a paper round's steward run into (deck 5; the user's play, 2026-11-29)
     passenger: {},          // a passenger run into: the two strolling and the three at the desk (deck 5), the gallery's (part 11's third round)
     mop: {},                // the cleaner's wet floor (deck 5)
     car: {},                // the boy's remote-control car (deck 5)

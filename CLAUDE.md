@@ -1243,6 +1243,11 @@ Lessons learned (2026-11-29, the porter's gags after the user's play, F1):
   into the bags' front: the take-off when her middle is 30 px from the cart's).
 - **A text-mode write on Windows turns every line end** (`Path.write_text` made three LF files CRLF): bytes in,
   bytes out.
+- **Who a screenshot shows is found in the running game, not guessed from the picture** (F3: I took a corridor of
+  deck 5 for deck 4, and a paper steward for the breakfast stewardess): list everyone on the decks in question with
+  their place and state from the game itself (the round's `f3_who` listing: id, metre, wash, whether in her way), then
+  match. It also showed the correction's whole kind at once: the two paper stewards were the only walkers still washed
+  and passable, and the user took both.
 - **A figure's idle is laid beside its standing picture before it is placed** (F2, the rival: his breathing idle was a
   template redraw, a thinner man with his net standing by itself in front of his hand, in the game since he was made;
   his stand, walk and peek all held it). `mode="skeleton-v3"` with the template and `arm_swing` 0 kept his hand on the

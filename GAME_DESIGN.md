@@ -843,7 +843,10 @@ The word is **"scare"**, never "death", on screen and in the code alike.
   the greeting person at the restaurant, and basically all who were standing there"):** on deck 5 the photographer and
   the lady he photographs (the gentleman who posed with her is gone), the cleaner, the Seven Seas' host, the wife and
   the clerk talking at Restaurant Reservations (one hop over the two), each a standing line who bounces her (10f), is
-  cleared over the head and turns their back to a load; the husband paces there with his phone. Left as they were: the
+  cleared over the head and turns their back to a load; the husband paces there with his phone. **The two paper
+  rounds' stewards on the forward corridor too** (the user's play, 2026-11-29: "Remove the wash from her and make her
+  an obstacle too"; "Both of them"): in their colours, bounced off (10f), cleared over the head, waiting rather than
+  walking into her, aside with their backs turned for a load. Left as they were: the
   boy with the remote (his car passes in front of him) and La Cucina's waiter. Decks 6, 7 and 10 follow in their steps,
   each after the same checks in the running game (`docs/plan-the-rest.md` §7f).
 - **All of these are in:** seagulls, a kid with a water pistol, a robot vacuum cleaner, a strict

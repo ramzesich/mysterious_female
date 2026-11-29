@@ -263,6 +263,7 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | The dog's lead (`haz_dog_4`) | 4 | 2 | the built fall, then the dog's lick | `bark` | `deck4` |
 | Room-service trays (`haz_trays_*`; the Seven Seas' `haz_trays_5a` to `5c` until the lunch, §7f) | 5, 8, 10 | 3 | her ride on a tray | `crash` | `region6`, `region7`, `mishaps.things`, `mishaps.stretches` |
 | The papers (`haz_papers_5`, `5b`) | 5 | 4a, 4b | her leg up behind (belly) / in front (bottom) | `paperSlide` | `deck4`, `pocket` |
+| The paper rounds' stewards themselves (`carrier`; in her way since 2026-11-29, the user's play) | 5 | 10f | she bounces off and sits | `thump` | `mishaps.stewards` (run into, hopped, stood in their way, with the lunch) |
 | The robot vacuums (`haz_vacuum_4`, `_9`; deck 4's second, `vacuum-2`, 225.5 to 239 m, §7f) | 4, 9 | 5a, 5b | she rides it off | `vacRev`, `vacDart`, `thump` | `vacuum`, `region4`, `mishaps.stretches` |
 | The suitcases (`haz_suitcase_4`; `haz_suitcase_5`, red, deck 5's atrium 93.4 to 97 m once the lunch is delivered, §7f) | 4, 5 | 6a, 6b, 6c | she rides it, tipped off (the red one's own red clips) | `creak` | `deck4`, `mishaps.stretches` |
 | The night watch's door and tray (`haz_dnd_10f`, 45.6 m; `haz_trays_10f`, 47.0 to 48.4 m; §7f) | 10 | 3, 23 | his tray ridden off; his door, he shrieks in its doorway, she tiptoes off | | `mishaps.stretches` |

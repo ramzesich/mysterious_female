@@ -7184,6 +7184,55 @@ def scenario_mishaps__porter(b):
     return ok
 
 
+def scenario_mishaps__stewards(b):
+    """The two paper rounds' stewards on deck 5 (the user's play, 2026-11-29: "Remove the wash from her and make her an
+    obstacle too"; "Both of them"): in full colour; run into, she bounces off (10f); a hop over them is clear; they
+    never walk into her standing in their way; with a load near they stand aside, their backs turned, and she is by."""
+    b.open("?play&at=deck5")
+    ok = True
+    for mid, who in (("haz_papers_5b", "the stewardess"), ("haz_papers_5", "the steward")):
+        M5 = f"{MS}.world.movers.find(m => m.def?.id === '{mid}')"
+
+        def set_up(dx, way=1, walking=False):
+            """The steward at the middle of the round, no paper to come; she `dx` px from them."""
+            b.eval(f"(m => {{ m.x = (m.def.x0 + m.def.x1) / 2; m.dir = {way}; m.next = 99; m.until = {'0' if walking else f'{MS}.time.now + 600000'};"
+                   f" for (const q of m.papers) q.img.setVisible(false); m.papers.length = 0; }})({M5})")
+            x = b.eval(f"{M5}.x")
+            b.teleport(x + dx, D5)
+            wait(1.2)
+            return x
+
+        x = set_up(-90)
+        got = b.eval(f"(m => [m.p.inWay, m.p.blocking, m.p.washK ?? 0])({M5})")
+        ok &= check(got == [True, True, 0], f"{who}: in her way, in full colour", got)
+
+        def into():
+            set_up(-90)
+            b.key("right", True)
+            wait_js(b, f"!!{MS}.lastMishap", 3)
+            b.key("right", False)
+        ok &= both(b, f"into {who}", into, "10f", "^gag-cart-bounce")
+        x = set_up(-110)
+        b.eval(f"{MS}.lastMishap = null")
+        why = walk_to(b, 5, (x - 480) / 48 + 1.6, hops=[(x - 480 - 56) / 48], limit=8)
+        ok &= check(why == "" and b.eval(f"!{MS}.lastMishap"), f"a hop over {who}: past", (why, b.eval(f"{MS}.lastMishap")))
+        # (Standing in their way: they wait, 40 px short at the most; she is not touched.)
+        x = set_up(60, way=1, walking=True)
+        b.eval(f"{MS}.lastMishap = null")
+        wait(2.5)
+        at = b.eval(f"{M5}.x")
+        ok &= check(x <= at < x + 60 - 14 and b.eval(f"!{MS}.lastMishap"), f"{who} does not walk into her standing in the way", (x, at))
+        # (With the lunch: aside, back turned, and she walks by.)
+        x = set_up(-110)
+        b.eval(f"{MS}.world.carryBox.take('lunch'); {MS}.lastMishap = null")
+        why = walk_to(b, 5, (x - 480) / 48 + 1.6, limit=8)
+        got = b.eval(f"[!!{MS}.world.carry, {MS}.lastMishap?.id ?? null]")
+        ok &= check(why == "" and got == [True, None], f"with the lunch she is by {who}, who stands aside", (why, got))
+        b.eval(f"{MS}.world.carryBox.give(); {MS}.world.refresh()")
+        wait(0.3)
+    return ok
+
+
 def scenario_mishaps__jogger(b):
     """The jogger on the promenade (deck 6): 9a she runs into him head-on, 9b he runs into her front, 9c
     into her back, 9d she runs into his back."""

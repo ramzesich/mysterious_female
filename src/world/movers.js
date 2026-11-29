@@ -1933,6 +1933,8 @@ export class Skimmer {
     static SPEED = 5.5 * M;     // a paper's slide, px/s (about 260)
     static BRAKE = Skimmer.SPEED * Skimmer.SPEED / M;   // stopping in the last half metre to its door
     static REACH = 9;           // px between its middle and hers when her foot is on it
+    static OVER = 42;           // px up her feet clear the steward (a line's person's, `Queue`)
+    static REACH_BODY = 8;      // px round the steward's middle, past half her body
     constructor(world, def) {
         const s = world.scene;
         this.world = world;
@@ -1940,7 +1942,10 @@ export class Skimmer {
         // (His round is one corridor's: short of any door or wall across the deck, ShipScene `stopShort`.)
         const span = s.spanOn((def.x0 + def.x1) / 2, def.x0, def.x1, def.y, 10);
         this.def = def = { ...def, x0: span.lo, x1: span.hi };   // { x0, x1, y, v (m/s), who, doors: [x] }
-        this.p = world.people.add({ id: def.id, who: def.who, x: def.x0, y: def.y, route: 'inside', face: 1, owned: true });
+        // (`inWay`: the steward stands in her way, in full colour: the user's play, 2026-11-29, of the stewardess of the
+        // second round, "Remove the wash from her and make her an obstacle too"; of the first round's steward, "Both of
+        // them".)
+        this.p = world.people.add({ id: def.id, who: def.who, x: def.x0, y: def.y, route: 'inside', face: 1, owned: true, inWay: true });
         this.x = def.x0;
         this.dir = 1;
         this.until = 0;
@@ -1971,6 +1976,14 @@ export class Skimmer {
     update(dt, time) {
         const s = this.scene, her = s.player, d = this.def, P = this.world.people, p = this.p;
         if (!p || !nearby(s, d)) return;
+        // (As the people of a line, `Queue` in src/world/hazards.js: with a load near, the steward stands aside, back
+        // turned, and is out of its way; and never walks into her standing in the way: a wait there.)
+        const on = s.route === 'inside' && s.mode === 'play' && Math.abs(her.y - d.y) < 60;
+        if (!on || s.viewing) this.graceUntil = time + 1000;
+        this.aside = on && !!this.world.carry && Math.abs(her.x - this.x) < 62;
+        const ahead = (her.x - this.x) * this.dir;
+        if (this.aside || (on && ahead > 0 && ahead < 40 && Math.abs(her.body.velocity.x) < 20 && her.y > d.y - Skimmer.OVER))
+            this.until = Math.max(this.until, time + 250);
         if (time >= this.until && !this.flicking) {
             this.x += this.dir * d.v * M * dt;
             if (this.x >= d.x1) { this.x = d.x1; this.dir = -1; this.until = time + 1200; this.next = 0; }
@@ -1985,13 +1998,33 @@ export class Skimmer {
         if (!this.flicking && !this.eating) {
             if (time < this.until) {
                 p.sprite.anims.stop();
-                p.sprite.setFrame(p.meta.stand);
+                p.sprite.setFrame(this.aside ? p.meta.back ?? p.meta.stand : p.meta.stand);
             } else P.anim(p, 'walk');
         }
         p.x = this.x;
         p.dir = this.dir;
         P.place(p);
+        p.blocking = !this.aside;
+        this.block(time, her, time >= this.until && !this.flicking && !this.eating);
         this.slide(dt, her);
+    }
+
+    // In her way, as a passenger of a line is (`Queue.hold`): over the steward's head she is clear; run into, she
+    // bounces off (10f) and it is her checkpoint; else she is held at the steward's side.
+    block(time, her, walking) {
+        const s = this.scene, d = this.def, p = this.p;
+        if (!p.blocking || s.route !== 'inside' || s.mode !== 'play') return;
+        const dx = her.x - this.x, reach = PLAYER.bodyWidth / 2 + Skimmer.REACH_BODY;
+        if (Math.abs(dx) >= reach || her.y <= d.y - Skimmer.OVER || Math.abs(her.y - d.y) >= 60) return;
+        if (time > (this.graceUntil ?? 0) && her.body.velocity.x * -dx > 0 && Math.abs(her.body.velocity.x) > 20 && time > (this.bouncedAt ?? 0)) {
+            this.bouncedAt = time + 1500;
+            if (s.scareContact(this.x, 'carrier', { vx: walking ? this.dir * d.v * M : 0, dir: this.dir })) return;
+        }
+        const side = dx === 0 ? (her.flipX ? 1 : -1) : Math.sign(dx);
+        const to = this.x + side * reach;
+        her.body.x += to - her.x;
+        her.x = to;
+        if (her.body.velocity.x * side < 0) her.body.velocity.x = 0;
     }
 
     // He bends and sends one along the carpet to the door.
