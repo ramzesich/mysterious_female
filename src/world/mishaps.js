@@ -30,8 +30,6 @@ const PICK = {
     // back. The stewardess herself, her hands empty: bounced off.
     trolley: f => f.front ? (f.crowded ? '10d' : '10c') : '10e',
     stewardess: () => '10f',
-    // (The lady in her bathrobe, standing: she bounces off her as off the stewardess, 10f.)
-    robe: () => '10f',
     // (The Seven Seas' waiter, either way: she bounces off him as off her, the user, 2026-11-28.)
     waiter: () => '10f',
     jet: f => f.front ? '11a' : '11b',

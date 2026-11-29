@@ -450,9 +450,8 @@ PEOPLE = {
                        carry=[("luggage-trolley", 24, 0, False), ("suitcases", 24, 29, False)]),
     "npc_officer": dict(at=(4, 65.6), who="officer", face=1, idle="idle",
                         bubble=("tray", "!card:deck", None, 4)),
-    # (In her way, no longer behind her: running into her, she bounces off and sits, as off the
-    # breakfast stewardess, 10f; the user, 2026-11-17.)
-    "amb_robe": dict(hear="♥", at=(4, 130), who="robe", face=-1, idle="idle", touch=("scare", 14, 40, "robe")),
+    # (The lady in her bathrobe at 130 m is a standing line of one since 2026-11-29, `QUEUES` `haz_robe_4`: as she was
+    # she spilled every load, making way for nothing.)
     # (At the folding table, 22 px aft of the wall shelf: in front of it she hid its tangerine; plan-the-rest §7d.)
     "amb_folder": dict(at=("laundry", 280), who="folder", face=1, idle="idle"),
     # Region 1, deck 5.
@@ -1155,6 +1154,12 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_cleaner_5": (5, 106.1, 106.3, 0, ["cleaner"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "idle": "mop",
                                                              "until": "region:3"}),
           "haz_host_5": (5, 205.3, 205.5, 0, ["maitre"], {"stand": True, "gaps": [0], "bounce": True, "face": -1}),
+          # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,
+          # over her head she is clear, run into she bounces off, **a load near and she turns her back and lets it
+          # by** (F8, the user's play, 2026-11-29: with the cart gone the lunch was walked on and she spilled it every
+          # time; "Yes, make her turn"). Her back view is her character's own. She was `amb_robe`, a person with a
+          # touch (`robe`, 10f) and a heart at the cry.)
+          "haz_robe_4": (4, 130.0, 130.2, 0, ["robe"], {"stand": True, "gaps": [0], "bounce": True, "face": -1}),
           # (Restaurant Reservations' two, the user, 2026-11-29, of the wife at the desk and the clerk at its aft end:
           # "Move both of them to the left side of the desk, conversing. Make them obstacles, but place them so that I
           # can pass them": face to face 24 px apart, forward of the desk, one hop over the two, `over` and `reach`.)

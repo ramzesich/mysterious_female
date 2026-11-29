@@ -7261,6 +7261,34 @@ def scenario_mishaps__stewards(b):
     return ok
 
 
+def scenario_mishaps__robe(b):
+    """Deck 4's lady in her bathrobe, a standing line of one since 2026-11-29 (F8: "Yes, make her turn"): in her
+    colours; run into, she bounces off (10f); a hop over her is clear."""
+    b.open("?play&at=deck4-aft")
+    R = f"{MS}.world.people.byId.haz_robe_4_1"
+    # (The vacuum that crosses her spot held forward of it.)
+    b.eval(f"(v => {{ v.minX = {exact_x(119)}; v.maxX = {exact_x(124)}; v.sprite.x = {exact_x(120)}; }})({MS}.vacuums[0])")
+    x = b.eval(f"{R}.x")
+    b.teleport(x + 110, D4)
+    wait(1.2)
+    got = b.eval(f"(p => [p.inWay, p.blocking, p.washK ?? 0, !!p.meta.back])({R})")
+    ok = check(got == [True, True, 0, True], "she stands in her way, in her colours, with a back view", got)
+
+    def into():
+        b.teleport(x + 110, D4)
+        wait(1.2)
+        b.key("left", True)
+        wait_js(b, f"!!{MS}.lastMishap", 3)
+        b.key("left", False)
+    ok &= both(b, "into the lady in her bathrobe", into, "10f", "^gag-cart-bounce")
+    b.teleport(x + 110, D4)
+    wait(1.2)
+    b.eval(f"{MS}.lastMishap = null")
+    why = walk_to(b, 4, (x - 480) / 48 - 1.6, hops=[(x - 480 + 54) / 48], limit=8)
+    ok &= check(why == "" and b.eval(f"!{MS}.lastMishap"), "a hop over her: past", (why, b.eval(f"{MS}.lastMishap")))
+    return ok
+
+
 def scenario_mishaps__jogger(b):
     """The jogger on the promenade (deck 6): 9a she runs into him head-on, 9b he runs into her front, 9c
     into her back, 9d she runs into his back."""
@@ -8124,8 +8152,7 @@ def scenario_loads__midship(b):
     """1b, the lunch by its second way (the user, 2026-11-29: "at least two ways should still be manageable"): down the
     midship stairs and forward along deck 4 to the gangway's officer. On the way: the dog's lead (a hop where it sags),
     the cart at 90 m (onto it), the water crates (onto them), the bags by the lift (onto them), the porter (a wait).
-    (The third way, down the aft stairs: its laundry cart is two pillows since 2026-11-29, `loads.pillows`; 15 m on,
-    the lady in her bathrobe does not make way for a load.)"""
+    (The third way, down the aft stairs: `loads.aft`, open since 2026-11-29.)"""
     S = MS
     b.open("?reset&play&at=pass5&did=bb1", start=None)
     wait(1.0)
@@ -8157,8 +8184,7 @@ def scenario_loads__pillows(b):
     """Deck 4's two pillows under the feather's shelf, in the laundry cart's place (F8, the user's play, 2026-11-29:
     "Let's replace the cart with something low she can low-hop over"; "Make a low stack of two pillows instead"): with
     the lunch, going forward under the shelf, onto them once clear of it and off; going aft the same. (The cart, 44 px,
-    stopped every take-off.) The whole way down the aft stairs is not walked here: 15 m on, the lady in her bathrobe
-    does not make way for a load."""
+    stopped every take-off.) The whole way down the aft stairs: `loads.aft`."""
     S = MS
     b.open("?reset&play&at=deck4-aft&did=bb1", start=None)
     wait(1.0)
@@ -8175,6 +8201,54 @@ def scenario_loads__pillows(b):
     why = walk_to(b, 4, 149.5, hops=[at - ONTO], limit=12)
     ok &= check(why == "" and carrying(b) == "lunch", "and going aft", (why, carrying(b)))
     b.eval(f"{S}.world.carryBox.drop()")
+    return ok
+
+
+def scenario_loads__aft(b):
+    """1c, the lunch by its third way, open since the user's play of 2026-11-29 (F8: two pillows in the laundry cart's
+    place; the lady in her bathrobe turns her back to a load): down the aft stairs and forward along deck 4 to the
+    gangway's officer. On the way: the towel trolley (onto it), the towel stack (a stop 1.6 m short: it falls in front
+    of her), the two pillows under the feather's shelf (onto them once clear of the shelf), the robot vacuum (a wait by
+    the pillows until it comes at her, then a hop), the lady in her bathrobe (her back turned), and from the midship
+    stairs on as `loads.midship`: the dog's lead, the cart, the water, the bags, the porter."""
+    S = MS
+    b.open("?reset&play&at=pass5&did=bb1", start=None)
+    wait(1.0)
+    why = walk_to(b, 5, 249.1)
+    b.tap("e")
+    wait(0.4)
+    ok = check(why == "" and carrying(b) == "lunch", "the lunch in her hands", (why, carrying(b)))
+    (fx, fy), (hx, hy) = flight_feet("stairs-aft-4-5")
+    b.teleport(hx + 30, D5)
+    wait(0.5)
+    why = walk_to(b, 5, (hx + 4 - 480) / 48, limit=20)
+    ok &= check(why == "" and stairs_to(b, 4, at=hx) and carrying(b) == "lunch", "down the aft stairs with it", (why, her(b)))
+    solid = lambda sid: (b.eval(f"{S}.world.solids.find(t => t.id === '{sid}').zone.x") - 480) / 48
+    stack = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_towels_4')"
+    vac, dog = f"{S}.vacuums[0]", f"{S}.world.movers.find(m => m.def?.id === 'haz_dog_4')"
+    pillows = solid("climb_0")
+    why = walk_to(b, 4, pillows - 0.75, hops=[solid("haz_cart_4_182") + ONTO, pillows + ONTO],
+                  waits=[(171.2, f"{stack}.state === 'down'", 10)], limit=60)
+    ok &= check(why == "" and carrying(b) == "lunch", "to the pillows: onto the trolley, the towel stack let fall in front of her, onto the pillows and off", why)
+    # (The vacuum's round ends a metre forward of here: she waits for it to come at her, and hops it as it does.)
+    coming = f"(v => v.dir > 0 && {S}.player.x - v.sprite.x > 70 && {S}.player.x - v.sprite.x < 260)({vac})"
+    ok &= check(wait_js(b, coming, 40), "by the pillows she waits for the vacuum to come at her", b.eval(f"[{vac}.sprite.x, {vac}.dir, {S}.player.x]"))
+    robe = f"{S}.world.people.byId.haz_robe_4_1"
+    why = walk_to(b, 4, 130.8, live_hops=[(f"{vac}.sprite.x", 44)], limit=30)
+    turned = b.eval(f"(p => [p.aside, p.blocking, String(p.sprite.frame.name) === String(p.meta.back)])({robe})")
+    ok &= check(why == "" and carrying(b) == "lunch" and turned == [True, False, True],
+                "the vacuum hopped as it comes; the lady in her bathrobe has turned her back to the lunch", (why, turned, b.eval(f"{S}.lastMishap")))
+    why = walk_to(b, 4, 126.0, limit=20)
+    ok &= check(why == "" and carrying(b) == "lunch", "and she is by her", (why, b.eval(f"{S}.lastMishap")))
+    porter = f"(p => p.dir < 0 && p.x < {exact_x(61)})({S}.world.people.byId.haz_porter)"
+    why = walk_to(b, 4, 66.3, hops=[solid("haz_cart_4_90") + ONTO, solid("haz_water_4") + ONTO, solid("haz_bags_4") + ONTO],
+                  waits=[(72.5, porter, 40)], live_hops=[(f"({dog}.sag()?.x ?? -9999)", 30)], limit=120)
+    ok &= check(why == "" and carrying(b) == "lunch", "on to the officer as by the midship stairs", why)
+    b.tap("e")
+    end = now() + 14
+    while now() < end and "deck" not in save_list(b, "cards"):
+        wait(0.2)
+    ok &= check("deck" in save_list(b, "cards") and carrying(b) is None, "his lunch delivered: the Deck card", (save_list(b, "cards"), carrying(b)))
     return ok
 
 

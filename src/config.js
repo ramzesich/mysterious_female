@@ -510,7 +510,6 @@ export const MISHAPS = {
     breakfast: {},          // the breakfast stewardess's tray (deck 5)
     trolley: {},            // her room-service trolley, wheeled or parked at a door
     stewardess: {},         // the breakfast stewardess herself, her hands empty
-    robe: {},               // the lady in her bathrobe, standing in the corridor (deck 4)
     waiter: {},             // the Seven Seas' waiter on his round (deck 5)
     jet: {},                // the kid's water pistol (deck 11)
     light: {},              // the stage's swinging light

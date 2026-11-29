@@ -275,7 +275,7 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | The deck chair (`haz_deckchair`, `haz_wet`) | 11 | 7a; **7b unreachable** (it stands still) | face first onto it, she sleds on it | `scrape`, `creak`, `thump` | `region6` |
 | The porter's cart (`haz_porter`) | 4 | 8a, 8b, 8c, 8d | on her feet: bounced off his bags, pushed, tripped forward (the built fall), bounced off his back; in a jump onto his bags: draped over them (facing him) or sat on them and wheeled on (her back to him) | `cartBump`, `thump` | `region1`, `mishaps.porter` (the four on her feet, three jumps, his cart where it stood, his colours) |
 | The jogger (`haz_jogger`) | 6 | 9a, 9b, 9c, 9d | spun like a top, bowled back, shoved onto her belly, bounced off his back | `spin`, `thump`, `bellyFlop` | `region2`, `mishaps.jogger` |
-| The breakfast round (`haz_breakfast_5`; the lady in her robe) | 5 (4) | 10a to 10f | on her bottom by the tray; over the trolley, back off it, bounced off the stewardess; 10e the built fall | `crash`, `trolleyRattle`, `bellyFlop`, `thump` | `deck4`, `mishaps.breakfast` |
+| The breakfast round (`haz_breakfast_5`; the lady in her robe until 2026-11-29: she is a `passenger` now) | 5 (4) | 10a to 10f | on her bottom by the tray; over the trolley, back off it, bounced off the stewardess; 10e the built fall | `crash`, `trolleyRattle`, `bellyFlop`, `thump` | `deck4`, `mishaps.breakfast` |
 | The kid's jet (`npc_kid`, after `bb5`) | 11 | 11a, 11b | the wet gag (16's) | `jet`, `splashSmall`, `herSneeze` | `region6`, `mishaps.jet` |
 | The stage's light (`haz_lights`, after `bb3`) | 6 | 12a, 12b | 9a's spin, 9c's belly-flop | `bonk`, `spin`, `bellyFlop` | `region3`, `mishaps.light` |
 | The swinging doors (`haz_swing_*`) | 8 to 10 | 13a; **13b unreachable** (it hits her only facing it) | flat on the wall, sliding down it | `doorBang`, `thump`, `doorShut` | `region4` |
@@ -337,7 +337,7 @@ stairs and no lift come down to it.
 |---|---|---|---|---|
 | 112 | `room_laundry` | The laundry behind a green crew door (`rdr_laundry`, `cp_laundry`): washers, dryers, carts, steam, the chute's outlet coming down out of the ceiling over the cart heaped with towels (both generated, 2026-11-24), `tan_4_laundry` on a shelf, `amb_folder` folding towels | `room`; she lands here from the chute (`scn_chute`) | Drawn by hand |
 | 118-150 | `haz_vacuum_4` | The robot vacuum (built) | `loop(118, 150, 1.2)`; contact "Іііі!"; the dash shoves it spinning into a doorway for 6 s | Built |
-| 130 | `amb_robe` | A passenger in a bathrobe looking for the spa | `static`, turns a map | A character |
+| 130 | `haz_robe_4` (was `amb_robe`) | A passenger in a bathrobe looking for the spa | A standing line of one since 2026-11-29 (F8): bounced off (10f), cleared over the head, her back turned to a load, which she lets by | A character; her back view her character's own |
 | 156-162 | decor | Doors with vacation stickers (built) | | |
 | 165 | `room_store` | The dry store (`rdr_store`): shelves, `tan_4_store` in crates | `room` | Drawn by hand |
 | 182 | `haz_cart_4_182` | A standing room-service cart | Hop | Built |
@@ -1108,7 +1108,10 @@ midship stairs (`loads.midship`: the dog's lead, the cart, the water, the bags, 
 stairs it ended at deck 4's laundry cart** (144.9 m, 44 px: no take-off cleared it with a load; left so on the user's
 D1). **After their play (F8, 2026-11-29) two pillows stand in the cart's place** (`pillow-pair`, 145.0 m, 31 x 13 px:
 the lunch hops onto them and off; from them a jump reaches the feather's shelf, which now holds her only from above:
-it had been reached from the floor), `loads.pillows`. **The measure** (`tools/check_corridors.py --walks 4 5`): on her first walk along deck 5 the longest way
+it had been reached from the floor), `loads.pillows`. **And the lady in her bathrobe at 130 m turns her back to a load**
+(`haz_robe_4`, a standing line of one; she had spilled it every time): **the aft way passes too**, `loads.aft` (the
+trolley, the towel stack, the pillows, a wait for the vacuum to come at her and a hop, the lady's back, then as the
+midship way). **The measure** (`tools/check_corridors.py --walks 4 5`): on her first walk along deck 5 the longest way
 with nothing in it is 12.7 m (the host to the first plates; it was 26), a thing every 7 m from the forward stairs to
 near-catch 1. Hits: `wheel` 25a/25b, `mop` for the puddle, `passenger` for everyone standing or pacing
 (`region1.fill`).
