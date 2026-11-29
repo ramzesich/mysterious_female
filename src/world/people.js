@@ -58,7 +58,9 @@ export class People {
         const meta = this.meta[def.who];
         if (!meta) return null;            // not drawn yet
         const inside = def.route === 'inside';
-        const depth = !inside ? D.exterior + 0.135 : def.layer === 'behind' ? D.decor + 0.09 : def.layer === 'back' ? D.decor + 0.12
+        // (`under`: behind a counter the game draws itself, which is the decor's own picture: Restaurant Reservations'
+        // clerk, his head and shoulders over his desk.)
+        const depth = !inside ? D.exterior + 0.135 : def.layer === 'under' ? D.decor - 0.1 : def.layer === 'behind' ? D.decor + 0.09 : def.layer === 'back' ? D.decor + 0.12
             : def.layer === 'front' ? D.player + 0.02 : D.props + 0.05;
         // (`pose`: turned to us at a rail ("front"), or away, reading a wall ("back").)
         const sprite = s.add.sprite(def.x, def.y - (def.dy ?? 0), 'people', meta[def.pose] ?? meta.stand).setOrigin(0.5, 1).setDepth(depth);

@@ -583,7 +583,8 @@ export class Queue {
                 p.sprite.anims.stop();
                 p.sprite.setFrame(yields ? p.meta.back ?? p.meta.stand : p.meta.stand);
             }
-            if (!p.aside && !P.anim(p, 'idle')) p.sprite.setFrame(p.meta.stand);
+            // (`idle`: their own clip standing there: the cleaner mops.)
+            if (!p.aside && !P.anim(p, d.idle ?? 'idle')) p.sprite.setFrame(p.meta.stand);
             p.moving = 0;
             P.place(p);
             p.blocking = !p.aside;

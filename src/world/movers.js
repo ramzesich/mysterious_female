@@ -591,7 +591,9 @@ export class Mop {
             g.fillStyle(0x8fd3ff, 1).fillRect(x, y + 3 - h, 1, Math.max(1, 2 * h - 2));
             g.fillStyle(0x4d65b4, 1).fillRect(x, y + 1 + h, 1, 1);
         }
-        g.fillStyle(0xffffff, 1).fillRect(def.x0 + 14, y + 1, 6, 1).fillRect(def.x0 + 40, y + 2, 9, 1).fillRect(def.x0 + 58, y + 1, 4, 1);
+        // (Its glints, those that fall inside it: the swan's puddle is 29 px.)
+        g.fillStyle(0xffffff, 1);
+        for (const [dx, w, dy] of [[14, 6, 1], [40, 9, 2], [58, 4, 1]]) if (dx + w < def.x1 - def.x0 - 4) g.fillRect(def.x0 + dx, y + dy, w, 1);
         world.add([g]);
         this.t0 = null;
         this.state = 'dry';
@@ -601,6 +603,8 @@ export class Mop {
 
     // Where its round is at `time`: dry, then her mop over it (the tell), then wet.
     phase(time) {
+        // (`still`: a puddle nobody mops, wet for good: the Seven Seas' ice swan drips; part 11's third round, 37.)
+        if (this.def.still) return ['wet', Infinity];
         const dry = MOP.dryS * 1000, tell = MOP.tellS * 1000, all = dry + tell + MOP.wetS * 1000;
         const e = (((time - (this.t0 ?? time)) % all) + all) % all;
         return e < dry ? ['dry', e / dry] : e < dry + tell ? ['tell', (e - dry) / tell] : ['wet', all - e];
@@ -1344,7 +1348,10 @@ export class Roller {
         // (Its handle pulled up: the one she rides in her gag, 6b, cut from that picture.)
         // (`look`: another colour of it, its world picture and her gags with it: deck 5's red, tools/recolour_suitcase.py.)
         this.sprite = s.add.image(def.x0, def.y, 'things', this.car ? 'toy-buggy' : this.ball ? Roller.ballFrame(def.look, 0)
-                                  : def.look ? `suitcase-rolling-${def.look}` : 'suitcase-rolling').setOrigin(0.5, 1).setDepth(D.props + 0.03);
+                                  : def.look ? `suitcase-rolling-${def.look}` : 'suitcase-rolling').setOrigin(0.5, 1)
+            // (The boy's car passes in front of him: he stands back at the wall, not in her way, the user, 2026-11-29: "the
+            // car has to obscure him as it passes, because now he is in the background". The people are at props + 0.05.)
+            .setDepth(D.props + (this.car ? 0.07 : 0.03));
         this.way = 1;               // (the car's: the way it is driven)
         this.haltUntil = 0;
         world.add([this.sprite]);

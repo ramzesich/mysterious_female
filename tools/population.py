@@ -454,10 +454,13 @@ PEOPLE = {
     # Region 1, deck 5.
     "riv_rope": dict(at=(5, 81.05), who="rival", face=-1, idle="idle", until="region:2"),
     "amb_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind"),
-    "blk_photographer": dict(at=(5, 87.9), who="photographer", face=1, idle="idle", until="region:3"),
-    "amb_poser_him": dict(at=(5, 90.35), who="gentleman", face=-1, idle="idle", until="region:3"),
-    "amb_poser_her": dict(at=(5, 91.25), who="lady", face=-1, idle="idle", until="region:3"),
-    "blk_cleaner": dict(at=(5, 106.1), who="cleaner", face=1, idle="mop", until="region:3"),
+    # (The photographer, the lady he photographs and the cleaner stand in her way since 2026-11-29, each a standing line
+    # of one: `haz_photo_5`, `haz_posed_5`, `haz_cleaner_5` in `QUEUES`. The gentleman who posed with the lady is gone:
+    # the user, "one of the people, whom he photographs, should go".)
+    # Restaurant Reservations (part 11's third round, 35): a wife books a table, her back to us, a clerk behind the
+    # desk; her husband paces with his phone, `haz_pacer_5` in `QUEUES`.
+    "amb_res_wife": dict(at=(5, 139.55), who="res_wife", pose="back"),
+    "amb_res_clerk": dict(at=(5, 141.05), who="res_clerk", face=-1, layer="under"),
     # (He serves the two diners' tables, 2 and 4, and clears them on his next round, the way he faces each: forward
     # at table 2, aft at table 4 (`serve`: the table's m, his facing; `WAITER` in src/config.js; his clip
     # assets/ship/waiter/). Bumped into: she bounces off him and sits, as off the lady in her bathrobe, 10f, and he
@@ -466,7 +469,8 @@ PEOPLE = {
     "haz_waiter": dict(at=(5, 172), who="waiter", face=1, walk=(170.2, 192.2, 1.5, "serve"), serve=[(175.4, -1), (184.2, 1)],
                        hold="serve", end_ms=900, touch=("scare", 22, 56, "waiter"),
                        carry=[("@tray", 9, 42, True), ("@load-cloche", 9, 45, True)]),
-    "amb_host": dict(at=(5, 205.3), who="maitre", face=-1, idle="idle", layer="back"),
+    # (The Seven Seas' host stands in her way since 2026-11-29, the user: "Yes, the host is an obstacle too":
+    # `haz_host_5` in `QUEUES`.)
     "amb_chef_7s": dict(at=("galley", 182), who="chef", face=-1, idle="idle"),
     # Diners (drawn seated, each on a chair of their own, in a dining chair's place at a table).
     # (The diners on the restaurants' own chairs, 2026-11-26, sat as her husband sits at his table: the back 1 px in front
@@ -805,6 +809,12 @@ SOLIDS = {
     # the dolly as tall as the service cart: a load lands on it.
     "haz_bag_5": (5, 84.6, "thing:cabin-bag"),
     "haz_wine_5": (5, 148.2, "thing:wine-crates"),
+    # (Part 11's third round, the stretches still empty, 38, 40, 41; the user, 2026-11-29: "all". Things that cannot
+    # hit a load, on the lunch's ways: clean table linen on a dolly in deck 5's aft lobby, come up by the lift; crates
+    # of bottled water for the cabins on deck 4; bags waiting for the porter by deck 4's forward lift.)
+    "haz_linen_5": (5, 195.2, "thing:linen-dolly"),
+    "haz_water_4": (4, 84.6, "thing:water-crates"),
+    "haz_bags_4": (4, 78.3, "thing:porter-bags"),
 }
 # Things the dash goes through: id: (deck or room, m or x, [(atlas piece, dx, dy)]).
 BREAKABLES = {
@@ -960,7 +970,11 @@ FLASH = (6, 132.45, 134.75, 6)
 FLASHES = [FLASH, (5, 88.4, 90.2, 6, {"until": "region:3", "lamp": (88.19, 55)})]
 # Part 11's third round (18): the cleaner's wet floor. id: (deck, from m, to m, the cleaner whose mop is its tell[,
 # {"until"}]): she turns round and mops the strip behind her, it shines wet, it dries (`MOP` in src/config.js).
-MOPS = {"haz_mop_5": (5, 103.7, 105.3, "blk_cleaner", {"until": "region:3"})}
+# (The cleaner is the standing line `haz_cleaner_5`'s one, in her way: the user, 2026-11-29. `haz_puddle_5`: the Seven
+# Seas' ice swan drips, a puddle in front of it that nobody mops, `still`: 37 of the third round; 29 px, half a load's
+# hop.)
+MOPS = {"haz_mop_5": (5, 103.7, 105.3, "haz_cleaner_5_1", {"until": "region:3"}),
+        "haz_puddle_5": (5, 177.0, 177.6, None, {"still": True})}
 # The promenade's porthole where two black ears show once (`bb_glimpse_window`): m, px up.
 GLIMPSE_WINDOW = (168.3, 72)
 
@@ -1125,6 +1139,16 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # frames at 8 a second were 2.4 times too fast, and slowed to match they would crawl.)
           "haz_stroll_5": (5, 93.0, 97.5, 0.5, ["atriumwoman", "railman"],
                            {"gaps": [48, 172], "roam": [[0, 101, 0.5], [115, 216, 0.44]], "bounce": True, "until": "flag:lunch", "slide": 4.5}),
+          # (Those who stood on deck 5 and did nothing, in her way since 2026-11-29, the user: "I wanted to turn them
+          # into an obstacle ... the cleaning lady ... and basically all who were standing there": each a standing line
+          # of one (`stand`): over their head she is clear, a load near and they turn their back, her cry turns them.
+          # Tried in the running game first, docs/part-11-round-3/standing_proto.py: two hops in a row over the
+          # photographer and the lady, the flash between them; the cleaner by her wet floor.)
+          "haz_photo_5": (5, 87.9, 88.1, 0, ["photographer"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "until": "region:3"}),
+          "haz_posed_5": (5, 90.4, 90.6, 0, ["lady"], {"stand": True, "gaps": [0], "bounce": True, "face": -1, "until": "region:3"}),
+          "haz_cleaner_5": (5, 106.1, 106.3, 0, ["cleaner"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "idle": "mop",
+                                                             "until": "region:3"}),
+          "haz_host_5": (5, 205.3, 205.5, 0, ["maitre"], {"stand": True, "gaps": [0], "bounce": True, "face": -1}),
           "haz_line_5": (5, 111.8, 123.0, 0.3, ["agent", "line_a", "line_b", "line_c"],
                          {"browse": [[10, 120, 0.5, 72], [163, 264, 0.46, 221], [288, 379, 0.52, 317], [403, 518, 0.44, 490]], "bounce": True, "slide": 4.5})}
 # Room-service trays left on a hallway's floor (`haz_trays`): id: (deck, from m, to m, the "Do Not

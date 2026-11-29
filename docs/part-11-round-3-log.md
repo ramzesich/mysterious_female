@@ -21,18 +21,23 @@ build, its play.
 | 6 | The buffet (34): mock-up, build, play | |
 | 7 | The close: the documents, `main` taken in, the merge on the user's word | |
 
-**What the next step needs** (step 3 is under way; its preview and a question about the standing people were shown
+**What the next step needs** (step 3 is under way: its first build is in the game, two clips shown as GIFs
 2026-11-29):
 
-- **Decided by the user:** the poster P1, the sailing boat (**placed**, 122.0 m); things 35 to 41 "all"; the aft way's
-  dead end D1 (left as it is).
-- **Awaited:** their look at step 2b in the game (`?play&at=atrium-floor`); their answers on the standing people as
-  obstacles (below, "The standing people as obstacles": which of the photographer's two stays, the host standing or
-  walking, the cleaner, the boy, La Cucina's waiter left out) and on 36 (the bottle or the cheese wheel).
-- **Then:** the clips (the pacer's walk with his phone, the host's walk, the rolling thing's turn) as GIFs over their
-  spots; the build of 35 to 41 and of the standing obstacles chosen; the play.
-- The art so far: `assets/source/things/tries/step3/`, `assets/source/people/tries-step3/` (ids below); the preview
-  `docs/part-11-round-3/step3-preview.png` (`step3_preview.py`).
+- **Built and in the game** (below, "Step 3, the first build"): the photographer, the lady (the gentleman gone), the
+  cleaner and the Seven Seas' host stand in her way; the swan's puddle (37); the linen (38), the water (40), the bags
+  (41); the wife and the clerk of 35; the car in front of the boy; the fourth poster.
+- **Awaited:** the user's word on the two clips (`docs/part-11-round-3/clips/pacer-walk.gif`, `wheel-rolls.gif`); then
+  the husband placed (`QUEUES` `haz_pacer_5`: 135.2 to 138.6 m, `roam`, `bounce`, `slide` 4.5; the cast's `res_pacer`
+  is built with his `walk`) and the wheel (`ROLLERS` with a `thing` of its own, its sixteen pictures from
+  `assets/source/things/tries/step3/wheel/` into `assets/source/things/`, `OWN_COLOURS`, `Roller`'s frame by the px
+  rolled as the gym balls', 25a and 25b), their tests, and the play of the whole step in the game.
+- **39** (the host walking a beat) is not built: the user made him a standing obstacle ("Yes, the host is an obstacle
+  too"); the beat stays on offer.
+- **Decks 6, 7 and 10:** those who stand there become obstacles too, each checked first as deck 5's were (§7f, "Those
+  who stand in her way").
+- The step's close then: `GAME_DESIGN.md` (§5.8, §6.1.3), `docs/population.md` (deck 4's and deck 5's rows, §2.9),
+  `CLAUDE.md` (the lessons), `docs/start-links.md` if a place is added, the memory.
 - The worktree's game is served by `python tools/serve.py 8002` in `../mysterious_female-fill` (a background task of
   two hours at the most: say so when it stops).
 
@@ -52,6 +57,7 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 | 7 | 2026-11-29, deck 5's play | Deck 5 aft of the car; deck 4 with the lunch | "After it, moving aft, there are still long empty stretches. Deck 4, when I come back with the lunch, is also very empty. If that's not addressed further in our plan, it should be." | The plan | **Open: not in the plan (deck 4 is not in the round; deck 5's floor at 159.5 to 164.5 and 203.5 to 218 m was kept free for the people's review). An addition to §7f to be proposed** |
 | 8 | 2026-11-29, deck 5's second play | The Seven Seas' waiter, thrown a tangerine (a screenshot) | "the sign on the wall started to show through his head" | Anyone who stands aside (the same code) | Someone standing aside went 0.2 back in depth, under the props' own depth, so the pantry's plate was drawn over him. `ASIDE_BACK` 0.045: behind the other people, never behind what hangs on the wall. Seen in the game |
 | 9 | 2026-11-29, deck 5's second play | The walks of the people added (the two strolling, the four at the posters) | "The walk animation of the people you added looks faster than their actual movement" | Those six | Their planted foot slides 4.5 px a frame (measured in all six clips): at 0.3 m/s and 8 frames a second the clip ran 2.4 times too fast. They walk at 0.44 to 0.52 m/s now and the clip is played at the pace they move at (Queue's `slide`, `pace()`) |
+| 11 | 2026-11-29, step 3 | 20, the boy with the remote, left not in her way | "Leave him, but the car has to obscure him as it passes, because now he is in the background" | The boy and his car | The car is drawn in front of him (`Roller`: the car at props + 0.07, the people at + 0.05). Seen in the game |
 | 10 | 2026-11-29, deck 5's second play | 21, La Cucina's flame | "Decrease the delay between the pasta flames" | That flare only | Every 4 s (it was 6, the grills'). The number is the user's to tune |
 
 ## The user's words, as given
@@ -89,6 +95,11 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
   should go. I also wanted to turn into obstacles the cleaning lady, the greeting person at the restaurant, and
   basically all who were standing there. Just let's check that this change still doesn't break the routes with loads,
   or at all. If it does, let's discuss our options."
+- 2026-11-29, to the check: "1. The lady 2. Show me a screenshot, without it it is hard to understand who we are
+  talking about 3. An obstacle too, I will judge in the game 4. Leave him, but the car has to obscure him as it passes,
+  because now he is in the background 5. Yes 6. A wheel of parmesan 7. Yes, but that will need the same checks. Write
+  those to the plan, we'll do the checks in accordance with their relevant steps." Then, shown the host in the game:
+  "Yes, the host is an obstacle too".
 - 2026-11-29, after I had said "safe to compact" at the preview's commit: "Now give me the link to test it in the game,
   as we agreed, at the end of each step"; then: "We have a misunderstanding. Nothing is placed in the game yet, so why
   do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed
@@ -521,3 +532,32 @@ than 42 px up; with a load within 62 px they turn their back and she passes; her
   (behind it now, his head over the counter; the desk's flags cross his face: he goes a little aft in the build); the
   rolling thing was hidden behind her (shot from further forward).
 
+### Step 3, the first build (2026-11-29)
+
+- **Those who stand in her way** (`QUEUES`, each a standing line of one: `stand`, `bounce`): `haz_photo_5` (the
+  photographer, 87.9 m), `haz_posed_5` (the lady, 90.4 m; the gentleman is out of `PEOPLE`), `haz_cleaner_5` (106.1 m,
+  her `mop` clip as her idle: `Queue`'s `idle`; the mop's `who` is `haz_cleaner_5_1`), all three until region 3;
+  `haz_host_5` (the maître d', 205.3 m; his back view fetched, it had not been kept). Out of `PEOPLE`:
+  `blk_photographer`, `amb_poser_him`, `amb_poser_her`, `blk_cleaner`, `amb_host`. La Cucina's waiter and the boy are
+  left as they were.
+- **37:** `haz_puddle_5` (`MOPS`, `still`: wet for good, nobody mops), 177.0 to 177.6 m, 29 px.
+- **38, 40, 41:** `haz_linen_5` (195.2 m), `haz_water_4` (84.6 m), `haz_bags_4` (78.3 m): `SOLIDS`, their pictures
+  `linen-dolly`, `water-crates`, `porter-bags` in `assets/source/things/`, in their own colours.
+- **35's two:** `amb_res_wife` (139.55 m, her back to us), `amb_res_clerk` (141.05 m, at his desk's aft end; a new
+  layer `under`, behind a counter the game draws itself); the cast's `res_pacer`, `res_wife`, `res_clerk` (`BY_HAND`:
+  his lectern cut out of his side view). Heads against the ruler: 61, 60, 60 px tall, their chins on her line.
+- **The boy's car** in front of him (correction 11).
+- **Seen in the game:** `docs/part-11-round-3/step3-look.png` (`step3_look.py`). Mended after the first look: the clerk
+  stood in front of his desk.
+- **Tests:** `region1.fill` (new: the lines of one and the gentleman gone; two hops over the photographer and the lady;
+  into the photographer 10f; the floor dry and a hop over the cleaner; with the lunch they turn their backs; a hop over
+  the host; onto the puddle 1, hopped nothing), `loads` (onto the linen, the puddle hopped), **`loads.midship`** (new:
+  the lunch's second way, down the midship stairs and along deck 4: the lead, the cart, the water, the bags, the
+  porter), `boot`, `highlight`, `deck4`, `lang`, `region1`, `mishaps`, `dash`, `throw`, `region2`, `deck3` pass (34
+  scenarios); `check_overlaps.py` 0; `check_corridors.py` NEW: 0.
+- **The clips, shown, not placed:** the husband's walk (`animate_character`, skeleton-v3, template `walking`, east,
+  `arm_swing` 0 so that his phone stays at his ear: it does in all six frames; group `29d5fbfc`, 3 generations; 61 px in
+  five frames, 59 in one) as `clips/pacer-walk.gif`; the wheel of parmesan, sixteen pictures by rule from the generated
+  disc (its outline, rim and shading still; its ring of dots and its label drawn again at each angle:
+  `step3_clips.py`), as `clips/wheel-rolls.gif`, `clips/wheel-frames.png`.
+- **Spent on step 3 so far:** 58 generations (five things 25, three people 30, a walk 3).

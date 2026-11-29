@@ -7698,8 +7698,8 @@ def scenario_region1__fill(b):
     # 18: the wet floor.
     mop = mv("haz_mop_5")
     b.teleport(exact_x(102.9), D5)
-    ok &= check(wait_js(b, f"{mop}.state === 'tell'", 9) and b.eval(f"{W}.people.byId.blk_cleaner.sprite.flipX"),
-                "the tell: the cleaner turns round to the strip and mops it", b.eval(f"[{mop}.state, {W}.people.byId.blk_cleaner.sprite.flipX]"))
+    ok &= check(wait_js(b, f"{mop}.state === 'tell'", 9) and b.eval(f"{W}.people.byId.haz_cleaner_5_1.sprite.flipX"),
+                "the tell: the cleaner turns round to the strip and mops it", b.eval(f"[{mop}.state, {W}.people.byId.haz_cleaner_5_1.sprite.flipX]"))
 
     def onto_wet():
         b.teleport(exact_x(102.9), D5)
@@ -7715,8 +7715,67 @@ def scenario_region1__fill(b):
     ok &= check(b.eval(f"!{S}.lastMishap") and b.state()["mode"] == "play", "standing on it wet: nothing")
     b.teleport(exact_x(102.9), D5)
     wait_js(b, f"{mop}.state === 'dry' && {mop}.phase({S}.time.now)[1] < 0.3", 9)
-    s = hold_until(b, "right", lambda q: q["x"] >= exact_x(106.0), 3)
-    ok &= check(b.eval(f"!{S}.lastMishap") and s["x"] >= exact_x(106.0), "run over it dry: nothing", b.eval(f"{S}.lastMishap"))
+    # (To the strip's aft end: the cleaner stands in her way 0.8 m on, since 2026-11-29.)
+    s = hold_until(b, "right", lambda q: q["x"] >= exact_x(105.3), 3)
+    ok &= check(b.eval(f"!{S}.lastMishap") and s["x"] >= exact_x(105.3), "run over it dry: nothing", b.eval(f"{S}.lastMishap"))
+
+    # Those who stood there and did nothing stand in her way (the user, 2026-11-29): the photographer, the lady he
+    # photographs (the gentleman is gone), the cleaner. Over their heads she is clear; run into, 10f; a load near and
+    # they turn their backs.
+    P = f"{W}.people.byId"
+    ok &= check(b.eval(f"!{P}.amb_poser_him && !{P}.amb_poser_her && !!{P}.haz_posed_5_1?.on && !!{P}.haz_photo_5_1?.on && !!{P}.haz_cleaner_5_1?.on"),
+                "the photographer, the lady and the cleaner are lines of one; the gentleman is gone")
+    b.eval(f"{W}.story.flashOf?.forEach(q => {{ q.at = {S}.time.now + 60000; }})")
+    b.teleport(exact_x(85.9), D5)
+    wait(0.4)
+    b.eval(f"{S}.lastMishap = null")
+    why = walk_to(b, 5, 91.8, hops=[87.9 - 50 / 48, 90.4 - 50 / 48], limit=12)
+    ok &= check(why == "" and b.eval(f"!{S}.lastMishap"), "a hop over the photographer and a hop over the lady, one after the other: past both", (why, b.eval(f"{S}.lastMishap")))
+
+    def into_photographer():
+        b.teleport(exact_x(86.4), D5)
+        wait(0.3)
+        b.key("right", True)
+        wait(1.2)
+        b.key("right", False)
+    ok &= both(b, "run into the photographer (10f)", into_photographer, "10f", "^gag-cart-bounce")
+    b.teleport(exact_x(102.9), D5)
+    wait_js(b, f"{mop}.state === 'dry' && {mop}.phase({S}.time.now)[1] < 0.2", 9)
+    b.eval(f"{S}.lastMishap = null")
+    why = walk_to(b, 5, 107.6, hops=[106.1 - 50 / 48], limit=12)
+    ok &= check(why == "" and b.eval(f"!{S}.lastMishap"), "her floor dry: over it and a hop over the cleaner", (why, b.eval(f"{S}.lastMishap")))
+    b.teleport(exact_x(91.9), D5)
+    wait(0.3)
+    b.eval(f"{W}.carryBox.take('lunch'); {S}.lastMishap = null")
+    wait(0.3)
+    why = walk_to(b, 5, 86.6, limit=12)
+    backs = b.eval(f"[{P}.haz_posed_5_1.aside, {P}.haz_photo_5_1.aside]")
+    ok &= check(why == "" and carrying(b) == "lunch", "with the lunch: the lady and the photographer turn their backs and she is by", (why, carrying(b), backs))
+    b.eval(f"{W}.carryBox.drop()")
+    b.eval(f"{W}.story.flashOf?.forEach(q => {{ q.at = {S}.time.now + 1500; }})")
+    # The Seven Seas' host, the same (the user: "Yes, the host is an obstacle too").
+    b.teleport(exact_x(203.2), D5)
+    wait(0.4)
+    b.eval(f"{S}.lastMishap = null")
+    why = walk_to(b, 5, 207.0, hops=[205.3 - 50 / 48], limit=10)
+    ok &= check(why == "" and b.eval(f"!{S}.lastMishap") and b.eval(f"!{P}.amb_host && !!{P}.haz_host_5_1?.on"),
+                "a hop over the Seven Seas' host", (why, b.eval(f"{S}.lastMishap")))
+
+    # 37: the ice swan's puddle (the wet floor's code, wet for good).
+    pud = mv("haz_puddle_5")
+
+    def onto_puddle():
+        b.teleport(exact_x(175.6), D5)
+        wait(0.3)
+        b.key("right", True)
+        wait(0.9)
+        b.key("right", False)
+    ok &= both(b, "run onto the swan's puddle (1)", onto_puddle, "1", None)
+    b.teleport(exact_x(175.6), D5)
+    wait(0.3)
+    b.eval(f"{S}.lastMishap = null")
+    why = walk_to(b, 5, 178.6, hops=[177.3 - 44 / 48], limit=10)
+    ok &= check(why == "" and b.eval(f"!{S}.lastMishap") and b.eval(f"{pud}.state") == "wet", "hopped: nothing; it never dries", (why, b.eval(f"{pud}.state")))
 
     # 17: the flash.
     b.teleport(exact_x(89.3), D5)
@@ -7854,8 +7913,9 @@ def scenario_loads(b):
     coming = f"(c => c.way > 0 && {S}.time.now >= c.haltUntil && c.x > {exact_x(128.6)} && c.x < {exact_x(130.6)})({car})"
     dry = f"(q => q.state === 'dry' && q.phase({S}.time.now)[1] < 0.7)({mop})"
     why = walk_to(b, 5, (hx + 4 - 480) / 48, limit=240, excuse=["haz_waiter"],
-                  hops=[(x - 480) / 48 + HOP for x in plates] + [solid("haz_wine_5") + ONTO, solid("haz_bag_5") + ONTO],
-                  waits=[(160.9, lull, 20), (132.9, coming, 20), (106.0, dry, 12)], live_hops=[(f"{car}.x", 44)])
+                  hops=[(x - 480) / 48 + HOP for x in plates] + [solid("haz_wine_5") + ONTO, solid("haz_bag_5") + ONTO, solid("haz_linen_5") + ONTO,
+                        177.3 + HOP],
+                  waits=[(160.9, lull, 20), (132.9, coming, 20), (106.9, dry, 12)], live_hops=[(f"{car}.x", 44)])
     ok &= check(why == "" and carrying(b) == "lunch",
                 "the lunch along deck 5 to the forward stairs' head: the plates hopped, the waiter asked aside, the flame waited out, onto the wine, "
                 "the car hopped, the line and the strollers letting her by, the wet floor waited out, onto the bag", why)
@@ -7869,6 +7929,38 @@ def scenario_loads(b):
     while now() < end and "deck" not in save_list(b, "cards"):
         wait(0.2)
     ok &= check("deck" in save_list(b, "cards") and carrying(b) is None, "his lunch delivered: the Deck card", (save_list(b, "cards"), carrying(b), her(b)))
+    return ok
+
+
+def scenario_loads__midship(b):
+    """1b, the lunch by its second way (the user, 2026-11-29: "at least two ways should still be manageable"): down the
+    midship stairs and forward along deck 4 to the gangway's officer. On the way: the dog's lead (a hop where it sags),
+    the cart at 90 m (onto it), the water crates (onto them), the bags by the lift (onto them), the porter (a wait).
+    (The third way, down the aft stairs, ends at deck 4's laundry cart with a load: left so, the user's D1.)"""
+    S = MS
+    b.open("?reset&play&at=pass5&did=bb1", start=None)
+    wait(1.0)
+    why = walk_to(b, 5, 249.1)
+    b.tap("e")
+    wait(0.4)
+    ok = check(why == "" and carrying(b) == "lunch", "the lunch in her hands", (why, carrying(b)))
+    (fx, fy), (hx, hy) = flight_feet("stairs-midship-4-5")
+    b.teleport(hx + 30, D5)
+    wait(0.5)
+    why = walk_to(b, 5, (hx + 4 - 480) / 48, limit=20)
+    ok &= check(why == "" and stairs_to(b, 4, at=hx) and carrying(b) == "lunch", "down the midship stairs with it", (why, her(b)))
+    dog = f"{S}.world.movers.find(m => m.def?.id === 'haz_dog_4')"
+    solid = lambda sid: (b.eval(f"{S}.world.solids.find(t => t.id === '{sid}').zone.x") - 480) / 48
+    porter = f"(p => p.dir < 0 && p.x < {exact_x(61)})({S}.world.people.byId.haz_porter)"
+    why = walk_to(b, 4, 66.3, hops=[solid("haz_cart_4_90") + ONTO, solid("haz_water_4") + ONTO, solid("haz_bags_4") + ONTO],
+                  waits=[(72.5, porter, 40)], live_hops=[(f"({dog}.sag()?.x ?? -9999)", 30)], limit=90)
+    ok &= check(why == "" and carrying(b) == "lunch",
+                "along deck 4 to the officer: the lead hopped, onto the cart, the water and the bags, the porter waited out", why)
+    b.tap("e")
+    end = now() + 14
+    while now() < end and "deck" not in save_list(b, "cards"):
+        wait(0.2)
+    ok &= check("deck" in save_list(b, "cards") and carrying(b) is None, "his lunch delivered: the Deck card", (save_list(b, "cards"), carrying(b)))
     return ok
 
 

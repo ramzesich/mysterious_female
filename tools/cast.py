@@ -128,6 +128,11 @@ CAST = {
     "line_b": ("49dc1a1c-ca8f-4fb2-9644-088eca645cb9", {"idle": 4, "walk": 8}, {}),
     "line_c": ("7bb38918-97be-42d1-b0a6-8e22c2e7003f", {"idle": 4, "walk": 8}, {}),
     "rc_boy": ("28472c07-7e5f-45f6-aa1e-e77a258dfe88", {"idle": 4}, {"scale": 0.72}),
+    # Restaurant Reservations (part 11's third round, 35): the husband who paces with his phone at his ear, his wife at
+    # the desk, the clerk behind it (the generator drew him a lectern: cut out of his pictures by hand, `BY_HAND`).
+    "res_pacer": ("fbc74ef3-b4ee-481b-a278-b91014b747ae", {"walk": 8}, {}),
+    "res_wife": ("da4792f5-ed14-4951-8cb6-13b3a81d230f", {}, {}),
+    "res_clerk": ("07b42d6c-ff19-487a-b687-e75125f493f0", {}, {}),
     # La Cucina's waiter at his cheese trolley (21): one picture of the two and a PixMiniMax clip of it, by hand
     # (`BY_HAND`; assets/source/people/cucina_waiter-raw/README.md). No character.
     "cucina_waiter": ("", {"flourish": 10}, {}),

@@ -1335,6 +1335,29 @@ and previewed as the nine were. And of the people who bounce her beside those wh
 between the NPC's that are passable and the NPC's that are not": a way of telling them apart is chosen from mock-ups
 after deck 5's step is closed (`docs/part-11-round-3-log.md`, step 2b).
 
+**Those who stand in her way (the user, 2026-11-29).** Of deck 5's people who stood in her lane and did nothing: "I
+wanted to turn them into an obstacle ... the cleaning lady, the greeting person at the restaurant, and basically all
+who were standing there. Just let's check that this change still doesn't break the routes with loads, or at all."
+Checked in the running game before anything was built (`docs/part-11-round-3/standing_proto.py`; the numbers in the
+log), then built: the photographer and the lady he photographs (the gentleman who posed with her is gone: "one of the
+people, whom he photographs, should go"), the cleaner, the Seven Seas' host. Each is a standing line of one: over their
+head she is clear, run into she bounces off (10f), a load near and they turn their back, her cry turns them. Left as
+they were: the boy with the remote (his car passes in front of him) and La Cucina's waiter (his pan is beside him).
+**On decks 6, 7 and 10 the same holds** (asked: "Yes, but that will need the same checks. Write those to the plan,
+we'll do the checks in accordance with their relevant steps"). **So each of those walks' steps begins with these
+checks, in the running game, for every person standing in her lane there, and the user is told what they give before
+any of them is made an obstacle:**
+
+1. A hop over them hands free, a sweep of take-offs both ways (one person: 40 to 76 px short clears).
+2. Two of them near each other, or one by another thing: the pair walked with real keys both ways, every pair of
+   take-offs, and with whatever goes off between them (a flash, a puff).
+3. One beside a timed floor or a mover: where she lands, in each of its states.
+4. Every load whose way they are on, walked past them (they turn their backs within 62 px).
+5. What is within a metre and a half of them that she steps out of or stops at: a stairs' head, a lift, a door, a
+   checkpoint; and the things on the way from the last checkpoint.
+6. Whether their picture can turn its back (a back view), and what they hold or do that a hop over them would go
+   through (a flame, a tray).
+
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
 order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the user plays from the start to near-catch
 1 and back with the lunch. Then deck 6 (28, N2, 22, 29, N3, 30, and 33), and a stop. Then deck 7 (31, 23, 32) and

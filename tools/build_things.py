@@ -158,6 +158,7 @@ OWN_COLOURS = {"massage-gun", "plant-pot", "massage-pad", "robot", "splash-pillo
 # (The gym's balls, every frame of their roll: tools/build_gym_ball.py.)
 OWN_COLOURS |= {f"gym-ball-{c}-{i:02d}" for c in ("purple", "blue") for i in range(32)}
 # (Part 11's third round, deck 5, 2026-11-29: generated at their size with the game's own props as their style, approved as drawn.)
+OWN_COLOURS |= {"linen-dolly", "water-crates", "porter-bags"}     # (part 11's third round, 38, 40, 41)
 OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}     # (`rc-car` is Bumbot's own toy car, a thing to find)
 # Pictures kept on their whole canvas, not trimmed to what is drawn: the half of a thing drawn behind her that must stand
 # where its front half stands (the fort's tunnel openings' dark, `pillow-fort-back`, and the fort itself, cut to one box: 2026-11-27).
