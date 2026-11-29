@@ -1380,6 +1380,65 @@ any of them is made an obstacle:**
   jogger in 9b and 9c (`jogGag`'s `his`); look for any other person a gag or a scene marks `busy` on the deck being
   filled, each step.
 
+**Deck 4 filled (the user, 2026-11-29; the round's step 3b: after the nine findings, before the analysis of decks 4
+and 5 and before deck 6; "The plan is approved, update the document").** After playing deck 4 again: "Deck 4 still
+feels very much empty, both directions. At the left/forward end there's a washed guy, who serves no purpose. Walking
+right, there are long empty stretches, the corridors feel really empty. The next step is to propose a well-thought plan
+to fill the deck 4 with variety of engaging obstacles, making it fun to play. Right now it is very boring. We still
+need not break any carry paths or progression in any manner. PixelLab generations are welcome. Variety is welcome. For
+example, let's make the left/forward end guy an obstacle. Make our first bump into him triggering him showing us some
+hint on his map, or suggest other interesting options." **Measured** (the data, the measure, the deck shot end to end
+from the running game): the corridor runs 23.3 to 251.3 m; fourteen things in her way, six of them a standing thing to
+hop; nothing in her way from 183.1 to 218.9 m (36 m), 146.1 to 167.5 (21 m), 171.7 to 180.9 and 239.2 m to the end; the
+first vacuum's round is 25 m and the screen shows 10; a hit anywhere on the deck comes back at the gangway's door
+(72 m) until region 4. Loads: the lunch 66.2 to 195.3 m (three ways down), the pills 231.6 to 195.3 m.
+
+**The user's words on the proposal.** To its six questions: "1. T1 2. M2, one secret, but not as obvious as the
+feather which we meet on our way in any case. It can be something that's hidden, and not necessarily on the same deck.
+3. Good idea, in 4. Both 5. Add one live thing 6. No, all good". Then, of the secret, of 48 (which could not be as
+first described) and of the live thing: "I like the Library bookcase idea, but don't show the nook. Circle the book
+that opens the nook. Let's take 48b. Yes, let's do the steward restocking minibars as you offered. The plan is
+approved, update the document."
+
+| # | Where | What | Its kind (the code reused) | With a load | A hit |
+|---|---|---|---|---|---|
+| 42 | Deck 4, the forward end, 24.1 to 27.6 m | **The lost tourist looks for his cabin** (`amb_lost`, who stood there washed, walked through). He paces with his map and stops at the cabin door (24.9 m) with his back to us, out of her way; walking, he bounces her; over his head she is clear. **His first bump (the user's idea):** she bounces off and sits; he lowers the map and holds it out to her; its close-up, as a thing found has; she gets up where she sat, no checkpoint that once. **What the map shows (the user): the Library's bookcase with the one book that opens the nook circled; the nook itself is not shown** | `QUEUES` `browse`, `bounce`; `world.closeup`; `down.holds` | None comes here | The bounce (10f); the first time none |
+| 43 | Deck 4, 137.5 m, inside the first vacuum's round | **A rail of pressed uniforms** from the laundry, parked in the corridor: she wades through the clothes at half her speed, they swing, drawn in front of her; the vacuum passes under it. Not solid ("Good idea, in") | The balloons' `wading` | Wades, nothing spilt | None of its own; caught wading by the vacuum, its ride |
+| 44 | Deck 4, the cabin doors at 151.5 and 155.5 m | **A pillow fight at bedtime:** two kids in pyjamas, each in a cabin's doorway, lob a pillow to each other across her lane. Her cry: both duck | `PillowSiege` without the castle (its own peak and flight), `People.doorway` | She waits for it to land | 26 as built (the pillow on her head, the thrower cheers) |
+| 45 | Deck 4, 172.4 to 180.4 m | **A steward behind a pile of towels**, between the trolley (182 m, built) and the cabins: clean ones in, used ones out, so the pile is in his arms both ways. He stops at the doors at 179.5 and 175.5 m with his back to us; walking, he bounces her; no hop over him (his pile) | `QUEUES` `browse` with two stops, `bounce`, no `over` | He turns his back, as every such walker | The bounce (10f) |
+| 46 | Deck 4, 188.3 m | **A pipe under test:** a plumber with his wrench at a valve on the wall (189.5 m, out of her way), a ceiling panel open; each time he opens the valve water gushes from the panel, about 1.6 s of every 4.5, his arm its tell | `SPRINKLERS` with a person as its tell | She waits it out | 16 as built (drenched, a sneeze, she squelches back) |
+| 47 | Deck 4, the crew cabin door at 207.7 m | **Late for his watch:** the door flies open, a young officer half dressed looks out. No tell, as every such door (the user, 2026-11-18). **It slams her only when she walks aft:** the pills come forward | `SWINGDOORS` | Never met from its side | 13a as built |
+| 48 | Deck 4, 212.8 m | **A skateboard left outside a crew cabin's door** ("Let's take 48b"; first proposed as a sailor dozing with his legs across her lane, which cannot be: in the side view all of him is in her lane and no load hops a seated man). Stepped on at a run she rides it off: the trays' ride with another board under her feet. 5.5 m clear each way: the door at 207.7 m is on the wall, the cart's edge is at 218.9 m | `TRAYS` with a base of its own | The load's hop clears it | 3 as built |
+| 49 | Deck 4, 85.4 to 87.7 m | **A steward restocks the minibars** ("Add one live thing"; "the steward restocking minibars as you offered"): a crate of water bottles carried between the water on its dolly (84.6 m, built) and the cabin door at 87.7 m, full ones in, empties out; at the door a back to us; walking, the steward bounces her; over the head she is clear | `QUEUES` `browse`, `bounce` | The steward turns away | The bounce (10f) |
+| L1, L2 | Deck 4, 125.2 and 240.2 m | **Two checkpoints** ("Both"): the lamp over the midships trunk's door and over the theatre trunk's door, as deck 5's trunk has. Twenty-three places then | `CHECKPOINTS`, `trunk:<name>` | | |
+
+**After it:** twenty-two things over 228 m, one about every 10 m. Going aft from the crew ladder's door: the lead (a
+hop), the stairs, the vacuum (a thing that moves) with the lady (people) and the rail (a wade), the pillows (a hop), the
+pillow fight (a pulse), the dry store's door, the towel stack (a stop), the steward (someone walking), the trolley (a
+hop), the pipe (a pulse), the stairs, the door (a surprise), the skateboard (a ride), the cart (a hop), the second
+vacuum, the trunk, the porthole. The lunch's forward and midship ways gain only 49; the aft way gains 46, 45, 44 and
+43, each one a load gets by; the pills meet 48 (a hop) and 47 from its safe side. Before she has her cry every one of
+them is a hop or a wait. The measure with all of it as if built: no fault (`docs/part-11-round-3/deck4-plan.json`).
+
+**The build, by `docs/fill-method.md`:** the look at each spot, the art, one preview stop (each thing in its place at
+the game's size, the clips as GIFs, the map's close-up), the build, the checks (each new thing from each side; every
+load down each of its ways: `loads`, `loads.midship`, `loads.aft`, `loads.pills`; the measure; the overlaps), the play
+with its link. `tools/check_corridors.py` gains deck 4's walk end to end. Art: about 150 generations.
+
+**The step's last part: the checkpoints rethought (the user, 2026-11-29: "Add this to the end of the deck 4 step").**
+"I suggest to rethink the checkpoint mechanics. When she runs through a checkpoint, it lights on, turning off the
+previous one, thus always switching the checkpoint to the latest lamp she passes. Only one checkpoint can be active
+this way. When she carries a load, she does not switch checkpoints. This way, the latest checkpoint she activated
+before picking up her load, stays on. When she is free of the load, the basic mechanic instantly becomes active: she
+switches to a checkpoint she passes." **Today** every lamp she has passed stays lit and a hit comes back at the nearest
+lit one, her deck first (`closestCheckpoint` in the ship scene; §7e's "she never comes back behind a door shut to
+her"). **What the change touches, to be looked at in the running game and told to the user before it is built**
+(nothing here is decided): the rooms' own checkpoints and the galley's, lit as near-catch 1 ends and not by passing
+(`reachCheckpoint`); the regions' own ways back (`respawnFor`); a lamp passed while she rides, falls or is carried
+past it; what the save keeps (the lit ones today); the doors shut to her (with one lamp lit, `shutBetween` has nothing
+to choose from); a load given away or spilt beside a lamp; and the playtests that count lit lamps or expect a place to
+come back to.
+
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
 order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the user plays from the start to near-catch
 1 and back with the lunch. Then deck 6 (28, N2, 22, 29, N3, 30, and 33), and a stop. Then deck 7 (31, 23, 32) and
