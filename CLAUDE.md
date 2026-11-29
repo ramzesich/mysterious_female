@@ -1328,6 +1328,13 @@ Lessons learned (2026-11-29, the galley's floor):
   (20 to 22). **Whenever you
   ask the user to try or check something, give the link**, starting as near the spot as `?at=`
   allows, and say where to walk from there.
+- **A proposal is closed in three separate words of the user's, and none stands for the next** (2026-11-29, deck 4's
+  fill, where I went ahead twice). Their answers to its questions are answers: whatever an answer leaves open is
+  put back to them ("What about item 2 on my response? We didn't even close it"). Their approval of the final
+  version is the word to write it into the plan document, and nothing else ("You were supposed to write the plan
+  to the document when I approve it"; then, when I began the art on "The plan is approved, update the document":
+  "Did you again start implementing? I didn't ask you to"). Building, and any generation spent on it, waits for
+  its own word, and may be another session's ("The plan will be implemented by the Implementation session").
 - **After each change, show the result and stop for the user's review** (screenshots in the chat,
   plus the link when there's something to try). Don't carry on into test runs, commits or the next
   change before they answer (the user, 2026-11-06: iterations were too slow, and twice I went on
