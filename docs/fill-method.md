@@ -54,10 +54,16 @@ next but what is in the repo:
 - **A step is small enough for one context:** one walk's preview, or one walk's build with its checks. The buffet is
   two steps of its own.
 
-**The steps of this round, each ending at the user: eleven.** The tools (1). Then for each of the three walks, **its
-preview** (steps 2 to 5 below: the user chooses) and **its build** (steps 6 to 9: the user plays; a fix round is part
-of that step, or a step of its own if it is long): six. The buffet's mock-up and its build: two. The close: one. Deck
-10's vacuum goes with deck 7's walk.
+**A step ends when the user has reviewed it in the game** (the user, 2026-11-29, when the first draft of this section
+called a walk's preview a step and said "safe to compact" after it: "Nothing is placed in the game yet, so why do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed ideas, pictures, and gifs, I review all of it in the game"). So **a walk is one step:** its preview
+(the ideas, the pictures, the clips as GIFs: a stop for the user's choices, inside the step), its build, and the play
+in the game with its link, which is the step's end. A commit at the preview keeps the work; "safe to compact" is said
+only at the step's end.
+
+**The steps of this round, each ending at the user's review in the game: six.** The tools (1; nothing in the game:
+ended at the user's check of the tools). Deck 5's walk (2), deck 6's (3), decks 7 and 10's (4): each its preview,
+build and play, a fix round part of the step. The buffet (5): its mock-up, build and play. The close (6). The numbered
+parts below (0 to 10) are the parts of the work, not the steps.
 
 ## The steps
 
@@ -121,8 +127,10 @@ stands round it for its wash; every other copy of the same kind of thing in sigh
 Letters and numbers are never shared between two choices. Before a question is asked, the game is looked at for its
 answer.
 
-**The step's end:** the user's choices written into the log in their words; the art's sources, tries and job ids, the
-roughs and the strip committed (nothing placed in the game yet); "safe to compact"; next, this walk's build.
+**After the stop, not a step's end:** the user's choices written into the log in their words; the art's sources, tries
+and job ids, the roughs and the strip committed (nothing placed in the game yet); then straight on to the build.
+**Every clip is shown as a GIF, in its place, and approved before it is placed** (the standing rule): the clips whose
+making waits for a choice are shown at a second, short stop before the build places them.
 
 **6. Build the whole walk**: the data, the options, each thing's mishap and sounds, its answers to her cry, her dash
 and a thrown tangerine, a start place for each new spot, the tests' cases.
@@ -191,5 +199,5 @@ A new kind of correction is added here, with its check, when the user makes it.
 ## What it should cost
 
 Two checks from the user for a walk when it goes well (the preview's choices, the play's word), a third where the play
-finds something: eleven steps, so eleven checks, commits and places to compact, for the twenty things, against about
-two rounds a thing in the first two rounds. The time is §7f's guess, with half a day more for step 1.
+finds something: six steps, each ending at the user's review in the game with its commit and its place to compact, for
+the twenty things, against about two rounds a thing in the first two rounds. The time is §7f's guess, with half a day more for step 1.

@@ -6,21 +6,20 @@ step begins by reading its head.**
 
 ## Where the round stands
 
+**A step ends when the user has reviewed it in the game** (correction 2 below). A walk is one step: its preview, its
+build, its play.
+
 | Step | What | State |
 |---|---|---|
 | 0 | Set-up: the branch, the worktree, this log | done, 2026-11-29 |
-| 1 | The tools | **done 2026-11-29: the user's "Yes"; committed `a4bddb38`** |
-| 2 | Deck 5's preview (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **done 2026-11-29: the user's "Approved"**, every choice its first option (below: "The preview shown") |
-| 3 | Deck 5's build and play | **next** |
-| 4 | Deck 6's preview (28, N2, 22, 29, N3, 30, 33) | |
-| 5 | Deck 6's build and play | |
-| 6 | Decks 7 and 10's preview (31, 23, 32; 25) | |
-| 7 | Decks 7 and 10's build and play | |
-| 8 | The buffet's mock-up (34) | |
-| 9 | The buffet's build and play | |
-| 10 | The close: the documents, `main` taken in, the merge on the user's word | |
+| 1 | The tools | done 2026-11-29: the user's "Yes"; committed `a4bddb38` |
+| 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **under way.** Its preview approved 2026-11-29 ("Approved": every first option), committed `e37311fe`. **Next: the clips, shown as GIFs for approval; then the build; then the play in the game, which ends the step** |
+| 3 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
+| 4 | Decks 7 and 10's walk (31, 23, 32; 25) | |
+| 5 | The buffet (34): mock-up, build, play | |
+| 6 | The close: the documents, `main` taken in, the merge on the user's word | |
 
-**What the next step needs** (deck 5's build; the method's steps 6 to 9):
+**What the rest of this step needs** (deck 5's clips and build; the method's parts 4 and 6 to 9):
 
 - This log's "Step 2" below: the spots as built, what each reuse needs from the code, the art's first tries, **the
   choices the user approved** (every first option of "The preview shown").
@@ -44,6 +43,7 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 | # | When | On what | In their words | Does it hold elsewhere? | What was done |
 |---|---|---|---|---|---|
 | 1 | 2026-11-29, step 1 | The measure's spacing rule (§7f's rule 2), shown as "62 places where built things break the new spacing rule" | "All these examples that you found are actually good examples for the places where the gameplay feels engaging and not empty" | Asked how the round should treat closeness, of three ways: **"Loosen it"**: for the whole round | The 62 left as they are. In the tool only a real break is a fault (`ride`, `scene`); `pair`, `read` and `near` are notes. §7f's rule 2 and the method amended. The planned metres stand; a walk's preview may propose a thing nearer a door or two as a pair, each shown. **Not taken:** reworking the twenty's places toward clusters (the third way offered) |
+| 2 | 2026-11-29, after deck 5's preview | The method's steps: I had made a walk's preview a step of its own and said "safe to compact" after it | "We have a misunderstanding. Nothing is placed in the game yet, so why do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed ideas, pictures, and gifs, I review all of it in the game" | General by its words: what a step's end is | The method amended: a walk is one step (preview, build, play), six steps in all; "safe to compact" only after the play in the game. The clips, which I had put off to the build, are shown as GIFs for approval before they are placed |
 
 ## The user's words, as given
 
@@ -57,6 +57,10 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 - 2026-11-29, of deck 5's preview, whose pictures I had given as paths in the worktree: "When you're giving me images
   to look at, give me them as links, so that I could open them here in the Paseo chat". Then, of the preview and its
   seven choices ("if you say nothing on one, I take the first option"): **"Approved"**.
+- 2026-11-29, after I had said "safe to compact" at the preview's commit: "Now give me the link to test it in the game,
+  as we agreed, at the end of each step"; then: "We have a misunderstanding. Nothing is placed in the game yet, so why
+  do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed
+  ideas, pictures, and gifs, I review all of it in the game".
 - 2026-11-29, on step 1's report: "Explain your finding 1 simply"; then, of the built spots the measure had listed as
   breaking the spacing rule: "All these examples that you found are actually good examples for the places where the
   gameplay feels engaging and not empty". Asked how the round should treat closeness: "Loosen it".

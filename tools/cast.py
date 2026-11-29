@@ -119,8 +119,15 @@ CAST = {
     # On the Internet Cafe's own office chair at its middle terminal (the diners' note above). (A first surfer,
     # 2c479d41-d01d-46ea-90c3-36cb855461c8, came out a grey figure with a monitor in the air.)
     "surfer_braids": ("cb667334-c2c7-58a5-b78f-3f60f37e3d51", {}, {"scale": 0.8}),
-    "atriumwoman": ("7a2ebdab-d174-463f-8636-6f915cfe60e8", {}, {}),
-    "railman": ("0c8faf8c-a4f6-4920-8785-658c177af315", {}, {}),
+    "atriumwoman": ("7a2ebdab-d174-463f-8636-6f915cfe60e8", {"walk": 8}, {}),
+    "railman": ("0c8faf8c-a4f6-4920-8785-658c177af315", {"walk": 8}, {}),
+    # Part 11's third round, deck 5 (plan-the-rest §7f; docs/part-11-round-3/deck5-art.md, 2026-11-29). The three at
+    # Shore excursions' desk (19): pro characters in the cast's style, 64 px, side view. The boy with the remote
+    # control (20): in the pool kid's style, shrunk as the kids are.
+    "line_a": ("b2f13022-7815-472f-8c52-4a9bcc1a38bc", {"idle": 4}, {}),
+    "line_b": ("49dc1a1c-ca8f-4fb2-9644-088eca645cb9", {"idle": 4}, {}),
+    "line_c": ("7bb38918-97be-42d1-b0a6-8e22c2e7003f", {"idle": 4}, {}),
+    "rc_boy": ("28472c07-7e5f-45f6-aa1e-e77a258dfe88", {"idle": 4}, {"scale": 0.72}),
     # (`stretch` after her bed-making, in a loop: the user, 2026-11-20; as generated: `maid-raw/`.)
     "maid": ("4677d8f1-5586-41e1-b13e-53d9bdd49ffc", {"make": 6, "stretch": 8}, {}),
     "modelguest": ("a921be9c-4988-4405-8daa-71727ff85fe2", {}, {}),

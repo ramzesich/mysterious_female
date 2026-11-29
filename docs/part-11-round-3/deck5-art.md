@@ -26,3 +26,16 @@ PixelLab, 2026-11-29. Balance before: 7,861.6 (`get_balance`). The men's style c
 
 Raw results are saved to `assets/source/` once chosen; the tries in `assets/source/things/tries/deck5/` and the people's
 `-raw` folders.
+
+## Clips (2026-11-29, after the user's "Approved"; 19 generations)
+
+| For | Job or group | How | Asked for |
+|---|---|---|---|
+| 21, the waiter's flourish | job `9308f8f0-6dcc-4902-9915-89ab9dc397af` | `animate_image_pixminimax`, 8 frames, from `cucina-waiter-a.png` back to it (1 generation) | "He lifts the pan a little, tilts it forward and gives it two quick shakes with his wrist, then lowers it back to where it was. His feet do not move and the trolley stays perfectly still." |
+| 19, A's idle | group `9436ea35-14c6-4eb9-8e19-0eea8048ca85` | `animate_character`, `breathing-idle` in skeleton-v3, east (3) | |
+| 19, B's idle | group `61428e77-9703-4ed3-a3a0-af82c0a8bf75` | the same (3) | |
+| 19, C's idle | group `48d73aeb-af11-4686-8878-c088a7ad8ef0` | the same (3) | |
+| 20, the boy's idle | group `ad4d80cb-545a-4916-8a08-36c37ddf9d0d` | the same (3) | |
+| N1, her walk (`atriumwoman`, `7a2ebdab-d174-463f-8636-6f915cfe60e8`) | group `adb259dd-5c0b-4c76-9257-bb50849ecca6` | `walking` in skeleton-v3, east (3) | |
+| N1, his walk (`railman`, `0c8faf8c-a4f6-4920-8785-658c177af315`) | group `bcf9e36b-bcdf-4ab7-a51a-207d84f7c377` | the same (3) | |
+
