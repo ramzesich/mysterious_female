@@ -9,7 +9,7 @@ step begins by reading its head.**
 | Step | What | State |
 |---|---|---|
 | 0 | Set-up: the branch, the worktree, this log | done, 2026-11-29 |
-| 1 | The tools | **built 2026-11-29, shown to the user, waiting for their check** |
+| 1 | The tools | **done 2026-11-29: the user's "Yes"; committed `a4bddb38`** |
 | 2 | Deck 5's preview (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | next |
 | 3 | Deck 5's build and play | |
 | 4 | Deck 6's preview (28, N2, 22, 29, N3, 30, 33) | |
@@ -42,6 +42,7 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 ## The user's words, as given
 
 - 2026-11-29: "Let's start implementing the fill, applying the fill method."
+- 2026-11-29, step 1 to commit: "Yes". Of the stage's hatch: "Does she lose the pills when she drops there?"
 - 2026-11-29, on step 1's report: "Explain your finding 1 simply"; then, of the built spots the measure had listed as
   breaking the spacing rule: "All these examples that you found are actually good examples for the places where the
   gameplay feels engaging and not empty". Asked how the round should treat closeness: "Loosen it".
@@ -159,7 +160,16 @@ for a fault or for what is drawn at its spot. Deck 5's floor clear of everything
    manager), about half a hazard close to a door she uses (deck 4's two vacuums at the trunks' doors, the dog at the
    crew ladder's door, deck 9's second sprinkler at a balcony cabin's door), eight two hazards over the same floor.
    **The user: these are where the game feels engaging; the rule was loosened (correction 1) and they stay.**
-2. **The stage's open hatch on the pills' way** (above): passable by a hop, and no test walked it until today.
+2. **The stage's open hatch on the pills' way** (above): passable by a hop, and no test walked it until today. The
+   user: "Does she lose the pills when she drops there?" **Looked at in the game, 2026-11-29: no.** She lands in the
+   galley with them in her hands (no scare, the flag `trapdoor`), walks to the galley's door and out by E onto deck 5
+   at 250.1 m, still carrying them (the galley's checkpoint lit); from there it is the aft stairs and the theatre again.
+   What can take them on the stage is the lamp, 0.7 m forward of the hatch: in one run it struck her first (a spill).
+3. **A hole in the galley's floor, found on that check** (`docs/part-11-round-3/found-galley-aft-end.png`): inside the
+   galley, 0.8 m aft of its door (250.9 m; the room is drawn to 251.3 m), there is no floor and no wall. Walking aft
+   she falls out of the room and comes back at her checkpoint, whatever she carries dropped. The same hands free and
+   entered by the door (after near-catch 1), so it is the room's, not the hatch's. Forward the room is walled
+   (245.5 m). Offered to the user; not mended.
 
 ### Spent
 
