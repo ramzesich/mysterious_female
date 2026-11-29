@@ -7778,6 +7778,33 @@ def scenario_region1__fill(b):
     ok &= check(why == "" and carrying(b) == "lunch", "with the lunch: they turn their backs and she is by", (why, carrying(b)))
     b.eval(f"{W}.carryBox.drop()")
 
+    # 35, her husband pacing with his phone, forward of the two: walking he bounces her (head-on, 9a); over his head she
+    # is clear; a load and he turns his back.
+    pac = mv("haz_pacer_5")
+    ok &= check(b.eval(f"(q => q.people.length === 1 && q.people[0].lo === q.def.x0 && Math.round(q.people[0].hi - q.people[0].lo) === 134)({pac})"),
+                "he paces 134 px, from 134.4 m", b.eval(f"(p => [p.lo, p.hi])({pac}.people[0])"))
+
+    def at(x, way, walking=True):
+        b.eval(f"(q => {{ const p = q.people[0], t = {S}.time.now; p.x = {x}; p.dir = {way}; p.waitUntil = {'0' if walking else 't + 600000'};"
+               f" p.walkUntil = {'t + 600000' if walking else '0'}; }})({pac})")
+
+    def into_pacer():
+        b.teleport(exact_x(133.2), D5)
+        at(exact_x(136.6), -1)
+        wait(0.2)
+        at(exact_x(136.6), -1)
+        b.key("right", True)
+        wait(1.4)
+        b.key("right", False)
+    ok &= both(b, "head-on into the husband as he paces at her (9a)", into_pacer, "9a", "^gags-jog-spin")
+    b.teleport(exact_x(133.2), D5)
+    at(exact_x(135.8), 1, walking=False)
+    wait(0.3)
+    at(exact_x(135.8), 1, walking=False)
+    b.eval(f"{S}.lastMishap = null")
+    why = walk_to(b, 5, 137.6, hops=[135.8 - 54 / 48], limit=8)
+    ok &= check(why == "" and b.eval(f"!{S}.lastMishap"), "a hop over him standing: past", (why, b.eval(f"{S}.lastMishap")))
+
     # 37: the ice swan's puddle (the wet floor's code, wet for good).
     pud = mv("haz_puddle_5")
 

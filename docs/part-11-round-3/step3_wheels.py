@@ -79,6 +79,40 @@ def frames(base, marks, rings):
     return out
 
 
+EDGE = (0x46, 0x38, 0x2c)       # the disc's own outline, for the cut's two sides
+WEDGE = math.radians(27)        # half the cut's angle: a slice of 54 degrees, from the middle to the rim
+
+
+def cut(fs, at=-math.pi / 2):
+    """A slice cut out of the wheel (the user, 2026-11-29, of W3: "add a cut out triangle, like a cheese wheel has"):
+    in each frame the px inside the slice's angle are taken out, from the middle to the rim, and the cheese left along
+    its two sides takes the outline's colour. The slice is the same angle in every frame, turned with the wheel."""
+    out = []
+    for i, f in enumerate(fs):
+        a = 2 * math.pi * i / N + at
+        f = f.copy()
+        q = f.load()
+        w, h = f.size
+        cx, cy = (w - 1) / 2, (h - 1) / 2
+        gone = set()
+        for y in range(h):
+            for x in range(w):
+                dx, dy = x - cx, y - cy
+                if not q[x, y][3] or math.hypot(dx, dy) < 0.8:
+                    continue
+                d = (math.atan2(dy, dx) - a + math.pi) % (2 * math.pi) - math.pi
+                if abs(d) <= WEDGE:
+                    gone.add((x, y))
+        for x, y in gone:
+            q[x, y] = (0, 0, 0, 0)
+        for x, y in gone:
+            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= nx < w and 0 <= ny < h and q[nx, ny][3]:
+                    q[nx, ny] = EDGE + (255,)
+        out.append(f)
+    return out
+
+
 def main():
     first = bare(T / "cheese.png")
     cands = [
@@ -86,6 +120,7 @@ def main():
         ("W2", "a red wax seal and a small brand mark across from it, a ring of dots", frames(first, [(SEAL, 3.2, math.pi), (BRAND, 3.6, 0)], [(9, 6.6, "d")])),
         ("W3", "no label: two rings of dots", frames(first, [], [(9, 6.6, "d"), (5, 3.2, "b")])),
     ]
+    cands.append(("W5", "W3 with a slice cut out of it", cut(cands[2][2])))
     plain = T / "cheese-plain.png"
     if plain.exists():
         im = Image.open(plain).convert("RGBA")
@@ -129,6 +164,22 @@ def main():
                 shot.paste(f, (round(x - f.width / 2), y + 12 + 62 - f.height), f)
             shots.append(shot.resize((shot.width * K, shot.height * K), Image.NEAREST))
         shots[0].save(OUT / "wheel-candidates.gif", save_all=True, append_images=shots[1:], duration=100, loop=0, disposal=2)
+        fs = dict((n, f) for n, _, f in cands)["W5"]
+        one = []
+        for i in range(98):
+            t = i * 0.1
+            radius = fs[0].width / 2
+            mid, half = (162.0 - m0) * 48, 1.4 * 48 - radius
+            x = mid - half * math.cos(2 * math.pi * t / period)
+            f = fs[int(round(x / (2 * math.pi * radius) * N)) % N]
+            shot = pano.copy()
+            shot.paste(f, (round(x - f.width / 2), walk.TOP - f.height), f)
+            one.append(shot.resize((shot.width * 3, shot.height * 3), Image.NEAREST))
+        one[0].save(OUT / "wheel-cut.gif", save_all=True, append_images=one[1:], duration=100, loop=0, disposal=2)
+        w5 = Image.new("RGBA", (N * 22 + 2, 23), (233, 223, 204, 255))
+        for i, f in enumerate(fs):
+            w5.paste(f, (2 + i * 22, 2), f)
+        w5.resize((w5.width * 6, w5.height * 6), Image.NEAREST).save(OUT / "wheel-cut-frames.png")
         shots[20].save(OUT / "wheel-candidates-still.png")
         print(OUT / "wheel-candidates.gif", len(shots), [n for n, _, _ in cands])
     finally:

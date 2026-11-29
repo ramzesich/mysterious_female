@@ -58,6 +58,7 @@ const PICK = {
     mop: () => '1',
     // The boy's car: as the balls, a trip forward at her front, a bump onto her bottom at her back.
     car: f => f.front ? '25a' : '25b',
+    wheel: f => f.front ? '25a' : '25b',
     pillow: () => '26',
     kid: () => '27',
     painting: () => '28',

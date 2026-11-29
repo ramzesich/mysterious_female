@@ -27,6 +27,11 @@ build, its play.
 - **Built and in the game** (below, "Step 3, the first build"): the photographer, the lady (the gentleman gone), the
   cleaner and the Seven Seas' host stand in her way; the swan's puddle (37); the linen (38), the water (40), the bags
   (41); the wife and the clerk of 35; the car in front of the boy; the fourth poster.
+- **Latest (2026-11-29, below "The husband placed, the wheel with its slice"):** the husband is in the game
+  (`haz_pacer_5`); the wheel is W3 with a slice cut out, **shown as a GIF, not placed: on the user's word** its sixteen
+  pictures go into `assets/source/things/cheese-wheel-NN.png` (from `tries/step3/wheels/W5/`; `OWN_COLOURS`), then
+  `ROLLERS` `"haz_wheel_5": (5, 160.6, 163.4, 0.9, {"thing": "wheel"})` (the roller's code, `MISHAPS.wheel` and its
+  pick are in), its cases in `region1.fill` and its hop in `loads` (a live hop, as the car's), and the step's play.
 - **Since then (2026-11-29, the user's two words, below "The pair at the desk, the wheel again"):** the wife and the
   clerk are a talking pair in her way forward of the desk (`haz_talk_5`, built); the wheel's first clip is turned down
   ("its dark grey label changes forms"): four new candidates shown, W1 to W4, the user's to choose. The husband's beat
@@ -108,6 +113,8 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
   conversing. Make them obstacles, but place them so that I can pass them". (Read as the wife and the clerk: the
   husband is in her way already; said so to the user.) And of the wheel: "Parmesan: rolling, its dark grey label
   changes forms. Let's regenerate candidates, show me".
+- 2026-11-29, to the wheels and the husband's clip: "1. Use W3 as a base, add a cut out triangle, like a cheese wheel
+  has. 2. Approved".
 - 2026-11-29, after I had said "safe to compact" at the preview's commit: "Now give me the link to test it in the game,
   as we agreed, at the end of each step"; then: "We have a misunderstanding. Nothing is placed in the game yet, so why
   do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed
@@ -587,4 +594,18 @@ than 42 px up; with a load within 62 px they turn their back and she passes; her
   `assets/source/things/tries/step3/wheels/`): W1 a round cream sticker with a red middle and a ring of dots; W2 a red
   wax seal, a brand mark across from it, the ring; W3 two rings of dots, no label; W4 a new disc with a plain face
   (`cheese-plain.png`, job `3bd3cdac`, 5 generations) and the sticker. 63 generations on step 3 so far.
+
+### The husband placed, the wheel with its slice (2026-11-29)
+
+- **`haz_pacer_5`** (`QUEUES`): 134.4 to 137.2 m (forward of the pair, which stands where his first beat ended), 0.5
+  m/s, `roam`, `bounce`, `slide` 4.5. The start place `shore5` moved from 136.0 to 133.4 m: it stood in his beat.
+- **The roller knows a wheel** (`Roller.WHEEL`: 20 px across, a hop of 20, sixteen pictures by the px rolled;
+  `this.B`, `this.kind`; the gym balls as before, `region6` passes); `MISHAPS.wheel`, its pick 25a at her front, 25b at
+  her back. No wheel is in `ROLLERS` yet.
+- **The wheel's picture:** W3 (two rings of dots moved round the middle) with a slice of 54 degrees cut out from the
+  middle to the rim, the same angle in every frame, its two sides in the outline's colour (`cut()` in
+  `step3_wheels.py`): `clips/wheel-cut.gif`, `clips/wheel-cut-frames.png`. The cut's edges are stepped differently at
+  each angle (a slanted line on 20 px): said to the user.
+- **Tests:** `region1.fill` (he paces 134 px; head-on into him 9a; a hop over him standing), `boot`, `loads` (the
+  lunch past him and the two: they turn their backs), `highlight`, `region6` pass; `check_overlaps.py` 0.
 

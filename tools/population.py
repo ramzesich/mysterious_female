@@ -1150,6 +1150,9 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # (Restaurant Reservations' two, the user, 2026-11-29, of the wife at the desk and the clerk at its aft end:
           # "Move both of them to the left side of the desk, conversing. Make them obstacles, but place them so that I
           # can pass them": face to face 24 px apart, forward of the desk, one hop over the two, `over` and `reach`.)
+          # (35, her husband: he paces with his phone at his ear, forward of the two, to and fro over 2.8 m, at a walk;
+          # he bounces her, and turns his back to a load. His walk: the template's, his arms held, 4.5 px a frame.)
+          "haz_pacer_5": (5, 134.4, 137.2, 0.5, ["res_pacer"], {"gaps": [30], "roam": [[0, 134, 0.5]], "bounce": True, "slide": 4.5}),
           "haz_talk_5": (5, 138.75, 139.25, 0, ["res_wife", "res_clerk"], {"stand": True, "gaps": [0, 24], "faces": [1, -1], "bounce": True,
                                                                          "over": 30, "reach": 4}),
           "haz_line_5": (5, 111.8, 123.0, 0.3, ["agent", "line_a", "line_b", "line_c"],

@@ -1338,16 +1338,20 @@ export class Roller {
         this.scene = s;
         // (Its roll short of any door or wall across the deck: ShipScene `stopShort`.)
         // (`thing`: a gym ball instead of the suitcase, `Roller.BALL`: its own pictures, height and hit.)
-        this.ball = def.thing === 'gymball';
+        // (`thing: "wheel"`: La Cucina's wheel of parmesan, loose on the floor, `Roller.WHEEL`: a ball in all but its
+        // pictures and size; part 11's third round, 36.)
+        this.ball = def.thing === 'gymball' || def.thing === 'wheel';
+        this.B = def.thing === 'wheel' ? Roller.WHEEL : Roller.BALL;
+        this.kind = def.thing === 'wheel' ? 'wheel' : 'gymball';
         // (`thing: "car"`: a boy's remote-control car, `Roller.CAR`: driven, not rolling with the ship; part 11's third round, 20.)
         this.car = def.thing === 'car';
-        this.halfW = this.car ? Roller.CAR.half : this.ball ? Roller.BALL.half : Roller.HALF;
-        this.hop = this.car ? Roller.CAR.hop : this.ball ? Roller.BALL.hop : Roller.HOP;
+        this.halfW = this.car ? Roller.CAR.half : this.ball ? this.B.half : Roller.HALF;
+        this.hop = this.car ? Roller.CAR.hop : this.ball ? this.B.hop : Roller.HOP;
         const span = s.spanOn((def.x0 + def.x1) / 2, def.x0, def.x1, def.y, this.halfW);
         this.def = def = { ...def, x0: span.lo, x1: span.hi };   // { x0, x1, y, v (m/s, its fastest) }
         // (Its handle pulled up: the one she rides in her gag, 6b, cut from that picture.)
         // (`look`: another colour of it, its world picture and her gags with it: deck 5's red, tools/recolour_suitcase.py.)
-        this.sprite = s.add.image(def.x0, def.y, 'things', this.car ? 'toy-buggy' : this.ball ? Roller.ballFrame(def.look, 0)
+        this.sprite = s.add.image(def.x0, def.y, 'things', this.car ? 'toy-buggy' : this.ball ? this.B.frame(def.look, 0)
                                   : def.look ? `suitcase-rolling-${def.look}` : 'suitcase-rolling').setOrigin(0.5, 1)
             // (The boy's car passes in front of him: he stands back at the wall, not in her way, the user, 2026-11-29: "the
             // car has to obscure him as it passes, because now he is in the background". The people are at props + 0.05.)
@@ -1381,7 +1385,7 @@ export class Roller {
         this.x = this.mid - this.half * Math.cos(this.phase);
         if (this.ball) {
             // (A ball turns as it rolls, its light still: its picture by how far it has come from its forward end.)
-            this.sprite.setX(this.x).setFrame(Roller.ballFrame(d.look, this.x - d.x0));
+            this.sprite.setX(this.x).setFrame(this.B.frame(d.look, this.x - d.x0));
         } else {
             // (At an end: the creak, as it stops and comes back.)
             if (Math.sign(Math.sin(this.phase)) !== Math.sign(was)) sfx.at(this.x, d.y).creak();
@@ -1399,7 +1403,7 @@ export class Roller {
                 const to = s.stopShort(this.x, away > 0 ? d.x1 + 3 * M : d.x0 - 3 * M, d.y, this.halfW), from = this.x;
                 s.tweens.addCounter({ from: 0, to: 1, duration: 1400, ease: 'Quad.easeOut', onUpdate: tw => {
                     const x = from + (to - from) * tw.getValue();
-                    this.sprite.setX(x).setFrame(Roller.ballFrame(d.look, x - d.x0));
+                    this.sprite.setX(x).setFrame(this.B.frame(d.look, x - d.x0));
                 } });
                 return;
             }
@@ -1407,10 +1411,10 @@ export class Roller {
             s.tweens.add({ targets: this.sprite, x: s.stopShort(this.x, away > 0 ? d.x1 + 3 * M : d.x0 - 3 * M, d.y, Roller.HALF), angle: away * 12, duration: 1400, ease: 'Quad.easeOut',
                 onComplete: () => this.sprite.setAngle(0) });
         } else if (this.world.carry) {
-            this.world.carryBox.spill(this.x, false, this.ball ? 'gymball' : 'suitcase', { vx: Math.sin(this.phase) * 50 });
+            this.world.carryBox.spill(this.x, false, this.ball ? this.kind : 'suitcase', { vx: Math.sin(this.phase) * 50 });
         } else if (this.ball) {
             // (No gag of its own: at her front a trip forward onto her belly, 25a; at her back on her bottom, 25b.)
-            s.scareContact(this.x, 'gymball', { vx: Math.sin(this.phase) * this.half * 2 * Math.PI / this.period });
+            s.scareContact(this.x, this.kind, { vx: Math.sin(this.phase) * this.half * 2 * Math.PI / this.period });
         } else {
             // (Rolled into her back, she rides it to the end of its roll, 6b: it waits meanwhile.)
             // (Standing at an end of its roll, it sets off for the other end with her.)
@@ -1464,11 +1468,12 @@ Roller.HOP = 30;
 Roller.HALF = 12;               // px from its middle to its front
 // The gym's balls (plan-the-rest §7f, 8): 24 px across, a hop clears them; 32 pictures over a whole turn, its light
 // still (tools/build_gym_ball.py), the turn by the px rolled over its radius, clockwise rolling aft.
-Roller.BALL = { half: 12, hop: 24, r: 12, frames: 32 };
-Roller.ballFrame = (look, rolled) => {
-    const B = Roller.BALL, i = ((Math.round(rolled / B.r / (2 * Math.PI) * B.frames) % B.frames) + B.frames) % B.frames;
-    return `gym-ball-${look}-${String(i).padStart(2, '0')}`;
-};
+const turned = (B, rolled) => String(((Math.round(rolled / B.r / (2 * Math.PI) * B.frames) % B.frames) + B.frames) % B.frames).padStart(2, '0');
+Roller.BALL = { half: 12, hop: 24, r: 12, frames: 32, frame: (look, rolled) => `gym-ball-${look}-${turned(Roller.BALL, rolled)}` };
+Roller.ballFrame = Roller.BALL.frame;
+// La Cucina's wheel of parmesan (part 11's third round, 36): 20 px across, sixteen pictures over a turn, its rim and
+// light still, its marks moved round its middle.
+Roller.WHEEL = { half: 10, hop: 20, r: 10, frames: 16, frame: (look, rolled) => `cheese-wheel-${turned(Roller.WHEEL, rolled)}` };
 
 // The dog's lead (the dog and its owner made together, the user, 2026-11-17: "the lady and the dog
 // are loosely connected, the leash looks weird and glitches on its connecting ends"): where it

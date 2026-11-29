@@ -17,7 +17,7 @@ S, W = "window.__ship", "window.__ship.world"
 SPOTS = [
     ("the photographer and the lady, in her way (the gentleman gone)", 5, 89.15),
     ("the cleaner, in her way, by her wet floor", 5, 104.6),
-    ("35: the wife and the clerk talk forward of the desk, in her way (the husband to come)", 5, 137.4),
+    ("35: the husband paces with his phone; the wife and the clerk talk forward of the desk; all three in her way", 5, 133.4),
     ("37: the swan's puddle", 5, 176.4),
     ("38: table linen on a dolly", 5, 196.8),
     ("the Seven Seas' host, in her way", 5, 206.6),

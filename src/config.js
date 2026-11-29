@@ -523,6 +523,7 @@ export const MISHAPS = {
     passenger: {},          // a passenger run into: the two strolling and the three at the desk (deck 5), the gallery's (part 11's third round)
     mop: {},                // the cleaner's wet floor (deck 5)
     car: {},                // the boy's remote-control car (deck 5)
+    wheel: {},              // La Cucina's wheel of parmesan rolling with the ship (deck 5)
     pillow: {},             // Splash Academy's pillow siege (deck 7)
     kid: {},                // Splash Academy's two playing tag (deck 7)
     painting: {},           // the Art Gallery's painting carried by two handlers (deck 7)
