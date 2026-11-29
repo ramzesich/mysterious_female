@@ -79,8 +79,10 @@ try:
     coming = f"(c => c.way < 0 && {S}.time.now >= c.haltUntil && c.x > {exact_x(129.0)} && c.x < {exact_x(131.0)})({car})"
     lull = f"(f => f.phase({S}.time.now)[0] === 'calm' && {S}.time.now < f.coolUntil - 1300)({fl})"
     why = pt.walk_to(b, 5, 163.5, limit=240, each=each,
-                     hops=[solid("haz_bag_5") - M(40), 116.2 - M(58), 119.1 - M(58), 122.0 - M(58), solid("haz_wine_5") - M(40)],
-                     live_hops=[(f"{st}.people[0].x", 58), (f"{st}.people[1].x", 58), (f"{car}.x", 44)],
+                     hops=[solid("haz_bag_5") - M(40), solid("haz_wine_5") - M(40)],
+                     # (Whoever walks in her way is hopped; one at a picture, back turned, is passed in front of.)
+                     live_hops=[(f"{st}.people[0].x", 58), (f"{st}.people[1].x", 58), (f"{car}.x", 44)]
+                     + [(f"(p => p.blocking ? p.x : -99999)({line}.people[{i}])", 58) for i in range(4)],
                      waits=[(102.9, dry, 12), (126.3, coming, 20), (154.4, lull, 20)])
     print("the walk aft, hands free:", why or "there", f"in {b.now() - t0:.0f} s")
     print("\n".join(log))
@@ -95,7 +97,13 @@ try:
             b.wait(settle)
             b.key(key, True)
         return go
-    clip(b, "hit-line", run("right", 114.0))
+    def into_browser():
+        b.teleport(b.eval(f"{line}.people[1].lo") - 90, D5)
+        b.wait(1.2)
+        b.eval(f"{line}.people.forEach(p => {{ p.lookUntil = {S}.time.now + 600000; p.x = p.stop; }})")
+        b.eval(f"(p => {{ p.lookUntil = 0; p.waitUntil = 0; p.goal = p.lo; p.end = p.lo; p.x = p.lo + 46; }})({line}.people[1])")
+        b.key("right", True)
+    clip(b, "hit-line", into_browser)
     b.eval(f"(p => {{ p.dir = -1; p.waitUntil = 0; p.walkUntil = {S}.time.now + 9000; p.x = {exact_x(95.0)}; }})({st}.people[0])")
     clip(b, "hit-stroller", run("right", 92.9))
 

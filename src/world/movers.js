@@ -1435,7 +1435,8 @@ Roller.prototype.drive = function (dt, time) {
             this.haltUntil = time + C.pause;
         }
     }
-    this.sprite.setX(Math.round(this.x)).setFlipX(this.way < 0);
+    // (Its picture faces forward, its antenna at its back: the user, 2026-11-29, "The toy car moves backwards".)
+    this.sprite.setX(Math.round(this.x)).setFlipX(this.way > 0);
     if (!here(s, d) || Math.abs(p.x - this.x) > PLAYER.bodyWidth / 2 + C.half - 4 || p.y <= d.y - C.hop || p.y - PLAYER.bodyHeight >= d.y) return;
     const vx = moving ? this.way * d.v * M : 0;
     if (s.isLunging()) {

@@ -458,7 +458,6 @@ PEOPLE = {
     "amb_poser_him": dict(at=(5, 90.35), who="gentleman", face=-1, idle="idle", until="region:3"),
     "amb_poser_her": dict(at=(5, 91.25), who="lady", face=-1, idle="idle", until="region:3"),
     "blk_cleaner": dict(at=(5, 106.1), who="cleaner", face=1, idle="mop", until="region:3"),
-    "amb_agent": dict(at=(5, 115.3), who="agent", face=-1, idle="idle", layer="back"),
     # (He serves the two diners' tables, 2 and 4, and clears them on his next round, the way he faces each: forward
     # at table 2, aft at table 4 (`serve`: the table's m, his facing; `WAITER` in src/config.js; his clip
     # assets/ship/waiter/). Bumped into: she bounces off him and sits, as off the lady in her bathrobe, 10f, and he
@@ -1115,12 +1114,16 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # passengers bounce her, except for the queue on deck 11"). `bounce`: run into, her gag and her
           # checkpoint, in place of being held back. N1: deck 6's couple strolling on the atrium floor, each over a
           # stretch of their own, until the lunch is delivered (the red suitcase has that floor then, and they are
-          # at their rail on deck 6). 19: three passengers at Shore excursions' desk, standing (`stand`), facing the
-          # desk (`face`), 2.9 m apart: a hop each, or her cry.
+          # at their rail on deck 6). 19: at Shore excursions, along its wall of posters (`browse`: each a stretch of
+          # their own, [from, to, m/s, their picture], px along; at the picture their back to us, out of her way;
+          # walking, they bounce her). First built as a standing line facing the desk; the user, 2026-11-29: "the
+          # people just stand; I thought they were supposed to walk around and admire the pictures", and of the man who
+          # stood at the desk before (`agent`): "he should join the same routine". Their pictures: the posters at
+          # 113.3, 116.4 and 118.4 m, and the orchid at 121 m.
           "haz_stroll_5": (5, 93.0, 97.5, 0.3, ["atriumwoman", "railman"],
                            {"gaps": [48, 172], "roam": [[0, 101, 0.3], [115, 216, 0.26]], "bounce": True, "until": "flag:lunch"}),
-          "haz_line_5": (5, 116.2, 122.0, 0, ["line_a", "line_b", "line_c"],
-                         {"gaps": [0, 139, 278], "stand": True, "face": -1, "bounce": True})}
+          "haz_line_5": (5, 111.8, 123.0, 0.3, ["agent", "line_a", "line_b", "line_c"],
+                         {"browse": [[10, 120, 0.3, 72], [163, 264, 0.28, 221], [288, 379, 0.32, 317], [403, 518, 0.26, 442]], "bounce": True})}
 # Room-service trays left on a hallway's floor (`haz_trays`): id: (deck, from m, to m, the "Do Not
 # Disturb" door their clatter opens, the flag set by the first clatter). Under two metres: a jump clears them.
 TRAYS = {"haz_trays_10m": (10, 128.9, 130.7, "haz_dnd_10m", "trays_10m"),

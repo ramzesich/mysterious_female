@@ -44,6 +44,11 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 |---|---|---|---|---|---|
 | 1 | 2026-11-29, step 1 | The measure's spacing rule (§7f's rule 2), shown as "62 places where built things break the new spacing rule" | "All these examples that you found are actually good examples for the places where the gameplay feels engaging and not empty" | Asked how the round should treat closeness, of three ways: **"Loosen it"**: for the whole round | The 62 left as they are. In the tool only a real break is a fault (`ride`, `scene`); `pair`, `read` and `near` are notes. §7f's rule 2 and the method amended. The planned metres stand; a walk's preview may propose a thing nearer a door or two as a pair, each shown. **Not taken:** reworking the twenty's places toward clusters (the third way offered) |
 | 2 | 2026-11-29, after deck 5's preview | The method's steps: I had made a walk's preview a step of its own and said "safe to compact" after it | "We have a misunderstanding. Nothing is placed in the game yet, so why do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed ideas, pictures, and gifs, I review all of it in the game" | General by its words: what a step's end is | The method amended: a walk is one step (preview, build, play), six steps in all; "safe to compact" only after the play in the game. The clips, which I had put off to the build, are shown as GIFs for approval before they are placed |
+| 3 | 2026-11-29, deck 5's play | 20, the car | "The toy car moves backwards" | The car only | Its picture faces forward (its antenna at its back): it was turned as if it faced aft. Mended |
+| 4 | 2026-11-29, deck 5's play | The people who bounce her (19, N1) beside those who do nothing | "No distinction between the NPC's that are passable and the NPC's that are not" | General by its nature: every person in her way | **Open: the user's to choose a way of telling them apart, from mock-ups in the game** |
+| 5 | 2026-11-29, deck 5's play | 19, the three at the desk (the user: "the photo gallery (on deck 5, right before the kid with the toy car)") | "the people just stand; I thought they were supposed to walk around and admire the pictures" | 19 only (33 on deck 6 is planned so already) | 19 made over as the preview's other choice: each walks a stretch of the poster wall, stops at a poster with their back to us (out of her way), bounces her walking |
+| 6 | 2026-11-29, deck 5's play | The man who stood there before (`amb_agent`) | "one of the guys (he was there before) is also completely passable. I think, he should join the same routine as the added ones" | Him only | He joins 19's routine (a back view and a walk made for him); no agent stands at the desk |
+| 7 | 2026-11-29, deck 5's play | Deck 5 aft of the car; deck 4 with the lunch | "After it, moving aft, there are still long empty stretches. Deck 4, when I come back with the lunch, is also very empty. If that's not addressed further in our plan, it should be." | The plan | **Open: not in the plan (deck 4 is not in the round; deck 5's floor at 159.5 to 164.5 and 203.5 to 218 m was kept free for the people's review). An addition to §7f to be proposed** |
 
 ## The user's words, as given
 
@@ -58,6 +63,12 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
   to look at, give me them as links, so that I could open them here in the Paseo chat". Then, of the preview and its
   seven choices ("if you say nothing on one, I take the first option"): **"Approved"**.
 - 2026-11-29, of deck 5's seven clips shown as GIFs over their spots: "Approved".
+- 2026-11-29, after playing deck 5: "Issues: 1. The toy car moves backwards 2. No distinction between the NPC's that are
+  passable and the NPC's that are not 3. In the photo gallery (on deck 5, right before the kid with the toy car), the
+  people just stand; I thought they were supposed to walk around and admire the pictures. 4. Same location as 3: one of
+  the guys (he was there before) is also completely passable. I think, he should join the same routine as the added
+  ones. 5. After it, moving aft, there are still long empty stretches. Deck 4, when I come back with the lunch, is also
+  very empty. If that's not addressed further in our plan, it should be."
 - 2026-11-29, after I had said "safe to compact" at the preview's commit: "Now give me the link to test it in the game,
   as we agreed, at the end of each step"; then: "We have a misunderstanding. Nothing is placed in the game yet, so why
   do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed
@@ -329,3 +340,25 @@ a thing to find: a first copy under that name would have taken its place in the 
 **Tests:** `region1.fill` (new: each of the nine through its own code, seeds 1, 3, 9), `loads`, and `boot`, `region1`,
 `region2`, `region3`, `golden`, `mishaps`, `rooms`, `deck4`, `dash`, `highlight`, `lang` pass (30 scenarios);
 `check_overlaps.py` 0. **The documents §7f names are written at the walk's close, after the user's play.**
+
+### Deck 5's fix round (2026-11-29, after the user's play; their five issues are corrections 3 to 7)
+
+- **3, the car:** turned the way it goes (`setFlipX(way > 0)`: its picture faces forward). Seen in the game.
+- **5 and 6, the posters' wall:** `haz_line_5` is four now (`agent`, `line_a`, `line_b`, `line_c`) from 111.8 to 123.0 m,
+  Queue's `browse`: each a stretch of their own ([from, to, m/s, their picture], px along), to the picture, 2 to 4.5 s
+  there with their back to us and **out of her way**, on to an end of the stretch, a pause, back; walking or standing at
+  an end they bounce her. Their pictures: the posters at 113.3, 116.4 and 118.4 m, and for the fourth the orchid at
+  121 m (a fourth poster there is offered). The man who stood at the desk (`amb_agent`) is out of `PEOPLE`: nobody
+  stands at the desk. A walk for each of the four (template `walking`, skeleton-v3, east, 3 generations each, groups
+  `717541ff` the agent, `813619cb` A, `4b7f9843` B, `2cfbbf09` C; a first batch was refused by PixelLab's server and not
+  charged), six frames each, checked: heights within 2 px, feet's row within 2. His back view was on his character all
+  along (the fetch had not kept it).
+- **4, telling who is in her way:** mock-ups drawn in the running game, `docs/part-11-round-3/deck5-passable.png`
+  (`deck5_passable.py`): as now; a shadow under whoever is in her way; a shadow and 3 px nearer us; those not in her way
+  washed 30% like the props. **Shown; the user's to choose. Nothing of it is built.**
+- **7, the stretches still empty:** by the measure, deck 5 aft of the car: 14.6 m to the wine (book 6, the flags), 10.6 m
+  from the flame to the waiter, his 23 m room with him alone, 26 m from his room to the plates (the aft lobby, the Seven
+  Seas' door). Deck 4 is not in the round. **An addition to §7f offered; the user's to say.**
+- **Tests after it:** `region1.fill` (the wall's cases written again), `loads`, `boot` pass; the walk as a player 34 s,
+  no hit. Spent: 12 generations (101 on deck 5; 7,760.6 left by `get_balance`).
+

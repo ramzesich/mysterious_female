@@ -7614,35 +7614,63 @@ def scenario_region1__fill(b):
     b.hold("right", 0.8)
     ok &= check("cp_5_trunk" in b.state()["activated"], "the lamp over the midships trunk's door lights as she passes", b.state()["activated"])
 
-    # 19: the three at the desk.
+    # 19: the four along Shore excursions' posters (the user, 2026-11-29: "I thought they were supposed to walk
+    # around and admire the pictures"; the man who stood at the desk before among them).
     line = mv("haz_line_5")
-    ok &= check(b.eval(f"{line}.people.map(p => Math.round((p.x - 480) / 4.8) / 10)") == [116.2, 119.1, 122.0]
-                and b.eval(f"{line}.people.every(p => p.sprite.flipX)"), "three at the desk, 2.9 m apart, facing it",
-                b.eval(f"{line}.people.map(p => [p.x, p.sprite.flipX])"))
+    ok &= check(b.eval(f"{line}.people.map(p => p.who)") == ["agent", "line_a", "line_b", "line_c"] and b.eval(f"!{W}.people.byId.amb_agent"),
+                "four at the posters, the man who stood at the desk among them", b.eval(f"{line}.people.map(p => p.who)"))
+    walker = f"{line}.people[1]"
+    still = f"{line}.people.forEach(p => {{ p.lookUntil = {S}.time.now + 600000; p.x = p.stop; }})"        # (everyone at their picture)
 
-    def into_line(side=-1):
-        x = b.eval(f"{line}.people[{0 if side < 0 else 2}].x")
-        b.teleport(x + side * 70, D5)
+    def set_him(goal, dx):
+        """The second of them walking to an end of his stretch, set `dx` px from it; the rest at their pictures."""
+        b.eval(still)
+        b.eval(f"(p => {{ p.lookUntil = 0; p.waitUntil = 0; p.goal = p.{goal}; p.end = p.{goal}; p.x = p.{goal} + ({dx}); }})({walker})")
+
+    def head_on():
+        b.teleport(b.eval(f"{walker}.lo") - 90, D5)
         wait(1.2)                                   # (her first second out of nowhere: no bump)
-        b.key("right" if side < 0 else "left", True)
+        set_him("lo", 46)
+        b.key("right", True)
         wait(0.9)
-        b.key("right" if side < 0 else "left", False)
-    ok &= both(b, "run into the first of the line (10f)", into_line, "10f", "^gag-cart-bounce")
-    # Her cry: they turn their backs for three seconds, and she is through.
-    # (Her cry costs a tangerine: two on her.)
-    b.eval(f"if (!{S}.save.verbs.includes('dash')) {S}.save.verbs.push('dash'); {S}.save.tangerines = 2; {S}.lastMishap = null")
-    b.teleport(exact_x(114.4), D5)
+        b.key("right", False)
+    ok &= both(b, "head-on into one walking at her (9a)", head_on, "9a", "^gags-jog-spin")
+
+    def into_one_stopped():
+        b.teleport(b.eval(f"{walker}.lo") - 80, D5)
+        wait(1.2)
+        set_him("lo", 0)
+        b.eval(f"{walker}.waitUntil = {S}.time.now + 600000")       # (he stands at his stretch's end, facing along it)
+        b.key("right", True)
+        wait(0.9)
+        b.key("right", False)
+    ok &= both(b, "into one standing at his stretch's end (10f)", into_one_stopped, "10f", "^gag-cart-bounce")
+    # At their pictures, their backs to us, they are out of her way: she runs the whole wall.
+    b.eval(f"{S}.lastMishap = null")
+    b.teleport(exact_x(110.8), D5)
     wait(1.2)
-    b.tap("d")
+    b.eval(still)
     wait(0.2)
-    ok &= check(b.eval(f"{line}.people.every(p => p.aside)"), "her cry: all three turn their backs", b.eval(f"{line}.people.map(p => !!p.aside)"))
-    s = hold_until(b, "right", lambda q: q["x"] >= exact_x(123.5), 5)
-    ok &= check(s["x"] >= exact_x(123.5) and b.eval(f"!{S}.lastMishap"), "and she is through the line", (s["x"], b.eval(f"{S}.lastMishap")))
-    # A load: they let it by, both ways.
-    wait(3.2)
-    b.eval(f"{W}.carryBox.take('lunch')")
-    s = hold_until(b, "left", lambda q: q["x"] <= exact_x(114.0), 6)
-    ok &= check(s["x"] <= exact_x(114.0) and carrying(b) == "lunch" and b.eval(f"!{S}.lastMishap"), "with the lunch they turn their backs and let her by",
+    ok &= check(b.eval(f"{line}.people.every(p => !p.blocking && p.sprite.frame.name == (p.meta.back ?? p.meta.stand))"),
+                "at their pictures: their backs to us", b.eval(f"{line}.people.map(p => [p.blocking, p.sprite.frame.name, p.meta.back])"))
+    s = hold_until(b, "right", lambda q: q["x"] >= exact_x(123.6), 6)
+    ok &= check(s["x"] >= exact_x(123.6) and b.eval(f"!{S}.lastMishap"), "and she passes in front of all four", (s["x"], b.eval(f"{S}.lastMishap")))
+    # Her cry: whoever walks turns their back for three seconds. (It costs a tangerine: two on her.)
+    b.eval(f"if (!{S}.save.verbs.includes('dash')) {S}.save.verbs.push('dash'); {S}.save.tangerines = 2; {S}.lastMishap = null")
+    b.teleport(b.eval(f"{walker}.lo") - 90, D5)
+    wait(1.2)
+    set_him("lo", 60)
+    wait(0.2)
+    b.tap("d")
+    wait(0.3)
+    ok &= check(b.eval(f"!!{walker}.aside && !{walker}.blocking"), "her cry: the one walking at her turns his back", b.eval(f"[{walker}.aside, {walker}.blocking]"))
+    # A load: they let it by.
+    wait(3.4)
+    b.teleport(exact_x(123.6), D5)
+    b.eval(f"{W}.carryBox.take('lunch'); {S}.lastMishap = null")
+    set_him("hi", -40)
+    s = hold_until(b, "left", lambda q: q["x"] <= exact_x(111.0), 7)
+    ok &= check(s["x"] <= exact_x(111.0) and carrying(b) == "lunch" and b.eval(f"!{S}.lastMishap"), "with the lunch they turn their backs and let her by",
                 (s["x"], carrying(b), b.eval(f"{S}.lastMishap")))
     b.eval(f"{W}.carryBox.drop()")
 

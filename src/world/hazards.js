@@ -438,6 +438,14 @@ export class Queue {
             if (p) p.along = (this.len * 0.2 + offsets[i % offsets.length] + Math.floor(i / offsets.length) * 520) % this.len;
             // (`stand`: a standing line, each at their own place, px along: the three at Shore excursions' desk.)
             if (p && def.stand) p.x = def.x0 + offsets[i % offsets.length];
+            // (`browse`: each walks a stretch of a wall of pictures, [from, to, m/s, the picture], px along, and stops
+            // at their picture with their back to us, out of her way: Shore excursions' posters, the user, 2026-11-29:
+            // "I thought they were supposed to walk around and admire the pictures". Out of step from the start.)
+            if (p && def.browse) {
+                const [a, b, v, at] = def.browse[i % def.browse.length];
+                Object.assign(p, { lo: def.x0 + a, hi: def.x0 + b, v, stop: def.x0 + at, x: def.x0 + at, goal: def.x0 + at, end: def.x0 + (i % 2 ? a : b),
+                                   waitUntil: 0, lookUntil: s.time.now + 1200 + i * 1300 });
+            }
             // (`roam`: each walks to and fro over a stretch of their own, [from, to, m/s], px along the line, at their own
             // pace, stopping now and then and at the ends: the gallery's browsers, the user, 2026-11-26: "They just
             // disappear, that doesn't make any sense. Let them walk back and forth. Also, not in sync.")
@@ -449,7 +457,7 @@ export class Queue {
             }
             // (Where they stand before she first comes near: the line and the strollers stood in one heap at the
             // stretch's forward end until then.)
-            if (p && (def.stand || def.roam)) world.people.place(p);
+            if (p && (def.stand || def.roam || def.browse)) world.people.place(p);
             return p;
         }).filter(Boolean);
         this.span = 392;
@@ -479,6 +487,7 @@ export class Queue {
         // (No bump for a second after she is hers again: out of a door, a trunk, a checkpoint, a close-up.)
         if (s.mode !== 'play' || s.route !== 'inside' || s.viewing) this.graceUntil = time + 1000;
         if (d.stand) return this.standing(dt, time);
+        if (d.browse) return this.browse(dt, time);
         if (d.roam) return this.roam(dt, time);
         // A shuffle: a few steps, a wait. While anyone has turned aside for her, the whole line stands still (the user,
         // 2026-11-19: turned away, they slid on forward).
@@ -510,6 +519,54 @@ export class Queue {
             p.sprite.setAlpha(Phaser.Math.Clamp(edge / 26, 0, 1));
             P.place(p);
             p.blocking = !hidden && !p.aside;
+            this.hold(p, time);
+        }
+    }
+
+    // Along a wall of pictures (`browse`): to their picture, a look at it with their back to us (out of her way: she
+    // passes in front), on to an end of their stretch, a pause, back to the picture, and to the other end.
+    browse(dt, time) {
+        const s = this.scene, her = s.player, d = this.def, P = this.world.people;
+        const tray = !!this.world.carry;
+        for (const p of this.people) {
+            const yields = (tray && here(s, d) && Math.abs(her.y - d.y) < 60 && Math.abs(her.x - p.x) < 62) || time < (this.criedUntil ?? 0);
+            p.aside = yields;
+            let walking = false;
+            if (!p.aside) {
+                if (p.lookUntil) {
+                    if (time >= p.lookUntil) {
+                        p.lookUntil = 0;
+                        p.end = p.end === p.hi ? p.lo : p.hi;
+                        p.goal = p.end;
+                    }
+                } else if (time >= p.waitUntil) {
+                    const to = Math.sign(p.goal - p.x) || p.dir, step = p.v * M * dt, ahead = (her.x - p.x) * to;
+                    p.dir = to;
+                    if (d.bounce && here(s, d) && Math.abs(her.y - d.y) < 60 && ahead > 0 && ahead < 40 && Math.abs(her.body.velocity.x) < 20) {
+                        // (She stands in his way: he stops and goes back to his picture, or on to his other end.)
+                        p.goal = p.goal === p.stop ? p.end : p.stop;
+                        p.waitUntil = time + Phaser.Math.Between(700, 1300);
+                    } else if (Math.abs(p.goal - p.x) <= step) {
+                        p.x = p.goal;
+                        if (p.goal === p.stop) p.lookUntil = time + Phaser.Math.Between(2000, 4500);
+                        else {
+                            p.waitUntil = time + Phaser.Math.Between(900, 2000);
+                            p.goal = p.stop;
+                        }
+                    } else {
+                        p.x += to * step;
+                        walking = true;
+                    }
+                }
+            }
+            const back = p.aside || !!p.lookUntil;
+            if (back || !(walking && P.anim(p, 'walk'))) {
+                p.sprite.anims.stop();
+                p.sprite.setFrame(back ? p.meta.back ?? p.meta.stand : p.meta.stand);
+            }
+            p.moving = walking ? p.dir * p.v * M : 0;
+            P.place(p);
+            p.blocking = !back;
             this.hold(p, time);
         }
     }

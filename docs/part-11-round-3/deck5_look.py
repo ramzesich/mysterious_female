@@ -38,7 +38,7 @@ try:
     at(95.3, "the two strolling (deck 6's couple)", settle=2.5)
     at(102.8, "the wet floor's tell: the cleaner turned to the strip", f"{mv('haz_mop_5')}.state === 'tell' && {mv('haz_mop_5')}.phase({S}.time.now)[1] > 0.6")
     at(102.8, "the wet floor, wet", f"{mv('haz_mop_5')}.state === 'wet'")
-    at(117.7, "the three at the desk")
+    at(117.6, "the four along the posters: at a picture their backs to us, walking in her way", settle=3.5)
     at(126.4, "the trunk's lamp lit, the boy, his car", f"{mv('haz_car_5')}.x > {exact_x(128.6)} && {mv('haz_car_5')}.way > 0")
     at(146.9, "the wine by La Cucina's door")
     at(155.0, "La Cucina: the waiter's flourish, the tell", f"{mv('haz_flare_5')}.phase({S}.time.now)[0] === 'tell' && {mv('haz_flare_5')}.phase({S}.time.now)[1] > 0.5")
