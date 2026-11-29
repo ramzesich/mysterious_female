@@ -6045,3 +6045,32 @@ approved together.
   `lang`, `mishaps` (all its cases), `mishaps.porter`, `mishaps.breakfast`, `mishaps.jogger`, `sound`, `region8` pass;
   `check_sound` all within bounds; `check_overlaps` 0. 19 generations.
 
+## Part 11's third round, step 1: the tools (2026-11-29)
+
+The user: "Let's start implementing the fill, applying the fill method." Built on branch `fill` (worktree
+`../mysterious_female-fill`); the round's state is kept in `docs/part-11-round-3-log.md`. Nothing in the game changed.
+
+- **`tools/check_corridors.py` made the measure** (§7f's test 1): the walks' table, each thing's span by its kind. As
+  first written it had four faults (`pair`, `ride`, `read`, `near`) and found 62 on the ship as built, kept in
+  `tools/corridors-built.json` and not listed as new.
+- **The spacing rule loosened by the user.** Shown those 62 (a hazard beside who it belongs to, a hazard by a door she
+  uses, two hazards over the same floor): "All these examples that you found are actually good examples for the places
+  where the gameplay feels engaging and not empty". Asked how the round should treat closeness, of three ways (loosen;
+  keep as written; loosen and rework the twenty's places toward clusters): "Loosen it". So only a real break is a fault
+  (`ride`: a gag carries her into another thing; `scene`: a thing on a near-catch's floor; and a load that cannot pass,
+  the `loads` test); `pair`, `read` and `near` are notes, said in a walk's preview. §7f's rule 2 and the method amended;
+  the planned metres stand; the 62 stay. **Why it had gone wrong:** the user's "the obstacles not breaking each other's
+  sequence" had been written down as "keep everything apart", and nobody had held the rule against the parts of the
+  ship that already feel right.
+- **`tools/walk.py`**: `strip` (a stretch at the game's pixels, pictures not yet in the game stood in it), `sweep` (her
+  jump against a thing, a take-off every few px), `record` (a walk with real keys on a sheet and as a GIF).
+- **`walk_to`, `stairs_to`, `her` in the playtest**: a walk as a player's, real keys only; **the `loads` scenario**
+  (§7f's test 2): the lunch, the pills and the tea down their ways. Its first runs found what the build had to learn:
+  `x_of` is a tile's middle, 8 px past the metre (`exact_x` is the metre); the stairs' key held a frame after she
+  arrives puts her on the next flight; and **after near-catch 3 the stage's hatch stands open on the pills' way**, right
+  under the lamp: stood on, it drops her into the galley with the pills, no scare; a hop clears it. No test had walked
+  the pills over the stage (they set her beside the stage manager).
+- **A number of the plan's put right in the log:** the popcorn's patch is at 226.85 to 228.15 m, not 225.6 to 227.4;
+  what the plan places by it is still clear.
+- **Tests:** `loads` (its three cases; seeds 1, 2, 7) passes; `tools/check_corridors.py` ends "NEW: 0". No other
+  scenario was run: no game file changed. No generations.

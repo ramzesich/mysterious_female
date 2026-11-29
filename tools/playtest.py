@@ -2128,6 +2128,109 @@ def hold_until(b, keys, cond, timeout=10):
     return s
 
 
+# --- A walk as a player (docs/fill-method.md, step 1): real keys only, nothing set by hand ------------------------
+HER = """(() => { const s = window.__ship, p = s.player, w = s.world, a = p.anims.currentAnim;
+    return { x: p.x, y: p.y, m: Math.round((p.x - 480) / 4.8) / 10, mode: s.mode, vx: Math.round(p.body.velocity.x),
+             down: !!(p.body.blocked.down || p.body.touching.down), carry: w.carry ? w.carry.kind : null,
+             hit: s.lastMishap ? s.lastMishap.id : null, anim: a ? a.key : '', frame: p.frame ? String(p.frame.name) : '', route: s.route,
+             door: (d => d ? d.id : null)(s.bulkheads.find(d => !d.open && Math.abs(p.y - d.floor) <= 4 && Math.abs(p.x - d.x) <= 24)),
+             bubble: s.bubble && s.bubble.visible ? s.bubble.text : '', now: Math.round(s.time.now) }; })()"""
+
+
+def her(b):
+    """Where she is and what has just happened to her: for a walk played with real keys."""
+    return b.eval(HER)
+
+
+def walk_to(b, deck, m, hops=(), waits=(), excuse=(), limit=60, each=None, hop_s=0.3):
+    """She runs along this deck to `m` as a player would, with real keys: E at a shut door across the deck in her way;
+    a jump at each take-off metre of `hops`, the way held through it; at each (metre, condition in JS, seconds) of
+    `waits` she stops until the condition holds; "Excuse me!!!" (D) at anyone of `excuse` (people's ids) 90 px ahead of
+    her and in her way. `each(b, state)` every twentieth of a second (a recording). Returns "" once she is there, else
+    why not: "hit: <mishap>", "lost: <load>", "left the deck at <m>", "stalled at <m>", "waited at <m>", "time at <m>".
+    (Metres are exact px here, `exact_x`: `x_of` is a tile's middle, 8 px on.)"""
+    b.eval("window.__ship.lastMishap = null")
+    s = her(b)
+    d = 1 if exact_x(m) > s["x"] else -1
+    key = "right" if d > 0 else "left"
+    load, target, lane = s["carry"], exact_x(m), s["route"]
+    hops, waits = sorted(hops, key=lambda v: v * d), sorted(waits, key=lambda v: v[0] * d)
+    end, still, cried, jump_until = now() + limit, 0.0, 0.0, 0.0
+    b.key(key, True)
+    try:
+        while now() < end:
+            wait(0.05)
+            s = her(b)
+            if each:
+                each(b, s)
+            if s["hit"]:
+                return f"hit: {s['hit']} at {s['m']}"
+            if load and s["carry"] != load:
+                return f"lost: {load} at {s['m']}"
+            # (Off the lane she set out on: down a hatch into a room, off a deck's end.)
+            if s["route"] != lane or (s["mode"] == "play" and s["down"] and abs(s["y"] - floor_y(deck)) >= 60):
+                return f"left the deck at {s['m']} ({s['route']}, {round(12 - (s['y'] - 416) / 144)})"
+            # (On this deck: within half a deck of its floor. The theatre's stage is a step up.)
+            if abs(s["y"] - floor_y(deck)) < 60 and (s["x"] - target) * d >= 0:
+                return ""
+            if jump_until and now() >= jump_until:
+                b.key("space", False)
+                jump_until = 0.0
+            if hops and (s["x"] - exact_x(hops[0])) * d >= 0:
+                hops.pop(0)
+                b.key("space", True)
+                jump_until = now() + hop_s
+            if waits and (s["x"] - exact_x(waits[0][0])) * d >= 0:
+                at, cond, secs = waits.pop(0)
+                b.key(key, False)
+                if not wait_js(b, cond, secs):
+                    return f"waited at {s['m']}: {cond}"
+                b.key(key, True)
+                still = 0.0
+            if s["door"]:
+                b.tap("e")
+                still = 0.0
+            for pid in excuse:
+                who = b.eval(f"(p => p && p.on && !p.aside && !p.busy ? p.x : null)(window.__ship.world.people.byId['{pid}'])")
+                if who is not None and 0 < (who - s["x"]) * d < 90 and now() - cried > 1.0:
+                    b.tap("d")
+                    cried = now()
+            still = still + 0.05 if s["mode"] == "play" and abs(s["vx"]) < 5 else 0.0
+            if still > 2.5:
+                return f"stalled at {s['m']}"
+        return f"time at {s['m']}"
+    finally:
+        b.key(key, False)
+        b.key("space", False)
+
+
+def stairs_to(b, deck, at=None, limit=8):
+    """Up or down the flight she stands at the foot or the head of, to `deck`. `at` (px): that end of the flight; she
+    steps to within its reach first (`PLAYER.stairsBoardReach`, 10 px), by short taps."""
+    for _ in range(40):
+        dx = (at - b.eval("window.__ship.player.x")) if at is not None else 0
+        if abs(dx) < 6:
+            break
+        b.tap("right" if dx > 0 else "left", 0.03)
+        wait(0.1)
+    # (One flight at a time, the key let go on the frame she steps off it: held a moment longer she is on the next
+    # flight, which starts where this one ends.)
+    there = lambda s: s["y"] == floor_y(deck) and s["mode"] == "play"
+    s = b.state()
+    while not there(s):
+        step = floor_y(round(12 - (s["y"] - 416) / 144) + (1 if floor_y(deck) < s["y"] else -1))
+        key = "up" if step < s["y"] else "down"
+        b.key(key, True)
+        end = now() + limit
+        while now() < end and not (s["y"] == step and s["mode"] == "play"):
+            wait(FRAME)
+            s = b.state()
+        b.key(key, False)
+        if not (s["y"] == step and s["mode"] == "play"):
+            return False
+    return True
+
+
 def into_the_shaft(b, jump=True):
     """By the laundry cart parked at the shaft's mouth (the linen room): up onto its rim (`jump`), down on hands and
     knees and forward, into the shaft."""
@@ -7466,6 +7569,122 @@ def scenario_mishaps__gulls(b):
     ok &= took("a gull across her glide (22)", "22", glide, 6)
     b.key("left", False)
     b.key("space", False)
+    return ok
+
+
+# --- The loads' ways, walked as a player walks them (plan-the-rest §7f, the third round's test 2) -----------------
+# The user's first condition (2026-11-28): "The current delivery paths are not broken by unpassable obstacles (she
+# cannot jump high when loaded, for example)". From the moment the load is in her hands every step is a real key:
+# `walk_to` runs, opens the doors across the deck with E, hops at the take-offs given (each found by
+# `tools/walk.py sweep` with that load), waits where a player would wait and cries "Excuse me!!!" at whoever walks at
+# her; it fails where she is hit, loses the load or is stopped. **A new thing on a load's way adds its line here.**
+# (A take-off is seen up to a twentieth of a second late, 7 px at her run: each is set that much early in its window.)
+HOP = 44 / 48       # a load's hop over a lot of plates: 28 to 52 px short of its middle clears it (swept, 2026-11-29)
+ONTO = 34 / 48      # ... and onto a standing cart: 12 to 44 px short of its middle
+OVER = 36 / 48      # ... and over the stage's open hatch, 20 px wide: her hop with a load is 61 px long
+
+
+def scenario_loads(b):
+    """1, the lunch (region 1): from the Seven Seas' pass along deck 5 to the forward stairs, down them, to the gangway
+    officer. On the way: three lots of plates (a hop each), the waiter ("Excuse me!!!"), seven doors, the porter by the
+    officer (a wait)."""
+    S = MS
+    b.open("?reset&play")
+    go(b, 5, 244)
+    b.hold("right", 1.6)
+    ok = check(wait_flag(b, "bb1"), "near-catch 1 played: the lunch hers to take, the dash learned")
+    why = walk_to(b, 5, 249.1)
+    b.tap("e")
+    wait(0.4)
+    ok &= check(why == "" and carrying(b) == "lunch", "the lunch in her hands, taken by E", (why, carrying(b)))
+    plates = sorted(b.eval(f"{S}.world.movers.filter(m => m.def && /^haz_trays_5/.test(m.def.id)).map(m => m.def.x)"), reverse=True)
+    _, (hx, hy) = flight_feet("stairs-forward-4-5")
+    why = walk_to(b, 5, (hx + 4 - 480) / 48, hops=[(x - 480) / 48 + HOP for x in plates], excuse=["haz_waiter"], limit=150)
+    ok &= check(why == "" and carrying(b) == "lunch",
+                "the lunch along deck 5 to the forward stairs' head: three lots of plates hopped, the waiter asked aside, the doors opened", why)
+    ok &= check(stairs_to(b, 4, at=hx) and carrying(b) == "lunch", "down the forward stairs with it", her(b))
+    # (The porter's round ends 1.6 m short of the officer: she waits by the door for him to be on his way forward.)
+    porter = f"(p => p.dir < 0 && p.x < {exact_x(61)})({S}.world.people.byId.haz_porter)"
+    why = walk_to(b, 4, 66.3, waits=[(72.5, porter, 40)], limit=60)
+    ok &= check(why == "" and carrying(b) == "lunch", "along deck 4 to the officer, the porter waited out", why)
+    b.tap("e")
+    end = now() + 14
+    while now() < end and "deck" not in save_list(b, "cards"):
+        wait(0.2)
+    ok &= check("deck" in save_list(b, "cards") and carrying(b) is None, "his lunch delivered: the Deck card", (save_list(b, "cards"), carrying(b), her(b)))
+    return ok
+
+
+def scenario_loads__pills(b):
+    """2, the pills (region 3): out of the stage manager's cabin on deck 4, forward to the aft stairs, up two flights,
+    aft through the foyer and down the theatre's aisle to him. On the way: deck 4's second vacuum (a wait in the
+    cabin until it is aft of the door and going aft), a standing cart (onto it), the popcorn (a wait), and on the stage
+    the lamp let down by near-catch 3 with the open hatch right under it (a wait for the lamp's swing, then a hop over
+    the hatch: stood on, it drops her into the galley, pills and all, no scare)."""
+    S = MS
+    b.open("?reset&play")
+    b.eval("(P => { ['bb1', 'lunch', 'bb_lift', 'bb2', 'riv_prom', 'glimpse1', 'glimpse_window', 'bb3'].forEach(f => P.setFlag(f));"
+           " P.open('cards', 'deck'); [2, 3].forEach(r => P.open('regions', r)); })(window.__ship.progress)")
+    b.eval(f"{S}.cats.filter(c => ['bb1', 'bb2', 'bb3'].includes(c.flag)).forEach(c => {{ c.gone = true; c.away = true; c.sprite.setVisible(false); }})")
+    b.eval(f"{S}.world.refresh()")
+    wait(0.3)
+    cabin = room(b, "smcabin")
+    b.teleport(cabin["x0"] + 174, D4, "smcabin")
+    b.tap("e")
+    wait(0.4)
+    ok = check(carrying(b) == "pills", "his pills in her hands", carrying(b))
+    b.teleport(cabin["doors"][0]["x"], D4, "smcabin")
+    out = cabin["doors"][0]["outX"]
+    ok &= check(wait_js(b, f"(v => v.sprite.x > {out} + 48 && v.dir > 0)({S}.vacuums[1])", 40),
+                "from the cabin she sees the vacuum go by aft of the door", b.eval(f"[{S}.vacuums[1].sprite.x, {S}.vacuums[1].dir]"))
+    b.tap("e")
+    wait(0.9)
+    (fx, fy), _ = flight_feet("stairs-aft-4-5")
+    cart = b.eval(f"{S}.world.solids.find(t => t.id === 'haz_cart_4_220').zone.x")
+    why = walk_to(b, 4, (fx + 4 - 480) / 48, hops=[(cart - 480) / 48 + ONTO], limit=60)
+    ok &= check(why == "" and carrying(b) == "pills", "along deck 4 to the aft stairs: away from the vacuum, onto the cart and off it", why)
+    ok &= check(stairs_to(b, 6, at=fx, limit=14) and carrying(b) == "pills", "up the aft stairs, two flights", her(b))
+    pop = f"{S}.world.movers.find(m => m.popcorn)"
+    lamp = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_light')"
+    # (The lamp crossing its middle on its way forward: as she comes under its place it hangs high at its forward end,
+    # behind her, and she is over the hatch and down before it is back.)
+    swing = f"(l => {{ const ph = (({S}.time.now - l.t0 - 900) / (l.def.period * 1000)) % 1; return l.t0 !== null && ph > 0.22 && ph < 0.3; }})({lamp})"
+    hatch = b.eval(f"{S}.world.data.trapdoor.x")
+    why = walk_to(b, 6, 248.0, hops=[(hatch - 480) / 48 - OVER], waits=[(225.9, f"{pop}.state === 'idle'", 30), (243.6, swing, 12)], limit=90)
+    ok &= check(why == "" and carrying(b) == "pills", "along deck 6 to the stage manager: the popcorn waited out, the lamp's swing waited for, the open hatch hopped", why)
+    b.tap("e")
+    end = now() + 14
+    while now() < end and "ent" not in save_list(b, "cards"):
+        wait(0.2)
+    ok &= check("ent" in save_list(b, "cards") and carrying(b) is None, "his pills delivered: the Entertainment card", (save_list(b, "cards"), carrying(b), her(b)))
+    return ok
+
+
+def scenario_loads__tea(b):
+    """3, the tea (deck 10 midships, optional): from its table by the forward lobby door aft to cabin 10230, before it
+    is cold. On the way: a towel trolley (onto it), the trays outside a "Do Not Disturb" door (a hop), a door that
+    flies open (it opens toward aft: nothing going aft), a sprinkler (a wait)."""
+    S = MS
+    W = f"{S}.world"
+    b.open("?reset&play&at=hall10")
+    wait(0.4)
+    x = b.eval(f"{W}.things.find(t => t.id === 'src_tea').x")
+    b.teleport(x - 14, D10)
+    wait(0.3)
+    b.tap("e")
+    wait(0.5)
+    ok = check(carrying(b) == "tea", "the tea in her hands", carrying(b))
+    cart = b.eval(f"{W}.solids.find(t => t.id === 'haz_cart_10_118').zone.x")
+    trays = b.eval(f"{W}.movers.find(m => m.def && m.def.id === 'haz_trays_10m').def.x")
+    sp = f"{W}.movers.find(m => m.def && m.def.id === 'haz_sprinkler_10m')"
+    dry = f"(q => q.phase({S}.time.now) !== 'on' && q.phase({S}.time.now + 1300) !== 'on')({sp})"
+    door = b.eval(f"{W}.things.find(t => t.id === 'dlv_tea').x")
+    t0 = now()
+    why = walk_to(b, 10, (door + 2 - 480) / 48, hops=[(cart - 480) / 48 - ONTO, (trays - 480) / 48 - HOP],
+                  waits=[(153.4, dry, 12)], limit=60)
+    ok &= check(why == "" and carrying(b) == "tea", f"the tea along deck 10 to 10230 in {now() - t0:.0f} s: onto the trolley, over the trays, the sprinkler waited out", why)
+    b.tap("e")
+    ok &= check(wait_js(b, f"{S}.save.flags.includes('dlv_tea')", 8) and carrying(b) is None, "the tea delivered, still hot", (carrying(b), her(b)))
     return ok
 
 

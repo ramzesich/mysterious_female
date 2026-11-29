@@ -71,7 +71,10 @@ spent.
 
 - `tools/check_corridors.py` made the measure (§7f's test 1): each stretch in the order she walks it, the things in
   her way, the gaps, each thing's span by its kind, and every pair of spans over the same floor. Run after every
-  placement; it must list none.
+  placement; it must list no fault. (**Since 2026-11-29 a fault is only a real break,** a ride into another thing or a
+  thing on a near-catch's floor: the user, shown the built spots where things are close together or by a door, found
+  them "good examples for the places where the gameplay feels engaging and not empty", and loosened the rule. Overlaps
+  and closeness are listed as notes, and said in the preview.)
 - A strip of any stretch at the game's own pixels, from the renderer's snapshot, a deck cut open, with pictures not
   yet in the game laid in at their places (`textures.addBase64`): the preview's picture and the play stop's.
 - A sweep of take-offs: her hop against a thing standing, coming and going, hands free and with each load whose way
@@ -88,8 +91,9 @@ For every thing of the walk, in the running game, not from the data:
 
 - The spot shot at the game's size, and every built piece within 2 m of it listed (doors, plates, props, pickups,
   people, what E acts on), with the deck above and below at that metre.
-- Its metres set against those pieces; where the plan's spot does not hold, the nearest that keeps its span, and the
-  change written down. `check_corridors.py` after each.
+- Its metres set against those pieces; where the plan's spot does not hold (a piece drawn there, a door under it), the
+  nearest that does, and the change written down. `check_corridors.py` after each: no fault, and its notes (what the
+  thing is close to) kept for the preview.
 - What it is at that spot **in each state of the story** it lives through (its `until` and `after`, the regions that
   open, a load in her hands), and what she is doing there (walking, swimming, on stairs, stepping out of a door).
 - **Three questions asked of each thing before a pixel is made:** could such a thing stand here on a real ship; what
@@ -173,7 +177,7 @@ the merge and the push on the user's word.
 | 17 | A gag that reads as mischief | "This is not the spirit of the game" | Her built falls first; a gag of its own only where the user asks |
 | 18 | A slip in the art | the apron on his back; "a double dish"; "not the door handle mount" | Step 4, frame by frame, and what the thing shares with the world's own picture of it |
 | 19 | A load meets it | "she cannot jump high when loaded" | The sweep with each load; the `loads` playtest; a wait never taken inside another thing's span |
-| 20 | It breaks another's sequence | "the obstacles not breaking each other's sequence" | `check_corridors.py` lists no pair; step 7's walk as a player, every gag watched to its end for what it runs through |
+| 20 | It breaks another's sequence | "the obstacles not breaking each other's sequence" | `check_corridors.py` lists no fault (a ride into another thing, a thing on a scene's floor); step 7's walk as a player, every gag watched to its end for what it runs through |
 | 21 | A link that does not put the thing in front of her | the ladder "10 m from" its link | The link walked as given: the thing on the screen, her not in its lane |
 | 22 | A claim not looked at | a soaking where she swims; a question the code answered | Nothing is written into a plan, a message or a question from the data or from memory alone: the running game first |
 

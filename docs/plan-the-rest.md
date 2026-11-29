@@ -1114,7 +1114,7 @@ roughly five spare days before the 23rd of December; this takes the rest and abo
 The audit's map and panoramas were made by scripts outside the repo (the obstacles' places from `maps/world.json` and
 the map; each stretch shot tile by tile through `playtest.Browser`, a deck cut open by `viewOverride`); not kept.
 
-### The third round: the main way of regions 1 to 3 filled, by turns dense and quiet (the user, 2026-11-28; planned, not built)
+### The third round: the main way of regions 1 to 3 filled, by turns dense and quiet (the user, 2026-11-28; being built from 2026-11-29: `docs/part-11-round-3-log.md`)
 
 **The user, 2026-11-28, after playing `main` (`e97f678a`) "properly, as a player would, from the start of the game" to
 near-catch 3:** "Up to this point (and perhaps, further on, but I stopped playing here), everything feel very much empty.
@@ -1196,6 +1196,15 @@ are reviewed: what is thin there is rooms of people again (the Garden Cafe, Cham
    obstacle. **1.5 m clear of every door across the deck and of every place she stands still** (an E, a close-up, a
    stairs' head, a lift); **2 m of a door she steps out of** (a checkpoint, a trunk). A near-catch's floor, from its line
    to his way out, is the scene's alone.
+
+   **Loosened 2026-11-29 (the user).** The measure, run on the ship as built, found 62 spots that this rule would not
+   pass (a vacuum at a trunk's door, a sprinkler by a door that flies open, the gulls with the kid's water pistol, a
+   hazard beside who it belongs to). The user: "All these examples that you found are actually good examples for the places where the gameplay feels engaging and not empty". Asked how the round should
+   treat closeness: **"Loosen it"**. So **only a real break is a fault:** a gag that carries her into another thing (a
+   ride on a tray or a vacuum, 5.5 m), a thing on a near-catch's floor, a load that cannot pass (rule 3). **Two spans
+   over the same floor, and a span by a door or by a place she presses E, are a choice,** no longer something to keep
+   clear of: the metres in the table below stand as they are, and each walk's preview may propose a thing nearer a door
+   or two things as a pair, each shown for the user's word. The 62 are left as they are.
 3. **A load passes** (the user's first condition). Every thing on a way walked with a load is one a load gets by: a
    standing thing no taller than 25 px with a flat top (she lands on it, as on the carts); a low thing a load's hop
    clears (16 px tall and 23 px long at the most, or 12 px and 28 px); a thing that pulses, with a gap she can wait out;
@@ -1320,7 +1329,7 @@ order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the u
 1 and back with the lunch. Then deck 6 (28, N2, 22, 29, N3, 30, and 33), and a stop. Then deck 7 (31, 23, 32) and
 deck 10 (25), and a stop. Then deck 11's buffet (34): its mock-up, the user's word, the build, and a stop. Every new picture is shown enlarged and approved before it is placed, as always.
 
-**Tests.** (1) **`tools/check_corridors.py` made the measure:** for each stretch of the main way in the order she
+**Tests.** ((1) and (2) are built, 2026-11-29: the method's step 1, with `tools/walk.py`, the strip, the sweep and the recorded walk. By rule 2 as loosened, (1) fails only on a ride into another thing or a thing on a near-catch's floor; overlaps and closeness it lists as notes.) (1) **`tools/check_corridors.py` made the measure:** for each stretch of the main way in the order she
 walks it, the things in her way, the gaps, and every pair of spans over the same floor (the table of spans above, by
 kind); it must list none. (2) **A playtest that carries a load down its way** (`loads`): she walks, waits and hops as a
 player with that load can, and it fails where she is stopped: first the three ways this round touches (the lunch by
@@ -1349,7 +1358,7 @@ three weeks for the beta. Part 14's venues, walls and architecture (groups 4 to 
 the beta, or cut to what looks wrong.
 
 The audit's scripts (the table of stretches, the layout's check, the marked-up strips of decks 5 to 7) were made
-outside the repo; (1) above is what replaces them.
+outside the repo; (1) above is what replaces them (built 2026-11-29: `tools/check_corridors.py`, `tools/walk.py`).
 
 ## 7g. Part 12: "Washie, washie, happy, happy!" (medium; about 25 to 30 generations, a guess; added 2026-11-21)
 
