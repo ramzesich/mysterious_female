@@ -13,29 +13,31 @@ build, its play.
 |---|---|---|
 | 0 | Set-up: the branch, the worktree, this log | done, 2026-11-29 |
 | 1 | The tools | done 2026-11-29: the user's "Yes"; committed `a4bddb38` |
-| 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **under way.** Its preview approved 2026-11-29 ("Approved": every first option), committed `e37311fe`. The clips approved ("Approved"), committed `0618ba11`. **Built 2026-11-29 and shown for the user's play; the step ends at their review in the game** (below: "Deck 5 built") |
-| 2b | **Telling who is in her way from who is not** (the user's issue 2; four mock-ups in `docs/part-11-round-3/deck5-passable.png`) | a post-step: "after I compact when we finish this step" (the user) |
+| 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **done 2026-11-29: the user's "Approved" after three looks in the game.** Ten corrections (the table below). The documents written, committed |
+| 2b | **NEXT. Telling who is in her way from who is not** (the user's issue 2; four mock-ups in `docs/part-11-round-3/deck5-passable.png`) | a post-step: "after I compact when we finish this step" (the user) |
 | 3 | **The stretches still empty** (the user, 2026-11-29: "Plan and build them as a next step after this one, thus pushing all the following steps in the plan further"): deck 5 aft of the car, and deck 4 with the lunch ("at least two ways should still be manageable") | to be planned, previewed and built |
 | 4 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
 | 5 | Decks 7 and 10's walk (31, 23, 32; 25) | |
 | 6 | The buffet (34): mock-up, build, play | |
 | 7 | The close: the documents, `main` taken in, the merge on the user's word | |
 
-**What the rest of this step needs** (deck 5's clips and build; the method's parts 4 and 6 to 9):
+**What the next step needs** (2b, telling who is in her way from who is not; a post-step the user asked for after
+they compact):
 
-- This log's "Step 2" below: the spots as built, what each reuse needs from the code, the art's first tries, **the
-  choices the user approved** (every first option of "The preview shown").
-- §7f's rows for the lamp, 26, 17, N1, 18, 19, 20, 27, 21 and the three guards for the passengers; the method's table.
-- The art still to make, each checked before it is used: the three passengers into the cast (`check_people.py --heads`
-  first), their idles; the deck 6 couple's walks (`atriumwoman`, `railman`: template walking in skeleton-v3); the boy
-  into the cast (scale 0.72) and his thumbs' idle; the waiter's flourish (PixMiniMax from his picture with the
-  trolley, his body only described); the chosen things into the atlas (`bag-a`, `wine-a`, `car-a`,
-  `cucina-waiter-a` in `assets/source/things/tries/deck5/`).
-- After each placement `python tools/check_corridors.py` ("NEW: 0"); the lunch's way in `loads` gets a line for each
-  new thing on it (a sweep's take-off for the bag, the car and the wine; a wait for the wet floor and the flame); a
-  case in `mishaps` for each that can hit; `region1`; `check_overlaps.py`; a start place for each new spot.
-- The play stop: the link walked as given, the recorded walk both ways and with the lunch, a GIF of each new gag, and
-  **every picture as a clickable markdown link with its full path** (the user, 2026-11-29).
+- The user's words: "No distinction between the NPC's that are passable and the NPC's that are not" (correction 4).
+- The four mock-ups, drawn in the running game at the posters' wall: `docs/part-11-round-3/deck5-passable.png`, made by
+  `docs/part-11-round-3/deck5_passable.py`: A as now; B a shadow under whoever is in her way; C a shadow and 3 px
+  nearer us; D whoever is not in her way washed 30% like the props. I recommended D (the game's own rule for props;
+  it changes the look of about a hundred people; those she can speak to with E would stay in full colour). The user has
+  not chosen. Show the picture again as a link, ask, build what they choose, show it in the game.
+- A person's state changes (a browser is in her way walking, out of it at a picture): whatever is chosen follows
+  `p.blocking` frame by frame.
+- Then step 3, the stretches still empty: deck 5 aft of the car (15 m from the car to the wine, 11 m from the flame to
+  the waiter's room, his 23 m room, 26 m from it to the plates) and deck 4 on the lunch's walk, by the forward stairs
+  and by the midship stairs ("at least two ways should still be manageable"): look, preview, clips as GIFs, build,
+  play, as deck 5 went. `tools/check_corridors.py --walks 4 5` lists what is there.
+- The worktree's game is served by `python tools/serve.py 8002` in `../mysterious_female-fill` (a background task of
+  two hours at the most: say so when it stops).
 
 ## The user's corrections
 
@@ -74,6 +76,7 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
   the guys (he was there before) is also completely passable. I think, he should join the same routine as the added
   ones. 5. After it, moving aft, there are still long empty stretches. Deck 4, when I come back with the lunch, is also
   very empty. If that's not addressed further in our plan, it should be."
+- 2026-11-29, of deck 5 after the second fix round: "Approved".
 - 2026-11-29, to my four questions: "1. Let's leave this as a post-step, after I compact when we finish this step.
   2. It is fine now. 3. I don't remember, but I think at least two ways should still be manageable. 4. Plan and build
   them as a next step after this one, thus pushing all the following steps in the plan further." And: "Other issues:

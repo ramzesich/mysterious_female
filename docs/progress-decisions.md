@@ -6099,3 +6099,30 @@ Two faults outside part 11's round, found and mended while its tools were being 
   "All approved" given its twin (`win.go.pad`, "Press X ..."), set as the line appears and changed with the device.
 - **Tests:** `rooms`, `intro`, `lang`, `gamepad`, `deck3`, `boot`, `region1` (and `.pass`), `region3` (its cases, the
   trap door's landing among them), `loads`, `finale` pass. No generations.
+
+## Part 11's third round, step 2: deck 5 filled (2026-11-29, branch `fill`; the user's "Approved" after three looks)
+
+The state and every number are in `docs/part-11-round-3-log.md`; the user's ten corrections in its table, in their
+words. What was built: a guest's cabin bag between the cafe's tables (84.6 m; a hop), the photographer's flash at the atrium stairs' foot (88.4 to 90.2 m: a light grows at his camera's flash, she strikes her pose; nothing with a load; until region 3), deck 6's couple strolling on the atrium floor (93 to 97.5 m; until the lunch is delivered, then at their rail), the cleaner's wet floor (103.7 to 105.3 m: she turns round and mops it, it shines, it dries; run onto wet, a slip; until region 3), four passengers along Shore excursions' posters (111.8 to 123 m: at a picture their backs to us and out of her way, walking they bounce her; the man who stood at the desk among them), the lamp over the midships trunk's door (125.2 m, a checkpoint), a boy's remote-control car (127.6 to 132 m; a trip; her cry stands it 3 s), a wine delivery on a dolly by La Cucina's door (148.2 m; a hop), and pasta flamed in the waiter's pan at his cheese trolley (157.6 m, every 4 s; singed). The barrel moved to La Cucina's portico; the start place `atrium-floor`
+forward of the bag.
+
+- **The preview** (one stop): the nine spots looked at as built (the plan's metres for the bag and the wine stood on a
+  table and a palm), the first art, the walk's strip with everything stood in it; seven choices, each its first
+  option ("Approved"). The hand truck went by measure (39 px: the lunch cannot get over it).
+- **The user's correction of the method:** a preview is not a step's end ("Nothing is placed in the game yet, so why do
+  you tell me it is safe to compact?"): a walk is one step, its preview, build and play; the clips, which I had put
+  off, were shown as GIFs before they were placed.
+- **From my own first look in the game:** the flash's tell a light at the photographer's flash; the flame a pan's.
+- **The user's first play:** the car turned the way it goes; the three at the desk made over into four browsing the
+  posters, the man from the desk among them ("I thought they were supposed to walk around and admire the pictures";
+  "he should join the same routine"); two left open, below.
+- **Their second play:** the wall's plate no longer drawn over someone standing aside; the walks at the pace they move
+  at; the flames every 4 s.
+- **Left open, in the user's order:** how the people in her way are told from those who are not (a post-step, mock-ups
+  made); the stretches still empty, deck 5 aft of the car and deck 4 with the lunch (a step of its own, next, the
+  others pushed on).
+- **Measured:** region 1's first walk has a thing every 15 m (40 before), its longest gap 26 m (104); the walk as a
+  player 46 s with no hit; the lunch gets along the whole deck (`loads`, three seeds).
+- **Tests:** `region1.fill` (new), `loads`, `boot`, `region1`, `dash`, `deck4`, `throw`, `mishaps` pass (25 scenarios
+  after the last change; 30 before the fix rounds, `region2`, `region3`, `golden`, `rooms`, `highlight`, `lang` among
+  them); `check_overlaps.py` 0; `check_corridors.py` NEW: 0. The whole suite was not run. 101 generations.

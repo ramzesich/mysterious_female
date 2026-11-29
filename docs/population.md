@@ -141,19 +141,21 @@ A framed picture; E opens it full screen; the picture is the user's (§6.4).
 | `slot_nook` | The reading nook's wall, over its table | All fourteen books, the odd book (her armchair at home, the user's photo) |
 | `slot_cucina` | La Cucina's wall, deck 5, 154.25 m, between its entrance and its first window | A perfect cone for him: the photo of the two of them at La Cucina's window table (the user's), up once the table scene is done (it stood on his table till 2026-11-23: "I would leave only the book") |
 
-### 2.5 The checkpoints (20 places, 24 as the game counts them)
+### 2.5 The checkpoints (21 places, 25 as the game counts them)
 
 Since 2026-11-26 (`docs/plan-the-rest.md` §7e, the user's nineteen of 2026-11-19, built and approved in play): a
 checkpoint stays only if a scare sends her back to it and taking it away would cost her hazards to do again. "Closest
 activated" per §5.5, never behind a door shut to her. Each door is its place's own; the green lamp over it says
 checkpoint. In the code: `CHECKPOINTS`, the rooms' `checkpoint`, `BALCONY_CPS` in `tools/population.py`. (A twentieth, the user,
-2026-11-28: the galley's door behind the Seven Seas' pass, `cp_galley`, lit as near-catch 1 ends.)
+2026-11-28: the galley's door behind the Seven Seas' pass, `cp_galley`, lit as near-catch 1 ends. A twenty-first, the
+user, 2026-11-28, built 2026-11-29: the lamp over the midships trunk's door on deck 5, `cp_5_trunk`.)
 
 | Id | Deck | m | Door | Region |
 |---|---|---|---|---|
 | `cp_crew` | 3 | 90 | Her crew cabin's door, deck 3's crew corridor (the start, lit from the start: the user, 2026-11-14) | 1 |
 | `cp_gangway` | 4 | 72 | The gangway lobby's crew door (the start until 2026-11-14) | 1 |
 | `cp_laundry` | 4 | 111.6 | The lamp over the laundry's door | 4 |
+| `cp_5_trunk` | 5 | 125.2 | The lamp over the midships trunk's own door, above its arrows (part 11's third round) | 1 |
 | `cp_library` | 6 | 160.9 | A walnut door, centred in the Library's panelling beside its promenade door | 2 |
 | `cp_foyer` | 6 | 205.3 | A burgundy padded theatre door, a metre aft of the Stardust Lounge's marquee | 3 |
 | `cp_7_aft` | 7 | 189.15 | A navy padded theatre door in the Arcade, a clear metre each side | 3 |
@@ -247,6 +249,12 @@ Every hazard that can hit her, with its scenarios of `docs/plan-three-uses.md` �
 the fright's (`sfx.scare`; a gag's own are played on its clips' frames, `GAGS[...].sounds`), and the
 playtests that make the hit and check it (`mishaps` makes each through its own code, with none on her and
 with two). A start place by each: `docs/start-links.md`.
+
+**Part 11's third round, deck 5 (2026-11-29), all checked by `region1.fill`, none on her and two:** `passenger` (the two
+strolling `haz_stroll_5`, the four at the posters `haz_line_5`): 9a head-on into one walking at her (`gags-jog-spin`),
+else 10f (`gag-cart-bounce`); `mop` (`haz_mop_5`): 1, the built slip; `car` (`haz_car_5`): 25a at her front, 25b at her
+back, the built falls; `haz_flare_5`: 19, as Teppanyaki's. A load: spilled by the car, the wet floor and the flame; the
+passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 
 | Hazard | Where | Scenarios | Gag | Sounds | Checked in |
 |---|---|---|---|---|---|
@@ -365,7 +373,16 @@ character, built in step 1 (the user, 2026-11-13).
 | 90 | `tan_5_cafe` | The café's fruit bowl | | |
 | 92 | `sec_lift_glimpse` | The glass elevator at deck 5: the car's panel lights 5 only | | Built |
 
-**Shore excursions, reservations 110-150.** Decor; `amb_agent` at the desk. `book_6` (134 m): the book in the
+**Part 11's third round on deck 5 (built 2026-11-29; `docs/part-11-round-3-log.md`):** `haz_bag_5` (84.6 m, a cabin
+bag, a solid), the photographer's flash (`FLASHES`, 88.4 to 90.2 m, a light at his camera its tell), `haz_stroll_5`
+(93 to 97.5 m: `atriumwoman` and `railman` strolling until the lunch; at their rail on deck 6 after it), `haz_mop_5`
+(103.7 to 105.3 m, the cleaner's wet floor), `haz_line_5` (111.8 to 123 m: `agent`, `line_a`, `line_b`, `line_c`
+browsing the posters), `cp_5_trunk` (125.2 m), `amb_rc_boy` (129.3 m) and his car `haz_car_5` (127.6 to 132 m),
+`haz_wine_5` (148.2 m, two crates on a dolly, a solid), `amb_cucina_waiter` at his cheese trolley and `haz_flare_5`
+(157.6 m); La Cucina's barrel moved to 153.7 m; the start place `atrium-floor` at 82.7 m.
+
+**Shore excursions, reservations 110-150.** Decor; the man who stood at the desk (`amb_agent`) browses the posters
+with the three others since 2026-11-29, and nobody stands at the desk. `book_6` (134 m): the book in the
 brochure stand's bottom row, the middle pocket, its foot behind the pocket's lip (the user, 2026-11-23; till then on a
 table at the Atrium Café, book 1's place).
 
@@ -876,6 +893,12 @@ the stern and the way back from `slot_stern`. `gust_balc` applies.
 
 ## 4. The corridors: the rules that made them
 
+- **The measure, since 2026-11-29** (`tools/check_corridors.py`, part 11's third round): each walk of the main way in
+  the order she walks it, a thing in her way about every 12 to 15 m, by turns a rush (three or more within 20 m),
+  a steady stretch and a breath of 14 to 26 m; no gap over 26 m. Only a real break is a fault (a ride into another
+  thing, a thing on a near-catch's floor, a load that cannot pass): things close together, beside who they belong to
+  or by a door are a choice, not a fault (the user: "good examples for the places where the gameplay feels engaging").
+  The public rooms are held to it too; the rule below was the cabin corridors'.
 - **A beat every 8-12 m, never two of the same kind in a row,** with 6 m of nothing between beats;
   one reward (a tangerine, a book, a peek) every 25-30 m; one enterable cabin per stretch; one gag
   or glimpse per stretch; a checkpoint at the stretch's end.

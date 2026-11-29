@@ -54,7 +54,8 @@ new one added there should be added here too.
 | `cucina`: deck 5, at La Cucina's entrance (its portico); the photo of her with her husband on its wall after the table scene, `did=table` | <http://localhost:8000/?play&at=cucina&did=table> |
 | `pass5`: deck 5 aft, 6 m short of the Seven Seas' pass (walk aft: Bumbot there, near-catch 1; the corridor from La Cucina is walled off at 167 m) | <http://localhost:8000/?play&at=pass5> |
 | `shore5`: deck 5, forward of Shore excursions' desk (her flag among the little flags at its far end, 9) | <http://localhost:8000/?play&at=shore5> |
-| `atrium-floor`: the atrium's floor, by the café | <http://localhost:8000/?play&at=atrium-floor&cards=all> |
+| `atrium-floor`: the atrium's floor, by the café (82.7 m since 2026-11-29, forward of the cabin bag) | <http://localhost:8000/?play&at=atrium-floor&cards=all> |
+| `atrium-floor`, deck 5 as she first walks it (part 11's third round: walk aft the whole deck: the bag, the flash, the two strolling, the wet floor, the four at the posters, the trunk's lamp, the boy's car, the wine, the flamed pasta) | <http://localhost:8000/?play&at=atrium-floor> |
 | `atrium-floor` once the lunch is delivered: deck 5's red suitcase rolling by Guest Services (walk aft, right, to the lift; part 11) | <http://localhost:8000/?play&at=atrium-floor&did=lunch> |
 
 ## Deck 6

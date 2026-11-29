@@ -725,6 +725,9 @@ That works out to (numbers to be tuned in testing):
 
 **Decided:**
 
+- **A twenty-first place (the user, 2026-11-28: "Yes"; built 2026-11-29): the lamp over the midships trunk's own door on
+  deck 5** (`cp_5_trunk`, 125.2 m), as deck 9's trunk has: with part 11's third round a hit on deck 5 would else send
+  her back to the gangway on deck 4. 25 as the game counts them.
 - A checkpoint is a **crew cabin door**. She is activated at it by passing it, and when she comes
   back after a scare she **steps out of that door**.
 - **An activated checkpoint must be obvious** from across the deck, not a small indicator: the door
@@ -823,6 +826,14 @@ The word is **"scare"**, never "death", on screen and in the code alike.
 
 **Decided:**
 
+- **Passengers in her way bounce her; deck 11's buffet queue alone only holds her back** (the user, 2026-11-28: "I
+  would like all of the passengers bounce her, except for the queue on deck 11"; built for deck 5, 2026-11-29). Run
+  into, it is her gag and her checkpoint: head-on into one walking at her she is spun like a top (9a), into one
+  standing or into a back she bounces off and sits (10f). Only when she comes at them: one who walks at her standing
+  still stops and turns; no bump in her first second out of a door. With a load in her hands, or at her cry, they turn
+  their backs and let her by. One stopped at a picture with their back to us is out of her way. **Open (the user,
+  2026-11-29: "No distinction between the NPC's that are passable and the NPC's that are not"):** a way of telling the
+  two kinds apart, to be chosen from mock-ups (`docs/part-11-round-3/deck5-passable.png`).
 - **All of these are in:** seagulls, a kid with a water pistol, a robot vacuum cleaner, a strict
   security officer, a waiter with a tray who doesn't look where he's going, a sliding deck chair on
   wet tiles, steam vents in the engine room, an old lady guarding her sunbed. More may come later.
@@ -1101,8 +1112,12 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   learn the dash here"); he looks back, turns and bolts along the counter behind her into the bowl, which falls off
   the end, its three tangerines rolling out; he leaps down and is off through the restaurant; she turns after him,
   shrugs, and is free, one plate over her: "D to dash". Held 2.4 s (it was 8.3).
-  She takes the covered tray off the counter (one tray: gone from it while she has it, a fresh one there if she spills it, none once he has his; the user, 2026-11-24) and carries it the length of deck 5 or deck 4 to
-  the gangway: the first carry, under tray rules. He eats and hands her his **Deck card**: she is
+  She takes the covered tray off the counter (one tray: gone from it while she has it, a fresh one there if she spills it, none once he has his; the user, 2026-11-24) and carries it the length of deck 5 to the forward stairs and down to
+  the gangway (or down the midship stairs and along deck 4's forward half; deck 4's whole length is cut for a load by
+  the feather's laundry cart at 145 m, the user, 2026-11-28: left so): the first carry, under tray rules. **Deck 5 is
+  filled since 2026-11-29** (part 11's third round, `docs/plan-the-rest.md` §7f): a guest's cabin bag between the cafe's tables (84.6 m; a hop), the photographer's flash at the atrium stairs' foot (88.4 to 90.2 m: a light grows at his camera's flash, she strikes her pose; nothing with a load; until region 3), deck 6's couple strolling on the atrium floor (93 to 97.5 m; until the lunch is delivered, then at their rail), the cleaner's wet floor (103.7 to 105.3 m: she turns round and mops it, it shines, it dries; run onto wet, a slip; until region 3), four passengers along Shore excursions' posters (111.8 to 123 m: at a picture their backs to us and out of her way, walking they bounce her; the man who stood at the desk among them), the lamp over the midships trunk's door (125.2 m, a checkpoint), a boy's remote-control car (127.6 to 132 m; a trip; her cry stands it 3 s), a wine delivery on a dolly by La Cucina's door (148.2 m; a hop), and pasta flamed in the waiter's pan at his cheese trolley (157.6 m, every 4 s; singed); with the lunch she
+  lands on the bag and the wine, hops the car as it comes at her, waits out the wet floor and the flame, and the
+  passengers turn their backs (`loads` walks it). He eats and hands her his **Deck card**: she is
   doing his rounds now. As the midships crew trunk's reader lights, a glimpse: Bumbot's tail going up
   the forward stairs, right past the security officer at his rope, who doesn't notice.
 - **The book:** in the shore excursions' brochure stand (deck 5; the Atrium Café's table till 2026-11-23, the user): the first one,
@@ -1683,6 +1698,10 @@ shared bodies recoloured).
 | The porter | The gangway lobby | A moving obstacle (the luggage cart) | | | Push cart |
 
 #### 6.1.7 The hazards and obstacles
+
+(**Part 11's third round, deck 5, built 2026-11-29:** a guest's cabin bag between the cafe's tables (84.6 m; a hop), the photographer's flash at the atrium stairs' foot (88.4 to 90.2 m: a light grows at his camera's flash, she strikes her pose; nothing with a load; until region 3), deck 6's couple strolling on the atrium floor (93 to 97.5 m; until the lunch is delivered, then at their rail), the cleaner's wet floor (103.7 to 105.3 m: she turns round and mops it, it shines, it dries; run onto wet, a slip; until region 3), four passengers along Shore excursions' posters (111.8 to 123 m: at a picture their backs to us and out of her way, walking they bounce her; the man who stood at the desk among them), the lamp over the midships trunk's door (125.2 m, a checkpoint), a boy's remote-control car (127.6 to 132 m; a trip; her cry stands it 3 s), a wine delivery on a dolly by La Cucina's door (148.2 m; a hop), and pasta flamed in the waiter's pan at his cheese trolley (157.6 m, every 4 s; singed). Her cry turns the passengers' backs and stands
+the car; her dash carries her through them and sends the car to its run's end; a load is let by, or spilled by the
+car, the wet floor and the flame. The measure of the walks: `tools/check_corridors.py`.)
 
 (What the cry and the lunge do to each, since 2026-11-15: §3.2, and `docs/plan-three-uses.md` §2 in
 full; "Tamed by" below names the main ones.)

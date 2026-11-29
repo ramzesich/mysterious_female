@@ -1172,6 +1172,32 @@ Lessons learned (2026-11-27, the horn's scene remade):
 - **A second camera on the world works in this Phaser** (a viewport, `ignore` lists, its place in `cameras.cameras`,
   a backdrop laid out for it); it is not in the game: the panel was turned down.
 
+Lessons learned (2026-11-29, deck 5 filled: part 11's third round, `docs/part-11-round-3-log.md`):
+
+- **What was built, and where:** `Queue` (`src/world/hazards.js`) has `bounce` (a passenger run into is `passenger`: 9a
+  head-on into one walking, else 10f; only when she comes at them, never in her first second out of a door), `browse`
+  (a stretch of a wall of pictures each, a stop at their picture with their back to us, out of her way), `stand`,
+  `until`, and `slide` (their walk played at the pace they move at: `pace()`); `Mop` (`src/world/movers.js`, `MOP`): the
+  cleaner's wet floor; `Roller` with `thing: "car"` (`Roller.CAR`, `drive`, its picture `toy-buggy`: `rc-car` is
+  Bumbot's own toy car); every flash of a list (`FLASHES`, `Story.flashAt`, `lamp`: a light at the camera as its tell);
+  a flare anywhere (`up`, `tall`: La Cucina's pan). The data: `tools/population.py`. Its test: `region1.fill`.
+- **A step ends when the user has reviewed it in the game.** A preview or an art approval is a stop inside the step:
+  commit there, never say "safe to compact", go straight on. Every picture shown is a clickable link with its full
+  path; every clip is shown as a GIF over its spot before it is placed.
+- **A rule written from the user's words is held against the parts of the game they already like** before it is
+  built into a tool: "the obstacles not breaking each other's sequence" became "keep everything apart", and the 62
+  spots that broke it were "good examples for the places where the gameplay feels engaging and not empty".
+- **A new thing's name is grepped before it is used:** a picture saved as `rc-car` would have taken the place of
+  Bumbot's toy car in the atlas. **A thing that moves is shot moving each way:** the car drove backwards.
+- **A walk is paced by its planted foot before it is shown** (the lesson of 2026-11-18, missed again): 4.5 px a frame
+  in the template walk; at 0.3 m/s and 8 frames a second it ran 2.4 times too fast.
+- **A tell is looked at on the wall it plays on:** the studio's glow was invisible on the atrium's pale wall. **A
+  reused effect is sized to its new cause:** a grill's flame over a pan hid the waiter and read as a fire.
+- **Someone who stands aside goes behind people, never behind the wall's plates** (`ASIDE_BACK` in
+  `src/world/people.js`): 0.2 back in depth put the pantry's plate across the waiter's head.
+- **A sweep stops at her landing:** run on, she met the next thing along the deck and every take-off read as a hit.
+  And its run-up fits the place (`--run`): a door or a neighbour 2 m off is not the thing swept.
+
 Lessons learned (2026-11-29, the galley's floor):
 
 - **A tile has a face to stand on only where the tile over it is open** (Phaser turns off the faces between two solid
