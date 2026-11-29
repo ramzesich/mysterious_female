@@ -7,6 +7,9 @@
     python tools/check_corridors.py --walks 5 6  ... only the legs on these decks
     python tools/check_corridors.py --built      what was built before 2026-11-29 too (tools/corridors-built.json)
     python tools/check_corridors.py --free       per deck, the floor of 4 m or more clear of every span and place
+    python tools/check_corridors.py --plan F     with the things of F, not built yet, measured as if they were (a
+                                                 walk's preview): a JSON list of {deck, id, cls (H or S), kind, what,
+                                                 body: [m, m], pad, ride, read, after, until}; they show as new
     python tools/check_corridors.py --decks      as before 2026-11-29: per deck, the longest walk with nothing to
                                                  do and the longest without a reward (`--all`: every such stretch)
 
@@ -183,6 +186,12 @@ add(deck_of(B["tag"]["y"]), "haz_tag", "H", "walker", "the kids' game of tag", (
 add(deck_of(B["pit"]["y"]), "haz_ballpit", "S", "pit", "the ball pit (a wade)", (metres(B["pit"]["x0"]), metres(B["pit"]["x1"])))
 add(deck_of(Li["y"]), "kid_jet", "H", "jet", "the kid's water pistol", (metres(Li["kidA"]), metres(Li["kidB"])), e={"after": "flag:bb5", "until": "flag:kid_fed"})
 add(deck_of(w["flash"]["y"]), "flash", "S", "flash", "the photo studio's flash (she poses)", (metres(w["flash"]["x0"]), metres(w["flash"]["x1"])), 0.5)
+
+# What is planned and not built yet (`--plan`): measured with the rest.
+if "--plan" in sys.argv:
+    for q in json.loads(pathlib.Path(sys.argv[sys.argv.index("--plan") + 1]).read_text(encoding="utf-8")):
+        add(q["deck"], q["id"], q.get("cls", "H"), q.get("kind", "planned"), q.get("what", ""), q["body"], q.get("pad", 0.0),
+            ride=q.get("ride"), read=q.get("read"), e={"after": q.get("after", ""), "until": q.get("until", "")})
 
 # --- The places she stands still, and the doors across the decks ------------------------------------------------
 Place = collections.namedtuple("Place", "deck m clear id what after")
@@ -494,6 +503,8 @@ def print_decks(every):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if "--plan" in args:
+        del args[args.index("--plan"):args.index("--plan") + 2]
     decks = {int(a) for a in args if a.isdigit()}
     found = faults()
     if "--write-built" in args:

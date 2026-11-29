@@ -1,0 +1,11 @@
+[
+ {"deck": 5, "id": "26 the bag", "cls": "S", "kind": "solid", "what": "a guest's cabin bag by the cafe's tables", "body": [84.3, 84.9], "pad": 0.8},
+ {"deck": 5, "id": "17 the flash", "cls": "S", "kind": "flash", "what": "the photographer's flash (she poses)", "body": [88.4, 90.2], "pad": 0.5, "until": "region:3"},
+ {"deck": 5, "id": "N1 strolling a", "cls": "H", "kind": "queue", "what": "a passenger strolling, who bounces her", "body": [93.0, 95.1], "pad": 0.5, "until": "flag:lunch"},
+ {"deck": 5, "id": "N1 strolling b", "cls": "H", "kind": "queue", "what": "a passenger strolling, who bounces her", "body": [95.4, 97.5], "pad": 0.5, "until": "flag:lunch"},
+ {"deck": 5, "id": "18 the wet floor", "cls": "H", "kind": "slip", "what": "the cleaner's wet floor", "body": [103.7, 105.3], "pad": 0.5, "until": "region:3"},
+ {"deck": 5, "id": "19 the line", "cls": "H", "kind": "queue", "what": "three passengers at the desk, who bounce her", "body": [116.2, 122.0], "pad": 0.5},
+ {"deck": 5, "id": "20 the car", "cls": "H", "kind": "roller", "what": "a boy's remote-control car", "body": [127.6, 132.0], "pad": 0.5},
+ {"deck": 5, "id": "27 the wine", "cls": "S", "kind": "solid", "what": "a wine delivery on a hand truck", "body": [147.9, 148.5], "pad": 0.8},
+ {"deck": 5, "id": "21 the flamed pasta", "cls": "H", "kind": "flare", "what": "pasta flamed at the table", "body": [156.8, 158.4], "pad": 1.0, "read": 3.0}
+]

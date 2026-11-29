@@ -10,8 +10,8 @@ step begins by reading its head.**
 |---|---|---|
 | 0 | Set-up: the branch, the worktree, this log | done, 2026-11-29 |
 | 1 | The tools | **done 2026-11-29: the user's "Yes"; committed `a4bddb38`** |
-| 2 | Deck 5's preview (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | next |
-| 3 | Deck 5's build and play | |
+| 2 | Deck 5's preview (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **done 2026-11-29: the user's "Approved"**, every choice its first option (below: "The preview shown") |
+| 3 | Deck 5's build and play | **next** |
 | 4 | Deck 6's preview (28, N2, 22, 29, N3, 30, 33) | |
 | 5 | Deck 6's build and play | |
 | 6 | Decks 7 and 10's preview (31, 23, 32; 25) | |
@@ -20,15 +20,21 @@ step begins by reading its head.**
 | 9 | The buffet's build and play | |
 | 10 | The close: the documents, `main` taken in, the merge on the user's word | |
 
-**What the next step needs** (deck 5's preview; the method's steps 2 to 5, nothing placed in the game):
+**What the next step needs** (deck 5's build; the method's steps 6 to 9):
 
-- §7f's rows for the lamp (`cp_5_trunk`), 26, 17, N1, 18, 19, 20, 27, 21, and the three guards for the passengers.
-- For each: its spot shot in the running game, every built piece within 2 m, the deck above and below; its metres set
-  against them and run through `tools/check_corridors.py` (see "What the measure will say of the planned metres" below);
-  each story state; the three questions.
-- A rough of every new thing on deck 5's strip (`tools/walk.py strip 5 76 254 --add ...`), then the art, then one
-  preview message with every choice numbered.
-- `get_balance` before the first generation (7,861.6 on 2026-11-28; the cycle refills 2026-12-24).
+- This log's "Step 2" below: the spots as built, what each reuse needs from the code, the art's first tries, **the
+  choices the user approved** (every first option of "The preview shown").
+- §7f's rows for the lamp, 26, 17, N1, 18, 19, 20, 27, 21 and the three guards for the passengers; the method's table.
+- The art still to make, each checked before it is used: the three passengers into the cast (`check_people.py --heads`
+  first), their idles; the deck 6 couple's walks (`atriumwoman`, `railman`: template walking in skeleton-v3); the boy
+  into the cast (scale 0.72) and his thumbs' idle; the waiter's flourish (PixMiniMax from his picture with the
+  trolley, his body only described); the chosen things into the atlas (`bag-a`, `wine-a`, `car-a`,
+  `cucina-waiter-a` in `assets/source/things/tries/deck5/`).
+- After each placement `python tools/check_corridors.py` ("NEW: 0"); the lunch's way in `loads` gets a line for each
+  new thing on it (a sweep's take-off for the bag, the car and the wine; a wait for the wet floor and the flame); a
+  case in `mishaps` for each that can hit; `region1`; `check_overlaps.py`; a start place for each new spot.
+- The play stop: the link walked as given, the recorded walk both ways and with the lunch, a GIF of each new gag, and
+  **every picture as a clickable markdown link with its full path** (the user, 2026-11-29).
 
 ## The user's corrections
 
@@ -48,6 +54,9 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
   not monkey-patched." And: "Another small fix: when playing with controller, I think the interaction hint still says
   'E to interact' instead of 'X to interact'".
 - 2026-11-29, of the two fixes and the win screen's line offered with them: "All approved. Let's continue".
+- 2026-11-29, of deck 5's preview, whose pictures I had given as paths in the worktree: "When you're giving me images
+  to look at, give me them as links, so that I could open them here in the Paseo chat". Then, of the preview and its
+  seven choices ("if you say nothing on one, I take the first option"): **"Approved"**.
 - 2026-11-29, on step 1's report: "Explain your finding 1 simply"; then, of the built spots the measure had listed as
   breaking the spacing rule: "All these examples that you found are actually good examples for the places where the
   gameplay feels engaging and not empty". Asked how the round should treat closeness: "Loosen it".
@@ -195,3 +204,76 @@ for a fault or for what is drawn at its spot. Deck 5's floor clear of everything
 | Step | Generations |
 |---|---|
 | 1, the tools | 0 |
+| 2, deck 5's preview | 70 (four people, six pictures; `docs/part-11-round-3/deck5-art.md`) |
+
+## Step 2: deck 5's preview (begun 2026-11-29)
+
+### The spots as built (the method's step 2; from `tools/walk.py strip 5 76 254` and the map's own pieces)
+
+| Thing | The plan's metres | What stands there today | What follows |
+|---|---|---|---|
+| The lamp, `cp_5_trunk` | 125.2 | The trunk's white door (its arrows over it, its card reader at 126.1 m); bare wall round it. Deck 6 over it: the same trunk | As planned. To look at: deck 9's trunk lamp (`cp_9_arrive`), which this copies |
+| 26, the bag | 85.8 | **The cafe's second table is at 85.6 m, its chairs at 85.27 and 85.94, the pastry case at 86.4.** The first table (the tangerine's) at 83.5, chairs 83.9 and 83.1. The start place `atrium-floor` at 84.17 m | 85.8 m is on the table's legs. Two places hold: **between the two tables, 84.6 m** (1 m of floor between chair backs; the start place moves a metre forward), or **between the pastry case and the photographer, 87.1 m** (0.9 m). Both to be shown |
+| 17, the flash | 88.4 to 90.2 | The photographer at 87.9 m, his camera raised, facing aft; **his "PHOTO SESSION" rope stand on the floor at 89.2 to 89.8 m**; the gentleman at 90.35, the backdrop behind at 90.9, the lady at 91.25; the atrium stairs' foot at 89.5 (roped until region 3) | As planned: she crosses in front of the stand, between the camera and the couple |
+| N1, two strolling | 93 to 97.5 | Open floor from the glass lift's shaft (91.5 to 92.9 m) to the palm at 98.3 and Guest Services' desk at 99.2. The red suitcase's lane (93.4 to 97) after the lunch | As planned |
+| 18, the wet floor | 103.7 to 105.3 | The midship lobby: the picture at 102.6, the stairs up behind (their foot at 107), **the cleaner at 106.1 m facing aft, her mop at 106.5, her "WET FLOOR" rope stand at 106.6 to 107.4**, the lift's door at 108.4, a yellow cone at 109.3 | The strip is behind her back: floor she has done. Its tell must be in her picture: her clips to be looked at before "no art" is kept |
+| 19, the line | 116.2, 119.1, 122.0 | The brochure rack at 113.4, the desk with its screen at 114.9, **the agent standing aft of the desk at 115.3 facing forward, a paper in his hand**; posters on the wall at 116.4 and 118.4; an orchid on its stand at 121.0 | **Three people 2.9 m apart do not read as a line** (a line stands a step apart). To be roughed as planned and beside it as three choosing an excursion (one at each poster, one by the desk); the user's to choose |
+| 20, the car | 127.6 to 132.0 | Bare floor from the trunk's door (125.2) on; the world map on the wall at 130.5 m; a second desk with a screen at 132.6; the brochure stand (book 6) at 134 | As planned; the boy at the wall under the map |
+| 27, the wine | 146.6 | **A palm stands at 146.5 m.** The reservations desk (the flags) at 140.5, a menu easel at 143.6, La Cucina's door at 150 | Moves: **148.2 m**, between the palm and the door (the plan's "by La Cucina's door"), or 145.0 m between the easel and the palm |
+| 21, the flamed pasta | the flame 156.8 to 158.4 | La Cucina's portico to 153; table 1 at 155.5 (empty, its window over it); **the wine barrel at 157.65 m**; table 2 at 159.8 with the lady seated on its forward chair (159.46) facing aft; a plant at 162 | The trolley takes the barrel's place; the barrel moves (to be shown) or goes |
+
+### The measure with deck 5's planned things in it (`--plan docs/part-11-round-3/deck5-plan.json`)
+
+Region 1's first walk: 10 that can hit and 4 in her way (5 and 1 today), **a thing every 14 m (40 today), the longest gap
+26 m (104 today), none empty**. No fault. Six notes, each a closeness to say in the preview: the two strolling share
+0.7 m; the forward one is 1.5 m from the glass lift; the wet strip is 1.7 m from the door at 102 m and from the
+stairs' head; the car's lane starts 1.9 m from the trunk's door; the wine is 1.5 m from La Cucina's door.
+
+### What the reuse needs, from the code (read 2026-11-29; file and line in the classes named)
+
+| Thing | Built on | What the code does today | So the build needs |
+|---|---|---|---|
+| 17, the flash | `Story.flash`, `FLASH` (one tuple), `world.data.flash` (one object) | A glow that fades up over 0.7 s, a white rectangle, `cameras.main.flash`; she is caught on the floor inside the zone with no load (`her-pose`, 1 s); a hop dodges it; gated to her deck inside. **One instance only: its state is on the Story** | `FLASH` a list, the state per flash (a small class or a loop); the photographer's own tell if wanted (`idle2`, 4 frames; his built idle is cut from it) |
+| 18, the wet floor | `Spill` (`CHIPS`: deck, m, half) | Its own random clock (first 3 to 9 s, tell 1.5 s, spilled 4 s, idle 8 to 14 s), chips drawn by rule; hit only on the floor inside it at over 20 px a second: standing or hopping is safe; with a load a spill; scene 1 | A class on its rule with a steady clock (`MOP`), the puddle by `WetPatch.drawPuddle`'s rule (a lens: `0x4d9be6` body, `0x8fd3ff` face, `0x4d65b4` rim, white glints); the cleaner has `mop` (8 frames) and a back view |
+| 19, N1 (and 33) | `Queue` (`QUEUES`: deck, from, to, m/s, who, opts) | Its people are cast names, not `PEOPLE`; `hold()` pushes her back; **aside shows `back` (the north view) or else `stand`**; roam: walk 2.2 to 5.2 s, wait 1.6 to 3.4 s; the buffet's offsets assume six. No hit at all today | A standing mode (no walk), the bounce in place of the hold (`MISHAPS.passenger`, a `PICK`), the three guards. Each person: `stand`, `back`, `walk` if they walk. **The deck 6 couple (`atriumwoman`, `railman`) have back views and no clips**: a walk each |
+| 20, the car | `Roller` (`ROLLERS`: deck, from, to, m/s, opts `thing`, `look`, `after`) | Its own clock (a cosine between its ends, not the ship's roll); the ball: `scareContact(x, 'gymball')`, 25a or 25b, no gag; a load spills; a dash sends it off. `Roller.BALL = {half 12, hop 24}`: **feet 24 px up clear a ball; a load's hop is 24 to 25** | `thing: "car"` with its own half and hop (the car is 14 px tall: a load clears it), a driven motion (steady, a pause at each end), `MISHAPS.car`; the boy a `PEOPLE` entry beside it |
+| 21, the flamed pasta | `Flare` (`FLARES`: deck, m, half, every, for, offset, chef) | The chef is a `PEOPLE` entry by id and plays `flourish` at the tell (none: 0.6 s wait); flame, sparks, smoke all by rule at 54 px up; answers her coming and her cry; a load spills; gag 19. **Its list is read from `world.data.topdeck.flares` only**, and its setup is the top deck's | The flares' list out of `topdeck` (or a second list) so one can stand on deck 5; the flame's height by the pan's (the picture's pan is 40 px up); the waiter's `flourish` |
+| 26, 27 | `SOLIDS` (kind `solid`: a frame) | Its zone is the picture less 6 px wide and 3 px high: the service cart 27 x 28 gives 21 x 25, which a load lands on | Pictures no taller than 28 px |
+| The lamp | `CHECKPOINTS` (`trunk:<name>`) | A lamp 92 px over the trunk's own door; lit: `lamp-on`, a glow, sparks; **the trunk's door has no lit picture of its own** | One line of data |
+| N2, N3 (deck 6) | `PEOPLE` with `walk` and `touch` | `walk=(a, b, m/s, clip)`, `touch=("scare", w, h, fright[, dx])`, `touch_parts` for a fair hop, `hold`; the fright needs `MISHAPS` and `PICK` | The barmaid has `idle` only: a walk with her tray. The `stewardess` has `idle` and `walk` |
+
+### Deck 5's art, first tries (2026-11-29; 70 generations; ids in `docs/part-11-round-3/deck5-art.md`)
+
+Sizes as generated, beside her 20 x 59: the line's A 25 x 60 (her sun hat's brim), B 22 x 62, C 23 x 59; the boy 27 x 45
+at 0.72 (the kids' scale); the bag A (navy) 32 x 16, B (tan) 32 x 21; the wine A (two crates on a dolly) 23 x 28, B (a
+hand truck) 25 x 39; the car 19 x 14 with its antenna; La Cucina's waiter at his trolley 43 x 63 (he faces right, the
+pan 12 px right of the picture's middle). Sheet: `docs/part-11-round-3/deck5-tries-1.png`. **The hand truck is out by
+measure:** 39 px is over a load's hop and it stands on the lunch's way; the dolly's 28 px is the service cart's.
+Clips (the line's idles, the couple's walks, the boy's thumbs, the waiter's flourish) are made after the user's
+choices: which of them are wanted depends on the choices.
+
+### The preview shown (2026-11-29): the choices, and what is taken if the user says nothing
+
+**The user: "Approved".** So every row's third column is what is built: the navy carry-on between the cafe's two
+tables; the three at the desk as planned; the barrel moved to the portico's side; the people, the car and the wine as
+drawn; the wet floor's tell as proposed.
+
+Pictures, all in `docs/part-11-round-3/`: `deck5-preview.png` (the strip, 80 to 164 m, made by `deck5_preview.py`: every
+planned thing stood in the running game's picture, nothing built), `deck5-tries-1.png` (each new picture beside her,
+enlarged), `deck5-choices.png` (the three other choices).
+
+| # | The choice | Taken if nothing is said | The other |
+|---|---|---|---|
+| 1 | The bag's look | the navy carry-on (32 x 16) | the tan holdall (32 x 21) |
+| 2 | The bag's place | between the cafe's two tables, 84.6 m; the start place `atrium-floor` moves a metre forward | between the pastry case and the photographer, 87.1 m: her hop over it comes down in the flash's zone |
+| 3 | The line at the desk | as planned: three in her lane facing the desk, 2.9 m apart (116.2, 119.1, 122.0), a hop each or her cry | at the posters, as the gallery's three will be: each stops at a poster with their back to us, out of her way, and bounces her walking between |
+| 4 | La Cucina's barrel | moved to the portico's side, 153.7 m | gone |
+| 5 | The people's looks | the three passengers, the boy, the waiter at his trolley as drawn | any made again |
+| 6 | The car's and the wine's looks | as drawn (the car 19 x 14; two crates on a dolly 23 x 28) | made again |
+| 7 | The wet floor's tell | the cleaner turns round and mops the strip (her own `mop` clip, mirrored), it shines about 3.5 s and dries about 3 s; the puddle by the pool deck's rule; no new art | another tell |
+
+**Decided without the user, each said in the preview:** the hand truck is out (39 px: the lunch cannot get over it) and
+the dolly is in; the bag is off the plan's 85.8 m (a table stands there); the wine is at 148.2 m, not 146.6 (a palm);
+the boy stands at 129.3 m by the map and the car's lane is the plan's; the trolley's pan is at 157.6 m, the waiter
+forward of it facing the lady; the clips are made after the choices.
+
