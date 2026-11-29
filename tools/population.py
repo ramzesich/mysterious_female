@@ -456,7 +456,10 @@ PEOPLE = {
     # (At the folding table, 22 px aft of the wall shelf: in front of it she hid its tangerine; plan-the-rest §7d.)
     "amb_folder": dict(at=("laundry", 280), who="folder", face=1, idle="idle"),
     # Region 1, deck 5.
-    "riv_rope": dict(at=(5, 81.05), who="rival", face=-1, idle="idle", until="region:2"),
+    # (His `hold`: his breathing with his hand on his net's pole, the user, 2026-11-29: "The rival here should hold
+    # his net, now it just stands in front of him". His old `idle` was a redraw, thinner, the net by itself; the
+    # promenade's rival still plays it, until deck 6's step.)
+    "riv_rope": dict(at=(5, 81.05), who="rival", face=-1, idle="hold", until="region:2"),
     "amb_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind"),
     # (The photographer, the lady he photographs and the cleaner stand in her way since 2026-11-29, each a standing line
     # of one: `haz_photo_5`, `haz_posed_5`, `haz_cleaner_5` in `QUEUES`. The gentleman who posed with the lady is gone:

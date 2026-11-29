@@ -1358,6 +1358,20 @@ any of them is made an obstacle:**
 6. Whether their picture can turn its back (a back view), and what they hold or do that a hop over them would go
    through (a flame, a tray).
 
+**Deck 6's step also takes, from the user's play of decks 4 and 5 (2026-11-29, the nine findings in
+`docs/part-11-round-3-log.md`):**
+
+- **The promenade's rival holds his net** (`riv_prom`, peering under a boat after region 2): he plays the old `idle`,
+  a thinner redraw of him with the net standing by itself in front of his hand. Deck 5's rival at his rope has the new
+  one, `hold` (F2: "The rival here should hold his net, now it just stands in front of him"; of the promenade's:
+  "Update the step of the deck 6 in the plan, accordingly"): `idle="hold"` for `riv_prom`, seen at his spot, then the
+  old `idle` clip out of his folder if nobody plays it.
+- **Whoever is in a gag with her keeps their colours through it** (F1, the porter: "Remove the wash from him"; of the
+  jogger and the like: "we will have to fix that in all such cases, but they have to be left for their respective
+  steps in the plan"): the wash at rest takes a person's `busy` for "out of her way", and a gag sets it. On deck 6 the
+  jogger in 9b and 9c (`jogGag`'s `his`); look for any other person a gag or a scene marks `busy` on the deck being
+  filled, each step.
+
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
 order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the user plays from the start to near-catch
 1 and back with the lunch. Then deck 6 (28, N2, 22, 29, N3, 30, and 33), and a stop. Then deck 7 (31, 23, 32) and

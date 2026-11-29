@@ -1243,6 +1243,11 @@ Lessons learned (2026-11-29, the porter's gags after the user's play, F1):
   into the bags' front: the take-off when her middle is 30 px from the cart's).
 - **A text-mode write on Windows turns every line end** (`Path.write_text` made three LF files CRLF): bytes in,
   bytes out.
+- **A figure's idle is laid beside its standing picture before it is placed** (F2, the rival: his breathing idle was a
+  template redraw, a thinner man with his net standing by itself in front of his hand, in the game since he was made;
+  his stand, walk and peek all held it). `mode="skeleton-v3"` with the template and `arm_swing` 0 kept his hand on the
+  pole and his build; what he holds is made the same pixels in every frame (the generator let the net's bag flap and
+  shed specks).
 
 Lessons learned (2026-11-29, the galley's floor):
 
