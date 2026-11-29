@@ -1,0 +1,9 @@
+[
+ {"deck": 4, "id": "42 the tourist", "cls": "H", "kind": "queue", "what": "the lost tourist paces with his map, and bounces her", "body": [24.1, 27.6], "pad": 0.5},
+ {"deck": 4, "id": "43 the garment rail", "cls": "S", "kind": "wade", "what": "a rail of pressed uniforms she wades through", "body": [137.0, 138.0], "pad": 0.3},
+ {"deck": 4, "id": "44 the pillow fight", "cls": "H", "kind": "lob", "what": "two kids lob a pillow from door to door", "body": [151.5, 155.5], "pad": 0.5},
+ {"deck": 4, "id": "45 the towel runner", "cls": "H", "kind": "queue", "what": "a steward behind a tall pile of towels, who bounces her", "body": [172.4, 180.4], "pad": 0.5},
+ {"deck": 4, "id": "46 the leak", "cls": "H", "kind": "sprinkler", "what": "a pipe under test that gushes", "body": [187.8, 188.8], "pad": 2.0},
+ {"deck": 4, "id": "47 late for his watch", "cls": "H", "kind": "swingdoor", "what": "a crew cabin's door that flies open", "body": [207.7, 210.7], "pad": 0.0},
+ {"deck": 4, "id": "48 the sleeper's legs", "cls": "S", "kind": "solid", "what": "a dozing sailor's legs across the lane", "body": [213.6, 214.2], "pad": 0.8}
+]
