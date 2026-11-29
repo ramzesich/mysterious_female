@@ -648,7 +648,7 @@ than 42 px up; with a load within 62 px they turn their back and she passes; her
 ### Deck 4's fill: the proposal (2026-11-29; under the user's review; nothing made, nothing placed)
 
 **Deck 4 as it stands** (the data, `tools/check_corridors.py`, and the deck shot end to end from the running game:
-`tools/walk.py strip 4 20 110`, `108 200`, `192 254`). The corridor runs from 23.3 m to 251.3 m. Thirteen things in her
+`tools/walk.py strip 4 20 110`, `108 200`, `192 254`). The corridor runs from 23.3 m to 251.3 m. Fourteen things in her
 way: the luggage (30 m), the suitcase (38.5 to 45.5), the porter (53.5 to 64), the bags (78.3), the water (84.6), the
 cart (90), the dog's lead (95.6 to 103.6), the first vacuum (118.2 to 143.2), the lady in her robe (130), the pillows
 (145), the towel stack (169.6), the trolley (182), the cart (220), the second vacuum (225.5 to 239.2). Six of them are a
