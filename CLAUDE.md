@@ -1248,6 +1248,11 @@ Lessons learned (2026-11-29, the porter's gags after the user's play, F1):
   their place and state from the game itself (the round's `f3_who` listing: id, metre, wash, whether in her way), then
   match. It also showed the correction's whole kind at once: the two paper stewards were the only walkers still washed
   and passable, and the user took both.
+- **A character of the story is in one place at a time** (F5: seven Bumbots stood in the ship from the first frame,
+  one at each of his places, each hidden only by its own scene; the one on the funnel's horn, drawn outside the hull,
+  showed from the outside view while he ate in the galley: "Is he placed everywhere at once? This is not supposed to
+  be so"). `BUMBOT_ORDER` in src/config.js, the ship scene's `oneBumbot`. A new place of his goes into that order; a
+  new thing drawn outside the hull or on an open deck is looked for in the outside view at the game's start.
 - **Someone made an obstacle is walked through every state they have** (F3: a paper steward eating a thrown
   tangerine still bounced her; the user: "when they eat, they become passable"): list what the class already does
   (eats, is startled, bends to its work, stands aside) and say for each whether she passes.

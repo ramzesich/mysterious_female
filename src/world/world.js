@@ -3097,7 +3097,8 @@ export class World {
         for (const cat of s.cats) {
             if (!cat.flag) continue;
             cat.hidden = !P.has(cat.needs);
-            if (cat.route === 'inside') cat.sprite.setVisible(!cat.hidden && !cat.away);
+            // (`notYet`: a place before his in the story is not done, the ship scene's `oneBumbot`.)
+            if (cat.route === 'inside') cat.sprite.setVisible(!cat.hidden && !cat.away && !cat.notYet);
         }
         for (const g of this.gates || []) {
             const open = P.flagSet(g.needs);

@@ -1,4 +1,4 @@
-import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, FUNNEL_SMOKE } from '../config.js';
+import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, FUNNEL_SMOKE } from '../config.js';
 import { wire } from '../wire.js';
 import { Controls } from '../controls.js';
 import { scenario } from '../world/mishaps.js';
@@ -1199,6 +1199,35 @@ export class ShipScene extends Phaser.Scene {
         const [a, b] = CABIN.bed;
         c.bed = this.add.zone(x0 + (a + b) / 2, o.y - CABIN.bedTop + 4, b - a, 8);
         this.physics.add.existing(c.bed, true);
+    }
+
+    // He is in one place at a time (`BUMBOT_ORDER` in src/config.js): each of his places had its own Bumbot from the
+    // first frame, each gone only with its own scene, and the one on the funnel's horn showed from outside the ship while
+    // he ate in the galley (the user's play, 2026-11-29). A place's Bumbot is drawn once every place before it is done:
+    // his six near-catches' (`cats`), the horn's (src/world/topdeck.js), the glass lift's (src/world/story.js, after the
+    // first). Where she stands at a place itself he is drawn whatever the story (a start link to it, a test): in play
+    // she cannot be there before its turn. Here, with the cut-away, so that it holds in the outside view too.
+    oneBumbot() {
+        const p = this.player, P = this.progress, st = this.world?.story;
+        if (!P) return;
+        const turn = (flag) => {
+            const i = BUMBOT_ORDER.indexOf(flag);
+            return i < 0 || BUMBOT_ORDER.slice(0, i).every(f => P.has(f));
+        };
+        const near = (x, y, tall = 100) => this.route === 'inside' && Math.abs(p.x - x) < 600 && Math.abs(p.y - y) < tall;
+        for (const cat of this.cats) {
+            if (cat.route !== 'inside' || cat.gone || cat.away) continue;
+            const wait = !turn(cat.flag) && !near(cat.sprite.x, cat.floor);
+            if (wait !== !!cat.notYet) {
+                cat.notYet = wait;
+                cat.sprite.setVisible(!wait);
+            }
+        }
+        const horn = st?.hornCat;
+        if (horn && !P.has('horn') && !st.hornCatGone) horn.setVisible(turn('horn') || near(horn.x, horn.y, 220));
+        const lift = st?.liftScene;
+        // (In the lift he waits between the first near-catch and the second; never seen there, he is not there after it.)
+        if (lift?.state === 'waiting' && lift.cat) lift.cat.setVisible((turn('bb_lift') && !P.has('bb2')) || near(lift.cat.x, lift.cat.y));
     }
 
     // Bumbot at one of his spots (§4), doing `activity`; he runs off toward `escape` (1 aft, -1
@@ -4100,6 +4129,7 @@ export class ShipScene extends Phaser.Scene {
         for (const cat of this.cats) {
             if (cat.route !== 'inside') cat.sprite.setVisible(cat.route === this.route && !cat.away && !cat.hidden);
         }
+        this.oneBumbot();
         for (const t of this.tangerines) {
             if (t.route !== 'inside' && t.sprite.active) [t.sprite, t.glint].forEach(s => s.setVisible(t.route === this.route));
         }

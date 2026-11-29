@@ -47,6 +47,13 @@ export const PEOPLE_IDLE = {
     fps: 1,
 };
 
+// Where Bumbot is, in the story's order: his six near-catches, the glass lift's glimpse after the first (`bb_lift`) and
+// the horn between the fifth and the sixth. **He is in
+// one place at a time** (the user's play, 2026-11-29: "Why Bumbot is seen there on the funnel's horn, when he is
+// supposed to be munching in the kitchen? Is he placed everywhere at once? This is not supposed to be so"): a place's
+// Bumbot is drawn only once every place before it is done (the ship scene's `oneBumbot`).
+export const BUMBOT_ORDER = ['bb1', 'bb_lift', 'bb2', 'bb3', 'bb4', 'bb5', 'horn', 'bb6'];
+
 // Bumbot (§4): about 28px tall standing, stylised larger than a real cat beside her.
 export const BUMBOT = {
     cell: 64,           // his sprite sheet's frame size; the feet sit on its bottom row
