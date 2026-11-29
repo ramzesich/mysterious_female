@@ -1152,9 +1152,11 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # can pass them": face to face 24 px apart, forward of the desk, one hop over the two, `over` and `reach`.)
           # (35, her husband: he paces with his phone at his ear, forward of the two, to and fro over 2.8 m, at a walk;
           # he bounces her, and turns his back to a load. His walk: the template's, his arms held, 4.5 px a frame.)
-          "haz_pacer_5": (5, 134.4, 137.2, 0.5, ["res_pacer"], {"gaps": [30], "roam": [[0, 134, 0.5]], "bounce": True, "slide": 4.5}),
+          "haz_pacer_5": (5, 134.4, 137.2, 0.5, ["res_pacer"], {"gaps": [30], "roam": [[0, 134, 0.5]], "bounce": True, "slide": 4.5, "dy": -1}),
           "haz_talk_5": (5, 138.75, 139.25, 0, ["res_wife", "res_clerk"], {"stand": True, "gaps": [0, 24], "faces": [1, -1], "bounce": True,
-                                                                         "over": 30, "reach": 4}),
+                                                                         "over": 30, "reach": 4, "dy": -1}),
+          # (`dy` -1: the three of them stand 1 px lower, the user, 2026-11-29: "The husband, the wife and the clerk one
+          # pixel down".)
           "haz_line_5": (5, 111.8, 123.0, 0.3, ["agent", "line_a", "line_b", "line_c"],
                          {"browse": [[10, 120, 0.5, 72], [163, 264, 0.46, 221], [288, 379, 0.52, 317], [403, 518, 0.44, 490]], "bounce": True, "slide": 4.5})}
 # Room-service trays left on a hallway's floor (`haz_trays`): id: (deck, from m, to m, the "Do Not
