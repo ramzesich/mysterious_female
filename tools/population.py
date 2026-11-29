@@ -1120,10 +1120,13 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # people just stand; I thought they were supposed to walk around and admire the pictures", and of the man who
           # stood at the desk before (`agent`): "he should join the same routine". Their pictures: the posters at
           # 113.3, 116.4 and 118.4 m, and the orchid at 121 m.
-          "haz_stroll_5": (5, 93.0, 97.5, 0.3, ["atriumwoman", "railman"],
-                           {"gaps": [48, 172], "roam": [[0, 101, 0.3], [115, 216, 0.26]], "bounce": True, "until": "flag:lunch"}),
+          # (`slide`: their walk's planted foot slides back 4.5 px a frame, measured in all six clips: the clip is
+          # played at the pace they move at. And they move at a walk, about half a metre a second: at 0.3 their six
+          # frames at 8 a second were 2.4 times too fast, and slowed to match they would crawl.)
+          "haz_stroll_5": (5, 93.0, 97.5, 0.5, ["atriumwoman", "railman"],
+                           {"gaps": [48, 172], "roam": [[0, 101, 0.5], [115, 216, 0.44]], "bounce": True, "until": "flag:lunch", "slide": 4.5}),
           "haz_line_5": (5, 111.8, 123.0, 0.3, ["agent", "line_a", "line_b", "line_c"],
-                         {"browse": [[10, 120, 0.3, 72], [163, 264, 0.28, 221], [288, 379, 0.32, 317], [403, 518, 0.26, 442]], "bounce": True})}
+                         {"browse": [[10, 120, 0.5, 72], [163, 264, 0.46, 221], [288, 379, 0.52, 317], [403, 518, 0.44, 442]], "bounce": True, "slide": 4.5})}
 # Room-service trays left on a hallway's floor (`haz_trays`): id: (deck, from m, to m, the "Do Not
 # Disturb" door their clatter opens, the flag set by the first clatter). Under two metres: a jump clears them.
 TRAYS = {"haz_trays_10m": (10, 128.9, 130.7, "haz_dnd_10m", "trays_10m"),
@@ -1276,7 +1279,8 @@ FLARES = {"haz_flare_a": (12, 185.4, 0.8, 6.0, 1.0, 0.0, "amb_teppan_chef_a"),
           # cheese trolley, by the lady's window table. `up`: the plate the flame stands on, px over the floor (his pan; a
           # grill's is 31); `tall`: the flame's height against a grill's. A pan's flame, not a grill's: 1 m wide, 0.6 as tall
           # (at a grill's size it hid him and his trolley and read as a fire).
-          "haz_flare_5": (5, 157.6, 0.5, 6.0, 1.0, 1.5, "amb_cucina_waiter", {"up": 40, "tall": 0.6})}
+          # (Every 4 s: the user, 2026-11-29, "Decrease the delay between the pasta flames"; it was 6, the grills'.)
+          "haz_flare_5": (5, 157.6, 0.5, 4.0, 1.0, 1.5, "amb_cucina_waiter", {"up": 40, "tall": 0.6})}
 # The aft terrace (`gust_terrace`, `gull_terrace`): gusts over it and the sun cover's upper end, the
 # jump over its rail (every s, for s, the tell, px/s aft in the air), the span they blow over (m:
 # no further aft than the towels can be seen from), towels on its deck chairs (the tell), a gull on

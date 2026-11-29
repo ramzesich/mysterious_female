@@ -1324,6 +1324,17 @@ preview and one play for each, every measurable thing measured first, a correcti
 offered elsewhere; eleven steps, each ending at the user with a commit, each begun from the log alone. Read it before the first
 thing is placed.
 
+**After deck 5's play (the user, 2026-11-29):** "After it, moving aft, there are still long empty stretches. Deck 4,
+when I come back with the lunch, is also very empty. If that's not addressed further in our plan, it should be." It
+was not: deck 4 is not in this round, and two of deck 5's stretches aft of the car had been kept free for the people's
+review. **So a step is added right after deck 5's** ("Plan and build them as a next step after this one, thus pushing
+all the following steps in the plan further"): deck 5 aft of the car (15 m from the car to the wine, 11 m from the
+flame to the waiter's room, his 23 m room with him alone, 26 m from it to the plates) and deck 4 on the lunch's walk
+("at least two ways should still be manageable": the forward stairs' and the midship stairs'). Its things are planned
+and previewed as the nine were. And of the people who bounce her beside those who do nothing: "No distinction
+between the NPC's that are passable and the NPC's that are not": a way of telling them apart is chosen from mock-ups
+after deck 5's step is closed (`docs/part-11-round-3-log.md`, step 2b).
+
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
 order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the user plays from the start to near-catch
 1 and back with the lunch. Then deck 6 (28, N2, 22, 29, N3, 30, and 33), and a stop. Then deck 7 (31, 23, 32) and

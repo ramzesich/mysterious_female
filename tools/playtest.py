@@ -7850,7 +7850,7 @@ def scenario_loads(b):
     mv = lambda mid: f"{S}.world.movers.find(m => m.def && m.def.id === '{mid}')"
     solid = lambda sid: (b.eval(f"{S}.world.solids.find(t => t.id === '{sid}').zone.x") - 480) / 48
     fl, car, mop = mv("haz_flare_5"), mv("haz_car_5"), mv("haz_mop_5")
-    lull = f"(f => f.phase({S}.time.now)[0] === 'calm' && {S}.time.now < f.coolUntil - 1300)({fl})"
+    lull = f"(f => f.phase({S}.time.now)[0] === 'calm' && {S}.time.now < f.coolUntil - 2000)({fl})"      # (within half a second of a flame's end: the next is 2.1 s after it)
     coming = f"(c => c.way > 0 && {S}.time.now >= c.haltUntil && c.x > {exact_x(128.6)} && c.x < {exact_x(130.6)})({car})"
     dry = f"(q => q.state === 'dry' && q.phase({S}.time.now)[1] < 0.7)({mop})"
     why = walk_to(b, 5, (hx + 4 - 480) / 48, limit=240, excuse=["haz_waiter"],

@@ -14,10 +14,12 @@ build, its play.
 | 0 | Set-up: the branch, the worktree, this log | done, 2026-11-29 |
 | 1 | The tools | done 2026-11-29: the user's "Yes"; committed `a4bddb38` |
 | 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **under way.** Its preview approved 2026-11-29 ("Approved": every first option), committed `e37311fe`. The clips approved ("Approved"), committed `0618ba11`. **Built 2026-11-29 and shown for the user's play; the step ends at their review in the game** (below: "Deck 5 built") |
-| 3 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
-| 4 | Decks 7 and 10's walk (31, 23, 32; 25) | |
-| 5 | The buffet (34): mock-up, build, play | |
-| 6 | The close: the documents, `main` taken in, the merge on the user's word | |
+| 2b | **Telling who is in her way from who is not** (the user's issue 2; four mock-ups in `docs/part-11-round-3/deck5-passable.png`) | a post-step: "after I compact when we finish this step" (the user) |
+| 3 | **The stretches still empty** (the user, 2026-11-29: "Plan and build them as a next step after this one, thus pushing all the following steps in the plan further"): deck 5 aft of the car, and deck 4 with the lunch ("at least two ways should still be manageable") | to be planned, previewed and built |
+| 4 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
+| 5 | Decks 7 and 10's walk (31, 23, 32; 25) | |
+| 6 | The buffet (34): mock-up, build, play | |
+| 7 | The close: the documents, `main` taken in, the merge on the user's word | |
 
 **What the rest of this step needs** (deck 5's clips and build; the method's parts 4 and 6 to 9):
 
@@ -49,6 +51,9 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 | 5 | 2026-11-29, deck 5's play | 19, the three at the desk (the user: "the photo gallery (on deck 5, right before the kid with the toy car)") | "the people just stand; I thought they were supposed to walk around and admire the pictures" | 19 only (33 on deck 6 is planned so already) | 19 made over as the preview's other choice: each walks a stretch of the poster wall, stops at a poster with their back to us (out of her way), bounces her walking |
 | 6 | 2026-11-29, deck 5's play | The man who stood there before (`amb_agent`) | "one of the guys (he was there before) is also completely passable. I think, he should join the same routine as the added ones" | Him only | He joins 19's routine (a back view and a walk made for him); no agent stands at the desk |
 | 7 | 2026-11-29, deck 5's play | Deck 5 aft of the car; deck 4 with the lunch | "After it, moving aft, there are still long empty stretches. Deck 4, when I come back with the lunch, is also very empty. If that's not addressed further in our plan, it should be." | The plan | **Open: not in the plan (deck 4 is not in the round; deck 5's floor at 159.5 to 164.5 and 203.5 to 218 m was kept free for the people's review). An addition to §7f to be proposed** |
+| 8 | 2026-11-29, deck 5's second play | The Seven Seas' waiter, thrown a tangerine (a screenshot) | "the sign on the wall started to show through his head" | Anyone who stands aside (the same code) | Someone standing aside went 0.2 back in depth, under the props' own depth, so the pantry's plate was drawn over him. `ASIDE_BACK` 0.045: behind the other people, never behind what hangs on the wall. Seen in the game |
+| 9 | 2026-11-29, deck 5's second play | The walks of the people added (the two strolling, the four at the posters) | "The walk animation of the people you added looks faster than their actual movement" | Those six | Their planted foot slides 4.5 px a frame (measured in all six clips): at 0.3 m/s and 8 frames a second the clip ran 2.4 times too fast. They walk at 0.44 to 0.52 m/s now and the clip is played at the pace they move at (Queue's `slide`, `pace()`) |
+| 10 | 2026-11-29, deck 5's second play | 21, La Cucina's flame | "Decrease the delay between the pasta flames" | That flare only | Every 4 s (it was 6, the grills'). The number is the user's to tune |
 
 ## The user's words, as given
 
@@ -69,6 +74,12 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
   the guys (he was there before) is also completely passable. I think, he should join the same routine as the added
   ones. 5. After it, moving aft, there are still long empty stretches. Deck 4, when I come back with the lunch, is also
   very empty. If that's not addressed further in our plan, it should be."
+- 2026-11-29, to my four questions: "1. Let's leave this as a post-step, after I compact when we finish this step.
+  2. It is fine now. 3. I don't remember, but I think at least two ways should still be manageable. 4. Plan and build
+  them as a next step after this one, thus pushing all the following steps in the plan further." And: "Other issues:
+  1. Screenshot: when I threw my tangerine on the waiter, the sign on the wall started to show through his head. 2. The
+  walk animation of the people you added looks faster than their actual movement. 3. Decrease the delay between the
+  pasta flames."
 - 2026-11-29, after I had said "safe to compact" at the preview's commit: "Now give me the link to test it in the game,
   as we agreed, at the end of each step"; then: "We have a misunderstanding. Nothing is placed in the game yet, so why
   do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed
@@ -361,4 +372,13 @@ a thing to find: a first copy under that name would have taken its place in the 
   Seas' door). Deck 4 is not in the round. **An addition to §7f offered; the user's to say.**
 - **Tests after it:** `region1.fill` (the wall's cases written again), `loads`, `boot` pass; the walk as a player 34 s,
   no hit. Spent: 12 generations (101 on deck 5; 7,760.6 left by `get_balance`).
+
+### Deck 5's second fix round (2026-11-29; corrections 8 to 10)
+
+Mended as the table of corrections has them; `region1.fill`, `loads`, `boot`, `region1`, `dash`, `deck4`, `throw`,
+`mishaps` pass (25 scenarios). The walk as a player: 46 s aft with no hit (she waits now for the two strolling to be
+apart: side by side at the ends of their stretches they are longer than her jump; and for the flame's shorter round).
+The fourth browser keeps the orchid ("It is fine now"). The lunch on deck 4: "at least two ways should still be
+manageable": the forward stairs' way is walked by `loads`; the midship stairs' way (deck 4 from 103 m forward: the dog,
+the cart at 90 m) is to be walked with the lunch in step 3, where deck 4 gets its things.
 

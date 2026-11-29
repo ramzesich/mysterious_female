@@ -560,7 +560,7 @@ export class Queue {
                 }
             }
             const back = p.aside || !!p.lookUntil;
-            if (back || !(walking && P.anim(p, 'walk'))) {
+            if (back || !(walking && P.anim(p, 'walk', { speed: this.pace(p) }))) {
                 p.sprite.anims.stop();
                 p.sprite.setFrame(back ? p.meta.back ?? p.meta.stand : p.meta.stand);
             }
@@ -632,7 +632,7 @@ export class Queue {
                 }
             }
             if (!p.aside) {
-                if (!(walking && P.anim(p, 'walk'))) {
+                if (!(walking && P.anim(p, 'walk', { speed: this.pace(p) }))) {
                     p.sprite.anims.stop();
                     p.sprite.setFrame(p.meta.stand);
                 }
@@ -642,6 +642,14 @@ export class Queue {
             p.blocking = !p.aside;
             this.hold(p, time);
         }
+    }
+
+    // Their walk's pace by their planted foot (`slide`: how far it slides back a frame, px): the clip plays at the
+    // speed they move at, or their shoes slide on the floor (the user, 2026-11-29: "The walk animation of the people
+    // you added looks faster than their actual movement").
+    pace(p) {
+        const slide = this.def.slide, fps = p.meta.fps?.walk ?? 8;
+        return slide ? (p.v * M / slide) / fps : 1;
     }
 
     // In her way: she is held at their side (over their heads she is clear).

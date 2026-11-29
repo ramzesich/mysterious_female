@@ -33,6 +33,11 @@ const CLIP_SOUNDS = {
 };
 const clipFps = (p, clip) => (/^idle\d*$/.test(clip) ? PEOPLE_IDLE.fps : p.meta.fps[clip] ?? 8);
 
+// How far back someone who stands aside goes, in depth: behind the others of the people and what they carry, never
+// behind what hangs on the wall. (It was 0.2, which put them under the props' own depth: thrown a tangerine, the
+// Seven Seas' waiter stood aside with the pantry's plate drawn across his head; the user, 2026-11-29.)
+const ASIDE_BACK = 0.045;
+
 export class People {
     constructor(world) {
         this.world = world;
@@ -358,7 +363,7 @@ export class People {
         const time = this.scene.time.now;
         if (!p.aside) {
             p.aside = true;
-            p.sprite.setDepth(p.sprite.depth - 0.2);
+            p.sprite.setDepth(p.sprite.depth - ASIDE_BACK);
         }
         // (Against the wall, out of her way: a little further from us, as the steward at a door.)
         p.cried = true;
@@ -527,7 +532,7 @@ export class People {
         if (time < p.pausedUntil) return;
         if (p.aside) {
             p.aside = false;
-            p.sprite.setDepth(p.sprite.depth + 0.2);
+            p.sprite.setDepth(p.sprite.depth + ASIDE_BACK);
         }
         if (p.cried) {
             p.cried = false;
@@ -555,7 +560,7 @@ export class People {
                 p.x = stop;
                 p.pausedUntil = time + (w.stopMs ?? 2200);
                 p.aside = true;
-                p.sprite.setDepth(p.sprite.depth - 0.2);
+                p.sprite.setDepth(p.sprite.depth - ASIDE_BACK);
                 p.sprite.anims.stop();
                 p.sprite.setFrame(p.meta.back ?? p.meta.front ?? p.meta.stand);
                 break;

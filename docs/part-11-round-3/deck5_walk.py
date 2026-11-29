@@ -77,18 +77,21 @@ try:
 
     dry = f"(q => q.state === 'dry' && q.phase({S}.time.now)[1] < 0.7)({mop})"
     coming = f"(c => c.way < 0 && {S}.time.now >= c.haltUntil && c.x > {exact_x(129.0)} && c.x < {exact_x(131.0)})({car})"
-    lull = f"(f => f.phase({S}.time.now)[0] === 'calm' && {S}.time.now < f.coolUntil - 1300)({fl})"
+    lull = f"(f => f.phase({S}.time.now)[0] === 'calm' && {S}.time.now < f.coolUntil - 2000)({fl})"
     why = pt.walk_to(b, 5, 163.5, limit=240, each=each,
                      hops=[solid("haz_bag_5") - M(40), solid("haz_wine_5") - M(40)],
                      # (Whoever walks in her way is hopped; one at a picture, back turned, is passed in front of.)
                      live_hops=[(f"{st}.people[0].x", 58), (f"{st}.people[1].x", 58), (f"{car}.x", 44)]
                      + [(f"(p => p.blocking ? p.x : -99999)({line}.people[{i}])", 58) for i in range(4)],
-                     waits=[(102.9, dry, 12), (126.3, coming, 20), (154.4, lull, 20)])
+                     # (The two strolling are side by side at times, longer than her jump: she waits for them to be apart.)
+                     waits=[(92.3, f"(q => q.people[1].x - q.people[0].x > 125 && q.people[0].x > {exact_x(93.8)})({st})", 30),
+                            (102.9, dry, 12), (126.3, coming, 20), (154.4, lull, 20)])
     print("the walk aft, hands free:", why or "there", f"in {b.now() - t0:.0f} s")
     print("\n".join(log))
     gif("deck5-walk-aft", frames, ms=200)
 
-    # Each new hit, as she meets it in play.
+    # Each new hit, as she meets it in play. (She is hers again first.)
+    pt.wait_js(b, f"{S}.mode === 'play' && !{S}.respawning", 15)
     b.eval(f"{W}.carryBox.drop()")
 
     def run(key, m, settle=1.2):

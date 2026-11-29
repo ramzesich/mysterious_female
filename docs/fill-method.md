@@ -189,6 +189,11 @@ the merge and the push on the user's word.
 | 21 | A link that does not put the thing in front of her | the ladder "10 m from" its link | The link walked as given: the thing on the screen, her not in its lane |
 | 22 | A claim not looked at | a soaking where she swims; a question the code answered | Nothing is written into a plan, a message or a question from the data or from memory alone: the running game first |
 
+| 23 | A thing that moves faces the wrong way | "The toy car moves backwards" | Every new mover shot moving each way, its picture's front named from the picture itself |
+| 24 | No telling who is in her way | "No distinction between the NPC's that are passable and the NPC's that are not" | Until the user has chosen a way (part 11's round 3, step 2b): each preview says of every person shown whether she can walk through them |
+| 25 | A walk plays faster or slower than the figure moves | "The walk animation of the people you added looks faster than their actual movement" | The planted foot's slide a frame, measured in the clip; frames a second times that is the speed it moves at |
+| 26 | Behind something on the wall in one of its states | "the sign on the wall started to show through his head" | Row 4's shot in every state the thing has (aside, startled, eating), by each door plate and sign on its round |
+
 **The table says what to look at, not what to change.** Where a thing plainly fails a row (feet off the floor, a head
 through a sign, a hop no take-off clears, a link that misses), it is mended before the user sees it. Where the row
 came of the user's taste on another thing (a wash, a pace, a size, a place, a look), the thing is shown as the plan

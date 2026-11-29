@@ -20,11 +20,14 @@ P = ROOT / "assets/source/people"
 S = "window.__ship"
 K = 3
 # (name, the frames' folder, its metre, facing forward?, scale, ms a frame, the stretch shown)
+# (Each at the pace the game plays it: the speed it moves at over 4.5 px of its planted foot's slide a frame.)
 CLIPS = [
-    ("agent-walk", P / "agent/walk", 113.0, False, 1, 120, (110.5, 116.0)),
-    ("line-a-walk", P / "line_a/walk", 116.0, False, 1, 120, (113.5, 119.0)),
-    ("line-b-walk", P / "line_b/walk", 118.8, True, 1, 120, (116.5, 122.0)),
-    ("line-c-walk", P / "line_c/walk", 121.8, False, 1, 120, (119.5, 125.0)),
+    ("agent-walk", P / "agent/walk", 113.0, False, 1, 190, (110.5, 116.0)),
+    ("line-a-walk", P / "line_a/walk", 116.0, False, 1, 200, (113.5, 119.0)),
+    ("line-b-walk", P / "line_b/walk", 118.8, True, 1, 180, (116.5, 122.0)),
+    ("line-c-walk", P / "line_c/walk", 121.8, False, 1, 210, (119.5, 125.0)),
+    ("her-walk", P / "atriumwoman/walk", 94.0, False, 1, 190, (91.5, 97.0)),
+    ("his-walk", P / "railman/walk", 96.6, True, 1, 210, (94.0, 99.5)),
 ]
 
 
