@@ -2004,7 +2004,9 @@ export class Skimmer {
         p.x = this.x;
         p.dir = this.dir;
         P.place(p);
-        p.blocking = !this.aside;
+        // (Eating a tangerine thrown to them they are out of her way, as the porter is with his: the user, 2026-11-29,
+        // "when they eat, they become passable".)
+        p.blocking = !this.aside && !this.eating;
         this.block(time, her, time >= this.until && !this.flicking && !this.eating);
         this.slide(dt, her);
     }

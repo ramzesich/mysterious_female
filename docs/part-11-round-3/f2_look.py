@@ -42,15 +42,15 @@ def main():
         b.wait(0.8)
         print("he:", b.eval(f"[{P}.x, {P}.dir, {P}.sprite.anims.currentAnim?.key, {P}.sprite.flipX]"))
         shot(b).save(OUT / "before.png")
-        b.eval(f"{S}.world.people.anim({P}, 'hold')")
         b.wait(0.3)
         print("now:", b.eval(f"[{P}.sprite.anims.currentAnim?.key, {P}.sprite.anims.currentAnim?.frameRate]"))
         shot(b).save(OUT / "after.png")
         frames = []
-        for _ in range(24):
+        # (The idles' clock is a frame a second: eight seconds, two rounds of his four frames.)
+        for _ in range(32):
             frames.append(shot(b))
-            b.wait(0.1)
-        frames[0].save(OUT / "hold.gif", save_all=True, append_images=frames[1:], duration=100, loop=0, disposal=2)
+            b.wait(0.25)
+        frames[0].save(OUT / "hold.gif", save_all=True, append_images=frames[1:], duration=250, loop=0, disposal=2)
         print(b.errors[-3:])
     finally:
         b.close()

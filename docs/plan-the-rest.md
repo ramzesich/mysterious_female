@@ -1363,8 +1363,8 @@ any of them is made an obstacle:**
 
 - **The promenade's rival holds his net** (`riv_prom`, peering under a boat after region 2): he plays the old `idle`,
   a thinner redraw of him with the net standing by itself in front of his hand. Deck 5's rival at his rope has the new
-  one, `hold` (F2: "The rival here should hold his net, now it just stands in front of him"; of the promenade's:
-  "Update the step of the deck 6 in the plan, accordingly"): `idle="hold"` for `riv_prom`, seen at his spot, then the
+  one, `idle2` (F2: "The rival here should hold his net, now it just stands in front of him"; of the promenade's:
+  "Update the step of the deck 6 in the plan, accordingly"): `idle="idle2"` for `riv_prom`, seen at his spot, then the
   old `idle` clip out of his folder if nobody plays it.
 - **Whoever is in a gag with her keeps their colours through it** (F1, the porter: "Remove the wash from him"; of the
   jogger and the like: "we will have to fix that in all such cases, but they have to be left for their respective

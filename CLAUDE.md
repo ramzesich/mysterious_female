@@ -1248,6 +1248,16 @@ Lessons learned (2026-11-29, the porter's gags after the user's play, F1):
   their place and state from the game itself (the round's `f3_who` listing: id, metre, wash, whether in her way), then
   match. It also showed the correction's whole kind at once: the two paper stewards were the only walkers still washed
   and passable, and the user took both.
+- **Someone made an obstacle is walked through every state they have** (F3: a paper steward eating a thrown
+  tangerine still bounced her; the user: "when they eat, they become passable"): list what the class already does
+  (eats, is startled, bends to its work, stands aside) and say for each whether she passes.
+- **A person's new idle clip is named `idle` or `idle<n>`:** only those names are on the people's slow idle clock
+  (`PEOPLE_IDLE`, a frame a second; `clipFps` in src/world/people.js). The rival's new idle, named `hold`, played at
+  eight a second in the game (the user: "looks too fast"), and my GIF of it, recorded at the game's own pace, had
+  shown exactly that: look at a new clip's pace beside a neighbour's, in frames a second, before showing it.
+- **A doorway she cannot go through is a door, not a view into a room** (F4, the knitting lady's: a wide open
+  doorway drawn onto a room "looks like it is enterable, which it is not"; it is the cabin door's ajar picture now).
+  One she can use (deck 8's cabin with the sea in its window: E, she bounces on its bed) stays as it is (the user).
 - **A figure's idle is laid beside its standing picture before it is placed** (F2, the rival: his breathing idle was a
   template redraw, a thinner man with his net standing by itself in front of his hand, in the game since he was made;
   his stand, walk and peek all held it). `mode="skeleton-v3"` with the template and `arm_swing` 0 kept his hand on the

@@ -369,8 +369,11 @@ def build_world():
             ents.append(dict(kind="shelf", id=f"climb_{i}", x=x, y=y, up=CLIMB["shelf"], route="inside"))
         else:
             ents.append(dict(kind="solid", id=f"climb_{i}", x=x, y=y, route="inside", frame=piece))
+    # (Her cabin's door, a little open: the cabin door's own ajar picture, washed as the doors round it. It stood wide
+    # open on a drawn room: "Redraw the door as a regular door around. Now, it looks like it is enterable, which it is
+    # not"; "Make the door a bit open, we already have those in the game", the user, 2026-11-29.)
     ents.append(dict(kind="opendoor", id="amb_knitter_door", x=slot_x(KNITTER["deck"], KNITTER["door"]),
-                     y=B.floor_y(KNITTER["deck"]), route="inside", what="knit"))
+                     y=B.floor_y(KNITTER["deck"]), route="inside", what="ajar"))
     ents.append(dict(kind="knitter", id="amb_knitter", x=B.exact_x(KNITTER["chair"]), y=B.floor_y(KNITTER["deck"]),
                      route="inside", who=KNITTER["who"], basket=B.exact_x(KNITTER["basket"])))
     for bid, (deck, doors, who) in BREAKFASTS.items():

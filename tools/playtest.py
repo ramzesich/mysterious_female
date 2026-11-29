@@ -7187,7 +7187,8 @@ def scenario_mishaps__porter(b):
 def scenario_mishaps__stewards(b):
     """The two paper rounds' stewards on deck 5 (the user's play, 2026-11-29: "Remove the wash from her and make her an
     obstacle too"; "Both of them"): in full colour; run into, she bounces off (10f); a hop over them is clear; they
-    never walk into her standing in their way; with a load near they stand aside, their backs turned, and she is by."""
+    never walk into her standing in their way; with a load near they stand aside, their backs turned, and she is by;
+    eating a tangerine thrown to them they are passable ("when they eat, they become passable")."""
     b.open("?play&at=deck5")
     ok = True
     for mid, who in (("haz_papers_5b", "the stewardess"), ("haz_papers_5", "the steward")):
@@ -7230,6 +7231,16 @@ def scenario_mishaps__stewards(b):
         ok &= check(why == "" and got == [True, None], f"with the lunch she is by {who}, who stands aside", (why, got))
         b.eval(f"{MS}.world.carryBox.give(); {MS}.world.refresh()")
         wait(0.3)
+        # (A tangerine thrown to them, F with real keys: they eat it, and she walks through them.)
+        x = set_up(-70)
+        b.eval(f"{MS}.save.tangerines = 1; {MS}.refreshHud(); {MS}.player.setFlipX(false); {MS}.lastMishap = null")
+        b.tap("f")
+        eats = wait_js(b, f"!!{M5}.eating", 4)
+        why = walk_to(b, 5, (x - 480) / 48 + 1.6, limit=8) if eats else "not eating"
+        got = b.eval(f"[{M5}.p.blocking, {MS}.lastMishap?.id ?? null]")
+        ok &= check(eats and why == "" and got == [False, None], f"{who} eating a thrown tangerine: she walks through", (eats, why, got))
+        b.eval(f"{MS}.save.tangerines = 0; {MS}.refreshHud()")
+        wait_js(b, f"!{M5}.eating", 12)
     return ok
 
 

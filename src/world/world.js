@@ -302,38 +302,6 @@ export class World {
             g.fillStyle(0x9e4539, 1).fillRect(2, 2, 5, 70);
             g.fillStyle(0xcd683d, 1).fillRect(3, 3, 3, 68);
         });
-        // Region 1's (docs/plan-three-uses.md §4.2): her open cabin, an armchair just inside the door.
-        // (The climb's shelf, the knitting lady's basket and the little desk flags are generated now:
-        // `things`, the art rule looked back over, the user, 2026-11-17.)
-        make('peek-knit', 34, 74, g => {
-            g.fillStyle(0x2e222f, 1).fillRect(0, 0, 34, 74);
-            g.fillStyle(0xece3cf, 1).fillRect(2, 2, 30, 72);
-            // A picture on the wall within, in a gilt frame: a red flower in a vase (the user,
-            // 2026-11-16: a green and blue landscape read as a flag upside down). Below it, the end
-            // of her bed with its runner. Inside a room, washed 30% toward the wall (CLAUDE.md;
-            // the user, 2026-11-16: they had been in full colours).
-            const wash = c => {
-                const w = 0xece3cf, k = 0.3, ch = sh => Math.round(((c >> sh) & 255) * (1 - k) + ((w >> sh) & 255) * k);
-                return (ch(16) << 16) | (ch(8) << 8) | ch(0);
-            };
-            const fill = (c, x, y, w, h) => g.fillStyle(wash(c), 1).fillRect(x, y, w, h);
-            fill(0xa05b53, 14, 10, 14, 16);
-            fill(0xf9c22b, 15, 11, 12, 14);
-            fill(0xf3ecdd, 16, 12, 10, 12);
-            fill(0x239063, 21, 16, 1, 5); fill(0x239063, 19, 18, 2, 1); fill(0x239063, 22, 17, 2, 1);
-            fill(0xe83b3b, 20, 13, 3, 3);
-            fill(0xf9c22b, 21, 14, 1, 1);
-            fill(0x4d9be6, 19, 21, 5, 3);
-            fill(0x2e222f, 8, 52, 24, 20);
-            fill(0xffffff, 9, 53, 23, 13);
-            fill(0xc7dcd0, 9, 60, 23, 1);
-            fill(0x905ea9, 9, 56, 23, 3);
-            fill(0x6e2727, 9, 66, 23, 6);
-            g.fillStyle(0x9babb2, 1).fillRect(2, 72, 30, 2);
-            // The door's leaf, swung in against the wall.
-            g.fillStyle(0x9e4539, 1).fillRect(2, 2, 5, 70);
-            g.fillStyle(0xcd683d, 1).fillRect(3, 3, 3, 68);
-        });
         make('hatch-lid', 28, 5, g => {
             g.fillStyle(0x2e222f, 1).fillRect(0, 0, 28, 5);
             g.fillStyle(0x9babb2, 1).fillRect(1, 1, 26, 3);
@@ -1312,7 +1280,8 @@ export class World {
             case 'knitter': {
                 // The lady knitting on her own armchair in the corridor, by her cabin's door, her basket
                 // beside her with the wool in it (docs/plan-three-uses.md §4.2; the wool: ITEMS
-                // `keep_wool`; the user, 2026-11-16: she had sat in her open doorway).
+                // `keep_wool`; the user, 2026-11-16: she had sat in her open doorway). Her door is the cabin
+                // door's own picture, a little open, since 2026-11-29: wide open on a drawn room it looked enterable.
                 const chair = this.image(e.x, e.y, 'thing:knit-chair').setOrigin(0, 1).setDepth(D.decor + 0.11);
                 const basket = this.image(e.basket, e.y, 'thing:knit-basket').setOrigin(0.5, 1).setDepth(D.decor + 0.2);
                 this.add([chair, basket]);
@@ -1533,9 +1502,10 @@ export class World {
                 const items = [];
                 if (e.what === 'sea') {
                     items.push(s.add.image(e.x, e.y, 'peek-sea').setOrigin(0.5, 1).setDepth(D.decor + 0.1));
-                } else if (e.what === 'knit') {
-                    // The knitting lady's cabin, its door open behind her chair (case 'knitter').
-                    items.push(s.add.image(e.x, e.y, 'peek-knit').setOrigin(0.5, 1).setDepth(D.decor + 0.1));
+                } else if (e.what === 'ajar') {
+                    // A cabin door a little open and nothing more, washed as the corridor's doors are: the knitting
+                    // lady's, behind her chair (case 'knitter'; the user, 2026-11-29).
+                    items.push(s.add.image(e.x, e.y, 'shipart', 'door-cabin-ajar-bg').setOrigin(0.5, 1).setDepth(D.decor + 0.1));
                 } else {
                     items.push(s.add.image(e.x, e.y, 'shipart', 'door-cabin-ajar').setOrigin(0.5, 1).setDepth(D.decor + 0.1));
                     // (The generated balloons, as the drift on the floor is, `Balloons` in src/world/movers.js: the user, 2026-11-28,
