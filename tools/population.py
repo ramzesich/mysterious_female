@@ -125,6 +125,9 @@ CHECKPOINTS = {
     # (Deck 9's arrival: the lamp over the crew trunk's own door, the one she comes out of; its white twin 1.4 m aft
     # is gone.)
     "cp_9_arrive": (9, 118, "inside", False, "trunk:magnums"),
+    # (Part 11's third round: the lamp over the midships trunk's door on deck 5, the user, 2026-11-28: "Yes". With the
+    # wet floor, the car and the flamed pasta a hit on deck 5 sent her back to the gangway on deck 4.)
+    "cp_5_trunk": (5, 125, "inside", False, "trunk:midships"),
     "cp_9_mid": (9, 190, "inside", True, None),
     # (On the strip of wall between the lobby's door and the gym's windows: at 84 m it stood on a
     # treadmill, in the windows.)
@@ -491,8 +494,13 @@ PEOPLE = {
     # 4 px up and 2 back, the user's, her feet on a footrest, the desk's legs drawn again over them. The Seven Seas' two have their table drawn again in front of them, `cover`, as her husband his chair's arm.)
     "amb_surfer": dict(hear="shh", at=(6, 67.6 + 8 / 48), who="surfer_braids", face=1, layer="back", dy=4,
                        cover=[("office-chair-arm-w20", 67.6 + 2 / 48, 19), ("cafe-desk-under-w20", 68.15, 0)]),
-    "amb_couple_6_her": dict(at=(6, 84.3), who="atriumwoman", pose="front", layer="back"),
-    "amb_couple_6_him": dict(at=(6, 85.2), who="railman", pose="front", layer="back"),
+    # (At their rail once the lunch is delivered: until then they stroll on deck 5's atrium floor, `haz_stroll_5`.)
+    "amb_couple_6_her": dict(at=(6, 84.3), who="atriumwoman", pose="front", layer="back", after="flag:lunch"),
+    "amb_couple_6_him": dict(at=(6, 85.2), who="railman", pose="front", layer="back", after="flag:lunch"),
+    # Part 11's third round, deck 5: the boy whose car it is, by the wall map (20); La Cucina's waiter at his cheese
+    # trolley, facing the lady's table (21: his `flourish` is the flare's tell).
+    "amb_rc_boy": dict(at=(5, 129.3), who="rc_boy", face=1, idle="idle"),
+    "amb_cucina_waiter": dict(at=(5, 157.35), who="cucina_waiter", face=1),
     "amb_dj": dict(at=(6, 121.3), who="dj", face=-1, idle="bob", layer="behind"),
     "amb_photog_2": dict(at=(6, 135.45), who="studio", face=-1, idle="idle", layer="back"),
     "amb_barman_wj": dict(at=(6, 142.6), who="barmaid", face=-1, idle="idle", layer="back",
@@ -792,6 +800,12 @@ SOLIDS = {
     "haz_cart_8_186": (8, 186, "service-cart"),
     "haz_cart_9_230": (9, 230, "towel-trolley"),
     "haz_cart_10_237": (10, 237.7, "service-cart"),
+    # Part 11's third round, deck 5 (plan-the-rest §7f, 26 and 27; the user, 2026-11-29: "Approved"): a guest's cabin
+    # bag between the cafe's two tables (the plan's 85.8 m is the second table), and a wine delivery, two crates on
+    # a dolly, between the palm and La Cucina's door (the plan's 146.6 m is the palm). Pictures of their own size,
+    # the dolly as tall as the service cart: a load lands on it.
+    "haz_bag_5": (5, 84.6, "thing:cabin-bag"),
+    "haz_wine_5": (5, 148.2, "thing:wine-crates"),
 }
 # Things the dash goes through: id: (deck or room, m or x, [(atlas piece, dx, dy)]).
 BREAKABLES = {
@@ -940,6 +954,13 @@ SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "slot_lighting": ("lighting", 4
          "slot_balcony": ("b8", 74.9, 62)}
 # The Photo Studio's flash (`haz_flash`): deck, from m, to m (between its softboxes), every s.
 FLASH = (6, 132.45, 134.75, 6)
+# Part 11's third round (17): every flash, the studio's first. Deck 5's: the photographer's session at the atrium
+# stairs' foot, between his camera (87.9 m) and the couple (90.35 m), until he packs up (region 3). (deck, from m, to
+# m, every s[, {"until": a condition}])
+FLASHES = [FLASH, (5, 88.4, 90.2, 6, {"until": "region:3"})]
+# Part 11's third round (18): the cleaner's wet floor. id: (deck, from m, to m, the cleaner whose mop is its tell[,
+# {"until"}]): she turns round and mops the strip behind her, it shines wet, it dries (`MOP` in src/config.js).
+MOPS = {"haz_mop_5": (5, 103.7, 105.3, "blk_cleaner", {"until": "region:3"})}
 # The promenade's porthole where two black ears show once (`bb_glimpse_window`): m, px up.
 GLIMPSE_WINDOW = (168.3, 72)
 
@@ -1088,7 +1109,17 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # (Each walks to and fro over a stretch of their own, side by side so they never pass through each other, out of step: `roam`, [from, to, m/s] px along; 1 px lower
           # than the sheet stands them, `dy`; the user, 2026-11-26.)
           "haz_gallery": (6, 150.3, 158.8, 0.3, ["gallery_a", "gallery_b", "gallery_e"],
-                          {"gaps": [60, 200, 340], "roam": [[12, 135, 0.32], [150, 262, 0.26], [278, 396, 0.36]], "dy": -1})}
+                          {"gaps": [60, 200, 340], "roam": [[12, 135, 0.32], [150, 262, 0.26], [278, 396, 0.36]], "dy": -1}),
+          # Part 11's third round (plan-the-rest §7f, N1 and 19; the user, 2026-11-28: "I would like all of the
+          # passengers bounce her, except for the queue on deck 11"). `bounce`: run into, her gag and her
+          # checkpoint, in place of being held back. N1: deck 6's couple strolling on the atrium floor, each over a
+          # stretch of their own, until the lunch is delivered (the red suitcase has that floor then, and they are
+          # at their rail on deck 6). 19: three passengers at Shore excursions' desk, standing (`stand`), facing the
+          # desk (`face`), 2.9 m apart: a hop each, or her cry.
+          "haz_stroll_5": (5, 93.0, 97.5, 0.3, ["atriumwoman", "railman"],
+                           {"gaps": [48, 172], "roam": [[0, 101, 0.3], [115, 216, 0.26]], "bounce": True, "until": "flag:lunch"}),
+          "haz_line_5": (5, 116.2, 122.0, 0, ["line_a", "line_b", "line_c"],
+                         {"gaps": [0, 139, 278], "stand": True, "face": -1, "bounce": True})}
 # Room-service trays left on a hallway's floor (`haz_trays`): id: (deck, from m, to m, the "Do Not
 # Disturb" door their clatter opens, the flag set by the first clatter). Under two metres: a jump clears them.
 TRAYS = {"haz_trays_10m": (10, 128.9, 130.7, "haz_dnd_10m", "trays_10m"),
@@ -1183,7 +1214,11 @@ ROLLERS = {"haz_suitcase_4": (4, 38.5, 45.5, 1.6),
            # clear of the socks on the treadmill (89.2 m) and short of the cross trainer; the blue aft of the yoga rack, in
            # front of the rower and the bench, short of the trainer (100 m). A hit is "Bumped", her sit-down (25).
            "haz_gymball_1": (11, 90.6, 94.2, 1.4, {"thing": "gymball", "look": "purple"}),
-           "haz_gymball_2": (11, 96.3, 99.3, 1.4, {"thing": "gymball", "look": "blue"})}
+           "haz_gymball_2": (11, 96.3, 99.3, 1.4, {"thing": "gymball", "look": "blue"}),
+           # Part 11's third round (20): a boy's remote-control car on deck 5, between the trunk's door and the
+           # brochure stand. `thing: "car"`: driven, not rolling with the ship (a steady 2 m a second, a pause at each
+           # end, turned the way it goes); 14 px with its antenna, a load's hop clears it; her cry stops it 3 s.
+           "haz_car_5": (5, 127.6, 132.0, 2.0, {"thing": "car"})}
 # A small dog on a long lead, its owner in her cabin's doorway: id: (deck, the door's m, owner,
 # the lead's reach in m, what the owner gives after three fetches).
 DOGS = {"haz_dog_4": (4, 99.6, "dogowner", 4.0, "keep:cat:ball")}
@@ -1232,7 +1267,10 @@ COURT = dict(deck=12, ball=150.65, hoop=154.4)
 # (The flame's reach 0.8 m, about the grill's own width: the user, 2026-11-18, "too big, make them less
 # wide"; it was 1.25 m.)
 FLARES = {"haz_flare_a": (12, 185.4, 0.8, 6.0, 1.0, 0.0, "amb_teppan_chef_a"),
-          "haz_flare_b": (12, 190.4, 0.8, 6.0, 1.0, 3.0, "amb_teppan_chef_b")}
+          "haz_flare_b": (12, 190.4, 0.8, 6.0, 1.0, 3.0, "amb_teppan_chef_b"),
+          # Part 11's third round (21): pasta flamed at the table in La Cucina (deck 5), in the waiter's pan over his
+          # cheese trolley, by the lady's window table. `up`: the flame's foot over the floor, px (the pan; a grill is 54).
+          "haz_flare_5": (5, 157.6, 0.8, 6.0, 1.0, 1.5, "amb_cucina_waiter", {"up": 46})}
 # The aft terrace (`gust_terrace`, `gull_terrace`): gusts over it and the sun cover's upper end, the
 # jump over its rail (every s, for s, the tell, px/s aft in the air), the span they blow over (m:
 # no further aft than the towels can be seen from), towels on its deck chairs (the tell), a gull on

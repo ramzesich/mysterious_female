@@ -462,7 +462,8 @@ export class Flare {
                 [phase, k] = this.phase(time);
             }
         }
-        const top = d.y - 31;
+        // (`up`: the flame's foot over the floor: a grill's, or the pan of La Cucina's waiter on deck 5.)
+        const up = d.up ?? 54, top = d.y - up + 23;
         if (phase === 'calm') {
             this.told = false;
             this.glow.setFillStyle(0xf9c22b, 0);
@@ -488,7 +489,7 @@ export class Flare {
         // The flame: up fast, hanging, and gone.
         const env = k < 0.18 ? k / 0.18 : k > 0.75 ? Math.max(0, (1 - k) / 0.25) : 1;
         this.glow.setFillStyle(0xf9c22b, 0.22 * env);
-        const w = d.half * env, cy = d.y - 54;
+        const w = d.half * env, cy = d.y - up;
         const blob = (colour, alpha, sx, sy, dy) => {
             g.fillStyle(colour, alpha);
             for (let i = 0; i < 9; i++) {

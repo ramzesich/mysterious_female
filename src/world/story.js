@@ -339,29 +339,37 @@ export class Story {
 
     // The Photo Studio's flash (population: `haz_flash`): every few seconds the softboxes glow, then
     // flash; caught in it she stops and poses for a second, the screen whites. No scare: a gag.
+    // (Every flash of the data, `flashes`: the studio's, and the photographer's session on deck 5's atrium floor
+    // until he packs up, part 11's third round, 17. Each keeps its own clock and glow, `q`.)
     flash(time) {
-        const s = this.scene, f = this.world.data.flash;
-        if (!f) return;
+        const all = this.world.data.flashes ?? (this.world.data.flash ? [this.world.data.flash] : []);
+        this.flashOf ??= all.map(() => ({ at: null, glow: null, charged: false }));
+        all.forEach((f, i) => this.flashAt(time, f, this.flashOf[i]));
+    }
+
+    flashAt(time, f, q) {
+        const s = this.scene;
         const her = s.player;
         if (Math.abs(her.x - (f.x0 + f.x1) / 2) > 700 || Math.abs(her.y - f.y) > 200) return;
         // (Only while she is inside on its deck: its white, drawn over everything, showed through the ship's
         // side to her on the promenade outside the studio, the user, 2026-11-20, and to her on deck 7 above it.)
-        if (s.route !== 'inside' || Math.abs(her.y - f.y) > 72) {
-            this.flashGlow?.setFillStyle(0xfff1c9, 0);
+        // (`until`: gone with whoever makes it, the photographer at region 3.)
+        if (s.route !== 'inside' || Math.abs(her.y - f.y) > 72 || (f.until && this.world.cond(f.until))) {
+            q.glow?.setFillStyle(0xfff1c9, 0);
             return;
         }
-        this.flashAt ??= time + 2500;
-        if (!this.flashGlow) {
-            this.flashGlow = s.add.rectangle((f.x0 + f.x1) / 2, f.y - 60, f.x1 - f.x0, 120, 0xfff1c9, 0).setDepth(s.DEPTH.decor + 0.3);
-            this.world.add([this.flashGlow]);
+        q.at ??= time + 2500;
+        if (!q.glow) {
+            q.glow = s.add.rectangle((f.x0 + f.x1) / 2, f.y - 60, f.x1 - f.x0, 120, 0xfff1c9, 0).setDepth(s.DEPTH.decor + 0.3);
+            this.world.add([q.glow]);
         }
-        const left = this.flashAt - time;
+        const left = q.at - time;
         // The tell: the lamps warm up.
-        this.flashGlow.setFillStyle(0xfff1c9, left < 700 && left > 0 ? 0.25 * (1 - left / 700) : 0);
-        if (left < 700 && !this.flashCharged) sfx.at((f.x0 + f.x1) / 2, f.y).flashCharge(0.7);
-        this.flashCharged = left < 700;
+        q.glow.setFillStyle(0xfff1c9, left < 700 && left > 0 ? 0.25 * (1 - left / 700) : 0);
+        if (left < 700 && !q.charged) sfx.at((f.x0 + f.x1) / 2, f.y).flashCharge(0.7);
+        q.charged = left < 700;
         if (left > 0) return;
-        this.flashAt = time + f.period * 1000;
+        q.at = time + f.period * 1000;
         const white = s.add.rectangle((f.x0 + f.x1) / 2, f.y - 64, f.x1 - f.x0 + 60, 128, 0xffffff, 0.95).setDepth(s.DEPTH.fx + 2);
         this.world.add([white]);
         sfx.at((f.x0 + f.x1) / 2, f.y).shutter();

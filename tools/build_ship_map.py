@@ -1049,7 +1049,7 @@ def build_objects():
 
     # Named places to start at, for testing: ?at=<name> (README).
     add(point("crew", "place", exact_x(CREW_DECK["cabin"]), floor_y(crew)))
-    for name, deck, m in [("gangway", 4, 67), ("deck4", 4, 49), ("deck4-aft", 4, 112), ("deck5", 5, 50), ("pool", 11, 116), ("deck12", 12, 113), ("atrium", 7, 80), ("atrium-floor", 5, 84),
+    for name, deck, m in [("gangway", 4, 67), ("deck4", 4, 49), ("deck4-aft", 4, 112), ("deck5", 5, 50), ("pool", 11, 116), ("deck12", 12, 113), ("atrium", 7, 80), ("atrium-floor", 5, 82.7),
                           ("library", 6, 160), ("bar", 6, 112), ("theatre", 6, 215), ("bridge", 10, 37), ("officers10", 10, 72), ("deck9-end", 9, 240),
                           ("buffet", 11, 170), ("diner", 11, 220), ("spa", 11, 34), ("gym", 11, 88), ("bow", 7, 12), ("stern", 9, 247), ("housekeeping", 9, 117), ("deck9-aft", 9, 134), ("steward", 9, 183.4),
                           ("spinnaker", 12, 52), ("champs", 12, 92), ("court", 12, 150), ("sushi", 12, 178),
@@ -1438,7 +1438,7 @@ def build_objects():
     decor("cucina-windows", "dinewindows", x_of(150), x_of(168), xs=",".join(str(x_of(m)) for m in cucina), style="drapes")
     for m in cucina:
         dinner(m, "cucina-table-bg", "cucina-chair-bg")      # (bigger, 2026-11-26: tools/build_ship_art.py)
-    put(5, 157.65, "wine-barrel-bg")
+    put(5, 153.7, "wine-barrel-bg")     # (by the portico: La Cucina's waiter flames pasta at his trolley where it stood, part 11's 21; the user, 2026-11-29)
     put(5, 161.95, "olive-tree-bg")
     put(5, 166.7, "wine-trolley-bg")      # (clear of the pantry's crew door at 166 m)
     # The Four Seasons: cream, burl-wood pillars, white-cloth tables, beige chairs, sheer curtains,

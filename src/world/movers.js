@@ -4,7 +4,7 @@
 // towel stack, the sprinkler, the door that flies open, the "Do Not Disturb" door. Pictures:
 // assets/sprites/things (tools/build_things.py).
 
-import { PLAYER, CRY, GAGS, VIEW, POPCORN, BALLOONS, PAINTING } from '../config.js';
+import { PLAYER, CRY, GAGS, VIEW, POPCORN, BALLOONS, PAINTING, MOP } from '../config.js';
 import { sfx } from '../sfx.js';
 
 const M = 48;
@@ -573,6 +573,69 @@ export class Popcorn {
         }
     }
 }
+// The cleaner's wet floor (population: `haz_mop`; part 11's third round, 18; the user, 2026-11-29: the tell her own
+// mopping): by turns the cleaner turns round and mops the strip behind her, it shines wet, and it dries (`MOP`). Run
+// onto wet, "Slipped!", as on the casino's chips: standing on it or hopping it is nothing. The puddle is drawn as the
+// pool deck's (`WetPatch.drawPuddle`: on the floor's face, a darker rim, glints).
+export class Mop {
+    constructor(world, def) {
+        const s = world.scene, D = s.DEPTH;
+        this.world = world;
+        this.scene = s;
+        this.def = def;             // { x, x0, x1, y, who: the cleaner, until }
+        const g = this.g = s.add.graphics().setDepth(D.props + 0.04).setAlpha(0);
+        const mid = (def.x0 + def.x1) / 2, half = (def.x1 - def.x0) / 2, y = def.y;
+        for (let x = def.x0 + 2; x < def.x1 - 2; x++) {
+            const u = (x - mid) / half, h = Math.round(2.6 * Math.sqrt(1 - u * u) + 0.3 * Math.sin(x * 0.7));
+            g.fillStyle(0x4d9be6, 1).fillRect(x, y + 2 - h, 1, 2 * h);
+            g.fillStyle(0x8fd3ff, 1).fillRect(x, y + 3 - h, 1, Math.max(1, 2 * h - 2));
+            g.fillStyle(0x4d65b4, 1).fillRect(x, y + 1 + h, 1, 1);
+        }
+        g.fillStyle(0xffffff, 1).fillRect(def.x0 + 14, y + 1, 6, 1).fillRect(def.x0 + 40, y + 2, 9, 1).fillRect(def.x0 + 58, y + 1, 4, 1);
+        world.add([g]);
+        this.t0 = null;
+        this.state = 'dry';
+    }
+
+    get cleaner() { return this.world.people.byId[this.def.who]; }
+
+    // Where its round is at `time`: dry, then her mop over it (the tell), then wet.
+    phase(time) {
+        const dry = MOP.dryS * 1000, tell = MOP.tellS * 1000, all = dry + tell + MOP.wetS * 1000;
+        const e = (((time - (this.t0 ?? time)) % all) + all) % all;
+        return e < dry ? ['dry', e / dry] : e < dry + tell ? ['tell', (e - dry) / tell] : ['wet', all - e];
+    }
+
+    update(dt, time) {
+        const s = this.scene, p = s.player, d = this.def, c = this.cleaner;
+        if (d.until && this.world.cond(d.until)) {
+            this.g.setVisible(false);
+            return;
+        }
+        if (!nearby(s, d)) return;
+        this.t0 ??= time;
+        const [state, k] = this.phase(time);
+        // (Her turn to the strip and back: she mops it, then goes on with the floor by her stand.)
+        if (c?.on && state !== this.state) {
+            c.dir = state === 'tell' ? -(c.face ?? 1) : (c.face ?? 1);
+            this.world.people.place(c);
+        }
+        this.state = state;
+        this.g.setAlpha(state === 'dry' ? 0 : state === 'tell' ? k : k < MOP.fadeMs ? (Math.floor(time / 90) % 2 ? 0.35 : 0.8) : 1);
+        if (state !== 'wet') return;
+        const onFloor = p.body.blocked.down || p.body.touching.down;
+        if (s.mode === 'play' && s.route === 'inside' && onFloor && Math.abs(p.y - d.y) < 3 && p.x > d.x0 && p.x < d.x1
+            && Math.abs(p.body.velocity.x) > 20) {
+            if (this.world.carry) this.world.carryBox.spill(d.x, false, 'mop');
+            else if (s.lungeSafe()) this.world.lunged('mop', d.x);
+            else {
+                sfx.slip();
+                s.scareContact(p.x - Math.sign(p.body.velocity.x) * 10, 'mop');
+            }
+        }
+    }
+}
+
 // --- Region 4: deck 9's "housekeeping hour" (docs/population.md) -----------------------------------
 
 // On this hazard's deck, in the corridor, at play.
@@ -1272,14 +1335,18 @@ export class Roller {
         // (Its roll short of any door or wall across the deck: ShipScene `stopShort`.)
         // (`thing`: a gym ball instead of the suitcase, `Roller.BALL`: its own pictures, height and hit.)
         this.ball = def.thing === 'gymball';
-        this.halfW = this.ball ? Roller.BALL.half : Roller.HALF;
-        this.hop = this.ball ? Roller.BALL.hop : Roller.HOP;
+        // (`thing: "car"`: a boy's remote-control car, `Roller.CAR`: driven, not rolling with the ship; part 11's third round, 20.)
+        this.car = def.thing === 'car';
+        this.halfW = this.car ? Roller.CAR.half : this.ball ? Roller.BALL.half : Roller.HALF;
+        this.hop = this.car ? Roller.CAR.hop : this.ball ? Roller.BALL.hop : Roller.HOP;
         const span = s.spanOn((def.x0 + def.x1) / 2, def.x0, def.x1, def.y, this.halfW);
         this.def = def = { ...def, x0: span.lo, x1: span.hi };   // { x0, x1, y, v (m/s, its fastest) }
         // (Its handle pulled up: the one she rides in her gag, 6b, cut from that picture.)
         // (`look`: another colour of it, its world picture and her gags with it: deck 5's red, tools/recolour_suitcase.py.)
-        this.sprite = s.add.image(def.x0, def.y, 'things', this.ball ? Roller.ballFrame(def.look, 0)
+        this.sprite = s.add.image(def.x0, def.y, 'things', this.car ? 'toy-buggy' : this.ball ? Roller.ballFrame(def.look, 0)
                                   : def.look ? `suitcase-rolling-${def.look}` : 'suitcase-rolling').setOrigin(0.5, 1).setDepth(D.props + 0.03);
+        this.way = 1;               // (the car's: the way it is driven)
+        this.haltUntil = 0;
         world.add([this.sprite]);
         this.mid = (def.x0 + def.x1) / 2;
         this.half = (def.x1 - def.x0) / 2;
@@ -1301,6 +1368,7 @@ export class Roller {
             this.sprite.setVisible(true);
         }
         if (!nearby(s, d) || this.parked) return;
+        if (this.car) return this.drive(dt, time);
         const was = Math.sin(this.phase);
         this.phase += dt * 2 * Math.PI / this.period;
         this.x = this.mid - this.half * Math.cos(this.phase);
@@ -1348,6 +1416,41 @@ export class Roller {
         }
     }
 }
+// The boy's car (part 11's third round, 20): 19 px long, 10 px to its roof (its antenna is a thin wire she passes);
+// `pause` ms at each end of its run.
+Roller.CAR = { half: 9, hop: 11, pause: 600, halt: 3000 };
+// Her cry: the boy starts, and his car stands a while.
+Roller.prototype.heard = function () {
+    if (this.car && !this.parked && this.world.hears(this.x, this.def.y)) this.haltUntil = this.scene.time.now + Roller.CAR.halt;
+};
+// The car's own way of moving: a steady pace from end to end, a pause and a turn at each; and her against it.
+Roller.prototype.drive = function (dt, time) {
+    const s = this.scene, p = s.player, d = this.def, C = Roller.CAR;
+    const moving = time >= this.haltUntil;
+    if (moving) {
+        this.x += this.way * d.v * M * dt;
+        if (this.x >= d.x1 || this.x <= d.x0) {
+            this.x = Phaser.Math.Clamp(this.x, d.x0, d.x1);
+            this.way = -this.way;
+            this.haltUntil = time + C.pause;
+        }
+    }
+    this.sprite.setX(Math.round(this.x)).setFlipX(this.way < 0);
+    if (!here(s, d) || Math.abs(p.x - this.x) > PLAYER.bodyWidth / 2 + C.half - 4 || p.y <= d.y - C.hop || p.y - PLAYER.bodyHeight >= d.y) return;
+    const vx = moving ? this.way * d.v * M : 0;
+    if (s.isLunging()) {
+        // (In her dash it is sent off to its run's end, and stays there.)
+        this.parked = true;
+        const away = p.body.velocity.x < 0 ? -1 : 1;
+        s.smash(this.x, d.y - 6, false);
+        s.tweens.add({ targets: this.sprite, x: s.stopShort(this.x, away > 0 ? d.x1 + 3 * M : d.x0 - 3 * M, d.y, C.half), duration: 900, ease: 'Quad.easeOut' });
+    } else if (this.world.carry) {
+        this.world.carryBox.spill(this.x, false, 'car', { vx });
+    } else if (time > (this.hitAt ?? 0)) {
+        this.hitAt = time + 1500;
+        s.scareContact(this.x, 'car', { vx });
+    }
+};
 // Her feet over this, she clears it: its body (the handle is a thin rail she passes).
 Roller.HOP = 30;
 Roller.HALF = 12;               // px from its middle to its front

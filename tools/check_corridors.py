@@ -138,8 +138,12 @@ for e in w["ents"]:
         add(d, i, "H", "stack", "a towel stack", (x - 0.3, x + 0.3), span=(x - 2.1, x + 2.1), e=e)
     elif k == "swingdoor":      # it opens on her coming from aft, `reach` away
         add(d, i, "H", "swingdoor", "a door that flies open", (x, x + e["reach"] / 48), e=e)
+    elif k == "queue" and e.get("bounce"):      # passengers who bounce her (the user, 2026-11-28): she sits 0.5 m beyond at the most
+        add(d, i, "H", "queue", "passengers who bounce her" + (" (strolling)" if e.get("roam") else " (standing)"), lane, 0.5, e=e)
     elif k == "queue":
         add(d, i, "S", "queue", "people who hold her back" + (" (roaming)" if e.get("roam") else " (a line)"), lane, e=e)
+    elif k == "mop":            # the cleaner's wet floor: as a slip
+        add(d, i, "H", "slip", "the cleaner's wet floor", lane, 0.5, e=e)
     elif k in ("rounds", "skimmer"):
         add(d, i, "H", "rounds", f"someone on a round ({e.get('who')})", lane, 0.5, e=e)
     elif k == "breakfast":

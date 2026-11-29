@@ -128,6 +128,9 @@ CAST = {
     "line_b": ("49dc1a1c-ca8f-4fb2-9644-088eca645cb9", {"idle": 4}, {}),
     "line_c": ("7bb38918-97be-42d1-b0a6-8e22c2e7003f", {"idle": 4}, {}),
     "rc_boy": ("28472c07-7e5f-45f6-aa1e-e77a258dfe88", {"idle": 4}, {"scale": 0.72}),
+    # La Cucina's waiter at his cheese trolley (21): one picture of the two and a PixMiniMax clip of it, by hand
+    # (`BY_HAND`; assets/source/people/cucina_waiter-raw/README.md). No character.
+    "cucina_waiter": ("", {"flourish": 10}, {}),
     # (`stretch` after her bed-making, in a loop: the user, 2026-11-20; as generated: `maid-raw/`.)
     "maid": ("4677d8f1-5586-41e1-b13e-53d9bdd49ffc", {"make": 6, "stretch": 8}, {}),
     "modelguest": ("a921be9c-4988-4405-8daa-71727ff85fe2", {}, {}),

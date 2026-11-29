@@ -396,6 +396,11 @@ export const PAINTING = { speed: 0.8, restS: 3, cryS: 4, fps: 12, walkFps: 5, la
 // to `give` px, easing `ease` of the way a frame, and back once she has gone; a landing on them from a jump pops the one
 // under her (`pop`: px of her middle to its); gone by the evening of the catch (`until`).
 export const BALLOONS = { wade: 4, reach: 14, give: 7, ease: 0.2, pop: 9, until: 'catch' };
+// The cleaner's wet floor (part 11's third round, 18; `Mop` in src/world/movers.js): she turns round and mops the strip
+// behind her for `tellS` (the strip comes up wet under her mop), it shines for `wetS`, the last `fadeMs` of it
+// flickering dry, and is dry for `dryS`. Run onto wet: "Slipped!" (scenario 1). The pace is the user's to tune.
+export const MOP = { tellS: 0.9, wetS: 3.5, dryS: 3.0, fadeMs: 700 };
+
 export const POPCORN = { slow: 60, tell: 6, live: 8, lie: 4000, first: [3000, 9000], again: [8000, 14000] };
 
 export const SIEGE = {
@@ -515,6 +520,9 @@ export const MISHAPS = {
     dnd: {},                // a "Do Not Disturb" door
     balcony: {},            // the occupied balcony
     gymball: {},            // the gym's balls rolling with the ship (deck 11)
+    passenger: {},          // a passenger run into: the two strolling and the three at the desk (deck 5), the gallery's (part 11's third round)
+    mop: {},                // the cleaner's wet floor (deck 5)
+    car: {},                // the boy's remote-control car (deck 5)
     pillow: {},             // Splash Academy's pillow siege (deck 7)
     kid: {},                // Splash Academy's two playing tag (deck 7)
     painting: {},           // the Art Gallery's painting carried by two handlers (deck 7)

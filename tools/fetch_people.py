@@ -62,7 +62,9 @@ BY_HAND = {"dog", "dogowner", "steward",
            "husband",
            # (Deck 8 aft's door guest in her nightgown, 2026-11-25: the generator drew a breath's puff in front of
            # her mouth in her idle; taken out, the frames' smaller pieces.)
-           "swing_sunhat"}
+           "swing_sunhat",
+           # (La Cucina's waiter with his trolley, 2026-11-29: a picture and a clip, no character.)
+           "cucina_waiter"}
 
 
 def main():

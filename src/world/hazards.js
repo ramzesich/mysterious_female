@@ -434,8 +434,10 @@ export class Queue {
         // (`gaps`: their own spacing, px along the line: the gallery's three browsers, spread along its photo wall.)
         const offsets = def.gaps ?? [0, 46, 92, 300, 346, 392];
         this.people = def.who.map((who, i) => {
-            const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.x0, y: def.y, route: 'inside', face: 1, owned: true, dy: def.dy ?? 0 });
+            const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.x0, y: def.y, route: 'inside', face: def.face ?? 1, owned: true, dy: def.dy ?? 0 });
             if (p) p.along = (this.len * 0.2 + offsets[i % offsets.length] + Math.floor(i / offsets.length) * 520) % this.len;
+            // (`stand`: a standing line, each at their own place, px along: the three at Shore excursions' desk.)
+            if (p && def.stand) p.x = def.x0 + offsets[i % offsets.length];
             // (`roam`: each walks to and fro over a stretch of their own, [from, to, m/s], px along the line, at their own
             // pace, stopping now and then and at the ends: the gallery's browsers, the user, 2026-11-26: "They just
             // disappear, that doesn't make any sense. Let them walk back and forth. Also, not in sync.")
@@ -445,6 +447,9 @@ export class Queue {
                                    waitUntil: 0, walkUntil: 0 });
                 p.x = Phaser.Math.Clamp(def.x0 + p.along, p.lo, p.hi);
             }
+            // (Where they stand before she first comes near: the line and the strollers stood in one heap at the
+            // stretch's forward end until then.)
+            if (p && (def.stand || def.roam)) world.people.place(p);
             return p;
         }).filter(Boolean);
         this.span = 392;
@@ -458,7 +463,22 @@ export class Queue {
 
     update(dt, time) {
         const s = this.scene, her = s.player, d = this.def, P = this.world.people;
+        // (`until`: gone once it holds: the two strolling on deck 5's atrium floor, until the lunch is delivered.)
+        if (d.until && this.world.cond(d.until)) {
+            if (!this.gone) {
+                this.gone = true;
+                for (const p of this.people) {
+                    p.sprite.setVisible(false);
+                    p.blocking = false;
+                    p.on = false;
+                }
+            }
+            return;
+        }
         if (!nearby(s, d)) return;
+        // (No bump for a second after she is hers again: out of a door, a trunk, a checkpoint, a close-up.)
+        if (s.mode !== 'play' || s.route !== 'inside' || s.viewing) this.graceUntil = time + 1000;
+        if (d.stand) return this.standing(dt, time);
         if (d.roam) return this.roam(dt, time);
         // A shuffle: a few steps, a wait. While anyone has turned aside for her, the whole line stands still (the user,
         // 2026-11-19: turned away, they slid on forward).
@@ -494,6 +514,25 @@ export class Queue {
         }
     }
 
+    // A standing line (`stand`): each at their place, idling; with a load near, or at her cry, their backs to her.
+    standing(dt, time) {
+        const s = this.scene, her = s.player, d = this.def, P = this.world.people;
+        const tray = !!this.world.carry;
+        for (const p of this.people) {
+            const yields = (tray && here(s, d) && Math.abs(her.y - d.y) < 60 && Math.abs(her.x - p.x) < 62) || time < (this.criedUntil ?? 0);
+            if (yields !== p.aside) {
+                p.aside = yields;
+                p.sprite.anims.stop();
+                p.sprite.setFrame(yields ? p.meta.back ?? p.meta.stand : p.meta.stand);
+            }
+            if (!p.aside && !P.anim(p, 'idle')) p.sprite.setFrame(p.meta.stand);
+            p.moving = 0;
+            P.place(p);
+            p.blocking = !p.aside;
+            this.hold(p, time);
+        }
+    }
+
     // To and fro, each over their own stretch (`roam`): a few seconds' walk, a stop at a photo, a turn at an end.
     roam(dt, time) {
         const s = this.scene, her = s.player, d = this.def, P = this.world.people;
@@ -516,7 +555,14 @@ export class Queue {
                 } else {
                     if (!p.walkUntil) p.walkUntil = time + Phaser.Math.Between(2200, 5200);
                     const to = p.x + p.dir * p.v * M * dt;
-                    if (to > p.hi || to < p.lo) {
+                    // (One who bounces her never walks into her standing in his way: he stops and turns, so that an E
+                    // inside his round is no trap; the user, 2026-11-28, the second of three guards.)
+                    const ahead = (her.x - p.x) * p.dir;
+                    if (d.bounce && here(s, d) && Math.abs(her.y - d.y) < 60 && ahead > 0 && ahead < 40 && Math.abs(her.body.velocity.x) < 20) {
+                        p.dir = -p.dir;
+                        p.walkUntil = 0;
+                        p.waitUntil = time + Phaser.Math.Between(700, 1300);
+                    } else if (to > p.hi || to < p.lo) {
                         // At an end of their stretch: a pause, and back the other way.
                         p.x = Phaser.Math.Clamp(to, p.lo, p.hi);
                         p.dir = -p.dir;
@@ -534,6 +580,7 @@ export class Queue {
                     p.sprite.setFrame(p.meta.stand);
                 }
             }
+            p.moving = walking ? p.dir * p.v * M : 0;
             P.place(p);
             p.blocking = !p.aside;
             this.hold(p, time);
@@ -547,6 +594,14 @@ export class Queue {
             if (!p.blocking || !here(s, d)) return;
             const dx = her.x - p.x, reach = PLAYER.bodyWidth / 2 + 8;
             if (Math.abs(dx) < reach && her.y > d.y - 42 && Math.abs(her.y - d.y) < 60) {
+                // (`bounce`: a passenger run into is her gag and her checkpoint, the user, 2026-11-28: "all of the
+                // passengers bounce her, except for the queue on deck 11". Only when she comes at them, and not in
+                // her first second out of a door; else she is held at their side as before.)
+                if (d.bounce && time > (this.graceUntil ?? 0) && her.body.velocity.x * -dx > 0 && Math.abs(her.body.velocity.x) > 20
+                    && time > (this.bouncedAt ?? 0)) {
+                    this.bouncedAt = time + 1500;
+                    if (s.scareContact(p.x, 'passenger', { vx: p.moving ?? 0, dir: p.dir })) return;
+                }
                 const side = dx === 0 ? (her.flipX ? 1 : -1) : Math.sign(dx);
                 const to = p.x + side * reach;
                 her.body.x += to - her.x;

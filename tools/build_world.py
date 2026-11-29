@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, SPRINKLERS, STACKS, SWINGDOORS)
-from population import FOG, FOODGULLS, LIDO, PLATFORMS, QUEUES, TRAYS, WETS
+from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
 from population import BELL_GULL, BOW, FINALE, PROM_AFT
@@ -399,6 +399,9 @@ def build_world():
         if wait != "circle":
             e["perch"] = dict(x=B.exact_x(wait[0]), y=B.floor_y(deck) - wait[1])
         ents.append(e)
+    for mid, (deck, a, b, who, *opts) in MOPS.items():
+        ents.append(dict(kind="mop", id=mid, x=B.exact_x((a + b) / 2), x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck), who=who,
+                         route="inside", **(opts[0] if opts else {})))
     for qid, (deck, a, b, v, who, *opts) in QUEUES.items():
         ents.append(dict(kind="queue", id=qid, x=B.exact_x(a), x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck), v=v,
                          who=who, route="inside", **(opts[0] if opts else {})))
@@ -577,6 +580,8 @@ def build_world():
     library["chairs"] = [dict(x=library["chair"]["x"], y=lib_y, flip=False)] + [
         dict(x=B.exact_x(m) + k * off, y=lib_y, flip=k > 0) for m in LIBRARY["tables"] for k in (-1, 1)]
     flash = dict(x0=B.exact_x(FLASH[1]), x1=B.exact_x(FLASH[2]), y=B.floor_y(FLASH[0]), period=FLASH[3])
+    flashes = [dict(x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck), period=every, **(opts[0] if opts else {}))
+               for deck, a, b, every, *opts in FLASHES]
     window = dict(x=B.exact_x(GLIMPSE_WINDOW[0]), y=B.floor_y(6) - GLIMPSE_WINDOW[1], floor=B.floor_y(6))
 
     stage_y = B.floor_y(STAGE["deck"])
@@ -610,7 +615,7 @@ def build_world():
                for bid, (deck, m, way, reach, period, offset) in BALLS.items()],
         court=dict(ballX=B.exact_x(COURT["ball"]), hoopX=B.exact_x(COURT["hoop"]), y=B.floor_y(COURT["deck"])),
         flares=[dict(id=fid, x=B.exact_x(m), y=B.floor_y(deck), half=round(half * 48), period=period, on=on, offset=offset,
-                     chef=chef) for fid, (deck, m, half, period, on, offset, chef) in FLARES.items()],
+                     chef=chef, **(opts[0] if opts else {})) for fid, (deck, m, half, period, on, offset, chef, *opts) in FLARES.items()],
         terrace=dict(gust=TERRACE["gust"], x0=B.exact_x(TERRACE["span"][0]), x1=B.exact_x(TERRACE["span"][1]),
                      top=y12 - 260, bottom=B.floor_y(11), y=y12,
                      towels=[dict(x=B.exact_x(m), y=y12 - up, tint=i + 1) for i, (m, up) in enumerate(TERRACE["towels"])],
@@ -685,7 +690,7 @@ def build_world():
     return rewash(dict(rooms=rooms, ents=ents, flagGives=FLAG_GIVES, funnel=funnel_top(), duct=duct, linen=linen, lido=lido,
                 topdeck=topdeck, bow=bow, finale=finale,
                 glimpseBalcony=glimpse_balcony, balcony=balcony, drill=drill,
-                library=library, flash=flash, glimpseWindow=window, stage=stage,
+                library=library, flash=flash, flashes=flashes, glimpseWindow=window, stage=stage,
                 outside=dict(platforms=platforms, walls=walls, ropes=ropes, glass=glass, covers=covers, partition=PARTITION_H, rail=RAIL_H, partitions=partitions, columns=columns,
                              unit=UNIT, units=[dict(x=ux, y=B.floor_y(deck), deck=deck) for deck, ux in units]),
                 grips=grips, ladders=ladders, ladderGates=gates,
