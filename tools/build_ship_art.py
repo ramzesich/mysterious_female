@@ -314,6 +314,10 @@ for _side in ("dining-chair-side", "office-chair-side", "sushi-stool"):
 # And their tables and La Cucina's chairs, bigger (the user, 2026-11-26: "too low and too small"; `cucina-table/README.md`).
 for _big in ("cucina-chair", "cucina-table", "seas-table-flowers", "seas-table-dinner", "cafe-desk", "office-chair-arm", "footrest", "cafe-desk-under"):
     PIECES[_big] = (_big, 0, None, {})
+# Shore excursions' fourth poster (the user, 2026-11-29, of the fourth of those who browse its wall, who stood at the
+# orchid: "hang another picture for her to admire, right to the flower"; their choice of four tries, the sailing
+# boat): generated at the posters' size with the fjord poster as its style (`poster-4/README.md`).
+PIECES["poster-sail"] = ("poster-sail", 0, None, {})
 # The tangerines' seats (plan-the-rest §7d, the user's choices of 2026-11-25; `assets/source/things/tangerine-seats/`,
 # its README has the jobs): a room-service tray on a slim chrome stand in two loads, in the early side table's place; a
 # low bowl of grapes, a green apple and a banana; the dessert cart with a plate for its right dome and the room-service

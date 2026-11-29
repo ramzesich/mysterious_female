@@ -1119,14 +1119,14 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # walking, they bounce her). First built as a standing line facing the desk; the user, 2026-11-29: "the
           # people just stand; I thought they were supposed to walk around and admire the pictures", and of the man who
           # stood at the desk before (`agent`): "he should join the same routine". Their pictures: the posters at
-          # 113.3, 116.4 and 118.4 m, and the orchid at 121 m.
+          # 113.3, 116.4 and 118.4 m, and the sailing boat at 122.0 m, right of the orchid (the user, 2026-11-29).
           # (`slide`: their walk's planted foot slides back 4.5 px a frame, measured in all six clips: the clip is
           # played at the pace they move at. And they move at a walk, about half a metre a second: at 0.3 their six
           # frames at 8 a second were 2.4 times too fast, and slowed to match they would crawl.)
           "haz_stroll_5": (5, 93.0, 97.5, 0.5, ["atriumwoman", "railman"],
                            {"gaps": [48, 172], "roam": [[0, 101, 0.5], [115, 216, 0.44]], "bounce": True, "until": "flag:lunch", "slide": 4.5}),
           "haz_line_5": (5, 111.8, 123.0, 0.3, ["agent", "line_a", "line_b", "line_c"],
-                         {"browse": [[10, 120, 0.5, 72], [163, 264, 0.46, 221], [288, 379, 0.52, 317], [403, 518, 0.44, 442]], "bounce": True, "slide": 4.5})}
+                         {"browse": [[10, 120, 0.5, 72], [163, 264, 0.46, 221], [288, 379, 0.52, 317], [403, 518, 0.44, 490]], "bounce": True, "slide": 4.5})}
 # Room-service trays left on a hallway's floor (`haz_trays`): id: (deck, from m, to m, the "Do Not
 # Disturb" door their clatter opens, the flag set by the first clatter). Under two metres: a jump clears them.
 TRAYS = {"haz_trays_10m": (10, 128.9, 130.7, "haz_dnd_10m", "trays_10m"),

@@ -1422,6 +1422,7 @@ def build_objects():
     put(5, 116.4, "poster-fjord-bg", 46)
     put(5, 118.4, "poster-city-bg", 46)
     put(5, 121.0, "orchid-bg")
+    put(5, 122.0, "poster-sail-bg", 46)      # (the fourth browser's: the user, 2026-11-29)
     put(5, 130.5, "world-map-bg", 48)
     put(5, 132.6, "desk-screen-bg")
     put(5, 134.0, "brochure-stand-bg")

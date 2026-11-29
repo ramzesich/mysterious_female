@@ -21,14 +21,18 @@ build, its play.
 | 6 | The buffet (34): mock-up, build, play | |
 | 7 | The close: the documents, `main` taken in, the merge on the user's word | |
 
-**What the next step needs** (the user's answers to step 2b's review and to step 3's plan; both shown 2026-11-29):
+**What the next step needs** (step 3 is under way; its preview and a question about the standing people were shown
+2026-11-29):
 
-- **2b is built** (below, "Step 2b"): to be reviewed in the game at `?play&at=atrium-floor`. If approved: the documents
-  (`GAME_DESIGN.md` §5.8's open line, `CLAUDE.md`'s row for `src/highlight.js`), the poster chosen placed
-  (`put(5, 122.0, "poster-<name>-bg", 46)`, a piece in `tools/build_ship_art.py`, the fourth browser's picture 490 px
-  along in `QUEUES`), `region1.fill`'s case for her.
-- **Step 3's plan** (below, "Step 3: the look and the plan"): the user's word on things 35 to 41 and on D1 to D3; then
-  the art (PixelLab freely), one preview stop with every thing in its place, the clips as GIFs, the build, the play.
+- **Decided by the user:** the poster P1, the sailing boat (**placed**, 122.0 m); things 35 to 41 "all"; the aft way's
+  dead end D1 (left as it is).
+- **Awaited:** their look at step 2b in the game (`?play&at=atrium-floor`); their answers on the standing people as
+  obstacles (below, "The standing people as obstacles": which of the photographer's two stays, the host standing or
+  walking, the cleaner, the boy, La Cucina's waiter left out) and on 36 (the bottle or the cheese wheel).
+- **Then:** the clips (the pacer's walk with his phone, the host's walk, the rolling thing's turn) as GIFs over their
+  spots; the build of 35 to 41 and of the standing obstacles chosen; the play.
+- The art so far: `assets/source/things/tries/step3/`, `assets/source/people/tries-step3/` (ids below); the preview
+  `docs/part-11-round-3/step3-preview.png` (`step3_preview.py`).
 - The worktree's game is served by `python tools/serve.py 8002` in `../mysterious_female-fill` (a background task of
   two hours at the most: say so when it stops).
 
@@ -80,6 +84,11 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
   Let's take D. The rule is: they have to get the same wash as the props in that same location as they are. Because it
   varies. 2. The lady that admires the pot flower rather than a picture: hang another picture for her to admire, right
   to the flower. 3. **The stretches still empty.** Yes, let's plan that."
+- 2026-11-29, to the plan: "1. The one you chose is fine. 2. all 3. D1 Another question: what do the photographer
+  with the people do? I wanted to turn them into an obstacle, but I think one of the people, whom he photographs,
+  should go. I also wanted to turn into obstacles the cleaning lady, the greeting person at the restaurant, and
+  basically all who were standing there. Just let's check that this change still doesn't break the routes with loads,
+  or at all. If it does, let's discuss our options."
 - 2026-11-29, after I had said "safe to compact" at the preview's commit: "Now give me the link to test it in the game,
   as we agreed, at the end of each step"; then: "We have a misunderstanding. Nothing is placed in the game yet, so why
   do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed
@@ -461,4 +470,54 @@ on it, said to the user.
 so that a load steps up onto the cart and over (basket 20 px, cart 41: both within a load's 24 px hop; it also lets
 her reach the feather's shelf without the cart); D3 the cart and its shelf moved to about 191 m, where she sees the
 block from the stairs.
+
+### The fourth poster placed (2026-11-29; the user: "The one you chose is fine": P1)
+
+`poster-sail` (a piece of `tools/build_ship_art.py` from `assets/source/ship/poster-sail/frame_0.png`, the try cut to
+22 x 28), hung at 122.0 m, 46 px up (`tools/build_ship_map.py`), washed as the wall's others; the fourth browser's
+picture 490 px along her line (`QUEUES`, it was the orchid's 442). Seen in the game:
+`docs/part-11-round-3/poster4-placed.png`. `check_overlaps.py` 0; `boot`, `region1.fill`, `highlight`, `loads` pass.
+
+### The standing people as obstacles: the check (2026-11-29; nothing of it built)
+
+Tried in the running game (`docs/part-11-round-3/standing_proto.py`): each standing person replaced in the page by the
+game's own standing line of one (`Queue` with `stand`, `bounce`: over their head she is clear when her feet are more
+than 42 px up; with a load within 62 px they turn their back and she passes; her cry turns them too).
+
+- **One standing person, hands free:** every take-off from 40 to 76 px short of their middle clears them (36 px or
+  nearer: 10f). As fair as the other hops.
+- **The photographer (87.9 m) and the one he photographs:** two hops in a row. With him at 90.4 m she lands at 88.9 to
+  89.3 m and has the second take-off: 19 of 25 pairs of take-offs pass (the six that fail are the take-offs too near,
+  as for one person). With the flash going as she lands between them (her pose, a second) and on from a standstill: no
+  hit; from the two nearest landings she is held at his side and steps back for a run. At 91.2 m: the same, more room;
+  but that is 1.0 m from the glass lift's door.
+- **The cleaner (106.1 m):** her floor dry, as one person. Going aft the wet floor stops her run as it does now (she
+  waits for it to dry, runs through, hops her). **Going forward she lands on the strip:** wet, she slips (1). The dry
+  window for it is about 1.8 s of each 7.4. And she stands 0.9 m forward of the midship stairs' head.
+- **The boy (129.3 m) in his car's run:** setting off at any moment 5 of 8 pass (the rest trip on the car); waiting for
+  the car to be aft of him 8 of 8.
+- **The lunch** from the pass to the forward stairs with the host, the boy, the cleaner, the photographer and the
+  gentleman all standing in her way: passes, nothing lost (they turn their backs).
+- **La Cucina's waiter (157.35 m): advised against.** His pan is 0.25 m from him: over his head is into the flame's
+  place, and the flame answers her coming. He has no back view to turn to a load.
+- **Before near-catch 1 she has no cry and no dash:** each of them is a hop. With them, between the forward stairs
+  (79 m) and the trunk's checkpoint (125 m) there are twelve things in her way and no checkpoint.
+- Others standing on deck 5: the rival at the rope (81 m; the story's), the receptionist (behind her counter).
+
+### Step 3's art so far (2026-11-29; 55 generations)
+
+- **Things** (`create_image_pro_flash`, 32 x 32, deck 5's own crates or bag as the style, 5 each;
+  `assets/source/things/tries/step3/`): `linen` 24 x 16 (job `a27794b5`), `water` 22 x 21 (`c3dabf9a`), `bags`
+  32 x 12 (`2ef8c060`), `bottle` 28 x 11 (`9877541e`), `cheese` 20 x 19 (`fb559d40`).
+- **36, a finding:** a bottle rolling along the corridor is seen end on (its axis toward us), a disc of a few px; drawn
+  side on it reads as a bottle but rolls the way a bottle cannot, and it came 28 px long (a bottle is 11). A wheel of
+  cheese on its edge rolls true to the view. Both shown (R1, R2); the user's to choose.
+- **People** (pro, 64, side, the cast's styles, 10 each; `assets/source/people/tries-step3/`): the pacer
+  `fbc74ef3-b4ee-481b-a278-b91014b747ae` (his phone at his ear in every view), the wife
+  `da4792f5-ed14-4951-8cb6-13b3a81d230f`, the clerk `07b42d6c-ff19-487a-b687-e75125f493f0` (drawn with a lectern of
+  his own: cut off, he stands behind the game's desk). Heads by eye as hers; `check_people.py --heads` when they are in
+  the cast, before their clips.
+- **The preview:** `docs/part-11-round-3/step3-preview.png`. Seen in it and mended: the clerk stood in front of the desk
+  (behind it now, his head over the counter; the desk's flags cross his face: he goes a little aft in the build); the
+  rolling thing was hidden behind her (shot from further forward).
 
