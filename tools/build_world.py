@@ -582,6 +582,9 @@ def build_world():
     flash = dict(x0=B.exact_x(FLASH[1]), x1=B.exact_x(FLASH[2]), y=B.floor_y(FLASH[0]), period=FLASH[3])
     flashes = [dict(x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck), period=every, **(opts[0] if opts else {}))
                for deck, a, b, every, *opts in FLASHES]
+    for f in flashes:
+        if "lamp" in f:
+            f["lamp"] = dict(x=B.exact_x(f["lamp"][0]), up=f["lamp"][1])
     window = dict(x=B.exact_x(GLIMPSE_WINDOW[0]), y=B.floor_y(6) - GLIMPSE_WINDOW[1], floor=B.floor_y(6))
 
     stage_y = B.floor_y(STAGE["deck"])

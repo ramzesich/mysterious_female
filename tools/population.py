@@ -956,8 +956,9 @@ SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "slot_lighting": ("lighting", 4
 FLASH = (6, 132.45, 134.75, 6)
 # Part 11's third round (17): every flash, the studio's first. Deck 5's: the photographer's session at the atrium
 # stairs' foot, between his camera (87.9 m) and the couple (90.35 m), until he packs up (region 3). (deck, from m, to
-# m, every s[, {"until": a condition}])
-FLASHES = [FLASH, (5, 88.4, 90.2, 6, {"until": "region:3"})]
+# m, every s[, {"until": a condition, "lamp": (m, px up): a light that grows there as the tell}]). Deck 5's lamp is
+# the flash unit on the photographer's own camera: the wall's glow, the studio's tell, is lost on the atrium's pale wall.
+FLASHES = [FLASH, (5, 88.4, 90.2, 6, {"until": "region:3", "lamp": (88.19, 55)})]
 # Part 11's third round (18): the cleaner's wet floor. id: (deck, from m, to m, the cleaner whose mop is its tell[,
 # {"until"}]): she turns round and mops the strip behind her, it shines wet, it dries (`MOP` in src/config.js).
 MOPS = {"haz_mop_5": (5, 103.7, 105.3, "blk_cleaner", {"until": "region:3"})}
@@ -1269,8 +1270,10 @@ COURT = dict(deck=12, ball=150.65, hoop=154.4)
 FLARES = {"haz_flare_a": (12, 185.4, 0.8, 6.0, 1.0, 0.0, "amb_teppan_chef_a"),
           "haz_flare_b": (12, 190.4, 0.8, 6.0, 1.0, 3.0, "amb_teppan_chef_b"),
           # Part 11's third round (21): pasta flamed at the table in La Cucina (deck 5), in the waiter's pan over his
-          # cheese trolley, by the lady's window table. `up`: the flame's foot over the floor, px (the pan; a grill is 54).
-          "haz_flare_5": (5, 157.6, 0.8, 6.0, 1.0, 1.5, "amb_cucina_waiter", {"up": 46})}
+          # cheese trolley, by the lady's window table. `up`: the plate the flame stands on, px over the floor (his pan; a
+          # grill's is 31); `tall`: the flame's height against a grill's. A pan's flame, not a grill's: 1 m wide, 0.6 as tall
+          # (at a grill's size it hid him and his trolley and read as a fire).
+          "haz_flare_5": (5, 157.6, 0.5, 6.0, 1.0, 1.5, "amb_cucina_waiter", {"up": 40, "tall": 0.6})}
 # The aft terrace (`gust_terrace`, `gull_terrace`): gusts over it and the sun cover's upper end, the
 # jump over its rail (every s, for s, the tell, px/s aft in the air), the span they blow over (m:
 # no further aft than the towels can be seen from), towels on its deck chairs (the tell), a gull on

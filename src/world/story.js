@@ -356,6 +356,7 @@ export class Story {
         // (`until`: gone with whoever makes it, the photographer at region 3.)
         if (s.route !== 'inside' || Math.abs(her.y - f.y) > 72 || (f.until && this.world.cond(f.until))) {
             q.glow?.setFillStyle(0xfff1c9, 0);
+            q.spark?.clear();
             return;
         }
         q.at ??= time + 2500;
@@ -366,6 +367,16 @@ export class Story {
         const left = q.at - time;
         // The tell: the lamps warm up.
         q.glow.setFillStyle(0xfff1c9, left < 700 && left > 0 ? 0.25 * (1 - left / 700) : 0);
+        // (`lamp`: a light that grows at the camera's own flash, where the wall's glow would be lost on a pale wall.)
+        if (f.lamp) {
+            q.spark ??= this.world.add([s.add.graphics().setDepth(s.DEPTH.player + 0.3)])[0];
+            q.spark.clear();
+            if (left < 700 && left > 0) {
+                const k = 1 - left / 700, x = f.lamp.x, y = f.y - f.lamp.up;
+                q.spark.fillStyle(0xfbff86, 0.45 * k).fillCircle(x, y, 3 + 5 * k);
+                q.spark.fillStyle(0xffffff, 1).fillCircle(x, y, 1 + 2 * k);
+            }
+        }
         if (left < 700 && !q.charged) sfx.at((f.x0 + f.x1) / 2, f.y).flashCharge(0.7);
         q.charged = left < 700;
         if (left > 0) return;

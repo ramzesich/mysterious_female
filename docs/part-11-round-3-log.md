@@ -13,7 +13,7 @@ build, its play.
 |---|---|---|
 | 0 | Set-up: the branch, the worktree, this log | done, 2026-11-29 |
 | 1 | The tools | done 2026-11-29: the user's "Yes"; committed `a4bddb38` |
-| 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **under way.** Its preview approved 2026-11-29 ("Approved": every first option), committed `e37311fe`. **Next: the clips, shown as GIFs for approval; then the build; then the play in the game, which ends the step** |
+| 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **under way.** Its preview approved 2026-11-29 ("Approved": every first option), committed `e37311fe`. The clips approved ("Approved"), committed `0618ba11`. **Built 2026-11-29 and shown for the user's play; the step ends at their review in the game** (below: "Deck 5 built") |
 | 3 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
 | 4 | Decks 7 and 10's walk (31, 23, 32; 25) | |
 | 5 | The buffet (34): mock-up, build, play | |
@@ -57,6 +57,7 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 - 2026-11-29, of deck 5's preview, whose pictures I had given as paths in the worktree: "When you're giving me images
   to look at, give me them as links, so that I could open them here in the Paseo chat". Then, of the preview and its
   seven choices ("if you say nothing on one, I take the first option"): **"Approved"**.
+- 2026-11-29, of deck 5's seven clips shown as GIFs over their spots: "Approved".
 - 2026-11-29, after I had said "safe to compact" at the preview's commit: "Now give me the link to test it in the game,
   as we agreed, at the end of each step"; then: "We have a misunderstanding. Nothing is placed in the game yet, so why
   do you tell me it is safe to compact? This is not the end of this step. The end is, when, after my review of proposed
@@ -208,7 +209,7 @@ for a fault or for what is drawn at its spot. Deck 5's floor clear of everything
 | Step | Generations |
 |---|---|
 | 1, the tools | 0 |
-| 2, deck 5's preview | 70 (four people, six pictures; `docs/part-11-round-3/deck5-art.md`) |
+| 2, deck 5's walk | 89 (four people, six pictures, seven clips; `docs/part-11-round-3/deck5-art.md`) |
 
 ## Step 2: deck 5's preview (begun 2026-11-29)
 
@@ -281,3 +282,50 @@ the dolly is in; the bag is off the plan's 85.8 m (a table stands there); the wi
 the boy stands at 129.3 m by the map and the car's lane is the plan's; the trolley's pan is at 157.6 m, the waiter
 forward of it facing the lady; the clips are made after the choices.
 
+### Deck 5 built (2026-11-29): what is in the game, what was measured, what was decided on the way
+
+**In the game** (`tools/population.py`; the classes in `src/world/`): `cp_5_trunk`; `haz_bag_5` (84.6 m) and `haz_wine_5`
+(148.2 m), solids; `FLASHES` with deck 5's (88.4 to 90.2 m, until region 3); `haz_stroll_5` (93 to 97.5 m, deck 6's
+couple, until the lunch; they are at their rail on deck 6 `after flag:lunch`); `haz_mop_5` (103.7 to 105.3 m, `Mop`,
+`MOP`, until region 3); `haz_line_5` (116.2, 119.1, 122.0 m; `stand`, `face`, `bounce`); `haz_car_5` (127.6 to 132.0 m,
+`thing: "car"`, the boy `amb_rc_boy` at 129.3 m); `haz_flare_5` (157.6 m, the waiter `amb_cucina_waiter`); the barrel at
+153.7 m; the start place `atrium-floor` at 82.7 m. The car's picture is `toy-buggy` (`rc-car` is Bumbot's own toy car,
+a thing to find: a first copy under that name would have taken its place in the atlas).
+
+**Measured** (all in the game, 2026-11-29):
+
+| What | The number |
+|---|---|
+| The walk as a player, hands free, from `?play&at=atrium-floor` aft to 163.5 m | 34 s, no hit: every thing got by with real keys (`docs/part-11-round-3/deck5_walk.py`) |
+| The lunch's way forward along deck 5 and down to the officer (`loads`) | passes on seeds 1, 2, 7: the flame waited out, onto the wine, the car hopped as it comes at her, the line and the strollers turning their backs, the wet floor waited out, onto the bag |
+| Her hop over one of the line, hands free | clears from 40 to 76 px short of his middle, both ways (10 take-offs of 13 from 22 px); nearer is the bounce |
+| The lunch onto the bag | 24 to 64 px short going forward, 20 to 60 going aft |
+| The lunch onto the wine | 20 to 60 px short going aft; 20 and 28 going forward (farther back the run-up starts behind La Cucina's door) |
+| The lunch over the car | as it comes at her: from 32 to 56 px short; as it goes from her she lands on it; at 24 px or nearer a spill |
+| The measure | region 1's first walk: 9 that can hit and 4 in her way, a thing every 15 m (40 before), the longest gap 26 m (104), none empty. NEW: 0; six notes of closeness |
+
+**Decided on the way, each to be said at the play stop:**
+
+1. **A passenger's bounce** (`MISHAPS.passenger`): head-on into one walking at her, 9a (spun like a top); into one
+   standing, or into a back, 10f (she bounces off and sits). Only when she comes at them; standing in the way of one
+   walking, he stops and turns (the second guard); no bump in her first second out of a door, a trunk, a close-up (the
+   first). Her feet 42 px up clear them, as the gallery's.
+2. **The flash's tell is a light at the photographer's own flash:** the studio's glow on the wall is lost on the atrium's
+   pale wall (seen in the first look). The glow is still drawn.
+3. **La Cucina's flame is a pan's:** 1 m wide and 0.6 as tall as a grill's, rising from the pan, its glow on the wall
+   round: at a grill's size it hid the waiter and his trolley and read as a fire.
+4. **The car:** 2 m a second, 0.6 s at each end, turned the way it goes; a hit is one thing at a time (a spilled load is
+   not a trip in the next frame); her cry stands it 3 s; her dash sends it to its run's end. No sound of its own.
+5. **The wet floor:** the puddle by the pool deck's rule; it is thin at the game's size (5 px): the user's to judge.
+6. **A fault mended on the way:** the people of a standing or strolling group stood in one heap at the stretch's
+   forward end until she first came near (seen in the strip): placed at once now.
+7. **`tools/walk.py sweep`** stops her run at her landing and takes `--run` (a shorter run-up): as first written it ran
+   her on into the next thing along the deck and called that the hop's result.
+
+**Pictures:** `docs/part-11-round-3/deck5-look.png` (each thing in the running game, her beside it);
+`docs/part-11-round-3/play/` (`deck5-walk-aft.gif`, the walk; `hit-line.gif`, `hit-stroller.gif`, `hit-wet-floor.gif`,
+`hit-car.gif`, `hit-flame.gif`, `flash-pose.gif`).
+
+**Tests:** `region1.fill` (new: each of the nine through its own code, seeds 1, 3, 9), `loads`, and `boot`, `region1`,
+`region2`, `region3`, `golden`, `mishaps`, `rooms`, `deck4`, `dash`, `highlight`, `lang` pass (30 scenarios);
+`check_overlaps.py` 0. **The documents §7f names are written at the walk's close, after the user's play.**

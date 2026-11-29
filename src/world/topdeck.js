@@ -341,7 +341,11 @@ export class Flare {
         this.scene = s;
         this.def = def;             // { x, y, half, period, on, offset, chef }
         this.g = s.add.graphics().setDepth(D.player + 0.04);
-        this.glow = s.add.rectangle(def.x, def.y - 64, def.half * 2 + 90, 128, 0xf9c22b, 0).setDepth(D.decor + 0.3);
+        // (Its glow on the wall behind, by the flame's own size: `tall`.)
+        const tall = def.tall ?? 1;
+        // (A pan's, on a restaurant's dark wall, is round: the grills' rectangle showed there as a lit box.)
+        this.glow = (def.tall ? s.add.ellipse(def.x, def.y - 58 * tall - (def.up ?? 31) + 31, def.half * 2 + 70 * tall, 110 * tall, 0xf9c22b, 0)
+            : s.add.rectangle(def.x, def.y - 64, def.half * 2 + 90, 128, 0xf9c22b, 0)).setDepth(D.decor + 0.3);
         // (The smoke that wraps her, 19: over her and over the flame.)
         this.sg = s.add.graphics().setDepth(D.player + 0.05);
         world.add([this.g, this.glow, this.sg]);
@@ -462,8 +466,9 @@ export class Flare {
                 [phase, k] = this.phase(time);
             }
         }
-        // (`up`: the flame's foot over the floor: a grill's, or the pan of La Cucina's waiter on deck 5.)
-        const up = d.up ?? 54, top = d.y - up + 23;
+        // (`up`: the plate the flame stands on, px over the floor: a grill's, or the pan of La Cucina's waiter on deck
+        // 5; `tall`: its height against a grill's.)
+        const tall = d.tall ?? 1, top = d.y - (d.up ?? 31);
         if (phase === 'calm') {
             this.told = false;
             this.glow.setFillStyle(0xf9c22b, 0);
@@ -489,12 +494,12 @@ export class Flare {
         // The flame: up fast, hanging, and gone.
         const env = k < 0.18 ? k / 0.18 : k > 0.75 ? Math.max(0, (1 - k) / 0.25) : 1;
         this.glow.setFillStyle(0xf9c22b, 0.22 * env);
-        const w = d.half * env, cy = d.y - up;
+        const w = d.half * env, cy = top - 23 * tall;
         const blob = (colour, alpha, sx, sy, dy) => {
             g.fillStyle(colour, alpha);
             for (let i = 0; i < 9; i++) {
                 const f = (i - 4) / 4, lick = Math.sin(time / 55 + i * 1.9) * 7;
-                g.fillEllipse(d.x + f * w * sx * 0.8, cy + dy + Math.abs(f) * 14 + lick * 0.4, w * sx * 0.55, (62 - Math.abs(f) * 26 + lick) * sy * env);
+                g.fillEllipse(d.x + f * w * sx * 0.8, cy + (dy + Math.abs(f) * 14 + lick * 0.4) * tall, w * sx * 0.55, (62 - Math.abs(f) * 26 + lick) * sy * env * tall);
             }
         };
         blob(0xe83b3b, 0.85, 1, 1, 0);

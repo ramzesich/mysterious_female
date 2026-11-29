@@ -189,7 +189,9 @@ add(deck_of(B["siege"]["y"]), "haz_siege", "H", "siege", "the pillow siege", (me
 add(deck_of(B["tag"]["y"]), "haz_tag", "H", "walker", "the kids' game of tag", (metres(B["tag"]["x0"]), metres(B["tag"]["x1"])), 0.5, e={"until": "flag:catch"})
 add(deck_of(B["pit"]["y"]), "haz_ballpit", "S", "pit", "the ball pit (a wade)", (metres(B["pit"]["x0"]), metres(B["pit"]["x1"])))
 add(deck_of(Li["y"]), "kid_jet", "H", "jet", "the kid's water pistol", (metres(Li["kidA"]), metres(Li["kidB"])), e={"after": "flag:bb5", "until": "flag:kid_fed"})
-add(deck_of(w["flash"]["y"]), "flash", "S", "flash", "the photo studio's flash (she poses)", (metres(w["flash"]["x0"]), metres(w["flash"]["x1"])), 0.5)
+for n, f in enumerate(w.get("flashes") or [w["flash"]]):      # (every flash: the studio's first)
+    add(deck_of(f["y"]), "flash" if not n else f"flash_{deck_of(f['y'])}", "S", "flash", "a photographer's flash (she poses)",
+        (metres(f["x0"]), metres(f["x1"])), 0.5, e={"until": f.get("until", "")})
 
 # What is planned and not built yet (`--plan`): measured with the rest.
 if "--plan" in sys.argv:
