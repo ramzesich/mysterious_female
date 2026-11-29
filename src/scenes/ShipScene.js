@@ -198,6 +198,8 @@ export class ShipScene extends Phaser.Scene {
         this.script = null;
 
         this.spawnAt(this.initialSpawn());
+        // ?carry=lunch: she starts with that load in her hands (README; for testing a hand-over without the walk to it).
+        this.world.carryBox.start(new URLSearchParams(location.search).get('carry'));
         // The ambience and her footsteps (src/world/soundscape.js).
         this.soundscape = new Soundscape(this);
         window.__ship = this; // handle for headless tests and the console

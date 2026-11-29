@@ -408,6 +408,19 @@ export const BALLOONS = { wade: 4, reach: 14, give: 7, ease: 0.2, pop: 9, until:
 // flickering dry, and is dry for `dryS`. Run onto wet: "Slipped!" (scenario 1). The pace is the user's to tune.
 export const MOP = { tellS: 0.9, wetS: 3.5, dryS: 3.0, fadeMs: 700 };
 
+// The gangway officer's lunch (the user's play, 2026-11-29, F9: "he is munching, and she is standing there with the
+// closed dish"; then: "1. She handles him the dish properly 2. He removes the cover with a similar motion, and the
+// cover just disappears behind him 3. He finishes, and the plate/tray disappears, and he lowers his hands to his
+// regular pose"). `gap`: px between their middles as she hands it over, her tray then exactly where his clip's first
+// frame has it, on his palm. `seq`: his `lunch` clip's frames in the order played, an eighth of a second each (he has
+// it, twice; his other hand to the lid, the lid lifted; the lid gone, twice; the sandwich to his mouth, bitten, the
+// bite twice round; the last of it, his hand down; three rounds of his jaw over the empty tray; the tray gone).
+// Built by `assets/source/people/officer-raw/lunch2/compose.py`, its parts in `marks.json` there.
+export const OFFICER_LUNCH = {
+    gap: 28,
+    seq: [0, 0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10, 11, 12, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 16, 17, 20],
+};
+
 export const POPCORN = { slow: 60, tell: 6, live: 8, lie: 4000, first: [3000, 9000], again: [8000, 14000] };
 
 export const SIEGE = {

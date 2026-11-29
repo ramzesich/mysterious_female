@@ -11,7 +11,7 @@ truth**: read the relevant section before any design or content work, and record
 - Phaser 4.2.1, vendored (`vendor/phaser.min.js`); plain JS ES modules; no npm, no build.
 - Run: `python tools/serve.py` (caching off, so reloads are never stale), open
   <http://localhost:8000>. URL flags: `?play` skip the welcome screen and the intro, `?intro=<part>` start the intro at a part,
-  `?reset` clear save (**nothing is saved for now**, the user, 2026-11-16: every load a new game, `DEV_FRESH` in `src/config.js`; `?real` keeps the save, and every playtest opens with it), `?debug` bodies + state, `?cards=all` every lock open and every verb known (**the locks are on**, since step 0: `KEY_CARDS.required` in `src/config.js`; there is no flag to turn them off but this one), `?did=<flags>` start with story flags set (`README.md` has examples), `?tangerines=infinite`, `?at=pool` start at a
+  `?reset` clear save (**nothing is saved for now**, the user, 2026-11-16: every load a new game, `DEV_FRESH` in `src/config.js`; `?real` keeps the save, and every playtest opens with it), `?debug` bodies + state, `?cards=all` every lock open and every verb known (**the locks are on**, since step 0: `KEY_CARDS.required` in `src/config.js`; there is no flag to turn them off but this one), `?did=<flags>` start with story flags set (`README.md` has examples), `?tangerines=infinite`, `?carry=lunch` start with that load in her hands (for testing a hand-over), `?at=pool` start at a
   named place (list in `README.md`, a link for each in `docs/start-links.md`; for testing), `?sound=off` (sound is on; M mutes it in the game), `?lang=ua` (Ukrainian for a session). D is the cry and the lunge (nothing before the dash is learned; with a load, "Excuse me!!!" and no lunge: `cry.excuse`, `cryOut`; the user, 2026-11-28), F the throw, in a jump too (`docs/plan-three-uses.md`; `THROW.air*` in the config, her clip `her-airtoss`, the user, 2026-11-20).
 - To be hosted on GitHub Pages from `main` root: every asset path must be relative. **Since
   2026-11-17 Pages serves the orphan branch `placeholder`** (her silhouette, no words): a push to
@@ -1260,6 +1260,21 @@ Lessons learned (2026-11-29, the porter's gags after the user's play, F1):
   something approximately her size or bigger, moves relatively fast into her. And the lamp in the theater"): I had
   given the spin (9a) to a head-on meeting with anyone walking. A walker, or anyone standing, is the bounce (10f). A
   new hit's scenario is chosen by the speed and size of what moved, said to the user with the thing's preview.
+- **A clip of a person starts from the figure the game shows, taken from the built picture of the clip they are in**
+  (F9: the officer's lunch was built on his standing picture, and at his post the game plays his `idle`, a px lower
+  and a px slimmer with shading of its own; the user: "he himself changes. When he is eating, he has slightly bigger
+  dimensions and other color tone"). The rule of her own clips (2026-11-18) holds for the people. And when a face
+  must not change, it is not generated: he is his own frame, pixel for pixel, and only what moves is laid over it
+  (an arm, a hand with a thing, right of his body's edge and never across his face), his jaw moved by rule (his
+  chin's row a px lower). Measure it on the built sheet: no px of his head, back or legs may differ.
+- **Count the arms in the staging before generating:** a tray held in both hands leaves no hand for the lid or the
+  sandwich, and the generator grew a third (twice). One palm under the tray from first to last, the other hand for
+  everything else. And a thing that must vanish goes where the picture ends it (behind his back, cleared by rule),
+  not into a place it must then be drawn in (tucked under an arm).
+- **Three turned-down versions were three tries at mending frames:** when a clip is turned down for its staging,
+  restage it; when for its figure, find what the figure is compared with in the game before making anything.
+- **A scene is tried by a link that starts at it:** `?carry=<load>` puts a load in her hands from the start
+  (`?play&at=gangway&did=bb1&carry=lunch`), as `?books=` and `?keeps=` do for theirs.
 - **A character of the story is in one place at a time** (F5: seven Bumbots stood in the ship from the first frame,
   one at each of his places, each hidden only by its own scene; the one on the funnel's horn, drawn outside the hull,
   showed from the outside view while he ate in the galley: "Is he placed everywhere at once? This is not supposed to

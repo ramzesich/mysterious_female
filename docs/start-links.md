@@ -52,6 +52,7 @@ new one added there should be added here too.
 | `deck5`: deck 5's corridor between its two paper rounds (the first forward of her, the second aft) | <http://localhost:8000/?play&at=deck5&cards=all> |
 | `knit5`: deck 5's forward corridor, aft of the knitting lady and her basket (the wool, 2) | <http://localhost:8000/?play&at=knit5> |
 | `cucina`: deck 5, at La Cucina's entrance (its portico); the photo of her with her husband on its wall after the table scene, `did=table` | <http://localhost:8000/?play&at=cucina&did=table> |
+| `gangway` with the officer's lunch in her hands (walk forward to him, E: he takes it, eats, hands her his card) | <http://localhost:8000/?play&at=gangway&did=bb1&carry=lunch> |
 | `pass5`: deck 5 aft, 6 m short of the Seven Seas' pass (walk aft: Bumbot there, near-catch 1; the corridor from La Cucina is walled off at 167 m) | <http://localhost:8000/?play&at=pass5> |
 | `shore5`: deck 5, forward of Restaurant Reservations' desk (her flag among the little flags at its far end, 9; walk aft: the husband pacing with his phone, his wife and the clerk talking, the desk) | <http://localhost:8000/?play&at=shore5> |
 | `atrium-floor`: the atrium's floor, by the café (82.7 m since 2026-11-29, forward of the cabin bag) | <http://localhost:8000/?play&at=atrium-floor&cards=all> |

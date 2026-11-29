@@ -30,6 +30,8 @@ const CLIP_SOUNDS = {
     'engineer-drink': [[4, 'sip']],
     'wed_guest_a-sip': [[7, 'sip']],
     'husband-eat': [[4, 'lick']],
+    // (The gangway officer's lunch, `OFFICER_LUNCH.seq`'s places: a bite of the sandwich, the bite again, his jaw.)
+    'officer-lunching': [[10, 'munch'], [16, 'munch'], [22, 'munch']],
 };
 const clipFps = (p, clip) => (/^idle\d*$/.test(clip) ? PEOPLE_IDLE.fps : p.meta.fps[clip] ?? 8);
 

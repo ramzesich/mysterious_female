@@ -4,7 +4,7 @@
 // region, in the order of docs/build-plan.md.
 
 import { sfx } from '../sfx.js';
-import { PLAYER, CHUTE, BUMBOT } from '../config.js';
+import { PLAYER, CHUTE, BUMBOT, OFFICER_LUNCH } from '../config.js';
 import { rumble } from '../rumble.js';
 import { lido } from './lido.js';
 import { outside } from './outside.js';
@@ -136,13 +136,37 @@ export class Story {
             return true;
         }
         w.cut(async () => {
-            s.player.setFlipX(o.x < s.player.x);
-            await w.wait(250);
-            w.carryBox.give();
-            const plate = w.prop(o.x + o.dir * 13, o.y - 30, 'tray', 'load-cloche');
-            for (let i = 0; i < 3; i++) s.time.delayedCall(300 + i * 700, () => sfx.at(o.x, o.y).munch());
-            await this.people.play(o, 'eat', { times: 3 });
-            plate.forEach(i => i.destroy());
+            // (The user's play, 2026-11-29, F9: he munched at nothing while the closed dish stood before him. Now she
+            // hands it to him properly and he eats it: `OFFICER_LUNCH` in the config.)
+            const her = s.player, L = OFFICER_LUNCH, A = o.meta.anims;
+            // She steps to arm's length in front of him: her tray is then at his chest, where his palm will hold it.
+            const spot = o.x + o.dir * L.gap;
+            if (Math.abs(her.x - spot) > 1) {
+                her.setFlipX(spot < her.x);
+                s.pose('run', 0.6);
+                await w.tween({ targets: her, x: spot, duration: Math.abs(spot - her.x) / 60 * 1000 });
+                s.pose('stand');
+            }
+            her.setFlipX(o.dir > 0);
+            await w.wait(200);
+            if (A.take && A.lunch) {
+                // His arm comes up under the tray she holds out; as his palm has it, hers lets go of it: the tray in
+                // his picture is the game's own, at the very px hers was.
+                await this.people.play(o, 'take', { stay: true });
+                w.carryBox.give();
+                s.pose('stand');
+                sfx.at(o.x, o.y).give();
+                A.lunching ??= L.seq.map(i => A.lunch[i]);
+                await this.people.play(o, 'lunching', { stay: true });
+                // (The tray gone, his arm comes down the way it came up.)
+                o.sprite.anims.stop();
+                o.sprite.setFrame(A.take[0]);
+                await w.wait(125);
+                this.people.idle(o);
+            } else {
+                w.carryBox.give();
+                await this.people.play(o, 'eat', { times: 3 });
+            }
             await w.wait(200);
             // His card: she is doing his rounds now.
             await w.handOver(o, 'thing:key-card-deck', () => this.P.open('cards', 'deck'));

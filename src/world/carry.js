@@ -116,6 +116,11 @@ export class Carry {
         // (The ice cream mix's canister is generated: `things`' `canister`, the user's choice of three, 2026-11-24.)
     }
 
+    // (`?carry=<load>`: in her hands from the start, for testing.)
+    start(kind) {
+        if (kind && LOADS[kind]) this.take(kind);
+    }
+
     // E at a source: the thing is in her hands.
     take(kind) {
         const s = this.scene, D = s.DEPTH, load = LOADS[kind];
