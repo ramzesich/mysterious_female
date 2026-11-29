@@ -21,6 +21,15 @@ build, its play.
 | 6 | The buffet (34): mock-up, build, play | |
 | 7 | The close: the documents, `main` taken in, the merge on the user's word | |
 
+**Before step 4, the user's order (2026-11-29):** "What I will do now, is play test from the beginning until the second
+encounter with Bumbot, and share my findings. If needed, we will continue working on decks 4 and 5. At the end, when
+decks 4 and 5 are fully approved, you will analyze thoroughly our work, the final state of those decks against the
+initial plan, and come out with conclusions. Then, we will apply them to the rest of the fill plan." So: their
+findings first; fixes on decks 4 and 5 until they say both are fully approved; **then a written analysis** (what §7f
+planned for those decks against what stands there now, every correction and what it cost, what the method missed) with
+conclusions; then §7f's rest and `docs/fill-method.md` amended by them, on their word; only then step 4. Their play
+goes on to deck 6 as far as near-catch 2: deck 6 is not filled yet, findings there belong to step 4.
+
 **What the next step needs** (step 4, deck 6's walk: 28, N2, 22, 29, N3, 30, 33):
 
 - **The user has not yet seen the wheel of parmesan in the game** (approved as a GIF, placed after): its link was given
