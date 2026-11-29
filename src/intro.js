@@ -479,7 +479,10 @@ export class Intro {
         if (this.full) {
             const past = this.door().x + HINT_AT;
             const moveText = () => t(s.controls.device === 'pad' ? 'hint.move.pad' : 'hint.move');
-            let move = null, moveUntil = 0, doorDone = false;
+            // (The second in the controller's button too, X: the user, 2026-11-29, "I think the interaction hint still
+            // says 'E to interact' instead of 'X to interact'". It had one text for both.)
+            const doorText = () => t(s.controls.device === 'pad' ? 'hint.interact.pad' : 'hint.interact');
+            let move = null, moveUntil = 0, doorDone = false, door = null, doorUntil = 0;
             s.time.delayedCall(through ? 700 : 250, () => {
                 move = moveText();
                 moveUntil = s.time.now + HINT_MS;
@@ -495,9 +498,18 @@ export class Intro {
                 }
                 if (!doorDone && s.mode === 'play' && s.route === 'inside' && p.x >= past) {
                     doorDone = true;
-                    s.world.say(t('hint.interact'), HINT_MS, { kind: 'plate' });
+                    door = doorText();
+                    doorUntil = s.time.now + HINT_MS;
+                    s.world.say(door, HINT_MS, { kind: 'plate' });
                 }
-                if (doorDone && move && s.time.now >= moveUntil) s.events.off('update', watch);
+                // (As the first: in the words of whichever she plays with, also when that changes while it is up.)
+                if (door && s.alert.visible && s.alert.text === door && doorText() !== door) {
+                    const now = doorText();
+                    s.alert.setText(now, { kind: 'plate' });
+                    s.time.delayedCall(Math.max(0, doorUntil - s.time.now), () => { if (s.alert.text === now) s.alert.setVisible(false); });
+                    door = now;
+                }
+                if (doorDone && move && s.time.now >= Math.max(moveUntil, doorUntil)) s.events.off('update', watch);
             };
             s.events.on('update', watch);
         }

@@ -1122,6 +1122,21 @@ export class ShipScene extends Phaser.Scene {
         (this.routeWalls ||= []).push(zone);
     }
 
+    // The deck's floor under one of the plan's rooms, to stand on all the way across it. In a room only the deck's
+    // floor holds her (the tiles' collider), and a room by a deck's end lies over the ship's structure there. A tile
+    // has a face to land on only where the tile over it is open, so the floor's tiles under a wall have none: the
+    // galley's floor ended where the deck's end wall begins, 12 px short of where the room's own wall stops her, and
+    // she fell out of the room 0.8 m aft of its door (the user, 2026-11-29: "there's a hole in the floor"; there since
+    // the room was placed, 2026-11-13). The floor's row gets its top face across the room. On the deck itself those
+    // tiles are under the wall still, where nothing can come down on them.
+    roomFloor(x0, x1, floor) {
+        const L = this.solidLayer, row = L.worldToTileY(floor);
+        for (let c = L.worldToTileX(x0); c <= L.worldToTileX(x1 - 1); c++) {
+            const t = L.getTileAt(c, row);
+            if (t?.collideUp) t.faceTop = true;
+        }
+    }
+
     // The railing, leaning, its foot at (x, y): each row up from its foot shifted `k` px per px of
     // height toward `dir` (1 aft, at a deck's forward end; -1 forward, at its aft end). Its texture
     // is made once per slope.
@@ -2913,7 +2928,7 @@ export class ShipScene extends Phaser.Scene {
         // Outside (the promenade, the boat walkway, the balconies) she is in front of the ship's side:
         // only the outside's own floors and walls hold her (src/world/).
         // In one of the plan's rooms only the deck's floor holds her: a room by a deck's end lies over
-        // the ship's structure there.
+        // the ship's structure there (and its floor's tiles are given their top face there: `roomFloor`).
         this.physics.add.collider(p, this.solidLayer, null, (_, tile) => {
             if (this.route === OUTSIDE || this.route === 'duct') return false;
             const room = this.world.rooms[this.route];

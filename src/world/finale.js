@@ -558,8 +558,12 @@ export const finale = {
             s.time.delayedCall(2200, () => {
                 go.setVisible(true);
                 s.tweens.add({ targets: go, alpha: { from: 0.4, to: 1 }, duration: 700, yoyo: true, repeat: -1 });
+                // (In the controller's button when that is what she plays with, X: the user, 2026-11-29, as the hints.)
+                const goText = () => t(s.controls.device === 'pad' ? 'win.go.pad' : 'win.go');
+                go.setText(goText());
                 const poll = () => {
                     const i = s.controls.state;
+                    if (go.text !== goText()) go.setText(goText());
                     if (!(i.activatePressed || i.jumpPressed || i.startPressed)) return;
                     s.events.off('postupdate', poll);
                     s.tweens.killTweensOf(go);

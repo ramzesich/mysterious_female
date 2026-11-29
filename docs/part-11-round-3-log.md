@@ -43,6 +43,11 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 
 - 2026-11-29: "Let's start implementing the fill, applying the fill method."
 - 2026-11-29, step 1 to commit: "Yes". Of the stage's hatch: "Does she lose the pills when she drops there?"
+- 2026-11-29, of my link for the galley's hole (`at=seven-seas`, a place that does not exist): "That link places me at
+  deck 3". Of the hole: "Yep, there's a hole in the floor. It has to be fixed properly (the reason has to be found),
+  not monkey-patched." And: "Another small fix: when playing with controller, I think the interaction hint still says
+  'E to interact' instead of 'X to interact'".
+- 2026-11-29, of the two fixes and the win screen's line offered with them: "All approved. Let's continue".
 - 2026-11-29, on step 1's report: "Explain your finding 1 simply"; then, of the built spots the measure had listed as
   breaking the spacing rule: "All these examples that you found are actually good examples for the places where the
   gameplay feels engaging and not empty". Asked how the round should treat closeness: "Loosen it".
@@ -169,7 +174,21 @@ for a fault or for what is drawn at its spot. Deck 5's floor clear of everything
    galley, 0.8 m aft of its door (250.9 m; the room is drawn to 251.3 m), there is no floor and no wall. Walking aft
    she falls out of the room and comes back at her checkpoint, whatever she carries dropped. The same hands free and
    entered by the door (after near-catch 1), so it is the room's, not the hatch's. Forward the room is walled
-   (245.5 m). Offered to the user; not mended.
+   (245.5 m). **The user: "Yep, there's a hole in the floor. It has to be fixed properly (the reason has to be found),
+   not monkey-patched."** The reason: in a room only the deck's floor holds her, the tiles over it are let through;
+   the galley's last 32 px lie over the deck's end wall (from 250.67 m), and a floor tile under a wall's tile has no
+   top face (Phaser gives a tile a face only where its neighbour is open). So the floor she can stand on ended at
+   250.67 m, and the room's own wall stops her middle at 250.92 m: 5 px past where her body leaves it. Of the 22 rooms
+   only the galley lies over structure (checked tile by tile). **Mended at the cause:** a room's floor row is given its
+   top face across the room's width (`roomFloor` in the ship scene, called as each room is built). A new scenario,
+   `rooms`, walks every room to both its walls with real keys; it fails on the galley without the fix. Picture:
+   `docs/part-11-round-3/galley-fixed.png`.
+4. **The interact hint on the controller** (the user, 2026-11-29: "I think the interaction hint still says 'E to
+   interact' instead of 'X to interact'"): it did, `hint.interact` had one text. `hint.interact.pad` ("X to interact",
+   both languages), chosen as the move hint is and changed with the device while it is up; the `intro` scenario checks
+   it. Every hint now has its controller's twin. The win screen's "Press E: the ship is still yours to wander" named the
+   key only: offered, and on the user's "All approved" mended the same way (`win.go.pad`, "Press X ..."; `finale`
+   checks it). Picture: `docs/part-11-round-3/hint-interact-pad.png`.
 
 ### Spent
 

@@ -31,6 +31,7 @@ const TEXTS = {
         'hint.move': '← and → to move, Space to jump',
         'hint.move.pad': '← and → to move, A to jump',
         'hint.interact': 'E to interact',
+        'hint.interact.pad': 'X to interact',
         'hint.dash': 'D to dash',
         'hint.dash.pad': 'B to dash',
         // Her D with a load in her hands: no dash, so not her cry but this (the user, 2026-11-28).
@@ -58,6 +59,7 @@ const TEXTS = {
         'win.tally': (found, tangerines, books, photos, slots, shelf) =>
             `Tangerines ${found} of ${tangerines}      Books back on the shelf ${books} of ${shelf}      Pictures found ${photos} of ${slots}`,
         'win.go': 'Press E: the ship is still yours to wander',
+        'win.go.pad': 'Press X: the ship is still yours to wander',
         // A lock she has no card for (§6.1.5).
         'lock.card': name => `🔒 ${name} card`,
         'card.deck': 'Deck', 'card.ent': 'Entertainment', 'card.hk': 'Housekeeping', 'card.off': "Officer's",
@@ -80,6 +82,7 @@ const TEXTS = {
         'hint.move': '← і → — рухатися, пробіл — стрибати',
         'hint.move.pad': '← і → — рухатися, A — стрибати',
         'hint.interact': 'E — взаємодіяти',
+        'hint.interact.pad': 'X — взаємодіяти',
         'hint.dash': 'D — ривок',
         'hint.dash.pad': 'B — ривок',
         'cry.excuse': 'Щоб вас дощ намочив!!!',
@@ -100,6 +103,7 @@ const TEXTS = {
         'win.tally': (found, tangerines, books, photos, slots, shelf) =>
             `Мандаринки: ${found} з ${tangerines}      Книжки на полиці: ${books} з ${shelf}      Знайдені світлини: ${photos} з ${slots}`,
         'win.go': 'Натисни E: корабель і далі твій, гуляй скільки хочеш',
+        'win.go.pad': 'Натисни X: корабель і далі твій, гуляй скільки хочеш',
         'lock.card': name => `🔒 ${name} картка`,
         'card.deck': 'Палубна', 'card.ent': 'Розважальна', 'card.hk': 'Господарська', 'card.off': 'Офіцерська',
         'fright.vacuum': 'Іііі!', 'fright.bumped': 'Ой!', 'fright.bonked': 'Ай!', 'fright.slipped': 'Ой-йой!', 'fright.tripped': 'Ой-ой!',

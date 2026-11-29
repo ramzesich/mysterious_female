@@ -625,6 +625,14 @@ def scenario_intro(b):
     hold_until(b, "right", lambda q: q["x"] >= SPAWN_X - 12, timeout=3)
     ok &= check(alert(b) == "E to interact" and b.state()["x"] < SPAWN_X, "at her door, a word over her says what E is for", (alert(b), b.state()["x"]))
     b.shot("intro-hint")
+    # (In the controller's button when that is what she plays with: the user, 2026-11-29. It said E for both.)
+    b.eval(f"{S}.controls.device = 'pad'")
+    wait(0.1)
+    ok &= check(alert(b) == "X to interact", "with the controller in use: X", alert(b))
+    b.shot("intro-hint-pad")
+    b.eval(f"{S}.controls.device = 'keys'")
+    wait(0.1)
+    ok &= check(alert(b) == "E to interact", "and back in the keys'", alert(b))
     wait(6.2)
     ok &= check(not alert(b), "the hint goes after a few seconds")
     hold_until(b, "left", lambda q: q["x"] <= SPAWN_X - 40, timeout=3)
@@ -6803,6 +6811,14 @@ def scenario_finale(b):
     wait(2.8)
     b.shot("finale-win")
     ok &= check(not b.eval("window.__ship.holding") and b.eval(f"{S}.bedCat.visible"), "he is on the bed, out of her arms")
+    # (Its last line names the key, or the controller's button when that is in use: the user, 2026-11-29.)
+    go = f"{S}.world.story.winItems[5].text"
+    ok &= check(b.eval(go).startswith("Press E"), "the win screen's line: Press E", b.eval(go))
+    b.eval("window.__ship.controls.device = 'pad'")
+    wait(0.1)
+    ok &= check(b.eval(go).startswith("Press X"), "with the controller in use: Press X", b.eval(go))
+    b.eval("window.__ship.controls.device = 'keys'")
+    wait(0.1)
     b.tap("e")
     ok &= check(wait_flag(b, "home", 8), "a key: the game goes on", flags(b))
     wait(2.2)
@@ -7569,6 +7585,44 @@ def scenario_mishaps__gulls(b):
     ok &= took("a gull across her glide (22)", "22", glide, 6)
     b.key("left", False)
     b.key("space", False)
+    return ok
+
+
+# --- Every room of the plan holds her from wall to wall ----------------------------------------------------------
+def scenario_rooms(b):
+    """In each of the plan's rooms she runs to its aft wall and to its forward one and is still on its floor (the user,
+    2026-11-29: "there's a hole in the floor": the galley's last 0.7 m lies over the deck's end wall, whose floor tiles
+    had no face to stand on, and she fell out of the room 0.8 m aft of its door; `roomFloor` in the ship scene). She is
+    set in the room by hand at its door, nothing touching her; what stands in a room may stop her short of a wall, a
+    fall may not."""
+    S = MS
+    b.open("?reset&play")
+    b.eval(WATCH)
+    b.eval(f"{S}.scareContact = () => null")
+    rooms = b.eval(f"Object.values({S}.world.rooms).filter(r => r.def).map(r => ({{ id: r.def.id, x0: r.def.x0, w: r.def.width, floor: r.floor,"
+                   f" door: r.def.doors[0].x, stop: r.def.mirror ?? 20 }}))")
+    ok = check(len(rooms) >= 22, "the plan's rooms", len(rooms))
+    for r in rooms:
+        ends = {}
+        for key, wall in (("right", r["x0"] + r["w"] - 20), ("left", r["x0"] + r["stop"])):
+            b.teleport(r["door"], r["floor"], r["id"])
+            b.eval("window.__respawns = 0")
+            b.key(key, True)
+            still, s = 0, her(b)
+            for _ in range(160):                # (8 s: the longest room is 10 m)
+                wait(0.05)
+                q = her(b)
+                still = still + 1 if abs(q["x"] - s["x"]) < 0.5 and q["mode"] == "play" else 0
+                s = q
+                if still >= 8 or q["route"] != r["id"] or b.eval("window.__respawns"):
+                    break
+            b.key(key, False)
+            fell = b.eval("window.__respawns") > 0 or s["y"] > r["floor"] + 1
+            ends[key] = (round(s["x"] - wall), s["route"], "FELL" if fell else "on its floor")
+            # (A way out of the room she ran into is no fall: a balcony's door, a duct's mouth.)
+            wait_js(b, f"{S}.mode === 'play'", 12)
+        ok &= check(all(e[2] == "on its floor" for e in ends.values()), f"{r['id']}: to its aft wall and to its forward one, on its floor",
+                    {k: v for k, v in ends.items()})
     return ok
 
 

@@ -6074,3 +6074,28 @@ The user: "Let's start implementing the fill, applying the fill method." Built o
   what the plan places by it is still clear.
 - **Tests:** `loads` (its three cases; seeds 1, 2, 7) passes; `tools/check_corridors.py` ends "NEW: 0". No other
   scenario was run: no game file changed. No generations.
+
+## The galley's floor, and the interact hint on the controller (2026-11-29, branch `fill`)
+
+Two faults outside part 11's round, found and mended while its tools were being built.
+
+- **A hole in the galley's floor.** Found by the round's `loads` test: asked whether the pills are lost down the stage's
+  open hatch (no: she lands in the galley with them and leaves by its door), I walked aft inside the galley and she fell
+  out of the room 0.8 m past its door, back to her checkpoint, her load dropped. The user: "Yep, there's a hole in the
+  floor. It has to be fixed properly (the reason has to be found), not monkey-patched." **The reason:** in one of the
+  plan's rooms only the deck's floor holds her, and the tiles above it are let through, because a room by a deck's end
+  lies over the ship's structure. But Phaser gives a tile a face only where its neighbour is open: the floor's tiles
+  under the deck's end wall have no top. The galley's last 32 px lie over that wall, so its floor ended 12 px before
+  the room's own wall stops her (5 px past where her body leaves the last tile with a top). There since the room was
+  placed (2026-11-13); every test of the galley set her in it by hand. Of the 22 rooms only the galley lies over
+  structure. **The fix:** `roomFloor(x0, x1, floor)` in the ship scene gives the floor's row its top face across a
+  room's width, called for each room as it is built; on the deck itself those tiles are still under the wall.
+  **`rooms`, a new scenario:** in every room she runs to its aft wall and to its forward one with real keys and is
+  still on its floor (it fails on the galley with the fix taken out).
+- **"X to interact".** The user: "when playing with controller, I think the interaction hint still says 'E to interact'
+  instead of 'X to interact'". `hint.interact` had one text; `hint.interact.pad` in both languages, chosen by the
+  device in use as the move hint is, and changed while it is up if the device changes. Every hint has its `.pad` twin
+  now. The win screen's "Press E: the ship is still yours to wander" was the key's only too: offered, and on the user's
+  "All approved" given its twin (`win.go.pad`, "Press X ..."), set as the line appears and changed with the device.
+- **Tests:** `rooms`, `intro`, `lang`, `gamepad`, `deck3`, `boot`, `region1` (and `.pass`), `region3` (its cases, the
+  trap door's landing among them), `loads`, `finale` pass. No generations.

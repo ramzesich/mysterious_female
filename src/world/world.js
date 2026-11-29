@@ -425,6 +425,7 @@ export class World {
             if (def.mirror) room.mirror = def.x0 + def.mirror;
             s.addRouteWall(def.x0 + (def.mirror ?? ROOM.stop), -1, def.floor, def.id);
             s.addRouteWall(def.x0 + def.width - ROOM.stop, 1, def.floor, def.id);
+            s.roomFloor(def.x0, def.x0 + def.width, def.floor);
             this.rooms[def.id] = room;
         }
         // The ones built before the plan, by their routes, for things placed in them.
