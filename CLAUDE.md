@@ -1248,6 +1248,10 @@ Lessons learned (2026-11-29, the porter's gags after the user's play, F1):
   their place and state from the game itself (the round's `f3_who` listing: id, metre, wash, whether in her way), then
   match. It also showed the correction's whole kind at once: the two paper stewards were the only walkers still washed
   and passable, and the user took both.
+- **A gag is as big as what hit her** (F6, the user: "the spin will be played when only someone runs into her, or
+  something approximately her size or bigger, moves relatively fast into her. And the lamp in the theater"): I had
+  given the spin (9a) to a head-on meeting with anyone walking. A walker, or anyone standing, is the bounce (10f). A
+  new hit's scenario is chosen by the speed and size of what moved, said to the user with the thing's preview.
 - **A character of the story is in one place at a time** (F5: seven Bumbots stood in the ship from the first frame,
   one at each of his places, each hidden only by its own scene; the one on the funnel's horn, drawn outside the hull,
   showed from the outside view while he ate in the galley: "Is he placed everywhere at once? This is not supposed to

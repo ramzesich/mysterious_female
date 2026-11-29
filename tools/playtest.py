@@ -7737,7 +7737,8 @@ def scenario_region1__fill(b):
         b.key("right", True)
         wait(0.9)
         b.key("right", False)
-    ok &= both(b, "head-on into one walking at her (9a)", head_on, "9a", "^gags-jog-spin")
+    # (The spin is not for one who walks: the user, 2026-11-29.)
+    ok &= both(b, "head-on into one walking at her: the bounce, no spin (10f)", head_on, "10f", "^gag-cart-bounce")
 
     def into_one_stopped():
         b.teleport(b.eval(f"{walker}.lo") - 80, D5)
@@ -7796,7 +7797,7 @@ def scenario_region1__fill(b):
         b.key("right", True)
         wait(0.9)
         b.key("right", False)
-    ok &= both(b, "head-on into one strolling at her (9a)", into_stroller, "9a", "^gags-jog-spin")
+    ok &= both(b, "head-on into one strolling at her: the bounce, no spin (10f)", into_stroller, "10f", "^gag-cart-bounce")
 
     # 18: the wet floor.
     mop = mv("haz_mop_5")
@@ -7866,6 +7867,10 @@ def scenario_region1__fill(b):
 
     # Restaurant Reservations' two, talking forward of the desk (the user, 2026-11-29: "Make them obstacles, but place
     # them so that I can pass them"): one hop over the two; run into, 10f; a load and they turn their backs.
+    # (Her husband held at his round's forward end: she starts inside his round, 134.4 to 137.2 m, and where he was by
+    # then was by chance; two runs in three, six at a time, he bounced her on her way to the two. The pair's test was
+    # written before he was placed.)
+    b.eval(f"(q => {{ const p = q.people[0]; p.x = p.lo; p.dir = -1; p.walkUntil = 0; p.waitUntil = {S}.time.now + 600000; }})({mv('haz_pacer_5')})")
     b.teleport(exact_x(136.4), D5)
     wait(0.4)
     b.eval(f"{S}.lastMishap = null")
@@ -7899,7 +7904,7 @@ def scenario_region1__fill(b):
         b.key("right", True)
         wait(1.4)
         b.key("right", False)
-    ok &= both(b, "head-on into the husband as he paces at her (9a)", into_pacer, "9a", "^gags-jog-spin")
+    ok &= both(b, "head-on into the husband as he paces at her: the bounce, no spin (10f)", into_pacer, "10f", "^gag-cart-bounce")
     b.teleport(exact_x(133.2), D5)
     at(exact_x(135.8), 1, walking=False)
     wait(0.3)

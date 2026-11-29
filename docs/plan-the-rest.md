@@ -1366,6 +1366,14 @@ any of them is made an obstacle:**
   one, `idle2` (F2: "The rival here should hold his net, now it just stands in front of him"; of the promenade's:
   "Update the step of the deck 6 in the plan, accordingly"): `idle="idle2"` for `riv_prom`, seen at his spot, then the
   old `idle` clip out of his folder if nobody plays it.
+- **The spin is for one who runs into her** (F6: "We agreed that the spin will be played when only someone runs into
+  her, or something approximately her size or bigger, moves relatively fast into her. And the lamp in the theater.
+  (This rule also applies to the runner on the promenade of deck 6, so the appropriate step in our plan should mention
+  that)"). Deck 5's walkers are mended (a passenger run into is the bounce, 10f, however she meets him). **On deck 6:
+  the jogger's 9a is for him running at her**; as built, `jogger` in src/world/mishaps.js gives 9a whenever she runs at
+  him and he faces her, standing too (`mishaps.jogger`'s own 9a case holds him still): into him standing or slowed she
+  bounces off (9d's clip). And every new walker of that walk (the barmaid N2, the usher, the Photo Gallery's three,
+  33) is the bounce, never the spin; the Stardust's lamp keeps it (12a).
 - **Whoever is in a gag with her keeps their colours through it** (F1, the porter: "Remove the wash from him"; of the
   jogger and the like: "we will have to fix that in all such cases, but they have to be left for their respective
   steps in the plan"): the wash at rest takes a person's `busy` for "out of her way", and a gag sets it. On deck 6 the

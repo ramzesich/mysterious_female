@@ -51,10 +51,12 @@ const PICK = {
     balcony: () => '24',
     // A gym ball: at her front she trips over it, forward; at her back it bumps her onto her bottom (the user).
     gymball: f => f.front ? '25a' : '25b',
-    // A passenger run into (the user, 2026-11-28: "all of the passengers bounce her"): head-on into one walking at
-    // her she is spun like a top (9a, her picture alone); into a back, or into one standing, she bounces off and sits
-    // (10f, as off the waiter). A passenger never walks into her standing: he stops and turns (`Queue`).
-    passenger: f => f.she && f.front && f.faces && f.it ? '9a' : '10f',
+    // A passenger run into (the user, 2026-11-28: "all of the passengers bounce her"): she bounces off and sits (10f,
+    // as off the waiter), walking or standing, front or back. **The spin (9a) is not for one who walks** (the user's
+    // play, 2026-11-29: "the spin will be played when only someone runs into her, or something approximately her size
+    // or bigger, moves relatively fast into her. And the lamp in the theater"): head-on into one walking at her it
+    // played until then. A passenger never walks into her standing: he stops and turns (`Queue`).
+    passenger: () => '10f',
     // (A paper round's steward run into: she bounces off, as off the breakfast stewardess.)
     carrier: () => '10f',
     mop: () => '1',

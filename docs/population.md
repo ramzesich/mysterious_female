@@ -251,8 +251,9 @@ playtests that make the hit and check it (`mishaps` makes each through its own c
 with two). A start place by each: `docs/start-links.md`.
 
 **Part 11's third round, deck 5 (2026-11-29), all checked by `region1.fill`, none on her and two:** `passenger` (the two
-strolling `haz_stroll_5`, the four at the posters `haz_line_5`): 9a head-on into one walking at her (`gags-jog-spin`),
-else 10f (`gag-cart-bounce`); `mop` (`haz_mop_5`): 1, the built slip; `car` (`haz_car_5`): 25a at her front, 25b at her
+strolling `haz_stroll_5`, the four at the posters `haz_line_5`): 10f (`gag-cart-bounce`) however she meets them (until the user's play of 2026-11-29 a head-on meeting
+with one walking was 9a, the spin: "the spin will be played when only someone runs into her, or something approximately
+her size or bigger, moves relatively fast into her. And the lamp in the theater"); `mop` (`haz_mop_5`): 1, the built slip; `car` (`haz_car_5`): 25a at her front, 25b at her
 back, the built falls; `haz_flare_5`: 19, as Teppanyaki's. A load: spilled by the car, the wet floor and the flame; the
 passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 
@@ -1093,7 +1094,7 @@ Built on the user's "all" and approved ("All approved"); the log is `docs/part-1
 | m | id | What | Behaviour | With the lunch |
 |---|---|---|---|---|
 | 5: 122.0 | `poster-sail` | A fourth travel poster, right of the orchid | The fourth of those who browse the wall stops at it | |
-| 5: 134.4 to 137.2 | `haz_pacer_5` | A husband paces with his phone at his ear | Walking, he bounces her (9a head-on, else 10f); a hop | He turns his back |
+| 5: 134.4 to 137.2 | `haz_pacer_5` | A husband paces with his phone at his ear | He bounces her (10f); a hop | He turns his back |
 | 5: 138.75, 139.25 | `haz_talk_5` | His wife and the reservations clerk talk, face to face, forward of the desk | A standing line of two, 24 px apart: one hop over both (clear with her feet 30 px up); 10f | They turn their backs |
 | 5: 160.6 to 163.4 | `haz_wheel_5` | A wheel of parmesan with a slice cut out rolls with the ship | 25a at her front, 25b at her back; 20 px across, 14 px high for her | A hop as it comes (five take-offs of thirteen standing still, as the car) |
 | 5: 177.0 to 177.6 | `haz_puddle_5` | The ice swan drips: a puddle in front of it, never dry | Run onto: 1, the built slip; stood on or hopped, nothing | A hop |
