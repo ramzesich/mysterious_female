@@ -1444,11 +1444,11 @@ Roller.prototype.drive = function (dt, time) {
         const away = p.body.velocity.x < 0 ? -1 : 1;
         s.smash(this.x, d.y - 6, false);
         s.tweens.add({ targets: this.sprite, x: s.stopShort(this.x, away > 0 ? d.x1 + 3 * M : d.x0 - 3 * M, d.y, C.half), duration: 900, ease: 'Quad.easeOut' });
-    } else if (this.world.carry) {
-        this.world.carryBox.spill(this.x, false, 'car', { vx });
     } else if (time > (this.hitAt ?? 0)) {
+        // (One thing at a time: a load spilled is not a trip in the next frame as well.)
         this.hitAt = time + 1500;
-        s.scareContact(this.x, 'car', { vx });
+        if (this.world.carry) this.world.carryBox.spill(this.x, false, 'car', { vx });
+        else s.scareContact(this.x, 'car', { vx });
     }
 };
 // Her feet over this, she clears it: its body (the handle is a thin rail she passes).

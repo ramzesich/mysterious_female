@@ -125,14 +125,14 @@ def strip(b, deck, m0, m1, name, adds=(), label=None):
 
 
 # --- The sweep of take-offs ------------------------------------------------------------------------------------
-def take_off(b, deck, x, side, off, load=None, live=None, hold=0.45):
+def take_off(b, deck, x, side, off, load=None, live=None, hold=0.45, run=110):
     """One jump at a thing whose middle is at x px (or where `live` says): she runs at it from `side` (-1 from forward
     of it going aft, 1 from aft of it going forward) and jumps `off` px short of its middle. What came of it."""
     fy = floor_y(deck)
     b.wait_for(f"{S}.mode === 'play'", timeout=20)
     b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; {S}.flinchUntil = 0")
     at = lambda: b.eval(live) if live else x
-    b.eval(f"{S}.spawnAt({{x: {at() + side * (off + 110)}, y: {fy}, route: 'inside'}})")
+    b.eval(f"{S}.spawnAt({{x: {at() + side * (off + run)}, y: {fy}, route: 'inside'}})")
     b.wait(0.3)
     if load:
         b.eval(f"if (!{W}.carry) {W}.carryBox.take('{load}')")
@@ -152,12 +152,18 @@ def take_off(b, deck, x, side, off, load=None, live=None, hold=0.45):
         return f"never reached the take-off (stopped at {pt.her(b)['m']} m)", None, 0
     b.key("space", True)
     top = 0
-    for i in range(100):            # (1.67 s: the jump, and on past the thing or onto it)
+    for i in range(100):            # (1.67 s at the most: the jump, and down past the thing or onto it)
         if i == round(hold * 60):
             b.key("space", False)
         b.advance(1 / 60)
-        top = max(top, fy - js(b, f"{S}.player.y"))
+        y = fy - js(b, f"{S}.player.y")
+        top = max(top, y)
+        # (Down again on the floor: she stops there, short of whatever stands next along the deck.)
+        if i > 12 and y < 1 and js(b, f"{S}.player.body.blocked.down || {S}.player.body.touching.down"):
+            break
     b.key(key, False)
+    b.key("space", False)
+    b.wait(0.25)
     s = pt.her(b)
     mid = at()
     what = (f"hit:{s['hit']}" if s["hit"] else "lost" if load and s["carry"] != load else
@@ -165,11 +171,11 @@ def take_off(b, deck, x, side, off, load=None, live=None, hold=0.45):
     return what, coming, round(top)
 
 
-def sweep(b, deck, m, load=None, live=None, lo=12, hi=76, step=4, hold=0.45):
+def sweep(b, deck, m, load=None, live=None, lo=12, hi=76, step=4, hold=0.45, run=110):
     x = x_of(m)
     out = {}
     for side in (-1, 1):
-        res = [(off,) + take_off(b, deck, x, side, off, load, live, hold) for off in range(lo, hi + 1, step)]
+        res = [(off,) + take_off(b, deck, x, side, off, load, live, hold, run) for off in range(lo, hi + 1, step)]
         out[side] = res
         way = "going aft" if side < 0 else "going forward"
         good = [r for r in res if r[1] in ("past", "on top")]
@@ -242,6 +248,8 @@ def main():
     a.add_argument("--load"), a.add_argument("--query", default="?reset&play"), a.add_argument("--live")
     a.add_argument("--from", dest="lo", type=int, default=12), a.add_argument("--to", dest="hi", type=int, default=76)
     a.add_argument("--step", type=int, default=4), a.add_argument("--hold", type=float, default=0.45)
+    # (`--run`: her run-up, px before the take-off; shorter where a door or another thing stands 2 m off.)
+    a.add_argument("--run", type=int, default=110)
     a = sub.add_parser("record")
     a.add_argument("query"), a.add_argument("deck", type=int), a.add_argument("m", type=float)
     a.add_argument("--from", dest="start"), a.add_argument("--load"), a.add_argument("--hops", default=""), a.add_argument("--excuse", default="")
@@ -263,7 +271,7 @@ def main():
             b.open(o.query, start=None)
             b.wait(1.0)
             print(f"deck {o.deck}, {o.m:g} m" + (f", live: {o.live}" if o.live else ""))
-            sweep(b, o.deck, o.m, o.load, o.live, o.lo, o.hi, o.step, o.hold)
+            sweep(b, o.deck, o.m, o.load, o.live, o.lo, o.hi, o.step, o.hold, o.run)
         else:
             b.open(o.query, start=None)
             b.wait(1.0)

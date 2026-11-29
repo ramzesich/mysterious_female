@@ -2150,11 +2150,11 @@ def her(b):
     return b.eval(HER)
 
 
-def walk_to(b, deck, m, hops=(), waits=(), excuse=(), limit=60, each=None, hop_s=0.3):
+def walk_to(b, deck, m, hops=(), waits=(), excuse=(), limit=60, each=None, hop_s=0.3, live_hops=()):
     """She runs along this deck to `m` as a player would, with real keys: E at a shut door across the deck in her way;
     a jump at each take-off metre of `hops`, the way held through it; at each (metre, condition in JS, seconds) of
     `waits` she stops until the condition holds; "Excuse me!!!" (D) at anyone of `excuse` (people's ids) 90 px ahead of
-    her and in her way. `each(b, state)` every twentieth of a second (a recording). Returns "" once she is there, else
+    her and in her way; a jump at each thing of `live_hops` that moves, (its x in px as JS, how many px short of it). `each(b, state)` every twentieth of a second (a recording). Returns "" once she is there, else
     why not: "hit: <mishap>", "lost: <load>", "left the deck at <m>", "stalled at <m>", "waited at <m>", "time at <m>".
     (Metres are exact px here, `exact_x`: `x_of` is a tile's middle, 8 px on.)"""
     b.eval("window.__ship.lastMishap = null")
@@ -2163,7 +2163,7 @@ def walk_to(b, deck, m, hops=(), waits=(), excuse=(), limit=60, each=None, hop_s
     key = "right" if d > 0 else "left"
     load, target, lane = s["carry"], exact_x(m), s["route"]
     hops, waits = sorted(hops, key=lambda v: v * d), sorted(waits, key=lambda v: v[0] * d)
-    end, still, cried, jump_until = now() + limit, 0.0, 0.0, 0.0
+    end, still, cried, jump_until, hopped = now() + limit, 0.0, 0.0, 0.0, 0.0
     b.key(key, True)
     try:
         while now() < end:
@@ -2188,6 +2188,11 @@ def walk_to(b, deck, m, hops=(), waits=(), excuse=(), limit=60, each=None, hop_s
                 hops.pop(0)
                 b.key("space", True)
                 jump_until = now() + hop_s
+            for where, short in live_hops:
+                gap = (b.eval(where) - s["x"]) * d
+                if 0 < gap < short and s["down"] and now() - hopped > 0.8:
+                    b.key("space", True)
+                    jump_until, hopped = now() + hop_s, now()
             if waits and (s["x"] - exact_x(waits[0][0])) * d >= 0:
                 at, cond, secs = waits.pop(0)
                 b.key(key, False)
@@ -7588,6 +7593,163 @@ def scenario_mishaps__gulls(b):
     return ok
 
 
+# --- Part 11's third round, deck 5 (plan-the-rest §7f: the lamp, 26, 17, N1, 18, 19, 20, 27, 21) ------------------
+def scenario_region1__fill(b):
+    """Deck 5's nine new things, each met through its own code: the trunk's lamp; the bag and the wine (solids she
+    stands on); the photographer's flash (her pose, nothing with a load, gone at region 3); the two strolling (a
+    bounce run into, a turn when she stands in the way, gone after the lunch, the couple then at their rail on deck
+    6); the wet floor (a slip run onto wet, nothing standing or dry, gone at region 3); the three at the desk (a
+    bounce, her cry, a load let by); the boy's car (a trip, a hop, her cry stops it); La Cucina's flare (singed)."""
+    S, W = MS, f"{MS}.world"
+    mv = lambda mid: f"{W}.movers.find(m => m.def && m.def.id === '{mid}')"
+    b.open("?reset&play&at=atrium-floor")
+    wait(0.5)
+    s = b.state()
+    ok = check(s["y"] == D5 and abs(s["x"] - exact_x(82.9)) < 30 and b.eval(f"{S}.save.tangerines") == 0, "the start place stands clear of the bag and the cafe's tangerine", s)
+    # 26, 27: the solids.
+    sol = b.eval(f"{W}.solids.filter(t => /^haz_(bag|wine)_5$/.test(t.id)).map(t => [t.id, Math.round(t.zone.x), t.zone.width, t.zone.height])")
+    ok &= check(len(sol) == 2 and all(h <= 25 for _, _, _, h in sol), "the bag and the wine stand as things to hop, no taller than a cart", sol)
+    # The lamp over the trunk's door: lit by walking past it.
+    b.teleport(exact_x(124.2), D5)
+    b.hold("right", 0.8)
+    ok &= check("cp_5_trunk" in b.state()["activated"], "the lamp over the midships trunk's door lights as she passes", b.state()["activated"])
+
+    # 19: the three at the desk.
+    line = mv("haz_line_5")
+    ok &= check(b.eval(f"{line}.people.map(p => Math.round((p.x - 480) / 4.8) / 10)") == [116.2, 119.1, 122.0]
+                and b.eval(f"{line}.people.every(p => p.sprite.flipX)"), "three at the desk, 2.9 m apart, facing it",
+                b.eval(f"{line}.people.map(p => [p.x, p.sprite.flipX])"))
+
+    def into_line(side=-1):
+        x = b.eval(f"{line}.people[{0 if side < 0 else 2}].x")
+        b.teleport(x + side * 70, D5)
+        wait(1.2)                                   # (her first second out of nowhere: no bump)
+        b.key("right" if side < 0 else "left", True)
+        wait(0.9)
+        b.key("right" if side < 0 else "left", False)
+    ok &= both(b, "run into the first of the line (10f)", into_line, "10f", "^gag-cart-bounce")
+    # Her cry: they turn their backs for three seconds, and she is through.
+    # (Her cry costs a tangerine: two on her.)
+    b.eval(f"if (!{S}.save.verbs.includes('dash')) {S}.save.verbs.push('dash'); {S}.save.tangerines = 2; {S}.lastMishap = null")
+    b.teleport(exact_x(114.4), D5)
+    wait(1.2)
+    b.tap("d")
+    wait(0.2)
+    ok &= check(b.eval(f"{line}.people.every(p => p.aside)"), "her cry: all three turn their backs", b.eval(f"{line}.people.map(p => !!p.aside)"))
+    s = hold_until(b, "right", lambda q: q["x"] >= exact_x(123.5), 5)
+    ok &= check(s["x"] >= exact_x(123.5) and b.eval(f"!{S}.lastMishap"), "and she is through the line", (s["x"], b.eval(f"{S}.lastMishap")))
+    # A load: they let it by, both ways.
+    wait(3.2)
+    b.eval(f"{W}.carryBox.take('lunch')")
+    s = hold_until(b, "left", lambda q: q["x"] <= exact_x(114.0), 6)
+    ok &= check(s["x"] <= exact_x(114.0) and carrying(b) == "lunch" and b.eval(f"!{S}.lastMishap"), "with the lunch they turn their backs and let her by",
+                (s["x"], carrying(b), b.eval(f"{S}.lastMishap")))
+    b.eval(f"{W}.carryBox.drop()")
+
+    # N1: the two strolling.
+    st = mv("haz_stroll_5")
+    ok &= check(b.eval(f"{st}.people.length") == 2, "two strolling on the atrium floor")
+    b.eval(f"{S}.lastMishap = null")
+    b.teleport(exact_x(93.6), D5)
+    wait(1.5)
+    # (Stood in her way a moment, he turns: no bump.)
+    b.eval(f"(p => {{ p.dir = -1; p.waitUntil = 0; p.walkUntil = {S}.time.now + 9000; p.x = {S}.player.x + 34; }})({st}.people[0])")
+    wait(1.5)
+    ok &= check(b.eval(f"{st}.people[0].dir") == 1 and b.eval(f"!{S}.lastMishap"), "one who walks at her standing still stops and turns",
+                (b.eval(f"{st}.people[0].dir"), b.eval(f"{S}.lastMishap")))
+
+    def into_stroller():
+        b.teleport(exact_x(92.9), D5)
+        wait(1.2)
+        b.eval(f"(p => {{ p.dir = -1; p.waitUntil = 0; p.walkUntil = {S}.time.now + 9000; p.x = {S}.player.x + 90; }})({st}.people[0])")
+        b.key("right", True)
+        wait(0.9)
+        b.key("right", False)
+    ok &= both(b, "head-on into one strolling at her (9a)", into_stroller, "9a", "^gags-jog-spin")
+
+    # 18: the wet floor.
+    mop = mv("haz_mop_5")
+    b.teleport(exact_x(102.9), D5)
+    ok &= check(wait_js(b, f"{mop}.state === 'tell'", 9) and b.eval(f"{W}.people.byId.blk_cleaner.sprite.flipX"),
+                "the tell: the cleaner turns round to the strip and mops it", b.eval(f"[{mop}.state, {W}.people.byId.blk_cleaner.sprite.flipX]"))
+
+    def onto_wet():
+        b.teleport(exact_x(102.9), D5)
+        wait_js(b, f"{mop}.state === 'wet' && {mop}.phase({S}.time.now)[1] > 1800", 9)
+        b.key("right", True)
+        wait(0.8)
+        b.key("right", False)
+    ok &= both(b, "run onto the wet floor (1)", onto_wet, "1", None)
+    b.eval(f"{S}.lastMishap = null")
+    b.teleport(exact_x(104.5), D5)
+    wait_js(b, f"{mop}.state === 'wet'", 9)
+    wait(1.0)
+    ok &= check(b.eval(f"!{S}.lastMishap") and b.state()["mode"] == "play", "standing on it wet: nothing")
+    b.teleport(exact_x(102.9), D5)
+    wait_js(b, f"{mop}.state === 'dry' && {mop}.phase({S}.time.now)[1] < 0.3", 9)
+    s = hold_until(b, "right", lambda q: q["x"] >= exact_x(106.0), 3)
+    ok &= check(b.eval(f"!{S}.lastMishap") and s["x"] >= exact_x(106.0), "run over it dry: nothing", b.eval(f"{S}.lastMishap"))
+
+    # 17: the flash.
+    b.teleport(exact_x(89.3), D5)
+    ok &= check(wait_js(b, f"{S}.player.anims.currentAnim && {S}.player.anims.currentAnim.key === 'her-pose'", 9),
+                "caught in the photographer's flash she strikes her pose", b.eval(f"{S}.player.anims.currentAnim?.key"))
+    wait(1.5)
+    b.eval(f"{W}.carryBox.take('lunch')")
+    wait(0.3)
+    posed = False
+    for _ in range(70):
+        wait(0.1)
+        posed |= b.eval(f"{S}.mode !== 'play' || ({S}.player.anims.isPlaying && {S}.player.anims.currentAnim?.key === 'her-pose')")
+    ok &= check(carrying(b) == "lunch" and not posed, "with the lunch the flash asks nothing of her", (carrying(b), posed))
+    b.eval(f"{W}.carryBox.drop()")
+
+    # 20: the boy's car.
+    car = mv("haz_car_5")
+    ok &= check(b.eval(f"!!{W}.people.byId.amb_rc_boy?.on"), "the boy with his remote stands by the map")
+
+    def in_the_lane():
+        b.teleport(exact_x(129.8), D5)
+        # (Its run from its aft end at her, she facing it: whenever the page was loaded.)
+        b.eval(f"(c => {{ c.x = c.def.x1; c.way = -1; c.haltUntil = 0; {S}.player.setFlipX(false); }})({car})")
+    ok &= both(b, "the car drives into her front (25a)", in_the_lane, "25a", None, within=6)
+    b.eval(f"{S}.lastMishap = null; {S}.save.tangerines = 2")
+    b.teleport(exact_x(126.6), D5)
+    wait(1.2)
+    b.tap("d")
+    wait(0.2)
+    x0 = b.eval(f"{car}.x")
+    wait(1.0)
+    ok &= check(b.eval(f"{car}.x") == x0, "her cry: the car stands", (x0, b.eval(f"{car}.x")))
+
+    # 21: La Cucina's flare.
+    fl = f"{W}.movers.find(m => m.def && m.def.id === 'haz_flare_5')"
+    ok &= check(b.eval(f"!!{fl}") and b.eval(f"!!{W}.people.byId.amb_cucina_waiter?.on"), "La Cucina's waiter at his trolley, his pan a flare")
+
+    def into_the_flame():
+        b.teleport(exact_x(152.5), D5)
+        # (Its own clock held off and its lull over: the flare that meets her is the one her coming starts.)
+        b.eval(f"(f => {{ f.next = {S}.time.now + 600000; f.coolUntil = 0; f.hitAt = 0; }})({fl})")
+        wait(0.4)
+        b.key("right", True)
+        wait_js(b, f"{S}.mode !== 'play' || {S}.player.x > {exact_x(161)}", 6)
+        b.key("right", False)
+    ok &= both(b, "run at the pan as it flares (19)", into_the_flame, "19", "^gags-flare", within=8)
+
+    # After the lunch: the strollers gone from deck 5, the couple at their rail on deck 6. At region 3: the flash and
+    # the wet floor gone with the photographer and the cleaner.
+    b.eval(f"{S}.progress.setFlag('lunch')")
+    b.teleport(exact_x(92.0), D5)
+    wait(0.6)
+    ok &= check(b.eval(f"{st}.people.every(p => !p.sprite.visible)") and b.eval(f"{W}.people.byId.amb_couple_6_her.on && {W}.people.byId.amb_couple_6_him.on"),
+                "once the lunch is delivered the two are at their rail on deck 6", b.eval(f"[{W}.people.byId.amb_couple_6_her.on, {st}.people.map(p => p.sprite.visible)]"))
+    b.eval(f"{S}.progress.open('regions', 2); {S}.progress.open('regions', 3); {W}.refresh()")
+    b.teleport(exact_x(104.5), D5)
+    wait(0.6)
+    ok &= check(not b.eval(f"{mop}.g.visible"), "at region 3 the cleaner and her wet floor are gone")
+    return ok
+
+
 # --- Every room of the plan holds her from wall to wall ----------------------------------------------------------
 def scenario_rooms(b):
     """In each of the plan's rooms she runs to its aft wall and to its forward one and is still on its floor (the user,
@@ -7640,8 +7802,8 @@ OVER = 36 / 48      # ... and over the stage's open hatch, 20 px wide: her hop w
 
 def scenario_loads(b):
     """1, the lunch (region 1): from the Seven Seas' pass along deck 5 to the forward stairs, down them, to the gangway
-    officer. On the way: three lots of plates (a hop each), the waiter ("Excuse me!!!"), seven doors, the porter by the
-    officer (a wait)."""
+    officer. On the way: three lots of plates (a hop each), the waiter ("Excuse me!!!"), seven doors, part 11's third
+    round on deck 5 (below), the porter by the officer (a wait)."""
     S = MS
     b.open("?reset&play")
     go(b, 5, 244)
@@ -7653,9 +7815,22 @@ def scenario_loads(b):
     ok &= check(why == "" and carrying(b) == "lunch", "the lunch in her hands, taken by E", (why, carrying(b)))
     plates = sorted(b.eval(f"{S}.world.movers.filter(m => m.def && /^haz_trays_5/.test(m.def.id)).map(m => m.def.x)"), reverse=True)
     _, (hx, hy) = flight_feet("stairs-forward-4-5")
-    why = walk_to(b, 5, (hx + 4 - 480) / 48, hops=[(x - 480) / 48 + HOP for x in plates], excuse=["haz_waiter"], limit=150)
+    # Part 11's third round, deck 5, in the order she meets them going forward: La Cucina's flare (she waits aft of it
+    # for the lull after a flame, and is through before the next), the wine (onto it), the boy's car (she waits for it
+    # to come at her and hops it), the three at the desk and the two strolling (they turn their backs), the wet floor
+    # (she waits for it to dry), the flash (nothing with a load), the bag (onto it).
+    mv = lambda mid: f"{S}.world.movers.find(m => m.def && m.def.id === '{mid}')"
+    solid = lambda sid: (b.eval(f"{S}.world.solids.find(t => t.id === '{sid}').zone.x") - 480) / 48
+    fl, car, mop = mv("haz_flare_5"), mv("haz_car_5"), mv("haz_mop_5")
+    lull = f"(f => f.phase({S}.time.now)[0] === 'calm' && {S}.time.now < f.coolUntil - 1300)({fl})"
+    coming = f"(c => c.way > 0 && {S}.time.now >= c.haltUntil && c.x > {exact_x(128.6)} && c.x < {exact_x(130.6)})({car})"
+    dry = f"(q => q.state === 'dry' && q.phase({S}.time.now)[1] < 0.7)({mop})"
+    why = walk_to(b, 5, (hx + 4 - 480) / 48, limit=240, excuse=["haz_waiter"],
+                  hops=[(x - 480) / 48 + HOP for x in plates] + [solid("haz_wine_5") + ONTO, solid("haz_bag_5") + ONTO],
+                  waits=[(160.9, lull, 20), (132.9, coming, 20), (106.0, dry, 12)], live_hops=[(f"{car}.x", 44)])
     ok &= check(why == "" and carrying(b) == "lunch",
-                "the lunch along deck 5 to the forward stairs' head: three lots of plates hopped, the waiter asked aside, the doors opened", why)
+                "the lunch along deck 5 to the forward stairs' head: the plates hopped, the waiter asked aside, the flame waited out, onto the wine, "
+                "the car hopped, the line and the strollers letting her by, the wet floor waited out, onto the bag", why)
     ok &= check(stairs_to(b, 4, at=hx) and carrying(b) == "lunch", "down the forward stairs with it", her(b))
     # (The porter's round ends 1.6 m short of the officer: she waits by the door for him to be on his way forward.)
     porter = f"(p => p.dir < 0 && p.x < {exact_x(61)})({S}.world.people.byId.haz_porter)"
