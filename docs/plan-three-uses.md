@@ -237,9 +237,9 @@ suitcase 53 at its fastest) reach her back only while she stands; fast ones (the
 | 6c | | She stands facing it | ~~Nothing: she stops it with her hands and it rolls back~~ **As 6b: she rides it** (the user, 2026-11-16), turned round onto it; with a tangerine on her, thrown back (her reel) |
 | 7a | The deck chair on the wet patch | Head-on (she slid in from the forward end) | Face first onto it; it folds flat and she sledges on it across the tiles. **Built 2026-11-19** (the chair now stands still) |
 | 7b | | From behind (she slid in from the aft end) | Scooped up seated; it folds shut on her, her feet out. **Cannot happen since 2026-11-19:** the chair stands still (the user: sliding at her it had no cause); its clip kept |
-| 8a | The porter's cart | She runs into the cart | Folded over its bar, draped on the bags, legs kicking |
+| 8a | The porter's cart | She runs into the cart | She bounces off his bags and sits (8d's clip; he stands). **Until 2026-11-29** she folded over the bags from her feet; the user, after their play: "it looks like she is hopping on them on purpose by herself", then "Let's do the floor gags our usual floor gags, as with others. And only the jumps will end on top". **In a jump that meets his bags, facing him:** draped over them, her legs kicking, at once |
 | 8b | | It pushes into her as she stands facing it (he cannot see over the bags) | She back-pedals before it and sits down |
-| 8c | | It reaches her back as she stands | She sits into the luggage with a bag on her lap; he wheels her two metres, sees her, tips his cap |
+| 8c | | It reaches her back as she stands | She trips forward away from it and lies dazed (the built fall, as 10e); he stands until her checkpoint. **In a jump that meets his bags, her back to him** (a hop as the cart comes under her): she comes down sat on them, a bag on her lap; he wheels her two metres with no stop, sees her, tips his cap (until 2026-11-29 this was 8c on her feet) |
 | 8d | | She runs into his back | She bounces off him and sits; he turns round |
 | 9a | The jogger | Head-on, both running | Twirled like a top, spirals over her head, she sits |
 | 9b | | He runs into her as she stands facing him | Bowled back onto her bottom; he jogs on the spot, sorry |
@@ -734,7 +734,10 @@ Shown: her throw's frames for approval before anything else; then each target as
   (`GAGS` cartDrape, cartPush, cartSit, cartBounce): the cart's clips set down where she stands
   and the world's cart hidden; her alone for 8b (the porter pushes on, his cart's front at hers)
   and 8d (he walks on a step or two, then turns round); 8c's ride two metres and his cap;
-  doors and walls stop him (§1.8). **The papers (2026-11-16,
+  doors and walls stop him (§1.8). **Made over 2026-11-29 (the user's play, F1 in
+  `docs/part-11-round-3-log.md`):** on her feet the usual falls (8a `cartFront`, the bounce; 8c the built
+  trip), and only a jump that meets his bags ends on them (`cartDrape`, `cartSit`, the ship scene's `mishap`
+  and `cartGag`'s `air`), set on them at once where his cart stands, never down and then up. **The papers (2026-11-16,
   under way):** a first 4a (sat, a tent) and 4b (on her belly, a blanket, the paper from behind)
   were approved as clips and put in the game (`fallGag` in the ship scene, a stopped paper fading
   for 4c, the start place `deck5`); the user tried them and asked for them again by the paper's

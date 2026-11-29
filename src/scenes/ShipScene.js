@@ -5317,6 +5317,13 @@ export class ShipScene extends Phaser.Scene {
     mishap(sc, fromX, ride = null) {
         const p = this.player;
         if (this.mode === 'play' && !this.grounded) {
+            // (A jump that meets the porter's bags ends on them, at once, whichever of his four it is: facing him draped
+            // over them, her back to him sat on them; the user, 2026-11-29: "only the jumps will end on top".)
+            // (Facing him and meeting the man himself she has come over his bags and not past him: draped over them too.)
+            const q = ride?.person, facing = q && (p.flipX ? -1 : 1) === -q.dir;
+            if (q && ride.part && (ride.part[3] || facing) && this.anims.exists(GAGS.cartSit.clip)) {
+                return this.cartGag({ ...sc, gag: facing ? 'cartDrape' : 'cartSit' }, q, { rising: !!ride.part[3] && p.body.velocity.y < 0, up: q.y - p.y });
+            }
             this.gagPending = { sc, fromX, ride };
             this.flinchUntil = this.time.now + 10000;
             // (A gag that knocks the jump out of her (`drop`, the court's balls): she stops where she was hit and drops
@@ -5343,6 +5350,9 @@ export class ShipScene extends Phaser.Scene {
         if (sc.gag && ride?.person && this.anims.exists(GAGS[sc.gag].clip)) return this.cartGag(sc, ride.person);
         if (sc.gag && ride && this.anims.exists(GAGS[sc.gag].ride)) return this.rideGag(sc, ride);
         if (sc.gag && this.anims.exists(GAGS[sc.gag].fall) && (!GAGS[sc.gag].tray || ride?.tray) && (GAGS[sc.gag].at === undefined || ride)) return this.fallGag(sc, ride);
+        // (A walker whose hit is one of the built falls stands where he is until she is back at her checkpoint: the
+        // porter, his cart at her back, 8c.)
+        if (sc.down && ride?.person?.walk) ride.person.pausedUntil = this.time.now + (sc.downMs ?? 1600) + 2400;
         if (sc.down) return this.scareDown(sc);
         this.beginScare();
         this.scareFrom = { x: p.x, y: p.y };
@@ -5643,11 +5653,13 @@ export class ShipScene extends Phaser.Scene {
         };
     }
 
-    // Her gag with the porter and his cart (§1.6, 8a to 8d; `GAGS` cartDrape, cartPush, cartSit,
-    // cartBounce): one picture of her (with the cart in it for 8a and 8c, set down by the world's
-    // cart's middle, which is hidden), while the porter stands, follows her with his cart, wheels
-    // her on or turns round. Doors and walls stop him (`stopShort`). Then her checkpoint; he walks on.
-    cartGag(sc, q) {
+    // Her gag with the porter and his cart (§1.6, 8a to 8d; `GAGS` cartFront, cartPush, cartBounce on her feet,
+    // cartDrape and cartSit in a jump onto his bags, `air`: whether she was going up, and her feet's height): one
+    // picture of her (on his bags with the cart in it, set where the world's cart stands, which is hidden), while the
+    // porter stands, follows her with his cart, wheels her on or turns round. Doors and walls stop him (`stopShort`).
+    // Then her checkpoint; he walks on. **He keeps his colours through it** (`inWay`: the wash at rest takes `busy` for
+    // out of her way; the user, 2026-11-29: "Remove the wash from him").
+    cartGag(sc, q, air = null) {
         const p = this.player, g = GAGS[sc.gag], pe = this.world.people, face = p.flipX ? -1 : 1;
         this.beginScare();
         this.scareFrom = { x: p.x, y: p.y };
@@ -5661,26 +5673,44 @@ export class ShipScene extends Phaser.Scene {
         const move = (x) => { q.x = x; pe.place(q); };
         q.state = 'acting';
         q.busy = true;
-        hold();
-        // (Each picture has her facing east: 8a's cart coming at her, 8c's up behind her. Set down
-        // where she stands; the porter is brought the last few px up to it.)
-        const x = g.cart ? p.x + face * g.cartAt : p.x - face * g.her;
-        if (g.cart) move(x - q.dir * dx);
+        q.inWay = true;
+        // (Sat on his bags from a jump, he does not stop: he has not seen her.)
+        if (!(air && g.rideM)) hold();
+        // (Each picture has her facing east: draped, the cart before her; sat, behind her. On his bags the picture is
+        // set where his cart stands, which moves nowhere; on her feet `her` px behind her middle.)
+        const x = g.cart ? q.x + q.dir * dx : p.x - face * g.her;
         const s = this.add.sprite(x, q.y, 'her-mishaps').setOrigin(0.5, 1).setFlipX(face < 0).setDepth(p.depth);
         this.worldLayer.add(s);
         p.setVisible(false);
-        if (g.cart) for (const a of q.attached) a.img.setVisible(false);
+        if (g.cart) {
+            for (const a of q.attached) a.img.setVisible(false);
+            // (Her word over her head: she is where the picture has her, on the cart's floor.)
+            p.setPosition(x, q.y);
+            sfx.at(x, q.y).cartBump();
+        }
         this.gagEnd = () => {
             s.destroy();
             p.setVisible(true);
             for (const a of q.attached) a.img.setVisible(true);
             q.busy = false;
+            delete q.inWay;
             pe.place(q);
             pe.idle(q);
             q.pausedUntil = this.time.now + 600;
         };
         const end = () => this.time.delayedCall(g.holdMs, () => this.respawn());
         this.seated(s, g);
+        // (Draped over his bags: coming down she is on them at once, the loop; going up into their front, the two
+        // frames before it, the second alone when her feet are already `low` px up: never down and then up.)
+        if (g.cart && g.loop) {
+            const lead = () => { s.play(g.loop); end(); };
+            if (!air?.rising) lead();
+            else {
+                s.play({ key: g.clip, startFrame: air.up >= g.low ? 1 : 0 });
+                s.once(`animationcomplete-${g.clip}`, lead);
+            }
+            return;
+        }
         s.play(g.clip);
         if (g.fronts) {
             // 8b: he pushes on, blind behind his bags, the cart's front at hers, till she is down.
@@ -5708,25 +5738,23 @@ export class ShipScene extends Phaser.Scene {
             };
             s.once(`animationcomplete-${g.clip}`, end);
         } else if (g.rideM) {
-            // 8c: sat in his bags; he wheels her on, sees her and tips his cap.
-            s.once(`animationcomplete-${g.clip}`, () => {
-                const to = this.stopShort(s.x, s.x + q.dir * g.rideM * 48, q.y, 16);
-                pe.anim(q, walk);
-                this.script = (dt) => {
-                    const step = Math.min(v * dt, Math.abs(to - s.x));
-                    s.x += q.dir * step;
-                    move(q.x + q.dir * step);
-                    p.x = s.x;
-                    if (Math.abs(to - s.x) < 0.5) {
-                        this.script = null;
-                        pe.anim(q, g.tip, { loop: false });
-                        q.sprite.once('animationcomplete', () => { hold(); end(); });
-                    }
-                };
-            });
+            // Sat on his bags: he wheels her on with no stop, as she comes down on them; then sees her and tips his cap.
+            const to = this.stopShort(s.x, s.x + q.dir * g.rideM * 48, q.y, 16);
+            pe.anim(q, walk);
+            this.script = (dt) => {
+                const step = Math.min(v * dt, Math.abs(to - s.x));
+                s.x += q.dir * step;
+                move(q.x + q.dir * step);
+                p.x = s.x;
+                if (Math.abs(to - s.x) < 0.5) {
+                    this.script = null;
+                    pe.anim(q, g.tip, { loop: false });
+                    q.sprite.once('animationcomplete', () => { hold(); end(); });
+                }
+            };
         } else {
-            // 8a: over the bags, her legs kicking; he stands there.
-            s.once(`animationcomplete-${g.clip}`, () => { if (g.loop) s.play(g.loop); end(); });
+            // 8a: bounced off his bags, sat; he stands there.
+            s.once(`animationcomplete-${g.clip}`, end);
         }
     }
 

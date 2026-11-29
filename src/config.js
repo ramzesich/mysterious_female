@@ -556,9 +556,14 @@ export const MISHAP_SCENES = {
     '6c': { word: 'bumped', react: 'reel', down: 'sit', gag: 'suitcase' },  // it rolls into her front
     '7a': { word: 'bumped', react: 'stumble', down: 'belly', gag: 'sledge' },  // the deck chair, head-on: face first onto it, she sleds on it (`WetPatch.ride`)
     '7b': { word: 'bumped', react: 'stumble', down: 'sit', gag: 'chair' },  // from behind: it takes her and collapses (`WetPatch.ride`). **Unreachable** since the chair stands still (2026-11-19); kept (the user, §3 1.3)
-    '8a': { word: 'bumped', react: 'stumble', down: 'belly', gag: 'cartDrape' },  // into the porter's cart
+    // (The porter's four, on her feet, are the usual falls: "Let's do the floor gags our usual floor gags, as with
+    // others. And only the jumps will end on top", the user, 2026-11-29. 8a: she bounces off his bags and sits, 8d's
+    // clip; 8c: she trips forward away from the cart and lies dazed, as at the breakfast trolley's (10e). In a jump
+    // that meets his bags, whichever of the four it is, she ends on them: `GAGS` cartDrape, cartSit, the ship scene's
+    // `mishap`.)
+    '8a': { word: 'bumped', react: 'reel', down: 'sit', gag: 'cartFront' },     // into the porter's cart
     '8b': { word: 'bumped', react: 'reel', down: 'sit', gag: 'cartPush' },      // it pushes into her
-    '8c': { word: 'bumped', react: 'stumble', down: 'sit', gag: 'cartSit' },      // it reaches her back
+    '8c': { word: 'bumped', react: 'stumble', down: 'belly', downMs: 1200 },    // it reaches her back
     '8d': { word: 'bumped', react: 'reel', down: 'sit', gag: 'cartBounce' },    // into his back
     '9a': { word: 'bumped', react: 'reel', down: 'sit', gag: 'jogSpin' },     // the jogger, head-on: spun round like a top, she sits dizzy; he runs on
     '9b': { word: 'bumped', react: 'reel', down: 'sit', gag: 'jogBowled' },  // he runs into her: bowled back onto her bottom, he scratches the back of his head, sorry (`jogGag`)
@@ -645,17 +650,21 @@ export const GAGS = {
     // The porter's cart (8a to 8d; the ship scene's `cartGag`). `cart`: the clip has the cart in it
     // and is set down where she stands, the cart's middle `cartAt` px ahead of hers (behind, less
     // than 0), the porter brought up to it and his own cart hidden; else it is her alone, set down
-    // `her` px behind her middle, and the world's porter and cart stay. 8a: she runs into its front
-    // and folds over the bags, her legs kicking (`loop`, slowly: at 8 a second it read as twitching, the user). 8b: it pushes her back (the cart's front
-    // kept at hers, `fronts`: px ahead of her middle in each frame of the clip) till she sits. 8c:
-    // she sits into the bags; he wheels her `rideM` metres, sees her, tips his cap (`tip`, his
-    // clip). 8d: she bounces off his back and sits; he walks on `walkOnMs`, then turns round to
-    // her. Then `holdMs`, her checkpoint. `sits`: for a clip of hers that ends sat on the floor, [its frame (from 0) where
+    // `her` px behind her middle, and the world's porter and cart stay. 8a: she runs into its front,
+    // bounces off and sits (`cartFront`, 8d's clip; he stands). 8b: it pushes her back (the cart's front
+    // kept at hers, `fronts`: px ahead of her middle in each frame of the clip) till she sits. 8d:
+    // she bounces off his back and sits; he walks on `walkOnMs`, then turns round to
+    // her. Then `holdMs`, her checkpoint. **Only a jump ends on his bags** (the user, 2026-11-29; `cart`: the clip has
+    // the cart in it, set where the world's cart stands, which is hidden): facing him she is draped over them, her legs
+    // kicking (`cartDrape`: `loop`, slowly: at 8 a second it read as twitching, the user; going up into their front,
+    // `clip` before it, from its second frame when her feet are `low` px up or more); her back to him she comes down
+    // sat on them and he wheels her on `rideM` metres without a stop, sees her, tips his cap (`cartSit`: `tip`, his clip). `sits`: for a clip of hers that ends sat on the floor, [its frame (from 0) where
     // she is down on her bottom, px drawn lower from it], so that her seat is 1 px under the floor line as the built sit's
     // is (`seated` in the ship scene; the user, 2026-11-28: "she is hovering", "it's ground level is inconsistent").
-    cartDrape: { cart: true, cartAt: 26, knock: 70, clip: 'gag-cart-drape', loop: 'gag-cart-kick', holdMs: 1600, sounds: { 'gag-cart-drape': { 1: 'cartBump' } } },
+    cartFront: { clip: 'gag-cart-bounce', knock: 70, her: 18, sits: { 'gag-cart-bounce': [3, 2] }, holdMs: 1600, sounds: { 'gag-cart-bounce': { 1: 'cartBump', 5: 'thump' } } },
+    cartDrape: { cart: true, clip: 'gag-cart-land-drape', loop: 'gag-cart-kick', low: 18, holdMs: 1600 },
     cartPush: { clip: 'gag-cart-push', knock: 70, her: 18, sits: { 'gag-cart-push': [6, 2] }, fronts: [11, 11, 8, 5, 0, -6, -7, -7], holdMs: 1600, sounds: { 'gag-cart-push': { 1: 'cartBump', 7: 'thump' } } },
-    cartSit: { cart: true, cartAt: -26, knock: 70, clip: 'gag-cart-sit', rideM: 2, tip: 'tip', holdMs: 900, sounds: { 'gag-cart-sit': { 1: 'cartBump' } } },
+    cartSit: { cart: true, clip: 'gag-cart-land-sit', rideM: 2, tip: 'tip', holdMs: 900 },
     cartBounce: { clip: 'gag-cart-bounce', knock: 70, her: 18, sits: { 'gag-cart-bounce': [3, 2] }, walkOnMs: 450, holdMs: 1600, sounds: { 'gag-cart-bounce': { 1: 'cartBump', 5: 'thump' } } },
     // The jogger (9b; the ship scene's `jogGag`): her clip where she stands (`gags` sheet), he stops where
     // he met her and plays `sorry` (his far arm up to the back of his head), then `scratch` until her

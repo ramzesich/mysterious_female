@@ -50,7 +50,7 @@ truth**: read the relevant section before any design or content work, and record
 | `assets/sprites/` | Built sheets: run `python tools/build_sprites.py` after changing sources |
 | `assets/ship/` | The ship's art atlas (doors, furniture, fittings, each with a muted `-bg` twin), built from `assets/source/ship/` by `python tools/build_ship_art.py`; each cabin deck's own framed pictures (`DECK_PICTURES` there and in the ship scene's `drawCabinDoors`; `assets/source/ship/deck-pictures/`, its README has the ids) |
 | `tools/draw_cabin.py` | Cabin 8206 (the user's own, deck 8), drawn by hand from her photo: its inside and its open door, the shower room's door and the shower scene's pieces (stall, door slid open, see-through glass, the towel on its handle) |
-| `assets/source/her-mishaps/` | **Her mishap gags, each one picture of her with the thing** (docs/plan-three-uses.md §1.6): states of her character with the thing drawn in, animated v3 (ids in its README); built into `assets/sprites/her-mishaps.png` (`HER_MISHAPS` in `tools/build_sprites.py`, 112 px cells, each clip placed by its thing's middle); played by the ship scene's `rideGag` (`GAGS` in `src/config.js`) for a scenario with `gag`, when the thing that hit her passes `ride` (how it carries her: its way, its floor, `hide()`/`show()`), or by `fallGag` where she stands (the papers: the clip starts with her standing on the world's paper and is set down by where it is, `ride.x`; the breakfast stewardess's tray and trolley, 10a to 10f: on the corridor's floor, `ride.y`, the trolley drawn over her trip, `turn` for a hit at her back), or by `cartGag` with the porter (8a to 8d: he stands, pushes on, wheels her and tips his cap, or turns round). The world's vacuum and suitcase (`assets/source/things/robot-vacuum.png`, `suitcase-rolling.png`) are cut from the same pictures |
+| `assets/source/her-mishaps/` | **Her mishap gags, each one picture of her with the thing** (docs/plan-three-uses.md §1.6): states of her character with the thing drawn in, animated v3 (ids in its README); built into `assets/sprites/her-mishaps.png` (`HER_MISHAPS` in `tools/build_sprites.py`, 112 px cells, each clip placed by its thing's middle); played by the ship scene's `rideGag` (`GAGS` in `src/config.js`) for a scenario with `gag`, when the thing that hit her passes `ride` (how it carries her: its way, its floor, `hide()`/`show()`), or by `fallGag` where she stands (the papers: the clip starts with her standing on the world's paper and is set down by where it is, `ride.x`; the breakfast stewardess's tray and trolley, 10a to 10f: on the corridor's floor, `ride.y`, the trolley drawn over her trip, `turn` for a hit at her back), or by `cartGag` with the porter (8a to 8d: he stands, pushes on, or turns round; **on her feet the usual falls, and only a jump that meets his bags ends on them**, draped facing him or sat with her back to him and wheeled on, the user, 2026-11-29: `cartDrape`, `cartSit`, `mishap`'s air branch, `People.ahead`). The world's vacuum and suitcase (`assets/source/things/robot-vacuum.png`, `suitcase-rolling.png`) are cut from the same pictures |
 | `assets/source/her/stair-cling/` | Her hold on the funnel stairway's rail in a gust, facing up the flight and down it (`cling-up`, `cling-down` in her sheet, played by `updateStairs`); made on the steps with the rail where the game draws it, the generator's own rail taken out frame by frame (its README). `stair-slip/` beside it is retired |
 | `assets/source/her-towel/` | Her towel-turban look (after the cabin's shower): PixelLab's "Towel turban" state of her character, `e2632c97-abd6-4f52-886f-ccf10b34b28d`; only the clips she uses in the cabin; built into `assets/sprites/her-towel.png` (the front still a row taller with its turban's top outline put back, `rotations/south-topped.png`; the turban's light blues grey, `grey_top`, the user, 2026-11-23). Her reading on the bed has a towel version, `bed-towel` (`assets/source/her/reading/`, cut by `tools/cut_reading.py`) |
 | `tools/estimate_skeleton.py` | PixelLab's skeleton estimate for PNGs (0.1 generations each): poses to give a new state of her character the exact motion of an existing clip |
@@ -1224,6 +1224,25 @@ Lessons learned (2026-11-29, deck 5 filled: part 11's third round, `docs/part-11
   `src/world/people.js`): 0.2 back in depth put the pantry's plate across the waiter's head.
 - **A sweep stops at her landing:** run on, she met the next thing along the deck and every take-off read as a hit.
   And its run-up fits the place (`--run`): a door or a neighbour 2 m off is not the thing swept.
+
+Lessons learned (2026-11-29, the porter's gags after the user's play, F1):
+
+- **A gag that puts her on a thing from her feet reads as her getting on it** (the user: "it looks like she is hopping
+  on them on purpose by herself"): from the floor she went down (a crouch) or straight up before she was on the bags,
+  and a new lead-in from her run was "a bit better, but it still looks weird". On her feet the usual falls; she ends on
+  a thing only when a jump takes her there.
+- **Never down and then up** (the user: "it never works visually"), and no pause: a hit in the air is met where she is
+  and she goes one way into her pose. A hit that waits for her feet to sink under a thing's fair height (the hop's
+  rule), or for her landing, shows her inside the thing first: the game looks along her jump (`People.ahead`) and
+  catches her at the thing's top while she is still over it, the same jumps caught as before (a sweep of take-offs
+  with it and without: 8 of 17 clear either way).
+- **A flag read by a rule it was not set for:** `busy`, set by a gag on the person it plays with, is "out of her way"
+  to the wash at rest, and the porter faded in his own gag. When a rule reads another system's flag, list who sets it.
+  (The jogger's two gags the same: left for deck 6's step, the user.)
+- **A window in play that is a twentieth of a second wide is tested by distance, not by time** (a jump begun too late
+  into the bags' front: the take-off when her middle is 30 px from the cart's).
+- **A text-mode write on Windows turns every line end** (`Path.write_text` made three LF files CRLF): bytes in,
+  bytes out.
 
 Lessons learned (2026-11-29, the galley's floor):
 

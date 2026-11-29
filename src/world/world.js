@@ -2648,8 +2648,9 @@ export class World {
             if (t.fright === 'waiter') this.people.steady(person);
         } else if (t.kind === 'scare') {
             if (!s.holding) sfx.at(person.x, person.y).hey();
-            // (The porter's cart: who is in it, for her gag with him, 8a to 8d; the jogger, for 9b.)
-            const id = s.scareContact(person.x, t.fright, { ...how, ride: t.fright === 'cart' || t.fright === 'jogger' ? { person } : null });
+            // (The porter's cart: who is in it, for her gag with him, 8a to 8d; the jogger, for 9b. `part`: in a jump, the part of him she met:
+            // his bags have a top she can come down on.)
+            const id = s.scareContact(person.x, t.fright, { ...how, ride: t.fright === 'cart' || t.fright === 'jogger' ? { person, part: person.partHit ?? null } : null });
             // (The waiter steadies his tray as she bounces off him.)
             if (id && t.fright === 'waiter') this.people.steady(person);
         }

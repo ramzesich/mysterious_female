@@ -1724,7 +1724,7 @@ full; "Tamed by" below names the main ones.)
 | Hazard | Where | How it gets her | The tell | The response | Tamed by | Fright |
 |---|---|---|---|---|---|---|
 | The robot vacuum | Deck 4's corridor; the mid-cleanup cabin on deck 9 | Contact | Its hum, its path | Jump over, wait in a doorway | The lunge sends it spinning | "Іііі!" (built) |
-| The luggage cart | The gangway lobby | Contact | The porter pushing | Hop it | The cry: he stands aside; the lunge: his cart rolls off | Bumped |
+| The luggage cart | The gangway lobby | Contact | The porter pushing | Hop it | The cry: he stands aside; the lunge: his cart rolls off | Bumped: on her feet the usual falls; a jump that meets his bags ends on them (draped facing him, or sat and wheeled on), 2026-11-29 |
 | The waiter | The Four Seasons' doorway | A bump spills her tray | His loop | Step round, hop | The cry: he freezes, she passes with her tray | None (a spill) |
 | The delivery robot | Deck 6's forward cabins | An obstacle that stops and waits | Its beep | Hop onto it and ride, or pass it at a door | | None |
 | The jogger | The promenade | Contact | The JOGGING lane's arrows, his footfalls | Hop him; keep to the WALKING lane | The cry: he jogs on the spot; the lunge: spun round | Bumped |

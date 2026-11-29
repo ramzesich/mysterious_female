@@ -352,9 +352,19 @@ HER_MISHAPS = {
         # (the game's cart pasted back under her in frames 1 to 5, the generator's flying bag taken
         # out: `cart-start/fix8c.py`). 8b and 8d are her alone (the world's cart and porter stay):
         # pushed back and sat down; bounced off his back and sat down; sitting, by each frame's lowest row.
-        "cart-drape": [(f"cart-drape/{i}.png", 115) for i in range(3, 9)],
         "cart-kick": [(f"cart-drape/{i}.png", 115) for i in range(5, 9)],
-        "cart-sit": [(f"cart-sit/{i}.png", 115) for i in range(1, 9)],
+        # (F1, the user's play, 2026-11-29: on her feet "it looks like she is hopping on them on purpose by herself";
+        # then, of new lead-ins from the floor: "Let's do the floor gags our usual floor gags, as with others. And only
+        # the jumps will end on top ... Don't make her go down and then up, it never works visually. Don't do pauses
+        # there either." So the old lead-ins from her standing (`cart-drape/` 3 and 4, `cart-sit/` 1 to 5) are no
+        # longer built, and only a jump onto the bags plays these: `cart-kick`, draped over them, where she comes down
+        # on them facing him; `cart-land-drape`, two frames before it where she meets their front going up (hung on
+        # the stack, her legs swinging up behind her); `cart-land-sit`, where she comes down on them with her back to
+        # him: on her bottom on the top bag, her legs out, then sat with it on her lap (its last three the old clip's).
+        # The new frames: PixMiniMax toward the old clips' own frames, the game's cart laid back in each
+        # (`cart-start/starts2.py`, `fix_f1.py`; `cart-drape-run/`, `cart-sit-back/`).)
+        "cart-land-drape": [(f"cart-drape-run/{i}.png", 115) for i in (1, 2)],
+        "cart-land-sit": [(f"cart-sit-back/{i}.png", 115) for i in range(3, 9)],
         "cart-push": [(f"cart-push/{i}.png", 117 if i < 8 else "feet") for i in range(1, 9)],
         "cart-bounce": [(f"cart-bounce/{i}.png", 117 if i < 6 else "feet") for i in range(3, 9)],
         # The breakfast stewardess's tray (10a, 10b; 2026-11-17), her alone (the world's stewardess
@@ -396,7 +406,7 @@ HER_MISHAPS = {
     # picture) on the cell's middle.
     # The cart's: its middle (8a, 8c), or 18 px behind hers (8b, 8d: her middle is column 86, room
     # kept for her falling back).
-    "middle": {"paper-behind": 36, "paper-front": 28, "cart-drape": 70, "cart-kick": 70, "cart-sit": 52,
+    "middle": {"paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
                "cart-push": 68, "cart-bounce": 68,
                "tray-sit": 108, "trolley-trip": 96,
                # (Her middle is column 48, as in her dazed clip; the dog reaches to 105: the cell's

@@ -442,7 +442,11 @@ PEOPLE = {
                        # the whole box a hop over him was "very hard", caught in mid air); px from his middle the way he
                        # faces, and px up. Swept: a full hop at him walking at her clears from 9 of 17 take-offs, 4
                        # before; at him standing 5, none before; from behind none, he turns at his loop's end.)
-                       touch_parts=[(-4, 4, 44), (15, 34, 36)],
+                       # (A part's fourth number: its top, px up, where she can come down on it. Over the bags in
+                       # a jump that is going to be caught, by them or by the man past them, she is caught there and
+                       # then, at their top, not sunk into them or into him; the user, 2026-11-29: "Don't make her go
+                       # down and then up". The same take-offs clear as before: 8 of 17 at him walking at her.)
+                       touch_parts=[(-4, 4, 44), (15, 34, 36, 54)],
                        carry=[("luggage-trolley", 24, 0, False), ("suitcases", 24, 29, False)]),
     "npc_officer": dict(at=(4, 65.6), who="officer", face=1, idle="idle",
                         bubble=("tray", "!card:deck", None, 4)),

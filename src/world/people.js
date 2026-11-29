@@ -603,16 +603,47 @@ export class People {
         return true;
     }
 
+    // Her jump as it is going now, against their parts, he walking on as he is: whether she will meet one within a
+    // second (`hit`), and where her middle is from his in a sixtieth of a second (`x`).
+    ahead(p, her) {
+        const t = p.touch, walking = p.walk && this.scene.time.now >= (p.pausedUntil ?? 0);
+        const vx = her.body.velocity.x - (walking ? p.dir * p.walk.v * 48 : 0);
+        const g = this.scene.physics.world.gravity.y + her.body.gravity.y;
+        let x = her.x - p.x, up = p.y - her.y, vy = -her.body.velocity.y;
+        const next = x + vx / 60;
+        for (let i = 0; i < 60; i++) {
+            x += vx / 60;
+            vy -= g / 60;
+            up += vy / 60;
+            if (up <= 6) return { hit: false, x: next };
+            for (const [a, b, h] of t.parts) {
+                if (x >= Math.min(p.dir * a, p.dir * b) && x <= Math.max(p.dir * a, p.dir * b) && up < h) return { hit: true, x: next };
+            }
+        }
+        return { hit: false, x: next };
+    }
+
     // Her body against theirs (and their cart's): `touch.w` wide round them (shifted ahead by
     // `touch.dx` the way they face), `touch.h` tall; over it she is clear.
     touching(p, her) {
         const t = p.touch;
         // (Her feet off the floor and the figure's parts known: only her middle among them counts, each part to its own
         // height, so that a hop over them is fair by what is drawn: the porter and his heap of bags.)
+        p.partHit = null;
         if (t.parts && her.y < p.y - 6) {
-            return t.parts.some(([a, b, h]) => {
-                const x0 = p.x + p.dir * a, x1 = p.x + p.dir * b;
-                return her.x >= Math.min(x0, x1) && her.x <= Math.max(x0, x1) && her.y > p.y - h;
+            return t.parts.some((part) => {
+                const [a, b, h, top] = part;
+                const x0 = p.x + p.dir * a, x1 = p.x + p.dir * b, lo = Math.min(x0, x1), hi = Math.max(x0, x1);
+                if (her.x < lo || her.x > hi) return false;
+                if (her.y > p.y - h) { p.partHit = part; return true; }
+                // (A part with a top, the porter's bags: over it in a jump that is going to be caught, by it or by a
+                // part past it (`ahead`), she is caught here, as she comes down to its top or is about to leave it,
+                // not sunk into anything: the same jumps caught as before, the user's fair hop, each a little sooner.)
+                if (!top || her.y <= p.y - top - 14) return false;
+                const go = this.ahead(p, her);
+                if (!go.hit || (her.body.velocity.y < 0 && go.x >= lo - p.x && go.x <= hi - p.x)) return false;
+                p.partHit = part;
+                return true;
             });
         }
         const cx = p.x + p.dir * (t.dx ?? 0);

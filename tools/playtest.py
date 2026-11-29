@@ -7131,13 +7131,56 @@ def touch(b, pid, floor, route, face, v, his_dir, walking):
 
 
 def scenario_mishaps__porter(b):
-    """The porter and his cart (deck 4): 8a she runs into the cart, 8b it pushes into her front, 8c it
-    reaches her back, 8d she runs into his back."""
+    """The porter and his cart (deck 4). On her feet, the usual falls (the user, 2026-11-29: "Let's do the floor gags
+    our usual floor gags, as with others. And only the jumps will end on top"): 8a she runs into the cart and bounces
+    off it, 8b it pushes into her front, 8c it reaches her back and she trips forward (the built fall), 8d she runs
+    into his back. In a jump that meets his bags she ends on them at once: coming down on them facing him, draped (the
+    loop alone); going up into their front, the two frames before it; her back to him, sat on them and wheeled on. His
+    cart stands where it stood, and he keeps his colours through his gag."""
     b.open("?play&at=deck4")
     ok = True
-    for want, face, v, his, walking, clip in [("8a", 1, 120, -1, False, "^gag-cart-drape"), ("8b", 1, 0, -1, True, "^gag-cart-push"),
-                                               ("8c", -1, 0, -1, True, "^gag-cart-sit"), ("8d", 1, 120, 1, False, "^gag-cart-bounce")]:
+    P = f"{MS}.world.people.byId.haz_porter"
+    for want, face, v, his, walking, clip in [("8a", 1, 120, -1, False, "^gag-cart-bounce"), ("8b", 1, 0, -1, True, "^gag-cart-push"),
+                                               ("8c", -1, 0, -1, True, None), ("8d", 1, 120, 1, False, "^gag-cart-bounce")]:
         ok &= both(b, f"the porter ({want})", lambda: touch(b, "haz_porter", D4, "inside", face, v, his, walking), want, clip)
+    seen = {}
+
+    def jump(dx, keys, face, after, near=None):
+        """He at the middle of his beat, coming forward; she `dx` px from him, `keys` held, Space after `after` s, or
+        (`near`) when her middle is that many px from his cart's."""
+        x0 = b.eval(f"({P}.walk.a + {P}.walk.b) / 2")
+        b.eval(f"(p => {{ p.x = {x0}; p.dir = -1; p.pausedUntil = {MS}.time.now + 600000; {MS}.world.people.place(p); {MS}.world.touchCool = 0; }})({P})")
+        b.teleport(x0 + dx, D4)
+        wait(0.6)
+        b.eval(f"{MS}.player.setFlipX({'true' if face < 0 else 'false'}); {P}.pausedUntil = 0; {MS}.lastMishap = null;")
+        for k in keys:
+            b.key(k, True)
+        t0 = now()
+        while near is not None and now() - t0 < 3 and b.eval(f"{P}.x - 24 - {MS}.player.x") > near:
+            wait(1 / 60)
+        if near is None:
+            wait(after)
+        b.key("space", True)
+        t0 = now()
+        cart = None
+        while now() - t0 < 2.5 and not b.eval(f"!!{MS}.lastMishap"):
+            # (Where his cart stands, the frame before the hit.)
+            cart = b.eval(f"{P}.x")
+            wait(1 / 60)
+        for k in list(keys) + ["space"]:
+            b.key(k, False)
+        wait(0.4)
+        seen.update(cart=cart, after=b.eval(f"{P}.x"), wash=b.eval(f"{P}.washK ?? 0"), mode=b.eval(f"{MS}.mode"),
+                    up=b.eval(f"{MS}.scareFrom && {D4} - {MS}.scareFrom.y"))
+
+    ok &= mishap_hit(b, "a jump down onto his bags, facing him", 0, lambda: jump(-140, ["right"], 1, 0.0), "8a", "^gag-cart-kick")
+    ok &= check(not any(c == "gag-cart-land-drape" for c in b.eval("window.__clips")) and seen["up"] > 36,
+                "draped over them at once, caught at their top (her feet over 36 px), no frame before it", (b.eval("window.__clips"), seen))
+    ok &= check(abs(seen["after"] - seen["cart"]) < 1.5 and seen["wash"] == 0, "his cart where it stood, he in his colours", seen)
+    ok &= mishap_hit(b, "a jump up into his bags' front", 0, lambda: jump(-150, ["right"], 1, 0, near=30), "8a", "^gag-cart-land-drape")
+    ok &= check(abs(seen["after"] - seen["cart"]) < 1.5, "his cart where it stood", seen)
+    ok &= mishap_hit(b, "a hop as his cart comes up behind her", 0, lambda: jump(-52, [], -1, 0.05), "8c", "^gag-cart-land-sit")
+    ok &= check(seen["after"] < seen["cart"] - 5 and seen["wash"] == 0, "sat on them, he wheels her on with no stop, in his colours", seen)
     return ok
 
 
