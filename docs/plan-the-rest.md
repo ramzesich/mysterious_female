@@ -1484,8 +1484,12 @@ a person, a mover, a pickup's glint as its pickup's; the outside's never) and th
 closed, at that moment; a spot that sets off a scene is noted and the page loaded again; a shape with nothing drawn is
 skipped (the bridge's alarm wash at rest; it lights only at deck 10's own height); allowed only the livery and deck 11's
 pool tanks' ladders, hatch and drain (seen while deck 11 is open, never from deck 10). Its list now: the two real cases
-alone. Then, once they are mended, it runs empty and goes into the rules (`CLAUDE.md`, the fill method's checks). **After it**, as before: the user's word on
-decks 4 and 5 and their analysis (the Design session is on it), then step 4.
+alone. Then, once they are mended, it runs empty and goes into the rules (`CLAUDE.md`, the fill method's checks). **No
+fix comes of the check by itself** (the user, 2026-11-30: "I want an explicit strict rule that forbids automatic fixes based
+on the check. I have to see it and approve it first"): whatever it lists is shown to the user, with its picture and what a
+fix would change, and is mended only on the user's word for that fix; its `ALLOWED` and its rules likewise. The two mends
+above are shown so before they are made. **After it**, as before: the user's word on decks 4 and 5 and their analysis (the
+Design session is on it), then step 4.
 
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
 order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the user plays from the start to near-catch

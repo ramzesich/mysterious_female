@@ -212,6 +212,12 @@ of each:
    a speaker stack, a checkpoint's door in a window wall are wrong whichever is drawn on top
    (the user, 2026-11-14: the stage door and its plate on the speakers). This one is checked by
    rule, not by eye: `python tools/check_overlaps.py` must list nothing.
+10. **Nothing shows through the ship's closed side:** `python tools/check_layers.py [--shots] [decks]` (she stood on
+   every deck every 6 m, inside, outside and in every room; what is drawn over the side and lies on a deck she is not on).
+   **No fix is ever made because it listed something** (the user, 2026-11-30: "I want an explicit strict rule that
+   forbids automatic fixes based on the check. I have to see it and approve it first"): each thing it lists is shown to
+   the user with its picture and what the fix would change, and mended only on their word for that fix; its `ALLOWED`
+   and its rules are changed on their word too, never to make the list empty.
 
 Tools: `Browser.close_up()` in `tools/playtest.py` (a spot enlarged, a deck cut open while she is
 elsewhere); `python tools/shoot_people.py [ids]` (every person in place, tiled);
