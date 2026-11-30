@@ -6227,3 +6227,14 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - **Approved:** the housekeeper in the game ("all good"); the numbers go to the Design session. Merged to `main`.
 - **Tests:** `deck4.fill`, `loads.pills`, `eaters`, `boot` pass. **Generations:** none. **Next:** step 5, deck 6, when
   the Design session has looked at the numbers.
+
+## The people in her way: the rules written down (2026-11-30)
+
+- **The user:** "carefully inspect all of our rounds of work on walking NPC's: tangerines and bounces. Come up with a
+  clearly defined ruleset"; then, of the four points left open: the porter keeps his fingers over the fruit ("he is
+  approved, leave him"); people standing about only look at a tangerine ("The look is enough"); the porter eats by the
+  wall ("Yes, keep"); telling who is passable is the wash of step 2b ("Closed"); "Place the rule where it would work for
+  you, without me reminding you of the rule".
+- **Written:** `docs/people-rules.md` (A to G, 28 rules: the tangerine's reactions, the eating clip, the fruit in the
+  hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
+  code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.

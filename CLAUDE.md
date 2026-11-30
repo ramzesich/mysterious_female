@@ -143,6 +143,11 @@ back to us, the outside view, back on a movement key); a door's hand that takes 
 - No death: failures are "scares" (run off, long fall out of frame, life ring overboard). Never use
   the word death, in code or on screen.
 - Nothing floats: every object rests on or hangs from something plausible.
+- **The people in her way follow `docs/people-rules.md`** (the user, 2026-11-30): who eats a thrown tangerine, who
+  turns their back, pockets, hops or looks; how an eating clip is made (a holding pose, a clip pinned from it back to
+  it, the hand traced, the fruit over it, three bites, the eaters' wash); who bounces her and when (only coming at them,
+  never walked into standing, the guards), which gag (10f; the spin only for a runner or the lamp), and how a hop clears
+  them. Read it before making or placing anyone in her way or any eating clip.
 - **Doors and walls across a deck stop whatever moves, not only her** (the user, 2026-11-17;
   docs/plan-three-uses.md §1.8): a moving thing stops short of a door's face (`stopShort`,
   `spanOn` in the ship scene), never on it; a person walking a loop opens a door with no lock and

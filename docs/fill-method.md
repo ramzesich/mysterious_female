@@ -77,6 +77,9 @@ list, **"the user's corrections"**: each in their words, the thing it was made o
 elsewhere, and what was offered and answered. Under them the user's words as given, then for each walk what was decided, measured, changed and
 spent.
 
+**Anyone made or placed in her way** (a walker, a stander, an eater) **is built by `docs/people-rules.md`**: their
+tangerine reaction, their eating clip, their bounce and the gag it plays, their hop's sweep.
+
 **1. The tools, before the first thing** (half a day; they pay for themselves on the first walk):
 
 - `tools/check_corridors.py` made the measure (§7f's test 1): each stretch in the order she walks it, the things in
