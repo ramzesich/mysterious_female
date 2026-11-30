@@ -1477,8 +1477,14 @@ check's to learn:** the theatre's rival on the lamp (near-catch 3's set, shown 2
 check set the scene off on deck 6 and moved her to deck 7 mid-scene, which play cannot do (she is held there to its end):
 the check must not start scenes; from the walkway the open promenade below is outside seen from outside (and the other way
 round); deck 11's pool hatch and drain (its own deck's tank), deck 11's open terrace's gull, the funnel's windsock; to
-confirm: a dark rectangle at deck 10's forward end (34 m) and a railing's foot at deck 7's stern (254 m). Then the check
-runs empty and goes into the rules (`CLAUDE.md`, the fill method's checks). **After it**, as before: the user's word on
+confirm: a dark rectangle at deck 10's forward end (34 m) and a railing's foot at deck 7's stern (254 m). **The check
+taught, the same day (the user: "maybe we should update the check taking into consideration the false positives that it
+found?"):** by how things are made, not by names: a picture counts if its owner is of an inside place (a corridor's thing,
+a person, a mover, a pickup's glint as its pickup's; the outside's never) and the ship's side tile under it is drawn,
+closed, at that moment; a spot that sets off a scene is noted and the page loaded again; a shape with nothing drawn is
+skipped (the bridge's alarm wash at rest; it lights only at deck 10's own height); allowed only the livery and deck 11's
+pool tanks' ladders, hatch and drain (seen while deck 11 is open, never from deck 10). Its list now: the two real cases
+alone. Then, once they are mended, it runs empty and goes into the rules (`CLAUDE.md`, the fill method's checks). **After it**, as before: the user's word on
 decks 4 and 5 and their analysis (the Design session is on it), then step 4.
 
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the

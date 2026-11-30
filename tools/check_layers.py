@@ -29,29 +29,43 @@ STEP = 6            # m between the spots she stands at
 # Meant: (a texture key or frame name's start, the reason).
 ALLOWED = [
     ("livery:", "the ship's livery is painted on its side: drawn over the side by design"),
-    ("shipart:life-ring", "the promenade's life rings hang outside the ship's side, on its rail"),
-    ("shipart:door-deck", "the promenade's doors into the ship are seen from outside"),
-    ("shipart:rope-barrier", "the promenade's MAINTENANCE rope stands outside"),
-    ("sign:rope:", "its card, on the rope outside"),
+    ("pool-ladder-low", "deck 11's pools' tanks hang below its floor, into deck 10's height: seen while deck 11 is open, never from deck 10 (the tank is deck 11's)"),
+    ("pool-hatch", "the same tank's hatch"),
+    ("pool-drain", "the same tank's drain"),
 ]
 
 DUMP = r"""JSON.stringify((() => {
-    const s = window.__ship, v = s.cameras.main.worldView, out = [];
-    const EXT = 8.6, ROOMDIM = 9 + 0.35;
-    const herDeck = s.deckOfY(s.player.y);
-    const room = (s.world.data.rooms || []).find(r => r.id === s.route);
-    const closed = d => (s.shellAlpha[String(d)] ?? 1) > 0.5;
+    const s = window.__ship, W = s.world, v = s.cameras.main.worldView, out = [];
+    const EXT = 8.6, ROOMDIM = 9 + 0.35, OUT = ['promenade', 'outside'];
+    const room = (W.data.rooms || []).find(r => r.id === s.route);
     const seen = o => { for (let q = o; q; q = q.parentContainer) if (!q.visible || q.alpha <= 0.05) return false; return true; };
-    const mine = new Set([s.player, s.bubble, s.alert, s.balconyPic, ...(s.world.carryBox?.items || [])].filter(Boolean));
-    // (What hangs on the outside of the ship's side, the game's own list of it: balconies, the promenade, the boats.)
-    const outside = new Set((s.shellSlopes || []).map(e => e.gfx));
+    const mine = new Set([s.player, s.bubble, s.alert, s.balconyPic, ...(W.carryBox?.items || [])].filter(Boolean));
+    // (Whose each picture is, and on which route: a thing's, a person's, a mover's (its own fields, a level or two down);
+    // what hangs on the outside of the side, the game's own list of it, is the outside's.)
+    const own = new Map();
+    const tag = (o, route) => { if (o && typeof o === 'object' && o.scene && !own.has(o)) own.set(o, route); };
+    const deep = (x, route, n = 0) => { if (!x || n > 2) return; if (x.scene && x.type) return tag(x, route);
+        if (Array.isArray(x)) return x.forEach(y => deep(y, route, n + 1));
+        if (typeof x === 'object' && x.constructor === Object) Object.values(x).forEach(y => deep(y, route, n + 1)); };
+    for (const e of s.shellSlopes || []) tag(e.gfx, 'outside');
+    for (const t of W.things) (t.items || []).forEach(i => tag(i, t.route));
+    for (const p of W.people.list) { tag(p.sprite, p.route); (p.items || []).forEach(i => tag(i, p.route)); }
+    for (const m of W.movers) { const route = m.route ?? m.def?.route ?? 'inside';
+        for (const x of Object.values(m)) if (x !== W && x !== s && x !== m.def) deep(x, route); }
+    // (A pickup's glint is its pickup's: the bell gull's collar, the walkway's lifejacket box.)
+    for (const g of W.glints || []) if (own.has(g.img)) tag(g.spark, own.get(g.img));
+    // (The ship's side drawn, closed, at a point now: a tile of it that a deck's cut-away fades, at full.)
+    const closedAt = (x, y) => { const t = s.exteriorLayer.getTileAt(Math.floor(x / 16), Math.floor(y / 16));
+        return !!t && s.cutIds.has(t.index) && t.alpha > 0.5; };
     const name = o => o.type === 'Text' ? 'text:' + String(o.text).slice(0, 24)
         : o.texture ? (o.texture.key === '__DEFAULT' || o.texture.key === '__MISSING' ? o.type : o.texture.key + (o.frame && o.frame.name !== '__BASE' ? ':' + o.frame.name : '')) : o.type;
     const walk = list => {
         for (const o of list) {
             if (o.list && o.type !== 'Text') { if (o.visible !== false) walk(o.list); continue; }
-            if (o.type === 'Graphics' || o.hlCopy || mine.has(o) || outside.has(o) || o.scrollFactorX === 0 || !o.getBounds) continue;
-            if (!(o.depth > EXT) || !seen(o)) continue;
+            if (o.type === 'Graphics' || o.hlCopy || mine.has(o) || o.scrollFactorX === 0 || !o.getBounds) continue;
+            if (!(o.depth > EXT) || !seen(o) || OUT.includes(own.get(o))) continue;
+            // (A shape with nothing drawn: the bridge's alarm wash at rest, transparent until the alarm sounds.)
+            if (o.isFilled !== undefined && !(o.isFilled && o.fillAlpha > 0.02) && !(o.isStroked && o.strokeAlpha > 0.02)) continue;
             let b;
             try { b = o.getBounds(); } catch (e) { continue; }
             if (!b.width || !b.height || b.right < v.x || b.left > v.right || b.bottom < v.y || b.top > v.bottom) continue;
@@ -59,14 +73,11 @@ DUMP = r"""JSON.stringify((() => {
                 // (In a room: over its dim, outside the room's own picture.)
                 const inside = b.centerX > room.x0 && b.centerX < room.x0 + room.width && b.bottom > room.floor - 150 && b.top < room.floor + 4;
                 if (o.depth <= ROOMDIM || inside) continue;
-                out.push([name(o), +o.depth.toFixed(3), Math.round(b.centerX), Math.round(b.bottom), 'room']);
+                out.push([name(o), +o.depth.toFixed(3), Math.round(b.centerX), Math.round(b.bottom), 'room', own.get(o) ?? '?']);
                 continue;
             }
-            const d = s.deckOfY(b.bottom - 2) ?? 'hull';
-            if (d === herDeck || !closed(d)) continue;
-            // (Reaching up into her own deck, a thing of hers that hangs below its floor: deck 11's pool ladders.)
-            if (s.deckOfY(b.top + 2) === herDeck) continue;
-            out.push([name(o), +o.depth.toFixed(3), Math.round(b.centerX), Math.round(b.bottom), d]);
+            if (!closedAt(b.centerX, b.centerY)) continue;
+            out.push([name(o), +o.depth.toFixed(3), Math.round(b.centerX), Math.round(b.bottom), s.deckOfY(b.bottom - 2) ?? 'hull', own.get(o) ?? '?']);
         }
     };
     walk(s.children.list);
@@ -102,10 +113,13 @@ def main():
     b = P.Browser(stepped="--real" not in sys.argv)
     rows, seen = [], set()
     try:
-        b.open("?reset&play&cards=all")
-        b.wait(0.5)
-        # (Untouchable, so that no hazard sends her off: the check is of what is drawn, not what happens.)
-        b.eval("window.__ship.scareContact = () => null")
+        def fresh():
+            b.open("?reset&play&cards=all")
+            b.wait(0.5)
+            # (Untouchable, so that no hazard sends her off: the check is of what is drawn, not what happens.)
+            b.eval("window.__ship.scareContact = () => null")
+        scenes = []
+        fresh()
         places = list(spots(decks))
         rooms = json.loads(b.eval("JSON.stringify((window.__ship.world.data.rooms || []).map(r => [r.id, r.deck, r.x0, r.floor, r.width]))"))
         for rid, rdeck, x0, floor, width in rooms:
@@ -119,13 +133,19 @@ def main():
                 x, y = r[2] + r[4] / 2, r[3]
             b.eval(f"window.__ship.spawnAt({{x: {x}, y: {y}, route: '{route}'}})")
             b.wait(0.5)
+            if b.eval("window.__ship.mode") != "play":
+                # (A scene set off here: noted, and the page loaded again rather than carry her out of it mid-scene,
+                # which play cannot do: the theatre's rival on his lamp showed through deck 6 from deck 7 that way.)
+                scenes.append((d, m, route))
+                fresh()
+                continue
             for k in range(2):
                 if k:
                     b.wait(1.2)
                 st = b.eval("[window.__ship.mode, window.__ship.route]")
                 if st[1] != route:
                     break
-                for name, depth, cx, cy, deck in json.loads(b.eval(DUMP)):
+                for name, depth, cx, cy, deck, owner in json.loads(b.eval(DUMP)):
                     if allowed(name):
                         continue
                     key = (name, round(cx / 48), deck)
@@ -140,6 +160,8 @@ def main():
             where = f"over the room's dim" if deck == "room" else f"deck {deck:2}"
             print(f"{where:20} {mm:6.1f} m  {name}  (depth {depth})   seen from deck {d} {route} at {m:.1f} m")
         print(len(rows), "seen through")
+        for d, m, route in scenes:
+            print(f"  (a scene starts at deck {d} {route} {m:.1f} m: not looked at there)")
         if "--shots" in sys.argv and rows:
             from PIL import Image, ImageDraw
             import walk as W
