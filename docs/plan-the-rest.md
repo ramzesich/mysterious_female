@@ -1465,6 +1465,22 @@ allowed list with reasons; it must list nothing, run at the end of every step th
 `check_overlaps.py`; `CLAUDE.md`'s rules and the fill method's checks say so); its first run over the whole ship, every
 older case shown to the user before it is mended.
 
+**Its first run (2026-11-30), and the step it makes next (the user: "Let's add those to the plan as the next step, pushing
+further what comes after").** `tools/check_layers.py` built (uncommitted at first, then with this step): she stood on
+every deck every 6 m, on the promenade and the walkway, in every room; 46 things listed, shown to the user with a picture
+each, nothing changed (the user: "This check was supposed to serve us further in the plan, not to change anything
+built"). **Two are real, and are the next step** ("they have to be fixed properly, but also not breaking how they actually
+work and look when we're there"): (1) deck 4's two racks of uniforms (137.0 and 138.2 m, drawn over her layer) seen through
+the closed side from deck 5; (2) the party's balloons on deck 8 (about 70 m) seen through it from deck 7. Each kept to its
+own deck's cut-away, looked at after from its deck, from the deck above and below, and in its gag. **The rest are the
+check's to learn:** the theatre's rival on the lamp (near-catch 3's set, shown 2 s of the scene) appeared only because the
+check set the scene off on deck 6 and moved her to deck 7 mid-scene, which play cannot do (she is held there to its end):
+the check must not start scenes; from the walkway the open promenade below is outside seen from outside (and the other way
+round); deck 11's pool hatch and drain (its own deck's tank), deck 11's open terrace's gull, the funnel's windsock; to
+confirm: a dark rectangle at deck 10's forward end (34 m) and a railing's foot at deck 7's stern (254 m). Then the check
+runs empty and goes into the rules (`CLAUDE.md`, the fill method's checks). **After it**, as before: the user's word on
+decks 4 and 5 and their analysis (the Design session is on it), then step 4.
+
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
 order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the user plays from the start to near-catch
 1 and back with the lunch. Then deck 6 (28, N2, 22, 29, N3, 30, and 33), and a stop. Then deck 7 (31, 23, 32) and

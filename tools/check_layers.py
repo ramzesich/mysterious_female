@@ -1,0 +1,166 @@
+"""What shows through the ship's closed side, found by rule in the running game (the user, 2026-11-30, of deck 4's pillow
+fight seen from deck 5: "The pillow is visible through the hull. We need to have some rule how we properly check the
+layering in all surrounding cases when we add/change something").
+
+The ship's side over a deck she is not on is drawn at the depth `exterior`; whatever is drawn deeper than that (over her
+layer: a thrown pillow, a spark, a popup) shows through it unless it fades with its deck's cut-away (`behindShell`) or is
+drawn only while she is on its deck. So she is stood on every deck, every few metres, inside and out, and in every room,
+and at each spot every visible picture or text over the side (`exterior`) that lies on a deck she is not on, while that
+deck's side is closed, is listed; in a room, whatever is drawn over the room's dim outside the room. Things meant are in
+ALLOWED, each with its reason. Run it at the end of every step that adds or moves anything (with check_overlaps.py); an
+empty list is the aim.
+
+    python tools/check_layers.py              the list: what, its deck and metres, where she stood
+    python tools/check_layers.py --shots      and a picture of each spot (layers-N.png in %TEMP%/bumbusik-playtest/)
+    python tools/check_layers.py 4 5          only those decks (and the rooms on them)
+
+Not seen by it: what is drawn as Graphics (bolts, rain, a rope's line; they have no bounds), and what shows only at a
+moment its clock does not reach while she stands there (each spot is looked at twice, 1.2 s apart).
+"""
+
+import json
+import sys
+
+import playtest as P
+from ship_layout import EXTENT, CREW_DECK, PLAYABLE
+from build_ship_map import floor_y
+
+STEP = 6            # m between the spots she stands at
+# Meant: (a texture key or frame name's start, the reason).
+ALLOWED = [
+    ("livery:", "the ship's livery is painted on its side: drawn over the side by design"),
+    ("shipart:life-ring", "the promenade's life rings hang outside the ship's side, on its rail"),
+    ("shipart:door-deck", "the promenade's doors into the ship are seen from outside"),
+    ("shipart:rope-barrier", "the promenade's MAINTENANCE rope stands outside"),
+    ("sign:rope:", "its card, on the rope outside"),
+]
+
+DUMP = r"""JSON.stringify((() => {
+    const s = window.__ship, v = s.cameras.main.worldView, out = [];
+    const EXT = 8.6, ROOMDIM = 9 + 0.35;
+    const herDeck = s.deckOfY(s.player.y);
+    const room = (s.world.data.rooms || []).find(r => r.id === s.route);
+    const closed = d => (s.shellAlpha[String(d)] ?? 1) > 0.5;
+    const seen = o => { for (let q = o; q; q = q.parentContainer) if (!q.visible || q.alpha <= 0.05) return false; return true; };
+    const mine = new Set([s.player, s.bubble, s.alert, s.balconyPic, ...(s.world.carryBox?.items || [])].filter(Boolean));
+    // (What hangs on the outside of the ship's side, the game's own list of it: balconies, the promenade, the boats.)
+    const outside = new Set((s.shellSlopes || []).map(e => e.gfx));
+    const name = o => o.type === 'Text' ? 'text:' + String(o.text).slice(0, 24)
+        : o.texture ? (o.texture.key === '__DEFAULT' || o.texture.key === '__MISSING' ? o.type : o.texture.key + (o.frame && o.frame.name !== '__BASE' ? ':' + o.frame.name : '')) : o.type;
+    const walk = list => {
+        for (const o of list) {
+            if (o.list && o.type !== 'Text') { if (o.visible !== false) walk(o.list); continue; }
+            if (o.type === 'Graphics' || o.hlCopy || mine.has(o) || outside.has(o) || o.scrollFactorX === 0 || !o.getBounds) continue;
+            if (!(o.depth > EXT) || !seen(o)) continue;
+            let b;
+            try { b = o.getBounds(); } catch (e) { continue; }
+            if (!b.width || !b.height || b.right < v.x || b.left > v.right || b.bottom < v.y || b.top > v.bottom) continue;
+            if (room) {
+                // (In a room: over its dim, outside the room's own picture.)
+                const inside = b.centerX > room.x0 && b.centerX < room.x0 + room.width && b.bottom > room.floor - 150 && b.top < room.floor + 4;
+                if (o.depth <= ROOMDIM || inside) continue;
+                out.push([name(o), +o.depth.toFixed(3), Math.round(b.centerX), Math.round(b.bottom), 'room']);
+                continue;
+            }
+            const d = s.deckOfY(b.bottom - 2) ?? 'hull';
+            if (d === herDeck || !closed(d)) continue;
+            // (Reaching up into her own deck, a thing of hers that hangs below its floor: deck 11's pool ladders.)
+            if (s.deckOfY(b.top + 2) === herDeck) continue;
+            out.push([name(o), +o.depth.toFixed(3), Math.round(b.centerX), Math.round(b.bottom), d]);
+        }
+    };
+    walk(s.children.list);
+    return out;
+})())"""
+
+
+def allowed(name):
+    return any(name.startswith(a) for a, _ in ALLOWED)
+
+
+def spots(decks):
+    """Where she stands: every deck, every STEP m along it (deck 3 its crew corridor), inside; the promenade and the boat
+    walkway outside; then every room, at its middle."""
+    for d in decks:
+        a, b = CREW_DECK["span"] if d == CREW_DECK["deck"] else EXTENT[d]
+        m = a + 2
+        while m < b - 1:
+            yield d, m, "inside"
+            m += STEP
+    for d in (6, 7):
+        if d in decks:
+            m = 102
+            while m < 230:
+                yield d, m, "promenade"
+                m += STEP
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    decks = [int(a) for a in args] or [CREW_DECK["deck"]] + PLAYABLE
+    b = P.Browser(stepped="--real" not in sys.argv)
+    rows, seen = [], set()
+    try:
+        b.open("?reset&play&cards=all")
+        b.wait(0.5)
+        # (Untouchable, so that no hazard sends her off: the check is of what is drawn, not what happens.)
+        b.eval("window.__ship.scareContact = () => null")
+        places = list(spots(decks))
+        rooms = json.loads(b.eval("JSON.stringify((window.__ship.world.data.rooms || []).map(r => [r.id, r.deck, r.x0, r.floor, r.width]))"))
+        for rid, rdeck, x0, floor, width in rooms:
+            if rdeck in decks:
+                places.append((rdeck, (x0 + width / 2 - 480) / 48, rid))
+        for n, (d, m, route) in enumerate(places):
+            if route in ("inside", "promenade"):
+                x, y = P.exact_x(m), floor_y(d)
+            else:
+                r = next(r for r in rooms if r[0] == route)
+                x, y = r[2] + r[4] / 2, r[3]
+            b.eval(f"window.__ship.spawnAt({{x: {x}, y: {y}, route: '{route}'}})")
+            b.wait(0.5)
+            for k in range(2):
+                if k:
+                    b.wait(1.2)
+                st = b.eval("[window.__ship.mode, window.__ship.route]")
+                if st[1] != route:
+                    break
+                for name, depth, cx, cy, deck in json.loads(b.eval(DUMP)):
+                    if allowed(name):
+                        continue
+                    key = (name, round(cx / 48), deck)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    rows.append((" ".join(name.split()), depth, (cx - 480) / 48, cy, deck, d, m, route, x, y))
+            if n % 40 == 39:
+                print(f"  ({n + 1} of {len(places)} spots)", flush=True)
+        rows.sort(key=lambda r: (str(r[4]), r[2]))
+        for name, depth, mm, cy, deck, d, m, route, x, y in rows:
+            where = f"over the room's dim" if deck == "room" else f"deck {deck:2}"
+            print(f"{where:20} {mm:6.1f} m  {name}  (depth {depth})   seen from deck {d} {route} at {m:.1f} m")
+        print(len(rows), "seen through")
+        if "--shots" in sys.argv and rows:
+            from PIL import Image, ImageDraw
+            import walk as W
+            tiles = []
+            for i, (name, depth, mm, cy, deck, d, m, route, x, y) in enumerate(rows):
+                b.eval(f"window.__ship.spawnAt({{x: {x}, y: {y}, route: '{route}'}})")
+                b.wait(0.6)
+                tile = W.snap(b).convert("RGB")
+                ImageDraw.Draw(tile).text((3, 3), f"{i}: {name} d{deck} {mm:.1f} m"[:70], fill=(255, 255, 0))
+                tiles.append(tile)
+            for n in range(0, len(tiles), 6):
+                part = tiles[n:n + 6]
+                sheet = Image.new("RGB", (2 * 480, ((len(part) + 1) // 2) * 270))
+                for i, tile in enumerate(part):
+                    sheet.paste(tile, ((i % 2) * 480, (i // 2) * 270))
+                out = P.OUT / f"layers-{n // 6}.png"
+                sheet.save(out)
+                print(out)
+    finally:
+        b.close()
+
+
+if __name__ == "__main__":
+    main()
