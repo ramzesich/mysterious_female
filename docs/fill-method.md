@@ -60,10 +60,14 @@ called a walk's preview a step and said "safe to compact" after it: "Nothing is 
 in the game with its link, which is the step's end. A commit at the preview keeps the work; "safe to compact" is said
 only at the step's end.
 
-**The steps of this round, each ending at the user's review in the game: six.** The tools (1; nothing in the game:
-ended at the user's check of the tools). Deck 5's walk (2), deck 6's (3), decks 7 and 10's (4): each its preview,
-build and play, a fix round part of the step. The buffet (5): its mock-up, build and play. The close (6). The numbered
-parts below (0 to 10) are the parts of the work, not the steps.
+**The steps of this round, each ending at the user's review in the game.** As first counted, six: the tools, deck
+5's walk, deck 6's, decks 7 and 10's, the buffet, the close. **Since 2026-11-30 the fill is for the whole ship**
+(`docs/plan-the-rest.md` §7f, "The fill for the whole ship"; the user: "The plan is for the whole ship"), and what is
+left is nine: the tools and the mend (the layering check, the housekeeper built once, the map refusing a doubled id,
+the measure made to count the outside routes, Champs and the atriums); deck 6; deck 7; deck 9's corridor and deck 8;
+deck 11 (the cafe with Washie, one mock-up); the hallways; deck 12; the bow's decks; the close. Each walk is its
+preview, build and play, a fix round part of the step. The numbered parts below (0 to 10) are the parts of the work,
+not the steps.
 
 ## The steps
 
@@ -110,6 +114,10 @@ her, on the walk's strip. Measured there, before any generation: its height agai
 (a standing thing 25 px at the most with a flat top; a low one 16 by 23 px or 12 by 28), its span on the floor, the
 free floor each side.
 
+**A new person or a new gag is first shown moving, before any art** (added 2026-11-30): flat shapes at their size on
+the game's own screen, a few seconds as a GIF, its tell and its hit in it. Two of deck 4's eight ideas were approved in
+words and replaced by the user once seen moving, their art already made.
+
 **4. Make the art** (PixelLab freely, as the standing rules have it). Two or three looks where the look is open, one
 where the plan fixes it. Each checked before it is shown: frame by frame for a clip; a person's head against the ruler
 (`check_people.py --heads`) before any clip of theirs; at the game's size in its place, not only enlarged; beside what
@@ -122,7 +130,10 @@ stands round it for its wash; every other copy of the same kind of thing in sigh
 - every choice that is the user's, numbered, each with its picture and with what would be taken if they say nothing:
   a look of two or three, a place where two are sensible, a pace where it is a matter of feel (as a GIF);
 - **anything that goes beyond the plan, in a line of its own**, with its rough;
-- what was moved from the plan's metres, and why.
+- what was moved from the plan's metres, and why;
+- **the lamps along the walk, and where each new hit sends her** (added 2026-11-30: one checkpoint, the lamp she
+  passed last; two lamps 13.6 m apart and 125 m with none were both corrected on decks 4 and 5);
+- anything of a new kind of place as a mock-up beside the old kind (a lamp at a door across the deck).
 
 Letters and numbers are never shared between two choices. Before a question is asked, the game is looked at for its
 answer.
@@ -143,7 +154,14 @@ and a thrown tangerine, a start place for each new spot, the tests' cases.
   recorded; forward and back; with each load whose way it is; once again after a hit by each new thing (where she
   comes back, and what she meets on the way back); once after a reload. Then the strips are read whole, each thing's
   row in the plan beside them: whatever differs from the plan is mended or goes into the stop's message.
-- The scenarios the walk touches, `check_overlaps.py`, `check_corridors.py`, `boot`. Never the whole suite unasked.
+- The scenarios the walk touches, `check_overlaps.py`, `check_corridors.py`, `tools/check_layers.py` once it is built
+  (the user, 2026-11-30: "We need to have some rule how we properly check the layering in all surrounding cases when we
+  add/change something"), `boot`. Never the whole suite unasked.
+- **A pair made together is played as a pair** (added 2026-11-30): what the pairing promises is measured (the vacuum
+  could not overrun her at the rack until it was sped up).
+- **Every new mover is met with each of her tools in each of its states** (added 2026-11-30): her cry, her dash, a
+  thrown tangerine and a load, while it walks, stops at a door, turns, eats (the housekeeper "splits in two" when hit
+  by a tangerine: she had been built twice, and the map's build refuses a doubled id since).
 
 **8. One play stop for the walk.** One message:
 
@@ -193,6 +211,20 @@ the merge and the push on the user's word.
 | 24 | No telling who is in her way | "No distinction between the NPC's that are passable and the NPC's that are not" | Until the user has chosen a way (part 11's round 3, step 2b): each preview says of every person shown whether she can walk through them |
 | 25 | A walk plays faster or slower than the figure moves | "The walk animation of the people you added looks faster than their actual movement" | The planted foot's slide a frame, measured in the clip; frames a second times that is the speed it moves at |
 | 26 | Behind something on the wall in one of its states | "the sign on the wall started to show through his head" | Row 4's shot in every state the thing has (aside, startled, eating), by each door plate and sign on its round |
+| 27 | A preview that makes no sense | "Inspect each one of the gifs that you gave me, carefully. And tell me if they make sense to you" | Every GIF made on the game's own screens and read whole, frame by frame, before it is shown |
+| 28 | A stop with no reason | "when they stop and face the door, the door has to slightly open and close, for it to make sense" | Every stop of a walker has its reason in the picture: a door that opens a little, a poster, a shelf, a table, a rail |
+| 29 | A picture of the ship that is made up | "just verify that the central section of the map is approximately accurate" | Whatever a picture shows of the ship is drawn from `tools/ship_layout.py`, not from memory |
+| 30 | A gag's seat off the floor | "all the sit-down gags should end at the same ground level" | Every new gag's seat row measured against the built sit (`sits`) |
+| 31 | A pair that does not meet | "the vacuum still cannot overrun her" | Step 7: a pair made together is played as a pair, its catch measured |
+| 32 | Seen through the hull from another deck | "The pillow is visible through the hull" | `tools/check_layers.py`; until it is built, her on the deck above and below, inside and outside, at that metre |
+| 33 | Lamps too close, or too far apart | "remove one of those two lamps from deck 4 and place it on deck 5" | Step 5: the lamps along the walk at the preview, and where each new hit sends her |
+| 34 | People who do not answer a tangerine | "If almost nobody reacts, why would we need them at all" | The people's basic rule (§7f): each new person's answer to a tangerine shown at the preview |
+| 35 | A new one built on another logic than the approved ones | "Check carefully, how the currently approved eaters look, frame by frame. Find the logical differences" | The approved instances laid out frame by frame first, their rules written, the new one made by them |
+| 36 | A mover that breaks when her tool meets it | "she splits in two" | Step 7: every new mover met with each of her tools in each of its states; no id twice in the map |
+| 37 | A sudden change of tone | "the sudden change in tone looks weird" | A wash that comes and goes is looked at in motion, and what the figure holds takes the same wash |
+| 38 | An idea replaced once seen moving | "let's drop this idea. Instead, ..." | Step 3: a rough moving on the game's own screen before any art for a new person or gag |
+| 39 | Empty floor left to the user | "This is the point of the plan: for you to design the right fill ... Not for you to leave empty spaces to me." | Every stretch is filled to the measure, or its bare floor has a hard reason written in the plan |
+| 40 | An end with nothing in it | "every end of the corridor has to hold something of interest" | Every end a walk reaches is listed with what it holds |
 
 **The table says what to look at, not what to change.** Where a thing plainly fails a row (feet off the floor, a head
 through a sign, a hop no take-off clears, a link that misses), it is mended before the user sees it. Where the row
@@ -206,3 +238,9 @@ A new kind of correction is added here, with its check, when the user makes it.
 Two checks from the user for a walk when it goes well (the preview's choices, the play's word), a third where the play
 finds something: six steps, each ending at the user's review in the game with its commit and its place to compact, for
 the twenty things, against about two rounds a thing in the first two rounds. The time is §7f's guess, with half a day more for step 1.
+
+**What decks 4 and 5 cost (2026-11-30):** three or four looks a walk; 44 corrections and 9 findings over about 35 new
+things, about a third of them measurable beforehand (what shows from another deck, a walk's pace, whether a pair meets,
+a seat's level). The two largest costs were not corrections of things: the measure, set at half the density the user
+approves, and the people left for a later review. The analysis: `docs/part-11-round-3-log.md`, "The analysis of decks 4
+and 5, and the fill for the whole ship".

@@ -16,11 +16,17 @@ build, its play.
 | 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **done 2026-11-29: the user's "Approved" after three looks in the game.** Ten corrections (the table below). The documents written, committed |
 | 2b | **Telling who is in her way from who is not** | **done 2026-11-29**: the user's D with their rule (the place's own wash); approved with step 3 ("All approved") |
 | 3 | **The stretches still empty**: deck 5 aft of the car, deck 4 on the lunch's ways; and those who stood on deck 5 made obstacles | **done 2026-11-29: "All approved"** (things 35 to 38, 40, 41; 39 became the host standing; the poster). Twelve corrections in all (the table below). The documents written, committed |
-| 3b | **Deck 4 filled** (the user, 2026-11-29: "Deck 4 still feels very much empty, both directions"): the tourist made an obstacle, the long stretches aft filled | **approved 2026-11-29 ("The plan is approved, update the document")**: 42 to 49, L1, L2, and at its end the checkpoints rethought; `docs/plan-the-rest.md` §7f, "Deck 4 filled". **The user, 2026-11-29: "The plan will be implemented by the Implementation session."** **Begun 2026-11-30** (worktree `../mysterious_female-deck4`, branch `deck4`, port 8003): the preview approved but 46 and 47 ("we'll do them next"), corrections 15 to 21, the sections from "Deck 4's fill: the build begun" on. 46 and 47 made over (the electrician at a power board, the housekeeper between two doors; corrections 22 to 25), their preview **approved 2026-11-30**. **Built, played, fixed (corrections 26 to 33) and approved in the game, 2026-11-30 ("All approved")**: the sections "Deck 4's fill built" and "The user's play". **Then the checkpoints rethought, the step's last part: built and approved in play 2026-11-30 ("Approved"), the section "The checkpoints rethought"; `deck4` merged to main.** **Step 3b is done.** **Then the user's observations on decks 4 and 5 (2026-11-30, corrections 35 to 47, the section "The user's observations on decks 4 and 5"): built and approved in play ("Approved").** **Next (the user): the layering check (`tools/check_layers.py`, "as the next step in the plan" once the observations are done); then the user's word on whether decks 4 and 5 are fully approved, then their written analysis (below, "Before step 4")** |
-| 4 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
-| 5 | Decks 7 and 10's walk (31, 23, 32; 25) | |
-| 6 | The buffet (34): mock-up, build, play | |
-| 7 | The close: the documents, `main` taken in, the merge on the user's word | |
+| 3b | **Deck 4 filled** (the user, 2026-11-29: "Deck 4 still feels very much empty, both directions"): the tourist made an obstacle, the long stretches aft filled | **approved 2026-11-29 ("The plan is approved, update the document")**: 42 to 49, L1, L2, and at its end the checkpoints rethought; `docs/plan-the-rest.md` §7f, "Deck 4 filled". **The user, 2026-11-29: "The plan will be implemented by the Implementation session."** **Begun 2026-11-30** (worktree `../mysterious_female-deck4`, branch `deck4`, port 8003): the preview approved but 46 and 47 ("we'll do them next"), corrections 15 to 21, the sections from "Deck 4's fill: the build begun" on. 46 and 47 made over (the electrician at a power board, the housekeeper between two doors; corrections 22 to 25), their preview **approved 2026-11-30**. **Built, played, fixed (corrections 26 to 33) and approved in the game, 2026-11-30 ("All approved")**: the sections "Deck 4's fill built" and "The user's play". **Then the checkpoints rethought, the step's last part: built and approved in play 2026-11-30 ("Approved"), the section "The checkpoints rethought"; `deck4` merged to main.** **Step 3b is done.** **Then the user's observations on decks 4 and 5 (2026-11-30, corrections 35 to 44, the section "The user's observations on decks 4 and 5"): built and approved in play ("Approved").** **Next (the user): the layering check (`tools/check_layers.py`, "as the next step in the plan" once the observations are done); then the user's word on whether decks 4 and 5 are fully approved, then their written analysis (below, "Before step 4")** |
+| A | **The analysis of decks 4 and 5, and the fill for the whole ship** (the Design session, 2026-11-30) | **done 2026-11-30: the user's "Approved"; written into `docs/plan-the-rest.md` §7f ("The fill for the whole ship") and §7g, and into `docs/fill-method.md`. Nothing of it is built.** The section of that name at this file's end. The steps below replace the old 4 to 7 (deck 6; decks 7 and 10; the buffet; the close) |
+| 4 | The tools and the mend: the layering check (`tools/check_layers.py`); the housekeeper built once, with no tangerine reaction; the map refuses a doubled id; the measure counts the outside routes, Champs and the atriums | |
+| 5 | Deck 6 (L3, 28, N2, 33, 60, 22, 59 with 29, N3, 61, 30; the promenade's three items and its forward end) | |
+| 6 | Deck 7 (31, 23, 50, 32) | |
+| 7 | Deck 9's corridor and deck 8 (51, 52; the lady with the bags) | |
+| 8 | Deck 11 (34 with Washie, one mock-up; the two sunbathers; 67, 71) | |
+| 9 | The hallways (62, 63, 25 with 64, 65, 66, the end's secret) | |
+| 10 | Deck 12 (L4, 53, 68, 54, 69, 55, 56) | |
+| 11 | The bow's decks (L5 to L9, 57, 58, 70; the two officers) | |
+| 12 | The close: the documents, `main` taken in, the merge on the user's word | |
 
 **Before step 4, the user's order (2026-11-29):** "What I will do now, is play test from the beginning until the second
 encounter with Bumbot, and share my findings. If needed, we will continue working on decks 4 and 5. At the end, when
@@ -29,7 +35,7 @@ initial plan, and come out with conclusions. Then, we will apply them to the res
 findings first; fixes on decks 4 and 5 until they say both are fully approved; **then a written analysis** (what §7f
 planned for those decks against what stands there now, every correction and what it cost, what the method missed) with
 conclusions; then §7f's rest and `docs/fill-method.md` amended by them, on their word; only then step 4. Their play
-goes on to deck 6 as far as near-catch 2: deck 6 is not filled yet, findings there belong to step 4.
+goes on to deck 6 as far as near-catch 2: deck 6 is not filled yet, findings there belong to step 4. **Done 2026-11-30: the analysis, and with it the fill for the whole ship, approved by the user: the section "The analysis of decks 4 and 5, and the fill for the whole ship" at this file's end. The layering check was not built first: it is the first part of step 4 now.**
 
 **The user's play, from the start to near-catch 2 (2026-11-29): nine findings.** "Ok, let's start with a round of
 fixes, there are a lot. Let's do the fixes one by one, with my approvals. I will give you the entire list now." Each
@@ -54,7 +60,9 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 3b, deck 4's fill, and the Implementation session builds it** (the user, 2026-11-29). It starts from `docs/plan-the-rest.md` §7f ("Deck 4 filled"), `docs/fill-method.md`, and the section "Deck 4's fill: handed over" at this file's end. **Nothing of it is in the game.** Building starts on the user's word to that session, and each picture and clip is theirs to approve before it is placed. After it: decks 4 and 5 called fully approved by the user, the written analysis of those decks, the plan's rest amended, then step 4.
 
-**What step 4 needs, when its turn comes** (deck 6's walk: 28, N2, 22, 29, N3, 30, 33):
+**The next step is 4, the tools and the mend. Who builds it, and when, is the user's to say.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
+
+**What deck 6's step (5 now) needs, when its turn comes** (28, N2, 22, 29, N3, 30, 33, and since 2026-11-30 L3, 59, 60, 61):
 
 - **The user has not yet seen the wheel of parmesan in the game** (approved as a GIF, placed after): its link was given
   at the close (`?play&at=cucina`, walk aft past the flame).
@@ -121,9 +129,36 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 | 34 | 2026-11-30, after the approval | 42's map, once and she up where she sat | "Let him show you the map every time we bump into him. And that will send us to the checkpoint, as in a normal case. Not respawn near him" | The tourist | `shows` (was `first`): his map at every bump, then her checkpoint; he stands with it until she is gone (walking on, he went through her as she sat); `respawnHere` taken out |
 | 25 | 2026-11-30, 46's GIF | Her shock's seated frames and dazed loop | "When she sits down, move her two pixels down" | This gag | 2 px lower from the clip's frame 15 and in the loop (in the game the gag's `sits`) |
 | 10 | 2026-11-29, deck 5's second play | 21, La Cucina's flame | "Decrease the delay between the pasta flames" | That flare only | Every 4 s (it was 6, the grills'). The number is the user's to tune |
+| 45 | 2026-11-30, the plan's update | My starting to mend the doubled housekeeper on their answer "Mend; no tangerine reaction" to a question of the proposal | "We are working on the plan. Any change is part of the plan, you don't implement anything now" | General by its words: while a plan is being settled nothing in the repo is changed | Stopped (three files had been edited; nothing rebuilt, nothing committed); put back as committed; the mend is part of step 4 |
+| 46 | 2026-11-30, the plan's update | My list of stretches "kept as they are until you play" (the optional hallways among them) | "This is the point of the plan: for you to design the right fill, and for me to make adjustments when I play. Not for you to leave empty spaces to me." | General by its words | A fill designed for every stretch I had left (59 to 71); bare floor only for a hard reason, each named in the plan |
+| 47 | 2026-11-30, the plan's update | The corridors' ends | "Also, every end of the corridor has to hold something of interest. That's why we worked on the tourist with the map. Otherwise, there was no point of running there." | General by its words | Every end listed with what it holds; deck 10 aft's given a secret of its own; the promenade's forward end to be looked at in deck 6's step |
 
 ## The user's words, as given
 
+- 2026-11-30, to the Design session: "Now, I want you to take the latest main branch and do the analysis that we
+  planned. The decks 4 and 5 are populated. Inspect very thoroughly the work that has been done by the Implementation
+  session in terms of filling the decks 4 and 5. Cross-reference with your initial design of the fill plan. See, what
+  was updated/changes/added/removed, where, how and why. Try to apply your findings to the rest of the decks in the fill
+  plan. Be careful not to break any delivery paths, any near catches, or other sequences that we already approved. Take
+  into consideration what is planned, including the washie-washie guy. Show me your conclusions and updates to the plan
+  for my verification, before we update the actual plan."
+- 2026-11-30, to the analysis's nine questions: "1. Ok 2. As a basic rule: yes, but I think they have to be checked
+  visually and in the game first, while we're progressing with the plan. I expect some exceptions and changes. 3. Ok
+  4. Yes 5. Ok, leave it. We'll play there and see. 6. Ok, leave it until I play 7. Ok 8. Mend; no tangerine reaction
+  9. Don't understand. The plan is for the whole ship. Why leave them?"
+- 2026-11-30, as I began the mend: "We are working on the plan. Any change is part of the plan, you don't implement
+  anything now". How the later regions enter the plan, of two ways: "A".
+- 2026-11-30, to the later regions' proposal: "1. Ok, let's see when we get there 2. Ok 3. Ok 4. all of them accepted
+  5. Keep them until I play". Of a fifth lamp: "Ok to the point to confirm."
+- 2026-11-30: "The library feels very long and empty right now. How exactly is it addressed in the proposed plan?"
+  Then: "Wait, what are the optional hallways? Let's fill them. This is the point of the plan: for you to design the
+  right fill, and for me to make adjustments when I play. Not for you to leave empty spaces to me. The library: let's
+  do all of those". And: "Also, every end of the corridor has to hold something of interest. That's why we worked on
+  the tourist with the map. Otherwise, there was no point of running there."
+- 2026-11-30, to 59 to 71: "1. Accept all of them. 2. If not running, then only hold her. But has to be seen in the
+  game, while we're progressing. 3. A small secret of its own, but not the same kind as with the tourist's map 4. I
+  don't understand"; then, of the shorter beta: "Ah, understand, regarding the beta. Acceptable". Of the secret and the
+  final version: "A / Approved".
 - 2026-11-29: "Let's start implementing the fill, applying the fill method."
 - 2026-11-29, step 1 to commit: "Yes". Of the stage's hatch: "Does she lose the pills when she drops there?"
 - 2026-11-29, of my link for the galley's hole (`at=seven-seas`, a place that does not exist): "That link places me at
@@ -1040,3 +1075,86 @@ its allowed list (they carry their painting past the wall's pictures). Tests: `e
 extended (the pantry's lamp, the grace); `region1.fill` lights the pantry's lamp; the minibar stewardess's turn waited
 for (a frame's race under load, found and mended). Run: `boot`, `checkpoints`, `deck4`, `deck4.fill`, `eaters`, `throw`,
 `mishaps`, `region1`, `region1.fill`, `loads`: pass; `check_overlaps.py`: 0. **Approved in play: "Approved."**
+
+### The analysis of decks 4 and 5, and the fill for the whole ship (2026-11-30, the Design session; nothing built)
+
+**The user's order** is the first of today's words above. Worktree `../mysterious_female-fill`, branch `fill`,
+fast-forwarded to `main` `f997fa84` (the Implementation session's sixteen commits). **Nothing in the game was changed:**
+"We are working on the plan. Any change is part of the plan, you don't implement anything now" (correction 45). Spent:
+no generations (7,348 left by `get_balance`).
+
+**What was looked at.** This log whole, §7f, §7g, the method, the data, `tools/check_corridors.py` on every walk; the
+decks still to fill shot from the running game (`python tools/walk.py strip <deck> <m0> <m1>`; the pictures are not
+kept, the commands make them again: deck 6 122 198 and 194 252; deck 7 114 202 and 18 76; deck 8 20 76, 108 196 and
+200 252; deck 9 108 196, 22 76 and 200 250; deck 10 36 76, 108 152, 150 196 and 200 248; deck 11 26 76, 78 162,
+156 198 and 198 246; deck 12 28 84, 80 112 and 108 222). On `main` as it was: the measure NEW: 0, `check_overlaps.py`
+0, and `boot`, `deck4.fill`, `region1.fill`, `loads` with its cases, `eaters`, `checkpoints` pass (eleven scenarios;
+nothing else was run).
+
+**Decks 5 and 4 against the plan.** Deck 5 row by row: the table "Deck 5 as built" in §7f's last subsection. Deck 4 was
+in no plan until the user's play of 2026-11-29; against its proposal:
+
+| What | Proposed | Stands | Why |
+|---|---|---|---|
+| The laundry cart that stopped the lunch | Left (the user's "c") | Two pillows to hop; the lady in her robe turns her back to a load | F8, F8b: all three ways with the lunch pass |
+| 42, the tourist | His map at the first bump only, she up where she sat; a stop at the door | His map at every bump, then her checkpoint; no stop; a tangerine: he eats it, then shows the map | Corrections 34, 37 |
+| 43, the rail | One rail | Two racks; both vacuums at 100 px/s | 26: "the vacuum still cannot overrun her" |
+| 44, the pillow fight | As proposed | As proposed, kept to its deck | 35: it showed through the hull |
+| 45, 49, the two stewards | As proposed | Each door opens a little at their stop; a tangerine: they turn their backs | 18, 37 |
+| 46 | A pipe under test, a plumber | An electrician at a power board, a discharge, her shock (gag 29) | Dropped by the user after its GIF |
+| 47 | A crew door that flies open, an officer half dressed | A housekeeper running between two doors, the jogger's gags | The same |
+| 48 | A dozing sailor's legs | A skateboard | It cannot be drawn in a side view; "Let's take 48b" |
+| L1 | Over the midships trunk's door | Moved to deck 5's pantry | 36: two lamps 13.6 m apart |
+
+**The numbers.** Deck 5's first walk (198 m): 5 things, one every 40 m, 104 m with nothing before the round; 13, every
+15 m, 26 m as the round planned it ("still long empty stretches"); 25, every 8 m, 12.7 m now. Deck 4 end to end (228 m):
+14, every 16 m, 36 m at "very much empty ... very boring"; 22, every 10 m, 15.9 m now. Planned for the two decks: eight
+obstacles and a lamp. Standing: 27 new obstacles (17 on deck 5, 10 on deck 4) and three lamps. Generations: 7,861.6 on
+28 November, 7,348 on 30 November: about 515 (this log's entries add up to about 520), against about 90 guessed for
+deck 5's nine; about a fifth went to pictures and clips made again or dropped (the plumber and the officer, the eaters'
+first clips, the officer's lunch's first versions, tries not taken). Two days.
+
+**The user's notes by kind** (44 corrections and 9 findings, my grouping): a picture or a clip 15; what people do and
+answer 11; a few px or a seat's level 5; layers and what shows from elsewhere 5; a pace or a speed 4; how I worked 4; a
+gag 3; emptiness and lamps 2; a thing not wanted 2; a load's way 1; a text 1.
+
+**Conclusions.** (1) The measure was half of what the user approves: a thing every 14 m with breaths up to 26 m read as
+empty; approved is a thing every 8 to 10 m, in clusters that almost touch, nothing free for more than about 13 m (the
+two longest, 12.7 and 15.9 m, are a restaurant's door and a stairs' lobby). (2) Leaving the people for a later review
+left the holes: the floor kept free for it was the floor found empty; everyone standing in her lane became an obstacle.
+(3) A person in her lane has one set of answers now: the bounce, a back turned to a load and to her cry, a tangerine
+eaten, colours only while in her way, a stop only where the picture gives a reason. (4) Plain things to hop did not
+answer "boring": step 3 added three and deck 4 was "very boring" straight after; what was approved were live things.
+(5) Ideas approved in words were replaced once seen moving: two of deck 4's eight, their art made. (6) No obstacle broke
+a load's way or a scene: none of the 53 notes was "I cannot pass". (7) About a third of the notes could have been
+measured first; and the plan had said "a tangerine at their feet" was built for everyone, which for the new walkers it
+was not.
+
+**A fault found in the inspection (not mended: step 4).** The housekeeper is in the game twice. `tools/build_world.py`
+loops over `HURRIES` twice (lines 350 and 356), `HURRIES` is defined twice in `tools/population.py` (1090, 1095) and
+`case 'hurry'` stands twice in `src/world/world.js` (1508, 1511; the second cannot be reached); `maps/world.json` has two
+`haz_hurry_4`, and the running game builds two `Hurry` movers, one exactly over the other (counted in the page:
+`world.movers`, 2). It came with `f997fa84`, from the old patch file that ran a second time: its second class in
+`movers.js` was undone, these three were not. `deck4.fill` finds her by `find`, the first of the two, and passes. Her
+"splits in two" when hit by a tangerine (correction 41) was very likely this. The user: "Mend; no tangerine reaction".
+
+**How the plan's update was settled** (the user's words are in the list at this file's head). The analysis and nine
+questions; then, on "The plan is for the whole ship", the later regions looked at and proposed stretch by stretch (51 to
+58, the lamps); then, on the Library ("very long and empty": the plan had two things in its 30 m) and the hallways
+("Let's fill them ... Not for you to leave empty spaces to me"), a fill for every stretch I had left (59 to 71), and
+every corridor end listed; then the secret at deck 10 aft's end, and the final version: "A / Approved".
+
+**What I had wrong on the way.** I left nine stretches "until you play": the user wants the fill designed, with bare
+floor only for a hard reason. I counted the Library inside deck 6's average. I said the Officer's card opens deck 12
+forward (the wedding does) and left deck 10 out of the bow's lamps. Three ideas were dropped by looking before they
+were shown: a follow-spot in the theatre's aisle (the balcony is its ceiling), a cable across the aisle and legs across
+her lane (seen end on in a side view), the kids' pool's fountain soaking her (she swims there). Two candidates were
+moved by the measure: the room-service round to two doors and deck 10's officer's round to 54 m (each was within a
+ride).
+
+**Where things are.** The plan: §7f, "The fill for the whole ship" (the rules, the things by step, the checks'
+expected results, the bare floors, every end, the order, the cost); §7g, "With the buffet, in one step"; the method:
+its steps, its three additions in parts 3, 5 and 7, its table's rows 27 to 40. Every thing as measured:
+`docs/part-11-round-3/whole-ship-plan.json` (`python tools/check_corridors.py --plan` with it: NEW 0). **Not looked at:**
+the outside routes (the promenade, the boat walkway, the balconies): the strips shoot only inside and the measure counts
+only inside; Champs and the atriums of decks 8 to 10 are in none of the measure's walks. Step 4 adds them.
