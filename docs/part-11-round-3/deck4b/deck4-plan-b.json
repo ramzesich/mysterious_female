@@ -1,0 +1,99 @@
+[
+ {
+  "deck": 4,
+  "id": "42 the tourist",
+  "cls": "H",
+  "kind": "queue",
+  "what": "the lost tourist paces with his map, and bounces her",
+  "body": [
+   24.1,
+   27.6
+  ],
+  "pad": 0.5
+ },
+ {
+  "deck": 4,
+  "id": "43 the garment rail",
+  "cls": "S",
+  "kind": "wade",
+  "what": "a rail of pressed uniforms she wades through",
+  "body": [
+   137.0,
+   138.0
+  ],
+  "pad": 0.3
+ },
+ {
+  "deck": 4,
+  "id": "44 the pillow fight",
+  "cls": "H",
+  "kind": "lob",
+  "what": "two kids lob a pillow from door to door",
+  "body": [
+   151.5,
+   155.5
+  ],
+  "pad": 0.5
+ },
+ {
+  "deck": 4,
+  "id": "45 the towel runner",
+  "cls": "H",
+  "kind": "queue",
+  "what": "a steward behind a tall pile of towels, who bounces her",
+  "body": [
+   172.4,
+   180.4
+  ],
+  "pad": 0.5
+ },
+ {
+  "deck": 4,
+  "id": "46 the leak",
+  "cls": "H",
+  "kind": "sprinkler",
+  "what": "a pipe under test that gushes (the water under the open panel at 190.0 m; the plumber at 188.25 m, out of her way)",
+  "body": [
+   189.0,
+   191.0
+  ],
+  "pad": 2.0
+ },
+ {
+  "deck": 4,
+  "id": "47 late for his watch",
+  "cls": "H",
+  "kind": "swingdoor",
+  "what": "a crew cabin's door that flies open",
+  "body": [
+   207.7,
+   210.7
+  ],
+  "pad": 0.0
+ },
+ {
+  "deck": 4,
+  "id": "48 the skateboard",
+  "cls": "H",
+  "kind": "trays",
+  "what": "a skateboard outside a crew cabin's door (the trays' ride)",
+  "body": [
+   212.5,
+   213.1
+  ],
+  "pad": 0.0,
+  "ride": 5.5
+ },
+ {
+  "deck": 4,
+  "id": "49 the minibar steward",
+  "cls": "H",
+  "kind": "queue",
+  "what": "a steward restocking minibars, who bounces her",
+  "body": [
+   85.4,
+   87.7
+  ],
+  "pad": 0.5
+ }
+]

@@ -808,3 +808,35 @@ for the last three were refused at no cost: a style picture must fit inside the 
 - **The loads:** the forward and midship ways gain 49; the aft way 46, 45, 44, 43; the pills 48 and 47. None walked.
 - The worktree `../mysterious_female-fill` (branch `fill`) is merged to `main` with this hand-over; its test server
   (port 8002) is the user's to start.
+
+### Deck 4's fill: the build begun, the preview (2026-11-30, the Implementation session)
+
+**The user, 2026-11-30:** "We're moving forward with the plan that the Design session added/extended. Rethinking of the
+NPC's is already there. Meaning, we're continuing with the deck 4's fill." Worktree `../mysterious_female-deck4`,
+branch `deck4` from `main` 2f92900d; its tests with `TMP` at `%TEMP%/deck4`.
+
+**The look at each spot** (`tools/walk.py strip 4 20 112`, `110 200`, `196 254`): every planned spot holds but 46's
+(below). 44's two doors are 151.6 and 155.6 m; the prop cart at 152.1 m stands right beside the boy's door, in the
+pillow's way: it moves. 47's door (207.6 m) is a cabin door with stickers today; the swinging door takes its place.
+
+**The tries looked at** (`docs/part-11-round-3/deck4b/`): heads on the ruler (`heads.py`, `heads.png`): the five adults'
+heads are hers (about 17 px), the two kids' at 0.72 are the cast's kids'. Every clip frame by frame (`strips.py`): the
+towel steward's walk had a garbled pile in frames 3 to 5, mended from frames 0 to 2 (the same pose, the other stride),
+`towel_steward/walk-mended/`; the girl's cheer has white specks at her feet (to clean); the kids' throws are uncut (the
+siege's `cut.py` is the pattern); the plumber's push held a wrench at nothing.
+
+**Made** (balance before: 7,549.8):
+
+| For | What | Job / id | Generations |
+|---|---|---|---|
+| 42 | The map's close-up: a rough by rule (`assets/source/closeups/tries/map/rough.py`: a folded brochure, deck 6's plan, the Library's bookcase from the game's own pixels, the odd book circled), redrawn keeping its shapes: `redraw-1.png` | `e1231193-eec1-499a-b985-47ca48764e9a` | 6 |
+| 48 | Two skateboards, 40 x 16: `assets/source/things/tries/deck4/skateboard/a-red.png`, `b-teal.png` | `b2da29c8-bf61-4226-9721-095ef682b03e`, `e4dae2c8-ff69-43e2-8bb2-53f9b24f0ed7` | 10 |
+| 46 | The pipe, an inpaint of the game's own picture of 186.5 to 190.8 m (`pipe/canvas.png`, the cart and the small picture taken out): its pipe under the ceiling and open panel kept, the rest (a valve floating, the wallpaper lost) not | `5f2581d8-bb5d-41f0-90ed-074fac9f7636` | 6 |
+| 46 | The pipe down the wall and the valve with its red lever drawn by rule (`pipe/rough.py`), redrawn keeping its shapes: steel (`redraw-1.png`); cut to `piece.png`, run to the floor | `75e7b830-189e-41d6-8777-7c8194030791` | 6 |
+| 47 | The officer half dressed, an edit of his side view: `watch_late/east-halfdressed.png` | `9f00335d-c80a-4295-93f2-5267c45451b7` | 5 |
+
+**Where 46 stands now:** the plumber at 188.25 m facing aft, his wrench's jaw on the valve's lever (188.5 m, the pipe at
+188.96 m), the open panel and its water at 190.0 m (189 to 191 m). The plan's 188.3 m for the plumber holds; its valve
+"at 189.5 m" could not be (his reach is 20 px). The cart at 188.2 m and the small picture at 189.5 m move.
+`check_corridors.py --plan docs/part-11-round-3/deck4b/deck4-plan-b.json`: NEW 0; notes: 49 shares 0.8 m with the
+water on its dolly, 43 in the first vacuum's round (both meant), 46's water within 1.5 m of the aft stairs' door.
