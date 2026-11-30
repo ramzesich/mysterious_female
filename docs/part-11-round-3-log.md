@@ -867,3 +867,19 @@ the flying one was (gag 26 as built at Splash Academy).
 48: (c) the red skateboard; 46: (f) the steel pipe. And of the bump in the GIF, at 26 px when her hands meet his map: "The
 bump is fine". Next: the plumber's push made with the valve in its picture, and the half-dressed officer's idle, shown as
 GIFs before the build.
+
+**The two clips the choices waited on** (2026-11-30; 2 generations):
+
+| For | What | Job | Generations |
+|---|---|---|---|
+| 46 | His push at the valve: PixMiniMax, 12 frames, from his side view with the valve as the game stands it on a flat green (`plumber/push-set/make.py`, `start.png`), pinned to it; cut by what differs from the set without him, the generator's redrawn lever left out (`cut.py`): `plumber/push/` 0 to 11 | `3cab07c2-f940-4ab3-94d3-1ef000c6f481` | 1 |
+| 47 | The half-dressed officer's idle: PixMiniMax, 4 frames, from `east-halfdressed.png`, pinned to it: `watch_late/idle-half-raw/` (0 is the still; 4 = 0) | `4ca15f41-9676-4dfb-a28e-59342017b0df` | 1 |
+
+Their GIFs (`gifs2.py 46 47`), each read whole: **46** on the sprinkler's period of 4.5 s: his heave the tell (0.8 s),
+held while the water falls from the open panel's pipe at 190.0 m (1.6 s), straightening (0.6 s), a wait; the water drawn
+as the game's `Sprinkler` draws it, 20 px each side at the floor. **47**: the game's swinging door slams her only just
+past its hinge facing forward (`zone` 22 to 38 px aft of it, `p.flipX`): walking forward, the pills' way. The plan has it
+slam her walking aft, so it is the game's door mirrored (its clips and its shut door turned, the handle on the right where
+the corridor's doors have it on the left): her run aft into it, 13a mirrored, the officer in the doorway facing her; then
+her run forward past it, and it bursts open behind her as she is clear, he looking out after her. He shows while the
+door is open, 0.9 s, as the game's other swinging doors' people do.

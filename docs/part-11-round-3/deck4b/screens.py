@@ -10,7 +10,7 @@ from playtest import exact_x as x_of, floor_y
 
 OUT = Path(__file__).parent / "screens"
 OUT.mkdir(exist_ok=True)
-SPOTS = {"42": 22.0, "49": 82.0, "44": 148.0, "45": 171.2}
+SPOTS = {"42": 22.0, "49": 82.0, "44": 148.0, "45": 171.2, "46": 184.0, "47": 203.0}
 b = pt.Browser(stepped=True)
 try:
     b.open("?reset&play", start=None)

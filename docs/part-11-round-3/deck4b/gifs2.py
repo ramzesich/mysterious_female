@@ -394,8 +394,168 @@ def pillow_fight():
     return frames
 
 
+LEFT.update({"46": 184.0, "47": 203.0})
+gags_sheet = Image.open(ROOT / "assets/sprites/gags.png").convert("RGBA")
+gags_meta = json.load(open(ROOT / "assets/sprites/gags.json"))
+
+
+def gcell(i):
+    return gags_sheet.crop(((i % 17) * 128, (i // 17) * 128, (i % 17 + 1) * 128, (i // 17 + 1) * 128))
+
+
+def wall_copy(bg, x0, x1, back, y0=110, y1=206):
+    src = bg.copy()
+    for x in range(x0, x1):
+        for y in range(y0, y1):
+            bg.putpixel((x, y), src.getpixel((x - back, y)))
+
+
+def plumber():
+    """46: he heaves on the wrench at the valve (the tell, 0.8 s), holds while the water gushes from the open panel's
+    pipe (1.6 s), straightens (0.6 s), waits (1.5 s): the sprinkler's period of 4.5 s, its water drawn as the game's
+    `Sprinkler` draws it, from the pipe's end, half a metre wide at the floor (`half` 20 px here)."""
+    bg = Image.open(SCR / "46.png").convert("RGBA")
+    wall_copy(bg, 190, 218, 96)                     # the cart at 188.2 m moves
+    wall_copy(bg, 252, 280, 128)                    # and the small picture at 189.5 m
+    piece = Image.open(ROOT / "assets/source/things/tries/deck4/pipe/piece.png").convert("RGBA")
+    pl = round(px("46", 188.458))
+    bg.alpha_composite(piece.crop((0, 0, piece.width, piece.height - 1)), (pl, FLOOR - (piece.height - 1)))
+    push = [Image.open(T / f"plumber/push/{i}.png").convert("RGBA") for i in range(12)]
+    ox, oy = pl - 44, FLOOR - 1 - 90                # the set's valve left at 44, its foot row 90
+    wx, top, half = pl + 74, FLOOR - (piece.height - 1) + 11, 20
+    frames = []
+    for n in range(90):
+        t = (n / 10) % 4.5
+        if t < 0.8:
+            k, phase = min(6, int(t / 0.8 * 7)), "tell"
+        elif t < 2.4:
+            k, phase = 6, "on"
+        elif t < 3.0:
+            k, phase = min(11, 7 + int((t - 2.4) / 0.6 * 5)), "off"
+        else:
+            k, phase = 0, "off"
+        f = bg.copy()
+        f.alpha_composite(push[k], (ox, oy))
+        if phase == "on":
+            d = ImageDraw.Draw(f)
+            ms = n * 100
+            for i in range(22):
+                kk = (i * 0.618034) % 1
+                spread = (kk * 2 - 1) * half
+                q = ((ms * 0.42 + i * 53) % 112) / 112
+                x, y = round(wx + spread * (0.25 + 0.75 * q)), round(top + q * (FLOOR - top))
+                d.rectangle((x, y, x, y + 2), fill=(0x8F, 0xD3, 0xFF))
+                d.rectangle((x, y + 3, x, y + 5), fill=(0x4D, 0x9B, 0xE6))
+                d.point((x, y), fill=(255, 255, 255))
+            for i in range(6):
+                x = wx - half + ((ms * 0.11 + i * 41) % (half * 2))
+                yy = FLOOR - 2 - ((ms // 70 + i) % 2)
+                d.rectangle((x, yy, x + 1, yy), fill=(0x8F, 0xD3, 0xFF))
+        frames.append(f)
+    return frames
+
+
+def officer():
+    """47: the swinging door mirrored (it slams her walking aft, as the plan has it; the game's own slams her walking
+    forward), the officer half dressed in the doorway while it is open (`People.doorway`: cut to 14 px each side, 72 up),
+    his idle at 8 a second. First she runs aft into it: 13a, slammed flat and sliding down (its clips mirrored). Then
+    she comes forward, the pills' way: it waits until she is past and bursts open behind her, he looks out after her."""
+    bg = Image.open(SCR / "47.png").convert("RGBA")
+    dx_ = px("47", 207.6)
+    # the sticker door at 207.6 m goes (the swinging door takes its place): the wall carried through, the plain shut door
+    wall_copy(bg, round(dx_) - 18, round(dx_) + 19, 96)
+    shut = atlas("door-cabin-bg").transpose(Image.FLIP_LEFT_RIGHT)
+    bg.alpha_composite(shut, (round(dx_) - 17, FLOOR - 74))
+    idle = [Image.open(T / f"watch_late/idle-half-raw/{i}.png").convert("RGBA") for i in range(4)]
+    m = gags_meta
+    burst = [gcell(i) for i in m["anims"]["door-burst"][1:]]
+    squash = [gcell(i) for i in m["anims"]["door-squash"][1:]]
+    slide = [gcell(i) for i in m["anims"]["door-slide"][1:]]
+    ox = 127 - m["door"]["x"]                       # the cell's column on the door's middle, mirrored
+
+    def door(f, cellim):
+        f.alpha_composite(cellim.transpose(Image.FLIP_LEFT_RIGHT), (round(dx_) - ox, FLOOR - m["floor"]))
+
+    def dark(f):
+        ImageDraw.Draw(f).rectangle((round(dx_) - 14, FLOOR - 72, round(dx_) + 13, FLOOR - 3), fill=(0x2E, 0x22, 0x2F))
+
+    def him(f, i, face):
+        im = idle[i % 4]
+        if face < 0:
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        b = im.getbbox()
+        cx = (b[0] + b[2]) / 2
+        cell = Image.new("RGBA", f.size)
+        cell.alpha_composite(im, (round(dx_ + 2 - cx), FLOOR - b[3]))
+        mask = Image.new("L", f.size, 0)
+        mask.paste(255, (round(dx_) - 14, FLOOR - 72, round(dx_) + 14, FLOOR))
+        f.paste(cell, (0, 0), Image.composite(cell, Image.new("RGBA", f.size), mask).split()[3])
+
+    frames = []
+    # A: she runs aft (east) from forward of it; slammed as she is 22 to 38 px short of its middle
+    hx, t = 120, 0
+    while dx_ - hx > 30:
+        t += 1
+        hx += 14
+        f = bg.copy()
+        her(f, HER_RUN[int(t * 1.4) % 8], hx, False)
+        frames.append(f)
+    for n in range(16):                              # the squash at 13 a second, he out in the doorway, facing her
+        k = min(len(squash) - 1, int(n * 1.3))
+        f = bg.copy()
+        dark(f)
+        him(f, n, -1)
+        if k < 1:
+            her(f, HER_RUN[int(t * 1.4) % 8], hx, False)
+        door(f, squash[k])
+        frames.append(f)
+    for n in range(4):                               # shut, 350 ms
+        f = bg.copy()
+        door(f, squash[-1])
+        frames.append(f)
+    for n in range(11):                              # her slide down the wall at 8 a second
+        f = bg.copy()
+        door(f, slide[min(len(slide) - 1, int(n * 0.8))])
+        frames.append(f)
+    for n in range(6):
+        frames.append(frames[-1].copy())
+    last = frames[-1]
+    for a in (90, 170, 255):                         # back at her checkpoint, behind the fade
+        frames.append(dimmed(last, a))
+    for a in (170, 90):
+        frames.append(dimmed(bg, a))
+    # B: she comes forward from aft, the pills' way: past it, then it bursts open behind her
+    hx, t = 470, 0
+    bursting = None
+    for n in range(48):
+        t += 1
+        hx -= 14
+        f = bg.copy()
+        if bursting is None and dx_ - hx > 24:         # she is clear of its swing
+            bursting = n + 2
+        if bursting is not None and n >= bursting:
+            k = int((n - bursting) * 1.3)
+            if k < len(burst):
+                dark(f)
+                him(f, n, -1)
+                door(f, burst[k])
+            else:
+                door(f, burst[-1])
+        if hx > -40:
+            her(f, HER_RUN[int(t * 1.4) % 8], hx, True)
+        frames.append(f)
+        if bursting is not None and n > bursting + len(burst) / 1.3 + 5:
+            break
+    return frames
+
+
 if __name__ == "__main__":
+    import sys
     OUT.mkdir(exist_ok=True)
+    if len(sys.argv) > 1:
+        for name in sys.argv[1:]:
+            save({"46": "46-plumber", "47": "47-officer"}[name], {"46": plumber, "47": officer}[name]())
+        sys.exit()
         # (Their doors' own middles: the cabin doors stand every 4 m from 3.6 m, so 87.6, 175.6 and 179.6 m, where the plan
     # said 87.7, 175.5 and 179.5.)
     save("49-minibar", walker("49", "minibar", "walk", 5.8, (85.2, 87.6), [87.6], 2, pause=10, ajar="stickers"))
