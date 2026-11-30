@@ -16,7 +16,7 @@ build, its play.
 | 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **done 2026-11-29: the user's "Approved" after three looks in the game.** Ten corrections (the table below). The documents written, committed |
 | 2b | **Telling who is in her way from who is not** | **done 2026-11-29**: the user's D with their rule (the place's own wash); approved with step 3 ("All approved") |
 | 3 | **The stretches still empty**: deck 5 aft of the car, deck 4 on the lunch's ways; and those who stood on deck 5 made obstacles | **done 2026-11-29: "All approved"** (things 35 to 38, 40, 41; 39 became the host standing; the poster). Twelve corrections in all (the table below). The documents written, committed |
-| 3b | **Deck 4 filled** (the user, 2026-11-29: "Deck 4 still feels very much empty, both directions"): the tourist made an obstacle, the long stretches aft filled | **approved 2026-11-29 ("The plan is approved, update the document")**: 42 to 49, L1, L2, and at its end the checkpoints rethought; `docs/plan-the-rest.md` §7f, "Deck 4 filled". **Not built. The user, 2026-11-29: "The plan will be implemented by the Implementation session."** What that session finds ready is in the section "Deck 4's fill: handed over" at this file's end |
+| 3b | **Deck 4 filled** (the user, 2026-11-29: "Deck 4 still feels very much empty, both directions"): the tourist made an obstacle, the long stretches aft filled | **approved 2026-11-29 ("The plan is approved, update the document")**: 42 to 49, L1, L2, and at its end the checkpoints rethought; `docs/plan-the-rest.md` §7f, "Deck 4 filled". **The user, 2026-11-29: "The plan will be implemented by the Implementation session."** **Begun 2026-11-30** (worktree `../mysterious_female-deck4`, branch `deck4`, port 8003): the preview approved but 46 and 47 ("we'll do them next"), corrections 15 to 21, the sections from "Deck 4's fill: the build begun" on. **Next: 46's and 47's GIFs looked at again with the user, then the build** |
 | 4 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
 | 5 | Decks 7 and 10's walk (31, 23, 32; 25) | |
 | 6 | The buffet (34): mock-up, build, play | |
@@ -899,3 +899,10 @@ picture, not enumerable). The three sticker doors got ajar twins by the minibar 
 (`record_hand.py`, `hand/hand-sheet.png`): a paper round's plain door, its sticker door, the breakfast's tray. **Not
 changed, offered:** the deliveries' doors (the vase, the tea, the pillows) use the same hand. Playtests: boot, deck4,
 mishaps.breakfast, mishaps.stewards: pass.
+
+**Closed for now (2026-11-30, the user: "Approved"):** the deliveries' doors open a little too (`record_delivery.py`,
+`gifs/deliveries.gif`: the vase, the tea, the pillows; `deliveries` passes). The documents brought up to date, `deck4`
+merged to `main` and pushed. **Next (the user): the plumber (46) and the officer (47), their GIFs as shown
+(`46-plumber.gif`, `47-officer.gif`; my two questions open: the water as the sprinkler's drops or a heavier stream; the
+officer's door mirrored, its handle on the right), then the build of the whole walk by the method's steps 6 to 8.**
+Generations this session: 41 (balance after: 7,508.8).

@@ -1456,7 +1456,8 @@ export class World {
                         if (e.book) s.time.delayedCall(700, () => this.giveBook(e.book));
                         this.refresh();
                     // (A thank-you from the crack in the door as the hand takes them in: the speaker is behind it.)
-                    }, { shrink: true, took: () => {
+                    // (Its door opens a little, as the breakfasts' and the papers' do: the user, 2026-11-30.)
+                    }, { shrink: true, ajar: true, took: () => {
                         // (Taken: her hands down, hers again; the pillows' thanks from the crack.)
                         if (s.mode === 'scripted') { s.mode = 'play'; s.pose('stand'); }
                         if (e.thanks) this.thanks(e.x - 11, e.y);

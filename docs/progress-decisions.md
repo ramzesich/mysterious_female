@@ -6126,3 +6126,30 @@ forward of the bag.
 - **Tests:** `region1.fill` (new), `loads`, `boot`, `region1`, `dash`, `deck4`, `throw`, `mishaps` pass (25 scenarios
   after the last change; 30 before the fix rounds, `region2`, `region3`, `golden`, `rooms`, `highlight`, `lang` among
   them); `check_overlaps.py` 0; `check_corridors.py` NEW: 0. The whole suite was not run. 101 generations.
+
+
+## Part 11's third round, step 3b: deck 4's fill, the preview (2026-11-30, branch `deck4`, the Implementation session)
+
+The user: "We're moving forward with the plan that the Design session added/extended ... we're continuing with the deck
+4's fill." Built from the hand-over (`docs/part-11-round-3-log.md`); nothing placed in the game yet but the doors below.
+
+- **The tries checked:** heads on the ruler (the adults hers, the kids the cast's kids'); the towel steward's garbled
+  pile in three walk frames mended from the other half of his stride.
+- **Made:** the tourist's map close-up (a brochure: the ship with deck 6 marked, deck 6 from above with its rooms at
+  their true metres, the Library the room before the end, ringed; the Library's bookcase from the game's pixels with
+  the odd book circled; no words but DECK 6), two skateboards (red chosen), the plumber's pipe, valve and open ceiling
+  panel (a rough by rule redrawn in place; steel chosen), the officer half dressed (chosen), the plumber's push at the
+  valve and the officer's idle; a sticker door's ajar twin for each of the corridor's three.
+- **The user's corrections** (the log's 15 to 21): my first GIFs did not make sense (each walker twice, walks on the
+  spot, no pillow crossing): made again on the game's screens and read whole first (the rule in memory); the map's
+  middle "gibberish", then its word off and its bookcase centred, then deck 6 checked (the Library was not the last
+  room); the kids' doorways' frames; the walkers' doors opening a little as they stand at them, the minibar's like the
+  towels'; the three walkers 1 px lower. The bump into the tourist at 26 px (her hands at his map) "is fine".
+- **Beyond deck 4, on the user's word:** every door a hand takes something in through opens a little (its ajar twin):
+  the paper rounds', the breakfasts', the three deliveries'. `world.handTakes(..., { ajar })`, `cabinDoorsDrawn` keeps
+  each door's picture.
+- **Found by the way:** the game's swinging door slams her only walking forward; 47 must be its mirror (the plan: aft).
+  The plan's door metres were 0.1 m off the doors' middles (87.6, 175.6, 179.6 m).
+- **Tests:** `boot`, `deck4`, `deliveries`, `mishaps.breakfast`, `mishaps.stewards` pass; `tools/build_ship_art.py` gave
+  back the committed atlas before the doors were added. The whole suite was not run. 41 generations.
+- **Next:** 46 and 47 with the user, then the build.

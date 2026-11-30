@@ -1420,6 +1420,12 @@ vacuum, the trunk, the porthole. The lunch's forward and midship ways gain only 
 43, each one a load gets by; the pills meet 48 (a hop) and 47 from its safe side. Before she has her cry every one of
 them is a hop or a wait. The measure with all of it as if built: no fault (`docs/part-11-round-3/deck4-plan.json`).
 
+**Begun 2026-11-30 by the Implementation session** (worktree `../mysterious_female-deck4`, branch `deck4`; its state in
+`docs/part-11-round-3-log.md`, "Deck 4's fill: the build begun"): the preview approved but for 46 and 47 (the plumber's push
+and the officer's door, made, their GIFs shown, the user: "we'll do them next"); the choices 47 half dressed, 48 the red
+board, 46 the steel pipe; 42's map with deck 6 drawn true; the doors a hand takes things through open a little now (the
+papers, the breakfasts, the deliveries). Not built in the game yet.
+
 **The build, by `docs/fill-method.md`:** the look at each spot, the art, one preview stop (each thing in its place at
 the game's size, the clips as GIFs, the map's close-up), the build, the checks (each new thing from each side; every
 load down each of its ways: `loads`, `loads.midship`, `loads.aft`, `loads.pills`; the measure; the overlaps), the play

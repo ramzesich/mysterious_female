@@ -2907,7 +2907,15 @@ and "Excuse me!!!" in place of her cry with a load in her hands; then, from the 
 porter's hop made fair (in the air only what is drawn counts, a hop meeting him knocks her back), her sits on their
 floor in every gag of that stretch, the galley's door a checkpoint, a thrown tangerine over her cabin's plate, Bumbot's
 face over his food, the Seven Seas' waiter serving and clearing two new diners' tables and bumped into as the lady in
-her bathrobe is, and placed sounds heard only from her ears' deck; 19 generations); then part 12 (§7g, "Washie, washie, happy, happy!", the user: part 11 first); part 8 (§7c, what she uses: muted or not) at the end. Waiting with it: the books' covers and
+her bathrobe is, and placed sounds heard only from her ears' deck; 19 generations). **Part 11's third round, step 3b, deck 4 filled: begun
+by the Implementation session (2026-11-30, the user's word; branch `deck4`):** the preview, its GIFs made again on the
+game's screens after the user's "Inspect each one of the gifs": the tourist's map (deck 6 drawn true from above, the
+Library the room before the end, its odd book circled on the bookcase), the pillow fight's doorways, the walkers 1 px
+lower, the minibar's and the towels' doors opening a little as they stand at them; the choices (the officer half
+dressed, the red skateboard, the steel pipe); and on the way (the user's word) every door a hand takes something in
+through opens a little now, its own ajar twin (the three sticker doors' made by the plain one's rule): the paper rounds,
+the breakfasts and the three deliveries; 41 generations; the plumber's and the officer's clips next, then the build;
+then part 12 (§7g, "Washie, washie, happy, happy!", the user: part 11 first); part 8 (§7c, what she uses: muted or not) at the end. Waiting with it: the books' covers and
       the shelf seen close (§6.1.2, given 2026-11-18). **Then step 5** (the rest of the
       twenty; pictures made freely now, people drawn with their things: `CLAUDE.md`, "Art").
       Known: one `deck4` check (the breakfast round moving on after a delivery) failed once in
