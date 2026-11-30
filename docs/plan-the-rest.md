@@ -1668,7 +1668,7 @@ of every lot of trays (her ride), and deck 8 midships' 21 m that the steward fil
 | The promenade aft | The ladder; the rest roped off |
 | **The promenade forward** | **Not looked at yet:** deck 6's step |
 
-**The order.** (1) **The tools and the mend:** the layering check (`tools/check_layers.py`, as written above); **the
+**The order.** (1) **The tools and the mend:** the layering check (`tools/check_layers.py`: **built the same day by the Implementation session on its branch `deck4`, `2d498eb7` to `22f4732e`: the whole ship lists nothing, approved in play; not on `main` when this was written**); **the
 housekeeper built once** (found 2026-11-30: `tools/build_world.py` loops over `HURRIES` twice, lines 350 and 356,
 `HURRIES` is defined twice in `tools/population.py` and `case 'hurry'` stands twice in `src/world/world.js`, so
 `maps/world.json` has two `haz_hurry_4` and the running game builds two `Hurry` movers, one over the other; it came

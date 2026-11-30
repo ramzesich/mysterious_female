@@ -154,9 +154,7 @@ and a thrown tangerine, a start place for each new spot, the tests' cases.
   recorded; forward and back; with each load whose way it is; once again after a hit by each new thing (where she
   comes back, and what she meets on the way back); once after a reload. Then the strips are read whole, each thing's
   row in the plan beside them: whatever differs from the plan is mended or goes into the stop's message.
-- The scenarios the walk touches, `check_overlaps.py`, `check_corridors.py`, `tools/check_layers.py` once it is built
-  (the user, 2026-11-30: "We need to have some rule how we properly check the layering in all surrounding cases when we
-  add/change something"), `boot`. Never the whole suite unasked.
+- The scenarios the walk touches, `check_overlaps.py`, `check_corridors.py`, `boot`. Never the whole suite unasked.
 - **A pair made together is played as a pair** (added 2026-11-30): what the pairing promises is measured (the vacuum
   could not overrun her at the rack until it was sped up).
 - **Every new mover is met with each of her tools in each of its states** (added 2026-11-30): her cry, her dash, a
@@ -216,7 +214,7 @@ the merge and the push on the user's word.
 | 29 | A picture of the ship that is made up | "just verify that the central section of the map is approximately accurate" | Whatever a picture shows of the ship is drawn from `tools/ship_layout.py`, not from memory |
 | 30 | A gag's seat off the floor | "all the sit-down gags should end at the same ground level" | Every new gag's seat row measured against the built sit (`sits`) |
 | 31 | A pair that does not meet | "the vacuum still cannot overrun her" | Step 7: a pair made together is played as a pair, its catch measured |
-| 32 | Seen through the hull from another deck | "The pillow is visible through the hull" | `tools/check_layers.py`; until it is built, her on the deck above and below, inside and outside, at that metre |
+| 32 | Seen through the hull from another deck | "The pillow is visible through the hull" | `tools/check_layers.py` (built 2026-11-30 on the Implementation session's branch `deck4`, with its line in this file's checks there): the walk's decks and those above and below them |
 | 33 | Lamps too close, or too far apart | "remove one of those two lamps from deck 4 and place it on deck 5" | Step 5: the lamps along the walk at the preview, and where each new hit sends her |
 | 34 | People who do not answer a tangerine | "If almost nobody reacts, why would we need them at all" | The people's basic rule (§7f): each new person's answer to a tangerine shown at the preview |
 | 35 | A new one built on another logic than the approved ones | "Check carefully, how the currently approved eaters look, frame by frame. Find the logical differences" | The approved instances laid out frame by frame first, their rules written, the new one made by them |
