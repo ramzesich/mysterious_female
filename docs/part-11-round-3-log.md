@@ -883,3 +883,19 @@ slam her walking aft, so it is the game's door mirrored (its clips and its shut 
 the corridor's doors have it on the left): her run aft into it, 13a mirrored, the officer in the doorway facing her; then
 her run forward past it, and it bursts open behind her as she is clear, he looking out after her. He shows while the
 door is open, 0.9 s, as the game's other swinging doors' people do.
+
+**The map's middle and the doors handed things through** (2026-11-30). The user: "the map: just verify that the central
+section of the map is approximately accurate; maybe the yellow rectangle should be the one before the end?" It was not:
+its rooms were evenly spaced, made up. Deck 6 (`tools/ship_layout.py`) runs from 20 m: cabins to 64, the Internet Cafe,
+the atrium's well (82 to 102), Bliss, the shops, the Windjammer, the Photo Gallery, **the Library 160 to 194, the one
+before the end**, the Stardust theatre 202 to the stern, its stage at 244. The panel now draws them there (`stamp.py`),
+the Library yellow in its ring. And: "The minibar and the towel doors: great, let's apply the same door visual logic to
+the doors that open when the trays and the newspapers are being handed out." `world.handTakes` had a dark strip 4 px
+wide grow at the door's handle side; with `ajar` (the paper rounds, `Skimmer`; the breakfast round, `Breakfast`) the
+corridor's own door is swapped for its ajar twin while the hand takes the thing in (`cabinDoorsDrawn` keeps each door's
+picture, not enumerable). The three sticker doors got ajar twins by the minibar door's rule
+(`assets/source/things/tries/deck4/door-ajar/make_all.py` into `assets/source/ship/door-cabin-stickers-<n>-ajar/`, built by
+`tools/build_ship_art.py`, which gave back the committed atlas unchanged before they were added). Recorded on deck 5
+(`record_hand.py`, `hand/hand-sheet.png`): a paper round's plain door, its sticker door, the breakfast's tray. **Not
+changed, offered:** the deliveries' doors (the vase, the tea, the pillows) use the same hand. Playtests: boot, deck4,
+mishaps.breakfast, mishaps.stewards: pass.

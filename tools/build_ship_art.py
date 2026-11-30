@@ -334,6 +334,11 @@ for _door in CHECKPOINT_DOORS:
     for _n in (_door, f"{_door}-ajar"):
         PIECES[_n] = (_n, 0, None, {})
         OWN.add(_n)
+# The corridors' sticker doors a little open (the user, 2026-11-30: the minibar's door "great, let's apply the same door
+# visual logic to the doors that open when the trays and the newspapers are being handed out"): each made on its own shut
+# door by the plain ajar door's rule (`assets/source/things/tries/deck4/door-ajar/make_all.py`), the `-bg` twin washed here.
+for _n in (1, 2, 3):
+    PIECES[f"door-cabin-stickers-{_n}-ajar"] = (f"door-cabin-stickers-{_n}-ajar", 0, None, {})
 # The main console runs on into the helm's frame (the user saw its end cut off): joined whole.
 PIECES["bridge-console"][3]["join"] = (0, 18)
 PIECES["helm-console"][3]["from_x"] = 22

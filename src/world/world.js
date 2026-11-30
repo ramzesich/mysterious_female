@@ -2698,9 +2698,16 @@ export class World {
     // the door is shut. `shrink`: taken from where they are held, not slid to the door: they shrink
     // a little, as if drawn in through it, and are gone (the breakfast tray: slid sideways it
     // crossed the stewardess holding it, the user, 2026-11-17).
-    handTakes(door, y, things, handY, done, { took, shrink = false } = {}) {
+    // `ajar`: the corridor's own door opens a little instead, its picture swapped for its ajar twin (the user,
+    // 2026-11-30, of the breakfasts' and the papers' doors: "apply the same door visual logic" as deck 4's minibar and
+    // towels doors): the plain cabin door's `door-cabin-ajar-bg`, each sticker door's own (`tools/build_ship_art.py`);
+    // its lit gap is at the handle's side, 11 px from the door's middle, where the hand comes out.
+    handTakes(door, y, things, handY, done, { took, shrink = false, ajar = false } = {}) {
         const s = this.scene, D = s.DEPTH, x = door - 11;
         const crack = s.add.rectangle(x, y - 2, 4, 68, 0x2e222f).setOrigin(0.5, 1).setDepth(D.decor + 0.15).setScale(0, 1);
+        const drawn = ajar ? (s.cabinDoorsDrawn ?? []).find(c => c.y === y && Math.abs(c.x - door) < 6) : null;
+        const open = drawn?.img && s.textures.get('shipart').has(drawn.frame.replace(/-bg$/, '-ajar-bg')) ? drawn : null;
+        if (open) crack.setVisible(false);
         // (The hand in its shirt cuff is generated, `things`' `door-hand`, reaching to the right; it had
         // been a 4 x 2 rectangle: the art rule looked back over, the user, 2026-11-17.)
         const near = things[0];
@@ -2709,7 +2716,7 @@ export class World {
         this.add([crack, hand]);
         sfx.at(door, y).door();
         s.tweens.chain({ tweens: [
-            { targets: crack, scaleX: 1, duration: 200 },
+            { targets: crack, scaleX: 1, duration: 200, onStart: () => open?.img.setFrame(open.frame.replace(/-bg$/, '-ajar-bg')) },
             { targets: hand, x: near.x - Math.sign(near.x - x) * 3, duration: 260, onStart: () => hand.setVisible(true) },
             ...(shrink ? [
                 { targets: things, scale: 0.75, duration: 220, ease: 'Sine.easeIn' },
@@ -2717,7 +2724,7 @@ export class World {
             ] : [
                 { targets: [hand, ...things], x, duration: 300, ease: 'Sine.easeIn', onComplete: () => { hand.destroy(); things.forEach(t => t.destroy()); took?.(); } },
             ]),
-            { targets: crack, scaleX: 0, duration: 200, onComplete: () => { crack.destroy(); sfx.at(door, y).doorShut(); done?.(); } },
+            { targets: crack, scaleX: 0, duration: 200, onComplete: () => { crack.destroy(); open?.img.setFrame(open.frame); sfx.at(door, y).doorShut(); done?.(); } },
         ] });
     }
 

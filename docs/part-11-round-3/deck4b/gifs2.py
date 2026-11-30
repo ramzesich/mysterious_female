@@ -88,7 +88,7 @@ def atlas(n):
 
 
 AJAR = {"door-cabin-ajar-bg": atlas("door-cabin-ajar-bg"),
-        "stickers": Image.open(ROOT / "assets/source/things/tries/deck4/door-ajar/door-cabin-stickers-1-ajar-bg.png").convert("RGBA")}
+        "stickers": atlas("door-cabin-stickers-1-ajar-bg")}     # (the ship's atlas's, since 2026-11-30: make_all.py)
 
 
 def save(name, frames):

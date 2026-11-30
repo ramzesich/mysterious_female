@@ -2689,9 +2689,11 @@ export class ShipScene extends Phaser.Scene {
             if (this.openCabinDoors.some(t => t.y === o.y && Math.abs(x + 17 - t.x) < 4)) { x = x0; continue; }
             // Most doors are plain; about one in six has stickers, each its own.
             const frame = (n * 7) % 6 === 0 ? `door-cabin-stickers-${1 + (n % 3)}-bg` : 'door-cabin-bg';
-            // (Kept: the doors there are, for those who go door to door: the paper rounds, breakfast.)
-            (this.cabinDoorsDrawn ??= []).push({ x: x + 17, y: o.y });
-            parts.push(this.add.image(x, o.y, 'shipart', frame).setOrigin(0, 1).setDepth(DEPTH.decor + 0.1));
+            // (Kept: the doors there are, for those who go door to door: the paper rounds, breakfast. Its picture too, not
+            // enumerable, so that a door can open a little where a hand takes something in: `world.handTakes`.)
+            const door = this.add.image(x, o.y, 'shipart', frame).setOrigin(0, 1).setDepth(DEPTH.decor + 0.1);
+            (this.cabinDoorsDrawn ??= []).push(Object.defineProperty({ x: x + 17, y: o.y, frame }, 'img', { value: door }));
+            parts.push(door);
             x = x0;
             // Now and then a housekeeping trolley or a room-service cart left by a door.
             const cart = n % 9 === 4 ? 'towel-trolley-bg' : n % 11 === 7 ? 'service-cart-bg' : null;

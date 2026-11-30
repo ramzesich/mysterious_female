@@ -2108,7 +2108,7 @@ export class Skimmer {
     takeIn(q) {
         const s = this.scene, d = this.def;
         if (q.gone) return;
-        this.world.handTakes(q.door, d.y, [q.img], d.y - 2);
+        this.world.handTakes(q.door, d.y, [q.img], d.y - 2, null, { ajar: true });
         q.taking = true;
         s.time.delayedCall(560, () => { this.papers = this.papers.filter(o => o !== q); });
     }
@@ -2301,7 +2301,7 @@ export class Breakfast {
             this.world.handTakes(door, d.y, [given, fruit].filter(Boolean), this.tray.y - 1, () => {
                 this.state = 'return';
                 this.until = s.time.now + 300;
-            }, { shrink: true, took: () => {
+            }, { shrink: true, ajar: true, took: () => {
                 this.holding = false;
                 this.giving = false;
             } });
