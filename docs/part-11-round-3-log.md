@@ -16,7 +16,7 @@ build, its play.
 | 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **done 2026-11-29: the user's "Approved" after three looks in the game.** Ten corrections (the table below). The documents written, committed |
 | 2b | **Telling who is in her way from who is not** | **done 2026-11-29**: the user's D with their rule (the place's own wash); approved with step 3 ("All approved") |
 | 3 | **The stretches still empty**: deck 5 aft of the car, deck 4 on the lunch's ways; and those who stood on deck 5 made obstacles | **done 2026-11-29: "All approved"** (things 35 to 38, 40, 41; 39 became the host standing; the poster). Twelve corrections in all (the table below). The documents written, committed |
-| 3b | **Deck 4 filled** (the user, 2026-11-29: "Deck 4 still feels very much empty, both directions"): the tourist made an obstacle, the long stretches aft filled | **approved 2026-11-29 ("The plan is approved, update the document")**: 42 to 49, L1, L2, and at its end the checkpoints rethought; `docs/plan-the-rest.md` §7f, "Deck 4 filled". **The user, 2026-11-29: "The plan will be implemented by the Implementation session."** **Begun 2026-11-30** (worktree `../mysterious_female-deck4`, branch `deck4`, port 8003): the preview approved but 46 and 47 ("we'll do them next"), corrections 15 to 21, the sections from "Deck 4's fill: the build begun" on. **Next: 46's and 47's GIFs looked at again with the user, then the build** |
+| 3b | **Deck 4 filled** (the user, 2026-11-29: "Deck 4 still feels very much empty, both directions"): the tourist made an obstacle, the long stretches aft filled | **approved 2026-11-29 ("The plan is approved, update the document")**: 42 to 49, L1, L2, and at its end the checkpoints rethought; `docs/plan-the-rest.md` §7f, "Deck 4 filled". **The user, 2026-11-29: "The plan will be implemented by the Implementation session."** **Begun 2026-11-30** (worktree `../mysterious_female-deck4`, branch `deck4`, port 8003): the preview approved but 46 and 47 ("we'll do them next"), corrections 15 to 21, the sections from "Deck 4's fill: the build begun" on. 46 and 47 made over (the electrician at a power board, the housekeeper between two doors; corrections 22 to 25), their preview **approved 2026-11-30**. **Next: the shock from each quarter of her run, then the build of the whole walk (the method's steps 6 to 8), then the user's play** |
 | 4 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
 | 5 | Decks 7 and 10's walk (31, 23, 32; 25) | |
 | 6 | The buffet (34): mock-up, build, play | |
@@ -97,6 +97,10 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 | 19 | 2026-11-30, the GIFs made again | 42, 49, 45 | "Shift the three walkers here one pixel down" | Those three | 1 px lower in the GIFs; in the game `dy` -1 on their lines, as deck 5's three at the desk |
 | 20 | 2026-11-30, the preview's second look | 42's map | "Remove \"library\" from the map and vertically center the image of the bookshelf" | The map | The word taken out, the bookcase and the paper round it 4 px down: 12 px over it and under it (`stamp.py`) |
 | 21 | 2026-11-30, the preview's second look | 49's door a little open | "Minibar door opening not as good as the towels door opening. Study how the door frame and the opened door look like in the towels case and do the same for the minibar case" | That door | Mine had only narrowed the leaf. The plain ajar door has its leaf in perspective (its swung edge shorter, rows 8 to 70 against 5 to 72 at the hinge, the top and foot slanting), outlined all round, a strip of its thickness at the hinge. Now every pixel of the sticker door's opening is the plain ajar door's at the same place, and its leaf's face the sticker door's own leaf warped into that shape (`door-ajar/make.py`) |
+| 22 | 2026-11-30, 46 made over | The power board's rough and redraw | "Remove the grey pole below the board. The board is mounted onto the wall" | The board | The conduit left out of the piece (`board/piece.py`) |
+| 23 | 2026-11-30, 46's GIF | The burst drawn as sparks thrown out in arcs | "the sparks, they look like confetti. Make electricity discharge instead" | 46's burst | Jagged bolts from the board's open edges to the floor and the handrail, a white core in a blue glow, now and then a branch, drawn anew each frame; a bolt into her in her shock (`gifs3.py`: `bolt`, `discharge`) |
+| 24 | 2026-11-30, 47's GIF | The housekeeper's run (`run-a`) | "her legs move funnily" | Her run | Its loop began and ended on her standing pose, and the GIF played 1.4 of its frames a frame: made again from its mid-stride frame (`run-d`, two even steps), the GIF at 70 ms a frame |
+| 25 | 2026-11-30, 46's GIF | Her shock's seated frames and dazed loop | "When she sits down, move her two pixels down" | This gag | 2 px lower from the clip's frame 15 and in the loop (in the game the gag's `sits`) |
 | 10 | 2026-11-29, deck 5's second play | 21, La Cucina's flame | "Decrease the delay between the pasta flames" | That flare only | Every 4 s (it was 6, the grills'). The number is the user's to tune |
 
 ## The user's words, as given
@@ -906,3 +910,49 @@ merged to `main` and pushed. **Next (the user): the plumber (46) and the officer
 (`46-plumber.gif`, `47-officer.gif`; my two questions open: the water as the sprinkler's drops or a heavier stream; the
 officer's door mirrored, its handle on the right), then the build of the whole walk by the method's steps 6 to 8.**
 Generations this session: 41 (balance after: 7,508.8).
+
+### 46 and 47 made over (2026-11-30; the preview approved)
+
+**The user, 2026-11-30:** "Regarding the plumber: let's drop this idea. Instead, let's do an electrician working on some
+power board on the wall in the corridor, same location. Sparks are coming out of the open board, and if not timed right,
+we're struck with electricity (new gag). Let's drop the officer as he is now, as well. Instead, a cleaning lady will run
+in a hurry between two adjacent rooms, carrying a heap of dirty laundry. The door opens a bit (like we already did in our
+last step), the lady is running to the next door, it open a bit, the lady is in. In two seconds or so, the lady returns
+back the same way. This is a running obstacle, and gag should be appropriate (running NPC's)."
+
+Their answers to my five questions: "1. 3" (the housekeeper with the bigger heap; the electrician's front was not named,
+I took try 2, which shows only its back); "2. Remove the grey pole below the board. The board is mounted onto the wall";
+"3. The electrician stands at the board with his back to the screen. A small animation of his arm moving as he does
+something at the board. The sparks as you described. 1.5 seconds quiet. He doesn't bounce her. Him and the board are a
+little bit washed"; "4. Ok" (the shock as proposed); "5. The heap as shown in the chosen picture should not prevent us
+from hopping over her, so a well-timed hop should work. Otherwise, ok as described."
+
+**46, the electrician** (`assets/source/people/tries-deck4/electrician/`, `assets/source/things/tries/deck4/board/`, both
+READMEs with the jobs): the power board drawn flat on the game's own wall (the pipe's canvas, 186.5 to 190.8 m) and
+redrawn keeping its shapes, cut without its conduit (`piece.py`): `piece.png`, washed 20% `piece-w20.png`, its left at
+188.98 m, top 78 px over the floor, above the handrail; the cabinet 189.0 to 189.5 m, its door open flat to the right. He
+in front of it, his back to us (`back-1.png`), washed 20%: `work-raw/` his arm at the board (the loop), `flinch-raw/` his
+hand jerked back. The cycle 3.5 s: the tell 0.8 s (his flinch, small blue arcs at the board's open edges), the discharge
+1.2 s (two or three jagged bolts each frame from the board's edges either side of him to the floor across 188.3 to 190.2
+m or to the handrail, drawn anew each frame), quiet 1.5 s. He never bounces her; she passes in front of him.
+
+**Her new gag, the shock** (`assets/source/her/shock/`, its README): from her stand to her plain dazed sit with the hair
+frizzed and smoking (`end-1.png`, an edit of frame 309), `raw-a/` stiff, arms out, trembling (frames 2 to 13), down to sit;
+her dizzy loop in that look, `dazed-raw/`. In the trembling frames every other frame is her picture in two electric
+blues with a yellow halo, small arcs round her, and a bolt from the board into her. Seated (from frame 15, and the loop)
+2 px lower. Still to make: the clip from each quarter of her run.
+
+**47, the housekeeper** (`assets/source/people/tries-deck4/housekeeper/`, its README): between the sticker door at 207.6 m
+and the plain one at 211.6 m (there is no door at 203.6 m). Her door opens a little (the corridor's own ajar twin), she
+comes out with her heap, runs to the other, it opens a little, she turns her back to it (`back-1.png`) and is in, it
+shuts; 2 s later the same back. Her run `run-d/` at 14 a second, about 6 px a frame by her planted foot (84 px/s). A
+well-timed hop clears her (at the top of hers). Run into: the jogger's rule (head-on 9a, the spin; she into Bumbusik's
+back 9c, without his sorry; Bumbusik into hers 9d), she runs on.
+
+**The GIFs** (`docs/part-11-round-3/deck4b/gifs3.py`; `46-electrician.gif`, `47-housekeeper.gif`, the latter at 70 ms a
+frame, one of her frames each), read whole frame by frame (`readrange.py`). Mended before they were shown: the sparks
+first fell like rain, then were thrown past his shoulders; the tell was specks, now arcs; her flash lightened her into a
+ghost on the pale wall, now electric blue; the clip's first frame held her stand; she arrived in the quiet and waited a
+cycle; the hop went through the heap (now taken 95 px out); the spin came after she had run through the housekeeper at
+her door (now from aft, head-on in mid-corridor). Then the user's corrections 22 to 25. **Approved 2026-11-30 ("Approved").**
+Generations: 63 (balance after: 7,459.8).
