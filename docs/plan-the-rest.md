@@ -1484,11 +1484,11 @@ a person, a mover, a pickup's glint as its pickup's; the outside's never) and th
 closed, at that moment; a spot that sets off a scene is noted and the page loaded again; a shape with nothing drawn is
 skipped (the bridge's alarm wash at rest; it lights only at deck 10's own height); allowed only the livery and deck 11's
 pool tanks' ladders, hatch and drain (seen while deck 11 is open, never from deck 10). Its list now: the two real cases
-alone. Then, once they are mended, it runs empty and goes into the rules (`CLAUDE.md`, the fill method's checks). **No
-fix comes of the check by itself** (the user, 2026-11-30: "I want an explicit strict rule that forbids automatic fixes based
-on the check. I have to see it and approve it first"): whatever it lists is shown to the user, with its picture and what a
-fix would change, and is mended only on the user's word for that fix; its `ALLOWED` and its rules likewise. The two mends
-above are shown so before they are made. **After it**, as before: the user's word on decks 4 and 5 and their analysis (the
+alone. Then, once they are mended, it runs empty and goes into the rules (`CLAUDE.md`, the fill method's checks). **Nothing
+already approved is changed because the check listed it** (the user, 2026-11-30: "I want an explicit strict rule that forbids automatic fixes based on the check. I have to see it and approve it first"; then: "the fixes that change something that we already approved. It's ok to use the check while building something new, and fix when it finds faults in that whatever we're building. Because in any case, the new thing will be first approved by me, before committed"): such a fault is shown to
+the user, with its picture and what a fix would change, and is mended only on the user's word for that fix; its `ALLOWED`
+and its rules likewise. A fault in the new thing of the step under way is mended as part of building it. The two mends
+above are of approved things: each is shown so before it is made. **After it**, as before: the user's word on decks 4 and 5 and their analysis (the
 Design session is on it), then step 4.
 
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the

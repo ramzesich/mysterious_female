@@ -214,10 +214,12 @@ of each:
    rule, not by eye: `python tools/check_overlaps.py` must list nothing.
 10. **Nothing shows through the ship's closed side:** `python tools/check_layers.py [--shots] [decks]` (she stood on
    every deck every 6 m, inside, outside and in every room; what is drawn over the side and lies on a deck she is not on).
-   **No fix is ever made because it listed something** (the user, 2026-11-30: "I want an explicit strict rule that
-   forbids automatic fixes based on the check. I have to see it and approve it first"): each thing it lists is shown to
-   the user with its picture and what the fix would change, and mended only on their word for that fix; its `ALLOWED`
-   and its rules are changed on their word too, never to make the list empty.
+   **Nothing already approved is changed because it listed it** (the user, 2026-11-30: "I want an explicit strict
+   rule that forbids automatic fixes based on the check. I have to see it and approve it first", then: "the fixes that
+   change something that we already approved. It's ok to use the check while building something new"): a fault in what
+   is built and approved is shown to the user with its picture and what the fix would change, and mended only on their
+   word for that fix; its `ALLOWED` and its rules likewise. A fault in the new thing of the step under way is mended as
+   part of building it (it is approved before it is committed in any case).
 
 Tools: `Browser.close_up()` in `tools/playtest.py` (a spot enlarged, a deck cut open while she is
 elsewhere); `python tools/shoot_people.py [ids]` (every person in place, tiled);

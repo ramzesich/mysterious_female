@@ -10,10 +10,11 @@ deck's side is closed, is listed; in a room, whatever is drawn over the room's d
 ALLOWED, each with its reason. Run it at the end of every step that adds or moves anything (with check_overlaps.py); an
 empty list is the aim.
 
-NOTHING IS FIXED BECAUSE THIS CHECK LISTED IT, NEVER AUTOMATICALLY (the user, 2026-11-30: "I want an explicit strict rule
-that forbids automatic fixes based on the check. I have to see it and approve it first"). What it lists is shown to the
-user first, each with its picture (--shots) and what a fix would change; a fix is made only on the user's word for that
-fix. ALLOWED and the check's own rules are changed on the user's word too, never to make a list empty.
+NOTHING ALREADY APPROVED IS CHANGED BECAUSE THIS CHECK LISTED IT, NEVER AUTOMATICALLY (the user, 2026-11-30). A fault
+in what is already approved (built, played, committed) is shown to the user first, with its picture (--shots) and what
+a fix would change, and mended only on the user's word for that fix; ALLOWED and the check's own rules likewise. A fault
+in the new thing being built in the current step is mended as part of building it, since that thing is shown to the
+user and approved before it is committed.
 
     python tools/check_layers.py              the list: what, its deck and metres, where she stood
     python tools/check_layers.py --shots      and a picture of each spot (layers-N.png in %TEMP%/bumbusik-playtest/)
