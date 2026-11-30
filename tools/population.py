@@ -128,6 +128,10 @@ CHECKPOINTS = {
     # (Part 11's third round: the lamp over the midships trunk's door on deck 5, the user, 2026-11-28: "Yes". With the
     # wet floor, the car and the flamed pasta a hit on deck 5 sent her back to the gangway on deck 4.)
     "cp_5_trunk": (5, 125, "inside", False, "trunk:midships"),
+    # Deck 4's two (part 11's third round, step 3b, L1 and L2; the user, 2026-11-29: "Both"): the lamps over the midships
+    # trunk's door and over the theatre trunk's, as deck 5's.
+    "cp_4_trunk": (4, 125, "inside", False, "trunk:midships"),
+    "cp_4_theatre": (4, 240, "inside", False, "trunk:theatre"),
     "cp_9_mid": (9, 190, "inside", True, None),
     # (On the strip of wall between the lobby's door and the gym's windows: at 84 m it stood on a
     # treadmill, in the windows.)
@@ -434,7 +438,8 @@ GRIPS = [
 #   docs/plan-three-uses.md §2); walkers stop and stand aside, the rest standing about turn to look.
 PEOPLE = {
     # Region 1, deck 4.
-    "amb_lost": dict(at=(4, 24), who="tourist", face=1, idle="idle", layer="back"),
+    # (The tourist who stood at 24 m, washed, "serves no purpose" (the user, 2026-11-29): since deck 4's fill he paces
+    # there with his map, in her way, `haz_lost_4` in `QUEUES`, 42.)
     "haz_porter": dict(at=(4, 58), who="porter", face=1, walk=(53.5, 64, 1.0, "cart"), end_ms=1500,
                        touch=("scare", 46, 44, "cart", 12),
                        # (In the air only these, by her middle: him to under his shoulders, the bags' heap to 36 px of its
@@ -1056,6 +1061,29 @@ STACKS = {"haz_towels_9": (9, 141.6),
           # Part 11 (plan-the-rest §7f, 1): deck 4 aft, alone, midway between the cabin doors at 167.6 and 171.6 m.
           "haz_towels_4": (4, 169.6)}   # midway between the cabin doors either side (the user, 2026-11-18: its heap had fallen over the open one): the heap reaches 90 px out the way it falls, the doors' frames are 159 px apart, so its last towel's tip touches a frame by 10 px
 # Sprinklers (`haz_sprinkler`): id: (deck, m, half its rain's width (m), every s, for s, offset s).
+# Deck 4's fill, 43 (plan-the-rest §7f "Deck 4 filled"): a rail of pressed uniforms she wades through, half her speed,
+# drawn in front of her, inside the first vacuum's round: id: (deck, m).
+WADES = {"haz_rail_4": (4, 137.5)}
+# Deck 4's fill, 44: the pillow fight at bedtime, Splash Academy's lob (`PillowSiege`, src/world/splash.js) between two
+# kids in their pyjamas, each on the threshold of a cabin's open doorway (151.6 and 155.6 m), the forward one first. Its
+# numbers by the kids' own clips at 0.72 (measured on the sheet, 2026-11-30): each one's release [the throw's frame it
+# leaves the hands, px ahead, px up]; where it lands at the other's toes (`lie` px ahead, `lieUp` px up: its picture's
+# middle); the lob's peak under the corridor's ceiling (80 px, the preview's) in 1.3 s; their own pillow (`pj-pillow`, cut
+# from their clip). `clear`: the corridor's housekeeping trolley that stood by the boy's door, in the pillow's way (m).
+# Deck 4's fill, 46: the electrician at his power board (src/world/movers.js `Sparker`): `board` the piece's left (m;
+# assets/source/things/tries/deck4/board/piece.py: the cabinet 189.0 to 189.5 m, its top 78 px over the floor), `at` the
+# cabinet's middle where he stands, the discharge's reach (m), its clock (s: the tell, the discharge, the period: quiet
+# 1.5 s, the user), and `clear`: the corridor's trolley at 188.25 m and its picture at 189.56 m that stood there (moved).
+# Deck 4's fill, 47: the housekeeper in a hurry between two cabins (src/world/movers.js `Hurry`): the doors' metres (the
+# corridor's own sticker door at 207.6 m and plain one at 211.6 m), her run (84 px/s: her clip's 6 px a frame at 14 a
+# second), how long her door is ajar as she comes out (`open`), her back to us at the other (`turn`), inside (`inside`,
+# "two seconds or so"); `over`: her feet that high clear her heap (a well-timed hop); `reach`: px past half her body.
+HURRIES = {"haz_hurry_4": dict(deck=4, who="housekeeper", a=207.6, b=211.6, v=84, open=0.3, turn=0.3, inside=2.0, over=40, reach=8)}
+SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
+                                period=3.5, offset=0, clear=(188.0, 189.7))}
+SIEGES = {"haz_pillows_4": dict(deck=4, who=["pj_boy", "pj_girl"], at=[151.6, 155.6],
+                                release={"pj_boy": [11, 17, 34], "pj_girl": [12, 17, 35]}, peak=80, flight=1.3, lie=13, lieUp=4,
+                                pillow="pj-pillow", clear=(152.0, 152.5))}
 SPRINKLERS = {"haz_sprinkler_9": (9, 148.0, 1.0, 5, 2, 0), "haz_sprinkler_10m": (10, 156.0, 1.0, 5, 2, 1.5),
               # Region 7: deck 8 midships' one; deck 9 aft's two, out of phase: a rhythm to run.
               "haz_sprinkler_8m": (8, 148.0, 1.0, 5, 2, 0.7),
@@ -1160,6 +1188,24 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # time; "Yes, make her turn"). Her back view is her character's own. She was `amb_robe`, a person with a
           # touch (`robe`, 10f) and a heart at the cry.)
           "haz_robe_4": (4, 130.0, 130.2, 0, ["robe"], {"stand": True, "gaps": [0], "bounce": True, "face": -1}),
+          # Deck 4's fill (part 11's third round, step 3b; plan-the-rest §7f "Deck 4 filled", the preview approved
+          # 2026-11-30). Each walks by its planted foot's pace (`slide`), 1 px lower than its sheet (`dy`, the user,
+          # 2026-11-30: "Shift the three walkers here one pixel down"), stops at a cabin door with its back to us.
+          # 42: the lost tourist with his map, 24.1 to 27.6 m, at the door at 24.9 m; walking he bounces her, over his
+          # head she is clear; his first bump: he holds his map out to her, its close-up, and she is up where she sat
+          # (`first`: Queue.firstBump).
+          "haz_lost_4": (4, 24.1, 27.6, 0.78, ["tourist"], {"browse": [[0, 168, 0.78, [38.4]]], "bounce": True, "slide": 4.7,
+                                                             "walk": "walk-map", "look": 2600, "dy": -1,
+                                                             "first": {"flag": "tourist_map", "clip": "show", "closeup": "tourist-map"}}),
+          # 49: the minibar stewardess with her crate of water, between the water on its dolly (84.6 m) and the cabin
+          # door at 87.6 m, which opens a little while she is at it (`ajar`, the user: "the door has to slightly open and
+          # close, for it to make sense"); over her head she is clear.
+          "haz_minibar_4": (4, 85.2, 87.6, 0.97, ["minibar"], {"browse": [[0, 115.2, 0.97, [115.2]]], "bounce": True, "slide": 5.8,
+                                                               "ajar": True, "dy": -1}),
+          # 45: the towel steward behind his pile, 172.4 to 180.4 m, at the doors at 175.6 and 179.6 m, each a little
+          # open while he is at it; no hop over him (his pile).
+          "haz_towelman_4": (4, 172.4, 180.4, 0.7, ["towel_steward"], {"browse": [[0, 384, 0.7, [153.6, 345.6]]], "bounce": True, "slide": 4.2,
+                                                                      "ajar": True, "dy": -1, "over": 200}),
           # (Restaurant Reservations' two, the user, 2026-11-29, of the wife at the desk and the clerk at its aft end:
           # "Move both of them to the left side of the desk, conversing. Make them obstacles, but place them so that I
           # can pass them": face to face 24 px apart, forward of the desk, one hop over the two, `over` and `reach`.)
@@ -1191,7 +1237,10 @@ TRAYS = {"haz_trays_10m": (10, 128.9, 130.7, "haz_dnd_10m", "trays_10m"),
          # three lots between its tables, there from the start until the lunch is delivered (`until`); no door behind them.
          "haz_trays_5a": (5, 218.7, 220.1, "", "", {"until": "flag:lunch"}),
          "haz_trays_5b": (5, 226.1, 227.5, "", "", {"until": "flag:lunch"}),
-         "haz_trays_5c": (5, 235.7, 237.1, "", "", {"until": "flag:lunch"})}
+         "haz_trays_5c": (5, 235.7, 237.1, "", "", {"until": "flag:lunch"}),
+         # Deck 4's fill, 48 (plan-the-rest §7f "Deck 4 filled", "Let's take 48b"; the red board, the preview's choice): a
+         # skateboard left outside a crew cabin's door; stepped on at a run she rides it off (3), its own base (`base`).
+         "haz_board_ride_4": (4, 212.5, 213.1, "", "", {"base": "skateboard"})}
 
 # --- Region 7's own things (docs/population.md: the outside; src/world/outside.js) ------------------
 # Gusts along the ship's side, on the balconies: every s, for s, the tell before (s: the towels on

@@ -74,7 +74,8 @@ CAST = {
     # bags; v3 from his pushing frame, 2026-11-17.)
     "porter": ("00c30095-76c1-4898-a423-34f740532970", {"bite": 6, "tip": 8}, {}),
     "waiter": ("3423e6b8-f2d5-423f-86ee-b9c77809194c", {}, {}),
-    "tourist": ("05cf58ce-22b8-4652-acbf-33d8882082c7", {}, {}),
+    # (Deck 4's 42, 2026-11-30: his walk with the map and his map held out added by hand, `tries-deck4/cast_deck4.py`.)
+    "tourist": ("05cf58ce-22b8-4652-acbf-33d8882082c7", {"walk-map": 8, "show": 8}, {}),
     "robe": ("9d68ff5f-80b7-4187-86a9-7cd9eff01bed", {}, {}),
     "stewardess": ("29866bd3-ce11-4319-8e99-7d6de7ffaef8", {}, {}),
     "receptionist": ("8adf75c5-2558-4a05-aa70-b0f9749f1348", {}, {}),
@@ -335,5 +336,17 @@ CAST = {
     "splash_king": ("bca491aa-ae9e-404b-8756-b3b4adf17d88", {"throw": 10, "duck": 10, "cheer": 10}, {"scale": 0.68, "canvas": True}),
     "splash_knight": ("3b9cc743-4249-432d-964c-90ded062d9c6", {"throw": 10, "duck": 10, "cheer": 10}, {"scale": 0.68, "canvas": True}),
     "splash_chaser": ("422068f9-c163-4304-8776-cb8e8b4984ce", {"run": 12, "freeze": 8}, {"scale": 0.64, "canvas": True}),
+    # Deck 4's fill (part 11's third round, step 3b; the preview approved 2026-11-30): by hand from the approved tries
+    # (`assets/source/people/tries-deck4/`, `cast_deck4.py`; their characters and jobs in docs/part-11-round-3-log.md).
+    # 45 the towel steward (ee95ae4b), 49 the minibar stewardess (0183c554): their walks; 44 the two kids in their
+    # pyjamas (7b7e7932, 85ca15ad), at the siege's scale; 46 the electrician (an edit of the plumber 4173ea0d), seen only
+    # from behind, washed 20% (the user: "Him and the board are a little bit washed"); 47 the housekeeper (an edit of the
+    # cabin maid), her run (`run-d`, 6 px a frame by her planted foot).
+    "towel_steward": ("", {"walk": 8}, {}),
+    "minibar": ("", {"walk": 8}, {}),
+    "pj_boy": ("", {"throw": 10, "duck": 10, "cheer": 10}, {"scale": 0.72, "canvas": True}),
+    "pj_girl": ("", {"throw": 10, "duck": 10, "cheer": 10}, {"scale": 0.72, "canvas": True}),
+    "electrician": ("", {"work": 8, "flinch": 10}, {"wash": 0.2}),
+    "housekeeper": ("", {"run": 14}, {}),
     "splash_runner": ("46e5e7a8-ce29-4f92-823b-ff7bfb953977", {"run": 12, "freeze": 8}, {"scale": 0.72, "canvas": True}),
 }

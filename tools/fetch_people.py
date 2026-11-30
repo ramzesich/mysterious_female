@@ -66,7 +66,9 @@ BY_HAND = {"dog", "dogowner", "steward",
            # (La Cucina's waiter with his trolley, 2026-11-29: a picture and a clip, no character.)
            "cucina_waiter",
            # (Restaurant Reservations' clerk, 2026-11-29: the generator drew him a lectern; cut out of his side view.)
-           "res_clerk"}
+           "res_clerk",
+           # (Deck 4's fill, 2026-11-30: from the approved tries, `tries-deck4/cast_deck4.py`.)
+           "towel_steward", "minibar", "pj_boy", "pj_girl", "electrician", "housekeeper"}
 
 
 def main():

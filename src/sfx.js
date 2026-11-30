@@ -624,6 +624,9 @@ const things = {
     swish: () => noise(0.2, { band: [3200, 1500], q: 1.4, vol: 0.2, attack: 0.03 }),
     // Teppanyaki's burner flaring up; the sauna's stove letting off steam for `s` seconds.
     flare: () => { noise(0.55, { lo: [[0, 260], [0.25, 1700], [1, 220]], vol: 0.242, attack: 0.1 }); for (let i = 0; i < 5; i++) noise(0.012, { hp: 3000, vol: 0.0385, t: r(0.15, 0.5) }); },
+    // Deck 4's power board: its crackle (the tell: a few dry snaps), its discharge for `s` seconds (a buzz, snaps in it).
+    crackle: () => { for (let i = 0; i < 6; i++) noise(0.018, { hp: 2600, vol: 0.07, t: r(0, 0.7) }); },
+    zap: (s = 1.2) => { tone(120, s, { type: 'sawtooth', vol: 0.03, lp: 1400, attack: 0.02, release: 0.15 }); noise(s, { band: 3000, q: 0.7, vol: 0.05, attack: 0.02, release: 0.15 }); for (let i = 0; i < 10; i++) noise(0.02, { hp: 3000, vol: 0.08, t: r(0, s) }); },
     steam: (s = 1) => noise(s, { hp: 4200, vol: 0.066, attack: Math.min(0.15, s / 3), release: Math.min(0.4, s / 2) }),
     // A net swung through the air.
     net: () => noise(0.18, { band: [900, 3600], q: 1.5, vol: 0.2, attack: 0.07 }),

@@ -7445,7 +7445,9 @@ def scenario_mishaps__stretches(b):
     def at(x, y, west):
         b.teleport(x, y)
         b.eval(f"{MS}.player.setFlipX({'true' if west else 'false'})")
-    stack = lambda: at(exact_x(169.6) + 150, D4, True)
+    # (Deck 4's towel steward, 45, walks 172.4 to 180.4 m since deck 4's fill: held at his aft end for this case.)
+    held = f"{W}.movers.find(m => m.def?.id === 'haz_towelman_4').people.forEach(p => {{ p.x = {exact_x(180.4)}; p.lookUntil = 0; p.waitUntil = 1e12; }})"
+    stack = lambda: (b.eval(held), at(exact_x(169.6) + 150, D4, True))
     # (The second vacuum, coming forward at her.)
     vac = lambda: (b.eval(f"(v => {{ v.sprite.x = {exact_x(237)}; v.dir = -1; }})({MS}.vacuums[1])"), at(exact_x(229), D4, False))
     R = f"{W}.movers.find(m => m.def?.id === 'haz_suitcase_5')"
@@ -7742,6 +7744,139 @@ def scenario_mishaps__gulls(b):
 
 
 # --- Part 11's third round, deck 5 (plan-the-rest §7f: the lamp, 26, 17, N1, 18, 19, 20, 27, 21) ------------------
+def scenario_deck4__fill(b):
+    """Deck 4's fill (part 11's third round, step 3b; plan-the-rest §7f "Deck 4 filled"), each thing met through its own
+    code: the two lamps (L1, L2); the tourist's first bump (42: bounced, his map, she up where she sat, no checkpoint;
+    the next bump the usual); the minibar stewardess and the towel steward at their doors, each a little open (49, 45);
+    the rail of uniforms waded (43); the pillow fight's lob on her head (44, 26); the electrician's discharge (46, her
+    shock, 29; nothing in the quiet); the housekeeper run into head on (9a), from behind (9e), into her back (9d), and a
+    hop over her clear (47); the skateboard ridden off (48, 3)."""
+    S, W = MS, f"{MS}.world"
+    mv = lambda mid: f"{W}.movers.find(m => m.def && m.def.id === '{mid}')"
+    b.open("?reset&play&at=deck4-aft")
+    wait(0.5)
+    # L1, L2: the lamps over the two trunks' doors light as she passes.
+    for cp, m in (("cp_4_trunk", 125.2), ("cp_4_theatre", 240.2)):
+        b.teleport(exact_x(m - 1.2), D4)
+        b.hold("right", 0.8)
+        ok = check(cp in b.state()["activated"], f"the lamp over the trunk's door at {m} m lights as she passes", b.state()["activated"])
+    # 49, 45: at their doors, each a little open.
+    for qid, label in (("haz_minibar_4", "the minibar stewardess"), ("haz_towelman_4", "the towel steward")):
+        b.teleport(exact_x(160 if qid == "haz_towelman_4" else 70), D4)
+        q = f"{mv(qid)}.people[0]"
+        ajar = wait_js(b, f"!!{q}.ajarOn && {S}.cabinDoorsDrawn.some(c => c.img.frame.name.includes('ajar') && Math.abs(c.x - {q}.x) < 10)", 20)
+        ok &= check(ajar and b.eval(f"{q}.blocking") is False, f"{label} at a door, her back to us, the door a little open", b.eval(f"[{q}.x, {q}.lookUntil, {q}.ajarOn]"))
+    # 43: the rail waded at half her speed (the vacuum held at the far end of its round).
+    b.eval(f"(v => {{ v.sprite.x = {exact_x(119)}; v.dir = -1; }})({S}.vacuums[0])")
+    b.teleport(exact_x(136.3), D4)
+    wait(0.3)
+    s0 = hold_until(b, "right", lambda st: b.eval(f"{S}.wading") is True, 2)
+    vx = b.eval(f"Math.abs({S}.player.body.velocity.x)")
+    b.key("right", True); wait(0.2); vx = b.eval(f"Math.abs({S}.player.body.velocity.x)"); b.key("right", False)
+    ok &= check(b.eval(f"{S}.wading") is True and 40 < vx < 100, "the rail of uniforms: she wades through at half her speed", (vx, s0))
+    b.hold("right", 1.2)
+    ok &= check(b.eval(f"{S}.wading") is False, "and walks on as before past it", (b.eval(f"{S}.wading"), b.state()["x"]))
+
+    # 42: the tourist, from his door toward her as she runs forward into him.
+    lost = f"{mv('haz_lost_4')}.people[0]"
+
+    def tourist():
+        b.eval(f"(p => {{ p.x = {exact_x(25.4)}; p.k = 1; p.goal = p.plan[1].x; p.dir = 1; p.lookUntil = 0; p.waitUntil = 0; {S}.world.people.place(p); }})({lost})")
+        b.teleport(exact_x(27.2), D4)
+        b.eval(f"{S}.player.setFlipX(true)")
+        hold_until(b, "left", lambda st: st["mode"] != "play", 4)
+
+    b.open("?reset&play&at=deck4")
+    wait(0.5)
+    b.eval(f"{S}.lastMishap = null; window.__respawns = 0")
+    b.eval(WATCH)
+    tourist()
+    hit = wait_js(b, f"!!{S}.lastMishap && {S}.mode !== 'play'", 4)
+    hx = b.eval(f"{S}.scareFrom?.x ?? {S}.player.x")
+    back = wait_js(b, f"{S}.mode === 'play' && window.__respawns > 0", 15)
+    st = b.state()
+    ok &= check(hit and b.eval(f"{S}.lastMishap.id") == "10f" and b.eval(f"{W}.progress.has('tourist_map')") and back and abs(st["x"] - hx) < 40,
+                "42: the tourist's first bump: bounced (10f), his map held out, and she is up where she sat", (b.eval(f"{S}.lastMishap"), hx, st))
+    wait(1.0)
+    ok &= mishap_hit(b, "42: the tourist's next bump, the usual", 0, tourist, "10f", "^gag-cart-bounce")
+
+    # 44: the pillow fight's lob, standing under its way down toward the girl.
+    sg = mv("haz_pillows_4")
+
+    def pillow():
+        b.eval(f"(m => {{ m.holder = 0; m.phase = 'wait'; m.k = 0; m.fly = null; m.lost = false; }})({sg})")
+        x = b.eval(f"(m => m.kids[0].x + 17 + 0.82 * (m.kids[1].x - 13 - m.kids[0].x - 17))({sg})")
+        b.teleport(x, D4)
+        b.eval(f"{S}.player.setFlipX(true)")
+
+    ok &= both(b, "44: the pillow fight's lob on her head", pillow, "26", "^gag-pillow-sit", within=6, fresh=lambda: (b.open("?reset&play&at=store4"), wait(0.4)))
+
+    # 46: the discharge (stood in its reach as the tell begins); nothing in the quiet.
+    bd = mv("haz_board_4")
+
+    def discharge():
+        wait_js(b, f"(m => m.phase({S}.time.now)[0] === 'tell')({bd})", 6)
+        b.teleport(exact_x(189.9), D4)
+
+    ok &= both(b, "46: the electrician's discharge", discharge, "29", "^gag-shock", within=4, fresh=lambda: (b.open("?reset&play&at=deck4-aft"), wait(0.4)))
+    b.open("?reset&play&at=deck4-aft")
+    wait(0.4)
+    wait_js(b, f"(m => m.phase({S}.time.now)[0] === 'quiet')({bd})", 6)
+    b.teleport(exact_x(189.9), D4)
+    b.eval(f"{S}.lastMishap = null")
+    wait(1.0)
+    ok &= check(b.eval(f"{S}.lastMishap") is None and b.state()["mode"] == "play", "46: in the quiet she stands in front of him unharmed", b.eval(f"{S}.lastMishap"))
+
+    # 47: the housekeeper on her run aft (east) from her forward door.
+    hk = mv("haz_hurry_4")
+    runs = f"(m => {{ const [l, t] = m.where({S}.time.now); return l.what === 'run' && l.to === m.def.b && t > 0.4 && t < 0.6; }})({hk})"
+
+    def head_on():
+        wait_js(b, runs, 12)
+        b.teleport(b.eval(f"{hk}.p.x") + 70, D4)
+        b.eval(f"{S}.player.setFlipX(true)")
+        hold_until(b, "left", lambda st: st["mode"] != "play", 3)
+
+    def from_behind():
+        wait_js(b, runs, 12)
+        b.teleport(b.eval(f"{hk}.p.x") + 40, D4)
+        b.eval(f"{S}.player.setFlipX(false)")
+
+    def into_her_back():
+        wait_js(b, runs, 12)
+        b.teleport(b.eval(f"{hk}.p.x") - 60, D4)
+        b.eval(f"{S}.player.setFlipX(false)")
+        hold_until(b, "right", lambda st: st["mode"] != "play", 3)
+
+    fresh = lambda: (b.open("?reset&play&at=deck4-aft"), wait(0.4))
+    ok &= both(b, "47: the housekeeper run into head on", head_on, "9a", "^gags-jog-spin", fresh=fresh)
+    ok &= both(b, "47: the housekeeper into her back", from_behind, "9e", "^gags-jog-shoved", fresh=fresh)
+    ok &= both(b, "47: she into the housekeeper's back", into_her_back, "9d", "^gag-cart-bounce", fresh=fresh)
+    # A hop over her as they meet: clear.
+    fresh()
+    b.eval(f"{S}.lastMishap = null")
+    wait_js(b, runs, 12)
+    b.teleport(b.eval(f"{hk}.p.x") + 150, D4)
+    b.eval(f"{S}.player.setFlipX(true)")
+    b.key("left", True)
+    wait_js(b, f"{S}.player.x - {hk}.p.x < 95", 3)
+    b.hold("space", 0.4)
+    wait(0.6)
+    b.key("left", False)
+    gone_past = b.eval(f"{S}.player.x < {hk}.p.x")
+    ok &= check(b.eval(f"{S}.lastMishap") is None and gone_past, "47: a hop over her heap as they meet: clear", (b.eval(f"{S}.lastMishap"), gone_past))
+
+    # 48: the skateboard, run onto going aft (the housekeeper in at her forward door).
+    def board():
+        wait_js(b, f"(m => {{ const [l, t] = m.where({S}.time.now); return l.what === 'in' && l.at === m.def.a && t < 0.3; }})({hk})", 12)
+        b.teleport(exact_x(211.95), D4)
+        b.eval(f"{S}.player.setFlipX(false)")
+        hold_until(b, "right", lambda st: st["mode"] != "play", 3)
+
+    ok &= both(b, "48: the skateboard ridden off", board, "3", "^gags-tray", within=4, fresh=fresh)
+    return ok
+
+
 def scenario_region1__fill(b):
     """Deck 5's nine new things, each met through its own code: the trunk's lamp; the bag and the wine (solids she
     stands on); the photographer's flash (her pose, nothing with a load, gone at region 3); the two strolling (a
@@ -8227,9 +8362,14 @@ def scenario_loads__aft(b):
     stack = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_towels_4')"
     vac, dog = f"{S}.vacuums[0]", f"{S}.world.movers.find(m => m.def?.id === 'haz_dog_4')"
     pillows = solid("climb_0")
+    # (Deck 4's fill: the electrician's discharge waited out from aft of it, set off as it goes quiet, 46; the towel
+    # steward turns his back to the lunch, 45; the pillow fight let land at a kid's toes, then past, 44; the rail of
+    # uniforms waded, 43.)
+    board = f"(m => {{ const [ph, c] = m.phase({S}.time.now); return ph === 'quiet' && c < 0.3; }})({S}.world.movers.find(m => m.def?.id === 'haz_board_4'))"
+    siege = f"(m => m.phase === 'wait' && !m.fly && m.k < 0.2)({S}.world.movers.find(m => m.def?.id === 'haz_pillows_4'))"
     why = walk_to(b, 4, pillows - 0.75, hops=[solid("haz_cart_4_182") + ONTO, pillows + ONTO],
-                  waits=[(171.2, f"{stack}.state === 'down'", 10)], limit=60)
-    ok &= check(why == "" and carrying(b) == "lunch", "to the pillows: onto the trolley, the towel stack let fall in front of her, onto the pillows and off", why)
+                  waits=[(191.4, board, 10), (171.2, f"{stack}.state === 'down'", 10), (156.6, siege, 12)], limit=80)
+    ok &= check(why == "" and carrying(b) == "lunch", "to the pillows: the discharge waited out, onto the trolley, the towel stack let fall in front of her, the steward's back turned, the pillow fight let land, onto the pillows and off", why)
     # (The vacuum's round ends a metre forward of here: she waits for it to come at her, and hops it as it does.)
     coming = f"(v => v.dir > 0 && {S}.player.x - v.sprite.x > 70 && {S}.player.x - v.sprite.x < 260)({vac})"
     ok &= check(wait_js(b, coming, 40), "by the pillows she waits for the vacuum to come at her", b.eval(f"[{vac}.sprite.x, {vac}.dir, {S}.player.x]"))
@@ -8278,8 +8418,12 @@ def scenario_loads__pills(b):
     wait(0.9)
     (fx, fy), _ = flight_feet("stairs-aft-4-5")
     cart = b.eval(f"{S}.world.solids.find(t => t.id === 'haz_cart_4_220').zone.x")
-    why = walk_to(b, 4, (fx + 4 - 480) / 48, hops=[(cart - 480) / 48 + ONTO], limit=60)
-    ok &= check(why == "" and carrying(b) == "pills", "along deck 4 to the aft stairs: away from the vacuum, onto the cart and off it", why)
+    # (Deck 4's fill: the housekeeper let in at her aft door, then past before she is out again, 47; the skateboard
+    # hopped, its aft end 0.4 m behind her take-off, 48; the electrician's discharge waited out, 46.)
+    hurry = f"(m => {{ const [l, t] = m.where({S}.time.now); return l.what === 'in' && l.at === m.def.b && t < 0.3; }})({S}.world.movers.find(m => m.def?.id === 'haz_hurry_4'))"
+    board = f"(m => {{ const [ph, c] = m.phase({S}.time.now); return ph === 'quiet' && c < 0.3; }})({S}.world.movers.find(m => m.def?.id === 'haz_board_4'))"
+    why = walk_to(b, 4, (fx + 4 - 480) / 48, hops=[(cart - 480) / 48 + ONTO, 213.62], waits=[(214.3, hurry, 20), (191.0, board, 10)], limit=80)
+    ok &= check(why == "" and carrying(b) == "pills", "along deck 4 to the aft stairs: away from the vacuum, onto the cart and off it, the housekeeper let in, the skateboard hopped, the discharge waited out", why)
     ok &= check(stairs_to(b, 6, at=fx, limit=14) and carrying(b) == "pills", "up the aft stairs, two flights", her(b))
     pop = f"{S}.world.movers.find(m => m.popcorn)"
     lamp = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_light')"

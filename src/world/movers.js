@@ -2489,6 +2489,284 @@ const ease = k => k * k * (3 - 2 * k);
 // speed (`wading`, as in the ball pit); the ones by her roll aside and back; a landing on them pops one. No fright. Gone by
 // the evening of the catch, so the walk home is not slowed.
 const BALLOON_HUES = { red: 0xe83b3b, yellow: 0xf9c22b, blue: 0x4d9be6, green: 0x1ebc73, pink: 0xf68181 };
+// Deck 4's housekeeper in a hurry (47; the user, 2026-11-30: "a cleaning lady will run in a hurry between two adjacent
+// rooms, carrying a heap of dirty laundry. The door opens a bit ..., the lady is running to the next door, it open a bit,
+// the lady is in. In two seconds or so, the lady returns back the same way. This is a running obstacle, and gag should be
+// appropriate (running NPC's)"; "The heap as shown in the chosen picture should not prevent us from hopping over her, so
+// a well-timed hop should work". Population: `HURRIES`). One clock: her door opens a little (the corridor's own door, its
+// ajar twin), she comes out running, the other door opens a little as she reaches it, her back to us a moment and she is
+// in, it shuts; `inside` s later the same back. Running she is in Bumbusik's way (the jogger's rule, `runner`: head on the
+// spin, at her back the shove, into hers the bounce; she runs on); over her heap a hop clears her (`over`).
+export class Hurry {
+    constructor(world, def) {
+        const s = world.scene;
+        this.world = world;
+        this.scene = s;
+        this.def = def;             // { a, b: the two doors' middles (px), y, v px/s, open, turn, inside (s), over, reach }
+        this.p = world.people.add({ id: `${def.id}_1`, who: def.who, x: def.a, y: def.y, route: 'inside', face: 1, owned: true,
+                                    layer: 'back', inWay: true });
+        const run = Math.abs(def.b - def.a) / def.v;
+        // (Her round: out of a, across, in at b, a wait; out of b, across, in at a, a wait.)
+        this.legs = [];
+        for (const [from, to] of [[def.a, def.b], [def.b, def.a]]) {
+            this.legs.push({ what: 'open', s: def.open, at: from }, { what: 'run', s: run, from, to },
+                           { what: 'turn', s: def.turn, at: to }, { what: 'in', s: def.inside, at: to });
+        }
+        this.round = this.legs.reduce((t, l) => t + l.s, 0);
+        this.ajar = new Set();
+    }
+
+    // (Out in the corridor and just ahead of a ride going `dir` at x: it ends there, `Trays.ride`.)
+    inPath(x, dir, y) {
+        const q = this.p;
+        return !!q?.sprite.visible && y === this.def.y && (q.x - x) * dir > 0 && Math.abs(q.x - x) < 30;
+    }
+
+    where(time) {
+        let t = ((time / 1000 + (this.def.offset ?? 0)) % this.round + this.round) % this.round;
+        for (const l of this.legs) {
+            if (t < l.s) return [l, t];
+            t -= l.s;
+        }
+        return [this.legs[0], 0];
+    }
+
+    door(x, on) {
+        if (on === this.ajar.has(x)) return;
+        if (on) this.ajar.add(x); else this.ajar.delete(x);
+        this.world.ajarDoor(x, this.def.y, on);
+        if (!on) sfx.at(x, this.def.y).doorShut();
+    }
+
+    update(dt, time) {
+        const s = this.scene, d = this.def, her = s.player, q = this.p, P = this.world.people;
+        if (!q) return;
+        const [l, t] = this.where(time);
+        // Her doors: open while she comes out, and as she reaches one and goes in (its first moments).
+        const open = new Set();
+        if (l.what === 'open' || l.what === 'turn') open.add(l.at);
+        if (l.what === 'in' && t < d.open) open.add(l.at);
+        if (l.what === 'run' && t < 0.25) open.add(l.from);
+        if (l.what === 'run' && l.s - t < 0.25) open.add(l.to);
+        for (const x of [d.a, d.b]) this.door(x, open.has(x));
+        let out = true;
+        q.moving = 0;
+        if (l.what === 'run') {
+            q.dir = Math.sign(l.to - l.from);
+            q.x = l.from + (l.to - l.from) * (t / l.s);
+            q.moving = q.dir * d.v;
+            P.anim(q, 'run');
+        } else if (l.what === 'turn') {
+            q.x = l.at;
+            q.sprite.anims.stop();
+            q.sprite.setFrame(q.meta.back ?? q.meta.stand);
+        } else if (l.what === 'open') {
+            q.x = l.at;
+            q.dir = Math.sign((l.at === d.a ? d.b : d.a) - l.at);
+            out = false;
+        } else out = false;
+        q.sprite.setVisible(out);
+        q.blocking = out && l.what === 'run';
+        P.place(q);
+        if (!q.blocking || s.mode !== 'play' || s.route !== 'inside' || Math.abs(her.y - d.y) > 60) return;
+        // In her way: over her heap a hop clears her (`over`); else run into, the jogger's gags (she runs on).
+        if (Math.abs(her.x - q.x) >= PLAYER.bodyWidth / 2 + d.reach || her.y <= d.y - d.over || time < (this.hitAt ?? 0)) return;
+        this.hitAt = time + 1500;
+        if (this.world.carry) return this.world.carryBox.spill(q.x, false, 'runner');
+        s.scareContact(q.x, 'runner', { vx: q.moving, dir: q.dir, ride: { person: q } });
+    }
+}
+
+// Deck 4's electrician at his power board (46; the user, 2026-11-30: "an electrician working on some power board on the
+// wall in the corridor ... Sparks are coming out of the open board, and if not timed right, we're struck with electricity
+// (new gag)"; then "The electrician stands at the board with his back to the screen. A small animation of his arm moving
+// ... He doesn't bounce her. Him and the board are a little bit washed"; of the sparks drawn first: "they look like
+// confetti. Make electricity discharge instead". Population: `SPARKERS`). The board on the wall above the handrail (the
+// generated piece washed 20%), he in front of it, his back to us, washed as much by his sheet; she passes in front of him.
+// A clock: the tell (he jerks his hand back, `flinch`; small arcs at the board's open edges, a crackle), the discharge
+// (jagged bolts from the board's edges to the floor and the handrail across `z0` to `z1`, drawn anew each frame), quiet
+// (his arm at work). In the discharge she is shocked (29, her gag `shock`: stiff and trembling, flickering electric blue,
+// a bolt from the board into her, down to sit with her hair frizzed and smoking, dizzy); a load is spilt. Drawn only
+// while she is on its deck, as the sprinklers' rain.
+const ARC = [0x4680ff, 0xffffff];           // a bolt's glow and its core
+export class Sparker {
+    constructor(world, def) {
+        const s = world.scene, D = s.DEPTH;
+        this.world = world;
+        this.scene = s;
+        this.def = def;             // { x: the cabinet's middle, y, left, top, z0, z1, period, tell, burst, offset }
+        this.board = s.add.image(def.left, def.top, 'things', 'power-board').setOrigin(0, 0).setDepth(D.decor + 0.12);
+        this.g = s.add.graphics().setDepth(D.player + 0.05);
+        world.add([this.board, this.g]);
+        // (In full colour by the highlight's rule, `inWay`: his own wash is his sheet's, 20%, as the board's.)
+        this.man = world.people.add({ id: `${def.id}_man`, who: 'electrician', x: def.x, y: def.y, route: 'inside', face: 1,
+                                      owned: true, layer: 'back', inWay: true });
+        if (this.man) world.people.place(this.man);
+        this.was = null;
+    }
+
+    phase(time) {
+        const d = this.def, t = ((time / 1000 + d.offset) % d.period + d.period) % d.period;
+        return t < d.tell ? ['tell', t] : t < d.tell + d.burst ? ['burst', t - d.tell] : ['quiet', t - d.tell - d.burst];
+    }
+
+    // A pixel line, Bresenham's, in whole px (Graphics' own lines blur at this size).
+    px(x0, y0, x1, y1) {
+        const g = this.g;
+        x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+        const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+        let e = dx + dy;
+        for (;;) {
+            g.fillRect(x0, y0, 1, 1);
+            if (x0 === x1 && y0 === y1) break;
+            const e2 = 2 * e;
+            if (e2 >= dy) { e += dy; x0 += sx; }
+            if (e2 <= dx) { e += dx; y0 += sy; }
+        }
+    }
+
+    // A bolt from a to b: its knees pushed across the way by up to `amp` px (less at the ends), a blue glow a px either
+    // side of a white core; now and then a short branch.
+    bolt(ax, ay, bx, by, amp = 5, branch = true) {
+        const g = this.g, L = Math.max(1, Math.hypot(bx - ax, by - ay)), nx = -(by - ay) / L, ny = (bx - ax) / L;
+        const n = Math.max(3, Math.floor(L / 6)), pts = [];
+        for (let i = 0; i <= n; i++) {
+            const k = i / n, off = i === 0 || i === n ? 0 : (Math.random() * 2 - 1) * amp * Math.sqrt(Math.sin(Math.PI * k));
+            pts.push([Math.round(ax + (bx - ax) * k + nx * off), Math.round(ay + (by - ay) * k + ny * off)]);
+        }
+        g.fillStyle(ARC[0], 1);
+        for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            for (let i = 0; i < n; i++) this.px(pts[i][0] + ox, pts[i][1] + oy, pts[i + 1][0] + ox, pts[i + 1][1] + oy);
+        }
+        g.fillStyle(ARC[1], 1);
+        for (let i = 0; i < n; i++) this.px(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]);
+        if (branch && n > 4) {
+            const [qx, qy] = pts[2 + Math.floor(Math.random() * (n - 3))];
+            this.bolt(qx, qy, qx + (Math.random() * 20 - 10), qy + 4 + Math.random() * 8, 3, false);
+        }
+    }
+
+    // Small arcs: zigzags of three strokes, pale blue with a white core, at the edges of [x0, x1] between rows y0 and y1.
+    arcs(x0, x1, y0, y1, n = 3) {
+        const g = this.g;
+        for (let i = 0; i < n; i++) {
+            const right = Math.random() < 0.5;
+            let x = (right ? x1 : x0) + Math.round(Math.random() * 4 - 2), y = y0 + Math.round(Math.random() * (y1 - y0));
+            for (let j = 0; j < 3; j++) {
+                const nx = x + (right ? 1 : -1) * (Math.random() < 0.5 ? 3 : -1), ny = y + 2 + Math.round(Math.random());
+                g.fillStyle(0x96dcff, 1);
+                this.px(x, y, nx, ny);
+                g.fillStyle(0xffffff, 1);
+                g.fillRect(nx, ny, 1, 1);
+                x = nx; y = ny;
+            }
+        }
+    }
+
+    update(dt, time) {
+        const s = this.scene, d = this.def, p = s.player, P = this.world.people;
+        const [ph] = this.phase(time);
+        if (this.man) {
+            if (ph === 'tell' && this.was !== 'tell') P.anim(this.man, 'flinch', { loop: false });
+            else if (ph !== 'tell') P.anim(this.man, 'work');
+            P.place(this.man);
+        }
+        const near = Math.abs(p.x - d.x) < 800 && s.route === 'inside' && Math.abs(p.y - d.y) <= 72;
+        if (ph !== this.was && near) {
+            if (ph === 'tell') sfx.at(d.x, d.y).crackle();
+            if (ph === 'burst') sfx.at(d.x, d.y).zap(d.burst);
+        }
+        this.was = ph;
+        this.g.clear();
+        if (!near) return;
+        if (ph === 'tell') this.arcs(d.x - 12, d.x + 12, d.y - 75, d.y - 46);
+        if (ph !== 'burst') return;
+        // The discharge: two or three bolts out of the board's open edges either side of him, to the floor across the
+        // zone or to the handrail.
+        const k = Math.random() < 0.33 ? 2 : 3;
+        for (let i = 0; i < k; i++) {
+            const side = (i + Math.floor(time / 100)) % 2 ? -1 : 1;
+            const sx = d.x + side * 12, sy = d.y - 74 + Math.random() * 30;
+            const rail = Math.random() < 0.3;
+            const tx = rail ? d.x + side * (18 + Math.random() * 22) : side < 0 ? d.z0 + Math.random() * (d.x - 14 - d.z0) : d.x + 14 + Math.random() * (d.z1 - d.x - 14);
+            this.bolt(sx, sy, tx, rail ? d.y - 33 : d.y - 1);
+        }
+        this.arcs(d.x - 13, d.x + 13, d.y - 76, d.y - 40);
+        // In it: shocked (a load spilt). Not in a dash (`lungeSafe`), nor in the air over it (the bolts go down).
+        if (s.mode !== 'play' || time < (this.hitAt ?? 0)) return;
+        if (p.x < d.z0 || p.x > d.z1 || Math.abs(p.y - d.y) > 4) return;
+        this.hitAt = time + 1500;
+        if (this.world.carry) return this.world.carryBox.spill(p.x, false, 'sparks');
+        s.scareContact(d.x, 'sparks', { ride: this.ride() });
+    }
+
+    // Her gag (`thingGag`): her own clip where she stands, a bolt from the board into her while she trembles, then her
+    // dizzy loop; `done` after `GAGS.shock.dazedMs`.
+    ride() {
+        const s = this.scene, d = this.def, g = GAGS.shock;
+        let pic = null, on = null;
+        return {
+            play: (done) => {
+                const p = s.player;
+                pic = s.add.sprite(p.x, p.y, 'her-mishaps').setOrigin(0.5, 1).setFlipX(p.flipX).setDepth(p.depth);
+                s.worldLayer.add(pic);
+                s.seated(pic, g);
+                pic.play('gag-shock');
+                on = s.time.addEvent({ delay: 60, loop: true, callback: () => {
+                    const f = pic.anims.currentFrame?.index ?? 99;
+                    if (f >= 2 && f <= 13 && Math.random() < 0.8) this.bolt(d.x + Math.sign(pic.x - d.x) * 12, d.y - 60, pic.x, d.y - 40, 4, false);
+                } });
+                pic.once('animationcomplete-gag-shock', () => {
+                    on?.remove();
+                    pic.play('gag-shock-dazed');
+                    s.time.delayedCall(g.dazedMs, done);
+                });
+            },
+            show: () => {
+                on?.remove();
+                pic?.destroy();
+                pic = null;
+            },
+        };
+    }
+}
+
+// Deck 4's garment rail (43; plan-the-rest §7f "Deck 4 filled", the user of the proposal: "Good idea, in"; population:
+// `WADES`): a rail of pressed uniforms from the laundry parked in the corridor, inside the first vacuum's round. Not solid:
+// she wades through the clothes at half her speed (the balloons' `wading`), drawn in front of her, the clothes swaying a
+// px as she goes and a moment after (its picture cut in two, tools: assets/source/things/tries/deck4/rail_cut.py: the
+// clothes inside the rail at its x 5, row 4). A load goes through it whole; the vacuum passes under it.
+export class GarmentRail {
+    constructor(world, def) {
+        const s = world.scene, D = s.DEPTH;
+        this.world = world;
+        this.scene = s;
+        this.def = def;             // { x, y }
+        const left = Math.round(def.x - 28), top = def.y + PLAYER.sink - 59;
+        this.cx = left + 5;
+        this.clothes = s.add.image(this.cx, top + 4, 'things', 'garment-rail-clothes').setOrigin(0, 0).setDepth(D.player + 0.04);
+        this.rail = s.add.image(left, top, 'things', 'garment-rail').setOrigin(0, 0).setDepth(D.player + 0.041);
+        world.add([this.clothes, this.rail]);
+        this.inside = false;
+        this.amp = 0;
+    }
+
+    update(dt, time) {
+        const s = this.scene, d = this.def, p = s.player;
+        const inside = s.route === 'inside' && s.mode === 'play' && Math.abs(p.y - d.y) < 4 && Math.abs(p.x - d.x) < 26;
+        if (inside !== this.inside) {
+            this.inside = inside;
+            s.wading = inside;
+            if (inside) sfx.at(d.x, d.y).cloth();
+        }
+        // (The sway: a px either way while she pushes through, dying away after.)
+        if (inside && Math.abs(p.body.velocity.x) > 10) this.amp = 1;
+        else this.amp = Math.max(0, this.amp - dt * 0.9);
+        const off = this.amp > 0.15 ? Math.round(Math.sin(time / 110) * this.amp * 1.4) : 0;
+        this.clothes.x = this.cx + off;
+    }
+}
+
 export class Balloons {
     constructor(world, def) {
         const s = world.scene, D = s.DEPTH;

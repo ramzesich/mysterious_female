@@ -165,7 +165,8 @@ OWN_COLOURS |= {"pillow-pair"}
 # La Cucina's wheel of parmesan (36): sixteen pictures of a turn, tools/build_cheese_wheel.py, each on the disc's canvas.
 WHEEL = {f"cheese-wheel-{i:02d}" for i in range(16)}
 OWN_COLOURS |= WHEEL
-OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}     # (`rc-car` is Bumbot's own toy car, a thing to find)
+OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}
+OWN_COLOURS |= {"garment-rail", "garment-rail-clothes", "skateboard", "pj-pillow", "power-board"}     # (deck 4's fill, 43 and 48, 2026-11-30)     # (`rc-car` is Bumbot's own toy car, a thing to find)
 # Pictures kept on their whole canvas, not trimmed to what is drawn: the half of a thing drawn behind her that must stand
 # where its front half stands (the fort's tunnel openings' dark, `pillow-fort-back`, and the fort itself, cut to one box: 2026-11-27).
 KEEP_CANVAS = {"pillow-fort", "pillow-fort-back"} | WHEEL

@@ -397,6 +397,11 @@ HER_MISHAPS = {
         # starts from, was not it.)
         "pillow-sit": [(f"pillow-sit/raw/{i}.png", 83) for i in range(1, 8)] + [("pillow-sit/raw/8.png", 80), ("pillow-sit/raw/9.png", "feet")]
                       + [("pillow-sit/sit.png", 83)] * 2,
+        # Deck 4's electrician's discharge (46, the shock, a new gag, approved 2026-11-30): stiff and trembling, every other
+        # frame of it in electric blue (built in, `shock/make.py`), down to sit with her hair frizzed and smoking; then her
+        # dizzy loop so. On her sheet's canvas, placed where she stands (her middle, column 42).
+        "shock": [(f"shock/clip/{i}.png", "feet") for i in range(16)],
+        "shock-dazed": [(f"shock/dazed/{i}.png", "feet") for i in range(8)],
     },
     "props": {"vacuum-": "robot-vacuum", "suitcase-": "suitcase-rolling"},
     # Moved sideways as another clip is, which it carries on from.
@@ -406,7 +411,7 @@ HER_MISHAPS = {
     # picture) on the cell's middle.
     # The cart's: its middle (8a, 8c), or 18 px behind hers (8b, 8d: her middle is column 86, room
     # kept for her falling back).
-    "middle": {"paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
+    "middle": {"shock": 42, "shock-dazed": 42, "paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
                "cart-push": 68, "cart-bounce": 68,
                "tray-sit": 108, "trolley-trip": 96,
                # (Her middle is column 48, as in her dazed clip; the dog reaches to 105: the cell's

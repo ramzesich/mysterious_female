@@ -1103,7 +1103,13 @@ def build_objects():
     # where they lie: the dry store's door (deck 4), the maid's cabin's door (deck 6), the knitting lady's
     # (deck 5, aft of her basket), Shore excursions' desk (deck 5), the Stardust balcony's far end (deck 7).)
     for name, deck, m in [("store4", 4, 161.5), ("maid6", 6, 46.5), ("knit5", 5, 28.0), ("shore5", 5, 133.4), ("cucina", 5, 152.6),
-                          ("balcony7", 7, 236.0)]:
+                          ("balcony7", 7, 236.0),
+                          # (Deck 4's fill, part 11's third round, step 3b: a start just short of each new thing, walking
+                          # aft unless said: the tourist (walk forward from aft of the luggage), the minibar stewardess, the
+                          # rail (walk forward: it stands inside the first vacuum's round, which ends at 143.2 m), the pillow fight, the towel
+                          # steward, the electrician, the housekeeper and the skateboard.)
+                          ("tourist4", 4, 31.8), ("minibar4", 4, 82.4), ("rail4", 4, 144.6), ("pillows4", 4, 147.2),
+                          ("towels4", 4, 168.6), ("board4", 4, 184.6), ("hurry4", 4, 203.8)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))
     # (Near-catch 1, Bumbot at the Seven Seas' pass, deck 5 aft: walled off from La Cucina's side; 2026-11-24.)
     add(point("pass5", "place", x_of(238), floor_y(5)))

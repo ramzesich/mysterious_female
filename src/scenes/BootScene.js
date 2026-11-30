@@ -413,7 +413,8 @@ export class BootScene extends Phaser.Scene {
                                            ['paper-behind', 10, 0], ['paper-front', 10, 0],
                                            ['cart-land-drape', 10, 0], ['cart-kick', 4, -1], ['cart-land-sit', 10, 0], ['cart-push', 10, 0], ['cart-bounce', 10, 0],
                                            ['tray-sit', 10, 0], ['trolley-trip', 10, 0],
-                                           ['dog-lick', 8, 1], ['pillow-sit', 10, 0]]) {
+                                           ['dog-lick', 8, 1], ['pillow-sit', 10, 0],
+                                           ['shock', 12, 0], ['shock-dazed', 8, -1]]) {
             if (!gag.anims[name]) continue;
             // (The papers' first three frames quicker: the paper's push carried into the fall.)
             const fast = name.startsWith('paper-') ? 3 : 0;

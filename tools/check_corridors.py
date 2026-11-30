@@ -93,6 +93,9 @@ TOGETHER = {
     frozenset(("haz_flare_a", "haz_flare_b")): "Teppanyaki's two flares, out of step (made as a pair)",
     frozenset(("haz_chips_1", "haz_chips_2")): "the casino's chips, two patches by one table (made as a pair)",
     frozenset(("haz_balls_a", "haz_balls_b")): "the court's two players (made as a pair)",
+    # (2026-11-30, deck 4's fill: 47 made over after the measure had 48 clear 5.5 m each way; ridden forward the board's
+    # ride now ends where it meets her, `Hurry.inPath`, as at a door across the deck. Said to the user at the play stop.)
+    frozenset(("haz_hurry_4", "haz_board_ride_4")): "deck 4: the skateboard's ride forward ends at the housekeeper (Hurry.inPath)",
 }
 
 things = []
@@ -118,7 +121,17 @@ for e in w["ents"]:
     if k == "solid":            # her jump leaves the floor and comes down 1.1 m each side (measured: 103 px long)
         add(d, i, "S", "solid", f"a standing thing to hop ({e.get('frame')})", (x - 0.3, x + 0.3), span=(x - 1.1, x + 1.1), e=e)
     elif k == "trays":
-        add(d, i, "H", "trays", "a lot of plates or trays", lane, ride=RIDE, e=e)
+        add(d, i, "H", "trays", "a skateboard (a ride)" if e.get("base") else "a lot of plates or trays", lane, ride=RIDE, e=e)
+    # Deck 4's fill (part 11's third round, step 3b): the rail of uniforms, a wade; the pillow fight between two doorways;
+    # the electrician's discharge (she sits where it shocks her); the housekeeper's run (she bounces, spins or is shoved).
+    elif k == "wade":
+        add(d, i, "S", "pit", "a rail of uniforms (a wade)", (x - 0.55, x + 0.55), e=e)
+    elif k == "siege":
+        add(d, i, "H", "siege", "the pillow fight", (metres(min(e["xs"])), metres(max(e["xs"]))), 0.5, e=e)
+    elif k == "sparker":
+        add(d, i, "H", "sprinkler", "the electrician's discharge", (metres(e["z0"]), metres(e["z1"])), 1.0, e=e)
+    elif k == "hurry":
+        add(d, i, "H", "walker", "the housekeeper in a hurry", (metres(e["a"]), metres(e["b"])), 0.5, e=e)
     elif k == "darter":         # its reach and its dart either way (`DARTERS`)
         r = (e["reach"] + e["dart"]) / 48
         add(d, i, "H", "darter", "a vacuum that darts out", (x - r, x + r), ride=RIDE, e=e)
@@ -324,6 +337,8 @@ WALKS = [
     ("Region 2: deck 6 from the trunk to near-catch 2", (2, ("bb1", "lunch")), [(6, 125.2, 195.0)], ""),
     ("Region 3: the theatre to near-catch 3", (3, ("bb1", "lunch", "bb2")), [(6, 195.0, 250.7)], ""),
     ("Region 3: his pills, deck 4 aft and up by the aft stairs", (3, ("bb1", "lunch", "bb2", "bb3")), [(4, 240.2, SM), (4, SM, 195.3), (6, 195.3, 249.0)], "the pills (from his cabin on)"),
+    # (Deck 4 end to end, everything open: part 11's third round, step 3b, "the deck 4 walk end to end".)
+    ("Deck 4 end to end (by region 3)", (3, ("bb1", "lunch", "bb2", "bb3")), [(4, 23.3, 251.3)], ""),
     ("Region 3: deck 7 forward to Magnum's trunk", (3, ("bb1", "lunch", "bb2", "bb3", "pills")), [(6, 249.0, 195.3), (7, 199.0, 118.2)], ""),
     ("Region 4: deck 9's corridor", None, [(9, 110, 194)], ""),
     ("Region 5: deck 8 forward", None, [(8, 21, 74)], ""),

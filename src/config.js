@@ -533,6 +533,8 @@ export const MISHAPS = {
     steam: { mark: 'steam' },   // the sauna's steam
     towels: {},             // the towel stack
     flare: { mark: 'soot' },    // Teppanyaki's flares
+    sparks: {},             // deck 4's electrician's power board, its discharge (46)
+    runner: {},             // deck 4's housekeeper in a hurry (47)
     railgull: {},           // the gulls on the balcony rails
     funnelgull: {},         // the funnel's gulls, on the stairway
     crossgull: {},          // the gulls across her glide to the bow
@@ -627,6 +629,12 @@ export const MISHAP_SCENES = {
     // (`GAGS.pillow`), ending in that same dazed sit with the pillow on her head.
     '26': { word: 'bonked', react: 'duck', down: 'sit', gag: 'pillow', dazed: 'her-dazed-sit-plain' },
     '27': { word: 'bumped', react: 'reel', down: 'sit', dazed: 'her-dazed-sit-plain' },
+    // Deck 4's electrician's board (46; the user, 2026-11-30: "we're struck with electricity (new gag)"): her shock, stiff
+    // and trembling, flickering electric blue, down to sit with her hair frizzed and smoking (`Sparker.ride`).
+    '29': { word: 'zapped', react: 'yelp', down: 'sit', gag: 'shock' },
+    // Deck 4's housekeeper run into from behind (47; "gag should be appropriate (running NPC's)"): the jogger's shove onto
+    // her belly (9c), and she runs on (no apology: she is in a hurry); head on she spins (9a), into her back she bounces (9d).
+    '9e': { word: 'bumped', react: 'stumble', down: 'belly', gag: 'lightShoved' },
     // The Art Gallery's painting, the two bumped into or landed on while they carry it (part 11's item 10): they drop it,
     // she sits dizzy (the user, 2026-11-28: "we play our usual dizzy sitting on the floor gag").
     '28': { word: 'bumped', react: 'reel', down: 'sit' },
@@ -754,6 +762,9 @@ export const GAGS = {
     // The flare (19): a puff of black smoke wraps her for `coverMs` while she jumps back out of the
     // flame (`back` px past its reach, over `slideMs`), and thins over `clearMs`: her face sooty, her
     // hair on end; she stands `holdSootMs`, blinks, and coughs out a puff (its sound `coughAtMs` in).
+    // Her shock (46): `sits` 2 px lower from the clip's frame 14 (seated) and in her dizzy loop (the user, 2026-11-30: "When
+    // she sits down, move her two pixels down"); her dizzy loop `dazedMs` before her checkpoint.
+    shock: { holdMs: 200, dazedMs: 1600, sits: { 'gag-shock': [14, 2], 'gag-shock-dazed': [0, 2] }, sounds: { 'gag-shock': { 2: 'yelp' } } },
     flare: { holdMs: 1000, slideMs: 260, back: 44, coverMs: 360, clearMs: 600, holdSootMs: 300, coughAtMs: 330 },
     // A funnel gull's swoop on the stairway (21): from the step's corner nearest her she sits down hard,
     // facing down the flight, and at once bumps down on her bottom, a step each three frames at a

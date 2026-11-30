@@ -9,7 +9,7 @@ import json
 
 import build_ship_map as B
 from wash_levels import frame as wash_frame
-from population import (DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, SPRINKLERS, STACKS, SWINGDOORS)
+from population import (DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, WADES)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -341,6 +341,27 @@ def build_world():
                          reach=round(reach * 48), dart=round(dart * 48)))
     for sid, (deck, m) in STACKS.items():
         ents.append(dict(kind="stack", id=sid, x=B.exact_x(m), y=B.floor_y(deck), route="inside"))
+    # (Deck 4's fill, 47: the housekeeper in a hurry, src/world/movers.js `Hurry`: the doors' middles as the corridor
+    # draws them, round px.)
+    for hid, h in HURRIES.items():
+        ents.append(dict(kind="hurry", id=hid, x=round(B.exact_x(h["a"])), y=B.floor_y(h["deck"]), route="inside", who=h["who"],
+                         a=round(B.exact_x(h["a"])), b=round(B.exact_x(h["b"])), v=h["v"], open=h["open"], turn=h["turn"],
+                         inside=h["inside"], over=h["over"], reach=h["reach"]))
+    # (Deck 4's fill, 46: the electrician at his power board, src/world/movers.js `Sparker`.)
+    for sid, sp in SPARKERS.items():
+        y = B.floor_y(sp["deck"])
+        ents.append(dict(kind="sparker", id=sid, x=round(B.exact_x(sp["at"])), y=y, route="inside", left=round(B.exact_x(sp["board"])),
+                         top=y - sp["top"], z0=B.exact_x(sp["z"][0]), z1=B.exact_x(sp["z"][1]), tell=sp["tell"], burst=sp["burst"],
+                         period=sp["period"], offset=sp["offset"], clear=[B.exact_x(m) for m in sp["clear"]]))
+    # (Deck 4's fill, 44: the pillow fight, Splash Academy's lob between two doorways, src/world/splash.js.)
+    for sid, sg in SIEGES.items():
+        xs = [B.exact_x(m) for m in sg["at"]]
+        ents.append(dict(kind="siege", id=sid, x=sum(xs) / 2, y=B.floor_y(sg["deck"]), route="inside", who=sg["who"], xs=xs,
+                         release=sg["release"], peak=sg["peak"], flight=sg["flight"], lie=sg["lie"], lieUp=sg["lieUp"],
+                         pillow=sg["pillow"], doorways=[round(x) for x in xs], clear=[B.exact_x(m) for m in sg["clear"]]))
+    # (Deck 4's fill, 43: a rail of uniforms she wades through, src/world/movers.js `GarmentRail`.)
+    for wid, (deck, m) in WADES.items():
+        ents.append(dict(kind="wade", id=wid, x=B.exact_x(m), y=B.floor_y(deck), route="inside"))
     for sid, (deck, m, half, period, on, offset) in SPRINKLERS.items():
         ents.append(dict(kind="sprinkler", id=sid, x=B.exact_x(m), y=B.floor_y(deck), top=B.floor_y(deck) - 128, route="inside",
                          half=round(half * 48), period=period, on=on, offset=offset))

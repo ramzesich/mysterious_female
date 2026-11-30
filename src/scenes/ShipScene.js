@@ -2654,7 +2654,10 @@ export class ShipScene extends Phaser.Scene {
         // each gap and whether its wall is taken.)
         const ents = (this.cache.json.get('world')?.ents ?? []).filter(e => e.y === o.y && e.route === 'inside');
         const rolls = (e, x, by) => (e.kind === 'push' && e.tall === true && x > e.min - by && x < e.max + by)
-            || (e.kind === 'robot' && x > e.x0 - by && x < e.x1 + by);   // (and a delivery robot's run, §7f 15)
+            || (e.kind === 'robot' && x > e.x0 - by && x < e.x1 + by)    // (and a delivery robot's run, §7f 15)
+            // (and a thing's own `clear` span, px: deck 4's pillow fight keeps the cart off the boy's doorway, the
+            // electrician's board takes the cart's and a picture's place, 44 and 46.)
+            || (e.clear && x > e.clear[0] - by && x < e.clear[1] + by);
         const tall = (gap) => ents.some(e => (e.kind === 'stack' && Math.abs(e.x - gap) < 40) || rolls(e, gap, 40));
         const gaps = [], moved = [];
         for (let x = o.x + 60, n = Math.round(o.x / 192); x + 30 < o.x + o.width; x += 192, n++) {
@@ -5567,7 +5570,11 @@ export class ShipScene extends Phaser.Scene {
                 const end = this.gagEnd;
                 this.gagEnd = () => { off(); end(); };
             }
-            this.time.delayedCall(g.holdMs, () => this.respawn());
+            // (`afterGag`: a moment of the thing's own before she is back, the gag held on its last frame meanwhile:
+            // deck 4's tourist holding his map out, 42.)
+            const after = this.afterGag?.();
+            this.afterGag = null;
+            Promise.resolve(after).then(() => this.time.delayedCall(g.holdMs, () => this.respawn()));
         });
     }
 
@@ -6157,7 +6164,10 @@ export class ShipScene extends Phaser.Scene {
         this.down = null;
         const from = this.scareFrom || { x: this.player.x, y: this.player.y };
         // (Over the bow she comes back where the glide starts: src/world/finale.js.)
-        const target = this.world.story.respawnFor?.(from) || this.closestCheckpoint(from.x, from.y);
+        // (`respawnHere`: up where she sat, no checkpoint, once: the tourist's map, 42.)
+        const here = this.respawnHere ? { x: from.x, y: from.y, route: this.route ?? 'inside' } : null;
+        this.respawnHere = false;
+        const target = here || this.world.story.respawnFor?.(from) || this.closestCheckpoint(from.x, from.y);
         this.tweens.add({
             targets: this.fade, alpha: 1, duration: 220,
             onComplete: () => {

@@ -13,10 +13,11 @@ import { People } from './people.js';
 import { Carry, LOADS } from './carry.js';
 import { Story } from './story.js';
 import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
-import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout } from './movers.js';
+import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout } from './movers.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
+import { PillowSiege } from './splash.js';
 import { sign, SIGN_LOOKS } from '../signs.js';
 import { t } from '../lang.js';
 
@@ -1491,6 +1492,18 @@ export class World {
             case 'sprinkler':
                 this.movers.push(new Sprinkler(this, e));
                 break;
+            case 'wade':
+                this.movers.push(new GarmentRail(this, e));
+                break;
+            case 'siege':
+                this.movers.push(new PillowSiege(this, e));
+                break;
+            case 'sparker':
+                this.movers.push(new Sparker(this, e));
+                break;
+            case 'hurry':
+                this.movers.push(new Hurry(this, e));
+                break;
             case 'swingdoor':
                 this.movers.push(new SwingDoor(this, e));
                 break;
@@ -2703,6 +2716,17 @@ export class World {
     // 2026-11-30, of the breakfasts' and the papers' doors: "apply the same door visual logic" as deck 4's minibar and
     // towels doors): the plain cabin door's `door-cabin-ajar-bg`, each sticker door's own (`tools/build_ship_art.py`);
     // its lit gap is at the handle's side, 11 px from the door's middle, where the hand comes out.
+    // The corridor's own cabin door at x (within 10 px of its middle) on the floor y shown a little open, or shut again:
+    // its `-ajar` twin (deck 4's walkers at their doors, 45 and 49). Whether there was such a door to open.
+    ajarDoor(x, y, on) {
+        const s = this.scene, c = (s.cabinDoorsDrawn ?? []).find(c => c.y === y && Math.abs(c.x - x) < 10);
+        if (!c?.img) return false;
+        const f = on ? c.frame.replace(/-bg$/, '-ajar-bg') : c.frame;
+        if (!s.textures.get('shipart').has(f)) return false;
+        if (c.img.frame.name !== f) c.img.setFrame(f);
+        return true;
+    }
+
     handTakes(door, y, things, handY, done, { took, shrink = false, ajar = false } = {}) {
         const s = this.scene, D = s.DEPTH, x = door - 11;
         const crack = s.add.rectangle(x, y - 2, 4, 68, 0x2e222f).setOrigin(0.5, 1).setDepth(D.decor + 0.15).setScale(0, 1);

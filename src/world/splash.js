@@ -16,16 +16,31 @@ const inPlay = (s, d) => s.mode === 'play' && s.route === 'inside' && Math.abs(s
 // time over the castle and down onto the other's toes, where it is their `throw`'s first frame again. On its way it
 // bonks her (26): she plops down with it on her head (her gag; the pillow hidden), the thrower cheers, and once she is
 // back at her checkpoint the other has it at their toes. Her cry or her dash near one: the nearer ducks.
+// (The same lob between two kids on deck 4's corridor, each on the threshold of a cabin's doorway: the pillow fight at
+// bedtime, 44, plan-the-rest §7f "Deck 4 filled". Its own data: `who` and `xs` (forward one first, facing aft), each
+// kid's `release`, the lob's `peak` and `flight`, where it lands (`lie`, `lieUp`), its `pillow` picture (the kids' own,
+// cut from their clip), and `doorways`: the rooms' dark behind them, the corridor's door left out there.)
 export class PillowSiege {
     constructor(world, def) {
         const s = world.scene;
         this.world = world;
         this.scene = s;
-        this.def = def;             // { id, x: the middle, y, knightX, kingX, until }
-        const add = (who, x, face) => world.people.add({ id: `${def.id}_${who.slice(7)}`, who, x, y: def.y, route: 'inside',
-                                                         face, owned: true, layer: 'back', until: def.until });
-        this.kids = [add('splash_knight', def.knightX, 1), add('splash_king', def.kingX, -1)].filter(Boolean);
-        this.pillow = s.add.image(0, 0, 'things', 'splash-pillow').setDepth(s.DEPTH.player + 0.03).setVisible(false);
+        this.def = def;             // { id, x: the middle, y, knightX, kingX, until } or { ..., who: [a, b], xs: [a, b], ... }
+        const who = def.who ?? ['splash_knight', 'splash_king'], xs = def.xs ?? [def.knightX, def.kingX];
+        this.n = { release: def.release ?? SIEGE.release, peak: def.peak ?? SIEGE.peak, flight: def.flight ?? SIEGE.flight,
+                   lie: def.lie ?? SIEGE.lie, lieUp: def.lieUp ?? SIEGE.lieUp, wait: def.wait ?? SIEGE.wait };
+        if (def.doorways) {
+            // (The rooms behind them dark where the corridor's own door has its leaf: its picture's x 4 to 29 from row 4,
+            // over the door, its frame kept; the preview's look, approved 2026-11-30.)
+            const D = s.DEPTH;
+            const darks = xs.map(x => s.add.rectangle(Math.round(x) - 17 + 4, def.y, 26, 70, 0x2e222f).setOrigin(0, 1).setDepth(D.decor + 0.105));
+            world.add(darks);
+        }
+        // (`inWay`: in full colour, as whoever her body meets: their pillow is, src/highlight.js; on deck 4 only.)
+        const add = (w, x, face) => world.people.add({ id: `${def.id}_${w.replace(/^splash_/, '')}`, who: w, x, y: def.y, route: 'inside',
+                                                       face, owned: true, layer: 'back', until: def.until, inWay: def.doorways ? true : undefined });
+        this.kids = [add(who[0], xs[0], 1), add(who[1], xs[1], -1)].filter(Boolean);
+        this.pillow = s.add.image(0, 0, 'things', def.pillow ?? 'splash-pillow').setDepth(s.DEPTH.player + 0.03).setVisible(false);
         world.add([this.pillow]);
         this.holder = 0;            // who has it (the knight first)
         this.phase = 'wait';
@@ -108,7 +123,7 @@ export class PillowSiege {
             this.still(h, T[0]);
             if (!this.fly) this.still(o, o.meta.stand);
             if (!h.ducking) this.k += dt;
-            if (this.k >= SIEGE.wait) {
+            if (this.k >= this.n.wait) {
                 this.phase = 'throw';
                 this.k = 0;
             }
@@ -119,7 +134,7 @@ export class PillowSiege {
                 this.k = 0;
             } else {
                 this.k += dt;
-                const [rel, ax, ay] = SIEGE.release[h.who];
+                const [rel, ax, ay] = this.n.release[h.who];
                 const f = 1 + Math.floor(this.k * SIEGE.fps);
                 if (f >= rel && !this.fly) this.launch(h, o, ax, ay);
                 if (f < T.length) this.still(h, T[f]);
@@ -135,17 +150,17 @@ export class PillowSiege {
 
     launch(h, o, ax, ay) {
         const d = this.def;
-        this.fly = { u: 0, x0: h.x + h.dir * ax, y0: d.y - ay, x1: o.x + o.dir * SIEGE.lie, y1: d.y - SIEGE.lieUp, from: h, to: o };
+        this.fly = { u: 0, x0: h.x + h.dir * ax, y0: d.y - ay, x1: o.x + o.dir * this.n.lie, y1: d.y - this.n.lieUp, from: h, to: o };
         this.target = this.kids.indexOf(o);
         sfx.at(h.x, d.y).toss();
     }
 
     flying(dt, time, her) {
         const s = this.scene, d = this.def, F = this.fly;
-        F.u = Math.min(1, F.u + dt / SIEGE.flight);
+        F.u = Math.min(1, F.u + dt / this.n.flight);
         const u = F.u, base = F.y0 + (F.y1 - F.y0) * u;
         // (A lob whose peak is `peak` px over the floor: the line from hand to toes bowed up by what that takes.)
-        const mid = (F.y0 + F.y1) / 2, bow = mid - (d.y - SIEGE.peak);
+        const mid = (F.y0 + F.y1) / 2, bow = mid - (d.y - this.n.peak);
         const x = Math.round(F.x0 + (F.x1 - F.x0) * u), y = Math.round(base - 4 * bow * u * (1 - u));
         this.pillow.setVisible(true).setPosition(x, y).setAngle(90 * Math.floor(u * 8)).setFlipX(F.to.dir < 0);
         if (u >= 1) {
@@ -163,7 +178,7 @@ export class PillowSiege {
         if (!hit) return;
         this.hitAt = time + 1500;
         if (this.world.carry) return this.world.carryBox.spill(x, false, 'pillow');
-        const id = s.scareContact(x, 'pillow', { vx: (F.x1 - F.x0) / SIEGE.flight, ride: { hide: () => this.pillow.setVisible(false), show: () => this.restart() } });
+        const id = s.scareContact(x, 'pillow', { vx: (F.x1 - F.x0) / this.n.flight, ride: { hide: () => this.pillow.setVisible(false), show: () => this.restart() } });
         if (!id) return;
         // On her head: the thrower cheers; it is the other's again once she is back at her checkpoint.
         this.lost = true;

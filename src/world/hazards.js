@@ -445,8 +445,18 @@ export class Queue {
             // "I thought they were supposed to walk around and admire the pictures". Out of step from the start.)
             if (p && def.browse) {
                 const [a, b, v, at] = def.browse[i % def.browse.length];
-                Object.assign(p, { lo: def.x0 + a, hi: def.x0 + b, v, stop: def.x0 + at, x: def.x0 + at, goal: def.x0 + at, end: def.x0 + (i % 2 ? a : b),
-                                   waitUntil: 0, lookUntil: s.time.now + 1200 + i * 1300 });
+                if (Array.isArray(at)) {
+                    // (Several stops on one walk, each a door they stand at with their back to us: on the way aft each
+                    // stop, the stretch's aft end, then its forward end, and round again (deck 4's towel steward, 45, at
+                    // two cabins; the minibar stewardess, 49, at one, its door her walk's aft end). Px along.)
+                    const plan = at.map(m => ({ x: def.x0 + m, look: true }));
+                    if (Math.abs(def.x0 + b - plan[plan.length - 1].x) > 2) plan.push({ x: def.x0 + b });
+                    plan.push({ x: def.x0 + a });
+                    Object.assign(p, { lo: def.x0 + a, hi: def.x0 + b, v, plan, k: 0, x: def.x0 + a, goal: plan[0].x, waitUntil: s.time.now + i * 900, lookUntil: 0 });
+                } else {
+                    Object.assign(p, { lo: def.x0 + a, hi: def.x0 + b, v, stop: def.x0 + at, x: def.x0 + at, goal: def.x0 + at, end: def.x0 + (i % 2 ? a : b),
+                                       waitUntil: 0, lookUntil: s.time.now + 1200 + i * 1300 });
+                }
             }
             // (`roam`: each walks to and fro over a stretch of their own, [from, to, m/s], px along the line, at their own
             // pace, stopping now and then and at the ends: the gallery's browsers, the user, 2026-11-26: "They just
@@ -534,7 +544,29 @@ export class Queue {
             const yields = (tray && here(s, d) && Math.abs(her.y - d.y) < 60 && Math.abs(her.x - p.x) < 62) || time < (this.criedUntil ?? 0);
             p.aside = yields;
             let walking = false;
-            if (!p.aside) {
+            // (`first`: his one moment, the tourist's map held out to her, 42: he stands still for it.)
+            if (p.showing) {
+                // (Stopped at the bump, then a step back from where she sits, to arm's length: on he stood over her.)
+                const gap = p.x - her.x, want = 32;
+                if (Math.abs(gap) < want && p.showing === 'back') {
+                    const away = Math.sign(gap) || -p.dir, step = p.v * M * dt;
+                    p.x += away * Math.min(step, want - Math.abs(gap));
+                    p.dir = away;
+                    P.anim(p, d.walk ?? 'walk', { speed: this.pace(p) });
+                    p.walkedBack = true;
+                } else if (p.showing === 'back') {
+                    p.sprite.anims.stop();
+                    p.sprite.setFrame(p.meta.stand);
+                }
+                p.moving = 0;
+                P.place(p);
+                // (In full colour while he has business with her, as anyone with a wish over their head: `blocking` is
+                // what src/highlight.js reads; `hold` is not called meanwhile, so it does not hold her.)
+                p.blocking = true;
+                continue;
+            }
+            if (p.plan && !p.aside) walking = this.planned(p, time, dt);
+            else if (!p.aside) {
                 if (p.lookUntil) {
                     if (time >= p.lookUntil) {
                         p.lookUntil = 0;
@@ -562,7 +594,13 @@ export class Queue {
                 }
             }
             const back = p.aside || !!p.lookUntil;
-            if (back || !(walking && P.anim(p, 'walk', { speed: this.pace(p) }))) {
+            // (`ajar`: the door they stand at opens a little while they are at it, and shuts before they go: the user,
+            // 2026-11-30, of 49 and 45: "the door has to slightly open and close, for it to make sense".)
+            if (d.ajar && p.plan) {
+                const open = !!p.lookUntil && time > p.lookFrom + 300 && time < p.lookUntil - 300;
+                if (open !== !!p.ajarOn) p.ajarOn = this.world.ajarDoor(p.x, d.y, open) && open;
+            }
+            if (back || !(walking && P.anim(p, d.walk ?? 'walk', { speed: this.pace(p) }))) {
                 p.sprite.anims.stop();
                 p.sprite.setFrame(back ? p.meta.back ?? p.meta.stand : p.meta.stand);
             }
@@ -571,6 +609,70 @@ export class Queue {
             p.blocking = !back;
             this.hold(p, time);
         }
+    }
+
+    // A walk by its plan (`browse` with several stops): to the next place; at a stop their back to us for `look` ms (a
+    // door); at an end a pause; then the next. Whether they walk this frame.
+    planned(p, time, dt) {
+        const s = this.scene, her = s.player, d = this.def;
+        if (p.lookUntil) {
+            if (time < p.lookUntil) return false;
+            p.lookUntil = 0;
+            p.k = (p.k + 1) % p.plan.length;
+            p.goal = p.plan[p.k].x;
+        }
+        if (time < p.waitUntil) return false;
+        const to = Math.sign(p.goal - p.x) || p.dir || 1, step = p.v * M * dt, ahead = (her.x - p.x) * to;
+        p.dir = to;
+        if (d.bounce && here(s, d) && Math.abs(her.y - d.y) < 60 && ahead > 0 && ahead < 40 && Math.abs(her.body.velocity.x) < 20) {
+            // (She stands in their way: they turn back to the place before, a moment later.)
+            p.k = (p.k + p.plan.length - 1) % p.plan.length;
+            p.goal = p.plan[p.k].x;
+            p.waitUntil = time + Phaser.Math.Between(700, 1300);
+            return false;
+        }
+        if (Math.abs(p.goal - p.x) > step) {
+            p.x += to * step;
+            return true;
+        }
+        p.x = p.goal;
+        if (p.plan[p.k].look) {
+            p.lookFrom = time;
+            p.lookUntil = time + (d.look ?? 1600);
+        } else {
+            p.waitUntil = time + Phaser.Math.Between(900, 2000);
+            p.k = (p.k + 1) % p.plan.length;
+            p.goal = p.plan[p.k].x;
+        }
+        return false;
+    }
+
+    // The one moment of `first` (42, the user, 2026-11-29: "Make our first bump into him triggering him showing us some
+    // hint on his map"): once she has been bounced off him the first time, he turns to her and holds his map out (his
+    // clip `show`), its close-up; then she gets up where she sat, no checkpoint that once. Held by the scene's
+    // `afterGag` (the gag waits for it) and `respawnHere`.
+    firstBump(p) {
+        const s = this.scene, w = this.world, f = this.def.first, P = w.people;
+        if (!f || w.progress.has(f.flag)) return;
+        w.progress.setFlag(f.flag);
+        s.respawnHere = true;
+        p.showing = 'back';
+        s.afterGag = () => new Promise(done => {
+            p.showing = 'map';
+            p.dir = s.player.x < p.x ? -1 : 1;
+            P.place(p);
+            const shown = () => {
+                const end = () => {
+                    p.showing = false;
+                    P.place(p);
+                    done();
+                };
+                if (window.__skipCloseups || !s.textures.get('closeups').has(f.closeup)) end();
+                else w.showCloseup(f.closeup, end);
+            };
+            if (P.anim(p, f.clip, { loop: false })) p.sprite.once('animationcomplete', () => s.time.delayedCall(350, shown));
+            else shown();
+        });
     }
 
     // A standing line (`stand`): each at their place, idling; with a load near, or at her cry, their backs to her.
@@ -671,7 +773,10 @@ export class Queue {
                 if (d.bounce && time > (this.graceUntil ?? 0) && her.body.velocity.x * -dx > 0 && Math.abs(her.body.velocity.x) > 20
                     && time > (this.bouncedAt ?? 0)) {
                     this.bouncedAt = time + 1500;
-                    if (s.scareContact(p.x, 'passenger', { vx: p.moving ?? 0, dir: p.dir })) return;
+                    if (s.scareContact(p.x, 'passenger', { vx: p.moving ?? 0, dir: p.dir })) {
+                        this.firstBump(p);
+                        return;
+                    }
                 }
                 const side = dx === 0 ? (her.flipX ? 1 : -1) : Math.sign(dx);
                 const to = p.x + side * reach;
@@ -716,6 +821,11 @@ export class Trays {
             if (!tex.has(`btray-${k}`)) tex.add(`btray-${k}`, f.sourceIndex, f.cutX + x, f.cutY + y, w, h);
         const tx = Math.round((def.x0 + def.x1) / 2), left = tx - 12, top = def.y - 12;
         const piece = (k, dz) => s.add.image(left + TRAY_PIECES[k][0], top + TRAY_PIECES[k][1], 'things', `btray-${k}`).setOrigin(0, 0).setDepth(D.props + dz);
+        // (`base`: a base of its own instead of the tray's, nothing on it: deck 4's skateboard outside a crew cabin's door,
+        // 48, "Let's take 48b". `half` its half width, `lift` how much higher than the tray's base it carries her.)
+        const own_base = def.base ? s.textures.get('things').get(def.base) : null;
+        this.half = own_base ? Math.round(own_base.width / 2) : 12;
+        this.lift = own_base ? own_base.height - 2 : 0;
         // (`def.dishes`: its own things on the trays' base instead of the breakfast's, [the ship's atlas piece, px from its
         // middle]: deck 8's ice bucket and glasses.)
         const own = (frame, dx) => {
@@ -727,7 +837,8 @@ export class Trays {
                 return s.add.image(at + x, top + y, 'shipart', name).setOrigin(0, 0).setDepth(D.props + 0.03);
             });
         };
-        const base = piece('base', 0.02), dishes = def.dishes ? def.dishes.flatMap(([f, dx]) => own(f, dx)) : ['cloche', 'glass', 'vase'].map(k => piece(k, 0.03));
+        const base = own_base ? s.add.image(tx - this.half, def.y - own_base.height, 'things', def.base).setOrigin(0, 0).setDepth(D.props + 0.02) : piece('base', 0.02);
+        const dishes = own_base ? [] : def.dishes ? def.dishes.flatMap(([f, dx]) => own(f, dx)) : ['cloche', 'glass', 'vase'].map(k => piece(k, 0.03));
         this.items = [base, ...dishes];
         this.trays = [{ x: tx, base, dishes }];
         for (const img of this.items) img.setData({ x: img.x, y: img.y });
@@ -805,7 +916,7 @@ export class Trays {
         if (!onFloor) this.airAt = time;
         const landed = onFloor && time - (this.airAt ?? -1e9) < 150;
         const t = this.trays[0];
-        const on = here(s, d) && Math.abs(p.y - d.y) < 2 && onFloor && Math.abs(p.x - t.x) < 14;
+        const on = here(s, d) && Math.abs(p.y - d.y) < 2 && onFloor && Math.abs(p.x - t.x) < this.half + 2;
         const near = here(s, d) && Math.abs(p.y - d.y) < 2 && onFloor && Math.abs(p.x - t.x) < 80;
         if (!near) {
             if (Math.abs(p.x - d.x) > 3 * M) this.armed = true;
@@ -828,7 +939,7 @@ export class Trays {
             const clips = s.cache.json.get('gags-meta').tray.clips, i = p.anims.currentFrame.index - 1;
             const clip = clips[i] ?? clips[(i + 1) % 8];
             if (clip) {
-                const gap = (t.x - dir * 12 - (p.x + dir * clip.toe)) * dir;
+                const gap = (t.x - dir * this.half - (p.x + dir * clip.toe)) * dir;
                 if (gap >= HOP[0] && gap <= HOP[1]) return this.hit(t, clip);
             }
             // (Never through it: on it with no hop taken, the fall.)
@@ -843,7 +954,7 @@ export class Trays {
     hit(t, clip, land = 0) {
         const s = this.scene, p = s.player, d = this.def;
         this.armed = false;
-        sfx.crash();
+        if (d.base) sfx.roll(); else sfx.crash();
         if (d.flag) this.world.progress.setFlag(d.flag);
         if (s.isLunging()) {
             // Through it in a lunge: scattered with a clatter, and the door flies open after she
@@ -895,12 +1006,13 @@ export class Trays {
                 t.base.setDepth(p.depth - 0.01);
                 // The base's left px under the clip at x for its frame k, and the clip's x for the base's
                 // left px at b.
-                const off = k => (dir > 0 ? clip.trayAt[k] - X : X - clip.trayAt[k] - 24);
+                // (A base of its own, `half` wide each side, centred where the tray's would be.)
+                const off = k => (dir > 0 ? clip.trayAt[k] - X : X - clip.trayAt[k] - 24) + 12 - this.half;
                 const L0 = t.base.x;
                 // Where the base goes: run onto, from where it lies (its near end under the hop's
                 // landing); landed on, from under her where she came down.
                 let B = land ? x0 + off(first) : L0, ahead = 0, v = PLAYER.runSpeed, landed = !!land, hop = 0, skid = 0;
-                const wall = s.stopShort(B + 12, B + 12 + dir * 4800, d.y, 16);
+                const wall = s.stopShort(B + this.half, B + this.half + dir * 4800, d.y, 16);
                 // (Her body moves about 10 px on in the clip's hop; with the tray's near end close the
                 // hop is played quicker, so that she never goes slower than she ran; never slower than
                 // its own pace, or her first frame would hold while she glides.)
@@ -931,12 +1043,16 @@ export class Trays {
                         t.base.x = land ? L0 + dir * ahead + (under - dir * ahead - L0) * skid : under;
                     }
                     p.x = pic.x;
+                    // (On a taller base she stands its height higher: from the hop's landing, half of it in the hop.)
+                    if (this.lift) pic.y = d.y - (k >= 2 ? this.lift : k === 1 ? Math.round(this.lift / 2) : 0);
                     const view = s.cameras.main.worldView;
-                    if ((t.base.x + 12 - wall) * dir >= 0 || pic.x < view.x - 70 || pic.x > view.right + 70) {
+                    // (Or someone of the world in its way: deck 4's skateboard ridden forward meets the housekeeper's run, 47.)
+                    const met = this.world.movers.some(m => m.inPath?.(pic.x, dir, d.y));
+                    if (met || (t.base.x + this.half - wall) * dir >= 0 || pic.x < view.x - 70 || pic.x > view.right + 70) {
                         s.script = null;
                         pic.setVisible(false);
                         t.base.setVisible(false);
-                        sfx.at(pic.x, d.y).crash();
+                        if (d.base) sfx.at(pic.x, d.y).thump(); else sfx.at(pic.x, d.y).crash();
                         // The guest looks out after her.
                         s.time.delayedCall(250, () => this.door()?.knock(true, false, true));
                         s.time.delayedCall(1100, () => done());
