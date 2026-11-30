@@ -2749,6 +2749,10 @@ export class GarmentRail {
             const clothes = s.add.image(left + 5, top + 4, 'things', 'garment-rail-clothes').setOrigin(0, 0).setDepth(D.player + 0.04);
             const rail = s.add.image(left, top, 'things', 'garment-rail').setOrigin(0, 0).setDepth(D.player + 0.041);
             world.add([clothes, rail]);
+            // (Over her layer, so behind the ship's side from outside: shown as far as deck 4 is cut open, as the
+            // corridor's things are; seen through the closed side from deck 5 before, tools/check_layers.py.)
+            s.behindShell(clothes, x, def.y);
+            s.behindShell(rail, x, def.y);
             return { x, cx: left + 5, clothes };
         });
         this.inside = false;
@@ -2783,6 +2787,9 @@ export class Balloons {
             return { ...b, img, off: 0, popped: false };
         });
         world.add(this.balloons.map(b => b.img));
+        // (Those over her layer are behind the ship's side from outside: shown as far as deck 8 is cut open, as the
+        // corridor's things are; seen through the closed side from deck 7 before, tools/check_layers.py.)
+        for (const b of this.balloons) if (b.img.depth > D.exterior && b.img.depth < D.deckDim) s.behindShell(b.img, b.x, def.y);
         // (Not in the world's things: its refresh shows a thing's pictures again, popped ones too; their showing is kept here.)
         this.inside = false;
         this.air = false;
