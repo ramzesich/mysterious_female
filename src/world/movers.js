@@ -2741,19 +2741,23 @@ export class GarmentRail {
         const s = world.scene, D = s.DEPTH;
         this.world = world;
         this.scene = s;
-        this.def = def;             // { x, y }
-        const left = Math.round(def.x - 28), top = def.y + PLAYER.sink - 59;
-        this.cx = left + 5;
-        this.clothes = s.add.image(this.cx, top + 4, 'things', 'garment-rail-clothes').setOrigin(0, 0).setDepth(D.player + 0.04);
-        this.rail = s.add.image(left, top, 'things', 'garment-rail').setOrigin(0, 0).setDepth(D.player + 0.041);
-        world.add([this.clothes, this.rail]);
+        this.def = def;             // { xs: each rack's middle, y }
+        // (Racks side by side, one wade: the user, 2026-11-30, "put two dry racks together, one after the other".)
+        const top = def.y + PLAYER.sink - 59;
+        this.racks = (def.xs ?? [def.x]).map(x => {
+            const left = Math.round(x - 28);
+            const clothes = s.add.image(left + 5, top + 4, 'things', 'garment-rail-clothes').setOrigin(0, 0).setDepth(D.player + 0.04);
+            const rail = s.add.image(left, top, 'things', 'garment-rail').setOrigin(0, 0).setDepth(D.player + 0.041);
+            world.add([clothes, rail]);
+            return { x, cx: left + 5, clothes };
+        });
         this.inside = false;
         this.amp = 0;
     }
 
     update(dt, time) {
         const s = this.scene, d = this.def, p = s.player;
-        const inside = s.route === 'inside' && s.mode === 'play' && Math.abs(p.y - d.y) < 4 && Math.abs(p.x - d.x) < 26;
+        const inside = s.route === 'inside' && s.mode === 'play' && Math.abs(p.y - d.y) < 4 && this.racks.some(r => Math.abs(p.x - r.x) < 26);
         if (inside !== this.inside) {
             this.inside = inside;
             s.wading = inside;
@@ -2763,7 +2767,7 @@ export class GarmentRail {
         if (inside && Math.abs(p.body.velocity.x) > 10) this.amp = 1;
         else this.amp = Math.max(0, this.amp - dt * 0.9);
         const off = this.amp > 0.15 ? Math.round(Math.sin(time / 110) * this.amp * 1.4) : 0;
-        this.clothes.x = this.cx + off;
+        for (const r of this.racks) r.clothes.x = r.cx + (Math.abs(p.x - r.x) < 40 ? off : 0);
     }
 }
 

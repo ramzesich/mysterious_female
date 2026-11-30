@@ -113,6 +113,9 @@ def majority(a, w, h):
 TIGHT = set("ШЩшщМмЖжЫы")
 
 
+BREVE = {"Й": "И", "й": "и"}
+
+
 def glyphs(bold):
     f = ImageFont.truetype(str(FONT), SIZE)
     asc, desc = f.getmetrics()
@@ -123,8 +126,16 @@ def glyphs(bold):
         im = Image.new("L", (adv + 4, asc + desc + LIFT))
         d = ImageDraw.Draw(im)
         d.fontmode = "1"
-        d.text((0, LIFT), ch, font=f, fill=255)
+        # (Й and й as the books' lettering has them, tools/pixelzone.py: its own И and и, a two-px line two rows over
+        # the top, a row clear between (the user, 2026-11-30: "Fix the letter Й/й ... take it from the font you made for
+        # the books"). Galmuri9's own at this size broke its breve into dots and set the body a row short and low.)
+        d.text((0, LIFT), BREVE.get(ch, ch), font=f, fill=255)
         a = np.array(im) > 127
+        if ch in BREVE:
+            top = int(np.nonzero(a.any(axis=1))[0].min())
+            cols = np.nonzero(a.any(axis=0))[0]
+            mid = (int(cols.min()) + int(cols.max()) + 1) // 2
+            a[top - 2, mid:mid + 2] = True
         if bold:
             # (In the letters whose stems stand a px apart, never into that px: Щ, ш, м were filled solid in her
             # "Щоб вас дощ намочив!", 2026-11-28. The rest as they were, her cry's К and ю with them.)

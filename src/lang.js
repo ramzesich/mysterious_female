@@ -108,7 +108,7 @@ const TEXTS = {
         'card.deck': 'Палубна', 'card.ent': 'Розважальна', 'card.hk': 'Господарська', 'card.off': 'Офіцерська',
         'fright.vacuum': 'Іііі!', 'fright.bumped': 'Ой!', 'fright.bonked': 'Ай!', 'fright.slipped': 'Ой-йой!', 'fright.tripped': 'Ой-ой!',
         'fright.drenched': 'Бррр!', 'fright.buried': 'Мммф!', 'fright.startled': 'Ой, вибачте!', 'fright.splashed': 'Ааа!',
-        'fright.swooped': 'Киш!', 'fright.fogged': 'Пхх!', 'fright.singed': 'Гаряче!', 'fright.zapped': 'Ой, струм!',
+        'fright.swooped': 'Киш!', 'fright.fogged': 'Пхх!', 'fright.singed': 'Гаряче!', 'fright.zapped': 'Ой!',
         'fright.ride': 'Уіііііііі!',
         'fright.bumpy': 'Ай-ай-ай!',
         'fright.whoa': 'Ой-ой-ой!',

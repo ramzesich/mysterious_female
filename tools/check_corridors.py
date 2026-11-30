@@ -125,7 +125,7 @@ for e in w["ents"]:
     # Deck 4's fill (part 11's third round, step 3b): the rail of uniforms, a wade; the pillow fight between two doorways;
     # the electrician's discharge (she sits where it shocks her); the housekeeper's run (she bounces, spins or is shoved).
     elif k == "wade":
-        add(d, i, "S", "pit", "a rail of uniforms (a wade)", (x - 0.55, x + 0.55), e=e)
+        add(d, i, "S", "pit", "racks of uniforms (a wade)", (metres(min(e["xs"])) - 0.6, metres(max(e["xs"])) + 0.6), e=e)
     elif k == "siege":
         add(d, i, "H", "siege", "the pillow fight", (metres(min(e["xs"])), metres(max(e["xs"]))), 0.5, e=e)
     elif k == "sparker":

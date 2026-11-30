@@ -1320,7 +1320,7 @@ export class World {
                 // (`hang`: it hangs on a string, this many px up to its foot: only it is in the way,
                 // at head height; on hands and knees she passes under it.)
                 const zone = e.hang ? s.add.zone(e.x, e.y - e.hang, w - 4, h - e.hang - 2).setOrigin(0.5, 1)
-                    : s.add.zone(e.x, e.y, w - 6, h - 3).setOrigin(0.5, 1);
+                    : s.add.zone(e.x, e.y, w - 6, h - (e.inset ?? 3)).setOrigin(0.5, 1);   // (`inset`: its top that much under the picture's)
                 s.physics.add.existing(zone, true);
                 if (e.string) items.push(s.add.rectangle(e.x, e.y - ROOM.height, 1, ROOM.height - h + 2, 0xab947a).setOrigin(0.5, 0).setDepth(depth + 0.029));
                 this.add(items);

@@ -828,7 +828,10 @@ SOLIDS = {
 }
 # Things the dash goes through: id: (deck or room, m or x, [(atlas piece, dx, dy)]).
 BREAKABLES = {
-    "haz_luggage_4": (4, 30, [("suitcases", -13, 0), ("suitcases", 14, 0), ("beach-bag", 2, 25)]),
+    # (The beach bag on top taken off, she stands on the cases' top row: the user, 2026-11-30, "remove the top handbag
+    # from this heap, and let her walk on top of the third row of the bags there".)
+    # (`inset` 1: her shoes on the top case's lid, not 3 px into it.)
+    "haz_luggage_4": (4, 30, [("suitcases", -13, 0), ("suitcases", 14, 0)], {"inset": 1}),
     "haz_crate_galley": ("galley", 36, [("@crate-big", 0, 0)]),
     # Delivered luggage, stacked to the ceiling outside a cabin: no hopping it.
     "haz_luggage_9": (9, 180, [("suitcases", 0, 0), ("suitcases", 3, 25), ("suitcases", -2, 50), ("suitcases", 2, 75),
@@ -917,7 +920,8 @@ DELIVERIES = {"dlv_vase": (8, 115.6, "vase", "dlv_vase", 12, "8215", 48),
 # Signs: id: (deck, m, text, style, dy px up, options). The style is a look of src/signs.js (notice, bulletin,
 # plaque, painted, card: the user's, 2026-11-21), or `plate`, a brass name plate (options: size, wrap).
 SIGNS = {
-    "sign_lockdown_1": (4, 56, "SEARCH\nIN PROGRESS", "notice", 56, {}),
+    # (The "SEARCH IN PROGRESS" poster at 56 m, on the porter's stretch, taken out: the user, 2026-11-30, "it doesn't make
+    # any sense there". The rope's own card on deck 5 stays.)
     # (Each 3 px clear of its door's frame, as the stage manager's plate is: BOSUN touched it, PURSER lay over it, the
     # user, 2026-11-24.)
     "sign_name_1": (4, 224.27, "BOSUN", "plate", 52, {}),
@@ -1063,7 +1067,9 @@ STACKS = {"haz_towels_9": (9, 141.6),
 # Sprinklers (`haz_sprinkler`): id: (deck, m, half its rain's width (m), every s, for s, offset s).
 # Deck 4's fill, 43 (plan-the-rest §7f "Deck 4 filled"): a rail of pressed uniforms she wades through, half her speed,
 # drawn in front of her, inside the first vacuum's round: id: (deck, m).
-WADES = {"haz_rail_4": (4, 137.5)}
+# (Two racks one after the other between the doors at 135.6 and 139.6 m, side by side: the user, 2026-11-30, "put two dry
+# racks together, one after the other, at that location between the two doors".)
+WADES = {"haz_rail_4": (4, [137.0, 138.2])}
 # Deck 4's fill, 44: the pillow fight at bedtime, Splash Academy's lob (`PillowSiege`, src/world/splash.js) between two
 # kids in their pyjamas, each on the threshold of a cabin's open doorway (151.6 and 155.6 m), the forward one first. Its
 # numbers by the kids' own clips at 0.72 (measured on the sheet, 2026-11-30): each one's release [the throw's frame it
@@ -1302,14 +1308,15 @@ FOG = dict(deck=6, m=120.054, every=3.8, on=1.6, tell=0.9, reach=0.8, walls=(110
 # --- Region 1's decks filled (docs/plan-three-uses.md §4.2; step 4, 2026-11-16) -----------------
 # A suitcase on its wheels rolling to and fro with the ship's slow roll: id: (deck, m from, m to, m/s).
 # (1.6 m/s at its fastest, from 1.1: the user, 2026-11-17, with her ride on it made quicker.)
-ROLLERS = {"haz_suitcase_4": (4, 38.5, 45.5, 1.6),
+# (1.85 m/s, the user, 2026-11-30: "Increase a little bit the max speed of the rolling luggage. Both of them".)
+ROLLERS = {"haz_suitcase_4": (4, 38.5, 45.5, 1.85),
            # Part 11 (plan-the-rest §7f, 3): deck 5's atrium, a guest's case by Guest Services (the user, 2026-11-26: a
            # suitcase belongs in a cabin corridor or the atrium where guests check in; the plan had Shore excursions),
            # between the glass lift (92.9 m) and the palm before the desk (97.4 m). There only once the lunch is
            # delivered (the user: a tray's low hop, 26 px, does not clear its 30, and the lunch's way runs the whole
            # deck), as the Seven Seas' plates go. Red (the user: "Make two suitcases different colors"; red of four tries):
            # tools/recolour_suitcase.py.
-           "haz_suitcase_5": (5, 93.4, 97.0, 1.6, {"after": "flag:lunch", "look": "red"}),
+           "haz_suitcase_5": (5, 93.4, 97.0, 1.85, {"after": "flag:lunch", "look": "red"}),
            # Part 11 (plan-the-rest §7f, 8): the gym's two balls rolling with the ship (`thing`: a ball, its own pictures,
            # tools/build_gym_ball.py; the user, 2026-11-26: "both blue and purple"): the purple in front of the two bikes,
            # clear of the socks on the treadmill (89.2 m) and short of the cross trainer; the blue aft of the yoga rack, in

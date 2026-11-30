@@ -7773,8 +7773,8 @@ def scenario_deck4__fill(b):
     s0 = hold_until(b, "right", lambda st: b.eval(f"{S}.wading") is True, 2)
     vx = b.eval(f"Math.abs({S}.player.body.velocity.x)")
     b.key("right", True); wait(0.2); vx = b.eval(f"Math.abs({S}.player.body.velocity.x)"); b.key("right", False)
-    ok &= check(b.eval(f"{S}.wading") is True and 40 < vx < 100, "the rail of uniforms: she wades through at half her speed", (vx, s0))
-    b.hold("right", 1.2)
+    ok &= check(b.eval(f"{S}.wading") is True and 40 < vx < 100, "the racks of uniforms: she wades through at half her speed", (vx, s0))
+    b.hold("right", 2.2)        # (two racks since 2026-11-30)
     ok &= check(b.eval(f"{S}.wading") is False, "and walks on as before past it", (b.eval(f"{S}.wading"), b.state()["x"]))
 
     # 42: the tourist, from his door toward her as she runs forward into him.
@@ -7821,7 +7821,8 @@ def scenario_deck4__fill(b):
     ok &= both(b, "46: the electrician's discharge", discharge, "29", "^gag-shock", within=4, fresh=lambda: (b.open("?reset&play&at=deck4-aft"), wait(0.4)))
     b.open("?reset&play&at=deck4-aft")
     wait(0.4)
-    wait_js(b, f"(m => m.phase({S}.time.now)[0] === 'quiet')({bd})", 6)
+    # (From the quiet's start: caught at its end, the next discharge came within the second.)
+    wait_js(b, f"(m => {{ const [ph, c] = m.phase({S}.time.now); return ph === 'quiet' && c < 0.2; }})({bd})", 6)
     b.teleport(exact_x(189.9), D4)
     b.eval(f"{S}.lastMishap = null")
     wait(1.0)

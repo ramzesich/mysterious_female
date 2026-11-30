@@ -764,7 +764,9 @@ export const GAGS = {
     // hair on end; she stands `holdSootMs`, blinks, and coughs out a puff (its sound `coughAtMs` in).
     // Her shock (46): `sits` 2 px lower from the clip's frame 14 (seated) and in her dizzy loop (the user, 2026-11-30: "When
     // she sits down, move her two pixels down"); her dizzy loop `dazedMs` before her checkpoint.
-    shock: { holdMs: 200, dazedMs: 1600, sits: { 'gag-shock': [14, 2], 'gag-shock-dazed': [0, 2] }, sounds: { 'gag-shock': { 2: 'yelp' } } },
+    // (3 px since 2026-11-30, the user: "when sitting down, shift her one pixel down (all the sit-down gags should end at
+    // the same ground level)".)
+    shock: { holdMs: 200, dazedMs: 1600, sits: { 'gag-shock': [14, 3], 'gag-shock-dazed': [0, 3] }, sounds: { 'gag-shock': { 2: 'yelp' } } },
     flare: { holdMs: 1000, slideMs: 260, back: 44, coverMs: 360, clearMs: 600, holdSootMs: 300, coughAtMs: 330 },
     // A funnel gull's swoop on the stairway (21): from the step's corner nearest her she sits down hard,
     // facing down the flight, and at once bumps down on her bottom, a step each three frames at a

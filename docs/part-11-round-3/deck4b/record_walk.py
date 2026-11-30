@@ -23,7 +23,7 @@ a = argparse.ArgumentParser()
 a.add_argument("name"); a.add_argument("start", type=float); a.add_argument("way"); a.add_argument("secs", type=float)
 a.add_argument("v0", type=float); a.add_argument("v1", type=float)
 a.add_argument("--wait", default=""); a.add_argument("--hop", type=float, default=None); a.add_argument("--stop", type=float, default=None)
-a.add_argument("--url", default="?reset&play&at=deck4"); a.add_argument("--deck", type=int, default=4); a.add_argument("--still", action="store_true")
+a.add_argument("--wait-at", type=float, default=None); a.add_argument("--url", default="?reset&play&at=deck4"); a.add_argument("--deck", type=int, default=4); a.add_argument("--still", action="store_true")
 o = a.parse_args()
 b = pt.Browser(stepped=True)
 shots = []
@@ -31,13 +31,16 @@ try:
     b.open(o.url, start=None)
     b.wait(0.6)
     fy = floor_y(o.deck)
-    b.eval(f"(() => {{ const s = {S}; s.spawnAt({{x: {x_of(o.start)}, y: {fy}, route: 'inside'}}); }})()")
+    # (`--wait-at`: where she stands while the thing comes round, out of its way; then put at the start.)
+    b.eval(f"(() => {{ const s = {S}; s.spawnAt({{x: {x_of(o.wait_at if o.wait_at is not None else o.start)}, y: {fy}, route: 'inside'}}); }})()")
     b.wait(1.2)
     if o.wait:
         for _ in range(300):
             if b.eval(f"!!({o.wait})"):
                 break
             b.advance(0.05)
+    if o.wait_at is not None:
+        b.eval(f"(() => {{ const s = {S}, p = s.player; p.x = {x_of(o.start)}; p.body.x = p.x - p.body.width / 2; }})()")
     mid, wid = x_of((o.v0 + o.v1) / 2), int((o.v1 - o.v0) * 48)
     b.eval(f"(() => {{ const c = {S}.cameras.main; c.stopFollow(); c.centerOn({mid}, {fy - 62}); }})()")
     key = "left" if o.way == "left" else "right"
