@@ -6181,3 +6181,17 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - **Tests:** `checkpoints` new; `region1`, `region4`, `region7` mended to the lamp she passes in play; `region7.shut`
   gone; the touched scenarios pass, the whole suite not run. Approved in play; `deck4` merged to main.
 - **Next:** the user's word on decks 4 and 5, then the analysis of them.
+
+## Part 11's third round: the user's observations on decks 4 and 5 (2026-11-30, branch `deck4`)
+
+- **Built and approved in play:** the round's log, corrections 35 to 44. A lamp moved from deck 4 to deck 5; twelve
+  eaters (deck 5's strollers, pacer, three browsers and agent, cleaner, maitre d'; deck 4's tourist; plus the porter and
+  the paper rounds who ate before) with a lighter wash and the tangerine washed with them; two who turn their backs to a
+  tangerine; the tourist's map after his tangerine, his door stop gone; 2 s of blinking after a respawn; the pillow kept to
+  its deck. The housekeeper's reaction built and taken out on the user's word.
+- **Decided on the way:** a tangerine that reaches the housekeeper (while it existed) vanished as for the two who turn;
+  the respawn grace is off in the playtests (`window.__noRespawnGrace`), as the close-ups are, and checked once.
+- **Corrected by the user:** the first eating clips were not built as the approved ones (from the stand, a reach each
+  round, the hand at the chin): remade from a holding pose to the same pose. Kept as a memory note (look at what is
+  approved, frame by frame, before making its kind).
+- **Generations:** 104 (7,348 left). **Next:** the layering check, `tools/check_layers.py` (plan-the-rest §7f).

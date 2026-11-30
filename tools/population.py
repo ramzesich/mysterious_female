@@ -128,10 +128,13 @@ CHECKPOINTS = {
     # (Part 11's third round: the lamp over the midships trunk's door on deck 5, the user, 2026-11-28: "Yes". With the
     # wet floor, the car and the flamed pasta a hit on deck 5 sent her back to the gangway on deck 4.)
     "cp_5_trunk": (5, 125, "inside", False, "trunk:midships"),
-    # Deck 4's two (part 11's third round, step 3b, L1 and L2; the user, 2026-11-29: "Both"): the lamps over the midships
-    # trunk's door and over the theatre trunk's, as deck 5's.
-    "cp_4_trunk": (4, 125, "inside", False, "trunk:midships"),
+    # Deck 4's (part 11's third round, step 3b, L2; the user, 2026-11-29: "Both"): the lamp over the theatre trunk's
+    # door, as deck 5's. (L1, over the midships trunk's door at 125 m, moved to deck 5's pantry, the user, 2026-11-30:
+    # "two lamps very close to each other", the laundry's 13.6 m forward of it.)
     "cp_4_theatre": (4, 240, "inside", False, "trunk:theatre"),
+    # (Deck 5's pantry, the lamp over its aft door at 191.5 m: the user, 2026-11-30, "on deck 5 there is a large section
+    # without a lamp" (125 to 250 m). `door:<id>`: over a room's door, the lamp only.)
+    "cp_5_pantry": (5, 191.5, "inside", False, "door:pantry-2"),
     "cp_9_mid": (9, 190, "inside", True, None),
     # (On the strip of wall between the lobby's door and the gym's windows: at 84 m it stood on a
     # treadmill, in the windows.)
@@ -1085,6 +1088,11 @@ WADES = {"haz_rail_4": (4, [137.0, 138.2])}
 # second), how long her door is ajar as she comes out (`open`), her back to us at the other (`turn`), inside (`inside`,
 # "two seconds or so"); `over`: her feet that high clear her heap (a well-timed hop); `reach`: px past half her body.
 HURRIES = {"haz_hurry_4": dict(deck=4, who="housekeeper", a=207.6, b=211.6, v=84, open=0.3, turn=0.3, inside=2.0, over=40, reach=8)}
+# Deck 4's fill, 47: the housekeeper in a hurry between two cabins (src/world/movers.js `Hurry`): the doors' metres (the
+# corridor's own sticker door at 207.6 m and plain one at 211.6 m), her run (84 px/s: her clip's 6 px a frame at 14 a
+# second), how long her door is ajar as she comes out (`open`), her back to us at the other (`turn`), inside (`inside`,
+# "two seconds or so"); `over`: her feet that high clear her heap (a well-timed hop); `reach`: px past half her body.
+HURRIES = {"haz_hurry_4": dict(deck=4, who="housekeeper", a=207.6, b=211.6, v=84, open=0.3, turn=0.3, inside=2.0, over=40, reach=8)}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}
 SIEGES = {"haz_pillows_4": dict(deck=4, who=["pj_boy", "pj_girl"], at=[151.6, 155.6],
@@ -1200,18 +1208,21 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # 42: the lost tourist with his map, 24.1 to 27.6 m, at the door at 24.9 m; walking he bounces her, over his
           # head she is clear; each bump: he holds his map out to her, its close-up, then her checkpoint (`shows`:
           # Queue.showsMap; the user, 2026-11-30: "every time we bump into him ... Not respawn near him").
-          "haz_lost_4": (4, 24.1, 27.6, 0.78, ["tourist"], {"browse": [[0, 168, 0.78, [38.4]]], "bounce": True, "slide": 4.7,
+          # (No stop at the door at 24.9 m since 2026-11-30, the user: "he doesn't stop and turn his back to the screen
+          # anymore"; a tangerine that reaches him he eats, then holds his map out to her if she is near: Queue.offered.)
+          "haz_lost_4": (4, 24.1, 27.6, 0.78, ["tourist"], {"browse": [[0, 168, 0.78, []]], "bounce": True, "slide": 4.7,
                                                              "walk": "walk-map", "look": 2600, "dy": -1,
                                                              "shows": {"clip": "show", "closeup": "tourist-map"}}),
           # 49: the minibar stewardess with her crate of water, between the water on its dolly (84.6 m) and the cabin
           # door at 87.6 m, which opens a little while she is at it (`ajar`, the user: "the door has to slightly open and
           # close, for it to make sense"); over her head she is clear.
           "haz_minibar_4": (4, 85.2, 87.6, 0.97, ["minibar"], {"browse": [[0, 115.2, 0.97, [115.2]]], "bounce": True, "slide": 5.8,
-                                                               "ajar": True, "dy": -1}),
+                                                               "ajar": True, "dy": -1, "fed": "turn"}),
+          # (`fed`: a tangerine that reaches them, they turn their back as at a door, and it is gone: the user, 2026-11-30.)
           # 45: the towel steward behind his pile, 172.4 to 180.4 m, at the doors at 175.6 and 179.6 m, each a little
           # open while he is at it; no hop over him (his pile).
           "haz_towelman_4": (4, 172.4, 180.4, 0.7, ["towel_steward"], {"browse": [[0, 384, 0.7, [153.6, 345.6]]], "bounce": True, "slide": 4.2,
-                                                                      "ajar": True, "dy": -1, "over": 200}),
+                                                                      "ajar": True, "dy": -1, "over": 200, "fed": "turn"}),
           # (Restaurant Reservations' two, the user, 2026-11-29, of the wife at the desk and the clerk at its aft end:
           # "Move both of them to the left side of the desk, conversing. Make them obstacles, but place them so that I
           # can pass them": face to face 24 px apart, forward of the desk, one hop over the two, `over` and `reach`.)

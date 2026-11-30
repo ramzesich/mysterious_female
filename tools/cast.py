@@ -75,16 +75,16 @@ CAST = {
     "porter": ("00c30095-76c1-4898-a423-34f740532970", {"bite": 6, "tip": 8}, {}),
     "waiter": ("3423e6b8-f2d5-423f-86ee-b9c77809194c", {}, {}),
     # (Deck 4's 42, 2026-11-30: his walk with the map and his map held out added by hand, `tries-deck4/cast_deck4.py`.)
-    "tourist": ("05cf58ce-22b8-4652-acbf-33d8882082c7", {"walk-map": 8, "show": 8}, {}),
+    "tourist": ("05cf58ce-22b8-4652-acbf-33d8882082c7", {"walk-map": 8, "show": 8, "bite": 6}, {}),
     "robe": ("9d68ff5f-80b7-4187-86a9-7cd9eff01bed", {}, {}),
     "stewardess": ("29866bd3-ce11-4319-8e99-7d6de7ffaef8", {}, {}),
     "receptionist": ("8adf75c5-2558-4a05-aa70-b0f9749f1348", {}, {}),
     "photographer": ("5e90962a-b76e-453f-a096-265ee177de4f", {"idle": 4}, {"cut": {"idle": ("idle2", [0, 1, 2, 3])}}),
     "gentleman": ("4a0085ce-78f1-476c-8863-3f3fc461190f", {}, {}),
     "lady": ("e321871f-7108-427e-bd99-c4e260ed9428", {}, {}),
-    "cleaner": ("efe40b7d-0352-4356-bf82-dc77f19def4d", {}, {}),
-    "agent": ("4f239177-54ca-4b07-b1e6-7d9475c8d35b", {"walk": 8}, {}),
-    "maitre": ("8336eefc-5d4f-452c-b70d-d3ca545505c8", {}, {}),
+    "cleaner": ("efe40b7d-0352-4356-bf82-dc77f19def4d", {"bite": 6}, {}),
+    "agent": ("4f239177-54ca-4b07-b1e6-7d9475c8d35b", {"walk": 8, "bite": 6}, {}),
+    "maitre": ("8336eefc-5d4f-452c-b70d-d3ca545505c8", {"bite": 6}, {}),
     "chef": ("6ca50f05-0ef1-4094-af3c-9ec00846cd36", {}, {}),
     "folder": ("fe49270a-7cd3-4f5d-84ee-3e47316bc16f", {}, {}),
     # Diners, seated on the restaurants' own chairs, shrunk like every seated figure: PixelLab draws a seated one as
@@ -120,18 +120,18 @@ CAST = {
     # On the Internet Cafe's own office chair at its middle terminal (the diners' note above). (A first surfer,
     # 2c479d41-d01d-46ea-90c3-36cb855461c8, came out a grey figure with a monitor in the air.)
     "surfer_braids": ("cb667334-c2c7-58a5-b78f-3f60f37e3d51", {}, {"scale": 0.8}),
-    "atriumwoman": ("7a2ebdab-d174-463f-8636-6f915cfe60e8", {"walk": 8}, {}),
-    "railman": ("0c8faf8c-a4f6-4920-8785-658c177af315", {"walk": 8}, {}),
+    "atriumwoman": ("7a2ebdab-d174-463f-8636-6f915cfe60e8", {"walk": 8, "bite": 6}, {}),
+    "railman": ("0c8faf8c-a4f6-4920-8785-658c177af315", {"walk": 8, "bite": 6}, {}),
     # Part 11's third round, deck 5 (plan-the-rest §7f; docs/part-11-round-3/deck5-art.md, 2026-11-29). The three at
     # Shore excursions' desk (19): pro characters in the cast's style, 64 px, side view. The boy with the remote
     # control (20): in the pool kid's style, shrunk as the kids are.
-    "line_a": ("b2f13022-7815-472f-8c52-4a9bcc1a38bc", {"idle": 4, "walk": 8}, {}),
-    "line_b": ("49dc1a1c-ca8f-4fb2-9644-088eca645cb9", {"idle": 4, "walk": 8}, {}),
-    "line_c": ("7bb38918-97be-42d1-b0a6-8e22c2e7003f", {"idle": 4, "walk": 8}, {}),
+    "line_a": ("b2f13022-7815-472f-8c52-4a9bcc1a38bc", {"idle": 4, "walk": 8, "bite": 6}, {}),
+    "line_b": ("49dc1a1c-ca8f-4fb2-9644-088eca645cb9", {"idle": 4, "walk": 8, "bite": 6}, {}),
+    "line_c": ("7bb38918-97be-42d1-b0a6-8e22c2e7003f", {"idle": 4, "walk": 8, "bite": 6}, {}),
     "rc_boy": ("28472c07-7e5f-45f6-aa1e-e77a258dfe88", {"idle": 4}, {"scale": 0.72}),
     # Restaurant Reservations (part 11's third round, 35): the husband who paces with his phone at his ear, his wife at
     # the desk, the clerk behind it (the generator drew him a lectern: cut out of his pictures by hand, `BY_HAND`).
-    "res_pacer": ("fbc74ef3-b4ee-481b-a278-b91014b747ae", {"walk": 8}, {}),
+    "res_pacer": ("fbc74ef3-b4ee-481b-a278-b91014b747ae", {"walk": 8, "bite": 6}, {}),
     "res_wife": ("da4792f5-ed14-4951-8cb6-13b3a81d230f", {}, {}),
     "res_clerk": ("07b42d6c-ff19-487a-b687-e75125f493f0", {}, {}),
     # La Cucina's waiter at his cheese trolley (21): one picture of the two and a PixMiniMax clip of it, by hand

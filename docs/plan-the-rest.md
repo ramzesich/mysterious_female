@@ -1451,6 +1451,20 @@ way; the bow's way back kept; "the closest" and "never behind a shut door" gone 
 back to the galley, the user's rule), `region4` and `region7` set her lamp as she would have passed it in play;
 `region7.shut` gone.
 
+**The user's observations on decks 4 and 5, built and approved in play (2026-11-30;** the round's log, corrections 35 to
+44): the lamp over deck 4's midships trunk moved over deck 5's pantry door at 191.5 m; deck 5's walkers, its cleaner, the
+Seven Seas' maitre d', Shore excursions' agent and deck 4's tourist take a tangerine thrown to them and eat it (their own
+clips, made as the porter's), out of her way meanwhile, the tourist then holding his map out to her (no checkpoint); deck
+4's minibar stewardess and towel steward turn their backs to one; every eater washed a little less, the tangerine with
+them; 2 s of blinking after a respawn, when nothing touches her. **Next, on the user's word, before anything else: the
+layering check** (the user, 2026-11-30: "We need to have some rule how we properly check the layering in all surrounding
+cases when we add/change something"; "build the check, but not now. When we finish with my observations, as the next step
+in the plan"): `tools/check_layers.py` from the running game, she stood on every deck every few metres, inside, outside,
+in the rooms, listing every visible thing drawn over the hull that lies on a deck she is not on or out in the hull, an
+allowed list with reasons; it must list nothing, run at the end of every step that adds or moves anything (with
+`check_overlaps.py`; `CLAUDE.md`'s rules and the fill method's checks say so); its first run over the whole ship, every
+older case shown to the user before it is mended.
+
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
 order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the user plays from the start to near-catch
 1 and back with the lunch. Then deck 6 (28, N2, 22, 29, N3, 30, and 33), and a stop. Then deck 7 (31, 23, 32) and

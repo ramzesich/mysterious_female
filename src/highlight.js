@@ -52,6 +52,10 @@ const ROOM_WALLS = { 'cabin-8206': 0xece3cf, 'linen-room': 0xdfe8e2 };   // (dra
 // with their back to us they are washed, eased over PEOPLE_EASE); whoever she has business with (`npc_`, anyone with
 // a wish over their head); the rival; anyone in a doorway (the room's dark's).
 const PEOPLE_EASE = 220;    // ms, a figure's wash coming or going as they get in or out of her way
+// (Someone eating a tangerine out of her way, a part of their place's wash, the tangerine in their hand as washed: the
+// user, 2026-11-30: "make the wash slightly less, the sudden change in tone looks weird; the tangerine should take the
+// same wash".)
+const EATING_WASH = 0.6;
 const BUSINESS = /^(npc|riv)_/;
 const FIGURES = /^(people|bumbot|her|court|reading|drill|gags|towels)/;
 // Things whose picture is a map piece (their own `items` hold none, or a small thing on it): the piece's name
@@ -379,12 +383,12 @@ export class Highlight {
         if (!P) return;
         for (const p of P.list) {
             if (!p.on || !p.sprite?.scene) continue;
-            const lv = this.figureLevel(p), want = this.peopleOff || this.inHerWay(p) ? 0 : lv.k;
+            const lv = this.figureLevel(p), want = this.peopleOff || this.inHerWay(p) ? 0 : lv.k * (p.eating ? EATING_WASH : 1);
             if (!want && !p.washed) continue;
             const step = lv.k * delta / PEOPLE_EASE;
             p.washK = p.washed ? (p.washK < want ? Math.min(want, p.washK + step) : Math.max(want, p.washK - step)) : want;
             p.washed = true;
-            for (const o of [...p.items, p.serveSprite]) {
+            for (const o of [...p.items, p.serveSprite, p.eatImg]) {
                 if (!o?.scene || !o.texture || o.type === 'Graphics') continue;
                 let r = this.rest.get(o);
                 if (!r) this.rest.set(o, r = { over: this.copy(o, lv.wall), k: 0, wall: lv.wall, figure: true });

@@ -1171,6 +1171,7 @@ export class World {
                 // trunk's own door, above its arrows (deck 9's arrival). `door`: a place's own door, not the crew's.)
                 const cp = e.bare ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null, rise: 112 })
                     : e.trunk ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null, rise: TRUNK_LAMP_RISE })
+                    : e.over ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null })
                     : s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: e.door || 'door-crew' });
                 const deck = e.bare ? s.deckOfY(e.y) : [6, 7];
                 if (e.route === OUTSIDE) cp.items.forEach(i => s.shellSlopes.push({ deck, gfx: i }));
@@ -1503,6 +1504,9 @@ export class World {
                 break;
             case 'sparker':
                 this.movers.push(new Sparker(this, e));
+                break;
+            case 'hurry':
+                this.movers.push(new Hurry(this, e));
                 break;
             case 'hurry':
                 this.movers.push(new Hurry(this, e));

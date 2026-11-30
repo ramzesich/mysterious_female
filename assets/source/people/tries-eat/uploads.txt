@@ -1,0 +1,11 @@
+atriumwoman upload:707be185-f91c-4f58-b31b-9cea20401cb7
+railman upload:1658fd06-6b93-48bf-8011-cdcfe8c62c1f
+res_pacer upload:2ac77302-ba6d-43ae-bc99-503f9dd976e8
+line_a upload:8c16e1cd-b0d0-496c-9fd6-0b14e8e80e37
+line_b upload:acad7064-061c-4f73-b970-11f536fc3ab0
+line_c upload:6326f4ab-c5e1-453a-8bbc-365a71290c66
+cleaner upload:0655da9d-0751-4ff6-b9cb-b1bc6f41cd9f
+tourist upload:e8be3cf3-373d-41bb-8414-ee439dd92a3a
+minibar upload:9e956392-2f6a-4208-8063-9295a3029245
+towel_steward upload:97ce164c-9db9-4975-96bd-5be881ae3de8
+housekeeper upload:fec60556-53c2-4bb8-b61a-9c55599db08f

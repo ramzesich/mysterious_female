@@ -162,7 +162,10 @@ export class PillowSiege {
         // (A lob whose peak is `peak` px over the floor: the line from hand to toes bowed up by what that takes.)
         const mid = (F.y0 + F.y1) / 2, bow = mid - (d.y - this.n.peak);
         const x = Math.round(F.x0 + (F.x1 - F.x0) * u), y = Math.round(base - 4 * bow * u * (1 - u));
-        this.pillow.setVisible(true).setPosition(x, y).setAngle(90 * Math.floor(u * 8)).setFlipX(F.to.dir < 0);
+        // (Drawn over her layer, so only while she is inside on its deck: from deck 5 deck 4's showed through the closed
+        // hull, the user, 2026-11-30.)
+        const seen = s.route === 'inside' && s.floorDeck === s.deckOfY(d.y);
+        this.pillow.setVisible(seen).setPosition(x, y).setAngle(90 * Math.floor(u * 8)).setFlipX(F.to.dir < 0);
         if (u >= 1) {
             // Down at the other's toes: their throw's first frame has it from here.
             this.fly = null;

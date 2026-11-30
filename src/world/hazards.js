@@ -450,7 +450,7 @@ export class Queue {
                     // stop, the stretch's aft end, then its forward end, and round again (deck 4's towel steward, 45, at
                     // two cabins; the minibar stewardess, 49, at one, its door her walk's aft end). Px along.)
                     const plan = at.map(m => ({ x: def.x0 + m, look: true }));
-                    if (Math.abs(def.x0 + b - plan[plan.length - 1].x) > 2) plan.push({ x: def.x0 + b });
+                    if (!plan.length || Math.abs(def.x0 + b - plan[plan.length - 1].x) > 2) plan.push({ x: def.x0 + b });
                     plan.push({ x: def.x0 + a });
                     Object.assign(p, { lo: def.x0 + a, hi: def.x0 + b, v, plan, k: 0, x: def.x0 + a, goal: plan[0].x, waitUntil: s.time.now + i * 900, lookUntil: 0 });
                 } else {
@@ -473,6 +473,65 @@ export class Queue {
             return p;
         }).filter(Boolean);
         this.span = 392;
+    }
+
+    // A tangerine that reaches one of them, thrown or lying at their feet (the user, 2026-11-30: "The walkers on deck 5
+    // don't react to thrown tangerines. They should pick it up and eat it, as the guy pushing the luggage rack does";
+    // "If almost nobody reacts, why would we need them at all"): one with an eating clip takes it into their hand and
+    // eats it where they stand, out of her way meanwhile (`eating`, People.eatFromFloor); the tourist, done, holds his map
+    // out to her if she is still near (`shows`, no checkpoint). `fed: 'turn'` (deck 4's minibar stewardess and towel
+    // steward, the user: "just turn their backs to the screen when hit with a tangerine, thus making them passable. Same
+    // delay as when at a door. The tangerine vanishes").
+    offered(t) {
+        const s = this.scene, d = this.def, P = this.world.people, time = s.time.now;
+        if (this.gone || !nearby(s, d) || t.route !== 'inside') return false;
+        for (const p of this.people) {
+            if (!p.on || p.eating || p.showing || time < (p.turnedUntil ?? 0)) continue;
+            if (!s.loose.near(t, p.x, d.y - (p.dy ?? 0) - 29, 11, 31)) continue;
+            if (d.fed === 'turn') {
+                const img = s.loose.claim(t);
+                s.tweens.add({ targets: img, alpha: 0, duration: 200, onComplete: () => img.destroy() });
+                p.turnedUntil = time + (d.look ?? 1600);
+                sfx.at(p.x, d.y).take();
+                return true;
+            }
+            if (!P.canEat(p)) continue;
+            P.eatFromFloor(p, t, () => {
+                const her = s.player;
+                if (d.shows && s.mode === 'play' && Math.abs(her.y - d.y) < 60 && Math.abs(her.x - p.x) < 3 * M) this.showsNear(p);
+            });
+            return true;
+        }
+        return false;
+    }
+
+    // Held still while they eat or stand with their back turned (`offered`): out of her way. True if so.
+    busy(p, time) {
+        if (!p.eating && time >= (p.turnedUntil ?? 0)) return false;
+        if (!p.eating) {
+            p.sprite.anims.stop();
+            p.sprite.setFrame(p.meta.back ?? p.meta.stand);
+        }
+        p.moving = 0;
+        this.world.people.place(p);
+        p.blocking = false;
+        return true;
+    }
+
+    // His map held out to her after his tangerine, she still near (the user, 2026-11-30: "When he's done eating, he
+    // shows us his map, if we're still in vicinity. No respawn after that"): his `show`, its close-up, then on.
+    showsNear(p) {
+        const s = this.scene, w = this.world, f = this.def.shows, P = w.people;
+        p.showing = 'map';
+        p.dir = s.player.x < p.x ? -1 : 1;
+        P.place(p);
+        const end = () => { p.showing = 'after'; };
+        const shown = () => {
+            if (window.__skipCloseups || !s.textures.get('closeups').has(f.closeup)) end();
+            else w.showCloseup(f.closeup, end);
+        };
+        if (P.anim(p, f.clip, { loop: false })) p.sprite.once('animationcomplete', () => s.time.delayedCall(350, shown));
+        else shown();
     }
 
     // Her cry: they turn aside against the tables, as for a tray, a while.
@@ -541,6 +600,7 @@ export class Queue {
         const s = this.scene, her = s.player, d = this.def, P = this.world.people;
         const tray = !!this.world.carry;
         for (const p of this.people) {
+            if (this.busy(p, time)) continue;
             const yields = (tray && here(s, d) && Math.abs(her.y - d.y) < 60 && Math.abs(her.x - p.x) < 62) || time < (this.criedUntil ?? 0);
             p.aside = yields;
             let walking = false;
@@ -680,6 +740,7 @@ export class Queue {
         const s = this.scene, her = s.player, d = this.def, P = this.world.people;
         const tray = !!this.world.carry;
         for (const p of this.people) {
+            if (this.busy(p, time)) continue;
             const yields = (tray && here(s, d) && Math.abs(her.y - d.y) < 60 && Math.abs(her.x - p.x) < 62) || time < (this.criedUntil ?? 0);
             if (yields !== p.aside) {
                 p.aside = yields;
@@ -700,6 +761,7 @@ export class Queue {
         const s = this.scene, her = s.player, d = this.def, P = this.world.people;
         const tray = !!this.world.carry;
         for (const p of this.people) {
+            if (this.busy(p, time)) continue;
             const yields = (tray && here(s, d) && Math.abs(her.y - d.y) < 60 && Math.abs(her.x - p.x) < 62) || time < (this.criedUntil ?? 0);
             if (yields !== p.aside) {
                 p.aside = yields;

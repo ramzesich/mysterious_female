@@ -872,6 +872,11 @@ export const TALLY = { ms: 400, arc: 70, gapMs: 80 };
 export const POCKET = {
     flinchMs: 340,
     safeMs: 1500,
+    // (Out of her checkpoint's door after a scare: nothing touches her for a while, blinking between her own tone and a
+    // washed one, a slower blink than a gull's take: the user, 2026-11-30, "Add a small invisibility delay when we appear
+    // at a checkpoint after a respawn. Like, blinking by changing tone between standard and washed out. For 2 seconds".)
+    respawnMs: 2000,
+    respawnBlink: 140,
     slow: 300,
     recoverMs: 700,
 };

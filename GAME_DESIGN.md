@@ -738,7 +738,12 @@ That works out to (numbers to be tuned in testing):
   (`respawnFor`, the user: "keep it"). **This replaces the rules below of "the closest one", "the same deck first" and
   "never behind a door shut to her"** (the user: she got from her lamp to where she was hit once, so she can again). In
   the code: `reachCheckpoint`, `darkCheckpoint`, `checkpoint()` in the ship scene, `save.lastCheckpoint`; the
-  `checkpoints` playtest. 27 lamps at 23 places (four balcony cabins have one at each door).
+  `checkpoints` playtest. 27 lamps at 23 places (four balcony cabins have one at each door; since 2026-11-30 deck 4's
+  midships trunk's lamp is over deck 5's pantry door at 191.5 m, the user: "two lamps very close to each other").
+- **Out of her door after a respawn, 2 s when nothing touches her** (the user, 2026-11-30: "Add a small invisibility delay
+  when we appear at a checkpoint after a respawn. Like, blinking by changing tone between standard and washed out. For 2
+  seconds"): her picture blinks between her own tone and half see-through (`POCKET.respawnMs`, `respawnBlink`; the same
+  `safeUntil` as a gull's take).
 - **A twenty-first place (the user, 2026-11-28: "Yes"; built 2026-11-29): the lamp over the midships trunk's own door on
   deck 5** (`cp_5_trunk`, 125.2 m), as deck 9's trunk has: with part 11's third round a hit on deck 5 would else send
   her back to the gangway on deck 4. 25 as the game counts them.
@@ -2930,7 +2935,11 @@ dressed, the red skateboard, the steel pipe); and on the way (the user's word) e
 through opens a little now, its own ajar twin (the three sticker doors' made by the plain one's rule): the paper rounds,
 the breakfasts and the three deliveries; 41 generations. **Then built and approved in the game (2026-11-30, "All approved"):** 42 to 49 and the two lamps over deck 4's trunks, 46 and 47 made over on the user's word (an electrician at a power board on the wall, his discharge her new gag, the shock; a housekeeper running between two cabins with her dirty laundry, the jogger's gags, a hop clears her); after the user's play two racks of uniforms, the vacuums at 100 px/s, the suitcases at 1.85 m/s, no beach bag on the luggage, the search poster gone, the popups' Й and й as the books' lettering has them; `deck4.fill`; 105 generations in all; **then the checkpoints rethought, the step's last
 part (the user's rule, built and approved in play 2026-11-30): one checkpoint, the lamp she passed last, none switched
-while she carries a load (§5.5); `deck4` merged to main;** next, the user's word on decks 4 and 5, then their analysis;
+while she carries a load (§5.5); `deck4` merged to main;** then the user's observations on decks 4 and 5 (2026-11-30, approved in play): a lamp moved to deck 5's pantry, twelve
+people who eat a tangerine thrown to them (ten new clips made as the porter's), two who turn their backs to one, the
+tourist's map after his, the eaters' lighter wash, 2 s of blinking after a respawn, the pillow kept to its deck; 104
+generations; next, the layering check (`tools/check_layers.py`, the user's word), then the user's word on decks 4 and 5
+and their analysis;
 then part 12 (§7g, "Washie, washie, happy, happy!", the user: part 11 first); part 8 (§7c, what she uses: muted or not) at the end. Waiting with it: the books' covers and
       the shelf seen close (§6.1.2, given 2026-11-18). **Then step 5** (the rest of the
       twenty; pictures made freely now, people drawn with their things: `CLAUDE.md`, "Art").

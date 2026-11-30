@@ -3173,7 +3173,12 @@ export class ShipScene extends Phaser.Scene {
             point.door.setAlpha(0.5);
             this.tweens.add({ targets: point.door, alpha: 1, duration: 400 });
         }
-        this.tweens.add({ targets: p, alpha: 1, duration: 350, onComplete: () => { this.mode = 'play'; } });
+        this.tweens.add({ targets: p, alpha: 1, duration: 350, onComplete: () => {
+            this.mode = 'play';
+            // (Off in the playtests, which meet one hazard after another: `window.__noRespawnGrace`.)
+            if (!window.__noRespawnGrace) this.safeUntil = this.time.now + POCKET.respawnMs;
+            this.safeBlink = POCKET.respawnBlink;
+        } });
     }
 
     // --- Main loop -------------------------------------------------------------------------
@@ -5272,8 +5277,11 @@ export class ShipScene extends Phaser.Scene {
 
     updatePocket(time) {
         const safe = this.isSafe();
-        if (safe) this.player.setAlpha(Math.floor(time / 70) % 2 ? 0.5 : 1);
-        else if (this.wasSafe) this.player.setAlpha(1);
+        if (safe) this.player.setAlpha(Math.floor(time / (this.safeBlink ?? 70)) % 2 ? 0.5 : 1);
+        else if (this.wasSafe) {
+            this.player.setAlpha(1);
+            this.safeBlink = null;
+        }
         this.wasSafe = safe;
     }
 

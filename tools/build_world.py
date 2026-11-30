@@ -9,7 +9,7 @@ import json
 
 import build_ship_map as B
 from wash_levels import frame as wash_frame
-from population import (DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, WADES)
+from population import (DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, WADES)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -181,6 +181,10 @@ def build_world():
         if door and door.startswith("trunk:"):
             # (Over a trunk's own door, at its x: the lamp only, above its arrows.)
             cp.update(x=B.x_of(m), trunk=door[6:])
+        elif door and door.startswith("door:"):
+            # (Over a room's door, at its middle: the lamp only, as a room's own checkpoint.)
+            d = next(d for r in rooms for d in r["doors"] if d.get("id") == door[5:])
+            cp.update(x=d["outX"], over=True)
         elif door:
             cp["door"] = door
         ents.append(cp)
@@ -341,6 +345,12 @@ def build_world():
                          reach=round(reach * 48), dart=round(dart * 48)))
     for sid, (deck, m) in STACKS.items():
         ents.append(dict(kind="stack", id=sid, x=B.exact_x(m), y=B.floor_y(deck), route="inside"))
+    # (Deck 4's fill, 47: the housekeeper in a hurry, src/world/movers.js `Hurry`: the doors' middles as the corridor
+    # draws them, round px.)
+    for hid, h in HURRIES.items():
+        ents.append(dict(kind="hurry", id=hid, x=round(B.exact_x(h["a"])), y=B.floor_y(h["deck"]), route="inside", who=h["who"],
+                         a=round(B.exact_x(h["a"])), b=round(B.exact_x(h["b"])), v=h["v"], open=h["open"], turn=h["turn"],
+                         inside=h["inside"], over=h["over"], reach=h["reach"]))
     # (Deck 4's fill, 47: the housekeeper in a hurry, src/world/movers.js `Hurry`: the doors' middles as the corridor
     # draws them, round px.)
     for hid, h in HURRIES.items():

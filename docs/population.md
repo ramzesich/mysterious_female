@@ -145,7 +145,8 @@ A framed picture; E opens it full screen; the picture is the user's (§6.4).
 
 Since 2026-11-26 (`docs/plan-the-rest.md` §7e, the user's nineteen of 2026-11-19, built and approved in play): a
 checkpoint stays only if a scare sends her back to it and taking it away would cost her hazards to do again. Since
-2026-11-30 she has one checkpoint, the lamp she passed last, none switched while she carries a load (§5.5). Each door is its place's own; the green lamp over it says
+2026-11-30 she has one checkpoint, the lamp she passed last, none switched while she carries a load (§5.5), 2 s of
+blinking after a respawn; deck 4's midships trunk's lamp is deck 5's pantry's now (`cp_5_pantry`, 191.5 m). Each door is its place's own; the green lamp over it says
 checkpoint. In the code: `CHECKPOINTS`, the rooms' `checkpoint`, `BALCONY_CPS` in `tools/population.py`. (A twentieth, the user,
 2026-11-28: the galley's door behind the Seven Seas' pass, `cp_galley`, lit as near-catch 1 ends. A twenty-first, the
 user, 2026-11-28, built 2026-11-29: the lamp over the midships trunk's door on deck 5, `cp_5_trunk`.)

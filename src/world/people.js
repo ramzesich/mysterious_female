@@ -16,10 +16,32 @@ const FISTS = {
     porter: [[17, 35], [14, 41], [6, 46], [9, 46], [17, 36], [17, 36], [17, 35], [17, 35]],
     paperboy: [[14, 36], [13, 41], [10, 48], [11, 46], [12, 38], [12, 38], [13, 38], [13, 38]],
     paperwoman: [[13, 37], [10, 43], [8, 49], [10, 47], [12, 38], [12, 38], [13, 37], [13, 37]],
+    // (Deck 5's strollers, pacer, browsers at the posters and cleaner, deck 4's tourist: their `bite` made 2026-11-30 as
+    // the porter's is, from a holding pose back to it, the user's approval; each hand traced frame by frame on a grid,
+    // assets/source/people/tries-eat/, `hold/fists.json` there.)
+    atriumwoman: [[11, 32], [8, 38], [7, 44], [7, 46], [7, 46], [11, 36], [11, 32], [11, 32]],
+    railman: [[9, 33], [10, 40], [7, 46], [6, 47], [6, 47], [8, 44], [11, 37], [9, 33]],
+    res_pacer: [[9, 31], [10, 36], [10, 45], [7, 46], [6, 48], [10, 45], [12, 38], [9, 33]],
+    line_a: [[11, 32], [10, 36], [9, 44], [7, 46], [6, 47], [9, 45], [11, 37], [11, 32]],
+    line_b: [[13, 32], [14, 36], [10, 43], [7, 45], [8, 45], [12, 39], [15, 31], [13, 32]],
+    line_c: [[11, 31], [12, 38], [8, 43], [6, 45], [6, 45], [9, 41], [11, 36], [12, 32]],
+    cleaner: [[14, 31], [14, 37], [10, 43], [7, 45], [7, 45], [10, 43], [14, 37], [11, 35]],
+    tourist: [[15, 33], [13, 35], [9, 42], [7, 45], [7, 45], [9, 43], [14, 35], [15, 33]],
+    // (Then the maitre d' at the Seven Seas and Shore excursions' agent, the user, 2026-11-30.)
+    maitre: [[12, 31], [13, 38], [7, 46], [7, 46], [8, 45], [10, 43], [13, 38], [12, 31]],
+    agent: [[12, 33], [9, 43], [7, 45], [6, 47], [5, 47], [13, 36], [12, 33], [12, 33]],
 };
+// (Their clip's frames, from 0: the bite at the mouth, and the hand coming down with a piece gone; the porter's and the
+// paper rounds' by default.)
+const BITE_AT = { atriumwoman: [3, 5], railman: [3, 5], res_pacer: [3, 5], line_a: [3, 5], line_b: [3, 5], line_c: [3, 5],
+                  cleaner: [3, 5], tourist: [3, 5], maitre: [3, 5], agent: [3, 5] };
+// (The bitten pictures moved a little on some hands, px forward and down, by bite: the user, 2026-11-30: "Move the not
+// whole tangerine 1 px out (right) and 1 px up"; the man beside her: the half under his hand, lifted onto it.)
+const BITE_OFF = Object.fromEntries(['res_pacer', 'line_a', 'line_c', 'tourist'].map(w => [w, { 1: [1, -1], 2: [1, -1] }]));
+BITE_OFF.railman = { 2: [0, -3] };
 // Whose hand the fruit is drawn over, covering the palm (the user, 2026-11-16: the steward's sat
 // behind his palm); the others' fingers close over it.
-const FRUIT_OVER = new Set(['paperboy', 'paperwoman']);
+const FRUIT_OVER = new Set(['paperboy', 'paperwoman', 'atriumwoman', 'railman', 'res_pacer', 'line_a', 'line_b', 'line_c', 'cleaner', 'tourist', 'maitre', 'agent']);
 const BITES = ['tangerine', 'tangerine-bit1', 'tangerine-bit2'];
 const BUBBLE = { w: 22, h: 20, rise: 8 };
 
@@ -441,6 +463,33 @@ export class People {
         } });
     }
 
+    // Whether someone has an eating clip and its fists (`bite`, FISTS).
+    canEat(p) {
+        return !!(FISTS[p.who] && p.meta?.anims?.bite);
+    }
+
+    // A tangerine taken into the hand of someone a mover owns (deck 5's strollers, pacer, browsers and cleaner, deck 4's
+    // tourist, 2026-11-30: as the porter does): up into their hand as their eating clip's first frame holds it out, then
+    // eaten; `done` after. The mover holds them still meanwhile (`p.eating`).
+    eatFromFloor(p, t, done) {
+        const s = this.scene, img = s.loose.claim(t);
+        p.eating = true;
+        p.sprite.anims.stop();
+        p.sprite.anims.timeScale = 1;       // (a walk's pace left on the sprite would slow the bites)
+        p.sprite.setFrame(p.meta.anims.bite[0]);
+        sfx.at(p.x, p.y).take();
+        const [fx, fy] = FISTS[p.who][0];
+        p.eatImg = img;
+        img.setDepth(p.sprite.depth + (FRUIT_OVER.has(p.who) ? 0.001 : -0.001)).setFlipX(p.dir < 0);
+        s.tweens.add({ targets: img, x: p.x + p.dir * fx, y: p.y - (p.dy ?? 0) - fy, duration: 260, ease: 'Sine.easeOut', onComplete: () => {
+            this.eat(p, img, () => {
+                p.eating = false;
+                p.eatImg = null;
+                done?.();
+            });
+        } });
+    }
+
     // Someone eats a tangerine held in their hand (the user, 2026-11-16: "to their mouths, bite,
     // remove leftover food from their mouths, chew; the food has to stay in their hands"): their
     // `bite` clip three times, the fruit at their fist in every frame (FISTS), bitten at each bite
@@ -454,20 +503,27 @@ export class People {
         }
         const key = `people-${p.who}-bite`;
         if (!s.anims.exists(key)) s.anims.create({ key, frames: frames.map(f => ({ key: 'people', frame: f })), frameRate: p.meta.fps.bite ?? 6 });
+        // (Whoever eats one is washed a little less than out of her way, the tangerine with them: src/highlight.js's
+        // EATING_WASH; the user, 2026-11-30: "every NPC who eats a tangerine should get the same wash, together with the
+        // tangerine they're eating".)
+        p.eating = true;
+        p.eatImg = img;
         let bites = 0;
+        const [biteAt, downAt] = BITE_AT[p.who] ?? [2, 4], off = BITE_OFF[p.who] ?? {};
         const hold = () => {
-            const i = (p.sprite.anims.currentFrame?.index ?? 1) - 1, [fx, fy] = fists[i] ?? fists[0];
+            const i = (p.sprite.anims.currentFrame?.index ?? 1) - 1, [fx0, fy0] = fists[i] ?? fists[0];
+            const [ox, oy] = off[bites] ?? [0, 0], fx = fx0 + ox, fy = fy0 - oy;
             // (Behind the figure, the fingers over it; but over a cart of theirs that is drawn over
             // them, the porter's trolley as he stands aside, or it would be hidden behind it.)
             const over = Math.max(-Infinity, ...p.attached.map(a => a.img.depth));
             img.setPosition(p.x + p.dir * fx, p.y - (p.dy ?? 0) - fy).setFlipX(p.dir < 0)
                 .setDepth(over > p.sprite.depth ? over + 0.001 : p.sprite.depth + (FRUIT_OVER.has(p.who) ? 0.001 : -0.001));
             // (The bite: at the mouth; the hand comes away with a piece gone.)
-            if (i === 2 && img.getData('bitten') !== bites) {
+            if (i === biteAt && img.getData('bitten') !== bites) {
                 img.setData('bitten', bites);
                 sfx.at(p.x, p.y).munch();
             }
-            if (i === 4 && img.getData('bitten') === bites) {
+            if (i === downAt && img.getData('bitten') === bites) {
                 bites += 1;
                 if (bites < BITES.length) img.setTexture(BITES[bites]);
                 else img.setVisible(false);
@@ -479,6 +535,8 @@ export class People {
         hold();
         p.sprite.once('animationcomplete', () => {
             p.sprite.off('animationupdate', update);
+            p.eating = false;
+            p.eatImg = null;
             img.destroy();
             done?.();
         });

@@ -168,6 +168,9 @@ class Browser:
                 return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }}; }})();""")
         if not closeups:
             self.send("Page.addScriptToEvaluateOnNewDocument", source="window.__skipCloseups = true;")
+        # (Her 2 s of blinking after a respawn, off in the tests, which meet one hazard after another: `checkpoints` turns
+        # it on and checks it, 2026-11-30.)
+        self.send("Page.addScriptToEvaluateOnNewDocument", source="window.__noRespawnGrace = true;")
 
     def send(self, method, **params):
         self.msg_id += 1
@@ -5597,33 +5600,48 @@ def scenario_checkpoints(b):
     b.open("?reset&play&at=deck4")
     wait(0.5)
     ok = check(lit() == ["cp_crew"] and mine() == "cp_crew", "a new game: her crew cabin's lamp, the only one lit", (lit(), mine()))
-    past("cp_4_trunk")
-    ok &= check(lit() == ["cp_4_trunk"] and mine() == "cp_4_trunk", "past the lamp at 125 m: it is lit, the cabin's put out", (lit(), mine()))
+    past("cp_laundry")
+    ok &= check(lit() == ["cp_laundry"] and mine() == "cp_laundry", "past the laundry door's lamp at 111.6 m: it is lit, the cabin's put out", (lit(), mine()))
     past("cp_4_theatre")
-    ok &= check(lit() == ["cp_4_theatre"], "past the one at 240 m: that one, the one at 125 m put out", lit())
-    past("cp_4_trunk", "left")
-    ok &= check(lit() == ["cp_4_trunk"], "back past the one at 125 m: that one again", lit())
+    ok &= check(lit() == ["cp_4_theatre"], "past the one at 240 m: that one, the laundry's put out", lit())
+    past("cp_laundry", "left")
+    ok &= check(lit() == ["cp_laundry"], "back past the laundry's: that one again", lit())
 
     # With a load: no switch, back at the lamp before it after a hit.
     b.eval(f"{S}.world.carryBox.take('lunch')")
     past("cp_4_theatre")
-    ok &= check(lit() == ["cp_4_trunk"] and b.eval(f"{S}.world.carry?.kind") == "lunch",
+    ok &= check(lit() == ["cp_laundry"] and b.eval(f"{S}.world.carry?.kind") == "lunch",
                 "with the lunch in her hands, the lamp at 240 m does nothing", (lit(), b.eval(f"{S}.world.carry?.kind")))
     b.eval(f"{S}.respawn()")
     wait_js(b, f"!{S}.respawning && {S}.mode === 'play'", 4)
     wait(0.4)
     st = b.state()
-    ok &= check(abs(st["x"] - cpx("cp_4_trunk")) < 30 and st["y"] == D4 and not b.eval(f"!!{S}.world.carry"),
-                "a hit with it: back at the lamp at 125 m, the load gone", st)
+    ok &= check(abs(st["x"] - cpx("cp_laundry")) < 30 and st["y"] == D4 and not b.eval(f"!!{S}.world.carry"),
+                "a hit with it: back at the laundry's lamp, the load gone", st)
 
     # Free of the load where she stands at a lamp: it switches at once.
     b.eval(f"{S}.world.carryBox.take('lunch')")
     b.teleport(cpx("cp_4_theatre"), D4)
     wait(0.3)
-    ok &= check(lit() == ["cp_4_trunk"], "standing at the lamp at 240 m with the load: nothing yet", lit())
+    ok &= check(lit() == ["cp_laundry"], "standing at the lamp at 240 m with the load: nothing yet", lit())
     b.eval(f"{S}.world.carryBox.drop()")
     wait(0.2)
     ok &= check(lit() == ["cp_4_theatre"], "the load set down there: the lamp at 240 m is hers at once", lit())
+
+    # Out of her door after a respawn: 2 s when nothing touches her, blinking (the user, 2026-11-30).
+    b.eval("window.__noRespawnGrace = false")
+    b.eval(f"{S}.respawn()")
+    wait_js(b, f"!{S}.respawning && {S}.mode === 'play'", 4)
+    hit = b.eval(f"{S}.scareContact({S}.player.x + 10, 'passenger', {{ vx: -60, dir: -1 }})")
+    blink = set()
+    for _ in range(6):
+        blink.add(b.eval(f"{S}.player.alpha"))
+        wait(0.08)
+    wait(2.0)
+    late = b.eval(f"{S}.isSafe()")
+    ok &= check(hit is None and blink == {0.5, 1} and not late, "out of her door after a respawn: nothing touches her for 2 s, and she blinks",
+                (hit, sorted(blink), late))
+    b.eval("window.__noRespawnGrace = true")
 
     # Behind a door shut to her (deck 9's one-way door at 202 m): still her one checkpoint.
     b.eval(f"{S}.reachCheckpoint('cp_9_mid')")
@@ -5631,6 +5649,102 @@ def scenario_checkpoints(b):
     ok &= check(b.eval(f"{S}.checkpoint().id") == "cp_9_mid" and lit() == ["cp_9_mid"],
                 "hit past deck 9's one-way door: back at her lamp at 190 m", (b.eval(f"{S}.checkpoint().id"), lit()))
     b.eval(f"{S}.scareFrom = null")
+    return ok
+
+
+def scenario_eaters(b):
+    """A tangerine thrown at them (the user, 2026-11-30): deck 5's two strollers, the pacer, the three at Shore excursions'
+    posters and the cleaner, and deck 4's tourist take it into their hand and eat it where they stand (their `bite`, three
+    bites), out of her way meanwhile, then go on; the tourist, done, holds his map out to her while she is near, no
+    checkpoint; the minibar stewardess and the towel steward turn their backs as at a door, passable, the tangerine gone.
+    (The housekeeper's quicker run was taken out, the user: "Let the tangerine just roll by".)"""
+    S = MS
+    mv = lambda mid: f"{S}.world.movers.find(m => m.def?.id === '{mid}')"
+
+    def throw_at(P, deck, side=-1, gap=60):
+        """She stands `gap` px to the side of P (one of a mover's people) facing them, and throws (F)."""
+        x = b.eval(f"{P}.x")
+        b.teleport(x + side * gap, deck)
+        wait(0.3)
+        b.eval(f"{S}.save.tangerines = 3; {S}.refreshHud(); {S}.player.setFlipX({'false' if side < 0 else 'true'}); {S}.lastMishap = null")
+        b.tap("f")
+
+    # (Eating: washed 60% of their place's wash, the tangerine in their hand washed as much, the user, 2026-11-30.)
+    WASHED = ("(p => {{ const h = {S}.highlight, lv = h.figureLevel(p), r = p.eatImg && h.rest.get(p.eatImg);"
+              " return !!r && Math.abs(p.washK - lv.k * 0.6) < 0.02 && Math.abs(r.k - p.washK) < 0.02; }})({P})")
+
+    b.open("?reset&play&at=deck5")
+    wait(0.5)
+    b.eval(WATCH)
+    ok = True
+    for mid, k, label in (("haz_stroll_5", 0, "the woman strolling in the atrium"), ("haz_stroll_5", 1, "the man strolling beside her"),
+                          ("haz_pacer_5", 0, "the man pacing on his phone"), ("haz_line_5", 1, "the woman with the leaflet at the posters"),
+                          ("haz_line_5", 2, "the man in the white hat"), ("haz_line_5", 3, "the woman with the ponytail"),
+                          ("haz_cleaner_5", 0, "the cleaner"), ("haz_line_5", 0, "Shore excursions' agent"),
+                          ("haz_host_5", 0, "the maitre d' at the Seven Seas")):
+        P = f"{mv(mid)}.people[{k}]"
+        b.eval(f"(p => {{ p.waitUntil = 1e12; p.lookUntil = 0; p.walkUntil = 0; }})({P})")
+        throw_at(P, D5)
+        took = wait_js(b, f"!!{P}.eating", 3)
+        free = wait_js(b, f"{P}.blocking === false && {S}.loose.all.length === 0", 1)
+        washed = wait_js(b, WASHED.format(S=S, P=P), 2)
+        ok &= check(washed, f"{label}: washed a little less while eating, the tangerine as much", b.eval(f"[{P}.washK, !!{P}.eatImg]"))
+        done = wait_js(b, f"!{P}.eating", 12)
+        ok &= check(took and free and done and b.eval(f"{S}.lastMishap") is None,
+                    f"{label}: takes the tangerine, eats it out of her way, three bites, and is done", (took, free, done, b.eval(f"{S}.lastMishap")))
+        b.eval(f"{P}.waitUntil = 0")
+
+    # The porter (deck 4) and the paper round's boy (deck 5), who ate before: the same wash.
+    b.open("?reset&play&at=deck4")
+    wait(0.5)
+    P = f"{S}.world.people.byId.haz_porter"
+    b.eval(f"(p => {{ p.pausedUntil = {S}.time.now + 60000; }})({P})")
+    throw_at(P, D4, side=1, gap=90)
+    ok &= check(wait_js(b, f"!!{P}.eating", 6) and wait_js(b, WASHED.format(S=S, P=P), 2),
+                "the porter: washed a little less while eating, the tangerine as much", b.eval(f"[{P}.washK, !!{P}.eatImg]"))
+    b.open("?reset&play&at=deck5")
+    wait(0.5)
+    sk = mv("haz_papers_5")
+    P = f"{sk}.p"
+    b.teleport(b.eval(f"{sk}.x") + 70, D5)
+    wait(0.3)
+    b.eval(f"{S}.save.tangerines = 3; {S}.refreshHud(); {S}.player.setFlipX(true)")
+    b.tap("f")
+    ok &= check(wait_js(b, f"!!{P}.eating", 4) and wait_js(b, WASHED.format(S=S, P=P), 2),
+                "the paper round's boy: washed a little less while eating, the tangerine as much", b.eval(f"[{P}.washK, !!{P}.eatImg]"))
+
+    # The tourist: no stop at his door now; his tangerine, then his map to her, no checkpoint.
+    b.open("?reset&play&at=tourist4")
+    wait(0.5)
+    b.eval(WATCH)
+    b.eval(f"window.__respawns = 0")
+    T = f"{mv('haz_lost_4')}.people[0]"
+    ok &= check(b.eval(f"{T}.plan.every(s => !s.look)"), "the tourist's walk has no stop at a door", b.eval(f"{T}.plan"))
+    b.eval(f"{T}.waitUntil = 1e12")
+    throw_at(T, D4, side=1, gap=70)
+    took = wait_js(b, f"!!{T}.eating", 3)
+    shown = wait_js(b, f"{T}.showing === 'map'", 12)
+    back = wait_js(b, f"!{T}.showing || {T}.showing === 'after'", 8)
+    ok &= check(took and shown and back and b.eval("window.__respawns") == 0 and b.state()["mode"] == "play",
+                "the tourist eats it, then holds his map out to her, and she stays where she is", (took, shown, back, b.eval("window.__respawns")))
+
+    # The minibar stewardess and the towel steward: their backs, passable, the tangerine gone.
+    for mid, at, label in (("haz_minibar_4", "minibar4", "the minibar stewardess"), ("haz_towelman_4", "towels4", "the towel steward")):
+        b.open(f"?reset&play&at={at}")
+        wait(0.5)
+        P = f"{mv(mid)}.people[0]"
+        b.eval(f"(p => {{ p.waitUntil = 1e12; p.lookUntil = 0; }})({P})")
+        throw_at(P, D4)
+        turned = wait_js(b, f"{S}.time.now < ({P}.turnedUntil ?? 0)", 3)
+        # (She turns on the mover's next update, a frame after the tangerine reaches her.)
+        wait_js(b, f"{P}.blocking === false && {P}.sprite.frame.name === {P}.meta.back", 1)
+        st = b.eval(f"[{P}.blocking, {P}.sprite.frame.name === {P}.meta.back, {S}.loose.all.length]")
+        x = b.eval(f"{P}.x")
+        b.eval(f"{S}.lastMishap = null")
+        hold_until(b, "right", lambda st: st["x"] > x + 20, 3)
+        ok &= check(turned and st == [False, True, 0] and b.eval(f"{S}.lastMishap") is None,
+                    f"{label}: her back turned as at a door, the tangerine gone, and she walks by", (turned, st, b.eval(f"{S}.lastMishap")))
+
     return ok
 
 
@@ -7796,8 +7910,8 @@ def scenario_deck4__fill(b):
     mv = lambda mid: f"{W}.movers.find(m => m.def && m.def.id === '{mid}')"
     b.open("?reset&play&at=deck4-aft")
     wait(0.5)
-    # L1, L2: the lamps over the two trunks' doors light as she passes.
-    for cp, m in (("cp_4_trunk", 125.2), ("cp_4_theatre", 240.2)):
+    # L2: the lamp over the theatre trunk's door lights as she passes (L1 moved to deck 5's pantry, 2026-11-30).
+    for cp, m in (("cp_4_theatre", 240.2),):
         b.teleport(exact_x(m - 1.2), D4)
         b.hold("right", 0.8)
         ok = check(cp in b.state()["activated"], f"the lamp over the trunk's door at {m} m lights as she passes", b.state()["activated"])
@@ -7931,6 +8045,12 @@ def scenario_region1__fill(b):
     b.teleport(exact_x(124.2), D5)
     b.hold("right", 0.8)
     ok &= check("cp_5_trunk" in b.state()["activated"], "the lamp over the midships trunk's door lights as she passes", b.state()["activated"])
+    # (The pantry's aft door at 191.5 m: its lamp, moved from deck 4's midships trunk, the user, 2026-11-30.)
+    b.teleport(exact_x(190.3), D5)
+    b.hold("right", 0.8)
+    ok &= check(b.state()["activated"] == ["cp_5_pantry"], "the lamp over the pantry's aft door lights as she passes", b.state()["activated"])
+    # (Back to the trunk's lamp for the cases below, met walking aft from it.)
+    b.eval(f"{S}.reachCheckpoint('cp_5_trunk')")
 
     # 19: the four along Shore excursions' posters (the user, 2026-11-29: "I thought they were supposed to walk
     # around and admire the pictures"; the man who stood at the desk before among them).

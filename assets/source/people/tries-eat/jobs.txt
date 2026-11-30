@@ -1,0 +1,11 @@
+atriumwoman 77f6ea7c-5cbd-4ea8-885e-88699f7270fd
+railman ab3b0010-2ace-4f46-a949-24d6db5354f1
+res_pacer 538e3a9a-f77b-4e02-8266-bdfe309242b2
+line_a e7172b99-82e9-452a-a3f2-0759ba553233
+line_b 5ad4af04-4c34-4e10-9626-85c9bba52108
+line_c 60cd0126-def9-4076-bdbe-6d176439bc9b
+cleaner e0a4e063-736d-4ab3-983e-ec1f46734695
+tourist c3a4b306-4316-45b0-9a33-e043fc2ae1a7
+minibar 21271afd-9a93-4fc3-8d21-492b7093c006
+towel_steward 9f00a502-6301-4e9e-a672-7b75dee5dcdb
+housekeeper b64e460a-594d-416b-b392-eada69c57015
