@@ -2938,8 +2938,10 @@ part (the user's rule, built and approved in play 2026-11-30): one checkpoint, t
 while she carries a load (§5.5); `deck4` merged to main;** then the user's observations on decks 4 and 5 (2026-11-30, approved in play): a lamp moved to deck 5's pantry, twelve
 people who eat a tangerine thrown to them (ten new clips made as the porter's), two who turn their backs to one, the
 tourist's map after his, the eaters' lighter wash, 2 s of blinking after a respawn, the pillow kept to its deck; 104
-generations; next, the layering check (`tools/check_layers.py`, the user's word), then the user's word on decks 4 and 5
-and their analysis;
+generations; then the layering check (`tools/check_layers.py`, the user's word, 2026-11-30): built, taught by its first
+run's false cases, its two real ones (deck 4's racks, deck 8's balloons, seen through the closed side from the deck below)
+faded with their deck's cut-away and approved in play; the whole ship empty; in the rules (`CLAUDE.md`, the fill method),
+nothing already approved changed for it without the user's word; next, the user's word on decks 4 and 5 and their analysis;
 then part 12 (§7g, "Washie, washie, happy, happy!", the user: part 11 first); part 8 (§7c, what she uses: muted or not) at the end. Waiting with it: the books' covers and
       the shelf seen close (§6.1.2, given 2026-11-18). **Then step 5** (the rest of the
       twenty; pictures made freely now, people drawn with their things: `CLAUDE.md`, "Art").

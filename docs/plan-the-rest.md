@@ -1471,6 +1471,37 @@ allowed list with reasons; it must list nothing, run at the end of every step th
 `check_overlaps.py`; `CLAUDE.md`'s rules and the fill method's checks say so); its first run over the whole ship, every
 older case shown to the user before it is mended.
 
+**Its first run (2026-11-30), and the step it makes next (the user: "Let's add those to the plan as the next step, pushing
+further what comes after").** `tools/check_layers.py` built (uncommitted at first, then with this step): she stood on
+every deck every 6 m, on the promenade and the walkway, in every room; 46 things listed, shown to the user with a picture
+each, nothing changed (the user: "This check was supposed to serve us further in the plan, not to change anything
+built"). **Two are real, and are the next step** ("they have to be fixed properly, but also not breaking how they actually
+work and look when we're there"): (1) deck 4's two racks of uniforms (137.0 and 138.2 m, drawn over her layer) seen through
+the closed side from deck 5; (2) the party's balloons on deck 8 (about 70 m) seen through it from deck 7. Each kept to its
+own deck's cut-away, looked at after from its deck, from the deck above and below, and in its gag. **The rest are the
+check's to learn:** the theatre's rival on the lamp (near-catch 3's set, shown 2 s of the scene) appeared only because the
+check set the scene off on deck 6 and moved her to deck 7 mid-scene, which play cannot do (she is held there to its end):
+the check must not start scenes; from the walkway the open promenade below is outside seen from outside (and the other way
+round); deck 11's pool hatch and drain (its own deck's tank), deck 11's open terrace's gull, the funnel's windsock; to
+confirm: a dark rectangle at deck 10's forward end (34 m) and a railing's foot at deck 7's stern (254 m). **The check
+taught, the same day (the user: "maybe we should update the check taking into consideration the false positives that it
+found?"):** by how things are made, not by names: a picture counts if its owner is of an inside place (a corridor's thing,
+a person, a mover, a pickup's glint as its pickup's; the outside's never) and the ship's side tile under it is drawn,
+closed, at that moment; a spot that sets off a scene is noted and the page loaded again; a shape with nothing drawn is
+skipped (the bridge's alarm wash at rest; it lights only at deck 10's own height); allowed only the livery and deck 11's
+pool tanks' ladders, hatch and drain (seen while deck 11 is open, never from deck 10). Its list now: the two real cases
+alone. Then, once they are mended, it runs empty and goes into the rules (`CLAUDE.md`, the fill method's checks). **Nothing
+already approved is changed because the check listed it** (the user, 2026-11-30: "I want an explicit strict rule that forbids automatic fixes based on the check. I have to see it and approve it first"; then: "the fixes that change something that we already approved. It's ok to use the check while building something new, and fix when it finds faults in that whatever we're building. Because in any case, the new thing will be first approved by me, before committed"): such a fault is shown to
+the user, with its picture and what a fix would change, and is mended only on the user's word for that fix; its `ALLOWED`
+and its rules likewise. A fault in the new thing of the step under way is mended as part of building it. The two mends
+above are of approved things: each is shown so before it is made. **Done, 2026-11-30:** the racks and the balloons fade
+with their deck's cut-away (`behindShell`), unchanged on their own deck; approved in play ("Approved"); the whole ship's
+run lists nothing; the check is in `CLAUDE.md` ("Looking closely", 10) and the fill method's checks. Then taught,
+on the user's word ("Yes, teach the check about the popups"): a popup is its speaker's (the figure whose picture holds the
+head it hangs from; a "!" set by hand over a head, by the figure under it), so the walkway rival's "!" is the walkway's;
+proved both ways (that one not listed; a "!" and a thought cloud over deck 5's host, seen from deck 4, listed). **After it**, as before: the user's word on decks 4 and 5 and their analysis (the
+Design session is on it), then step 4.
+
 **The order, and its stops.** (Replaced 2026-11-30 by the order in this round's last subsection.) First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
 order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the user plays from the start to near-catch
 1 and back with the lunch. Then deck 6 (28, N2, 22, 29, N3, 30, and 33), and a stop. Then deck 7 (31, 23, 32) and
@@ -1668,7 +1699,7 @@ of every lot of trays (her ride), and deck 8 midships' 21 m that the steward fil
 | The promenade aft | The ladder; the rest roped off |
 | **The promenade forward** | **Not looked at yet:** deck 6's step |
 
-**The order.** (1) **The tools and the mend:** the layering check (`tools/check_layers.py`: **built the same day by the Implementation session on its branch `deck4`, `2d498eb7` to `22f4732e`: the whole ship lists nothing, approved in play; not on `main` when this was written**); **the
+**The order.** (1) **The tools and the mend:** the layering check (`tools/check_layers.py`: **built the same day by the Implementation session on its branch `deck4`, `2d498eb7` to `22f4732e`: the whole ship lists nothing, approved in play; merged to `main` together with this plan on 2026-11-30**); **the
 housekeeper built once** (found 2026-11-30: `tools/build_world.py` loops over `HURRIES` twice, lines 350 and 356,
 `HURRIES` is defined twice in `tools/population.py` and `case 'hurry'` stands twice in `src/world/world.js`, so
 `maps/world.json` has two `haz_hurry_4` and the running game builds two `Hurry` movers, one over the other; it came
@@ -1676,8 +1707,7 @@ with `f997fa84`, from the old patch file that ran a second time; her "splits in 
 likely this; the user: "Mend; no tangerine reaction"); the map's build refuses an id that appears twice;
 `tools/check_corridors.py` gains the outside routes (the promenade, the boat walkway, the balconies), Champs (deck 12,
 82 to 110 m) and the atriums of decks 8 to 10, and their numbers are brought to the user. (2) Deck 6. (3) Deck 7.
-(4) Deck 9's corridor and deck 8. (5) Deck 11. (6) The hallways. (7) Deck 12. (8) The bow's decks. (9) The close. Who
-builds each, and when, is the user's to say.
+(4) Deck 9's corridor and deck 8. (5) Deck 11. (6) The hallways. (7) Deck 12. (8) The bow's decks. (9) The close. **The Implementation session builds** (the user, 2026-11-30: "Implementation session is the one to build").
 
 **Measured as if built** (`python tools/check_corridors.py --plan docs/part-11-round-3/whole-ship-plan.json`): no
 fault. A thing every 8 m on deck 6 from the trunk to the Library; every 10 m on deck 7, on deck 9's corridor, on deck
