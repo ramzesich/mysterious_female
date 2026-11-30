@@ -108,6 +108,7 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 | 31 | 2026-11-30, the play | The "SEARCH IN PROGRESS" poster at 56 m | "Remove it, it doesn't make any sense there" | That poster (the rope's card on deck 5 stays) | Taken out |
 | 32 | 2026-11-30, the play | The popups' Й and й | "Fix the letter Й/й in Ukrainian font (the popups and etc.): take it from the font you made for the books" | The popups' lettering (the menu's Й was already right) | Built from Galmuri9's own И and и with a two-px line two rows over (`BREVE` in tools/build_popups.py) |
 | 33 | 2026-11-30, the play | The Art Gallery's handlers and painting (deck 7) | (circled in the intro's sky) | Them | They stood at the world's corner until she came near; placed at the gallery from the start |
+| 34 | 2026-11-30, after the approval | 42's map, once and she up where she sat | "Let him show you the map every time we bump into him. And that will send us to the checkpoint, as in a normal case. Not respawn near him" | The tourist | `shows` (was `first`): his map at every bump, then her checkpoint; he stands with it until she is gone (walking on, he went through her as she sat); `respawnHere` taken out |
 | 25 | 2026-11-30, 46's GIF | Her shock's seated frames and dazed loop | "When she sits down, move her two pixels down" | This gag | 2 px lower from the clip's frame 15 and in the loop (in the game the gag's `sits`) |
 | 10 | 2026-11-29, deck 5's second play | 21, La Cucina's flame | "Decrease the delay between the pasta flames" | That flare only | Every 4 s (it was 6, the grills'). The number is the user's to tune |
 
@@ -987,7 +988,7 @@ shock with a load spills it. Found on the way: the Art Gallery's handlers hung a
 
 ### The user's play (2026-11-30)
 
-Corrections 26 to 33, each mended as the table has it. Questions answered: BOSUN and PURSER are brass name plates on two
+Corrections 26 to 33, each mended as the table has it; then 34, the tourist's map at every bump. Questions answered: BOSUN and PURSER are brass name plates on two
 crew cabins' doors aft on deck 4, nothing more. Tests after them: `boot`, `lang`, `deck4`, `deck4.fill`,
 `deck4.porthole`, `region1`, `region1.fill`, `loads` and its cases, `mishaps.stretches`, `mishaps.porter`,
 `mishaps.things` pass; `deck4` failed once in a run of six at once and passed five times after (its detail not kept,

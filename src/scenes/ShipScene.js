@@ -6164,10 +6164,7 @@ export class ShipScene extends Phaser.Scene {
         this.down = null;
         const from = this.scareFrom || { x: this.player.x, y: this.player.y };
         // (Over the bow she comes back where the glide starts: src/world/finale.js.)
-        // (`respawnHere`: up where she sat, no checkpoint, once: the tourist's map, 42.)
-        const here = this.respawnHere ? { x: from.x, y: from.y, route: this.route ?? 'inside' } : null;
-        this.respawnHere = false;
-        const target = here || this.world.story.respawnFor?.(from) || this.closestCheckpoint(from.x, from.y);
+        const target = this.world.story.respawnFor?.(from) || this.closestCheckpoint(from.x, from.y);
         this.tweens.add({
             targets: this.fade, alpha: 1, duration: 220,
             onComplete: () => {

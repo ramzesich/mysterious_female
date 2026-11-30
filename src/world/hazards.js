@@ -544,7 +544,8 @@ export class Queue {
             const yields = (tray && here(s, d) && Math.abs(her.y - d.y) < 60 && Math.abs(her.x - p.x) < 62) || time < (this.criedUntil ?? 0);
             p.aside = yields;
             let walking = false;
-            // (`first`: his one moment, the tourist's map held out to her, 42: he stands still for it.)
+            // (`shows`: his moment, the tourist's map held out to her, 42: he stands still for it.)
+            if (p.showing === 'after' && s.mode === 'play' && !s.respawning && !s.scareFrom) p.showing = false;
             if (p.showing) {
                 // (Stopped at the bump, then a step back from where she sits, to arm's length: on he stood over her.)
                 const gap = p.x - her.x, want = 32;
@@ -647,24 +648,23 @@ export class Queue {
         return false;
     }
 
-    // The one moment of `first` (42, the user, 2026-11-29: "Make our first bump into him triggering him showing us some
-    // hint on his map"): once she has been bounced off him the first time, he turns to her and holds his map out (his
-    // clip `show`), its close-up; then she gets up where she sat, no checkpoint that once. Held by the scene's
-    // `afterGag` (the gag waits for it) and `respawnHere`.
-    firstBump(p) {
-        const s = this.scene, w = this.world, f = this.def.first, P = w.people;
-        if (!f || w.progress.has(f.flag)) return;
-        w.progress.setFlag(f.flag);
-        s.respawnHere = true;
+    // His map (`shows`, 42; the user, 2026-11-29: "Make our first bump into him triggering him showing us some hint on
+    // his map"; then 2026-11-30: "Let him show you the map every time we bump into him. And that will send us to the
+    // checkpoint, as in a normal case"): each time she is bounced off him he steps back, turns to her and holds his map
+    // out (his clip `show`), its close-up; then her checkpoint. Held by the scene's `afterGag` (the gag waits for it).
+    showsMap(p) {
+        const s = this.scene, w = this.world, f = this.def.shows, P = w.people;
+        if (!f) return;
+        p.shown = (p.shown ?? 0) + 1;
         p.showing = 'back';
         s.afterGag = () => new Promise(done => {
             p.showing = 'map';
             p.dir = s.player.x < p.x ? -1 : 1;
             P.place(p);
             const shown = () => {
+                // (He stands with it until she is back at her checkpoint: walking on, he went through her as she sat.)
                 const end = () => {
-                    p.showing = false;
-                    P.place(p);
+                    p.showing = 'after';
                     done();
                 };
                 if (window.__skipCloseups || !s.textures.get('closeups').has(f.closeup)) end();
@@ -774,7 +774,7 @@ export class Queue {
                     && time > (this.bouncedAt ?? 0)) {
                     this.bouncedAt = time + 1500;
                     if (s.scareContact(p.x, 'passenger', { vx: p.moving ?? 0, dir: p.dir })) {
-                        this.firstBump(p);
+                        this.showsMap(p);
                         return;
                     }
                 }

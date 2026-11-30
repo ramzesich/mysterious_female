@@ -1198,11 +1198,11 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # 2026-11-30). Each walks by its planted foot's pace (`slide`), 1 px lower than its sheet (`dy`, the user,
           # 2026-11-30: "Shift the three walkers here one pixel down"), stops at a cabin door with its back to us.
           # 42: the lost tourist with his map, 24.1 to 27.6 m, at the door at 24.9 m; walking he bounces her, over his
-          # head she is clear; his first bump: he holds his map out to her, its close-up, and she is up where she sat
-          # (`first`: Queue.firstBump).
+          # head she is clear; each bump: he holds his map out to her, its close-up, then her checkpoint (`shows`:
+          # Queue.showsMap; the user, 2026-11-30: "every time we bump into him ... Not respawn near him").
           "haz_lost_4": (4, 24.1, 27.6, 0.78, ["tourist"], {"browse": [[0, 168, 0.78, [38.4]]], "bounce": True, "slide": 4.7,
                                                              "walk": "walk-map", "look": 2600, "dy": -1,
-                                                             "first": {"flag": "tourist_map", "clip": "show", "closeup": "tourist-map"}}),
+                                                             "shows": {"clip": "show", "closeup": "tourist-map"}}),
           # 49: the minibar stewardess with her crate of water, between the water on its dolly (84.6 m) and the cabin
           # door at 87.6 m, which opens a little while she is at it (`ajar`, the user: "the door has to slightly open and
           # close, for it to make sense"); over her head she is clear.

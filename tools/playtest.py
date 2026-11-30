@@ -7746,9 +7746,8 @@ def scenario_mishaps__gulls(b):
 # --- Part 11's third round, deck 5 (plan-the-rest §7f: the lamp, 26, 17, N1, 18, 19, 20, 27, 21) ------------------
 def scenario_deck4__fill(b):
     """Deck 4's fill (part 11's third round, step 3b; plan-the-rest §7f "Deck 4 filled"), each thing met through its own
-    code: the two lamps (L1, L2); the tourist's first bump (42: bounced, his map, she up where she sat, no checkpoint;
-    the next bump the usual); the minibar stewardess and the towel steward at their doors, each a little open (49, 45);
-    the rail of uniforms waded (43); the pillow fight's lob on her head (44, 26); the electrician's discharge (46, her
+    code: the two lamps (L1, L2); the tourist's bumps (42: bounced, his map each time, then her checkpoint); the minibar stewardess and the towel steward at their doors, each a little open (49, 45);
+    the racks of uniforms waded (43); the pillow fight's lob on her head (44, 26); the electrician's discharge (46, her
     shock, 29; nothing in the quiet); the housekeeper run into head on (9a), from behind (9e), into her back (9d), and a
     hop over her clear (47); the skateboard ridden off (48, 3)."""
     S, W = MS, f"{MS}.world"
@@ -7786,19 +7785,12 @@ def scenario_deck4__fill(b):
         b.eval(f"{S}.player.setFlipX(true)")
         hold_until(b, "left", lambda st: st["mode"] != "play", 4)
 
+    # (Every bump: his map held out, then her checkpoint, the user, 2026-11-30.)
     b.open("?reset&play&at=deck4")
     wait(0.5)
-    b.eval(f"{S}.lastMishap = null; window.__respawns = 0")
-    b.eval(WATCH)
-    tourist()
-    hit = wait_js(b, f"!!{S}.lastMishap && {S}.mode !== 'play'", 4)
-    hx = b.eval(f"{S}.scareFrom?.x ?? {S}.player.x")
-    back = wait_js(b, f"{S}.mode === 'play' && window.__respawns > 0", 15)
-    st = b.state()
-    ok &= check(hit and b.eval(f"{S}.lastMishap.id") == "10f" and b.eval(f"{W}.progress.has('tourist_map')") and back and abs(st["x"] - hx) < 40,
-                "42: the tourist's first bump: bounced (10f), his map held out, and she is up where she sat", (b.eval(f"{S}.lastMishap"), hx, st))
-    wait(1.0)
-    ok &= mishap_hit(b, "42: the tourist's next bump, the usual", 0, tourist, "10f", "^gag-cart-bounce")
+    for k in (1, 2):
+        ok &= mishap_hit(b, f"42: the tourist's bump {k}", 0, tourist, "10f", "^gag-cart-bounce")
+        ok &= check(b.eval(f"{lost}.shown") == k, f"42: his map held out to her at bump {k}", b.eval(f"{lost}.shown"))
 
     # 44: the pillow fight's lob, standing under its way down toward the girl.
     sg = mv("haz_pillows_4")
