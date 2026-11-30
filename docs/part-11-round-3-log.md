@@ -95,6 +95,8 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 | 17 | 2026-11-30, the GIFs made again | 44's doorways | "fix the door frames" | The two doorways | My dark doorways covered the right side of each door's frame, and my patch over the cart wiped the boy's door's right frame: the dark is now exactly the door's leaf (its picture's x 4 to 29, from row 4), the patch from just past the frame |
 | 18 | 2026-11-30, the GIFs made again | 49 and 45 at their doors | "when they stop and face the door, the door has to slightly open and close, for it to make sense" | Those two | The door a little open for 1 s of their 1.6 s there: the game's `door-cabin-ajar-bg`; the stewardess's is the sticker door, a picture of its own (36 px), so its ajar picture made on it (`assets/source/things/tries/deck4/door-ajar/make.py`). They stop at the doors' own middles, 87.6, 175.6 and 179.6 m (the plan's 87.7, 175.5, 179.5 were 5 px off) |
 | 19 | 2026-11-30, the GIFs made again | 42, 49, 45 | "Shift the three walkers here one pixel down" | Those three | 1 px lower in the GIFs; in the game `dy` -1 on their lines, as deck 5's three at the desk |
+| 20 | 2026-11-30, the preview's second look | 42's map | "Remove \"library\" from the map and vertically center the image of the bookshelf" | The map | The word taken out, the bookcase and the paper round it 4 px down: 12 px over it and under it (`stamp.py`) |
+| 21 | 2026-11-30, the preview's second look | 49's door a little open | "Minibar door opening not as good as the towels door opening. Study how the door frame and the opened door look like in the towels case and do the same for the minibar case" | That door | Mine had only narrowed the leaf. The plain ajar door has its leaf in perspective (its swung edge shorter, rows 8 to 70 against 5 to 72 at the hinge, the top and foot slanting), outlined all round, a strip of its thickness at the hinge. Now every pixel of the sticker door's opening is the plain ajar door's at the same place, and its leaf's face the sticker door's own leaf warped into that shape (`door-ajar/make.py`) |
 | 10 | 2026-11-29, deck 5's second play | 21, La Cucina's flame | "Decrease the delay between the pasta flames" | That flare only | Every 4 s (it was 6, the grills'). The number is the user's to tune |
 
 ## The user's words, as given
@@ -860,3 +862,8 @@ the boy's frame 10 is a smear of the pillow swung over his head, the game's pill
 stewardess turned 0.8 m short of her dolly (her beat's forward end 85.2 m, a second facing it). **Left as the game has
 it, said:** at the bonk her run turns to the gag's standing first frame in one frame and its pillow sits 6 px over where
 the flying one was (gag 26 as built at Splash Academy).
+
+**The preview's choices (the user, 2026-11-30): "The three choices: let's go with the defaults."** 47: (b) half dressed;
+48: (c) the red skateboard; 46: (f) the steel pipe. And of the bump in the GIF, at 26 px when her hands meet his map: "The
+bump is fine". Next: the plumber's push made with the valve in its picture, and the half-dressed officer's idle, shown as
+GIFs before the build.
