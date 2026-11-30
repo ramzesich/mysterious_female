@@ -6217,3 +6217,13 @@ The user: "We're moving forward with the plan that the Design session added/exte
   over deck 5's host seen from deck 4 still listed.
 - **Tests:** `region5.balloons`, `deck4.fill`, `boot` pass; the rest not run. **Generations:** none. **Next:** the
   user's word on decks 4 and 5, then their analysis (the Design session).
+
+## The fill for the whole ship, step 4: the tools and the mend (2026-11-30, branch `deck4`)
+
+- **Built:** the housekeeper of deck 4 once (she was in the data, the map and the game twice, from the old patch file);
+  `tools/build_world.py` refuses an id twice among the things or the rooms; `tools/check_corridors.py` measures the
+  outside routes (`6 out` to `10 out`), Champs and the atriums of decks 8 to 10.
+- **Measured:** Champs 28 m, nothing, 28 m bare (with the planned fan 15.4 m); the atriums of decks 8 to 10, 108 m, nothing (the lady with the bags is in the plan's text, not in its measured file); the promenade 131 m, the jogger alone (116 to 211 m); the boat walkway 131 m, two gulls and the drill, 62.8 m bare from 100 m and 38.8 m after; the balcony rows 546 m, 12 hits and 5 in her way, six gaps over 26 m, the longest 93.2 m on deck 10 (the gusts blow along the whole rows, not counted); one new note outside (the jogger past the bell gull's pickup); with the plan's things NEW 0.
+- **Approved:** the housekeeper in the game ("all good"); the numbers go to the Design session. Merged to `main`.
+- **Tests:** `deck4.fill`, `loads.pills`, `eaters`, `boot` pass. **Generations:** none. **Next:** step 5, deck 6, when
+  the Design session has looked at the numbers.

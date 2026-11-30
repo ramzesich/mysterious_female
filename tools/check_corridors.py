@@ -41,6 +41,12 @@ writes it, once, on purpose).
 metre, in the story's state at that moment), and the later regions' stretches either way, every thing listed
 whenever it is there. A gap is floor walked with nothing in her way; over 26 m it is marked empty (rule 1: a
 breath is 14 to 26 m).
+
+**Outside** (plan-the-rest §7f, the fill for the whole ship, step 1; 2026-11-30) a deck's floor out in the open is a
+place of its own, `6 out` (the promenade), `7 out` (the boat walkway), `8 out` to `10 out` (the balcony rows): what
+stands there (the jogger, the drill's boat, the balconies' gulls, washing lines and occupied balconies) is measured
+against what is there and nothing inside. The balconies' gusts blow along the whole rows and are not a thing in a
+place. Champs (deck 12) and the atriums of decks 8 to 10 have walks of their own.
 """
 import collections
 import json
@@ -65,6 +71,20 @@ def metres(x):
 
 def deck_of(y):
     return round(12 - (y - 416) / 144)
+
+
+def area(e):
+    """Where a thing of the data is: its deck inside; `<deck> out` on the outside route (the deck whose floor is under it:
+    a lamp's gull hangs 90 px over the promenade); None in a room."""
+    route = e.get("route", "inside")
+    y = e.get("floor", e.get("y"))
+    if y is None:
+        return None
+    if route == "inside":
+        return deck_of(y)
+    if route == "promenade":
+        return f"{12 - -(-(y - 416) // 144)} out"
+    return None
 
 
 def objects(kind):
@@ -111,12 +131,9 @@ def add(deck, tid, cls, kind, what, body, pad=0.0, ride=None, read=None, e=None,
 
 POPCORN = json.loads((ROOT / "assets" / "ship" / "popcorn.json").read_text(encoding="utf-8"))["span"]
 for e in w["ents"]:
-    if "x" not in e or e.get("route", "inside") != "inside":
+    if "x" not in e or area(e) is None:
         continue
-    y = e.get("y", e.get("floor"))
-    if y is None:
-        continue
-    d, k, x, i = deck_of(y), e["kind"], metres(e["x"]), e["id"]
+    d, k, x, i = area(e), e["kind"], metres(e["x"]), e["id"]
     lane = (metres(e["x0"]), metres(e["x1"])) if isinstance(e.get("x0"), (int, float)) and isinstance(e.get("x1"), (int, float)) else (x, x)
     if k == "solid":            # her jump leaves the floor and comes down 1.1 m each side (measured: 103 px long)
         add(d, i, "S", "solid", f"a standing thing to hop ({e.get('frame')})", (x - 0.3, x + 0.3), span=(x - 1.1, x + 1.1), e=e)
@@ -202,6 +219,23 @@ add(deck_of(B["siege"]["y"]), "haz_siege", "H", "siege", "the pillow siege", (me
 add(deck_of(B["tag"]["y"]), "haz_tag", "H", "walker", "the kids' game of tag", (metres(B["tag"]["x0"]), metres(B["tag"]["x1"])), 0.5, e={"until": "flag:catch"})
 add(deck_of(B["pit"]["y"]), "haz_ballpit", "S", "pit", "the ball pit (a wade)", (metres(B["pit"]["x0"]), metres(B["pit"]["x1"])))
 add(deck_of(Li["y"]), "kid_jet", "H", "jet", "the kid's water pistol", (metres(Li["kidA"]), metres(Li["kidB"])), e={"after": "flag:bb5", "until": "flag:kid_fed"})
+# Outside (the docstring): the drill's boat comes down over her (`DRILL`; the rescue boat's picture 252 px, she crawls
+# out from under it, 15); a gull on a balcony's rail dives at her within 2.6 m (`PerchGull`); a washing line is hopped;
+# an occupied balcony sends her back to her own (24).
+OUT = lambda y: f"{12 - -(-(y - 416) // 144)} out"
+if w.get("drill"):
+    D_ = w["drill"]
+    cx = metres(D_["x"] + 126)
+    add(OUT(D_["y"]), "haz_drill", "H", "drill", "the boat drill (its boat comes down)", (cx - 126 / 48, cx + 126 / 48), 1.0)
+BALC = w.get("balcony") or {}
+for g in BALC.get("perch", []):
+    x = metres(g["x"])
+    add(OUT(g["floor"]), g["id"], "H", "gull", "a gull on a rail outside (it dives at her)", (x - 2.6, x + 2.6))
+for l in BALC.get("lines", []):
+    x = metres(l["x"])
+    add(OUT(l["y"]), l["id"], "S", "solid", "a washing line to hop", (x - 0.3, x + 0.3), span=(x - 1.1, x + 1.1))
+for o in BALC.get("occupied", []):
+    add(OUT(o["y"]), o["id"], "H", "occupied", "an occupied balcony (she goes back)", (metres(o["x0"]), metres(o["x1"])))
 for n, f in enumerate(w.get("flashes") or [w["flash"]]):      # (every flash: the studio's first)
     add(deck_of(f["y"]), "flash" if not n else f"flash_{deck_of(f['y'])}", "S", "flash", "a photographer's flash (she poses)",
         (metres(f["x0"]), metres(f["x1"])), 0.5, e={"until": f.get("until", "")})
@@ -249,9 +283,9 @@ E_KINDS = {"quirk": "something E acts on", "source": "a thing to take up", "deli
            "jackpot": "the jackpot machine", "shelf": "the Library's shelf", "lookout": "a look-out", "porthole": "a porthole",
            "opendoor": "a door to open", "knitter": "the knitter", "deskflags": "the desk's flags", "item": "a thing to find (its close-up)"}
 for e in w["ents"]:
-    if "x" not in e or "y" not in e or e.get("route", "inside") != "inside":
+    if "x" not in e or "y" not in e or area(e) is None:
         continue
-    d, x = deck_of(e["y"]), metres(e["x"])
+    d, x = area(e), metres(e["x"])
     if e["kind"] == "checkpoint":
         places.append(Place(d, x, 2.0, e["id"], "a checkpoint (she steps out of it)", ""))
     elif e["kind"] in E_KINDS:
@@ -290,7 +324,7 @@ def faults():
     by_deck = collections.defaultdict(list)
     for t in things:
         by_deck[t.deck].append(t)
-    for deck, ts in sorted(by_deck.items()):
+    for deck, ts in sorted(by_deck.items(), key=lambda kv: str(kv[0])):
         ts.sort(key=lambda t: t.span)
         for i, a in enumerate(ts):
             for b in ts[i + 1:]:
@@ -346,6 +380,12 @@ WALKS = [
     ("Region 8: deck 12 aft of Champs", None, [(12, 110, 146), (12, 146, 164), (12, 164, 194), (12, 202, 220)], "the cocktail, the cake, the coffee"),
     ("Region 9: the bow's decks", None, [(12, 31, 74), (7, 21, 74), (10, 40, 74), (11, 29, 74), (9, 24, 74)], ""),
     ("Region 7's hallways (optional)", None, [(8, 110, 194), (8, 202, 251), (9, 202, 249), (10, 110, 194), (10, 202, 247)], "the vase, the pillows, the tea"),
+    # (Plan-the-rest §7f, the fill for the whole ship, step 1: what the measure had not walked.)
+    ("Champs (deck 12)", None, [(12, 82, 110)], ""),
+    ("The atriums of decks 8 to 10 (74 to 110 m)", None, [(8, 74, 110), (9, 74, 110), (10, 74, 110)], ""),
+    ("Outside: the promenade (deck 6)", None, [("6 out", 100, 231)], ""),
+    ("Outside: the boat walkway (deck 7)", None, [("7 out", 100, 231)], ""),
+    ("Outside: the balcony rows (decks 8 to 10)", None, [("8 out", 63, 245), ("9 out", 63, 245), ("10 out", 63, 245)], ""),
 ]
 
 
@@ -374,9 +414,9 @@ def there(t, state):
 # The rest of what a walk has: I something E acts on, R a pickup, F someone who does nothing.
 points = []
 for e in w["ents"]:
-    if "x" not in e or "y" not in e or e.get("route", "inside") != "inside":
+    if "x" not in e or "y" not in e or area(e) is None:
         continue
-    d, x, k = deck_of(e["y"]), metres(e["x"]), e["kind"]
+    d, x, k = area(e), metres(e["x"]), e["kind"]
     cond = {"after": e.get("after") or "", "until": e.get("until") or ""}
     if k == "person" and not e.get("touch"):
         points.append((d, x, "I" if e.get("bubble") else "F", e["id"], cond))

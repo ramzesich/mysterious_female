@@ -9,7 +9,7 @@ import json
 
 import build_ship_map as B
 from wash_levels import frame as wash_frame
-from population import (DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, WADES)
+from population import (DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, WADES)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -345,12 +345,6 @@ def build_world():
                          reach=round(reach * 48), dart=round(dart * 48)))
     for sid, (deck, m) in STACKS.items():
         ents.append(dict(kind="stack", id=sid, x=B.exact_x(m), y=B.floor_y(deck), route="inside"))
-    # (Deck 4's fill, 47: the housekeeper in a hurry, src/world/movers.js `Hurry`: the doors' middles as the corridor
-    # draws them, round px.)
-    for hid, h in HURRIES.items():
-        ents.append(dict(kind="hurry", id=hid, x=round(B.exact_x(h["a"])), y=B.floor_y(h["deck"]), route="inside", who=h["who"],
-                         a=round(B.exact_x(h["a"])), b=round(B.exact_x(h["b"])), v=h["v"], open=h["open"], turn=h["turn"],
-                         inside=h["inside"], over=h["over"], reach=h["reach"]))
     # (Deck 4's fill, 47: the housekeeper in a hurry, src/world/movers.js `Hurry`: the doors' middles as the corridor
     # draws them, round px.)
     for hid, h in HURRIES.items():
@@ -724,6 +718,15 @@ def build_world():
                   catX=room_x0["cabin"] + fh["cat"], husbandX=room_x0["cabin"] + fh["husband"]),
         totals=dict(tangerines=sum(e.get("count", 1) for e in ents if e["kind"] == "tangerine"),
                     slots=sum(1 for e in ents if e["kind"] == "slot"), keeps=KEEPS))
+
+    # (An id is one thing's: an id twice among the things or among the rooms stops the build. The housekeeper of deck 4
+    # stood in the map twice, and the game built her twice, one over the other, for days: plan-the-rest §7f, the fill for
+    # the whole ship, step 1. A room's door naming its room is not a second room.)
+    for what, items in (("thing", ents), ("room", rooms)):
+        ids = [e["id"] for e in items if e.get("id")]
+        twice = sorted({i for i in ids if ids.count(i) > 1})
+        if twice:
+            raise SystemExit(f"build_world: the same {what} id more than once: {', '.join(twice)}")
 
     return rewash(dict(rooms=rooms, ents=ents, flagGives=FLAG_GIVES, funnel=funnel_top(), duct=duct, linen=linen, lido=lido,
                 topdeck=topdeck, bow=bow, finale=finale,

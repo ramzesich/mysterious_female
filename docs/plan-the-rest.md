@@ -1706,7 +1706,7 @@ housekeeper built once** (found 2026-11-30: `tools/build_world.py` loops over `H
 with `f997fa84`, from the old patch file that ran a second time; her "splits in two" when hit by a tangerine was very
 likely this; the user: "Mend; no tangerine reaction"); the map's build refuses an id that appears twice;
 `tools/check_corridors.py` gains the outside routes (the promenade, the boat walkway, the balconies), Champs (deck 12,
-82 to 110 m) and the atriums of decks 8 to 10, and their numbers are brought to the user. (2) Deck 6. (3) Deck 7.
+82 to 110 m) and the atriums of decks 8 to 10, and their numbers are brought to the user. **Step (1) done 2026-11-30** (the housekeeper once, "all good" in the game; the build refuses a doubled id; the measure's numbers: Champs 28 m, nothing, 28 m bare (with the planned fan 15.4 m); the atriums of decks 8 to 10, 108 m, nothing (the lady with the bags is in the plan's text, not in its measured file); the promenade 131 m, the jogger alone (116 to 211 m); the boat walkway 131 m, two gulls and the drill, 62.8 m bare from 100 m and 38.8 m after; the balcony rows 546 m, 12 hits and 5 in her way, six gaps over 26 m, the longest 93.2 m on deck 10 (the gusts blow along the whole rows, not counted); one new note outside (the jogger past the bell gull's pickup); with the plan's things NEW 0; with the Design session). (2) Deck 6. (3) Deck 7.
 (4) Deck 9's corridor and deck 8. (5) Deck 11. (6) The hallways. (7) Deck 12. (8) The bow's decks. (9) The close. **The Implementation session builds** (the user, 2026-11-30: "Implementation session is the one to build").
 
 **Measured as if built** (`python tools/check_corridors.py --plan docs/part-11-round-3/whole-ship-plan.json`): no

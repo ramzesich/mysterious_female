@@ -1088,11 +1088,6 @@ WADES = {"haz_rail_4": (4, [137.0, 138.2])}
 # second), how long her door is ajar as she comes out (`open`), her back to us at the other (`turn`), inside (`inside`,
 # "two seconds or so"); `over`: her feet that high clear her heap (a well-timed hop); `reach`: px past half her body.
 HURRIES = {"haz_hurry_4": dict(deck=4, who="housekeeper", a=207.6, b=211.6, v=84, open=0.3, turn=0.3, inside=2.0, over=40, reach=8)}
-# Deck 4's fill, 47: the housekeeper in a hurry between two cabins (src/world/movers.js `Hurry`): the doors' metres (the
-# corridor's own sticker door at 207.6 m and plain one at 211.6 m), her run (84 px/s: her clip's 6 px a frame at 14 a
-# second), how long her door is ajar as she comes out (`open`), her back to us at the other (`turn`), inside (`inside`,
-# "two seconds or so"); `over`: her feet that high clear her heap (a well-timed hop); `reach`: px past half her body.
-HURRIES = {"haz_hurry_4": dict(deck=4, who="housekeeper", a=207.6, b=211.6, v=84, open=0.3, turn=0.3, inside=2.0, over=40, reach=8)}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}
 SIEGES = {"haz_pillows_4": dict(deck=4, who=["pj_boy", "pj_girl"], at=[151.6, 155.6],

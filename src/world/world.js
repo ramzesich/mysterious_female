@@ -1508,9 +1508,6 @@ export class World {
             case 'hurry':
                 this.movers.push(new Hurry(this, e));
                 break;
-            case 'hurry':
-                this.movers.push(new Hurry(this, e));
-                break;
             case 'swingdoor':
                 this.movers.push(new SwingDoor(this, e));
                 break;
