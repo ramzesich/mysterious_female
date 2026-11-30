@@ -19,11 +19,12 @@ build, its play.
 | 3b | **Deck 4 filled** (the user, 2026-11-29: "Deck 4 still feels very much empty, both directions"): the tourist made an obstacle, the long stretches aft filled | **approved 2026-11-29 ("The plan is approved, update the document")**: 42 to 49, L1, L2, and at its end the checkpoints rethought; `docs/plan-the-rest.md` §7f, "Deck 4 filled". **The user, 2026-11-29: "The plan will be implemented by the Implementation session."** **Begun 2026-11-30** (worktree `../mysterious_female-deck4`, branch `deck4`, port 8003): the preview approved but 46 and 47 ("we'll do them next"), corrections 15 to 21, the sections from "Deck 4's fill: the build begun" on. 46 and 47 made over (the electrician at a power board, the housekeeper between two doors; corrections 22 to 25), their preview **approved 2026-11-30**. **Built, played, fixed (corrections 26 to 33) and approved in the game, 2026-11-30 ("All approved")**: the sections "Deck 4's fill built" and "The user's play". **Then the checkpoints rethought, the step's last part: built and approved in play 2026-11-30 ("Approved"), the section "The checkpoints rethought"; `deck4` merged to main.** **Step 3b is done.** **Then the user's observations on decks 4 and 5 (2026-11-30, corrections 35 to 44, the section "The user's observations on decks 4 and 5"): built and approved in play ("Approved").** **Then the layering check built and its first run shown (2026-11-30): two real cases, deck 4's racks seen from deck 5 and deck 8's balloons from deck 7; the rest the check's to learn (plan-the-rest §7f).** **Then the check taught, the two fixed (faded with their deck's cut-away, unchanged on their deck) and approved in play ("Approved"), the whole ship empty, the check in the rules with the user's strict rule (nothing approved changed for it without their word): the section "The layering check".** **Next:  the user's word on whether decks 4 and 5 are fully approved, then their written analysis (below, "Before step 4")** |
 | A | **The analysis of decks 4 and 5, and the fill for the whole ship** (the Design session, 2026-11-30) | **done 2026-11-30: the user's "Approved"; written into `docs/plan-the-rest.md` §7f ("The fill for the whole ship") and §7g, and into `docs/fill-method.md`. Nothing of it is built.** The section of that name at this file's end. The steps below replace the old 4 to 7 (deck 6; decks 7 and 10; the buffet; the close) |
 | 4 | The tools and the mend: the layering check (`tools/check_layers.py`: **built the same day by the Implementation session on its branch `deck4`, `2d498eb7` to `22f4732e`: the whole ship lists nothing, approved in play; merged to `main` together with this plan on 2026-11-30**); the housekeeper built once, with no tangerine reaction; the map refuses a doubled id; the measure counts the outside routes, Champs and the atriums | **done 2026-11-30** (the Implementation session, branch `deck4`): the housekeeper seen once in the game, "all good"; the measure's new numbers given to the user, who hands them to the Design session; merged to `main`. The section "Step 4, the tools and the mend" |
-| 5 | Deck 6 (L3, 28, N2, 33, 60, 22, 59 with 29, N3, 61, 30; the promenade's three items and its forward end) | |
-| 6 | Deck 7 (31, 23, 50, 32) | |
+| 4b | **The measure's new walks looked at, and the plan's update** (the Design session, 2026-11-30) | **done 2026-11-30: the user's "Approved. Write it in ..."; written into `docs/plan-the-rest.md` §7f ("The measure's new walks, looked at") and `docs/fill-method.md`. Nothing of it is built.** The section of that name at this file's end |
+| 5 | Deck 6 (L3, 28, N2, 33, 60, 22, 59 with 29, N3, 61, 30; the promenade's three items and its forward end; **and the promenade's 75, 76, 77**) | |
+| 6 | Deck 7 (31, 23, 50, 32; **and the boat walkway's box 78 and the crew's hammock H**) | |
 | 7 | Deck 9's corridor and deck 8 (51, 52; the lady with the bags) | |
 | 8 | Deck 11 (34 with Washie, one mock-up; the two sunbathers; 67, 71) | |
-| 9 | The hallways (62, 63, 25 with 64, 65, 66, the end's secret) | |
+| 9 | The hallways (62, 63, 25 with 64, 65, 66, the end's secret; **and the three atriums: 72, 73, 74, the lady with the bags, the man with the deck plan and the man photographing the dome through the six checks; the balcony rows' five, 79; the tangerine T**) | |
 | 10 | Deck 12 (L4, 53, 68, 54, 69, 55, 56) | |
 | 11 | The bow's decks (L5 to L9, 57, 58, 70; the two officers) | |
 | 12 | The close: the documents, `main` taken in, the merge on the user's word | |
@@ -62,7 +63,9 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**What deck 6's step (5 now) needs, when its turn comes** (28, N2, 22, 29, N3, 30, 33, and since 2026-11-30 L3, 59, 60, 61):
+**The next step is 5, deck 6, and the Implementation session builds it** (step 4 done 2026-11-30; the measure's new walks looked at by the Design session the same day and the plan added to: row 4b, and the plan's "The measure's new walks, looked at"). Deck 6's step has the promenade's three more now.
+
+**What deck 6's step (5 now) needs, when its turn comes** (28, N2, 22, 29, N3, 30, 33, and since 2026-11-30 L3, 59, 60, 61, and the promenade's 75, 76, 77):
 
 - **The user has not yet seen the wheel of parmesan in the game** (approved as a GIF, placed after): its link was given
   at the close (`?play&at=cucina`, walk aft past the flame).
@@ -132,6 +135,7 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 | 45 | 2026-11-30, the plan's update | My starting to mend the doubled housekeeper on their answer "Mend; no tangerine reaction" to a question of the proposal | "We are working on the plan. Any change is part of the plan, you don't implement anything now" | General by its words: while a plan is being settled nothing in the repo is changed | Stopped (three files had been edited; nothing rebuilt, nothing committed); put back as committed; the mend is part of step 4 |
 | 46 | 2026-11-30, the plan's update | My list of stretches "kept as they are until you play" (the optional hallways among them) | "This is the point of the plan: for you to design the right fill, and for me to make adjustments when I play. Not for you to leave empty spaces to me." | General by its words | A fill designed for every stretch I had left (59 to 71); bare floor only for a hard reason, each named in the plan |
 | 47 | 2026-11-30, the plan's update | The corridors' ends | "Also, every end of the corridor has to hold something of interest. That's why we worked on the tourist with the map. Otherwise, there was no point of running there." | General by its words | Every end listed with what it holds; deck 10 aft's given a secret of its own; the promenade's forward end to be looked at in deck 6's step |
+| 48 | 2026-11-30, the measure's new walks | My saying that the boat walkway's forward end holds the climb to deck 8; my offer of a look-out there | "Walkway: isn't the climb only at the aft part? In any case, a look-out is a no. Suggest interesting ideas that fit the location" | That end | The climb tried with real keys at nine of its ten columns: she climbs at every one with the grip socks, so it is no end's own; four ideas offered that fit the place, the user took the crew's hammock ("A") |
 
 ## The user's words, as given
 
@@ -159,6 +163,12 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
   game, while we're progressing. 3. A small secret of its own, but not the same kind as with the tourist's map 4. I
   don't understand"; then, of the shorter beta: "Ah, understand, regarding the beta. Acceptable". Of the secret and the
   final version: "A / Approved".
+- 2026-11-30, to the Design session: "The implementation session took the measurements. They are on the latest main.
+  Inspect them and see if our latest plan needs any updating." To its five questions: "1-4: all ok 5: a) Ok, let's
+  move a tangerine there from a place that holds two. Show me enumerated screenshots of such places, I will choose. b)
+  Walkway: isn't the climb only at the aft part? In any case, a look-out is a no. Suggest interesting ideas that fit
+  the location". To the twelve places and the four ideas: "a: 12 b: A". To the update listed: "Approved. Write it in,
+  update all relevant documents, commit, merge into main, push."
 - 2026-11-29: "Let's start implementing the fill, applying the fill method."
 - 2026-11-29, step 1 to commit: "Yes". Of the stage's hatch: "Does she lose the pills when she drops there?"
 - 2026-11-29, of my link for the galley's hole (`at=seven-seas`, a place that does not exist): "That link places me at
@@ -1189,3 +1199,66 @@ only inside; Champs and the atriums of decks 8 to 10 are in none of the measure'
   the washing lines, the occupied balconies) and its checkpoints and pickups; walks for Champs and the atriums of decks 8 to
   10. Its numbers: Champs 28 m, nothing, 28 m bare (with the planned fan 15.4 m); the atriums of decks 8 to 10, 108 m, nothing (the lady with the bags is in the plan's text, not in its measured file); the promenade 131 m, the jogger alone (116 to 211 m); the boat walkway 131 m, two gulls and the drill, 62.8 m bare from 100 m and 38.8 m after; the balcony rows 546 m, 12 hits and 5 in her way, six gaps over 26 m, the longest 93.2 m on deck 10 (the gusts blow along the whole rows, not counted); one new note outside (the jogger past the bell gull's pickup); with the plan's things NEW 0. Given to the user, who hands them to the Design session.
 - **Tests:** `deck4.fill`, `loads.pills`, `eaters`, `boot` pass; the rest not run.
+
+### The measure's new walks looked at, and the plan's update (2026-11-30, the Design session; nothing built)
+
+**The ask:** "The implementation session took the measurements. They are on the latest main. Inspect them and see if
+our latest plan needs any updating." `fill` fast-forwarded to `main` `b716daae`; the measure run again as built and
+with the plan; each of the five places then looked at in the game (the pictures below), since the numbers alone
+misled in three places.
+
+**What the looking found.**
+
+- **Champs:** the bar, three fans, the sofa, the stairs' lobby from 101.5 m. With the fan the rule holds. **The plan's
+  row 56 named the wrong man:** the fan with the foam finger is `amb_champs_b`, standing at 94.8 m with his back to us
+  (`pose="back"`), with no clip of his own; `amb_champs_c` (93.6 m) sits on a stool and has the `cheer`.
+- **The atriums of decks 8 to 10:** each a stairs' lobby (74 to 82 m), a 20 m gallery along the railing with the lift
+  at 92.2 m, a stairs' lobby (102 to 110 m); glass doors across the deck at 82 and 102 m. Deck 8: the lady with the
+  bags (her walk 84.2 to 90.4 m), a "CARPET WORKS" sign at the curving staircase's foot (94.8 m). Deck 9: the man with
+  the deck plan (104.7 m). Deck 10: the man photographing the dome (86.6 m); the towel animals' table (104.9 to 107 m,
+  until region 6). No load crosses any of them.
+- **The promenade:** walled from 100 to 116 m (the door at 111 m inside it) and from 212 m; open between, the rope at
+  211.7 m. The jogger laps 116 to 211 m; the measure counts his lap as floor in her way, so its "longest gap 19.9 m"
+  is the walled aft end behind the rope. Between its places (the ladder 125 m, the doors 138, 162, 186 m, the bell gull
+  140.6 m, the folded ladder 208.7 m) the free stretches are 21.4, 24 and 22.7 m.
+- **The boat walkway:** the boats hang in front of her. Hidden behind one: 101 to 109, 143 to 151, 155.6 to 161, 167 to
+  175, 199 to 207, 210 to 218, 220 to 228 m (about 54 m); the two rescue boats (113 to 118 m, and the drill's) hang high
+  and hide nothing. The measure's 62.8 m is 25 m forward of the ladder and 38 m aft of it, of which 18 m in view; its
+  38.8 m aft of the drill has no stretch in view over 7 m.
+- **The balcony rows:** deck 8's row runs 73.3 to 245.2 m, deck 9's 65.5 to 242.7, deck 10's 62.9 to 240. With real
+  keys (hold aft, Space at each partition): 13.2 m and five partitions in 6.8 s, 1.95 m a second. Per deck, the free
+  stretches over 26 m: deck 8, 43.5 m forward (to the gull at 116.8 m) and 26.7; deck 9, 61.7 m forward, 36.5, and 29.5
+  aft; deck 10, 61.5 m forward and 31. Counting the rows' places (the checkpoints' doors, the photo slot, his sleep
+  mask) only the three forward thirds are left. **Deck 9's forward end holds nothing at all.**
+- **The climb from the walkway:** `columnAt()` takes any of the ten columns; tried with real keys at nine
+  (`?reset&play&cards=all`: up to deck 8 in 2.1 s at each; `?reset&play`, no socks: none). Three have a partition
+  straight over them (112.2, 122.8, 219.2 m); over the rest she hops onto deck 8's rail.
+
+**What was proposed and how it was settled.** Shown with the pictures; the user: "1-4: all ok" (the correction to row
+56; the atriums' three new things and three people through the six checks; the promenade at the lighter measure; the
+walkway's box, the balconies' measure and five placements). Of the two empty ends: "a) Ok, let's move a tangerine
+there from a place that holds two. Show me enumerated screenshots of such places, I will choose. b) Walkway: isn't the
+climb only at the aft part? In any case, a look-out is a no. Suggest interesting ideas that fit the location". The
+twelve places shot in the game, each in the state where its tangerines are out (`measure-tangerines.png`): her crew
+cabin (3), the dry store (2), near-catch 1's bowl (3), the galley's crate (2), the jackpot (2), cabin 8206 (2), the
+blanket fort (2), the Garden Cafe's bowl (2), the Great Outdoors' crates (2), the Spinnaker's bar (2), the old lady's
+sunbed (2), the piñata (3). Four ideas for the walkway's forward end: A the crew's hammock, B a fishing rod she reels
+in, C a heart carved into the davit with two initials and a date, D Bumbot's den under the lifeboat's cover. The user:
+"a: 12 b: A". Then, to the whole update listed: "Approved. Write it in, update all relevant documents, commit, merge
+into main, push."
+
+**What I had wrong.** I wrote that the walkway's forward end was "the climb to deck 8"; the climb is at every column
+(correction 48). I had taken the plan's fan from the data's ids and not from the place (the method's row 42).
+
+**Measured as if built** (`python tools/check_corridors.py --plan docs/part-11-round-3/whole-ship-plan.json`, 52
+entries): no fault. The numbers are in the plan ("Measured as if built").
+
+**Not looked at:** the promenade's forward end stays for deck 6's step, as the plan says (it is the walled part, the
+door at 111 m in it).
+
+**The pictures** (`docs/part-11-round-3/`): `measure-atrium8.png`, `-atrium9.png`, `-atrium10.png`,
+`measure-champs12.png`, `measure-promenade6.png`, `measure-walkway7.png`, `measure-walkway-forward-end.png`,
+`measure-balcony9-forward.png`, `measure-tangerines.png`. The outside ones are shot with her standing on the route,
+hidden and untouchable, screen by screen (`tools/walk.py strip` shoots only inside).
+
+**Generations:** none. **Tests:** none run (documents only).

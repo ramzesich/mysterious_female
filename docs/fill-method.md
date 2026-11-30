@@ -230,6 +230,9 @@ the merge and the push on the user's word.
 | 38 | An idea replaced once seen moving | "let's drop this idea. Instead, ..." | Step 3: a rough moving on the game's own screen before any art for a new person or gag |
 | 39 | Empty floor left to the user | "This is the point of the plan: for you to design the right fill ... Not for you to leave empty spaces to me." | Every stretch is filled to the measure, or its bare floor has a hard reason written in the plan |
 | 40 | An end with nothing in it | "every end of the corridor has to hold something of interest" | Every end a walk reaches is listed with what it holds |
+| 41 | A way of hers given as a reason without being tried | "isn't the climb only at the aft part?" | A way she takes that the plan leans on (a climb, a door, a ladder) is tried with real keys, with and without what unlocks it, before it is written |
+| 42 | A person named in a row from the data, not from the picture | (found by looking: the plan's fan with the foam finger was the man on the stool beside him) | A row that makes someone an obstacle names them from a picture of the place, their id read off the map after |
+| 43 | A measure's number repeated without looking at the place | (found by looking: 93 m was two gaps added across decks; half the boat walkway is behind its boats; the jogger's lap hid the promenade's gaps) | Each new walk of the measure is shot end to end and its gaps read against the picture before its numbers are used |
 
 **The table says what to look at, not what to change.** Where a thing plainly fails a row (feet off the floor, a head
 through a sign, a hop no take-off clears, a link that misses), it is mended before the user sees it. Where the row
@@ -243,6 +246,13 @@ A new kind of correction is added here, with its check, when the user makes it.
 Two checks from the user for a walk when it goes well (the preview's choices, the play's word), a third where the play
 finds something: six steps, each ending at the user's review in the game with its commit and its place to compact, for
 the twenty things, against about two rounds a thing in the first two rounds. The time is §7f's guess, with half a day more for step 1.
+
+**Outside, the measure is its own (2026-11-30, plan-the-rest §7f, "The measure's new walks, looked at"):** on the
+promenade nothing free for more than 13 m between its doors, its ladder and its things, the jogger counted apart; on
+the balcony rows a thing or a place at most every ten balconies (26 m, 13 seconds: with real keys she covers 1.95 m a
+second there, a press of Space every 2.6 m); floor behind a boat on the walkway holds nothing, since she is not seen
+there. `tools/walk.py strip` shoots only inside: an outside stretch is shot with her standing on it, hidden and
+untouchable, screen by screen.
 
 **What decks 4 and 5 cost (2026-11-30):** three or four looks a walk; 44 corrections and 9 findings over about 35 new
 things, about a third of them measurable beforehand (what shows from another deck, a walk's pace, whether a pair meets,
