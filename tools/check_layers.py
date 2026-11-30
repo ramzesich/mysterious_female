@@ -60,6 +60,14 @@ DUMP = r"""JSON.stringify((() => {
         for (const x of Object.values(m)) if (x !== W && x !== s && x !== m.def) deep(x, route); }
     // (A pickup's glint is its pickup's: the bell gull's collar, the walkway's lifejacket box.)
     for (const g of W.glints || []) if (own.has(g.img)) tag(g.spark, own.get(g.img));
+    // (A popup is its speaker's: the figure whose picture holds the head it hangs from; a "!" set over a head by hand,
+    // the walkway rival's, likewise, by the figure just under it. The user, 2026-11-30: the rival's "!" was listed while
+    // he and she were both on the walkway.)
+    const figures = [...own.keys()].filter(o => o.type === 'Sprite' && o.visible);
+    const under = (x, y) => { for (const f of figures) { let b; try { b = f.getBounds(); } catch (e) { continue; }
+        if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) return own.get(f); } };
+    for (const p of s.popups?.list || []) { let h = null; try { h = p.shown?.() && p.speaker?.(); } catch (e) {}
+        const r = h && under(h.x, h.y); if (r) [p.img, ...(p.dots || [])].forEach(i => tag(i, r)); }
     // (The ship's side drawn, closed, at a point now: a tile of it that a deck's cut-away fades, at full.)
     const closedAt = (x, y) => { const t = s.exteriorLayer.getTileAt(Math.floor(x / 16), Math.floor(y / 16));
         return !!t && s.cutIds.has(t.index) && t.alpha > 0.5; };
@@ -74,6 +82,7 @@ DUMP = r"""JSON.stringify((() => {
             if (o.isFilled !== undefined && !(o.isFilled && o.fillAlpha > 0.02) && !(o.isStroked && o.strokeAlpha > 0.02)) continue;
             let b;
             try { b = o.getBounds(); } catch (e) { continue; }
+            if (o.type === 'Text' && !own.has(o)) { const r = under(b.centerX, b.bottom + 6); if (r) own.set(o, r); if (OUT.includes(r)) continue; }
             if (!b.width || !b.height || b.right < v.x || b.left > v.right || b.bottom < v.y || b.top > v.bottom) continue;
             if (room) {
                 // (In a room: over its dim, outside the room's own picture.)

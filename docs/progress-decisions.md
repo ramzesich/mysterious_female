@@ -6211,7 +6211,9 @@ The user: "We're moving forward with the plan that the Design session added/exte
   check's docstring, `CLAUDE.md` ("Looking closely", 10), `docs/fill-method.md`'s checks, plan-the-rest §7f.
 - **Corrected by the user:** I changed the racks while building the check, unasked; undone ("This check was supposed to
   serve us further in the plan, not to change anything built").
-- **Open, for the user's word:** the check does not know a popup's owner; a run once listed the walkway rival's "!" (he
-  and she both on the walkway) by its timing. Teaching it is a change to the check.
+- **Taught on the user's word ("Yes, teach the check about the popups"):** a popup is its speaker's (the figure whose
+  picture holds the head it hangs from; a "!" set over a head by hand, the figure under it): a run had listed the walkway
+  rival's "!" (he and she both on the walkway) by its timing. Proved both ways: not listed now; a "!" and a thought cloud
+  over deck 5's host seen from deck 4 still listed.
 - **Tests:** `region5.balloons`, `deck4.fill`, `boot` pass; the rest not run. **Generations:** none. **Next:** the
   user's word on decks 4 and 5, then their analysis (the Design session).

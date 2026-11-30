@@ -1052,5 +1052,6 @@ check. I have to see it and approve it first", then "the fixes that change somet
 use the check while building something new": in the check, `CLAUDE.md`, the fill method. **The two fixed:** deck 4's
 racks and deck 8's drifted balloons fade with their deck's cut-away (`behindShell` in `GarmentRail`, `Balloons`), shown
 before and after from the deck below and on their own deck, then played: "Approved". The whole ship's run: 0. Tests:
-`region5.balloons`, `deck4.fill`, `boot` pass. Open, for the user's word: the check does not know whose a popup is (the
-walkway rival's "!", listed once by its timing).
+`region5.balloons`, `deck4.fill`, `boot` pass. Then taught on the user's word ("Yes, teach the check about the
+popups"): a popup is its speaker's, so the walkway rival's "!" (listed once by its timing) is the walkway's; proved both
+ways.

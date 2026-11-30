@@ -1490,8 +1490,10 @@ the user, with its picture and what a fix would change, and is mended only on th
 and its rules likewise. A fault in the new thing of the step under way is mended as part of building it. The two mends
 above are of approved things: each is shown so before it is made. **Done, 2026-11-30:** the racks and the balloons fade
 with their deck's cut-away (`behindShell`), unchanged on their own deck; approved in play ("Approved"); the whole ship's
-run lists nothing; the check is in `CLAUDE.md` ("Looking closely", 10) and the fill method's checks. Open, for the user's
-word: the check does not know a popup's owner (the walkway rival's "!", listed once by its timing). **After it**, as before: the user's word on decks 4 and 5 and their analysis (the
+run lists nothing; the check is in `CLAUDE.md` ("Looking closely", 10) and the fill method's checks. Then taught,
+on the user's word ("Yes, teach the check about the popups"): a popup is its speaker's (the figure whose picture holds the
+head it hangs from; a "!" set by hand over a head, by the figure under it), so the walkway rival's "!" is the walkway's;
+proved both ways (that one not listed; a "!" and a thought cloud over deck 5's host, seen from deck 4, listed). **After it**, as before: the user's word on decks 4 and 5 and their analysis (the
 Design session is on it), then step 4.
 
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
