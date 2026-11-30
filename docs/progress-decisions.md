@@ -6153,3 +6153,20 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - **Tests:** `boot`, `deck4`, `deliveries`, `mishaps.breakfast`, `mishaps.stewards` pass; `tools/build_ship_art.py` gave
   back the committed atlas before the doors were added. The whole suite was not run. 41 generations.
 - **Next:** 46 and 47 with the user, then the build.
+
+## Part 11's third round, step 3b: deck 4's fill built and approved (2026-11-30, branch `deck4`, the Implementation session)
+
+- **Made over on the user's word:** 46, an electrician at a power board on the wall (his back to us, both washed 20%;
+  3.5 s: the tell 0.8, a discharge of bolts 1.2, quiet 1.5), her new gag the shock (29); 47, a housekeeper running
+  between the cabins at 207.6 and 211.6 m with her dirty laundry, the jogger's gags without his apology (9a, 9e, 9d),
+  a well-timed hop clears her.
+- **Built:** 42 to 49 and the lamps over deck 4's two trunks; the code each reuses made general (`Queue`'s stops and
+  ajar doors and first bump, `PillowSiege` by data, the trays' ride with a base of its own), three movers of its own
+  (`GarmentRail`, `Sparker`, `Hurry`). The log's "Deck 4's fill built" has the whole of it.
+- **Decided on the way** (said at the play stop): the backs at doors washed by step 2b's rule; the shock from a run from
+  its first stiff frame; the skateboard's ride forward ends at the housekeeper.
+- **After the user's play:** two racks; the vacuums 100 px/s; the suitcases 1.85 m/s; the luggage's bag off; the search
+  poster gone; the popups' Й/й from the books' lettering; the Art Gallery's handlers placed from the start. A bigger map
+  close-up turned down ("muddy").
+- **Tests:** `deck4.fill` new; the touched scenarios pass; the whole suite not run. 105 generations.
+- **Next:** the checkpoints rethought (§7f), the step's last part.

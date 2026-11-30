@@ -1424,7 +1424,7 @@ them is a hop or a wait. The measure with all of it as if built: no fault (`docs
 `docs/part-11-round-3-log.md`, "Deck 4's fill: the build begun"): the preview approved but for 46 and 47 (the plumber's push
 and the officer's door, made, their GIFs shown, the user: "we'll do them next"); the choices 47 half dressed, 48 the red
 board, 46 the steel pipe; 42's map with deck 6 drawn true; the doors a hand takes things through open a little now (the
-papers, the breakfasts, the deliveries). Not built in the game yet.
+papers, the breakfasts, the deliveries). **Built and approved in the game, 2026-11-30 ("All approved")**: 42 to 49 as the table has them (46 and 47 made over), L1 and L2; after the user's play: two racks of uniforms side by side at 137.0 and 138.2 m, deck 4's two vacuums at 100 px/s (from 58, so that one catches her wading), both rolling suitcases at 1.85 m/s, the luggage at 30 m without its beach bag (she stands on the cases' top row), the "SEARCH IN PROGRESS" poster at 56 m taken out, the popups' Й and й built as the books' lettering has them. The measure: deck 4 end to end, 14 things that hit her and 8 in her way, one every 10 m, the longest gap 15.9 m (it was 36). **Left of the step: the checkpoints rethought** (below).
 
 **The build, by `docs/fill-method.md`:** the look at each spot, the art, one preview stop (each thing in its place at
 the game's size, the clips as GIFs, the map's close-up), the build, the checks (each new thing from each side; every

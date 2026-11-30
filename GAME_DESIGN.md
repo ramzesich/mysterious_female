@@ -2914,7 +2914,7 @@ Library the room before the end, its odd book circled on the bookcase), the pill
 lower, the minibar's and the towels' doors opening a little as they stand at them; the choices (the officer half
 dressed, the red skateboard, the steel pipe); and on the way (the user's word) every door a hand takes something in
 through opens a little now, its own ajar twin (the three sticker doors' made by the plain one's rule): the paper rounds,
-the breakfasts and the three deliveries; 41 generations; the plumber's and the officer's clips next, then the build;
+the breakfasts and the three deliveries; 41 generations. **Then built and approved in the game (2026-11-30, "All approved"):** 42 to 49 and the two lamps over deck 4's trunks, 46 and 47 made over on the user's word (an electrician at a power board on the wall, his discharge her new gag, the shock; a housekeeper running between two cabins with her dirty laundry, the jogger's gags, a hop clears her); after the user's play two racks of uniforms, the vacuums at 100 px/s, the suitcases at 1.85 m/s, no beach bag on the luggage, the search poster gone, the popups' Й and й as the books' lettering has them; `deck4.fill`; 105 generations in all; the checkpoints rethought next, the step's last part;
 then part 12 (§7g, "Washie, washie, happy, happy!", the user: part 11 first); part 8 (§7c, what she uses: muted or not) at the end. Waiting with it: the books' covers and
       the shelf seen close (§6.1.2, given 2026-11-18). **Then step 5** (the rest of the
       twenty; pictures made freely now, people drawn with their things: `CLAUDE.md`, "Art").

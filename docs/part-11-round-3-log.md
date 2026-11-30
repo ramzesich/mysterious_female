@@ -16,7 +16,7 @@ build, its play.
 | 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **done 2026-11-29: the user's "Approved" after three looks in the game.** Ten corrections (the table below). The documents written, committed |
 | 2b | **Telling who is in her way from who is not** | **done 2026-11-29**: the user's D with their rule (the place's own wash); approved with step 3 ("All approved") |
 | 3 | **The stretches still empty**: deck 5 aft of the car, deck 4 on the lunch's ways; and those who stood on deck 5 made obstacles | **done 2026-11-29: "All approved"** (things 35 to 38, 40, 41; 39 became the host standing; the poster). Twelve corrections in all (the table below). The documents written, committed |
-| 3b | **Deck 4 filled** (the user, 2026-11-29: "Deck 4 still feels very much empty, both directions"): the tourist made an obstacle, the long stretches aft filled | **approved 2026-11-29 ("The plan is approved, update the document")**: 42 to 49, L1, L2, and at its end the checkpoints rethought; `docs/plan-the-rest.md` §7f, "Deck 4 filled". **The user, 2026-11-29: "The plan will be implemented by the Implementation session."** **Begun 2026-11-30** (worktree `../mysterious_female-deck4`, branch `deck4`, port 8003): the preview approved but 46 and 47 ("we'll do them next"), corrections 15 to 21, the sections from "Deck 4's fill: the build begun" on. 46 and 47 made over (the electrician at a power board, the housekeeper between two doors; corrections 22 to 25), their preview **approved 2026-11-30**. **Next: the shock from each quarter of her run, then the build of the whole walk (the method's steps 6 to 8), then the user's play** |
+| 3b | **Deck 4 filled** (the user, 2026-11-29: "Deck 4 still feels very much empty, both directions"): the tourist made an obstacle, the long stretches aft filled | **approved 2026-11-29 ("The plan is approved, update the document")**: 42 to 49, L1, L2, and at its end the checkpoints rethought; `docs/plan-the-rest.md` §7f, "Deck 4 filled". **The user, 2026-11-29: "The plan will be implemented by the Implementation session."** **Begun 2026-11-30** (worktree `../mysterious_female-deck4`, branch `deck4`, port 8003): the preview approved but 46 and 47 ("we'll do them next"), corrections 15 to 21, the sections from "Deck 4's fill: the build begun" on. 46 and 47 made over (the electrician at a power board, the housekeeper between two doors; corrections 22 to 25), their preview **approved 2026-11-30**. **Built, played, fixed (corrections 26 to 33) and approved in the game, 2026-11-30 ("All approved")**: the sections "Deck 4's fill built" and "The user's play". **Next: the checkpoints rethought, the step's last part (looked at in the game and told to the user before anything is built)** |
 | 4 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
 | 5 | Decks 7 and 10's walk (31, 23, 32; 25) | |
 | 6 | The buffet (34): mock-up, build, play | |
@@ -100,6 +100,14 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 | 22 | 2026-11-30, 46 made over | The power board's rough and redraw | "Remove the grey pole below the board. The board is mounted onto the wall" | The board | The conduit left out of the piece (`board/piece.py`) |
 | 23 | 2026-11-30, 46's GIF | The burst drawn as sparks thrown out in arcs | "the sparks, they look like confetti. Make electricity discharge instead" | 46's burst | Jagged bolts from the board's open edges to the floor and the handrail, a white core in a blue glow, now and then a branch, drawn anew each frame; a bolt into her in her shock (`gifs3.py`: `bolt`, `discharge`) |
 | 24 | 2026-11-30, 47's GIF | The housekeeper's run (`run-a`) | "her legs move funnily" | Her run | Its loop began and ended on her standing pose, and the GIF played 1.4 of its frames a frame: made again from its mid-stride frame (`run-d`, two even steps), the GIF at 70 ms a frame |
+| 26 | 2026-11-30, the play | 43's rail of uniforms and deck 4's vacuums | "The dry rack with the uniform slows her, but the vacuum still cannot overrun her. Let's increase the vacuum's speed overall (all the vacuums that move at this speed now), just enough so that it could overrun her at the rack. Also, put two dry racks together, one after the other" | Deck 4's two vacuums (both at 58 px/s) | Two racks at 137.0 and 138.2 m (one wade); both vacuums 100 px/s: at 80 one could not reach her through the racks (she wades 70 px/s, 1.65 s through both) |
+| 27 | 2026-11-30, the play | 42's map close-up | "Can we enlarge the tourist map close up a little bit?" | The map | A close-up is shown at 2x exactly; the map redrawn at 160 x 116 keeping its shapes was "muddy": "Let's revert to the previous version"; never placed, the game keeps it as it was |
+| 28 | 2026-11-30, the play | Her shock's seat; her Ukrainian bubble | "when sitting down, shift her one pixel down (all the sit-down gags should end at the same ground level). In Ukrainian, remove the word \"струм\" from her bubble" | This gag | `sits` 3 px; «Ой!» |
+| 29 | 2026-11-30, the play | Deck 4's and deck 5's rolling suitcases | "Increase a little bit the max speed of the rolling luggage. Both of them" | Those two | 1.6 to 1.85 m/s |
+| 30 | 2026-11-30, the play | The luggage at 30 m | "remove the top handbag from this heap, and let her walk on top of the third row of the bags there" | That heap | The beach bag out; the heap's body 1 px under its top there (`inset`), her shoes on the top case's lid |
+| 31 | 2026-11-30, the play | The "SEARCH IN PROGRESS" poster at 56 m | "Remove it, it doesn't make any sense there" | That poster (the rope's card on deck 5 stays) | Taken out |
+| 32 | 2026-11-30, the play | The popups' Й and й | "Fix the letter Й/й in Ukrainian font (the popups and etc.): take it from the font you made for the books" | The popups' lettering (the menu's Й was already right) | Built from Galmuri9's own И and и with a two-px line two rows over (`BREVE` in tools/build_popups.py) |
+| 33 | 2026-11-30, the play | The Art Gallery's handlers and painting (deck 7) | (circled in the intro's sky) | Them | They stood at the world's corner until she came near; placed at the gallery from the start |
 | 25 | 2026-11-30, 46's GIF | Her shock's seated frames and dazed loop | "When she sits down, move her two pixels down" | This gag | 2 px lower from the clip's frame 15 and in the loop (in the game the gag's `sits`) |
 | 10 | 2026-11-29, deck 5's second play | 21, La Cucina's flame | "Decrease the delay between the pasta flames" | That flare only | Every 4 s (it was 6, the grills'). The number is the user's to tune |
 
@@ -956,3 +964,31 @@ ghost on the pale wall, now electric blue; the clip's first frame held her stand
 cycle; the hop went through the heap (now taken 95 px out); the spin came after she had run through the housekeeper at
 her door (now from aft, head-on in mid-corridor). Then the user's corrections 22 to 25. **Approved 2026-11-30 ("Approved").**
 Generations: 63 (balance after: 7,459.8).
+
+### Deck 4's fill built (2026-11-30)
+
+The whole walk as the plan and the approved preview have it (commits 80750298 on): the seven figures into the cast from
+the approved tries (`assets/source/people/tries-deck4/cast_deck4.py`; the kids' throws cut as the siege's; heads on the
+ruler); `Queue` with several stops on a walk, the door at a stop a little open (`ajar`, `world.ajarDoor`), and the
+tourist's one moment (`first`: he stops, steps back to arm's length, holds his map out, its close-up, and she is up where
+she sat: the scene's `afterGag` and `respawnHere`); `GarmentRail` (the wade); `PillowSiege` with its kids, places,
+numbers and pillow from its own data, the rooms dark in the doorways behind them; `Sparker` (the board, his work and
+flinch, the arcs, the discharge drawn by rule, her shock, gag 29, `shock` and `shock-dazed` in her mishaps sheet, its
+flicker built in); `Hurry` (her round, the doors' ajar twins, `runner`: 9a, 9e new, 9d); the skateboard as the trays'
+ride with a base of its own (`base`); the corridor's rule carts and pictures kept off a thing's `clear` span; the two
+lamps; seven start places (`docs/start-links.md`); `deck4.fill`; `loads.aft` and `loads.pills` wait out and hop the new
+things; `check_corridors.py` knows the new kinds and walks deck 4 end to end.
+
+Decided on the way, said at the play stop: their backs at their doors washed (step 2b's rule); the shock from a run plays
+the approved clip from its first stiff frame (lead-ins generated twice ran on the spot or faced us, 8 generations
+unused); the kids' own pillow in flight; the skateboard's ride forward ends where it meets the housekeeper
+(`Hurry.inPath`; the measure's pair noted); she may come out of her door into Bumbusik, her door 0.3 s ajar first; a
+shock with a load spills it. Found on the way: the Art Gallery's handlers hung at the world's corner (correction 33).
+
+### The user's play (2026-11-30)
+
+Corrections 26 to 33, each mended as the table has it. Questions answered: BOSUN and PURSER are brass name plates on two
+crew cabins' doors aft on deck 4, nothing more. Tests after them: `boot`, `lang`, `deck4`, `deck4.fill`,
+`deck4.porthole`, `region1`, `region1.fill`, `loads` and its cases, `mishaps.stretches`, `mishaps.porter`,
+`mishaps.things` pass; `deck4` failed once in a run of six at once and passed five times after (its detail not kept,
+its cause not known). **Approved: "All approved."** Generations this session: 105 (balance after: 7,444).

@@ -305,7 +305,7 @@ or scare. Venues' spans are the layout's (`tools/ship_layout.py`).
 | 24 | `amb_lost` | A passenger in a bathrobe studying the deck plan upside down | `static`, scratches his head | A character |
 | 30 | `haz_luggage_4` | A stack of delivered suitcases across the corridor, `tan_4_30` behind | Breakable (the dash); hoppable otherwise (it is low) | Suitcases (atlas has one) |
 | 50 | trunk `fwd-cabins` | The trunk's door, decks 4-5, free | As built | |
-| 56 | `sign_lockdown_1` | A "SEARCH IN PROGRESS" poster | Decor | A sign |
+| 56 | ~~`sign_lockdown_1`~~ | (Taken out 2026-11-30, the user: on the porter's stretch "it doesn't make any sense there") | | |
 
 **Deck 3's crew corridor 82-98 (the start; the user, 2026-11-14).** A bulkhead at each end; no
 stairs and no lift come down to it.
