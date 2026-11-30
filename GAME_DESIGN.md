@@ -2941,7 +2941,7 @@ tourist's map after his, the eaters' lighter wash, 2 s of blinking after a respa
 generations; then the layering check (`tools/check_layers.py`, the user's word, 2026-11-30): built, taught by its first
 run's false cases, its two real ones (deck 4's racks, deck 8's balloons, seen through the closed side from the deck below)
 faded with their deck's cut-away and approved in play; the whole ship empty; in the rules (`CLAUDE.md`, the fill method),
-nothing already approved changed for it without the user's word; decks 4 and 5 approved by the user and their analysis made into the fill for the whole ship (the Design session, §7f); its step 1 built the same day (the housekeeper once, the map refusing a doubled id, the measure outside and in Champs and the atriums); next, deck 6;
+nothing already approved changed for it without the user's word; decks 4 and 5 approved by the user and their analysis made into the fill for the whole ship (the Design session, §7f); its step 1 built the same day (the housekeeper once, the map refusing a doubled id, the measure outside and in Champs and the atriums); the measure's new walks looked at by the Design session and the plan added to (the three atriums, the promenade, the boat walkway, the balcony rows, a hammock at the walkway's forward end, one of the piñata's tangerines to deck 9's first balcony: §7f, approved, not built); next, deck 6;
 then part 12 (§7g, "Washie, washie, happy, happy!", the user: part 11 first); part 8 (§7c, what she uses: muted or not) at the end. Waiting with it: the books' covers and
       the shelf seen close (§6.1.2, given 2026-11-18). **Then step 5** (the rest of the
       twenty; pictures made freely now, people drawn with their things: `CLAUDE.md`, "Art").
