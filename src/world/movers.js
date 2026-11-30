@@ -2872,6 +2872,16 @@ export class GalleryPainting {
         this.state = 'carry';
         this.play('walkE');
         this.hitAt = 0;
+        // (In their place from the start: until she first came near they stood at the world's corner, (0, 0), in the sky
+        // the intro's view from afar shows; the user circled them there, 2026-11-30.)
+        this.place(this.frame(s.time.now));
+    }
+
+    // The two and the painting where they are, in the clip's frame `f`.
+    place(f) {
+        const m = this.m, left = Math.round(this.x - 63.5), top = this.def.y - m.floor;
+        this.men.setPosition(left, top).setFrame(f);
+        this.pic.setPosition(left + m.panel[f][0], top + m.panel[f][1]);
     }
 
     // A clip from its start: `then` once it has played through.
@@ -2946,11 +2956,8 @@ export class GalleryPainting {
                 this.setDown(P.restS, -this.dir);
             }
         }
-        const f = this.frame(time);
         // (The painting's middle is the canvas's column 63.5: its left column at 41, 46 wide.)
-        const left = Math.round(this.x - 63.5), top = d.y - m.floor;
-        this.men.setPosition(left, top).setFrame(f);
-        this.pic.setPosition(left + m.panel[f][0], top + m.panel[f][1]);
+        this.place(this.frame(time));
         // Into them while they carry it: on the floor, the one on her side; in the air, only the painting, and over its
         // top she is clear.
         if (this.state !== 'carry' || s.mode !== 'play' || s.route !== 'inside' || Math.abs(her.y - d.y) > 100 || time < this.hitAt) return;
