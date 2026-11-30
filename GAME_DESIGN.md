@@ -725,6 +725,20 @@ That works out to (numbers to be tuned in testing):
 
 **Decided:**
 
+- **One checkpoint, the lamp she passed last (the user, 2026-11-30; built and approved in play the same day):** "She
+  only has one checkpoint active, where she actually respawns. She does not respawn at more than one place, the place
+  is always deterministically defined. Based on that, every lamp she passes, she activates her only checkpoint there
+  (i.e. switches her checkpoint to that lamp). While she carries a load, the mechanic of activating/switching is
+  disabled." So: the lamp she passes lights and the one before goes out (its door shut again, its lamp dark); with a load
+  in her hands a lamp does nothing, and her checkpoint stays the one she had before she took the load ("to reduce the
+  need to walk all the way back to the load in order to pick it up again ... not turn it into a grind"); free of it
+  (handed, set down, spilt), the next lamp she passes is hers, the one she stands at too. A lamp the story lights is hers
+  the same way (her crew cabin's at the start, the galley's as near-catch 1 ends, the technical door's as the engineer
+  unhooks his chain). After a hit she always comes back there, wherever she was hit; only the bow keeps its own way back
+  (`respawnFor`, the user: "keep it"). **This replaces the rules below of "the closest one", "the same deck first" and
+  "never behind a door shut to her"** (the user: she got from her lamp to where she was hit once, so she can again). In
+  the code: `reachCheckpoint`, `darkCheckpoint`, `checkpoint()` in the ship scene, `save.lastCheckpoint`; the
+  `checkpoints` playtest. 27 lamps at 23 places (four balcony cabins have one at each door).
 - **A twenty-first place (the user, 2026-11-28: "Yes"; built 2026-11-29): the lamp over the midships trunk's own door on
   deck 5** (`cp_5_trunk`, 125.2 m), as deck 9's trunk has: with part 11's third round a hit on deck 5 would else send
   her back to the gangway on deck 4. 25 as the game counts them.
@@ -736,8 +750,8 @@ That works out to (numbers to be tuned in testing):
 - Checkpoints sit where a crew cabin door plausibly would, following the real layout.
 - **Where they go: §6.1** (one at each region's entrance, a second at the foot of each long
   gauntlet, cabin 8206's door for deck 8 forward).
-- She comes back at the **closest one** to where she was scared, among the checkpoints she has
-  **already activated**. Otherwise she could come back somewhere she has never been, possibly past a
+- ~~She comes back at the **closest one** to where she was scared, among the checkpoints she has
+  **already activated**.~~ (Replaced 2026-11-30: her one checkpoint, above.) Otherwise she could come back somewhere she has never been, possibly past a
   locked door.
 - "Closest" follows the ship's layout rather than straight-line distance, or a checkpoint on the
   deck above could win over the one just down the corridor. First version: prefer checkpoints on the
@@ -776,7 +790,7 @@ which keeps the challenge, but it plays as a scare:
 | Falls **further than one deck** | The camera **stops following** once she passes one deck, and she drops out of the bottom of the screen, as Bumbot does. |
 | Falls **overboard** | No drowning. A splash, then she bobs up **smiling in a life ring, waving one hand**, for about a second. |
 
-Then she steps out of the closest activated crew cabin door (§5.5).
+Then she steps out of her checkpoint's door, the lamp she passed last (§5.5, since 2026-11-30).
 
 **Built (2026-11-19, `docs/plan-the-rest.md` §3 1.3):** every hazard, its scenarios, its gag, its sounds
 and the playtests that check it are one table, `docs/population.md` §2.9. A gag has sounds of its own on
@@ -2914,7 +2928,9 @@ Library the room before the end, its odd book circled on the bookcase), the pill
 lower, the minibar's and the towels' doors opening a little as they stand at them; the choices (the officer half
 dressed, the red skateboard, the steel pipe); and on the way (the user's word) every door a hand takes something in
 through opens a little now, its own ajar twin (the three sticker doors' made by the plain one's rule): the paper rounds,
-the breakfasts and the three deliveries; 41 generations. **Then built and approved in the game (2026-11-30, "All approved"):** 42 to 49 and the two lamps over deck 4's trunks, 46 and 47 made over on the user's word (an electrician at a power board on the wall, his discharge her new gag, the shock; a housekeeper running between two cabins with her dirty laundry, the jogger's gags, a hop clears her); after the user's play two racks of uniforms, the vacuums at 100 px/s, the suitcases at 1.85 m/s, no beach bag on the luggage, the search poster gone, the popups' Й and й as the books' lettering has them; `deck4.fill`; 105 generations in all; the checkpoints rethought next, the step's last part;
+the breakfasts and the three deliveries; 41 generations. **Then built and approved in the game (2026-11-30, "All approved"):** 42 to 49 and the two lamps over deck 4's trunks, 46 and 47 made over on the user's word (an electrician at a power board on the wall, his discharge her new gag, the shock; a housekeeper running between two cabins with her dirty laundry, the jogger's gags, a hop clears her); after the user's play two racks of uniforms, the vacuums at 100 px/s, the suitcases at 1.85 m/s, no beach bag on the luggage, the search poster gone, the popups' Й and й as the books' lettering has them; `deck4.fill`; 105 generations in all; **then the checkpoints rethought, the step's last
+part (the user's rule, built and approved in play 2026-11-30): one checkpoint, the lamp she passed last, none switched
+while she carries a load (§5.5); `deck4` merged to main;** next, the user's word on decks 4 and 5, then their analysis;
 then part 12 (§7g, "Washie, washie, happy, happy!", the user: part 11 first); part 8 (§7c, what she uses: muted or not) at the end. Waiting with it: the books' covers and
       the shelf seen close (§6.1.2, given 2026-11-18). **Then step 5** (the rest of the
       twenty; pictures made freely now, people drawn with their things: `CLAUDE.md`, "Art").

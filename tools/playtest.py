@@ -218,8 +218,7 @@ class Browser:
             self.takeover()
         self.wait(0.5)
         if old:
-            self.eval("""(s => { const c = s.checkpoints.find(c => c.id === 'cp_gangway');
-                if (c && !c.active) { s.lightCheckpoint(c, false); s.save.activated.push(c.id); } })(window.__ship)""")
+            self.eval("window.__ship.reachCheckpoint('cp_gangway')")
 
     def eval(self, expr, settle=False):
         """`settle`: the expression is a promise, and its value is what it settles to."""
@@ -2603,7 +2602,10 @@ def scenario_region1(b):
     ok &= check(b.state()["mode"] == "scripted" and "Oops" in alert(b), "the porter's cart: bumped", alert(b))
     wait(2.5)
     s = b.state()
-    ok &= check(s["mode"] == "play" and abs(s["x"] - exact_x(72)) < 30, "and she steps out of the gangway's crew door", s)
+    # (Her one checkpoint, the user, 2026-11-30: she passed the gangway's lamp with the lunch in her hands, so it is
+    # still the galley's, where she took it.)
+    gx = b.eval("window.__ship.checkpoints.find(c => c.id === 'cp_galley').x")
+    ok &= check(s["mode"] == "play" and abs(s["x"] - gx) < 30 and s["y"] == D5, "and she is back at the galley's door, the lamp she lit before the lunch", s)
     # The luggage stack: hopped, or broken by the dash.
     b.teleport(exact_x(30) + 60, D4)
     b.hold("left", 0.8)
@@ -4030,6 +4032,8 @@ def scenario_region4(b):
     # The vacuum in the open cabin's doorway.
     vac = mover("haz_vacuum_9")
     vx = js(b, f"{vac}.def.x")
+    # (In play she meets it walking aft from the trunk's door, its lamp hers: her one checkpoint, 2026-11-30.)
+    b.eval("window.__ship.reachCheckpoint('cp_9_arrive')")
     b.teleport(vx - 160, D9)
     wait(0.3)
     ok &= check(js(b, f"{vac}.state") == "in" and js(b, f"{vac}.armed"), "the vacuum waits in the cabin's doorway")
@@ -4147,6 +4151,8 @@ def scenario_region4(b):
     # slams her flat on the wall (13a, its own clip); from forward it never hits her.
     sw = mover("haz_swing_9")
     wx = js(b, f"{sw}.def.x")
+    # (From aft she has come past the crew door at 190 m, its lamp hers: her one checkpoint, 2026-11-30.)
+    b.eval("window.__ship.reachCheckpoint('cp_9_mid')")
     b.teleport(wx + 200, D9)
     wait(0.2)
     b.key("left", True)
@@ -5411,6 +5417,9 @@ def scenario_region7(b):
     # officer at the tender.
     d = js(b, f"{W}.data.drill")
     DR = f"{W}.story.drill"
+    # (She came down to the walkway by the balconies, out of deck 8's balcony cabin's balcony door, its lamp hers: her
+    # one checkpoint, 2026-11-30.)
+    b.eval("window.__ship.reachCheckpoint('cp_balc_8m')")
     b.teleport(d["x"] - 50, D7, "promenade")
     wait_js(b, f"(a => a.idle && a.t < 7.2)({DR}.at(window.__ship.time.now))", 12)
     b.hold("right", 2.6)
@@ -5568,27 +5577,60 @@ def scenario_region7__link(b):
     return ok
 
 
-def scenario_region7__shut(b):
-    """Never back behind a door shut to her (plan-the-rest §7e): hit in deck 9's aft hallway on her first way forward
-    from the balcony cabin, she does not come back at the crew door at 190 m (`cp_9_mid`), behind the one-way door at
-    202 m shut from its side, but at the hallway's own cabin; with none on her deck, on another deck; once she has come
-    through that door, at the crew door again."""
-    S = "window.__ship"
-    b.open("?reset&play")
+def scenario_checkpoints(b):
+    """Her one checkpoint (§5.5; the user, 2026-11-30): the lamp she passed last is the only one lit and where she comes
+    back; passing another lights it and puts the one before out; with a load in her hands a lamp does nothing, and her
+    checkpoint stays the one before she took it; free of it, a lamp switches at once, the one she stands at too; a hit
+    with the load brings her back to that one; behind a door shut to her it is still her checkpoint (it was the old
+    rule's, `region7.shut`, gone with it)."""
+    S = MS
+    lit = lambda: b.eval(f"{S}.checkpoints.filter(c => c.active).map(c => c.id)")
+    mine = lambda: b.eval(f"{S}.save.lastCheckpoint")
+    cpx = lambda cid: b.eval(f"{S}.checkpoints.find(c => c.id === '{cid}').x")
+
+    def past(cid, keys="right", lead=40):
+        x = cpx(cid)
+        b.teleport(x - lead if keys == "right" else x + lead, D4)
+        hold_until(b, keys, lambda st: (st["x"] > x + 12) if keys == "right" else (st["x"] < x - 12), 3)
+        wait(0.2)
+
+    b.open("?reset&play&at=deck4")
     wait(0.5)
-    x, y = exact_x(207.6), b.eval(f"{S}.world.data.ents.find(e => e.id === 'cp_9_mid').y")
-    light = lambda cid: b.eval(f"(s => {{ const c = s.checkpoints.find(c => c.id === '{cid}'); if (!c.active) s.lightCheckpoint(c, false); }})({S})")
-    back = lambda: b.eval(f"(c => [c.id, c.y])({S}.closestCheckpoint({x}, {y}))")
-    light("cp_9_mid")
-    light("cp_hall_9a")
-    got = back()
-    ok = check(got[0] == "cp_hall_9a", "hit at the swinging door (207.6 m): back at the hallway's cabin, not behind the shut door", got)
-    b.eval(f"{S}.checkpoints.find(c => c.id === 'cp_hall_9a').active = false")
-    got = back()
-    ok &= check(got[0] != "cp_9_mid" and got[1] != y, "with none on her deck past the door: another deck's", got)
-    b.eval(f"{S}.progress.markOpened('part-door-9-202')")
-    got = back()
-    ok &= check(got[0] == "cp_9_mid", "once she has come through the door: the crew door at 190 m", got)
+    ok = check(lit() == ["cp_crew"] and mine() == "cp_crew", "a new game: her crew cabin's lamp, the only one lit", (lit(), mine()))
+    past("cp_4_trunk")
+    ok &= check(lit() == ["cp_4_trunk"] and mine() == "cp_4_trunk", "past the lamp at 125 m: it is lit, the cabin's put out", (lit(), mine()))
+    past("cp_4_theatre")
+    ok &= check(lit() == ["cp_4_theatre"], "past the one at 240 m: that one, the one at 125 m put out", lit())
+    past("cp_4_trunk", "left")
+    ok &= check(lit() == ["cp_4_trunk"], "back past the one at 125 m: that one again", lit())
+
+    # With a load: no switch, back at the lamp before it after a hit.
+    b.eval(f"{S}.world.carryBox.take('lunch')")
+    past("cp_4_theatre")
+    ok &= check(lit() == ["cp_4_trunk"] and b.eval(f"{S}.world.carry?.kind") == "lunch",
+                "with the lunch in her hands, the lamp at 240 m does nothing", (lit(), b.eval(f"{S}.world.carry?.kind")))
+    b.eval(f"{S}.respawn()")
+    wait_js(b, f"!{S}.respawning && {S}.mode === 'play'", 4)
+    wait(0.4)
+    st = b.state()
+    ok &= check(abs(st["x"] - cpx("cp_4_trunk")) < 30 and st["y"] == D4 and not b.eval(f"!!{S}.world.carry"),
+                "a hit with it: back at the lamp at 125 m, the load gone", st)
+
+    # Free of the load where she stands at a lamp: it switches at once.
+    b.eval(f"{S}.world.carryBox.take('lunch')")
+    b.teleport(cpx("cp_4_theatre"), D4)
+    wait(0.3)
+    ok &= check(lit() == ["cp_4_trunk"], "standing at the lamp at 240 m with the load: nothing yet", lit())
+    b.eval(f"{S}.world.carryBox.drop()")
+    wait(0.2)
+    ok &= check(lit() == ["cp_4_theatre"], "the load set down there: the lamp at 240 m is hers at once", lit())
+
+    # Behind a door shut to her (deck 9's one-way door at 202 m): still her one checkpoint.
+    b.eval(f"{S}.reachCheckpoint('cp_9_mid')")
+    b.eval(f"{S}.scareFrom = {{ x: {exact_x(207.6)}, y: {D9} }}")
+    ok &= check(b.eval(f"{S}.checkpoint().id") == "cp_9_mid" and lit() == ["cp_9_mid"],
+                "hit past deck 9's one-way door: back at her lamp at 190 m", (b.eval(f"{S}.checkpoint().id"), lit()))
+    b.eval(f"{S}.scareFrom = null")
     return ok
 
 

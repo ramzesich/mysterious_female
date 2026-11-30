@@ -1562,7 +1562,7 @@ export class ShipScene extends Phaser.Scene {
         this.worldLayer.add(items);
         const cp = { id, x, y, route, door: sprite, frame: door, rise, lamp, glow, active: false, items };
         this.checkpoints.push(cp);
-        if (this.save.activated.includes(id)) this.lightCheckpoint(cp, false);
+        if (this.save.lastCheckpoint === id) this.lightCheckpoint(cp, false);
         return cp;
     }
 
@@ -3126,39 +3126,10 @@ export class ShipScene extends Phaser.Scene {
         return at || this.checkpoints.find(c => c.active && c.id === this.save.lastCheckpoint) || this.spawnPoint;
     }
 
-    // She always comes back at the activated checkpoint closest to where she was: same deck
-    // first, then the nearest deck, then the nearest along the deck (§5.5).
-    // She never comes back behind a door shut to her (plan-the-rest §7e): one on her deck with a wall across it between
-    // the checkpoint and where she was, whose door would not open to her coming from the checkpoint's side (a one-way
-    // door not yet come through, a card or a flag she lacks), is left out; with none left, the rule gives way.
-    closestCheckpoint(x, y) {
-        return this.nearestCheckpoint(x, y, true) || this.nearestCheckpoint(x, y, false) || this.spawnPoint;
-    }
-
-    // Whether a wall across the deck between the checkpoint c and x would keep her from coming back to x from it.
-    shutBetween(c, x) {
-        if (c.route !== 'inside' || this.route !== 'inside') return false;
-        const lo = Math.min(c.x, x), hi = Math.max(c.x, x), side = c.x < x ? -1 : 1;
-        const walls = [...this.bulkheads.map(b => ({ x: b.x, floor: b.floor, lock: b.lockSpec, id: b.id })),
-            ...this.progress.barriers.map(w => ({ x: w.x, floor: w.zone.y + this.deckPitch / 2 - 8, lock: w.lock, id: w.id }))];
-        return walls.some(w => w.lock && Math.abs(w.floor - c.y) <= 4 && w.x > lo && w.x < hi && !this.progress.passes(w.lock, side, w.id).ok);
-    }
-
-    nearestCheckpoint(x, y, ruled) {
-        let best = null;
-        let bestScore = Infinity;
-        for (const c of this.checkpoints) {
-            if (!c.active) continue;
-            if (ruled && Math.round(Math.abs(c.y - y) / this.deckPitch) === 0 && this.shutBetween(c, x)) continue;
-            // (One on the route she is on, a hallway's or a balcony's, before any other.)
-            const score = Math.round(Math.abs(c.y - y) / this.deckPitch) * 1e6 + Math.abs(c.x - x)
-                + (c.route !== this.route && (this.route === 'inside' || this.route === OUTSIDE) ? 3e6 : 0);
-            if (score < bestScore) {
-                best = c;
-                bestScore = score;
-            }
-        }
-        return best;
+    // Her checkpoint (§5.5; the user, 2026-11-30): one, the lamp she passed last, the only one lit; she always comes
+    // back there (the bow's own way back aside, `respawnFor`).
+    checkpoint() {
+        return this.checkpoints.find(c => c.id === this.save.lastCheckpoint) || this.spawnPoint;
     }
 
     spawnAt(point, { emerge = false } = {}) {
@@ -4847,6 +4818,9 @@ export class ShipScene extends Phaser.Scene {
 
     checkCheckpoints() {
         const p = this.player;
+        // (With a load in her hands a lamp does nothing: her checkpoint stays the one before she took it, the user,
+        // 2026-11-30, "not turn it into a grind".)
+        if (this.world.carry) return;
         for (const c of this.checkpoints) {
             // (Past its door on its floor, or in a jump over that floor: out of the second pool she
             // comes down beyond the pool attendant's hut.)
@@ -4855,20 +4829,25 @@ export class ShipScene extends Phaser.Scene {
         }
     }
 
-    // A checkpoint is hers (lit the first time) and the last she reached: by passing it, or by the story (`c` or its id:
-    // the galley's as near-catch 1 ends).
+    // A lamp becomes her checkpoint, the one lit, the one before put out: by passing it, or by the story (`c` or its
+    // id: the galley's as near-catch 1 ends, the technical door's as the engineer unhooks his chain).
     reachCheckpoint(c) {
         if (typeof c === 'string') c = this.checkpoints.find(o => o.id === c);
-        if (!c) return;
-        if (!c.active) {
-            this.lightCheckpoint(c, true);
-            this.save.activated.push(c.id);
-        }
-        if (this.save.lastCheckpoint !== c.id || !c.saved) {
-            this.save.lastCheckpoint = c.id;
-            writeSave(this.save);
-            this.checkpoints.forEach(o => { o.saved = o === c; });
-        }
+        if (!c || this.save.lastCheckpoint === c.id) return;
+        for (const o of this.checkpoints) if (o.active) this.darkCheckpoint(o);
+        this.lightCheckpoint(c, true);
+        this.save.lastCheckpoint = c.id;
+        this.save.activated = [c.id];
+        writeSave(this.save);
+    }
+
+    // A lamp put out: its door shut again, its glow gone.
+    darkCheckpoint(c) {
+        c.active = false;
+        if (c.door) this.setDoorArt(c.door, c.frame);
+        c.lamp.setTexture('lamp');
+        this.tweens.killTweensOf(c.glow);
+        c.glow.setVisible(false).setScale(1);
     }
 
     // A door's picture changed for another (shut, ajar), standing where it stood. A piece whose
@@ -6164,7 +6143,7 @@ export class ShipScene extends Phaser.Scene {
         this.down = null;
         const from = this.scareFrom || { x: this.player.x, y: this.player.y };
         // (Over the bow she comes back where the glide starts: src/world/finale.js.)
-        const target = this.world.story.respawnFor?.(from) || this.closestCheckpoint(from.x, from.y);
+        const target = this.world.story.respawnFor?.(from) || this.checkpoint();
         this.tweens.add({
             targets: this.fade, alpha: 1, duration: 220,
             onComplete: () => {

@@ -387,7 +387,10 @@ export class World {
                 if (d.lockSpec?.kind === 'card') this.progress.reader(d.outX - 22, d.outY, d.lockSpec.card);
             }
             // (Her crew cabin's door, where the game starts, is lit from the start: population §2.5.)
-            if (def.checkpoint === START_CHECKPOINT && !this.save.activated.includes(def.checkpoint)) this.save.activated.push(def.checkpoint);
+            if (def.checkpoint === START_CHECKPOINT && !this.save.lastCheckpoint) {
+                this.save.lastCheckpoint = def.checkpoint;
+                this.save.activated = [def.checkpoint];
+            }
             if (def.checkpoint) s.addCheckpoint(def.checkpoint, def.doors[0].outX, def.doors[0].outY, { door: null });
             s.rooms.push(room);
             // (Her crew cabin's forward end is her standing mirror: she stops in front of it.)

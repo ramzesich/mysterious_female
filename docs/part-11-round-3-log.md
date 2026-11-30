@@ -16,7 +16,7 @@ build, its play.
 | 2 | **Deck 5's walk** (the lamp, 26, 17, N1, 18, 19, 20, 27, 21) | **done 2026-11-29: the user's "Approved" after three looks in the game.** Ten corrections (the table below). The documents written, committed |
 | 2b | **Telling who is in her way from who is not** | **done 2026-11-29**: the user's D with their rule (the place's own wash); approved with step 3 ("All approved") |
 | 3 | **The stretches still empty**: deck 5 aft of the car, deck 4 on the lunch's ways; and those who stood on deck 5 made obstacles | **done 2026-11-29: "All approved"** (things 35 to 38, 40, 41; 39 became the host standing; the poster). Twelve corrections in all (the table below). The documents written, committed |
-| 3b | **Deck 4 filled** (the user, 2026-11-29: "Deck 4 still feels very much empty, both directions"): the tourist made an obstacle, the long stretches aft filled | **approved 2026-11-29 ("The plan is approved, update the document")**: 42 to 49, L1, L2, and at its end the checkpoints rethought; `docs/plan-the-rest.md` §7f, "Deck 4 filled". **The user, 2026-11-29: "The plan will be implemented by the Implementation session."** **Begun 2026-11-30** (worktree `../mysterious_female-deck4`, branch `deck4`, port 8003): the preview approved but 46 and 47 ("we'll do them next"), corrections 15 to 21, the sections from "Deck 4's fill: the build begun" on. 46 and 47 made over (the electrician at a power board, the housekeeper between two doors; corrections 22 to 25), their preview **approved 2026-11-30**. **Built, played, fixed (corrections 26 to 33) and approved in the game, 2026-11-30 ("All approved")**: the sections "Deck 4's fill built" and "The user's play". **Next: the checkpoints rethought, the step's last part (looked at in the game and told to the user before anything is built)** |
+| 3b | **Deck 4 filled** (the user, 2026-11-29: "Deck 4 still feels very much empty, both directions"): the tourist made an obstacle, the long stretches aft filled | **approved 2026-11-29 ("The plan is approved, update the document")**: 42 to 49, L1, L2, and at its end the checkpoints rethought; `docs/plan-the-rest.md` §7f, "Deck 4 filled". **The user, 2026-11-29: "The plan will be implemented by the Implementation session."** **Begun 2026-11-30** (worktree `../mysterious_female-deck4`, branch `deck4`, port 8003): the preview approved but 46 and 47 ("we'll do them next"), corrections 15 to 21, the sections from "Deck 4's fill: the build begun" on. 46 and 47 made over (the electrician at a power board, the housekeeper between two doors; corrections 22 to 25), their preview **approved 2026-11-30**. **Built, played, fixed (corrections 26 to 33) and approved in the game, 2026-11-30 ("All approved")**: the sections "Deck 4's fill built" and "The user's play". **Then the checkpoints rethought, the step's last part: built and approved in play 2026-11-30 ("Approved"), the section "The checkpoints rethought"; `deck4` merged to main.** **Step 3b is done. Next: the user's word on whether decks 4 and 5 are fully approved, then the written analysis of them (below, "Before step 4")** |
 | 4 | Deck 6's walk (28, N2, 22, 29, N3, 30, 33) | |
 | 5 | Decks 7 and 10's walk (31, 23, 32; 25) | |
 | 6 | The buffet (34): mock-up, build, play | |
@@ -993,3 +993,23 @@ crew cabins' doors aft on deck 4, nothing more. Tests after them: `boot`, `lang`
 `deck4.porthole`, `region1`, `region1.fill`, `loads` and its cases, `mishaps.stretches`, `mishaps.porter`,
 `mishaps.things` pass; `deck4` failed once in a run of six at once and passed five times after (its detail not kept,
 its cause not known). **Approved: "All approved."** Generations this session: 105 (balance after: 7,444).
+
+### The checkpoints rethought (2026-11-30)
+
+Looked at first (the code and the tests), then told to the user with five questions. The user's answers: the lamp behind
+a shut door is no case ("If she was already there, behind the door, and lit that lamp, what is the issue returning her
+there?"); with a load lamps simply do nothing ("reduce the need to walk all the way back to the load ... not turn it
+into a grind"); walking back past an older lamp makes it hers again; the same sound; the start links as they were. Then:
+"I have a feeling (I might be wrong though) that you overcomplicate this ... She only has one checkpoint active ...
+every lamp she passes, she activates her only checkpoint there ... While she carries a load, the mechanic of
+activating/switching is disabled." Two more answered: the story's lamps (her crew cabin's, the galley's, the technical
+door's) are hers as if passed ("Ok"); the bow's own way back kept ("Yes, keep it").
+
+Built: `reachCheckpoint` lights the lamp and puts the one before out (`darkCheckpoint`), `save.lastCheckpoint` the one
+(`save.activated` holds it alone); `checkCheckpoints` does nothing while `world.carry`; the respawn goes to
+`checkpoint()`; `closestCheckpoint`, `nearestCheckpoint`, `shutBetween` gone. Asked by the user why 27 and not 21: 23
+places (19, the galley's door, deck 5's trunk, deck 4's two) and four balcony cabins with a lamp at each door. Tests:
+`checkpoints` new (nine checks); `region1`'s porter now sends her to the galley (she passed the gangway's lamp with the
+lunch and handed it over forward of it; told to the user); `region4`, `region7` given the lamp she passes in play
+before their hits; `region7.shut` gone. Run: `boot`, `deck3`, `region1`, `region1.fill`, `region4` to `region9`,
+`deck4`, `deck4.fill`, `mishaps`, `loads`, `checkpoints`: pass. **Approved in play: "Approved."** No generations.

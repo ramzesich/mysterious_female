@@ -1424,7 +1424,7 @@ them is a hop or a wait. The measure with all of it as if built: no fault (`docs
 `docs/part-11-round-3-log.md`, "Deck 4's fill: the build begun"): the preview approved but for 46 and 47 (the plumber's push
 and the officer's door, made, their GIFs shown, the user: "we'll do them next"); the choices 47 half dressed, 48 the red
 board, 46 the steel pipe; 42's map with deck 6 drawn true; the doors a hand takes things through open a little now (the
-papers, the breakfasts, the deliveries). **Built and approved in the game, 2026-11-30 ("All approved")**: 42 to 49 as the table has them (46 and 47 made over), L1 and L2; after the user's play: two racks of uniforms side by side at 137.0 and 138.2 m, deck 4's two vacuums at 100 px/s (from 58, so that one catches her wading), both rolling suitcases at 1.85 m/s, the luggage at 30 m without its beach bag (she stands on the cases' top row), the "SEARCH IN PROGRESS" poster at 56 m taken out, the popups' Й and й built as the books' lettering has them. The measure: deck 4 end to end, 14 things that hit her and 8 in her way, one every 10 m, the longest gap 15.9 m (it was 36). **Left of the step: the checkpoints rethought** (below).
+papers, the breakfasts, the deliveries). **Built and approved in the game, 2026-11-30 ("All approved")**: 42 to 49 as the table has them (46 and 47 made over), L1 and L2; after the user's play: two racks of uniforms side by side at 137.0 and 138.2 m, deck 4's two vacuums at 100 px/s (from 58, so that one catches her wading), both rolling suitcases at 1.85 m/s, the luggage at 30 m without its beach bag (she stands on the cases' top row), the "SEARCH IN PROGRESS" poster at 56 m taken out, the popups' Й and й built as the books' lettering has them. The measure: deck 4 end to end, 14 things that hit her and 8 in her way, one every 10 m, the longest gap 15.9 m (it was 36). **The checkpoints rethought, built and approved in play 2026-11-30** (below): the step is done.
 
 **The build, by `docs/fill-method.md`:** the look at each spot, the art, one preview stop (each thing in its place at
 the game's size, the clips as GIFs, the map's close-up), the build, the checks (each new thing from each side; every
@@ -1443,7 +1443,13 @@ her"). **What the change touches, to be looked at in the running game and told t
 (`reachCheckpoint`); the regions' own ways back (`respawnFor`); a lamp passed while she rides, falls or is carried
 past it; what the save keeps (the lit ones today); the doors shut to her (with one lamp lit, `shutBetween` has nothing
 to choose from); a load given away or spilt beside a lamp; and the playtests that count lit lamps or expect a place to
-come back to.
+come back to. **Built and approved in play, 2026-11-30**, after the look (the user: "I have a feeling that you
+overcomplicate this ... it's supposed to be quite simple"): one checkpoint, the lamp she passed last; every lamp she
+passes is hers, the one before put out; with a load in her hands a lamp does nothing; the story's lamps hers the same
+way; the bow's way back kept; "the closest" and "never behind a shut door" gone (GAME_DESIGN.md §5.5). Tests: the new
+`checkpoints`; `region1` (the lunch handed over forward of the gangway's lamp, passed with it: a hit there brings her
+back to the galley, the user's rule), `region4` and `region7` set her lamp as she would have passed it in play;
+`region7.shut` gone.
 
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the
 order she walks it (the lamp, 26, 17, N1, 18, 19, 20, 27, 21), and a stop: the user plays from the start to near-catch

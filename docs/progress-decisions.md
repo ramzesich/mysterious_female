@@ -6170,3 +6170,14 @@ The user: "We're moving forward with the plan that the Design session added/exte
   close-up turned down ("muddy").
 - **Tests:** `deck4.fill` new; the touched scenarios pass; the whole suite not run. 105 generations.
 - **Next:** the checkpoints rethought (§7f), the step's last part.
+
+## Part 11's third round, step 3b's end: the checkpoints rethought (2026-11-30, branch `deck4`)
+
+- **The user's rule:** one checkpoint, the lamp she passed last; every lamp she passes is hers, the one before put out;
+  with a load in her hands lamps do nothing. The story's lamps hers the same way; the bow's way back kept. "The
+  closest", "her deck first" and "never behind a shut door" gone (GAME_DESIGN.md §5.5).
+- **Consequence told to the user:** after the lunch is handed to the officer forward of the gangway's lamp (passed with
+  the lunch), a hit there brings her back to the galley until she passes a lamp.
+- **Tests:** `checkpoints` new; `region1`, `region4`, `region7` mended to the lamp she passes in play; `region7.shut`
+  gone; the touched scenarios pass, the whole suite not run. Approved in play; `deck4` merged to main.
+- **Next:** the user's word on decks 4 and 5, then the analysis of them.

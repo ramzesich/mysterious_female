@@ -1047,11 +1047,7 @@ export const topdeck = {
             this.people.place(e);
             this.people.idle(e);
             // (The technical door beside it is hers to come back to from now on: population `cp_technical`.)
-            const cp = s.checkpoints.find(c => c.id === 'cp_technical');
-            if (cp && !cp.active) {
-                s.lightCheckpoint(cp, true);
-                w.save.activated.push(cp.id);
-            }
+            s.reachCheckpoint('cp_technical');
             this.P.setFlag('engineer');
             gate?.extra?.forEach(i => i.setAlpha(1));
         });

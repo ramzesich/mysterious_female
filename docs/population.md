@@ -41,7 +41,7 @@ speeds in m/s (her run is about 4 m/s; a cabin door every 4 m).
 | `glimpse(when)` | Bumbot or the rival seen in the background once, unreachable, under the condition named |
 
 Scares follow §5.6: contact with a hazard plays the fright named, she runs off the screen, and she
-steps out of the closest activated checkpoint (§5.5), everything kept. A hazard that would get her
+steps out of her checkpoint, the lamp she passed last (§5.5, since 2026-11-30), everything kept. A hazard that would get her
 while she carries a tray spills the tray instead (never a scare) unless the table says otherwise.
 
 ## 2. The global tables
@@ -144,8 +144,8 @@ A framed picture; E opens it full screen; the picture is the user's (§6.4).
 ### 2.5 The checkpoints (21 places, 25 as the game counts them)
 
 Since 2026-11-26 (`docs/plan-the-rest.md` §7e, the user's nineteen of 2026-11-19, built and approved in play): a
-checkpoint stays only if a scare sends her back to it and taking it away would cost her hazards to do again. "Closest
-activated" per §5.5, never behind a door shut to her. Each door is its place's own; the green lamp over it says
+checkpoint stays only if a scare sends her back to it and taking it away would cost her hazards to do again. Since
+2026-11-30 she has one checkpoint, the lamp she passed last, none switched while she carries a load (§5.5). Each door is its place's own; the green lamp over it says
 checkpoint. In the code: `CHECKPOINTS`, the rooms' `checkpoint`, `BALCONY_CPS` in `tools/population.py`. (A twentieth, the user,
 2026-11-28: the galley's door behind the Seven Seas' pass, `cp_galley`, lit as near-catch 1 ends. A twenty-first, the
 user, 2026-11-28, built 2026-11-29: the lamp over the midships trunk's door on deck 5, `cp_5_trunk`.)
