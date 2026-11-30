@@ -840,3 +840,18 @@ siege's `cut.py` is the pattern); the plumber's push held a wrench at nothing.
 "at 189.5 m" could not be (his reach is 20 px). The cart at 188.2 m and the small picture at 189.5 m move.
 `check_corridors.py --plan docs/part-11-round-3/deck4b/deck4-plan-b.json`: NEW 0; notes: 49 shares 0.8 m with the
 water on its dolly, 43 in the first vacuum's round (both meant), 46's water within 1.5 m of the aft stairs' door.
+
+**The preview's GIFs made again** (the user, 2026-11-30: "Inspect each one of the gifs that you gave me, carefully. And
+tell me if they make sense to you"; they did not: each walker twice, the strip behind had my still of them; every walk on
+the spot; the pillow fight with no pillow crossing). Now `docs/part-11-round-3/deck4b/gifs2.py` on the game's own screens
+(`screens.py`, the old washed tourist hidden), each read whole frame by frame (`readsheet.py`) before it is shown:
+walkers at their planted foot's pace (the tourist 4.7 px a frame, the stewardess 5.8, the towel steward 4.2, their clips
+at 8 a second), stopping at their doors with their back to us; 42 with her hop over the luggage, the bump, her bounce
+(10f), his map held out, its close-up, a fade, she stands where she sat; 44 with the game's pillow flying from the frame
+it leaves the hands to the other's toes, and her bonked under the third lob (26), the thrower cheering. Found and
+mended on the way: she ran through the luggage (now her hop, off at 31.15 m, down at 28.9); at the walkers' reach (15 px)
+her picture ran into his for two frames (here they meet at 26 px, her hands at his map: a reach of his own, offered);
+the boy's frame 10 is a smear of the pillow swung over his head, the game's pillow goes on from its leading end; the
+stewardess turned 0.8 m short of her dolly (her beat's forward end 85.2 m, a second facing it). **Left as the game has
+it, said:** at the bonk her run turns to the gag's standing first frame in one frame and its pillow sits 6 px over where
+the flying one was (gag 26 as built at Splash Academy).
