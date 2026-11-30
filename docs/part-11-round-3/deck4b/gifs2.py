@@ -47,8 +47,10 @@ class Clip:
         b = ims[0].getbbox()
         self.cx = (b[0] + b[2]) / 2
         self.low = max(im.getbbox()[3] for im in ims)
+        self.dy = 0
 
-    def put(self, f, i, x, flip=False, dy=0):
+    def put(self, f, i, x, flip=False, dy=None):
+        dy = self.dy if dy is None else dy
         im = self.ims[i % len(self.ims)]
         cx = self.cx
         if flip:
@@ -57,13 +59,36 @@ class Clip:
         f.alpha_composite(im, (round(x - cx), FLOOR - self.low + dy))
 
 
-def folder(p, k=1.0):
+def folder(p, k=1.0, dy=0):
     fs = sorted(p.glob("*.png"), key=lambda q: int(q.stem))
-    return Clip([Image.open(f).convert("RGBA") for f in fs], k)
+    c = Clip([Image.open(f).convert("RGBA") for f in fs], k)
+    c.dy = dy
+    return c
 
 
-def still(p, k=1.0):
-    return Clip([Image.open(p).convert("RGBA")], k)
+def still(p, k=1.0, dy=0):
+    c = Clip([Image.open(p).convert("RGBA")], k)
+    c.dy = dy
+    return c
+
+
+# The three walkers stand 1 px lower than their sheet stands them (the user, 2026-11-30: "Shift the three walkers here
+# one pixel down"; in the game `dy` -1, as deck 5's three at the desk).
+LOW = 1
+
+# A door that opens a little while one of them stands at it with their back to us (the user, 2026-11-30: "the door has
+# to slightly open and close, for it to make sense"): the game's own ajar door, the stewardess's with its stickers.
+ship = Image.open(ROOT / "assets/ship/ship.png").convert("RGBA")
+frames_meta = json.load(open(ROOT / "assets/ship/ship.json"))["frames"]
+
+
+def atlas(n):
+    f = frames_meta[n]["frame"]
+    return ship.crop((f["x"], f["y"], f["x"] + f["w"], f["y"] + f["h"]))
+
+
+AJAR = {"door-cabin-ajar-bg": atlas("door-cabin-ajar-bg"),
+        "stickers": Image.open(ROOT / "assets/source/things/tries/deck4/door-ajar/door-cabin-stickers-1-ajar-bg.png").convert("RGBA")}
 
 
 def save(name, frames):
@@ -112,11 +137,11 @@ def dimmed(f, a):
     return g
 
 
-def walker(spot, name, clip, slide, beat, stops, rounds, pause=0):
+def walker(spot, name, clip, slide, beat, stops, rounds, pause=0, ajar="door-cabin-ajar-bg"):
     """A walker over its beat [m0, m1], aft first; at each stop (m) on the way aft, its back to us 1.5 s; then back."""
     bg = Image.open(SCR / f"{spot}.png").convert("RGBA")
-    walk = folder(T / name / clip)
-    back = still(T / name / "north.png")
+    walk = folder(T / name / clip, dy=LOW)
+    back = still(T / name / "north.png", dy=LOW)
     v = slide * 8 / 10
     frames, t = [], 0
     for _ in range(rounds):
@@ -125,8 +150,11 @@ def walker(spot, name, clip, slide, beat, stops, rounds, pause=0):
         while x < x1:
             if todo and x + v >= todo[0]:
                 x = todo.pop(0)
-                for _ in range(15):
+                for k in range(16):           # shut 0.3 s, a little open 1 s, shut again
                     f = bg.copy()
+                    if 3 <= k < 13:
+                        # (stood as the corridor's door: its left 17 px from its middle's px, the sticker door's 36 px too)
+                        f.alpha_composite(AJAR[ajar], (round(x) - 17, FLOOR - 74))
                     back.put(f, 0, x)
                     frames.append(f)
                 if x >= x1:
@@ -153,8 +181,8 @@ def walker(spot, name, clip, slide, beat, stops, rounds, pause=0):
 
 def tourist():
     bg = Image.open(SCR / "42.png").convert("RGBA")
-    walk, show, back = folder(T / "tourist/walk-map"), folder(T / "tourist/show"), still(T / "tourist/north.png")
-    mp = Image.open(ROOT / "assets/source/closeups/tries/map/redraw-1.png").convert("RGBA")
+    walk, show, back = folder(T / "tourist/walk-map", dy=LOW), folder(T / "tourist/show", dy=LOW), still(T / "tourist/north.png", dy=LOW)
+    mp = Image.open(ROOT / "assets/source/closeups/tries/map/map.png").convert("RGBA")
     mp = mp.resize((mp.width * 2, mp.height * 2), Image.NEAREST)
     v = 4.7 * 0.8
     frames = []
@@ -265,15 +293,17 @@ def kid_clip(name, k=0.72):
 def pillow_fight():
     bg = Image.open(SCR / "44.png").convert("RGBA")
     src = bg.copy()
-    # the cart at 152.1 m taken out (it moves, in the pillow's way): the wall carried through from 96 px forward
-    for x in range(round(px("44", 151.8)), round(px("44", 152.65))):
+    # the cart at 152.1 m taken out (it moves, in the pillow's way): the wall carried through from 96 px forward, from
+    # just past the boy's door's frame (its right edge at 189 px) to past the cart's handle (231 px)
+    for x in range(190, 233):
         for y in range(120, 206):
             bg.putpixel((x, y), src.getpixel((x - 96, y)))
-    # both doors open: their frames kept, the room dark
+    # both doors open: the leaf gone, its frame kept whole, the room dark (the door's picture is 34 x 74, stood by its
+    # foot's middle; its leaf, outline and all, is x 4 to 29 and from row 4 down)
     for m in (151.6, 155.6):
-        x0 = round(px("44", m)) - 17
+        x0 = round(px("44", m) - 17)
         for y in range(FLOOR - 70, FLOOR):
-            for x in range(x0 + 3, x0 + 31):
+            for x in range(x0 + 4, x0 + 30):
                 bg.putpixel((x, y), (0x2E, 0x22, 0x2F, 255))
     boy, bi = kid_clip("pj_boy")
     girl, gi = kid_clip("pj_girl")
@@ -366,7 +396,9 @@ def pillow_fight():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    save("49-minibar", walker("49", "minibar", "walk", 5.8, (85.2, 87.7), [87.7], 2, pause=10))
-    save("45-towels", walker("45", "towel_steward", "walk-mended", 4.2, (172.4, 180.4), [175.5, 179.5], 1))
+        # (Their doors' own middles: the cabin doors stand every 4 m from 3.6 m, so 87.6, 175.6 and 179.6 m, where the plan
+    # said 87.7, 175.5 and 179.5.)
+    save("49-minibar", walker("49", "minibar", "walk", 5.8, (85.2, 87.6), [87.6], 2, pause=10, ajar="stickers"))
+    save("45-towels", walker("45", "towel_steward", "walk-mended", 4.2, (172.4, 180.4), [175.6, 179.6], 1))
     save("42-tourist", tourist())
     save("44-pillow-fight", pillow_fight())
