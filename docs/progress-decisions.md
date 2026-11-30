@@ -6195,3 +6195,23 @@ The user: "We're moving forward with the plan that the Design session added/exte
   round, the hand at the chin): remade from a holding pose to the same pose. Kept as a memory note (look at what is
   approved, frame by frame, before making its kind).
 - **Generations:** 104 (7,348 left). **Next:** the layering check, `tools/check_layers.py` (plan-the-rest §7f).
+
+## Part 11's third round: the layering check (2026-11-30, branch `deck4`)
+
+- **Built:** `tools/check_layers.py` (the user, of deck 4's pillow seen from deck 5: "We need to have some rule how we
+  properly check the layering in all surrounding cases"): she stood on every deck every 6 m, on the promenade and the
+  walkway, in every room; listed: what is drawn over the ship's side, of an inside place, where the side's tile under it
+  is drawn closed. First run 46; taught by how things are made (owner, the side's tile, no scenes started, shapes with
+  nothing drawn skipped) to the two real cases.
+- **Fixed and approved in play:** deck 4's two racks of uniforms and deck 8's drifted balloons, drawn over her layer,
+  showed through the closed side from the deck below: both now fade with their deck's cut-away (`behindShell`, as the
+  corridor's things do); on their own deck unchanged (shown before and after). The whole ship's run: 0.
+- **The user's rule, strict:** nothing already approved is changed because a check listed it without the user's word
+  (its picture and the fix shown first); faults in the new thing of a step are mended as part of building it. In the
+  check's docstring, `CLAUDE.md` ("Looking closely", 10), `docs/fill-method.md`'s checks, plan-the-rest §7f.
+- **Corrected by the user:** I changed the racks while building the check, unasked; undone ("This check was supposed to
+  serve us further in the plan, not to change anything built").
+- **Open, for the user's word:** the check does not know a popup's owner; a run once listed the walkway rival's "!" (he
+  and she both on the walkway) by its timing. Teaching it is a change to the check.
+- **Tests:** `region5.balloons`, `deck4.fill`, `boot` pass; the rest not run. **Generations:** none. **Next:** the
+  user's word on decks 4 and 5, then their analysis (the Design session).

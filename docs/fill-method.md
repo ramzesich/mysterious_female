@@ -143,7 +143,11 @@ and a thrown tangerine, a start place for each new spot, the tests' cases.
   recorded; forward and back; with each load whose way it is; once again after a hit by each new thing (where she
   comes back, and what she meets on the way back); once after a reload. Then the strips are read whole, each thing's
   row in the plan beside them: whatever differs from the plan is mended or goes into the stop's message.
-- The scenarios the walk touches, `check_overlaps.py`, `check_corridors.py`, `boot`. Never the whole suite unasked.
+- The scenarios the walk touches, `check_overlaps.py`, `check_layers.py` (the walk's decks and those above and below
+  them: nothing seen through the closed side; added 2026-11-30), `check_corridors.py`, `boot`. Never the whole suite
+  unasked. **What a check finds in the walk's own new things is mended as part of the walk; what it finds in anything
+  already approved is shown to the user, with its picture and the fix, and mended only on their word** (the user,
+  2026-11-30).
 
 **8. One play stop for the walk.** One message:
 

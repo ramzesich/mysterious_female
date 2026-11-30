@@ -1488,7 +1488,10 @@ alone. Then, once they are mended, it runs empty and goes into the rules (`CLAUD
 already approved is changed because the check listed it** (the user, 2026-11-30: "I want an explicit strict rule that forbids automatic fixes based on the check. I have to see it and approve it first"; then: "the fixes that change something that we already approved. It's ok to use the check while building something new, and fix when it finds faults in that whatever we're building. Because in any case, the new thing will be first approved by me, before committed"): such a fault is shown to
 the user, with its picture and what a fix would change, and is mended only on the user's word for that fix; its `ALLOWED`
 and its rules likewise. A fault in the new thing of the step under way is mended as part of building it. The two mends
-above are of approved things: each is shown so before it is made. **After it**, as before: the user's word on decks 4 and 5 and their analysis (the
+above are of approved things: each is shown so before it is made. **Done, 2026-11-30:** the racks and the balloons fade
+with their deck's cut-away (`behindShell`), unchanged on their own deck; approved in play ("Approved"); the whole ship's
+run lists nothing; the check is in `CLAUDE.md` ("Looking closely", 10) and the fill method's checks. Open, for the user's
+word: the check does not know a popup's owner (the walkway rival's "!", listed once by its timing). **After it**, as before: the user's word on decks 4 and 5 and their analysis (the
 Design session is on it), then step 4.
 
 **The order, and its stops.** First the two checks below, so that each thing is checked as it lands. Then deck 5 in the

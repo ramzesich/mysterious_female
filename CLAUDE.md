@@ -213,7 +213,9 @@ of each:
    (the user, 2026-11-14: the stage door and its plate on the speakers). This one is checked by
    rule, not by eye: `python tools/check_overlaps.py` must list nothing.
 10. **Nothing shows through the ship's closed side:** `python tools/check_layers.py [--shots] [decks]` (she stood on
-   every deck every 6 m, inside, outside and in every room; what is drawn over the side and lies on a deck she is not on).
+   every deck every 6 m, inside, outside and in every room; what is drawn over the side and lies on a deck she is not on)
+   must list nothing at a step's end (the whole ship's run: 0, 2026-11-30). What is drawn over her layer inside a deck
+   fades with its deck's cut-away (`behindShell`; a world thing's items get it by themselves, a mover's do not).
    **Nothing already approved is changed because it listed it** (the user, 2026-11-30: "I want an explicit strict
    rule that forbids automatic fixes based on the check. I have to see it and approve it first", then: "the fixes that
    change something that we already approved. It's ok to use the check while building something new"): a fault in what
