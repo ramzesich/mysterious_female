@@ -166,7 +166,7 @@ function onDown(e) {
     if (S.pen) { S.painting = 'paint'; paint(p); return; }
     const hit = pickables().find(o => pixelAt(o, p.x, p.y));
     select(hit || null);
-    if (hit) S.drag = { dx: p.x - hit.x, dy: p.y - hit.y };
+    if (hit) { snap(hit); S.drag = { dx: p.x - hit.x, dy: p.y - hit.y }; }
 }
 
 function onMove(e) {
@@ -209,15 +209,49 @@ function onKey(e) {
     const cam = S.scene.cameras.main, step = e.shiftKey ? 8 : 1, o = S.sel && S.sel.obj;
     const pan = { a: [-48, 0], d: [48, 0], w: [0, -48], s: [0, 48] }[e.key.toLowerCase()];
     if (pan) { cam.setScroll(cam.scrollX + pan[0], cam.scrollY + pan[1]); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
     if (!o) return;
     const mv = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
-    if (mv) { e.preventDefault(); o.setPosition(o.x + mv[0], o.y + mv[1]); }
-    else if (e.key === ']' || e.key === '[') restack(o, e.key === ']' ? 1 : -1);
-    else if (e.key === 'f' || e.key === 'F') o.setFlipX(!o.flipX);       // (any piece: the user asked to mirror props)
+    if (mv) { e.preventDefault(); snap(o); o.setPosition(o.x + mv[0], o.y + mv[1]); }
+    else if (e.key === ']' || e.key === '[') { snap(o); restack(o, e.key === ']' ? 1 : -1); }
+    else if (e.key === 'f' || e.key === 'F') { snap(o); o.setFlipX(!o.flipX); }       // (any piece: the user asked to mirror props)
     else if (e.key === 'Escape') select(null);
-    else if (e.key === 'Delete' && S.sel.added) { o.setVisible(false); S.sel.removed = true; select(null); }
+    else if (e.key === 'Delete' && S.sel.added) { snap(o); o.setVisible(false); S.sel.removed = true; select(null); }
     draw();
     panel();
+}
+
+// --- Undo (the user: "I accidentally moved a bar, how do I reset my last action?") -------------------------
+function snap(o) {
+    S.undo = S.undo || [];
+    S.undo.push({ obj: o, x: o.x, y: o.y, flip: !!o.flipX, depth: o.depth, visible: o.visible });
+    if (S.undo.length > 500) S.undo.shift();
+}
+
+function restore(o, st) {
+    o.setPosition(st.x, st.y).setFlipX(st.flip).setVisible(st.visible);
+    if (o.depth !== st.depth) {
+        o.setDepth(st.depth);
+        const parent = o.displayList || S.scene.worldLayer;
+        if (parent && parent.queueDepthSort) parent.queueDepthSort();
+        if (parent) parent.sortChildrenFlag = true;
+    }
+    const it = S.items.find(q => q.obj === o);
+    if (it && st.visible) it.removed = false;
+}
+
+function undo() {
+    const st = (S.undo || []).pop();
+    if (!st) return;
+    restore(st.obj, st);
+    select(st.obj);
+}
+
+// The selected piece back where it was when the page was opened (a new thing: where it was added).
+function putBack(it) {
+    if (!it) return;
+    snap(it.obj);
+    restore(it.obj, { x: it.x0, y: it.y0, flip: it.flip0, depth: it.depth0 ?? it.obj.depth, visible: true });
 }
 
 // --- Layering (the user: "I also need some way to manage the layering there (the depth)") -----------------------
@@ -350,9 +384,10 @@ function panel() {
     const moved = S.items.filter(q => q.added || q.obj.x !== q.x0 || q.obj.y !== q.y0 || q.obj.depth !== q.depth0).length;
     d.innerHTML = `
       <b>Placement editor</b> ${S.on ? '<span style="color:#ffe14d">EDITING (game paused)</span>' : '(Tab to edit)'}<br>
-      <small>click: select &middot; drag/arrows: move (Shift 8 px) &middot; [ ]: behind / in front &middot; F: mirror &middot; Del: remove a new thing
+      <small>click: select &middot; drag/arrows: move (Shift 8 px) &middot; [ ]: behind / in front &middot; Ctrl+Z: undo &middot; F: mirror &middot; Del: remove a new thing
       &middot; right-drag or WASD: pan &middot; wheel: zoom &middot; Tab: back to play</small>
       <hr>${sel ? `<b>${sel.label}</b><br>${pos}<br><b>Layers here</b>, front to back
+        <button id="ed-reset">Put back where it was</button><br>
         <button id="ed-fwd" title="]">in front of the next</button> <button id="ed-back" title="[">behind the next</button>
         <div style="font:11px monospace">${stackText(o)}</div>` : '<i>nothing selected</i>'}
       <hr><b>Pen</b> ${S.pen ? `<span style="color:#ffe14d">painting ${S.pen.id}</span> <button id="ed-penoff">done</button>` : '<button id="ed-pen">New drawing</button>'}<br>
@@ -360,11 +395,15 @@ function panel() {
       ${['#18161c', '#3e3546', '#5c5a68', '#9a98a6', '#ffffff', '#c0c4cc'].map(c => `<span data-c="${c}" style="display:inline-block;width:14px;height:14px;background:${c};border:1px solid #888;cursor:pointer"></span>`).join(' ')}
       <small><br>left: paint 1 px &middot; right: erase</small>
       <hr><b>New pictures</b><br>${(S.palette || []).map((p, i) => `<button data-add="${i}" style="margin:2px">${p.name}</button>`).join('') || '<i>none for this step</i>'}
-      <hr>${moved} moved or added &middot; <button id="ed-save">Save</button><br><small>${S.saved || ''}</small>`;
+      <hr>${moved} moved or added &middot; <button id="ed-undo" title="Ctrl+Z">Undo</button> <button id="ed-save">Save</button><br><small>${S.saved || ''}</small>`;
     d.querySelector('#ed-save').onclick = save;
     const fwd = d.querySelector('#ed-fwd'), back = d.querySelector('#ed-back');
-    if (fwd) fwd.onclick = () => { restack(o, 1); draw(); panel(); };
-    if (back) back.onclick = () => { restack(o, -1); draw(); panel(); };
+    if (fwd) fwd.onclick = () => { snap(o); restack(o, 1); draw(); panel(); };
+    if (back) back.onclick = () => { snap(o); restack(o, -1); draw(); panel(); };
+    const reset = d.querySelector('#ed-reset');
+    if (reset) reset.onclick = () => { putBack(S.sel); draw(); panel(); };
+    const und = d.querySelector('#ed-undo');
+    if (und) und.onclick = () => undo();
     const pen = d.querySelector('#ed-pen');
     if (pen) pen.onclick = () => { if (!S.on) toggle(); newDrawing(); };
     const off = d.querySelector('#ed-penoff');
