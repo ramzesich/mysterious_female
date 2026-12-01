@@ -2793,7 +2793,9 @@ export class Blaster {
         if (man) man.idleOverride = ph === 'play' ? null : 'solo';
         this.washMan(man);
         const near = Math.abs(p.x - d.x) < 800 && s.route === 'inside' && Math.abs(p.y - d.y) <= 72;
-        if (ph !== this.was && near && ph === 'burst') sfx.at(d.x, d.y).gust(d.burst);
+        // (The blast's sound as soon as he bends back, the tell's start: the user, 2026-12-01, "Make the sound blast earlier,
+        // as soon as he bends back".)
+        if (ph !== this.was && near && ph === 'tell') sfx.at(d.x, d.y).gust(d.tell + d.burst);
         this.was = ph;
         this.g.clear();
         if (!near) return;
@@ -2866,7 +2868,9 @@ export class Blaster {
         return {
             play: (done) => {
                 const p = s.player, x0 = p.x, away = Math.sign(p.x - d.x) || -1;
-                pic = s.add.sprite(p.x, p.y, 'her-mishaps').setOrigin(0.5, 1).setFlipX(away < 0).setDepth(p.depth);
+                // (Facing the way she faced when it caught her, all through the gag: the user, "She is supposed to face the
+                // same direction during the gag"; pushed away from him whichever way that is.)
+                pic = s.add.sprite(p.x, p.y, 'her-mishaps').setOrigin(0.5, 1).setFlipX(p.flipX).setDepth(p.depth);
                 s.worldLayer.add(pic);
                 s.seated(pic, g);
                 pic.on('animationupdate', (a, f) => {
