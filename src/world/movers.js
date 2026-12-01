@@ -2739,6 +2739,7 @@ export class Sparker {
 // `solo`), then the blast sweeps the floor forward of him from `z1` to `z0` (`burst`), drawn as waves rolling along the
 // floor; in it, on her feet or low, she is blown back (31, her gag `blast`). His cable's floor run (`trip`, px) trips her
 // when she runs onto it (30, her built trip). A load is spilt. Drawn only while she is on its deck, inside.
+const WASH_WALL = 0x1f3b35, WASH = 0.2;          // the Windjammer's wall (tools/build_ship_map.py), the place's 20%
 export class Blaster {
     constructor(world, def) {
         const s = world.scene, D = s.DEPTH;
@@ -2750,6 +2751,12 @@ export class Blaster {
         this.cable = s.add.image(def.cable[0], def.cable[1], 'things', 'guitar-cable').setOrigin(0, 0).setDepth(D.props + 0.01);
         this.g = s.add.graphics().setDepth(D.player + 0.05);
         world.add([this.amp, this.cable, this.g]);
+        // (Washed 20% as he is, toward the Windjammer's wall: a copy of each filled with the wall's colour over it, as the
+        // wash is made; the user, 2026-12-01: "he, the cable, and the amp".)
+        for (const o of [this.amp, this.cable]) {
+            world.add([s.add.image(o.x, o.y, o.texture.key, o.frame.name).setOrigin(0, 0).setDepth(o.depth + 0.0005)
+                .setTint(WASH_WALL).setTintMode(Phaser.TintModes.FILL).setAlpha(WASH)]);
+        }
         this.was = null;
     }
 

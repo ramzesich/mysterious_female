@@ -753,9 +753,9 @@ export class Queue {
             p.moving = 0;
             P.place(p);
             // (`pass`: never in her way, she passes in front: the Windjammer's guitarist, whose blast and cable are the
-            // hazards there; the user, 2026-12-01: "Does he also bump me? That isn't supposed to happen". In full colour
-            // all the same, "He, the cable, and the amp": no `blocking` at all, so the wash goes by his `inWay`.)
-            if (d.pass) { p.blocking = undefined; continue; }
+            // hazards there; the user, 2026-12-01: "Does he also bump me? That isn't supposed to happen". Out of her way,
+            // so washed as the place by the people's rule: "he, the cable, and the amp".)
+            if (d.pass) { p.blocking = false; continue; }
             p.blocking = !p.aside;
             this.hold(p, time);
         }
