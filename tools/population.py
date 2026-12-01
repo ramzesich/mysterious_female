@@ -1213,9 +1213,10 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
                                                              "until": "region:3"}),
           "haz_host_5": (5, 205.3, 205.5, 0, ["maitre"], {"stand": True, "gaps": [0], "bounce": True, "face": -1}),
           # Deck 6's blues guitarist (the user, 2026-12-01: "Between bar and sofa", placed by the user in the editor):
-          # in her lane, he bounces her, a hop clears him; his riff his idle; a tangerine: his hands are full, his back
-          # turned (`fed`); 2 px into the floor as placed. His solo's blast and his cable are `BLASTS`.
-          "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "bounce": True, "face": -1,
+          # she passes in front of him, he never bumps her (`pass`; the user: "Does he also bump me? That isn't supposed
+          # to happen"); his riff his idle; a tangerine: his hands are full, his back turned (`fed`); 2 px into the floor
+          # as placed. His solo's blast and his cable are `BLASTS`, the hazards here.
+          "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "pass": True, "face": -1,
                                                                      "idle": "play", "fed": "turn", "dy": -2}),
           # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,
           # over her head she is clear, run into she bounces off, **a load near and she turns her back and lets it

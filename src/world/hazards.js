@@ -752,6 +752,10 @@ export class Queue {
             if (!p.aside && !P.anim(p, p.idleOverride ?? d.idle ?? 'idle')) p.sprite.setFrame(p.meta.stand);
             p.moving = 0;
             P.place(p);
+            // (`pass`: never in her way, she passes in front: the Windjammer's guitarist, whose blast and cable are the
+            // hazards there; the user, 2026-12-01: "Does he also bump me? That isn't supposed to happen". In full colour
+            // all the same, "He, the cable, and the amp": no `blocking` at all, so the wash goes by his `inWay`.)
+            if (d.pass) { p.blocking = undefined; continue; }
             p.blocking = !p.aside;
             this.hold(p, time);
         }
