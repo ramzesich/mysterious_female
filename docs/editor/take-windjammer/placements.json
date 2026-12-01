@@ -1,0 +1,77 @@
+{
+ "note": "The user's Windjammer as taken and layered (2026-12-01): the people and the amp of 2026-12-01-213642, the guitarist in front of the floor, the two at the round table at 3.101 under their armchairs (drawn again over them by the editor: covers)",
+ "covers": [
+  {
+   "frame": "club-chair-side-w20",
+   "x": 7158,
+   "depth": 3.102
+  },
+  {
+   "frame": "club-chair-side-w20",
+   "x": 7204,
+   "depth": 3.102
+  }
+ ],
+ "items": [
+  {
+   "kind": "new",
+   "id": "guitarist",
+   "src": "assets/source/people/tries-deck6/chars/guitarist/Idle/rotations/east.png",
+   "x": 7399,
+   "y": 1284,
+   "flip": true,
+   "depth": 8,
+   "front": false
+  },
+  {
+   "kind": "new",
+   "id": "amp",
+   "src": "assets/source/things/tries/deck6/amp.png",
+   "x": 7437,
+   "y": 1285,
+   "flip": false,
+   "depth": 3.1,
+   "front": false
+  },
+  {
+   "kind": "new",
+   "id": "audience: burgundy man",
+   "src": "assets/source/people/tries-deck6/aud-burgundy.png",
+   "x": 7165,
+   "y": 1282,
+   "flip": false,
+   "depth": 3.101,
+   "front": false
+  },
+  {
+   "kind": "new",
+   "id": "audience: wine lady",
+   "src": "assets/source/people/tries-deck6/aud-wine.png",
+   "x": 7500,
+   "y": 1281,
+   "flip": true,
+   "depth": 3.1005000000000003,
+   "front": false
+  },
+  {
+   "kind": "new",
+   "id": "audience: beer man",
+   "src": "assets/source/people/tries-deck6/aud-beer.png",
+   "x": 7477,
+   "y": 1282,
+   "flip": true,
+   "depth": 3.1,
+   "front": false
+  },
+  {
+   "kind": "new",
+   "id": "guest in coral",
+   "src": "assets/source/people/tries-deck6/wjguest.png",
+   "x": 7198,
+   "y": 1280,
+   "flip": true,
+   "depth": 3.101,
+   "front": false
+  }
+ ]
+}

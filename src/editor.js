@@ -56,6 +56,7 @@ function toggle() {
     const s = S.scene, cam = s.cameras.main;
     S.on = !S.on;
     if (S.on) {
+        if (!S.opened) { S.opened = true; openTake(); }
         S.follow = { x: cam.followOffset.x, y: cam.followOffset.y };
         cam.stopFollow();
         S.zoom = cam.zoom;
@@ -71,6 +72,36 @@ function toggle() {
         s.scene.resume();
     }
     panel();
+}
+
+// A taken scene (`?edit=<folder>`): its items laid in where they were saved, its covers drawn.
+function openTake() {
+    const name = new URLSearchParams(location.search).get('edit');
+    if (!name) return;
+    const s = S.scene;
+    fetch(`docs/editor/${name}/placements.json`).then(r => (r.ok ? r.json() : null)).then(t => {
+        if (!t) return;
+        for (const c of t.covers || []) {
+            const o = s.worldLayer.list.find(q => q.texture && q.texture.key === 'shipart' && q.frame.name === c.frame && Math.abs(q.x - c.x) < 1);
+            if (o) s.worldLayer.add(s.add.image(o.x, o.y, 'shipart', o.frame.name).setOrigin(0.5, 1).setFlipX(o.flipX).setDepth(c.depth));
+        }
+        for (const it of t.items || []) {
+            if (it.removed) continue;
+            const key = 'editor:' + it.id;
+            const place = () => {
+                const img = s.add.image(it.x, it.y, key).setOrigin(0.5, 1).setDepth(it.depth).setFlipX(!!it.flip);
+                s.worldLayer.add(img);
+                S.items.push({ obj: img, kind: 'new', id: it.id, label: `new ${it.id}`, src: it.src, x0: img.x, y0: img.y,
+                               flip0: !!it.flip, depth0: it.depth, added: true, front: !!it.front });
+                draw();
+                panel();
+            };
+            if (s.textures.exists(key)) { place(); continue; }
+            const im = new Image();
+            im.onload = () => { s.textures.addImage(key, im); place(); };
+            im.src = it.src;
+        }
+    });
 }
 
 // --- Screen to world -------------------------------------------------------------------------------------------
@@ -333,7 +364,8 @@ function newDrawing() {
     const s = S.scene, v = s.cameras.main.worldView, n = S.items.filter(q => q.drawing).length + 1;
     const W = 160, H = 96, key = `editor:drawing-${Date.now()}`;
     const tex = s.textures.createCanvas(key, W, H);
-    const img = s.add.image(Math.round(v.centerX), Math.round(s.player.y + 8), key).setOrigin(0.5, 1).setDepth(s.DEPTH.decor + 0.2);
+    // (In front of the floor, so a stroke on the floor's edge is seen; in front of whoever stands there too. [ and ] restack it.)
+    const img = s.add.image(Math.round(v.centerX), Math.round(s.player.y + 8), key).setOrigin(0.5, 1).setDepth(s.DEPTH.props + 0.01);
     s.worldLayer.add(img);
     const it = { obj: img, kind: 'drawing', id: `drawing-${n}`, label: `drawing ${n} (pen)`, x0: img.x, y0: img.y,
                  flip0: false, added: true, drawing: tex };
