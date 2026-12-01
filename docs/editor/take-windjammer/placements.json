@@ -72,6 +72,15 @@
    "flip": true,
    "depth": 3.101,
    "front": false
+  },
+  {
+   "kind": "new",
+   "id": "cable",
+   "src": "assets/source/things/tries/deck6/cable-rule.png",
+   "x": 7416.5,
+   "y": 1285,
+   "flip": false,
+   "depth": 8.01
   }
  ]
 }

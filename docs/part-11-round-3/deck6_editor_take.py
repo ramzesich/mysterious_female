@@ -59,6 +59,13 @@ def main():
                 && q.frame.name === 'club-chair-side-w20' && Math.abs(q.x - {7158 if name == 'prop-437' else 7204}) < 1);
                 const c = s.add.image(o.x, o.y, 'shipart', o.frame.name).setOrigin(0.5, 1).setFlipX(o.flipX).setDepth(3.102);
                 s.worldLayer.add(c); }})()""")
+        # The cable, drawn by rule as the user described it (deck6_cable_rule.py), in front of the floor and of him.
+        cr = json.load(open(ROOT / "assets/source/things/tries/deck6/cable-rule.json"))
+        data = base64.b64encode((ROOT / "assets/source/things/tries/deck6/cable-rule.png").read_bytes()).decode()
+        b.eval(f"""new Promise(done => {{ const s = {S}; const im = new Image(); im.onload = () => {{
+            if (!s.textures.exists('take:cable')) s.textures.addImage('take:cable', im);
+            const c = s.add.image({cr['x']}, {cr['y']}, 'take:cable').setOrigin(0, 0).setDepth(8.01); s.worldLayer.add(c); done(true); }};
+            im.src = 'data:image/png;base64,{data}'; }})""")
         b.eval(f"(() => {{ const s = {S}, c = s.cameras.main; s.viewOverride = 6; c.stopFollow(); c.centerOn({142.6 * 48 + 480}, {D6 - 70}); s.player.setAlpha(0); }})()")
         wait(1.5)
         img = walk.snap(b)

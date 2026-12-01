@@ -44,6 +44,13 @@ def add_take(b):
             if (s.textures.exists({json.dumps(key)})) return put();
             const im = new Image(); im.onload = () => {{ s.textures.addImage({json.dumps(key)}, im); put(); }};
             im.src = 'data:image/png;base64,{data}'; }})""")
+    cr = json.load(open(ROOT / "assets/source/things/tries/deck6/cable-rule.json"))           # the cable, by rule
+    data = base64.b64encode((ROOT / "assets/source/things/tries/deck6/cable-rule.png").read_bytes()).decode()
+    b.eval(f"""new Promise(done => {{ const s = {S}; const im = new Image(); im.onload = () => {{
+        if (!s.textures.exists('take:cable')) s.textures.addImage('take:cable', im);
+        const c = s.add.image({cr['x']}, {cr['y']}, 'take:cable').setOrigin(0, 0).setDepth(8.01); s.worldLayer.add(c);
+        (s.__take ||= []).push(c); done(true); }};
+        im.src = 'data:image/png;base64,{data}'; }})""")
     for x in (7158, 7204):
         b.eval(f"""(() => {{ const s = {S}; const o = s.worldLayer.list.find(q => q.texture && q.texture.key === 'shipart'
             && q.frame.name === 'club-chair-side-w20' && Math.abs(q.x - {x}) < 1);
