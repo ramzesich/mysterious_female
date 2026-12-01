@@ -25,7 +25,7 @@ GUITARIST = (7399, 1284)           # his picture's middle and bottom (64 x 64)
 AMP = (7437, 1285)                 # the amp's (32 x 32)
 JACK = (GUITARIST[0] - 32 + 35, GUITARIST[1] - 64 + 41)     # the guitar's jack, the body's aft lower edge
 INPUT = (AMP[0] - 16 + 8, AMP[1] - 32 + 6)                  # the amp's input on its top panel's forward end
-FLOOR_FACE = 1280                  # (2 px higher than first drawn: the user, "the bottom part of the cable: lift it two pixels")
+FLOOR_FACE = 1279                  # (3 px higher than first drawn: the user, "the bottom part of the cable: lift it two pixels", then "1 px more")
 
 CORE, LIT = (28, 26, 34, 255), (86, 82, 98, 255)
 SILVER, SHADE, RELIEF = (206, 210, 218, 255), (138, 142, 152, 255), (18, 16, 22, 255)
