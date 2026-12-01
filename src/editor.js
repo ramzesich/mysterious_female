@@ -10,7 +10,7 @@
 // Tab: edit on/off (the game is paused while on, the camera free). In edit:
 //   click a picture to select it (the topmost drawn pixel under the mouse), drag to move it (whole game px);
 //   arrows: 1 px (Shift: 8 px); [ and ]: one step behind / in front of the next picture it overlaps (the panel lists
-//   the layers there, front to back, her figure among them); F: flip a new thing (an existing piece keeps its facing);
+//   the layers there, front to back, her figure among them); F: mirror the selected piece;
 //   Esc: deselect;
 //   Delete: hide a new thing or a drawing (an existing piece cannot be deleted, only moved);
 //   right-drag or WASD: pan; mouse wheel: zoom;
@@ -213,7 +213,7 @@ function onKey(e) {
     const mv = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
     if (mv) { e.preventDefault(); o.setPosition(o.x + mv[0], o.y + mv[1]); }
     else if (e.key === ']' || e.key === '[') restack(o, e.key === ']' ? 1 : -1);
-    else if (e.key === 'f' || e.key === 'F') { if (S.sel.added) o.setFlipX(!o.flipX); }
+    else if (e.key === 'f' || e.key === 'F') o.setFlipX(!o.flipX);       // (any piece: the user asked to mirror props)
     else if (e.key === 'Escape') select(null);
     else if (e.key === 'Delete' && S.sel.added) { o.setVisible(false); S.sel.removed = true; select(null); }
     draw();
@@ -320,7 +320,8 @@ function save() {
             rec.inFrontOf = others.filter(q => q.depth < o.depth).map(q => (q === s.player ? 'HER' : identify(q).label));
             rec.behind = others.filter(q => q.depth > o.depth).map(q => (q === s.player ? 'HER' : identify(q).label));
         }
-        if (it.added) Object.assign(rec, { src: it.src, flip: !!o.flipX, front: !!it.front, removed: !!it.removed });
+        if (it.added || !!o.flipX !== it.flip0) rec.flip = !!o.flipX;
+        if (it.added) Object.assign(rec, { src: it.src, front: !!it.front, removed: !!it.removed });
         if (it.drawing) {
             rec.png = `${it.id}.png`;
             rec.w = o.frame.width;
@@ -349,7 +350,7 @@ function panel() {
     const moved = S.items.filter(q => q.added || q.obj.x !== q.x0 || q.obj.y !== q.y0 || q.obj.depth !== q.depth0).length;
     d.innerHTML = `
       <b>Placement editor</b> ${S.on ? '<span style="color:#ffe14d">EDITING (game paused)</span>' : '(Tab to edit)'}<br>
-      <small>click: select &middot; drag/arrows: move (Shift 8 px) &middot; [ ]: behind / in front &middot; F: flip a new thing &middot; Del: remove a new thing
+      <small>click: select &middot; drag/arrows: move (Shift 8 px) &middot; [ ]: behind / in front &middot; F: mirror &middot; Del: remove a new thing
       &middot; right-drag or WASD: pan &middot; wheel: zoom &middot; Tab: back to play</small>
       <hr>${sel ? `<b>${sel.label}</b><br>${pos}<br><b>Layers here</b>, front to back
         <button id="ed-fwd" title="]">in front of the next</button> <button id="ed-back" title="[">behind the next</button>
