@@ -2739,7 +2739,13 @@ export class Sparker {
 // `solo`), then the blast sweeps the floor forward of him from `z1` to `z0` (`burst`), drawn as waves rolling along the
 // floor; in it, on her feet or low, she is blown back (31, her gag `blast`). His cable's floor run (`trip`, px) trips her
 // when she runs onto it (30, her built trip). A load is spilt. Drawn only while she is on its deck, inside.
-const WASH_WALL = 0x1f3b35, WASH = 0.2;          // the Windjammer's wall (tools/build_ship_map.py), the place's 20%
+// (He, his amp and his cable washed 10% toward the wash's own cream, src/highlight.js's WALL: the user, 2026-12-01, "he,
+// the cable, and the amp", then "in the middle of before and now"; toward the dark wall they hardly changed.)
+const WASH_WALL = 0xe9dfcc, WASH = 0.1;
+// Her trip over his cable (30): her own trip and lie, carried forward as she goes down so that her feet stay where they
+// met the cable (the user: "the feet should stay at that spot ... she should fall forward. That's how people trip"); in her
+// sheet's frames her feet are 25 px behind her middle once she lies.
+const TRIP_FEET = { 'her-tripfall': [0, 8, 16, 25, 25, 25, 25, 25], 'her-dazed-lie': [25, 25, 25, 25, 25, 25] };
 export class Blaster {
     constructor(world, def) {
         const s = world.scene, D = s.DEPTH;
@@ -2758,6 +2764,19 @@ export class Blaster {
                 .setTint(WASH_WALL).setTintMode(Phaser.TintModes.FILL).setAlpha(WASH)]);
         }
         this.was = null;
+        this.manWash = null;
+    }
+
+    // His wash: a copy of his frame filled with the cream at 10%, kept on him each update.
+    washMan(man) {
+        const s = this.scene, o = man?.sprite;
+        if (!o) return;
+        if (!this.manWash) {
+            this.manWash = s.add.image(o.x, o.y, o.texture.key, o.frame.name).setTint(WASH_WALL).setTintMode(Phaser.TintModes.FILL).setAlpha(WASH);
+            this.world.add([this.manWash]);
+        }
+        this.manWash.setTexture(o.texture.key, o.frame.name).setOrigin(o.originX, o.originY).setPosition(o.x, o.y)
+            .setFlipX(o.flipX).setDepth(o.depth + 0.0005).setVisible(o.visible);
     }
 
     phase(time) {
@@ -2772,6 +2791,7 @@ export class Blaster {
         const man = this.world.people.byId[d.line];
         // His solo over his riff, from his lean back to the blast's end (the standing line plays `idleOverride`).
         if (man) man.idleOverride = ph === 'play' ? null : 'solo';
+        this.washMan(man);
         const near = Math.abs(p.x - d.x) < 800 && s.route === 'inside' && Math.abs(p.y - d.y) <= 72;
         if (ph !== this.was && near && ph === 'burst') sfx.at(d.x, d.y).gust(d.burst);
         this.was = ph;
@@ -2790,7 +2810,8 @@ export class Blaster {
         if (onFloor && p.x >= d.trip[0] && p.x <= d.trip[1] && Math.abs(p.body.velocity.x) > 30) {
             this.hitAt = time + 1500;
             if (this.world.carry) return this.world.carryBox.spill(p.x, false, 'cable');
-            return s.scareContact(p.x - Math.sign(p.body.velocity.x) * 10, 'cable', { vx: 0, dir: Math.sign(p.body.velocity.x) });
+            const dir = Math.sign(p.body.velocity.x);
+            return s.scareContact(p.x - dir * 10, 'cable', { vx: 0, dir, ride: this.tripRide(dir) });
         }
     }
 
@@ -2806,6 +2827,35 @@ export class Blaster {
                 g.fillStyle(y % 3 ? 0xfff0d8 : 0xffffff, a).fillRect(Math.round(x0 - bow), d.y - y, 1, 1);
             }
         }
+    }
+
+    // Her trip over his cable (`thingGag`): her own trip, then lying dazed, facing the way she ran, her picture carried
+    // forward frame by frame (`TRIP_FEET`) so that her feet stay on the spot; drawn 1 px under her foot, 2 once she lies,
+    // as her built falls are.
+    tripRide(dir) {
+        const s = this.scene, g = GAGS.cableTrip;
+        let pic = null;
+        return {
+            play: (done) => {
+                const p = s.player, x0 = p.x, y0 = p.y;
+                pic = s.add.sprite(x0, y0 + 1, 'her').setOrigin(0.5, 1).setFlipX(dir < 0).setDepth(p.depth);
+                s.worldLayer.add(pic);
+                pic.on('animationupdate', (a, f) => {
+                    const k = TRIP_FEET[a.key]?.[f.index - 1] ?? 25;
+                    pic.x = x0 + dir * k;
+                    pic.y = y0 + (k >= 25 ? 2 : 1);
+                });
+                pic.play('her-tripfall');
+                pic.once('animationcomplete-her-tripfall', () => {
+                    pic.play('her-dazed-lie');
+                    s.time.delayedCall(g.dazedMs, done);
+                });
+            },
+            show: () => {
+                pic?.destroy();
+                pic = null;
+            },
+        };
     }
 
     // Her gag (`thingGag`): her own clip where she stands, pushed back from him over its first frames, then her plain

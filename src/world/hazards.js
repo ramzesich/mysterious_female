@@ -754,8 +754,9 @@ export class Queue {
             P.place(p);
             // (`pass`: never in her way, she passes in front: the Windjammer's guitarist, whose blast and cable are the
             // hazards there; the user, 2026-12-01: "Does he also bump me? That isn't supposed to happen". Out of her way,
-            // so washed as the place by the people's rule: "he, the cable, and the amp".)
-            if (d.pass) { p.blocking = false; continue; }
+            // so washed: "he, the cable, and the amp", then "in the middle of before and now", 10%, by the Blaster's own
+            // copy of him; so no `blocking`, and the people's rule leaves him be.)
+            if (d.pass) { p.blocking = undefined; continue; }
             p.blocking = !p.aside;
             this.hold(p, time);
         }
