@@ -17,6 +17,28 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
 
+    def do_POST(self):
+        """The placement editor's Save (src/editor.js, `?edit`; the user, 2026-12-01): its placements and drawings into
+        docs/editor/<stamp>/, nothing else. Any other POST is refused."""
+        if self.path != "/editor/save":
+            self.send_error(404)
+            return
+        import base64
+        import json
+        import time
+        body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+        out = ROOT / "docs" / "editor" / time.strftime("%Y-%m-%d-%H%M%S")
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "placements.json").write_text(json.dumps(body["placements"], indent=1), encoding="utf8")
+        for name, data in body.get("pngs", {}).items():
+            (out / Path(name).name).write_bytes(base64.b64decode(data.split(",", 1)[1]))
+        msg = f"saved to docs/editor/{out.name}/ ({len(body['placements']['items'])} items)".encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", str(len(msg)))
+        self.end_headers()
+        self.wfile.write(msg)
+
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000

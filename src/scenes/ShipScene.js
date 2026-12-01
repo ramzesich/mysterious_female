@@ -145,6 +145,9 @@ export class ShipScene extends Phaser.Scene {
         rumbleWith(this.controls);
         this.worldLayer = this.add.layer();
         this.uiLayer = this.add.layer();
+        // The placement editor, only with `?edit` in the link (src/editor.js; the user, 2026-12-01): nothing of it runs
+        // otherwise, and it never writes the game's data.
+        if (new URLSearchParams(location.search).has('edit')) import('../editor.js').then(m => m.attach(this));
         this.DEPTH = DEPTH;
         // The gags' own sounds, on their clips' frames (`GAGS[...].sounds`, §3 1.3): any sprite of
         // the gag sheets, while the gag of her last hit plays. (Before the world, which makes some.)
