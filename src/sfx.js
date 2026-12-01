@@ -538,6 +538,23 @@ const people = {
     toot: () => tone(440, 0.3, { type: 'sawtooth', path: [[0, 400], [0.15, 470], [1, 455]], vol: 0.06, lp: 2200, lq: 3, attack: 0.02, release: 0.05 }),
     // Wedding bells: two, ringing on.
     bells: () => { bell(659, 1.8, 0.07, 0, [0.5, 1, 1.19, 1.5, 2, 2.51]); bell(523, 2, 0.07, 0.32, [0.5, 1, 1.19, 1.5, 2, 2.51]); bell(784, 1.6, 0.06, 0.64, [0.5, 1, 1.19, 1.5, 2, 2.51]); },
+    // The Windjammer's blues guitarist (deck 6): his riff, a shuffle in E on an electric guitar (root and fifth, root and
+    // sixth, swung), about 2.4 s, played again while he plays.
+    bluesRiff: () => {
+        const g = (m, t, d) => { tone(hz(m), d, { type: 'sawtooth', vol: 0.034, lp: 1500, lq: 1.5, attack: 0.008, release: 0.06, t });
+                                 tone(hz(m) * 1.003, d, { type: 'square', vol: 0.012, lp: 1100, attack: 0.008, release: 0.06, t }); };
+        [0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1].forEach((t, i) => {
+            const sixth = i % 2 === 1, swing = 0.2;
+            for (const m of [40, sixth ? 49 : 47]) { g(m, t, swing); g(m, t + swing, 0.09); }
+        });
+        tone(hz(52), 0.25, { type: 'sawtooth', vol: 0.03, lp: 1800, t: 2.1, path: [[0, hz(52)], [0.5, hz(53)], [1, hz(52)]] });
+    },
+    // His solo as he bends back: a long wailing note bent up a tone with a slow vibrato, then a fall, `s` seconds.
+    bluesSolo: (s = 2.2) => {
+        tone(hz(71), s, { type: 'sawtooth', vol: 0.05, lp: 2600, lq: 2, attack: 0.03, release: 0.25, vib: [5.5, 9],
+                          path: [[0, hz(71)], [0.12, hz(73)], [0.7, hz(73)], [0.85, hz(71)], [1, hz(67)]] });
+        tone(hz(59), s * 0.9, { type: 'square', vol: 0.014, lp: 1400, attack: 0.05, release: 0.3 });
+    },
     // The piano in the atrium: note `n` of the tune she picks out.
     piano: (n = 0) => {
         const f = hz([64, 67, 72, 71, 67, 69, 65, 67, 64, 62, 60, 64, 67, 72, 74, 72][n % 16]);

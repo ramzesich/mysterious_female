@@ -2795,7 +2795,15 @@ export class Blaster {
         const near = Math.abs(p.x - d.x) < 800 && s.route === 'inside' && Math.abs(p.y - d.y) <= 72;
         // (The blast's sound as soon as he bends back, the tell's start: the user, 2026-12-01, "Make the sound blast earlier,
         // as soon as he bends back".)
-        if (ph !== this.was && near && ph === 'tell') sfx.at(d.x, d.y).gust(d.tell + d.burst);
+        if (ph !== this.was && near && ph === 'tell') {
+            sfx.at(d.x, d.y).gust(d.tell + d.burst);
+            sfx.at(d.x, d.y).bluesSolo(d.tell + d.burst);
+        }
+        // (His riff while he plays, again every 2.4 s, its length: never a sound each frame.)
+        if (near && ph === 'play' && time >= (this.riffAt ?? 0) && d.period - d.tell - d.burst - t > 1.0) {
+            this.riffAt = time + 2400;
+            sfx.at(d.x, d.y).bluesRiff();
+        }
         this.was = ph;
         this.g.clear();
         if (!near) return;
