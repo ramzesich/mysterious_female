@@ -49,7 +49,8 @@ def main():
         # armchairs, but they should obscure the table, as now" (each armchair's own picture again over its sitter: the
         # game's `cover`); "The guitarist and the amp: bring them in front of the floor" (the floor is at 6, the
         # background pieces under it at 3.1: they go to 8, the props', in front of the floor and behind her at 9).
-        LAYERS = {"guitarist": 8, "amp": 8, "audience: burgundy man": 3.101, "guest in coral": 3.101}
+        # (The amp back at its saved depth, behind the floor's edge: the user, "Ok, the amp layering fix: reverse it. Others look good".)
+        LAYERS = {"guitarist": 8, "audience: burgundy man": 3.101, "guest in coral": 3.101}
         for it in items:
             if it["id"] in LAYERS:
                 b.eval(f"{S}.worldLayer.list.find(q => q.texture && q.texture.key === {json.dumps('take:' + it['id'])}).setDepth({LAYERS[it['id']]})")
