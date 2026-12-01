@@ -63,7 +63,14 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-01, saved when the user had to turn the computer off):** the six checks done and
+**Where step 5 stands (2026-12-01, the day's end):** the Windjammer (the guitarist, his blast and cable, his audience,
+the bar 0.5 m forward) **built, played and approved**; his two sounds made, **to be heard by the user** (the soundboard and
+`?play&at=guitar6`); her trips elsewhere made as the cable's. **Next:** the rest of deck 6's preview, checked by the
+method's table (its fixes already in `docs/part-11-round-3/deck6_preview.py`; the Windjammer's N2 dropped: the barmaid
+stays behind her bar), shown once; then its build and the play. The placement editor (`?edit`) is there for any
+placement the user wants to make; its pen still breaks off mid-stroke.
+
+**Earlier the same day (saved when the user had to turn the computer off):** the six checks done and
 answered (1 and 2 obstacles, 3 and 4 kept, the painting mended in `src/world/movers.js`: committed, not yet played by the
 user); the roughs and the choices done (binoculars on the rail at 117.2 m, a guest seated); the art made (225
 generations, `assets/source/people/tries-deck6/README.md`), the preview shown, then checked by the method's table on the
@@ -772,6 +779,31 @@ time:
   its top panel through the second plug. **"Good!"**, then its floor run lifted 2 px, then **"1 px more"** (3 px over the
   first). **"So, this bottom part is where she trips"**: x 7406 to 7423 (about 144.3 to 144.65 m), her built trip; a hop
   clears it. To measure at the build: from forward a hop over him may land on it.
+
+### Step 5: the Windjammer built, played and approved (2026-12-01)
+
+- **Built** from the user's placements (docs/editor/take-windjammer): the guitarist a standing line of one (`QUEUES`
+  `haz_guitar_6`, `idle` his riff `play`, `fed` turn, `pass`), his clock, amp and cable (`BLASTS`, `Blaster` in
+  src/world/movers.js: every 6 s his lean back, `solo`, 1 s, then the blast's waves over 142.0 to 144.1 m, 1.2 s; in it
+  under 40 px she is blown back, 31, her new gag `blast`; the cable's floor run, x 7406 to 7423, run onto, 30); his
+  audience four `PEOPLE` (`amb_wj_burgundy`, `amb_wj_guest` with the club chairs as `cover`, the aft one mirrored: a
+  cover's fourth field; `amb_wj_beer`, `amb_wj_wine`); a start place `guitar6`. Checked: the take and the build compared
+  pixel by pixel; the hops (44 to 84 px short clear him and his cable both ways); `check_layers.py` 5 6 7: 0; overlaps 0.
+- **The user's play and fixes:** "Once again, when she sits down as part of the gag, she has to be at the same ground
+  level" (her blast's seat 3 px down as the shock's: row 1280); "Does he also bump me? That isn't supposed to happen"
+  (`pass`: she passes in front); "he, the cable, and the amp" (all three washed; I first read it the other way round);
+  "That's too much of a wash on him. Let's make it in the middle" (10%), "The cable and the amp look less washed" (I had
+  washed them toward the wall's dark green; the people's wash is toward src/highlight.js's cream `WALL`: all three 10%
+  toward it by the Blaster's own copies, he out of the people's rule); "When she trips ... the feet should stay at that
+  spot ... she should fall forward. That's how people trip" (`cableTrip`, `TRIP_FEET`); "Make the sound blast earlier,
+  as soon as he bends back"; "She is supposed to face the same direction during the gag". Then **"All approved."**
+- **"Check the trips in other cases in the game and how she falls. If needed, correct them in the same way"**: her
+  general belly fall of a trip (the dog's lead 2, the trolley at her back 10e, a roller 25a) now carries her forward as
+  she goes down, her feet kept where they were caught (`sitDown`, `TRIP_FEET`, stopped short of a wall or door); the tray
+  trolley's own clip (10c) left as approved: she tumbles over it. `mishaps`, `region1`, `deck4`, `loads` pass.
+- **His sounds** (the user: "did we add the sounds for both his music and the solo?"; "I will test it tomorrow"):
+  `bluesRiff` (a shuffle in E, 2.37 s, again while he plays) and `bluesSolo` (a bent wail, his tell and blast's length,
+  with the gust); `check_sound.py` within bounds, the `sound` playtest passes. **Not heard by the user yet.**
 
 ### Step 3, the first build (2026-11-29)
 

@@ -6238,3 +6238,18 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - **Written:** `docs/people-rules.md` (A to G, 28 rules: the tangerine's reactions, the eating clip, the fruit in the
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
+
+## Deck 6's step (5): the checks, the editor, the Windjammer (2026-12-01, branch `fill-ship`)
+
+- The six checks of deck 6's standing people: the photographer and the model ship's guest made obstacles (built with the
+  step), the couple and the DJ kept as they are; the gallery painting hitting her through deck 7's floor mended.
+- The roughs and the art (225 generations); the preview then checked by the method's table on the user's word ("Don't we
+  have a method for analyzing the visual problems?").
+- **The Windjammer's blues guitarist**, the user's own idea, asked about point by point ("You didn't even ask me, what kind of
+  a guitar, what does he look like, where does he go"): electric, bald, middle-aged audience, between the bar and the sofa,
+  her blast gag (31) and his cable's trip (30); the bar moved 0.5 m forward; the barmaid's round dropped.
+- **The placement editor** (the user's request, `src/editor.js`, only with `?edit`): the user placed him, his amp and his
+  audience themselves; the cable then drawn by rule as described. Rules added: the hull and the dims checked after every
+  layering change (the method's table, row 44).
+- Built, fixed in play (seat level, no bump, the wash 10% toward the wash's cream, the trip's feet, the sound's moment,
+  her facing) and **approved**; her other trips (2, 10e, 25a) made the same; his riff and solo sounds made, to be heard.
