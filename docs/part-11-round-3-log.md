@@ -646,6 +646,57 @@ than 42 px up; with a load within 62 px they turn their back and she passes; her
   (behind it now, his head over the counter; the desk's flags cross his face: he goes a little aft in the build); the
   rolling thing was hidden behind her (shot from further forward).
 
+### Step 5: deck 6's standing people, the six checks (2026-12-01; nothing of it built)
+
+Tried in the running game as deck 5's were (`docs/part-11-round-3/deck6_standing.py`: each replaced in the page by a
+standing line of one, `stand`, `bounce`; the pills for a load; from the lunch on). **Who stands in her lane on deck 6**
+(`tools/shoot_people.py`): the couple at the atrium's rail (`amb_couple_6_her` 84.29 m, `amb_couple_6_him` 85.21 m, from
+the lunch on), the DJ (121.29 m, behind his booth, the fog machine a solid at its front, 120.06 m), the Photo Studio's
+photographer (`amb_photog_2`, 135.46 m), the model ship's guest (148.29 m). Not in it: the surfer (sat at his desk), the
+barmaid (behind her bar; N2 makes her a walker), the audience (sat), the librarian (the story's). All four have a back view.
+
+- **The photographer:** alone, 10 of 15 take-offs clear him each way (40 to 76 px short; nearer, 10f), as anyone.
+  The flash (132.45 to 134.75 m) leaves her 51 px or more short of him going aft: all four places it can catch her, she
+  goes on and clears him; going forward she lands in its zone (134.0 to 134.7 m) and goes on. **The door across the deck
+  at 136.0 m is 26 px aft of him (shut in play):** going forward she stops at its face 44 px from him, E, and a jump from
+  there or from up to 80 px back clears him (past 100 px back the door shuts again); going aft she clears him and lands
+  between him and the shut door (135.8 m), no hit, and opens it. The pills pass him both ways in 1.8 s.
+- **The model ship's guest:** alone, 10 of 15 each way. Going forward the gallery's browsers (150.3 m on, held as built)
+  stand in her run-up; the door at 150.0 m is 1.7 m aft of him, room for a run from it. Going forward she lands about
+  147.5 to 148 m: N2's walk (to 147.5 m) ends there, to be looked at when N2 is built. The pills pass both ways.
+- **The couple, 44 px apart:** one hop over both clears 1 of 20 take-offs each way; two hops in a row only from a first
+  take-off 42 px short (she lands between them): 7 of 25 each way. As they stand they are a wall. The pills pass both
+  ways. The door across the deck at 82.0 m is 2.3 m forward of her.
+- **The DJ:** going aft she meets the fog machine first, and over it she lands on him: 0 of 25 pairs of take-offs.
+  Going forward 22 of 25, but with the fog on a hop over him lands in the puff (17). The pills: the fog's puff catches
+  her (17), or the machine stops her (a solid), as today with no one made an obstacle.
+- **Found on the way, a fault in approved code:** deck 7's painting (`GalleryPainting`, carried 134.2 to 145.5 m) hits
+  her through the floor: its test lets her be 100 px off its floor, and deck 6 is 144 px under it, so a jump on deck 6
+  under it (her feet over 44 px up) plays scenario 28. Seen in the sweeps over the photographer (64 to 76 px take-offs).
+  Not mended: the user's word first.
+- **The user's answers** (2026-12-01, shown numbered: `deck6_standing_shots.py`): "1. Obstacle 2. Obstacle 3. Keep them as
+  they are 4. Keep him as he is 5. Fix". **5 mended:** `GalleryPainting` meets her only on its own deck (her feet not
+  under its floor); the same jump lands with no mishap; `region3.painting` passes. **1 and 2** are built with deck 6's
+  build, after the preview: each a standing line of one, and, with their hands free, each eats a tangerine (an eating
+  clip each by `docs/people-rules.md` B, shown as a GIF in the preview). Then asked: "What about others on this floor?"
+
+### Step 5: deck 6's roughs and the user's choices (2026-12-01)
+
+The walk looked at in the running game (`tools/walk.py strip 6 117 250`, `docs/part-11-round-3/deck6_prom_strip.py` for
+the promenade) and every new thing roughed at its size and place, the new people and the new gag moving as flat shapes
+(`docs/part-11-round-3/deck6_roughs.py`; `docs/part-11-round-3/deck6/`: `roughs-inside.png`, `roughs-promenade.png`,
+`n2-barmaid.gif`, `33-gallery.gif`, `60-dust-sneeze.gif`, `59-assistant.gif`, `n3-usher.gif`, `75-deckhand.gif`,
+`76-newspaper.gif`, `77-walkers.gif`). All at the plan's metres; none moved. Found in the look: the Windjammer's two
+tables are the armchairs' (139.6 m) and the lamp table by the sofa (147.6 m, 0.7 m from the model ship's guest); the
+promenade's forward end is covered from 116 m, she shows only in its window bays, and it ends at 100.9 m with nothing.
+
+**The user's choices:** "This is too much text. Are there any questions to me?" Asked two: the forward end, **"Something
+of interest"**, then of three (a look-out, a deck chair, binoculars) **"Binoculars on a ledge"**: a crew pair left on
+the ledge at the end, E, she looks through them, a close-up of the view (generated). The barmaid's empty tables:
+**"Seat a guest"**: at the armchairs' table (the other stands by the model ship's guest). The rest as the plan and the
+roughs have it (the walkers 24 px apart, one hop; new people generated; the usher from the cast's `stewardess` if she
+reads as one). Next: the art, then the preview of it.
+
 ### Step 3, the first build (2026-11-29)
 
 - **Those who stand in her way** (`QUEUES`, each a standing line of one: `stand`, `bounce`): `haz_photo_5` (the
