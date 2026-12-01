@@ -117,7 +117,7 @@ export class People {
         // (Kept as `coverPics`: a scene that gets them up hides them, her husband standing up from his chair.)
         p.coverPics = [];
         for (const c of def.cover ?? []) {
-            const img = s.add.image(c.x, def.y - (c.dy ?? 0), 'shipart', c.frame).setOrigin(0.5, 1).setDepth(depth + 0.005);
+            const img = s.add.image(c.x, def.y - (c.dy ?? 0), 'shipart', c.frame).setOrigin(0.5, 1).setDepth(depth + 0.005).setFlipX(!!c.flip);
             this.world.add([img]);
             p.coverPics.push(img);
         }

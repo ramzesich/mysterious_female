@@ -347,6 +347,15 @@ CAST = {
     "pj_boy": ("", {"throw": 10, "duck": 10, "cheer": 10}, {"scale": 0.72, "canvas": True}),
     "pj_girl": ("", {"throw": 10, "duck": 10, "cheer": 10}, {"scale": 0.72, "canvas": True}),
     "electrician": ("", {"work": 8, "flinch": 10}, {"wash": 0.2}),
+    # Deck 6's Windjammer (part 11's third round, step 5; the user's guitarist, 2026-12-01: "Middle-aged bald man, playing
+    # hard blues solos on his guitar. In front of a middle-aged audience, sitting in their armchairs or a sofa"): him, his
+    # riff (`play`, his idle) and his lean back into the solo (`solo`, the tell), PixMiniMax from his stand; his audience,
+    # edits of the theatre's chairless sitters (assets/source/people/tries-deck6/README.md has the jobs).
+    "guitarist": ("2a246b7d-5762-4f22-afec-51cc9540665c", {"play": 7, "solo": 6}, {}),
+    "wj_guest": ("", {}, {}),
+    "wj_burgundy": ("", {}, {}),
+    "wj_wine": ("", {}, {}),
+    "wj_beer": ("", {}, {}),
     "housekeeper": ("", {"run": 14}, {}),
     "splash_runner": ("46e5e7a8-ce29-4f92-823b-ff7bfb953977", {"run": 12, "freeze": 8}, {"scale": 0.72, "canvas": True}),
 }

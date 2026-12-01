@@ -9,7 +9,7 @@ import json
 
 import build_ship_map as B
 from wash_levels import frame as wash_frame
-from population import (DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, WADES)
+from population import (BLASTS, DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, WADES)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -251,7 +251,8 @@ def build_world():
         if "carry" in d:
             e["carry"] = [dict(frame=f, dx=dx, dy=dy, front=front) for f, dx, dy, front in d["carry"]]
         if "cover" in d:
-            e["cover"] = [dict(frame=f, x=spot(d["at"][0], m)[0], dy=dy) for f, m, dy in d["cover"]]
+            # (A fourth field mirrors the piece: the Windjammer's aft club chair, 2026-12-01.)
+            e["cover"] = [dict(frame=f, x=spot(d["at"][0], m)[0], dy=dy, flip=bool(fl and fl[0])) for f, m, dy, *fl in d["cover"]]
         if "under" in d:
             e["under"] = d["under"]
         # (The waiter's tables: each table's middle and the way he faces it there; `hold`: the clip whose first frame he
@@ -357,6 +358,12 @@ def build_world():
         ents.append(dict(kind="sparker", id=sid, x=round(B.exact_x(sp["at"])), y=y, route="inside", left=round(B.exact_x(sp["board"])),
                          top=y - sp["top"], z0=B.exact_x(sp["z"][0]), z1=B.exact_x(sp["z"][1]), tell=sp["tell"], burst=sp["burst"],
                          period=sp["period"], offset=sp["offset"], clear=[B.exact_x(m) for m in sp["clear"]]))
+    # (Deck 6's blues guitarist's solo and cable, src/world/movers.js `Blaster`.)
+    for bid, bl in BLASTS.items():
+        y = B.floor_y(bl["deck"])
+        ents.append(dict(kind="blaster", id=bid, x=B.exact_x(bl["at"]), y=y, route="inside", line=bl["line"], amp=list(bl["amp"]),
+                         cable=list(bl["cable"]), z0=B.exact_x(bl["zone"][0]), z1=B.exact_x(bl["zone"][1]), trip=list(bl["trip"]),
+                         tell=bl["tell"], burst=bl["burst"], period=bl["period"], offset=bl["offset"]))
     # (Deck 4's fill, 44: the pillow fight, Splash Academy's lob between two doorways, src/world/splash.js.)
     for sid, sg in SIEGES.items():
         xs = [B.exact_x(m) for m in sg["at"]]

@@ -66,6 +66,8 @@ const PICK = {
     painting: () => '28',
     // Deck 4's electrician's discharge (46): her shock.
     sparks: () => '29',
+    blast: () => '31',          // deck 6's guitarist's solo: blown back
+    cable: () => '30',          // his cable's floor run: tripped
     // Deck 4's housekeeper running (47), the jogger's rule without his apology: head on the spin, at her back the shove,
     // she into the housekeeper's back the bounce.
     runner: f => !f.front ? '9e' : f.faces ? '9a' : '9d',

@@ -534,6 +534,8 @@ export const MISHAPS = {
     towels: {},             // the towel stack
     flare: { mark: 'soot' },    // Teppanyaki's flares
     sparks: {},             // deck 4's electrician's power board, its discharge (46)
+    blast: {},              // deck 6's blues guitarist's solo, its blast (the user's, 2026-12-01)
+    cable: {},              // his cable's floor run
     runner: {},             // deck 4's housekeeper in a hurry (47)
     railgull: {},           // the gulls on the balcony rails
     funnelgull: {},         // the funnel's gulls, on the stairway
@@ -632,6 +634,10 @@ export const MISHAP_SCENES = {
     // Deck 4's electrician's board (46; the user, 2026-11-30: "we're struck with electricity (new gag)"): her shock, stiff
     // and trembling, flickering electric blue, down to sit with her hair frizzed and smoking (`Sparker.ride`).
     '29': { word: 'zapped', react: 'yelp', down: 'sit', gag: 'shock' },
+    // Deck 6's blues guitarist (the user, 2026-12-01: "She's blown back by his solo, and also she can trip over his
+    // cable"): his cable run onto, her built trip and fall (as 10e); his solo's blast, her own clip `blast`.
+    '30': { word: 'tripped', react: 'stumble', down: 'belly', downMs: 1200 },
+    '31': { word: 'blasted', react: 'reel', down: 'sit', gag: 'blast' },
     // Deck 4's housekeeper run into from behind (47; "gag should be appropriate (running NPC's)"): the jogger's shove onto
     // her belly (9c), and she runs on (no apology: she is in a hurry); head on she spins (9a), into her back she bounces (9d).
     '9e': { word: 'bumped', react: 'stumble', down: 'belly', gag: 'lightShoved' },
@@ -766,6 +772,12 @@ export const GAGS = {
     // she sits down, move her two pixels down"); her dizzy loop `dazedMs` before her checkpoint.
     // (3 px since 2026-11-30, the user: "when sitting down, shift her one pixel down (all the sit-down gags should end at
     // the same ground level)".)
+    // Her blast (31): pushed `back` px from him over the clip's first frames, then her plain dazed sit. Seated at the
+    // ground level of her other sits (the user, 2026-12-01: "when she sits down as part of the gag, she has to be at the
+    // same ground level as in the rest of the cases"): her seat row (the lowest 10 px wide) 1 px under the floor line,
+    // as the shock's: the clip's seated frames (from 11) have it on their cell's row 109 of 112, as the shock's, so 3 px;
+    // her plain dazed sit on row 81 of 84, so 3 px, as the pillow's `sink`.
+    blast: { holdMs: 200, dazedMs: 1600, back: 40, sits: { 'gag-blast': [11, 3], 'her-dazed-sit-plain': [0, 3] } },
     shock: { holdMs: 200, dazedMs: 1600, sits: { 'gag-shock': [14, 3], 'gag-shock-dazed': [0, 3] }, sounds: { 'gag-shock': { 2: 'yelp' } } },
     flare: { holdMs: 1000, slideMs: 260, back: 44, coverMs: 360, clearMs: 600, holdSootMs: 300, coughAtMs: 330 },
     // A funnel gull's swoop on the stairway (21): from the step's corner nearest her she sits down hard,

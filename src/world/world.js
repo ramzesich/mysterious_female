@@ -13,7 +13,7 @@ import { People } from './people.js';
 import { Carry, LOADS } from './carry.js';
 import { Story } from './story.js';
 import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
-import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout } from './movers.js';
+import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout } from './movers.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
@@ -1504,6 +1504,9 @@ export class World {
                 break;
             case 'sparker':
                 this.movers.push(new Sparker(this, e));
+                break;
+            case 'blaster':
+                this.movers.push(new Blaster(this, e));
                 break;
             case 'hurry':
                 this.movers.push(new Hurry(this, e));

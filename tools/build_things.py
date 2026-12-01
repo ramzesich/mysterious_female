@@ -166,6 +166,7 @@ OWN_COLOURS |= {"pillow-pair"}
 WHEEL = {f"cheese-wheel-{i:02d}" for i in range(16)}
 OWN_COLOURS |= WHEEL
 OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}
+OWN_COLOURS |= {"guitar-amp", "guitar-cable"}     # (deck 6's Windjammer, the guitarist's, 2026-12-01)
 OWN_COLOURS |= {"garment-rail", "garment-rail-clothes", "skateboard", "pj-pillow", "power-board"}     # (deck 4's fill, 43 and 48, 2026-11-30)     # (`rc-car` is Bumbot's own toy car, a thing to find)
 # Pictures kept on their whole canvas, not trimmed to what is drawn: the half of a thing drawn behind her that must stand
 # where its front half stands (the fort's tunnel openings' dark, `pillow-fort-back`, and the fort itself, cut to one box: 2026-11-27).

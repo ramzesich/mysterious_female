@@ -522,6 +522,18 @@ PEOPLE = {
     "amb_barman_wj": dict(at=(6, 142.1), who="barmaid", face=-1, idle="idle", layer="back",
                           cover=[("bar-counter-bg", 142.1, 0), ("tan-bar-stool-bg", 142.1, 0)]),
     "amb_model_ship": dict(hear="♥", at=(6, 148.3), who="modelguest", face=1, idle="idle", layer="back"),
+    # The blues guitarist's audience (part 11's third round, step 5; the user's guitarist, 2026-12-01: "In front of a
+    # middle-aged audience, sitting in their armchairs or a sofa"), placed by the user in the editor (docs/editor/
+    # take-windjammer): the man in burgundy and the guest in coral in the club chairs at the round table, "obscured by
+    # the armchairs, but they should obscure the table" (the chairs drawn again over them; the aft one is the mirrored
+    # chair); on the sofa, facing him, the man with the beer and the lady with the wine in front of him.
+    "amb_wj_burgundy": dict(at=(6, 139.2708), who="wj_burgundy", face=1, layer="back", dy=-1,
+                            cover=[("club-chair-side-bg", 139.125, 0)]),
+    "amb_wj_guest": dict(at=(6, 139.9583), who="wj_guest", face=-1, layer="back",
+                         cover=[("club-chair-side-bg", 140.0833, 0, True)]),
+    "amb_wj_beer": dict(at=(6, 145.7708), who="wj_beer", face=-1, layer="back", dy=-1),
+    "amb_wj_wine": dict(at=(6, 146.25), who="wj_wine", face=-1, layer="back"),
+
     # The Library: she stands behind her desk; her bubble while any book is in her pocket.
     "npc_librarian": dict(hear="own", at=(6, 192.3), who="librarian", face=-1, idle="idle", layer="behind",
                           bubble=("book", "books:held", None, 4)),
@@ -1090,6 +1102,15 @@ WADES = {"haz_rail_4": (4, [137.0, 138.2])}
 HURRIES = {"haz_hurry_4": dict(deck=4, who="housekeeper", a=207.6, b=211.6, v=84, open=0.3, turn=0.3, inside=2.0, over=40, reach=8)}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}
+# Deck 6's blues guitarist's solo (the user, 2026-12-01: "She's blown back by his solo, and also she can trip over his
+# cable"; the blast "On his own clock"; src/world/movers.js `Blaster`): the line he stands in (`line`), his amp at the
+# wall and his cable, each picture's top left in world px as the user placed them (docs/editor/take-windjammer; the cable
+# drawn by rule, docs/part-11-round-3/deck6_cable_rule.py, its floor run 3 px over its first drawing); every `period` s his
+# lean back into the solo (`tell`), then the blast sweeping the floor forward of him (`zone`, m) for `burst` s: in it,
+# blown back (31, her `blast`); his cable's floor run (`trip`, px), run onto: tripped (30). The amp at the background's
+# depth (the user: "the amp layering fix: reverse it"), the cable in front of the floor.
+BLASTS = {"haz_blast_6": dict(deck=6, line="haz_guitar_6_1", at=144.1458, amp=(7425, 1256), cable=(7401, 1252), zone=(142.0, 144.1),
+                              trip=(7406, 7423), tell=1.0, burst=1.2, period=6.0, offset=0.0)}
 SIEGES = {"haz_pillows_4": dict(deck=4, who=["pj_boy", "pj_girl"], at=[151.6, 155.6],
                                 release={"pj_boy": [11, 17, 34], "pj_girl": [12, 17, 35]}, peak=80, flight=1.3, lie=13, lieUp=4,
                                 pillow="pj-pillow", clear=(152.0, 152.5))}
@@ -1191,6 +1212,11 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_cleaner_5": (5, 106.1, 106.3, 0, ["cleaner"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "idle": "mop",
                                                              "until": "region:3"}),
           "haz_host_5": (5, 205.3, 205.5, 0, ["maitre"], {"stand": True, "gaps": [0], "bounce": True, "face": -1}),
+          # Deck 6's blues guitarist (the user, 2026-12-01: "Between bar and sofa", placed by the user in the editor):
+          # in her lane, he bounces her, a hop clears him; his riff his idle; a tangerine: his hands are full, his back
+          # turned (`fed`); 2 px into the floor as placed. His solo's blast and his cable are `BLASTS`.
+          "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "bounce": True, "face": -1,
+                                                                     "idle": "play", "fed": "turn", "dy": -2}),
           # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,
           # over her head she is clear, run into she bounces off, **a load near and she turns her back and lets it
           # by** (F8, the user's play, 2026-11-29: with the cart gone the lunch was walked on and she spilled it every

@@ -2731,6 +2731,104 @@ export class Sparker {
     }
 }
 
+// Deck 6's blues guitarist (part 11's third round, step 5; the user, 2026-12-01: "Middle-aged bald man, playing hard
+// blues solos on his guitar"; "She's blown back by his solo, and also she can trip over his cable"; the blast "On his own
+// clock"; placed by the user in the editor, docs/editor/take-windjammer). He is a standing line of one (`QUEUES`
+// `haz_guitar_6`: he bounces her, his riff his idle); this is his amp at the wall, his cable (drawn by rule as the user
+// described it: tools' deck6_cable_rule.py) and his clock: every `period` s he leans back into a solo (`tell`, his clip
+// `solo`), then the blast sweeps the floor forward of him from `z1` to `z0` (`burst`), drawn as waves rolling along the
+// floor; in it, on her feet or low, she is blown back (31, her gag `blast`). His cable's floor run (`trip`, px) trips her
+// when she runs onto it (30, her built trip). A load is spilt. Drawn only while she is on its deck, inside.
+export class Blaster {
+    constructor(world, def) {
+        const s = world.scene, D = s.DEPTH;
+        this.world = world;
+        this.scene = s;
+        this.def = def;             // { x: him, y, line, amp: [x, y], cable: [x, y], z0, z1, trip: [x0, x1], period, tell, burst, offset }
+        // (The amp at the background's depth, behind the floor's edge; the cable in front of the floor: the user's layering.)
+        this.amp = s.add.image(def.amp[0], def.amp[1], 'things', 'guitar-amp').setOrigin(0, 0).setDepth(D.decor + 0.1);
+        this.cable = s.add.image(def.cable[0], def.cable[1], 'things', 'guitar-cable').setOrigin(0, 0).setDepth(D.props + 0.01);
+        this.g = s.add.graphics().setDepth(D.player + 0.05);
+        world.add([this.amp, this.cable, this.g]);
+        this.was = null;
+    }
+
+    phase(time) {
+        const d = this.def, t = ((time / 1000 + d.offset) % d.period + d.period) % d.period;
+        return t < d.period - d.tell - d.burst ? ['play', t] : t < d.period - d.burst ? ['tell', t - (d.period - d.tell - d.burst)]
+            : ['burst', t - (d.period - d.burst)];
+    }
+
+    update(dt, time) {
+        const s = this.scene, d = this.def, p = s.player;
+        const [ph, t] = this.phase(time);
+        const man = this.world.people.byId[d.line];
+        // His solo over his riff, from his lean back to the blast's end (the standing line plays `idleOverride`).
+        if (man) man.idleOverride = ph === 'play' ? null : 'solo';
+        const near = Math.abs(p.x - d.x) < 800 && s.route === 'inside' && Math.abs(p.y - d.y) <= 72;
+        if (ph !== this.was && near && ph === 'burst') sfx.at(d.x, d.y).gust(d.burst);
+        this.was = ph;
+        this.g.clear();
+        if (!near) return;
+        if (ph === 'burst') this.waves(t / d.burst);
+        if (s.mode !== 'play' || time < (this.hitAt ?? 0)) return;
+        const onFloor = Math.abs(p.y - d.y) <= 2 && (p.body.blocked.down || p.body.touching.down);
+        // In the blast, on her feet or low: blown back (over 40 px up, its waves pass under her).
+        if (ph === 'burst' && p.x >= d.z0 && p.x <= d.z1 && d.y - p.y < 40) {
+            this.hitAt = time + 1500;
+            if (this.world.carry) return this.world.carryBox.spill(p.x, false, 'blast');
+            return s.scareContact(d.x, 'blast', { ride: this.ride() });
+        }
+        // His cable's floor run, run onto: tripped.
+        if (onFloor && p.x >= d.trip[0] && p.x <= d.trip[1] && Math.abs(p.body.velocity.x) > 30) {
+            this.hitAt = time + 1500;
+            if (this.world.carry) return this.world.carryBox.spill(p.x, false, 'cable');
+            return s.scareContact(p.x - Math.sign(p.body.velocity.x) * 10, 'cable', { vx: 0, dir: Math.sign(p.body.velocity.x) });
+        }
+    }
+
+    // The blast: waves rolling forward along the floor from him, each a pale arc bowed forward, thinning as it goes.
+    waves(k) {
+        const g = this.g, d = this.def, span = d.z1 - d.z0;
+        for (let i = 0; i < 5; i++) {
+            const r = k * 1.4 - i * 0.12;
+            if (r < 0 || r > 1) continue;
+            const x0 = d.z1 - r * span, a = 0.85 * (1 - r);
+            for (let y = 2; y <= 44; y++) {
+                const bow = Math.round(6 * Math.sin(Math.PI * (y - 2) / 42));
+                g.fillStyle(y % 3 ? 0xfff0d8 : 0xffffff, a).fillRect(Math.round(x0 - bow), d.y - y, 1, 1);
+            }
+        }
+    }
+
+    // Her gag (`thingGag`): her own clip where she stands, pushed back from him over its first frames, then her plain
+    // dazed sit; `done` after `GAGS.blast.dazedMs`.
+    ride() {
+        const s = this.scene, d = this.def, g = GAGS.blast;
+        let pic = null;
+        return {
+            play: (done) => {
+                const p = s.player, x0 = p.x, away = Math.sign(p.x - d.x) || -1;
+                pic = s.add.sprite(p.x, p.y, 'her-mishaps').setOrigin(0.5, 1).setFlipX(away < 0).setDepth(p.depth);
+                s.worldLayer.add(pic);
+                s.seated(pic, g);
+                pic.on('animationupdate', (a, f) => {
+                    if (a.key === 'gag-blast') pic.x = x0 + away * g.back * Math.min(1, (f.index - 1) / 9);
+                });
+                pic.play('gag-blast');
+                pic.once('animationcomplete-gag-blast', () => {
+                    pic.play('her-dazed-sit-plain');
+                    s.time.delayedCall(g.dazedMs, done);
+                });
+            },
+            show: () => {
+                pic?.destroy();
+                pic = null;
+            },
+        };
+    }
+}
+
 // Deck 4's garment rail (43; plan-the-rest §7f "Deck 4 filled", the user of the proposal: "Good idea, in"; population:
 // `WADES`): a rail of pressed uniforms from the laundry parked in the corridor, inside the first vacuum's round. Not solid:
 // she wades through the clothes at half her speed (the balloons' `wading`), drawn in front of her, the clothes swaying a

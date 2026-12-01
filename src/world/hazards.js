@@ -748,7 +748,8 @@ export class Queue {
                 p.sprite.setFrame(yields ? p.meta.back ?? p.meta.stand : p.meta.stand);
             }
             // (`idle`: their own clip standing there: the cleaner mops.)
-            if (!p.aside && !P.anim(p, d.idle ?? 'idle')) p.sprite.setFrame(p.meta.stand);
+            // (`idleOverride`: another clip for a while, set by a mover: the guitarist's solo, `Blaster`.)
+            if (!p.aside && !P.anim(p, p.idleOverride ?? d.idle ?? 'idle')) p.sprite.setFrame(p.meta.stand);
             p.moving = 0;
             P.place(p);
             p.blocking = !p.aside;

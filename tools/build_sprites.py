@@ -401,6 +401,10 @@ HER_MISHAPS = {
         # frame of it in electric blue (built in, `shock/make.py`), down to sit with her hair frizzed and smoking; then her
         # dizzy loop so. On her sheet's canvas, placed where she stands (her middle, column 42).
         "shock": [(f"shock/clip/{i}.png", "feet") for i in range(16)],
+        # The Windjammer's blast (the user's guitarist, 2026-12-01: "She's blown back by his solo"): leaning into it, her
+        # hair streaming, pushed back, down to sit (PixMiniMax from her stand to her plain dazed sit; the generator's burst
+        # frames left out: assets/source/people/tries-deck6/clean.py).
+        "blast": [(f"blast/clip/{i}.png", "feet") for i in range(15)],
         "shock-dazed": [(f"shock/dazed/{i}.png", "feet") for i in range(8)],
     },
     "props": {"vacuum-": "robot-vacuum", "suitcase-": "suitcase-rolling"},
@@ -411,7 +415,7 @@ HER_MISHAPS = {
     # picture) on the cell's middle.
     # The cart's: its middle (8a, 8c), or 18 px behind hers (8b, 8d: her middle is column 86, room
     # kept for her falling back).
-    "middle": {"shock": 42, "shock-dazed": 42, "paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
+    "middle": {"blast": 43, "shock": 42, "shock-dazed": 42, "paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
                "cart-push": 68, "cart-bounce": 68,
                "tray-sit": 108, "trolley-trip": 96,
                # (Her middle is column 48, as in her dazed clip; the dog reaches to 105: the cell's
