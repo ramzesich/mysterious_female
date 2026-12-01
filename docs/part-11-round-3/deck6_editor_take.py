@@ -45,6 +45,19 @@ def main():
                 if (s.textures.exists({json.dumps(key)})) return put();
                 const im = new Image(); im.onload = () => {{ s.textures.addImage({json.dumps(key)}, im); put(); }};
                 im.src = 'data:image/png;base64,{data}'; }})""")
+        # The user's layering on this shot: "The two on the left, sitting at a round table: they should be obscured by the
+        # armchairs, but they should obscure the table, as now" (each armchair's own picture again over its sitter: the
+        # game's `cover`); "The guitarist and the amp: bring them in front of the floor" (the floor is at 6, the
+        # background pieces under it at 3.1: they go to 8, the props', in front of the floor and behind her at 9).
+        LAYERS = {"guitarist": 8, "amp": 8, "audience: burgundy man": 3.101, "guest in coral": 3.101}
+        for it in items:
+            if it["id"] in LAYERS:
+                b.eval(f"{S}.worldLayer.list.find(q => q.texture && q.texture.key === {json.dumps('take:' + it['id'])}).setDepth({LAYERS[it['id']]})")
+        for name in ("prop-437", "prop-438"):          # the two club chairs at the round table, drawn again over the two
+            b.eval(f"""(() => {{ const s = {S}; const o = s.worldLayer.list.find(q => q.texture && q.texture.key === 'shipart'
+                && q.frame.name === 'club-chair-side-w20' && Math.abs(q.x - {7158 if name == 'prop-437' else 7204}) < 1);
+                const c = s.add.image(o.x, o.y, 'shipart', o.frame.name).setOrigin(0.5, 1).setFlipX(o.flipX).setDepth(3.102);
+                s.worldLayer.add(c); }})()""")
         b.eval(f"(() => {{ const s = {S}, c = s.cameras.main; s.viewOverride = 6; c.stopFollow(); c.centerOn({142.6 * 48 + 480}, {D6 - 70}); s.player.setAlpha(0); }})()")
         wait(1.5)
         img = walk.snap(b)
