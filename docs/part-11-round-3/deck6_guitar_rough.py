@@ -26,7 +26,9 @@ OUT = Path(__file__).resolve().parent / "deck6"
 FLOOR = walk.TOP
 M0 = 117
 PINK, CYAN, YEL, BLAST, CABLE, AUD = (255, 0, 200), (0, 230, 255), (255, 255, 0), (255, 170, 60), (40, 40, 40), (150, 200, 150)
-HIM, AMP, CAB, ZONE = 144.9, 145.25, (144.35, 145.25), (142.3, 144.4)
+# (The user, on the first rough: "Shift a little bit to the left. The figures on the sofa have to face him, not away":
+# everything 0.3 m forward, the sofa's two turned to him.)
+HIM, AMP, CAB, ZONE = 144.6, 144.95, (144.05, 144.95), (142.0, 144.1)
 PERIOD, TELL, ON = 6.0, 0.9, 1.2
 
 
@@ -40,12 +42,13 @@ def plate(d, at, text, col=YEL):
     d.text(at, text, fill=col)
 
 
-def person(d, x, col, lean=0.0, sit=False, seat=0):
+def person(d, x, col, lean=0.0, sit=False, seat=0, face=1):
     if sit:
-        d.rectangle((x - 7, FLOOR - 40 - seat, x + 5, FLOOR - 18 - seat), outline=col, width=2)
-        d.ellipse((x - 8, FLOOR - 54 - seat, x + 6, FLOOR - 40 - seat), outline=col, width=2)
-        d.line((x + 5, FLOOR - 18 - seat, x + 18, FLOOR - 18 - seat), fill=col, width=2)
-        d.line((x + 18, FLOOR - 18 - seat, x + 18, FLOOR - 1), fill=col, width=2)
+        f = face
+        d.rectangle((x - 7 * f, FLOOR - 40 - seat, x + 5 * f, FLOOR - 18 - seat), outline=col, width=2) if f > 0 else d.rectangle((x - 5, FLOOR - 40 - seat, x + 7, FLOOR - 18 - seat), outline=col, width=2)
+        d.ellipse((x - 7, FLOOR - 54 - seat, x + 7, FLOOR - 40 - seat), outline=col, width=2)
+        d.line((x + 5 * f, FLOOR - 18 - seat, x + 18 * f, FLOOR - 18 - seat), fill=col, width=2)
+        d.line((x + 18 * f, FLOOR - 18 - seat, x + 18 * f, FLOOR - 1), fill=col, width=2)
         return
     hx = x - lean * 6                      # leaning back (he faces forward, so back is aft: +x)
     hx = x + lean * 6
@@ -73,8 +76,8 @@ def her(d, x, col=CYAN, down=False, flat=False):
 def scene(d, t, a, with_blast=True):
     P = lambda m: px(m, a)
     # the audience: both armchairs and two on the sofa, seated, out of her way
-    for m, seat in ((139.15, 4), (140.05, 4), (145.85, 2), (146.45, 2)):
-        person(d, P(m), AUD, sit=True, seat=seat)
+    for m, seat, face in ((139.15, 4, 1), (140.05, 4, -1), (146.05, 2, -1), (146.65, 2, -1)):
+        person(d, P(m), AUD, sit=True, seat=seat, face=face)
     # the amp at the wall, its speaker toward the bar
     d.rectangle((P(AMP) - 9, FLOOR - 22, P(AMP) + 9, FLOOR - 1), outline=PINK, width=2)
     d.ellipse((P(AMP) - 7, FLOOR - 18, P(AMP) + 1, FLOOR - 6), outline=PINK)
@@ -110,9 +113,9 @@ def main():
     d = ImageDraw.Draw(still)
     scene(d, 0.5, a)
     d.line((px(ZONE[0], a), FLOOR + 6, px(ZONE[1], a), FLOOR + 6), fill=BLAST, width=2)
-    plate(d, (px(ZONE[0], a), FLOOR + 9), "the blast's floor 142.3-144.4 m")
-    plate(d, (px(CAB[0], a) - 10, FLOOR + 20), "cable 144.35-145.25 m")
-    plate(d, (px(HIM, a) - 30, FLOOR - 76), "him 144.9 m")
+    plate(d, (px(ZONE[0], a), FLOOR + 9), "the blast's floor 142.0-144.1 m")
+    plate(d, (px(CAB[0], a) - 10, FLOOR + 20), "cable 144.05-144.95 m")
+    plate(d, (px(HIM, a) - 30, FLOOR - 76), "him 144.6 m")
     plate(d, (px(AMP, a) - 6, FLOOR - 40), "amp")
     still.resize((960, still.height * 2), Image.NEAREST).save(OUT / "r-guitar.png")
 

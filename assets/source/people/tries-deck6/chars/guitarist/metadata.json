@@ -1,0 +1,36 @@
+{
+  "group_id": "647f7bdd-d591-469e-9945-1b142fd16b81",
+  "states": [
+    {
+      "character": {
+        "id": "2a246b7d-5762-4f22-afec-51cc9540665c",
+        "name": "Idle",
+        "prompt": "a middle-aged bald man, a short grey goatee, black t-shirt, dark jeans, black boots, playing a red electric guitar slung on a strap across his front, his fretting hand on the neck and his picking hand at the strings, standing, seen from the side",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-01T19:10:21.763015+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-01T19:12:38.826318"
+}

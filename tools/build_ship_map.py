@@ -1525,9 +1525,11 @@ def build_objects():
     put(6, 136.8, "ships-wheel-bg", 50)
     around(6, 139.6, "bar-table-bg", "club-chair-side-bg")
     put(6, 139.6, "green-lamp-bg", height("bar-table-bg"))
-    put(6, 142.6, "back-bar-bg")
-    put(6, 142.6, "bar-counter-bg")
-    for m in (141.6, 142.6, 143.6):
+    # (The bar 0.5 m forward, the user, 2026-12-01: "Let's also shift the bar with the bar stools a bit to the left",
+    # with the blues guitarist between it and the sofa: part 11's third round, step 5.)
+    put(6, 142.1, "back-bar-bg")
+    put(6, 142.1, "bar-counter-bg")
+    for m in (141.1, 142.1, 143.1):
         put(6, m, "tan-bar-stool-bg")
     put(6, 146.0, "chesterfield-sofa-bg")
     put(6, 146.0, "captain-portrait-bg", 50)

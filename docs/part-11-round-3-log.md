@@ -734,6 +734,10 @@ time:
   in front of it, as the DJ's fog);
 - the barmaid's round, which crossed him: **"Drop her round"** (N2: she stays behind her bar as now; her tray clips
   stay unused).
+- the rough (`deck6/r-guitar.gif`), asked "Make his art this way?": **"Shift a little bit to the left. The figures on the
+  sofa have to face him, not away"**: him at 144.6 m, the amp at the wall at 144.95 m, the cable 144.05 to 144.95 m, the
+  blast's floor 142.0 to 144.1 m; the sofa's two face forward, to him (the armchair nearer him faces its table, as its
+  chair does). His art made after it.
 
 ### Step 3, the first build (2026-11-29)
 

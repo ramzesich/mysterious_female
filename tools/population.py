@@ -173,7 +173,7 @@ TANGERINES = {
     "tan_5_galley": ("galley", 36, 2, 0, "broken:haz_crate_galley"),
     "tan_6_high": (6, 26.94, 1, 118, None),
     # (Along the bar's counter to its aft end, off the barmaid's hands: plan-the-rest §7d.)
-    "tan_6_windjammer": (6, 143.0208, 1, 32, None),
+    "tan_6_windjammer": (6, 142.5208, 1, 32, None),       # (with the bar, 0.5 m forward: step 5)
     "tan_7_jackpot": (7, 153.1, 2, 0, "jackpot"),
     "tan_7_tradewinds": (7, 182.21, 1, 20, None),
     # (Cabin 8206's two on its desk's top, 40 px up (tools/draw_cabin.py), right of the phone and the daily
@@ -519,8 +519,8 @@ PEOPLE = {
     "amb_cucina_waiter": dict(at=(5, 157.35), who="cucina_waiter", face=1),
     "amb_dj": dict(at=(6, 121.3), who="dj", face=-1, idle="bob", layer="behind"),
     "amb_photog_2": dict(at=(6, 135.45), who="studio", face=-1, idle="idle", layer="back"),
-    "amb_barman_wj": dict(at=(6, 142.6), who="barmaid", face=-1, idle="idle", layer="back",
-                          cover=[("bar-counter-bg", 142.6, 0), ("tan-bar-stool-bg", 142.6, 0)]),
+    "amb_barman_wj": dict(at=(6, 142.1), who="barmaid", face=-1, idle="idle", layer="back",
+                          cover=[("bar-counter-bg", 142.1, 0), ("tan-bar-stool-bg", 142.1, 0)]),
     "amb_model_ship": dict(hear="♥", at=(6, 148.3), who="modelguest", face=1, idle="idle", layer="back"),
     # The Library: she stands behind her desk; her bubble while any book is in her pocket.
     "npc_librarian": dict(hear="own", at=(6, 192.3), who="librarian", face=-1, idle="idle", layer="behind",

@@ -33,3 +33,18 @@ for d in sorted(Path("clips").iterdir()):
                 gone += len(c)
         im.save(o / f.name)
         if gone: print(d.name, f.name, gone, "px")
+
+# Her blast (the guitarist's solo): frames 1 and 2 are the generator's burst and wind streaks round her, left out (the
+# game draws its own blast over the moment). clips-clean/blast is 15 frames.
+o = Path("clips-clean", "blast")
+for f in o.glob("*.png"):
+    f.unlink()
+fr = [Image.open(f"clips/blast/{i}.png").convert("RGBA") for i in range(17)]
+for n, i in enumerate([0] + list(range(3, 17))):
+    im = fr[i]
+    px = im.load()
+    for c in sorted(pieces(im), key=len)[:-1]:          # (the wind's loose streaks: any piece under 20 px)
+        if len(c) < 20:
+            for p in c:
+                px[p] = (0, 0, 0, 0)
+    im.save(o / f"{n}.png")
