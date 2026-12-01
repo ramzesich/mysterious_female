@@ -1,0 +1,36 @@
+{
+  "group_id": "7e392ac9-3512-4a87-acdd-0e52c18ae457",
+  "states": [
+    {
+      "character": {
+        "id": "3faa0b1a-e16c-4a71-98cc-ed821ed5b7e8",
+        "name": "Idle",
+        "prompt": "a cruise ship deckhand man in his thirties, navy blue work overalls, white t-shirt, navy cap, black rubber boots, holding a hose nozzle in both hands pointed down at the deck in front of him, a green hose trailing from the nozzle down to the floor behind him, seen from the side",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-01T17:17:25.625665+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-01T17:30:29.853086"
+}

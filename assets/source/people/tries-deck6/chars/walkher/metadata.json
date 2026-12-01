@@ -1,0 +1,47 @@
+{
+  "group_id": "a121d950-07d4-408b-91f5-0bf23870373e",
+  "states": [
+    {
+      "character": {
+        "id": "b5d26b44-2369-4c8b-948c-1fc3737c9d9c",
+        "name": "Idle",
+        "prompt": "a fit woman in her fifties power walking, short silver hair, white sun visor, bright pink track jacket and pink track pants, white trainers, a small water bottle clipped at her hip, arms bent, seen from the side",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-01T17:17:25.866719+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "walking": {
+            "east": [
+              "Idle/animations/walking/east/frame_000.png",
+              "Idle/animations/walking/east/frame_001.png",
+              "Idle/animations/walking/east/frame_002.png",
+              "Idle/animations/walking/east/frame_003.png",
+              "Idle/animations/walking/east/frame_004.png",
+              "Idle/animations/walking/east/frame_005.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-01T17:30:24.610216"
+}

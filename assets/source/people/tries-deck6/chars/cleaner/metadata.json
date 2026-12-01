@@ -1,0 +1,36 @@
+{
+  "group_id": "969a22de-9a7f-4bed-8485-60ccff5bcad9",
+  "states": [
+    {
+      "character": {
+        "id": "500563d0-5769-4206-8384-2d2a460f5fff",
+        "name": "Idle",
+        "prompt": "a cruise ship housekeeper woman in her fifties, grey hair in a neat bun, pale sage green housekeeping dress with a short white apron, black flat shoes, holding a long feather duster upright in one hand, seen from the side",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-01T17:17:24.755962+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-01T17:30:29.024479"
+}
