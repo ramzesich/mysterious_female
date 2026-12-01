@@ -1,0 +1,60 @@
+"""The user's placements from the editor, taken as asked (2026-12-01: "See what I saved and take only the NPC's and the
+amp from there. Show me on a screenshot that you got it right"): from docs/editor/2026-12-01-213642/placements.json the
+people (the guitarist, the four of the audience) and the amp, each laid into the running game exactly as the editor
+had it (its picture's middle at x, its bottom at y, mirrored as saved, at its saved depth); the cable and the two
+drawings left out. Shot from the renderer at the game's px, her out of the picture.
+
+    python docs/part-11-round-3/deck6_editor_take.py
+Into docs/part-11-round-3/deck6/editor-take.png (and -2x.png).
+"""
+import base64
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+from PIL import Image  # noqa: E402
+
+import playtest as pt  # noqa: E402
+import walk  # noqa: E402
+from playtest import D6, wait  # noqa: E402
+
+SAVED = ROOT / "docs/editor/2026-12-01-213642/placements.json"
+TAKE = {"guitarist", "amp", "audience: burgundy man", "audience: wine lady", "audience: beer man", "guest in coral"}
+OUT = Path(__file__).resolve().parent / "deck6"
+S = "window.__ship"
+
+
+def main():
+    items = [it for it in json.load(open(SAVED))["items"] if it["id"] in TAKE and not it.get("removed")]
+    assert len(items) == len(TAKE), [it["id"] for it in items]
+    b = pt.Browser(stepped=True)
+    try:
+        b.open("?reset&play&did=bb1,lunch,bb_lift", start=None)
+        wait(1.0)
+        b.eval(f"{S}.spawnAt({{x: {143.0 * 48 + 480}, y: {D6}, route: 'inside'}})")
+        wait(1.0)
+        for it in items:
+            data = base64.b64encode((ROOT / it["src"]).read_bytes()).decode()
+            key = "take:" + it["id"]
+            b.eval(f"""new Promise(done => {{ const s = {S}; const put = () => {{
+                const img = s.add.image({it['x']}, {it['y']}, {json.dumps(key)}).setOrigin(0.5, 1).setDepth({it['depth']})
+                    .setFlipX({str(bool(it.get('flip'))).lower()});
+                s.worldLayer.add(img); done(true); }};
+                if (s.textures.exists({json.dumps(key)})) return put();
+                const im = new Image(); im.onload = () => {{ s.textures.addImage({json.dumps(key)}, im); put(); }};
+                im.src = 'data:image/png;base64,{data}'; }})""")
+        b.eval(f"(() => {{ const s = {S}, c = s.cameras.main; s.viewOverride = 6; c.stopFollow(); c.centerOn({142.6 * 48 + 480}, {D6 - 70}); s.player.setAlpha(0); }})()")
+        wait(1.5)
+        img = walk.snap(b)
+        OUT.mkdir(parents=True, exist_ok=True)
+        img.save(OUT / "editor-take.png")
+        img.resize((img.width * 2, img.height * 2), Image.NEAREST).save(OUT / "editor-take-2x.png")
+        print(OUT / "editor-take-2x.png", b.errors[-3:])
+    finally:
+        b.close()
+
+
+if __name__ == "__main__":
+    main()

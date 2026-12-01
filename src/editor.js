@@ -12,7 +12,8 @@
 //   arrows: 1 px (Shift: 8 px); [ and ]: one step behind / in front of the next picture it overlaps (the panel lists
 //   the layers there, front to back, her figure among them); F: mirror the selected piece;
 //   Esc: deselect;
-//   Delete: hide a new thing or a drawing (an existing piece cannot be deleted, only moved);
+//   Delete or Backspace (or the panel's Remove): take the selected item out of the scene (saved as removed; Ctrl+Z
+//   brings it back); Ctrl+Z also takes back the pen's last stroke;
 //   right-drag or WASD: pan; mouse wheel: zoom;
 //   the panel: the step's new pictures to add (docs/editor/palette.json), the pen, Save.
 // The pen: "New drawing" opens a transparent sheet at the camera's middle; left button paints 1 game px in the chosen
@@ -159,11 +160,11 @@ function onDown(e) {
     e.preventDefault();
     const p = world(e);
     if (e.button === 2 || e.button === 1) {
-        if (S.pen && e.button === 2) { S.painting = 'erase'; paint(p); return; }
+        if (S.pen && e.button === 2) { stroke(); S.painting = 'erase'; paint(p); return; }
         S.pan = { x: e.clientX, y: e.clientY, sx: S.scene.cameras.main.scrollX, sy: S.scene.cameras.main.scrollY };
         return;
     }
-    if (S.pen) { S.painting = 'paint'; paint(p); return; }
+    if (S.pen) { stroke(); S.painting = 'paint'; paint(p); return; }
     const hit = pickables().find(o => pixelAt(o, p.x, p.y));
     select(hit || null);
     if (hit) { snap(hit); S.drag = { dx: p.x - hit.x, dy: p.y - hit.y }; }
@@ -216,7 +217,7 @@ function onKey(e) {
     else if (e.key === ']' || e.key === '[') { snap(o); restack(o, e.key === ']' ? 1 : -1); }
     else if (e.key === 'f' || e.key === 'F') { snap(o); o.setFlipX(!o.flipX); }       // (any piece: the user asked to mirror props)
     else if (e.key === 'Escape') select(null);
-    else if (e.key === 'Delete' && S.sel.added) { snap(o); o.setVisible(false); S.sel.removed = true; select(null); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(S.sel); }
     draw();
     panel();
 }
@@ -242,6 +243,11 @@ function restore(o, st) {
 
 function undo() {
     const st = (S.undo || []).pop();
+    if (st && st.stroke) {                  // a pen stroke: the sheet as it was before it
+        st.stroke.drawing.context.putImageData(st.pixels, 0, 0);
+        st.stroke.drawing.refresh();
+        return;
+    }
     if (!st) return;
     restore(st.obj, st);
     select(st.obj);
@@ -252,6 +258,23 @@ function putBack(it) {
     if (!it) return;
     snap(it.obj);
     restore(it.obj, { x: it.x0, y: it.y0, flip: it.flip0, depth: it.depth0 ?? it.obj.depth, visible: true });
+}
+
+// A pen stroke is one action: the sheet's pixels kept before it, for Ctrl+Z.
+function stroke() {
+    const it = S.pen, c = it.drawing.context;
+    S.undo = S.undo || [];
+    S.undo.push({ stroke: it, pixels: c.getImageData(0, 0, it.obj.frame.width, it.obj.frame.height) });
+}
+
+// Out of the scene: hidden and saved as removed; Ctrl+Z (or Put back) brings it back.
+function remove(it) {
+    if (!it) return;
+    snap(it.obj);
+    it.obj.setVisible(false);
+    it.removed = true;
+    if (S.pen === it) S.pen = null;
+    select(null);
 }
 
 // --- Layering (the user: "I also need some way to manage the layering there (the depth)") -----------------------
@@ -342,7 +365,7 @@ function save() {
     const pngs = {};
     for (const it of S.items) {
         const o = it.obj, restacked = o.depth !== it.depth0;
-        const moved = o.x !== it.x0 || o.y !== it.y0 || !!o.flipX !== it.flip0 || restacked;
+        const moved = o.x !== it.x0 || o.y !== it.y0 || !!o.flipX !== it.flip0 || restacked || !!it.removed;
         if (!it.added && !moved) continue;
         const rec = { kind: it.kind, id: it.id, label: it.label, x: o.x, y: o.y, dx: o.x - it.x0, dy: o.y - it.y0,
                       m: Math.round(((o.x - 480) / 48) * 100) / 100 };
@@ -355,7 +378,8 @@ function save() {
             rec.behind = others.filter(q => q.depth > o.depth).map(q => (q === s.player ? 'HER' : identify(q).label));
         }
         if (it.added || !!o.flipX !== it.flip0) rec.flip = !!o.flipX;
-        if (it.added) Object.assign(rec, { src: it.src, front: !!it.front, removed: !!it.removed });
+        if (it.removed) rec.removed = true;
+        if (it.added) Object.assign(rec, { src: it.src, front: !!it.front });
         if (it.drawing) {
             rec.png = `${it.id}.png`;
             rec.w = o.frame.width;
@@ -384,10 +408,10 @@ function panel() {
     const moved = S.items.filter(q => q.added || q.obj.x !== q.x0 || q.obj.y !== q.y0 || q.obj.depth !== q.depth0).length;
     d.innerHTML = `
       <b>Placement editor</b> ${S.on ? '<span style="color:#ffe14d">EDITING (game paused)</span>' : '(Tab to edit)'}<br>
-      <small>click: select &middot; drag/arrows: move (Shift 8 px) &middot; [ ]: behind / in front &middot; Ctrl+Z: undo &middot; F: mirror &middot; Del: remove a new thing
+      <small>click: select &middot; drag/arrows: move (Shift 8 px) &middot; [ ]: behind / in front &middot; Ctrl+Z: undo &middot; F: mirror &middot; Del: remove
       &middot; right-drag or WASD: pan &middot; wheel: zoom &middot; Tab: back to play</small>
       <hr>${sel ? `<b>${sel.label}</b><br>${pos}<br><b>Layers here</b>, front to back
-        <button id="ed-reset">Put back where it was</button><br>
+        <button id="ed-reset">Put back where it was</button> <button id="ed-remove">Remove</button><br>
         <button id="ed-fwd" title="]">in front of the next</button> <button id="ed-back" title="[">behind the next</button>
         <div style="font:11px monospace">${stackText(o)}</div>` : '<i>nothing selected</i>'}
       <hr><b>Pen</b> ${S.pen ? `<span style="color:#ffe14d">painting ${S.pen.id}</span> <button id="ed-penoff">done</button>` : '<button id="ed-pen">New drawing</button>'}<br>
@@ -402,6 +426,8 @@ function panel() {
     if (back) back.onclick = () => { snap(o); restack(o, -1); draw(); panel(); };
     const reset = d.querySelector('#ed-reset');
     if (reset) reset.onclick = () => { putBack(S.sel); draw(); panel(); };
+    const rem = d.querySelector('#ed-remove');
+    if (rem) rem.onclick = () => remove(S.sel);
     const und = d.querySelector('#ed-undo');
     if (und) und.onclick = () => undo();
     const pen = d.querySelector('#ed-pen');

@@ -1,0 +1,205 @@
+{
+ "at": "2026-12-01T19:36:42.570Z",
+ "link": "?play&at=bar&edit",
+ "note": "Only these were moved or added. Existing pieces: position (and nothing else) changed by dx, dy px.",
+ "items": [
+  {
+   "kind": "new",
+   "id": "guitarist",
+   "label": "new guitarist",
+   "x": 7399,
+   "y": 1284,
+   "dx": 58,
+   "dy": 4,
+   "m": 144.15,
+   "depth": 3.1,
+   "inFrontOf": [],
+   "behind": [
+    "HER",
+    "editor:drawing-1796153749529:__BASE",
+    "editor:drawing-1796153789329:__BASE"
+   ],
+   "flip": true,
+   "src": "assets/source/people/tries-deck6/chars/guitarist/Idle/rotations/east.png",
+   "front": false,
+   "removed": false
+  },
+  {
+   "kind": "new",
+   "id": "amp",
+   "label": "new amp",
+   "x": 7437,
+   "y": 1285,
+   "dx": 96,
+   "dy": 5,
+   "m": 144.94,
+   "depth": 3.1,
+   "inFrontOf": [],
+   "behind": [],
+   "flip": false,
+   "src": "assets/source/things/tries/deck6/amp.png",
+   "front": false,
+   "removed": false
+  },
+  {
+   "kind": "new",
+   "id": "audience: burgundy man",
+   "label": "new audience: burgundy man",
+   "x": 7165,
+   "y": 1282,
+   "dx": -176,
+   "dy": 2,
+   "m": 139.27,
+   "depth": 3.1,
+   "inFrontOf": [],
+   "behind": [
+    "map piece door-deck (prop-231)"
+   ],
+   "flip": false,
+   "src": "assets/source/people/tries-deck6/aud-burgundy.png",
+   "front": false,
+   "removed": false
+  },
+  {
+   "kind": "new",
+   "id": "audience: wine lady",
+   "label": "new audience: wine lady",
+   "x": 7500,
+   "y": 1281,
+   "dx": 159,
+   "dy": 1,
+   "m": 146.25,
+   "depth": 3.1005000000000003,
+   "inFrontOf": [
+    "map piece chesterfield-sofa-w20 (prop-446)",
+    "map piece captain-portrait-w20 (prop-447)",
+    "editor:audience: beer man:__BASE"
+   ],
+   "behind": [],
+   "flip": true,
+   "src": "assets/source/people/tries-deck6/aud-wine.png",
+   "front": false,
+   "removed": false
+  },
+  {
+   "kind": "new",
+   "id": "audience: beer man",
+   "label": "new audience: beer man",
+   "x": 7477,
+   "y": 1282,
+   "dx": 136,
+   "dy": 2,
+   "m": 145.77,
+   "depth": 3.1,
+   "inFrontOf": [],
+   "behind": [
+    "editor:audience: wine lady:__BASE"
+   ],
+   "flip": true,
+   "src": "assets/source/people/tries-deck6/aud-beer.png",
+   "front": false,
+   "removed": false
+  },
+  {
+   "kind": "new",
+   "id": "guest in coral",
+   "label": "new guest in coral",
+   "x": 7198,
+   "y": 1280,
+   "dx": -143,
+   "dy": 0,
+   "m": 139.96,
+   "depth": 3.1,
+   "inFrontOf": [],
+   "behind": [],
+   "flip": true,
+   "src": "assets/source/people/tries-deck6/wjguest.png",
+   "front": false,
+   "removed": false
+  },
+  {
+   "kind": "new",
+   "id": "cable (generated)",
+   "label": "new cable (generated)",
+   "x": 7357,
+   "y": 1193,
+   "dx": 16,
+   "dy": -87,
+   "m": 143.27,
+   "depth": 3.1,
+   "inFrontOf": [],
+   "behind": [
+    "editor:drawing-1796153749529:__BASE",
+    "editor:drawing-1796153789329:__BASE"
+   ],
+   "flip": false,
+   "src": "assets/source/things/tries/deck6/cable.png",
+   "front": false,
+   "removed": false
+  },
+  {
+   "kind": "drawing",
+   "id": "drawing-1",
+   "label": "drawing 1 (pen)",
+   "x": 7341,
+   "y": 1288,
+   "dx": 0,
+   "dy": 0,
+   "m": 142.94,
+   "depth": 3.2,
+   "inFrontOf": [
+    "map piece bar-counter-w20 (prop-442)",
+    "map piece tan-bar-stool-w20 (prop-444)",
+    "people:535",
+    "person amb_barman_wj",
+    "map piece back-bar-w20 (prop-441)",
+    "map piece bar-counter-w20 (prop-442)",
+    "map piece tan-bar-stool-w20 (prop-444)",
+    "map piece tan-bar-stool-w20 (prop-445)",
+    "editor:guitarist:__BASE",
+    "editor:cable (generated):__BASE"
+   ],
+   "behind": [
+    "HER"
+   ],
+   "flip": false,
+   "front": false,
+   "removed": false,
+   "png": "drawing-1.png",
+   "w": 160,
+   "h": 96
+  },
+  {
+   "kind": "drawing",
+   "id": "drawing-2",
+   "label": "drawing 2 (pen)",
+   "x": 7341,
+   "y": 1288,
+   "dx": 0,
+   "dy": 0,
+   "m": 142.94,
+   "depth": 3.2,
+   "inFrontOf": [
+    "map piece bar-counter-w20 (prop-442)",
+    "map piece tan-bar-stool-w20 (prop-444)",
+    "people:535",
+    "person amb_barman_wj",
+    "map piece back-bar-w20 (prop-441)",
+    "map piece bar-counter-w20 (prop-442)",
+    "map piece tan-bar-stool-w20 (prop-444)",
+    "map piece tan-bar-stool-w20 (prop-445)",
+    "editor:guitarist:__BASE",
+    "editor:cable (generated):__BASE"
+   ],
+   "behind": [
+    "HER"
+   ],
+   "flip": false,
+   "front": false,
+   "removed": false,
+   "png": "drawing-2.png",
+   "w": 160,
+   "h": 96
+  }
+ ]
+}
