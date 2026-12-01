@@ -739,6 +739,40 @@ time:
   blast's floor 142.0 to 144.1 m; the sofa's two face forward, to him (the armchair nearer him faces its table, as its
   chair does). His art made after it.
 
+### Step 5: the placement editor, and the Windjammer placed by the user (2026-12-01)
+
+- **The user: "Let's also shift the bar with the bar stools a bit to the left"**: the back bar, its counter and its three
+  stools 0.5 m forward (142.1 m; stools 141.1, 142.1, 143.1), the barmaid (`amb_barman_wj`, her `cover`) and the bar's
+  tangerine (`tan_6_windjammer`, 142.5208 m) with them (`tools/build_ship_map.py`, `tools/population.py`).
+- **The guitarist's art** (34 generations; `assets/source/people/tries-deck6/README.md` to have them): him
+  (`2a246b7d-5762-4f22-afec-51cc9540665c`), his clips `guitar-play`, `guitar-solo` (the lean back into the solo, the
+  tell), the amp, three of his audience (edits of the theatre's chairless sitters), her `blast` (frames 1 and 2, the
+  generator's burst, left out; `clean.py`). The user: **"The guitarist and the solo look good. The cable isn't really"**.
+- **The placement editor** (the user: "build me a tool where you are giving me the scene, the props, the NPC's, and I
+  move and place them myself precisely as I see them"; "a way to draw a cable"; "let's not break the game"; "already
+  placed things, layering and stuff, don't change at all"; "some way to manage the layering"): `src/editor.js`, loaded
+  only with `?edit` (one guarded line in the ship scene); Tab pauses the game; any picture dragged, nudged, mirrored (F),
+  restacked ([ ]), removed (Delete), undone (Ctrl+Z), put back; a pen; Save POSTs to `tools/serve.py`, which writes
+  `docs/editor/<stamp>/`; `?edit=<folder>` opens a taken scene and brings the camera to it. The pen still breaks off
+  mid-stroke (the user: "let's leave it for now").
+- **The user's save** `docs/editor/2026-12-01-213642/`: **"take only the NPC's and the amp from there"**: the guitarist
+  (144.15 m, mirrored), the amp (144.94 m), the man in burgundy (139.27 m), the guest in coral (139.96 m, mirrored),
+  the beer man (145.77 m) and the wine lady (146.25 m, in front of him and the sofa), all mirrored as saved. Shown in the
+  game (`docs/part-11-round-3/deck6_editor_take.py`, `deck6/editor-take-2x.png`). Then the user's layering: **"The two on
+  the left, sitting at a round table: they should be obscured by the armchairs, but they should obscure the table, as
+  now"** (the club chairs drawn again over them: `cover`); **"The guitarist and the amp: bring them in front of the
+  floor"**, then **"Ok, the amp layering fix: reverse it. Others look good"** (the guitarist at the props' depth, the
+  amp at its saved one). The taken scene: `docs/editor/take-windjammer/placements.json`.
+- **The user's rule: "While we doing the layering, always check that the hull is not breached by anything, and that when
+  we're on surrounding decks/areas, nothing breaches the dim"** (now row 44 of the method's table): checked by
+  `docs/part-11-round-3/deck6_breach.py` (deck 6 the control; decks 5 and 7, the promenade outside the wall, the outside
+  view: nothing; the outside view's 4 px are the funnel's smoke between two shots).
+- **The cable**, drawn by rule as the user described it (`docs/part-11-round-3/deck6_cable_rule.py`): a jack plug on the
+  guitar's lower edge, down beside his back leg, along the floor, up the amp's forward side past its top, a U, down into
+  its top panel through the second plug. **"Good!"**, then its floor run lifted 2 px, then **"1 px more"** (3 px over the
+  first). **"So, this bottom part is where she trips"**: x 7406 to 7423 (about 144.3 to 144.65 m), her built trip; a hop
+  clears it. To measure at the build: from forward a hop over him may land on it.
+
 ### Step 3, the first build (2026-11-29)
 
 - **Those who stand in her way** (`QUEUES`, each a standing line of one: `stand`, `bounce`): `haz_photo_5` (the
