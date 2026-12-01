@@ -2971,7 +2971,9 @@ export class GalleryPainting {
         this.place(this.frame(time));
         // Into them while they carry it: on the floor, the one on her side; in the air, only the painting, and over its
         // top she is clear.
-        if (this.state !== 'carry' || s.mode !== 'play' || s.route !== 'inside' || Math.abs(her.y - d.y) > 100 || time < this.hitAt) return;
+        // (Only on its own deck: within 100 px either way it hit her through the floor from deck 6 in a jump, 144 px
+        // under it; the user, 2026-12-01: "Fix". Her feet are never under its floor on its deck.)
+        if (this.state !== 'carry' || s.mode !== 'play' || s.route !== 'inside' || her.y > d.y + 4 || d.y - her.y > 100 || time < this.hitAt) return;
         const dx = her.x - this.x, up = d.y - her.y;
         const hit = up < P.ground ? Math.abs(dx) <= P.reach : Math.abs(dx) < P.over && up < P.top - P.toe;
         if (!hit) return;

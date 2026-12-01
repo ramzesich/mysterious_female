@@ -63,6 +63,18 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
+**Where step 5 stands (2026-12-01, saved when the user had to turn the computer off):** the six checks done and
+answered (1 and 2 obstacles, 3 and 4 kept, the painting mended in `src/world/movers.js`: committed, not yet played by the
+user); the roughs and the choices done (binoculars on the rail at 117.2 m, a guest seated); the art made (225
+generations, `assets/source/people/tries-deck6/README.md`), the preview shown, then checked by the method's table on the
+user's word (the fixes are in `docs/part-11-round-3/deck6_preview.py`, rewritten; **run `python
+assets/source/people/tries-deck6/clean.py` first** (the usher's new walk, `walk-usher2`, is not cleaned yet), then the
+preview again, and look at every GIF before showing); then **the Windjammer's blues guitarist** (the user's, its answers
+in the section "Step 5: the art, and the Windjammer's guitarist"): his moving rough `docs/part-11-round-3/deck6/r-guitar.gif`
+was shown and **waits for the user's word**; then his art (him with an electric guitar, his amp, the three more of his
+audience) and her two gags there (blown back by the solo's blast; tripped by his cable), the preview again whole, the
+build, the play.
+
 **The next step is 5, deck 6, and the Implementation session builds it** (step 4 done 2026-11-30; the measure's new walks looked at by the Design session the same day and the plan added to: row 4b, and the plan's "The measure's new walks, looked at"). Deck 6's step has the promenade's three more now.
 
 **What deck 6's step (5 now) needs, when its turn comes** (28, N2, 22, 29, N3, 30, 33, and since 2026-11-30 L3, 59, 60, 61, and the promenade's 75, 76, 77):
@@ -696,6 +708,32 @@ the ledge at the end, E, she looks through them, a close-up of the view (generat
 **"Seat a guest"**: at the armchairs' table (the other stands by the model ship's guest). The rest as the plan and the
 roughs have it (the walkers 24 px apart, one hop; new people generated; the usher from the cast's `stewardess` if she
 reads as one). Next: the art, then the preview of it.
+
+### Step 5: the art, and the Windjammer's guitarist (2026-12-01)
+
+**The art** made and previewed in place (`assets/source/people/tries-deck6/README.md` has every job; 214 generations,
+then 11 more: the usher's walk again, its feet had not moved; the reader in his deck chair as one picture, an upright
+sitter beside a reclined chair sat on nothing), commit `8f56c182`. Shown, then the user: **"Don't we have a method for
+analyzing the visual problems?"**: the method's table (`docs/fill-method.md`) and CLAUDE.md's "Looking closely" had not
+been run on the preview. Run then: heads 14 to 20 px (row 7); the walks' pace by the planted foot (row 25: the walkers
+0.9 m/s at 10 a second, the assistant 0.5, the gallery 0.3 as built, the barmaid 0.65; the usher's feet did not move,
+made again); the wash by place on whoever is out of her way (row 3); the gallery's stops at its photos (151.3 to
+158.7 m) and the usher's between the sitters (212.8, 219.4 m) (row 28); the deckhand turned to the planks he hoses; the
+rollers (22, 61) shown moving, the cymbal's glint moved round (row 13); the guest's armchair arm to be drawn over her
+(`cover`, row 4).
+
+**The user, mid-way: "In the Windjammer bar, let's add a guitar player."** I began to place him on my own choices and
+was stopped: **"You didn't even ask me, what kind of a guitar, what does he look like, where does he go"**. Asked one at a
+time:
+- the guitar: **"Electric"**;
+- his look: **"Middle-aged bald man, playing hard blues solos on his guitar. In front of a middle-aged audience, sitting in
+  their armchairs or a sofa"**;
+- his place: **"Between bar and sofa"** (about 144.9 m, in her lane: he bounces her, a hop clears him);
+- then **"She needs a new gag here"**; asked what: **"She's blown back by his solo, and also she can trip over his cable"**;
+- the blast: **"On his own clock"** (a tell, his lean back into a big solo, then the blast from his amp sweeps the floor
+  in front of it, as the DJ's fog);
+- the barmaid's round, which crossed him: **"Drop her round"** (N2: she stays behind her bar as now; her tray clips
+  stay unused).
 
 ### Step 3, the first build (2026-11-29)
 
