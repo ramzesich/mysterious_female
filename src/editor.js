@@ -81,6 +81,9 @@ function openTake() {
     const s = S.scene;
     fetch(`docs/editor/${name}/placements.json`).then(r => (r.ok ? r.json() : null)).then(t => {
         if (!t) return;
+        // (The camera to the scene at once, wherever she is: the user could not find it from the link's start.)
+        const xs = (t.items || []).map(q => q.x), ys = (t.items || []).map(q => q.y);
+        if (xs.length) s.cameras.main.centerOn(Math.round((Math.min(...xs) + Math.max(...xs)) / 2), Math.round(Math.max(...ys) - 60));
         for (const c of t.covers || []) {
             const o = s.worldLayer.list.find(q => q.texture && q.texture.key === 'shipart' && q.frame.name === c.frame && Math.abs(q.x - c.x) < 1);
             if (o) s.worldLayer.add(s.add.image(o.x, o.y, 'shipart', o.frame.name).setOrigin(0.5, 1).setFlipX(o.flipX).setDepth(c.depth));
