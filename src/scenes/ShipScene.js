@@ -13,7 +13,7 @@ import { Backdrop, FarGulls, HORIZON_ABOVE, HORIZON_SETTLE, DUSK_LIGHT } from '.
 import { World, OUTSIDE } from '../world/world.js';
 import { Soundscape } from '../world/soundscape.js';
 import { LooseTangerines } from '../world/tangerine.js';
-import { runFrame } from '../world/movers.js';
+import { runFrame, TRIP_FEET } from '../world/movers.js';
 import { verbs } from '../world/verbs.js';
 import { balcony } from '../world/balcony.js';
 import { Intro } from '../intro.js';
@@ -5980,6 +5980,20 @@ export class ShipScene extends Phaser.Scene {
         const p = this.player;
         p.anims.timeScale = 1;
         p.anims.play({ key: clip, startFrame: from });
+        // A trip (her feet caught: the dog's lead, a trolley at her back, a roller): she falls forward the way she faces
+        // and her feet stay where they were caught, so she is carried forward as she goes down (`TRIP_FEET`, as over the
+        // Windjammer's cable; the user, 2026-12-01: "the feet should stay at that spot ... she should fall forward. That's
+        // how people trip"), never past a wall or a door.
+        if (!slip && sc.word === 'tripped') {
+            const dir = p.flipX ? -1 : 1, x0 = p.x;
+            const reach = this.stopShort(x0, x0 + dir * 25, p.y, 12);
+            const at = k => { const x = x0 + dir * k; p.x = dir > 0 ? Math.min(x, reach) : Math.max(x, reach); };
+            const feet = (a, f) => {
+                if (a.key !== clip) return p.off('animationupdate', feet);
+                at(TRIP_FEET[clip]?.[f.index - 1] ?? 25);
+            };
+            p.on('animationupdate', feet);
+        }
         // Down, flat on her belly or on her bottom, she is drawn 2 px lower, from the fall's first frame on the floor
         // until she is back at her checkpoint (the user, 2026-11-17: she lay a px or two over the carpet; 2026-11-26, the
         // sit the same; her cell ends at her lowest px, her hand under her chin, so it is done here, not in the art).

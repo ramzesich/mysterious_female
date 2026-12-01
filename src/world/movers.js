@@ -2745,7 +2745,7 @@ const WASH_WALL = 0xe9dfcc, WASH = 0.1;
 // Her trip over his cable (30): her own trip and lie, carried forward as she goes down so that her feet stay where they
 // met the cable (the user: "the feet should stay at that spot ... she should fall forward. That's how people trip"); in her
 // sheet's frames her feet are 25 px behind her middle once she lies.
-const TRIP_FEET = { 'her-tripfall': [0, 8, 16, 25, 25, 25, 25, 25], 'her-dazed-lie': [25, 25, 25, 25, 25, 25] };
+export const TRIP_FEET = { 'her-tripfall': [0, 8, 16, 25, 25, 25, 25, 25], 'her-dazed-lie': [25, 25, 25, 25, 25, 25] };
 export class Blaster {
     constructor(world, def) {
         const s = world.scene, D = s.DEPTH;
