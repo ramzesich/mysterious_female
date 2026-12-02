@@ -148,6 +148,25 @@ def cup_at(ang):
             if (inside and from_lid) or (tip and not inside):
                 im.putpixel((x, y), src.getpixel((sx, sy)))
     return im
+# (1 and 3: the basket between the dress stand and the counter, the pile between the moved armchairs and the bookcases, even gaps.)
+BASKET_AT, BOOKS_AT = 128.30, 175.64
+# (13: "Place the binoculars on the windowsill at roughly 101m": the sill of the enclosed end's first window bay, 30 px up.)
+BINOC_AT, BINOC_UP = 101.2, 29        # (the user, 2026-12-02: "Shift the binoculars 1 px down")
+# (2: the stool rolls as the suitcases do, `Roller`: x = middle - half cos(phase), 1.85 m/s at its fastest, tilted up to 4 degrees;
+# its stretch 169.95 to 172.05 m, 1.5 m from the moved armchairs. 11: the cup the same, over the cymbal's stretch.)
+ROLL_V = 1.85
+STOOL_AB, CUP_AB = (169.95, 172.05), (221.0, 224.5)
+CHAIR = trim(load(THINGS / "deckchair.png"))
+READER, GUEST = load(TRIES / "reader.png"), load(TRIES / "wjguest.png")
+# 76 as one picture of him reclining in the deck chair (an upright sitter beside a reclined chair sat on nothing)
+# (15: his whole canvas, as his gust clip is placed: trimmed, his chair jumped 1 px as the clip began.)
+READER_IN_CHAIR = load(TRIES / "reader-chair.png")
+READER_AT = 170.8
+# The Windjammer's guitarist (the user, 2026-12-01: "In the Windjammer bar, let's add a guitar player"): on his own stool
+# between the bar's last stool (144.2 m) and the sofa (146 m), out of her way; his strumming clip if it is made.
+GUITAR_AT = 145.15
+GUITAR = [load(p) for p in sorted((TRIES / "clips-clean/guitar-play").glob("*.png"), key=lambda p: int(p.stem))][:-1] \
+    if (TRIES / "clips-clean/guitar-play").exists() else ([load(TRIES / "guitarist.png")] if (TRIES / "guitarist.png").exists() else [])
 
 
 def statics_inside(img, m0=117):
