@@ -6239,6 +6239,12 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Deck 6's step (5), forward of the trunk: M2 (2026-12-02, branch `fill-ship`, not merged)
+
+- The plan's second mend, a test's only: `loads.pills` waits short of the rolling cup's lane until it rolls at her from
+  its aft half and hops it a little earlier; and passes each popcorn guest only with his next tip 2 s off. Checked with the
+  cup at each of twelve places of its round. Committed only, on the user's word ("No, record and commit only").
+
 ## Deck 6's step (5), forward of the trunk: M1 (2026-12-02, branch `fill-ship`, merged to `main`)
 
 - The plan's first mend: deck 7's tag kids caught her on deck 6 when she jumped under their game; they now meet her

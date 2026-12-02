@@ -8784,9 +8784,18 @@ def scenario_loads__pills(b):
     # as the wheel's), the second popcorn guest's waited out as the first; the usher turns her back to the load.)
     pop2 = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_popcorn2')"
     cup = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_cup_6')"
-    why = walk_to(b, 6, 248.0, hops=[(hatch - 480) / 48 - OVER], waits=[(225.9, f"{pop}.state === 'idle'", 30), (231.9, f"{pop2}.state === 'idle'", 30),
-                                                                         (243.6, swing, 12)], live_hops=[(f"{cup}.x", 40)], limit=90)
-    ok &= check(why == "" and carrying(b) == "pills", "along deck 6 to the stage manager: the popcorns waited out, the cup hopped, the lamp's swing waited for, the open hatch hopped", why)
+    # (The cup is hopped as it comes at her: short of its lane she waits until it rolls toward her from its aft half, so
+    # that it is still coming when they meet. Hopped whichever way it rolled, rolling away it met her as she landed, one
+    # run in four: plan-the-rest §7f, M2, 2026-12-02; with the cup at each of 12 places of its round,
+    # `docs/part-11-round-3/deck6/m2_pills_phases.py`.)
+    coming = f"(c => Math.sin(c.phase) < 0 && Math.cos(c.phase) < 0)({cup})"
+    # (A popcorn guest is passed once he is idle with his next tip 2 s off or more: idle alone was also true just before
+    # his tip, which then poured on her past him, now and then (his first tip comes 3 to 9 s after she is near). Found
+    # running M2's check with the cup at each place of its round.)
+    clear = lambda m: f"(p => p.state === 'idle' && p.at - {S}.time.now > 2000)({m})"
+    why = walk_to(b, 6, 248.0, hops=[(hatch - 480) / 48 - OVER], waits=[(219.8, coming, 12), (225.9, clear(pop), 30), (231.9, clear(pop2), 30),
+                                                                         (243.6, swing, 12)], live_hops=[(f"{cup}.x", 56)], limit=90)
+    ok &= check(why == "" and carrying(b) == "pills", "along deck 6 to the stage manager: the popcorns waited out, the cup hopped as it comes, the lamp's swing waited for, the open hatch hopped", why)
     b.tap("e")
     end = now() + 14
     while now() < end and "ent" not in save_list(b, "cards"):

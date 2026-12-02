@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. Next: M2 (the pills' test waits for the cup).**
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Next: 80 to 87, L10, the robot.**
 
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
@@ -1706,4 +1706,21 @@ NEW 0). **The Implementation session builds it** in deck 6's step, which is not 
   rounds' floor (`her.y <= d.y + 4`). `m1_floor_probe.py papers papers_b`: 134 jumps on deck 4 under both rounds, no
   paper hit (only deck 4's own suitcase, 6c, and porter, 8c); `m1_papers_shot.py` (a sheet sent over her as she jumps):
   none; `deck4`, `eaters`, `mishaps.stewards` pass (the sheets still trip her on deck 5). **Next: M2.**
+
+### Deck 6 forward: M2, the pills' test (2026-12-02, the Implementation session, branch `fill-ship`)
+
+Only `scenario_loads__pills` in `tools/playtest.py` changed; nothing in the game. The user: "No, record and commit only"
+(committed on `fill-ship`, not pushed, not merged).
+
+- **The cup** (`haz_cup_6`, 221 to 224.5 m, a roll there and back in 5.9 s): short of its lane (219.8 m) she waits until
+  it rolls at her from its aft half (`sin(phase) < 0 && cos(phase) < 0`), so that it is still coming when they meet, and
+  hops it at 56 px (40 before). The Design session's own wait (coming and within 150 px) still failed 4 of 12 places of
+  its round in the scenario as written (she set off with it near its forward end; it turned away as she hopped); the
+  aft-half wait with the hop at 40 px failed 3 of 12: a trace frame by frame (her x, the cup's x and phase) showed the
+  loaded hop (24 px) begun 19 px from it at a closing 210 px/s, against its side, and down on it (25b).
+- **The two popcorn guests** (found running the check above): the waits at 225.9 and 231.9 m let her go on "idle",
+  which is also true in the seconds before his next tip (his first 3 to 9 s after she is near, at random), and the pour
+  now and then caught her past him (lost at 234.5 m). Now idle with his next tip 2 s off or more.
+- **Checked:** `docs/part-11-round-3/deck6/m2_pills_phases.py` (the whole scenario with the cup set to each of 12 places
+  of its round as she sets off on deck 6): 12 of 12, twice; `loads.pills` six at a time: 6 of 6.
 
