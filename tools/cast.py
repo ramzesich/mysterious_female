@@ -382,4 +382,10 @@ CAST = {
     "deckhand": ("", {"hose": 8, "hosing": 3}, {"cut": {"hosing": ("hose", [1, 0, 7, 0])}}),
     "reader6": ("", {"flutter": 8}, {}),
     "splash_runner": ("46e5e7a8-ce29-4f92-823b-ff7bfb953977", {"run": 12, "freeze": 8}, {"scale": 0.72, "canvas": True}),
+    # 81, the Photo Studio's Viking (deck 6's forward part, 2026-12-02; approved): by hand from his character
+    # 3fe3b534-8798-47fc-b715-781c1343469e and its edits and PixMiniMax clips (assets/source/people/viking-raw/, its
+    # README; export.py writes his folder). His own colours (on the palette his skin went pink, his cape mauve). Each way
+    # he faces has its own clips (`-w` facing forward): never mirrored, the axe and the shield in the same hands (the
+    # user: "His walk cannot be simply mirrored"). His frames are set from one clock by src/world/viking.js.
+    "viking": ("", {"walk": 8, "walk-w": 5}, {"own_colours": True}),
 }

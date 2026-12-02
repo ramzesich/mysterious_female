@@ -44,7 +44,7 @@ def fetch(name, facing="east"):
 # fetch would overwrite them with the character's own, so they are fetched only by name.
 # (The steward's `tug` is a picture of him with his jammed trolley, made by hand from PixMiniMax:
 # assets/source/people/steward-raw/README.md.)
-BY_HAND = {"dog", "dogowner", "steward",
+BY_HAND = {"dog", "dogowner", "steward", "viking",
            # (Splash Academy's siege, 2026-11-27: their `throw` cut from a PixMiniMax clip, `splash_king-raw/throw2/`.)
            "splash_king", "splash_knight",
            # (The Photo Gallery's three, the buffet queue's with their plates edited out, 2026-11-26.)

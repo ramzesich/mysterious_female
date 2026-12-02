@@ -214,6 +214,20 @@ const FRUIT = {
         '..KOOOOK..',
         '...KKKK...',
     ],
+    // Cut halfway through by the Photo Studio's Viking's axe (src/world/viking.js), the blade in it from the left: the
+    // fruit inside showing along the cut (approved in his preview, 2026-12-02). Mirrored facing the other way.
+    'tangerine-cut': [
+        '....K.KK..',
+        '...KlKllK.',
+        '..KollLK..',
+        '.KoooooOK.',
+        'KyyhhooOOK',
+        'yyyyyoooOK',
+        'KyyOoooOOK',
+        '.KOOOOOOK.',
+        '..KOOOOK..',
+        '...KKKK...',
+    ],
 };
 
 function paint(ctx, rows, ox = 0, oy = 0, palette = PALETTE) {

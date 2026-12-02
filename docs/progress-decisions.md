@@ -6552,3 +6552,13 @@ The user: "We're moving forward with the plan that the Design session added/exte
   offered to make the shrink deterministic if it shows.
 - Checked: `boot`, `keeps` pass; the bed's link (`?play&at=cabin&did=catch,home&books=5&keeps=bed`) walked. No
   generations. Both approved in the game ("The desk is approved", "Approved").
+
+## 81: the Photo Studio's Viking (2026-12-02, branch `fill-ship`)
+
+- A crewman in a Viking costume over his uniform marches between the PHOTO SESSION sign and the pillar aft of it (95.6
+  to 100.9 m; the plan's lane grown 1.6 m forward to reach the sign) and gives his battle cry facing us at each end, out
+  of her way. Marching he bounces her; run into from his front he raises his shield. A tangerine thrown at him he
+  catches on his axe; one on the floor ahead he chops; the fruit cut halfway, stuck on the blade, looked at, faded.
+- Each way he faces has its own clips (the user: never mirrored, the shield and the axe in the same hands): his own
+  walker, `src/world/viking.js`, sets every frame from one clock. My choices, approved with him: at her cry his shield
+  up (he has no back to turn); existing sounds; he stops up to a loop of his walk short of an end. About 106 generations.

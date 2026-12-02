@@ -169,6 +169,8 @@ export class BootScene extends Phaser.Scene {
         this.load.json('bumbot-meta', 'assets/sprites/bumbot.json');
         // The ship's people (tools/cast.py, tools/build_people.py): one sheet, a grid of equal cells.
         this.load.json('people-meta', 'assets/sprites/people.json');
+        // (The Viking's blade, frame by frame, where the tangerine rides on it: assets/source/people/viking-raw/blades.py.)
+        this.load.json('viking-blades', 'assets/sprites/viking-blades.json');
         this.load.spritesheet('people', 'assets/sprites/people.png', { frameWidth: 80, frameHeight: 80 });
         // The plan's own things (the delivery robot, the gulls: tools/build_things.py).
         this.load.atlas('things', 'assets/sprites/things.png', 'assets/sprites/things.json');

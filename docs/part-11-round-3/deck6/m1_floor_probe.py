@@ -19,6 +19,8 @@ FLOORS = {  # name: deck jumped on, from, to (m), link, what is above
     "papers": (4, 25.5, 43.0, "?reset&play", "deck 5's paperboy's round (26 to 42 m)"),
     "papers_b": (4, 57.0, 72.5, "?reset&play", "deck 5's paperwoman's round (57.5 to 72 m)"),
     "wet": (10, 150.0, 154.0, "?reset&play&cards=all", "deck 11's wet patch and its chair (150.9 to 152.9 m)"),
+    # (Row 81, 2026-12-02: the Photo Studio's Viking on deck 6, tried from deck 5 as every new thing is.)
+    "viking": (5, 95.0, 101.5, LUNCH, "deck 6's Viking (his walk 95.6 to 100.9 m)"),
 }
 
 

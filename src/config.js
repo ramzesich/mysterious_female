@@ -427,6 +427,19 @@ export const OFFICER_LUNCH = {
 // screen's right edge (`edge` px past it) to `gap` px aft of her; the together-parts (`assets/ship/couple/dance.png`, the
 // cells' floor row `floor`, her middle column `her`) over the rest of the music's 10 s; his run off at `off` px a second.
 // (`hearts`, `linger`: the kiss shorter than at his table's, the user: "shorten the kiss a bit, it's too long".)
+// The Photo Studio's Viking (deck 6, 81; src/world/viking.js), his clips set from one clock, each way he faces its own:
+// his walk paced by its planted foot (`slide`, px a frame; facing forward his stride is longer, `slideW`), the stop and
+// the start each moving him `stepPx` a frame, the turn to us, the battle cry held `cryHold` ms at each end, the shield up
+// at a bump into his front or at her cry, the catch of a tangerine in the air (it is caught `catchMs` before it would
+// reach the blade), the chop at one on the floor ahead (within his reach and a loop, `chopAhead` px more), the fruit on the blade for `look` ms, faded
+// over `fade` ms. Frames a second of each.
+export const VIKING = {
+    slide: 4.25, slideW: 6.5, stepPx: 2, fps: { stop: 10, start: 10, turn: 8, cry: 10, cryDown: 12, guard: 12, guardDown: 8,
+        catch: 12, chop: 10, lift: 10, lower: 10 },
+    cryHold: 1600, guardHold: 800, catchMs: 330, chopAhead: 12, look: 2200, fade: 700,
+    land: { chop: 5, 'chop-w': 6 },       // the chop's frame the blade meets the floor
+};
+
 export const COUPLE = { runIn: 1, dance: 9, frames: 97, gap: 28, her: 52, floor: 93, edge: 40, off: 220, hearts: 4, linger: 400 };
 
 export const POPCORN = { slow: 60, tell: 6, live: 8, lie: 4000, first: [3000, 9000], again: [8000, 14000] };

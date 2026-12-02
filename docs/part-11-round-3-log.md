@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Next: 80 to 87, L10, the robot.**
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance) and 81, the Photo Studio's Viking, BUILT and APPROVED (this file's last sections). Next: 82 (the couple at the rail), L10, 83 to 87, the robot.**
 
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
@@ -1809,3 +1809,43 @@ it"; the hug: "Let's try reusing and then see (it can then become the same kiss,
   moves (a model 96% right on their frames found a quarter of their changes, and 10 px on the 65 left); said so. The
   user: "Ok, let's keep it as it is right now": committed with rows 1 and 2 theirs, the rest as cut.
 
+### 81: the Photo Studio's Viking (2026-12-02, the Implementation session, branch `fill-ship`)
+
+Asked one at a time before any art (`docs/people-rules.md`): his look, "Costume over crew uniform"; his pose, "At both
+ends" of his walk (the PHOTO SESSION sign stands 2.4 m forward of the plan's lane: his walk reaches it); "Battle cry"; a
+tangerine, "Hacks at it with his axe, the tangerine gets cut halfway through, stuck on the axe; the Viking examines the
+tangerine, while we may pass". The moving rough (`deck6/r81_rough.py`): "When she bounces (from the front, where his
+shield is), he simultaneously raises his shield, as if defending himself. Works me, otherwise".
+
+- **Art** (about 106 generations; `assets/source/people/viking-raw/README.md`): his character (pro, the officer's style);
+  "Swap his shield and axe between hands" (a first edit moved the things and not the hands: the user asked "Is this before
+  and after?", said so and made again); the clips PixMiniMax from his stand or front, toward edited poses.
+- **The preview's rounds:** "Shift him 1 px down"; "He walks weirdly, always the same leg forward" (a walk from his
+  stand, pinned to it, stepped once a loop; then one with his feet together twice a loop; the one kept is made from his
+  stride pinned to itself: two steps, the planted foot 4.25 px a frame; a start and a stop join it to his stand); the
+  tangerine "hit in the air ... He has to hack at it in mid-flight", then, the user, "maybe he doesn't hack at it mid
+  flight, but just suddenly catches it with the axe's blade" (the catch, from either stride; the chop kept for one on
+  the floor); "one or two pixels dangling vertically from his boot. Cut them out" (`dangle.py`, every clip). My GIF ran
+  at 10 frames a second with his walk at 8, doubling steps: the preview put on a 50 a second clock. "Show me only the
+  part where he does the battle cry": the turn to us had been mirrored twice in my preview, the hands swapping. Then the
+  user: **"His walk cannot be simply mirrored. ... The axe and the shield have to stay in the correct hands always. Same
+  goes for the gags, and basically, all his animations"** (asked "You think that is too much?": no, about 30 to 35
+  generations): every side clip made again facing forward from his first side view mirrored (the shield on his far arm).
+  All shown both ways (`r81-both.gif`): "The hacks are a bit out of sync, but that's fine I think. Approved".
+- **In the game** (`src/world/viking.js` `VikingRound`, a `Queue` of his own: its hold, bounce and grace; `VIKING` in the
+  config; `haz_viking_6`, 95.6 to 100.9 m, 0.71 m/s): every frame set from one clock, his own clips each way he faces,
+  never mirrored; the walk by the distance walked; he stops only from his walk's first frame (up to a loop short of an
+  end, never past it); at each end the stop, the turn to us, the cry (held 1.6 s), the turn the other way, the start; out
+  of her way (washed) from the turn to the start. Marching he bounces her (10f) and stands until she is back; run into
+  from his front, his shield up. She standing in his way: he stops a loop short and turns back, in her way while he
+  turns (found: he had let her through). A tangerine in the air at his front, about to reach the blade: the catch (the
+  fruit claimed and brought onto the blade over the catch); on the floor ahead: he stops, it rolls to where the blade
+  comes down, the chop, the lift; the cut fruit (`tangerine-cut`, a pixel map as the bitten ones) on the blade frame by
+  frame (`assets/sprites/viking-blades.json`), looked at 2.2 s, faded. Out of her way meanwhile. My own choices told
+  the user and approved with him: at her cry his shield up and she passes; existing sounds (`hey` at the cry, `swish`
+  at the catch, `knock` at the chop); the cry's highest frame left out (82 px in 80 px cells). The people's sheet is 28
+  a row now (26 passed 8,192 px with him). Start `viking6`.
+- **Checks:** recorded in the game (`deck6/r81_play.py round|catch|chop`, `r81_bump.py`), no errors; jumps on deck 5
+  under him, nothing (`m1_floor_probe.py viking`, 27); the hop: going aft 6 of 8 take-offs, going forward 3 of 6 (two
+  more behind the glass door), from 52 px clear of him walking at her; `boot`, `region2`, `loads`, `keeps` pass;
+  `check_overlaps` 0. The user played it: "Great work! Approved".

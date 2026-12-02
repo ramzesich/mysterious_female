@@ -15,6 +15,7 @@ import { Story } from './story.js';
 import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
 import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
+import { VikingRound } from './viking.js';
 import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
 import { PillowSiege } from './splash.js';
@@ -1448,7 +1449,8 @@ export class World {
                 break;
             }
             case 'queue':
-                this.movers.push(new Queue(this, e));
+                // (`viking`: the Photo Studio's Viking, his own walker: src/world/viking.js.)
+                this.movers.push(e.viking ? new VikingRound(this, e) : new Queue(this, e));
                 break;
             case 'trays':
                 this.movers.push(new Trays(this, e));

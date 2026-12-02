@@ -1306,6 +1306,11 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # 2026-12-02: "She has to start and end at a bookshelf"), her back to us at each with her shelving clip
           # (`lookClip`), 2.4 s; at 0.5 m/s, her walk's planted foot 3 px a frame at 8 a second; her hands full, a tangerine
           # and she turns her back (`fed`).
+          # 81: the Photo Studio's Viking (deck 6's forward part, the user's answers of 2026-12-02 and the approved clips):
+          # marching between the PHOTO SESSION sign and the pillar (he stops a loop of his walk short of an end at the
+          # most), his battle cry at both ends, out of her way; marching he bounces her, run into from his front his
+          # shield up; a tangerine he catches on his axe in the air or chops on the floor. His own walker: src/world/viking.js.
+          "haz_viking_6": (6, 95.6, 100.9, 0.71, ["viking"], {"viking": True, "bounce": True, "dy": -1}),
           "haz_assistant_6": (6, 176.95, 178.8, 0.5, ["assistant"], {"browse": [[0, 88.8, 0.5, [0, 88.8]]], "look": 2400, "lookClip": "shelve",
                                                                       "bounce": True, "slide": 3.0, "dy": -1, "fed": "turn"}),
           # N3: the usher walks the aisle and stops at the rows where someone sits (212.8 m, between the two named sitters;
