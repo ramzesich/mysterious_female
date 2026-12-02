@@ -6239,6 +6239,12 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Deck 6's step (5), forward of the trunk: Bliss rearranged (2026-12-02, branch `fill-ship`)
+
+- 80, the DJ's flight case, taken out by the user in the editor; Bliss laid out by them: the fog machine and a speaker
+  stand forward, a second speaker stand, the dance under the disco ball after a second's stillness (it was an unmarked
+  spot of floor, 3 s). Next: her dance made again, 10 s, with its music.
+
 ## Deck 6's step (5), forward of the trunk: M2 (2026-12-02, branch `fill-ship`, not merged)
 
 - The plan's second mend, a test's only: `loads.pills` waits short of the rolling cup's lane until it rolls at her from

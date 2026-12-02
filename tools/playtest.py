@@ -3085,11 +3085,11 @@ def scenario_region2(b):
     b.tap("e")
     wait(0.9)
     ok &= check(route(b) == "inside", "and out again", route(b))
-    # Bliss: standing still on the dance floor, she dances.
-    b.teleport(exact_x(117.2), D6)
-    wait(3.6)
+    # Bliss: standing still on the dance floor, she dances (under the disco ball, a second: the user, 2026-12-02).
+    b.teleport(exact_x(117.2 + 113 / 48), D6)
+    wait(1.6)
     ok &= check(b.state()["mode"] == "scripted" and js(b, "window.__ship.player.anims.currentAnim.key") == "her-dance",
-                "three seconds still on Bliss's dance floor: she dances", b.state())
+                "a second still on Bliss's dance floor: she dances", b.state())
     b.shot("region2-dance")
     wait(3.4)
     ok &= check(b.state()["mode"] == "play", "and stops", b.state())
@@ -7892,9 +7892,10 @@ def scenario_mishaps__stretches(b):
     f1 = b.eval(f"[{GB}.sprite.frame.name, {GB2}.sprite.frame.name]")
     ok &= check(f0[0].startswith("gym-ball-purple-") and f0[1].startswith("gym-ball-blue-") and f0[0] != f1[0] and f0[1] != f1[1],
                 "the gym's balls: purple and blue, each turning as it rolls", (f0, f1))
-    # (Bliss's fog machine (5): she walks into its puff from the trunk's door, set off at its tell.)
+    # (Bliss's fog machine (5): she walks into its puff from forward of it, set off at its tell; since 2026-12-02 it stands
+    # forward of the trunk's door, its puff rolling forward.)
     FG = f"{W}.movers.find(m => m.def?.id === 'haz_fog')"
-    fog = lambda: (wait_js(b, f"(p => p[0] === 'on' && p[1] > 0.2)({FG}.phase({MS}.time.now))", 8), at(exact_x(118.45), D6, False))
+    fog = lambda: (wait_js(b, f"(p => p[0] === 'on' && p[1] > 0.2)({FG}.phase({MS}.time.now))", 8), at(exact_x(115.0), D6, False))
     ok &= both(b, "Bliss's fog machine (17)", want="17", **run("", "right", fog), clip="^gags-steam", within=8)
     # (The boat walkway's gull by the drill (6): she lingers by it; with none on her its gag (20), with two it takes one.)
     walk_gull = lambda: (b.teleport(exact_x(181.0) + 20, D7, "promenade"), b.eval(f"{MS}.player.setFlipX(true)"))

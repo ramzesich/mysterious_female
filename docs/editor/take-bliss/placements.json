@@ -1,0 +1,31 @@
+{
+ "note": "Bliss, deck 6, for 80 (the DJ's flight case) and the dance secret's area (the user, 2026-12-02: \"We have to rearrange things there. Give me an editor with this area open, and the props in it. I need some way to show where the dance floor area is\"). The case where they first asked (117.17 m, where she stood in the preview); the dance area as the game has it (sec_dance: 117.2 m, 36 px either side, still 3 s on the floor): move its outline where the dance should be.",
+ "covers": [],
+ "items": [
+  {
+   "kind": "new",
+   "id": "flight case",
+   "src": "docs/editor/take-bliss/case.png",
+   "x": 6104,
+   "y": 1280,
+   "flip": false,
+   "depth": 7.99,
+   "front": false
+  },
+  {
+   "kind": "new",
+   "id": "dance area",
+   "src": "docs/editor/take-bliss/dance-area.png",
+   "x": 6106,
+   "y": 1280,
+   "flip": false,
+   "depth": 9.5,
+   "front": true
+  }
+ ],
+ "view": {
+  "x": 6096,
+  "y": 1215,
+  "zoom": 1.3
+ }
+}

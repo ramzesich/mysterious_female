@@ -205,8 +205,9 @@ export class Fog extends Steam {
 
     // (A puff of the machine's, never past the trunk's door's frame, `stop`. The gag's cloud round her is not cut there: cut,
     // it ended in a hard edge down the door; it drifts in front of it inside Bliss's walls, as the sauna's.)
+    // (No `stop` since 2026-12-02: the machine stands forward of the door, its puff rolling away from it.)
     fogPuff(g, x, y, r, colour, alpha) {
-        this.puff(g, x, y, Math.min(r, x - this.def.stop), colour, alpha);
+        this.puff(g, x, y, this.def.stop === undefined ? r : Math.min(r, x - this.def.stop), colour, alpha);
     }
 
     update(dt, time) {

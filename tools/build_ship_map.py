@@ -1508,7 +1508,10 @@ def build_objects():
     # ball, the DJ booth, purple velvet seats round cocktail tables, a bar with a neon sign.
     put(6, 112.4, "velvet-sofa-bg")
     around(6, 114.6, "cocktail-table-bg", "velvet-stool-bg")
-    put(6, 116.2, "speaker-stand-bg")
+    # (The stand 26 px forward, and a second one between the fog machine and the trunk's door: the user's Bliss in the
+    # editor, 2026-12-02, docs/editor/2026-12-02-185817, "put another speaker where I marked on my screenshot".)
+    put(6, 116.2 - 26 / 48, "speaker-stand-bg")
+    put(6, 117.27, "speaker-stand-bg")
     put(6, 119.4, "disco-ball-bg", DECK_PITCH - TILE - height("disco-ball-bg"))
     put(6, 121.3, "dj-booth-bg")
     put(6, 122.9, "neon-bar-bg", 62)

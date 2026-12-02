@@ -469,7 +469,7 @@ def build_world():
     ents.append(dict(kind="fog", id="haz_fog", x=B.exact_x(FOG["m"]), y=B.floor_y(FOG["deck"]), route="inside",
                      reach=round(FOG["reach"] * 48), x0=B.exact_x(FOG["walls"][0]) + 6, x1=B.exact_x(FOG["walls"][1]) - 6,
                      top=B.floor_y(FOG["deck"]) - 122, period=FOG["every"], on=FOG["on"], tell=FOG["tell"], half=0,
-                     stop=B.exact_x(FOG["stop"]) + 18))
+                     **({"stop": B.exact_x(FOG["stop"]) + 18} if "stop" in FOG else {})))
     # Region 7's (src/world/outside.js).
     for rid, (deck, a, b, v, stops, wait, who) in ROUNDS.items():
         ents.append(dict(kind="rounds", id=rid, x=B.exact_x(a), x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck), v=v,

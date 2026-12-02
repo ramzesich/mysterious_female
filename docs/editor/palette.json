@@ -1,82 +1,11 @@
 [
  {
-  "name": "guitarist",
-  "src": "assets/source/people/tries-deck6/chars/guitarist/Idle/rotations/east.png"
+  "name": "flight case",
+  "src": "docs/editor/take-bliss/case.png"
  },
  {
-  "name": "amp",
-  "src": "assets/source/things/tries/deck6/amp.png"
- },
- {
-  "name": "cable (generated)",
-  "src": "assets/source/things/tries/deck6/cable.png"
- },
- {
-  "name": "audience: burgundy man",
-  "src": "assets/source/people/tries-deck6/aud-burgundy.png"
- },
- {
-  "name": "audience: wine lady",
-  "src": "assets/source/people/tries-deck6/aud-wine.png"
- },
- {
-  "name": "audience: beer man",
-  "src": "assets/source/people/tries-deck6/aud-beer.png"
- },
- {
-  "name": "guest in coral",
-  "src": "assets/source/people/tries-deck6/wjguest.png"
- },
- {
-  "name": "28 towel basket",
-  "src": "assets/source/things/tries/deck6/basket2.png"
- },
- {
-  "name": "22 step stool",
-  "src": "assets/source/things/tries/deck6/stool2.png"
- },
- {
-  "name": "29 books",
-  "src": "assets/source/things/tries/deck6/books.png"
- },
- {
-  "name": "61 cymbal",
-  "src": "assets/source/things/tries/deck6/cymbal.png"
- },
- {
-  "name": "30 flight case",
-  "src": "assets/source/things/tries/deck6/case.png"
- },
- {
-  "name": "binoculars",
-  "src": "assets/source/things/tries/deck6/binoculars.png"
- },
- {
-  "name": "76 reader in deck chair",
-  "src": "assets/source/people/tries-deck6/reader-chair.png"
- },
- {
-  "name": "60 cleaner",
-  "src": "assets/source/people/tries-deck6/chars/cleaner/Idle/rotations/north.png"
- },
- {
-  "name": "59 assistant",
-  "src": "assets/source/people/tries-deck6/chars/assistant/Idle/rotations/east.png"
- },
- {
-  "name": "75 deckhand",
-  "src": "assets/source/people/tries-deck6/chars/deckhand/Idle/rotations/east.png"
- },
- {
-  "name": "N3 usher",
-  "src": "assets/source/people/tries-deck6/chars/usher/Idle/rotations/east.png"
- },
- {
-  "name": "77 walker (her)",
-  "src": "assets/source/people/tries-deck6/chars/walkher/Idle/rotations/east.png"
- },
- {
-  "name": "77 walker (him)",
-  "src": "assets/source/people/tries-deck6/chars/walkhim/Idle/rotations/east.png"
+  "name": "dance area",
+  "src": "docs/editor/take-bliss/dance-area.png",
+  "front": true
  }
 ]

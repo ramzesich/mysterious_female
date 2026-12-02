@@ -1724,3 +1724,24 @@ Only `scenario_loads__pills` in `tools/playtest.py` changed; nothing in the game
 - **Checked:** `docs/part-11-round-3/deck6/m2_pills_phases.py` (the whole scenario with the cup set to each of 12 places
   of its round as she sets off on deck 6): 12 of 12, twice; `loads.pills` six at a time: 6 of 6.
 
+### Deck 6 forward: 80 and Bliss rearranged by the user (2026-12-02, the Implementation session, branch `fill-ship`)
+
+- **80, the DJ's flight case** previewed in the running game at 115.7 m (`deck6/f80_case_preview.py`, `f80-case-view.png`,
+  `f80-case-close.png`); the user: "Put it exactly where the player is on your screenshot" (117.17 m). That is the dance
+  secret's spot (`sec_dance`, 117.2 m, 36 px either side, still 3 s): said before moving it; the user: "I don't see a
+  dance floor there. I didn't even know this secret. Show me the exact area" (`f80_dance_area.py`, `f80-dance-area.png`:
+  plain floor between the speaker stand and the trunk's door, the disco ball 2.2 m aft); "We have to rearrange things
+  there. Give me an editor with this area open, and the props in it. I need some way to show where the dance floor area
+  is": the editor's taken scene `docs/editor/take-bliss/` (the case, an outline of the dance's area to drag; the scene
+  opening on all of Bliss: `view` in a take's placements, src/editor.js, at the user's "I need to see also the area on
+  the right"); the palette this step's (`docs/editor/palette.json`).
+- **The user's layout** (`docs/editor/2026-12-02-185817`), built: **the case taken out** (80 not in Bliss; the case stays
+  in the tries); the fog machine 176 px forward (116.39 m, between the speakers; its puff rolling forward, away from the
+  trunk's door: `stop` dropped, `Fog.fogPuff` with none); the speaker stand 26 px forward (115.66 m); **a second speaker
+  stand where they marked it** (117.27 m: "put another speaker where I marked on my screenshot"); the dance under the
+  disco ball (119.55 m) after **1 s** still ("Trigger the dance on one second idle"). The save's 1 px down of the machine
+  and the stand left out (a slip of the drag; said). `region2` (the dance) and `mishaps.stretches` (the fog's 17, from
+  forward of it now) pass; `check_overlaps` 0. Shown (`f80-bliss-after.png`); the user: "Good".
+- **Next, asked then:** "Her dance animation is very lacking. Let's generate a good dance animation lasting 10 seconds.
+  And the dance with the music will last 10 seconds."
+

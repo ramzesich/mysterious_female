@@ -84,6 +84,9 @@ function openTake() {
         // (The camera to the scene at once, wherever she is: the user could not find it from the link's start.)
         const xs = (t.items || []).map(q => q.x), ys = (t.items || []).map(q => q.y);
         if (xs.length) s.cameras.main.centerOn(Math.round((Math.min(...xs) + Math.max(...xs)) / 2), Math.round(Math.max(...ys) - 60));
+        // (`view`: where the scene opens and how far out, { x, y, zoom } (the game's own zoom is 2): Bliss whole, the user, 2026-12-02, "I need to
+        // see also the area on the right".)
+        if (t.view) { s.cameras.main.setZoom(t.view.zoom ?? 1).centerOn(t.view.x, t.view.y); }
         for (const c of t.covers || []) {
             const o = s.worldLayer.list.find(q => q.texture && q.texture.key === 'shipart' && q.frame.name === c.frame && Math.abs(q.x - c.x) < 1);
             if (o) s.worldLayer.add(s.add.image(o.x, o.y, 'shipart', o.frame.name).setOrigin(0.5, 1).setFlipX(o.flipX).setDepth(c.depth));

@@ -874,7 +874,10 @@ BREAKABLES = {
 QUIRKS = {
     "sec_swan": (5, 177.6, "E", "shiver", 1700, {}),
     # (While she dances the disco ball over the floor throws its lights: `glitter` = m, px up.)
-    "sec_dance": (6, 117.2, "still:3", "dance", 3200, dict(reach=36, glitter=(119.4, 113))),
+    # (Under the disco ball between the trunk's door and the DJ, set off by a second standing still: the user's Bliss in
+    # the editor, 2026-12-02, docs/editor/2026-12-02-185817, "Trigger the dance on one second idle". It was at 117.2 m,
+    # 3 s, where nothing showed a dance floor.)
+    "sec_dance": (6, 117.2 + 113 / 48, "still:1", "dance", 3200, dict(reach=36, glitter=(119.4, 113))),
     # Centre stage, past the open trap door: she bows to the house.
     "sec_spotlight": (6, 247.3, "still:3", "bow", 2000, dict(reach=14, needs="bb3", face=-1)),
     # The cat's portrait: a double-take.
@@ -1428,12 +1431,13 @@ DRILL = dict(m=186.0, period=10.0, down=3.0, tell=1.0,
 # The steward on his rounds (`haz_steward_rounds`): id: (deck, from m, to m, m/s, the doors he
 # pulls his cart into (m), for s, who). Across the hallway he is a body that holds her back.
 # The DJ's fog machine at Bliss (`haz_fog`; plan-the-rest §7f, 5, the user's choice of three tries and of three places,
-# 2026-11-26: "at the DJ booth", a few px aft): on the floor at the booth's front, its nozzle forward, under the disco
-# ball. Every `every` s, after a tell of `tell` s (its light blinks red, wisps, a hiss), a low puff rolls `reach` m forward
-# along the floor for `on` s: caught in it, gag 17 (as the sauna's steam). Short of the trunk's door (118 m). The room's
-# walls (m): what the puff and the gag's cloud are kept inside; `stop`, the trunk's door (m): no puff reaches its frame
-# (at 1.05 m it rolled over its foot).
-FOG = dict(deck=6, m=120.054, every=3.8, on=1.6, tell=0.9, reach=0.8, walls=(110.0, 124.0), stop=118.0)
+# 2026-11-26: "at the DJ booth", a few px aft): on the floor, its nozzle forward. Every `every` s, after a tell of `tell` s
+# (its light blinks red, wisps, a hiss), a low puff rolls `reach` m forward along the floor for `on` s: caught in it, gag
+# 17 (as the sauna's steam). The room's walls (m): what the puff and the gag's cloud are kept inside; `stop` (m), a door
+# forward of it that no puff may reach (at 120.05 m, the trunk's door's at 118 m: at 1.05 m it rolled over its foot).
+# (Since 2026-12-02 forward of the trunk's door, between the speaker stands, its puff rolling away from the door: the
+# user's Bliss in the editor, docs/editor/2026-12-02-185817, 176 px forward; no `stop`.)
+FOG = dict(deck=6, m=120.054 - 176 / 48, every=3.8, on=1.6, tell=0.9, reach=0.8, walls=(110.0, 124.0))
 
 # --- Region 1's decks filled (docs/plan-three-uses.md §4.2; step 4, 2026-11-16) -----------------
 # A suitcase on its wheels rolling to and fro with the ship's slow roll: id: (deck, m from, m to, m/s).

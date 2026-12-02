@@ -1,0 +1,68 @@
+{
+ "at": "2026-12-02T16:58:17.855Z",
+ "link": "?play&at=fill6&edit=take-bliss",
+ "note": "Only these were moved or added. Existing pieces: position (and nothing else) changed by dx, dy px.",
+ "items": [
+  {
+   "kind": "new",
+   "id": "flight case",
+   "label": "new flight case",
+   "x": 5929,
+   "y": 1278,
+   "dx": -175,
+   "dy": -2,
+   "m": 113.52,
+   "depth": 7.99,
+   "depth0": 7.99,
+   "inFrontOf": [],
+   "behind": [],
+   "flip": false,
+   "removed": true,
+   "src": "docs/editor/take-bliss/case.png",
+   "front": false
+  },
+  {
+   "kind": "new",
+   "id": "dance area",
+   "label": "new dance area",
+   "x": 6219,
+   "y": 1282,
+   "dx": 113,
+   "dy": 2,
+   "m": 119.56,
+   "depth": 9.5,
+   "depth0": 9.5,
+   "inFrontOf": [
+    "HER"
+   ],
+   "behind": [],
+   "flip": false,
+   "src": "docs/editor/take-bliss/dance-area.png",
+   "front": true
+  },
+  {
+   "kind": "mover",
+   "id": "haz_fog",
+   "label": "mover haz_fog (things:fog-machine)",
+   "x": 6067,
+   "y": 1281,
+   "dx": -176,
+   "dy": 1,
+   "m": 116.4
+  },
+  {
+   "kind": "prop",
+   "id": "prop-422",
+   "label": "map piece speaker-stand (prop-422)",
+   "x": 6032,
+   "y": 1281,
+   "dx": -26,
+   "dy": 1,
+   "m": 115.67,
+   "depth": 3.1005000000000003,
+   "depth0": 3.1,
+   "inFrontOf": [],
+   "behind": []
+  }
+ ]
+}
