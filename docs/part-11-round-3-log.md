@@ -807,6 +807,20 @@ time:
   `bluesRiff` (a shuffle in E, 2.37 s, again while he plays) and `bluesSolo` (a bent wail, his tell and blast's length,
   with the gust); `check_sound.py` within bounds, the `sound` playtest passes. **Not heard by the user yet.**
 
+### Step 5: the theatre's audience made more diverse (2026-12-02)
+
+The user's post-step after the 18: "we will need more diversity. Meaning, adding more seaters and also shuffling them
+better". Asked who: **"A broad mix"**. Eight new seated people (`assets/source/people/audience-seated/README.md`; the two
+teenagers made again from adults, the first had the little girl's size and teddy bear), shown composed over the game's
+theatre (`theatre_audience_preview.py`, `deck6/theatre-audience-before.png`, `-after.png`): **"Approved, yes, both"**.
+Built: eighteen dealt like a shuffled deck, each once before any repeats, about 70% of the free seats, on deck 6's floor
+and deck 7's balcony (`tools/build_ship_map.py` `seat`, `tools/build_ship_art.py` `AUDIENCE_N`). Then the user: "The
+current obstacles are not broken by this filling, correct? The popcorn, the lady with the torch": the popcorn man and the
+second popcorn guest are people of their own, out of the deal; the usher's second stop lights the sitter in front of her,
+so its two seats (218.95, 219.9 m) are never empty now (I first misread the map's x as metres from 0 and reported one of
+them empty: the world begins 480 px in; read right, both had people). `boot` passes; `check_overlaps.py` 0;
+`check_layers.py` 6 7: 0. 50 generations.
+
 ### Step 5: the rest of deck 6's preview, and the user's 18 points (2026-12-02)
 
 - **His sounds:** "The sounds are approved" (the solo first "sounds like a squeal", made a shred: picked runs on an

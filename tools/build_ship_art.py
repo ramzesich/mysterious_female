@@ -81,7 +81,10 @@ SHADE = {"sunlounger-long": 0.7}
 OWN = {"door-restroom", "sofa-champs", "patio-chair", "patio-table", "patio-chair-arm"}  # (the patio set: on the palette its teak went olive, 2026-11-22)
 BRIGHTEN = {"sofa-champs": 1.9}
 RECOLOUR = {"towel-swan": {"fb6b1d": "ffffff", "f79617": "ffffff", "cd683d": "c7dcd0", "9e4539": "9babb2"}}
-LIGHT = {"theatre-seat-side", "drum-kit", "mic-stand", "guitar", "grand-piano", "speaker-stack", "basketball"} | {f"audience-{k}" for k in range(10)}
+# The theatre's seated people (`assets/source/ship/audience/`): ten, and eight more since 2026-12-02 (the user: "more
+# diversity").
+AUDIENCE_N = 18
+LIGHT = {"theatre-seat-side", "drum-kit", "mic-stand", "guitar", "grand-piano", "speaker-stack", "basketball"} | {f"audience-{k}" for k in range(AUDIENCE_N)}
 # The fitness centre's machines too (the user, 2026-11-20: "too washed out ... only slightly washed out, like
 # in the theater").
 LIGHT |= {"treadmill", "exercise-bike", "cross-trainer", "rowing-machine", "weight-bench", "dumbbell-rack"}
@@ -205,7 +208,7 @@ PIECES["bandstand"] = ("bandstand", 0, None, {})
 # (The empty seat and the ten people in it keep their 80 px canvas, `whole`: the seat at the same spot in each,
 # where the audience's people sit in theirs; `audience/`: edits of the five into ten others, 2026-11-19.)
 PIECES["theatre-seat-side"] = ("theatre-seat-side", 0, None, {"whole": (18, 62)})
-for _k in range(10):
+for _k in range(AUDIENCE_N):
     PIECES[f"audience-{_k}"] = ("audience", _k, None, {"whole": (18, 62)})
 # Deck 7's sheets (NCL's plan and the user's photos). Left out: the sheet's casino tables (no felt,
 # no wheel), a famous portrait, a garbled "welcome" sign.
@@ -544,7 +547,7 @@ def muted(img, k=MUTE):
 # much. We need to remove a bit of a wash of the props that surround it, and add a bit of a wash to the stage, so that
 # everything meets in the middle"; the stage's picture is washed 12%, `STAGE_WASH` in tools/build_stage.py).
 MUTE_W6 = 0.06
-THEATRE = {"theatre-seat-side", "speaker-stack"} | {f"audience-{k}" for k in range(10)}
+THEATRE = {"theatre-seat-side", "speaker-stack"} | {f"audience-{k}" for k in range(AUDIENCE_N)}
 
 
 def twins(pieces, name):

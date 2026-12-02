@@ -21,3 +21,26 @@ The five named stay people (`tools/cast.py`, `wash` 0.12; their PixelLab picture
 from `tools/fetch_people.py`); the ten are ship pieces `audience-0` to `audience-9` (`assets/source/ship/audience/`),
 with the empty seat, each with a lightly washed `-lt` twin; `tools/build_ship_map.py` fills about half the empty seats,
 the same each build, none beside the balcony's lighting booth door. 80 generations.
+
+## Eight more (2026-12-02)
+
+The user: "we will need more diversity. Meaning, adding more seaters and also shuffling them better"; asked who: "A broad
+mix"; shown, "Approved, yes, both" (deck 6's floor and deck 7's balcony). Each `edit_image_pro_flash` of one of the five
+named without a chair, "a different person in exactly the same sitting pose", 5 generations; into
+`assets/source/ship/audience/frame_10` to `frame_17` by `compose.py`.
+
+| File | Who | From | PixelLab |
+|---|---|---|---|
+| `new-11.png` | a man in his thirties, glasses, a green polo | aud_gent | `63b6a246-96c9-4cdc-ba0a-d3d3954700db` |
+| `new-12.png` | an old man, white beard, tweed and a flat cap | aud_gent | `1f62ffdf-49f4-4ace-a86b-1cc82f9108c2` |
+| `new-13.png` | a woman with a grey bob, a navy cardigan | aud_lady | `b7c3c364-da74-42f2-acbc-7947e70a8f8f` |
+| `new-14.png` | a young woman with braids, an orange dress | aud_lady | `030d75c2-4cae-45bd-846f-cc14a4d81ccc` |
+| `new-15.png` | a teenage girl, a ponytail, a yellow t-shirt | aud_lady | `381be0fc-cfab-47b5-8376-baf1f78de90a` |
+| `new-16.png` | a teenage boy, a grey hoodie | aud_popcorn | `89ad41fc-b78b-4c4e-9111-71ad945d7ae8` |
+| `new-17.png` | an elderly woman, silver hair, glasses, mint green | aud_granny | `19946a77-4ae9-4bee-a065-8fd2353c95be` |
+| `new-18.png` | a young man with a beard, a red checked shirt | aud_popcorn | `4228a8e2-d103-4985-83ad-f2c8a71e624b` |
+| `tries/new-15-teddy.png`, `new-16-teddy.png` | the two teenagers first made from aud_girl: a child's size and her teddy bear (unused) | aud_girl | `12c89231-…`, `3009c3f8-…` |
+
+The seats (`tools/build_ship_map.py`, `seat`): the eighteen dealt like a shuffled deck, each seated once before anyone
+repeats, about 70% of the free seats (was 55%, ten people); the seats at the theatre usher's second stop (218.95, 219.9 m)
+never empty. 50 generations.

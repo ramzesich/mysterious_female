@@ -1573,19 +1573,31 @@ def build_objects():
     fill = random.Random(2026)
     # (No one beside their own double, the user, 2026-11-23: "two identical women next to each other". A sitter
     # the same as the seat before is swapped for another by a draw of its own, so the rest stay where they were.)
-    other, last = random.Random(1123), {}
+    other, last, decks = random.Random(1123), {}, {}
+    AUDIENCE_N = 18                 # (the theatre's seated people: tools/build_ship_art.py)
+    USHER_SEATS = (218.95, 219.9)   # (deck 6's usher's second stop: someone sits either side, docs/plan-the-rest.md N3)
 
     def seat(deck, k, m=None):
         # (Not beside the balcony's lighting booth door, 206.1 m: its plate is at a sitter's head.)
         if deck == 7 and m is not None and abs(m - 206.1) < 1.2:
             last[deck] = None
             return "theatre-seat-side-w6"
-        if fill.random() >= 0.55:
-            last[deck] = None
+        # (2026-12-02, the user: "more diversity ... adding more seaters and also shuffling them better": eighteen people,
+        # dealt like a shuffled deck, each seated once before anyone repeats (a new deck never starting with the last
+        # one's end), about 70% of the free seats.)
+        # (Never empty: the seats at the theatre usher's stops, the faces her torch lights (deck 6's N3, 218.96 and 219.9 m;
+        # her first stop is between the two named sitters); the user, 2026-12-02: "The current obstacles are not broken
+        # by this filling, correct?".)
+        held = deck == 6 and m is not None and any(abs(m - s) < 0.1 for s in USHER_SEATS)
+        if fill.random() >= 0.70 and not held:
             return "theatre-seat-side-w6"
-        who = fill.randrange(10)
-        if who == last.get(deck):
-            who = (who + 1 + other.randrange(9)) % 10
+        deck_ = decks.setdefault(deck, [])
+        if not deck_:
+            deck_.extend(range(AUDIENCE_N))
+            other.shuffle(deck_)
+            if deck_[0] == last.get(deck):
+                deck_.append(deck_.pop(0))
+        who = deck_.pop(0)
         last[deck] = who
         return f"audience-{who}-w6"
     # (The user, 2026-11-19: the seats are the empty side-on seat the audience sit in, not the half-turned
@@ -1595,7 +1607,7 @@ def build_objects():
     for k in range(int((238.4 - 206.6) / 0.95) + 1):
         m = 206.6 + k * 0.95
         if all(abs(m - s) > 0.3 for s in AUDIENCE[6]):
-            put(6, m, seat(6, k))
+            put(6, m, seat(6, k, m))
     # (The stage's own things are in its picture since 2026-11-24, tools/build_stage.py: the drum kit redrawn in its
     # light; the mic stand, the guitar and the grand piano gone, the user: "remove the piano".)
     put(6, 243.2, "speaker-stack-w6")

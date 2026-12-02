@@ -34,6 +34,8 @@ for w in ("aud_popcorn", "aud_gent", "aud_lady", "aud_girl", "aud_granny"):
         shutil.copy(pd + "stand.png", pd + "stand-own-chair.png")
     seated(H + f"nochair-{w}.png").save(pd + "stand.png")
 os.makedirs(R + "assets/source/ship/audience", exist_ok=True)
-for k in range(1, 11):
+# (2026-12-02, the user: "we will need more diversity. Meaning, adding more seaters"; "A broad mix": eight more, new-11 to
+# new-18, `edit_image_pro_flash` of the five named as the ten were (README.md).)
+for k in range(1, 19):
     seated(H + f"new-{k}.png").save(R + f"assets/source/ship/audience/frame_{k - 1}.png")
 print("ok")
