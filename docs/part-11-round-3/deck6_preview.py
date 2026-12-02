@@ -105,44 +105,49 @@ def straw_px(row, side):
     return STRAW_RED if row % 2 == side else STRAW_WHITE
 
 
-def cup_at(ang):
-    """The cup with its whole straw turned by `ang` (radians, clockwise from pointing up) round the hole, at whole px,
-    stepped a third of a px at a time so that it stays whole at a slant."""
+def _straw_up():
+    """The cup at rest, its whole straw pointing up (the user's chosen picture's straw, dotted), on the padded canvas."""
     im = Image.new("RGBA", (LID.width + 2 * PAD, LID.height + 2 * PAD))
     im.alpha_composite(LID, (PAD, PAD))
-    cx, cy = LID_MID[0] + PAD, LID_MID[1] + PAD
-    ux, uy = math.sin(ang), -math.cos(ang)
-    vx, vy = math.cos(ang), math.sin(ang)
-    done = set()
-    for n in range(27):                     # (from the hole's middle, 0, out to the tip's outline, 8.5)
-        r = n / 3
-        row = min(8, max(0, round(8 - r)))
-        for side, o in ((0, -0.5), (0, -0.2), (1, 0.2), (1, 0.5)):
-            x, y = round(cx + ux * r + vx * o - 0.001), round(cy + uy * r + vy * o)
-            if (x, y) in done:
-                continue
-            done.add((x, y))
-            im.putpixel((x, y), straw_px(row, side))
+    cx = LID_MID[0] + PAD
+    for row in range(0, 9):
+        for side, x in ((0, int(cx - 0.5)), (1, int(cx + 0.5))):
+            im.putpixel((x, row + PAD), straw_px(row, side))
     return im
-# (1 and 3: the basket between the dress stand and the counter, the pile between the moved armchairs and the bookcases, even gaps.)
-BASKET_AT, BOOKS_AT = 128.30, 175.64
-# (13: "Place the binoculars on the windowsill at roughly 101m": the sill of the enclosed end's first window bay, 30 px up.)
-BINOC_AT, BINOC_UP = 101.2, 29        # (the user, 2026-12-02: "Shift the binoculars 1 px down")
-# (2: the stool rolls as the suitcases do, `Roller`: x = middle - half cos(phase), 1.85 m/s at its fastest, tilted up to 4 degrees;
-# its stretch 169.95 to 172.05 m, 1.5 m from the moved armchairs. 11: the cup the same, over the cymbal's stretch.)
-ROLL_V = 1.85
-STOOL_AB, CUP_AB = (169.95, 172.05), (221.0, 224.5)
-CHAIR = trim(load(THINGS / "deckchair.png"))
-READER, GUEST = load(TRIES / "reader.png"), load(TRIES / "wjguest.png")
-# 76 as one picture of him reclining in the deck chair (an upright sitter beside a reclined chair sat on nothing)
-# (15: his whole canvas, as his gust clip is placed: trimmed, his chair jumped 1 px as the clip began.)
-READER_IN_CHAIR = load(TRIES / "reader-chair.png")
-READER_AT = 170.8
-# The Windjammer's guitarist (the user, 2026-12-01: "In the Windjammer bar, let's add a guitar player"): on his own stool
-# between the bar's last stool (144.2 m) and the sofa (146 m), out of her way; his strumming clip if it is made.
-GUITAR_AT = 145.15
-GUITAR = [load(p) for p in sorted((TRIES / "clips-clean/guitar-play").glob("*.png"), key=lambda p: int(p.stem))][:-1] \
-    if (TRIES / "clips-clean/guitar-play").exists() else ([load(TRIES / "guitarist.png")] if (TRIES / "guitarist.png").exists() else [])
+
+
+def _keep(c):
+    """What stays when the lid turns: the cup's red side and the dark outline."""
+    return c[3] and ((c[0] > 120 and c[1] < 110) or max(c[:3]) < 90)
+
+
+LID_R = 6.6                    # (the lid's disc inside the outline, px from the hole)
+_REST = _straw_up()
+_BASE = Image.new("RGBA", _REST.size)
+_BASE.alpha_composite(LID, (PAD, PAD))      # (what stays is read from the lid without its straw: the straw's red end turns)
+
+
+def cup_at(ang):
+    """The cup with its lid (and the straw on it) turned by `ang` (radians, clockwise) round the hole, as one picture: each
+    px's middle turned back round the hole's middle (a px corner) to where it was at rest; from the lid without its straw,
+    so nothing of the straw at rest is left behind."""
+    src, im = _REST, _BASE.copy()
+    C = (LID_MID[0] + 0.5 + PAD, LID_MID[1] + PAD)            # (the hole's middle, a px corner)
+    ca, sa = math.cos(-ang), math.sin(-ang)
+    tip_cols = (int(LID_MID[0] - 0.5) + PAD, int(LID_MID[0] + 0.5) + PAD)
+    for y in range(im.height):
+        for x in range(im.width):
+            dx, dy = x + 0.5 - C[0], y + 0.5 - C[1]
+            sx, sy = math.floor(C[0] + dx * ca - dy * sa), math.floor(C[1] + dx * sa + dy * ca)
+            if not (0 <= sx < src.width and 0 <= sy < src.height):
+                continue
+            inside = dx * dx + dy * dy <= LID_R ** 2 and not _keep(_BASE.getpixel((x, y)))
+            sdx, sdy = sx + 0.5 - C[0], sy + 0.5 - C[1]
+            from_lid = sdx * sdx + sdy * sdy <= LID_R ** 2 and not _keep(_BASE.getpixel((sx, sy)))
+            tip = sx in tip_cols and sy - PAD <= 1
+            if (inside and from_lid) or (tip and not inside):
+                im.putpixel((x, y), src.getpixel((sx, sy)))
+    return im
 
 
 def statics_inside(img, m0=117):
