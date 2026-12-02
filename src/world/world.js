@@ -29,8 +29,9 @@ const ROOM = { height: 128, stop: 20 };
 const GIVE_HANDS = { husband: { from: 2, at: [13, 39], out: 650 } };
 const OK = { ok: true };
 // A close-up shown at another scale than 2 (its frame in the close-ups' atlas): Bumbot's cat sticks (the snack, 3), the
-// pro redraw at its own 124 x 251, at 1x (the user, 2026-12-02: D of four, "Looks good to me", seen in the game).
-const CLOSEUP_SCALE = { snack: 1 };
+// pro redraw at its own 124 x 251, at 1x (the user, 2026-12-02: D of four, "Looks good to me", seen in the game); her
+// Casio clock (10, `bookmark` by name), the pro redraw at its own 262 x 253 (the user's 5).
+const CLOSEUP_SCALE = { snack: 1, bookmark: 1 };
 const approach = (value, target, step) => value < target ? Math.min(value + step, target) : Math.max(value - step, target);
 // The knitting lady in her armchair: the chair was drawn round her own seated pose (its picture's
 // left edge 16 px behind her middle, its foot on her floor), so she sits in it exactly.

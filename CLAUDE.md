@@ -166,7 +166,8 @@ back to us, the outside view, back on a movement key); a door's hand that takes 
   `assets/source/things/snack-tube-by-hand.png` (Bumbot's cat sticks' world picture, 3, magenta empty: `BY_HAND` and
   `MAGENTA` in `tools/build_things.py`) and her flag's two, 9, magenta empty: `assets/source/closeups/flag-by-hand.png`
   (the close-up, `BY_HAND` in `tools/build_closeups.py`) and `assets/source/things/flag-ua-by-hand.png` (its world picture,
-  `BY_HAND`/`MAGENTA` in `tools/build_things.py`) and
+  `BY_HAND`/`MAGENTA` in `tools/build_things.py`) and `assets/source/things/bookmark-book-by-hand.png` (her Casio clock's
+  world picture, 10, magenta empty, the same) and
   `assets/source/photos/bumbusik/p5-by-hand.png` (her photo 5 from the ship, fully opaque, copied as it is to
   `assets/ship/photos/bumbusik-5.png`). When the user
   is given a file to edit, a build must not write that file on its next run.

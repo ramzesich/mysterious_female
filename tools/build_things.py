@@ -47,8 +47,8 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
          # (Her flag of Ukraine since 2026-12-02 the user's own Paint edit, 10 x 16, its shield set by hand: `BY_HAND`.)
          # §4 2.1's things to find, each its close-up shrunk (the user approved each in place): Bumbot's
          # snack tube, massage gun and remote-controlled car; her massage pad (her diary until 2026-11-28); her plant, an Albuca bracteata since
-         # 2026-11-28 (the user's), its pot as wide as the sapling's was. (Her bookmark in its book is kept finished,
-         # mended by hand: its cat head.)
+         # 2026-11-28 (the user's), its pot as wide as the sapling's was. (Her bookmark in its book was kept finished,
+         # mended by hand: its cat head; since 2026-12-02 her Casio clock in its place, the user's Paint edit, `BY_HAND`.)
          # (His snack is his cat sticks since 2026-12-02, the name staying `snack-tube`: the user's own Paint edit, `BY_HAND`.)
          "massage-gun": 16, "rc-car": 18, "massage-pad": 6, "plant-pot": 15,
          # Her other pickups (2026-11-20, part of 2.1): the grip socks, the stage manager's pills.
@@ -201,9 +201,11 @@ WASH = {"lifejacket-box": (0.20, (0xc9, 0xce, 0xd3)),
 # file's stem. **Never written by a tool** (CLAUDE.md): his handheld (15), the user's own pixel edit of my 24 x 11,
 # 2026-11-21; Bumbot's cat sticks (3, the snack), the user's edit of his close-up shrunk to 7 x 14 by majority (the
 # user's C of three, 2026-12-02), in its own colours; her flag of Ukraine (9), the user's edit of its close-up shrunk to
-# 10 x 16 with a 3 x 4 shield set by hand (their M1), in its own colours.
-BY_HAND = {"handheld": "handheld-by-hand", "snack-tube": "snack-tube-by-hand", "flag-ua": "flag-ua-by-hand"}
-MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand"}
+# 10 x 16 with a 3 x 4 shield set by hand (their M1), in its own colours; her Casio clock (10, `bookmark-book` by name), the
+# user's edit of its close-up shrunk to 10 x 10 by majority with a dark rim (their D), in its own colours.
+BY_HAND = {"handheld": "handheld-by-hand", "snack-tube": "snack-tube-by-hand", "flag-ua": "flag-ua-by-hand",
+           "bookmark-book": "bookmark-book-by-hand"}
+MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand"}
 
 
 def by_hand(path):

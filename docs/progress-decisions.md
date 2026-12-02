@@ -6481,3 +6481,21 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Both atlases compared frame by frame: only the flag's two frames changed. Checked: `boot`, `keeps` pass; shot in the
   game (`docs/collectibles/flag/`); start link `shore5` walked (351 px forward of the flag). 32 generations. Approved in
   the game ("Approved"). Cabin 8206's desk still shows the old flag: it waits for the desk and the bed's redo.
+
+## The collectibles made again: 10, her Casio clock (2026-12-02, branch `refine`)
+
+- From the user's photo `bumbusik` (her white Casio travel alarm clock, light green numerals), in the bookmark's place (the
+  user: "10, replace with bumbusik"). Cut onto green by GrabCut in a band round its outline; the usual four redraws (14
+  generations): "Try again. Try to do Pro, but ask it to make it as close to the clock on the photo as possible": two
+  pro flash tries with a description of the clock as it is (12 generations); the user chose 5 (262 x 253: "CASIO",
+  "QUARTZ", the numerals all read), shown at 1x as the cat sticks are (`CLOSEUP_SCALE`).
+- In the world, on the stripped bed of deck 9's cabin being cleaned where the book lay: shrunk to 8, 10, 12 px (cream on
+  the cream wall, nearly lost) and 10, 12, 14 with a dark rim; the user had D opened in Paint and made it 11 x 9 with a grey
+  rim: `bookmark-book-by-hand.png`, **never written by a tool**. The names `bookmark`, `bookmark-book` stay.
+- A pixel the user saw off in my still of the bed was the pickup's glint (its top right corner) caught in that frame; file,
+  atlas and every later frame agree pixel for pixel.
+- No start place is at the cabin: from `towels9` the towel stack falls on her (18), from `deck9-aft` the vacuum darts at her
+  (5a); the user tried it from `deck9-aft`. A `cleanup9` place offered, not wanted ("The clock only").
+- Both atlases compared frame by frame: only the clock's two frames changed. Checked: `boot`, `keeps` pass; shot in the
+  game (`docs/collectibles/clock/`). 26 generations. Approved in the game ("Approved"). Cabin 8206's desk still shows the
+  old bookmark: it waits for the desk and the bed's redo.
