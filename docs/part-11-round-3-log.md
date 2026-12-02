@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02):** the rest of deck 6's preview shown, corrected over eight rounds and **approved** (the section "Step 5: the rest of deck 6's preview, and the user's 18 points"); the guitarist's solo a shred, sooner and every 5 s; the seat rule as the user judges it (her bottom touches the floor). **Next, the user's post-step: the theatre's audience more diverse** ("adding more seaters and also shuffling them better"), then deck 6's build and play.
+**Where step 5 stands (2026-12-02):** the rest of deck 6's preview shown, corrected over eight rounds and **approved** (the section "Step 5: the rest of deck 6's preview, and the user's 18 points"); the guitarist's solo a shred, sooner and every 5 s; the seat rule as the user judges it (her bottom touches the floor). The user's post-step, the theatre's audience more diverse, **built and approved in the game** (eighteen people, dealt). **Next: deck 6's build** from the approved preview (the section "Step 5: the rest of deck 6's preview, and the user's 18 points": every point's final state is in `docs/part-11-round-3/deck6_preview.py`), then the user's play.
 
 **Where step 5 stands (2026-12-01, the day's end):** the Windjammer (the guitarist, his blast and cable, his audience,
 the bar 0.5 m forward) **built, played and approved**; his two sounds made, **to be heard by the user** (the soundboard and
@@ -820,6 +820,7 @@ second popcorn guest are people of their own, out of the deal; the usher's secon
 so its two seats (218.95, 219.9 m) are never empty now (I first misread the map's x as metres from 0 and reported one of
 them empty: the world begins 480 px in; read right, both had people). `boot` passes; `check_overlaps.py` 0;
 `check_layers.py` 6 7: 0. 50 generations.
+**Played and approved by the user in the game: "Approved"** (2026-12-02).
 
 ### Step 5: the rest of deck 6's preview, and the user's 18 points (2026-12-02)
 
