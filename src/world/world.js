@@ -2990,7 +2990,12 @@ export class World {
         this.updateSpecials(time);
         if (s.route !== this.lastRoute) this.refresh();
         this.people.update(dt, time);
-        for (const m of this.movers) m.update(dt, time);
+        // (Each mover's sounds are from its route: heard on its side of the ship's side only, the user's D11.)
+        for (const m of this.movers) {
+            sfx.speaker(m.def?.route);
+            m.update(dt, time);
+        }
+        sfx.speaker(null);
         this.carryBox.update();
         this.story.update(dt, time, input);
         this.updateQuirks(time);

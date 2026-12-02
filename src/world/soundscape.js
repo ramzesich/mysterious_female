@@ -66,8 +66,10 @@ export class Soundscape {
         const away = Math.abs(view.centerX - p.x) > 300 || Math.abs(view.centerY - p.y) > 220;
         // (A sound placed in the world is heard only from the deck her ears are on: `deckOfY` of each.)
         const deckOf = this.deckOf ??= (y => s.deckOfY(y));
+        // (Her route too, so that a sound from the other side of the ship's side is not heard: the user's D11. Not while
+        // the camera is away, which may show either.)
         if (away && !s.overview) sfx.listen(view.centerX, view.centerY + 40, deckOf);
-        else sfx.listen(p.x, p.y - 30, deckOf);
+        else sfx.listen(p.x, p.y - 30, deckOf, s.route);
         if (this.clock >= this.levelsAt) {
             this.levelsAt = this.clock + 0.15;
             sfx.ambience(this.levels());

@@ -7239,7 +7239,7 @@ def scenario_sound(b):
         b.eval(f"{S}.toggle()")
     # Every effect the code names is one that exists.
     names = set(sum(b.eval(f"Object.values({S}.groups)"), []))
-    api = {"at", "listen", "ambience", "toggle", "unlock", "render", "counts", "log", "groups", "layers", "demos", "muted",
+    api = {"at", "listen", "speaker", "ambience", "toggle", "unlock", "render", "counts", "log", "groups", "layers", "demos", "muted",
            "enabled", "running", "hold"}
     used = {}
     for path in (ROOT / "src").rglob("*.js"):

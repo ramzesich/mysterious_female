@@ -106,7 +106,7 @@ export class People {
         sprite.setFlipX((def.face ?? 1) < 0);
         sprite.on('animationupdate', (anim, frame) => {
             const at = CLIP_SOUNDS[anim.key.slice(7)]?.find(([i]) => i === frame.index - 1);
-            if (at && sprite.visible) sfx.at(sprite.x, sprite.y)[at[1]]();
+            if (at && sprite.visible) sfx.at(sprite.x, sprite.y, def.route)[at[1]]();
         });
         this.world.add([sprite]);
         const p = { ...def, sprite, meta, items: [sprite], dir: def.face ?? 1, x: def.x, pausedUntil: 0, attached: [], state: 'idle' };
@@ -298,6 +298,8 @@ export class People {
         const playing = s.mode === 'play' || s.mode === 'push';
         for (const p of this.list) {
             if (!p.on) continue;
+            // (Their sounds are from their route: heard on their side of the ship's side only, the user's D11.)
+            sfx.speaker(p.route);
             // Only near her does anyone move: the ship is long.
             const near = Math.abs(p.x - her.x) < 900 && Math.abs(p.y - her.y) < 400;
             if (p.walk && near && p.state !== 'acting') this.walk(p, dt, time);
@@ -318,6 +320,7 @@ export class People {
             }
             if (p.touch && playing && s.route === p.route && !p.aside && !p.busy && !s.aside && this.touching(p, her)) this.world.touched(p);
         }
+        sfx.speaker(null);
     }
 
     // Her cry (src/world/world.js `shout`): within its reach on her deck, a walker in her way stops

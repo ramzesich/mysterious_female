@@ -6239,6 +6239,15 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Deck 6's step (5): the user's issues D10 and D11 (2026-12-02, branch `fill-ship`)
+
+- **D10** (deck 6 empty from the fog machine forward to its end) is the Design session's to write up, the user's word;
+  D9 was merged to `main` for it.
+- **D11**: a sound placed in the world is heard only on its own side of the ship's side (the outside route: the
+  promenade, the boat walkway, the balconies; or inside), as well as only from its deck. Its side is its maker's route
+  (`sfx.speaker` round each person's and mover's update, or `sfx.at(x, y, route)`). The user kept it for the walkway and
+  the balconies too.
+
 ## Deck 6's step (5): the user's issue D9 (2026-12-02, branch `fill-ship`)
 
 - **D9**: the cat glimpse at the promenade's porthole (168.3 m, two black ears rising behind the glass once as she
