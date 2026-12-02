@@ -78,9 +78,15 @@ main, and push. Then, I will compact"). **D9** (the cat glimpse at the promenade
 removed completely) **APPROVED in the game, committed, merged to `main` and pushed** (7e479aeb, for the Design session).
 **D10** (deck 6 empty from the DJ's fog machine, 120.1 m, forward to its end, 20 m: the plan does not fill it) **given to
 the Design session to write up** (the user: "No need to write up anything. Design session will do that"). **D11** (sounds
-through the ship's side) **APPROVED in the game, committed on `fill-ship`, not merged.** **D12** (the promenade's puddle:
-the detour inside was not designed, it is what the water does; kept: "the detour is a nice addition") answered. **All
-twelve of the user's issues are answered; deck 6 waits for the user's word** (one item a message: the user, "Let's do one by one, as I asked"). Still open from the build: the reader's
+through the ship's side) **APPROVED in the game** and **D12** (the promenade's puddle: the detour inside was not
+designed, it is what the water does; kept: "the detour is a nice addition") answered, **both merged to `main` and pushed
+(a045d669).** **All twelve answered and approved; deck 6 itself is NOT approved** (the user: "Deck 6 cannot be approved,
+it has a huge empty stretch. But the fixes that we did are all approved"): **next, the empty stretch from the DJ's fog
+machine (120.1 m) forward to the deck's end (20 m) is filled first** (written up by the Design session), then deck 7.
+The open questions answered the same day: the reader's sheet's end as built (lies 1.2 s, blows away), "Looks good to
+me"; the perched gull at 200 m, "Didn't see any issue there"; the placement editor's pen, "leave it as it is"; the
+measure's fixes are the Design session's note in `docs/plan-the-rest.md` §7f ("A note for the measure", 2026-11-30),
+still owed (one item a message: the user, "Let's do one by one, as I asked"). Still open from the build: the reader's
 sheet's end (built: lies 1.2 s, blows away); the gull at 200 m.
 
 **Where step 5 stood (2026-12-02):** the rest of deck 6's preview shown, corrected over eight rounds and **approved** (the section "Step 5: the rest of deck 6's preview, and the user's 18 points"); the guitarist's solo a shred, sooner and every 5 s; the seat rule as the user judges it (her bottom touches the floor). The user's post-step, the theatre's audience more diverse, **built and approved in the game** (eighteen people, dealt). **Next: deck 6's build** from the approved preview (the section "Step 5: the rest of deck 6's preview, and the user's 18 points": every point's final state is in `docs/part-11-round-3/deck6_preview.py`), then the user's play.
