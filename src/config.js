@@ -422,6 +422,13 @@ export const OFFICER_LUNCH = {
     seq: [0, 0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10, 11, 12, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 16, 17, 20],
 };
 
+// The couple's dance at Bliss (the user, 2026-12-02: once her husband has given her his book, he runs in from the right
+// as her dance starts and they dance together, then hug and kiss and he runs off): his run in, `runIn` s from the
+// screen's right edge (`edge` px past it) to `gap` px aft of her; the together-parts (`assets/ship/couple/dance.png`, the
+// cells' floor row `floor`, her middle column `her`) over the rest of the music's 10 s; his run off at `off` px a second.
+// (`hearts`, `linger`: the kiss shorter than at his table's, the user: "shorten the kiss a bit, it's too long".)
+export const COUPLE = { runIn: 1, dance: 9, frames: 97, gap: 28, her: 52, floor: 93, edge: 40, off: 220, hearts: 4, linger: 400 };
+
 export const POPCORN = { slow: 60, tell: 6, live: 8, lie: 4000, first: [3000, 9000], again: [8000, 14000] };
 
 export const SIEGE = {

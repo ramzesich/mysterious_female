@@ -1773,3 +1773,39 @@ with the music will last 10 seconds."
 - **Next, asked then:** a secret: dancing after her husband's book, he rushes in from the right and they dance together
   (his run; their 10 s dance together, a groove, the same music).
 
+### Bliss: the couple's dance, a secret (2026-12-02, the Implementation session, branch `fill-ship`)
+
+The user: "One more neat secret. When she is dancing after meeting her husband (after he gives her the book): 1. As soon
+as the dance starts, the husband rushes in from the right and joins her. 2. They dance together. New animations: 1.
+Husband running 2. Their 10-second dance together (not a slow dance; same music, so they groove-dance together)." Asked:
+"Partner moves"; after it "They hug, he runs off right (the hugging animation might needed)"; "Every dance after the
+book". The storyboard (he runs in; the twirl; back-to-back disco; hands and a high five; the hug; off): "Yes, let's try
+it"; the hug: "Let's try reusing and then see (it can then become the same kiss, actually)".
+
+- **Art** (PixelLab, 15 generations; ids in `assets/source/people/husband-raw/README.md`): his `run` (running-8-frames on
+  his character, skeleton-v3, east), into his people clips (`tools/cast.py` `run` 14); the three together-parts as one
+  picture of the two, PixMiniMax on green (132 x 100, the floor row 93) from the start picture back to it, 32 frames
+  each: first from her source still (`-a`, `-b`), then **from her built front frame** (`start-green-built.png`: the
+  game's colours, so the hand-over matches), seed 3 used (`-c`; `-b`, `-d` flickered their ground). Cut by the green
+  (`cut.py`; its edges' green-tinged pixels take the outline's colour: a first rule that took white and grey too
+  speckled her blouse, found and mended).
+- **In the game** (`World.coupleDance`, `COUPLE` in the config, `tools/build_couple.py` to `assets/ship/couple/dance.png`):
+  with the flag `table`, every dance: the groove; she waits facing us (the user: "If she is expecting her husband,
+  don't start her alone dance"), he runs in from the screen's right edge in 1 s, the glass door at Bliss's aft end
+  opening and shutting for him both ways (`holdDoor`/`letGoDoor`; "Don't stop him, just open and close the door in
+  sync"); the two as one picture for 9 s on one clock; she steps in front of him, back to us, and they embrace and kiss
+  as at his table (`embraceKiss` in src/world/lido.js, shared now; at Bliss 4 hearts and a shorter linger: "shorten the
+  kiss a bit, it's too long"); he runs off right. He is `npc_husband_bliss`, there only while it plays. The kiss at his
+  table checked by hand after the change (no test covers it). His first layer, `front`, hid her in the hug: his own now.
+- **The dance not again until she moves** (both dances; "Don't restart the dance if she didn't move after her previous
+  dance"): the quirk's `moved`; `region2` checks it.
+- **The frames' colours:** the user, "carefully inspect every frame ... 1. Stray pixels. 2. Pixels that suddenly change
+  color"; a clean-up by rule (their own colours, lone pixels, materials, one- and two-frame blinks) was shown side by side
+  and turned down: "No, doesn't work. It's worse in some parts now." **The user cleans the frames by hand:**
+  `assets/source/people/husband-raw/dance/couple-by-hand.png` (written once from the clips, magenta empty; never by a
+  tool), which tools/build_couple.py builds from. They cleaned rows 1 and 2 (the twirl); asked to apply their pattern to
+  the rest, it was analysed (row 1: 116 recoloured, 29 removed, 24 added: the scarf's knot crimson, pink at the hair's
+  edge, specks, outline pixels drawn): no rule, patch copy or model learned from their 32 frames carried to the other
+  moves (a model 96% right on their frames found a quarter of their changes, and 10 px on the 65 left); said so. The
+  user: "Ok, let's keep it as it is right now": committed with rows 1 and 2 theirs, the rest as cut.
+

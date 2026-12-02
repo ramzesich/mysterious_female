@@ -4,7 +4,7 @@
 // tangerines, pickups, Bumbot's beats, switches, carts to push. The ship scene asks it what is at
 // her feet (E, ladders, grips for a wall jump) and tells it what has happened (flags).
 
-import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER } from '../config.js';
+import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE } from '../config.js';
 import { parseLock } from '../progression.js';
 import { writeSave } from '../save.js';
 import { sfx } from '../sfx.js';
@@ -2461,6 +2461,7 @@ export class World {
         if (thing.gag === 'dryer') return this.dryer(thing);
         if (thing.gag === 'stall') return this.stallKnock(thing);
         if (this.carry || !s.anims.exists(`her-${thing.clip}`)) return false;
+        if (thing.clip === 'dance' && this.progress.has('table') && s.textures.exists('couple-dance')) return this.coupleDance(thing);
         this.cut(async () => {
             p.setFlipX(thing.face ? thing.face < 0 : thing.x < p.x);
             // (Her dance faces us: mirrored, its hands would swap. It keeps its own pace, 12 frames a second: started from
@@ -2490,6 +2491,131 @@ export class World {
                 if (dj) this.people.idle(dj);
             }
             s.pose('stand');
+            if (!this.save.seen.includes(thing.id)) {
+                sfx.secret();
+                this.save.seen.push(thing.id);
+                writeSave(this.save);
+            }
+        });
+        return true;
+    }
+
+    // Her dance at Bliss once her husband has given her his book (the user, 2026-12-02: "As soon as the dance starts, the
+    // husband rushes in from the right and joins her. They dance together"; "Partner moves"; "keep the high five, but add
+    // hug with the kiss after that"): the groove starts and she her dance; he runs in from the screen's right edge to her
+    // side in `COUPLE.runIn` s; then the two are one picture, the together-parts (twirl, back-to-back disco, hands and a
+    // high five) to the music's end, every frame from one clock; then she steps in front of him, her back to us, and they
+    // embrace and kiss as at his table (`embraceKiss`, src/world/lido.js); he runs off to the right, and she is hers.
+    // Every time she dances after his book. He is a person of his own here (`npc_husband_bliss`), there only while it plays.
+    coupleDance(thing) {
+        const s = this.scene, p = s.player, P = this.people, cam = s.cameras.main;
+        this.cut(async () => {
+            const X = Math.round(p.x), y = thing.y, pace = p.anims.timeScale;
+            let h = this.blissHusband;
+            if (!h) h = this.blissHusband = P.add({ id: 'npc_husband_bliss', who: 'husband', x: X, y, route: 'inside', face: -1 });
+            h.gone = false;
+            P.refresh();
+            h.state = 'acting';
+            const from = Math.round(cam.worldView.right) + COUPLE.edge, stop = X + COUPLE.gap;
+            // (She does not start her own dance: she waits for him, facing us, in the very picture the together-parts start
+            // from. The user, 2026-12-02: "If she is expecting her husband, don't start her alone dance".)
+            p.setFlipX(false);
+            p.anims.timeScale = 1;
+            s.pose('front');
+            sfx.discoGroove();
+            if (thing.glitter) {
+                const [gx, gy] = thing.glitter;
+                for (let i = 0; i * 400 < thing.ms; i++) {
+                    s.time.delayedCall(i * 400, () => this.sparkle(gx + Phaser.Math.Between(-8, 8), gy + Phaser.Math.Between(-5, 5), [0xffffff, 0xf9c22b, 0x8fd3ff, 0xf68181][i % 4]));
+                }
+            }
+            const dj = P.byId.amb_dj;
+            if (dj && P.anim(dj, 'bob', { speed: 0.7 })) dj.state = 'acting';
+            // (The two as one picture: her middle on hers, the cells' floor row on her picture's lowest, a px under the floor.)
+            const pic = s.add.sprite(X - COUPLE.her, y + PLAYER.sink - 1 - COUPLE.floor, 'couple-dance', 0).setOrigin(0, 0)
+                .setDepth(s.DEPTH.player).setVisible(false);
+            this.add([pic]);
+            const n = COUPLE.frames;
+            // (A glass door across the deck on his way opens for him as he comes to it and shuts behind him, as for anyone
+            // walking through: the user, 2026-12-02, "Don't stop him, just open and close the door in sync".)
+            let through = null;
+            const doors = dir => {
+                const half = 13;
+                if (through && (h.x - through.x) * dir - half > through.w / 2 + 8) {
+                    s.letGoDoor(through, h);
+                    through = null;
+                }
+                const b = s.doorAhead(h.x, dir, y, half, 10);
+                if (b && b !== through) {
+                    if (through) s.letGoDoor(through, h);
+                    through = b;
+                    s.holdDoor(b, h);
+                }
+            };
+            const clock = (fn) => new Promise(done => {
+                const t0 = s.time.now;
+                const tick = () => { if (fn((s.time.now - t0) / 1000) === false) { s.events.off('update', tick); done(); } };
+                s.events.on('update', tick);
+            });
+            await clock(t => {
+                if (t < COUPLE.runIn) {
+                    h.x = Math.round(from + (stop - from) * t / COUPLE.runIn);
+                    h.dir = -1;
+                    P.anim(h, 'run');
+                    P.place(h);
+                    doors(-1);
+                    return true;
+                }
+                if (t < COUPLE.runIn + COUPLE.dance) {
+                    if (!pic.visible) {
+                        pic.setVisible(true);
+                        p.anims.stop();
+                        p.setAlpha(0);
+                        h.sprite.setVisible(false);
+                    }
+                    pic.setFrame(Math.min(n - 1, Math.floor((t - COUPLE.runIn) / COUPLE.dance * n)));
+                    return true;
+                }
+                return false;
+            });
+            pic.destroy();
+            p.setAlpha(1);
+            p.anims.timeScale = pace;
+            if (dj) P.idle(dj);
+            // The kiss: he faces us where he danced; she steps in front of him, her back to us.
+            h.x = stop;
+            h.dir = 1;
+            P.place(h);
+            h.sprite.setVisible(true).anims.stop();
+            h.sprite.setFrame(h.meta.front ?? h.meta.stand);
+            const spot = stop + 6;
+            p.body.enable = false;
+            s.pose('run', 0.6);
+            p.setFlipX(false);
+            await this.tween({ targets: p, x: spot, duration: Math.abs(spot - p.x) * 11 + 60 });
+            s.pose('back');
+            if (through) s.letGoDoor(through, h);
+            through = null;
+            await this.story.embraceKiss(h, spot, y, { hearts: COUPLE.hearts, linger: COUPLE.linger });
+            s.pose('stand');
+            p.setFlipX(true);
+            p.body.enable = true;
+            p.body.reset(p.x, y);
+            // He runs off to the right.
+            const end = Math.round(cam.worldView.right) + COUPLE.edge;
+            await clock(t => {
+                h.x = Math.round(stop + COUPLE.off * t);
+                h.dir = 1;
+                P.anim(h, 'run');
+                P.place(h);
+                doors(1);
+                return h.x < end;
+            });
+            if (through) s.letGoDoor(through, h);
+            h.sprite.anims.stop();
+            h.gone = true;
+            h.state = 'idle';
+            P.refresh();
             if (!this.save.seen.includes(thing.id)) {
                 sfx.secret();
                 this.save.seen.push(thing.id);
@@ -2682,12 +2808,16 @@ export class World {
             // (Still at the spot: counted from when she stopped there, not from before she came.)
             if (!still || Math.abs(p.x - t.x) > (t.reach ?? 20) || Math.abs(p.y - t.y) > 8) {
                 t.stillSince = null;
+                t.waitMove = false;
                 continue;
             }
+            // (`moved`: after it, not again until she has moved or left: her dance at Bliss.)
+            if (t.waitMove) continue;
             t.stillSince ??= time;
             if (time - t.stillSince > Number(t.trigger.split(':')[1]) * 1000 && time > (t.again ?? 0)) {
                 t.again = time + 15000;
                 t.stillSince = null;
+                if (t.moved) t.waitMove = true;
                 this.quirk(t);
             }
         }

@@ -935,30 +935,7 @@ export const lido = {
             her.body.enable = false;
             await w.tween({ targets: her, x: spot, duration: Math.abs(spot - her.x) * 11 + 60 });
             s.pose('back');
-            // The embrace: her arms up round his neck, his round her, his near hand on her back (drawn over her).
-            const hug = h.meta.anims.embrace && s.anims.exists('her-embrace');
-            let hand = null;
-            if (hug) {
-                her.anims.play('her-embrace');
-                await P.play(h, 'embrace', { stay: true });
-                hand = s.add.image(h.sprite.x, h.sprite.y, 'hug-hand-2').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.02);
-                w.add([hand]);
-            }
-            for (let i = 0; i < KISS.hearts; i++) {
-                await w.wait(KISS.every);
-                const heart = s.add.text(spot - 3 + (i % 3) * 3, L.y - 66, '♥', { fontFamily: 'Verdana, sans-serif', fontSize: '9px', color: '#e83b3b', resolution: 4 })
-                    .setOrigin(0.5).setDepth(s.DEPTH.fx);
-                w.add([heart]);
-                sfx.heart();
-                s.tweens.add({ targets: heart, y: heart.y - 26, x: heart.x + (i % 2 ? 4 : -4), alpha: 0, duration: 1200, onComplete: () => heart.destroy() });
-            }
-            await w.wait(700);
-            if (hug) {
-                hand.destroy();
-                her.anims.playReverse('her-embrace');
-                h.sprite.anims.playReverse(`people-${h.who}-embrace`);
-                await w.wait(420);
-            }
+            await this.embraceKiss(h, spot, L.y);
             h.underPic?.setVisible(true);
             h.coverPics.forEach(c => c.setVisible(true));
             P.idle(h);
@@ -967,6 +944,37 @@ export const lido = {
             her.body.enable = true;
             her.body.reset(her.x, L.y);
         });
+    },
+
+    // The embrace and the kiss, she in front of him with her back to us at `spot`, he facing us (his table's, and since
+    // 2026-12-02 the end of their dance at Bliss: the user, "add hug with the kiss after that"): her arms up round his
+    // neck, his round her, his near hand on her back (drawn over her); hearts rise; they let go.
+    // (`hearts`, `linger`: shorter at Bliss, the user, 2026-12-02: "shorten the kiss a bit, it's too long".)
+    async embraceKiss(h, spot, y, { hearts = KISS.hearts, linger = 700 } = {}) {
+        const s = this.scene, w = this.world, her = s.player, P = this.people;
+        const hug = h.meta.anims.embrace && s.anims.exists('her-embrace');
+        let hand = null;
+        if (hug) {
+            her.anims.play('her-embrace');
+            await P.play(h, 'embrace', { stay: true });
+            hand = s.add.image(h.sprite.x, h.sprite.y, 'hug-hand-2').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.02);
+            w.add([hand]);
+        }
+        for (let i = 0; i < hearts; i++) {
+            await w.wait(KISS.every);
+            const heart = s.add.text(spot - 3 + (i % 3) * 3, y - 66, '♥', { fontFamily: 'Verdana, sans-serif', fontSize: '9px', color: '#e83b3b', resolution: 4 })
+                .setOrigin(0.5).setDepth(s.DEPTH.fx);
+            w.add([heart]);
+            sfx.heart();
+            s.tweens.add({ targets: heart, y: heart.y - 26, x: heart.x + (i % 2 ? 4 : -4), alpha: 0, duration: 1200, onComplete: () => heart.destroy() });
+        }
+        await w.wait(linger);
+        if (hug) {
+            hand.destroy();
+            her.anims.playReverse('her-embrace');
+            h.sprite.anims.playReverse(`people-${h.who}-embrace`);
+            await w.wait(420);
+        }
     },
 
     // A proper cone of her own, and she sits down with him: they eat, looking at the wake; the

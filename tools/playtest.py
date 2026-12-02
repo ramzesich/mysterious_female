@@ -3093,6 +3093,14 @@ def scenario_region2(b):
     b.shot("region2-dance")
     wait(10.2)
     ok &= check(b.state()["mode"] == "play", "and stops", b.state())
+    # (Not again until she has moved: the user, 2026-12-02.)
+    wait(7.0)
+    ok &= check(b.state()["mode"] == "play", "standing on after it, she does not dance again", b.state())
+    b.hold("right", 0.12)
+    wait(1.6)
+    ok &= check(b.state()["mode"] == "scripted" and js(b, "window.__ship.player.anims.currentAnim.key") == "her-dance",
+                "a step, and still again: she dances again", b.state())
+    wait(10.2)
     # The Photo Studio's flash: caught in it she poses; no scare.
     b.teleport(exact_x(133.6), D6)
     end = now() + 9

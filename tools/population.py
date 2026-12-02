@@ -878,7 +878,9 @@ QUIRKS = {
     # (Under the disco ball between the trunk's door and the DJ, set off by a second standing still: the user's Bliss in
     # the editor, 2026-12-02, docs/editor/2026-12-02-185817, "Trigger the dance on one second idle". It was at 117.2 m,
     # 3 s, where nothing showed a dance floor.)
-    "sec_dance": (6, 117.2 + 113 / 48, "still:1", "dance", 10000, dict(reach=36, glitter=(119.4, 113))),
+    # (`moved`: not again until she has moved after it: the user, 2026-12-02, "Don't restart the dance if she didn't move
+    # after her previous dance".)
+    "sec_dance": (6, 117.2 + 113 / 48, "still:1", "dance", 10000, dict(reach=36, glitter=(119.4, 113), moved=True)),
     # Centre stage, past the open trap door: she bows to the house.
     "sec_spotlight": (6, 247.3, "still:3", "bow", 2000, dict(reach=14, needs="bb3", face=-1)),
     # The cat's portrait: a double-take.

@@ -6239,6 +6239,13 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Bliss: the couple's dance (2026-12-02, branch `fill-ship`)
+
+- A secret: once her husband has given her his book, every dance at Bliss he runs in and they dance together (a twirl,
+  back-to-back disco, hands and a high five), then hug and kiss as at his table, and he runs off. His run and the
+  together-parts generated (15 generations); the glass door opens for him; the dance waits for her to move before it
+  starts again. The frames cleaned by the user by hand in Paint (`couple-by-hand.png`): two rows so far, kept so.
+
 ## Bliss: her dance made again (2026-12-02, branch `fill-ship`)
 
 - Her dance at Bliss is a 10 s routine of seven moves facing us (her own character's, skeleton-v3) to a 10 s disco groove

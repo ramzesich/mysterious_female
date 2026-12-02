@@ -30,3 +30,15 @@ olive, his skin pink, his eye red).
 face (frame 2's head), the gestures their own (his face acts); the approved are copied to `assets/source/people/husband/`
 (`stand.png` the idle's first frame). Speeds in `tools/cast.py`: idle 4, wave 6, laugh 8, give 6, eat 5 a second.
 `tools/fetch_people.py` leaves him alone (`BY_HAND`).
+
+**The couple's dance at Bliss** (2026-12-02): `run/east/` his run (running-8-frames, skeleton-v3, group
+`9bc34f73-e294-4542-8e92-0be53d53c600`, 3 generations; copied to `../husband/run/`). `dance/`: the together-parts,
+PixMiniMax 32 frames on 132 x 100 green, 1 generation each: from `start-green.png` (her source still) `twirl-a`
+`bf166b68-8ece-4813-911d-eb2f893c7107`, `disco-a` `251c5a40-d22d-408f-9a92-890b0af28e30`, `hands-a`
+`dcf5ab70-602d-4ebd-b451-9b2a2efc7adc`, seed 7 `-b` `c2a12fc1-493d-426f-98ba-8df76103b871`,
+`28e43d4b-f100-40b1-a54e-679f1cc90b4e`, `f6bd2b8e-fb49-41fd-a10f-241724bdf0a7`; from `start-green-built.png` (her built
+front frame) seed 3 `-c` **used** `b8064f1e-d663-4fab-aa80-5e3b5f89fb01`, `69ab7d0f-5bab-44ab-b8d2-b2e5772ec520`,
+`db35ba06-eebe-45b1-9f80-f8cd3faa2f7e`, seed 11 `-d` `772428e9-4ae6-4235-837a-6d71330a5286`,
+`e46445ce-7d4d-4915-8434-60f22ad42a85`, `55b73868-15cc-449b-bdab-8e262f95054b`. `cut.py` cuts `-c` to `clips/`;
+**`couple-by-hand.png` is the user's** (cleaned in Paint; never written by a tool); `tools/build_couple.py` builds the game's
+sheet from it.
