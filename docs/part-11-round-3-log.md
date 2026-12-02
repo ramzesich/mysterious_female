@@ -63,6 +63,8 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
+**Where step 5 stands (2026-12-02):** the rest of deck 6's preview shown, corrected over eight rounds and **approved** (the section "Step 5: the rest of deck 6's preview, and the user's 18 points"); the guitarist's solo a shred, sooner and every 5 s; the seat rule as the user judges it (her bottom touches the floor). **Next, the user's post-step: the theatre's audience more diverse** ("adding more seaters and also shuffling them better"), then deck 6's build and play.
+
 **Where step 5 stands (2026-12-01, the day's end):** the Windjammer (the guitarist, his blast and cable, his audience,
 the bar 0.5 m forward) **built, played and approved**; his two sounds made, **to be heard by the user** (the soundboard and
 `?play&at=guitar6`); her trips elsewhere made as the cable's. **Next:** the rest of deck 6's preview, checked by the
@@ -846,6 +848,7 @@ time:
 - **The sixth round** (2026-12-02): 11, the user circled the straw: the light strip from the hole up to the rim (my base had kept it, filled lighter than the lid's ring): "This is the straw, it should be red-dotted, as it was originally ... the dotting could be done better. This is what should rotate": the strip given the lid's own pattern in the base (its light, its ring line, the hole), and the straw drawn by rule, 2 px wide from the hole to the rim, white with a red px each step, left and right in turn, stepped finely so it stays whole at a slant, the whole of it turning; 14, "Maybe that's a Gif issue, but it doesn't look slower to me. Ok, let's keep it, and I will judge it in the game".
 - **The seventh round** (2026-12-02): 11, "There's part of the straw still left on top, not moving. Just take that white strip, add dotting, and rotate it in its entirety": the straw's tip, a 2 px nub over the rim, had stayed in the base; the rim closed there, and the whole strip (its outlined tip, its white length dotted red, its red end in the hole) turned as one on a canvas 2 px wider all round.
 - **The eighth round** (2026-12-02): 11, the user circled the whole lid with its straw: "Take this entire thing that I circled, and rotate it": the lid's disc inside the dark outline, with its rings, its hole, the straw and the straw's tip, turned as one picture round the hole's middle (a px corner, each px's middle turned back to where it was at rest), from the lid without its straw; the cup's red side and the outline still.
+- **11: "Approved"** (2026-12-02). **All 18 points of deck 6's preview are approved** (14, the deckhand's pace, "I will judge it in the game"). Open for the build: what the reader's flying sheet does at the end of its slide (177 m); the gull at 200 m left until the user plays there.
 - **After the 18 (the user):** "Regarding the seaters in the theater: we will need more diversity. Meaning, adding more
   seaters and also shuffling them better. But that's a post-step, when we're done with all 18".
 
