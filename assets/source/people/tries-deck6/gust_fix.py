@@ -45,6 +45,9 @@ def biggest(mask):
 for f in src:
     B = np.array(Image.open(f).convert("RGBA")).astype(int)
     keep = biggest(np.abs(A - B).sum(2) > 30)
+    # (His face and hat always the still's: the generator redrew his nose's line each frame; the user, 2026-12-02: "Fix
+    # his nose line". Only the paper and his hands move.)
+    keep[:42, :29] = False
     C = A.copy()
     C[keep] = B[keep]
     Image.fromarray(C.astype(np.uint8), "RGBA").save(out / f.name)

@@ -85,6 +85,20 @@ CYMBAL, CASE, BINOC = trim(load(THINGS / "cymbal.png")), trim(load(THINGS / "cas
 # the cup, it rolls on its side) here. Make it the tripping gag": try 2 of two, the lid end-on, 16 px; 14: the deckhand's
 # hose "mounted to some water outlet": the brass tap, try 1 of two.)
 CUP, TAP = trim(load(THINGS / "cup2.png")), trim(load(THINGS / "tap1.png"))
+# (11, rolling: the round lid generated at its size, the straw's end drawn by rule as it turns: `cup_at`.)
+LID = trim(load(THINGS / "lid-14.png")) if (THINGS / "lid-14.png").exists() else CUP
+STRAW_RED, STRAW_LIGHT = (190, 38, 51, 255), (245, 238, 230, 255)
+
+
+def cup_at(ang):
+    """The lid with the straw's end at `ang` (radians) round its middle, at whole px."""
+    im = LID.copy()
+    cx, cy = (im.width - 1) / 2, (im.height - 1) / 2
+    sx, sy = round(cx + 3 * math.cos(ang)), round(cy + 3 * math.sin(ang))
+    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1)):
+        im.putpixel((sx + dx, sy + dy), STRAW_RED)
+    im.putpixel((sx, sy), STRAW_LIGHT)
+    return im
 # (1 and 3: the basket between the dress stand and the counter, the pile between the moved armchairs and the bookcases, even gaps.)
 BASKET_AT, BOOKS_AT = 128.30, 175.64
 # (13: "Place the binoculars on the windowsill at roughly 101m": the sill of the enclosed end's first window bay, 30 px up.)
@@ -96,7 +110,8 @@ STOOL_AB, CUP_AB = (169.95, 172.05), (221.0, 224.5)
 CHAIR = trim(load(THINGS / "deckchair.png"))
 READER, GUEST = load(TRIES / "reader.png"), load(TRIES / "wjguest.png")
 # 76 as one picture of him reclining in the deck chair (an upright sitter beside a reclined chair sat on nothing)
-READER_IN_CHAIR = trim(load(TRIES / "reader-chair.png")) if (TRIES / "reader-chair.png").exists() else READER
+# (15: his whole canvas, as his gust clip is placed: trimmed, his chair jumped 1 px as the clip began.)
+READER_IN_CHAIR = load(TRIES / "reader-chair.png")
 READER_AT = 170.8
 # The Windjammer's guitarist (the user, 2026-12-01: "In the Windjammer bar, let's add a guitar player"): on his own stool
 # between the bar's last stool (144.2 m) and the sofa (146 m), out of her way; his strumming clip if it is made.
@@ -109,7 +124,7 @@ def statics_inside(img, m0=117):
     put(img, BASKET, px(BASKET_AT, m0))
     put(img, STOOL, px(sum(STOOL_AB) / 2, m0))
     put(img, BOOKS, px(BOOKS_AT, m0))
-    put(img, CUP, px(222.6, m0))
+    put(img, cup_at(0), px(222.6, m0))
     # (12, the flight case: "Maybe replace with the spilling popcorn. Keep it for some other location": not shown.)
     # (The Windjammer, its guest, the guitarist and his audience are built and approved, 2026-12-01: in the strip itself.)
 
@@ -122,7 +137,7 @@ def statics_prom(img, m0=98):
 def sheet_art():
     """Each new piece beside her standing frame, at the game's size, enlarged three times."""
     me = trim(her("stand", 0))
-    items = [me, BASKET, STOOL, BOOKS, CUP, TAP, BINOC, CHAIR,
+    items = [me, BASKET, STOOL, BOOKS, cup_at(0), TAP, BINOC, CHAIR,
              trim(load(TRIES / "chars/cleaner/Idle/rotations/east.png")) if (TRIES / "chars/cleaner/Idle/rotations/east.png").exists() else me,
              trim(load(TRIES / "chars/assistant/Idle/rotations/east.png")),
              trim(load(TRIES / "chars/deckhand/Idle/rotations/east.png")),
@@ -218,6 +233,13 @@ def front(f, bare, mask):
     f.paste(bare, (0, 0), mask)
 
 
+def deck_row(f, bare):
+    """On the promenade a figure is drawn as she is (16, the user, 2026-12-02: "the bottom line of their feet should be
+    obscured, look at the jogger and at Bumbusik"): lowered by her 1 px sink, its lowest row left off (the floor's row put
+    back)."""
+    f.paste(bare.crop((0, FLOOR, bare.width, FLOOR + 1)), (0, FLOOR))
+
+
 EATING = 0.6       # src/highlight.js EATING_WASH: an eater and the fruit at 0.6 of the place's wash
 USHER_PACE = 0.5
 
@@ -244,9 +266,9 @@ def main():
         for k, (a, b, ph) in zip(gw, ((151.3, 152.6, 0.0), (154.0, 156.0, 2.3), (157.4, 158.7, 4.1))):
             m, held, way = leg(t + ph, a, b, 0.3, 3.0)
             if held:
-                putw(f, gb[k], P(m), 20, low=1)
+                putw(f, gb[k], P(m), 20, low=2)              # (6: 1 px lower, every state)
             else:
-                put(f, gw[k][int(t * 7) % len(gw[k])], P(m), flip=way < 0, low=1)
+                put(f, gw[k][int(t * 7) % len(gw[k])], P(m), flip=way < 0, low=2)
     gif("33-gallery", strip("deck6-noeaters-strip.png"), 117, 154.9, 160, g33)    # (6: "I see duplicates": the built three hidden)
 
     dust, shake = clip("cleaner-dust"), clip("cleaner-shake")
@@ -314,15 +336,60 @@ def main():
 
     uw, torch = clip("walk-usher2"), clip("usher-torch")
 
+    def find_face(m):
+        """A seated person's face in the strip: the middle of their skin's pixels between 40 and 60 px over the floor."""
+        xs, ys = [], []
+        for y in range(FLOOR - 60, FLOOR - 38):
+            for x in range(int(px(m, 117)) - 18, int(px(m, 117)) + 18):
+                r, g, b = inside.getpixel((x, y))[:3]
+                if r > 170 and r > g + 25 and g > b and g > 100:
+                    xs.append(x)
+                    ys.append(y)
+        return (sum(xs) / len(xs), sum(ys) / len(ys)) if xs else None
+
+    FACES = {m: find_face(m) for m in (212.29, 218.96)}
+
+    def light_face(f, face, k):
+        if not face:
+            return
+        cx, cy = face
+        for y in range(int(cy) - 7, int(cy) + 8):
+            for x in range(int(cx) - 7, int(cx) + 8):
+                dd = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+                if dd > 7:
+                    continue
+                w = k * 0.45 * (1 - dd / 7)
+                r, g, b, a = f.getpixel((x, y))
+                f.putpixel((x, y), (int(r + (255 - r) * w), int(g + (236 - g) * w), int(b + (190 - b) * w), a))
+
     def n3(f, t, P):                    # stops between the sitters (212.3 and 213.25 m; 218.96 and 219.9 m)
         m, held, way = leg(t, 212.8, 219.4, USHER_PACE, 2.6)
         if held:
-            putw(f, torch[int(((t % 2.4) / 2.4) * len(torch)) % len(torch)], P(m), 20)     # (10: no beam drawn)
+            fi = int(((t % 2.4) / 2.4) * len(torch)) % len(torch)
+            putw(f, torch[fi], P(m), 20)     # (10: no beam drawn)
+            # (10, the user: "Maybe the face of the sitting person there should be lit up a bit from the light": the
+            # sitter forward of her, her torch raised in that hand, warmer and brighter round the face while it is up.)
+            k = {2: 0.5, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.5}.get(fi, 0.0)
+            if k:
+                face = FACES[212.29 if m < 216 else 218.96]
+                light_face(f, face, k)
         else:
             put(f, uw[int(t * 8) % len(uw)], P(m), flip=way < 0, low=1)
     gif("n3-usher", inside, 117, 216.1, 200, n3)
 
     hose = clip("deckhand-hose")
+
+    def nozzle(fr):
+        """The hose nozzle's tip in his frame (unflipped, he faces aft): the frontmost grey pixel of the metal at his hands."""
+        best = None
+        for y in range(28, 50):
+            for x in range(fr.width - 1, 30, -1):
+                c = fr.getpixel((x, y))
+                if c[3] and abs(c[0] - c[1]) < 18 and abs(c[1] - c[2]) < 22 and c[0] > 90:
+                    if best is None or x > best[0]:
+                        best = (x, y)
+                    break
+        return best
 
     hose_col = (54, 128, 60, 255), (31, 84, 40, 255)
     TAP_AT = 154.1
@@ -331,11 +398,11 @@ def main():
         d = ImageDraw.Draw(f, "RGBA")
         # (14: "the water surface has to be higher in order for us to see it between the rail poles": the wet planks on the
         # floor's face, 1 to 7 px up, seen a little from above, under the rail's lowest bar.)
-        for y in range(FLOOR - 7, FLOOR):
-            d.line((P(149.0) + (FLOOR - y), y, P(152.0) - (FLOOR - y) // 2, y), fill=(96, 158, 214, 150 if y < FLOOR - 1 else 190))
+        for y in range(FLOOR - 5, FLOOR + 2):          # (14: "lower the water by 2 px")
+            d.line((P(149.0) + (FLOOR + 2 - y), y, P(152.0) - (FLOOR + 2 - y) // 2, y), fill=(96, 158, 214, 150 if y < FLOOR + 1 else 190))
         for i in range(7):
             gx = P(149.3) + ((i * 37 + int(t * 20)) % int(P(151.8) - P(149.3)))
-            gy = FLOOR - 2 - (i * 3) % 5
+            gy = FLOOR - (i * 3) % 5
             d.point((gx, gy), fill=(232, 246, 255, 255))
             d.point((gx + 1, gy), fill=(232, 246, 255, 200))
         # (His hose "mounted to some water outlet": the tap low on the wall aft of him, the hose from its end along the floor
@@ -352,6 +419,23 @@ def main():
             d.point((cx, y), fill=hose_col[0])
             d.point((cx + 1, y), fill=hose_col[1])
         putw(f, fr, P(152.9), 20, flip=True)
+        # (14: "I hope there will be actual water spraying out of the hose": a fan of drops by rule from his nozzle's tip,
+        # measured in each frame of his clip, onto the planks ahead of him.)
+        tip = nozzle(fr)
+        if tip:
+            bb = fr.getbbox()
+            tx0 = P(152.9) - fr.width // 2 + (fr.width - 1 - tip[0])
+            ty0 = FLOOR - bb[3] + tip[1]
+            land = P(150.4)
+            for j in range(30):
+                u = ((t * 2.2 + j / 30) % 1.0)
+                sx = tx0 - u * (tx0 - land) + (j % 3 - 1) * u * 7
+                sy = ty0 - 4 * u + (FLOOR - 1 - ty0 + 4) * u * u
+                a = int(255 * (1 - 0.35 * u))
+                d.point((int(sx), int(sy)), fill=(84, 148, 214, a))       # (a darker blue body: on the pale wall)
+                d.point((int(sx) + 1, int(sy)), fill=(84, 148, 214, a))
+                if j % 3 == 0:
+                    d.point((int(sx), int(sy) - 1), fill=(232, 246, 255, a))
         front(f, prom_bare, rail)
     gif("75-deckhand", prom_bare, 98, 151.5, 40, d75)
 
@@ -377,6 +461,7 @@ def main():
         m, held, way = leg(t, 194.5, 203.5, 0.9, 0.8)
         put(f, wm[int(t * 10) % len(wm)], P(m), flip=way < 0, low=1)
         put(f, ww[int(t * 10 + 3) % len(ww)], P(m) - 24 * way, flip=way < 0, low=1)
+        deck_row(f, prom_bare)
         front(f, prom_bare, rail)
     gif("77-walkers", prom, 98, 199.0, 200, w77)
 
@@ -390,18 +475,14 @@ def main():
             im = pic
             if tilt:
                 im = pic.rotate(-math.sin(ph) * tilt, resample=Image.NEAREST, expand=True)
-            if mark:                    # a glint on its face moved round as it rolls; its rings stay as drawn
-                im = pic.copy()
-                ang = (m - a) * 48 / (pic.width / 2)
-                cx, cy, r = pic.width / 2 - 0.5, pic.height / 2 - 0.5, pic.width / 2 - 3
-                gx, gy = cx + r * math.cos(ang), cy + r * math.sin(ang)
-                ImageDraw.Draw(im).rectangle((gx - 1, gy - 1, gx, gy), fill=(255, 250, 220, 255))
+            if mark:                    # (the cup: its straw's end turned by the distance rolled; the lid's light still)
+                im = cup_at((m - a) * 48 / (LID.width / 2))
             put(f, im, P(m))
         gif(name, base, m0, (a + b) / 2, 120, draw)
 
     bare = strip("deck6-inside-strip.png")
     roll("22-stool", bare, 117, *STOOL_AB, ROLL_V, STOOL, tilt=4)
-    roll("11-cup", bare, 117, *CUP_AB, ROLL_V, CUP, mark=True)
+    roll("11-cup", bare, 117, *CUP_AB, ROLL_V, LID, mark=True)
 
     # (12, the user, 2026-12-02: "Maybe replace with the spilling popcorn", "a" (a second guest who spills her tub), "A
     # woman": the second popcorn guest, in the aisle seat at 233.2 m (the seat's sitter now hers), her tip as the man's,
@@ -445,19 +526,20 @@ def main():
 
     def eater(who, m, flip=False):
         def draw(f, t, P):              # eating: out of her way, washed 0.6 of the place's 20% with the fruit
-            putw(f, EATS[who][int(t * 7) % 24], P(m), 20 * EATING, flip=flip)
+            putw(f, EATS[who][int(t * 7) % 24], P(m), 20 * EATING, flip=flip, low=1)     # (8, 9: 1 px lower)
         return draw
     gif("1-studio-eats", noeat, 117, 135.46, 24, eater("studio", 135.46, True), ms=140)
     gif("2-modelguest-eats", noeat, 117, 148.29, 24, eater("modelguest", 148.29), ms=140)
 
     def eaters33(f, t, P):
         for k, m in zip(("gallery_a", "gallery_b", "gallery_e"), (151.3, 154.0, 157.4)):
-            putw(f, EATS[k][int(t * 7) % 24], P(m), 20 * EATING)
+            putw(f, EATS[k][int(t * 7) % 24], P(m), 20 * EATING, low=1)     # (7: 1 px lower)
     gif("33-eaters", noeat, 117, 154.6, 24, eaters33, ms=140)
 
     def eaters77(f, t, P):
         for k, m in (("walkher", 198.5), ("walkhim", 200.0)):
-            putw(f, EATS[k][int(t * 7) % 24], P(m), 20 * EATING)
+            putw(f, EATS[k][int(t * 7) % 24], P(m), 20 * EATING, low=1)
+        deck_row(f, prom_bare)
         front(f, prom_bare, rail)
     gif("77-eaters", prom, 98, 199.0, 24, eaters77, ms=140)
 
