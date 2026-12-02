@@ -28,6 +28,13 @@ for y in range(0, 8):
             continue
         rx, ry = round(cx - dy), round(cy + dx)          # (a quarter turn: up to the side)
         px[x, y] = sp[rx, ry]
+# (Then, the user, 2026-12-02, circling it: the light strip the quarter turn left from the rim to the hole still read as
+# the straw. The lid's own pattern for that spot: its plain light inside the rim (rows 1, 2, 5, 6), its grey ring line
+# across it (rows 3, 4, as at its sides), and the dark hole in the middle (rows 7, 8).)
+for y, c in ((1, (223, 216, 204)), (2, (223, 216, 204)), (3, (169, 160, 144)), (4, (169, 160, 144)),
+             (5, (223, 216, 204)), (6, (223, 216, 204)), (7, (107, 96, 84)), (8, (107, 96, 84))):
+    for x in (7, 8):
+        px[x, y] = (*c, 255)
 # the right half (columns 8..15) mirrored onto the left (7..0)
 for y in range(h):
     for x in range(w // 2):
