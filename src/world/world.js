@@ -19,6 +19,7 @@ import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
 import { PillowSiege } from './splash.js';
 import { sign, SIGN_LOOKS } from '../signs.js';
+import { binocularView } from './binoculars.js';
 import { t } from '../lang.js';
 
 export const OUTSIDE = 'promenade';     // the outside route (deck 6's promenade came first)
@@ -1493,7 +1494,9 @@ export class World {
                 this.movers.push(new Reader(this, e));
                 break;
             case 'binoculars': {
-                const img = this.scene.add.image(e.x, e.y - e.up, 'things', 'binoculars-sill').setOrigin(0.5, 1).setDepth(this.depthFor(e.route));
+                // (In front of her: she stands behind them, facing us, as she looks through them; the user's D5, 2026-12-02:
+                // "Place her behind the binoculars in terms of depth". Under the promenade's railing, +0.04.)
+                const img = this.scene.add.image(e.x, e.y - e.up, 'things', 'binoculars-sill').setOrigin(0.5, 1).setDepth(this.scene.DEPTH.player + 0.02);
                 this.add([img]);
                 this.things.push({ ...e, items: [img], reach: 16, interact: () => this.lookThrough(e) });
                 break;
@@ -2889,16 +2892,28 @@ export class World {
     }
 
     // E at the binoculars on the promenade's sill (deck 6's fill, 13; the user, 2026-12-01: "Binoculars on a ledge"): she
-    // turns her back to us, to the window, and the view through them shows close until a key; then she is hers again.
+    // turns to us behind them (the user, 2026-12-02: "On E press, she faces the screen, not turns her back to it"), and
+    // the view through them shows until a key; then she is hers again.
     lookThrough(e) {
         const s = this.scene;
         if (this.carry || s.holding) return false;
         this.cut(async () => {
             s.player.setX(e.x);
-            s.pose('back');
+            s.pose('front');
             await this.wait(350);
-            if (!window.__skipCloseups) await this.showCloseup(e.view);
+            // (The view: the Gdańsk winter swimmers, src/world/binoculars.js; the user's D5, 2026-12-02.)
+            if (!window.__skipCloseups) await binocularView(s);
             s.pose('stand');
+            // The first time, the club's badge: its close-up, then it is at the HUD's top right (as the socks and the
+            // parasol: src/hud.js), "After viewing it for the first time, she earns a badge".
+            if (!this.progress.has('morsow')) {
+                s.hud?.expect('badge');
+                this.progress.setFlag('morsow');
+                writeSave(this.save);
+                sfx.take();
+                if (window.__skipCloseups) s.hud?.release('badge');
+                else await this.showCloseup('morsow-badge', () => s.hud?.release('badge'));
+            }
         });
     }
 

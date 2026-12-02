@@ -2849,16 +2849,30 @@ def scenario_region2__fill(b):
     hit = stand(14)
     ok &= check(hit in ("4a", "4b"), "the reader's sheet slides under her: the paper's slip (4a/4b)", (hit, her(b)))
     back()
-    # 13: E at the binoculars: the view close, then hers again.
+    # 13: E at the binoculars: the view (the Gdańsk winter swimmers, src/world/binoculars.js; the user's D5), the arrows
+    # turn it, Space puts them down; the first time the club's badge, its close-up, then at the HUD's top right; a
+    # second look, no badge again.
     at(101.2, "promenade")
     b.eval("window.__skipCloseups = false")
     b.tap("e")
     seen = wait_js(b, f"{S}.viewing === true", 4)
-    wait(0.8)           # (a close-up takes no key for its first moment)
+    wait(0.8)           # (the view takes no key for its first moment)
+    b.tap("space")
+    badge = wait_js(b, f"{S}.progress.has('morsow') && {S}.viewing === true", 4)
+    wait(0.8)
+    b.tap("space")
+    freed = wait_js(b, f"!{S}.viewing && {S}.mode === 'play'", 6)
+    tools = b.eval(f"{S}.hud.state().tools")
+    ok &= check(seen and badge and freed and "badge" in tools,
+                "the binoculars on the sill: E shows the swimmers, a key puts them down, the club's badge seen close, then at the HUD's top right",
+                (seen, badge, freed, tools, her(b)))
+    b.tap("e")
+    again = wait_js(b, f"{S}.viewing === true", 4)
+    wait(0.8)
     b.tap("space")
     freed = wait_js(b, f"!{S}.viewing && {S}.mode === 'play'", 6)
     b.eval("window.__skipCloseups = true")
-    ok &= check(seen and freed, "the binoculars on the sill: E shows the view through them, a key and she is hers again", her(b))
+    ok &= check(again and freed, "a second look: the view, put down, and no second badge", (again, freed, her(b)))
     return ok
 
 

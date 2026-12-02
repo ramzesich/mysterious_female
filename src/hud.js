@@ -26,7 +26,10 @@ const APART = 10;               // from a number to the next picture
 const CARDS_Y = 42, CARD_STEP = 15;
 const CARD_ORDER = ['deck', 'ent', 'hk', 'off'];
 const KINDS = ['cat', 'her', 'him', 'book'];
-const TOOLS = ['socks', 'parasol'];     // her verbs shown as a picture (`verb:<name>`, the user's Paint files)
+const TOOLS = ['socks', 'parasol', 'badge'];     // her verbs shown as a picture (`verb:<name>`, the user's Paint files)
+// (and the Gdańsk winter swimmers' badge, from her first look through deck 6's binoculars, the flag `morsow`: the user,
+// 2026-12-02, "constantly shown in small in the top right corner of the screen, where the parasol and the socks are")
+const OWNED = (save, t) => t === 'badge' ? save.flags.includes('morsow') : save.verbs.includes(t);
 const RIGHT = 11;                       // their rims' right edge from the screen's, as the tangerine's rim on the left
 const TOOL_GAP = 6;                     // between two utilities
 const NAVY = '#1d2b53';
@@ -46,7 +49,7 @@ export class Hud {
             order: KINDS.filter(k => this.count(k) > 0),
             cards: save.cards.length > 0,
         };
-        save.hud.tools ??= TOOLS.filter(t => save.verbs.includes(t));
+        save.hud.tools ??= TOOLS.filter(t => OWNED(save, t));
         this.pending = new Set();         // kinds and cards waiting for their close-up to close
         this.items = {};
         this.slotX = {};
@@ -192,7 +195,7 @@ export class Hud {
         }
         // Her utilities: a new one takes the next place leftward (unless its close-up is still open).
         for (const t of TOOLS) {
-            if (s.save.verbs.includes(t) && !H.tools.includes(t) && !this.pending.has(t)) H.tools.push(t);
+            if (OWNED(s.save, t) && !H.tools.includes(t) && !this.pending.has(t)) H.tools.push(t);
         }
         let right = s.scale.gameSize.width / S - RIGHT;
         for (const t of H.tools) {

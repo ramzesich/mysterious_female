@@ -29,8 +29,10 @@ OUT = ROOT / "assets" / "sprites"
 # (His navy t-shirt (13) and its logo too, the photo's own inks (the user, 2026-11-21): on the palette the navy went
 # purple and the lilac a grey green.)
 # (The grip socks, made again 2026-11-25, the user's choice of seven with white nubs under the soles: tries/socks/.)
-OWN_COLOURS = {"binocular-view", "tourist-map", "ball", "sardines", "tshirt", "sleepmask", "handheld", "pick", "socks", "massage", "plant", "pad"}   # (the gun: its blacks fell on two colours; her Albuca: its pot went red; her massage pad)
-# (Deck 6's binoculars on the promenade's sill (13): the view through them, generated 2026-12-01 in its own colours.)
+OWN_COLOURS = {"morsow-badge", "tourist-map", "ball", "sardines", "tshirt", "sleepmask", "handheld", "pick", "socks", "massage", "plant", "pad"}   # (the gun: its blacks fell on two colours; her Albuca: its pot went red; her massage pad)
+# (Deck 6's binoculars' view generated 2026-12-01 is retired, `tries/binocular-view.png`: the view is the Gdańsk winter
+# swimmers now, tools/build_binoculars.py. The club's badge she earns by it, `morsow-badge`, in its own colours: the
+# user's photo of her pin redrawn, its lettering set back by hand, `assets/source/binoculars/badge/`, 2026-12-02.)
 # Not close-ups: the t-shirt's logo alone, built and the user's own edit of it (`tools/draw_tshirt_logo.py`).
 NOT_CLOSEUPS = {"tshirt-logo", "tshirt-logo-by-hand", "pad-by-hand"}
 # Colours changed after the palette, as in tools/build_things.py: the car's rubbery wheels to the

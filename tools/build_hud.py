@@ -111,6 +111,9 @@ def main():
             a[y, x] = a[a.shape[0] // 2, a.shape[1] // 2]
         pieces += [(f"card-{c}", a), (f"card-{c}-ghost", ghost(a))]
     pieces += [(n, rim(by_hand(n))) for n in ("socks", "parasol")]
+    # The Gdańsk winter swimmers' badge, from deck 6's binoculars (the user's choice B of three drawn at its size in their
+    # chosen try's own colours, 2026-12-02: `assets/source/binoculars/badge/`).
+    pieces.append(("badge", rim(crop(rgba(SRC / "binoculars" / "badge" / "hud-icon.png")))))
     pieces.append(("g8734", infinity()))
     sheet, places = pack(pieces)
     Image.fromarray(sheet).save(OUT / "hud.png")

@@ -189,6 +189,12 @@ export class BootScene extends Phaser.Scene {
         this.load.json('popcorn-meta', 'assets/ship/popcorn.json');
         // (Deck 6's second popcorn guest's, 12: her own popcorn, tools/build_popcorn.py.)
         this.load.spritesheet('popcorn2', 'assets/ship/popcorn2.png', { frameWidth: 80, frameHeight: 8 });
+        // The view through deck 6's binoculars: the Gdańsk winter swimmers (tools/build_binoculars.py, src/world/binoculars.js).
+        this.load.image('binoc-view', 'assets/ship/binoculars/view.png');
+        this.load.image('binoc-clouds', 'assets/ship/binoculars/clouds.png');
+        this.load.image('binoc-ripples', 'assets/ship/binoculars/ripples.png');
+        this.load.spritesheet('binoc-swimmers', 'assets/ship/binoculars/swimmers.png', { frameWidth: 48, frameHeight: 48 });
+        this.load.json('binoc-meta', 'assets/ship/binoculars/binoculars.json');
         this.load.json('popcorn2-meta', 'assets/ship/popcorn2.json');
         // The party's balloons on deck 8, all generated (tools/build_balloons.py): the drift's, the bunch on its door, the two
         // against the ceiling.
@@ -421,7 +427,10 @@ export class BootScene extends Phaser.Scene {
             if (!gag.anims[name]) continue;
             // (The papers' first three frames quicker: the paper's push carried into the fall.)
             const fast = name.startsWith('paper-') ? 3 : 0;
-            this.anims.create({ key: `gag-${name}`, frames: gag.anims[name].map((f, i) => ({ key: 'her-mishaps', frame: f, duration: i < fast ? 60 : undefined })), frameRate: fps, repeat });
+            // (Her coughing fit a little longer, the user, 2026-12-02, D4: its last cough, frames 8 to 13, once more,
+            // from the upright pose it ends in.)
+            const order = name === 'cough' ? [...gag.anims[name].keys(), 8, 9, 10, 11, 12, 13] : [...gag.anims[name].keys()];
+            this.anims.create({ key: `gag-${name}`, frames: order.map((k, i) => ({ key: 'her-mishaps', frame: gag.anims[name][k], duration: i < fast ? 60 : undefined })), frameRate: fps, repeat });
         }
         // The towel stack's (`TowelStack` in src/world/movers.js): frame 0 of each is the start, left out.
         const tw = this.cache.json.get('towels-meta');

@@ -3236,9 +3236,10 @@ export class Duster {
     }
 
     // Her coughing fit (`thingGag`): her own clip where she stands, facing the way she faced, 1 px under her foot as her
-    // own picture is; then faded out, and her checkpoint.
+    // own picture is; then her checkpoint, her last frame held through the screen's fade (the user, 2026-12-02, D4: "She
+    // doesn't vanish from the screen").
     ride() {
-        const s = this.scene, g = GAGS.cough;
+        const s = this.scene;
         let pic = null;
         return {
             play: (done) => {
@@ -3246,9 +3247,7 @@ export class Duster {
                 pic = s.add.sprite(p.x, p.y + PLAYER.sink, 'her-mishaps').setOrigin(0.5, 1).setFlipX(p.flipX).setDepth(p.depth);
                 s.worldLayer.add(pic);
                 pic.play('gag-cough');
-                pic.once('animationcomplete-gag-cough', () => {
-                    s.tweens.add({ targets: pic, alpha: 0, duration: g.fadeMs, onComplete: done });
-                });
+                pic.once('animationcomplete-gag-cough', () => done());
             },
             show: () => {
                 pic?.destroy();
