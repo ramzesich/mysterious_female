@@ -50,7 +50,11 @@ CAST = {
     "dog": ("be63988d-bf91-4122-a1da-eecd4fa4b65b", {"walk": 10, "run": 14, "sit": 8}, {}),
     # (Her together clips with the dog, 2026-11-17: the lead wound round her legs, tied, unwound;
     # the tennis ball tossed.)
-    "dogowner": ("dddf2b55-1eaa-44ca-a309-48a637f7ecf6", {"wind": 10, "tied": 6, "unwind": 10, "toss": 8}, {}),
+    # (The ball in her toss is his rattle ball since 2026-12-02, drawn over her hand, in its own colours as the
+    # world's picture is: on the palette its red went orange.)
+    "dogowner": ("dddf2b55-1eaa-44ca-a309-48a637f7ecf6", {"wind": 10, "tied": 6, "unwind": 10, "toss": 8},
+                 {"own": {"toss": ["2c0702", "350901", "4f1f12", "94180b", "a1160b", "af5500", "b75700", "bc170a", "c5180b",
+                                   "c66b00", "df8900", "e28e00", "ef2418", "f6a600", "f8aa00", "faad00", "fb4330", "fdd114"]}}),
     "knitter": ("eb35357d-18aa-421d-b6d9-80dedffa4446", {"knit": 4}, {}),
     # (His skim's first three frames, a finger licked, lost the stack from under his arm: the flick
     # is its last five.)
@@ -260,10 +264,11 @@ CAST = {
                       {"cut": {"flourish": ("flourish2", [1, 2, 3, 4, 5, 6, 7, 8])}}),
     "teppan_chef_b": ("2598efbb-c8a0-4125-a731-7c43ec6f8a26", {"flourish": 10}, {}),
     # (His trade for the tin of sardines, 7: take, give, catch, each a PixMiniMax clip toward an edit of his
-    # own frame, and each played back down again; sources in `sushi-chef-trade/`.)
+    # own frame, and each played back down again; sources in `sushi-chef-trade/`. Since 2026-12-02 he gives Bumbot's
+    # flamingo, kept in its own colours in `give` (`sushi-chef-trade/flamingo.py`; the tin's were kept before).)
     "sushi_chef": ("1114fd50-c3d7-43f8-9641-0aa91b6f4e49", {"slice": 10, "take": 14, "take-back": 14, "give": 12,
                                                             "give-back": 14, "catch": 22, "catch-back": 14},
-                   {"own": {"give": ["131d2f", "cbd6e6", "879bb1", "6f869a", "4a6079", "273649", "f1f6fb", "b5cce8"]}}),
+                   {"own": {"give": ["2c2522", "2c2b2e", "3e2d2b", "451c1e", "453331", "4a484a", "4b2124", "4f3d3a", "5b2427", "773436", "944144", "957e6c", "9b4446", "9e8774", "a44a4c", "a48d79", "ac4d4f", "ac947f", "b29a86", "b45253", "b6a08b", "bb5556", "bca691", "bd5b5b", "c25c5c", "c46262", "c6b4a0", "c8b8a6", "ca6362", "cbbdad", "d5736e", "da726e", "db7571", "dc7a74", "f29486", "f2dcc3", "f4e1ca", "f59c8e", "f99b8c"]}}),
     "lobos_waiter": ("0d3e8eeb-65c4-42e6-8367-ee902890f063", {"shake": 9}, {}),
     "shuffle_a": ("6f8f13f9-7b6d-41de-950f-a548cd4f1449", {"push": 6}, {}),
     "shuffle_b": ("a52e43f1-5bb8-437c-856e-c650ccfc8a5b", {"idle": 4}, {}),

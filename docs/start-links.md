@@ -43,7 +43,7 @@ new one added there should be added here too.
 | `deck4`: deck 4's corridor between the runaway suitcase and the porter's round | <http://localhost:8000/?play&at=deck4&cards=all> |
 | `deck4-aft`: deck 4's corridor aft, just forward of the robot vacuum's round | <http://localhost:8000/?play&at=deck4-aft&cards=all> |
 | `wake4`: deck 4's corridor near its aft end (look-out 2: stand still by the porthole at the end wall) | <http://localhost:8000/?play&at=wake4> |
-| `store4`: deck 4, by the dry store's door (E in, the green card; Bumbot's snack tube on the bottom shelf, 5) | <http://localhost:8000/?play&at=store4&cards=all> |
+| `store4`: deck 4, by the dry store's door (E in, the green card; Bumbot's cat sticks on the bottom shelf, 5) | <http://localhost:8000/?play&at=store4&cards=all> |
 | `tourist4`: deck 4 forward, aft of the luggage: walk forward to the lost tourist (42; his first bump shows his map) | <http://localhost:8000/?play&at=tourist4> |
 | `minibar4`: deck 4, the minibar stewardess and her door (49) just aft | <http://localhost:8000/?play&at=minibar4> |
 | `rail4`: deck 4, just aft of the first vacuum's round: walk forward to the rail of uniforms (43) | <http://localhost:8000/?play&at=rail4> |

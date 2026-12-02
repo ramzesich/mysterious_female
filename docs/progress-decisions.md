@@ -6362,3 +6362,193 @@ The user: "We're moving forward with the plan that the Design session added/exte
   layering change (the method's table, row 44).
 - Built, fixed in play (seat level, no bump, the wash 10% toward the wash's cream, the trip's feet, the sound's moment,
   her facing) and **approved**; her other trips (2, 10e, 25a) made the same; his riff and solo sounds made, to be heard.
+
+## The collectibles made again from the user's photos: 1, Bumbot's feather toy (2026-12-02, branch `refine`)
+
+- The user's photos of the real things are in `reference/photos/collectibles/` (git-ignored, copied into `refine`); the
+  sheet of all sixteen (close-up and world picture, enumerated) is the work's map: `docs/collectibles/all-collectibles.png`.
+- **The close-up** from `bumbot_4_2` (the toy lying flat; the other take is in a hand): cut out, its cord shortened by half
+  (the user), three redraws; the pro one taken, its copper stick toned to the photo's pale wood (3b, the user's choice), its
+  loose specks out and its top and bottom feathers joined (the user's ask). In its own colours. 8 generations.
+- **On its shelf** (the user: "Place the handle horizontally on the shelf, and the cord with the feathers hanging down from
+  the end of the shelf"): `tools/build_feather_toy.py`, from the close-up's own pixels, a grey ring round the stick and the
+  feathers against the cream wall (not round the cord); placed 7 px aft, `hang` 21 px under the shelf's top. Its glint at
+  the feathers' tip and amber (the user's mark: "make it darker to make it more visible against the light wallpaper";
+  `spark-dark`, this toy only).
+- **The lob that knocked a thing off a shelf is gone** (the user: "No need for that, she has to jump to the shelf"): it
+  served only the feather. `deck4` now checks that a lob leaves it there.
+- Bumbot's bed seen close still shows the old toy: the desk and the bed are redone once every collectible is approved
+  (the user).
+- Checked: `deck4`, `keeps` pass; `check_overlaps` 0; the builders gave back the committed atlases before the change and
+  only `keep_feather` changed in `maps/world.json`.
+
+## The collectibles made again: 4, Bumbot's robot car (2026-12-02, branch `refine`)
+
+- From the user's new photo `bumbot_6` (a robot cat toy: a white body, a grey ribbed panel with a turquoise button, one big
+  turquoise wheel, a wand with pastel feathers); `bumbot_5`, the cat sticks, is the snack's (3).
+- Cut out onto green (the white body against the white wall by its outline), three redraws; the pro one taken as generated
+  (the user: "Pro"; I had offered to enlarge its wheel to the photo's). 8 generations.
+- In the world on Entourage's air hockey table: 18 px high (the user's choice of 16, 18, 20), in its own colours, 2 px
+  forward so its feathers clear the post; the old wheels' recolour gone. Its glint at the top right corner, as usual.
+- A server for the user's play: `tools/serve.py 8001` from `refine` (the user: "There's no server").
+- Checked: `keeps` passes, `check_overlaps` 0; the built pictures equal the approved ones; only `keep_car` changed in
+  `maps/world.json`.
+
+## The collectibles made again: 8, Bumbot's rattle ball (2026-12-02, branch `refine`)
+
+- From the user's photo `bumbot_1` (a hollow plastic ball, its top half pink-red, its bottom yellow, slotted, a bead
+  inside), in the tennis ball's place: the dog's owner still tosses it to her after three fetches.
+- Cut out onto green by its measured outline, three redraws; the redrawn one taken as generated (the user: "1"). 8
+  generations (1 + 1 + 6; first written here as 3).
+- In the world: shrunk to 10 px by majority, in its own colours (the user's A of four; B and D had the yellow half's slots
+  in orange so as not to read as eyes). **Drawn over the owner's hand** in her toss (the user: "They should all be
+  layered to cover her hand"; the tennis ball was behind her fingers), and kept in its own colours in her clip (`own` in
+  `tools/cast.py`: on the palette its red went orange). Its name in the code stays `tennis-ball`.
+- The committed toss frames had held an older tennis ball than the world's; rebuilt now from the world's.
+- Checked: `deck4` and `keeps` pass; the built ball equals the approved A; the heads unchanged. Bumbot's bed seen close
+  waits for the desk and the bed's redo.
+
+## The collectibles made again: 5, Bumbot's owl toy (2026-12-02, branch `refine`)
+
+- From the user's photo `bumbot_3` (a purple felt owl, yellow eyes in white rings, a felt beak, orange feet, a tuft of red,
+  green and yellow feathers), in the collar bell's place (the user: "We'll replace it with bumbot_3"): the gull on the
+  promenade's light holds it in its beak and drops it when a tangerine reaches it.
+- Cut out onto green by its saturation, the wall's grey between the feathers and the body taken out; three redraws; the pro
+  one taken as generated, its two red specks kept (the user: "3", then "Don't change it"). 8 generations (1 + 1 + 6).
+- In the world: 14 px tall on the deck, 10 px in the beak (the user's sizes of three each), shrunk by majority, in its own
+  colours, the gull's three frames composed by `assets/source/things/gull-bell/owl.py` (the owl hanging by its ear where
+  the ring hung, the beak over it). The build had put the beak's owl on the palette: the three frames kept in their own
+  colours. It falls growing from 10 to 14 px and lands with a soft thump, the existing `plop` (the user: "Soft thump"; the
+  `jingle` is left unused in `src/sfx.js`). Names in the code stay `bell`, `collar-bell`, `keep_bell`.
+- Lying on the deck it stands behind the promenade railing's lower bar, as the bell did (noted to the user, not changed).
+- Checked: `throw` and `keeps` pass; the built pictures equal the approved ones; recorded in the game
+  (`docs/collectibles/bell/`: the flap, the catch and the fall, lying, the close-up; no errors). Approved in the game.
+  Bumbot's bed seen close waits for the desk and the bed's redo.
+
+## The collectibles made again: 7, Bumbot's flamingo (2026-12-02, branch `refine`)
+
+- Main merged into `refine` first (759c6b92: deck 6's D1 to D5, the binoculars' club badge; conflicts only in the close-ups'
+  own colours and built files, rebuilt and compared both ways). The pin badge photo is main's now.
+- From the user's photo `bumbot_2` (a pink plush flamingo, cream legs stretched out, a dark beak), in the tin of sardines'
+  place (the user: "replace it with bumbot_2"); first shown where 7 is in the game (the Sushi Bar's chef, by E or a throw).
+- Cut onto green by its warmth (the shelf neutral), the shelf between its legs taken out; three redraws, the green keyed
+  out everywhere (the toy has none; the ground showed between its legs). The pro one chosen ("3"), opened in Paint for the
+  user at 1x on magenta; **their edit** (tuft and neck notch, 10 px) is the close-up, `sardines-by-hand.png`, never written
+  by a tool. 8 generations.
+- In the world, sizes 14/16/18 on his hand: 16. Its feet on his flat palm showed his hand cut off (the tin had hidden its
+  end): a hand with fingers from an edit of his frame, laid in by its box (10 generations, try 1 of two); the toy 5 px
+  further out and a px lower, frame 4 a px lower (the user). On the case its straight legs stuck out into the air past the
+  corner: the user's option 3, a picture of it sitting with its legs hanging down (an edit of the close-up, 5 generations),
+  legs a tone darker (the user); then the same picture on his hand too (the user: "that would make more sense"), so it never
+  changes picture. The standing 16 px picture is no longer built; `sardine-case` is the one world picture.
+- `throw`'s check for it read the picture's bottom as the case's top; with the legs hanging 7 px (`hang`) it reads where it
+  lies (`level`) and the hang. Its heads (people.sushi_chef.give 4 to 7) moved about a px with the picture's outline.
+- Noted, not changed (the user: "Approved as it is"): set down on the case, it stays at hand height about 0.13 s after his
+  hand starts down (`give-back` starts with the tween), as the tin did.
+- Checked: `throw`, `keeps`, `boot` pass; recorded in the game (`docs/collectibles/sardines/ingame/`). 23 generations in all.
+  Bumbot's bed seen close waits for the desk and the bed's redo.
+
+
+## The photo flash from its lamps, and her nine photos (2026-12-02, branch `refine`)
+
+- Asked by the user between two collectibles ("before we proceed with our collectibles, let's implement another idea"): the
+  flash, a white rectangle over the place, made to look like a flash with its sources; a close-up of each of the nine photos
+  of her they put in `reference/photos/Bumbusik`; each time she is photographed, one shown, framed as the photo slots' are.
+- Main merged into `refine` first (a50fed80: deck 6's D6 to D8; conflicts only in built files, rebuilt, compared both ways).
+- **The flash** (`story.flashLamps`, `FLASHES` `lamps` in `tools/population.py`): the studio's two softboxes' lit faces (8 x
+  16 px, measured on the piece) and deck 5's flash unit on the photographer's camera. The tell: each face warms and glows a
+  little (where the place's white box used to glow); the flash: the face white, a round burst, the place lit from it, faded
+  on the game's clock; the light cut to the room, floor to ceiling. Three looks drawn in the running game, A (burst), B (and a
+  beam at her), C (and the place lit): the user chose C live. Caught: she poses facing us as before, the screen whites
+  softly (0.35, the user: "Get softer"), then the photo. Checked from the decks above and below each flash, the promenade
+  outside the studio and the outside view: nothing shows; **the outside view (O) had a burst caught in it frozen over the
+  hull** (the world's update does not run there): put away there and in the views from afar, as the shaft is
+  (`story.flashAway`, from the ship scene's cut-away). The old flash (`flashAt`, its box, its spark) removed.
+- **The photos** (`assets/source/photos/bumbusik/README.md`, every job): `image_to_pixelart` at 168 x 224, chosen one by one
+  by the user, many redone ("the face is distorted too much"): sent at full detail (the user: "in any case"); the faces are
+  9 to 10 px in a full-length photo, so the converter invents them; photos 5 and 7 cropped closer (each on the user's word
+  for that photo only), the style dial lowered for 9 and for 5; photo 5 the user's own Paint edit (`p5-by-hand.png`, never
+  written by a tool); photo 7's lifeboat lettering set back in clean ("NORW│EGIAN SUN" either side of the davit's arm,
+  `letters.py`). Shown after her pose in the gold frame of the photo slots (`library.panel`); a shuffled round of all
+  nine, shuffled at the first catch, not saved (`story.nextPhoto`). Skipped in the playtests as the close-ups are.
+- 150 generations. Checked: `boot`, `region1`, `region2`, `sweep` pass. **`loads.pills` fails now and then under load**
+  (five browsers at once), on main (6582967c) and on `refine` before this change alike, never alone: hit from behind by
+  deck 6's rolling cup at 221.6 m (`25b`): the case hops the cup only as it comes at her, and with the pills she walks
+  slower than the cup rolls aft, so where it is in its roll as she arrives (set by the page's load time) decides it. Told
+  to the user; not changed (the case is main's deck 6 work).
+- Evidence: `docs/collectibles/photos/` (the looks, the check round the flash, the nine chosen).
+
+## The collectibles made again: 3, Bumbot's cat sticks (2026-12-02, branch `refine`)
+
+- From the user's photo `bumbot_5` (a PREMIO pack of three cat sticks, red and white), in the snack tube's place (the user:
+  "3, replaced with bumbot_5"). Cut onto green by GrabCut, the hang hole's grey taken out; four redraws (14 generations):
+  1 redrawn, 2 faithful, 3 pro flash at its own 189 x 274, 4 pro flash from the pack at close-up size (a crumpled bag).
+- The user chose 3. Too tall for the close-ups' 2x (its pack 124 x 251, 502 px on a 540 px screen): shown shrunk to three
+  sizes and at 1x; the user asked to see 1x in the game ("Show me D on a screenshot in the game"), then took it. **A close-up
+  may have its own scale now** (`CLOSEUP_SCALE` in `src/world/world.js`, only the snack's 1; its pixels half the size of
+  every other close-up's, which the user saw).
+- In the world: shrunk by majority to 5 x 10, 6 x 12 and 7 x 14 upright on the dry store's bottom shelf (and leaning, dropped):
+  the user had C opened in Paint at 1x on magenta, edited it, and said "Let's use it": `snack-tube-by-hand.png`, **never
+  written by a tool** (`BY_HAND`, `MAGENTA` in `tools/build_things.py`); no longer made from the close-up. The name stays
+  `snack-tube`. Noted to the user: at 14 px it reads as a red pack, near the store's red cans; its glint marks it.
+- Both atlases compared frame by frame with the committed ones: only the snack's two frames changed. Checked: `boot`,
+  `keeps` pass; shot in the game (`docs/collectibles/snack/`). 14 generations. Approved in the game ("Approved"). Cabin
+  8206's bed still shows the old tube: it waits for the desk and the bed's redo.
+
+## The collectibles made again: 9, her flag of Ukraine (2026-12-02, branch `refine`)
+
+- From the user's photo `bumbusik_1` (her own small hand flag: a white stick, a gold ball, the trident in a white-edged shield):
+  "We need to update the looks, based on the photo". Cut onto green by rule (the cloth by saturation, the stick by its
+  brightness over the wall's, the ball's circle); four redraws (14 generations): "I don't like any of them. The old one is
+  fine, I basically just wanted to paste the trident on it".
+- The shield from tries 3 and 4 pasted on the old cloth, shaded by its folds (free): "the flag is curved, so the trident
+  should also be layered correctly. But instead of wasting hours ... let's try to generate a new flag with the trident".
+- The old close-up redrawn by `edit_image_pro_flash` with the coat of arms added (18 generations): e1 and e2 by text, e3
+  with a shrunk picture of the real flag as its reference. The user had e3 opened in Paint at 1x and edited it:
+  `flag-by-hand.png`, the close-up, **never written by a tool**, in its own colours (the old one was on the palette:
+  purple-blue). The old `flag.png` out of the close-ups (kept as `tries/flag/old-flag.png`).
+- The mini (the world's picture on deck 5's reservations desk): the edit shrunk by majority lost the shield at every size;
+  shields set by hand (3 x 4, 5 x 6) shown in place; the user had 16 M1 opened in Paint and saved it without the shield and
+  with a smaller base: `flag-ua-by-hand.png`, 9 x 16, **never written by a tool**, used as drawn.
+- Both atlases compared frame by frame: only the flag's two frames changed. Checked: `boot`, `keeps` pass; shot in the
+  game (`docs/collectibles/flag/`); start link `shore5` walked (351 px forward of the flag). 32 generations. Approved in
+  the game ("Approved"). Cabin 8206's desk still shows the old flag: it waits for the desk and the bed's redo.
+
+## The collectibles made again: 10, her Casio clock (2026-12-02, branch `refine`)
+
+- From the user's photo `bumbusik` (her white Casio travel alarm clock, light green numerals), in the bookmark's place (the
+  user: "10, replace with bumbusik"). Cut onto green by GrabCut in a band round its outline; the usual four redraws (14
+  generations): "Try again. Try to do Pro, but ask it to make it as close to the clock on the photo as possible": two
+  pro flash tries with a description of the clock as it is (12 generations); the user chose 5 (262 x 253: "CASIO",
+  "QUARTZ", the numerals all read), shown at 1x as the cat sticks are (`CLOSEUP_SCALE`).
+- In the world, on the stripped bed of deck 9's cabin being cleaned where the book lay: shrunk to 8, 10, 12 px (cream on
+  the cream wall, nearly lost) and 10, 12, 14 with a dark rim; the user had D opened in Paint and made it 11 x 9 with a grey
+  rim: `bookmark-book-by-hand.png`, **never written by a tool**. The names `bookmark`, `bookmark-book` stay.
+- A pixel the user saw off in my still of the bed was the pickup's glint (its top right corner) caught in that frame; file,
+  atlas and every later frame agree pixel for pixel.
+- No start place is at the cabin: from `towels9` the towel stack falls on her (18), from `deck9-aft` the vacuum darts at her
+  (5a); the user tried it from `deck9-aft`. A `cleanup9` place offered, not wanted ("The clock only").
+- Both atlases compared frame by frame: only the clock's two frames changed. Checked: `boot`, `keeps` pass; shot in the
+  game (`docs/collectibles/clock/`). 26 generations. Approved in the game ("Approved"). Cabin 8206's desk still shows the
+  old bookmark: it waits for the desk and the bed's redo.
+
+## Cabin 8206's desk and bed arranged by the user (2026-12-02, branch `refine`)
+
+- With every collectible done, the desk and the bed (which waited for them: "We will redo the desk and the bed, when all
+  of the collectibles are approved"): "make an editor for me to arrange those things easily and save their placement".
+- `tools/arrange.html` (served by `tools/serve.py`, POST /arrange/save): the bare picture with each thing's close-up over
+  it, at 2x/3x/4x; click and drag, arrows, size by a corner handle, a slider and a number (added at the user's word: "a lot
+  of new assets on the bed are tiny. Give me a means to adjust their size"), the wheel and + / -; turn by 15°, mirror,
+  layer, hide, undo; the old picture laid over to compare. Each thing starts in the old box of its place (the pad turned
+  upright, as it stood).
+- The user: "Can we instead save the parameters of each object ... And build this in game when either the desk or the
+  bed is shown? Building only the things we collected": no redraw. Save writes `assets/ship/<scene>/arrangement.json` (the
+  game's), the composed picture to `assets/source/closeups/<scene>/arrangement.png`; `world.seenClose` draws the bare
+  picture and each found thing from its close-up as the editor does (`drawArranged`). The old pieces and `layout.json` in
+  `assets/ship/desk/`, `bed/` are no longer read (left in place; offered to remove).
+- `keeps`' check of the scenes now draws each thing alone as the game does and judges it by the px that are its alone
+  (the first version counted the t-shirt's px over the sleep mask as the mask's).
+- The game's page and the editor's blend the smooth shrink's edge px slightly differently (places and sizes identical);
+  offered to make the shrink deterministic if it shows.
+- Checked: `boot`, `keeps` pass; the bed's link (`?play&at=cabin&did=catch,home&books=5&keeps=bed`) walked. No
+  generations. Both approved in the game ("The desk is approved", "Approved").

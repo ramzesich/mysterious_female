@@ -1679,8 +1679,10 @@ def scenario_throw__sardines(b):
     ok &= check(b.eval(f"{S}.save.flags.includes('sushi')"), "a lob that reaches him: caught")
     b.wait_for(f"{S}.save.flags.includes('sushi_tin')", timeout=8)
     b.shot("sardines-counter")
-    top = b.eval(f"{tin}.pick.y")
-    ok &= check(b.eval(f"{tin}.pick.visible") and abs(top - (D12 - 40)) < 1, "the tin set on his case's top", [top, D12 - 40])
+    # (Bumbot's flamingo since 2026-12-02: it lies on the case's top, `level`, its legs hanging 7 px down its end, `hang`.)
+    top, foot = b.eval(f"{tin}.level"), b.eval(f"{tin}.pick.y")
+    ok &= check(b.eval(f"{tin}.pick.visible") and abs(top - (D12 - 40)) < 1 and abs(foot - top - 7) < 1,
+                "the tin set on his case's top", [top, foot, D12 - 40])
     b.wait_for(f"{C}.state === 'idle'", timeout=4)
     b.teleport(b.eval(f"{tin}.x"), D12)
     wait(0.3)
@@ -1759,7 +1761,7 @@ def scenario_throw__tip(b):
 def scenario_deck4(b):
     """Region 1's decks filled (docs/plan-three-uses.md §4.2; step 4): deck 4's suitcase (a bump),
     the dog's lead (held back, never a fright; hopped), its three fetches and the tennis ball, the
-    climb by jumps and the feather (not from the floor; knocked down by a lob; taken up there);
+    climb by jumps and the feather (not from the floor; a lob leaves it there; taken up there);
     deck 5's wool in the knitter's basket, her flag at the desk, a sliding paper (a slip); the
     HUD's counts, each from its first find."""
     S, W = "window.__ship", "window.__ship.world"
@@ -1882,7 +1884,8 @@ def scenario_deck4(b):
     b.wait_for(f"{S}.save.keeps.includes('keep:cat:ball')", timeout=5)
     ok &= check("keep:cat:ball" in keeps(), "three fetches, and the owner tosses her the tennis ball", keeps())
 
-    # The feather on the climb's shelf: not from the floor; a lob knocks it down, hers from there.
+    # The feather on the climb's shelf: not from the floor, and a lob leaves it there (it knocked it down until
+    # 2026-12-02; the user: "No need for that, she has to jump to the shelf").
     K = f"{W}.things.find(t => t.id === 'keep_feather')"
     kx = b.eval(f"{K}.x")
     b.teleport(kx, D4)
@@ -1890,22 +1893,17 @@ def scenario_deck4(b):
     b.tap("e")
     wait(0.3)
     ok &= check("keep:cat:feather" not in keeps(), "the feather is not to be had from the floor")
-    # (A lob from about four metres back comes down onto the shelf, over the carts.)
+    # (A lob from about four metres back comes down onto the shelf, over the pillows.)
+    py = b.eval(f"{K}.pick.y")
     b.teleport(kx - 184, D4)
     wait(0.3)
     b.eval(f"{S}.save.tangerines = 3; {S}.player.setFlipX(false)")
     b.key("up", True)
     b.tap("f")
     b.key("up", False)
-    b.wait_for(f"!{K}.high", timeout=3)
-    wait(0.6)
-    ok &= check(b.eval(f"!{K}.high && Math.abs({K}.pick.y - {K}.y) < 2"), "a lob knocks it down to the floor", b.eval(f"{K}.pick.y - {K}.y"))
+    wait(2.0)
+    ok &= check(b.eval(f"{K}.high && {K}.pick.y === {py}"), "a lob leaves it on its shelf", b.eval(f"{K}.pick.y - {py}"))
     b.eval(f"{S}.loose.all.slice().forEach(t => {S}.loose.remove(t))")
-    b.teleport(kx, D4)
-    wait(0.3)
-    b.tap("e")
-    wait(0.3)
-    ok &= check("keep:cat:feather" in keeps(), "and it is hers from there", keeps())
 
     # The climb itself: two steps up by jumps (a new game, the feather back on its shelf).
     b.open("?reset&play&cards=all")
@@ -9049,16 +9047,21 @@ def scenario_keeps(b):
     ok &= check(got["him"] == "1/4" and got["order"] == ["cat", "her", "book", "him"], "  and his count comes on, last in the row", got)
     b.shot("keeps-hud")
 
-    # The desk and the bed seen close: each found thing's own px differ from the bare picture, each other one's are bare.
-    # (Its own px, not its box: a box may reach into a neighbour's, the sleep mask's moved 3 px left into the t-shirt's.)
-    compare = ("((scene, list) => { const s = window.__ship, L = s.cache.json.get(scene + '-layout');"
+    # The desk and the bed seen close (drawn from the user's arrangement, tools/arrange.html, 2026-12-02): a thing is
+    # there when some px that are its alone (it drawn alone as the game draws it, and no other thing's there) differ from
+    # the bare picture; a thing not found has all of those bare.
+    compare = ("((scene, list) => { const s = window.__ship, w = s.world, A = s.cache.json.get(scene + '-arrangement');"
                " const px = img => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;"
-               " const x = c.getContext('2d'); x.drawImage(img, 0, 0); return x; };"
-               " const seen = px(s.textures.get(scene + '-seen').getSourceImage()), bare = px(s.textures.get(scene + '-bare').getSourceImage());"
-               " const out = {}; for (const k of list) { const t = s.textures.get(scene + '-' + k).getSourceImage();"
-               " const a = seen.getImageData(L[k][0], L[k][1], t.width, t.height).data, z = bare.getImageData(L[k][0], L[k][1], t.width, t.height).data,"
-               " own = px(t).getImageData(0, 0, t.width, t.height).data;"
-               " out[k] = a.some((v, i) => own[i - i % 4 + 3] > 0 && v !== z[i]); } return out; })")
+               " const x = c.getContext('2d'); x.drawImage(img, 0, 0); return x.getImageData(0, 0, img.width, img.height).data; };"
+               " const seenImg = s.textures.get(scene + '-seen').getSourceImage(), W = seenImg.width, H = seenImg.height;"
+               " const seen = px(seenImg), bare = px(s.textures.get(scene + '-bare').getSourceImage());"
+               " const own = {}; for (const t of A.things) { const c = document.createElement('canvas'); c.width = W; c.height = H;"
+               " const x = c.getContext('2d'); w.drawArranged(x, t, A.smooth !== false); own[t.key] = x.getImageData(0, 0, W, H).data; }"
+               " const differs = i => seen[i] !== bare[i] || seen[i + 1] !== bare[i + 1] || seen[i + 2] !== bare[i + 2];"
+               " const keys = A.things.map(t => t.key), out = {};"
+               " for (const k of list) { let d = false; for (let i = 3; i < seen.length; i += 4)"
+               " if (own[k][i] > 0 && !keys.some(j => j !== k && own[j][i] > 0) && differs(i - 3)) { d = true; break; } out[k] = d; }"
+               " return out; })")
     desk = ["flag", "plant", "bookmark", "pad", "tshirt", "sleepmask", "handheld", "pick"]
     bed = ["massage", "car", "bell", "feather", "snack", "ball", "wool", "sardines"]
     own = b.eval(f"(r => [r.door, r.floor])({S}.rooms.find(r => r.route === 'cabin'))")

@@ -29,15 +29,15 @@ OUT = ROOT / "assets" / "sprites"
 # (His navy t-shirt (13) and its logo too, the photo's own inks (the user, 2026-11-21): on the palette the navy went
 # purple and the lilac a grey green.)
 # (The grip socks, made again 2026-11-25, the user's choice of seven with white nubs under the soles: tries/socks/.)
-OWN_COLOURS = {"morsow-badge", "tourist-map", "ball", "sardines", "tshirt", "sleepmask", "handheld", "pick", "socks", "massage", "plant", "pad"}   # (the gun: its blacks fell on two colours; her Albuca: its pot went red; her massage pad)
+OWN_COLOURS = {"morsow-badge", "tourist-map", "ball", "sardines", "tshirt", "sleepmask", "handheld", "pick", "socks", "massage", "plant", "pad", "feather", "car", "bell", "snack", "flag", "bookmark"}   # (her Casio clock (10, `bookmark` by name), the pro redraw as generated, shown at 1x; her flag of Ukraine (9), the user's Paint edit, as they drew it; his cat sticks (the snack, 3), the pro redraw as generated, shown at 1x: `CLOSEUP_SCALE` in src/world/world.js; his owl toy (the bell's frame, 5), from his photo: the pro redraw as generated; his robot car and his feather toy, from his photos; his feather toy, from his photo: its white feathers; the gun: its blacks fell on two colours; her Albuca: its pot went red; her massage pad)
 # (Deck 6's binoculars' view generated 2026-12-01 is retired, `tries/binocular-view.png`: the view is the Gdańsk winter
 # swimmers now, tools/build_binoculars.py. The club's badge she earns by it, `morsow-badge`, in its own colours: the
 # user's photo of her pin redrawn, its lettering set back by hand, `assets/source/binoculars/badge/`, 2026-12-02.)
 # Not close-ups: the t-shirt's logo alone, built and the user's own edit of it (`tools/draw_tshirt_logo.py`).
 NOT_CLOSEUPS = {"tshirt-logo", "tshirt-logo-by-hand", "pad-by-hand"}
-# Colours changed after the palette, as in tools/build_things.py: the car's rubbery wheels to the
-# palette's brightest cyans (the user: "two big rubbery cyan wheels").
-RECOLOUR = {"car": {"0b8a8f": "0eaf9b", "0b5e65": "0b8a8f"},
+# Colours changed after the palette, as in tools/build_things.py. (The old car's rubbery wheels went to the palette's
+# brightest cyans here until 2026-12-02; his own car from the user's photo keeps its own colours.)
+RECOLOUR = {
             # The parasol came maroon: the world parasol's red and white (`parasol-closed`).
             "parasol": {"ae2334": "e83b3b", "6e2727": "ae2334", "966c6c": "c7dcd0", "fdcbb0": "ffffff",
                         "f68181": "ffffff"}}
@@ -69,8 +69,10 @@ def recolour(img, swaps):
 
 # Close-ups the user finishes by hand in Paint (magenta #FF00FF empty; never written by a tool): name -> its file.
 # Her massage pad (2026-11-28): PixelLab's try 3 from her photo, its rosettes moved and added by rule
-# (`tries/pad/rows.py`), its blue at 65%, then the user's own touches.
-BY_HAND = {"pad": "pad-by-hand"}
+# (`tries/pad/rows.py`), its blue at 65%, then the user's own touches. Bumbot's flamingo (7, `sardines` by name since
+# 2026-12-02): PixelLab's pro redraw of his photo (`tries/flamingo/`, try 3), then the user's own touches (its tuft and
+# the notch at its neck).
+BY_HAND = {"pad": "pad-by-hand", "sardines": "sardines-by-hand", "flag": "flag-by-hand"}   # (her flag, 9: the user's Paint edit of the old flag redrawn with the trident, e3, 2026-12-02)
 
 
 def picture(path):

@@ -29,7 +29,7 @@ tangerine, trips her); the pictures are new. 47 generations.
 | `clips/pair-wind/` | From `east.png` (0) to it: the dog runs round her legs, the lead winds; 1 to 12 are `../dogowner/wind/` | PixMiniMax, `bbc5165d-4828-4a29-ba5d-d685aaf6e4bb` (2) |
 | `clips/pair-tied/` | Tied, a loop on `pair-wound.png`; 1 to 4 are `../dogowner/tied/` | PixMiniMax, `07673e2b-8bb3-4ec2-8da8-d3fd0c20242b` (1) |
 | `clips/pair-unwind/` | From `pair-wound.png` back to `east.png`, the other way round; 1 to 12 are `../dogowner/unwind/` (its last frame is `east.png`'s px) | PixMiniMax, `cfff0829-a485-4621-b8f9-cd8f1eb4004c` (2) |
-| `clips/owner-toss/` | The tennis ball out of her pocket, tossed underhand, her lead fist still; `ball_in_hand.py` puts the game's ball in her hand and writes `../dogowner/toss/` | PixMiniMax, `fdc6614e-1522-4305-aa7b-9fc5307c6198` (1) |
+| `clips/owner-toss/` | The tennis ball out of her pocket, tossed underhand, her lead fist still; `ball_in_hand.py` puts the game's ball in her hand and writes `../dogowner/toss/` (since 2026-12-02 Bumbot's rattle ball, drawn over her hand, the user; kept in its own colours by `own` in `tools/cast.py`) | PixMiniMax, `fdc6614e-1522-4305-aa7b-9fc5307c6198` (1) |
 
 The lick, her and the dog, is with her gags: `assets/source/her-mishaps/dog-lick/`. The tennis
 ball's 64 small candidates with a dark outline (`create_image_pro`, `fd3e097b-fed4-46d7-afdc-78bcfdd3bb8b`,

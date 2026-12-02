@@ -288,7 +288,7 @@ ITEMS = {
     "book_15": (7, 24.0, "book:15", None, 57, "", {"holding": True}),
     # The things to find (docs/plan-three-uses.md §4.1): `what` is "keep:<whose>:<name>", whose
     # being cat (Bumbot's), her or him. The tennis ball is the dog's owner's to give (DOGS).
-    "keep_feather": (4, 146.37, "keep:cat:feather", None, 66, "thing:feather-toy"),   # on the climb's shelf
+    "keep_feather": (4, 146.37 + 7 / 48, "keep:cat:feather", None, 66, "thing:feather-toy", {"hang": 21, "glint": {"at": [35, 19], "dark": True}}),   # on the climb's shelf: its handle along it, the cord and feathers hanging off its aft end (`hang`: the picture's px under the shelf's top; `glint` at the feathers' tip, in amber against the cream wall; 7 px aft so the handle lies on the shelf, the user, 2026-12-02)
     "keep_wool": (5, 24.2, "keep:cat:wool", None, 7, "thing:wool"),                    # in the knitter's basket
     "keep_flag": (5, 140.7, "keep:her:flag", None, 34, "thing:flag-ua"),               # the desk's far end
     # §4 2.1 (2026-11-19), each with its close-up (assets/source/closeups/), placed for the user to judge in
@@ -299,7 +299,7 @@ ITEMS = {
     "keep_snack": ("store", 173, "keep:cat:snack", None, 40, "thing:snack-tube"),
     # (His massage gun was here, on the gym's rowing machine; since 2026-11-22 the spa's masseur gives it to her after her
     # massage, the user's: `amb_masseur`, src/world/spa.js.)
-    "keep_car": (7, 57.85, "keep:cat:car", None, 26, "thing:rc-car"),
+    "keep_car": (7, 57.85 - 2 / 48, "keep:cat:car", None, 26, "thing:rc-car"),   # (2 px forward since 2026-12-02: his robot car's feathers clear of the post)
     # Hers: the bookmark in its book on the stripped bed of the cabin being cleaned (deck 9), and her plant
     # on the maid's cabin's windowsill (deck 6): swapped from the plan's places, the cabin on deck 9 being
     # an inside one with no window (the user); the sill is reached with E from the bed, not the floor (`from`:
@@ -315,8 +315,10 @@ ITEMS = {
     "keep_pad": (7, 242.25 - 2 / 48, "keep:her:pad", None, 21, "thing:massage-pad"),     # (2 px right of the arm's middle: the user)
     # Bumbot's tin of sardines (7), the sushi chef's for a tangerine: handed to her across the counter (E with one;
     # `sushi()` in src/world/topdeck.js), or, for a tangerine thrown at him, set on his glass case's top at his
-    # front, where his hand held it, for her to take (the user, 2026-11-20).
-    "keep_sardines": (12, 177.552, "keep:cat:sardines", "flag:sushi_tin", 40, "thing:sardine-tin"),
+    # front, where his hand held it, for her to take (the user, 2026-11-20). Since 2026-12-02 his flamingo; on the case its
+    # own picture, sitting on the corner with its legs hanging down past the case's end (`hang`: 7 px under its top; the
+    # user's option 3, its legs a tone darker: `assets/source/closeups/tries/flamingo/case.py`).
+    "keep_sardines": (12, 177.552, "keep:cat:sardines", "flag:sushi_tin", 40, "thing:sardine-case", {"hang": 7}),
     # His navy t-shirt (13; in the plan's ice cream spoon's place, the user, 2026-11-21), folded on the first of the
     # sun deck's two loungers over the pools (deck 12, `sunlounger-long`), pressed a little into its slats: only after
     # the table scene, as all four of his ("not lying there before it"); deck 12 opens only by the wall jump past his
@@ -1015,9 +1017,13 @@ SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "slot_lighting": ("lighting", 4
 FLASH = (6, 132.45, 134.75, 6)
 # Part 11's third round (17): every flash, the studio's first. Deck 5's: the photographer's session at the atrium
 # stairs' foot, between his camera (87.9 m) and the couple (90.35 m), until he packs up (region 3). (deck, from m, to
-# m, every s[, {"until": a condition, "lamp": (m, px up): a light that grows there as the tell}]). Deck 5's lamp is
-# the flash unit on the photographer's own camera: the wall's glow, the studio's tell, is lost on the atrium's pale wall.
-FLASHES = [FLASH, (5, 88.4, 90.2, 6, {"until": "region:3", "lamp": (88.19, 55)})]
+# m, every s[, {"until": a condition, "lamps": [...]}]).
+# (The flash comes from its lamps, not a white box over the place: the user, 2026-12-02, "make it look more like a flash
+# which has its sources"; of three looks drawn in the game, C, "the place lit". `lamps`: (m, px from the piece's middle,
+# px up, the lit face's w, h): the studio's two softboxes' faces (132.2 m and 135.0 m, the second turned), deck 5's flash
+# unit on the photographer's own camera. Each warms as the tell; src/world/story.js `flashLamps`.)
+FLASHES = [(*FLASH, {"lamps": [(132.2, 6, 21, 8, 16), (135.0, -6, 21, 8, 16)]}),
+           (5, 88.4, 90.2, 6, {"until": "region:3", "lamps": [(88.19, 0, 55, 2, 2)]})]
 # Part 11's third round (18): the cleaner's wet floor. id: (deck, from m, to m, the cleaner whose mop is its tell[,
 # {"until"}]): she turns round and mops the strip behind her, it shines wet, it dries (`MOP` in src/config.js).
 # (The cleaner is the standing line `haz_cleaner_5`'s one, in her way: the user, 2026-11-29. `haz_puddle_5`: the Seven

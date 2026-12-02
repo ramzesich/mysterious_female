@@ -38,23 +38,26 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
          "wedding-cake": 25,
          # The things to find, region 1 (docs/plan-three-uses.md §4.1): Bumbot's tennis ball, wool and
          # feather on a stick, her little flag of Ukraine on its stand.
-         # (The tennis ball 8 px and its outline, bigger than life so that it reads: the user chose it
-         # from six, 2026-11-17, `SEAM`.)
+         # (His ball is his rattle ball since 2026-12-02, from the user's photo (bumbot_1), 10 px by
+         # majority in its own colours, the user's A of four; the name stays `tennis-ball`. It was a
+         # tennis ball 8 px and its outline, `SEAM`, the user's choice of six, 2026-11-17.)
          # (Since 2026-11-19 each made from its close-up, `FROM_CLOSEUP`, a little bigger than life: the
          # user, "A and C". The wool: a small picture of its own, its strand over the basket's rim.)
-         "tennis-ball": 10, "wool": 10, "flag-ua": 16,
+         "tennis-ball": 10, "wool": 10,
+         # (Her flag of Ukraine since 2026-12-02 the user's own Paint edit, 10 x 16, its shield set by hand: `BY_HAND`.)
          # §4 2.1's things to find, each its close-up shrunk (the user approved each in place): Bumbot's
          # snack tube, massage gun and remote-controlled car; her massage pad (her diary until 2026-11-28); her plant, an Albuca bracteata since
-         # 2026-11-28 (the user's), its pot as wide as the sapling's was. (Her bookmark in its book is kept finished,
-         # mended by hand: its cat head.)
-         "snack-tube": 6, "massage-gun": 16, "rc-car": 10, "massage-pad": 6, "plant-pot": 15,
+         # 2026-11-28 (the user's), its pot as wide as the sapling's was. (Her bookmark in its book was kept finished,
+         # mended by hand: its cat head; since 2026-12-02 her Casio clock in its place, the user's Paint edit, `BY_HAND`.)
+         # (His snack is his cat sticks since 2026-12-02, the name staying `snack-tube`: the user's own Paint edit, `BY_HAND`.)
+         "massage-gun": 16, "rc-car": 18, "massage-pad": 6, "plant-pot": 15,
          # Her other pickups (2026-11-20, part of 2.1): the grip socks, the stage manager's pills.
          "grip-socks": 10, "pills-bottle": 12,
-         # Bumbot's collar bell (4), lying on the promenade's deck once the gull has dropped it: its
-         # close-up shrunk, 14 px wide (the user, 2026-11-20). (The gull holding it, `gull-bell-*`, is
-         # the game's own gull frames with the collar drawn in by hand at this size: shrunk, the
-         # generated collar read as nothing; `gull-bell/README.md`.)
-         "collar-bell": 11,
+         # Bumbot's owl toy (5; his collar bell until 2026-12-02, `collar-bell` by name), lying on the promenade's
+         # deck once the gull has dropped it: its close-up shrunk by majority, 14 px tall (the user's size of three). (The
+         # gull holding it, `gull-bell-*`, is the game's own gull frames with the owl at 10 px hanging from the beak:
+         # `gull-bell/owl.py`, its README.)
+         "collar-bell": 14,
          # The promenade's wall lights (deck 6, ten along it; the bell's gull on one): a round caged
          # bulkhead light and an oval one, a little bigger than life (the user chose 3 and 4, size B,
          # 2026-11-20; `lamps/README.md`).
@@ -69,14 +72,15 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
          "flag-se": 13, "flag-fi": 13, "flag-ee": 13, "flag-dk": 13,
          "wall-shelf": 5, "knit-basket": 9, "door-hand": 4, "icon-heart": 14,
          # (The laundry cart is kept at its size: its rows cut, not shrunk, and its rim mended. The
-         # feather toy is its close-up shrunk since 2026-11-19; the purple-handled one before it is
-         # `tries/feather-toy-purple.png`.)
-         "feather-toy": 9}
+         # feather toy was its close-up shrunk from 2026-11-19, the purple-handled one before it
+         # `tries/feather-toy-purple.png`; since 2026-12-02 his own, laid on its shelf by
+         # `tools/build_feather_toy.py`.)
+         }
 
 # The things to find drawn in the world from their close-ups (assets/source/closeups/, the user's "A and
 # C", 2026-11-19): the world's sprite is the close-up shrunk, so the two are one picture.
 CLOSEUPS = SRC.parent / "closeups"
-FROM_CLOSEUP = {"tennis-ball": "ball", "feather-toy": "feather", "flag-ua": "flag", "snack-tube": "snack",
+FROM_CLOSEUP = {"tennis-ball": "ball",
                 "massage-gun": "massage", "rc-car": "car", "massage-pad": "pad", "grip-socks": "socks",
                 "pills-bottle": "pills", "collar-bell": "bell", "plant-pot": "plant"}
 # A slight outline round a picture, in one of its own darker colours (the user, 2026-11-20: the socks
@@ -115,8 +119,7 @@ RECOLOUR = {
                        "fdcbb0": "ffffff", "9babb2": "ffffff"},
     # Sweden's blue and yellow came out a dull violet and an olive on the palette.
     "flag-se": {"484a77": "4d65b4", "8fd3ff": "4d65b4", "d5e04b": "f9c22b", "a2a947": "f9c22b"},
-    # The car's two rubbery wheels came a dull teal on the palette: its brightest cyans (the user: "cyan").
-    "rc-car": {"0b8a8f": "0eaf9b", "0b5e65": "0b8a8f"},
+    # (The old car's two rubbery wheels went to the palette's brightest cyans here until 2026-12-02.)
 }
 # Rows taken out of a piece (its own rows, top to bottom, after trimming) rather than shrinking it,
 # which would blur its stripes: the old lady's parasol came as long as she is tall, open and furled.
@@ -132,14 +135,16 @@ CROP = {}
 # Shrunk by the colour that covers most of each new pixel, not by averaging: a little flag's cloth
 # averaged with its dark outline came out dull (the Ukrainian flag had too, in the game since
 # step 4): the four other desk flags and hers (the art rule looked back over, 2026-11-17).
-BY_MAJORITY = {"flag-se", "flag-fi", "flag-ee", "flag-dk", "flag-ua", "feather-toy", "wool", "snack-tube",
-               "massage-gun", "plant-pot", "rc-car", "massage-pad", "grip-socks", "pills-bottle", "collar-bell", "lamp-round", "lamp-oval"}
+BY_MAJORITY = {"flag-se", "flag-fi", "flag-ee", "flag-dk", "wool",
+               "massage-gun", "plant-pot", "rc-car", "massage-pad", "tennis-ball", "grip-socks", "pills-bottle", "collar-bell", "lamp-round", "lamp-oval"}
 # Shrunk keeping a thin white line that reads it, then outlined: the tennis ball's seam (by majority
 # it was lost, a plain yellow dot; the user: "has to look like a tennis ball", and chose an olive
 # outline, 2026-11-17). name -> the outline's colour.
-SEAM = {"tennis-ball": "a2a947"}
-# Kept in their own colours, not put on the palette: the tin of sardines (7), drawn by hand at its size in its
-# close-up's blue silver (shrunk, the close-up was a grey blob; on the palette its greys went purple).
+SEAM = {}   # (the tennis ball's was "a2a947", until it became his rattle ball, 2026-12-02)
+# Kept in their own colours, not put on the palette: Bumbot's flamingo (7, `sardine-case`, on the sushi chef's hand and
+# his case, its legs hanging: `assets/source/closeups/tries/flamingo/case.py`; until 2026-12-02 his tin of sardines,
+# `sardine-tin`, drawn by hand at its size in its close-up's blue silver: shrunk, the close-up was a grey blob, and on the
+# palette its greys went purple).
 # His folded t-shirt (13), on deck 12's lounger: PixelLab's small folded shirt (`tries/tshirt/3.png`, the user's
 # choice), its purples set to the close-up's navies by lightness, 20 x 12 (the user, 2026-11-21: "Better"); not the
 # close-up shrunk (that read as a dark bag), and no logo (folded, it would not show: the user).
@@ -153,7 +158,7 @@ SEAM = {"tennis-ball": "a2a947"}
 # washed picture, kept so.
 # (Delivery 1's vase of flowers and the low table it waits on, §5 3.2: in their own colours, as the user approved them;
 # `delivery/`, its README.)
-OWN_COLOURS = {"massage-gun", "plant-pot", "massage-pad", "robot", "splash-pillow", "fog-machine", "grip-socks", "canister", "delivery-vase", "delivery-teapot", "delivery-pillow-bottom", "delivery-pillow-mid", "delivery-pillow-top", "tray-stand", "sardine-tin", "tshirt-folded", "sleepmask", "guitar-pick", "lifejacket-box", "warning-light", "console-table",
+OWN_COLOURS = {"massage-gun", "plant-pot", "massage-pad", "robot", "splash-pillow", "fog-machine", "grip-socks", "canister", "delivery-vase", "delivery-teapot", "delivery-pillow-bottom", "delivery-pillow-mid", "delivery-pillow-top", "tray-stand", "tshirt-folded", "sleepmask", "guitar-pick", "lifejacket-box", "warning-light", "console-table",
                "lifeboat-hatch-back", "lifeboat-hatch-front"}
 # (The gym's balls, every frame of their roll: tools/build_gym_ball.py.)
 OWN_COLOURS |= {f"gym-ball-{c}-{i:02d}" for c in ("purple", "blue") for i in range(32)}
@@ -166,6 +171,7 @@ OWN_COLOURS |= {"pillow-pair"}
 WHEEL = {f"cheese-wheel-{i:02d}" for i in range(16)}
 OWN_COLOURS |= WHEEL
 OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}
+OWN_COLOURS |= {"feather-toy", "rc-car", "tennis-ball", "collar-bell", "sardine-case", "gull-bell-perched", "gull-bell-up", "gull-bell-down"}     # (Bumbot's own, from his photos (his robot car 18 px high, the user's choice of three; his rattle ball, `tennis-ball` by name; his owl toy, `collar-bell` by name, and in the gull's beak: the gull's own pixels are on the palette already): white feathers go green on the palette, 2026-12-02)
 OWN_COLOURS |= {"guitar-amp", "guitar-cable"}     # (deck 6's Windjammer, the guitarist's, 2026-12-01)
 OWN_COLOURS |= {"garment-rail", "garment-rail-clothes", "skateboard", "pj-pillow", "power-board"}     # (deck 4's fill, 43 and 48, 2026-11-30)     # (`rc-car` is Bumbot's own toy car, a thing to find)
 # Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02), generated at their size and approved as
@@ -191,14 +197,21 @@ WASH = {"lifejacket-box": (0.20, (0xc9, 0xce, 0xd3)),
         # (Splash Academy's castle taken down for the night, in the background (the user, 2026-11-27): 20%, deck 7's,
         # toward the room's sunny wall, #fbe9a6.)
         "pillow-castle-down": (0.20, (0xfb, 0xe9, 0xa6))}
-# Pictures the user drew by hand in Paint, on a white ground (white is empty): name -> its file's stem. **Never written
-# by a tool** (CLAUDE.md): his handheld (15), the user's own pixel edit of my 24 x 11, 2026-11-21.
-BY_HAND = {"handheld": "handheld-by-hand"}
+# Pictures the user drew by hand in Paint, on a white ground (white is empty) or a magenta one (`MAGENTA`): name -> its
+# file's stem. **Never written by a tool** (CLAUDE.md): his handheld (15), the user's own pixel edit of my 24 x 11,
+# 2026-11-21; Bumbot's cat sticks (3, the snack), the user's edit of his close-up shrunk to 7 x 14 by majority (the
+# user's C of three, 2026-12-02), in its own colours; her flag of Ukraine (9), the user's edit of its close-up shrunk to
+# 10 x 16 with a 3 x 4 shield set by hand (their M1), in its own colours; her Casio clock (10, `bookmark-book` by name), the
+# user's edit of its close-up shrunk to 10 x 10 by majority with a dark rim (their D), in its own colours.
+BY_HAND = {"handheld": "handheld-by-hand", "snack-tube": "snack-tube-by-hand", "flag-ua": "flag-ua-by-hand",
+           "bookmark-book": "bookmark-book-by-hand"}
+MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand"}
 
 
 def by_hand(path):
     img = Image.open(path).convert("RGBA")
-    img.putdata([(0, 0, 0, 0) if p[:3] == (255, 255, 255) else p for p in img.get_flattened_data()])
+    empty = (255, 0, 255) if path.stem in MAGENTA else (255, 255, 255)
+    img.putdata([(0, 0, 0, 0) if p[:3] == empty else p for p in img.get_flattened_data()])
     return img.crop(img.getbbox())
 
 

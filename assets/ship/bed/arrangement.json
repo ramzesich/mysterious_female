@@ -1,0 +1,140 @@
+{
+ "scene": "bed",
+ "size": [
+  400,
+  225
+ ],
+ "saved": "2026-12-02 19:20",
+ "note": "x, y: the middle of the thing in the scene's px; h: its height before turning; angle in degrees; z: layer, higher in front",
+ "things": [
+  {
+   "key": "massage",
+   "x": 37,
+   "y": 136,
+   "h": 65,
+   "w": 63,
+   "angle": 0,
+   "flip": false,
+   "z": 0,
+   "box": [
+    5,
+    104,
+    69,
+    169
+   ]
+  },
+  {
+   "key": "car",
+   "x": 236,
+   "y": 155,
+   "h": 25,
+   "w": 27,
+   "angle": 0,
+   "flip": false,
+   "z": 1,
+   "box": [
+    222,
+    143,
+    250,
+    168
+   ]
+  },
+  {
+   "key": "bell",
+   "x": 306,
+   "y": 143,
+   "h": 51,
+   "w": 39,
+   "angle": 0,
+   "flip": false,
+   "z": 2,
+   "box": [
+    287,
+    118,
+    325,
+    169
+   ]
+  },
+  {
+   "key": "feather",
+   "x": 90,
+   "y": 143,
+   "h": 53,
+   "w": 52,
+   "angle": 0,
+   "flip": false,
+   "z": 3,
+   "box": [
+    64,
+    117,
+    116,
+    170
+   ]
+  },
+  {
+   "key": "snack",
+   "x": 270,
+   "y": 141,
+   "h": 53,
+   "w": 26,
+   "angle": 0,
+   "flip": false,
+   "z": 4,
+   "box": [
+    257,
+    115,
+    283,
+    168
+   ]
+  },
+  {
+   "key": "ball",
+   "x": 342,
+   "y": 124,
+   "h": 28,
+   "w": 29,
+   "angle": 0,
+   "flip": false,
+   "z": 5,
+   "box": [
+    328,
+    110,
+    356,
+    138
+   ]
+  },
+  {
+   "key": "wool",
+   "x": 204,
+   "y": 157,
+   "h": 24,
+   "w": 22,
+   "angle": 0,
+   "flip": false,
+   "z": 6,
+   "box": [
+    193,
+    145,
+    215,
+    169
+   ]
+  },
+  {
+   "key": "sardines",
+   "x": 366,
+   "y": 137,
+   "h": 62,
+   "w": 58,
+   "angle": 0,
+   "flip": false,
+   "z": 7,
+   "box": [
+    337,
+    106,
+    395,
+    168
+   ]
+  }
+ ],
+ "smooth": true
+}

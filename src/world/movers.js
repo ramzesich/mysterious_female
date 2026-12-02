@@ -174,10 +174,11 @@ export class Gull {
 // its glint and close-up as any other) and the gull is off with the fruit, for good (`flag`). Its pictures
 // with the bell are its own frames with the collar drawn in (`gull-bell-*`), so it is the same bird after.
 const BELL_FRAMES = { 'gull-perched': 'gull-bell-perched', 'gull-up': 'gull-bell-up', 'gull-down': 'gull-bell-down' };
-const BELL_DROP = 9;            // px aft of its middle: where the bell hangs, and lands
+const BELL_DROP = 10;           // px aft of its middle: where the owl hangs, and lands
 // Just under the bell, at its right, in each frame (its glint's place: at the bell's bottom, then 2 px right, the user, 2026-11-20).
-const COLLAR_AT = { 'gull-bell-perched': [21, 10], 'gull-bell-up': [30, 25], 'gull-bell-down': [29, 14] };
-const BELL_AT = { 'gull-bell-perched': [19.5, 9], 'gull-bell-up': [28.5, 24], 'gull-bell-down': [27.5, 13] };   // the bell's middle in each frame
+const COLLAR_AT = { 'gull-bell-perched': [25, 11], 'gull-bell-up': [34, 26], 'gull-bell-down': [33, 15] };
+const BELL_AT = { 'gull-bell-perched': [20, 7], 'gull-bell-up': [29, 22], 'gull-bell-down': [28, 11] };   // the owl's middle in each frame (printed by `gull-bell/owl.py`)
+const BELL_HELD = 10 / 14;      // the owl in the beak (10 px tall) to the owl lying on the deck (14)
 export class BellGull {
     constructor(world, def) {
         const s = world.scene;
@@ -238,13 +239,12 @@ export class BellGull {
         this.gone = true;
         w.progress.setFlag(d.flag);
         sfx.at(d.x, d.y).gull();
-        sfx.at(d.x, d.y).jingle();
         this.pose(this.rise > 0 ? 'gull-up' : 'gull-perched');
         // The bell falls to the deck, growing from its size in the beak to its own (a little bigger than life).
         const pick = this.thing?.pick;
         if (pick) {
-            pick.setVisible(true).setPosition(bellX, bellY + 3).setScale(0.5);
-            this.fall = { pick, t0: s.time.now, x0: bellX, y0: bellY + 3, x1: d.x + BELL_DROP, y1: this.thing.level, landed: false };
+            pick.setVisible(true).setPosition(bellX, bellY + 5).setScale(BELL_HELD);
+            this.fall = { pick, t0: s.time.now, x0: bellX, y0: bellY + 5, x1: d.x + BELL_DROP, y1: this.thing.level, landed: false };
         }
         // The gull: the fruit in its beak, up and off with it.
         this.away = { t0: s.time.now, x0: sp.x, y0: sp.y, fruit };
@@ -276,14 +276,14 @@ export class BellGull {
         sp.setPosition(d.x + 10 * ease, d.y - 46 * ease + Math.sin(time / 240) * 2 * ease + (flap ? 2 : 0));
     }
 
-    // The bell's fall: down to the deck in 0.45 s, a small hop where it lands, the jingle.
+    // The owl's fall: down to the deck in 0.45 s, a small hop where it lands, a soft thump (the user, 2026-12-02: the bell's jingle until then).
     updateFall(time) {
         const f = this.fall, k = Math.min(1, (time - f.t0) / 450);
-        f.pick.setPosition(f.x0 + (f.x1 - f.x0) * k, f.y0 + (f.y1 - f.y0) * k * k).setScale(0.5 + 0.5 * k);
+        f.pick.setPosition(f.x0 + (f.x1 - f.x0) * k, f.y0 + (f.y1 - f.y0) * k * k).setScale(BELL_HELD + (1 - BELL_HELD) * k);
         if (k < 1) return;
         if (!f.landed) {
             f.landed = true;
-            sfx.at(f.x1, f.y1).jingle();
+            sfx.at(f.x1, f.y1).plop();
         }
         const h = (time - f.t0 - 450) / 220;
         if (h >= 1) {

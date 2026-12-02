@@ -1,0 +1,9 @@
+input.png (cut.py from reference/photos/collectibles/bumbusik.heic), upload f9105fc1-41b6-491e-9c51-9d2b2a330ada
+1 redrawn     image_to_pixelart 96x96                          b5ec5458-e7ee-4bc3-8aab-d6a0ffa0ebdf
+2 faithful    image_to_pixelart 96x96 faithful 200             63757af0-6962-4432-806f-bacc931c2654
+3 pro flash   image_to_pixelart_pro_flash (its own 101x111)     42e4c66a-443b-4e9d-8a0d-87ebe4670218
+4 pro flash   from input-96x8.png (the cut at 96, x8)           c243ecca-d4d0-470a-b047-96cabb65aeb7  (110x111)
+old bookmark.png: b8d0c745-bd56-4681-ae80-10233b1e640c
+(The user: "Try again. Try to do Pro, but ask it to make it as close to the clock on the photo as possible": pro flash with a description of the clock as it is.)
+5 pro flash + description, seed 1   6d3b9ae7-2a9e-4517-976d-f206ebc8d7c2
+6 pro flash + description, seed 2   dbcd64fd-ecb5-4c76-a921-2d8a77949543

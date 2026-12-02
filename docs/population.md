@@ -440,7 +440,8 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 
 **The shops, Perspectives 124-136.** 125 the midships crew trunk's deck 6 door (blue, where she comes up from region 1); 132
 `haz_flash`: the studio's camera on its tripod, `timed(6, 1, 130-134)`: in its flash she stops and
-poses for 1 s, the screen whites (no scare; `amb_photog_2` behind the camera).
+poses for 1 s, the screen whites softly and one of her nine photos shows in its gold frame (no scare). The flash comes from the
+two softboxes' faces (`lamps` in `tools/population.py`: they warm as the tell, burst, light the place; 2026-12-02).
 
 **The Windjammer 136-150.** `amb_barman_wj`; `amb_model_ship` a guest with the model ship; `tan_6_windjammer` at 142.
 

@@ -14,3 +14,5 @@ user's choice of three). The room could not hold the eight at the game's size (t
 - `full.png`: try 1 mended (two stray marks on the mask); `bare.png`: the desk alone, by rule (its surfaces are flat
   colours); `<thing>.png`: each thing alone on the whole canvas; `layout.json`: each one's box. All by
   `python tools/build_desk.py`; the bare desk with every piece over it is `full.png` exactly.
+
+**Since 2026-12-02 the things on the desk are the user's own arrangement**, made in `tools/arrange.html`: `assets/ship/desk/arrangement.json` (each thing's middle, height, turn, mirror, layer; drawn by the game from its close-up, `world.drawArranged`) and the composed picture `arrangement.png` here. The pieces and `layout.json` above are no longer read by the game; `bare.png` still is.

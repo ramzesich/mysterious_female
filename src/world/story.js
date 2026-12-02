@@ -4,7 +4,7 @@
 // region, in the order of docs/build-plan.md.
 
 import { sfx } from '../sfx.js';
-import { PLAYER, CHUTE, BUMBOT, OFFICER_LUNCH } from '../config.js';
+import { PLAYER, CHUTE, BUMBOT, OFFICER_LUNCH, VIEW } from '../config.js';
 import { rumble } from '../rumble.js';
 import { lido } from './lido.js';
 import { outside } from './outside.js';
@@ -18,6 +18,27 @@ import { stage } from './stage.js';
 import { bridge } from './bridge.js';
 import { horn } from './horn.js';
 import { linen } from './linen.js';
+
+// (The flash's look, of three drawn in the running game: C, the lamps' burst and the place lit from them; the user,
+// 2026-12-02.)
+const FLASH_WHITE = 0.35;
+
+// A picture cut to the rows between `top` and `bottom` in the world (its whole width, so a flipped one crops true).
+function roomCrop(img, top, bottom) {
+    const h = img.frame.height, sy = img.scaleY, y0 = img.y - img.displayHeight * img.originY;
+    const a = Math.max(0, Math.min(h, (top - y0) / sy)), b = Math.max(a, Math.min(h, (bottom - y0) / sy));
+    img.setCrop(0, a, img.frame.width, b - a);
+}
+
+// A soft round light, white on clear, drawn once (added over the picture).
+function flashTextures(s) {
+    if (s.textures.exists('flash-glow')) return;
+    const g = s.textures.createCanvas('flash-glow', 64, 64), c = g.getContext();
+    const r = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,252,236,0.55)');
+    r.addColorStop(0.6, 'rgba(255,246,214,0.16)'); r.addColorStop(1, 'rgba(255,246,214,0)');
+    c.fillStyle = r; c.fillRect(0, 0, 64, 64); g.refresh();
+}
 
 const M = 48;
 
@@ -361,62 +382,110 @@ export class Story {
     }
 
     // The Photo Studio's flash (population: `haz_flash`): every few seconds the softboxes glow, then
-    // flash; caught in it she stops and poses for a second, the screen whites. No scare: a gag.
+    // flash; caught in it she stops and poses for a second, the screen whites softly, her photo shows. No scare: a gag.
     // (Every flash of the data, `flashes`: the studio's, and the photographer's session on deck 5's atrium floor
     // until he packs up, part 11's third round, 17. Each keeps its own clock and glow, `q`.)
     flash(time) {
         const all = this.world.data.flashes ?? (this.world.data.flash ? [this.world.data.flash] : []);
-        this.flashOf ??= all.map(() => ({ at: null, glow: null, charged: false }));
-        all.forEach((f, i) => this.flashAt(time, f, this.flashOf[i]));
+        this.flashOf ??= all.map(() => ({ at: null, charged: false }));
+        all.forEach((f, i) => this.flashLamps(time, f, this.flashOf[i]));
     }
 
-    flashAt(time, f, q) {
-        const s = this.scene;
-        const her = s.player;
-        if (Math.abs(her.x - (f.x0 + f.x1) / 2) > 700 || Math.abs(her.y - f.y) > 200) return;
-        // (Only while she is inside on its deck: its white, drawn over everything, showed through the ship's
-        // side to her on the promenade outside the studio, the user, 2026-11-20, and to her on deck 7 above it.)
-        // (`until`: gone with whoever makes it, the photographer at region 3.)
+    // The flash from its lamps (the user, 2026-12-02: "make it look more like a flash which has its sources"): the
+    // studio's two softboxes, deck 5's flash unit on the photographer's camera. The tell: each lamp's face warms and
+    // glows a little; the flash: its face white, a round burst, and its light filling the place; each fades out on the
+    // game's clock. (Its light was a white box over the place.) Caught in it she poses facing us, and the screen whites softly.
+    flashLamps(time, f, q) {
+        const s = this.scene, her = s.player, mid = (f.x0 + f.x1) / 2;
+        if (Math.abs(her.x - mid) > 700 || Math.abs(her.y - f.y) > 200) return;
+        const lamps = f.lamps ?? [];
+        if (!q.fx) {
+            flashTextures(s);
+            const D = s.DEPTH.player + 0.3, ADD = Phaser.BlendModes.ADD;
+            q.fx = lamps.map(L => {
+                const x = L.x, y = f.y - L.up;
+                const fill = s.add.image(x, y, 'flash-glow').setBlendMode(ADD).setAlpha(0).setDepth(D);
+                const glow = s.add.image(x, y, 'flash-glow').setBlendMode(ADD).setAlpha(0).setDepth(D);
+                const core = s.add.rectangle(x, y, L.w, L.h, 0xffffff, 0).setDepth(D + 0.01);
+                this.world.add([fill, glow, core]);
+                return { L, fill, glow, core };
+            });
+        }
+        // (Only while she is inside on its deck: drawn over her layer, it would show through the ship's side, 2026-11-20.)
         if (s.route !== 'inside' || Math.abs(her.y - f.y) > 72 || (f.until && this.world.cond(f.until))) {
-            q.glow?.setFillStyle(0xfff1c9, 0);
-            q.spark?.clear();
+            q.fx.forEach(o => { o.fill.setAlpha(0); o.glow.setAlpha(0); o.core.setFillStyle(0xffffff, 0); });
+            q.burst = null;
             return;
         }
         q.at ??= time + 2500;
-        if (!q.glow) {
-            q.glow = s.add.rectangle((f.x0 + f.x1) / 2, f.y - 60, f.x1 - f.x0, 120, 0xfff1c9, 0).setDepth(s.DEPTH.decor + 0.3);
-            this.world.add([q.glow]);
-        }
-        const left = q.at - time;
-        // The tell: the lamps warm up.
-        q.glow.setFillStyle(0xfff1c9, left < 700 && left > 0 ? 0.25 * (1 - left / 700) : 0);
-        // (`lamp`: a light that grows at the camera's own flash, where the wall's glow would be lost on a pale wall.)
-        if (f.lamp) {
-            q.spark ??= this.world.add([s.add.graphics().setDepth(s.DEPTH.player + 0.3)])[0];
-            q.spark.clear();
-            if (left < 700 && left > 0) {
-                const k = 1 - left / 700, x = f.lamp.x, y = f.y - f.lamp.up;
-                q.spark.fillStyle(0xfbff86, 0.45 * k).fillCircle(x, y, 3 + 5 * k);
-                q.spark.fillStyle(0xffffff, 1).fillCircle(x, y, 1 + 2 * k);
+        let left = q.at - time;
+        if (left < 700 && !q.charged) sfx.at(mid, f.y).flashCharge(0.7);
+        q.charged = left < 700;
+        if (left <= 0) {
+            q.at = time + f.period * 1000;
+            q.burst = time;
+            left = q.at - time;
+            sfx.at(mid, f.y).shutter();
+            const caught = s.mode === 'play' && s.route === 'inside' && Math.abs(her.y - f.y) < 4 && her.x > f.x0 && her.x < f.x1 && !this.world.carry;
+            if (caught) {
+                // (Softer than the camera's own flash: the user, 2026-12-02, "Get softer".)
+                q.white?.destroy();
+                q.white = s.add.rectangle(0, 0, VIEW.width, VIEW.height, 0xffffff, FLASH_WHITE).setOrigin(0);
+                q.whiteAt = time;
+                s.uiLayer.add(q.white);
+                this.world.cut(async () => {
+                    if (s.anims.exists('her-pose')) her.anims.play('her-pose');
+                    else s.pose('front');
+                    await this.world.wait(1000);
+                    // (Then the photo taken, one of hers from the ship in its gold frame, until a key: the user, 2026-12-02,
+                    // "Every time she takes a photo in the game, one close up is shown randomly"; all nine in a shuffled
+                    // order before any comes again, shuffled at the first, not saved.)
+                    if (!window.__skipCloseups) await this.world.library.panel(`photo-bumbusik-${this.nextPhoto()}`);
+                    s.pose('stand');
+                });
             }
         }
-        if (left < 700 && !q.charged) sfx.at((f.x0 + f.x1) / 2, f.y).flashCharge(0.7);
-        q.charged = left < 700;
-        if (left > 0) return;
-        q.at = time + f.period * 1000;
-        const white = s.add.rectangle((f.x0 + f.x1) / 2, f.y - 64, f.x1 - f.x0 + 60, 128, 0xffffff, 0.95).setDepth(s.DEPTH.fx + 2);
-        this.world.add([white]);
-        sfx.at((f.x0 + f.x1) / 2, f.y).shutter();
-        s.tweens.add({ targets: white, alpha: 0, duration: 500, onComplete: () => white.destroy() });
-        const caught = s.mode === 'play' && s.route === 'inside' && Math.abs(her.y - f.y) < 4 && her.x > f.x0 && her.x < f.x1 && !this.world.carry;
-        if (!caught) return;
-        s.cameras.main.flash(300, 255, 255, 255);
-        this.world.cut(async () => {
-            if (s.anims.exists('her-pose')) her.anims.play('her-pose');
-            else s.pose('front');
-            await this.world.wait(1000);
-            s.pose('stand');
-        });
+        if (q.white) {
+            const w = 1 - (time - q.whiteAt) / 320;
+            if (w <= 0) { q.white.destroy(); q.white = null; } else q.white.setAlpha(FLASH_WHITE * w);
+        }
+        const tell = left < 700 && left > 0 ? 1 - left / 700 : 0;
+        const b = q.burst == null ? 1 : (time - q.burst) / 420;
+        const k = b < 1 ? (1 - b) * (1 - b) : 0;
+        for (const o of q.fx) {
+            const big = o.L.w > 4 ? 1 : 0.6;
+            o.core.setFillStyle(k > 0.05 ? 0xffffff : 0xfff1c9, Math.max(0.6 * tell, k));
+            if (k > 0) o.glow.setScale(big * (1.1 + 0.4 * (1 - k))).setAlpha(k);
+            else o.glow.setScale(big * (0.3 + 0.2 * tell)).setAlpha(0.45 * tell);
+            o.fill.setScale(big * 5).setAlpha(0.32 * k);
+            // (Light stays in the room: cut at its floor and its ceiling, never on the deck's edge under it.)
+            for (const img of [o.glow, o.fill]) roomCrop(img, f.y - 126, f.y);
+        }
+    }
+
+    // The outside view (O) and the views from afar show every deck closed: the flashes' light is put away there (the ship
+    // scene's cut-away says so each frame; this story's update does not run there, and a burst would stay over the hull).
+    flashAway(away) {
+        if (this.flashHidden === away) return;
+        this.flashHidden = away;
+        for (const q of this.flashOf ?? []) {
+            for (const o of q.fx ?? []) for (const g of [o.fill, o.glow, o.core]) g.setVisible(!away);
+            q.white?.setVisible(!away);
+        }
+    }
+
+    // The next of her nine photos: a shuffled round of all nine, a new round when it is used up (never the last one first).
+    nextPhoto() {
+        if (!this.photos?.length) {
+            const last = this.lastPhoto, deck = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            if (deck[deck.length - 1] === last) [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
+            this.photos = deck;
+        }
+        return (this.lastPhoto = this.photos.pop());
     }
 
     // The rival on the promenade, peering under the boats with his net (population: `riv_prom`): a
