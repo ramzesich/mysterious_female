@@ -2925,19 +2925,29 @@ export class GarmentRail {
         const s = world.scene, D = s.DEPTH;
         this.world = world;
         this.scene = s;
-        this.def = def;             // { xs: each rack's middle, y }
+        this.def = def;             // { xs: each rack's middle, y, look }
         // (Racks side by side, one wade: the user, 2026-11-30, "put two dry racks together, one after the other".)
-        const top = def.y + PLAYER.sink - 59;
+        // (`look`: another rack's pictures, { frame, clothes, w, h, at }: deck 6's dress rack in the gift shop, the user's D8
+        // of 2026-12-02, "the same slowing-down logic as those two racks on deck 4". Its frame stands where the map's piece
+        // stood, its lowest row carried a px down over her lowest one, `withFoot`; its dresses at `at` in it.)
+        const L = def.look, top = def.y + PLAYER.sink - 59;
         this.racks = (def.xs ?? [def.x]).map(x => {
-            const left = Math.round(x - 28);
-            const clothes = s.add.image(left + 5, top + 4, 'things', 'garment-rail-clothes').setOrigin(0, 0).setDepth(D.player + 0.04);
-            const rail = s.add.image(left, top, 'things', 'garment-rail').setOrigin(0, 0).setDepth(D.player + 0.041);
+            let clothes, rail;
+            if (L) {
+                const left = Math.round(x - L.w / 2);
+                clothes = s.add.image(left + L.at[0], def.y - L.h + L.at[1], 'things', L.clothes).setOrigin(0, 0).setDepth(D.player + 0.04);
+                rail = s.withFoot(s.add.image(left, def.y, 'things', L.frame).setOrigin(0, 1)).setDepth(D.player + 0.041);
+            } else {
+                const left = Math.round(x - 28);
+                clothes = s.add.image(left + 5, top + 4, 'things', 'garment-rail-clothes').setOrigin(0, 0).setDepth(D.player + 0.04);
+                rail = s.add.image(left, top, 'things', 'garment-rail').setOrigin(0, 0).setDepth(D.player + 0.041);
+            }
             world.add([clothes, rail]);
             // (Over her layer, so behind the ship's side from outside: shown as far as deck 4 is cut open, as the
             // corridor's things are; seen through the closed side from deck 5 before, tools/check_layers.py.)
             s.behindShell(clothes, x, def.y);
             s.behindShell(rail, x, def.y);
-            return { x, cx: left + 5, clothes };
+            return { x, cx: clothes.x, clothes };
         });
         this.inside = false;
         this.amp = 0;

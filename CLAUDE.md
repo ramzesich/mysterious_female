@@ -1351,7 +1351,7 @@ Lessons learned (2026-12-02, deck 6 built from its preview):
   approved keeps their seat; compare the map object by object after any change to a deal.
 - **The people's sheet is 26 frames a row** since deck 6's people (24 passed 8,192 px tall); everything reads `cols`.
 
-Lessons learned (2026-12-02, deck 6's issues D1 to D6):
+Lessons learned (2026-12-02, deck 6's issues D1 to D8):
 
 - **A message carries one item:** asked to check something on an approved item, report the check and stop; the next item
   opens in a message of its own after the user's word (the user: "Let's do one by one, as I asked").
@@ -1378,6 +1378,14 @@ Lessons learned (2026-12-02, deck 6's issues D1 to D6):
 - **A thing E acts on pulses when it is one of the world's things** (`world.things`: `src/highlight.js` reads them as
   they are, no change to its code); one drawn as part of the ship's side keeps the side's showing (`keepShown`), never
   its route's (the station's ladder's reader, D6).
+- **A recording of play has her hits on:** a still taken with `scareContact = () => false` left them off for the run
+  recorded after it, and she ran through the photographer as if he were not there. Keep the game's own and put it back
+  (`window.__sc`) before any shot of play.
+- **A prop made a thing in her way is looked at where its neighbours' gags leave her:** the dress rack drawn in front of
+  her once waded, the photographer's bounce laid her back into it, the dresses over her (shown; the user kept it).
+- **A rack she wades through is `WADES` with a `look`** (`GarmentRail`): a map piece becomes one by its picture cut in
+  two by its shape (frame and what hangs in it) and its frame stood where the piece stood, a foot row added
+  (`withFoot`); deck 4's racks keep their own path.
 
 ## Working with the user
 

@@ -849,7 +849,7 @@ SOLIDS = {
     # Deck 6's fill (the preview approved 2026-12-02): 28, a display basket of rolled beach towels in the gift shop's
     # aisle, between the dress stand and the counter (the user: "similar spacing between them"); 29, the pile of returned
     # books the assistant shelves, left of the bookcase between it and the moved armchairs. A hop; no hit.
-    "haz_basket_6": (6, 128.30, "thing:towel-basket"),
+    "haz_basket_6": (6, 127.9167, "thing:towel-basket"),      # (9 px gaps with the shop's props: the user's D8)
     "haz_books_6": (6, 175.64, "thing:returned-books"),
 }
 # Things the dash goes through: id: (deck or room, m or x, [(atlas piece, dx, dy)]).
@@ -1103,7 +1103,12 @@ STACKS = {"haz_towels_9": (9, 141.6),
 # drawn in front of her, inside the first vacuum's round: id: (deck, m).
 # (Two racks one after the other between the doors at 135.6 and 139.6 m, side by side: the user, 2026-11-30, "put two dry
 # racks together, one after the other, at that location between the two doors".)
-WADES = {"haz_rail_4": (4, [137.0, 138.2])}
+# (Deck 6's dress rack in the gift shop, waded the same way: the user's D8, 2026-12-02, "Let's make the rack less
+# washed-out, and add to it the same slowing-down logic as those two racks on deck 4"; of three washes drawn in the game
+# they kept its 20%, "1". Its picture the map's piece as it stood, cut in two: assets/source/things/tries/deck6/
+# shop_rack_cut.py. `look`: its frame and dresses, its size, the dresses' place in it.)
+WADES = {"haz_rail_4": (4, [137.0, 138.2]),
+         "haz_rack_6": (6, [130.6042], dict(frame="shop-rack", clothes="shop-rack-clothes", w=58, h=48, at=[5, 4]))}
 # Deck 4's fill, 44: the pillow fight at bedtime, Splash Academy's lob (`PillowSiege`, src/world/splash.js) between two
 # kids in their pyjamas, each on the threshold of a cabin's open doorway (151.6 and 155.6 m), the forward one first. Its
 # numbers by the kids' own clips at 0.72 (measured on the sheet, 2026-11-30): each one's release [the throw's frame it
@@ -1279,7 +1284,9 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # docs/people-rules.md. 1 and 2: the Photo Studio's photographer and the model ship's guest, in her way (the user,
           # 2026-12-01: "Obstacle"), each a standing line of one, eating a tangerine (their `bite`); 1 px lower than their
           # sheet in every state (the user, 2026-12-02: "shift them down by 1 px").
-          "haz_studio_6": (6, 135.45, 135.65, 0, ["studio"], {"stand": True, "gaps": [0], "bounce": True, "face": -1, "idle": "idle", "dy": -1}),
+          # (The photographer where the user stood, facing aft, his studio before him: their D8, 2026-12-02, "Place the
+          # photographer here, where I stand, facing right (aft)"; at 135.45 m he stood aft of it, facing forward.)
+          "haz_studio_6": (6, 131.6667, 131.8667, 0, ["studio"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "idle": "idle", "dy": -1}),
           "haz_modelguest_6": (6, 148.3, 148.5, 0, ["modelguest"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "idle": "idle", "dy": -1}),
           # 59: the library assistant shelves the returned books, from bookcase to bookcase (176.95 to 178.8 m; the user,
           # 2026-12-02: "She has to start and end at a bookshelf"), her back to us at each with her shelving clip

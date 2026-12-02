@@ -385,9 +385,10 @@ def build_world():
                          release=sg["release"], peak=sg["peak"], flight=sg["flight"], lie=sg["lie"], lieUp=sg["lieUp"],
                          pillow=sg["pillow"], doorways=[round(x) for x in xs], clear=[B.exact_x(m) for m in sg["clear"]]))
     # (Deck 4's fill, 43: a rail of uniforms she wades through, src/world/movers.js `GarmentRail`.)
-    for wid, (deck, ms) in WADES.items():
+    for wid, (deck, ms, *look) in WADES.items():
         xs = [B.exact_x(m) for m in ms]
-        ents.append(dict(kind="wade", id=wid, x=sum(xs) / len(xs), xs=xs, y=B.floor_y(deck), route="inside"))
+        ents.append(dict(kind="wade", id=wid, x=sum(xs) / len(xs), xs=xs, y=B.floor_y(deck), route="inside",
+                         **({"look": look[0]} if look else {})))
     for sid, (deck, m, half, period, on, offset) in SPRINKLERS.items():
         ents.append(dict(kind="sprinkler", id=sid, x=B.exact_x(m), y=B.floor_y(deck), top=B.floor_y(deck) - 128, route="inside",
                          half=round(half * 48), period=period, on=on, offset=offset))

@@ -2807,11 +2807,17 @@ def scenario_region2__fill(b):
     # 28, 29: the basket and the books, things to hop.
     sol = b.eval(f"{W}.solids.filter(t => /^haz_(basket|books)_6$/.test(t.id)).map(t => [t.id, Math.round(t.zone.x), t.zone.height])")
     ok &= check(len(sol) == 2 and all(h <= 25 for *_, h in sol), "the towel basket and the returned books stand as things to hop", sol)
-    # The people in her way: each bounces her (10f). (The photographer from forward: the deck's door 26 px aft of him is
-    # shut.)
+    # D8: the gift shop's dress rack waded at half her speed (as deck 4's racks), the photographer 12 px past its end.
+    at(129.75)
+    hold_until(b, "right", lambda st: b.eval(f"{S}.wading") is True, 2)
+    b.key("right", True); wait(0.15); vx = b.eval(f"Math.abs({S}.player.body.velocity.x)"); b.key("right", False)
+    ok &= check(b.eval(f"{S}.wading") is True and 40 < vx < 100, "the gift shop's dress rack: she wades through at half her speed", vx)
+    back()
+    # The people in her way: each bounces her (10f). (The photographer from aft since the user's D8: he stands where they
+    # stood, facing his studio; forward of him the dress rack.)
     # (The assistant met as she walks: at her bookcase, her back turned, she lets her by.)
     walking = f"(p => p.blocking && !p.lookUntil)({mv('haz_assistant_6')}.people[0])"
-    for name, start, to, route in (("the photographer", 132.6, 137.0, "inside"), ("the model ship's guest", 146.9, 150.0, "inside"),
+    for name, start, to, route in (("the photographer", 132.35, 129.0, "inside"), ("the model ship's guest", 146.9, 150.0, "inside"),
                                    ("the library assistant", 181.0, 175.9, "inside"), ("the two power walkers", 192.5, 205.0, "promenade")):
         at(start, route)
         if "assistant" in name:
