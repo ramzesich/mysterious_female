@@ -159,8 +159,12 @@ HER = {
         "dazed-lie": [(f"dazed-lie/{i}.png", "feet") for i in range(6)],
         # Her quirks (§6.1.11). The Four Seasons' ice swan: she shivers, hugging herself.
         "shiver": [(f"shiver/{i}.png", "feet") for i in range(8)],
-        # Bliss's dance floor: standing still on it, she dances (skeleton-v3's dance move).
-        "dance": [(f"dance/{i}.png", "feet") for i in range(8)],
+        # Bliss's dance floor: standing still on it, she dances, facing us, 10 s with the DJ's groove (the user, 2026-12-02:
+        # "Her dance animation is very lacking. Let's generate a good dance animation lasting 10 seconds"; approved): seven
+        # library moves of her own character (skeleton-v3, `assets/source/her/dance10/`), one clip each; the routine is put
+        # together by the boot scene (`DANCE` there). (The old side-on sway, `dance/`, is kept in the sources.)
+        **{f"dance-{m}": [(f"dance10/{m}/south/{i}.png", "feet") for i in range(8 if m == "cheer" else 12)]
+           for m in ("disco", "hiphop", "robot", "spin", "salsa", "bounce", "cheer")},
         # The Photo Studio's flash catches her: a pose to the camera, facing us (skeleton-v3's
         # thumbs-up move).
         "pose": [(f"pose/{i}.png", "feet") for i in range(4)],

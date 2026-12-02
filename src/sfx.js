@@ -167,6 +167,9 @@ function ramp(param, t0, dur, spec) {
 // until that long before the end; or a drawn `shape` (values 0 to 1, ending in 0).
 function shaped(g, t0, dur, o) {
     const vol = o.vol ?? 0.1;
+    // (Silent until its first value: a gain is 1 until then, and a source started a sample early by the rounding of a time
+    // late in an effect let one sample of it through at full scale, a click: Bliss's 10 s disco groove, 2026-12-02.)
+    g.gain.value = 0;
     if (o.shape) {
         g.gain.setValueAtTime(0, t0);
         g.gain.setValueCurveAtTime(Float32Array.from(o.shape, v => v * vol), t0 + 0.001, dur);
@@ -596,6 +599,33 @@ const people = {
                             path: [[0, hz(86)], [0.15, hz(88)], [1, hz(88)]] });
         tone(hz(86) * 1.004, end, { type: 'square', vol: 0.012, drive: 6, lp: 2400, attack: 0.004, release: 0.2, t, vib: [7, 14],
                                     path: [[0, hz(86)], [0.15, hz(88)], [1, hz(88)]] });
+    },
+    // Bliss's DJ for her dance (the user, 2026-12-02: "the dance with the music will last 10 seconds"): a disco groove,
+    // 120 a minute, five bars of four (Am, Dm, G, C, Am) and a last hit on the tenth second: four on the floor, open hats
+    // on the off-beats, claps on two and four, an octave bass in eighths, chord stabs on the off-beats of two and four.
+    discoGroove: () => {
+        const B = 0.5, V = 0.65, bars = [[45, 57, 60, 64], [50, 57, 62, 65], [43, 55, 59, 62], [48, 55, 60, 64], [45, 57, 60, 64]];
+        bars.forEach(([root, ...chord], bar) => {
+            for (let k = 0; k < 4; k++) {
+                const t = (bar * 4 + k) * B;
+                thud(62, 0.2, V * 0.3, t);                                                   // the kick
+                noise(0.11, { hp: 7000, vol: V * 0.035, t: t + B / 2, release: 0.06 });      // an open hat
+                for (const q of [0.25, 0.75]) noise(0.04, { hp: 6000, vol: V * 0.014, attack: 0.002, t: t + q * B });
+                if (k % 2) { noise(0.13, { band: 1600, q: 0.9, vol: V * 0.09, t }); noise(0.05, { band: 2600, vol: V * 0.05, t: t + 0.012 }); }
+                for (const h of [0, 0.5]) {                                              // the octave bass
+                    const m = root - 12 + (h ? 12 : 0);
+                    tone(hz(m), 0.2, { type: 'sawtooth', vol: V * 0.05, lp: 700, lq: 4, attack: 0.005, release: 0.05, t: t + h * B });
+                }
+                if (k % 2) for (const m of chord) {                                      // a stab of the chord
+                    tone(hz(m), 0.16, { type: 'sawtooth', vol: V * 0.016, lp: 2600, lq: 1.5, attack: 0.006, release: 0.08, t: t + B / 2 });
+                }
+            }
+        });
+        // The last hit: the chord and the bass held, a crash.
+        const end = 20 * B;
+        thud(62, 0.3, V * 0.32, end - 0.02);
+        for (const m of [45, 57, 60, 64, 69]) tone(hz(m), 0.6, { type: 'sawtooth', vol: V * (m < 50 ? 0.05 : 0.018), lp: 2400, attack: 0.006, release: 0.4, t: end - 0.02 });
+        noise(0.7, { hp: 5000, vol: V * 0.05, t: end - 0.02, release: 0.5 });
     },
     // The piano in the atrium: note `n` of the tune she picks out.
     piano: (n = 0) => {

@@ -321,7 +321,18 @@ export class BootScene extends Phaser.Scene {
         for (const [name, fps] of [['reel', 9], ['rubnose', 9], ['splutter', 9], ['arch', 9], ['yelp', 10], ['duck', 9], ['apology', 7]]) {
             if (meta.anims[name]) this.anims.create({ key: `her-${name}`, frames: frames(name), frameRate: fps });
         }
-        for (const [name, fps] of [['shiver', 12], ['dance', 9], ['pose', 6], ['bow', 8]]) {
+        // Her dance at Bliss: the routine of 10 s, a cycle of each move a second at 12 frames a second (two beats of the DJ's
+        // groove, `sfx.discoGroove`), the cheer's 8 frames spread over the last second (the user, 2026-12-02; approved).
+        const DANCE = [['disco', 2], ['hiphop', 2], ['spin', 1], ['robot', 2], ['salsa', 1], ['bounce', 1], ['cheer', 1]];
+        if (meta.anims['dance-disco']) {
+            const all = DANCE.flatMap(([m, n]) => {
+                const k = meta.anims[`dance-${m}`].length;
+                const one = frames(`dance-${m}`, Array.from({ length: 12 }, (_, i) => Math.round(i * (k - 1) / 11)));
+                return Array.from({ length: n }, () => one).flat();
+            });
+            this.anims.create({ key: 'her-dance', frames: all, frameRate: 12 });
+        }
+        for (const [name, fps] of [['shiver', 12], ['pose', 6], ['bow', 8]]) {
             if (meta.anims[name]) this.anims.create({ key: `her-${name}`, frames: frames(name), frameRate: fps, repeat: -1 });
         }
         // Her verbs' own clips (§6.1.2): on hands and knees, pushing a cart; the honeymooners' camera

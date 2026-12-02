@@ -3091,7 +3091,7 @@ def scenario_region2(b):
     ok &= check(b.state()["mode"] == "scripted" and js(b, "window.__ship.player.anims.currentAnim.key") == "her-dance",
                 "a second still on Bliss's dance floor: she dances", b.state())
     b.shot("region2-dance")
-    wait(3.4)
+    wait(10.2)
     ok &= check(b.state()["mode"] == "play", "and stops", b.state())
     # The Photo Studio's flash: caught in it she poses; no scare.
     b.teleport(exact_x(133.6), D6)

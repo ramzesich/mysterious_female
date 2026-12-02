@@ -1745,3 +1745,31 @@ Only `scenario_loads__pills` in `tools/playtest.py` changed; nothing in the game
 - **Next, asked then:** "Her dance animation is very lacking. Let's generate a good dance animation lasting 10 seconds.
   And the dance with the music will last 10 seconds."
 
+### Bliss: her dance made again, 10 s with the DJ's groove (2026-12-02, the Implementation session, branch `fill-ship`)
+
+The user: "Her dance animation is very lacking. Let's generate a good dance animation lasting 10 seconds. And the dance
+with the music will last 10 seconds."
+
+- **Her dance:** seven library moves of her own character (PixelLab skeleton-v3: disco, hiphop, robot, spin, salsa,
+  dance's bounce, cheer; 12 frames, the cheer 8), each facing us and side-on (42 generations); side-on hid the arms, so
+  facing us. The routine (the boot scene's `DANCE`): disco 2 s, hiphop 2, spin 1, robot 2, salsa 1, bounce 1, cheer 1,
+  a cycle a second at 12 frames a second (two beats of the groove), the cheer's 8 frames over its second; each move its
+  own clip in her sheet (`dance-<move>`, `assets/source/her/dance10/`, no frame stored twice). Not mirrored while she
+  dances. The secret's moment 10 s. Previewed over the spot (`deck6/dance10_preview.py`, `dance10-south.gif`, the
+  strip, `dance10-size.png`: 57 px tall against her front still's 60, said).
+- **The groove:** `sfx.discoGroove`, 120 a minute, five bars (Am, Dm, G, C, Am) and a last hit at 10 s: four on the
+  floor, hats, claps, an octave bass, stabs; `tools/check_sound.py` renders it for its own length (`LONG`). On the way,
+  **the engine's envelopes start silent** (`shaped`: a gain is 1 until its first value, and late in a long effect a
+  source started a sample early let one sample of raw noise through, -1.09: found by its spikes in the groove's last
+  bar); the whole check after it: all within bounds. Approved: "Dancing and the groove are approved, but make the groove
+  somewhat louder": its level 0.45 to 0.65 (peak 0.40 to 0.57).
+- **The user's fixes after their play:** "1. When dancing, that is not an idle animation. It has to have its own clock,
+  which shows her dancing at a normal pace" (started from her stand it took the slowed pace her idles keep after a run;
+  set to 1 for its 10 s and given back, as her shrug: checked at 0.14 before, 12 frames a second in it, 0.14 after);
+  "2. The DJ: a) Shift them 2 px right b) They are idle, hands lowered, when there is no dance c) Play his animation
+  when there is a dance, but it has to be somewhat slower" (`amb_dj` 2 px aft, no idle clip: his stand; his `bob` at
+  0.7 while she dances, `dance10-dj.png`); "3. The steam machine: 2 px to the right", then "3px to the right, show me in
+  game" (`fog-moved.png`). `region2`, `mishaps.stretches`, `boot`, `sound` pass. "Great! Approved."
+- **Next, asked then:** a secret: dancing after her husband's book, he rushes in from the right and they dance together
+  (his run; their 10 s dance together, a groove, the same music).
+

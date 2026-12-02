@@ -2463,6 +2463,15 @@ export class World {
         if (this.carry || !s.anims.exists(`her-${thing.clip}`)) return false;
         this.cut(async () => {
             p.setFlipX(thing.face ? thing.face < 0 : thing.x < p.x);
+            // (Her dance faces us: mirrored, its hands would swap. It keeps its own pace, 12 frames a second: started from
+            // her stand it took the slowed pace her idles keep after a run, the user, 2026-12-02, "that is not an idle
+            // animation"; the pace is given back after it, as her shrug's. The DJ plays along, slower, then stands again.)
+            const dance = thing.clip === 'dance', pace = p.anims.timeScale, dj = dance ? this.people.byId.amb_dj : null;
+            if (dance) {
+                p.setFlipX(false);
+                p.anims.timeScale = 1;
+                if (dj && this.people.anim(dj, 'bob', { speed: 0.7 })) dj.state = 'acting';
+            }
             p.anims.play(`her-${thing.clip}`);
             // (Something near joins in: the disco ball throws its lights while she dances.)
             if (thing.glitter) {
@@ -2474,8 +2483,12 @@ export class World {
             if (thing.say) this.say(thing.say, thing.ms);
             // (Her bow on the stage is to a house that claps; her dance has a beat to it.)
             if (thing.clip === 'bow') sfx.clap(thing.ms / 1000);
-            if (thing.clip === 'dance') for (let i = 0; i * 500 < thing.ms; i++) s.time.delayedCall(i * 500, () => sfx.thump());
+            if (thing.clip === 'dance') sfx.discoGroove();
             await this.wait(thing.ms);
+            if (dance) {
+                p.anims.timeScale = pace;
+                if (dj) this.people.idle(dj);
+            }
             s.pose('stand');
             if (!this.save.seen.includes(thing.id)) {
                 sfx.secret();

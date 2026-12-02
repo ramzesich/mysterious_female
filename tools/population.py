@@ -520,7 +520,8 @@ PEOPLE = {
     # trolley, facing the lady's table (21: his `flourish` is the flare's tell).
     "amb_rc_boy": dict(at=(5, 129.3), who="rc_boy", face=1, idle="idle"),
     "amb_cucina_waiter": dict(at=(5, 157.35), who="cucina_waiter", face=1),
-    "amb_dj": dict(at=(6, 121.3), who="dj", face=-1, idle="bob", layer="behind"),
+    # (Standing, hands down, until she dances; then his `bob`, slower: the world's dance quirk. 2 px aft: the user, 2026-12-02.)
+    "amb_dj": dict(at=(6, 121.3 + 2 / 48), who="dj", face=-1, layer="behind"),
     # (The Photo Studio's photographer and the model ship's guest are standing lines of one since deck 6's fill, `QUEUES`
     # `haz_studio_6`, `haz_modelguest_6`: the user, 2026-12-01, "1. Obstacle 2. Obstacle".)
     "amb_barman_wj": dict(at=(6, 142.1), who="barmaid", face=-1, idle="idle", layer="back",
@@ -877,7 +878,7 @@ QUIRKS = {
     # (Under the disco ball between the trunk's door and the DJ, set off by a second standing still: the user's Bliss in
     # the editor, 2026-12-02, docs/editor/2026-12-02-185817, "Trigger the dance on one second idle". It was at 117.2 m,
     # 3 s, where nothing showed a dance floor.)
-    "sec_dance": (6, 117.2 + 113 / 48, "still:1", "dance", 3200, dict(reach=36, glitter=(119.4, 113))),
+    "sec_dance": (6, 117.2 + 113 / 48, "still:1", "dance", 10000, dict(reach=36, glitter=(119.4, 113))),
     # Centre stage, past the open trap door: she bows to the house.
     "sec_spotlight": (6, 247.3, "still:3", "bow", 2000, dict(reach=14, needs="bb3", face=-1)),
     # The cat's portrait: a double-take.
@@ -1436,8 +1437,8 @@ DRILL = dict(m=186.0, period=10.0, down=3.0, tell=1.0,
 # 17 (as the sauna's steam). The room's walls (m): what the puff and the gag's cloud are kept inside; `stop` (m), a door
 # forward of it that no puff may reach (at 120.05 m, the trunk's door's at 118 m: at 1.05 m it rolled over its foot).
 # (Since 2026-12-02 forward of the trunk's door, between the speaker stands, its puff rolling away from the door: the
-# user's Bliss in the editor, docs/editor/2026-12-02-185817, 176 px forward; no `stop`.)
-FOG = dict(deck=6, m=120.054 - 176 / 48, every=3.8, on=1.6, tell=0.9, reach=0.8, walls=(110.0, 124.0))
+# user's Bliss in the editor, docs/editor/2026-12-02-185817, 176 px forward, then 2 and 3 px aft; no `stop`.)
+FOG = dict(deck=6, m=120.054 - 176 / 48 + 5 / 48, every=3.8, on=1.6, tell=0.9, reach=0.8, walls=(110.0, 124.0))
 
 # --- Region 1's decks filled (docs/plan-three-uses.md §4.2; step 4, 2026-11-16) -----------------
 # A suitcase on its wheels rolling to and fro with the ship's slow roll: id: (deck, m from, m to, m/s).

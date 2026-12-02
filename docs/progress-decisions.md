@@ -6239,6 +6239,12 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Bliss: her dance made again (2026-12-02, branch `fill-ship`)
+
+- Her dance at Bliss is a 10 s routine of seven moves facing us (her own character's, skeleton-v3) to a 10 s disco groove
+  (`sfx.discoGroove`), at its own pace; the DJ stands until she dances, then plays along, slower. The fog machine 5 px
+  aft. The sound engine's envelopes start silent (a rare one-sample click). Approved.
+
 ## Deck 6's step (5), forward of the trunk: Bliss rearranged (2026-12-02, branch `fill-ship`)
 
 - 80, the DJ's flight case, taken out by the user in the editor; Bliss laid out by them: the fog machine and a speaker

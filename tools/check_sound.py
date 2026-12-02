@@ -23,6 +23,8 @@ from playtest import OUT, Browser
 
 RATE = 22050
 SECONDS = 7.5
+# (Effects longer than that, rendered for their own length: Bliss's disco groove for her dance, 10 s and its last hit.)
+LONG = {"discoGroove": 11.5}
 DIR = OUT / "sound"
 QUIET, LOUD = 0.03, 0.75          # an effect's peak should lie between these (full scale is 1)
 
@@ -105,14 +107,15 @@ def main():
                     continue
                 for args in demos.get(name, [[]]):
                     label = name + (f"({','.join(map(str, args))})" if args else "")
-                    x = render(b, name, args)
+                    secs = LONG.get(name, SECONDS)
+                    x = render(b, name, args, secs)
                     m = measure(x)
                     note = ""
                     if m["peak"] < QUIET:
                         note = "  << too faint"
                     elif m["peak"] > LOUD:
                         note = "  << too loud"
-                    elif m["length"] > SECONDS - 0.5:
+                    elif m["length"] > secs - 0.5:
                         note = "  << never ends"
                     if note:
                         bad.append(label)
