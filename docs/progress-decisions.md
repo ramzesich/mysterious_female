@@ -6300,8 +6300,8 @@ The user: "We're moving forward with the plan that the Design session added/exte
 
 - From the user's photo `bumbot_1` (a hollow plastic ball, its top half pink-red, its bottom yellow, slotted, a bead
   inside), in the tennis ball's place: the dog's owner still tosses it to her after three fetches.
-- Cut out onto green by its measured outline, three redraws; the redrawn one taken as generated (the user: "1"). 3
-  generations.
+- Cut out onto green by its measured outline, three redraws; the redrawn one taken as generated (the user: "1"). 8
+  generations (1 + 1 + 6; first written here as 3).
 - In the world: shrunk to 10 px by majority, in its own colours (the user's A of four; B and D had the yellow half's slots
   in orange so as not to read as eyes). **Drawn over the owner's hand** in her toss (the user: "They should all be
   layered to cover her hand"; the tennis ball was behind her fingers), and kept in its own colours in her clip (`own` in
