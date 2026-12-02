@@ -6243,8 +6243,8 @@ The user: "We're moving forward with the plan that the Design session added/exte
 
 - The plan's first mend: deck 7's tag kids caught her on deck 6 when she jumped under their game; they now meet her
   only on their own deck (her feet under their floor: nothing), as the painting was mended. Approved in the game.
-- Looked for the rest of its kind, as the plan asks: deck 5's paper rounds trip her on deck 4 the same way; shown to the
-  user and to be mended the same way on their word ("Yes to both").
+- Looked for the rest of its kind, as the plan asks: deck 5's paper rounds tripped her on deck 4 the same way; shown to
+  the user, mended the same way on their word ("Yes to both") and approved ("Approved").
 
 ## Deck 6's step (5): the user's issues D10 to D12 (2026-12-02, branch `fill-ship`)
 

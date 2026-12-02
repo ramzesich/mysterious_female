@@ -2101,9 +2101,12 @@ export class Skimmer {
 
     // Her foot on a paper (not in a lunge: she is through them): its middle within a few px of
     // hers, where her clip's first picture has it (a foot on its near half).
+    // (Only on its own deck: a jump on deck 4 under a sheet came within `here`'s 100 px and tripped her there, 144 px
+    // under it; found with M1, plan-the-rest §7f, the user, 2026-12-02: "Yes to both". Her feet are never under its
+    // floor on its deck, as the tag kids and the gallery's painting.)
     under(q, her) {
         const s = this.scene, d = this.def;
-        return here(s, d) && !s.isLunging() && Math.abs(her.x - q.img.x) < Skimmer.REACH && her.y > d.y - 4;
+        return here(s, d) && !s.isLunging() && Math.abs(her.x - q.img.x) < Skimmer.REACH && her.y > d.y - 4 && her.y <= d.y + 4;
     }
 
     // The paper that hit her is the one in her gag (4a, 4b): her clip is set down by where it is
