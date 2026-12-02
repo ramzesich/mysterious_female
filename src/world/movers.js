@@ -2779,10 +2779,12 @@ export class Blaster {
             .setFlipX(o.flipX).setDepth(o.depth + 0.0005).setVisible(o.visible);
     }
 
+    // His riff (`play`), his lean back into the solo (`tell`), the blast (`burst`), his solo held on while he comes upright
+    // (`tail`: the user, 2026-12-02, the blast "a bit earlier with his bend").
     phase(time) {
-        const d = this.def, t = ((time / 1000 + d.offset) % d.period + d.period) % d.period;
-        return t < d.period - d.tell - d.burst ? ['play', t] : t < d.period - d.burst ? ['tell', t - (d.period - d.tell - d.burst)]
-            : ['burst', t - (d.period - d.burst)];
+        const d = this.def, tail = d.tail ?? 0, t = ((time / 1000 + d.offset) % d.period + d.period) % d.period;
+        const a = d.period - d.tell - d.burst - tail, b = a + d.tell, c = b + d.burst;
+        return t < a ? ['play', t] : t < b ? ['tell', t - a] : t < c ? ['burst', t - b] : ['tail', t - c];
     }
 
     update(dt, time) {
@@ -2797,10 +2799,10 @@ export class Blaster {
         // as soon as he bends back".)
         if (ph !== this.was && near && ph === 'tell') {
             sfx.at(d.x, d.y).gust(d.tell + d.burst);
-            sfx.at(d.x, d.y).bluesSolo(d.tell + d.burst);
+            sfx.at(d.x, d.y).bluesSolo(d.tell + d.burst + (d.tail ?? 0));
         }
         // (His riff while he plays, again every 2.4 s, its length: never a sound each frame.)
-        if (near && ph === 'play' && time >= (this.riffAt ?? 0) && d.period - d.tell - d.burst - t > 1.0) {
+        if (near && ph === 'play' && time >= (this.riffAt ?? 0) && d.period - d.tell - d.burst - (d.tail ?? 0) - t > 1.0) {
             this.riffAt = time + 2400;
             sfx.at(d.x, d.y).bluesRiff();
         }

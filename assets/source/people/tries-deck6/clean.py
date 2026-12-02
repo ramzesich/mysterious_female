@@ -48,3 +48,7 @@ for n, i in enumerate([0] + list(range(3, 17))):
             for p in c:
                 px[p] = (0, 0, 0, 0)
     im.save(o / f"{n}.png")
+
+# The reader's gust in his deck chair: only its moving region kept over the still (gust_fix.py), after the specks above.
+import runpy  # noqa: E402
+runpy.run_path("gust_fix.py")

@@ -172,9 +172,27 @@ function shaped(g, t0, dur, o) {
 }
 
 // source -> (a low-pass `lp`) -> (a tremolo `trem`: [times a second, depth]) -> its loudness -> out
+const DRIVES = {};
+function driveCurve(k) {
+    if (!DRIVES[k]) {
+        const n = 1024, a = new Float32Array(n);
+        for (let i = 0; i < n; i++) { const x = i * 2 / (n - 1) - 1; a[i] = (1 + k) * x / (1 + k * Math.abs(x)); }
+        DRIVES[k] = a;
+    }
+    return DRIVES[k];
+}
+
 function finish(node, t0, dur, o) {
     const c = cur.c;
     let last = node;
+    // `drive`: an overdriven amp, the note clipped softly (only the guitarist's solo).
+    if (o.drive) {
+        const w = c.createWaveShaper();
+        w.curve = driveCurve(o.drive);
+        w.oversample = '2x';
+        last.connect(w);
+        last = w;
+    }
     if (o.lp) {
         const f = c.createBiquadFilter();
         f.type = 'lowpass';
@@ -549,11 +567,25 @@ const people = {
         });
         tone(hz(52), 0.25, { type: 'sawtooth', vol: 0.03, lp: 1800, t: 2.1, path: [[0, hz(52)], [0.5, hz(53)], [1, hz(52)]] });
     },
-    // His solo as he bends back: a long wailing note bent up a tone with a slow vibrato, then a fall, `s` seconds.
+    // His solo as he bends back, a shred (the user, 2026-12-02: "the solo sounds like a squeal. Can we make the solo sound
+    // more like a shred?"): fast picked runs up the E minor pentatonic in sixes on an overdriven tone, a run down the
+    // blues scale, then a high note bent up a tone with a wide fast vibrato, to `s` seconds.
     bluesSolo: (s = 2.2) => {
-        tone(hz(71), s, { type: 'sawtooth', vol: 0.05, lp: 2600, lq: 2, attack: 0.03, release: 0.25, vib: [5.5, 9],
-                          path: [[0, hz(71)], [0.12, hz(73)], [0.7, hz(73)], [0.85, hz(71)], [1, hz(67)]] });
-        tone(hz(59), s * 0.9, { type: 'square', vol: 0.014, lp: 1400, attack: 0.05, release: 0.3 });
+        const pick = (m, t, d, v = 0.03) => {
+            tone(hz(m), d, { type: 'sawtooth', vol: v, drive: 6, lp: 3400, lq: 1.2, attack: 0.002, release: 0.025, t });
+            tone(hz(m) * 1.004, d, { type: 'square', vol: v * 0.35, drive: 6, lp: 2400, attack: 0.002, release: 0.025, t });
+            noise(0.012, { hp: 3000, vol: 0.006, t });
+        };
+        const up = [[76, 74, 71, 74, 76, 79], [79, 76, 74, 76, 79, 81], [81, 79, 76, 79, 81, 83], [83, 81, 79, 81, 83, 86]];
+        const down = [88, 86, 83, 82, 81, 79, 76, 74, 71];
+        let t = 0;
+        for (const g of up) for (const m of g) { pick(m, t, 0.06); t += 0.05; }
+        for (const m of down) { pick(m, t, 0.05); t += 0.042; }
+        const end = Math.max(0.4, s - t);
+        tone(hz(86), end, { type: 'sawtooth', vol: 0.034, drive: 6, lp: 3400, lq: 1.2, attack: 0.004, release: 0.2, t, vib: [7, 14],
+                            path: [[0, hz(86)], [0.15, hz(88)], [1, hz(88)]] });
+        tone(hz(86) * 1.004, end, { type: 'square', vol: 0.012, drive: 6, lp: 2400, attack: 0.004, release: 0.2, t, vib: [7, 14],
+                                    path: [[0, hz(86)], [0.15, hz(88)], [1, hz(88)]] });
     },
     // The piano in the atrium: note `n` of the tune she picks out.
     piano: (n = 0) => {

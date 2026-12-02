@@ -805,6 +805,42 @@ time:
   `bluesRiff` (a shuffle in E, 2.37 s, again while he plays) and `bluesSolo` (a bent wail, his tell and blast's length,
   with the gust); `check_sound.py` within bounds, the `sound` playtest passes. **Not heard by the user yet.**
 
+### Step 5: the rest of deck 6's preview, and the user's 18 points (2026-12-02)
+
+- **His sounds:** "The sounds are approved" (the solo first "sounds like a squeal", made a shred: picked runs on an
+  overdriven tone, `drive` in src/sfx.js's `finish`, only his). Then "Reduce a bit the delay between solos, and make the
+  sound wave a bit earlier with his bend": a solo every 5 s (was 6), the blast 0.4 s into his lean (he is bent back from
+  0.33 s), his solo held on 0.6 s after it (`tail`) while his clip comes upright. In the worktree; no playtest covers him
+  (checked by his phases against his clip's frames in the running game).
+- **The preview shown** (numbered: `deck6/numbered-inside.png`, `numbered-promenade.png`, `deck6_numbered.py`); asked how
+  the people who bounce her answer the dash and, with a load, the cry (`dash_probe.py`, `excuse_probe.py`: told; no change
+  asked yet). **"Do not build them as shown. Enumerate them for me"**, then the user's 18:
+  1. the basket between the dress stand and the counter, the dress stand moved forward, "similar spacing": the shop's
+     pieces 0.26 m apart (**the counter moved 0.18 m and the till 0.04 m besides, said in its own line**);
+  2. the stool "must match those of the rolling luggage cases": `Roller`'s law, 1.85 m/s at its fastest, tilted 4°; its
+     stretch 169.95 to 172.05 m;
+  3. the pile left of the bookcase, the middle reading table and its armchairs 0.9 m forward (174.0 m, `LIBRARY`);
+  4. the assistant from bookcase to bookcase (176.95 to 178.8 m);
+  5, 7, 8, 9. "the whole body moves": **my preview's fault**, each frame centred by its outline; the clips' feet never
+     move. Placed by the canvas now, as the game does;
+  6. duplicates: the built gallery three were in the shot under the new ones (shot without them: `deck6_eater_strip.py`);
+  10. the usher's torch beam taken out;
+  11. "Keep the cymbal for some other location. Roll a Coke cup with a straw in it (a look from the top of the cup, it
+     rolls on its side) here. Make it the tripping gag": the lid end-on, try 2 of two (`cup2.png`, 16 px), on the
+     suitcases' law;
+  12. the flight case: "Maybe replace with the spilling popcorn. Keep it for some other location"; asked: **"a"** (a second
+     guest who spills her tub), **"A woman"**: try 1 of two (`assets/source/people/aud_popcorn2-raw/`), in the game's seat
+     at 233.2 m (the seat's sitter now hers), her tip as the man's: PixMiniMax from her game picture on green, seed 7 of two (seed 1 turned her hair green), frames 3 to 16 (the first three on a darker green left a rim round her hair), `tip/cut.py` by hue; the popcorn lies ahead of her shoes; then **"Examine her frames carefully. There are 'running' pixels all over her"**: the clip redrew her whole body each frame and leant her forward, and her picture had lost pixels of her hair to my clean-up of the seat's red; mended, the clip made again ("only her arms move", seed 23) and steadied (`tip/steady.py`: her still but for her arms, the tub and the popcorn); **"No, it doesn't look good. Let's regenerate properly"**: frozen above her chin she did not react and her arms stretched to a smeared tub; made again as one clip pinned at both ends (her still; her still with the man's approved heap lying), seed 23 of two, used as cut (her legs within 6 px of her still in every frame, her head only by her small lean); "Much better"; then, her frames enlarged: "All frames: a grey pixel in her hair, repaint it. Frame 16: a reddish pixel on the bottom of her foot" (the outline's one light pixel repainted in each frame; a stray kernel of the lying layer under her shoe: `tip/fix_pixels.py`);
+  13. the binoculars on the sill of the enclosed end's first window bay, 101.2 m; then "Shift the binoculars 1 px down";
+  14. the deckhand, his water and his hose behind the rail (the rail's layering from the game: `deck6_prom_marker.py`), the
+     water on the floor's face 1 to 7 px up between the posts, his hose to a brass tap on the wall (`tap1.png`);
+  15. the reader's gust clip made again from him in his deck chair (the old one was chairless, laid over the chair picture:
+     the duplication), only its moving part kept (`tries-deck6/gust_fix.py`); behind the rail;
+  16, 17. the walkers behind the rail;
+  18. L3: "Ok".
+- **After the 18 (the user):** "Regarding the seaters in the theater: we will need more diversity. Meaning, adding more
+  seaters and also shuffling them better. But that's a post-step, when we're done with all 18".
+
 ### Step 3, the first build (2026-11-29)
 
 - **Those who stand in her way** (`QUEUES`, each a standing line of one: `stand`, `bounce`): `haz_photo_5` (the

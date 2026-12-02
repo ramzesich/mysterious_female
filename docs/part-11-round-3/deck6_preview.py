@@ -63,7 +63,10 @@ def put(base, im, x, flip=False, low=0, dy=0):
     bb = im.getbbox()
     if not bb:
         return
-    cx = (bb[0] + bb[2]) / 2
+    # (By the canvas's middle, as the game places a frame: by the drawn outline's middle a figure slid back and forth as
+    # its arms reached out, the user, 2026-12-02: "She moves left to right with the whole body". A trimmed picture's
+    # canvas is its outline.)
+    cx = im.width / 2
     base.alpha_composite(im, (int(round(x - cx)), FLOOR - bb[3] + low - dy))
 
 
@@ -78,6 +81,18 @@ def px(m, m0):
 # --- The things, as generated (cut to their drawn part) ----------------------------------------------------------
 BASKET, STOOL, BOOKS = trim(load(THINGS / "basket2.png")), trim(load(THINGS / "stool2.png")), trim(load(THINGS / "books.png"))
 CYMBAL, CASE, BINOC = trim(load(THINGS / "cymbal.png")), trim(load(THINGS / "case.png")), trim(load(THINGS / "binoculars.png"))
+# (11, the user, 2026-12-02: "Keep the cymbal for some other location. Roll a Coke cup with a straw in it (a look from the top of
+# the cup, it rolls on its side) here. Make it the tripping gag": try 2 of two, the lid end-on, 16 px; 14: the deckhand's
+# hose "mounted to some water outlet": the brass tap, try 1 of two.)
+CUP, TAP = trim(load(THINGS / "cup2.png")), trim(load(THINGS / "tap1.png"))
+# (1 and 3: the basket between the dress stand and the counter, the pile between the moved armchairs and the bookcases, even gaps.)
+BASKET_AT, BOOKS_AT = 128.30, 175.64
+# (13: "Place the binoculars on the windowsill at roughly 101m": the sill of the enclosed end's first window bay, 30 px up.)
+BINOC_AT, BINOC_UP = 101.2, 29        # (the user, 2026-12-02: "Shift the binoculars 1 px down")
+# (2: the stool rolls as the suitcases do, `Roller`: x = middle - half cos(phase), 1.85 m/s at its fastest, tilted up to 4 degrees;
+# its stretch 169.95 to 172.05 m, 1.5 m from the moved armchairs. 11: the cup the same, over the cymbal's stretch.)
+ROLL_V = 1.85
+STOOL_AB, CUP_AB = (169.95, 172.05), (221.0, 224.5)
 CHAIR = trim(load(THINGS / "deckchair.png"))
 READER, GUEST = load(TRIES / "reader.png"), load(TRIES / "wjguest.png")
 # 76 as one picture of him reclining in the deck chair (an upright sitter beside a reclined chair sat on nothing)
@@ -91,35 +106,31 @@ GUITAR = [load(p) for p in sorted((TRIES / "clips-clean/guitar-play").glob("*.pn
 
 
 def statics_inside(img, m0=117):
-    put(img, BASKET, px(129.6, m0))
-    put(img, STOOL, px(171.4, m0))
-    put(img, BOOKS, px(178.0, m0))
-    put(img, CASE, px(233.5, m0))
-    put(img, CYMBAL, px(222.6, m0))
-    # the Windjammer's guest in the armchair forward of the table, facing it (aft); not in her way: washed as the place
-    putw(img, GUEST, px(139.15, m0), 20, low=-3)
-    if GUITAR:
-        putw(img, GUITAR[0], px(GUITAR_AT, m0), 20)
+    put(img, BASKET, px(BASKET_AT, m0))
+    put(img, STOOL, px(sum(STOOL_AB) / 2, m0))
+    put(img, BOOKS, px(BOOKS_AT, m0))
+    put(img, CUP, px(222.6, m0))
+    # (12, the flight case: "Maybe replace with the spilling popcorn. Keep it for some other location": not shown.)
+    # (The Windjammer, its guest, the guitarist and his audience are built and approved, 2026-12-01: in the strip itself.)
 
 
 def statics_prom(img, m0=98):
     putw(img, READER_IN_CHAIR, px(READER_AT, m0), 20)
-    put(img, BINOC, px(117.2, m0), dy=31)       # (on the rail's top, where the open deck ends: the covered end is behind its wall)
+    put(img, BINOC, px(BINOC_AT, m0), dy=BINOC_UP)
 
 
 def sheet_art():
     """Each new piece beside her standing frame, at the game's size, enlarged three times."""
     me = trim(her("stand", 0))
-    items = [me, BASKET, STOOL, BOOKS, CYMBAL, CASE, BINOC, CHAIR,
+    items = [me, BASKET, STOOL, BOOKS, CUP, TAP, BINOC, CHAIR,
              trim(load(TRIES / "chars/cleaner/Idle/rotations/east.png")) if (TRIES / "chars/cleaner/Idle/rotations/east.png").exists() else me,
              trim(load(TRIES / "chars/assistant/Idle/rotations/east.png")),
              trim(load(TRIES / "chars/deckhand/Idle/rotations/east.png")),
              trim(load(TRIES / "chars/usher/Idle/rotations/east.png")),
              trim(load(TRIES / "chars/walkher/Idle/rotations/east.png")),
              trim(load(TRIES / "chars/walkhim/Idle/rotations/east.png")),
-             trim(READER), trim(GUEST), trim(load(TRIES / "tray-barmaid.png")), trim(load(TRIES / "barmaid-back-tray.png"))]
-    names = ["her", "28", "22", "29", "61", "30", "binoc.", "76 chair", "60", "59", "75", "N3", "77", "77", "76", "N2 guest",
-             "N2 tray", "N2 back"]
+             trim(READER_IN_CHAIR)]
+    names = ["her", "28", "22", "29", "cup", "tap", "binoc.", "76 chair", "60", "59", "75", "N3", "77", "77", "76"]
     W = sum(i.width for i in items) + 6 * len(items) + 6
     out = Image.new("RGBA", (W, 84), (64, 68, 84, 255))
     d = ImageDraw.Draw(out)
@@ -189,6 +200,24 @@ def putw(base, im, x, lv, **k):
     put(base, washed(im, wall_colour(base, x), lv), x, **k)
 
 
+def rail_front():
+    """What the game draws in front of her on the promenade (its rail, the rings on it): the marker strip's pixels that are
+    not the magenta box at her depth (deck6_prom_marker.py; the user, 2026-12-02: "all of those have to be behind the rails")."""
+    mk = strip("prom6-marker-strip.png").convert("RGB")
+    m = Image.new("L", mk.size, 0)
+    mp, a = m.load(), mk.load()
+    for y in range(FLOOR - 80, FLOOR + 1):
+        for x in range(mk.width):
+            r, g, b = a[x, y]
+            if not (r > 240 and g < 20 and b > 240):
+                mp[x, y] = 255
+    return m
+
+
+def front(f, bare, mask):
+    f.paste(bare, (0, 0), mask)
+
+
 EATING = 0.6       # src/highlight.js EATING_WASH: an eater and the fruit at 0.6 of the place's wash
 USHER_PACE = 0.5
 
@@ -197,22 +226,16 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     sheet_art()
     inside, prom = strip("deck6-inside-strip.png"), strip("prom6-strip.png")
+    prom_bare, rail = prom.copy(), rail_front()
     statics_inside(inside)
     statics_prom(prom)
+    front(prom, prom_bare, rail)
     rows_sheet(inside, 117, (118, 237), "preview-inside.png",
-               "deck 6 inside: the new things at the game's px (28, 22, 29, 61, 30; N2's guest and the guitarist washed 20% as the place)")
+               "deck 6 inside: the new things at the game's px (28, 22, 29, 61, 30); the Windjammer as built")
     rows_sheet(prom, 98, (98, 215), "preview-promenade.png",
-               "deck 6's promenade: the binoculars on the rail at the open deck's forward end (117.2 m), 76's reader washed 20%")
+               "deck 6's promenade: the binoculars on the first window bay's sill (101.2 m), 76's reader washed 20%, behind the rail")
 
-    tw, back = clip("barmaid-traywalk"), trim(load(TRIES / "barmaid-back-tray.png"))
-
-    def n2(f, t, P):                    # 0.65 m/s at 8 frames a second (her planted foot: 3.9 px a frame)
-        m, held, way = leg(t, 140.5, 147.2, 0.65, 2.0)
-        if held:
-            putw(f, back, P(m) + 6 * way, 20)
-        else:
-            put(f, tw[int(t * 8) % len(tw)], P(m), flip=way < 0, low=1)
-    gif("n2-barmaid", inside, 117, 144.0, 160, n2)
+    # (N2, the barmaid's round, dropped: the user, 2026-12-01, "Drop her round".)
 
     gw = {k: walk_frames(k) for k in ("gallery_a", "gallery_b", "gallery_e")}
     gb = {k: trim(load(TRIES / f"back-{k}.png")) for k in gw}
@@ -224,7 +247,7 @@ def main():
                 putw(f, gb[k], P(m), 20, low=1)
             else:
                 put(f, gw[k][int(t * 7) % len(gw[k])], P(m), flip=way < 0, low=1)
-    gif("33-gallery", inside, 117, 154.9, 160, g33)
+    gif("33-gallery", strip("deck6-noeaters-strip.png"), 117, 154.9, 160, g33)    # (6: "I see duplicates": the built three hidden)
 
     dust, shake = clip("cleaner-dust"), clip("cleaner-shake")
     run, sneeze, sit = [her("run", i) for i in range(8)], clip("sneeze", True), clip("sneeze-sit", True)
@@ -259,37 +282,57 @@ def main():
     aw, shelve = clip("walk-assistant"), clip("assistant-shelve")
 
     def a59(f, t, P):                   # 0.5 m/s at 8 a second (3.0 px a frame); at the shelf washed 12%
-        m, held, way = leg(t, 177.4, 181.2, 0.5, 2.4)
+        m, held, way = leg(t, 176.95, 178.8, 0.5, 2.4)     # (4: "start and end at a bookshelf": the two halves of the bookcase)
         if held:
             putw(f, shelve[int(((t % 2.4) / 2.4) * len(shelve)) % len(shelve)], P(m), 12)
         else:
             put(f, aw[int(t * 8) % len(aw)], P(m), flip=way < 0, low=1)
-    gif("59-assistant", inside, 117, 179.2, 180, a59)
+    gif("59-assistant", inside, 117, 177.6, 180, a59)
 
     uw, torch = clip("walk-usher2"), clip("usher-torch")
 
     def n3(f, t, P):                    # stops between the sitters (212.3 and 213.25 m; 218.96 and 219.9 m)
         m, held, way = leg(t, 212.8, 219.4, USHER_PACE, 2.6)
         if held:
-            putw(f, torch[int(((t % 2.4) / 2.4) * len(torch)) % len(torch)], P(m), 20)
-            d = ImageDraw.Draw(f, "RGBA")
-            d.polygon([(P(m) + 4, FLOOR - 26), (P(m) + 30, FLOOR - 4), (P(m) - 22, FLOOR - 4)], fill=(255, 240, 170, 60))
+            putw(f, torch[int(((t % 2.4) / 2.4) * len(torch)) % len(torch)], P(m), 20)     # (10: no beam drawn)
         else:
             put(f, uw[int(t * 8) % len(uw)], P(m), flip=way < 0, low=1)
     gif("n3-usher", inside, 117, 216.1, 200, n3)
 
     hose = clip("deckhand-hose")
 
-    def d75(f, t, P):                   # he faces forward, the planks he hoses; out of her way, washed 20%
-        d = ImageDraw.Draw(f, "RGBA")
-        d.rectangle((P(149.0), FLOOR - 1, P(152.0), FLOOR + 1), fill=(90, 150, 210, 200))
-        for i in range(6):
-            gx = P(149.2) + ((i * 37 + int(t * 20)) % int(P(152.0) - P(149.2)))
-            d.point((gx, FLOOR), fill=(230, 245, 255, 255))
-        putw(f, hose[int(t * 8) % len(hose)], P(152.9), 20, flip=True)
-    gif("75-deckhand", prom, 98, 151.0, 40, d75)
+    hose_col = (54, 128, 60, 255), (31, 84, 40, 255)
+    TAP_AT = 154.1
 
-    gust = clip("reader-gust")
+    def d75(f, t, P):                   # he faces forward, the planks he hoses; out of her way, washed 20%; behind the rail
+        d = ImageDraw.Draw(f, "RGBA")
+        # (14: "the water surface has to be higher in order for us to see it between the rail poles": the wet planks on the
+        # floor's face, 1 to 7 px up, seen a little from above, under the rail's lowest bar.)
+        for y in range(FLOOR - 7, FLOOR):
+            d.line((P(149.0) + (FLOOR - y), y, P(152.0) - (FLOOR - y) // 2, y), fill=(96, 158, 214, 150 if y < FLOOR - 1 else 190))
+        for i in range(7):
+            gx = P(149.3) + ((i * 37 + int(t * 20)) % int(P(151.8) - P(149.3)))
+            gy = FLOOR - 2 - (i * 3) % 5
+            d.point((gx, gy), fill=(232, 246, 255, 255))
+            d.point((gx + 1, gy), fill=(232, 246, 255, 200))
+        # (His hose "mounted to some water outlet": the tap low on the wall aft of him, the hose from its end along the floor
+        # to where his clip's hose ends.)
+        tx = P(TAP_AT)
+        put(f, TAP, tx, dy=6)
+        fr = hose[int(t * 8) % len(hose)]
+        end = P(152.9) + 32 - 1                         # (his canvas's right edge, flipped: the hose's end on the floor)
+        cx = tx - TAP.width // 2 + 12                    # (the tap's coupling, its columns 11 to 15, its foot 7 px up)
+        for x in range(int(end), int(cx) + 1):
+            d.point((x, FLOOR - 2), fill=hose_col[0])
+            d.point((x, FLOOR - 1), fill=hose_col[1])
+        for y in range(FLOOR - 6, FLOOR - 1):
+            d.point((cx, y), fill=hose_col[0])
+            d.point((cx + 1, y), fill=hose_col[1])
+        putw(f, fr, P(152.9), 20, flip=True)
+        front(f, prom_bare, rail)
+    gif("75-deckhand", prom_bare, 98, 151.5, 40, d75)
+
+    gust = clip("reader-chair-gust")       # (15: made again from him in his deck chair, the chair and his legs kept still)
     paper = trim(load(ROOT / "assets/source/things/newspaper.png"))
 
     def r76(f, t, P):
@@ -300,8 +343,10 @@ def main():
             k = (q - 1.0) / 5.0
             sx = P(READER_AT + 0.8) + k * (P(177.0) - P(READER_AT + 0.8))
             sy = int(26 * (1 - min(1, k * 2.5)) - 3 * math.sin(k * 16))
+            putw(f, READER_IN_CHAIR, P(READER_AT), 20)
             put(f, paper, sx, dy=max(0, sy))
-    gif("76-newspaper", prom, 98, 173.5, 120, r76)
+        front(f, prom_bare, rail)
+    gif("76-newspaper", prom_bare, 98, 173.5, 120, r76)     # (15: "a weird duplication": the static reader was under the clip)
 
     ww, wm = clip("walk-walkher"), clip("walk-walkhim")
 
@@ -309,12 +354,19 @@ def main():
         m, held, way = leg(t, 194.5, 203.5, 0.9, 0.8)
         put(f, wm[int(t * 10) % len(wm)], P(m), flip=way < 0, low=1)
         put(f, ww[int(t * 10 + 3) % len(ww)], P(m) - 24 * way, flip=way < 0, low=1)
+        front(f, prom_bare, rail)
     gif("77-walkers", prom, 98, 199.0, 200, w77)
 
-    def roll(name, base, m0, a, b, v, pic, mark=False):
+    def roll(name, base, m0, a, b, v, pic, mark=False, tilt=0):
+        half, mid = (b - a) / 2, (a + b) / 2
+        period = 2 * math.pi * half / v               # (src/world/movers.js `Roller`: v its fastest, m/s)
+
         def draw(f, t, P):
-            m, _, way = leg(t, a, b, v, 0.6)
+            ph = 2 * math.pi * t / period
+            m = mid - half * math.cos(ph)
             im = pic
+            if tilt:
+                im = pic.rotate(-math.sin(ph) * tilt, resample=Image.NEAREST, expand=True)
             if mark:                    # a glint on its face moved round as it rolls; its rings stay as drawn
                 im = pic.copy()
                 ang = (m - a) * 48 / (pic.width / 2)
@@ -325,15 +377,35 @@ def main():
         gif(name, base, m0, (a + b) / 2, 120, draw)
 
     bare = strip("deck6-inside-strip.png")
-    roll("22-stool", bare, 117, 170.1, 172.8, 0.45, STOOL)
-    roll("61-cymbal", bare, 117, 221.0, 224.5, 1.2, CYMBAL, mark=True)
+    roll("22-stool", bare, 117, *STOOL_AB, ROLL_V, STOOL, tilt=4)
+    roll("11-cup", bare, 117, *CUP_AB, ROLL_V, CUP, mark=True)
 
-    if GUITAR:
-        play = GUITAR
+    # (12, the user, 2026-12-02: "Maybe replace with the spilling popcorn", "a" (a second guest who spills her tub), "A
+    # woman": the second popcorn guest, in the aisle seat at 233.2 m (the seat's sitter now hers), her tip as the man's,
+    # her clip (assets/source/people/aud_popcorn2-raw/tip/), 10 a second, the popcorn left lying 4 s as
+    # his (`POPCORN.lie`); washed 12% as the audience; first the seat's own sitter covered by the empty seat at 227.5 m.)
+    # (Made again, the user: "There are 'running' pixels all over her", then of a steadied version "No, it doesn't look
+    # good. Let's regenerate properly": one clip from her mended picture pinned at both ends (her still; her still with the
+    # man's approved heap lying), seed 23, as cut, nothing laid over it: `tip/cut-pa23/`.)
+    PC2 = ROOT / "assets/source/people/aud_popcorn2-raw/tip/cut-pa23"
+    tip2 = [(load(PC2 / f"{i}.png"), load(PC2 / f"floor-{i}.png")) for i in range(0, 17)]
+    seat_at, empty_at = 233.2, 227.5
+    theatre = strip("deck6-noeaters-strip.png")
+    a = int(round(px(empty_at, 117))) - 26
+    theatre.paste(theatre.crop((a, FLOOR - 64, a + 52, FLOOR + 3)), (int(round(px(seat_at, 117))) - 26, FLOOR - 64))
 
-        def gtr(f, t, P):
-            putw(f, play[int(t * 6) % len(play)], P(GUITAR_AT), 20)
-        gif("guitarist", inside, 117, 143.5, 48, gtr)
+    def pc2(f, t, P):
+        x = int(round(P(seat_at)))
+        k = int(t * 10)
+        if k < 10:                                   # (sat with her tub, as her stand: tip2's first frame)
+            im, fl = tip2[0]
+        elif k < 10 + len(tip2):
+            im, fl = tip2[k - 10]
+        else:
+            im, fl = tip2[-1]
+        f.alpha_composite(washed(im, wall_colour(f, x), 12), (x - 44, FLOOR - 88))
+        f.alpha_composite(fl, (x - 44, FLOOR - 88))
+    gif("12-popcorn2", theatre, 117, 234.5, 10 + len(tip2) + 40, pc2)
 
     sys.path.insert(0, str(TRIES))
     import eat as E
@@ -345,20 +417,26 @@ def main():
 
     EATS = {w: eating(w) for w in fists}
 
-    def eaters(f, t, P):                # eating: out of her way, washed 0.6 of the place's 20% with the fruit
-        for who, m in (("studio", 135.46), ("modelguest", 148.29)):
-            putw(f, EATS[who][int(t * 7) % 24], P(m), 20 * EATING, flip=who == "studio")
-    gif("1-2-eaters", inside, 117, 141.8, 50, eaters, ms=140)
+    # (Shot with the eaters themselves hidden: deck6_eater_strip.py; each eater on a screen of their own.)
+    noeat = strip("deck6-noeaters-strip.png")
+
+    def eater(who, m, flip=False):
+        def draw(f, t, P):              # eating: out of her way, washed 0.6 of the place's 20% with the fruit
+            putw(f, EATS[who][int(t * 7) % 24], P(m), 20 * EATING, flip=flip)
+        return draw
+    gif("1-studio-eats", noeat, 117, 135.46, 24, eater("studio", 135.46, True), ms=140)
+    gif("2-modelguest-eats", noeat, 117, 148.29, 24, eater("modelguest", 148.29), ms=140)
 
     def eaters33(f, t, P):
         for k, m in zip(("gallery_a", "gallery_b", "gallery_e"), (151.3, 154.0, 157.4)):
             putw(f, EATS[k][int(t * 7) % 24], P(m), 20 * EATING)
-    gif("33-eaters", inside, 117, 154.6, 50, eaters33, ms=140)
+    gif("33-eaters", noeat, 117, 154.6, 24, eaters33, ms=140)
 
     def eaters77(f, t, P):
         for k, m in (("walkher", 198.5), ("walkhim", 200.0)):
             putw(f, EATS[k][int(t * 7) % 24], P(m), 20 * EATING)
-    gif("77-eaters", prom, 98, 199.0, 50, eaters77, ms=140)
+        front(f, prom_bare, rail)
+    gif("77-eaters", prom, 98, 199.0, 24, eaters77, ms=140)
 
 
 if __name__ == "__main__":

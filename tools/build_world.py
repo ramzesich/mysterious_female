@@ -363,7 +363,7 @@ def build_world():
         y = B.floor_y(bl["deck"])
         ents.append(dict(kind="blaster", id=bid, x=B.exact_x(bl["at"]), y=y, route="inside", line=bl["line"], amp=list(bl["amp"]),
                          cable=list(bl["cable"]), z0=B.exact_x(bl["zone"][0]), z1=B.exact_x(bl["zone"][1]), trip=list(bl["trip"]),
-                         tell=bl["tell"], burst=bl["burst"], period=bl["period"], offset=bl["offset"]))
+                         tell=bl["tell"], burst=bl["burst"], tail=bl.get("tail", 0), period=bl["period"], offset=bl["offset"]))
     # (Deck 4's fill, 44: the pillow fight, Splash Academy's lob between two doorways, src/world/splash.js.)
     for sid, sg in SIEGES.items():
         xs = [B.exact_x(m) for m in sg["at"]]

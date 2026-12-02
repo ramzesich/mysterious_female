@@ -1510,9 +1510,11 @@ def build_objects():
         put(6, m, "velvet-stool-bg")
     # The Gift Shops and the Perspectives Photo Studio.
     put(6, 126.6, "shop-shelves-bg")
-    put(6, 127.8, "mannequin-bg")
-    put(6, 129.0, "jewellery-counter-bg")
-    put(6, 130.0, "till-bg")
+    # (Even gaps, 0.26 m, with deck 6's basket of beach towels between the dress stand and the counter: the user, 2026-12-02,
+    # "so that all of them have similar spacing between them".)
+    put(6, 127.52, "mannequin-bg")
+    put(6, 129.18, "jewellery-counter-bg")
+    put(6, 130.04, "till-bg")
     put(6, 131.2, "dress-rack-bg")
     put(6, 133.6, "photo-backdrop-bg")
     put(6, 132.2, "softbox-bg")

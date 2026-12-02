@@ -959,7 +959,9 @@ SIGNS = {
 # over the two bookcases by the librarian's desk, from the first's left side to the second's right (the user,
 # 2026-11-21: the bookcases' places, m; px up to its board, 2 px higher than the ten's), the return trolley,
 # the red reading chair; the three reading tables (m), an armchair each side, every one a seat she reads in (§2.3b).
-LIBRARY = dict(deck=6, shelf=(189.4, 190.7, 62), trolley=191.04, chair=166.75, tables=(168.0, 174.9, 181.0))
+# (The middle table and its armchairs 0.9 m forward, 174.0 m: the pile of returned books between them and the bookcases aft;
+# the user, 2026-12-02: "Put the pile of returned books to the left of the book case, and move left the two armchairs".)
+LIBRARY = dict(deck=6, shelf=(189.4, 190.7, 62), trolley=191.04, chair=166.75, tables=(168.0, 174.0, 181.0))
 # The delivery robot (`haz_robot`): id: (deck, from m, to m, m/s). She rides on its top.
 ROBOTS = {"haz_robot": (6, 24.6, 60, 0.8),
           # Part 11 (plan-the-rest §7f, 15): the officers' coffee, deck 9's officers' corridor from the captain's door's
@@ -1109,8 +1111,11 @@ SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.2
 # lean back into the solo (`tell`), then the blast sweeping the floor forward of him (`zone`, m) for `burst` s: in it,
 # blown back (31, her `blast`); his cable's floor run (`trip`, px), run onto: tripped (30). The amp at the background's
 # depth (the user: "the amp layering fix: reverse it"), the cable in front of the floor.
+# (2026-12-02, the user: "Reduce a bit the delay between solos, and make the sound wave a bit earlier with his bend": the
+# blast 0.4 s into his lean, he is bent back from 0.33 s; `tail`: his solo held on after the blast while his clip comes
+# upright; a solo every 5 s.)
 BLASTS = {"haz_blast_6": dict(deck=6, line="haz_guitar_6_1", at=144.1458, amp=(7425, 1256), cable=(7401, 1252), zone=(142.0, 144.1),
-                              trip=(7406, 7423), tell=1.0, burst=1.2, period=6.0, offset=0.0)}
+                              trip=(7406, 7423), tell=0.4, burst=1.2, tail=0.6, period=5.0, offset=0.0)}
 SIEGES = {"haz_pillows_4": dict(deck=4, who=["pj_boy", "pj_girl"], at=[151.6, 155.6],
                                 release={"pj_boy": [11, 17, 34], "pj_girl": [12, 17, 35]}, peak=80, flight=1.3, lie=13, lieUp=4,
                                 pillow="pj-pillow", clear=(152.0, 152.5))}
