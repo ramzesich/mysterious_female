@@ -958,7 +958,40 @@ def lighting(width):
     r(430, 9, 432, 30, SLATE)
     r(416, 13, 416, 46, WOOD)
     d.ellipse([413, 46, 419, 54], outline=WOOD)
-    return redecorated("lighting", R)
+    return rail_end(redecorated("lighting", R))
+
+
+# The catwalk's railing ends at a post at the catwalk's far end, and on its handrail just before that post the words are
+# scratched (the user, 2026-12-02: the photo slot's frame there replaced by "ФСБ ПАСУТ СУКИ!" "engraved on the far end
+# of the railing"; "if the railing ends on the close up ..., it should also end in the game, where the scratch is").
+# Done on the redrawn picture, in its own colours: the last baluster (466) taken out, so the scratch has a clear stretch;
+# the end post (473 to 477) with its cap; nothing past it; the scratch a dashed groove along the handrail's middle row.
+# E at it shows the close-up (assets/source/closeups/engraving/). RAIL_SCRATCH is the box the game pulses
+# (`IN_ROOM.sec_engraving` in src/highlight.js).
+RAIL_TOP, RAIL_MID_ROW, RAIL_FOOT = 93, 109, 126
+RAIL_SCRATCH = (446, 90, 480, 97)
+
+
+def rail_end(im):
+    im = im.copy()
+    px = im.load()
+    for x in (466, 467, 468):                     # the last baluster and its shadow: as 6 px forward of it
+        for y in range(RAIL_TOP, RAIL_FOOT + 1):
+            px[x, y] = px[x - 6, y]
+    for x in (478, 479):                          # past the post: the wall, as just over the rail
+        for y in range(RAIL_TOP - 3, RAIL_FOOT + 1):
+            px[x, y] = px[x, RAIL_TOP - 4 - (y % 2)]
+    post = [(142, 154, 156, 255), (131, 143, 148, 255), (122, 131, 137, 255), (105, 114, 123, 255), (83, 83, 98, 255)]
+    for i, c in enumerate(post):
+        for y in range(RAIL_TOP - 1, RAIL_FOOT + 1):
+            px[473 + i, y] = c
+    for x in range(472, 479):                     # its cap
+        px[x, RAIL_TOP - 3] = (175, 187, 180, 255)
+        px[x, RAIL_TOP - 2] = (122, 131, 137, 255)
+    for x in (449, 450, 452, 453, 454, 457, 458, 460, 461, 463, 465, 466, 468, 469):
+        px[x, RAIL_TOP + 1] = (52, 50, 64, 255)   # the scratch
+    im.save(OUT / "lighting.png")
+    return im
 
 
 # --- Region 4's rooms (deck 9's cabins) --------------------------------------------------------------

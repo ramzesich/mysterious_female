@@ -916,11 +916,14 @@ SOURCES = {
     # stairs, past the second vacuum and under the stage's swinging lamp. One bottle, off the shelf while she has it; on
     # the shelf only once near-catch 3 is over, as the pickup was (the user, 2026-11-26).
     "item_pills": ("smcabin", 174, "pills", "flag:bb3", [("thing:pills-bottle", 51)], None, "flag:pills", {"lift": True}),
-    "item_canister": ("coldroom", 150, "canister", None, [("thing:canister", 30)], "flag:kid_fed", "flag:refilled", {"lift": True}),
+    # (On the shelf only once it is hers to take, the kid fed: the user, 2026-12-02, "Place all of them there only when
+    # they are collectible".)
+    "item_canister": ("coldroom", 150, "canister", "flag:kid_fed", [("thing:canister", 30)], "flag:kid_fed", "flag:refilled", {"lift": True}),
     # Region 9: the wedding cake on its table by the pastry chef, hers to take once the planner
     # has shown what she wants, until the wedding has it.
-    # (On the round side table: its 21 px less 2, as everything on it, the user, 2026-11-22.)
-    "src_cake": (12, 167.75, "cake", "region:8", [("thing:wedding-cake", 19)], "flag:cake_asked", "flag:wedding"),
+    # (On the round side table: its 21 px less 2, as everything on it, the user, 2026-11-22. There only once it is hers to
+    # take, the planner having asked for it: the user, 2026-12-02, "Place all of them there only when they are collectible".)
+    "src_cake": (12, 167.75, "cake", "region:8&flag:cake_asked", [("thing:wedding-cake", 19)], "flag:cake_asked", "flag:wedding"),
     # The deliveries (plan-the-rest §5 3.2; `DELIVERIES`): each at its hallway's end by a lobby door, there from the start
     # until it is delivered (shown only once she had been through a lobby door, it "magically appears behind me": the
     # user, 2026-11-23). 1, the vase of flowers on its low table (the user's
@@ -1002,17 +1005,30 @@ GULLS = {"gull_prom_1": ("prom", 135.0, 31), "gull_prom_2": ("prom", 175, 31), "
 # bench's top row (17 px up): "Shift the photo down, place it on the lifeboat's shelf"; and aft along it, where the user
 # stood her ("Move it here, behind the player"), between the aft life jacket and the next harness. The lighting
 # booth's had gone into that comment's line from then till 2026-11-23, and was not in the game: `region3` found it.)
-SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "slot_lighting": ("lighting", 446, 62),
+# (The lighting booth's catwalk had a photo slot at its far end (446) till 2026-12-02; the user: "why would there be a
+# picture on the wall ... That's a walkway above the stage ... Instead of a picture (remove that frame) we'll do another
+# secret": the words of their photo, "ФСБ ПАСУТ СУКИ!", scratched into the handrail's far end, where the railing now ends
+# at a post (tools/draw_rooms.py's `rail_end`). No picture stands there (`inroom`: its pixels are the room's, pulsed by
+# `IN_ROOM.sec_engraving` in src/highlight.js); E shows the close-up `view` (assets/source/closeups/engraving/).)
+SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "sec_engraving": ("lighting", 459, 0, {"view": "engraving-fsb", "inroom": True}),
          # Region 9: on the chapel's wall once the ceremony has been seen; in the reading nook.
          "slot_chapel": ("chapel", 112, 92, "flag:ceremony"), "slot_nook": ("nook", 152, 70),
          # (The photo of the two of them at his table: on La Cucina's wall between its entrance and its first window,
          # once the table scene is done; it stood on his table and came at the same moment as his book, the user,
          # 2026-11-23: "I would leave only the book. The picture has to move somewhere else"; "La Cucina wall. I will
-         # also provide a photo for that"; "between the entrance and the first window".)
-         "slot_cucina": (5, 154.25, 52, "flag:table"),
-         # On the wall of deck 8's first balcony of all, at the forward end of the row (the plan's
-         # `slot_stern`: the stern's terraces are out of sight behind its plating).
-         "slot_balcony": ("b8", 74.9, 62)}
+         # also provide a photo for that"; "between the entrance and the first window". Hung there from the start since
+         # 2026-12-02, the user: "Remove the flag logic from it. The picture always hangs there".)
+         "slot_cucina": (5, 154.25, 52),
+         # On deck 8's first balcony of all, at the forward end of the row (the plan's `slot_stern`: the stern's
+         # terraces are out of sight behind its plating). A painting on an easel standing on the balcony's floor, behind
+         # its glass front, seen in profile, its face aft (the user, 2026-12-02: "a picture hung on the window is weird.
+         # Let's replace it with a painting on an easel"; their easel 3 of three, "where she stands in your screenshots").
+         # `up`: the canvas's middle, for the telescope's glint; `art`: the picture standing there in place of a frame;
+         # `stop`: she is stopped this many px aft of it, in front of it, as at her crew cabin's mirror (the user: "Make it
+         # work like the mirror in the crew cabin on deck 3. We cannot pass it, we're stopped in front of it"); so the
+         # balcony's forward partition has no way up from it nor down onto it (the aft one has both: "Can't we go up and
+         # down through the partition behind us?"). 20 px: at 14 "This is too close. Make her stop earlier. 4px earlier", then "2 more px earlier".)
+         "slot_balcony": ("b8", 74.1667, 45, {"art": "easel-profile", "stop": 20})}
 # The Photo Studio's flash (`haz_flash`): deck, from m, to m (between its softboxes), every s.
 FLASH = (6, 132.45, 134.75, 6)
 # Part 11's third round (17): every flash, the studio's first. Deck 5's: the photographer's session at the atrium

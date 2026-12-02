@@ -92,6 +92,10 @@ const IN_ROOM = {
     // cabin's, and its hand dryer (`sec_dryer`).
     'mirror:restroom': { key: 'room-restroom', box: [4, 52, 19, 57], full: true, depth: 0.4 },   // (18 px lower, 2026-11-25)
     sec_dryer: { key: 'room-restroom', box: [43, 62, 13, 19], full: true },
+    // The lighting catwalk's railing at its far end, the words scratched into it (tools/draw_rooms.py's `rail_end`, the
+    // user, 2026-12-02): its last stretch of handrail and its end post, by their shapes.
+    sec_engraving: { key: 'room-lighting', box: [446, 90, 34, 37], full: false,
+        keep: [[446, 92, 472, 96], [472, 90, 478, 126]] },
 };
 
 // A copy cut as its picture is (a door's leaf drawn in front of her as she steps out of it is the door's picture
@@ -485,6 +489,13 @@ export class Highlight {
         return (place ? place[3] : (L.decks[deck] ?? L.default)) / 100;
     }
 
+    // A deck's own wash level (the map's `washLevels`), whatever its places say.
+    deckLevel(y) {
+        const L = this.levels;
+        if (!L) return 0.2;
+        return (L.decks[Math.round(this.s.deckAt(y - 2))] ?? L.default) / 100;
+    }
+
     roomKey() {
         const s = this.s, r = s.route;
         if (r === 'cabin') return 'cabin-8206';
@@ -518,6 +529,9 @@ export class Highlight {
             } else {
                 mode = 'full'; wash = pic.box || inRoom ? this.wallOf(pic.room ?? this.roomKey()) : WALL;
                 k = pic.depth ?? (pic.box || inRoom ? ROOM_WASH : this.placeLevel(o.x, s.player.y));
+                // (A place in its props' own colours, wash 0, would leave nothing to pulse to: La Cucina's photo and
+                // Cagney's wedding cake pulse to their deck's own level instead; the user, 2026-12-02, "Both of them".)
+                if (!k) k = this.deckLevel(s.player.y);
             }
             const over = pic.box ? this.boxPicture(o, pic, mode, k, wash) : this.copy(o, wash);
             parts.push({ o, over, mode, k, frame, box: pic.box });

@@ -1456,8 +1456,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   Café's cold room (a green crew door at 185 m); the canister is a heavy tray (no jumps at all),
   carried back past the buffet queue; E at the machine refills it, and **it never runs out again**:
   he keeps it. **A perfect cone for him:** she sits down with him and they eat looking at the wake (a
-  quirk; its photo slot, the two of them at La Cucina's window table, hangs on La Cucina's wall on deck 5 after, the user,
-  2026-11-23), and **he gives her the book** (*Atomic Habits*) he borrowed from the
+  quirk; its photo slot, the two of them at La Cucina's window table, hangs on La Cucina's wall on deck 5, the user,
+  2026-11-23; from the start since 2026-12-02: "The picture always hangs there"), and **he gives her the book** (*Atomic Habits*) he borrowed from the
   library. The rival, searching under the loungers: a glimpse, and the kid squirts him too.
 - **Hazards:** **the wet patch** by the showers (its wet-floor sign in the muted background; since
   2026-11-19 the shower over it runs, its tray brims over, and a puddle lies on the floor's face; she

@@ -58,7 +58,7 @@ new one added there should be added here too.
 |---|---|
 | `deck5`: deck 5's corridor between its two paper rounds (the first forward of her, the second aft) | <http://localhost:8000/?play&at=deck5&cards=all> |
 | `knit5`: deck 5's forward corridor, aft of the knitting lady and her basket (the wool, 2) | <http://localhost:8000/?play&at=knit5> |
-| `cucina`: deck 5, at La Cucina's entrance (its portico); the photo of her with her husband on its wall after the table scene, `did=table` | <http://localhost:8000/?play&at=cucina&did=table> |
+| `cucina`: deck 5, at La Cucina's entrance (its portico); the photo of her with her husband on its wall | <http://localhost:8000/?play&at=cucina> |
 | `gangway` with the officer's lunch in her hands (walk forward to him, E: he takes it, eats, hands her his card) | <http://localhost:8000/?play&at=gangway&did=bb1&carry=lunch> |
 | `pass5`: deck 5 aft, 6 m short of the Seven Seas' pass (walk aft: Bumbot there, near-catch 1; the corridor from La Cucina is walled off at 167 m) | <http://localhost:8000/?play&at=pass5> |
 | `shore5`: deck 5, forward of Restaurant Reservations' desk (her flag among the little flags at its far end, 9; walk aft: the husband pacing with his phone, his wife and the clerk talking, the desk) | <http://localhost:8000/?play&at=shore5> |
@@ -114,6 +114,8 @@ new one added there should be added here too.
 | `hall9a`: deck 9's aft hallway near its forward lobby door (delivery 3: the pillows on the laundry cart there) | <http://localhost:8000/?play&at=hall9a> |
 | `home`: the corridor, a few doors from cabin 8206 | <http://localhost:8000/?play&at=home&cards=all> |
 | `occupied8`: outside, on the balcony aft of the sunbather's (hold ← and press Space at the partition: she sees him from the rail and goes back, 24, no tangerine on her; `cards=all` for the grip socks) | <http://localhost:8000/?play&at=occupied8&cards=all> |
+| `easel8`: outside, on deck 8's first balcony, the forward end of its row: the painting on its easel just forward of her (E opens it, the sturgeon; `cards=all` for the grip socks, to climb at the aft partition) | <http://localhost:8000/?play&at=easel8&cards=all> |
+| `catwalk`: inside the lighting booth, on its catwalk over the stage, a few steps short of the railing's end, where the words are scratched into the handrail (E there) | <http://localhost:8000/?play&at=catwalk> |
 | `mask10`: outside, deck 10's first balcony, aft of its long lounger (his sleep mask on it after the table scene, 14) | <http://localhost:8000/?play&at=mask10&did=table> |
 
 ## Deck 9

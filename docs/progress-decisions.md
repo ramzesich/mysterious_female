@@ -6562,3 +6562,61 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Each way he faces has its own clips (the user: never mirrored, the shield and the axe in the same hands): his own
   walker, `src/world/viking.js`, sets every frame from one clock. My choices, approved with him: at her cry his shield
   up (he has no back to turn); existing sounds; he stops up to a loop of his walk short of an end. About 106 generations.
+
+## The pictures on the wall, 1: La Cucina's photo; things that pulse and things shown only when hers (2026-12-02, branch `refine`)
+
+- The user began the photo slots' round ("Let's do the pictures on the wall that we look at with E") with La Cucina's:
+  "Remove the flag logic from it. The picture always hangs there". `slot_cucina` has no condition (`tools/population.py`);
+  the table scene still sets `table` (his mask, t-shirt and handheld wait for it).
+- "It doesn't pulse": a full-colour thing pulses to the wash of the props round it, and La Cucina's are in their own colours
+  (0%, the user, 2026-11-26), so it pulsed between itself and itself. Of every usable thing in the three own-colour places
+  (La Cucina, Bliss, Cagney's) only Cagney's wedding cake was the same; "Both of them": a pulse that would be 0 goes to the
+  deck's own level (`deckLevel` in `src/highlight.js`), 20% on decks 5 and 12. Approved.
+- The cake then pulsed where E did nothing (hers only once the planner has asked). "Place all of them there only when they
+  are collectible": the cake (`region:8&flag:cake_asked`) and the ice cream canister (`flag:kid_fed`) are shown only then;
+  each appears far from where she is. The officer's lunch, the third tray of the kind, would pop in beside her as
+  near-catch 1 ends: asked, the user kept it on the pass from the start (their choice of 2026-11-24).
+- "Good enough for now. The cake delivery will be fixed when we're on that deck": marked in the fill plan (plan-the-rest
+  §7f, the whole ship's fill, deck 12, row C).
+- Checked: `region6`, `region9`, `loads`, `highlight` pass; the pulses recorded in the game. No generations.
+
+## The pictures on the wall, 2: deck 8's first balcony, a painting on an easel (2026-12-02, branch `refine`)
+
+- Asked how the funnel's telescope works (it looks at this slot), the user put its change in the fill plan (row T), then:
+  "a picture hung on the window is weird. Let's replace it with a painting on an easel, standing on that balcony ...
+  behind the balcony's side on the z-axis ... seen in profile ... E activates it in a regular picture-viewing way."
+  Removing the slot was weighed first: it is the only thing at the row's forward end ("Ok, we're not removing it").
+- The easel: the game's auction easel redrawn in strict profile (`edit_image_pro_flash`, three tries), the user's 3,
+  mirrored so the painting faces aft, "where she stands in your screenshots" (74.17 m); under her depth, so behind the
+  glass front, its legs through the glass as hers are (a first preview had painted the front over them).
+- The painting: three photos of the user's; "the sturgeon one has to be cut from the photo"; "Crop the fish. The sturgeon
+  should be painted swimming in the sea. Also its tail has to be completed": cut out, set in a plain sea with room for its
+  tail, painted by `edit_image_pro_flash`; the user's 1a. The rest kept ("maybe I'll use them later"), with what to mend.
+- "Make it work like the mirror in the crew cabin on deck 3. We cannot pass it": a route wall `stop` px aft of it (14,
+  then "4px earlier", "2 more px earlier": 20), E's reach the stop plus 4. That cut off the balcony's forward partition;
+  "Can't we go up and down through the partition behind us?" (yes), and "we hold onto the partition from both of its
+  sides ... other similar partitions have to work/not work the same": a partition is climbed only where both decks the
+  climb crosses have a balcony on each side of it (`tools/build_world.py`). It took two more moves, at deck 9's row's
+  forward end (65.5 m): up to deck 10, down from deck 10; each balcony keeps both at its next partition aft.
+- A start place `easel8`; its link needs `&cards=all` for the socks (first given without: "Cannot climb without the socks").
+- Checked: `region7` (the slot opened at the easel, the partitions climbed), `region8` (the telescope), `boot` pass. 35
+  generations. Approved ("Approved").
+- Then, seen while trying it: "Her bottom part of the foot shows through the balcony's side when she is crawling ... Let's
+  check if crawling on the balconies ever needed. If not, let's just disable it." Nothing on the balconies is crawled under
+  (the washing is hopped; the forts and the duct are elsewhere): no crawl on a balcony's floor (`updateCrawl` in
+  `src/world/verbs.js`); the promenade and the walkway keep it. `region7`, `region9`, `boot` pass. Approved.
+
+## The pictures on the wall, 3: the lighting catwalk's words instead of a photo (2026-12-02, branch `refine`)
+
+- Shown the two slots left (the Chapel's, the lighting booth's), the user took the booth's and asked what the plan said:
+  nothing of its picture; it hung on the catwalk's wall. "I'm just thinking why would there be a picture on the wall";
+  "That's not even a crew room. That's a walkway above the stage": "Instead of a picture (remove that frame) we'll do
+  another secret ... that photo about ФСБ ... will be engraved on the far end of the railing there."
+- The close-up "Redrawn on the steel rail" (of three): the catwalk's railing laid out flat by rule, redrawn twice, the
+  words scratched in by hand (letters by their strokes, a groove and its lit edge); then centred and bigger, "a single
+  line", take 2, "up a few pixels" (`assets/source/closeups/engraving/`).
+- "if the railing ends on the close up (which is fine), it should also end in the game, where the scratch is": the room's
+  builder ends the railing at a post at the catwalk's end, the last baluster taken out, the scratch on the handrail
+  before it (`rail_end` in `tools/draw_rooms.py`, checked first to give back the committed picture exactly).
+- `sec_engraving` (in `SLOTS`, `inroom`: nothing of its own drawn, it pulses by the rail's shapes, `IN_ROOM`; E shows
+  `view` with no gold frame); start place `catwalk`. `region3`, `boot` pass. 18 generations. Approved.

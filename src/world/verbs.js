@@ -41,7 +41,10 @@ export const verbs = {
         const p = this.player;
         // (Under something low she stays down; standing, it stops her like a wall.)
         const low = this.route === 'duct' || (this.crawling && this.world.lowAt(p.x, p.y));
-        const can = this.progress.knows('crawl') && !this.world.carry && !this.isLunging() && !this.holding;
+        // (Never on a balcony: nothing there is crawled under, and her foot showed through the glass front; the user,
+        // 2026-12-02: "Let's check if crawling on the balconies ever needed. If not, let's just disable it".)
+        const can = this.progress.knows('crawl') && !this.world.carry && !this.isLunging() && !this.holding
+            && !(this.route === 'promenade' && this.world.balconyFloor(p.x, p.y));
         // (Once down she stays down while ↓ is held: changing her body's size unsettles the floor a frame.)
         // (↓ still held from climbing down a ladder or stairs does not put her down: it must be let go first, the
         // user, 2026-11-21: "when the climb down finishes, she automatically crouches".)
