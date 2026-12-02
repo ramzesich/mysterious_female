@@ -422,7 +422,9 @@ def main():
         # to where his clip's hose ends.)
         tx = P(TAP_AT)
         put(f, TAP, tx, dy=6)
-        fr = hose[int(t * 4) % len(hose)]          # (14: "at least twice as slower": 4 a second, was 8)
+        # (14: "at least twice as slower", then "even slower, and reduce the moving amplitude": 3 a second, and only his
+        # frames whose nozzle stays within 2 px, 1, 0, 7, 0: its tip at 49, 50, 51, 50 of his canvas, was 48 to 52.)
+        fr = hose[(1, 0, 7, 0)[int(t * 3) % 4]]
         end = P(152.9) + 32 - 1                         # (his canvas's right edge, flipped: the hose's end on the floor)
         cx = tx - TAP.width // 2 + 12                    # (the tap's coupling, its columns 11 to 15, its foot 7 px up)
         for x in range(int(end), int(cx) + 1):

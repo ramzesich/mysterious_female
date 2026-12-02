@@ -1,6 +1,6 @@
 """The rolling cup's base (11, the user, 2026-12-02: "The previous idea looked better, it just had two issues": "It's not
-actually rolling, it is sliding. It is also a bit deformed"). From the chosen try (`cup2.png`): its straw taken out (its
-reds in the lid's middle above the hole, filled from the lid's pixels beside them), then its cleaner right half mirrored
+actually rolling, it is sliding. It is also a bit deformed"). From the chosen try (`cup2.png`): its straw taken out whole (its red and
+white stripes, filled with the lid's ring a quarter turn round), then its cleaner right half mirrored
 onto its left (its left edge had dents and gaps in the outline): `cup-base.png`; the straw is drawn back by rule at each
 angle as it rolls (deck6_preview.py's `cup_at`).    python cup_base.py"""
 from PIL import Image
@@ -15,14 +15,19 @@ def red(c):
     return c[3] and c[0] > 150 and c[1] < 110
 
 
-# the straw: the reds in the lid's middle columns above the hole (rows 0 to 8)
-for y in range(0, 9):
-    for x in range(5, 11):
-        if red(px[x, y]):
-            # the lid's plain ring two px out on the same row, the lighter side (its top is lit)
-            cand = [px[x + d, y] for d in (-2, 2, -3, 3) if 0 <= x + d < w and px[x + d, y][3] and not red(px[x + d, y])]
-            if cand:
-                px[x, y] = max(cand, key=lambda c: sum(c[:3]))
+# The whole straw out, its white stripes too (the user, 2026-12-02: "Is there a white straw that doesn't move, and a red
+# dotted line that moves? That was not my meaning"): its strip and its dark edges, columns 6 to 9 inside the rim down to the hole (row 7), filled
+# with the lid's own ring as it is a quarter turn round the hole (the lid is the same all round but for the straw).
+src = im.copy()
+sp = src.load()
+cx, cy = 7.5, 8.0
+for y in range(0, 8):
+    for x in (6, 7, 8, 9):
+        dx, dy = x - cx, y - cy
+        if dx * dx + dy * dy > 6.4 ** 2:                  # (inside the rim only: its outline stays)
+            continue
+        rx, ry = round(cx - dy), round(cy + dx)          # (a quarter turn: up to the side)
+        px[x, y] = sp[rx, ry]
 # the right half (columns 8..15) mirrored onto the left (7..0)
 for y in range(h):
     for x in range(w // 2):
