@@ -3162,11 +3162,24 @@ def scenario_region2(b):
     b.teleport(exact_x(193.6), D6, "promenade")
     b.shot("region2-rival")
     ok &= check(wait_flag(b, "riv_prom", 6) and not person(b, "riv_prom")["on"], "and hurries off, in at a promenade door, as she comes near", flags(b))
-    # The lifeboat station's gate and ladder (the Deck card), the locker, the lifeboat's inside.
-    gate = js(b, "window.__ship.world.ladders[0]")
+    # The lifeboat station's gate and ladder (the Deck card), the locker, the lifeboat's inside. The ladder folded up out
+    # of her reach until its card is used (the user's D6, 2026-12-02): E at its reader lets it down, and ↑ at its foot
+    # (folded again by hand between the two); with ↑ held she goes up it as it lands.
+    G = "window.__ship.world.ladders.find(L => L.id === 'gate')"
+    gate = js(b, G)
+    ok &= check(gate["down"] == 0 and "ladder_gate" not in flags(b), "the station's ladder folded up until its card is used", gate)
+    b.teleport(gate["x"] + 12, gate["y0"], "promenade")
+    wait(0.3)
+    b.tap("e")
+    wait(0.5)
+    s = b.state()
+    ok &= check(js(b, f"{G}.down") == 1 and "ladder_gate" in flags(b) and s["mode"] == "play" and s["y"] == gate["y0"],
+                "E at its reader with the Deck card: the ladder comes down for good, she stays at its foot", (js(b, f"{G}.down"), s))
+    js(b, f"(L => {{ L.down = 0; L.reader.done = false; window.__ship.world.drawLadder(L.gfx, L, 0); }})({G})")
     b.teleport(gate["x"], gate["y0"], "promenade")
     s = hold_until(b, "up", lambda s: s["y"] <= gate["y1"] and s["mode"] == "play", 6)
-    ok &= check(s["y"] == gate["y1"] and route(b) == "promenade", "with the Deck card, up the station's ladder to the boat walkway", s)
+    ok &= check(s["y"] == gate["y1"] and route(b) == "promenade" and js(b, f"{G}.down") == 1,
+                "with the Deck card, ↑ at its foot lets it down, and up the station's ladder to the boat walkway", s)
     boat = room(b, "lifeboat")
     b.teleport(boat["doors"][0]["outX"], boat["floor"], "promenade")
     b.shot("region2-walkway")
@@ -3814,7 +3827,9 @@ def scenario_sweep(b):
         b.hold("down", 0.5)
         s = b.state()
         ok &= check(s["mode"] == "play", f"{name} coming down: blocked", s)
-    # The atrium's blocks, at the foot of each blocked flight.
+    # The atrium's blocks, at the foot of each blocked flight. (The photographer's flash held: the foot of the 5-6 flight is
+    # in his session's light since deck 5's fill, 2026-11-29, and its flash posed her there, `scripted`, on its clock.)
+    b.eval("(st => (st.flashOf ?? []).forEach(q => { q.at = Infinity; }))(window.__ship.world.story)")
     for (core, deck), lock in FLIGHT_LOCKS.items():
         if core != "atrium":
             continue
@@ -3823,6 +3838,7 @@ def scenario_sweep(b):
         b.hold("up", 0.5)
         s = b.state()
         ok &= check(s["mode"] == "play", f"the atrium's stairs {deck - 1}-{deck} blocked ({lock[1]})", alert(b))
+    b.eval("(st => (st.flashOf ?? []).forEach(q => { q.at = null; }))(window.__ship.world.story)")
     # Every locked door, from its locked side; a card door opens from its free side.
     for (deck, m), lock in DOOR_LOCKS.items():
         if (deck, m) in ((11, 74), (10, 40)):
@@ -3859,17 +3875,27 @@ def scenario_sweep(b):
         wait(0.4)
         ok &= check(route(b) == d["route"], f"the door of {d['id']} shut ({d['lock']})", route(b))
     ok &= check(len(doors) >= 12, "every locked room door was tried", len(doors))
-    # The lifeboat station's ladder wants the Deck card from below.
+    # The lifeboat station's ladder wants the Deck card from below, at its foot and at its reader; it stays folded (D6).
     gate = b.eval("window.__ship.world.ladders[0]")
     b.teleport(gate["x"], gate["y0"], "promenade")
     b.hold("up", 0.5)
     ok &= check(b.state()["mode"] == "play" and "Deck" in alert(b), "the boat walkway's ladder wants the Deck card", alert(b))
-    # The bridge's hatch is shut until the alarm.
+    wait(1.2)
+    b.teleport(gate["x"] + 12, gate["y0"], "promenade")
+    wait(0.3)
+    b.tap("e")
+    wait(0.2)
+    ok &= check("Deck" in alert(b) and b.eval("window.__ship.world.ladders[0].down") == 0,
+                "E at its reader wants it too, and the ladder stays folded up", alert(b))
+    # The bridge's hatch is shut until the alarm. (Near-catch 6 held: under the hatch she is in its scene's reach since its
+    # remake, 2026-11-25, and Bumbot is there for her whenever she comes near: the scene took her, `scripted`.)
     hatch = b.eval("window.__ship.world.gates[0].x")
+    b.eval("window.__ship.world.story.bridge.cat.gone = true")
     b.teleport(hatch, D10)
     b.hold("up", 0.6)
     s = b.state()
     ok &= check(s["mode"] == "play" and s["y"] == D10, "the bridge's hatch is shut before the alarm", s)
+    b.eval("window.__ship.world.story.bridge.cat.gone = false")
     # The Spinnaker balcony's windscreen bars the jump down to the balcony forward of the spa.
     b.teleport(x_of(34), D12)
     b.hold("left", 1.0)

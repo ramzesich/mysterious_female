@@ -6239,6 +6239,18 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Deck 6's step (5): the user's issue D6 (2026-12-02, branch `fill-ship`)
+
+- **D6**: the lifeboat station's ladder up from the promenade (125 m) "forbids us to move up ... visually it doesn't make
+  much sense": it hangs folded up as the aft ladder does (one rule, `drawLadder` with a `latch`, the flag `ladder_gate`)
+  until the Deck card is used, ↑ at its foot or E at its reader (the user's "either up or E"); then it slides down and
+  stays. From the walkway above she lets it down herself, the aft ladder's way (the way stays free from above, as it was).
+  The reader moved 2 px onto its column's middle (the user). E at the reader is one of the world's things, so it pulses
+  by the existing highlight with no change to `src/highlight.js` (the Refinement session's). `?cards=deck` for testing.
+- Found on the way: `sweep` failed two checks on `main` too, each the test's own (a teleport into near-catch 6's start
+  under the bridge's hatch since its remake; one into the photographer's flash at the atrium's 5-6 foot since deck 5's
+  fill): each scene held for its check.
+
 ## Deck 6's step (5): the user's issues from their play, D1 to D5 (2026-12-02, branch `fill-ship`, merged to `main`)
 
 - The user's twelve issues recorded word for word with their screenshots (`docs/part-11-round-3-log.md`, D1 to D12), and

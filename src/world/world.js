@@ -540,8 +540,9 @@ export class World {
             this.add([g]);
             s.shellSlopes.push({ deck: Number(deck), gfx: g, balcony: true });
         }
-        // Ladders between routes: the lifeboat station's, from the promenade's gate up its column; and past the drill,
-        // one let down from above (`latch`: part 11's P1).
+        // Ladders between routes: the lifeboat station's, from the promenade's gate up its column, folded up until its
+        // card is used at its reader (the user's D6, 2026-12-02); and past the drill, one let down from above (`latch`:
+        // part 11's P1).
         this.ladders = this.data.ladders.map(L => {
             const g = s.add.graphics().setDepth(D.exterior + 0.09);
             this.add([g]);
@@ -549,14 +550,26 @@ export class World {
             const down = !L.latch || this.progress.flagSet(L.latch) ? 1 : 0;
             this.drawLadder(g, L, down);
             const lock = parseLock(L.lock);
+            // (Its picture kept off the object's own fields: the playtests read a ladder whole.)
+            const ladder = Object.defineProperty({ ...L, lockSpec: lock, down }, 'gfx', { value: g });
             if (lock?.kind === 'card') {
-                const reader = s.add.image(L.x + 14, L.y0 - 40, 'reader').setDepth(D.exterior + 0.09);
-                const light = s.add.rectangle(L.x + 14, L.y0 - 42, 4, 2, this.cardColour(lock.card)).setDepth(D.exterior + 0.09);
+                // (Its middle on the middle of the column it is fixed to: the user, D6.)
+                const rx = L.x + LADDER.reader;
+                const reader = s.add.image(rx, L.y0 - 40, 'reader').setDepth(D.exterior + 0.09);
+                const light = s.add.rectangle(rx, L.y0 - 42, 4, 2, this.cardColour(lock.card)).setDepth(D.exterior + 0.09);
                 this.add([reader, light]);
                 s.shellSlopes.push({ deck: [6, 7], gfx: reader }, { deck: [6, 7], gfx: light });
+                if (L.latch) {
+                    // E at the reader lets it down too, the first time (D6: "either up or E"). One of the world's things,
+                    // so that it pulses where E would act (src/highlight.js reads them); its pictures shown as the ship's
+                    // side shows them, never by its route (`keepShown`).
+                    const t = { id: `reader_${L.id}`, x: rx, y: L.y0, route: L.routeBottom, items: [reader], keepShown: true,
+                        done: down >= 1, interact: () => this.useReader(ladder) };
+                    this.things.push(t);
+                    Object.defineProperty(ladder, 'reader', { value: t });
+                }
             }
-            // (Its picture kept off the object's own fields: the playtests read a ladder whole.)
-            return Object.defineProperty({ ...L, lockSpec: lock, down }, 'gfx', { value: g });
+            return ladder;
         });
         // The rope across the promenade at its enclosed aft end (part 11's P1), in front of the railing as the ladders
         // are; its wall is one of the outside's (`walls`), and pushing into it she shrugs and its card lights up.
@@ -687,20 +700,47 @@ export class World {
                 s.showLocked(L.lockSpec.card);
                 return true;
             }
-            // Folded up out of her reach: from below a shrug (no words: she sees why); from above she lets it down, for good.
-            if (L.latch && L.down < 1 && L.sliding == null) {
-                if (atFoot) {
+            if (L.latch && L.down < 1) {
+                // (On its way down she waits at its foot; with ↑ still held she goes up it as it lands.)
+                if (L.sliding != null) {
+                    if (atFoot) return true;
+                } else if (atFoot && L.lockSpec?.kind === 'card') {
+                    // Its card at its reader lets it down, for good (D6).
+                    this.letDown(L, true);
+                    return true;
+                } else if (atFoot) {
+                    // Folded up out of her reach: from below a shrug (no words: she sees why).
                     s.shrug();
                     return true;
+                } else {
+                    // From above she lets it down, for good.
+                    this.letDown(L);
                 }
-                this.progress.setFlag(L.latch);
-                L.sliding = s.time.now;
-                sfx.at(L.x, L.y0).ladderDrop();
             }
             this.onLadder = L;
             return s.enterLadder(L.x, L.y1, L.y0, L.out, L.ceil);
         }
         return false;
+    }
+
+    // A folded ladder let down for good (its flag): from above by her hand, from below by its card at its reader (D6).
+    letDown(L, card = false) {
+        if (card) sfx.beep();
+        this.progress.setFlag(L.latch);
+        L.sliding = this.scene.time.now;
+        sfx.at(L.x, L.y0).ladderDrop();
+        if (L.reader) L.reader.done = true;
+    }
+
+    // E at a folded ladder's card reader: without the card its padlock, as ↑ at its foot; with it, the ladder down.
+    useReader(L) {
+        if (L.down >= 1 || L.sliding != null) return false;
+        if (!this.progress.hasCard(L.lockSpec.card)) {
+            this.scene.showLocked(L.lockSpec.card);
+            return true;
+        }
+        this.letDown(L, true);
+        return true;
     }
 
     // The ladder inside a room entered through a roof hatch (the lifeboat).
@@ -3167,6 +3207,7 @@ export class World {
             this.placeTangerine(e);
         }
         for (const t of this.things) {
+            if (t.keepShown) continue;      // (shown as the ship's side shows it: a ladder's card reader)
             const on = this.shown(t);
             for (const i of t.items) i.setVisible(on);
             if (t.lifted && this.carry?.kind === t.gives) t.lifted.forEach(i => i.setVisible(false));

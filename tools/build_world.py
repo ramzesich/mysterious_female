@@ -604,9 +604,11 @@ def build_world():
         fy = B.floor_y(deck)
         grips.append(dict(route=route_of(route), x=B.exact_x(m), y0=fy - y1, y1=fy - y0, side=side, w=8))
 
-    # Ladders between routes: the lifeboat station's on the promenade, up its column to the walkway.
+    # Ladders between routes: the lifeboat station's on the promenade, up its column to the walkway; folded up out of
+    # her reach until the Deck card is used at its reader, ↑ at its foot or E at the reader (`latch`, the flag, kept);
+    # from above she lets it down as the aft one (the user's D6, 2026-12-02).
     ladders = [dict(id="gate", x=B.x_of(125), y0=B.floor_y(6), y1=B.floor_y(7), routeBottom=OUTSIDE, routeTop=OUTSIDE,
-                    lock="card:deck:1", gate=True),
+                    lock="card:deck:1", gate=True, latch="ladder_gate"),
                # The promenade's aft end's (part 11's P1): past the drill, let down from the walkway (`latch`).
                dict(id="aft", x=B.x_of(PROM_AFT["ladder"]), y0=B.floor_y(6), y1=B.floor_y(7), routeBottom=OUTSIDE,
                     routeTop=OUTSIDE, latch=PROM_AFT["latch"])]

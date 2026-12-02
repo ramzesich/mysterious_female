@@ -35,8 +35,10 @@ export class Progression {
         this.barriers = [];
         this.roomDoors = [];
         const flag = new URLSearchParams(location.search).get('cards');
-        // ?cards=all: every lock open, for testing round the ship (README).
+        // ?cards=all: every lock open, for testing round the ship (README). ?cards=deck (or a list): she starts with those
+        // cards and nothing else opened, for testing one lock as it is met (the station's ladder's reader, D6).
         this.openAll = flag === 'all' || !KEY_CARDS.required;
+        if (flag && flag !== 'all') for (const c of flag.split(',')) if (c && !this.save.cards.includes(c)) this.save.cards.push(c);
     }
 
     // --- The map's objects --------------------------------------------------------------------
