@@ -59,7 +59,7 @@ findings that decide something were checked again by hand (the list in §11).
 | 8 (§7c) | What she can use: does it stand out? A comparison across the game, then the user's rule (added 2026-11-19). **Built 2026-11-23 by the Refinement session** (branch `refinement`, `e621d5b`, `cefcf4c`): the pulse where E would act, and doors washed like their neighbours: not to be built again | The user's word | Small to medium | None |
 | 9 (§7d) | **Built 2026-11-25** (90 generations; the robot made again with it). The tangerines' seats: twelve placements that make no sense mended, three props for them; the total stays 56 (added 2026-11-19) | The user's word; the design session's audit | Medium | About 20 to 25 (the design session's guess) |
 | 10 (§7e) | **Built 2026-11-26** (20 generations; the four door tries all used, the user's). The checkpoints: 19 places from 26 (23 from 32 as the game counts them), six doors that stand wrong mended, two door props, never back behind a shut door (added 2026-11-19) | The user's word; the design session's audit | Medium | About 20 (the design session's guess) |
-| 11 (§7f) | The empty stretches: sixteen obstacles on the walks where nothing can catch her, twelve of them things already built, placed anew; six ends given a purpose, so that every long run has both; the rule "nothing is used twice" dropped (added 2026-11-21, two rounds). **Both rounds built 2026-11-28. A third round planned 2026-11-28: decks 5 and 4 filled and approved by 2026-11-30; the fill for the whole ship approved 2026-11-30 (§7f's last subsection: some forty things more, seven lamps, about 820 generations; and, the measure's new walks looked at the same day, eight things more, five placements on the balcony rows, a hammock and a tangerine moved, about 220 generations), not built** (the user's play from the start to near-catch 3: "everything feel very much empty"): the main way of regions 1 to 3 filled by turns dense and quiet, twenty things (deck 11's buffet with its stalls among them), a checkpoint and two checks, about 225 generations more | The user's word; the design session's audits | Large | About 80 (the design session's guess) |
+| 11 (§7f) | The empty stretches: sixteen obstacles on the walks where nothing can catch her, twelve of them things already built, placed anew; six ends given a purpose, so that every long run has both; the rule "nothing is used twice" dropped (added 2026-11-21, two rounds). **Both rounds built 2026-11-28. A third round planned 2026-11-28: decks 5 and 4 filled and approved by 2026-11-30; the fill for the whole ship approved 2026-11-30 (§7f's last subsection: some forty things more, seven lamps, about 820 generations; and, the measure's new walks looked at the same day, eight things more, five placements on the balcony rows, a hammock and a tangerine moved, about 220 generations; and on 2026-12-02, deck 6 forward of the trunk and the other floors the walks had missed, fourteen things more, a checkpoint, two mends and a placeholder, about 250 to 300 generations), not built** (the user's play from the start to near-catch 3: "everything feel very much empty"): the main way of regions 1 to 3 filled by turns dense and quiet, twenty things (deck 11's buffet with its stalls among them), a checkpoint and two checks, about 225 generations more | The user's word; the design session's audits | Large | About 80 (the design session's guess) |
 | 12 (§7g) | "Washie, washie, happy, happy!": the crewman with the sanitizer at the Garden Café's door by the aft lifts (deck 11), the user's and his wife's own joke: a first meeting that cannot be missed, their duet, foamy paw prints past him, a tangerine washed and tossed back, the song stuck in her head (added 2026-11-21) | The user's word | Medium | About 25 to 30 (the design session's guess) |
 | 13 (§7h) | **Built 2026-11-25, in the balconies' remake (`docs/balconies-remake-log.md`).** The balconies' doors: the five ajar balcony doors (decks 8 to 10, region 7) do not look like doors at all; made to read as doors (added 2026-11-23) | The user's word | Small to medium | A few (a picture of a balcony door) |
 | 14 (§7i) | What is still drawn in code, generated: first the last three rooms (the lifeboat's inside generated without its portholes, they pasted back; **built 2026-11-25**), then the small placeholder props, the bubbles' pictograms, the venues' furniture and fittings, the decks' walls and carpets, and last the architecture (added 2026-11-25) | The user's word; the building session's survey of the code | Large | About 3,100 with fixes (the building session's estimate from its history), the architecture's 450 of it last and the least certain |
@@ -1082,7 +1082,7 @@ front of the glass) and for the promenade's aft end (closed off); the first roun
 the flares, and deck 8 forward (home); by the design session's judgment the Library, the theatre's aisle before the
 stage's scene, deck 9's officers' corridor and deck 6's forward cabins, where the robot's ride is the play.~~ (The
 first round's; the second round fills them, but for the Library, which lies inside deck 6's run with the fog and the
-crowd, and deck 6's forward cabins, where the robot is the obstacle.) No more sprinklers, swinging doors or standing
+crowd, and deck 6's forward cabins, where the robot is the obstacle. **Filled since 2026-12-02: this part's last subsection, "Deck 6 forward of the trunk".**) No more sprinklers, swinging doors or standing
 carts: there are five, six and nine.
 
 **The order:** 1 to 7, then 8, then 9; then 11 to 13, 15, 16 and P3 to P6 (lines of data); then P2, P1, 14; 10 last.
@@ -1617,7 +1617,7 @@ the step's look, as always. "As its row" is this round's table above.
 
 | # | Where | What | Its kind (the code reused) | With a load | A hit |
 |---|---|---|---|---|---|
-| **Deck 6** (**BUILT 2026-12-02** from the approved preview, merged; the user's twelve issues D1 to D12 one at a time, D1 to D5 approved and merged, D6 to D8 approved and merged, D9 approved and merged, D10 to the Design session, D11 approved (on `fill-ship`), D12 answered (the detour kept); all twelve answered, deck 6 waits for the user's word: `docs/part-11-round-3-log.md`, "Step 5: the user's issues from their play of deck 6") | | | | | |
+| **Deck 6** (**BUILT 2026-12-02** from the approved preview, merged; the user's twelve issues D1 to D12 one at a time, D1 to D5 approved and merged, D6 to D8 approved and merged, D9 approved and merged, D10 to the Design session (**planned and approved 2026-12-02: "Deck 6 forward of the trunk" below; M1, M2, 80 to 87, L10 and the robot join this step, which is not closed until they are built**), D11 approved (on `fill-ship`), D12 answered (the detour kept); all twelve answered, deck 6 waits for the user's word: `docs/part-11-round-3-log.md`, "Step 5: the user's issues from their play of deck 6") | | | | | |
 | L3 | Deck 6, 125.2 m | **A lamp over the midships trunk's door** ("Ok"): she arrives by it, and a bounce on her way to the Library sends her back down to deck 4 or 5 | `CHECKPOINTS`, `trunk:midships` | | |
 | 28 | Deck 6, 129.6 m | As its row | | | |
 | G (added, built) | Deck 6, the Windjammer, 142.0 to 145.3 m | **The blues guitarist** (the user, 2026-12-01: "In the Windjammer bar, let's add a guitar player"; electric, "Middle-aged bald man, playing hard blues solos"; "Between bar and sofa"): every 6 s his lean back into a solo, then its blast along the floor forward of him: she is blown back (31, her new gag); his cable's floor run trips her (30); she passes in front of him. His audience in the armchairs and on the sofa; the bar and its stools 0.5 m forward. **Built, played and approved 2026-12-01**; placed by the user in the editor | `QUEUES` `haz_guitar_6`, `BLASTS` (`Blaster`) | None comes here | 31, 30 |
@@ -1664,7 +1664,7 @@ the step's look, as always. "As its row" is this round's table above.
 
 **Through the six checks at their steps.** Expected to become obstacles: the model ship's guest (deck 6, 148.3 m; he
 loses his heart at the cry, as the lady in the robe did), the lady with the bags (deck 8's atrium, 84.2 to 90.4 m), the
-two sunbathers by the first pool (deck 11, about 116 and 118 m: a jump over each, as the old lady's sunbed), the two
+two sunbathers by the first pool (deck 11, about 116 and 118 m: a jump over each, as the old lady's sunbed; **2026-12-02: they lie on the cocktail's way by the midship stairs, and a loaded hop does not clear a sunbed: "Deck 6 forward of the trunk" below**), the two
 officers on their rounds (decks 9 and 10, 54 to 70 m, each stopping at a door with his clipboard; deck 10's round is
 cut from 50 m, so that her ride on the night watch's tray does not end in him), **and since 2026-11-30 the man with
 the deck plan (deck 9's atrium, 104.7 m) and the man photographing the dome (deck 10's atrium, 86.6 m; expected to
@@ -1685,7 +1685,7 @@ swims and slides there) and the chapel's lobby (two doors she uses, no floor bet
 the machine; Washie's 185 to 194 m; the Spinnaker's balcony (she is seen through the windscreen's glass); within 5.5 m
 of every lot of trays (her ride), and deck 8 midships' 21 m that the steward fills with his cart; **and since
 2026-11-30 the boat walkway's floor behind its boats (about 54 of its 131 m: they hang in front of her and nothing
-there would be seen) and the promenade's two walled ends (100 to 116 m, and aft of the rope at 211.7 m).**
+there would be seen) and the promenade's two walled ends (100 to 116 m, and aft of the rope at 211.7 m).** **Since 2026-12-02 also deck 6's 8 m at the glass lift (88.2 to 96.2 m: Bumbot's glimpse there), and the stretches listed as left in "Deck 6 forward of the trunk" below, each open to change at its step.**
 
 **Every corridor end, and what it holds.**
 
@@ -1706,7 +1706,8 @@ there would be seen) and the promenade's two walled ends (100 to 116 m, and aft 
 | The balcony rows' ends | A photo slot (deck 8 forward), tangerines (decks 8 and 9 aft), his sleep mask (deck 10 forward), the locked-out guest (deck 10 aft) |
 | **Deck 9's balcony row forward** | **Nothing until 2026-11-30: one of the piñata's three tangerines, T** |
 | The promenade aft | The ladder; the rest roped off |
-| **The promenade forward** | **Not looked at yet:** deck 6's step |
+| **The promenade forward** | The binoculars on the sill and the Gdański Klub Morsów's badge (deck 6's step, built 2026-12-02) |
+| **Deck 7's atrium walk** (a dead end in region 2) | **Nothing until 2026-12-02: one plaque she reads close, 90, its words the user's** |
 
 **The order.** (1) **The tools and the mend:** the layering check (`tools/check_layers.py`: **built the same day by the Implementation session on its branch `deck4`, `2d498eb7` to `22f4732e`: the whole ship lists nothing, approved in play; merged to `main` together with this plan on 2026-11-30**); **the
 housekeeper built once** (found 2026-11-30: `tools/build_world.py` loops over `HURRIES` twice, lines 350 and 356,
@@ -1716,7 +1717,7 @@ with `f997fa84`, from the old patch file that ran a second time; her "splits in 
 likely this; the user: "Mend; no tangerine reaction"); the map's build refuses an id that appears twice;
 `tools/check_corridors.py` gains the outside routes (the promenade, the boat walkway, the balconies), Champs (deck 12,
 82 to 110 m) and the atriums of decks 8 to 10, and their numbers are brought to the user. **Step (1) done 2026-11-30** (the housekeeper once, "all good" in the game; the build refuses a doubled id; the measure's numbers: Champs 28 m, nothing, 28 m bare (with the planned fan 15.4 m); the atriums of decks 8 to 10, 108 m, nothing (the lady with the bags is in the plan's text, not in its measured file); the promenade 131 m, the jogger alone (116 to 211 m); the boat walkway 131 m, two gulls and the drill, 62.8 m bare from 100 m and 38.8 m after; the balcony rows 546 m, 12 hits and 5 in her way, six gaps over 26 m, the longest 93.2 m on deck 10 (the gusts blow along the whole rows, not counted); one new note outside (the jogger past the bell gull's pickup); with the plan's things NEW 0; with the Design session). (2) Deck 6. (3) Deck 7.
-(4) Deck 9's corridor and deck 8. (5) Deck 11. (6) The hallways. (7) Deck 12. (8) The bow's decks. (9) The close. **The Implementation session builds** (the user, 2026-11-30: "Implementation session is the one to build"). **Since the measure's new walks were looked at (below): deck 6's step takes the promenade's three (75 to 77); deck 7's, the boat walkway's box and the hammock (78, H); the hallways', the three atriums (72 to 74 and their three people through the six checks), the balcony rows' five (79) and the tangerine (T).**
+(4) Deck 9's corridor and deck 8. (5) Deck 11. (6) The hallways. (7) Deck 12. (8) The bow's decks. (9) The close. **The Implementation session builds** (the user, 2026-11-30: "Implementation session is the one to build"). **Since the measure's new walks were looked at (below): deck 6's step takes the promenade's three (75 to 77); deck 7's, the boat walkway's box and the hammock (78, H); the hallways', the three atriums (72 to 74 and their three people through the six checks), the balcony rows' five (79) and the tangerine (T).** **Since 2026-12-02 ("Deck 6 forward of the trunk" below): deck 6's step is not closed until its forward part is built: the tag kids' mend (M1) and the pills' test (M2) first, then 80 to 87, L10 and the robot; deck 7's step takes 88 to 93; the bow's step takes deck 9's robot and the placeholder.**
 
 **Measured as if built** (`python tools/check_corridors.py --plan docs/part-11-round-3/whole-ship-plan.json`): no
 fault. A thing every 8 m on deck 6 from the trunk to the Library; every 10 m on deck 7, on deck 9's corridor, on deck
@@ -1724,7 +1725,7 @@ fault. A thing every 8 m on deck 6 from the trunk to the Library; every 10 m on 
 floors above. **With the things of 2026-11-30's update in the file:** no fault; Champs 11.8 m and 14.2 m free either
 side of the fan; in each atrium nothing free for more than 12.5 m; on the promenade nothing for more than 13 m between
 its doors, its ladder and its things; on the boat walkway 7.9 m in view either side of the box; on the balcony rows
-nothing for more than 24.1 m (ten balconies are 26) between its things and its places.
+nothing for more than 24.1 m (ten balconies are 26) between its things and its places. **With the rows of 2026-12-02 in the file: no fault; they lie on floor the measure does not walk, and the user's play is its measure.**
 
 **The method gains** (`docs/fill-method.md`): a rough moving on the game's own screen before any art for a new person
 or gag; a pair played as a pair; at each preview the lamps along the walk and where each new hit sends her; every new
@@ -1736,7 +1737,7 @@ beta. Acceptable". **A lean to know:** about half of everything new is a person 
 us: that is what lets loads by. **With the update of 2026-11-30 (below): about 220 generations more, about 1,040 in
 all, and a day and a half more, taken from the beta** (the three atriums' new people and the roll about 95, the
 promenade's three about 90, the occupied balcony's picture about 10, the hammock's clip of her about 20; the
-walkway's box and the rows' gulls and lines none).
+walkway's box and the rows' gulls and lines none). **With the part of 2026-12-02 (below): about 250 to 300 generations and about three days more.**
 
 **The measure's new walks, looked at (the user, 2026-11-30; approved, nothing of it built).** "The implementation session
 took the measurements. They are on the latest main. Inspect them and see if our latest plan needs any updating." The
@@ -1783,6 +1784,117 @@ is not what the walkway's forward end holds, as this section's table of ends had
 whose legs are not walked one after another (the balcony rows, the atriums) adds the gap at one leg's end to the gap at
 the next one's start; a mover's lap counts as floor in her way for its whole length (the jogger); deck 8's balcony row
 is walked from 63 m, where it begins at 73.3 m; the promenade is walked to 231 m, where the rope stands at 211.7 m.
+
+**Deck 6 forward of the trunk, and the floors the walks missed (the user, 2026-12-02; approved, nothing of it built).**
+After playing deck 6 as built: "Starting with the DJ's machine, and to the left/forward until the very end, the deck is
+completely empty! Doesn't the plan cover it at all?" (their D10, "very significant"); and to the Design session: "What I
+cannot understand, is how we still have a huge empty stretch on deck 6 after all of the rounds that we did on the fill
+plan. Even based on already looking good and approved decks 4 and 5." The analysis, the proposal, the user's answers and
+the checks are in `docs/part-11-round-3-log.md` ("Deck 6 forward of the trunk"); its pictures and scripts in
+`docs/part-11-round-3/deck6-forward/`. To the analysis: "1. Good 2. Good 3. No need for any tool, plan the empty spaces filling, based on
+what works well, how it was approved and what and why was not approved. I will be the tool walking and playing the
+decks. Any other empty stretches, not covered by our fill plan: let's also plan those now." While it was planned: "I
+have to approve the plan updates, before they go in". To the proposal's seven questions: "1. Ok 2. Move apart and become
+obstacles. 3. Ok, and he also bounces her. So does the other robot (I think we have two) 4. B 5. No, plan a placeholder
+there, I will fill it when we're implementing that part 6. Ok, but those could change when we're implementing 7. No.
+Please check that all the deliveries are still doable with this plan, and no other necessary route is broken". To the
+check: "Add the two faults to the plan as well. Approved."
+
+**How it was missed.** Each round defined its own ground, and deck 6 forward of the midships trunk (20 to 125 m) lay
+outside all four:
+
+| Round | Its ground | Deck 6 forward of the trunk |
+|---|---|---|
+| The first (2026-11-21) | Long runs with nothing that can catch her | Seen ("184 m with nothing that can catch her"). It got one thing, the fog machine; the cabins were left to the robot by the design session's judgment |
+| The second (2026-11-21) | Runs of thirty metres or more between stairs | Cut at the stairs: forward of them the robot counted as the obstacle; the atrium walk between them is 20 m, so no run; aft of them the fog machine counted |
+| The third (2026-11-28) | "The way she must walk" in regions 1 to 3 | That way begins at the trunk's door (125.2 m) and goes aft; the measure's walks were written to it and have begun deck 6 there since |
+| The whole ship (2026-11-30) | Every walk of the measure | The plan went through the measure's walks, not through the decks. It said "no floor is left empty"; deck 6's forward 105 m is among neither its things nor its bare floors. What the measure had not walked was named from memory (Champs, the atriums of decks 8 to 10, the outside), and deck 6 was shot only from 122 m aft |
+
+Subtracted from the decks (2026-12-02; `walks_against_floor.py`, `floor-ledger-before.png`), the measure's walks leave
+about 380 m of 2,040 m of inside floor in no walk: deck 6's 105 m; deck 7's 44 m (74 to 118 m) and 55 m (aft of 199 m);
+deck 5's 59 m forward, furnished since the first build; the stairs' lobbies of decks 8 to 12; the mooring deck, the
+bridge. Decks 4 and 5 are whole because the user's play found deck 4 empty "both directions" and deck 5's forward cabins
+carry the game's first gags, not because the plan covered them.
+
+**What replaces it. No tool** ("I will be the tool walking and playing the decks"). **A deck is planned and looked at
+from its first metre to its last:** every metre a thing, a bare floor with its reason written here, or a gap to fill. A
+mover's lane is not filled floor (the robot waited at the bow end of its 35 m; the user met nothing). A free stretch is
+measured as she walks it, through the stairs' lobbies and across the measure's walks (`docs/fill-method.md`, part 2 and
+rows 45 to 48).
+
+**What it is built on** (the record of decks 4 to 6, as the user asked). Approved without a fight: people at work whose
+doing crosses her lane with a tell (the electrician, the dust, the pasta flame, the hose); walkers with a reason at each
+stop (the stewards at their doors, the people at pictures, the usher); a runner between two stops (the housekeeper);
+things with their cause beside them (the boy's car, the guitarist's cable); the user's own additions. Turned down: plain
+boxes as the answer to "boring"; people who only stand in a line; ideas that died once seen moving (the plumber, the
+officer's door); what a side view cannot show; a round that crosses another act (the barmaid); a look-out as an end's
+reward. So each empty room gets one act that belongs to it, from a mechanism already approved; at most one plain hop in
+three; each new person first shown moving as a rough.
+
+**The things** (each at its place on the game's own strips: `docs/part-11-round-3/deck6-forward/proposal-deck6-forward.png`,
+`proposal-deck7-atrium.png`, `proposal-deck7-balcony.png`, `proposal-deck9-officers.png`; metres set against what is
+drawn there at the step's look, as always). No load comes to any of these floors (the check below).
+
+| # | Where | What | Its kind (the code reused) | A hit |
+|---|---|---|---|---|
+| **Deck 6 forward of the trunk** (deck 6's step: the deck is not closed until this is built) | | | | |
+| M1 | Deck 6, 41 to 45 m, under deck 7's Splash Academy | **First, a mend: deck 7's tag kids meet her only on their own deck** ("Add the two faults to the plan as well"). A jump on deck 6 under their game (deck 7, 41.3 to 44.6 m) plays their tag gag (27): `Tag` asks only that she is not over their heads (`her.y > d.y - TAG.clear`), and a jump from the deck below is within the 100 px that count as their deck (`inPlay`). In the game as built; found 2026-12-02 by a sweep over the robot: 6 hits in 373 jumps along deck 6 forward of the fog, none on this part's other floors (`jump_probe.py`). The painting's fault of 2026-12-01, mended then for the painting only. Row 87 and the robot's lane lie exactly there. **With it the rest of its kind is looked for:** the hit tests that ask one side only (candidates, from the code: `src/world/hazards.js` 115 and 349, `src/world/movers.js` 2000, 2106 and 3405), each tried with a jump on the deck below; what is found in an approved thing is shown to the user before it is mended | `Tag` in `src/world/splash.js`, as `GalleryPainting` was mended | |
+| M2 | Deck 6, the theatre's aisle, 221 to 224.5 m | **The pills' test waits for the cup** (the second fault). `loads.pills` hops the rolling cup (61) the moment it is within 40 px ahead of her, whichever way it rolls; rolling away from her it catches her as she lands, and the test fails about one run in four (2026-12-02, six at a time: hit 25b at 221.7 m). The delivery itself holds: the cup set at twelve places of its roll, 9 of 12 get by the test's way and 12 of 12 when she waits short of its lane until it rolls at her (`pills_cup.py`). The test waits for the cup to come at her, as `loads.aft` waits for the vacuum; nothing in the game changes | `scenario_loads__pills` in `tools/playtest.py` | |
+| 80 | Deck 6, Bliss, 115.7 m, between the cocktail table's stool and the speaker's stand | **The DJ's flight case**: the case made for the aisle (30) and kept ("Keep it for some other location"), `assets/source/things/tries/deck6/case.png`, 28 x 16 px. A hop, or a step onto it. The dance floor's spot (117.2 m) is 0.5 m clear of it, the trunk's door (118.2 m) 2.2 m | `SOLIDS` | None |
+| 81 | Deck 6, the atrium walk, 97.2 to 101.2 m, aft of the staircase's foot | **The Photo Studio's Viking** ("Ok"): a crewman in costume for the passengers' photos. He marches a few steps with his shield and foam axe, then strikes a pose facing us at his photo sign, out of her way; marching, he bounces her; he eats a tangerine | `QUEUES` `browse`, `bounce` | The bounce (10f) |
+| 82 | Deck 6, the atrium walk, 84.3 m | **The couple at the rail are in her way** ("Move apart and become obstacles", read, said so to the user and approved so, as the proposal's first way): 24 px apart, one hop over the two, as Restaurant Reservations' pair on deck 5. Where they stand, 44 px apart, they are a wall (1 of 20 take-offs: why the user kept them as they were on 2026-12-01). Tried 2026-12-02: 12 of 17 take-offs clear the two each way, 40 to 84 px short (`couple_tryout.py`; 3 m apart as two hops, 19 of 25 pairs, was tried too). Each eats a tangerine (their clips of deck 5). From the lunch on, as they stand there today | `QUEUES` `stand`, `over` 30, `reach` 4, as `haz_talk_5` | The bounce |
+| L10 | Deck 6, the Internet Cafe's aft wall, about 73 m (the fern moves) | **A checkpoint**: a hit in the cabins comes back here, not at the trunk 50 to 100 m aft. Its door set against the wall at the step's look; a mock-up first if it is of a new kind | `CHECKPOINTS` | |
+| 83 | Deck 6, the Internet Cafe, 65.6 to 70.9 m | **The computer technician on a wheeled office chair.** He pushes off and rolls between a computer (the forward desk, whose empty chair he replaces) and the printer; at each he works with his back to us, out of her way; rolling, he is fast. A hop clears him. He eats a tangerine while he works | A runner between two stops (`Hurry`'s kind), seated on the cafe's own chair as the surfer is | The running kind's: head-on the spin (9a), at her back the shove (9c), into his back the bounce (9d) |
+| 84 | Deck 6, the cafe's printer, 70.6 to 72.6 m | **Toner.** Each time he thumps the jammed printer (his raised fist, its shake and red light: the tell) it coughs a black cloud across her lane for a second. A pair with 83: the cloud while he is at the printer, the lane free while he types | `FOG`'s kind with a person as its tell, the cloud by rule in the soot's greys | Sooty, blinking, a cough (19, built) |
+| 85 | Deck 6, the cabins, 59.7 m; the cabin door at 60.9 m ajar | **A pillow on the floor** outside a cabin door left ajar: the sleepwalker's. A hop; the game's own pillows and ajar door | `SOLIDS`; `door-cabin-ajar-bg` | None |
+| 86 | Deck 6, the cabins, 51.5 to 58 m | **The sleepwalker**: pyjamas, a nightcap, arms out, shuffling to and fro. He bounces her; her cry wakes him: he starts, yawns and stands aside; a tangerine he eats in his sleep. The maid's open door (48.9 m) is 2.6 m forward of his round | `QUEUES` `roam`, `bounce`, as deck 5's husband | The bounce |
+| 87 | Deck 6, the sticker door, 40.9 to 42.9 m | **A water pistol.** The door opens a little, a giggle, a small hand, then a jet along the corridor for 1.2 s, about every 4.5 s. She waits for the lull, or rides over it on the robot: the jet is set lower than the robot's top (49 px) | A sprinkler's kind from a door, the jet by rule as the kid's on deck 11 | Soaked (16, built) |
+| The robots | Deck 6, 24.6 to 46 m (`haz_robot`); deck 9, 30.5 to 50 m (`haz_robot_9`) | **Both delivery robots bounce her** ("Ok, and he also bounces her. So does the other robot"): run into, the bounce and her checkpoint; she still hops onto its top and rides. **Deck 6's** runs to 46 m (it ran to 60 m: the sleepwalker and the maid's door have that floor now) and sets off toward her as soon as she is in its corridor: built, it waits at the bow end until she is within 900 px, which is why the user never met it. Tried as built: her hop gets by it from 8 of 9 take-offs going aft and 7 of 9 going forward. The end keeps its tangerine on the hose cabinet (26.9 m) | `Robot` in `src/world/movers.js` | The bounce |
+| **Deck 7** (deck 7's step) | | | | |
+| 88 | Deck 7, Magnum's, 110.9 to 112.4 m, forward of the bar's stools | **The champagne cork.** As she comes, the barman behind his bar shakes a bottle (the tell); the cork flies over the stools and lands forward of the bar, foam at the bottle. It answers her coming, as the flares do, with a lull after | The flares' timing, the pillow fight's lob | "Bonk!", the built dizzy sit |
+| 89 | Deck 7, the atrium's two plaque walls, 83 to 86.5 m and 97 to 100.5 m | **The two who stand at the plaques** (`amb_couple_7_her`, `amb_couple_7_him`, backs to us today) each walk a wall and stop at a plaque with their back to us, out of her way; walking, they bounce her; each eats a tangerine. The carpet fitter (87.9 m, until region 4) stays as he is, through the six checks at the step | `QUEUES` `browse`, `bounce`, as the gallery's three | The bounce |
+| 90 | Deck 7, the forward plaque wall | **One plaque she reads close** (the atrium is a dead end in region 2 with nothing to find; of three ways, "B"): E at it, its close-up. **Its words and its picture are the user's, given at the step** | A quirk; `world.closeup` | |
+| 91 | Deck 7, the Stardust balcony, 208.5 to 216.5 m | **An ice-cream seller** with a tray on a strap walks the aisle and stops at two rows where someone sits, his back to us, handing a cone; walking, he bounces her; his hands are full: at a tangerine he turns his back. The lighting booth's door (206.1 m) is 2.4 m forward of his round | `QUEUES` `browse`, as the usher, the seats at his stops never dealt empty | The bounce |
+| 92 | Deck 7, the balcony, 219.6 m, in front of the little girl | **A dropped scoop** from his tray. Stepped on, she slips; a hop clears it | `SPILLS`, as the ice swan's puddle | The slip (1) |
+| 93 | Deck 7, the balcony, 228.3 m | **The lighting man** stands in the aisle looking up at his rig, a clipboard in his hand. He bounces her; a hop clears him; he eats a tangerine. After near-catch 3 the lamp he was checking swings 2 m forward of him (223.1 to 226.4 m, built): the two are then met together, and are tried so (the six checks' second) | `QUEUES` `stand`, as the host and the photographer | The bounce |
+| **Deck 9** (the bow's step) | | | | |
+| P | Deck 9, the officers' corridor, 30 to 54 m | **A placeholder.** The corridor between the captain's door and the officer's round holds only the robot. The proposal's robot spilling the officers' coffee at two doors was not taken: "No, plan a placeholder there, I will fill it when we're implementing that part". One thing here, the user's to say at the bow's step. Its robot bounces her (above) | | |
+
+**Left as they are, each open to change at its step** ("Ok, but those could change when we're implementing"). Looked at
+in the game on 2026-12-02 (I had first given them to the user as "nine stretches of 16 to 26 m" from the data alone):
+each is a stairs' lobby she arrives by with a door she has business at, or a scene's own floor; the longest free
+stretch among them is 17.8 m, where deck 4's approved lobby is 15.9 m. Deck 6: the glass lift's 8 m (88.2 to 96.2 m:
+Bumbot rides the lift up as she comes within 4 m, and nothing stands in that picture), the midship and forward stairs'
+lobbies, the foyer (195 to 212 m: the stairs she arrives by, the checkpoint). Deck 7: the Arcade and the aft stairs'
+lobby (the approved breath with its checkpoint), the forward lobby (the walk home passes it). Deck 8: 101 to 125 m (the
+vase's door 8215) and 187 to 205 m (the vase's stand). Deck 9: 105 to 121 m (the linen room's door, the trunk she
+arrives by and its checkpoint) and 189 to 208 m (the pantry's checkpoint, the pillows' cart). Deck 10: 181 to 205 m (the
+tea's door 10230). Deck 11: 64 to 90 m (two walks out of the one lobby she arrives by) and the spa's reception and
+massage room (29.5 to 47 m: her massage is the play there). Deck 12: either side of Champs' fan (the wedding planner at
+83.2 m, his handheld at 97.9 m; the user saw those numbers on 2026-11-30). Deck 3's crew corridor (the first screen, its
+two hints); the mooring deck and deck 11's bow tip (the finale's); the bridge (near-catch 6).
+
+**Checked: every delivery and every necessary way** ("Please check that all the deliveries are still doable with this
+plan, and no other necessary route is broken"; 2026-12-02). 27 ways listed (`routes.py`): each region's way in, the
+lunch by its three stairs, the pills, the cone, the canister, the cocktail by both stairs, the coffee, the cake, the
+vase, the tea, the pillows, the walk home with Bumbot: none of this part's rows is on any of them. The way into region 4
+is the crew trunk's door in Bliss (118.2 m): from the stage she meets nothing new before it; from the bow side only the
+case, a plain hop. On the game as built, the 22 cases that carry the loads and walk Bumbot home (`loads` and its cases,
+`deliveries`, `region6`, `region8`, `region9`, `finale`): 21 pass, `loads.pills` fails for M2's reason. The measure with
+these rows in `docs/part-11-round-3/whole-ship-plan.json`: no fault (nothing on a near-catch's floor, nothing within a
+ride). **Every new thing is tried with her jumping on the deck below it** (M1).
+
+**For deck 11's step, found by the same check:** the two sunbathers (115.9 and 117.6 m), expected to become obstacles
+"as the old lady's sunbed", lie on the cocktail's way by the midship stairs, the way `region8` carries it. A loaded hop
+is 24 px, a sunbed 36. The cocktail keeps its aft way; the six checks' fourth decides whether they stay as they are.
+
+**Kept for another place still:** the band's cymbal (`assets/source/things/tries/deck6/cymbal.png`): none of these rooms
+has a drummer.
+
+**The cost, a guess:** six new people (the Viking, the technician, the sleepwalker, the hand with the pistol, the seller,
+the lighting man), clips for the two at the plaques and Magnum's barman (the rail couple's exist), the rest by rule or
+from pictures the game has: about 250 to 300 generations and about three days more of building. Decks 4 to 6 cost
+roughly twice their guesses.
 
 ## 7g. Part 12: "Washie, washie, happy, happy!" (medium; about 25 to 30 generations, a guess; added 2026-11-21)
 
