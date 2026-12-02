@@ -1156,7 +1156,8 @@ READERS = {"haz_reader_6": dict(at=170.8, period=6.0, peak=0.5, to=177.0, lie=1.
 # 13: the binoculars on the sill of the promenade's enclosed forward end's first window bay (the user, 2026-12-01:
 # "Binoculars on a ledge"; 2026-12-02: "Place the binoculars on the windowsill at roughly 101m", "Shift the binoculars
 # 1 px down"): E, she looks through them, the view through them close (`view`, a close-up). (m, px up the sill.)
-BINOCULARS = {"look_binoc_6": dict(at=101.2, up=29, view="binocular-view")}
+# (Its view: the Gdańsk winter swimmers, the user's D5 of 2026-12-02, src/world/binoculars.js.)
+BINOCULARS = {"look_binoc_6": dict(at=101.2, up=29)}
 SIEGES = {"haz_pillows_4": dict(deck=4, who=["pj_boy", "pj_girl"], at=[151.6, 155.6],
                                 release={"pj_boy": [11, 17, 34], "pj_girl": [12, 17, 35]}, peak=80, flight=1.3, lie=13, lieUp=4,
                                 pillow="pj-pillow", clear=(152.0, 152.5))}

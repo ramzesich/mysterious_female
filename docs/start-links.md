@@ -84,7 +84,7 @@ new one added there should be added here too.
 | `guitar6`: deck 6, the Windjammer, 5 m forward of the blues guitarist (walk aft: his solo's blast every 6 s, 31; his cable aft of him, 30; his audience) | <http://localhost:8000/?play&at=guitar6> |
 | `fill6`: deck 6 at the midships trunk's door and its lamp (L3); walk aft: the shop's towel basket, the photographer, the Windjammer, the model ship's guest, the gallery's three, the Library's cleaner and her dust (32), the step stool, the returned books and the assistant (part 11's third round, step 5) | <http://localhost:8000/?play&at=fill6> |
 | `aisle6`: deck 6, the theatre's foyer by its door; walk aft down the aisle: the usher, the rolling cup, the two popcorn guests | <http://localhost:8000/?play&at=aisle6> |
-| `prom6`: the promenade's forward end by the binoculars on the sill (E); walk aft: the deckhand's water, the reader's sheet, the power walkers | <http://localhost:8000/?play&at=prom6> |
+| `prom6`: the promenade's forward end by the binoculars on the sill (1 m forward; E: the Gdańsk winter swimmers, the arrows or a stick look round; the first look gives the club's badge); walk aft: the deckhand's water, the reader's sheet, the power walkers | <http://localhost:8000/?play&at=prom6> |
 
 ## Deck 7
 

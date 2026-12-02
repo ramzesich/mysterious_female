@@ -788,9 +788,12 @@ export const GAGS = {
     // Her trip over his cable (30): her feet kept on the spot as she falls forward (src/world/movers.js `TRIP_FEET`).
     cableTrip: { holdMs: 0, dazedMs: 1600 },
     blast: { holdMs: 200, dazedMs: 1600, back: 40, sits: { 'gag-blast': [11, 3], 'her-dazed-sit-plain': [0, 3] } },
-    // Her coughing fit in the dust (32): standing, 1 px under her foot as her own picture (`PLAYER.sink`), then faded out
-    // over `fadeMs` (the approved preview's four frames) and her checkpoint.
-    cough: { holdMs: 0, fadeMs: 440, sounds: { 'gag-cough': { 2: 'herCough', 6: 'herCough', 10: 'herCough' } } },
+    // Her coughing fit in the dust (32): standing, 1 px under her foot as her own picture (`PLAYER.sink`), then her
+    // checkpoint, her last frame held through the screen's fade as every gag's is; no word over her (`wordless`: the user,
+    // 2026-12-02, D4: "remove the bubble, the animation itself should be convincing", and "She doesn't vanish from the
+    // screen": the preview's fade-out of her picture is gone).
+    // (Its last cough played twice: the clip's frames 0 to 13, then 8 to 13 again, its sound again at the 16th.)
+    cough: { holdMs: 0, wordless: true, sounds: { 'gag-cough': { 2: 'herCough', 6: 'herCough', 10: 'herCough', 16: 'herCough' } } },
     shock: { holdMs: 200, dazedMs: 1600, sits: { 'gag-shock': [14, 3], 'gag-shock-dazed': [0, 3] }, sounds: { 'gag-shock': { 2: 'yelp' } } },
     flare: { holdMs: 1000, slideMs: 260, back: 44, coverMs: 360, clearMs: 600, holdSootMs: 300, coughAtMs: 330 },
     // A funnel gull's swoop on the stairway (21): from the step's corner nearest her she sits down hard,

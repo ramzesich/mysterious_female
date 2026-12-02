@@ -380,7 +380,7 @@ def build_world():
         ents.append(dict(kind="reader", id=rid, x=B.exact_x(r["at"]), y=B.floor_y(6), route=OUTSIDE, period=r["period"],
                          peak=r["peak"], to=B.exact_x(r["to"]), lie=r["lie"]))
     for bid, bn in BINOCULARS.items():
-        ents.append(dict(kind="binoculars", id=bid, x=B.exact_x(bn["at"]), y=B.floor_y(6), route=OUTSIDE, up=bn["up"], view=bn["view"]))
+        ents.append(dict(kind="binoculars", id=bid, x=B.exact_x(bn["at"]), y=B.floor_y(6), route=OUTSIDE, up=bn["up"]))
     # (Deck 4's fill, 44: the pillow fight, Splash Academy's lob between two doorways, src/world/splash.js.)
     for sid, sg in SIEGES.items():
         xs = [B.exact_x(m) for m in sg["at"]]

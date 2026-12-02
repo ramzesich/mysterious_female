@@ -79,6 +79,8 @@ export class Controls {
             state[name + 'Pressed'] = state[name] && !this.prev[name];
             state[name + 'Released'] = !state[name] && !!this.prev[name];
         }
+        // The right stick as it is (the binoculars' view turns by either stick: src/world/binoculars.js).
+        state.stick2 = pad?.rightStick ? { x: pad.rightStick.x, y: pad.rightStick.y } : { x: 0, y: 0 };
         this.prev = held;
         this.state = state;
         return state;

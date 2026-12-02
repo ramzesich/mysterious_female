@@ -6239,6 +6239,23 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Deck 6's step (5): the user's issues from their play, D1 to D5 (2026-12-02, branch `fill-ship`, merged to `main`)
+
+- The user's twelve issues recorded word for word with their screenshots (`docs/part-11-round-3-log.md`, D1 to D12), and
+  worked one at a time, each approved before the next. **D1**: the atrium's walkways drew 14 of their slab's 16 px and
+  the sea showed in a strip under them: their front reaches the slab's foot (decks 6 to 9; deck 12's walk unchanged).
+  **D2/D3**: the ropes on the flights from deck 5 to 6 are the game's own rule (roped both ways until region 3; their deck
+  6 end stands where the open flight up starts): left as it is. **D4**: her coughing fit in the dust no longer fades her
+  out before the respawn (her last frame stays through the fade, as every gag's), no word over her (`wordless`), its last
+  cough once more (2.2 s). **D5**: the binoculars show the user's idea, the Gdański Klub Morsów (the Gdańsk winter
+  swimmers) taking a plunge off a Baltic beach: a black screen and two circles, 2x close with pixels at the game's size,
+  five swimmers in the club's blue knitted caps with white pompoms (two waving over their heads, two dunking, one
+  splashing), the picture swaying, the arrows or either stick turning it; the first look earns her the club's badge (from
+  the user's photo of her pin: its close-up with its lettering set by hand, then its icon at the HUD's top right with the
+  socks and the parasol); she stands behind the binoculars and faces us. 111 generations.
+- Kept as written: one fix commit asked for before; the user then asked for D1 to D5 committed and merged before a
+  compaction, the rest (D6 to D12) to follow.
+
 ## Deck 6's step (5): the build (2026-12-02, branch `fill-ship`, merged to `main`)
 
 - The rest of deck 6's preview approved over eight rounds (the user's 18 points), the guitarist's solo a shred, the

@@ -2822,12 +2822,15 @@ export class ShipScene extends Phaser.Scene {
         this.worldLayer.add([back, front]);
         (this.deckFronts ||= []).push({ deck: this.deckOfY(y), gfx: front });
 
-        // The walkway: its floor on top, its front with an edge, a light under it.
-        back.fillStyle(look.front, 1).fillRect(x0, y, x1 - x0, 12);
+        // The walkway: its floor on top, its front with an edge, a light under it. In the atrium the front and its light
+        // reach the deck's slab's foot (16 px under the floor, where the dim of the deck below begins): at 12 the sea
+        // showed in a strip between them (the user, 2026-12-02, D1).
+        const deep = style === 'atrium' ? 14 : 12;
+        back.fillStyle(look.front, 1).fillRect(x0, y, x1 - x0, deep);
         back.fillStyle(look.floor, 1).fillRect(x0, y, x1 - x0, 3);
         for (let px = x0 + 2; px < x1; px += 6) back.fillStyle(look.fleck, 1).fillRect(px, y + 1, 2, 1);
         back.fillStyle(look.edge, 1).fillRect(x0, y + 3, x1 - x0, 1);
-        if (look.light) back.fillStyle(look.light, 1).fillRect(x0, y + 12, x1 - x0, 2);
+        if (look.light) back.fillStyle(look.light, 1).fillRect(x0, y + deep, x1 - x0, 2);
         // The railing in front of it: glass panels between posts, a handrail along the top.
         const railTop = y - SIDEWALK.railHeight;
         front.fillStyle(0x8fd3ff, 0.22).fillRect(x0, railTop, x1 - x0, SIDEWALK.railHeight + PLAYER.sink);
@@ -5593,7 +5596,8 @@ export class ShipScene extends Phaser.Scene {
         this.scareFrom = { x: p.x, y: p.y };
         sfx.scare();
         rumble('bump');
-        this.alert.setText(fright(g.word ?? sc.word)).setVisible(true);
+        // (`wordless`: the gag says it by itself, no word over her: the dust's cough, 32.)
+        if (!g.wordless) this.alert.setText(fright(g.word ?? sc.word)).setVisible(true);
         this.script = null;
         p.setVisible(false);
         p.body.setVelocity(0, 0);
