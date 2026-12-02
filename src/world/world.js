@@ -174,23 +174,26 @@ export class World {
         // frame shall have the rays straight", the user) at three sizes (a dot, its arms one px, two px),
         // frame `turn * 3 + size`. Turned by its frames in eighth-turns, never by rotating the picture, which
         // left ragged pixels ("LCD traces").
-        if (!s.textures.exists('spark')) {
-            const c = s.textures.createCanvas('spark', 6 * 7, 7), ctx = c.getContext();
-            const W = '#ffffff', Y = '#fbff86';
-            // One arm's pixels at each turn, near to far (the other three arms are it turned by 90).
-            const ARMS = [[[1, 0], [2, 0]], [[1, 1], [2, 2]]];
-            for (let turn = 0; turn < 2; turn++) {
-                for (let size = 0; size < 3; size++) {
-                    const f = turn * 3 + size, px = (x, y, col) => { ctx.fillStyle = col; ctx.fillRect(f * 7 + 3 + x, 3 + y, 1, 1); };
-                    px(0, 0, W);
-                    ARMS[turn].slice(0, size).forEach(([x, y], d) => {
-                        const col = d === size - 1 ? Y : W;
-                        px(x, y, col); px(-y, x, col); px(-x, -y, col); px(y, -x, col);
-                    });
-                    c.add(f, 0, f * 7, 0, 7, 7);
+        // (`spark-dark`: the same in amber, for a glint against a light wall: the feather toy's on deck 4's cream
+        // wallpaper, the user, 2026-12-02.)
+        for (const [key, W, Y] of [['spark', '#ffffff', '#fbff86'], ['spark-dark', '#e8a020', '#b0641a']]) {
+            if (!s.textures.exists(key)) {
+                const c = s.textures.createCanvas(key, 6 * 7, 7), ctx = c.getContext();
+                // One arm's pixels at each turn, near to far (the other three arms are it turned by 90).
+                const ARMS = [[[1, 0], [2, 0]], [[1, 1], [2, 2]]];
+                for (let turn = 0; turn < 2; turn++) {
+                    for (let size = 0; size < 3; size++) {
+                        const f = turn * 3 + size, px = (x, y, col) => { ctx.fillStyle = col; ctx.fillRect(f * 7 + 3 + x, 3 + y, 1, 1); };
+                        px(0, 0, W);
+                        ARMS[turn].slice(0, size).forEach(([x, y], d) => {
+                            const col = d === size - 1 ? Y : W;
+                            px(x, y, col); px(-y, x, col); px(-x, -y, col); px(y, -x, col);
+                        });
+                        c.add(f, 0, f * 7, 0, 7, 7);
+                    }
                 }
+                c.refresh();
             }
-            c.refresh();
         }
         // Region 6: the pool attendant's hut (a checkpoint's door stands in it); the painter's bucket.
         make('pool-hut', 50, 96, g => {
@@ -1194,8 +1197,12 @@ export class World {
                     items.push(table);
                     y -= table.height;
                 }
-                const img = (e.frame ? this.image(e.x, y, e.frame) : s.add.image(e.x, y, key)).setOrigin(0.5, 1).setDepth(depth + 0.01);
-                this.glint(img);
+                // (`hang`: the picture reaches that many px under what it lies on, the feather toy's cord and feathers over
+                // its shelf's end; where it lies, `level`, is still the shelf's top.)
+                const img = (e.frame ? this.image(e.x, y + (e.hang ?? 0), e.frame) : s.add.image(e.x, y + (e.hang ?? 0), key)).setOrigin(0.5, 1).setDepth(depth + 0.01);
+                // (`glint`: where its glint shows, px from the picture's top left, when its top right corner is air, and
+                // `dark` against a light wall: the feather toy's at its feathers' tip, the user, 2026-12-02.)
+                this.glint(img, e.glint ? { dark: !!e.glint.dark, at: () => { const b = img.getBounds(); return { x: b.x + e.glint.at[0], y: b.y + e.glint.at[1] }; } } : {});
                 // The near part of the furniture it is in, drawn again in front of it (`cover`: the seat's
                 // near arm over the end of her massage pad). It stays when the thing is taken: the same pixels.
                 if (e.cover) {
@@ -1206,8 +1213,7 @@ export class World {
                 items.push(img);
                 this.add(items);
                 // (`level`: where it lies, for her standing up there with it: a book on a bed. A thing
-                // to find up high, on the climb's shelf, is hers only from up there, or once a lob
-                // has knocked it down: `high`.)
+                // to find up high, on the climb's shelf, is hers only from up there: `high`.)
                 const thing = { ...e, level: y, items, pick: img, high: type === 'keep' && e.on > 40 && e.from == null, interact: () => this.take(thing) };
                 this.things.push(thing);
                 break;
@@ -2243,9 +2249,9 @@ export class World {
     // hidden with it, gone once it is taken.
     // (`at()`: where it shows, if not the picture's top right corner; `when()`: only while it is true;
     // `small`: a size smaller, its arms one px: the bell's collar in the gull's beak, the user, 2026-11-20.)
-    glint(img, { at = null, when = null, small = false } = {}) {
+    glint(img, { at = null, when = null, small = false, dark = false } = {}) {
         const s = this.scene;
-        const spark = s.add.image(0, 0, 'spark', 0).setDepth(img.depth + 0.005).setVisible(false);
+        const spark = s.add.image(0, 0, dark ? 'spark-dark' : 'spark', 0).setDepth(img.depth + 0.005).setVisible(false);
         this.add([spark]);
         (this.glints ??= []).push({ img, spark, at, when, small, period: Phaser.Math.Between(2500, 3500), offset: Phaser.Math.Between(0, 3500) });
     }
@@ -3243,19 +3249,8 @@ export class World {
     lobbedInto(t) {
         if (!t.thrown || !t.lob) return false;
         const x = t.img.x, y = t.img.y;
-        // A thing to find up on a shelf: knocked off it, down to the floor, hers from there; the
-        // tangerine bounces off it and goes on.
-        for (const k of this.things) {
-            if (!k.high || k.done || k.route !== t.route || !k.pick?.active) continue;
-            const b = k.pick.getBounds();
-            if (x < b.left - 4 || x > b.right + 4 || y < b.top - 4 || y > b.bottom + 4) continue;
-            k.high = false;
-            k.level = k.y;
-            t.img.body.velocity.x *= -0.4;
-            sfx.at(k.x, k.y).plop();
-            this.scene.tweens.add({ targets: k.pick, y: k.y, angle: 180, duration: 420, ease: 'Bounce.easeOut' });
-            return false;
-        }
+        // (A thing to find up on a shelf was knocked down to the floor by a lob until 2026-12-02; the user: "No need
+        // for that, she has to jump to the shelf.")
         for (const b of this.breakables) {
             if (!b.hang || b.done || b.route !== t.route) continue;
             const z = b.zone.body;

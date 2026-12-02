@@ -6264,3 +6264,22 @@ The user: "We're moving forward with the plan that the Design session added/exte
   layering change (the method's table, row 44).
 - Built, fixed in play (seat level, no bump, the wash 10% toward the wash's cream, the trip's feet, the sound's moment,
   her facing) and **approved**; her other trips (2, 10e, 25a) made the same; his riff and solo sounds made, to be heard.
+
+## The collectibles made again from the user's photos: 1, Bumbot's feather toy (2026-12-02, branch `refine`)
+
+- The user's photos of the real things are in `reference/photos/collectibles/` (git-ignored, copied into `refine`); the
+  sheet of all sixteen (close-up and world picture, enumerated) is the work's map: `docs/collectibles/all-collectibles.png`.
+- **The close-up** from `bumbot_4_2` (the toy lying flat; the other take is in a hand): cut out, its cord shortened by half
+  (the user), three redraws; the pro one taken, its copper stick toned to the photo's pale wood (3b, the user's choice), its
+  loose specks out and its top and bottom feathers joined (the user's ask). In its own colours. 8 generations.
+- **On its shelf** (the user: "Place the handle horizontally on the shelf, and the cord with the feathers hanging down from
+  the end of the shelf"): `tools/build_feather_toy.py`, from the close-up's own pixels, a grey ring round the stick and the
+  feathers against the cream wall (not round the cord); placed 7 px aft, `hang` 21 px under the shelf's top. Its glint at
+  the feathers' tip and amber (the user's mark: "make it darker to make it more visible against the light wallpaper";
+  `spark-dark`, this toy only).
+- **The lob that knocked a thing off a shelf is gone** (the user: "No need for that, she has to jump to the shelf"): it
+  served only the feather. `deck4` now checks that a lob leaves it there.
+- Bumbot's bed seen close still shows the old toy: the desk and the bed are redone once every collectible is approved
+  (the user).
+- Checked: `deck4`, `keeps` pass; `check_overlaps` 0; the builders gave back the committed atlases before the change and
+  only `keep_feather` changed in `maps/world.json`.

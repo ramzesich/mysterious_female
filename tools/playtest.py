@@ -1759,7 +1759,7 @@ def scenario_throw__tip(b):
 def scenario_deck4(b):
     """Region 1's decks filled (docs/plan-three-uses.md §4.2; step 4): deck 4's suitcase (a bump),
     the dog's lead (held back, never a fright; hopped), its three fetches and the tennis ball, the
-    climb by jumps and the feather (not from the floor; knocked down by a lob; taken up there);
+    climb by jumps and the feather (not from the floor; a lob leaves it there; taken up there);
     deck 5's wool in the knitter's basket, her flag at the desk, a sliding paper (a slip); the
     HUD's counts, each from its first find."""
     S, W = "window.__ship", "window.__ship.world"
@@ -1882,7 +1882,8 @@ def scenario_deck4(b):
     b.wait_for(f"{S}.save.keeps.includes('keep:cat:ball')", timeout=5)
     ok &= check("keep:cat:ball" in keeps(), "three fetches, and the owner tosses her the tennis ball", keeps())
 
-    # The feather on the climb's shelf: not from the floor; a lob knocks it down, hers from there.
+    # The feather on the climb's shelf: not from the floor, and a lob leaves it there (it knocked it down until
+    # 2026-12-02; the user: "No need for that, she has to jump to the shelf").
     K = f"{W}.things.find(t => t.id === 'keep_feather')"
     kx = b.eval(f"{K}.x")
     b.teleport(kx, D4)
@@ -1890,22 +1891,17 @@ def scenario_deck4(b):
     b.tap("e")
     wait(0.3)
     ok &= check("keep:cat:feather" not in keeps(), "the feather is not to be had from the floor")
-    # (A lob from about four metres back comes down onto the shelf, over the carts.)
+    # (A lob from about four metres back comes down onto the shelf, over the pillows.)
+    py = b.eval(f"{K}.pick.y")
     b.teleport(kx - 184, D4)
     wait(0.3)
     b.eval(f"{S}.save.tangerines = 3; {S}.player.setFlipX(false)")
     b.key("up", True)
     b.tap("f")
     b.key("up", False)
-    b.wait_for(f"!{K}.high", timeout=3)
-    wait(0.6)
-    ok &= check(b.eval(f"!{K}.high && Math.abs({K}.pick.y - {K}.y) < 2"), "a lob knocks it down to the floor", b.eval(f"{K}.pick.y - {K}.y"))
+    wait(2.0)
+    ok &= check(b.eval(f"{K}.high && {K}.pick.y === {py}"), "a lob leaves it on its shelf", b.eval(f"{K}.pick.y - {py}"))
     b.eval(f"{S}.loose.all.slice().forEach(t => {S}.loose.remove(t))")
-    b.teleport(kx, D4)
-    wait(0.3)
-    b.tap("e")
-    wait(0.3)
-    ok &= check("keep:cat:feather" in keeps(), "and it is hers from there", keeps())
 
     # The climb itself: two steps up by jumps (a new game, the feather back on its shelf).
     b.open("?reset&play&cards=all")

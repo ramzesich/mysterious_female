@@ -69,14 +69,15 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
          "flag-se": 13, "flag-fi": 13, "flag-ee": 13, "flag-dk": 13,
          "wall-shelf": 5, "knit-basket": 9, "door-hand": 4, "icon-heart": 14,
          # (The laundry cart is kept at its size: its rows cut, not shrunk, and its rim mended. The
-         # feather toy is its close-up shrunk since 2026-11-19; the purple-handled one before it is
-         # `tries/feather-toy-purple.png`.)
-         "feather-toy": 9}
+         # feather toy was its close-up shrunk from 2026-11-19, the purple-handled one before it
+         # `tries/feather-toy-purple.png`; since 2026-12-02 his own, laid on its shelf by
+         # `tools/build_feather_toy.py`.)
+         }
 
 # The things to find drawn in the world from their close-ups (assets/source/closeups/, the user's "A and
 # C", 2026-11-19): the world's sprite is the close-up shrunk, so the two are one picture.
 CLOSEUPS = SRC.parent / "closeups"
-FROM_CLOSEUP = {"tennis-ball": "ball", "feather-toy": "feather", "flag-ua": "flag", "snack-tube": "snack",
+FROM_CLOSEUP = {"tennis-ball": "ball", "flag-ua": "flag", "snack-tube": "snack",
                 "massage-gun": "massage", "rc-car": "car", "massage-pad": "pad", "grip-socks": "socks",
                 "pills-bottle": "pills", "collar-bell": "bell", "plant-pot": "plant"}
 # A slight outline round a picture, in one of its own darker colours (the user, 2026-11-20: the socks
@@ -132,7 +133,7 @@ CROP = {}
 # Shrunk by the colour that covers most of each new pixel, not by averaging: a little flag's cloth
 # averaged with its dark outline came out dull (the Ukrainian flag had too, in the game since
 # step 4): the four other desk flags and hers (the art rule looked back over, 2026-11-17).
-BY_MAJORITY = {"flag-se", "flag-fi", "flag-ee", "flag-dk", "flag-ua", "feather-toy", "wool", "snack-tube",
+BY_MAJORITY = {"flag-se", "flag-fi", "flag-ee", "flag-dk", "flag-ua", "wool", "snack-tube",
                "massage-gun", "plant-pot", "rc-car", "massage-pad", "grip-socks", "pills-bottle", "collar-bell", "lamp-round", "lamp-oval"}
 # Shrunk keeping a thin white line that reads it, then outlined: the tennis ball's seam (by majority
 # it was lost, a plain yellow dot; the user: "has to look like a tennis ball", and chose an olive
@@ -166,6 +167,7 @@ OWN_COLOURS |= {"pillow-pair"}
 WHEEL = {f"cheese-wheel-{i:02d}" for i in range(16)}
 OWN_COLOURS |= WHEEL
 OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}
+OWN_COLOURS |= {"feather-toy"}     # (Bumbot's own, from his photo: white feathers go green on the palette, 2026-12-02)
 OWN_COLOURS |= {"guitar-amp", "guitar-cable"}     # (deck 6's Windjammer, the guitarist's, 2026-12-01)
 OWN_COLOURS |= {"garment-rail", "garment-rail-clothes", "skateboard", "pj-pillow", "power-board"}     # (deck 4's fill, 43 and 48, 2026-11-30)     # (`rc-car` is Bumbot's own toy car, a thing to find)
 # Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02), generated at their size and approved as

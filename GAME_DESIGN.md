@@ -1902,8 +1902,9 @@ each hint at one of the hidden ones, drawn, no words.
 four kinds** (Bumbot's eight, four more books, four of hers, four of her husband's). **Built
 (step 4, 2026-11-16), the first four:** Bumbot's tennis ball (deck 4: three fetches for the dog on
 a lead, and its owner hands it over), his ball of wool (deck 5, the knitting lady's basket), his
-feather on a stick (deck 4, the shelf at the top of a climb: from up there, or knocked down by a
-lob), and her little flag of Ukraine (deck 5, among the port flags on the Shore excursions desk).
+feather on a stick (deck 4, the shelf at the top of a climb: from up there; ~~or knocked down by a
+lob~~, taken out 2026-12-02, the user: "No need for that, she has to jump to the shelf"; since then his own toy
+from the user's photo, its handle along the shelf and its cord and feathers hanging off its end, an amber glint), and her little flag of Ukraine (deck 5, among the port flags on the Shore excursions desk).
 The HUD counts each kind found of all (🐾 Bumbot's, 🌸 hers, 🎸 his) from its first find. Deck 4
 also has a suitcase rolling to and fro to hop and the dog's lead to hop. Deck 5 has the knitting
 lady in her armchair by her open door, two paper rounds (a steward and a stewardess skimming folded

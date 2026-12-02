@@ -223,7 +223,7 @@ def build_world():
         x, y, route = spot(where, at)
         # `on`: px up, on a piece already there (a table); else on a side table of its own.
         # (`from`: px up she must stand to take it, and only there: the plant on the maid's windowsill, from
-        # her bed; any other thing more than 40 px up is hers only from up there, or once a lob knocks it down.
+        # her bed; any other thing more than 40 px up is hers only from up there.
         # `cover`: (piece, m, px) the piece of furniture it is in, at m, whose lowest px rows (its near
         # part) are drawn again in front of it: the diary in its seat, its foot under the near arm.)
         opts = on[2] if len(on) > 2 else {}
@@ -232,6 +232,9 @@ def build_world():
                          on=on[0] if on else None, frame=on[1] if len(on) > 1 else "", **({"from": opts["from"]} if "from" in opts else {}),
                          # (`holding`: E takes it with Bumbot in her arms too: book 15, on the way home, the user.)
                          **({"holding": True} if opts.get("holding") else {}),
+                         # (`hang`: its picture reaches that many px under what it lies on: the feather toy's cord over its shelf's end.)
+                         **({"hang": opts["hang"]} if "hang" in opts else {}),
+                         **({"glint": opts["glint"]} if "glint" in opts else {}),
                          cover=dict(frame=cover[0], x=B.exact_x(cover[1]), rows=cover[2]) if cover else None))
 
     for pid, d in PEOPLE.items():

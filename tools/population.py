@@ -288,7 +288,7 @@ ITEMS = {
     "book_15": (7, 24.0, "book:15", None, 57, "", {"holding": True}),
     # The things to find (docs/plan-three-uses.md §4.1): `what` is "keep:<whose>:<name>", whose
     # being cat (Bumbot's), her or him. The tennis ball is the dog's owner's to give (DOGS).
-    "keep_feather": (4, 146.37, "keep:cat:feather", None, 66, "thing:feather-toy"),   # on the climb's shelf
+    "keep_feather": (4, 146.37 + 7 / 48, "keep:cat:feather", None, 66, "thing:feather-toy", {"hang": 21, "glint": {"at": [35, 19], "dark": True}}),   # on the climb's shelf: its handle along it, the cord and feathers hanging off its aft end (`hang`: the picture's px under the shelf's top; `glint` at the feathers' tip, in amber against the cream wall; 7 px aft so the handle lies on the shelf, the user, 2026-12-02)
     "keep_wool": (5, 24.2, "keep:cat:wool", None, 7, "thing:wool"),                    # in the knitter's basket
     "keep_flag": (5, 140.7, "keep:her:flag", None, 34, "thing:flag-ua"),               # the desk's far end
     # §4 2.1 (2026-11-19), each with its close-up (assets/source/closeups/), placed for the user to judge in
