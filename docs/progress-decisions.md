@@ -6239,7 +6239,11 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
-## Deck 6's step (5): the user's issues D10 and D11 (2026-12-02, branch `fill-ship`)
+## Deck 6's step (5): the user's issues D10 to D12 (2026-12-02, branch `fill-ship`)
+
+- **D12**: the promenade's water (the deckhand's hose, 149 to 152 m) has no dry way past (wider than her jump, and she
+  has no walk to cross it slowly), so the way on is in at the door at 138 m and out at 162 m. Not designed; the user
+  keeps it: "the detour is a nice addition". All twelve issues answered.
 
 - **D10** (deck 6 empty from the fog machine forward to its end) is the Design session's to write up, the user's word;
   D9 was merged to `main` for it.

@@ -1154,6 +1154,8 @@ DUSTERS = {"haz_dust_6": dict(deck=6, at=164.2, period=6.0, shake=3.6, cloud=4.4
 # from a brass tap low on the wall aft of him (`tap`, m, px up), the water on the planks from `wet` (m) with its flow out
 # both ways from where the spray lands (`land`); run onto the water, she slips (1, as deck 5's cleaner's wet floor). His
 # clip 3 a second (the user: "even slower, and reduce the moving amplitude"). (`Hose`; the preview's `d75`.)
+# (No dry way past: 3 m of water, longer than her jump, and she has one speed; past it is in at the door at 138 m and out
+# at 162 m. Not designed so; the user, 2026-12-02, D12: "Keep it, the detour is a nice addition".)
 HOSES = {"haz_hose_6": dict(at=152.9, tap=154.1, tapUp=6, wet=(149.0, 152.0), land=150.4)}
 # 76: a reader in his deck chair by the promenade's wall; every `period` s a gust flutters his paper's top (his clip
 # `flutter`, played straight through at 8 a second) and at its peak (`peak` s) a sheet leaves his paper's top and slides
