@@ -19,7 +19,12 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         """The placement editor's Save (src/editor.js, `?edit`; the user, 2026-12-01): its placements and drawings into
-        docs/editor/<stamp>/, nothing else. Any other POST is refused."""
+        docs/editor/<stamp>/, nothing else. And the desk and the bed's arrangement (tools/arrange.html; the user,
+        2026-12-02): assets/ship/<desk|bed>/arrangement.json (the game's data) and assets/source/closeups/<desk|bed>/
+        arrangement.png (the picture, for the record), nothing else. Any other POST is refused."""
+        if self.path == "/arrange/save":
+            self.arrange_save()
+            return
         if self.path != "/editor/save":
             self.send_error(404)
             return
@@ -35,6 +40,23 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
         msg = f"saved to docs/editor/{out.name}/ ({len(body['placements']['items'])} items)".encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", str(len(msg)))
+        self.end_headers()
+        self.wfile.write(msg)
+
+    def arrange_save(self):
+        import base64
+        import json
+        body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+        arr = body["arrangement"]
+        if arr.get("scene") not in ("desk", "bed"):
+            self.send_error(400, "scene must be desk or bed")
+            return
+        (ROOT / "assets" / "ship" / arr["scene"] / "arrangement.json").write_text(json.dumps(arr, indent=1), encoding="utf8")
+        (ROOT / "assets" / "source" / "closeups" / arr["scene"] / "arrangement.png").write_bytes(base64.b64decode(body["png"].split(",", 1)[1]))
+        msg = f"Saved: assets/ship/{arr['scene']}/arrangement.json (the game's) and its picture ({arr['saved']})".encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.send_header("Content-Length", str(len(msg)))
         self.end_headers()
         self.wfile.write(msg)

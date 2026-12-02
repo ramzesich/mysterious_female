@@ -136,12 +136,12 @@ export class BootScene extends Phaser.Scene {
         this.load.image('book-trolley', 'assets/sprites/book-trolley.png');
         this.load.image('book-shelf', 'assets/sprites/book-shelf.png');
         // Cabin 8206's desk seen close: the bare desk and her four things and his four (tools/build_desk.py).
+        // (Cabin 8206's desk and bed: the bare picture and where each thing goes, arranged by the user in
+        // tools/arrange.html, 2026-12-02; each thing is drawn from its close-up: `world.seenClose`.)
         this.load.image('desk-bare', 'assets/ship/desk/bare.png');
-        this.load.json('desk-layout', 'assets/ship/desk/layout.json');
-        for (const k of DESK_THINGS) this.load.image(`desk-${k}`, `assets/ship/desk/${k}.png`);
+        this.load.json('desk-arrangement', 'assets/ship/desk/arrangement.json');
         this.load.image('bed-bare', 'assets/ship/bed/bare.png');
-        this.load.json('bed-layout', 'assets/ship/bed/layout.json');
-        for (const k of BED_THINGS) this.load.image(`bed-${k}`, `assets/ship/bed/${k}.png`);
+        this.load.json('bed-arrangement', 'assets/ship/bed/arrangement.json');
         // The photo slots' pictures (§6.1.11; E at a slot's frame opens its picture over the screen: world.js's `slot`):
         // the reading nook's, her armchair at home (the user's photo, cut out, redrawn by PixelLab, recoloured to her greys).
         for (const id of ['slot_nook', 'slot_cucina', 'slot_lifeboat']) {

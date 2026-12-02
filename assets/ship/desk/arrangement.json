@@ -1,0 +1,140 @@
+{
+ "scene": "desk",
+ "size": [
+  400,
+  225
+ ],
+ "saved": "2026-12-02 19:17",
+ "note": "x, y: the middle of the thing in the scene's px; h: its height before turning; angle in degrees; z: layer, higher in front",
+ "things": [
+  {
+   "key": "flag",
+   "x": 59,
+   "y": 99,
+   "h": 67,
+   "w": 44,
+   "angle": 0,
+   "flip": false,
+   "z": 0,
+   "box": [
+    37,
+    66,
+    81,
+    133
+   ]
+  },
+  {
+   "key": "plant",
+   "x": 120,
+   "y": 100,
+   "h": 52,
+   "w": 53,
+   "angle": 0,
+   "flip": false,
+   "z": 1,
+   "box": [
+    94,
+    74,
+    146,
+    126
+   ]
+  },
+  {
+   "key": "bookmark",
+   "x": 312,
+   "y": 106,
+   "h": 47,
+   "w": 49,
+   "angle": 0,
+   "flip": false,
+   "z": 2,
+   "box": [
+    288,
+    83,
+    336,
+    130
+   ]
+  },
+  {
+   "key": "pad",
+   "x": 359,
+   "y": 133,
+   "h": 22,
+   "w": 63,
+   "angle": 90,
+   "flip": false,
+   "z": 3,
+   "box": [
+    348,
+    101,
+    370,
+    165
+   ]
+  },
+  {
+   "key": "tshirt",
+   "x": 96,
+   "y": 152,
+   "h": 43,
+   "w": 98,
+   "angle": 0,
+   "flip": false,
+   "z": 4,
+   "box": [
+    47,
+    131,
+    145,
+    174
+   ]
+  },
+  {
+   "key": "sleepmask",
+   "x": 170,
+   "y": 135,
+   "h": 28,
+   "w": 57,
+   "angle": 0,
+   "flip": false,
+   "z": 5,
+   "box": [
+    141,
+    121,
+    199,
+    149
+   ]
+  },
+  {
+   "key": "handheld",
+   "x": 239,
+   "y": 147,
+   "h": 42,
+   "w": 77,
+   "angle": 0,
+   "flip": false,
+   "z": 6,
+   "box": [
+    201,
+    126,
+    277,
+    168
+   ]
+  },
+  {
+   "key": "pick",
+   "x": 308,
+   "y": 154,
+   "h": 26,
+   "w": 23,
+   "angle": 0,
+   "flip": false,
+   "z": 7,
+   "box": [
+    297,
+    141,
+    319,
+    167
+   ]
+  }
+ ],
+ "smooth": true
+}

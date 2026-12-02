@@ -1915,16 +1915,32 @@ export class World {
         if (s.viewing) return false;
         const [list, whose] = scene === 'bed' ? [BED_THINGS, /^keep:cat:/] : [DESK_THINGS, /^keep:(her|him):/];
         const found = list.filter(k => this.save.keeps.some(w => w.endsWith(`:${k}`) && whose.test(w)));
-        const bare = s.textures.get(`${scene}-bare`).getSourceImage(), L = s.cache.json.get(`${scene}-layout`);
+        const bare = s.textures.get(`${scene}-bare`).getSourceImage(), A = s.cache.json.get(`${scene}-arrangement`);
         if (s.textures.exists(`${scene}-seen`)) s.textures.remove(`${scene}-seen`);
         const tex = s.textures.createCanvas(`${scene}-seen`, bare.width, bare.height), ctx = tex.getContext();
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(bare, 0, 0);
-        for (const k of found) ctx.drawImage(s.textures.get(`${scene}-${k}`).getSourceImage(), L[k][0], L[k][1]);
+        for (const t of A.things.filter(t => found.includes(t.key)).sort((a, b) => a.z - b.z)) this.drawArranged(ctx, t, A.smooth !== false);
         tex.refresh();
         s.viewing = true;
         this.library.panel(`${scene}-seen`, { scale: 2 }).then(() => { s.viewing = false; });
         return true;
+    }
+
+    // One thing of the desk or the bed as the user arranged it (tools/arrange.html, 2026-12-02; assets/ship/<scene>/
+    // arrangement.json): its close-up, `h` px high, its middle at (x, y), turned `angle` degrees, mirrored by `flip`, shrunk
+    // smoothly or by nearest px. Drawn as the editor draws it, so the scene is what the user saw there.
+    drawArranged(ctx, t, smooth = true) {
+        const atlas = this.scene.textures.get('closeups'), f = atlas.get(t.key);
+        const w = f.cutWidth * t.h / f.cutHeight;
+        ctx.save();
+        ctx.imageSmoothingEnabled = smooth;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.translate(t.x, t.y);
+        ctx.rotate((t.angle || 0) * Math.PI / 180);
+        if (t.flip) ctx.scale(-1, 1);
+        ctx.drawImage(atlas.getSourceImage(), f.cutX, f.cutY, f.cutWidth, f.cutHeight, -w / 2, -t.h / 2, w, t.h);
+        ctx.restore();
     }
 
     // The scripted places that are not rooms: the pool's hatch, the stage's trap door, the linen

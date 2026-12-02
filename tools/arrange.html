@@ -1,0 +1,313 @@
+<!doctype html>
+<!--
+  Cabin 8206's desk and bed: the things arranged by hand (the user, 2026-12-02: "Now we need to arrange them on the desk
+  and on the bed. Please make an editor for me to arrange those things easily and save their placement").
+
+  http://localhost:8001/tools/arrange.html?scene=desk   (or ?scene=bed), served by tools/serve.py
+
+  The bare picture of the scene (assets/source/closeups/<scene>/bare.png, 400 x 225, as the game shows it at 2x) with
+  each thing's close-up (assets/sprites/closeups.png, the game's own) laid over it. Nothing of the game is changed here:
+  Save writes assets/ship/<scene>/arrangement.json, the game's own data (each thing's place, size, turn, mirror, layer,
+  and whether it is shrunk smoothly), and assets/source/closeups/<scene>/arrangement.png (the picture as composed, every
+  thing shown, 400 x 225, for the record) through the local server (POST /arrange/save). The game draws the desk and the
+  bed from it when she looks at them, with only the things she has found (`world.seenClose`, `drawArranged`).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arrange the desk and the bed</title>
+<style>
+  body { margin: 0; background: #1d2029; color: #e8e6e0; font: 13px/1.4 system-ui, sans-serif; display: flex; height: 100vh; }
+  #stage { flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center; }
+  canvas { image-rendering: pixelated; background: #000; cursor: default; box-shadow: 0 0 0 1px #444; }
+  #side { width: 330px; padding: 10px 12px; background: #262a35; overflow-y: auto; box-sizing: border-box; }
+  h1 { font-size: 15px; margin: 0 0 6px; }
+  .row { display: flex; gap: 6px; align-items: center; margin: 4px 0; flex-wrap: wrap; }
+  button, select { background: #3a4050; color: #eee; border: 1px solid #555c70; border-radius: 4px; padding: 3px 8px; cursor: pointer; font: inherit; }
+  button:hover { background: #4a5164; }
+  button.on { background: #6b5b2a; border-color: #b0974a; }
+  .thing { padding: 4px 6px; border-radius: 4px; margin: 2px 0; cursor: pointer; display: flex; justify-content: space-between; gap: 6px; }
+  .thing:hover { background: #313644; }
+  .thing.sel { background: #4a4126; outline: 1px solid #b0974a; }
+  .thing.hid { opacity: 0.45; }
+  .num { color: #a9b0c2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .keys { color: #a9b0c2; font-size: 12px; margin-top: 8px; }
+  .keys b { color: #e8e6e0; font-weight: 600; }
+  #sizebar input[type=number] { background: #1d2029; color: #eee; border: 1px solid #555c70; border-radius: 4px; padding: 2px 4px; }
+  #msg { margin-top: 6px; color: #9fd39a; min-height: 18px; }
+  #msg.bad { color: #f09a8a; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas></div>
+<div id="side">
+  <h1>Arrange: <select id="scene"><option value="desk">the desk</option><option value="bed">the bed</option></select></h1>
+  <div class="row">
+    Zoom <button data-z="2">2x (game)</button><button data-z="3">3x</button><button data-z="4">4x</button>
+  </div>
+  <div class="row">
+    <button id="smooth">Smooth shrink</button>
+    <button id="old">Show old picture</button>
+    <button id="box">Boxes</button>
+  </div>
+  <div id="list"></div>
+  <div class="row" id="sizebar" style="display:none">
+    Size <input id="hslider" type="range" min="4" max="225" style="flex:1"> <input id="hnum" type="number" min="3" max="400" style="width:56px"> px high
+  </div>
+  <div class="row">
+    <button id="save"><b>Save</b></button>
+    <button id="reload">Back to last save</button>
+  </div>
+  <div id="msg"></div>
+  <div class="keys">
+    <div><b>Click</b> a thing to select it, <b>drag</b> to move it (whole px). <b>Tab</b>: the next thing.</div>
+    <div><b>Arrows</b>: 1 px (<b>Shift</b>: 8 px).</div>
+    <div><b>Size</b>: drag the yellow square at its corner, or the slider or the number under the list; or <b>+ / −</b> or the <b>mouse wheel</b> over it, 1 px of height (<b>Page Up / Down</b>, <b>Shift</b>+wheel: 5).</div>
+    <div><b>R</b> / <b>Shift+R</b>: turn 15° one way or the other; <b>0</b>: upright.</div>
+    <div><b>F</b>: mirror. <b>[ / ]</b>: one layer back / forward. <b>H</b>: hide or show it.</div>
+    <div><b>Ctrl+Z</b>: undo. <b>Ctrl+S</b>: save.</div>
+  </div>
+</div>
+<script>
+const NAMES = {
+  desk: { flag: 'her flag of Ukraine', plant: 'her plant', bookmark: 'her Casio clock', pad: 'her massage pad',
+          tshirt: 'his t-shirt', sleepmask: 'his sleep mask', handheld: 'his handheld', pick: 'his guitar pick' },
+  bed: { massage: 'his massage gun', car: 'his robot car', bell: 'his owl toy', feather: 'his feather toy',
+         snack: 'his cat sticks', ball: 'his rattle ball', wool: 'the wool', sardines: 'his flamingo' },
+};
+const W = 400, H = 225;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const S = { scene: new URLSearchParams(location.search).get('scene') === 'bed' ? 'bed' : 'desk', zoom: 3, smooth: true,
+            old: false, boxes: false, things: [], sel: null, undo: [], drag: null };
+let atlas, frames, bare, oldFull, alphaOf = {};
+
+const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(src); i.src = src + '?t=' + Date.now(); });
+const getJSON = src => fetch(src + '?t=' + Date.now()).then(r => (r.ok ? r.json() : null)).catch(() => null);
+
+async function start() {
+  document.getElementById('scene').value = S.scene;
+  [atlas, frames] = await Promise.all([load('../assets/sprites/closeups.png'), getJSON('../assets/sprites/closeups.json').then(j => j.frames)]);
+  // Each close-up's alpha, for clicking on its drawn pixels only.
+  const off = document.createElement('canvas'); off.width = atlas.width; off.height = atlas.height;
+  const o = off.getContext('2d'); o.drawImage(atlas, 0, 0);
+  const all = o.getImageData(0, 0, atlas.width, atlas.height);
+  for (const [k, f] of Object.entries(frames)) {
+    const { x, y, w, h } = f.frame, a = new Uint8Array(w * h);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) a[j * w + i] = all.data[((y + j) * atlas.width + x + i) * 4 + 3];
+    alphaOf[k] = a;
+  }
+  await openScene();
+}
+
+async function openScene() {
+  const dir = `../assets/source/closeups/${S.scene}/`;
+  [bare, oldFull] = await Promise.all([load(dir + 'bare.png'), load(dir + 'full.png')]);
+  const saved = await getJSON(`../assets/ship/${S.scene}/arrangement.json`);
+  if (saved && 'smooth' in saved) S.smooth = saved.smooth;
+  const old = (await getJSON(`../assets/ship/${S.scene}/layout.json`)) || {};
+  const keys = Object.keys(NAMES[S.scene]);
+  S.things = keys.map((key, i) => {
+    const f = frames[key].frame, s = saved && saved.things.find(t => t.key === key);
+    if (s) return { key, x: s.x, y: s.y, h: s.h, angle: s.angle || 0, flip: !!s.flip, z: s.z ?? i, hidden: false };
+    // (First time: fitted into the old picture's box of the thing it replaced, its foot on the box's foot.)
+    // (Her massage pad starts turned a quarter, standing as it stood at the desk's right end: the user, 2026-11-28.)
+    const [bx, by, bw, bh] = old[key] || [W / 2 - 20, H / 2 - 20, 40, 40];
+    const turn = S.scene === 'desk' && key === 'pad', [fw, fh] = turn ? [f.h, f.w] : [f.w, f.h];
+    const across = Math.max(4, Math.round(Math.min(bh, bw * fh / fw)));    // (its height as it stands in the box)
+    const h = turn ? Math.round(across * f.h / f.w) : across;
+    return { key, x: Math.round(bx + bw / 2), y: Math.round(by + bh - across / 2), h, angle: turn ? 90 : 0, flip: false, z: i, hidden: false };
+  });
+  S.sel = null; S.undo = [];
+  history.replaceState(null, '', `?scene=${S.scene}`);
+  say(saved ? `Opened the saved arrangement (${saved.saved || ''}).` : 'No arrangement saved yet: each thing starts in the old box of its place.');
+  size(); draw(); list();
+}
+
+// A thing's size, and its corners turned, from its middle (x, y) in the scene's px.
+function dims(t) { const f = frames[t.key].frame; return { w: f.w * t.h / f.h, h: t.h, f }; }
+function bbox(t) {
+  const { w, h } = dims(t), r = t.angle * Math.PI / 180, c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r));
+  const bw = w * c + h * s, bh = w * s + h * c;
+  return { x0: t.x - bw / 2, y0: t.y - bh / 2, x1: t.x + bw / 2, y1: t.y + bh / 2 };
+}
+function drawThing(c, t, scale) {
+  const { w, h, f } = dims(t);
+  c.save();
+  c.translate(t.x * scale, t.y * scale);
+  c.rotate(t.angle * Math.PI / 180);
+  if (t.flip) c.scale(-1, 1);
+  c.drawImage(atlas, f.x, f.y, f.w, f.h, -w / 2 * scale, -h / 2 * scale, w * scale, h * scale);
+  c.restore();
+}
+// The scene at its own 400 x 225: the bare picture and the things shrunk (smoothly, as the old rough was, or by
+// nearest pixel), then shown enlarged by whole pixels.
+function compose(smooth) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(bare, 0, 0);
+  x.imageSmoothingEnabled = smooth; x.imageSmoothingQuality = 'high';
+  for (const t of [...S.things].sort((a, b) => a.z - b.z)) if (!t.hidden) drawThing(x, t, 1);
+  return c;
+}
+function size() { cv.width = W * S.zoom; cv.height = H * S.zoom; for (const b of document.querySelectorAll('[data-z]')) b.classList.toggle('on', +b.dataset.z === S.zoom); }
+function draw() {
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(compose(S.smooth), 0, 0, W * S.zoom, H * S.zoom);
+  if (S.old) { ctx.globalAlpha = 0.5; ctx.drawImage(oldFull, 0, 0, W * S.zoom, H * S.zoom); ctx.globalAlpha = 1; }
+  for (const t of S.things) {
+    if (t.hidden || (!S.boxes && t !== S.sel)) continue;
+    const b = bbox(t);
+    ctx.strokeStyle = t === S.sel ? '#ffd35a' : 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.setLineDash(t === S.sel ? [4, 3] : []);
+    ctx.strokeRect(Math.floor(b.x0) * S.zoom + 0.5, Math.floor(b.y0) * S.zoom + 0.5, Math.ceil(b.x1 - b.x0) * S.zoom, Math.ceil(b.y1 - b.y0) * S.zoom);
+    if (t === S.sel) {
+      const [hx, hy] = handle(t);
+      ctx.setLineDash([]); ctx.fillStyle = '#ffd35a'; ctx.strokeStyle = '#1d2029';
+      ctx.fillRect(hx - 6, hy - 6, 12, 12); ctx.strokeRect(hx - 6 + 0.5, hy - 6 + 0.5, 11, 11);
+    }
+  }
+  ctx.setLineDash([]);
+  document.getElementById('smooth').classList.toggle('on', S.smooth);
+  document.getElementById('old').classList.toggle('on', S.old);
+  document.getElementById('box').classList.toggle('on', S.boxes);
+}
+function list() {
+  const bar = document.getElementById('sizebar');
+  bar.style.display = S.sel ? 'flex' : 'none';
+  if (S.sel) { document.getElementById('hslider').value = S.sel.h; if (document.activeElement !== document.getElementById('hnum')) document.getElementById('hnum').value = S.sel.h; }
+  const el = document.getElementById('list'); el.innerHTML = '';
+  for (const t of [...S.things].sort((a, b) => b.z - a.z)) {
+    const d = document.createElement('div'), { w } = dims(t), b = bbox(t);
+    d.className = 'thing' + (t === S.sel ? ' sel' : '') + (t.hidden ? ' hid' : '');
+    d.innerHTML = `<span>${NAMES[S.scene][t.key]}</span><span class="num">${Math.round(b.x0)},${Math.round(b.y0)} · ${Math.round(w)}×${t.h}${t.angle ? ' · ' + t.angle + '°' : ''}${t.flip ? ' · mirrored' : ''}</span>`;
+    d.onclick = () => { S.sel = t; draw(); list(); };
+    el.appendChild(d);
+  }
+}
+function say(text, bad = false) { const m = document.getElementById('msg'); m.textContent = text; m.className = bad ? 'bad' : ''; }
+
+// The size handle: the selected thing's bottom right corner, in the canvas's own px.
+function handle(t) { const b = bbox(t); return [Math.ceil(b.x1) * S.zoom, Math.ceil(b.y1) * S.zoom]; }
+
+// The topmost shown thing with a drawn pixel under the point.
+function hit(px, py) {
+  for (const t of [...S.things].sort((a, b) => b.z - a.z)) {
+    if (t.hidden) continue;
+    const { w, h, f } = dims(t), r = -t.angle * Math.PI / 180;
+    let dx = px - t.x, dy = py - t.y;
+    [dx, dy] = [dx * Math.cos(r) - dy * Math.sin(r), dx * Math.sin(r) + dy * Math.cos(r)];
+    if (t.flip) dx = -dx;
+    const u = Math.floor((dx + w / 2) * f.w / w), v = Math.floor((dy + h / 2) * f.h / h);
+    if (u >= 0 && v >= 0 && u < f.w && v < f.h && alphaOf[t.key][v * f.w + u] > 0) return t;
+  }
+  return null;
+}
+const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / S.zoom, (e.clientY - r.top) / S.zoom]; };
+function remember() { S.undo.push(JSON.stringify(S.things.map(t => ({ ...t })))); if (S.undo.length > 200) S.undo.shift(); }
+function changed() { draw(); list(); }
+
+cv.addEventListener('mousedown', e => {
+  const [x, y] = at(e);
+  if (S.sel && !S.sel.hidden) {
+    const [hx, hy] = handle(S.sel);
+    if (Math.abs(x * S.zoom - hx) <= 8 && Math.abs(y * S.zoom - hy) <= 8) {
+      remember();
+      S.drag = { size: S.sel, h0: S.sel.h, d0: Math.hypot(x - S.sel.x, y - S.sel.y) };
+      return;
+    }
+  }
+  const t = hit(x, y);
+  S.sel = t;
+  if (t) { remember(); S.drag = { t, dx: x - t.x, dy: y - t.y }; }
+  changed();
+});
+addEventListener('mousemove', e => {
+  if (!S.drag) return;
+  const [x, y] = at(e);
+  if (S.drag.size) {
+    const t = S.drag.size, d = Math.hypot(x - t.x, y - t.y);
+    t.h = Math.max(3, Math.round(S.drag.h0 * d / Math.max(1, S.drag.d0)));
+    changed(); return;
+  }
+  const t = S.drag.t;
+  t.x = Math.round(x - S.drag.dx); t.y = Math.round(y - S.drag.dy);
+  changed();
+});
+addEventListener('mouseup', () => { S.drag = null; });
+cv.addEventListener('wheel', e => {
+  const t = hit(...at(e)) || S.sel;
+  if (!t) return;
+  e.preventDefault(); remember(); S.sel = t;
+  t.h = Math.max(3, t.h + (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 5 : 1));
+  changed();
+}, { passive: false });
+
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+    e.preventDefault();
+    const last = S.undo.pop(); if (!last) return;
+    const keep = S.sel && S.sel.key;
+    S.things = JSON.parse(last); S.sel = S.things.find(t => t.key === keep) || null; changed(); return;
+  }
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const order = [...S.things].sort((a, b) => b.z - a.z), i = order.indexOf(S.sel);
+    S.sel = order[(i + (e.shiftKey ? order.length - 1 : 1)) % order.length]; changed(); return;
+  }
+  const t = S.sel; if (!t) return;
+  const step = e.shiftKey ? 8 : 1, k = e.key;
+  const act = {
+    ArrowLeft: () => { t.x -= step; }, ArrowRight: () => { t.x += step; }, ArrowUp: () => { t.y -= step; }, ArrowDown: () => { t.y += step; },
+    '+': () => { t.h += 1; }, '=': () => { t.h += 1; }, '-': () => { t.h = Math.max(3, t.h - 1); }, '_': () => { t.h = Math.max(3, t.h - 1); },
+    PageUp: () => { t.h += 5; }, PageDown: () => { t.h = Math.max(3, t.h - 5); },
+    r: () => { t.angle = (t.angle + 15) % 360; }, R: () => { t.angle = (t.angle + 345) % 360; }, '0': () => { t.angle = 0; },
+    f: () => { t.flip = !t.flip; }, F: () => { t.flip = !t.flip; },
+    h: () => { t.hidden = !t.hidden; }, H: () => { t.hidden = !t.hidden; },
+    '[': () => layer(t, -1), ']': () => layer(t, 1),
+  }[k];
+  if (!act) return;
+  e.preventDefault(); remember(); act(); changed();
+});
+// One layer back or forward: swapped with the next thing in that direction.
+function layer(t, dir) {
+  const order = [...S.things].sort((a, b) => a.z - b.z), i = order.indexOf(t), j = i + dir;
+  if (j < 0 || j >= order.length) return;
+  [order[i], order[j]] = [order[j], order[i]];
+  order.forEach((u, n) => { u.z = n; });
+}
+
+async function save() {
+  const out = {
+    scene: S.scene, size: [W, H], saved: (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`)(new Date()),
+    smooth: S.smooth,
+    note: 'x, y: the middle of the thing in the scene\'s px; h: its height before turning; angle in degrees; z: layer, higher in front; smooth: shrunk smoothly',
+    things: [...S.things].sort((a, b) => a.z - b.z).map(t => {
+      const b = bbox(t);
+      return { key: t.key, x: t.x, y: t.y, h: t.h, w: Math.round(dims(t).w), angle: t.angle, flip: t.flip, z: t.z,
+               box: [Math.round(b.x0), Math.round(b.y0), Math.round(b.x1), Math.round(b.y1)] };
+    }),
+  };
+  const png = compose(S.smooth).toDataURL('image/png');
+  try {
+    const r = await fetch('/arrange/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ arrangement: out, png }) });
+    const text = await r.text();
+    r.ok ? say(text) : say('Not saved: ' + text, true);
+  } catch (err) { say('Not saved: the server did not answer (' + err + ')', true); }
+}
+
+for (const id of ['hslider', 'hnum']) {
+  const el = document.getElementById(id);
+  el.addEventListener('focus', () => { if (S.sel) remember(); });
+  el.addEventListener('input', () => { const v = Math.round(+el.value); if (S.sel && v >= 3) { S.sel.h = v; changed(); } });
+}
+document.getElementById('scene').onchange = e => { S.scene = e.target.value; openScene(); };
+for (const b of document.querySelectorAll('[data-z]')) b.onclick = () => { S.zoom = +b.dataset.z; size(); draw(); };
+document.getElementById('smooth').onclick = () => { S.smooth = !S.smooth; draw(); };
+document.getElementById('old').onclick = () => { S.old = !S.old; draw(); };
+document.getElementById('box').onclick = () => { S.boxes = !S.boxes; draw(); };
+document.getElementById('save').onclick = save;
+document.getElementById('reload').onclick = () => openScene();
+start().catch(err => say('Could not load: ' + err, true));
+</script>
+</body>
+</html>

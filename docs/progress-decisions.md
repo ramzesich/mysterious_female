@@ -6499,3 +6499,24 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Both atlases compared frame by frame: only the clock's two frames changed. Checked: `boot`, `keeps` pass; shot in the
   game (`docs/collectibles/clock/`). 26 generations. Approved in the game ("Approved"). Cabin 8206's desk still shows the
   old bookmark: it waits for the desk and the bed's redo.
+
+## Cabin 8206's desk and bed arranged by the user (2026-12-02, branch `refine`)
+
+- With every collectible done, the desk and the bed (which waited for them: "We will redo the desk and the bed, when all
+  of the collectibles are approved"): "make an editor for me to arrange those things easily and save their placement".
+- `tools/arrange.html` (served by `tools/serve.py`, POST /arrange/save): the bare picture with each thing's close-up over
+  it, at 2x/3x/4x; click and drag, arrows, size by a corner handle, a slider and a number (added at the user's word: "a lot
+  of new assets on the bed are tiny. Give me a means to adjust their size"), the wheel and + / -; turn by 15°, mirror,
+  layer, hide, undo; the old picture laid over to compare. Each thing starts in the old box of its place (the pad turned
+  upright, as it stood).
+- The user: "Can we instead save the parameters of each object ... And build this in game when either the desk or the
+  bed is shown? Building only the things we collected": no redraw. Save writes `assets/ship/<scene>/arrangement.json` (the
+  game's), the composed picture to `assets/source/closeups/<scene>/arrangement.png`; `world.seenClose` draws the bare
+  picture and each found thing from its close-up as the editor does (`drawArranged`). The old pieces and `layout.json` in
+  `assets/ship/desk/`, `bed/` are no longer read (left in place; offered to remove).
+- `keeps`' check of the scenes now draws each thing alone as the game does and judges it by the px that are its alone
+  (the first version counted the t-shirt's px over the sleep mask as the mask's).
+- The game's page and the editor's blend the smooth shrink's edge px slightly differently (places and sizes identical);
+  offered to make the shrink deterministic if it shows.
+- Checked: `boot`, `keeps` pass; the bed's link (`?play&at=cabin&did=catch,home&books=5&keeps=bed`) walked. No
+  generations. Both approved in the game ("The desk is approved", "Approved").

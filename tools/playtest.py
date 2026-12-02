@@ -9029,16 +9029,21 @@ def scenario_keeps(b):
     ok &= check(got["him"] == "1/4" and got["order"] == ["cat", "her", "book", "him"], "  and his count comes on, last in the row", got)
     b.shot("keeps-hud")
 
-    # The desk and the bed seen close: each found thing's own px differ from the bare picture, each other one's are bare.
-    # (Its own px, not its box: a box may reach into a neighbour's, the sleep mask's moved 3 px left into the t-shirt's.)
-    compare = ("((scene, list) => { const s = window.__ship, L = s.cache.json.get(scene + '-layout');"
+    # The desk and the bed seen close (drawn from the user's arrangement, tools/arrange.html, 2026-12-02): a thing is
+    # there when some px that are its alone (it drawn alone as the game draws it, and no other thing's there) differ from
+    # the bare picture; a thing not found has all of those bare.
+    compare = ("((scene, list) => { const s = window.__ship, w = s.world, A = s.cache.json.get(scene + '-arrangement');"
                " const px = img => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;"
-               " const x = c.getContext('2d'); x.drawImage(img, 0, 0); return x; };"
-               " const seen = px(s.textures.get(scene + '-seen').getSourceImage()), bare = px(s.textures.get(scene + '-bare').getSourceImage());"
-               " const out = {}; for (const k of list) { const t = s.textures.get(scene + '-' + k).getSourceImage();"
-               " const a = seen.getImageData(L[k][0], L[k][1], t.width, t.height).data, z = bare.getImageData(L[k][0], L[k][1], t.width, t.height).data,"
-               " own = px(t).getImageData(0, 0, t.width, t.height).data;"
-               " out[k] = a.some((v, i) => own[i - i % 4 + 3] > 0 && v !== z[i]); } return out; })")
+               " const x = c.getContext('2d'); x.drawImage(img, 0, 0); return x.getImageData(0, 0, img.width, img.height).data; };"
+               " const seenImg = s.textures.get(scene + '-seen').getSourceImage(), W = seenImg.width, H = seenImg.height;"
+               " const seen = px(seenImg), bare = px(s.textures.get(scene + '-bare').getSourceImage());"
+               " const own = {}; for (const t of A.things) { const c = document.createElement('canvas'); c.width = W; c.height = H;"
+               " const x = c.getContext('2d'); w.drawArranged(x, t, A.smooth !== false); own[t.key] = x.getImageData(0, 0, W, H).data; }"
+               " const differs = i => seen[i] !== bare[i] || seen[i + 1] !== bare[i + 1] || seen[i + 2] !== bare[i + 2];"
+               " const keys = A.things.map(t => t.key), out = {};"
+               " for (const k of list) { let d = false; for (let i = 3; i < seen.length; i += 4)"
+               " if (own[k][i] > 0 && !keys.some(j => j !== k && own[j][i] > 0) && differs(i - 3)) { d = true; break; } out[k] = d; }"
+               " return out; })")
     desk = ["flag", "plant", "bookmark", "pad", "tshirt", "sleepmask", "handheld", "pick"]
     bed = ["massage", "car", "bell", "feather", "snack", "ball", "wool", "sardines"]
     own = b.eval(f"(r => [r.door, r.floor])({S}.rooms.find(r => r.route === 'cabin'))")

@@ -42,3 +42,5 @@ PixelLab `image_to_pixelart`, 400 x 225, from each rough sent at 2x (1 generatio
 
 All by `python tools/build_desk.py`; the bare bed with every piece over it is `full.png` exactly. The game's copies:
 `assets/ship/bed/`.
+
+**Since 2026-12-02 the things on the bed are the user's own arrangement**, made in `tools/arrange.html`: `assets/ship/bed/arrangement.json` (each thing's middle, height, turn, mirror, layer; drawn by the game from its close-up, `world.drawArranged`) and the composed picture `arrangement.png` here. The pieces and `layout.json` above are no longer read by the game; `bare.png` still is.
