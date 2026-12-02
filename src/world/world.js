@@ -28,6 +28,9 @@ const ROOM = { height: 128, stop: 20 };
 // frame, his fist 15 to 20 px ahead of his middle and 29 to 36 px up (assets/source/people/husband/give/2.png-4.png).
 const GIVE_HANDS = { husband: { from: 2, at: [13, 39], out: 650 } };
 const OK = { ok: true };
+// A close-up shown at another scale than 2 (its frame in the close-ups' atlas): Bumbot's cat sticks (the snack, 3), the
+// pro redraw at its own 124 x 251, at 1x (the user, 2026-12-02: D of four, "Looks good to me", seen in the game).
+const CLOSEUP_SCALE = { snack: 1 };
 const approach = (value, target, step) => value < target ? Math.min(value + step, target) : Math.max(value - step, target);
 // The knitting lady in her armchair: the chair was drawn round her own seated pose (its picture's
 // left edge 16 px behind her middle, its foot on her floor), so she sits in it exactly.
@@ -1855,7 +1858,7 @@ export class World {
             const cx = VIEW.width / 2, cy = VIEW.height / 2;
             const dim = s.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0d1422, dimAlpha).setOrigin(0);
             const glow = s.add.image(cx, cy, 'closeup-glow').setScale(glowScale);
-            const pic = s.add.image(cx, cy, texture, frame).setScale(2);
+            const pic = s.add.image(cx, cy, texture, frame).setScale(texture === 'closeups' ? CLOSEUP_SCALE[frame] ?? 2 : 2);
             const all = [dim, glow];
             // (a book's faint shadow, 4 px down and right)
             if (shadow) all.push(s.add.rectangle(cx + 4, cy + 4, pic.width * 2, pic.height * 2, 0x000000, 0.35));

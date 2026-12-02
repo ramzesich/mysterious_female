@@ -1,0 +1,5 @@
+input.png (cut.py from reference/photos/collectibles/bumbot_5.heic), upload f274607c-c9e3-4b8c-989a-1a5e71577faa
+1 redrawn     image_to_pixelart 72x108                         7476b185-678e-4135-9074-b3c4cd1d68d9
+2 faithful    image_to_pixelart 72x108 faithful 200            7b2730aa-6b9d-49fe-9834-415453b160b3
+3 pro flash   image_to_pixelart_pro_flash (its own 189x274)     cb6b8327-6df3-4acc-a927-af2ca9b94429
+4 pro flash   from input-108x8.png (the cut at 72x108, x8)     f7192b13-c215-4eac-82ef-70a40352d9a8  (82x121)

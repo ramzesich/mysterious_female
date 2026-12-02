@@ -48,7 +48,8 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
          # snack tube, massage gun and remote-controlled car; her massage pad (her diary until 2026-11-28); her plant, an Albuca bracteata since
          # 2026-11-28 (the user's), its pot as wide as the sapling's was. (Her bookmark in its book is kept finished,
          # mended by hand: its cat head.)
-         "snack-tube": 6, "massage-gun": 16, "rc-car": 18, "massage-pad": 6, "plant-pot": 15,
+         # (His snack is his cat sticks since 2026-12-02, the name staying `snack-tube`: the user's own Paint edit, `BY_HAND`.)
+         "massage-gun": 16, "rc-car": 18, "massage-pad": 6, "plant-pot": 15,
          # Her other pickups (2026-11-20, part of 2.1): the grip socks, the stage manager's pills.
          "grip-socks": 10, "pills-bottle": 12,
          # Bumbot's owl toy (5; his collar bell until 2026-12-02, `collar-bell` by name), lying on the promenade's
@@ -78,7 +79,7 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
 # The things to find drawn in the world from their close-ups (assets/source/closeups/, the user's "A and
 # C", 2026-11-19): the world's sprite is the close-up shrunk, so the two are one picture.
 CLOSEUPS = SRC.parent / "closeups"
-FROM_CLOSEUP = {"tennis-ball": "ball", "flag-ua": "flag", "snack-tube": "snack",
+FROM_CLOSEUP = {"tennis-ball": "ball", "flag-ua": "flag",
                 "massage-gun": "massage", "rc-car": "car", "massage-pad": "pad", "grip-socks": "socks",
                 "pills-bottle": "pills", "collar-bell": "bell", "plant-pot": "plant"}
 # A slight outline round a picture, in one of its own darker colours (the user, 2026-11-20: the socks
@@ -133,7 +134,7 @@ CROP = {}
 # Shrunk by the colour that covers most of each new pixel, not by averaging: a little flag's cloth
 # averaged with its dark outline came out dull (the Ukrainian flag had too, in the game since
 # step 4): the four other desk flags and hers (the art rule looked back over, 2026-11-17).
-BY_MAJORITY = {"flag-se", "flag-fi", "flag-ee", "flag-dk", "flag-ua", "wool", "snack-tube",
+BY_MAJORITY = {"flag-se", "flag-fi", "flag-ee", "flag-dk", "flag-ua", "wool",
                "massage-gun", "plant-pot", "rc-car", "massage-pad", "tennis-ball", "grip-socks", "pills-bottle", "collar-bell", "lamp-round", "lamp-oval"}
 # Shrunk keeping a thin white line that reads it, then outlined: the tennis ball's seam (by majority
 # it was lost, a plain yellow dot; the user: "has to look like a tennis ball", and chose an olive
@@ -195,14 +196,18 @@ WASH = {"lifejacket-box": (0.20, (0xc9, 0xce, 0xd3)),
         # (Splash Academy's castle taken down for the night, in the background (the user, 2026-11-27): 20%, deck 7's,
         # toward the room's sunny wall, #fbe9a6.)
         "pillow-castle-down": (0.20, (0xfb, 0xe9, 0xa6))}
-# Pictures the user drew by hand in Paint, on a white ground (white is empty): name -> its file's stem. **Never written
-# by a tool** (CLAUDE.md): his handheld (15), the user's own pixel edit of my 24 x 11, 2026-11-21.
-BY_HAND = {"handheld": "handheld-by-hand"}
+# Pictures the user drew by hand in Paint, on a white ground (white is empty) or a magenta one (`MAGENTA`): name -> its
+# file's stem. **Never written by a tool** (CLAUDE.md): his handheld (15), the user's own pixel edit of my 24 x 11,
+# 2026-11-21; Bumbot's cat sticks (3, the snack), the user's edit of his close-up shrunk to 7 x 14 by majority (the
+# user's C of three, 2026-12-02), in its own colours.
+BY_HAND = {"handheld": "handheld-by-hand", "snack-tube": "snack-tube-by-hand"}
+MAGENTA = {"snack-tube-by-hand"}
 
 
 def by_hand(path):
     img = Image.open(path).convert("RGBA")
-    img.putdata([(0, 0, 0, 0) if p[:3] == (255, 255, 255) else p for p in img.get_flattened_data()])
+    empty = (255, 0, 255) if path.stem in MAGENTA else (255, 255, 255)
+    img.putdata([(0, 0, 0, 0) if p[:3] == empty else p for p in img.get_flattened_data()])
     return img.crop(img.getbbox())
 
 

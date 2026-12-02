@@ -6422,3 +6422,20 @@ The user: "We're moving forward with the plan that the Design session added/exte
   slower than the cup rolls aft, so where it is in its roll as she arrives (set by the page's load time) decides it. Told
   to the user; not changed (the case is main's deck 6 work).
 - Evidence: `docs/collectibles/photos/` (the looks, the check round the flash, the nine chosen).
+
+## The collectibles made again: 3, Bumbot's cat sticks (2026-12-02, branch `refine`)
+
+- From the user's photo `bumbot_5` (a PREMIO pack of three cat sticks, red and white), in the snack tube's place (the user:
+  "3, replaced with bumbot_5"). Cut onto green by GrabCut, the hang hole's grey taken out; four redraws (14 generations):
+  1 redrawn, 2 faithful, 3 pro flash at its own 189 x 274, 4 pro flash from the pack at close-up size (a crumpled bag).
+- The user chose 3. Too tall for the close-ups' 2x (its pack 124 x 251, 502 px on a 540 px screen): shown shrunk to three
+  sizes and at 1x; the user asked to see 1x in the game ("Show me D on a screenshot in the game"), then took it. **A close-up
+  may have its own scale now** (`CLOSEUP_SCALE` in `src/world/world.js`, only the snack's 1; its pixels half the size of
+  every other close-up's, which the user saw).
+- In the world: shrunk by majority to 5 x 10, 6 x 12 and 7 x 14 upright on the dry store's bottom shelf (and leaning, dropped):
+  the user had C opened in Paint at 1x on magenta, edited it, and said "Let's use it": `snack-tube-by-hand.png`, **never
+  written by a tool** (`BY_HAND`, `MAGENTA` in `tools/build_things.py`); no longer made from the close-up. The name stays
+  `snack-tube`. Noted to the user: at 14 px it reads as a red pack, near the store's red cans; its glint marks it.
+- Both atlases compared frame by frame with the committed ones: only the snack's two frames changed. Checked: `boot`,
+  `keeps` pass; shot in the game (`docs/collectibles/snack/`). 14 generations. Approved in the game ("Approved"). Cabin
+  8206's bed still shows the old tube: it waits for the desk and the bed's redo.
