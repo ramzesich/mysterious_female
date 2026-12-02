@@ -63,9 +63,11 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, later):** **deck 6 BUILT, merged to `main` and pushed, NOT approved**: the user played
-it and has "a lot of issues to discuss": **next, their list, fixed in a commit of its own** (the section "Step 5: deck 6
-built"). Open there: the reader's sheet's end (built: lies 1.2 s, blows away); the gull at 200 m (after their play).
+**Where step 5 stands (2026-12-02, after the compaction):** **deck 6 BUILT, merged to `main` and pushed, NOT approved**.
+The user's twelve issues from their play are recorded word for word in the section "Step 5: the user's issues from their
+play of deck 6" (D1 to D12, their screenshots in `docs/part-11-round-3/deck6/issues/`), **worked one at a time, each
+approved before the next; the fixes one commit of their own**. Each row's state is kept there. Still open from the build:
+the reader's sheet's end (built: lies 1.2 s, blows away); the gull at 200 m.
 
 **Where step 5 stood (2026-12-02):** the rest of deck 6's preview shown, corrected over eight rounds and **approved** (the section "Step 5: the rest of deck 6's preview, and the user's 18 points"); the guitarist's solo a shred, sooner and every 5 s; the seat rule as the user judges it (her bottom touches the floor). The user's post-step, the theatre's audience more diverse, **built and approved in the game** (eighteen people, dealt). **Next: deck 6's build** from the approved preview (the section "Step 5: the rest of deck 6's preview, and the user's 18 points": every point's final state is in `docs/part-11-round-3/deck6_preview.py`), then the user's play.
 
@@ -810,6 +812,29 @@ time:
 - **His sounds** (the user: "did we add the sounds for both his music and the solo?"; "I will test it tomorrow"):
   `bluesRiff` (a shuffle in E, 2.37 s, again while he plays) and `bluesSolo` (a bent wail, his tell and blast's length,
   with the gust); `check_sound.py` within bounds, the `sound` playtest passes. **Not heard by the user yet.**
+
+### Step 5: the user's issues from their play of deck 6 (2026-12-02)
+
+The user, after compacting: **"Now, the issues (not all of them are necessarily linked to our latest updates, those are
+just the issues I found on deck 6). Screenshots, in order."** ... **"Carefully record all of these, save them, so that
+nothing gets lost. And let's start working on them, one by one. Not all together."** Their screenshots, in order:
+`docs/part-11-round-3/deck6/issues/shot-1.png` to `shot-9.png` (shot n is issue n). **The fixes are one commit of their
+own** (their word before the compaction). Worked **one at a time**, each shown and approved before the next is opened.
+The user numbered two items 9; here the list runs on (their second 9, 10, 11 are D10, D11, D12).
+
+| # | The user's words | State |
+|---|---|---|
+| D1 | "There is a strip of the sea shown between the floor and the dim panel." (shot 1) | open |
+| D2, D3 | "There's a rope that forbids us to go down, but not up. If that's just because of how we bypass the game progression via our specific links, then fine. But let's make sure." (shots 2, 3) | open |
+| D4 | "In this gag she disappears from the screen, leaving her bubble. The gag should play as all the rest. She coughs (remove the bubble, the animation itself should be convincing), and then the respawn. She doesn't vanish from the screen." (shot 4: the dust's cough, 32) | open |
+| D5 | "This doesn't work. Two things: a) The entire screen should be black, and the binocular view in the middle, also, it has to be larger. b) Let's show the shoreline and the see as if behind the ship. Also, we can move it left and right (not much), and also a little bit up and down. The view moves slowly (as it does when we're on the outside), because we're still on the ship when looking." (shot 5: the binoculars, 13) | open |
+| D6 | "This card reader forbids us to move up, which is fine. Just, visually it doesn't make much sense. Let the ladder be retracted upward. When we have the card and we use the card reader for the first time (either up or E), the ladder comes down and stays like that. We can climb it since then." (shot 6: a ladder up from the promenade with a card reader beside it) | open |
+| D7 | "Place the sitting gull, that's currently at the puddle, here, where I stand." (shot 7: the promenade, between the life ring and the crew door) | open |
+| D8 | "Place the photographer here, where I stand, facing right (aft). Move every prop to the left, to make space for the photographer. You can also reduce the spacing between the props, so that they don't cover the checkpoint door with its card reader." (shot 8: the shop and the Photo Studio's props) | open |
+| D9 | "There's a cat glimpse here at this porthole. Remove it completely, it is not needed." (shot 9: the promenade's porthole by the reader) | open |
+| D10 | (their second 9, "very significant") "Starting with the DJ's machine, and to the left/forward until the very end, the deck is completely empty! Doesn't the plan cover it at all?" | open |
+| D11 | (their 10, "very significant") "When on the promenade, I hear the sounds from the inside of the deck 6. This cannot happen. Vice versa as well." | open |
+| D12 | (their 11, a question) "On the promenade, the puddle's width doesn't allow us to jump over it. What was the point there, that we take a detour inside, and go outside at the next door? If so, then fine, it makes sense." | open |
 
 ### Step 5: deck 6 built (2026-12-02)
 
