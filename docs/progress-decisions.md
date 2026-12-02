@@ -6239,6 +6239,12 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Deck 6's step (5): the user's issue D7 (2026-12-02, branch `fill-ship`)
+
+- **D7**: the promenade's first rail gull moved from the deckhand's water (150.5 m) to where the user stood in their shot
+  (135.0 m, between the life ring and crew door 138), found by matching the game's own pictures of the three such places.
+  It stays shy, as the promenade's gulls are (the user asked; the ones that swoop are on the open decks).
+
 ## Deck 6's step (5): the user's issue D6 (2026-12-02, branch `fill-ship`)
 
 - **D6**: the lifeboat station's ladder up from the promenade (125 m) "forbids us to move up ... visually it doesn't make
