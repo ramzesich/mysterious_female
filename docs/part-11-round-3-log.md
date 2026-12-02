@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`.
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, to be mended on the user's word ("Yes to both"): this file's last section.**
 
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
@@ -1683,3 +1683,23 @@ part 11 in §2, the six checks' sunbathers, the bare floors, the ends and the or
 (the deck end to end), part 7 (the jump from the deck below; a load's test and a mover), rows 45 to 48. The rows as
 measured: `docs/part-11-round-3/whole-ship-plan.json` (66 entries; `python tools/check_corridors.py --plan` with it:
 NEW 0). **The Implementation session builds it** in deck 6's step, which is not closed until then: M1 and M2 first.
+
+### Deck 6 forward: M1, the tag kids through the floor (2026-12-02, the Implementation session, branch `fill-ship`)
+
+`fill-ship` fast-forwarded to `main` `254a60b4` (the Design session's plan; documents only), the tree clean.
+
+- **M1 BUILT and APPROVED in the game** (the user: "Tried jumping, nothing weird happened"; asked, "Yes"). `Tag` in
+  `src/world/splash.js` asks too that her feet are not under the kids' floor (`her.y > d.y + 4`: nothing), as the
+  gallery's painting was mended on 2026-12-01. Checked by `docs/part-11-round-3/deck6/m1_floor_probe.py`: 27 jumps on
+  deck 6 under their game (40 to 46.5 m), nothing hit her (6 hits in 373 before, the Design session's
+  `jump_probe.py`); `mishaps.stretches` passes (the tag's 27 on its own deck with 0 and 2 on her, a hop clears a kid,
+  her cry freezes them). The probe's own "standing in the lane" check found nothing in 20 s: the test's, not the
+  game's (the scenario places the kids running at her).
+- **The rest of its kind** (the plan's candidates, read): `hazards.js` 115 (the wet patch's chair: only while she slides
+  on the patch) and 349 (the pool's gulls: only with food in her hands, whose hop of 24 px cannot reach within 100 px
+  of the deck above), `movers.js` 2000 (the paper rounds' wait: a pause, no hit) and 3405 (both sides, 20 px): none
+  reach her. **`movers.js` 2106, `Skimmer.under`, does:** a sheet of deck 5's paper rounds sliding to its door trips her
+  on deck 4 as she jumps under it (4a at 33.25 and 65.5 m, 4b at 68.75 m; deck 10 under deck 11's wet patch: nothing,
+  17 jumps). Shown to the user in the game's own view (`m1_papers_shot.py`, `deck6/m1-papers-hit.png`,
+  `m1-papers-after.png`: she slips on deck 4 under the paperwoman's round), the mend offered: "Yes".
+

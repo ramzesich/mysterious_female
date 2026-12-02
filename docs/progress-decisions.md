@@ -6239,6 +6239,13 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Deck 6's step (5), forward of the trunk: M1 (2026-12-02, branch `fill-ship`, merged to `main`)
+
+- The plan's first mend: deck 7's tag kids caught her on deck 6 when she jumped under their game; they now meet her
+  only on their own deck (her feet under their floor: nothing), as the painting was mended. Approved in the game.
+- Looked for the rest of its kind, as the plan asks: deck 5's paper rounds trip her on deck 4 the same way; shown to the
+  user and to be mended the same way on their word ("Yes to both").
+
 ## Deck 6's step (5): the user's issues D10 to D12 (2026-12-02, branch `fill-ship`)
 
 - **D12**: the promenade's water (the deckhand's hose, 149 to 152 m) has no dry way past (wider than her jump, and she

@@ -289,7 +289,10 @@ export class Tag {
         }
         for (const p of this.kids) P.place(p);
         // Into her, or she into them: over their heads she is clear.
-        if (!inPlay(s, d) || time < this.hitAt) return;
+        // (Only on their own deck: a jump on deck 6 under their game came within `inPlay`'s 100 px and played 27 there,
+        // 144 px under them; plan-the-rest §7f, M1, the user, 2026-12-02: "Add the two faults to the plan as well". Her
+        // feet are never under their floor on their deck, as the gallery's painting.)
+        if (!inPlay(s, d) || her.y > d.y + 4 || time < this.hitAt) return;
         for (const p of this.kids) {
             if (Math.abs(her.x - p.x) < TAG.reach && her.y > d.y - TAG.clear) {
                 this.hitAt = time + 1500;
