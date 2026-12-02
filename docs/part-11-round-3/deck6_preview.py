@@ -89,24 +89,23 @@ CUP, TAP = trim(load(THINGS / "cup2.png")), trim(load(THINGS / "tap1.png"))
 # (11, again: "The previous idea looked better, it just had two issues": the chosen cup made even, its straw taken out,
 # `cup_base.py`; the straw drawn back by rule, its own reds, from the lid's middle hole toward the rim, at each angle.)
 LID = load(THINGS / "cup-base.png")
-STRAW_RED, STRAW_DARK = (198, 39, 30, 255), (167, 36, 26, 255)
 LID_MID = (7.5, 8.0)          # (the hole, in the base's px)
+# (The chosen cup's own straw, its pixels from the hole (row 8) to the rim (row 2), its two columns 7 and 8: red and white,
+# "white-red dotted, as it was"; `cup2.png` cut to its drawn part.)
+_CUP2 = trim(load(THINGS / "cup2.png"))
+STRAW = [(8 - row, col - 7.5, _CUP2.getpixel((col, row))) for row in range(2, 9) for col in (7, 8)]
 
 
 def cup_at(ang):
-    """The cup with its straw at `ang` (radians, 0 pointing up as drawn, clockwise), stepped along its length at whole px
-    with a darker px beside it on one side, as the drawn one."""
+    """The cup with its own straw turned by `ang` (radians, clockwise) round the hole, each of its pixels at whole px."""
     im = LID.copy()
     cx, cy = LID_MID
-    ux, uy = math.sin(ang), -math.cos(ang)
-    for k in range(2, 13):
-        r = k / 2
-        x, y = round(cx + ux * r), round(cy + uy * r)
-        im.putpixel((x, y), STRAW_RED if k % 3 else STRAW_DARK)
-        if k % 2 == 0 and r < 5:
-            sx, sy = round(cx + ux * r - uy * 0.9), round(cy + uy * r + ux * 0.9)
-            if im.getpixel((sx, sy))[3]:
-                im.putpixel((sx, sy), STRAW_DARK)
+    ux, uy = math.sin(ang), -math.cos(ang)          # (along the straw, from the hole out)
+    vx, vy = math.cos(ang), math.sin(ang)           # (across it)
+    for r, o, c in STRAW:
+        x, y = round(cx + ux * r + vx * o - 0.001), round(cy + uy * r + vy * o)
+        if 0 <= x < im.width and 0 <= y < im.height and im.getpixel((x, y))[3]:
+            im.putpixel((x, y), c)
     return im
 # (1 and 3: the basket between the dress stand and the counter, the pile between the moved armchairs and the bookcases, even gaps.)
 BASKET_AT, BOOKS_AT = 128.30, 175.64
@@ -423,7 +422,7 @@ def main():
         # to where his clip's hose ends.)
         tx = P(TAP_AT)
         put(f, TAP, tx, dy=6)
-        fr = hose[int(t * 8) % len(hose)]
+        fr = hose[int(t * 4) % len(hose)]          # (14: "at least twice as slower": 4 a second, was 8)
         end = P(152.9) + 32 - 1                         # (his canvas's right edge, flipped: the hose's end on the floor)
         cx = tx - TAP.width // 2 + 12                    # (the tap's coupling, its columns 11 to 15, its foot 7 px up)
         for x in range(int(end), int(cx) + 1):
@@ -453,14 +452,16 @@ def main():
         front(f, prom_bare, rail)
     gif("75-deckhand", prom_bare, 98, 151.5, 40, d75)
 
-    gust = clip("reader-chair-gust")       # (15: made again from him in his deck chair, the chair and his legs kept still)
+    # (15, again: "It still gets cut, it changes shapes, filling": made again, only the top of the same grey sheet
+    # fluttering, his still but the newspaper, `flutter_fix.py`; played straight through, pinned at both ends.)
+    gust = clip("reader-flutter")
     paper = trim(load(ROOT / "assets/source/things/newspaper.png"))
 
     # (15, the user, 2026-12-02: "the moment he folds his newspaper, it looks cut": the pages went from blown upright back to
     # his open spread in one frame, 5 to 6. Up through his clip's frames and back down the same way; the sheet leaves his
     # paper at the gust's peak, from the paper's top, not from beside his chair.)
-    G = [0, 1, 2, 3, 4, 5, 5, 4, 3, 2, 1, 0]
-    PEAK = 5 / 8
+    G = list(range(len(gust)))
+    PEAK = 4 / 8
 
     def paper_top(fr):
         xs = [(x, y) for y in range(10, 50) for x in range(40, fr.width)
@@ -468,7 +469,7 @@ def main():
         x, y = min(xs, key=lambda q: q[1])
         return x, fr.getbbox()[3] - y
 
-    top = paper_top(gust[5])
+    top = paper_top(gust[4])
 
     def r76(f, t, P):
         q = t % 6
@@ -479,7 +480,7 @@ def main():
             putw(f, READER_IN_CHAIR, P(READER_AT), 20)
         if q >= PEAK:
             k = (q - PEAK) / (6 - PEAK)
-            x0 = P(READER_AT) - gust[5].width // 2 + top[0]
+            x0 = P(READER_AT) - gust[4].width // 2 + top[0]
             sx = x0 + k * (P(177.0) - x0)
             sy = int(top[1] * (1 - min(1, k * 2.5)) - 3 * math.sin(k * 16))
             put(f, paper, sx, dy=max(0, sy))

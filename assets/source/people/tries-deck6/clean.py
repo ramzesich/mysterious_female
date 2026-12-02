@@ -52,3 +52,6 @@ for n, i in enumerate([0] + list(range(3, 17))):
 # The reader's gust in his deck chair: only its moving region kept over the still (gust_fix.py), after the specks above.
 import runpy  # noqa: E402
 runpy.run_path("gust_fix.py")
+
+# The reader's gust made again: his still but the newspaper's box (flutter_fix.py).
+runpy.run_path("flutter_fix.py")
