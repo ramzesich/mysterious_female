@@ -11,7 +11,7 @@ truth**: read the relevant section before any design or content work, and record
 - Phaser 4.2.1, vendored (`vendor/phaser.min.js`); plain JS ES modules; no npm, no build.
 - Run: `python tools/serve.py` (caching off, so reloads are never stale), open
   <http://localhost:8000>. URL flags: `?play` skip the welcome screen and the intro, `?intro=<part>` start the intro at a part,
-  `?reset` clear save (**nothing is saved for now**, the user, 2026-11-16: every load a new game, `DEV_FRESH` in `src/config.js`; `?real` keeps the save, and every playtest opens with it), `?debug` bodies + state, `?cards=all` every lock open and every verb known (**the locks are on**, since step 0: `KEY_CARDS.required` in `src/config.js`; there is no flag to turn them off but this one), `?did=<flags>` start with story flags set (`README.md` has examples), `?tangerines=infinite`, `?carry=lunch` start with that load in her hands (for testing a hand-over), `?at=pool` start at a
+  `?reset` clear save (**nothing is saved for now**, the user, 2026-11-16: every load a new game, `DEV_FRESH` in `src/config.js`; `?real` keeps the save, and every playtest opens with it), `?debug` bodies + state, `?cards=all` every lock open and every verb known (**the locks are on**, since step 0: `KEY_CARDS.required` in `src/config.js`; there is no flag to turn them off but this one; `?cards=deck`, or a list, starts her with those cards only, a lock tried as it is met), `?did=<flags>` start with story flags set (`README.md` has examples), `?tangerines=infinite`, `?carry=lunch` start with that load in her hands (for testing a hand-over), `?at=pool` start at a
   named place (list in `README.md`, a link for each in `docs/start-links.md`; for testing), `?sound=off` (sound is on; M mutes it in the game), `?lang=ua` (Ukrainian for a session). D is the cry and the lunge (nothing before the dash is learned; with a load, "Excuse me!!!" and no lunge: `cry.excuse`, `cryOut`; the user, 2026-11-28), F the throw, in a jump too (`docs/plan-three-uses.md`; `THROW.air*` in the config, her clip `her-airtoss`, the user, 2026-11-20).
 - To be hosted on GitHub Pages from `main` root: every asset path must be relative. **Since
   2026-11-17 Pages serves the orphan branch `placeholder`** (her silhouette, no words): a push to
@@ -1352,7 +1352,7 @@ Lessons learned (2026-12-02, deck 6 built from its preview):
   approved keeps their seat; compare the map object by object after any change to a deal.
 - **The people's sheet is 26 frames a row** since deck 6's people (24 passed 8,192 px tall); everything reads `cols`.
 
-Lessons learned (2026-12-02, deck 6's issues D1 to D5):
+Lessons learned (2026-12-02, deck 6's issues D1 to D8):
 
 - **A message carries one item:** asked to check something on an approved item, report the check and stop; the next item
   opens in a message of its own after the user's word (the user: "Let's do one by one, as I asked").
@@ -1372,6 +1372,21 @@ Lessons learned (2026-12-02, deck 6's issues D1 to D5):
   50 ms a frame ran 25% fast and the user judged a pace by it.
 - **Small HUD icons are drawn at the size of the icons beside them,** in the chosen try's own colours as its palette: at
   26 px the badge was "too large, relative to the parasol and the socks".
+- **A check that teleports her to a spot stands in whatever has been placed there since:** `sweep` failed two checks for
+  days, unseen since it was never in a step's touched set: under the bridge's hatch she was inside near-catch 6's start
+  (its remake, 2026-11-25), at the atrium's 5-6 foot inside the photographer's flash (deck 5's fill, 2026-11-29). When a
+  scene or a hazard is placed, grep the playtests for teleports near its spot; a check not about a scene holds it.
+- **A thing E acts on pulses when it is one of the world's things** (`world.things`: `src/highlight.js` reads them as
+  they are, no change to its code); one drawn as part of the ship's side keeps the side's showing (`keepShown`), never
+  its route's (the station's ladder's reader, D6).
+- **A recording of play has her hits on:** a still taken with `scareContact = () => false` left them off for the run
+  recorded after it, and she ran through the photographer as if he were not there. Keep the game's own and put it back
+  (`window.__sc`) before any shot of play.
+- **A prop made a thing in her way is looked at where its neighbours' gags leave her:** the dress rack drawn in front of
+  her once waded, the photographer's bounce laid her back into it, the dresses over her (shown; the user kept it).
+- **A rack she wades through is `WADES` with a `look`** (`GarmentRail`): a map piece becomes one by its picture cut in
+  two by its shape (frame and what hangs in it) and its frame stood where the piece stood, a foot row added
+  (`withFoot`); deck 4's racks keep their own path.
 
 ## Working with the user
 

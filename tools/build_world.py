@@ -388,9 +388,10 @@ def build_world():
                          release=sg["release"], peak=sg["peak"], flight=sg["flight"], lie=sg["lie"], lieUp=sg["lieUp"],
                          pillow=sg["pillow"], doorways=[round(x) for x in xs], clear=[B.exact_x(m) for m in sg["clear"]]))
     # (Deck 4's fill, 43: a rail of uniforms she wades through, src/world/movers.js `GarmentRail`.)
-    for wid, (deck, ms) in WADES.items():
+    for wid, (deck, ms, *look) in WADES.items():
         xs = [B.exact_x(m) for m in ms]
-        ents.append(dict(kind="wade", id=wid, x=sum(xs) / len(xs), xs=xs, y=B.floor_y(deck), route="inside"))
+        ents.append(dict(kind="wade", id=wid, x=sum(xs) / len(xs), xs=xs, y=B.floor_y(deck), route="inside",
+                         **({"look": look[0]} if look else {})))
     for sid, (deck, m, half, period, on, offset) in SPRINKLERS.items():
         ents.append(dict(kind="sprinkler", id=sid, x=B.exact_x(m), y=B.floor_y(deck), top=B.floor_y(deck) - 128, route="inside",
                          half=round(half * 48), period=period, on=on, offset=offset))
@@ -607,9 +608,11 @@ def build_world():
         fy = B.floor_y(deck)
         grips.append(dict(route=route_of(route), x=B.exact_x(m), y0=fy - y1, y1=fy - y0, side=side, w=8))
 
-    # Ladders between routes: the lifeboat station's on the promenade, up its column to the walkway.
+    # Ladders between routes: the lifeboat station's on the promenade, up its column to the walkway; folded up out of
+    # her reach until the Deck card is used at its reader, ↑ at its foot or E at the reader (`latch`, the flag, kept);
+    # from above she lets it down as the aft one (the user's D6, 2026-12-02).
     ladders = [dict(id="gate", x=B.x_of(125), y0=B.floor_y(6), y1=B.floor_y(7), routeBottom=OUTSIDE, routeTop=OUTSIDE,
-                    lock="card:deck:1", gate=True),
+                    lock="card:deck:1", gate=True, latch="ladder_gate"),
                # The promenade's aft end's (part 11's P1): past the drill, let down from the walkway (`latch`).
                dict(id="aft", x=B.x_of(PROM_AFT["ladder"]), y0=B.floor_y(6), y1=B.floor_y(7), routeBottom=OUTSIDE,
                     routeTop=OUTSIDE, latch=PROM_AFT["latch"])]

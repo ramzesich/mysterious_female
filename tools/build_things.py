@@ -179,6 +179,9 @@ OWN_COLOURS |= {"garment-rail", "garment-rail-clothes", "skateboard", "pj-pillow
 # preview's sheet, approved as it flew); 61 the rolling cup, every frame of a turn (tools/build_cup.py), on one canvas.
 CUP = {f"drink-cup-{i:02d}" for i in range(32)}
 OWN_COLOURS |= {"towel-basket", "returned-books", "library-stool", "binoculars-sill", "hose-tap", "reader-sheet"} | CUP
+# (The gift shop's dress rack cut in two, frame and dresses, from the map's piece washed 20% as it stood: the user's D8,
+# 2026-12-02, assets/source/things/tries/deck6/shop_rack_cut.py.)
+OWN_COLOURS |= {"shop-rack", "shop-rack-clothes"}
 # Pictures kept on their whole canvas, not trimmed to what is drawn: the half of a thing drawn behind her that must stand
 # where its front half stands (the fort's tunnel openings' dark, `pillow-fort-back`, and the fort itself, cut to one box: 2026-11-27).
 KEEP_CANVAS = {"pillow-fort", "pillow-fort-back"} | WHEEL | CUP

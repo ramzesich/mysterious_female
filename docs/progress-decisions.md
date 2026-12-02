@@ -6239,6 +6239,32 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Deck 6's step (5): the user's issue D8, and D6 to D8 merged (2026-12-02, branch `fill-ship`, merged to `main`)
+
+- **D8**: the Photo Studio's photographer stands where the user stood (131.67 m), facing his studio; the gift shop's six
+  props moved forward with tighter even gaps (9 px), clear of the trunk's door's card reader and of his back. The dress
+  rack became a thing she wades through at half her speed, as deck 4's racks (`GarmentRail` with a `look`; its wash kept
+  at 20%, the user's choice of three drawn in the game). Met from the rack, his bounce lays her back into it: shown, kept.
+- D6 to D8 merged to `main` and pushed on the user's word, before a compaction; D9 to D12 to follow, one at a time.
+
+## Deck 6's step (5): the user's issue D7 (2026-12-02, branch `fill-ship`)
+
+- **D7**: the promenade's first rail gull moved from the deckhand's water (150.5 m) to where the user stood in their shot
+  (135.0 m, between the life ring and crew door 138), found by matching the game's own pictures of the three such places.
+  It stays shy, as the promenade's gulls are (the user asked; the ones that swoop are on the open decks).
+
+## Deck 6's step (5): the user's issue D6 (2026-12-02, branch `fill-ship`)
+
+- **D6**: the lifeboat station's ladder up from the promenade (125 m) "forbids us to move up ... visually it doesn't make
+  much sense": it hangs folded up as the aft ladder does (one rule, `drawLadder` with a `latch`, the flag `ladder_gate`)
+  until the Deck card is used, ↑ at its foot or E at its reader (the user's "either up or E"); then it slides down and
+  stays. From the walkway above she lets it down herself, the aft ladder's way (the way stays free from above, as it was).
+  The reader moved 2 px onto its column's middle (the user). E at the reader is one of the world's things, so it pulses
+  by the existing highlight with no change to `src/highlight.js` (the Refinement session's). `?cards=deck` for testing.
+- Found on the way: `sweep` failed two checks on `main` too, each the test's own (a teleport into near-catch 6's start
+  under the bridge's hatch since its remake; one into the photographer's flash at the atrium's 5-6 foot since deck 5's
+  fill): each scene held for its check.
+
 ## Deck 6's step (5): the user's issues from their play, D1 to D5 (2026-12-02, branch `fill-ship`, merged to `main`)
 
 - The user's twelve issues recorded word for word with their screenshots (`docs/part-11-round-3-log.md`, D1 to D12), and

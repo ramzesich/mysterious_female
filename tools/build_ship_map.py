@@ -1516,13 +1516,16 @@ def build_objects():
     for m in (122.4, 123.4):
         put(6, m, "velvet-stool-bg")
     # The Gift Shops and the Perspectives Photo Studio.
-    put(6, 126.6, "shop-shelves-bg")
-    # (Even gaps, 0.26 m, with deck 6's basket of beach towels between the dress stand and the counter: the user, 2026-12-02,
-    # "so that all of them have similar spacing between them".)
-    put(6, 127.52, "mannequin-bg")
-    put(6, 129.18, "jewellery-counter-bg")
-    put(6, 130.04, "till-bg")
-    put(6, 131.2, "dress-rack-bg")
+    # (Even gaps, with deck 6's basket of beach towels between the dress stand and the counter: the user, 2026-12-02, "so
+    # that all of them have similar spacing between them". Then 9 px, the row 12 px short of the midships trunk's door's
+    # card reader and 12 px short of the Photo Studio's photographer's back where the user stood, 131.67 m: their D8,
+    # "Move every prop to the left, to make space for the photographer ... reduce the spacing between the props, so that
+    # they don't cover the checkpoint door with its card reader". The dress rack, the last of the row at 130.6042 m, is
+    # waded through since that day, a thing of the world's: `WADES` `haz_rack_6` in tools/population.py.)
+    put(6, 126.3542, "shop-shelves-bg")
+    put(6, 127.2083, "mannequin-bg")
+    put(6, 128.7292, "jewellery-counter-bg")
+    put(6, 129.5208, "till-bg")
     put(6, 133.6, "photo-backdrop-bg")
     put(6, 132.2, "softbox-bg")
     put(6, 135.0, "softbox-bg", flip=True)
