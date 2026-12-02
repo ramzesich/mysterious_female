@@ -315,8 +315,10 @@ ITEMS = {
     "keep_pad": (7, 242.25 - 2 / 48, "keep:her:pad", None, 21, "thing:massage-pad"),     # (2 px right of the arm's middle: the user)
     # Bumbot's tin of sardines (7), the sushi chef's for a tangerine: handed to her across the counter (E with one;
     # `sushi()` in src/world/topdeck.js), or, for a tangerine thrown at him, set on his glass case's top at his
-    # front, where his hand held it, for her to take (the user, 2026-11-20).
-    "keep_sardines": (12, 177.552, "keep:cat:sardines", "flag:sushi_tin", 40, "thing:sardine-tin"),
+    # front, where his hand held it, for her to take (the user, 2026-11-20). Since 2026-12-02 his flamingo; on the case its
+    # own picture, sitting on the corner with its legs hanging down past the case's end (`hang`: 7 px under its top; the
+    # user's option 3, its legs a tone darker: `assets/source/closeups/tries/flamingo/case.py`).
+    "keep_sardines": (12, 177.552, "keep:cat:sardines", "flag:sushi_tin", 40, "thing:sardine-case", {"hang": 7}),
     # His navy t-shirt (13; in the plan's ice cream spoon's place, the user, 2026-11-21), folded on the first of the
     # sun deck's two loungers over the pools (deck 12, `sunlounger-long`), pressed a little into its slats: only after
     # the table scene, as all four of his ("not lying there before it"); deck 12 opens only by the wall jump past his

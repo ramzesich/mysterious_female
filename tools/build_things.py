@@ -139,8 +139,10 @@ BY_MAJORITY = {"flag-se", "flag-fi", "flag-ee", "flag-dk", "flag-ua", "wool", "s
 # it was lost, a plain yellow dot; the user: "has to look like a tennis ball", and chose an olive
 # outline, 2026-11-17). name -> the outline's colour.
 SEAM = {}   # (the tennis ball's was "a2a947", until it became his rattle ball, 2026-12-02)
-# Kept in their own colours, not put on the palette: the tin of sardines (7), drawn by hand at its size in its
-# close-up's blue silver (shrunk, the close-up was a grey blob; on the palette its greys went purple).
+# Kept in their own colours, not put on the palette: Bumbot's flamingo (7, `sardine-case`, on the sushi chef's hand and
+# his case, its legs hanging: `assets/source/closeups/tries/flamingo/case.py`; until 2026-12-02 his tin of sardines,
+# `sardine-tin`, drawn by hand at its size in its close-up's blue silver: shrunk, the close-up was a grey blob, and on the
+# palette its greys went purple).
 # His folded t-shirt (13), on deck 12's lounger: PixelLab's small folded shirt (`tries/tshirt/3.png`, the user's
 # choice), its purples set to the close-up's navies by lightness, 20 x 12 (the user, 2026-11-21: "Better"); not the
 # close-up shrunk (that read as a dark bag), and no logo (folded, it would not show: the user).
@@ -154,7 +156,7 @@ SEAM = {}   # (the tennis ball's was "a2a947", until it became his rattle ball, 
 # washed picture, kept so.
 # (Delivery 1's vase of flowers and the low table it waits on, §5 3.2: in their own colours, as the user approved them;
 # `delivery/`, its README.)
-OWN_COLOURS = {"massage-gun", "plant-pot", "massage-pad", "robot", "splash-pillow", "fog-machine", "grip-socks", "canister", "delivery-vase", "delivery-teapot", "delivery-pillow-bottom", "delivery-pillow-mid", "delivery-pillow-top", "tray-stand", "sardine-tin", "tshirt-folded", "sleepmask", "guitar-pick", "lifejacket-box", "warning-light", "console-table",
+OWN_COLOURS = {"massage-gun", "plant-pot", "massage-pad", "robot", "splash-pillow", "fog-machine", "grip-socks", "canister", "delivery-vase", "delivery-teapot", "delivery-pillow-bottom", "delivery-pillow-mid", "delivery-pillow-top", "tray-stand", "tshirt-folded", "sleepmask", "guitar-pick", "lifejacket-box", "warning-light", "console-table",
                "lifeboat-hatch-back", "lifeboat-hatch-front"}
 # (The gym's balls, every frame of their roll: tools/build_gym_ball.py.)
 OWN_COLOURS |= {f"gym-ball-{c}-{i:02d}" for c in ("purple", "blue") for i in range(32)}
@@ -167,7 +169,7 @@ OWN_COLOURS |= {"pillow-pair"}
 WHEEL = {f"cheese-wheel-{i:02d}" for i in range(16)}
 OWN_COLOURS |= WHEEL
 OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}
-OWN_COLOURS |= {"feather-toy", "rc-car", "tennis-ball", "collar-bell", "gull-bell-perched", "gull-bell-up", "gull-bell-down"}     # (Bumbot's own, from his photos (his robot car 18 px high, the user's choice of three; his rattle ball, `tennis-ball` by name; his owl toy, `collar-bell` by name, and in the gull's beak: the gull's own pixels are on the palette already): white feathers go green on the palette, 2026-12-02)
+OWN_COLOURS |= {"feather-toy", "rc-car", "tennis-ball", "collar-bell", "sardine-case", "gull-bell-perched", "gull-bell-up", "gull-bell-down"}     # (Bumbot's own, from his photos (his robot car 18 px high, the user's choice of three; his rattle ball, `tennis-ball` by name; his owl toy, `collar-bell` by name, and in the gull's beak: the gull's own pixels are on the palette already): white feathers go green on the palette, 2026-12-02)
 OWN_COLOURS |= {"guitar-amp", "guitar-cable"}     # (deck 6's Windjammer, the guitarist's, 2026-12-01)
 OWN_COLOURS |= {"garment-rail", "garment-rail-clothes", "skateboard", "pj-pillow", "power-board"}     # (deck 4's fill, 43 and 48, 2026-11-30)     # (`rc-car` is Bumbot's own toy car, a thing to find)
 # Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02), generated at their size and approved as

@@ -6344,3 +6344,26 @@ The user: "We're moving forward with the plan that the Design session added/exte
   (`docs/collectibles/bell/`: the flap, the catch and the fall, lying, the close-up; no errors). Approved in the game.
   Bumbot's bed seen close waits for the desk and the bed's redo.
 
+## The collectibles made again: 7, Bumbot's flamingo (2026-12-02, branch `refine`)
+
+- Main merged into `refine` first (759c6b92: deck 6's D1 to D5, the binoculars' club badge; conflicts only in the close-ups'
+  own colours and built files, rebuilt and compared both ways). The pin badge photo is main's now.
+- From the user's photo `bumbot_2` (a pink plush flamingo, cream legs stretched out, a dark beak), in the tin of sardines'
+  place (the user: "replace it with bumbot_2"); first shown where 7 is in the game (the Sushi Bar's chef, by E or a throw).
+- Cut onto green by its warmth (the shelf neutral), the shelf between its legs taken out; three redraws, the green keyed
+  out everywhere (the toy has none; the ground showed between its legs). The pro one chosen ("3"), opened in Paint for the
+  user at 1x on magenta; **their edit** (tuft and neck notch, 10 px) is the close-up, `sardines-by-hand.png`, never written
+  by a tool. 8 generations.
+- In the world, sizes 14/16/18 on his hand: 16. Its feet on his flat palm showed his hand cut off (the tin had hidden its
+  end): a hand with fingers from an edit of his frame, laid in by its box (10 generations, try 1 of two); the toy 5 px
+  further out and a px lower, frame 4 a px lower (the user). On the case its straight legs stuck out into the air past the
+  corner: the user's option 3, a picture of it sitting with its legs hanging down (an edit of the close-up, 5 generations),
+  legs a tone darker (the user); then the same picture on his hand too (the user: "that would make more sense"), so it never
+  changes picture. The standing 16 px picture is no longer built; `sardine-case` is the one world picture.
+- `throw`'s check for it read the picture's bottom as the case's top; with the legs hanging 7 px (`hang`) it reads where it
+  lies (`level`) and the hang. Its heads (people.sushi_chef.give 4 to 7) moved about a px with the picture's outline.
+- Noted, not changed (the user: "Approved as it is"): set down on the case, it stays at hand height about 0.13 s after his
+  hand starts down (`give-back` starts with the tween), as the tin did.
+- Checked: `throw`, `keeps`, `boot` pass; recorded in the game (`docs/collectibles/sardines/ingame/`). 23 generations in all.
+  Bumbot's bed seen close waits for the desk and the bed's redo.
+

@@ -28,7 +28,8 @@ const onFloor = body => body.blocked.down || body.touching.down;
 // The old lady on her sunbed across the walk (population: `npc_oldlady`): a block too wide and too
 // high for a tray's hop; a jump clears it (landing on it she slides on over: nobody stands on the
 // old lady). She glares at whoever comes near, and dozes once she has had her mojito.
-// The sushi chef's trade (§4 2.1, thing 7, the user's, 2026-11-20): a tangerine for Bumbot's tin of sardines.
+// The sushi chef's trade (§4 2.1, thing 7, the user's, 2026-11-20): a tangerine for Bumbot's tin of sardines (his
+// flamingo since 2026-12-02, `sardine-tin` and `tin` by name).
 // Measured in his built frames (px ahead of his middle, px up from his feet, facing east): his palm's top in
 // `take` (the tangerine sits on it), his fist in `catch` (the tangerine behind it), the tin's left and its
 // bottom in `give`'s last frame (the world's tin, `thing:sardine-tin`, takes over there exactly). She stands
@@ -37,7 +38,7 @@ const SUSHI = {
     id: 'amb_sushi_chef', item: 'keep_sardines', keep: 'keep:cat:sardines', spot: 36, reach: 46,
     palm: [[11, 48], [22, 32], [14, 32], [24, 42], [24, 42], [24, 42], [24, 42], [24, 42], [24, 42]],
     fist: [[11, 47], [10, 37], [10, 50], [19, 61], [15, 61], [14, 61], [14, 61], [14, 61], [14, 61]],
-    tin: { left: 15, w: 13, bottom: 41 },
+    tin: { left: 19, w: 10, bottom: 36 },     // (Bumbot's flamingo since 2026-12-02, its legs hanging off his hand: `sushi-chef-trade/flamingo.py`)
     // A throw that reaches him: within `hitX` px of his middle, between `top` and `low` px over his feet
     // (above the glass case: the case itself is not him).
     hitX: 22, top: 70, low: 38,
@@ -1149,7 +1150,10 @@ export const topdeck = {
             const tin = this.sushiTin(c);
             const pick = w.things.find(k => k.id === SUSHI.item)?.pick;
             const backDown = this.people.play(c, 'give-back');
-            if (pick) await w.tween({ targets: tin, x: pick.x - pick.displayWidth * pick.originX, y: pick.y + pick.displayHeight * (1 - pick.originY), duration: 140, ease: 'Quad.easeIn' });
+            // (Set down with its bottom on the case's top, over the middle of its picture there: the flamingo sitting with its
+            // legs hanging down the case's end, `keep_sardines`' own picture.)
+            const spot = w.things.find(k => k.id === SUSHI.item);
+            if (pick) await w.tween({ targets: tin, x: pick.x - tin.width / 2, y: spot.level, duration: 140, ease: 'Quad.easeIn' });
             sfx.at(c.x, c.y).clink();
             tin.destroy();
             this.P.setFlag('sushi_tin');
@@ -1188,7 +1192,7 @@ export const topdeck = {
     sushiTin(c) {
         const s = this.scene, sp = c.sprite, T = SUSHI.tin;
         const left = sp.flipX ? Math.round(sp.x) - T.left - T.w : Math.round(sp.x) + T.left;
-        const tin = s.add.image(left, Math.round(sp.y) - T.bottom, 'things', 'sardine-tin').setOrigin(0, 1).setDepth(sp.depth + 0.002);
+        const tin = s.add.image(left, Math.round(sp.y) - T.bottom, 'things', 'sardine-case').setOrigin(0, 1).setDepth(sp.depth + 0.002);
         this.world.add([tin]);
         return tin;
     },

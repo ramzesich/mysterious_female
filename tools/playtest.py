@@ -1679,8 +1679,10 @@ def scenario_throw__sardines(b):
     ok &= check(b.eval(f"{S}.save.flags.includes('sushi')"), "a lob that reaches him: caught")
     b.wait_for(f"{S}.save.flags.includes('sushi_tin')", timeout=8)
     b.shot("sardines-counter")
-    top = b.eval(f"{tin}.pick.y")
-    ok &= check(b.eval(f"{tin}.pick.visible") and abs(top - (D12 - 40)) < 1, "the tin set on his case's top", [top, D12 - 40])
+    # (Bumbot's flamingo since 2026-12-02: it lies on the case's top, `level`, its legs hanging 7 px down its end, `hang`.)
+    top, foot = b.eval(f"{tin}.level"), b.eval(f"{tin}.pick.y")
+    ok &= check(b.eval(f"{tin}.pick.visible") and abs(top - (D12 - 40)) < 1 and abs(foot - top - 7) < 1,
+                "the tin set on his case's top", [top, foot, D12 - 40])
     b.wait_for(f"{C}.state === 'idle'", timeout=4)
     b.teleport(b.eval(f"{tin}.x"), D12)
     wait(0.3)

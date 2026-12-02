@@ -69,8 +69,10 @@ def recolour(img, swaps):
 
 # Close-ups the user finishes by hand in Paint (magenta #FF00FF empty; never written by a tool): name -> its file.
 # Her massage pad (2026-11-28): PixelLab's try 3 from her photo, its rosettes moved and added by rule
-# (`tries/pad/rows.py`), its blue at 65%, then the user's own touches.
-BY_HAND = {"pad": "pad-by-hand"}
+# (`tries/pad/rows.py`), its blue at 65%, then the user's own touches. Bumbot's flamingo (7, `sardines` by name since
+# 2026-12-02): PixelLab's pro redraw of his photo (`tries/flamingo/`, try 3), then the user's own touches (its tuft and
+# the notch at its neck).
+BY_HAND = {"pad": "pad-by-hand", "sardines": "sardines-by-hand"}
 
 
 def picture(path):
