@@ -6591,3 +6591,7 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - A start place `easel8`; its link needs `&cards=all` for the socks (first given without: "Cannot climb without the socks").
 - Checked: `region7` (the slot opened at the easel, the partitions climbed), `region8` (the telescope), `boot` pass. 35
   generations. Approved ("Approved").
+- Then, seen while trying it: "Her bottom part of the foot shows through the balcony's side when she is crawling ... Let's
+  check if crawling on the balconies ever needed. If not, let's just disable it." Nothing on the balconies is crawled under
+  (the washing is hopped; the forts and the duct are elsewhere): no crawl on a balcony's floor (`updateCrawl` in
+  `src/world/verbs.js`); the promenade and the walkway keep it. `region7`, `region9`, `boot` pass. Approved.
