@@ -148,6 +148,9 @@ export class BootScene extends Phaser.Scene {
             this.load.image(`photo-${id}`, `assets/ship/photos/${id}.png`);
             this.load.image(`thumb-${id}`, `assets/ship/photos/thumb-${id}.png`);     // (on the wall: small, framed)
         }
+        // Her photos from the ship (the user's own nine, redrawn by PixelLab: assets/source/photos/bumbusik/README.md): one
+        // shown in its gold frame each time a flash catches her (the studio's, deck 5's photographer's), `story.flashLamps`.
+        for (let n = 1; n <= 9; n++) this.load.image(`photo-bumbusik-${n}`, `assets/ship/photos/bumbusik-${n}.png`);
         // A small puff of dust (the Library's bookcase sliding open; assets/source/things/dust-puff/README.md).
         this.load.spritesheet('dust-puff', 'assets/sprites/dust-puff.png', { frameWidth: 20, frameHeight: 21 });
         this.load.spritesheet('towels', 'assets/sprites/towels.png', { frameWidth: 128, frameHeight: 128 });

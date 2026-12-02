@@ -1011,9 +1011,13 @@ SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "slot_lighting": ("lighting", 4
 FLASH = (6, 132.45, 134.75, 6)
 # Part 11's third round (17): every flash, the studio's first. Deck 5's: the photographer's session at the atrium
 # stairs' foot, between his camera (87.9 m) and the couple (90.35 m), until he packs up (region 3). (deck, from m, to
-# m, every s[, {"until": a condition, "lamp": (m, px up): a light that grows there as the tell}]). Deck 5's lamp is
-# the flash unit on the photographer's own camera: the wall's glow, the studio's tell, is lost on the atrium's pale wall.
-FLASHES = [FLASH, (5, 88.4, 90.2, 6, {"until": "region:3", "lamp": (88.19, 55)})]
+# m, every s[, {"until": a condition, "lamps": [...]}]).
+# (The flash comes from its lamps, not a white box over the place: the user, 2026-12-02, "make it look more like a flash
+# which has its sources"; of three looks drawn in the game, C, "the place lit". `lamps`: (m, px from the piece's middle,
+# px up, the lit face's w, h): the studio's two softboxes' faces (132.2 m and 135.0 m, the second turned), deck 5's flash
+# unit on the photographer's own camera. Each warms as the tell; src/world/story.js `flashLamps`.)
+FLASHES = [(*FLASH, {"lamps": [(132.2, 6, 21, 8, 16), (135.0, -6, 21, 8, 16)]}),
+           (5, 88.4, 90.2, 6, {"until": "region:3", "lamps": [(88.19, 0, 55, 2, 2)]})]
 # Part 11's third round (18): the cleaner's wet floor. id: (deck, from m, to m, the cleaner whose mop is its tell[,
 # {"until"}]): she turns round and mops the strip behind her, it shines wet, it dries (`MOP` in src/config.js).
 # (The cleaner is the standing line `haz_cleaner_5`'s one, in her way: the user, 2026-11-29. `haz_puddle_5`: the Seven

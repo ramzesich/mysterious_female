@@ -4102,6 +4102,7 @@ export class ShipScene extends Phaser.Scene {
             }
         }
         this.world?.shaftAway?.(!!this.overview || !!this.fromAfar);
+        this.world?.story?.flashAway?.(!!this.overview || !!this.fromAfar);
         // Inside a boat (the lifeboat, a room entered from outside), the boat's own picture and its hatch, drawn in
         // front of her outside, are not drawn over its inside (the user, 2026-11-21: "the inside of the boat is now
         // not shown").

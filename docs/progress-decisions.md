@@ -6393,3 +6393,32 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Checked: `throw`, `keeps`, `boot` pass; recorded in the game (`docs/collectibles/sardines/ingame/`). 23 generations in all.
   Bumbot's bed seen close waits for the desk and the bed's redo.
 
+
+## The photo flash from its lamps, and her nine photos (2026-12-02, branch `refine`)
+
+- Asked by the user between two collectibles ("before we proceed with our collectibles, let's implement another idea"): the
+  flash, a white rectangle over the place, made to look like a flash with its sources; a close-up of each of the nine photos
+  of her they put in `reference/photos/Bumbusik`; each time she is photographed, one shown, framed as the photo slots' are.
+- Main merged into `refine` first (a50fed80: deck 6's D6 to D8; conflicts only in built files, rebuilt, compared both ways).
+- **The flash** (`story.flashLamps`, `FLASHES` `lamps` in `tools/population.py`): the studio's two softboxes' lit faces (8 x
+  16 px, measured on the piece) and deck 5's flash unit on the photographer's camera. The tell: each face warms and glows a
+  little (where the place's white box used to glow); the flash: the face white, a round burst, the place lit from it, faded
+  on the game's clock; the light cut to the room, floor to ceiling. Three looks drawn in the running game, A (burst), B (and a
+  beam at her), C (and the place lit): the user chose C live. Caught: she poses facing us as before, the screen whites
+  softly (0.35, the user: "Get softer"), then the photo. Checked from the decks above and below each flash, the promenade
+  outside the studio and the outside view: nothing shows; **the outside view (O) had a burst caught in it frozen over the
+  hull** (the world's update does not run there): put away there and in the views from afar, as the shaft is
+  (`story.flashAway`, from the ship scene's cut-away). The old flash (`flashAt`, its box, its spark) removed.
+- **The photos** (`assets/source/photos/bumbusik/README.md`, every job): `image_to_pixelart` at 168 x 224, chosen one by one
+  by the user, many redone ("the face is distorted too much"): sent at full detail (the user: "in any case"); the faces are
+  9 to 10 px in a full-length photo, so the converter invents them; photos 5 and 7 cropped closer (each on the user's word
+  for that photo only), the style dial lowered for 9 and for 5; photo 5 the user's own Paint edit (`p5-by-hand.png`, never
+  written by a tool); photo 7's lifeboat lettering set back in clean ("NORW│EGIAN SUN" either side of the davit's arm,
+  `letters.py`). Shown after her pose in the gold frame of the photo slots (`library.panel`); a shuffled round of all
+  nine, shuffled at the first catch, not saved (`story.nextPhoto`). Skipped in the playtests as the close-ups are.
+- 150 generations. Checked: `boot`, `region1`, `region2`, `sweep` pass. **`loads.pills` fails now and then under load**
+  (five browsers at once), on main (6582967c) and on `refine` before this change alike, never alone: hit from behind by
+  deck 6's rolling cup at 221.6 m (`25b`): the case hops the cup only as it comes at her, and with the pills she walks
+  slower than the cup rolls aft, so where it is in its roll as she arrives (set by the page's load time) decides it. Told
+  to the user; not changed (the case is main's deck 6 work).
+- Evidence: `docs/collectibles/photos/` (the looks, the check round the flash, the nine chosen).

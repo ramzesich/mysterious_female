@@ -1208,7 +1208,9 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   hops onto its top: a slow platform, never a scare); **the jogger** on the promenade, running laps
   on the JOGGING lane without looking (a moving obstacle: hop him, or step onto the WALKING lane
   by the wall as he passes); **the Photo Studio's flash**: she stops and poses for a second, the
-  screen whites (a gag now, a hazard later when paired with a cart).
+  screen whites softly, and one of her nine photos from the ship shows in a gold frame (the user's own, redrawn; a shuffled
+  round of all nine; the same at deck 5's photographer). The flash comes from its lamps: the two softboxes warm as the tell,
+  then burst and light the place (the user, 2026-12-02).
 - **Shortcuts opened:** the forward stairs 5-6 for good (the search rope lifts as region 2 opens).
 - **Checkpoints:** the Library's walnut door beside its promenade door (deck 6, 160.9 m). (Deck 6 forward went, §5.5.)
 - **The book:** **in the lifeboat** (someone has been reading in there: a book on the bench).
@@ -1752,7 +1754,7 @@ full; "Tamed by" below names the main ones.)
 | The waiter | The Four Seasons' doorway | A bump spills her tray | His loop | Step round, hop | The cry: he freezes, she passes with her tray | None (a spill) |
 | The delivery robot | Deck 6's forward cabins | An obstacle that stops and waits | Its beep | Hop onto it and ride, or pass it at a door | | None |
 | The jogger | The promenade | Contact | The JOGGING lane's arrows, his footfalls | Hop him; keep to the WALKING lane | The cry: he jogs on the spot; the lunge: spun round | Bumped |
-| The photo flash | The Photo Studio, deck 6 | She stops to pose a second | The camera raised | Pass between flashes | | None (a pose) |
+| The photo flash | The Photo Studio, deck 6 (and deck 5's photographer until region 3) | She stops to pose a second, then one of her photos shows | The lamps warm | Pass between flashes | | None (a pose and a photo) |
 | Swinging stage lights | The stage, after the rival trips | Contact | The swing | Time it | | Bonked |
 | The trap door | The stage | A drop of one deck into the galley | A square seam | None needed | | None (a shortcut) |
 | The chip spill | The casino | A slip on chips | A machine's lights race first | Keep off the floor by a paying machine | | Slipped |
