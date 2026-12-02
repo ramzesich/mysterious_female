@@ -1,0 +1,11 @@
+input.png (cut.py from reference/photos/collectibles/bumbusik_1.heic), upload efaf955b-7a55-47c1-8176-98ce909c7057
+1 redrawn     image_to_pixelart 112x125                        dc5261d0-869b-46b7-b351-b8d949366b02
+2 faithful    image_to_pixelart 112x125 faithful 200           05b68bb4-2aa9-44cb-8eca-aff42bee40cf
+3 pro flash   image_to_pixelart_pro_flash (its own 103x93)      05f632be-7066-43b1-8caa-b38038fa1c4d
+4 pro flash   from input-small-x6.png (the cut at 112x125, x6) 993056b2-2917-4ae5-ac59-6d0b17a1dee6  (76x71)
+old flag.png: 323be526-63d5-40c7-890c-389a09fb326d
+(The user: "I don't like any of them. The old one is fine, I basically just wanted to paste the trident on it"; then, the
+cloth being curved: "let's try to generate a new flag with the trident that would look similar to her real one".)
+e1 edit_image_pro_flash of the old flag.png, text, seed 1        3cce5d7d-34a0-484a-b4e3-d954a0135165
+e2 edit_image_pro_flash of the old flag.png, text, seed 2        afa5e7e0-c3c1-4753-a9f1-cfd2ed0f2f78
+e3 edit_image_pro_flash, reference ref-96x128.png (the real flag), seed 1   f0e33d10-9d27-4816-91aa-6f1c8e2d2e3b

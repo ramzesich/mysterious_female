@@ -6462,3 +6462,22 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Both atlases compared frame by frame with the committed ones: only the snack's two frames changed. Checked: `boot`,
   `keeps` pass; shot in the game (`docs/collectibles/snack/`). 14 generations. Approved in the game ("Approved"). Cabin
   8206's bed still shows the old tube: it waits for the desk and the bed's redo.
+
+## The collectibles made again: 9, her flag of Ukraine (2026-12-02, branch `refine`)
+
+- From the user's photo `bumbusik_1` (her own small hand flag: a white stick, a gold ball, the trident in a white-edged shield):
+  "We need to update the looks, based on the photo". Cut onto green by rule (the cloth by saturation, the stick by its
+  brightness over the wall's, the ball's circle); four redraws (14 generations): "I don't like any of them. The old one is
+  fine, I basically just wanted to paste the trident on it".
+- The shield from tries 3 and 4 pasted on the old cloth, shaded by its folds (free): "the flag is curved, so the trident
+  should also be layered correctly. But instead of wasting hours ... let's try to generate a new flag with the trident".
+- The old close-up redrawn by `edit_image_pro_flash` with the coat of arms added (18 generations): e1 and e2 by text, e3
+  with a shrunk picture of the real flag as its reference. The user had e3 opened in Paint at 1x and edited it:
+  `flag-by-hand.png`, the close-up, **never written by a tool**, in its own colours (the old one was on the palette:
+  purple-blue). The old `flag.png` out of the close-ups (kept as `tries/flag/old-flag.png`).
+- The mini (the world's picture on deck 5's reservations desk): the edit shrunk by majority lost the shield at every size;
+  shields set by hand (3 x 4, 5 x 6) shown in place; the user had 16 M1 opened in Paint and saved it without the shield and
+  with a smaller base: `flag-ua-by-hand.png`, 9 x 16, **never written by a tool**, used as drawn.
+- Both atlases compared frame by frame: only the flag's two frames changed. Checked: `boot`, `keeps` pass; shot in the
+  game (`docs/collectibles/flag/`); start link `shore5` walked (351 px forward of the flag). 32 generations. Approved in
+  the game ("Approved"). Cabin 8206's desk still shows the old flag: it waits for the desk and the bed's redo.
