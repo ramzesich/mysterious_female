@@ -89,7 +89,6 @@ export class Story {
         this.glimpseLift(time);
         this.flash(time);
         this.rivalOnPromenade(dt, time);
-        this.glimpseWindow(time);
         this.shush(time);
         this.sneezes(time);
         this.updateHousekeeping(dt, time);
@@ -447,23 +446,8 @@ export class Story {
         }
     }
 
-    // A black shape in a promenade porthole (population: `bb_glimpse_window`): two ears come up
-    // behind the glass as she passes, and duck.
-    glimpseWindow() {
-        const s = this.scene, g = this.world.data.glimpseWindow;
-        if (!g || this.P.has('glimpse_window') || s.route !== 'promenade' || s.mode !== 'play') return;
-        const her = s.player;
-        if (Math.abs(her.y - g.floor) > 4 || Math.abs(her.x - g.x) > 3.5 * M) return;
-        this.P.setFlag('glimpse_window');
-        const ears = s.add.graphics().setDepth(s.DEPTH.exterior + 0.09);
-        ears.fillStyle(0x14121a, 1).fillEllipse(0, 4, 14, 10).fillTriangle(-6, 2, -5, -6, -1, 0).fillTriangle(6, 2, 5, -6, 1, 0);
-        ears.fillStyle(0xb9e04c, 1).fillRect(-4, 2, 2, 1).fillRect(2, 2, 2, 1);
-        ears.setPosition(g.x, g.y + 14);
-        this.world.add([ears]);
-        // (Clipped to the porthole's glass by staying low in it.)
-        s.tweens.add({ targets: ears, y: g.y + 3, duration: 380, ease: 'Quad.easeOut', hold: 900, yoyo: true, onComplete: () => ears.destroy() });
-        sfx.at(g.x, g.floor).meow();
-    }
+    // (The promenade porthole's glimpse, two black ears at 168.3 m, `bb_glimpse_window`, was taken out: the user's D9 of
+    // 2026-12-02, "Remove it completely, it is not needed".)
 
     // --- Region 3 -----------------------------------------------------------------------------
 

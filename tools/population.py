@@ -1019,8 +1019,8 @@ FLASHES = [FLASH, (5, 88.4, 90.2, 6, {"until": "region:3", "lamp": (88.19, 55)})
 # hop.)
 MOPS = {"haz_mop_5": (5, 103.7, 105.3, "haz_cleaner_5_1", {"until": "region:3"}),
         "haz_puddle_5": (5, 177.0, 177.6, None, {"still": True})}
-# The promenade's porthole where two black ears show once (`bb_glimpse_window`): m, px up.
-GLIMPSE_WINDOW = (168.3, 72)
+# (The promenade's porthole where two black ears showed once, `bb_glimpse_window` at 168.3 m: taken out, the user's D9
+# of 2026-12-02, "Remove it completely, it is not needed". The porthole is the ship's own and stays.)
 
 # --- Region 3's own things (docs/population.md, decks 6 and 7) --------------------------------------
 # Stage lights that swing once their flag is set (`haz_lights`): id: (deck, m, flag, cable px while

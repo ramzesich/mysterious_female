@@ -16,7 +16,7 @@ from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, 
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
 from population import BELL_GULL, BOW, FINALE, PROM_AFT
 from population import BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
-from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH, GLIMPSE_WINDOW,
+from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
                         GRIPS, GULLS, ITEMS, JACKPOTS, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
                         SEAT_SPOTS, SEATS, SLOTS, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TRAPDOOR_LANDS, TRAPDOOR_M)
 from ship_layout import CHAPEL, EXTENT, FUNNEL, LINEN_ROOM, OUR_CABIN, PROMENADE, VENUES
@@ -640,7 +640,6 @@ def build_world():
     for f in flashes:
         if "lamp" in f:
             f["lamp"] = dict(x=B.exact_x(f["lamp"][0]), up=f["lamp"][1])
-    window = dict(x=B.exact_x(GLIMPSE_WINDOW[0]), y=B.floor_y(6) - GLIMPSE_WINDOW[1], floor=B.floor_y(6))
 
     stage_y = B.floor_y(STAGE["deck"])
     stage = dict(floor=stage_y, top=stage_y - 128, x=B.col(B.STAGE) * B.TILE, wingX=B.exact_x(STAGE["wing"]),
@@ -757,7 +756,7 @@ def build_world():
     return rewash(dict(rooms=rooms, ents=ents, flagGives=FLAG_GIVES, funnel=funnel_top(), duct=duct, linen=linen, lido=lido,
                 topdeck=topdeck, bow=bow, finale=finale,
                 glimpseBalcony=glimpse_balcony, balcony=balcony, drill=drill,
-                library=library, flash=flash, flashes=flashes, glimpseWindow=window, stage=stage,
+                library=library, flash=flash, flashes=flashes, stage=stage,
                 outside=dict(platforms=platforms, walls=walls, ropes=ropes, glass=glass, covers=covers, partition=PARTITION_H, rail=RAIL_H, partitions=partitions, columns=columns,
                              unit=UNIT, units=[dict(x=ux, y=B.floor_y(deck), deck=deck) for deck, ux in units]),
                 grips=grips, ladders=ladders, ladderGates=gates,

@@ -6239,6 +6239,12 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Deck 6's step (5): the user's issue D9 (2026-12-02, branch `fill-ship`)
+
+- **D9**: the cat glimpse at the promenade's porthole (168.3 m, two black ears rising behind the glass once as she
+  passed) removed completely, the user's word ("it is not needed"): its code, its data and its test check. Nothing
+  depended on it; the porthole is the ship's own and stays.
+
 ## Deck 6's step (5): the user's issue D8, and D6 to D8 merged (2026-12-02, branch `fill-ship`, merged to `main`)
 
 - **D8**: the Photo Studio's photographer stands where the user stood (131.67 m), facing his studio; the gift shop's six
