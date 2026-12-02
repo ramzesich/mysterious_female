@@ -8,7 +8,8 @@ import { sfx } from '../sfx.js';
 import { t } from '../lang.js';
 
 const M = 48;
-const here = (s, d) => s.route === 'inside' && s.mode === 'play' && Math.abs(s.player.y - d.y) < 100;
+// (`route`: a hazard's own route, the promenade's for deck 6's power walkers; inside by default.)
+const here = (s, d) => s.route === (d.route ?? 'inside') && s.mode === 'play' && Math.abs(s.player.y - d.y) < 100;
 const nearby = (s, d) => Math.abs(s.player.x - d.x) < 900 && Math.abs(s.player.y - d.y) < 300;
 
 // What a gull will dive at.
@@ -436,7 +437,7 @@ export class Queue {
         this.people = def.who.map((who, i) => {
             // (`inWay`: in her way, so in full colour, src/highlight.js's `restPeople`; `blocking` says it frame by frame.)
             // (`faces`: each their own way: two who talk face each other.)
-            const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.x0, y: def.y, route: 'inside', face: def.faces?.[i] ?? def.face ?? 1, owned: true, dy: def.dy ?? 0, inWay: true });
+            const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.x0, y: def.y, route: def.route ?? 'inside', face: def.faces?.[i] ?? def.face ?? 1, owned: true, dy: def.dy ?? 0, inWay: true });
             if (p) p.along = (this.len * 0.2 + offsets[i % offsets.length] + Math.floor(i / offsets.length) * 520) % this.len;
             // (`stand`: a standing line, each at their own place, px along: the three at Shore excursions' desk.)
             if (p && def.stand) p.x = def.x0 + offsets[i % offsets.length];
@@ -451,8 +452,17 @@ export class Queue {
                     // two cabins; the minibar stewardess, 49, at one, its door her walk's aft end). Px along.)
                     const plan = at.map(m => ({ x: def.x0 + m, look: true }));
                     if (!plan.length || Math.abs(def.x0 + b - plan[plan.length - 1].x) > 2) plan.push({ x: def.x0 + b });
-                    plan.push({ x: def.x0 + a });
+                    // (A walk whose first stop is its forward end goes back to it as a stop: deck 6's, from photo to photo,
+                    // from bookcase to bookcase, row to row.)
+                    if (Math.abs(plan[0].x - (def.x0 + a)) > 2) plan.push({ x: def.x0 + a });
                     Object.assign(p, { lo: def.x0 + a, hi: def.x0 + b, v, plan, k: 0, x: def.x0 + a, goal: plan[0].x, waitUntil: s.time.now + i * 900, lookUntil: 0 });
+                    // (`startAt`: where each starts, px along, on the way to the next stop past it: out of step from the
+                    // first moment, as deck 6's gallery in its approved preview.)
+                    const st = def.startAt?.[i];
+                    if (st !== undefined && st !== null) {
+                        const k = plan.findIndex(q => q.x > def.x0 + st + 1);
+                        Object.assign(p, { x: def.x0 + st, k: k < 0 ? 0 : k, goal: plan[k < 0 ? 0 : k].x, waitUntil: 0 });
+                    }
                 } else {
                     Object.assign(p, { lo: def.x0 + a, hi: def.x0 + b, v, stop: def.x0 + at, x: def.x0 + at, goal: def.x0 + at, end: def.x0 + (i % 2 ? a : b),
                                        waitUntil: 0, lookUntil: s.time.now + 1200 + i * 1300 });
@@ -469,10 +479,38 @@ export class Queue {
             }
             // (Where they stand before she first comes near: the line and the strollers stood in one heap at the
             // stretch's forward end until then.)
-            if (p && (def.stand || def.roam || def.browse)) world.people.place(p);
+            // (`pair`: two in step, this many px apart, to and fro over the stretch, the one ahead at an end turning
+            // them both: deck 6's power walkers, 77.)
+            if (p && def.pair) Object.assign(p, { x: def.x0 + 30 + i * def.pair, dir: 1 });
+            // (On the promenade's deck, drawn under its edge (`promenade.edge`, the floor's two rows), which hides their
+            // lowest row as hers is left off there: the user, 2026-12-02, "the bottom line of their feet should be obscured,
+            // look at the jogger and at Bumbusik". Their wash's copy too stays under it.)
+            if (p && def.route === 'promenade') p.sprite.setDepth(s.DEPTH.exterior + 0.134);
+            if (p && (def.stand || def.roam || def.browse || def.pair)) world.people.place(p);
             return p;
         }).filter(Boolean);
         this.span = 392;
+        if (def.pair) Object.assign(this, { dir: 1, waitUntil: 0 });
+        // (`light`: the theatre usher's torch on a row lights the face of the sitter forward of her a little, warmer and
+        // brighter, while it is raised: a soft round of warm light over the face, its strength by her clip's frame.)
+        if (def.light) {
+            const key = 'torch-face-light';
+            if (!s.textures.exists(key)) {
+                const c = s.textures.createCanvas(key, 15, 15), ctx = c.getContext();
+                for (let y = 0; y < 15; y++) {
+                    for (let x = 0; x < 15; x++) {
+                        const d = Math.hypot(x - 7, y - 7);
+                        if (d <= 7) {
+                            ctx.fillStyle = `rgba(255, 236, 190, ${0.45 * (1 - d / 7)})`;
+                            ctx.fillRect(x, y, 1, 1);
+                        }
+                    }
+                }
+                c.refresh();
+            }
+            this.light = s.add.image(0, 0, key).setOrigin(0).setDepth(s.DEPTH.props + 0.2).setVisible(false);
+            world.add([this.light]);
+        }
     }
 
     // A tangerine that reaches one of them, thrown or lying at their feet (the user, 2026-11-30: "The walkers on deck 5
@@ -484,10 +522,10 @@ export class Queue {
     // delay as when at a door. The tangerine vanishes").
     offered(t) {
         const s = this.scene, d = this.def, P = this.world.people, time = s.time.now;
-        if (this.gone || !nearby(s, d) || t.route !== 'inside') return false;
+        if (this.gone || !nearby(s, d) || t.route !== (d.route ?? 'inside')) return false;
         for (const p of this.people) {
             if (!p.on || p.eating || p.showing || time < (p.turnedUntil ?? 0)) continue;
-            if (!s.loose.near(t, p.x, d.y - (p.dy ?? 0) - 29, 11, 31)) continue;
+            if (!s.loose.near(t, p.x, d.y - (p.dy ?? 0) - 29, 11, 31, d.route ?? 'inside')) continue;
             if (d.fed === 'turn') {
                 const img = s.loose.claim(t);
                 s.tweens.add({ targets: img, alpha: 0, duration: 200, onComplete: () => img.destroy() });
@@ -556,7 +594,8 @@ export class Queue {
         }
         if (!nearby(s, d)) return;
         // (No bump for a second after she is hers again: out of a door, a trunk, a checkpoint, a close-up.)
-        if (s.mode !== 'play' || s.route !== 'inside' || s.viewing) this.graceUntil = time + 1000;
+        if (s.mode !== 'play' || s.route !== (d.route ?? 'inside') || s.viewing) this.graceUntil = time + 1000;
+        if (d.pair) return this.paired(dt, time);
         if (d.stand) return this.standing(dt, time);
         if (d.browse) return this.browse(dt, time);
         if (d.roam) return this.roam(dt, time);
@@ -655,6 +694,18 @@ export class Queue {
                 }
             }
             const back = p.aside || !!p.lookUntil;
+            // (`lookClip`: at a stop their own clip, their back to us, never mirrored: the library assistant shelving, the
+            // usher's torch on a row (deck 6's fill, 59 and N3).)
+            if (d.lookClip && p.lookUntil && !p.aside) {
+                P.anim(p, d.lookClip);
+                p.moving = 0;
+                P.place(p);
+                p.sprite.setFlipX(false);
+                p.blocking = false;
+                this.lit(p);
+                continue;
+            }
+            this.lit(null);
             // (`ajar`: the door they stand at opens a little while they are at it, and shuts before they go: the user,
             // 2026-11-30, of 49 and 45: "the door has to slightly open and close, for it to make sense".)
             if (d.ajar && p.plan) {
@@ -668,6 +719,59 @@ export class Queue {
             p.moving = walking ? p.dir * p.v * M : 0;
             P.place(p);
             p.blocking = !back;
+            this.hold(p, time);
+        }
+    }
+
+    // The torch's light on the face of the sitter at her stop (`light`), by her clip's frame; off with `p` null.
+    lit(p) {
+        const L = this.def.light;
+        if (!L || !this.light) return;
+        const i = p ? (p.sprite.anims.currentFrame?.index ?? 1) - 1 : -1, k = p ? L.frames[String(i)] ?? 0 : 0;
+        const face = p && L.faces[p.k];
+        if (!k || !face) {
+            this.light.setVisible(false);
+            return;
+        }
+        this.light.setPosition(Math.floor(face[0]) - 7, Math.floor(face[1]) - 7).setAlpha(k).setVisible(true);
+    }
+
+    // Two in step (`pair`): the one ahead walks to an end of the stretch, a pause (`hold` ms), and they come back, the
+    // other now ahead; neither ever walks into her standing in their way (they turn back, as `roam`'s do).
+    paired(dt, time) {
+        const s = this.scene, her = s.player, d = this.def, P = this.world.people, ps = this.people;
+        const tray = !!this.world.carry;
+        let still = false;
+        for (const p of ps) if (this.busy(p, time)) still = true;
+        const yields = ps.some(p => (tray && here(s, d) && Math.abs(her.y - d.y) < 60 && Math.abs(her.x - p.x) < 62)) || time < (this.criedUntil ?? 0);
+        let walking = false;
+        if (!still && !yields && time >= this.waitUntil) {
+            const front = this.dir > 0 ? Math.max(...ps.map(p => p.x)) : Math.min(...ps.map(p => p.x));
+            const step = d.v * M * dt, end = this.dir > 0 ? d.x1 : d.x0, ahead = (her.x - front) * this.dir;
+            if (d.bounce && here(s, d) && Math.abs(her.y - d.y) < 60 && ahead > 0 && ahead < 40 && Math.abs(her.body.velocity.x) < 20) {
+                this.dir = -this.dir;
+                this.waitUntil = time + Phaser.Math.Between(700, 1300);
+            } else if ((end - front) * this.dir <= step) {
+                const by = end - front;
+                for (const p of ps) p.x += by;
+                this.dir = -this.dir;
+                this.waitUntil = time + (d.hold ?? 800);
+            } else {
+                for (const p of ps) p.x += this.dir * step;
+                walking = true;
+            }
+        }
+        for (const p of ps) {
+            if (p.eating || time < (p.turnedUntil ?? 0)) continue;
+            p.aside = yields;
+            p.dir = this.dir;
+            if (yields || !(walking && P.anim(p, 'walk', { speed: this.pace(p) }))) {
+                p.sprite.anims.stop();
+                p.sprite.setFrame(yields ? p.meta.back ?? p.meta.stand : p.meta.stand);
+            }
+            p.moving = walking ? p.dir * d.v * M : 0;
+            P.place(p);
+            p.blocking = !yields;
             this.hold(p, time);
         }
     }
@@ -700,6 +804,7 @@ export class Queue {
         if (p.plan[p.k].look) {
             p.lookFrom = time;
             p.lookUntil = time + (d.look ?? 1600);
+            if (d.lookClip) p.dir = 1;
         } else {
             p.waitUntil = time + Phaser.Math.Between(900, 2000);
             p.k = (p.k + 1) % p.plan.length;

@@ -113,7 +113,9 @@ CAST = {
     "fitter": ("e0de11f2-246a-40cc-b9e6-3f374eb03d66", {"work": 6}, {}),
     "dj": ("68e66eb2-4d14-48c8-9acc-37bb6d1001aa", {"bob": 9}, {}),
     "barmaid": ("ac7f59fe-d0ee-4962-86ae-89b4b025b051", {}, {}),
-    "studio": ("c8b8807b-8583-4513-9db2-c3066f6d172e", {}, {}),
+    # (Deck 6's fill, 1: in her way since 2026-12-01, the user: "Obstacle"; his `bite`, people-rules B,
+    # assets/source/people/tries-deck6/.)
+    "studio": ("c8b8807b-8583-4513-9db2-c3066f6d172e", {"bite": 6}, {}),
     # (Drawn leaning back on a rail of her own, a life ring behind her: for an open deck, where the
     # rail is behind the people. Not placed yet.)
     "railwoman": ("123c4f2e-bcb8-4651-a3b7-0c4910048c62", {}, {}),
@@ -139,7 +141,7 @@ CAST = {
     "cucina_waiter": ("", {"flourish": 10}, {}),
     # (`stretch` after her bed-making, in a loop: the user, 2026-11-20; as generated: `maid-raw/`.)
     "maid": ("4677d8f1-5586-41e1-b13e-53d9bdd49ffc", {"make": 6, "stretch": 8}, {}),
-    "modelguest": ("a921be9c-4988-4405-8daa-71727ff85fe2", {}, {}),
+    "modelguest": ("a921be9c-4988-4405-8daa-71727ff85fe2", {"bite": 6}, {}),     # (deck 6's fill, 2: as the studio's)
     # A couple reading the ports' plaques on deck 7, their backs to us.
     "plaquewoman": ("da2e0888-a560-4557-9f72-ad92e4f5e772", {}, {}),
     "plaqueman": ("e41a23e9-edd4-4784-8de8-33b29d2de61e", {}, {}),
@@ -170,6 +172,8 @@ CAST = {
     "aud_gent": ("7a1005bb-985f-4463-87e0-a07a75b1da48", {}, {"wash": 0.12}),
     "aud_lady": ("5b1a8280-b981-4f70-9520-fece33d9532b", {}, {"wash": 0.12}),
     "aud_popcorn": ("5839b55a-2580-4cfc-866c-da9207cb2a8e", {"tip": 10}, {"wash": 0.12}),
+    # (Deck 6's 12, the second popcorn guest, a woman: an edit of his picture, her tip as his; tools/build_popcorn.py.)
+    "aud_popcorn2": ("", {"tip": 10}, {"wash": 0.12}),
     "aud_girl": ("f88758dd-1a25-4b42-91db-96898f49701e", {}, {"wash": 0.12}),
     "aud_granny": ("93caa538-db58-45db-98df-eb42a7277afa", {}, {"wash": 0.12}),
     # Region 4 (Housekeeping): deck 9's corridor, the atrium walks, the laundry.
@@ -194,11 +198,11 @@ CAST = {
     "queue_c": ("25221bc8-5291-46c9-b1fe-a3ef2dfd5ba9", {"walk": 6}, {}),
     # (Part 11, §7f, 11: three of them in the Photo Gallery a day earlier, their plates edited out, a walk each by
     # PixMiniMax from that: by hand, `BY_HAND` in tools/fetch_people.py; assets/source/people/gallery_*-raw/README.md.)
-    "gallery_a": ("7f5590e5-ce63-4740-a8fa-b5b0ddb79795", {"walk": 7}, {}),
-    "gallery_b": ("84bf7071-becd-4d3a-8f93-686affe25c02", {"walk": 7}, {}),
+    "gallery_a": ("7f5590e5-ce63-4740-a8fa-b5b0ddb79795", {"walk": 7, "bite": 6}, {}),
+    "gallery_b": ("84bf7071-becd-4d3a-8f93-686affe25c02", {"walk": 7, "bite": 6}, {}),
     "queue_d": ("709fc84f-77bc-4693-bb48-4a1de35ba6e5", {"walk": 6}, {}),
     "queue_e": ("7d1f88c4-005b-4752-aad5-c86958b996bb", {"walk": 6}, {}),
-    "gallery_e": ("7d1f88c4-005b-4752-aad5-c86958b996bb", {"walk": 7}, {}),   # (§7f 11, as gallery_a above)
+    "gallery_e": ("7d1f88c4-005b-4752-aad5-c86958b996bb", {"walk": 7, "bite": 6}, {}),   # (§7f 11, as gallery_a above)
     "queue_f": ("096244bc-9c59-49bc-8d8d-e0d0483d5c60", {"walk": 6}, {}),
     # Her husband, at the first table of the Great Outdoors: his own character from his photo, in his pyjamas with the
     # bear (the user's), one row of his forehead out (`assets/source/hud/husband/short/`), seated in the patio chair
@@ -357,5 +361,19 @@ CAST = {
     "wj_wine": ("", {}, {}),
     "wj_beer": ("", {}, {}),
     "housekeeper": ("", {"run": 14}, {}),
+    # Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02): by hand from the approved tries
+    # (assets/source/people/tries-deck6/cast_deck6.py; their characters and jobs in its README). 59 the library
+    # assistant (her walk at 0.5 m/s, her shelving at the bookcase, her back to us); N3 the usher (her walk, her torch on a
+    # row); 77 the two power walkers (10 a second, 0.9 m/s, by their planted foot); 60 the cleaner with her feather duster
+    # (dusting, the shake that sends the cloud); 75 the deckhand with his hose (`hosing`: the user, "even slower, and
+    # reduce the moving amplitude": 3 a second, only the frames whose nozzle stays within 2 px); 76 the reader in his
+    # deck chair, the top of his paper fluttering in the gust.
+    "assistant": ("", {"walk": 8, "shelve": 3.3}, {}),
+    "usher": ("", {"walk": 8, "torch": 3.3}, {}),
+    "walkher": ("", {"walk": 10, "bite": 6}, {}),
+    "walkhim": ("", {"walk": 10, "bite": 6}, {}),
+    "duster": ("", {"dust": 8, "shake": 6}, {}),
+    "deckhand": ("", {"hose": 8, "hosing": 3}, {"cut": {"hosing": ("hose", [1, 0, 7, 0])}}),
+    "reader6": ("", {"flutter": 8}, {}),
     "splash_runner": ("46e5e7a8-ce29-4f92-823b-ff7bfb953977", {"run": 12, "freeze": 8}, {"scale": 0.72, "canvas": True}),
 }

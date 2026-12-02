@@ -1335,6 +1335,21 @@ Lessons learned (2026-12-01, deck 6's Windjammer):
   a time; then a moving rough; and every layering change is checked from outside (the hull) and from the decks round it
   (the dims), per view (the method's table, row 44).
 
+Lessons learned (2026-12-02, deck 6 built from its preview):
+
+- **What was approved is how a preview looked, not what its code meant:** PIL's `ImageDraw` on an RGBA picture with an
+  RGBA colour writes the colour, it does not blend; saved as RGB the "150 alpha" water and dust were solid. The game drew
+  them see-through until the two were compared px by px. Compare a built thing with its preview's GIF, enlarged, before
+  showing it.
+- **Phaser 4 draws a cropped, mirrored sprite unmirrored** (its `flipX` says true): to hide a figure's lowest row on the
+  promenade, draw it just under the deck's edge (`promenade.edge`, `DEPTH.exterior + 0.135`), not a crop.
+- **A playtest's `eval` that returns a live game object serialises it, and that broke the page's clock** (`time.now` became
+  a string): call such things with `void`. **And a hit can come in a test's settle pause:** clear `lastMishap` before the
+  move, never after.
+- **A seat given to a person of their own is still dealt** (its draw thrown away), so that every other sitter the user
+  approved keeps their seat; compare the map object by object after any change to a deal.
+- **The people's sheet is 26 frames a row** since deck 6's people (24 passed 8,192 px tall); everything reads `cols`.
+
 ## Working with the user
 
 - **Start each session from `docs/plan-the-rest.md`** (what is left, in the order to build it).

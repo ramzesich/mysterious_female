@@ -2750,6 +2750,118 @@ def scenario_region1__pass(b):
     return ok
 
 
+def scenario_region2__fill(b):
+    """Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02), each new thing met through its own
+    code: the lamp over the midships trunk's door (L3); the basket and the returned books (solids to hop); the photographer
+    and the model ship's guest, the gallery's three, the library assistant, the usher, the two power walkers (each bounces
+    her, 10f); the Library's cleaner's dust (her coughing fit, 32); the step stool and the cup (25a/25b); the second popcorn
+    guest's popcorn (1); the deckhand's water (1) and the reader's sheet (4a/4b) on the promenade; E at the binoculars (its
+    view close, then hers again). (A tangerine to each of them: `scenario_eaters`.)
+    (docs/part-11-round-3/deck6_fill_hits.py has the same cases with a recording of her coughing fit.)"""
+    S, W = MS, f"{MS}.world"
+    mv = lambda mid: f"{W}.movers.find(m => m.def && m.def.id === '{mid}')"
+    b.open("?reset&play&did=bb1,lunch,bb_lift")
+    wait(0.5)
+    # (The jogger held at the far end of his loop: the promenade's cases are the deckhand's and the reader's.)
+    b.eval(f"(j => {{ if (j) j.pausedUntil = 1e12; }})({W}.people.list.find(p => p.who === 'jogger'))")
+
+    def at(m, route="inside"):
+        b.eval(f"{S}.lastMishap = null")
+        b.teleport(exact_x(m), D6, route)
+        if abs(her(b)["x"] - exact_x(m)) > 4:          # (once more if a respawn's last moment took her back)
+            wait(1.0)
+            b.teleport(exact_x(m), D6, route)
+        # (Not cleared after the move: the stool can meet her in the first moments.)
+        b.wait_for(f"{S}.mode === 'play' || {S}.lastMishap", timeout=30)
+
+    def back():
+        # (Her gag, her checkpoint and its blink over before the next case moves her.)
+        b.eval("window.__d6back = window.__ship.time.now")
+        b.wait_for(f"{S}.mode === 'play' && !{S}.scareFrom && {S}.time.now > window.__d6back + 4500", timeout=30)
+        wait(1.0)
+
+    def run(to_m, limit=10.0):
+        key = "right" if exact_x(to_m) > her(b)["x"] else "left"
+        b.key(key, True)
+        try:
+            end = now() + limit
+            while now() < end:
+                h = her(b)
+                if h["hit"] or (h["x"] - exact_x(to_m)) * (1 if key == "right" else -1) > 0:
+                    break
+                wait(1 / 30)
+        finally:
+            b.key(key, False)
+        return her(b)["hit"]
+
+    def stand(limit):
+        end = now() + limit
+        while now() < end and not her(b)["hit"]:
+            wait(0.05)
+        return her(b)["hit"]
+
+    # L3: the lamp over the midships trunk's door, lit by walking past it.
+    at(124.2)
+    b.hold("right", 0.8)
+    ok = check("cp_6_trunk" in b.state()["activated"], "the lamp over deck 6's midships trunk's door lights as she passes", b.state()["activated"])
+    # 28, 29: the basket and the books, things to hop.
+    sol = b.eval(f"{W}.solids.filter(t => /^haz_(basket|books)_6$/.test(t.id)).map(t => [t.id, Math.round(t.zone.x), t.zone.height])")
+    ok &= check(len(sol) == 2 and all(h <= 25 for *_, h in sol), "the towel basket and the returned books stand as things to hop", sol)
+    # The people in her way: each bounces her (10f). (The photographer from forward: the deck's door 26 px aft of him is
+    # shut.)
+    # (The assistant met as she walks: at her bookcase, her back turned, she lets her by.)
+    walking = f"(p => p.blocking && !p.lookUntil)({mv('haz_assistant_6')}.people[0])"
+    for name, start, to, route in (("the photographer", 132.6, 137.0, "inside"), ("the model ship's guest", 146.9, 150.0, "inside"),
+                                   ("the library assistant", 181.0, 175.9, "inside"), ("the two power walkers", 192.5, 205.0, "promenade")):
+        at(start, route)
+        if "assistant" in name:
+            b.wait_for(walking, timeout=20)
+        hit = run(to, 14)
+        ok &= check(hit == "10f", f"{name}, run into: bounced off (10f)", (hit, her(b)))
+        back()
+    # The gallery's three: out of step, at least one walking (in her way) from the first moment.
+    G = b.eval(f"{W}.people.list.filter(p => p.id.startsWith('haz_gallery')).map(p => [p.who, Math.round(p.x), p.blocking])")
+    ok &= check(len(G) == 3 and any(bl for *_, bl in G), "the gallery's three: one at a photo, the others walking", G)
+    # 60: the cleaner's dust, standing in its way: her coughing fit (32).
+    at(163.4)
+    hit = stand(9)
+    ok &= check(hit == "32", "the Library's cleaner's dust: a fit of coughing (32)", (hit, her(b)))
+    back()
+    # 22, 61: the stool and the cup roll into her standing in their lanes (25a/25b).
+    for name, m in (("the step stool", 171.0), ("the cup", 222.75)):
+        at(m)
+        hit = stand(7)
+        ok &= check(hit in ("25a", "25b"), f"{name} rolls into her: 25a/25b", (hit, her(b)))
+        back()
+    # 12: the second popcorn guest's popcorn, run through once it lies (1).
+    at(231.6)
+    b.wait_for(f"['pour', 'spilled'].includes({mv('haz_popcorn2')}.state)", timeout=40)
+    hit = run(237.5)
+    ok &= check(hit == "1", "the second popcorn guest's popcorn: a slip (1)", (hit, her(b)))
+    back()
+    # 75: the deckhand's water, run onto (1).
+    at(154.6, "promenade")
+    hit = run(147.5)
+    ok &= check(hit == "1", "the deckhand's water on the promenade, run onto: a slip (1)", (hit, her(b)))
+    back()
+    # 76: the reader's sheet slides aft under her (4a/4b).
+    at(175.0, "promenade")
+    hit = stand(14)
+    ok &= check(hit in ("4a", "4b"), "the reader's sheet slides under her: the paper's slip (4a/4b)", (hit, her(b)))
+    back()
+    # 13: E at the binoculars: the view close, then hers again.
+    at(101.2, "promenade")
+    b.eval("window.__skipCloseups = false")
+    b.tap("e")
+    seen = wait_js(b, f"{S}.viewing === true", 4)
+    wait(0.8)           # (a close-up takes no key for its first moment)
+    b.tap("space")
+    freed = wait_js(b, f"!{S}.viewing && {S}.mode === 'play'", 6)
+    b.eval("window.__skipCloseups = true")
+    ok &= check(seen and freed, "the binoculars on the sill: E shows the view through them, a key and she is hers again", her(b))
+    return ok
+
+
 def scenario_region2__aftladder(b):
     """The promenade's aft end (part 11's P1, plan-the-rest §7f): the ladder up to the walkway past the drill, folded up
     out of her reach (↑ under it: a shrug, no climb) until she comes down it from the walkway (its lower part slides to
@@ -3014,6 +3126,8 @@ def scenario_region2(b):
         wait(0.1)
     ok &= check(b.state()["mode"] == "play" and person(b, "haz_jogger")["x"] < exact_x(150), "or hopped", (b.state(), person(b, "haz_jogger")))
     js(b, f"(p => {{ p.pausedUntil = window.__ship.time.now + 600000; }})({jog})")
+    # (Deck 6's reader's gusts held: his sheet slides along 171 to 177 m, where these checks stand her.)
+    js(b, "(m => { if (m) m.update = () => {}; })(window.__ship.world.movers.find(m => m.def?.id === 'haz_reader_6'))")
     # The gulls on the rail fly up as she comes near, and settle again.
     gull = "window.__ship.world.movers.find(m => m.def?.id === 'gull_prom_2')"
     b.teleport(exact_x(170), D6, "promenade")
@@ -5744,6 +5858,43 @@ def scenario_eaters(b):
         hold_until(b, "right", lambda st: st["x"] > x + 20, 3)
         ok &= check(turned and st == [False, True, 0] and b.eval(f"{S}.lastMishap") is None,
                     f"{label}: her back turned as at a door, the tangerine gone, and she walks by", (turned, st, b.eval(f"{S}.lastMishap")))
+
+    # Deck 6's fill (2026-12-02): the photographer, the model ship's guest, the gallery's three and the two power walkers
+    # eat it; the library assistant and the usher, their hands full, turn their backs.
+    b.open("?reset&play&did=bb1,lunch,bb_lift")
+    wait(0.5)
+    b.eval(WATCH)
+    b.eval(f"(j => {{ if (j) j.pausedUntil = 1e12; }})({S}.world.people.list.find(p => p.who === 'jogger'))")
+    for mid, k, label, route in (("haz_studio_6", 0, "the Photo Studio's photographer", "inside"),
+                                 ("haz_modelguest_6", 0, "the model ship's guest", "inside"),
+                                 ("haz_gallery", 0, "the gallery's man in the flowered shirt", "inside"),
+                                 ("haz_gallery", 1, "the gallery's woman in the sun hat", "inside"),
+                                 ("haz_gallery", 2, "the gallery's man in the cap", "inside"),
+                                 ("haz_walkers_6", 0, "the power walker in pink", "promenade")):
+        P = f"{mv(mid)}.people[{k}]"
+        b.eval(f"(p => {{ p.waitUntil = 1e12; p.lookUntil = 0; p.walkUntil = 0; }})({P})")
+        if mid == "haz_walkers_6":
+            b.eval(f"{mv(mid)}.waitUntil = 1e12")
+        x = b.eval(f"{P}.x")
+        b.teleport(x - 60, D6, route)
+        wait(0.3)
+        b.eval(f"{S}.save.tangerines = 3; {S}.refreshHud(); {S}.player.setFlipX(false); {S}.lastMishap = null")
+        b.tap("f")
+        took = wait_js(b, f"!!{P}.eating", 3)
+        done = wait_js(b, f"!{P}.eating", 12)
+        ok &= check(took and done and b.eval(f"{S}.lastMishap") is None, f"{label}: takes the tangerine and eats it", (took, done))
+        b.eval(f"{P}.waitUntil = 0")
+    for mid, label in (("haz_assistant_6", "the library assistant"), ("haz_usher_6", "the usher")):
+        P = f"{mv(mid)}.people[0]"
+        b.eval(f"(p => {{ p.waitUntil = 1e12; p.lookUntil = 0; }})({P})")
+        x = b.eval(f"{P}.x")
+        b.teleport(x - 60, D6)
+        wait(0.3)
+        b.eval(f"{S}.save.tangerines = 3; {S}.refreshHud(); {S}.player.setFlipX(false); {S}.lastMishap = null")
+        b.tap("f")
+        turned = wait_js(b, f"{S}.time.now < ({P}.turnedUntil ?? 0)", 3)
+        ok &= check(turned and b.eval(f"{S}.loose.all.length") == 0, f"{label}: her hands full, her back turned, the tangerine gone",
+                    (turned, b.eval(f"{S}.loose.all.length")))
 
     return ok
 
@@ -8586,8 +8737,13 @@ def scenario_loads__pills(b):
     # behind her, and she is over the hatch and down before it is back.)
     swing = f"(l => {{ const ph = (({S}.time.now - l.t0 - 900) / (l.def.period * 1000)) % 1; return l.t0 !== null && ph > 0.22 && ph < 0.3; }})({lamp})"
     hatch = b.eval(f"{S}.world.data.trapdoor.x")
-    why = walk_to(b, 6, 248.0, hops=[(hatch - 480) / 48 - OVER], waits=[(225.9, f"{pop}.state === 'idle'", 30), (243.6, swing, 12)], limit=90)
-    ok &= check(why == "" and carrying(b) == "pills", "along deck 6 to the stage manager: the popcorn waited out, the lamp's swing waited for, the open hatch hopped", why)
+    # (Deck 6's fill, 2026-12-02: the cup rolling in the aisle hopped as it comes (the plan's "the pills hop it as it comes",
+    # as the wheel's), the second popcorn guest's waited out as the first; the usher turns her back to the load.)
+    pop2 = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_popcorn2')"
+    cup = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_cup_6')"
+    why = walk_to(b, 6, 248.0, hops=[(hatch - 480) / 48 - OVER], waits=[(225.9, f"{pop}.state === 'idle'", 30), (231.9, f"{pop2}.state === 'idle'", 30),
+                                                                         (243.6, swing, 12)], live_hops=[(f"{cup}.x", 40)], limit=90)
+    ok &= check(why == "" and carrying(b) == "pills", "along deck 6 to the stage manager: the popcorns waited out, the cup hopped, the lamp's swing waited for, the open hatch hopped", why)
     b.tap("e")
     end = now() + 14
     while now() < end and "ent" not in save_list(b, "cards"):

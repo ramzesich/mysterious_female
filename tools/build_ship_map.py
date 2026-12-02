@@ -1091,6 +1091,13 @@ def build_objects():
     for name, deck, m in [("chips7", 7, 148.5), ("jet11", 11, 140.8), ("light6", 6, 241.5), ("popcorn6", 6, 222.0), ("towels9", 9, 144.5),
                           ("guitar6", 6, 138.9)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))
+    # (Deck 6's fill, its play (2026-12-02): `fill6` at the midships trunk's door and its lamp (L3), walk aft through the
+    # shop, the studio, the Windjammer, the gallery and the Library; `aisle6` in the theatre's foyer, walk aft down the
+    # aisle (the usher, the cup, the two popcorns); `prom6` at the promenade's forward end by the binoculars, walk aft
+    # (the deckhand, the reader, the power walkers).)
+    for name, deck, m in [("fill6", 6, 124.4), ("aisle6", 6, 207.5)]:
+        add(point(name, "place", exact_x(m), floor_y(deck)))
+    add(point("prom6", "place", exact_x(102.2), floor_y(6), [prop("route", "promenade")]))
     # (At 184.3 m since 2026-11-26: at 180.5 the walkway's gull, 181 m (plan-the-rest §7f, 6), dove on her as the page loaded;
     # 0.7 m aft of its reach, 1.7 m forward of the drill's boat.)
     add(point("drill7", "place", exact_x(184.3), floor_y(7), [prop("route", "promenade")]))
@@ -1604,9 +1611,14 @@ def build_objects():
     # one, none where one of them sits (their picture has its own); the stage's and the seats' pieces only
     # lightly washed, `-lt`. Since 2026-11-24 at 6%, `-w6`, the new stage's picture at 12%: the user, "everything
     # meets in the middle".)
+    # (A seat given since the deal to a person of their own, deck 6's second popcorn guest at 233.2 m (2026-12-02): still
+    # dealt, its draw thrown away, so that every other seat keeps the sitter the user approved.)
+    dealt_through = (233.2,)
     for k in range(int((238.4 - 206.6) / 0.95) + 1):
         m = 206.6 + k * 0.95
-        if all(abs(m - s) > 0.3 for s in AUDIENCE[6]):
+        if any(abs(m - s) < 0.1 for s in dealt_through):
+            seat(6, k, m)
+        elif all(abs(m - s) > 0.3 for s in AUDIENCE[6]):
             put(6, m, seat(6, k, m))
     # (The stage's own things are in its picture since 2026-11-24, tools/build_stage.py: the drum kit redrawn in its
     # light; the mic stand, the guitar and the grand piano gone, the user: "remove the piano".)

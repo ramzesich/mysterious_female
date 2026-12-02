@@ -9,6 +9,10 @@ round him):
 - the kernels lying on the floor, frame by frame, as one strip `assets/ship/popcorn.png` (frames `BOX`'s size, on the
   palette, unwashed: what she slips on is in full colour), with `assets/ship/popcorn.json`: each strip frame's clip
   frame, and where the box stands from his middle and the floor.
+And the second popcorn guest (deck 6's 12, the user, 2026-12-02: "a" (a second guest who spills her tub), "A woman"), from
+`assets/source/people/aud_popcorn2-raw/tip/cut-pa23/` (the approved clip, pinned at both ends, all 17 frames as cut, her
+pixels mended by `fix_pixels.py`): her `tip` into `assets/source/people/aud_popcorn2/tip/`, her popcorn into
+`assets/ship/popcorn2.png` + `.json`, on the same canvas, cell and box as his.
 """
 import json
 import os
@@ -19,19 +23,23 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from palettize import palettize
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + "/"
-CUT = R + "assets/source/people/aud_popcorn-raw/tip/cut/"
-CLIP = R + "assets/source/people/aud_popcorn/tip/"
 OUT = R + "assets/ship/"
+# Each guest: the cut clip, their clip's folder, the strip's name, the frames in play order.
+TIPS = [
+    (R + "assets/source/people/aud_popcorn-raw/tip/cut/", R + "assets/source/people/aud_popcorn/tip/", "popcorn",
+     # (13 and 14 left out: `cut.py`.)
+     list(range(3, 13)) + [15, 16]),
+    (R + "assets/source/people/aud_popcorn2-raw/tip/cut-pa23/", R + "assets/source/people/aud_popcorn2/tip/", "popcorn2",
+     list(range(0, 17))),
+]
 # His cell on the clip's canvas, and his middle and floor there.
 CELL = (4, 8, 84, 88)
 MID, FLOOR = 44, 88
-# The clip's frames in play order (13 and 14 left out: `cut.py`).
-ORDER = list(range(3, 13)) + [15, 16]
 # The lying kernels' box on the canvas (every frame's fit in it).
 BOX = (48, 80, 128, 88)
 
 
-def main():
+def build(CUT, CLIP, name, ORDER):
     os.makedirs(CLIP, exist_ok=True)
     for old in os.listdir(CLIP):
         os.remove(CLIP + old)
@@ -48,14 +56,19 @@ def main():
     sheet = Image.new("RGBA", (w * len(strip), h))
     for n, im in enumerate(strip):
         sheet.alpha_composite(im, (n * w, 0))
-    sheet.save(OUT + "popcorn.png")
+    sheet.save(OUT + f"{name}.png")
     # Its first kernel and its last from his middle (the slip's span), from the last frame.
     last = Image.open(CUT + f"floor-{ORDER[-1]}.png").getbbox()
     meta = {"w": w, "h": h, "frames": frames, "clip": len(ORDER),
             "dx": BOX[0] - MID, "dy": FLOOR - BOX[3], "span": [last[0] - MID, last[2] - MID]}
-    with open(OUT + "popcorn.json", "w") as f:
+    with open(OUT + f"{name}.json", "w") as f:
         json.dump(meta, f)
-    print("tip", len(ORDER), "frames; lying", len(strip), meta)
+    print(name, "tip", len(ORDER), "frames; lying", len(strip), meta)
+
+
+def main():
+    for t in TIPS:
+        build(*t)
 
 
 if __name__ == "__main__":

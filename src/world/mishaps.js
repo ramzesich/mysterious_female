@@ -68,6 +68,12 @@ const PICK = {
     sparks: () => '29',
     blast: () => '31',          // deck 6's guitarist's solo: blown back
     cable: () => '30',          // his cable's floor run: tripped
+    // Deck 6's fill: the Library's step stool and the theatre's rolling cup, as the balls (22, 61); the cleaner's dust, her
+    // coughing fit (60); the deckhand's water, a slip as on deck 5's wet floor (75).
+    stool: f => f.front ? '25a' : '25b',
+    cup: f => f.front ? '25a' : '25b',
+    dust: () => '32',
+    hose: () => '1',
     // Deck 4's housekeeper running (47), the jogger's rule without his apology: head on the spin, at her back the shove,
     // she into the housekeeper's back the bounce.
     runner: f => !f.front ? '9e' : f.faces ? '9a' : '9d',

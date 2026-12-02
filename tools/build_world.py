@@ -9,6 +9,7 @@ import json
 
 import build_ship_map as B
 from wash_levels import frame as wash_frame
+from population import (BINOCULARS, DUSTERS, HOSES, READERS)
 from population import (BLASTS, DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, WADES)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
@@ -325,8 +326,8 @@ def build_world():
         ents.append(dict(kind="porthole", id=pid, x=B.exact_x(m), y=B.floor_y(deck), route="inside", up=up))
     for cid, (deck, m, half) in CHIPS.items():
         ents.append(dict(kind="spill", id=cid, x=B.exact_x(m), y=B.floor_y(deck), route="inside", half=round(half * 48), top=64))
-    for pid, (deck, m, who) in POPCORN.items():
-        ents.append(dict(kind="popcorn", id=pid, x=B.exact_x(m), y=B.floor_y(deck), route="inside", who=who))
+    for pid, (deck, m, who, *opts) in POPCORN.items():
+        ents.append(dict(kind="popcorn", id=pid, x=B.exact_x(m), y=B.floor_y(deck), route="inside", who=who, **(opts[0] if opts else {})))
     # The Art Gallery's painting (part 11's item 10).
     gp = GALLERY_PAINTING
     ents.append(dict(kind="painting", id="haz_painting", x=B.exact_x(gp["a"]), y=B.floor_y(gp["deck"]), route="inside",
@@ -364,6 +365,19 @@ def build_world():
         ents.append(dict(kind="blaster", id=bid, x=B.exact_x(bl["at"]), y=y, route="inside", line=bl["line"], amp=list(bl["amp"]),
                          cable=list(bl["cable"]), z0=B.exact_x(bl["zone"][0]), z1=B.exact_x(bl["zone"][1]), trip=list(bl["trip"]),
                          tell=bl["tell"], burst=bl["burst"], tail=bl.get("tail", 0), period=bl["period"], offset=bl["offset"]))
+    # (Deck 6's fill: 60, the Library's cleaner and her dust, `Duster`; 75, the deckhand's hose, `Hose`; 76, the reader's
+    # paper, `Reader`; 13, the binoculars on the sill, by E. src/world/movers.js.)
+    for did, du in DUSTERS.items():
+        ents.append(dict(kind="duster", id=did, x=B.exact_x(du["at"]), y=B.floor_y(du["deck"]), route="inside",
+                         **{k: v for k, v in du.items() if k not in ("deck", "at")}))
+    for hid, h in HOSES.items():
+        ents.append(dict(kind="hose", id=hid, x=B.exact_x(h["at"]), y=B.floor_y(6), route=OUTSIDE, tap=B.exact_x(h["tap"]),
+                         tapUp=h["tapUp"], x0=B.exact_x(h["wet"][0]), x1=B.exact_x(h["wet"][1]), land=B.exact_x(h["land"])))
+    for rid, r in READERS.items():
+        ents.append(dict(kind="reader", id=rid, x=B.exact_x(r["at"]), y=B.floor_y(6), route=OUTSIDE, period=r["period"],
+                         peak=r["peak"], to=B.exact_x(r["to"]), lie=r["lie"]))
+    for bid, bn in BINOCULARS.items():
+        ents.append(dict(kind="binoculars", id=bid, x=B.exact_x(bn["at"]), y=B.floor_y(6), route=OUTSIDE, up=bn["up"], view=bn["view"]))
     # (Deck 4's fill, 44: the pillow fight, Splash Academy's lob between two doorways, src/world/splash.js.)
     for sid, sg in SIEGES.items():
         xs = [B.exact_x(m) for m in sg["at"]]
@@ -439,8 +453,10 @@ def build_world():
         ents.append(dict(kind="mop", id=mid, x=B.exact_x((a + b) / 2), x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck), who=who,
                          route="inside", **(opts[0] if opts else {})))
     for qid, (deck, a, b, v, who, *opts) in QUEUES.items():
+        # (`route`: the promenade's, deck 6's power walkers; inside by default.)
+        o = dict(opts[0]) if opts else {}
         ents.append(dict(kind="queue", id=qid, x=B.exact_x(a), x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck), v=v,
-                         who=who, route="inside", **(opts[0] if opts else {})))
+                         who=who, route=o.pop("route", "inside"), **o))
     for tid, (deck, a, b, door, flag, *rest) in TRAYS.items():
         # (A list: its own dishes; a dict: options, `until` a condition after which it is gone.)
         dishes = [r for r in rest if isinstance(r, list)]

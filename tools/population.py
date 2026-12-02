@@ -135,6 +135,9 @@ CHECKPOINTS = {
     # (Deck 5's pantry, the lamp over its aft door at 191.5 m: the user, 2026-11-30, "on deck 5 there is a large section
     # without a lamp" (125 to 250 m). `door:<id>`: over a room's door, the lamp only.)
     "cp_5_pantry": (5, 191.5, "inside", False, "door:pantry-2"),
+    # (Deck 6's, L3 (part 11's third round, the user: "Ok"): the lamp over the midships trunk's door she arrives by; a bounce
+    # on her way to the Library sends her back there, not down to deck 4 or 5.)
+    "cp_6_trunk": (6, 125.2, "inside", False, "trunk:midships"),
     "cp_9_mid": (9, 190, "inside", True, None),
     # (On the strip of wall between the lobby's door and the gym's windows: at 84 m it stood on a
     # treadmill, in the windows.)
@@ -518,10 +521,10 @@ PEOPLE = {
     "amb_rc_boy": dict(at=(5, 129.3), who="rc_boy", face=1, idle="idle"),
     "amb_cucina_waiter": dict(at=(5, 157.35), who="cucina_waiter", face=1),
     "amb_dj": dict(at=(6, 121.3), who="dj", face=-1, idle="bob", layer="behind"),
-    "amb_photog_2": dict(at=(6, 135.45), who="studio", face=-1, idle="idle", layer="back"),
+    # (The Photo Studio's photographer and the model ship's guest are standing lines of one since deck 6's fill, `QUEUES`
+    # `haz_studio_6`, `haz_modelguest_6`: the user, 2026-12-01, "1. Obstacle 2. Obstacle".)
     "amb_barman_wj": dict(at=(6, 142.1), who="barmaid", face=-1, idle="idle", layer="back",
                           cover=[("bar-counter-bg", 142.1, 0), ("tan-bar-stool-bg", 142.1, 0)]),
-    "amb_model_ship": dict(hear="♥", at=(6, 148.3), who="modelguest", face=1, idle="idle", layer="back"),
     # The blues guitarist's audience (part 11's third round, step 5; the user's guitarist, 2026-12-01: "In front of a
     # middle-aged audience, sitting in their armchairs or a sofa"), placed by the user in the editor (docs/editor/
     # take-windjammer): the man in burgundy and the guest in coral in the club chairs at the round table, "obscured by
@@ -615,6 +618,9 @@ PEOPLE = {
     "amb_go_him": dict(at=(11, 241.48), who="go_him", face=-1, layer="back"),
     "amb_audience_2": dict(hear="shh", at=(6, 213.25), who="aud_lady", face=1, layer="back"),
     "amb_audience_3": dict(at=(6, 226.54), who="aud_popcorn", face=1, layer="back"),
+    # (Deck 6's 12, the second popcorn guest (the user, 2026-12-02: "a", "A woman"): in the aisle seat at 233.2 m, her tub
+    # tipped now and then as the man's, `POPCORN`.)
+    "amb_popcorn2": dict(at=(6, 233.2), who="aud_popcorn2", face=1, layer="back"),
     # Region 3, deck 7: Magnum's, the casino, Tradewinds, the Arcade, the Stardust balcony.
     "amb_barman_mag": dict(at=(7, 113.6), who="barman", face=1, idle="idle", layer="back",
                            cover=[("bar-counter-bg", 113.6, 0), ("chrome-stool-bg", 113.6, 0)]),
@@ -840,6 +846,11 @@ SOLIDS = {
     "haz_linen_5": (5, 195.2, "thing:linen-dolly"),
     "haz_water_4": (4, 84.6, "thing:water-crates"),
     "haz_bags_4": (4, 78.3, "thing:porter-bags"),
+    # Deck 6's fill (the preview approved 2026-12-02): 28, a display basket of rolled beach towels in the gift shop's
+    # aisle, between the dress stand and the counter (the user: "similar spacing between them"); 29, the pile of returned
+    # books the assistant shelves, left of the bookcase between it and the moved armchairs. A hop; no hit.
+    "haz_basket_6": (6, 128.30, "thing:towel-basket"),
+    "haz_books_6": (6, 175.64, "thing:returned-books"),
 }
 # Things the dash goes through: id: (deck or room, m or x, [(atlas piece, dx, dy)]).
 BREAKABLES = {
@@ -1054,7 +1065,11 @@ PORTHOLES = {"look_wake": (4, 249.96, 52)}
 CHIPS = {"haz_chips_1": (7, 151.9, 0.9), "haz_chips_2": (7, 154.29, 0.9), "haz_chips_3": (7, 166.79, 0.9)}
 # The theatre's popcorn (part 11's item 12, 2026-11-27): the man with the tub tips it now and then, and it lies on the
 # aisle's floor ahead of him (`Popcorn` in src/world/movers.js). id: (deck, m of the man, his person's id).
-POPCORN = {"haz_popcorn": (6, 226.54, "amb_audience_3")}
+POPCORN = {"haz_popcorn": (6, 226.54, "amb_audience_3"),
+           # (Deck 6's 12: the second guest, her own clip and her own popcorn, assets/ship/popcorn2.png; tools/build_popcorn.py.
+           # Her clip at 10 a second throughout, as the approved preview (`slow` 0); slippery from its frame 7, the popcorn
+           # out on the floor (`live`).)
+           "haz_popcorn2": (6, 233.2, "amb_popcorn2", {"look": "popcorn2", "slow": 0, "live": 7})}
 # The Art Gallery's painting (part 11's item 10, the user, 2026-11-28; `GalleryPainting` in src/world/movers.js,
 # `PAINTING` in src/config.js): two handlers carry a large framed painting to and fro along her lane, its middle from `a`
 # to `b` (m), where they lean it on the wall clear of the gallery's easels and benches (134.2: between the easel at 132.4
@@ -1116,6 +1131,32 @@ SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.2
 # upright; a solo every 5 s.)
 BLASTS = {"haz_blast_6": dict(deck=6, line="haz_guitar_6_1", at=144.1458, amp=(7425, 1256), cable=(7401, 1252), zone=(142.0, 144.1),
                               trip=(7406, 7423), tell=0.4, burst=1.2, tail=0.6, period=5.0, offset=0.0)}
+# The faces the theatre usher's torch lights (`haz_usher_6`'s `light`): world px, the middle of each sitter's skin between
+# 40 and 60 px over the floor in the game's own picture of the rows (docs/part-11-round-3/deck6_usher_faces.py); the
+# sitter at 218.96 m is the seat's dealt one (tools/build_ship_map.py `USHER_SEATS`, never empty): measured again if the
+# deal changes.
+FACE_212, FACE_219 = [10669.7, 1237.8], [10987.8, 1237.8]
+# Deck 6's fill, 60 (the preview approved 2026-12-02): the Library's cleaner dusts the shelves (her `dust`), and every
+# `period` s shakes her feather duster out (`shake`, the tell), a cloud of dust drifting forward along her lane over `drift`
+# px for `cloud` s from `from` px forward of her; run into it (head-on as it comes, or from behind), a fit of violent
+# coughing standing in the dust, then her checkpoint (the user, 2026-12-02: "Maybe she shouldn't sit after coughing. More
+# sense would make her just violently coughing and then respawning"; her clip `cough`). She is out of her way, washed
+# as the Library's props. (src/world/movers.js `Duster`; times in s from the round's start, as the preview's `c60`.)
+DUSTERS = {"haz_dust_6": dict(deck=6, at=164.2, period=6.0, shake=3.6, cloud=4.4, last=3.0, drift=70, start=22)}
+# 75: a deckhand hosing the promenade's planks at its rail, out of her way, washed as the promenade's props: his hose
+# from a brass tap low on the wall aft of him (`tap`, m, px up), the water on the planks from `wet` (m) with its flow out
+# both ways from where the spray lands (`land`); run onto the water, she slips (1, as deck 5's cleaner's wet floor). His
+# clip 3 a second (the user: "even slower, and reduce the moving amplitude"). (`Hose`; the preview's `d75`.)
+HOSES = {"haz_hose_6": dict(at=152.9, tap=154.1, tapUp=6, wet=(149.0, 152.0), land=150.4)}
+# 76: a reader in his deck chair by the promenade's wall; every `period` s a gust flutters his paper's top (his clip
+# `flutter`, played straight through at 8 a second) and at its peak (`peak` s) a sheet leaves his paper's top and slides
+# aft along the deck to `to` (m), where it lies a moment and is gone; stepped on as it slides or lies, the paper's slip
+# (4a, 4b). (`Reader`; the preview's `r76`.)
+READERS = {"haz_reader_6": dict(at=170.8, period=6.0, peak=0.5, to=177.0, lie=1.2)}
+# 13: the binoculars on the sill of the promenade's enclosed forward end's first window bay (the user, 2026-12-01:
+# "Binoculars on a ledge"; 2026-12-02: "Place the binoculars on the windowsill at roughly 101m", "Shift the binoculars
+# 1 px down"): E, she looks through them, the view through them close (`view`, a close-up). (m, px up the sill.)
+BINOCULARS = {"look_binoc_6": dict(at=101.2, up=29, view="binocular-view")}
 SIEGES = {"haz_pillows_4": dict(deck=4, who=["pj_boy", "pj_girl"], at=[151.6, 155.6],
                                 release={"pj_boy": [11, 17, 34], "pj_girl": [12, 17, 35]}, peak=80, flight=1.3, lie=13, lieUp=4,
                                 pillow="pj-pillow", clear=(152.0, 152.5))}
@@ -1190,8 +1231,18 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # browsing to and fro along the photo wall looking for their pictures: bodies to hop at the gaps.
           # (Each walks to and fro over a stretch of their own, side by side so they never pass through each other, out of step: `roam`, [from, to, m/s] px along; 1 px lower
           # than the sheet stands them, `dy`; the user, 2026-11-26.)
+          # (Made over, deck 6's fill, 33 (plan-the-rest §7f; the user, 2026-11-28: "they would turn their backs to us while
+          # admiring a picture"): each walks between two photos of their stretch at 0.3 m/s and stands at each with their back
+          # to us, 3 s, out of her way; walking, they bounce her; each eats a tangerine. Their stretches (151.3 to 152.6,
+          # 154.0 to 156.0, 157.4 to 158.7 m) and their pace as the approved preview (docs/part-11-round-3/deck6_preview.py's
+          # `g33`); 2 px lower than their sheet in every state (the user, 2026-12-02: "shift them down by 1 px. All of their
+          # states: standing, walking, eating"; they were 1 px lower).)
           "haz_gallery": (6, 150.3, 158.8, 0.3, ["gallery_a", "gallery_b", "gallery_e"],
-                          {"gaps": [60, 200, 340], "roam": [[12, 135, 0.32], [150, 262, 0.26], [278, 396, 0.36]], "dy": -1}),
+                          {"browse": [[48.0, 110.4, 0.3, [48.0, 110.4]], [177.6, 273.6, 0.3, [177.6, 273.6]],
+                                      [340.8, 403.2, 0.3, [340.8, 403.2]]], "look": 3000, "bounce": True, "dy": -2,
+                           # (Out of step from the first moment, as the preview: the first at its photo, the other two
+                           # on their way.)
+                           "startAt": [None, 225.6, 356.4]}),
           # Part 11's third round (plan-the-rest §7f, N1 and 19; the user, 2026-11-28: "I would like all of the
           # passengers bounce her, except for the queue on deck 11"). `bounce`: run into, her gag and her
           # checkpoint, in place of being held back. N1: deck 6's couple strolling on the atrium floor, each over a
@@ -1221,6 +1272,35 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # she passes in front of him, he never bumps her (`pass`; the user: "Does he also bump me? That isn't supposed
           # to happen"); his riff his idle; a tangerine: his hands are full, his back turned (`fed`); 2 px into the floor
           # as placed. His solo's blast and his cable are `BLASTS`, the hazards here.
+          # Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02, the user's 18 points), by
+          # docs/people-rules.md. 1 and 2: the Photo Studio's photographer and the model ship's guest, in her way (the user,
+          # 2026-12-01: "Obstacle"), each a standing line of one, eating a tangerine (their `bite`); 1 px lower than their
+          # sheet in every state (the user, 2026-12-02: "shift them down by 1 px").
+          "haz_studio_6": (6, 135.45, 135.65, 0, ["studio"], {"stand": True, "gaps": [0], "bounce": True, "face": -1, "idle": "idle", "dy": -1}),
+          "haz_modelguest_6": (6, 148.3, 148.5, 0, ["modelguest"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "idle": "idle", "dy": -1}),
+          # 59: the library assistant shelves the returned books, from bookcase to bookcase (176.95 to 178.8 m; the user,
+          # 2026-12-02: "She has to start and end at a bookshelf"), her back to us at each with her shelving clip
+          # (`lookClip`), 2.4 s; at 0.5 m/s, her walk's planted foot 3 px a frame at 8 a second; her hands full, a tangerine
+          # and she turns her back (`fed`).
+          "haz_assistant_6": (6, 176.95, 178.8, 0.5, ["assistant"], {"browse": [[0, 88.8, 0.5, [0, 88.8]]], "look": 2400, "lookClip": "shelve",
+                                                                      "bounce": True, "slide": 3.0, "dy": -1, "fed": "turn"}),
+          # N3: the usher walks the aisle and stops at the rows where someone sits (212.8 m, between the two named sitters;
+          # 219.4 m, between the two seats never left empty, tools/build_ship_map.py `USHER_SEATS`), her torch on the row,
+          # her back to us, 2.6 s; while it is raised, the face of the sitter forward of her lit a little (`light`, the user,
+          # 2026-12-02: "Maybe the face of the sitting person there should be lit up a bit from the light"): world px of each
+          # face's middle, measured on the game's own picture (docs/part-11-round-3/deck6_preview.py's `find_face`), and the
+          # torch's frames that light it, with their strength.
+          "haz_usher_6": (6, 212.8, 219.4, 0.5, ["usher"], {"browse": [[0, 316.8, 0.5, [0, 316.8]]], "look": 2600, "lookClip": "torch",
+                                                            "bounce": True, "slide": 3.0, "dy": -1, "fed": "turn",
+                                                            "light": {"faces": [FACE_212, FACE_219],
+                                                                      "frames": {"2": 0.5, "3": 1, "4": 1, "5": 1, "6": 1, "7": 0.5}}}),
+          # 77: the two power walkers on the promenade, in step 24 px apart, to and fro over 194.5 to 203.5 m at 0.9 m/s
+          # (their walks 10 a second, by their planted foot), 0.8 s at each end; they bounce her; they eat a tangerine. On the
+          # promenade as she is: 1 px lower, their lowest row left off (the user, 2026-12-02: "the bottom line of their feet
+          # should be obscured, look at the jogger and at Bumbusik").
+          # (`over`, `reach`: the two one hop, as Restaurant Reservations' pair: the user, "24 px apart, one hop".)
+          "haz_walkers_6": (6, 194.5, 203.5, 0.9, ["walkher", "walkhim"], {"pair": 24, "hold": 800, "bounce": True, "dy": -1,
+                                                                           "route": "promenade", "over": 30, "reach": 4}),
           "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "pass": True, "face": -1,
                                                                      "idle": "play", "fed": "turn", "dy": -2}),
           # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,
@@ -1368,7 +1448,15 @@ ROLLERS = {"haz_suitcase_4": (4, 38.5, 45.5, 1.85),
            # Part 11's third round (20): a boy's remote-control car on deck 5, between the trunk's door and the
            # brochure stand. `thing: "car"`: driven, not rolling with the ship (a steady 2 m a second, a pause at each
            # end, turned the way it goes); 14 px with its antenna, a load's hop clears it; her cry stops it 3 s.
-           "haz_car_5": (5, 127.6, 132.0, 2.0, {"thing": "car"})}
+           "haz_car_5": (5, 127.6, 132.0, 2.0, {"thing": "car"}),
+           # Deck 6's fill: 22, the Library's step stool rolling with the ship as the suitcases do (the user, 2026-12-02:
+           # "the speed and acceleration must match those of the rolling luggage cases"), tilted 4 degrees, a creak at each
+           # end, 1.5 m clear of the moved armchairs; run into, 25a or 25b. 61: a cup with a straw rolling on its side in
+           # the theatre's aisle (the user: "Roll a Coke cup with a straw in it (a look from the top of the cup, it rolls on
+           # its side) here. Make it the tripping gag"), its lid with the straw turned as one picture by the distance rolled
+           # (tools/build_cup.py); 25a or 25b.
+           "haz_stool_6": (6, 169.95, 172.05, 1.85, {"thing": "stool"}),
+           "haz_cup_6": (6, 221.0, 224.5, 1.85, {"thing": "cup"})}
 # A small dog on a long lead, its owner in her cabin's doorway: id: (deck, the door's m, owner,
 # the lead's reach in m, what the owner gives after three fetches).
 DOGS = {"haz_dog_4": (4, 99.6, "dogowner", 4.0, "keep:cat:ball")}

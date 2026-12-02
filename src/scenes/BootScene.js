@@ -187,6 +187,9 @@ export class BootScene extends Phaser.Scene {
         // The theatre's popcorn lying on the aisle's floor, frame by frame (tools/build_popcorn.py).
         this.load.spritesheet('popcorn', 'assets/ship/popcorn.png', { frameWidth: 80, frameHeight: 8 });
         this.load.json('popcorn-meta', 'assets/ship/popcorn.json');
+        // (Deck 6's second popcorn guest's, 12: her own popcorn, tools/build_popcorn.py.)
+        this.load.spritesheet('popcorn2', 'assets/ship/popcorn2.png', { frameWidth: 80, frameHeight: 8 });
+        this.load.json('popcorn2-meta', 'assets/ship/popcorn2.json');
         // The party's balloons on deck 8, all generated (tools/build_balloons.py): the drift's, the bunch on its door, the two
         // against the ceiling.
         this.load.spritesheet('balloons', 'assets/ship/balloons.png', { frameWidth: 22, frameHeight: 22 });
@@ -414,7 +417,7 @@ export class BootScene extends Phaser.Scene {
                                            ['cart-land-drape', 10, 0], ['cart-kick', 4, -1], ['cart-land-sit', 10, 0], ['cart-push', 10, 0], ['cart-bounce', 10, 0],
                                            ['tray-sit', 10, 0], ['trolley-trip', 10, 0],
                                            ['dog-lick', 8, 1], ['pillow-sit', 10, 0],
-                                           ['shock', 12, 0], ['shock-dazed', 8, -1], ['blast', 10, 0]]) {
+                                           ['shock', 12, 0], ['shock-dazed', 8, -1], ['blast', 10, 0], ['cough', 9, 0]]) {
             if (!gag.anims[name]) continue;
             // (The papers' first three frames quicker: the paper's push carried into the fall.)
             const fast = name.startsWith('paper-') ? 3 : 0;

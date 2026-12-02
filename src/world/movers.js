@@ -498,12 +498,14 @@ export class Popcorn {
         this.world = world;
         this.scene = s;
         this.popcorn = true;
-        this.meta = s.cache.json.get('popcorn-meta');
+        // (`look`: another guest's own popcorn, deck 6's second, `popcorn2`: tools/build_popcorn.py.)
+        const look = def.look ?? 'popcorn';
+        this.meta = s.cache.json.get(`${look}-meta`);
         const [a, b] = this.meta.span;
         this.def = { ...def, x: def.x + (a + b) / 2, half: (b - a) / 2, man: def.x };
         this.state = 'idle';
         this.at = null;
-        this.lying = s.add.sprite(def.x + this.meta.dx, def.y - this.meta.dy, 'popcorn', 0).setOrigin(0, 1)
+        this.lying = s.add.sprite(def.x + this.meta.dx, def.y - this.meta.dy, look, 0).setOrigin(0, 1)
             .setDepth(D.props + 0.1).setVisible(false);
         world.add([this.lying]);
     }
@@ -514,7 +516,7 @@ export class Popcorn {
     // clock, his sheet's frames set from it.
     frameAt(t) {
         for (let k = 0, end = 0; k < this.meta.clip; k++) {
-            end += 100 + (k < POPCORN.tell ? POPCORN.slow : 0);
+            end += 100 + (k < POPCORN.tell ? this.def.slow ?? POPCORN.slow : 0);
             if (t < end) return k;
         }
         return -1;
@@ -540,7 +542,7 @@ export class Popcorn {
             // (The lying popcorn of the last of its frames the clip has reached.)
             const n = this.meta.frames.findLastIndex(f => f <= k);
             if (n >= 0) this.lying.setFrame(n).setVisible(true).setAlpha(1);
-            if (this.state === 'tell' && k >= POPCORN.live) {
+            if (this.state === 'tell' && k >= (this.def.live ?? POPCORN.live)) {
                 this.state = 'pour';
                 sfx.at(d.x, d.y).popcornSpill();
             }
@@ -1340,19 +1342,26 @@ export class Roller {
         // (`thing`: a gym ball instead of the suitcase, `Roller.BALL`: its own pictures, height and hit.)
         // (`thing: "wheel"`: La Cucina's wheel of parmesan, loose on the floor, `Roller.WHEEL`: a ball in all but its
         // pictures and size; part 11's third round, 36.)
-        this.ball = def.thing === 'gymball' || def.thing === 'wheel';
-        this.B = def.thing === 'wheel' ? Roller.WHEEL : Roller.BALL;
-        this.kind = def.thing === 'wheel' ? 'wheel' : 'gymball';
+        // (`thing: "cup"`: deck 6's cup rolling in the theatre's aisle, 61, `Roller.CUP`: a ball in all but its pictures and
+        // size, its lid and straw turned by the px rolled.)
+        this.ball = def.thing === 'gymball' || def.thing === 'wheel' || def.thing === 'cup';
+        this.B = def.thing === 'wheel' ? Roller.WHEEL : def.thing === 'cup' ? Roller.CUP : Roller.BALL;
+        this.kind = def.thing === 'wheel' || def.thing === 'cup' ? def.thing : 'gymball';
+        // (`thing: "stool"`: deck 6's Library's step stool, 22, `Roller.STOOL`: the suitcase's roll, tilt and creak (the
+        // user, 2026-12-02: "the speed and acceleration must match those of the rolling luggage cases"), its own picture;
+        // run into, a trip or a bump (25a, 25b), no ride.)
+        this.stool = def.thing === 'stool';
+        if (this.stool) this.kind = 'stool';
         // (`thing: "car"`: a boy's remote-control car, `Roller.CAR`: driven, not rolling with the ship; part 11's third round, 20.)
         this.car = def.thing === 'car';
-        this.halfW = this.car ? Roller.CAR.half : this.ball ? this.B.half : Roller.HALF;
-        this.hop = this.car ? Roller.CAR.hop : this.ball ? this.B.hop : Roller.HOP;
+        this.halfW = this.car ? Roller.CAR.half : this.ball ? this.B.half : this.stool ? Roller.STOOL.half : Roller.HALF;
+        this.hop = this.car ? Roller.CAR.hop : this.ball ? this.B.hop : this.stool ? Roller.STOOL.hop : Roller.HOP;
         const span = s.spanOn((def.x0 + def.x1) / 2, def.x0, def.x1, def.y, this.halfW);
         this.def = def = { ...def, x0: span.lo, x1: span.hi };   // { x0, x1, y, v (m/s, its fastest) }
         // (Its handle pulled up: the one she rides in her gag, 6b, cut from that picture.)
         // (`look`: another colour of it, its world picture and her gags with it: deck 5's red, tools/recolour_suitcase.py.)
         this.sprite = s.add.image(def.x0, def.y, 'things', this.car ? 'toy-buggy' : this.ball ? this.B.frame(def.look, 0)
-                                  : def.look ? `suitcase-rolling-${def.look}` : 'suitcase-rolling').setOrigin(0.5, 1)
+                                  : this.stool ? 'library-stool' : def.look ? `suitcase-rolling-${def.look}` : 'suitcase-rolling').setOrigin(0.5, 1)
             // (The boy's car passes in front of him: he stands back at the wall, not in her way, the user, 2026-11-29: "the
             // car has to obscure him as it passes, because now he is in the background". The people are at props + 0.05.)
             .setDepth(D.props + (this.car ? 0.07 : 0.03));
@@ -1408,11 +1417,11 @@ export class Roller {
                 return;
             }
             sfx.at(this.x, d.y).creak();
-            s.tweens.add({ targets: this.sprite, x: s.stopShort(this.x, away > 0 ? d.x1 + 3 * M : d.x0 - 3 * M, d.y, Roller.HALF), angle: away * 12, duration: 1400, ease: 'Quad.easeOut',
+            s.tweens.add({ targets: this.sprite, x: s.stopShort(this.x, away > 0 ? d.x1 + 3 * M : d.x0 - 3 * M, d.y, this.halfW), angle: away * 12, duration: 1400, ease: 'Quad.easeOut',
                 onComplete: () => this.sprite.setAngle(0) });
         } else if (this.world.carry) {
-            this.world.carryBox.spill(this.x, false, this.ball ? this.kind : 'suitcase', { vx: Math.sin(this.phase) * 50 });
-        } else if (this.ball) {
+            this.world.carryBox.spill(this.x, false, this.ball || this.stool ? this.kind : 'suitcase', { vx: Math.sin(this.phase) * 50 });
+        } else if (this.ball || this.stool) {
             // (No gag of its own: at her front a trip forward onto her belly, 25a; at her back on her bottom, 25b.)
             s.scareContact(this.x, this.kind, { vx: Math.sin(this.phase) * this.half * 2 * Math.PI / this.period });
         } else {
@@ -1477,6 +1486,12 @@ Roller.ballFrame = Roller.BALL.frame;
 // (2026-11-29): at 20 px one take-off of thirteen cleared it with the lunch, at 14 px five (28 to 44 px short of its
 // middle), as the car; hands free ten of thirteen at any height. With a load her feet cross its top 5 px, in front of it.
 Roller.WHEEL = { half: 10, hop: 14, r: 10, frames: 16, frame: (look, rolled) => `cheese-wheel-${turned(Roller.WHEEL, rolled)}` };
+// Deck 6's cup (61): 16 px across, 18 tall with its straw's tip; thirty-two pictures over a turn, its lid with the straw
+// turned as one picture (tools/build_cup.py), by the px rolled over its radius (8); its height for her a hop's, as the
+// wheel's (the pills hop it as it comes).
+Roller.CUP = { half: 8, hop: 14, r: 8, frames: 32, frame: (look, rolled) => `drink-cup-${turned(Roller.CUP, rolled)}` };
+// Deck 6's step stool (22): 25 px wide, 23 tall; her feet over 20 px clear it.
+Roller.STOOL = { half: 12, hop: 20 };
 
 // The dog's lead (the dog and its owner made together, the user, 2026-11-17: "the lady and the dog
 // are loosely connected, the leash looks weird and glitches on its connecting ends"): where it
@@ -3150,5 +3165,242 @@ export class GalleryPainting {
         this.setDown(P.cryS, this.dir, 'drop');
         if (this.world.carry) this.world.carryBox.spill(this.x, false, 'painting');
         else s.scareContact(this.x, 'painting', { vx: this.dir * P.speed * 48, dir: this.dir });
+    }
+}
+
+// Deck 6's fill, 60 (part 11's third round, step 5; the preview approved 2026-12-02): the Library's cleaner dusts the
+// shelves (her `dust`), and every `period` s shakes her feather duster out (her `shake`, the tell): a cloud of pale dust
+// drifts forward along her lane, `drift` px over `last` s from `start` px forward of her (solid puffs, as approved). Run into it,
+// head-on as it comes or from behind, she has a fit of violent coughing standing in it, then her checkpoint (32, her
+// clip `cough`; the user, 2026-12-02: "Maybe she shouldn't sit after coughing. More sense would make her just violently
+// coughing and then respawning"). The cleaner is out of her way, washed as the Library's props. Drawn only while she is
+// inside on its deck. Its clock and its cloud are the approved preview's (docs/part-11-round-3/deck6_preview.py, `c60`).
+const DUST = 0xe2d6be;
+export class Duster {
+    constructor(world, def) {
+        const s = world.scene, D = s.DEPTH;
+        this.world = world;
+        this.scene = s;
+        this.def = def;             // { x: her middle, y, period, shake, cloud, last, drift, start }
+        // (Over the cleaner and the Library's furniture, under her: she coughs in front of it, as the approved preview.)
+        this.g = s.add.graphics().setDepth(D.props + 0.1);
+        world.add([this.g]);
+        this.man = world.people.add({ id: `${def.id}_cleaner`, who: 'duster', x: def.x, y: def.y, route: 'inside', face: 1,
+                                      owned: true, layer: 'back' });
+        if (this.man) world.people.place(this.man);
+        this.was = null;
+    }
+
+    // Where her round is: `q` s into it; the cloud's way along (0 to 1) while it drifts, else null.
+    phase(time) {
+        const d = this.def, q = ((time / 1000) % d.period + d.period) % d.period;
+        const c = q >= d.cloud ? q - d.cloud : q + d.period - d.cloud;
+        return { q, k: c < d.last ? c / d.last : null };
+    }
+
+    update(dt, time) {
+        const s = this.scene, d = this.def, p = s.player, P = this.world.people, m = this.man;
+        const { q, k } = this.phase(time);
+        if (m?.on) {
+            const meta = m.meta;
+            if (q < d.shake) P.anim(m, 'dust');
+            else {
+                m.sprite.anims.stop();
+                const n = meta.anims.shake;
+                m.sprite.setFrame(n[Math.min(n.length - 1, Math.floor((q - d.shake) * (meta.fps.shake ?? 6)))]);
+            }
+            P.place(m);
+        }
+        const near = Math.abs(p.x - d.x) < 800 && s.route === 'inside' && Math.abs(p.y - d.y) <= 72;
+        const shaking = q >= d.shake;
+        if (near && shaking && this.was !== 'shake') sfx.at(d.x, d.y).paperSlide();      // (her duster shaken out: a rustle)
+        this.was = shaking ? 'shake' : 'dust';
+        this.g.clear();
+        if (!near || k === null) return;
+        // The cloud: nine soft puffs of pale dust, drifting forward and thinning.
+        // (Solid, as the approved preview drew it.)
+        const a = 1, t = time / 1000;
+        for (let i = 0; i < 9; i++) {
+            const cx = d.x - 14 - k * d.drift + (i % 5) * 9;
+            const cy = d.y - 50 + Math.floor(i / 5) * 10 + Math.trunc(4 * Math.sin(i + t * 3));
+            this.g.fillStyle(DUST, a).fillCircle(Math.round(cx), cy, 6 + (i % 3));
+        }
+        // In it, on her deck: her coughing fit (a load is spilt). Its box: the puffs' own, while it is still thick.
+        if (s.mode !== 'play' || time < (this.hitAt ?? 0) || k > 0.85) return;
+        const x0 = d.x - 14 - k * d.drift - 6, x1 = x0 + 36 + 14, top = d.y - 58, bottom = d.y - 32;
+        const hx0 = p.x - PLAYER.bodyWidth / 2, hx1 = p.x + PLAYER.bodyWidth / 2;
+        if (hx1 < x0 || hx0 > x1 || p.y - PLAYER.bodyHeight > bottom || p.y < top || Math.abs(p.y - d.y) > 60) return;
+        this.hitAt = time + 1500;
+        if (this.world.carry) return this.world.carryBox.spill(p.x, false, 'dust');
+        s.scareContact(x0, 'dust', { ride: this.ride() });
+    }
+
+    // Her coughing fit (`thingGag`): her own clip where she stands, facing the way she faced, 1 px under her foot as her
+    // own picture is; then faded out, and her checkpoint.
+    ride() {
+        const s = this.scene, g = GAGS.cough;
+        let pic = null;
+        return {
+            play: (done) => {
+                const p = s.player;
+                pic = s.add.sprite(p.x, p.y + PLAYER.sink, 'her-mishaps').setOrigin(0.5, 1).setFlipX(p.flipX).setDepth(p.depth);
+                s.worldLayer.add(pic);
+                pic.play('gag-cough');
+                pic.once('animationcomplete-gag-cough', () => {
+                    s.tweens.add({ targets: pic, alpha: 0, duration: g.fadeMs, onComplete: done });
+                });
+            },
+            show: () => {
+                pic?.destroy();
+                pic = null;
+            },
+        };
+    }
+}
+
+// Deck 6's fill, 75: a deckhand hosing the promenade's planks at its rail, out of her way (she passes in front of him),
+// his hose from a brass tap low on the wall aft of him along the planks to his hands; the spray from his nozzle (measured
+// in each frame of his clip) onto the planks ahead of him, drawn behind him so that his hose covers where it starts; the
+// wet planks on the floor's face, their glints flowing out both ways from where the spray lands. Run onto the water, she
+// slips (1, as deck 5's cleaner's wet floor); walked or hopped, nothing. His clip 3 a second, only its frames whose nozzle
+// stays within 2 px (the user, 2026-12-02: "even slower, and reduce the moving amplitude"). On the promenade, behind its
+// rail as she is; drawn only while she is out there. The approved preview's (docs/part-11-round-3/deck6_preview.py, `d75`).
+// (His nozzle's tip in each frame of his `hosing`: px ahead of his middle, the way he faces, and up from the floor.)
+const NOZZLE = [[18, 23], [19, 23], [20, 23], [19, 23]];
+const HOSE = [0x36803c, 0x1f5428];
+export class Hose {
+    constructor(world, def) {
+        const s = world.scene, D = s.DEPTH;
+        this.world = world;
+        this.scene = s;
+        this.def = def;             // { x: him, y, tap, tapUp, x0, x1: the water, land }
+        const depth = world.depthFor('promenade');
+        this.tap = s.add.image(Math.round(def.tap), def.y - def.tapUp, 'things', 'hose-tap').setOrigin(0.5, 1).setDepth(depth);
+        this.g = s.add.graphics().setDepth(depth + 0.001);
+        // (The water's row on the floor's line over the deck's edge, which hides the lowest row of whoever stands out
+        // there (`promenade.edge`), as the approved preview drew it; nobody's feet show on that row.)
+        this.edgeRow = s.add.graphics().setDepth(s.DEPTH.exterior + 0.136);
+        world.add([this.tap, this.g, this.edgeRow]);
+        // (He faces forward, to the planks he hoses.)
+        this.man = world.people.add({ id: `${def.id}_deckhand`, who: 'deckhand', x: def.x, y: def.y, route: 'promenade', face: -1, owned: true });
+        if (this.man) world.people.place(this.man);
+    }
+
+    update(dt, time) {
+        const s = this.scene, d = this.def, p = s.player, P = this.world.people, m = this.man, g = this.g;
+        const on = s.route === 'promenade';
+        this.tap.setVisible(on);
+        g.clear();
+        this.edgeRow.clear();
+        if (!on || Math.abs(p.x - d.x) > 800) return;
+        if (m?.on) {
+            P.anim(m, 'hosing');
+            P.place(m);
+        }
+        const t = time / 1000, y = d.y, a = Math.round(d.x0), b = Math.round(d.x1), land = d.land;
+        // The wet planks: on the floor's face, seen a little from above (the user, 2026-12-02: "the water surface has to be
+        // higher in order for us to see it between the rail poles", then 2 px lower, its bottom line taken out).
+        g.fillStyle(0x609ed6, 1);
+        for (let r = y - 5; r <= y; r++) {
+            const l = a + (y + 2 - r), rr = b - Math.floor((y + 2 - r) / 2);
+            (r === y ? this.edgeRow.fillStyle(0x609ed6, 1) : g).fillRect(l, r, rr - l + 1, 1);
+        }
+        // Its flow out both ways from where the spray lands ("two directions out of that point").
+        for (let i = 0; i < 10; i++) {
+            const way = i % 2 ? 1 : -1, reach = way > 0 ? b - 4 - land : land - a - 4;
+            const gx = Math.floor(land + way * ((i * 23 + t * 24) % reach)), gy = y - 1 - (i * 3) % 4;
+            g.fillStyle(0xe8f6ff, 1).fillRect(gx, gy, 1, 1);
+            g.fillStyle(0xe8f6ff, 1).fillRect(gx + way, gy, 1, 1);
+        }
+        // His hose from the tap's coupling along the planks to his hands' end of it.
+        const tapLeft = Math.round(d.tap) - Math.floor(this.tap.width / 2), cx = tapLeft + 12, end = Math.floor(d.x + 31);
+        g.fillStyle(HOSE[0], 1).fillRect(end, y - 2, cx - end + 1, 1).fillRect(cx, y - 6, 1, 5);
+        g.fillStyle(HOSE[1], 1).fillRect(end, y - 1, cx - end + 1, 1).fillRect(cx + 1, y - 6, 1, 5);
+        // The spray: a fan of drops from his nozzle onto the planks ahead of him ("actual water spraying out of the hose").
+        const i = m?.on ? Math.max(0, (m.sprite.anims.currentFrame?.index ?? 1) - 1) : 0, [nx, ny] = NOZZLE[i % NOZZLE.length];
+        const tx0 = d.x - nx, ty0 = y - ny;
+        for (let j = 0; j < 30; j++) {
+            const u = (t * 2.2 + j / 30) % 1;
+            const sx = Math.trunc(tx0 - u * (tx0 - land) + ((j % 3) - 1) * u * 7);
+            const sy = Math.trunc(ty0 - 4 * u + (y - 1 - ty0 + 4) * u * u), al = 1;
+            g.fillStyle(0x5494d6, al).fillRect(sx, sy, 2, 1);
+            if (j % 3 === 0) g.fillStyle(0xe8f6ff, al).fillRect(sx, sy - 1, 1, 1);
+        }
+        // Run onto the water: a slip, as on deck 5's wet floor (a load is spilt).
+        const onFloor = p.body.blocked.down || p.body.touching.down;
+        if (s.mode === 'play' && onFloor && Math.abs(p.y - y) < 3 && p.x > d.x0 && p.x < d.x1 && Math.abs(p.body.velocity.x) > 20
+            && time >= (this.hitAt ?? 0)) {
+            this.hitAt = time + 1500;
+            if (this.world.carry) this.world.carryBox.spill(p.x, false, 'hose');
+            else if (s.lungeSafe()) this.world.lunged('hose', p.x);
+            else {
+                sfx.slip();
+                s.scareContact(p.x - Math.sign(p.body.velocity.x) * 10, 'hose');
+            }
+        }
+    }
+}
+
+// Deck 6's fill, 76: a reader in his deck chair by the promenade's wall, out of her way; every `period` s a gust flutters
+// the top of his paper (his clip `flutter`, 8 a second, straight through) and at its peak a sheet leaves the paper's top,
+// comes down to the planks and slides aft along them to `to`, where it lies a moment (`lie` s) and blows away. Under her
+// foot as it slides or lies, she slips: the paper rounds' slip (4a, 4b). The approved preview's (`r76`).
+// (Where the sheet leaves his paper in his clip's peak frame: px from his middle, up from the floor.)
+const SHEET_FROM = [1, 44];
+export class Reader {
+    constructor(world, def) {
+        const s = world.scene;
+        this.world = world;
+        this.scene = s;
+        this.def = def;             // { x: his middle, y, period, peak, to, lie }
+        this.man = world.people.add({ id: `${def.id}_reader`, who: 'reader6', x: def.x, y: def.y, route: 'promenade', face: 1, owned: true });
+        if (this.man) world.people.place(this.man);
+        this.sheets = [];
+        this.round = null;
+    }
+
+    update(dt, time) {
+        const s = this.scene, d = this.def, p = s.player, m = this.man;
+        const on = s.route === 'promenade';
+        const t = time / 1000, n = Math.floor(t / d.period), q = t - n * d.period;
+        if (m?.on) {
+            const f = Math.floor(q * (m.meta.fps.flutter ?? 8)), fr = m.meta.anims.flutter;
+            m.sprite.anims.stop();
+            m.sprite.setFrame(f < fr.length ? fr[f] : m.meta.stand);
+            this.world.people.place(m);
+        }
+        // A sheet each gust, from its peak.
+        if (on && q >= d.peak && this.round !== n && Math.abs(p.x - d.x) < 800) {
+            this.round = n;
+            sfx.at(d.x, d.y).gust(0.8);
+            sfx.at(d.x, d.y).paperSlide();
+            const img = s.add.image(d.x + SHEET_FROM[0], d.y - SHEET_FROM[1], 'things', 'reader-sheet').setOrigin(0.5, 1)
+                .setDepth(this.world.depthFor('promenade'));
+            this.world.add([img]);
+            this.sheets.push({ img, t0: t, x0: d.x + SHEET_FROM[0] });
+        }
+        const slide = d.period - d.peak;
+        for (const q2 of [...this.sheets]) {
+            const k = Math.min(1, (t - q2.t0) / slide);
+            const x = q2.x0 + k * (d.to - q2.x0), up = Math.max(0, Math.trunc(SHEET_FROM[1] * (1 - Math.min(1, k * 2.5)) - 3 * Math.sin(k * 16)));
+            q2.img.setPosition(Math.round(x), d.y - up).setVisible(on);
+            const left = d.lie - (t - q2.t0 - slide);
+            if (k >= 1) q2.img.setAlpha(left < 0.7 && Math.floor(t / 0.09) % 2 ? 0.35 : 1);
+            if (left <= 0 || q2.gone) {
+                q2.img.destroy();
+                this.sheets = this.sheets.filter(o => o !== q2);
+                continue;
+            }
+            // Under her foot, on the planks: she slips (once), as on the paper rounds' sheets.
+            // (On the planks: its bob along them is 3 px at the most.)
+            if (on && !q2.hit && up <= 3 && k > 0.4 && s.mode === 'play' && !s.isLunging() && Math.abs(p.x - x) < 9 && p.y > d.y - 4
+                && Math.abs(p.y - d.y) < 20) {
+                q2.hit = true;
+                const v = k < 1 ? (d.to - q2.x0) / slide : 0, from = k < 1 ? x - 20 : x;
+                const ride = { x, hide: () => { q2.gone = true; q2.img.setVisible(false); } };
+                if (this.world.carry) this.world.carryBox.spill(from, false, 'papers', { vx: v, lying: k >= 1 });
+                else s.scareContact(from, 'papers', { vx: v, lying: k >= 1, ride });
+            }
+        }
     }
 }

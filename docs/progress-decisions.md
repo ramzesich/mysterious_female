@@ -6239,6 +6239,17 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Deck 6's step (5): the build (2026-12-02, branch `fill-ship`, merged to `main`)
+
+- The rest of deck 6's preview approved over eight rounds (the user's 18 points), the guitarist's solo a shred, the
+  theatre's audience eighteen dealt (approved in the game); then **deck 6 built** from the preview: L3, 28, 29, the
+  photographer and the model ship's guest in her way, the gallery made over, 59, N3, 60 (her new coughing gag, 32), 22,
+  61, the second popcorn guest, and on the promenade 13, 75, 76, 77. Every eater eats, the two with full hands turn.
+- Code reused and grown: the `Queue` (a route, `pair`, `lookClip`, `light`, `startAt`), the `Roller` (stool, cup),
+  `Popcorn` (a second look); new `Duster`, `Hose`, `Reader`, the binoculars' E. Tests: `region2.fill`, `eaters` extended.
+- Merged and pushed on the user's word before their fixes ("There are a lot of issues to discuss ... They will be in
+  their own commit"): **not approved yet**. Details: `docs/part-11-round-3-log.md`, "Step 5: deck 6 built".
+
 ## Deck 6's step (5): the checks, the editor, the Windjammer (2026-12-01, branch `fill-ship`)
 
 - The six checks of deck 6's standing people: the photographer and the model ship's guest made obstacles (built with the

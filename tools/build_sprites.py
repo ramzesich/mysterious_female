@@ -406,6 +406,10 @@ HER_MISHAPS = {
         # frames left out: assets/source/people/tries-deck6/clean.py).
         "blast": [(f"blast/clip/{i}.png", "feet") for i in range(15)],
         "shock-dazed": [(f"shock/dazed/{i}.png", "feet") for i in range(8)],
+        # Deck 6's Library, the cleaner's dust (60, the preview approved 2026-12-02): a fit of violent coughing standing in
+        # it (PixMiniMax from her stand, `assets/source/people/tries-deck6/clips-clean/sneeze/`, its standing frames 0 to 13
+        # only: the user, "Maybe she shouldn't sit after coughing ... just violently coughing and then respawning").
+        "cough": [(f"cough/clip/{i}.png", "feet") for i in range(14)],
     },
     "props": {"vacuum-": "robot-vacuum", "suitcase-": "suitcase-rolling"},
     # Moved sideways as another clip is, which it carries on from.
@@ -415,7 +419,7 @@ HER_MISHAPS = {
     # picture) on the cell's middle.
     # The cart's: its middle (8a, 8c), or 18 px behind hers (8b, 8d: her middle is column 86, room
     # kept for her falling back).
-    "middle": {"blast": 43, "shock": 42, "shock-dazed": 42, "paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
+    "middle": {"blast": 43, "cough": 42, "shock": 42, "shock-dazed": 42, "paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
                "cart-push": 68, "cart-bounce": 68,
                "tray-sit": 108, "trolley-trip": 96,
                # (Her middle is column 48, as in her dazed clip; the dog reaches to 105: the cell's

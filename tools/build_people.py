@@ -18,7 +18,7 @@ from palettize import palettize
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets" / "source" / "people"
 CELL = 80
-COLS = 24
+COLS = 26                   # (2026-12-02, deck 6's fill: 24 a row passed 8,192 px tall, the boot test's limit)
 DEFAULT_FPS = 8
 # Clips in which the figure leaves the floor (a jump, a hop, a leap, a run): kept where the
 # generator drew each frame. Every other clip has its feet on the floor, and each of its frames is

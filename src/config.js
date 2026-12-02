@@ -551,6 +551,10 @@ export const MISHAPS = {
     pillow: {},             // Splash Academy's pillow siege (deck 7)
     kid: {},                // Splash Academy's two playing tag (deck 7)
     painting: {},           // the Art Gallery's painting carried by two handlers (deck 7)
+    stool: {},              // the Library's step stool rolling with the ship (deck 6's fill, 22)
+    cup: {},                // a cup with a straw rolling in the theatre's aisle (deck 6's fill, 61)
+    dust: {},               // the Library's cleaner's dust (deck 6's fill, 60)
+    hose: {},               // the deckhand's water on the promenade's planks (deck 6's fill, 75)
 };
 
 // The scenarios of a hit, numbered as in the plan's tables (§1.6). `word`: what she cries
@@ -638,6 +642,10 @@ export const MISHAP_SCENES = {
     // cable"): his cable run onto, her built trip and fall (as 10e); his solo's blast, her own clip `blast`.
     '30': { word: 'tripped', react: 'stumble', down: 'belly', downMs: 1200, gag: 'cableTrip' },
     '31': { word: 'blasted', react: 'reel', down: 'sit', gag: 'blast' },
+    // Deck 6's Library, the cleaner's dust (60; the user, 2026-12-02: "Maybe she shouldn't sit after coughing. More sense
+    // would make her just violently coughing and then respawning"): a fit of coughing standing in it, her own clip `cough`,
+    // then her checkpoint (`Duster.ride`).
+    '32': { word: 'dusted', react: 'splutter', gag: 'cough' },
     // Deck 4's housekeeper run into from behind (47; "gag should be appropriate (running NPC's)"): the jogger's shove onto
     // her belly (9c), and she runs on (no apology: she is in a hurry); head on she spins (9a), into her back she bounces (9d).
     '9e': { word: 'bumped', react: 'stumble', down: 'belly', gag: 'lightShoved' },
@@ -780,6 +788,9 @@ export const GAGS = {
     // Her trip over his cable (30): her feet kept on the spot as she falls forward (src/world/movers.js `TRIP_FEET`).
     cableTrip: { holdMs: 0, dazedMs: 1600 },
     blast: { holdMs: 200, dazedMs: 1600, back: 40, sits: { 'gag-blast': [11, 3], 'her-dazed-sit-plain': [0, 3] } },
+    // Her coughing fit in the dust (32): standing, 1 px under her foot as her own picture (`PLAYER.sink`), then faded out
+    // over `fadeMs` (the approved preview's four frames) and her checkpoint.
+    cough: { holdMs: 0, fadeMs: 440, sounds: { 'gag-cough': { 2: 'herCough', 6: 'herCough', 10: 'herCough' } } },
     shock: { holdMs: 200, dazedMs: 1600, sits: { 'gag-shock': [14, 3], 'gag-shock-dazed': [0, 3] }, sounds: { 'gag-shock': { 2: 'yelp' } } },
     flare: { holdMs: 1000, slideMs: 260, back: 44, coverMs: 360, clearMs: 600, holdSootMs: 300, coughAtMs: 330 },
     // A funnel gull's swoop on the stairway (21): from the step's corner nearest her she sits down hard,

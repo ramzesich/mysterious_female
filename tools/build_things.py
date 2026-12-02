@@ -168,9 +168,16 @@ OWN_COLOURS |= WHEEL
 OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}
 OWN_COLOURS |= {"guitar-amp", "guitar-cable"}     # (deck 6's Windjammer, the guitarist's, 2026-12-01)
 OWN_COLOURS |= {"garment-rail", "garment-rail-clothes", "skateboard", "pj-pillow", "power-board"}     # (deck 4's fill, 43 and 48, 2026-11-30)     # (`rc-car` is Bumbot's own toy car, a thing to find)
+# Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02), generated at their size and approved as
+# drawn (assets/source/things/tries/deck6/, its README in assets/source/people/tries-deck6/): 28 the gift shop's basket of
+# rolled towels, 29 the returned books, 22 the Library's step stool, 13 the crew's binoculars on the promenade's sill,
+# 75 the deckhand's brass tap; 76 the reader's sheet (the folded newspaper of the first tries, skipped below until now: the
+# preview's sheet, approved as it flew); 61 the rolling cup, every frame of a turn (tools/build_cup.py), on one canvas.
+CUP = {f"drink-cup-{i:02d}" for i in range(32)}
+OWN_COLOURS |= {"towel-basket", "returned-books", "library-stool", "binoculars-sill", "hose-tap", "reader-sheet"} | CUP
 # Pictures kept on their whole canvas, not trimmed to what is drawn: the half of a thing drawn behind her that must stand
 # where its front half stands (the fort's tunnel openings' dark, `pillow-fort-back`, and the fort itself, cut to one box: 2026-11-27).
-KEEP_CANVAS = {"pillow-fort", "pillow-fort-back"} | WHEEL
+KEEP_CANVAS = {"pillow-fort", "pillow-fort-back"} | WHEEL | CUP
 # A thing's twin with its light off: name -> (the lit thing, how far its reds are darkened toward a dull red).
 DIM = {"warning-light-off": ("warning-light", 0.75)}
 # Background things washed toward the wall behind them, as tools/wash_levels.py washes the ship's pieces: name ->

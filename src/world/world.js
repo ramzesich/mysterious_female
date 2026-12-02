@@ -13,7 +13,7 @@ import { People } from './people.js';
 import { Carry, LOADS } from './carry.js';
 import { Story } from './story.js';
 import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
-import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout } from './movers.js';
+import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
@@ -1481,6 +1481,23 @@ export class World {
             case 'popcorn':
                 this.movers.push(new Popcorn(this, e));
                 break;
+            // (Deck 6's fill: 60 the Library's cleaner and her dust, 75 the deckhand's hose, 76 the reader's paper; 13 the
+            // binoculars on the promenade's sill, by E.)
+            case 'duster':
+                this.movers.push(new Duster(this, e));
+                break;
+            case 'hose':
+                this.movers.push(new Hose(this, e));
+                break;
+            case 'reader':
+                this.movers.push(new Reader(this, e));
+                break;
+            case 'binoculars': {
+                const img = this.scene.add.image(e.x, e.y - e.up, 'things', 'binoculars-sill').setOrigin(0.5, 1).setDepth(this.depthFor(e.route));
+                this.add([img]);
+                this.things.push({ ...e, items: [img], reach: 16, interact: () => this.lookThrough(e) });
+                break;
+            }
             case 'balloons':
                 this.movers.push(new Balloons(this, e));
                 break;
@@ -2869,6 +2886,20 @@ export class World {
         s.windowView?.mask.fillCircle(x, y + 0.5, 9);
         s.glassGfx?.fillStyle(0xffffff, 0.35).fillRect(x - 4, y - 4, 2, 1).fillRect(x - 5, y - 3, 1, 2);
         return pic;
+    }
+
+    // E at the binoculars on the promenade's sill (deck 6's fill, 13; the user, 2026-12-01: "Binoculars on a ledge"): she
+    // turns her back to us, to the window, and the view through them shows close until a key; then she is hers again.
+    lookThrough(e) {
+        const s = this.scene;
+        if (this.carry || s.holding) return false;
+        this.cut(async () => {
+            s.player.setX(e.x);
+            s.pose('back');
+            await this.wait(350);
+            if (!window.__skipCloseups) await this.showCloseup(e.view);
+            s.pose('stand');
+        });
     }
 
     // E at a porthole (population `PORTHOLES`, look-out 2; the user, 2026-11-23): she turns her back to us, looking out

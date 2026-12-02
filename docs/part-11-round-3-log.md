@@ -63,7 +63,11 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02):** the rest of deck 6's preview shown, corrected over eight rounds and **approved** (the section "Step 5: the rest of deck 6's preview, and the user's 18 points"); the guitarist's solo a shred, sooner and every 5 s; the seat rule as the user judges it (her bottom touches the floor). The user's post-step, the theatre's audience more diverse, **built and approved in the game** (eighteen people, dealt). **Next: deck 6's build** from the approved preview (the section "Step 5: the rest of deck 6's preview, and the user's 18 points": every point's final state is in `docs/part-11-round-3/deck6_preview.py`), then the user's play.
+**Where step 5 stands (2026-12-02, later):** **deck 6 BUILT, merged to `main` and pushed, NOT approved**: the user played
+it and has "a lot of issues to discuss": **next, their list, fixed in a commit of its own** (the section "Step 5: deck 6
+built"). Open there: the reader's sheet's end (built: lies 1.2 s, blows away); the gull at 200 m (after their play).
+
+**Where step 5 stood (2026-12-02):** the rest of deck 6's preview shown, corrected over eight rounds and **approved** (the section "Step 5: the rest of deck 6's preview, and the user's 18 points"); the guitarist's solo a shred, sooner and every 5 s; the seat rule as the user judges it (her bottom touches the floor). The user's post-step, the theatre's audience more diverse, **built and approved in the game** (eighteen people, dealt). **Next: deck 6's build** from the approved preview (the section "Step 5: the rest of deck 6's preview, and the user's 18 points": every point's final state is in `docs/part-11-round-3/deck6_preview.py`), then the user's play.
 
 **Where step 5 stands (2026-12-01, the day's end):** the Windjammer (the guitarist, his blast and cable, his audience,
 the bar 0.5 m forward) **built, played and approved**; his two sounds made, **to be heard by the user** (the soundboard and
@@ -806,6 +810,58 @@ time:
 - **His sounds** (the user: "did we add the sounds for both his music and the solo?"; "I will test it tomorrow"):
   `bluesRiff` (a shuffle in E, 2.37 s, again while he plays) and `bluesSolo` (a bent wail, his tell and blast's length,
   with the gust); `check_sound.py` within bounds, the `sound` playtest passes. **Not heard by the user yet.**
+
+### Step 5: deck 6 built (2026-12-02)
+
+The user: "Let's build". Built from the approved preview (`docs/part-11-round-3/deck6_preview.py`, every point's final
+state) by `docs/people-rules.md` and the method's table; then the user: **"There are a lot of issues to discuss. Let's
+save everything meanwhile, commit, merge to main and push. Then I will compact the context. Then, we will handle the
+fixes. They will be in their own commit."** So: **built, merged and pushed; NOT approved; the user's issues are next**
+(they have played it; their list is to come).
+
+**What is in the game** (`tools/population.py`, `src/world/hazards.js` `Queue`, `src/world/movers.js`):
+- L3 `cp_6_trunk` (125.2 m, the midships trunk's door); 28 `haz_basket_6` (128.30 m) and 29 `haz_books_6` (175.64 m),
+  `SOLIDS`, `thing:towel-basket`, `thing:returned-books`.
+- 1, 2: `haz_studio_6`, `haz_modelguest_6` (standing lines of one, bounce, `dy` -1; out of `PEOPLE`: `amb_photog_2`,
+  `amb_model_ship` gone). 33: `haz_gallery` made over (`browse` photo to photo, 3 s backs, bounce, `dy` -2, out of step
+  from the start by `startAt`). Each of the seven eats (their `bite`, `FISTS` in `src/world/people.js` derived from
+  `tries-deck6/fists.json` as the preview laid the fruit: x - 32, lowest row + 1 - y).
+- 59 `haz_assistant_6` and N3 `haz_usher_6`: `browse` between two stops with a clip at each (`lookClip`: `shelve`,
+  `torch`), `fed: 'turn'`, bounce; the usher's torch lights the sitter's face (`light`: a 15 px warm round,
+  `FACE_212`, `FACE_219` measured on the game's picture by `docs/part-11-round-3/deck6_usher_faces.py`).
+- 77 `haz_walkers_6`: a new `pair` mode (two in step 24 px apart, `over` 30, `reach` 4), `route: 'promenade'` (the Queue
+  can now live outside), drawn just under the promenade's edge so their lowest row is hidden (a crop mirrored them back:
+  Phaser draws a cropped flipped sprite unflipped).
+- 22 `haz_stool_6` (`Roller.STOOL`: the suitcase's roll, tilt and creak, a trip not a ride) and 61 `haz_cup_6`
+  (`Roller.CUP`, 32 frames by `tools/build_cup.py`, the approved `cup_at` code), 25a/25b, `MISHAPS.stool`, `cup`.
+- 60 `Duster` (`DUSTERS`): the cleaner (`duster`), her dust and shake, the cloud solid as the preview drew it, between her
+  and Bumbusik; run into, scenario 32, her new gag `cough` (`assets/source/her-mishaps/cough/clip/`, the sneeze clip's
+  standing frames 0 to 13; heads estimated, 1.4 generations), faded out, her checkpoint.
+- 75 `Hose` (`HOSES`): the deckhand (`hosing` 3 a second, frames 1, 0, 7, 0), his tap, hose, spray and solid water as
+  the preview; its floor row drawn over the promenade's edge; run onto, 1 (`MISHAPS.hose`).
+- 76 `Reader` (`READERS`): the reader (`reader6`, his `flutter`), a sheet each 6 s from his paper's top, sliding aft to
+  177 m, lying 1.2 s, blinking away (**my default for the open point**); under her foot, the paper's slip (4a/4b).
+- 13 `binoculars` (`BINOCULARS`): E, her back to us, the close-up `binocular-view` (generated 2026-12-01, **first shown at
+  the build**), a key and hers again (`world.lookThrough`).
+- 12: the second popcorn guest `amb_popcorn2` with `haz_popcorn2` (`Popcorn` with `look`, `slow` 0, `live` 7;
+  `tools/build_popcorn.py` builds both); her seat at 233.2 m still dealt and its draw thrown away (every other sitter as
+  approved: the map compared object by object, only that empty seat gone).
+- Sounds from existing effects (her cough 3 times, a rustle for the duster, a gust and a paper slide for the sheet).
+- Start places `fill6`, `aisle6`, `prom6` (`docs/start-links.md`).
+
+**Where the build differs from the preview, said to the user:** the sheet's end (above); the grey sheet becomes the paper
+rounds' white sheet at her slip (her clip has that one); the assistant and the usher 1 px lower at their stops (one
+height a person); the gallery's eating 1 px lower than its GIF ("all of their states"); the second popcorn guest's sitting
+picture had the grey hair pixel the user had repainted in her clip, repainted (`aud_popcorn2-raw/fix_stand.py`).
+
+**Checked:** each thing recorded in the game (`docs/part-11-round-3/deck6_fill_check.py`: `deck6/b-*.gif`) and looked at
+frame by frame; the hits (`deck6_fill_hits.py`, the playtest `region2.fill`); the eaters (`eaters`); the hops
+(`deck6_fill_hops.py`: basket, books, stool, cup clear; the photographer's and the guest's sweeps are confused by the
+doors either side of them, as the six checks found); `check_layers.py 5 6 7` 0; `check_overlaps.py` 0; the promenade's
+pieces hidden inside. Playtests passed: `boot`, `region2` (its gull checks hold the reader's gusts now), `region2.fill`,
+`mishaps` (`stretches` written for the gallery's new walk), `promenade`, `lang`, `loads` (the pills hop the cup and wait
+out the second popcorn), `eaters`, `region3`; `sound` passes alone (fails only under six browsers, as before).
+The people's sheet is 26 columns now (24 passed 8,192 px tall).
 
 ### Step 5: the theatre's audience made more diverse (2026-12-02)
 

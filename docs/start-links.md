@@ -82,6 +82,9 @@ new one added there should be added here too.
 | `light6`: deck 6, by the stage door, forward of the stage's swinging light (walk aft under it as it swings: 12a from in front of it, 12b at her back; it swings once near-catch 3 is done, `did=bb3`) | <http://localhost:8000/?play&at=light6&did=bb3> |
 | `maid6`: deck 6, by the maid's cabin's open door (E in; her plant on the windowsill, 12) | <http://localhost:8000/?play&at=maid6> |
 | `guitar6`: deck 6, the Windjammer, 5 m forward of the blues guitarist (walk aft: his solo's blast every 6 s, 31; his cable aft of him, 30; his audience) | <http://localhost:8000/?play&at=guitar6> |
+| `fill6`: deck 6 at the midships trunk's door and its lamp (L3); walk aft: the shop's towel basket, the photographer, the Windjammer, the model ship's guest, the gallery's three, the Library's cleaner and her dust (32), the step stool, the returned books and the assistant (part 11's third round, step 5) | <http://localhost:8000/?play&at=fill6> |
+| `aisle6`: deck 6, the theatre's foyer by its door; walk aft down the aisle: the usher, the rolling cup, the two popcorn guests | <http://localhost:8000/?play&at=aisle6> |
+| `prom6`: the promenade's forward end by the binoculars on the sill (E); walk aft: the deckhand's water, the reader's sheet, the power walkers | <http://localhost:8000/?play&at=prom6> |
 
 ## Deck 7
 
