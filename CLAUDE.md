@@ -947,9 +947,11 @@ Lessons learned (2026-11-24, the two rooms redecorated):
   diamond; generated again at 15 x 22 with the chosen one as the style it held (2026-11-28). **A new look of a thing
   replaces every copy of it in sight** (the user: "all of the balloons should match"). **A mover whose pictures come
   and go keeps their showing itself:** in the world's things a refresh showed popped balloons again.
-- **A gag that ends with her sat on the floor is set so her seat is 1 px under the floor line, as the built sit is**
-  (`sits` in its GAGS: clip key: [frame from 0, px], `seated` in the ship scene; the user, 2026-11-28: "she is hovering",
-  "its ground level is inconsistent"): measure the clip's seat row (the lowest row with 10 px or more) before placing it.
+- **A gag that ends with her sat on the floor seats her at the same ground level as every approved gag where she sits**
+  (the user, 2026-11-28: "she is hovering", "its ground level is inconsistent"; the user, 2026-12-02: "to seat her at the same ground level as all of the approved gags when she sits ... It's not always one pixel sink, sometimes it's more"):
+  not a fixed sink. Measure the new clip's seat row (the lowest row 10 px wide or more) and the approved sits' as the game
+  draws them, and give the clip the offset that brings its seat to theirs, 1, 2, 3 px or more (`sits` in its GAGS: clip
+  key: [frame from 0, px], `seated` in the ship scene); the same in a preview.
   **A hop over a figure is fair by what is drawn:** in the air only her middle against its parts counts (`touch_parts`, the
   porter to his shoulders, his bags to 36 px of 54), measured by a sweep of take-offs; a hop that meets them knocks her
   back (`knock`), never flies her on to a gag that brings him to her. **A walker's stop has a reason in the picture** (the

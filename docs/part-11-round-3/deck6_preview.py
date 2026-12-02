@@ -267,16 +267,39 @@ def main():
                 cy = FLOOR - 50 + (i // 5) * 10 + int(4 * math.sin(i + t * 3))
                 r = 6 + (i % 3)
                 d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(226, 214, 190, int(150 * (1 - k * 0.6))))
-        if t < 6.0:
+        # (She runs into the cloud and starts sneezing where she meets it, the user, 2026-12-02: "why is she coughing when the
+        # dust is not there anymore?": she came after it was gone. Standing, her 1 px sink; sat (the sit's last two frames),
+        # her seat row (the lowest row 10 px wide, 2 px above her feet) on the floor's row, as her built sit: "the sitting
+        # ground level is not met".)
+        # (She comes from forward, head-on into the cloud drifting toward her: it passes over her as she sneezes.)
+        T0, V = 10.08, 2.4 * 48
+
+        def hx_at(u):
+            return P(160.2) + (u - T0) * V
+
+        def cloud_edge(u):              # the cloud's forward edge, px, while it is drifting (its second round, 10.4 to 13.4 s)
+            if not 10.4 <= u < 13.4:
+                return None
+            return x - 22 - (u - 10.4) / 3.0 * 70
+
+        if t < T0:
             return
-        hx = P(168.5) - (t - 6.0) * 2.4 * 48
-        stop = x - 44
-        if hx > stop:
-            put(f, run[int(t * 12) % 8], hx, flip=True)
+        tc = T0
+        while tc < 15 and not (cloud_edge(tc) is not None and hx_at(tc) + 8 >= cloud_edge(tc)):
+            tc += 0.01
+        if t < tc:
+            put(f, run[int(t * 12) % 8], hx_at(t), low=1)
         else:
-            u = t - 6.0 - (P(168.5) - stop) / (2.4 * 48)
-            seq = sneeze[:14] + sit
-            put(f, seq[min(len(seq) - 1, int(u * 9))], stop, flip=True)
+            # (The user, 2026-12-02: "Maybe she shouldn't sit after coughing. More sense would make her just violently
+            # coughing and then respawning": her clip's standing fits only, then she is gone to her checkpoint.)
+            seq = sneeze[:14]
+            u = (t - tc) * 9
+            if u < len(seq):
+                put(f, seq[int(u)], hx_at(tc), low=1)                 # (her clip faces aft, the way she ran)
+            elif u < len(seq) + 4:
+                im = seq[-1].copy()
+                im.putalpha(im.split()[3].point(lambda a, k=1 - (u - len(seq)) / 4: int(a * k)))
+                put(f, im, hx_at(tc), low=1)
     gif("60-dust-sneeze", inside, 117, 164.0, 150, c60)
 
     aw, shelve = clip("walk-assistant"), clip("assistant-shelve")

@@ -90,8 +90,9 @@ clip.** A rule changes only on the user's word; a correction made on one person 
     head-on 9a, at her back 9e, she into the housekeeper's back 9d. The jogger's 9a only while he runs at her.
 24. **Then her checkpoint** (the lamp passed last) with the 2 s blink; the person stands until she is gone (walking on,
     the tourist went through her as she sat). The tourist's map at every bump (`showsMap`, held by `afterGag`).
-25. **Her seat 1 px under the floor line** in every gag that ends sitting (`sits`: "all the sit-down gags should end at
-    the same ground level").
+25. **Her seat at the same ground level as every approved gag where she sits**, in every gag that ends sitting (`sits`: "all
+    the sit-down gags should end at the same ground level"; 2026-12-02: "It's not always one pixel sink, sometimes it's
+    more"): measured against the approved sits, never a fixed px.
 
 ## G. A hop over them, fair by what is drawn
 
