@@ -90,31 +90,39 @@ CUP, TAP = trim(load(THINGS / "cup2.png")), trim(load(THINGS / "tap1.png"))
 # `cup_base.py`; the straw drawn back by rule, its own reds, from the lid's middle hole toward the rim, at each angle.)
 LID = load(THINGS / "cup-base.png")
 LID_MID = (7.5, 8.0)          # (the hole, in the base's px)
-# (The straw, as the user circled it: the strip from the hole up to the rim, 2 px wide, "red-dotted, as it was originally
-# ... the dotting could be done better": white with red dots on a diagonal, as a striped straw; the whole strip turned.)
-STRAW_RED, STRAW_WHITE = (198, 39, 30, 255), (250, 248, 244, 255)
-STRAW_LEN = 7                 # (px from the hole's middle to just inside the rim)
+# (The straw, as the user circled it, whole (2026-12-02: "Just take that white strip, add dotting, and rotate it in its
+# entirety"): the chosen cup's 2 px strip from its outlined tip over the rim (row 0) through its white length (rows 1 to 6,
+# dotted red, one each step, left and right in turn) to its red end in the hole (rows 7, 8); turned whole round the hole.)
+STRAW_RED, STRAW_WHITE, STRAW_TIP, STRAW_END = (198, 39, 30, 255), (250, 248, 244, 255), (65, 48, 35, 255), (167, 36, 26, 255)
+PAD = 2                        # (room round the lid for the tip at any angle)
+
+
+def straw_px(row, side):
+    if row == 0:
+        return STRAW_TIP
+    if row >= 7:
+        return STRAW_END
+    return STRAW_RED if row % 2 == side else STRAW_WHITE
 
 
 def cup_at(ang):
-    """The cup with its straw turned by `ang` (radians, clockwise from pointing up) round the hole, at whole px: along its
-    length k, its two px across, a red one each step, left and right in turn (a twisted stripe)."""
-    im = LID.copy()
-    cx, cy = LID_MID
+    """The cup with its whole straw turned by `ang` (radians, clockwise from pointing up) round the hole, at whole px,
+    stepped a third of a px at a time so that it stays whole at a slant."""
+    im = Image.new("RGBA", (LID.width + 2 * PAD, LID.height + 2 * PAD))
+    im.alpha_composite(LID, (PAD, PAD))
+    cx, cy = LID_MID[0] + PAD, LID_MID[1] + PAD
     ux, uy = math.sin(ang), -math.cos(ang)
     vx, vy = math.cos(ang), math.sin(ang)
-    # (Stepped a third of a px at a time along and across, so that at a slant the strip has no gaps; a px's colour is that
-    # of its step along the straw.)
-    done = {}
-    for n in range(STRAW_LEN * 3):
-        r = (n + 0.5) / 3
-        k = int(r)
+    done = set()
+    for n in range(27):                     # (from the hole's middle, 0, out to the tip's outline, 8.5)
+        r = n / 3
+        row = min(8, max(0, round(8 - r)))
         for side, o in ((0, -0.5), (0, -0.2), (1, 0.2), (1, 0.5)):
             x, y = round(cx + ux * r + vx * o - 0.001), round(cy + uy * r + vy * o)
-            if (x, y) in done or not (0 <= x < im.width and 0 <= y < im.height) or not im.getpixel((x, y))[3]:
+            if (x, y) in done:
                 continue
-            done[(x, y)] = True
-            im.putpixel((x, y), STRAW_RED if k % 2 == side else STRAW_WHITE)     # (one red each step, its side turning)
+            done.add((x, y))
+            im.putpixel((x, y), straw_px(row, side))
     return im
 # (1 and 3: the basket between the dress stand and the counter, the pile between the moved armchairs and the bookcases, even gaps.)
 BASKET_AT, BOOKS_AT = 128.30, 175.64
