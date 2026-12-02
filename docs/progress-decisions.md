@@ -6595,3 +6595,18 @@ The user: "We're moving forward with the plan that the Design session added/exte
   check if crawling on the balconies ever needed. If not, let's just disable it." Nothing on the balconies is crawled under
   (the washing is hopped; the forts and the duct are elsewhere): no crawl on a balcony's floor (`updateCrawl` in
   `src/world/verbs.js`); the promenade and the walkway keep it. `region7`, `region9`, `boot` pass. Approved.
+
+## The pictures on the wall, 3: the lighting catwalk's words instead of a photo (2026-12-02, branch `refine`)
+
+- Shown the two slots left (the Chapel's, the lighting booth's), the user took the booth's and asked what the plan said:
+  nothing of its picture; it hung on the catwalk's wall. "I'm just thinking why would there be a picture on the wall";
+  "That's not even a crew room. That's a walkway above the stage": "Instead of a picture (remove that frame) we'll do
+  another secret ... that photo about ФСБ ... will be engraved on the far end of the railing there."
+- The close-up "Redrawn on the steel rail" (of three): the catwalk's railing laid out flat by rule, redrawn twice, the
+  words scratched in by hand (letters by their strokes, a groove and its lit edge); then centred and bigger, "a single
+  line", take 2, "up a few pixels" (`assets/source/closeups/engraving/`).
+- "if the railing ends on the close up (which is fine), it should also end in the game, where the scratch is": the room's
+  builder ends the railing at a post at the catwalk's end, the last baluster taken out, the scratch on the handrail
+  before it (`rail_end` in `tools/draw_rooms.py`, checked first to give back the committed picture exactly).
+- `sec_engraving` (in `SLOTS`, `inroom`: nothing of its own drawn, it pulses by the rail's shapes, `IN_ROOM`; E shows
+  `view` with no gold frame); start place `catwalk`. `region3`, `boot` pass. 18 generations. Approved.

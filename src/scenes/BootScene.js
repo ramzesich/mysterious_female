@@ -156,6 +156,8 @@ export class BootScene extends Phaser.Scene {
         // Deck 8's first balcony: its photo slot is a painting on an easel, seen in profile (assets/source/photos/balcony/).
         this.load.image('easel-profile', 'assets/ship/photos/easel-profile.png');
         this.load.image('photo-slot_balcony', 'assets/ship/photos/slot_balcony.png');     // (its painting: the sturgeon)
+        // The lighting catwalk's railing seen close: the words scratched into it (assets/source/closeups/engraving/).
+        this.load.image('engraving-fsb', 'assets/ship/engraving-fsb.png');
         // A small puff of dust (the Library's bookcase sliding open; assets/source/things/dust-puff/README.md).
         this.load.spritesheet('dust-puff', 'assets/sprites/dust-puff.png', { frameWidth: 20, frameHeight: 21 });
         this.load.spritesheet('towels', 'assets/sprites/towels.png', { frameWidth: 128, frameHeight: 128 });

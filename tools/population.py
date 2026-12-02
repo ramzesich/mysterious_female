@@ -1005,7 +1005,12 @@ GULLS = {"gull_prom_1": ("prom", 135.0, 31), "gull_prom_2": ("prom", 175, 31), "
 # bench's top row (17 px up): "Shift the photo down, place it on the lifeboat's shelf"; and aft along it, where the user
 # stood her ("Move it here, behind the player"), between the aft life jacket and the next harness. The lighting
 # booth's had gone into that comment's line from then till 2026-11-23, and was not in the game: `region3` found it.)
-SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "slot_lighting": ("lighting", 446, 62),
+# (The lighting booth's catwalk had a photo slot at its far end (446) till 2026-12-02; the user: "why would there be a
+# picture on the wall ... That's a walkway above the stage ... Instead of a picture (remove that frame) we'll do another
+# secret": the words of their photo, "ФСБ ПАСУТ СУКИ!", scratched into the handrail's far end, where the railing now ends
+# at a post (tools/draw_rooms.py's `rail_end`). No picture stands there (`inroom`: its pixels are the room's, pulsed by
+# `IN_ROOM.sec_engraving` in src/highlight.js); E shows the close-up `view` (assets/source/closeups/engraving/).)
+SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "sec_engraving": ("lighting", 459, 0, {"view": "engraving-fsb", "inroom": True}),
          # Region 9: on the chapel's wall once the ceremony has been seen; in the reading nook.
          "slot_chapel": ("chapel", 112, 92, "flag:ceremony"), "slot_nook": ("nook", 152, 70),
          # (The photo of the two of them at his table: on La Cucina's wall between its entrance and its first window,

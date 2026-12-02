@@ -135,7 +135,7 @@ A framed picture; E opens it full screen; the picture is the user's (§6.4).
 | Id | Where | Needs |
 |---|---|---|
 | `slot_lifeboat` | Inside the lifeboat at 143, standing on its bench aft (336 px in; 2026-11-25, the user's "I ❤ BAT YAM") | `room_lifeboat` |
-| `slot_lighting` | The lighting bridge's end, over the stage | `room_lighting` (red) |
+| ~~`slot_lighting`~~ `sec_engraving` | The lighting catwalk's end, over the stage | `room_lighting` (red). **Since 2026-12-02 no picture:** the words of the user's photo, "ФСБ ПАСУТ СУКИ!", scratched into the handrail where the railing now ends at a post; E shows its close-up (`assets/source/closeups/engraving/`) |
 | `slot_stern` | Deck 7's stern strip, 253, on the stern structure | A drop from deck 8's stern terrace; the socks to climb back |
 | `slot_balcony` | Deck 8's first balcony of all, 74.17 m (the plan's `slot_stern` moved there) | **A painting on an easel** standing on the balcony's floor behind its glass front, seen in profile (2026-12-02; it was a small frame on the door's glass); she is stopped 20 px aft of it, as at her crew cabin's mirror; E opens the painting: the user's sturgeon swimming in the sea (`assets/source/photos/balcony/`) |
 | `slot_chapel` | The chapel, on its wall | After the cake |

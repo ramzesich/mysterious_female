@@ -92,6 +92,10 @@ const IN_ROOM = {
     // cabin's, and its hand dryer (`sec_dryer`).
     'mirror:restroom': { key: 'room-restroom', box: [4, 52, 19, 57], full: true, depth: 0.4 },   // (18 px lower, 2026-11-25)
     sec_dryer: { key: 'room-restroom', box: [43, 62, 13, 19], full: true },
+    // The lighting catwalk's railing at its far end, the words scratched into it (tools/draw_rooms.py's `rail_end`, the
+    // user, 2026-12-02): its last stretch of handrail and its end post, by their shapes.
+    sec_engraving: { key: 'room-lighting', box: [446, 90, 34, 37], full: false,
+        keep: [[446, 92, 472, 96], [472, 90, 478, 126]] },
 };
 
 // A copy cut as its picture is (a door's leaf drawn in front of her as she steps out of it is the door's picture
