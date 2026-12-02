@@ -6295,3 +6295,17 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - A server for the user's play: `tools/serve.py 8001` from `refine` (the user: "There's no server").
 - Checked: `keeps` passes, `check_overlaps` 0; the built pictures equal the approved ones; only `keep_car` changed in
   `maps/world.json`.
+
+## The collectibles made again: 8, Bumbot's rattle ball (2026-12-02, branch `refine`)
+
+- From the user's photo `bumbot_1` (a hollow plastic ball, its top half pink-red, its bottom yellow, slotted, a bead
+  inside), in the tennis ball's place: the dog's owner still tosses it to her after three fetches.
+- Cut out onto green by its measured outline, three redraws; the redrawn one taken as generated (the user: "1"). 3
+  generations.
+- In the world: shrunk to 10 px by majority, in its own colours (the user's A of four; B and D had the yellow half's slots
+  in orange so as not to read as eyes). **Drawn over the owner's hand** in her toss (the user: "They should all be
+  layered to cover her hand"; the tennis ball was behind her fingers), and kept in its own colours in her clip (`own` in
+  `tools/cast.py`: on the palette its red went orange). Its name in the code stays `tennis-ball`.
+- The committed toss frames had held an older tennis ball than the world's; rebuilt now from the world's.
+- Checked: `deck4` and `keeps` pass; the built ball equals the approved A; the heads unchanged. Bumbot's bed seen close
+  waits for the desk and the bed's redo.

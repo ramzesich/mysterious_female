@@ -1900,7 +1900,7 @@ each hint at one of the hidden ones, drawn, no words.
 
 **The things to find (Decided, the user, 2026-11-15; `docs/plan-three-uses.md` §4.1): twenty, of
 four kinds** (Bumbot's eight, four more books, four of hers, four of her husband's). **Built
-(step 4, 2026-11-16), the first four:** Bumbot's tennis ball (deck 4: three fetches for the dog on
+(step 4, 2026-11-16), the first four:** Bumbot's ball (his rattle ball since 2026-12-02; deck 4: three fetches for the dog on
 a lead, and its owner hands it over), his ball of wool (deck 5, the knitting lady's basket), his
 feather on a stick (deck 4, the shelf at the top of a climb: from up there; ~~or knocked down by a
 lob~~, taken out 2026-12-02, the user: "No need for that, she has to jump to the shelf"; since then his own toy

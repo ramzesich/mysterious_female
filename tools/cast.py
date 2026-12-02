@@ -50,7 +50,11 @@ CAST = {
     "dog": ("be63988d-bf91-4122-a1da-eecd4fa4b65b", {"walk": 10, "run": 14, "sit": 8}, {}),
     # (Her together clips with the dog, 2026-11-17: the lead wound round her legs, tied, unwound;
     # the tennis ball tossed.)
-    "dogowner": ("dddf2b55-1eaa-44ca-a309-48a637f7ecf6", {"wind": 10, "tied": 6, "unwind": 10, "toss": 8}, {}),
+    # (The ball in her toss is his rattle ball since 2026-12-02, drawn over her hand, in its own colours as the
+    # world's picture is: on the palette its red went orange.)
+    "dogowner": ("dddf2b55-1eaa-44ca-a309-48a637f7ecf6", {"wind": 10, "tied": 6, "unwind": 10, "toss": 8},
+                 {"own": {"toss": ["2c0702", "350901", "4f1f12", "94180b", "a1160b", "af5500", "b75700", "bc170a", "c5180b",
+                                   "c66b00", "df8900", "e28e00", "ef2418", "f6a600", "f8aa00", "faad00", "fb4330", "fdd114"]}}),
     "knitter": ("eb35357d-18aa-421d-b6d9-80dedffa4446", {"knit": 4}, {}),
     # (His skim's first three frames, a finger licked, lost the stack from under his arm: the flick
     # is its last five.)

@@ -38,8 +38,9 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
          "wedding-cake": 25,
          # The things to find, region 1 (docs/plan-three-uses.md §4.1): Bumbot's tennis ball, wool and
          # feather on a stick, her little flag of Ukraine on its stand.
-         # (The tennis ball 8 px and its outline, bigger than life so that it reads: the user chose it
-         # from six, 2026-11-17, `SEAM`.)
+         # (His ball is his rattle ball since 2026-12-02, from the user's photo (bumbot_1), 10 px by
+         # majority in its own colours, the user's A of four; the name stays `tennis-ball`. It was a
+         # tennis ball 8 px and its outline, `SEAM`, the user's choice of six, 2026-11-17.)
          # (Since 2026-11-19 each made from its close-up, `FROM_CLOSEUP`, a little bigger than life: the
          # user, "A and C". The wool: a small picture of its own, its strand over the basket's rim.)
          "tennis-ball": 10, "wool": 10, "flag-ua": 16,
@@ -133,11 +134,11 @@ CROP = {}
 # averaged with its dark outline came out dull (the Ukrainian flag had too, in the game since
 # step 4): the four other desk flags and hers (the art rule looked back over, 2026-11-17).
 BY_MAJORITY = {"flag-se", "flag-fi", "flag-ee", "flag-dk", "flag-ua", "wool", "snack-tube",
-               "massage-gun", "plant-pot", "rc-car", "massage-pad", "grip-socks", "pills-bottle", "collar-bell", "lamp-round", "lamp-oval"}
+               "massage-gun", "plant-pot", "rc-car", "massage-pad", "tennis-ball", "grip-socks", "pills-bottle", "collar-bell", "lamp-round", "lamp-oval"}
 # Shrunk keeping a thin white line that reads it, then outlined: the tennis ball's seam (by majority
 # it was lost, a plain yellow dot; the user: "has to look like a tennis ball", and chose an olive
 # outline, 2026-11-17). name -> the outline's colour.
-SEAM = {"tennis-ball": "a2a947"}
+SEAM = {}   # (the tennis ball's was "a2a947", until it became his rattle ball, 2026-12-02)
 # Kept in their own colours, not put on the palette: the tin of sardines (7), drawn by hand at its size in its
 # close-up's blue silver (shrunk, the close-up was a grey blob; on the palette its greys went purple).
 # His folded t-shirt (13), on deck 12's lounger: PixelLab's small folded shirt (`tries/tshirt/3.png`, the user's
@@ -166,7 +167,7 @@ OWN_COLOURS |= {"pillow-pair"}
 WHEEL = {f"cheese-wheel-{i:02d}" for i in range(16)}
 OWN_COLOURS |= WHEEL
 OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}
-OWN_COLOURS |= {"feather-toy", "rc-car"}     # (Bumbot's own, from his photos (his robot car 18 px high, the user's choice of three): white feathers go green on the palette, 2026-12-02)
+OWN_COLOURS |= {"feather-toy", "rc-car", "tennis-ball"}     # (Bumbot's own, from his photos (his robot car 18 px high, the user's choice of three; his rattle ball, `tennis-ball` by name): white feathers go green on the palette, 2026-12-02)
 OWN_COLOURS |= {"guitar-amp", "guitar-cable"}     # (deck 6's Windjammer, the guitarist's, 2026-12-01)
 OWN_COLOURS |= {"garment-rail", "garment-rail-clothes", "skateboard", "pj-pillow", "power-board"}     # (deck 4's fill, 43 and 48, 2026-11-30)     # (`rc-car` is Bumbot's own toy car, a thing to find)
 # Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02), generated at their size and approved as
