@@ -6244,6 +6244,10 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - **D12**: the promenade's water (the deckhand's hose, 149 to 152 m) has no dry way past (wider than her jump, and she
   has no walk to cross it slowly), so the way on is in at the door at 138 m and out at 162 m. Not designed; the user
   keeps it: "the detour is a nice addition". All twelve issues answered.
+- **Deck 6 is not approved:** the user, "Deck 6 cannot be approved, it has a huge empty stretch. But the fixes that we did
+  are all approved". The stretch from the fog machine (120.1 m) forward to 20 m is filled next (the Design session writes
+  it), before deck 7. The reader's sheet's end as built and the gull at 200 m are approved as they are; the editor's pen
+  is left.
 
 - **D10** (deck 6 empty from the fog machine forward to its end) is the Design session's to write up, the user's word;
   D9 was merged to `main` for it.
