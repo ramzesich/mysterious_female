@@ -86,18 +86,27 @@ CYMBAL, CASE, BINOC = trim(load(THINGS / "cymbal.png")), trim(load(THINGS / "cas
 # hose "mounted to some water outlet": the brass tap, try 1 of two.)
 CUP, TAP = trim(load(THINGS / "cup2.png")), trim(load(THINGS / "tap1.png"))
 # (11, rolling: the round lid generated at its size, the straw's end drawn by rule as it turns: `cup_at`.)
-LID = trim(load(THINGS / "lid-14.png")) if (THINGS / "lid-14.png").exists() else CUP
-STRAW_RED, STRAW_LIGHT = (190, 38, 51, 255), (245, 238, 230, 255)
+# (11, again: "The previous idea looked better, it just had two issues": the chosen cup made even, its straw taken out,
+# `cup_base.py`; the straw drawn back by rule, its own reds, from the lid's middle hole toward the rim, at each angle.)
+LID = load(THINGS / "cup-base.png")
+STRAW_RED, STRAW_DARK = (198, 39, 30, 255), (167, 36, 26, 255)
+LID_MID = (7.5, 8.0)          # (the hole, in the base's px)
 
 
 def cup_at(ang):
-    """The lid with the straw's end at `ang` (radians) round its middle, at whole px."""
+    """The cup with its straw at `ang` (radians, 0 pointing up as drawn, clockwise), stepped along its length at whole px
+    with a darker px beside it on one side, as the drawn one."""
     im = LID.copy()
-    cx, cy = (im.width - 1) / 2, (im.height - 1) / 2
-    sx, sy = round(cx + 3 * math.cos(ang)), round(cy + 3 * math.sin(ang))
-    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1)):
-        im.putpixel((sx + dx, sy + dy), STRAW_RED)
-    im.putpixel((sx, sy), STRAW_LIGHT)
+    cx, cy = LID_MID
+    ux, uy = math.sin(ang), -math.cos(ang)
+    for k in range(2, 13):
+        r = k / 2
+        x, y = round(cx + ux * r), round(cy + uy * r)
+        im.putpixel((x, y), STRAW_RED if k % 3 else STRAW_DARK)
+        if k % 2 == 0 and r < 5:
+            sx, sy = round(cx + ux * r - uy * 0.9), round(cy + uy * r + ux * 0.9)
+            if im.getpixel((sx, sy))[3]:
+                im.putpixel((sx, sy), STRAW_DARK)
     return im
 # (1 and 3: the basket between the dress stand and the counter, the pile between the moved armchairs and the bookcases, even gaps.)
 BASKET_AT, BOOKS_AT = 128.30, 175.64
@@ -398,13 +407,18 @@ def main():
         d = ImageDraw.Draw(f, "RGBA")
         # (14: "the water surface has to be higher in order for us to see it between the rail poles": the wet planks on the
         # floor's face, 1 to 7 px up, seen a little from above, under the rail's lowest bar.)
-        for y in range(FLOOR - 5, FLOOR + 2):          # (14: "lower the water by 2 px")
-            d.line((P(149.0) + (FLOOR + 2 - y), y, P(152.0) - (FLOOR + 2 - y) // 2, y), fill=(96, 158, 214, 150 if y < FLOOR + 1 else 190))
-        for i in range(7):
-            gx = P(149.3) + ((i * 37 + int(t * 20)) % int(P(151.8) - P(149.3)))
-            gy = FLOOR - (i * 3) % 5
-            d.point((gx, gy), fill=(232, 246, 255, 255))
-            d.point((gx + 1, gy), fill=(232, 246, 255, 200))
+        # (14: 2 px lower; its darker bottom line taken out: "hide or remove the bottom line of the puddle".)
+        for y in range(FLOOR - 5, FLOOR + 1):
+            d.line((P(149.0) + (FLOOR + 2 - y), y, P(152.0) - (FLOOR + 2 - y) // 2, y), fill=(96, 158, 214, 150))
+        # (Its flow outward both ways from where the spray hits it: "two directions out of that point".)
+        land = P(150.4)
+        for i in range(10):
+            way = 1 if i % 2 else -1
+            reach = (P(152.0) - 4 - land) if way > 0 else (land - P(149.0) - 4)
+            gx = land + way * ((i * 23 + t * 24) % reach)
+            gy = FLOOR - 1 - (i * 3) % 4
+            d.point((int(gx), gy), fill=(232, 246, 255, 255))
+            d.point((int(gx) + way, gy), fill=(232, 246, 255, 170))
         # (His hose "mounted to some water outlet": the tap low on the wall aft of him, the hose from its end along the floor
         # to where his clip's hose ends.)
         tx = P(TAP_AT)
@@ -418,15 +432,14 @@ def main():
         for y in range(FLOOR - 6, FLOOR - 1):
             d.point((cx, y), fill=hose_col[0])
             d.point((cx + 1, y), fill=hose_col[1])
-        putw(f, fr, P(152.9), 20, flip=True)
         # (14: "I hope there will be actual water spraying out of the hose": a fan of drops by rule from his nozzle's tip,
-        # measured in each frame of his clip, onto the planks ahead of him.)
+        # measured in each frame of his clip, onto the planks ahead of him; 2 px lower, and drawn before him so that his
+        # hose covers where it starts: "the hose should obscure where the water starts".)
         tip = nozzle(fr)
         if tip:
             bb = fr.getbbox()
             tx0 = P(152.9) - fr.width // 2 + (fr.width - 1 - tip[0])
-            ty0 = FLOOR - bb[3] + tip[1]
-            land = P(150.4)
+            ty0 = FLOOR - bb[3] + tip[1] + 2
             for j in range(30):
                 u = ((t * 2.2 + j / 30) % 1.0)
                 sx = tx0 - u * (tx0 - land) + (j % 3 - 1) * u * 7
@@ -436,21 +449,39 @@ def main():
                 d.point((int(sx) + 1, int(sy)), fill=(84, 148, 214, a))
                 if j % 3 == 0:
                     d.point((int(sx), int(sy) - 1), fill=(232, 246, 255, a))
+        putw(f, fr, P(152.9), 20, flip=True)
         front(f, prom_bare, rail)
     gif("75-deckhand", prom_bare, 98, 151.5, 40, d75)
 
     gust = clip("reader-chair-gust")       # (15: made again from him in his deck chair, the chair and his legs kept still)
     paper = trim(load(ROOT / "assets/source/things/newspaper.png"))
 
+    # (15, the user, 2026-12-02: "the moment he folds his newspaper, it looks cut": the pages went from blown upright back to
+    # his open spread in one frame, 5 to 6. Up through his clip's frames and back down the same way; the sheet leaves his
+    # paper at the gust's peak, from the paper's top, not from beside his chair.)
+    G = [0, 1, 2, 3, 4, 5, 5, 4, 3, 2, 1, 0]
+    PEAK = 5 / 8
+
+    def paper_top(fr):
+        xs = [(x, y) for y in range(10, 50) for x in range(40, fr.width)
+              if fr.getpixel((x, y))[3] and min(fr.getpixel((x, y))[:3]) > 200]
+        x, y = min(xs, key=lambda q: q[1])
+        return x, fr.getbbox()[3] - y
+
+    top = paper_top(gust[5])
+
     def r76(f, t, P):
         q = t % 6
-        if q < 1.0:
-            putw(f, gust[int(q * 8) % len(gust)], P(READER_AT), 20)
+        g = int(q * 8)
+        if g < len(G):
+            putw(f, gust[G[g]], P(READER_AT), 20)
         else:
-            k = (q - 1.0) / 5.0
-            sx = P(READER_AT + 0.8) + k * (P(177.0) - P(READER_AT + 0.8))
-            sy = int(26 * (1 - min(1, k * 2.5)) - 3 * math.sin(k * 16))
             putw(f, READER_IN_CHAIR, P(READER_AT), 20)
+        if q >= PEAK:
+            k = (q - PEAK) / (6 - PEAK)
+            x0 = P(READER_AT) - gust[5].width // 2 + top[0]
+            sx = x0 + k * (P(177.0) - x0)
+            sy = int(top[1] * (1 - min(1, k * 2.5)) - 3 * math.sin(k * 16))
             put(f, paper, sx, dy=max(0, sy))
         front(f, prom_bare, rail)
     gif("76-newspaper", prom_bare, 98, 173.5, 120, r76)     # (15: "a weird duplication": the static reader was under the clip)
@@ -476,7 +507,7 @@ def main():
             if tilt:
                 im = pic.rotate(-math.sin(ph) * tilt, resample=Image.NEAREST, expand=True)
             if mark:                    # (the cup: its straw's end turned by the distance rolled; the lid's light still)
-                im = cup_at((m - a) * 48 / (LID.width / 2))
+                im = cup_at((m - a) * 48 / (LID.width / 2))     # (rolled distance over the radius: one turn a circumference)
             put(f, im, P(m))
         gif(name, base, m0, (a + b) / 2, 120, draw)
 
