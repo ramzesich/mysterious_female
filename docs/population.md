@@ -493,7 +493,7 @@ leaving the frame (a wink, no trigger).
 | 211.67 | `ropes` | A rope across the promenade, "MAINTENANCE", short of the enclosed aft end (212-231: she was hidden behind the side, V5) | A wall to under the walkway; pushed into, a shrug and the card lit | The rope barrier |
 | 150, 175, 200 | `gull_prom` | Gulls perched on the railing | Flap up when she is within 3 m, settle again; harmless | Gulls |
 | 190 | `riv_prom` | The rival peering up under a boat with his net | `glimpse(region 2, once)` | The rival |
-| 150 | `bb_glimpse_window` | A black shape passing behind a promenade window | `glimpse(region 2, once)` | A silhouette |
+| 150 | ~~`bb_glimpse_window`~~ | ~~A black shape passing behind a promenade window~~ (built at 168.3 m's porthole; taken out 2026-12-02, the user's D9: "Remove it completely, it is not needed") | ~~`glimpse(region 2, once)`~~ | Gone |
 
 ### Deck 7 (regions 2, 3, 9, 10)
 

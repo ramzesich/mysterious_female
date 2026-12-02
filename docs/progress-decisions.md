@@ -6239,6 +6239,29 @@ The user: "We're moving forward with the plan that the Design session added/exte
   hand, who bounces her, when, which gag, the hop), from the eaters' README, the round-3 log's corrections, §7f and the
   code. Pointed to from `CLAUDE.md`'s rules, `docs/fill-method.md`'s steps and the memory. Nothing in the game changed.
 
+## Deck 6's step (5): the user's issues D10 to D12 (2026-12-02, branch `fill-ship`)
+
+- **D12**: the promenade's water (the deckhand's hose, 149 to 152 m) has no dry way past (wider than her jump, and she
+  has no walk to cross it slowly), so the way on is in at the door at 138 m and out at 162 m. Not designed; the user
+  keeps it: "the detour is a nice addition". All twelve issues answered.
+- **Deck 6 is not approved:** the user, "Deck 6 cannot be approved, it has a huge empty stretch. But the fixes that we did
+  are all approved". The stretch from the fog machine (120.1 m) forward to 20 m is filled next (the Design session writes
+  it), before deck 7. The reader's sheet's end as built and the gull at 200 m are approved as they are; the editor's pen
+  is left.
+
+- **D10** (deck 6 empty from the fog machine forward to its end) is the Design session's to write up, the user's word;
+  D9 was merged to `main` for it.
+- **D11**: a sound placed in the world is heard only on its own side of the ship's side (the outside route: the
+  promenade, the boat walkway, the balconies; or inside), as well as only from its deck. Its side is its maker's route
+  (`sfx.speaker` round each person's and mover's update, or `sfx.at(x, y, route)`). The user kept it for the walkway and
+  the balconies too.
+
+## Deck 6's step (5): the user's issue D9 (2026-12-02, branch `fill-ship`)
+
+- **D9**: the cat glimpse at the promenade's porthole (168.3 m, two black ears rising behind the glass once as she
+  passed) removed completely, the user's word ("it is not needed"): its code, its data and its test check. Nothing
+  depended on it; the porthole is the ship's own and stays.
+
 ## Deck 6's step (5): the user's issue D8, and D6 to D8 merged (2026-12-02, branch `fill-ship`, merged to `main`)
 
 - **D8**: the Photo Studio's photographer stands where the user stood (131.67 m), facing his studio; the gift shop's six

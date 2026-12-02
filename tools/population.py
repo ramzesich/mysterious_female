@@ -1025,8 +1025,8 @@ FLASHES = [(*FLASH, {"lamps": [(132.2, 6, 21, 8, 16), (135.0, -6, 21, 8, 16)]}),
 # hop.)
 MOPS = {"haz_mop_5": (5, 103.7, 105.3, "haz_cleaner_5_1", {"until": "region:3"}),
         "haz_puddle_5": (5, 177.0, 177.6, None, {"still": True})}
-# The promenade's porthole where two black ears show once (`bb_glimpse_window`): m, px up.
-GLIMPSE_WINDOW = (168.3, 72)
+# (The promenade's porthole where two black ears showed once, `bb_glimpse_window` at 168.3 m: taken out, the user's D9
+# of 2026-12-02, "Remove it completely, it is not needed". The porthole is the ship's own and stays.)
 
 # --- Region 3's own things (docs/population.md, decks 6 and 7) --------------------------------------
 # Stage lights that swing once their flag is set (`haz_lights`): id: (deck, m, flag, cable px while
@@ -1160,6 +1160,8 @@ DUSTERS = {"haz_dust_6": dict(deck=6, at=164.2, period=6.0, shake=3.6, cloud=4.4
 # from a brass tap low on the wall aft of him (`tap`, m, px up), the water on the planks from `wet` (m) with its flow out
 # both ways from where the spray lands (`land`); run onto the water, she slips (1, as deck 5's cleaner's wet floor). His
 # clip 3 a second (the user: "even slower, and reduce the moving amplitude"). (`Hose`; the preview's `d75`.)
+# (No dry way past: 3 m of water, longer than her jump, and she has one speed; past it is in at the door at 138 m and out
+# at 162 m. Not designed so; the user, 2026-12-02, D12: "Keep it, the detour is a nice addition".)
 HOSES = {"haz_hose_6": dict(at=152.9, tap=154.1, tapUp=6, wet=(149.0, 152.0), land=150.4)}
 # 76: a reader in his deck chair by the promenade's wall; every `period` s a gust flutters his paper's top (his clip
 # `flutter`, played straight through at 8 a second) and at its peak (`peak` s) a sheet leaves his paper's top and slides

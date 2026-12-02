@@ -50,5 +50,19 @@
  {"deck": "9 out", "id": "79 a gull (deck 9)", "cls": "H", "kind": "gull", "what": "a gull on a rail outside (it dives at her)", "body": [83.4, 88.6], "pad": 0},
  {"deck": "9 out", "id": "79 an occupied balcony (deck 9)", "cls": "H", "kind": "occupied", "what": "an occupied balcony (she goes back)", "body": [105.7, 108.3], "pad": 0},
  {"deck": "10 out", "id": "79 a gull (deck 10)", "cls": "H", "kind": "gull", "what": "a gull on a rail outside (it dives at her)", "body": [81.4, 86.6], "pad": 0},
- {"deck": "10 out", "id": "79 a washing line (deck 10)", "cls": "S", "kind": "solid", "what": "a washing line to hop", "body": [100.7, 101.3], "pad": 0.8}
+ {"deck": "10 out", "id": "79 a washing line (deck 10)", "cls": "S", "kind": "solid", "what": "a washing line to hop", "body": [100.7, 101.3], "pad": 0.8},
+ {"deck": 6, "id": "80 the DJ's case", "cls": "S", "kind": "solid", "what": "the DJ's flight case (a hop)", "body": [115.35, 115.95], "pad": 0.8, "added": "2026-12-02"},
+ {"deck": 6, "id": "81 the Viking", "cls": "H", "kind": "queue", "what": "the Photo Studio's Viking, who bounces her", "body": [97.2, 101.2], "pad": 0.5, "added": "2026-12-02"},
+ {"deck": 6, "id": "82 the couple", "cls": "H", "kind": "queue", "what": "the couple at the rail, 24 px apart, one hop", "body": [84.2, 85.0], "pad": 0.5, "after": "flag:lunch", "added": "2026-12-02"},
+ {"deck": 6, "id": "83 the rolling chair", "cls": "H", "kind": "walker", "what": "the computer technician on his wheeled chair", "body": [65.6, 70.9], "pad": 0.5, "added": "2026-12-02"},
+ {"deck": 6, "id": "84 the toner", "cls": "H", "kind": "puff", "what": "the printer's cloud of toner", "body": [70.6, 72.6], "pad": 0.5, "added": "2026-12-02"},
+ {"deck": 6, "id": "85 the pillow", "cls": "S", "kind": "solid", "what": "the sleepwalker's pillow (a hop)", "body": [59.4, 60.0], "pad": 0.8, "added": "2026-12-02"},
+ {"deck": 6, "id": "86 the sleepwalker", "cls": "H", "kind": "queue", "what": "the sleepwalker, who bounces her", "body": [51.5, 58.0], "pad": 0.5, "added": "2026-12-02"},
+ {"deck": 6, "id": "87 the water pistol", "cls": "H", "kind": "sprinkler", "what": "a water pistol out of the sticker door", "body": [40.9, 42.9], "pad": 1.0, "added": "2026-12-02"},
+ {"deck": 7, "id": "88 the cork", "cls": "H", "kind": "flare", "what": "Magnum's champagne cork", "body": [110.9, 112.4], "pad": 0.5, "added": "2026-12-02"},
+ {"deck": 7, "id": "89 at the plaques (forward)", "cls": "H", "kind": "queue", "what": "a reader of the plaques, who bounces her", "body": [83.0, 86.5], "pad": 0.5, "added": "2026-12-02"},
+ {"deck": 7, "id": "89 at the plaques (aft)", "cls": "H", "kind": "queue", "what": "a reader of the plaques, who bounces her", "body": [97.0, 100.5], "pad": 0.5, "added": "2026-12-02"},
+ {"deck": 7, "id": "91 the ice-cream seller", "cls": "H", "kind": "queue", "what": "the ice-cream seller, who bounces her", "body": [208.5, 216.5], "pad": 0.5, "added": "2026-12-02"},
+ {"deck": 7, "id": "92 the scoop", "cls": "H", "kind": "slip", "what": "a dropped scoop", "body": [219.3, 219.9], "pad": 0.5, "added": "2026-12-02"},
+ {"deck": 7, "id": "93 the lighting man", "cls": "H", "kind": "queue", "what": "the lighting man under his rig, who bounces her", "body": [228.1, 228.5], "pad": 0.5, "added": "2026-12-02"}
 ]

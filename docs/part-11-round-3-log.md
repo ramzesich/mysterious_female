@@ -20,13 +20,13 @@ build, its play.
 | A | **The analysis of decks 4 and 5, and the fill for the whole ship** (the Design session, 2026-11-30) | **done 2026-11-30: the user's "Approved"; written into `docs/plan-the-rest.md` §7f ("The fill for the whole ship") and §7g, and into `docs/fill-method.md`. Nothing of it is built.** The section of that name at this file's end. The steps below replace the old 4 to 7 (deck 6; decks 7 and 10; the buffet; the close) |
 | 4 | The tools and the mend: the layering check (`tools/check_layers.py`: **built the same day by the Implementation session on its branch `deck4`, `2d498eb7` to `22f4732e`: the whole ship lists nothing, approved in play; merged to `main` together with this plan on 2026-11-30**); the housekeeper built once, with no tangerine reaction; the map refuses a doubled id; the measure counts the outside routes, Champs and the atriums | **done 2026-11-30** (the Implementation session, branch `deck4`): the housekeeper seen once in the game, "all good"; the measure's new numbers given to the user, who hands them to the Design session; merged to `main`. The section "Step 4, the tools and the mend" |
 | 4b | **The measure's new walks looked at, and the plan's update** (the Design session, 2026-11-30) | **done 2026-11-30: the user's "Approved. Write it in ..."; written into `docs/plan-the-rest.md` §7f ("The measure's new walks, looked at") and `docs/fill-method.md`. Nothing of it is built.** The section of that name at this file's end |
-| 5 | Deck 6 (L3, 28, N2, 33, 60, 22, 59 with 29, N3, 61, 30; the promenade's three items and its forward end; **and the promenade's 75, 76, 77**) || **Next.** From here on the Implementation session builds in worktree `../mysterious_female-fill-ship`, branch `fill-ship` (from `main` `a01979fd`, 2026-11-30: `deck4` with the Design session's update merged and pushed; the user: "branch deck4 is no longer fitting for the plan"), port 8003. It begins with the six checks for whoever stands in her lane on deck 6, and builds every person by `docs/people-rules.md`. **Owed to the measure when next touched** (§7f's note): legs not walked one after another, the jogger's lap, deck 8's row from 73.3 m, the promenade to the rope at 211.7 m |
-| 6 | Deck 7 (31, 23, 50, 32; **and the boat walkway's box 78 and the crew's hammock H**) | |
+| 5 | Deck 6 (L3, 28, N2, 33, 60, 22, 59 with 29, N3, 61, 30; the promenade's three items and its forward end; **and the promenade's 75, 76, 77**) || **Next.** From here on the Implementation session builds in worktree `../mysterious_female-fill-ship`, branch `fill-ship` (from `main` `a01979fd`, 2026-11-30: `deck4` with the Design session's update merged and pushed; the user: "branch deck4 is no longer fitting for the plan"), port 8003. It begins with the six checks for whoever stands in her lane on deck 6, and builds every person by `docs/people-rules.md`. **Owed to the measure when next touched** (§7f's note): legs not walked one after another, the jogger's lap, deck 8's row from 73.3 m, the promenade to the rope at 211.7 m. **Since 2026-12-02 the step has a second part: deck 6 forward of the trunk (the user's D10), planned and approved: the tag kids' mend (M1) and the pills' test (M2) first, then 80 to 87, L10 and the robot; the deck is not closed until it is built. This file's last section** |
+| 6 | Deck 7 (31, 23, 50, 32; **and the boat walkway's box 78 and the crew's hammock H; and since 2026-12-02 Magnum's cork 88, the two at the plaques 89, the plaque to read 90 (its words the user's), the balcony's seller, scoop and lighting man 91 to 93**) | |
 | 7 | Deck 9's corridor and deck 8 (51, 52; the lady with the bags) | |
 | 8 | Deck 11 (34 with Washie, one mock-up; the two sunbathers; 67, 71) | |
 | 9 | The hallways (62, 63, 25 with 64, 65, 66, the end's secret; **and the three atriums: 72, 73, 74, the lady with the bags, the man with the deck plan and the man photographing the dome through the six checks; the balcony rows' five, 79; the tangerine T**) | |
 | 10 | Deck 12 (L4, 53, 68, 54, 69, 55, 56) | |
-| 11 | The bow's decks (L5 to L9, 57, 58, 70; the two officers) | |
+| 11 | The bow's decks (L5 to L9, 57, 58, 70; the two officers; **and since 2026-12-02 deck 9's robot bouncing her and the placeholder P in its corridor, the user's to fill**) | |
 | 12 | The close: the documents, `main` taken in, the merge on the user's word | |
 
 **Before step 4, the user's order (2026-11-29):** "What I will do now, is play test from the beginning until the second
@@ -63,6 +63,8 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`.
+
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
 there). **D1 (the strip of sea under the atrium's walkways), D2/D3 (the ropes: the game's own rule, left as it is), D4
@@ -74,8 +76,19 @@ middle), **D7** (the promenade's first rail gull from the deckhand's water, 150.
 **D8** (the Photo Studio's photographer at the user's spot facing his studio; the gift shop's six props forward, 9 px
 apart, clear of the trunk's door's reader; the dress rack waded through as deck 4's racks, its 20% kept) **APPROVED in the
 game, committed, merged to `main` and pushed on the user's word** ("Let's update and save everything, commit, merge to
-main, and push. Then, I will compact"). **Next: D9** (the cat glimpse at the promenade's porthole by the reader, removed
-completely), **then D10 to D12, one at a time** (one item a message: the user, "Let's do one by one, as I asked"). Still open from the build: the reader's
+main, and push. Then, I will compact"). **D9** (the cat glimpse at the promenade's porthole by the reader, 168.3 m,
+removed completely) **APPROVED in the game, committed, merged to `main` and pushed** (7e479aeb, for the Design session).
+**D10** (deck 6 empty from the DJ's fog machine, 120.1 m, forward to its end, 20 m: the plan does not fill it) **given to
+the Design session to write up** (the user: "No need to write up anything. Design session will do that"). **D11** (sounds
+through the ship's side) **APPROVED in the game** and **D12** (the promenade's puddle: the detour inside was not
+designed, it is what the water does; kept: "the detour is a nice addition") answered, **both merged to `main` and pushed
+(a045d669).** **All twelve answered and approved; deck 6 itself is NOT approved** (the user: "Deck 6 cannot be approved,
+it has a huge empty stretch. But the fixes that we did are all approved"): **next, the empty stretch from the DJ's fog
+machine (120.1 m) forward to the deck's end (20 m) is filled first** (written up by the Design session), then deck 7.
+The open questions answered the same day: the reader's sheet's end as built (lies 1.2 s, blows away), "Looks good to
+me"; the perched gull at 200 m, "Didn't see any issue there"; the placement editor's pen, "leave it as it is"; the
+measure's fixes are the Design session's note in `docs/plan-the-rest.md` §7f ("A note for the measure", 2026-11-30),
+still owed (one item a message: the user, "Let's do one by one, as I asked"). Still open from the build: the reader's
 sheet's end (built: lies 1.2 s, blows away); the gull at 200 m.
 
 **Where step 5 stood (2026-12-02):** the rest of deck 6's preview shown, corrected over eight rounds and **approved** (the section "Step 5: the rest of deck 6's preview, and the user's 18 points"); the guitarist's solo a shred, sooner and every 5 s; the seat rule as the user judges it (her bottom touches the floor). The user's post-step, the theatre's audience more diverse, **built and approved in the game** (eighteen people, dealt). **Next: deck 6's build** from the approved preview (the section "Step 5: the rest of deck 6's preview, and the user's 18 points": every point's final state is in `docs/part-11-round-3/deck6_preview.py`), then the user's play.
@@ -172,9 +185,24 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 | 46 | 2026-11-30, the plan's update | My list of stretches "kept as they are until you play" (the optional hallways among them) | "This is the point of the plan: for you to design the right fill, and for me to make adjustments when I play. Not for you to leave empty spaces to me." | General by its words | A fill designed for every stretch I had left (59 to 71); bare floor only for a hard reason, each named in the plan |
 | 47 | 2026-11-30, the plan's update | The corridors' ends | "Also, every end of the corridor has to hold something of interest. That's why we worked on the tourist with the map. Otherwise, there was no point of running there." | General by its words | Every end listed with what it holds; deck 10 aft's given a secret of its own; the promenade's forward end to be looked at in deck 6's step |
 | 48 | 2026-11-30, the measure's new walks | My saying that the boat walkway's forward end holds the climb to deck 8; my offer of a look-out there | "Walkway: isn't the climb only at the aft part? In any case, a look-out is a no. Suggest interesting ideas that fit the location" | That end | The climb tried with real keys at nine of its ten columns: she climbs at every one with the grip socks, so it is no end's own; four ideas offered that fit the place, the user took the crew's hammock ("A") |
+| 49 | 2026-12-02, deck 6's play (D10), then to the Design session | The plan itself: deck 6 forward of the fog machine | "Starting with the DJ's machine, and to the left/forward until the very end, the deck is completely empty! Doesn't the plan cover it at all?"; "What I cannot understand, is how we still have a huge empty stretch on deck 6 after all of the rounds that we did on the fill plan" | General by its nature: what the plan covers | The cause found (four rounds, four grounds); that floor and the like floors planned and approved (80 to 93, L10, the robots, a placeholder); the method's part 2 gains the deck from its first metre to its last |
+| 50 | 2026-12-02, the analysis | My offer to have the measure walk every deck and print the floor outside its walks | "No need for any tool, plan the empty spaces filling, based on what works well, how it was approved and what and why was not approved. I will be the tool walking and playing the decks." | General by its words | No tool; the fill planned from the record of what was approved and turned down; the look end to end is by eye and by the user's play |
+| 51 | 2026-12-02, the proposal | Deck 9's robot spilling the officers' coffee at two doors | "No, plan a placeholder there, I will fill it when we're implementing that part" | That corridor | A placeholder in the plan (P), the user's to fill at the bow's step |
 
 ## The user's words, as given
 
+- 2026-12-02, to the Design session: "Based on the latest main, let's analyze the fill plan implementation up to this
+  point. What I cannot understand, is how we still have a huge empty stretch on deck 6 after all of the rounds that we
+  did on the fill plan. Even based on already looking good and approved decks 4 and 5. The empty stretch on deck 6
+  starts at the DJ's fog machine in Bliss, at 120.1 m on deck 6 inside. It runs forward (left) to the deck's end at
+  20 m, so it's about 100 m long." To the analysis: "1. Good 2. Good 3. No need for any tool, plan the empty spaces
+  filling, based on what works well, how it was approved and what and why was not approved. I will be the tool walking
+  and playing the decks. Any other empty stretches, not covered by our fill plan: let's also plan those now." While I
+  worked: "I have to approve the plan updates, before they go in". To the proposal: "1. Ok 2. Move apart and become
+  obstacles. 3. Ok, and he also bounces her. So does the other robot (I think we have two) 4. B 5. No, plan a
+  placeholder there, I will fill it when we're implementing that part 6. Ok, but those could change when we're
+  implementing 7. No. Please check that all the deliveries are still doable with this plan, and no other necessary
+  route is broken". To the check: "Add the two faults to the plan as well. Approved."
 - 2026-11-30, to the Design session: "Now, I want you to take the latest main branch and do the analysis that we
   planned. The decks 4 and 5 are populated. Inspect very thoroughly the work that has been done by the Implementation
   session in terms of filling the decks 4 and 5. Cross-reference with your initial design of the fill plan. See, what
@@ -840,10 +868,10 @@ The user numbered two items 9; here the list runs on (their second 9, 10, 11 are
 | D6 | "This card reader forbids us to move up, which is fine. Just, visually it doesn't make much sense. Let the ladder be retracted upward. When we have the card and we use the card reader for the first time (either up or E), the ladder comes down and stays like that. We can climb it since then." (shot 6: a ladder up from the promenade with a card reader beside it) | **APPROVED** ("Approved", after their play). The lifeboat station's ladder (125 m) drawn folded by the aft ladder's own rule (its lower part up behind the upper, its foot 72 px up; `latch` `ladder_gate`, the flag kept); with the Deck card ↑ at its foot (a beep, the 0.28 s slide; ↑ still held, up she goes as it lands) or E at the reader (a world thing, `reader_gate`, so it pulses by the existing highlight; `keepShown`: its pictures shown as the ship's side shows them, never by its route) lets it down for good; without the card both give the padlock; from the walkway she lets it down herself, as at the aft ladder. Previewed in the game first, the look and the play approved ("Good"); then the user: "move the card reader itself a bit to the left to be on the center on the column it sits on": 2 px (`LADDER.reader` 12, its 6 px over the 4 px column, 1 px either side). For testing `?cards=deck` (or a list: those cards only). Checks: `region2` (E at the reader, then ↑ at its foot), `sweep` (no card: both wanted, still folded); its two old failures (since 2026-11-25 and 2026-11-29) were the test's: the hatch's teleport inside near-catch 6's start, the atrium 5-6 foot inside the photographer's flash; each held for its check. `docs/part-11-round-3/deck6_d6_ladder_preview.py`, `deck6_d6_ladder_play.py`, `deck6/d6-*`. |
 | D7 | "Place the sitting gull, that's currently at the puddle, here, where I stand." (shot 7: the promenade, between the life ring and the crew door) | **APPROVED** ("All approved", after their play). The user's spot found by shooting the game's three places where a life ring hangs 264 px forward of a crew door, as in their shot: only 135.0 m matched (the station's navy wall and its column, the lamp, the ring, door 138). `gull_prom_1` moved there from 150.5 m (`GULLS` in `tools/population.py`; the map's one change, its x). It flies up as she comes and settles once she is by. The user asked whether it should attack: no, the promenade's gulls are the shy kind (`Gull`, region 2), the swoopers are on the balconies (20), the boat walkway (20), the funnel's stairway (21), the bow's glide (22) and deck 11's food gulls. `docs/part-11-round-3/deck6_d7_gull.py`, `deck6/d7-*`. |
 | D8 | "Place the photographer here, where I stand, facing right (aft). Move every prop to the left, to make space for the photographer. You can also reduce the spacing between the props, so that they don't cover the checkpoint door with its card reader." (shot 8: the shop and the Photo Studio's props) | **APPROVED** ("Approved", after their play). The user's spot measured from their shot against the game's own pieces: 131.67 m, his middle on hers. `haz_studio_6` from 135.45 m (aft of his studio, facing forward) to 131.6667 m facing aft (`face` 1), his studio before him, still a stander in her way (10f) who eats a tangerine. The gift shop's six props (the shelf, the dress stand, the towel basket, the counter, the till, the dress rack) forward with their even gaps from 12-13 px to 9 px: the shelf 12 px short of the midships trunk's door's card reader (24 before), the rack 12 px short of his back; previewed in the game, "Approved". Then the user: "Let's make the rack less washed-out, and add to it the same slowing-down logic as those two racks on deck 4 (5?)": three washes drawn in the game with her wading through it (20% as it was, 12%, its own colours), the user's "1", its 20% kept; the rack out of the map's props into `WADES` (`haz_rack_6`), deck 4's `GarmentRail` with a `look` (its frame where the map's piece stood, its lowest row carried a px down over her lowest one, `withFoot`; its dresses at (5, 4) in it; deck 4's racks as they were): the picture cut in two by its shape (`assets/source/things/tries/deck6/shop_rack_cut.py`, put back together pixel for pixel), she wades at half her speed, the dresses sway. The photographer's bounce, met from the rack, lays her back into it, the dresses in front of her: shown, "1. LGTM" (left as it is). Checks: `check_overlaps` 0; `check_layers` 5 6 7, 0 seen through; `deck6_d8_rack_layers.py` per view (shown inside deck 6, nothing from deck 5, deck 7, the promenade, the walkway, the outside view): all OK; `region2.fill` (the wade; the photographer met from aft now), `deck4.fill`, `eaters`, `boot`. `docs/part-11-round-3/deck6_d8_studio.py`, `deck6_d8_rack_wash.py`, `deck6_d8_rack_layers.py`, `deck6_d8_wade.py`, `deck6/d8-*`, `deck6/rack-*`. |
-| D9 | "There's a cat glimpse here at this porthole. Remove it completely, it is not needed." (shot 9: the promenade's porthole by the reader) | open |
-| D10 | (their second 9, "very significant") "Starting with the DJ's machine, and to the left/forward until the very end, the deck is completely empty! Doesn't the plan cover it at all?" | open |
-| D11 | (their 10, "very significant") "When on the promenade, I hear the sounds from the inside of the deck 6. This cannot happen. Vice versa as well." | open |
-| D12 | (their 11, a question) "On the promenade, the puddle's width doesn't allow us to jump over it. What was the point there, that we take a detour inside, and go outside at the next door? If so, then fine, it makes sense." | open |
+| D9 | "There's a cat glimpse here at this porthole. Remove it completely, it is not needed." (shot 9: the promenade's porthole by the reader) | **APPROVED** ("Approved", after their play). The glimpse at 168.3 m (`bb_glimpse_window`, two black ears and green eyes drawn in code rising behind the glass as she passed within 3.5 m, once, with a meow) taken out whole: its code (`glimpseWindow` in `src/world/story.js` and its call), its spot (`GLIMPSE_WINDOW` in `tools/population.py`, the world's `glimpseWindow`; `maps/world.json` rebuilt, nothing else in it changed), `region2`'s check and its flag in the playtests' setups. Nothing read its flag (no reward, story step or other check). Kept: the porthole (the ship's own, `ship_layout.py`'s promenade portholes) and the meow (other scenes'). Checks: `boot`, `region2`. `docs/part-11-round-3/deck6_d9_porthole.py`, `deck6/d9-after.png` (her walk past it, no ears). |
+| D10 | (their second 9, "very significant") "Starting with the DJ's machine, and to the left/forward until the very end, the deck is completely empty! Doesn't the plan cover it at all?" | **To the Design session.** It does not: the first two rounds left deck 6's forward cabins to the delivery robot's ride, the third measured region 2 only aft of the midships trunk (125 m), and its deck 6 step has nothing forward of it but the fog machine. The stretch: from the fog machine (120.1 m) to the deck's forward end (20 m); in it the dance floor's secret (117 m), the atrium's couple (84 to 85 m), the café's surfer (68 m), the maid's cabin and its plant (48 m), the robot (60 to 24.6 m), the tangerine up high (26.9 m); nothing that can hit her. The user: "No need to write up anything. Design session will do that." **Planned and approved 2026-12-02 (the Design session): this file's last section; the plan's "Deck 6 forward of the trunk"; to build in this step.** |
+| D11 | (their 10, "very significant") "When on the promenade, I hear the sounds from the inside of the deck 6. This cannot happen. Vice versa as well." | **APPROVED** ("Approved", after their play). A placed sound was kept to her deck only, and the promenade and the deck inside share their floor. Now each placed sound has a route: given (`sfx.at(x, y, route)`, the people's clip sounds) or that of whoever is updated as it plays (`sfx.speaker`, set round each person's and each mover's update); her ears have hers (`sfx.listen(..., route)`, none while the camera is away); the outside route (the promenade, the boat walkway, the balconies) and the inside do not hear each other. Measured (`deck6_d11_sides.py`, eight spots a side, 10 s each): before, the Library's step stool's creak was heard on the promenade; after, each side hears only its own. Asked whether the walkway and the balconies keep the rule too: "Yes, the boat walkway and the balconies make sense. The upper decks outside I think were fine already" (decks 11 and 12 are on the inside route, unchanged). Checks: `boot`, `region2`, `promenade`, `region7`, `sound` (real time; it learned `speaker` is no effect). |
+| D12 | (their 11, a question) "On the promenade, the puddle's width doesn't allow us to jump over it. What was the point there, that we take a detour inside, and go outside at the next door? If so, then fine, it makes sense." | **Answered, kept** ("Keep it, the detour is a nice addition"; "that was more of a question, than an action point"). Not designed: the plan's 75 had "run onto, she slips; walked, nothing", but she has one speed on the keys (140 px/s) and the water slips her at over 20 px/s on it; it is 3 m (144 px) and her longest jump 103 px, a landing in it slips her too, and the hose never stops (deck 5's mopped floor dries). So the promenade has no dry way past 149 to 152 m: in at the door at 138 m, out at 162 m, or back. Nothing changed but the comment on `HOSES`. |
 
 ### Step 5: deck 6 built (2026-12-02)
 
@@ -1573,3 +1601,85 @@ door at 111 m in it).
 hidden and untouchable, screen by screen (`tools/walk.py strip` shoots only inside).
 
 **Generations:** none. **Tests:** none run (documents only).
+
+### Deck 6 forward of the trunk: how it was missed, the plan for it, the routes checked (2026-12-02, the Design session; nothing built)
+
+**The ask** is the first of today's words to the Design session above. Worktree `../mysterious_female-fill`, branch
+`fill`, fast-forwarded to `main` `a045d669`. **Nothing in the game was changed.** No generations spent (6,727.1 left by
+`get_balance`). Everything of it: `docs/part-11-round-3/deck6-forward/` (the scripts run from the repo; their pictures
+are beside them).
+
+**The cause.** Four rounds, four definitions of their ground, and deck 6 forward of the trunk outside each: the table in
+`docs/plan-the-rest.md` §7f ("Deck 6 forward of the trunk"). The measure's walks were written on 2026-11-29 (`a4bddb38`)
+as the story's way for regions 1 to 3; deck 4 alone was widened to "end to end", after the user's play (`80750298`). On
+2026-11-30 I named what the measure had not walked from memory and shot deck 6 for the whole-ship analysis from 122 m
+aft only.
+
+**The floor as it is** (`deck6-forward-as-built.png`, `run_forward.py`, `deck6-forward-run.png`): from just forward of
+the fog's puff to the corridor's end she runs 93.9 m in 32.3 s, opens five doors across the deck, and nothing can hit
+her. In it: the dance floor's secret (117.2 m), the couple at the rail (84.3 and 85.2 m, from the lunch on), the cafe's
+surfer (67.8 m), the maid's cabin with her plant (48.9 m), the robot (24.6 to 60 m), the tangerine on the hose cabinet
+(26.9 m, 118 px up). The glass lift (92.2 m) holds Bumbot until she is within 4 m on deck 6, then rides up to deck 9:
+the one story beat forward of the trunk. The robot moves only while she is within 900 px of it (`Robot.update`), so it
+waits at its bow end; in the run she met it at about 27 m.
+
+**The subtraction** (`walks_against_floor.py`): inside floor in no walk, decks 4 to 12, 382 m of 2,042 m: deck 12 16 m,
+deck 11 29, deck 10 23, deck 9 8.9, deck 8 8.5, deck 7 119.7 (0.5 to 21, 74 to 118.2, 199 to 254 m), deck 6 108.5,
+deck 5 62.4 (20 to 79 m, furnished: the knitter, a towel trolley, both paper rounds, the breakfast round), deck 4 6.
+`floor-ledger-before.png`: every deck's floor, the walks, what stands there, what the plan added, and what stayed free
+with all of it built; `floor-ledger.png`: the same with today's rows.
+
+**The other floors, looked at** (`deck7-atrium-as-built.png`, `deck7-balcony-as-built.png`,
+`deck9-officers-as-built.png`, and strips of decks 8 to 12 not kept: `python tools/walk.py strip` 8 98 128, 8 184 208,
+9 102 124, 9 186 210, 10 178 208, 11 22 50, 11 62 92, 12 72 118). Deck 7: nothing in her way from 70.5 to 122.4 m
+(Entourage's aft end, both lobbies, the atrium walk with the couple at the plaques and the carpet fitter, Magnum's bar
+and piano), and on the Stardust balcony only the lamp, which is there from near-catch 3 on; her massage pad and the
+look-out at its end. Deck 9's officers' corridor: the robot alone between the captain's door and the officer's round.
+The stretches of decks 8 to 12 that the data gave as free for 16 to 26 m are each a stairs' lobby with a door she has
+business at (the plan's list).
+
+**The proposal and the answers.** The proposal: fourteen things, a checkpoint, the robot's change, with four pictures
+(`proposal-*.png`, drawn again to the answers by `mark_strips.py`). Not taken: a banister slide at deck 7's atrium (the
+user: "B", a plaque to read); deck 9's robot spilling the officers' coffee ("No, plan a placeholder there"); a football
+in Champs (I struck it: his handheld lies in its lane at 97.9 m). Taken as proposed: the rest. The user's words are in
+the list above.
+
+**The routes checked** ("Please check that all the deliveries are still doable with this plan, and no other necessary
+route is broken").
+- `routes.py`: 27 ways against the built things, the approved plan's and today's: today's rows on none of them.
+- The game's own tests, six at a time, on `main` as built: `loads` (with `loads.midship`, `loads.pillows`, `loads.aft`,
+  `loads.pills`, `loads.tea`), `deliveries`, `region6`, `region8`, `region9`, `finale`: 22 cases in 56 s, 21 pass.
+- **`loads.pills` fails: hit 25b at 221.7 m, the rolling cup.** `pills_cup.py`: the cup's phase set at twelve places as
+  she sets out from 214 m with the pills; the test's way (a hop at 40 px ahead, whichever way it rolls) 9 of 12 (it
+  spills at 240, 270 and 300 degrees, the cup rolling aft away from her); waiting short of its lane until it rolls at
+  her and is within 150 px, 12 of 12, a wait of at most 4.3 s. The delivery holds; the test does not wait. The plan's M2.
+- **The robot, as built, swept** (`python tools/walk.py sweep 6 40 --live "window.__ship.world.robots[0].x" --query
+  "?reset&play&did=bb1,lunch" --from 20 --to 84 --step 8`): going aft 8 of 9 take-offs get by, going forward 7 of 9; one
+  of the forward ones was **hit by scenario 27**, the tag of deck 7's kids.
+- **`jump_probe.py`**: a jump on the spot every half metre, twice over, on each floor today's rows stand on, where
+  nothing of that deck can hit her: deck 6 forward of the fog, 373 jumps, **27 at 41.2, 41.8, 42.5, 42.8, 43.8 and
+  44.0 m**; deck 7's atrium and Magnum's, 137, nothing; the Stardust balcony before near-catch 3, 161, nothing; deck 9's
+  officers' corridor, 105, nothing. The cause: `inPlay` (`src/world/splash.js`) counts her within 100 px of deck 7's
+  floor as on it, a jump on deck 6 comes within 79, and `Tag`'s own test asks only `her.y > d.y - TAG.clear`. The plan's
+  M1. Other hit tests that ask one side only, from the code and not tried: `src/world/hazards.js` 115 and 349,
+  `src/world/movers.js` 2000, 2106 and 3405. A load's hop (24 px) never comes within reach of the deck above: no
+  delivery is touched by this kind of fault.
+- **The couple** (`couple_tryout.py`, as `deck6_standing.py`): 24 px apart with `over` 30 and `reach` 4, one hop at
+  their middle clears the two from 12 of 17 take-offs each way (40 to 84 px short); 3 m apart, two hops, 19 of 25 pairs
+  of take-offs each way.
+- **The earlier plan's things on a load's way** each have their answer in their rows (they turn their backs, hold their
+  cues, a low thing a load's hop clears, or gone while a load is carried), to be tried with the load at their steps. One
+  to settle: the two sunbathers of deck 11 on the cocktail's midship way (the plan's note).
+
+**What I had wrong on the way.** I gave the user "nine stretches of 16 to 26 m" on decks 8 to 12 from the data before
+looking at them; looked at, they are lobbies with doors she has business at. My question on the couple offered "they
+move 24 px apart", which is closer than they stand; the answer "Move apart and become obstacles" could be read two ways;
+both were tried, the reading (24 px, one hop) was said to the user before the approval, and the other is recorded. The
+plan's "no floor is left empty" of 2026-11-30 was a claim made from the measure's walks and not from the decks.
+
+**Where things are.** The plan: §7f, "Deck 6 forward of the trunk, and the floors the walks missed" (the cause, the
+rows M1, M2, 80 to 93, L10, the robots, the placeholder P, what is left and why, the check, the cost), with its row for
+part 11 in §2, the six checks' sunbathers, the bare floors, the ends and the order amended in place. The method: part 2
+(the deck end to end), part 7 (the jump from the deck below; a load's test and a mover), rows 45 to 48. The rows as
+measured: `docs/part-11-round-3/whole-ship-plan.json` (66 entries; `python tools/check_corridors.py --plan` with it:
+NEW 0). **The Implementation session builds it** in deck 6's step, which is not closed until then: M1 and M2 first.

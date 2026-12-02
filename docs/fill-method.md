@@ -65,7 +65,7 @@ only at the step's end.
 (`docs/plan-the-rest.md` §7f, "The fill for the whole ship"; the user: "The plan is for the whole ship"), and what is
 left is nine: the tools and the mend (the layering check, the housekeeper built once, the map refusing a doubled id,
 the measure made to count the outside routes, Champs and the atriums); deck 6; deck 7; deck 9's corridor and deck 8;
-deck 11 (the cafe with Washie, one mock-up); the hallways; deck 12; the bow's decks; the close. Each walk is its
+deck 11 (the cafe with Washie, one mock-up); the hallways; deck 12; the bow's decks; the close. **Since 2026-12-02** deck 6's step has a second part, its floor forward of the trunk (§7f, "Deck 6 forward of the trunk": two mends first), deck 7's gains its atrium, Magnum's and the Stardust balcony, and the bow's a placeholder on deck 9. Each walk is its
 preview, build and play, a fix round part of the step. The numbered parts below (0 to 10) are the parts of the work,
 not the steps.
 
@@ -109,6 +109,12 @@ For every thing of the walk, in the running game, not from the data:
   thing is close to) kept for the preview.
 - What it is at that spot **in each state of the story** it lives through (its `until` and `after`, the regions that
   open, a load in her hands), and what she is doing there (walking, swimming, on stairs, stepping out of a door).
+- **The deck from its first metre to its last, before its walk** (added 2026-12-02). A plan's list of walks is not
+  the ship: deck 6's forward 105 m lay outside every round's walks and was found empty by the user's play ("Doesn't
+  the plan cover it at all?"). The whole deck is shot end to end and gone through: every metre a thing, a bare floor
+  with its reason written in the plan, or a gap to fill; a mover's lane is not filled floor; a free stretch is
+  measured as she walks it, through the stairs' lobbies. No tool is built for this (the user: "I will be the tool
+  walking and playing the decks"): it is done by eye, and the user's play is the measure.
 - **Three questions asked of each thing before a pixel is made:** could such a thing stand here on a real ship; what
   holds it up and what is behind it; what will she be doing when she meets it, from each side.
 
@@ -167,6 +173,13 @@ and a thrown tangerine, a start place for each new spot, the tests' cases.
 - **Every new mover is met with each of her tools in each of its states** (added 2026-11-30): her cry, her dash, a
   thrown tangerine and a load, while it walks, stops at a door, turns, eats (the housekeeper "splits in two" when hit
   by a tangerine: she had been built twice; the map's build is to refuse a doubled id: §7f's first step).
+- **Every new thing is tried with her jumping on the deck below it** (added 2026-12-02): a hit test that asks only
+  whether she is under a thing's top reaches her through the floor (deck 7's painting on deck 6, then deck 7's tag
+  kids on deck 6 at 41 to 45 m). `docs/part-11-round-3/deck6-forward/jump_probe.py` jumps along a floor and lists
+  whatever hit her.
+- **A load walked past a mover in a test waits for the mover to come at her** (added 2026-12-02): `loads.pills`
+  hopped the rolling cup whichever way it rolled and failed one run in four, though the delivery never fails when
+  she waits (`docs/part-11-round-3/deck6-forward/pills_cup.py`: the mover set at twelve places of its round).
 
 **8. One play stop for the walk.** One message:
 
@@ -234,6 +247,10 @@ the merge and the push on the user's word.
 | 42 | A person named in a row from the data, not from the picture | (found by looking: the plan's fan with the foam finger was the man on the stool beside him) | A row that makes someone an obstacle names them from a picture of the place, their id read off the map after |
 | 43 | A measure's number repeated without looking at the place | (found by looking: 93 m was two gaps added across decks; half the boat walkway is behind its boats; the jogger's lap hid the promenade's gaps) | Each new walk of the measure is shot end to end and its gaps read against the picture before its numbers are used |
 | 44 | Layering that breaks the hull or a dim | "always check that the hull is not breached by anything, and that when we're on surrounding decks/areas, nothing breaches the dim" | After every change of layering: `tools/check_layers.py` on the decks round it; for pictures not built yet, each surrounding view shot without and with them and compared where they are (`docs/part-11-round-3/deck6_breach.py`): the deck as the control, the decks under and over, the outside route beside it, the outside view |
+| 45 | Floor that no walk covered | "Starting with the DJ's machine, and to the left/forward until the very end, the deck is completely empty! Doesn't the plan cover it at all?" | Part 2: the deck from its first metre to its last before its walk; a plan says a deck is covered only once every metre of it is a thing, a bare floor with its reason, or a gap to fill |
+| 46 | A mover's lane taken for filled floor | (found by looking: the robot waited at the bow end of its 35 m; the user met nothing in it) | A mover is counted where she meets it, not along its lane; a gentle ride is no obstacle |
+| 47 | A hit through the floor | (found by a sweep: deck 7's tag kids caught her on deck 6 as she jumped under them; the painting had done the same) | Part 7: every new thing tried with her jumping on the deck below it |
+| 48 | A test that passes by a mover's place in its round | (found by the routes' check: the pills' test hopped the cup whichever way it rolled) | Part 7: a load's test waits for the mover to come at her, and is run with the mover at every place of its round before it is trusted |
 
 **The table says what to look at, not what to change.** Where a thing plainly fails a row (feet off the floor, a head
 through a sign, a hop no take-off clears, a link that misses), it is mended before the user sees it. Where the row

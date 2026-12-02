@@ -3151,9 +3151,6 @@ def scenario_region2(b):
     b.teleport(exact_x(170), D6, "promenade")
     wait(0.4)
     ok &= check(js(b, f"{gull}.rise") == 0, "a gull sits on the rail")
-    # (On the way: two black ears in a porthole.)
-    b.hold("right", 1.6)
-    ok &= check("glimpse_window" in flags(b), "two black ears show in a porthole as she passes", flags(b))
     b.teleport(exact_x(174), D6, "promenade")
     wait(0.7)
     ok &= check(js(b, f"{gull}.rise") > 0.5, "and flies up as she comes near", js(b, f"{gull}.rise"))
@@ -3320,7 +3317,7 @@ def scenario_region2(b):
 def enter_region3(b):
     """A save at region 3's door: regions 1 and 2 done (the Deck card, the Library's door ajar)."""
     b.open("?reset&play")
-    b.eval("(P => { ['bb1', 'lunch', 'bb_lift', 'bb2', 'riv_prom', 'glimpse1', 'glimpse_window'].forEach(f => P.setFlag(f));"
+    b.eval("(P => { ['bb1', 'lunch', 'bb_lift', 'bb2', 'riv_prom', 'glimpse1'].forEach(f => P.setFlag(f));"
            " P.open('cards', 'deck'); P.open('regions', 2); P.open('regions', 3); })(window.__ship.progress)")
     b.eval("window.__ship.cats.filter(c => c.flag === 'bb1' || c.flag === 'bb2').forEach(c => { c.gone = true; c.away = true; c.sprite.setVisible(false); })")
     wait(0.2)
@@ -3330,7 +3327,7 @@ def enter_region4(b):
     """A save at region 4's door: regions 1-3 done (the Deck and Entertainment cards, the stage's
     beat), she has just come up the red trunk to deck 9."""
     b.open("?reset&play")
-    b.eval("(P => { ['bb1', 'lunch', 'bb_lift', 'bb2', 'riv_prom', 'glimpse1', 'glimpse_window', 'bb3', 'pills'].forEach(f => P.setFlag(f));"
+    b.eval("(P => { ['bb1', 'lunch', 'bb_lift', 'bb2', 'riv_prom', 'glimpse1', 'bb3', 'pills'].forEach(f => P.setFlag(f));"
            " P.open('cards', 'deck'); P.open('cards', 'ent'); [2, 3, 4].forEach(r => P.open('regions', r)); })(window.__ship.progress)")
     b.eval("window.__ship.cats.filter(c => ['bb1', 'bb2', 'bb3'].includes(c.flag)).forEach(c => { c.gone = true; c.away = true; c.sprite.setVisible(false); })")
     b.eval("window.__ship.world.refresh()")
@@ -3390,7 +3387,7 @@ def scenario_region3__pills_spill(b):
     the bottle spills with no error (the vacuum's hit had no height, and the spill's sound threw every frame), and it is
     back on his shelf, hers to take again."""
     S = "window.__ship"
-    b.open("?play&reset&did=bb1,lunch,bb_lift,bb2,riv_prom,glimpse1,glimpse_window,bb3")
+    b.open("?play&reset&did=bb1,lunch,bb_lift,bb2,riv_prom,glimpse1,bb3")
     cabin = room(b, "smcabin")
     b.teleport(cabin["x0"] + 174, D4, "smcabin")
     b.tap("e")
@@ -4527,7 +4524,7 @@ def enter_region5(b):
     """A save at region 5's door: regions 1-4 done (three cards, the crawl), she has just dropped
     out of the duct's far grille into deck 8's forward corridor."""
     b.open("?reset&play")
-    b.eval("(P => { ['bb1', 'lunch', 'bb_lift', 'bb2', 'riv_prom', 'glimpse1', 'glimpse_window', 'bb3', 'pills', 'cart_free', 'steward',"
+    b.eval("(P => { ['bb1', 'lunch', 'bb_lift', 'bb2', 'riv_prom', 'glimpse1', 'bb3', 'pills', 'cart_free', 'steward',"
            " 'photo', 'bb4', 'cart_linen', 'duct'].forEach(f => P.setFlag(f));"
            " ['deck', 'ent', 'hk'].forEach(c => P.open('cards', c)); [2, 3, 4, 5].forEach(r => P.open('regions', r)); })(window.__ship.progress)")
     b.eval("window.__ship.cats.filter(c => ['bb1', 'bb2', 'bb3', 'bb4'].includes(c.flag)).forEach(c => { c.gone = true; c.away = true; c.sprite.setVisible(false); })")
@@ -7240,7 +7237,7 @@ def scenario_sound(b):
         b.eval(f"{S}.toggle()")
     # Every effect the code names is one that exists.
     names = set(sum(b.eval(f"Object.values({S}.groups)"), []))
-    api = {"at", "listen", "ambience", "toggle", "unlock", "render", "counts", "log", "groups", "layers", "demos", "muted",
+    api = {"at", "listen", "speaker", "ambience", "toggle", "unlock", "render", "counts", "log", "groups", "layers", "demos", "muted",
            "enabled", "running", "hold"}
     used = {}
     for path in (ROOT / "src").rglob("*.js"):
@@ -8750,7 +8747,7 @@ def scenario_loads__pills(b):
     the hatch: stood on, it drops her into the galley, pills and all, no scare)."""
     S = MS
     b.open("?reset&play")
-    b.eval("(P => { ['bb1', 'lunch', 'bb_lift', 'bb2', 'riv_prom', 'glimpse1', 'glimpse_window', 'bb3'].forEach(f => P.setFlag(f));"
+    b.eval("(P => { ['bb1', 'lunch', 'bb_lift', 'bb2', 'riv_prom', 'glimpse1', 'bb3'].forEach(f => P.setFlag(f));"
            " P.open('cards', 'deck'); [2, 3].forEach(r => P.open('regions', r)); })(window.__ship.progress)")
     b.eval(f"{S}.cats.filter(c => ['bb1', 'bb2', 'bb3'].includes(c.flag)).forEach(c => {{ c.gone = true; c.away = true; c.sprite.setVisible(false); }})")
     b.eval(f"{S}.world.refresh()")

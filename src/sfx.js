@@ -7,7 +7,10 @@
 //                              ears are on (the user, 2026-11-28). For anything on a clock of its own.
 //   sfx.hold('whirr')          an effect held for as long as something runs (a motor while a key is
 //                              held): returns `{ stop() }`, which fades it out; `sfx.at(x, y).hold(...)` too
-//   sfx.listen(x, y, deckOf)   where her ears are (the ship scene, each frame), and a place's deck by its y
+//   sfx.listen(x, y, deckOf, route)  where her ears are (the ship scene, each frame), a place's deck by its y, and her
+//                              route: a sound out on the promenade's route is not heard inside the deck beside it, nor
+//                              one from inside out there (the user's D11, 2026-12-02); `sfx.at(x, y, route)` names a
+//                              sound's route, else it is the route of whoever is updated as it plays (`sfx.speaker`)
 //   sfx.ambience({ sea, ... }) how loud each layer of the ambience should be now (0 to 1)
 //   sfx.toggle()               mute on and off (M in the game), remembered in the browser
 //
@@ -27,7 +30,11 @@ let live = null;        // the page's context and its chain
 let off = null;         // an offline one, while a tool renders
 let cur = null;         // the effect being built: its context, where it goes, when it starts
 let nextPos = null;
-const ear = { x: 0, y: 0, set: false, deck: null, deckOf: null };
+const ear = { x: 0, y: 0, set: false, deck: null, deckOf: null, route: null };
+// (Whose route the sounds asked for now are from: the world sets it round each person's and each mover's update.)
+let speaking = null;
+// (The outside route, world.js's `OUTSIDE`: the promenade, the boat walkway, the balconies. Every other is inside.)
+const outdoors = route => route === 'promenade';
 const lastAt = {};
 const log = [], counts = {};
 // (What was played, not only asked for: out of earshot or on another deck it is asked and not played; for the tests.)
@@ -97,6 +104,9 @@ function play(name, args, held = false) {
             // through the floor, the user, 2026-11-28. A place of no deck, the funnel's top, by distance alone.)
             const deck = ear.deck !== null ? ear.deckOf(pos.y) : null;
             if (deck !== null && deck !== ear.deck) return held ? NONE : undefined;
+            // (Nor through the ship's side: the promenade and the deck inside it share their floor; the user's D11, 2026-12-02,
+            // "When on the promenade, I hear the sounds from the inside of the deck 6. This cannot happen. Vice versa as well.")
+            if (pos.route && ear.route && outdoors(pos.route) !== outdoors(ear.route)) return held ? NONE : undefined;
             dx = pos.x - ear.x;
             const d = Math.hypot(dx, (pos.y - ear.y) * SOUND.deckWeight);
             level = d <= SOUND.near ? 1 : 1 - (d - SOUND.near) / (SOUND.far - SOUND.near);
@@ -803,16 +813,20 @@ export const sfx = {
     unlock: () => audio(),
     // (Only for an effect whose first argument is its length in seconds.)
     hold: (name, ...args) => play(name, args, true),
-    at(x, y) {
-        nextPos = { x, y };
+    at(x, y, route = speaking) {
+        nextPos = { x, y, route };
         return sfx;
     },
-    listen(x, y, deckOf = null) {
+    speaker(route) {
+        speaking = route ?? null;
+    },
+    listen(x, y, deckOf = null, route = null) {
         ear.x = x;
         ear.y = y;
         ear.set = true;
         ear.deckOf = deckOf;
         ear.deck = deckOf ? deckOf(y) ?? null : null;
+        ear.route = route;
     },
     ambience,
     get muted() {
