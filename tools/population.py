@@ -299,7 +299,7 @@ ITEMS = {
     "keep_snack": ("store", 173, "keep:cat:snack", None, 40, "thing:snack-tube"),
     # (His massage gun was here, on the gym's rowing machine; since 2026-11-22 the spa's masseur gives it to her after her
     # massage, the user's: `amb_masseur`, src/world/spa.js.)
-    "keep_car": (7, 57.85, "keep:cat:car", None, 26, "thing:rc-car"),
+    "keep_car": (7, 57.85 - 2 / 48, "keep:cat:car", None, 26, "thing:rc-car"),   # (2 px forward since 2026-12-02: his robot car's feathers clear of the post)
     # Hers: the bookmark in its book on the stripped bed of the cabin being cleaned (deck 9), and her plant
     # on the maid's cabin's windowsill (deck 6): swapped from the plan's places, the cabin on deck 9 being
     # an inside one with no window (the user); the sill is reached with E from the bed, not the floor (`from`:

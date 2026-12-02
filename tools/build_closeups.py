@@ -29,13 +29,13 @@ OUT = ROOT / "assets" / "sprites"
 # (His navy t-shirt (13) and its logo too, the photo's own inks (the user, 2026-11-21): on the palette the navy went
 # purple and the lilac a grey green.)
 # (The grip socks, made again 2026-11-25, the user's choice of seven with white nubs under the soles: tries/socks/.)
-OWN_COLOURS = {"binocular-view", "tourist-map", "ball", "sardines", "tshirt", "sleepmask", "handheld", "pick", "socks", "massage", "plant", "pad", "feather"}   # (his feather toy, from his photo: its white feathers; the gun: its blacks fell on two colours; her Albuca: its pot went red; her massage pad)
+OWN_COLOURS = {"binocular-view", "tourist-map", "ball", "sardines", "tshirt", "sleepmask", "handheld", "pick", "socks", "massage", "plant", "pad", "feather", "car"}   # (his robot car and his feather toy, from his photos; his feather toy, from his photo: its white feathers; the gun: its blacks fell on two colours; her Albuca: its pot went red; her massage pad)
 # (Deck 6's binoculars on the promenade's sill (13): the view through them, generated 2026-12-01 in its own colours.)
 # Not close-ups: the t-shirt's logo alone, built and the user's own edit of it (`tools/draw_tshirt_logo.py`).
 NOT_CLOSEUPS = {"tshirt-logo", "tshirt-logo-by-hand", "pad-by-hand"}
-# Colours changed after the palette, as in tools/build_things.py: the car's rubbery wheels to the
-# palette's brightest cyans (the user: "two big rubbery cyan wheels").
-RECOLOUR = {"car": {"0b8a8f": "0eaf9b", "0b5e65": "0b8a8f"},
+# Colours changed after the palette, as in tools/build_things.py. (The old car's rubbery wheels went to the palette's
+# brightest cyans here until 2026-12-02; his own car from the user's photo keeps its own colours.)
+RECOLOUR = {
             # The parasol came maroon: the world parasol's red and white (`parasol-closed`).
             "parasol": {"ae2334": "e83b3b", "6e2727": "ae2334", "966c6c": "c7dcd0", "fdcbb0": "ffffff",
                         "f68181": "ffffff"}}

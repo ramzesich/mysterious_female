@@ -47,7 +47,7 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
          # snack tube, massage gun and remote-controlled car; her massage pad (her diary until 2026-11-28); her plant, an Albuca bracteata since
          # 2026-11-28 (the user's), its pot as wide as the sapling's was. (Her bookmark in its book is kept finished,
          # mended by hand: its cat head.)
-         "snack-tube": 6, "massage-gun": 16, "rc-car": 10, "massage-pad": 6, "plant-pot": 15,
+         "snack-tube": 6, "massage-gun": 16, "rc-car": 18, "massage-pad": 6, "plant-pot": 15,
          # Her other pickups (2026-11-20, part of 2.1): the grip socks, the stage manager's pills.
          "grip-socks": 10, "pills-bottle": 12,
          # Bumbot's collar bell (4), lying on the promenade's deck once the gull has dropped it: its
@@ -116,8 +116,7 @@ RECOLOUR = {
                        "fdcbb0": "ffffff", "9babb2": "ffffff"},
     # Sweden's blue and yellow came out a dull violet and an olive on the palette.
     "flag-se": {"484a77": "4d65b4", "8fd3ff": "4d65b4", "d5e04b": "f9c22b", "a2a947": "f9c22b"},
-    # The car's two rubbery wheels came a dull teal on the palette: its brightest cyans (the user: "cyan").
-    "rc-car": {"0b8a8f": "0eaf9b", "0b5e65": "0b8a8f"},
+    # (The old car's two rubbery wheels went to the palette's brightest cyans here until 2026-12-02.)
 }
 # Rows taken out of a piece (its own rows, top to bottom, after trimming) rather than shrinking it,
 # which would blur its stripes: the old lady's parasol came as long as she is tall, open and furled.
@@ -167,7 +166,7 @@ OWN_COLOURS |= {"pillow-pair"}
 WHEEL = {f"cheese-wheel-{i:02d}" for i in range(16)}
 OWN_COLOURS |= WHEEL
 OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}
-OWN_COLOURS |= {"feather-toy"}     # (Bumbot's own, from his photo: white feathers go green on the palette, 2026-12-02)
+OWN_COLOURS |= {"feather-toy", "rc-car"}     # (Bumbot's own, from his photos (his robot car 18 px high, the user's choice of three): white feathers go green on the palette, 2026-12-02)
 OWN_COLOURS |= {"guitar-amp", "guitar-cable"}     # (deck 6's Windjammer, the guitarist's, 2026-12-01)
 OWN_COLOURS |= {"garment-rail", "garment-rail-clothes", "skateboard", "pj-pillow", "power-board"}     # (deck 4's fill, 43 and 48, 2026-11-30)     # (`rc-car` is Bumbot's own toy car, a thing to find)
 # Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02), generated at their size and approved as

@@ -6283,3 +6283,15 @@ The user: "We're moving forward with the plan that the Design session added/exte
   (the user).
 - Checked: `deck4`, `keeps` pass; `check_overlaps` 0; the builders gave back the committed atlases before the change and
   only `keep_feather` changed in `maps/world.json`.
+
+## The collectibles made again: 4, Bumbot's robot car (2026-12-02, branch `refine`)
+
+- From the user's new photo `bumbot_6` (a robot cat toy: a white body, a grey ribbed panel with a turquoise button, one big
+  turquoise wheel, a wand with pastel feathers); `bumbot_5`, the cat sticks, is the snack's (3).
+- Cut out onto green (the white body against the white wall by its outline), three redraws; the pro one taken as generated
+  (the user: "Pro"; I had offered to enlarge its wheel to the photo's). 8 generations.
+- In the world on Entourage's air hockey table: 18 px high (the user's choice of 16, 18, 20), in its own colours, 2 px
+  forward so its feathers clear the post; the old wheels' recolour gone. Its glint at the top right corner, as usual.
+- A server for the user's play: `tools/serve.py 8001` from `refine` (the user: "There's no server").
+- Checked: `keeps` passes, `check_overlaps` 0; the built pictures equal the approved ones; only `keep_car` changed in
+  `maps/world.json`.
