@@ -29,7 +29,7 @@ OUT = ROOT / "assets" / "sprites"
 # (His navy t-shirt (13) and its logo too, the photo's own inks (the user, 2026-11-21): on the palette the navy went
 # purple and the lilac a grey green.)
 # (The grip socks, made again 2026-11-25, the user's choice of seven with white nubs under the soles: tries/socks/.)
-OWN_COLOURS = {"binocular-view", "tourist-map", "ball", "sardines", "tshirt", "sleepmask", "handheld", "pick", "socks", "massage", "plant", "pad", "feather", "car"}   # (his robot car and his feather toy, from his photos; his feather toy, from his photo: its white feathers; the gun: its blacks fell on two colours; her Albuca: its pot went red; her massage pad)
+OWN_COLOURS = {"binocular-view", "tourist-map", "ball", "sardines", "tshirt", "sleepmask", "handheld", "pick", "socks", "massage", "plant", "pad", "feather", "car", "bell"}   # (his owl toy (the bell's frame, 5), from his photo: the pro redraw as generated; his robot car and his feather toy, from his photos; his feather toy, from his photo: its white feathers; the gun: its blacks fell on two colours; her Albuca: its pot went red; her massage pad)
 # (Deck 6's binoculars on the promenade's sill (13): the view through them, generated 2026-12-01 in its own colours.)
 # Not close-ups: the t-shirt's logo alone, built and the user's own edit of it (`tools/draw_tshirt_logo.py`).
 NOT_CLOSEUPS = {"tshirt-logo", "tshirt-logo-by-hand", "pad-by-hand"}

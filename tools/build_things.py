@@ -51,11 +51,11 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
          "snack-tube": 6, "massage-gun": 16, "rc-car": 18, "massage-pad": 6, "plant-pot": 15,
          # Her other pickups (2026-11-20, part of 2.1): the grip socks, the stage manager's pills.
          "grip-socks": 10, "pills-bottle": 12,
-         # Bumbot's collar bell (4), lying on the promenade's deck once the gull has dropped it: its
-         # close-up shrunk, 14 px wide (the user, 2026-11-20). (The gull holding it, `gull-bell-*`, is
-         # the game's own gull frames with the collar drawn in by hand at this size: shrunk, the
-         # generated collar read as nothing; `gull-bell/README.md`.)
-         "collar-bell": 11,
+         # Bumbot's owl toy (5; his collar bell until 2026-12-02, `collar-bell` by name), lying on the promenade's
+         # deck once the gull has dropped it: its close-up shrunk by majority, 14 px tall (the user's size of three). (The
+         # gull holding it, `gull-bell-*`, is the game's own gull frames with the owl at 10 px hanging from the beak:
+         # `gull-bell/owl.py`, its README.)
+         "collar-bell": 14,
          # The promenade's wall lights (deck 6, ten along it; the bell's gull on one): a round caged
          # bulkhead light and an oval one, a little bigger than life (the user chose 3 and 4, size B,
          # 2026-11-20; `lamps/README.md`).
@@ -167,7 +167,7 @@ OWN_COLOURS |= {"pillow-pair"}
 WHEEL = {f"cheese-wheel-{i:02d}" for i in range(16)}
 OWN_COLOURS |= WHEEL
 OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}
-OWN_COLOURS |= {"feather-toy", "rc-car", "tennis-ball"}     # (Bumbot's own, from his photos (his robot car 18 px high, the user's choice of three; his rattle ball, `tennis-ball` by name): white feathers go green on the palette, 2026-12-02)
+OWN_COLOURS |= {"feather-toy", "rc-car", "tennis-ball", "collar-bell", "gull-bell-perched", "gull-bell-up", "gull-bell-down"}     # (Bumbot's own, from his photos (his robot car 18 px high, the user's choice of three; his rattle ball, `tennis-ball` by name; his owl toy, `collar-bell` by name, and in the gull's beak: the gull's own pixels are on the palette already): white feathers go green on the palette, 2026-12-02)
 OWN_COLOURS |= {"guitar-amp", "guitar-cable"}     # (deck 6's Windjammer, the guitarist's, 2026-12-01)
 OWN_COLOURS |= {"garment-rail", "garment-rail-clothes", "skateboard", "pj-pillow", "power-board"}     # (deck 4's fill, 43 and 48, 2026-11-30)     # (`rc-car` is Bumbot's own toy car, a thing to find)
 # Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02), generated at their size and approved as

@@ -6309,3 +6309,21 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - The committed toss frames had held an older tennis ball than the world's; rebuilt now from the world's.
 - Checked: `deck4` and `keeps` pass; the built ball equals the approved A; the heads unchanged. Bumbot's bed seen close
   waits for the desk and the bed's redo.
+
+## The collectibles made again: 5, Bumbot's owl toy (2026-12-02, branch `refine`)
+
+- From the user's photo `bumbot_3` (a purple felt owl, yellow eyes in white rings, a felt beak, orange feet, a tuft of red,
+  green and yellow feathers), in the collar bell's place (the user: "We'll replace it with bumbot_3"): the gull on the
+  promenade's light holds it in its beak and drops it when a tangerine reaches it.
+- Cut out onto green by its saturation, the wall's grey between the feathers and the body taken out; three redraws; the pro
+  one taken as generated, its two red specks kept (the user: "3", then "Don't change it"). 8 generations (1 + 1 + 6).
+- In the world: 14 px tall on the deck, 10 px in the beak (the user's sizes of three each), shrunk by majority, in its own
+  colours, the gull's three frames composed by `assets/source/things/gull-bell/owl.py` (the owl hanging by its ear where
+  the ring hung, the beak over it). The build had put the beak's owl on the palette: the three frames kept in their own
+  colours. It falls growing from 10 to 14 px and lands with a soft thump, the existing `plop` (the user: "Soft thump"; the
+  `jingle` is left unused in `src/sfx.js`). Names in the code stay `bell`, `collar-bell`, `keep_bell`.
+- Lying on the deck it stands behind the promenade railing's lower bar, as the bell did (noted to the user, not changed).
+- Checked: `throw` and `keeps` pass; the built pictures equal the approved ones; recorded in the game
+  (`docs/collectibles/bell/`: the flap, the catch and the fall, lying, the close-up; no errors). Approved in the game.
+  Bumbot's bed seen close waits for the desk and the bed's redo.
+
