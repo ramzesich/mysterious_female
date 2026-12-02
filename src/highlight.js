@@ -485,6 +485,13 @@ export class Highlight {
         return (place ? place[3] : (L.decks[deck] ?? L.default)) / 100;
     }
 
+    // A deck's own wash level (the map's `washLevels`), whatever its places say.
+    deckLevel(y) {
+        const L = this.levels;
+        if (!L) return 0.2;
+        return (L.decks[Math.round(this.s.deckAt(y - 2))] ?? L.default) / 100;
+    }
+
     roomKey() {
         const s = this.s, r = s.route;
         if (r === 'cabin') return 'cabin-8206';
@@ -518,6 +525,9 @@ export class Highlight {
             } else {
                 mode = 'full'; wash = pic.box || inRoom ? this.wallOf(pic.room ?? this.roomKey()) : WALL;
                 k = pic.depth ?? (pic.box || inRoom ? ROOM_WASH : this.placeLevel(o.x, s.player.y));
+                // (A place in its props' own colours, wash 0, would leave nothing to pulse to: La Cucina's photo and
+                // Cagney's wedding cake pulse to their deck's own level instead; the user, 2026-12-02, "Both of them".)
+                if (!k) k = this.deckLevel(s.player.y);
             }
             const over = pic.box ? this.boxPicture(o, pic, mode, k, wash) : this.copy(o, wash);
             parts.push({ o, over, mode, k, frame, box: pic.box });

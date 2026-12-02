@@ -916,11 +916,14 @@ SOURCES = {
     # stairs, past the second vacuum and under the stage's swinging lamp. One bottle, off the shelf while she has it; on
     # the shelf only once near-catch 3 is over, as the pickup was (the user, 2026-11-26).
     "item_pills": ("smcabin", 174, "pills", "flag:bb3", [("thing:pills-bottle", 51)], None, "flag:pills", {"lift": True}),
-    "item_canister": ("coldroom", 150, "canister", None, [("thing:canister", 30)], "flag:kid_fed", "flag:refilled", {"lift": True}),
+    # (On the shelf only once it is hers to take, the kid fed: the user, 2026-12-02, "Place all of them there only when
+    # they are collectible".)
+    "item_canister": ("coldroom", 150, "canister", "flag:kid_fed", [("thing:canister", 30)], "flag:kid_fed", "flag:refilled", {"lift": True}),
     # Region 9: the wedding cake on its table by the pastry chef, hers to take once the planner
     # has shown what she wants, until the wedding has it.
-    # (On the round side table: its 21 px less 2, as everything on it, the user, 2026-11-22.)
-    "src_cake": (12, 167.75, "cake", "region:8", [("thing:wedding-cake", 19)], "flag:cake_asked", "flag:wedding"),
+    # (On the round side table: its 21 px less 2, as everything on it, the user, 2026-11-22. There only once it is hers to
+    # take, the planner having asked for it: the user, 2026-12-02, "Place all of them there only when they are collectible".)
+    "src_cake": (12, 167.75, "cake", "region:8&flag:cake_asked", [("thing:wedding-cake", 19)], "flag:cake_asked", "flag:wedding"),
     # The deliveries (plan-the-rest §5 3.2; `DELIVERIES`): each at its hallway's end by a lobby door, there from the start
     # until it is delivered (shown only once she had been through a lobby door, it "magically appears behind me": the
     # user, 2026-11-23). 1, the vase of flowers on its low table (the user's
@@ -1008,8 +1011,9 @@ SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "slot_lighting": ("lighting", 4
          # (The photo of the two of them at his table: on La Cucina's wall between its entrance and its first window,
          # once the table scene is done; it stood on his table and came at the same moment as his book, the user,
          # 2026-11-23: "I would leave only the book. The picture has to move somewhere else"; "La Cucina wall. I will
-         # also provide a photo for that"; "between the entrance and the first window".)
-         "slot_cucina": (5, 154.25, 52, "flag:table"),
+         # also provide a photo for that"; "between the entrance and the first window". Hung there from the start since
+         # 2026-12-02, the user: "Remove the flag logic from it. The picture always hangs there".)
+         "slot_cucina": (5, 154.25, 52),
          # On the wall of deck 8's first balcony of all, at the forward end of the row (the plan's
          # `slot_stern`: the stern's terraces are out of sight behind its plating).
          "slot_balcony": ("b8", 74.9, 62)}

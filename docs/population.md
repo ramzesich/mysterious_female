@@ -139,7 +139,7 @@ A framed picture; E opens it full screen; the picture is the user's (§6.4).
 | `slot_stern` | Deck 7's stern strip, 253, on the stern structure | A drop from deck 8's stern terrace; the socks to climb back |
 | `slot_chapel` | The chapel, on its wall | After the cake |
 | `slot_nook` | The reading nook's wall, over its table | All fourteen books, the odd book (her armchair at home, the user's photo) |
-| `slot_cucina` | La Cucina's wall, deck 5, 154.25 m, between its entrance and its first window | A perfect cone for him: the photo of the two of them at La Cucina's window table (the user's), up once the table scene is done (it stood on his table till 2026-11-23: "I would leave only the book") |
+| `slot_cucina` | La Cucina's wall, deck 5, 154.25 m, between its entrance and its first window | A perfect cone for him: the photo of the two of them at La Cucina's window table (the user's), on its wall from the start (since 2026-12-02, the user: "The picture always hangs there"; till then up once the table scene was done; it stood on his table till 2026-11-23: "I would leave only the book") |
 
 ### 2.5 The checkpoints (21 places, 25 as the game counts them)
 
@@ -779,7 +779,7 @@ lobby doors on 9 and 10 are the gold ones).
 | 150.3-158.8 (deck 6) | `haz_gallery` | The Photo Gallery's three browsers (§7f 11): the queue's passengers a day earlier, no plates, each to and fro over a stretch of their own (`roam`) | Bodies that hold her back; hop at a gap | `gallery_*` |
 | 162-180 | `haz_queue` | The buffet queue: six passengers with trays shuffling along the counter | `loop(162, 180, 0.4)` as a snake with a gap after every third; a full block that pushes her back; hop it at a gap | Shared bodies |
 | 176 | `tan_11_fruit` | The fruit counter | | |
-| 185 | `rdr_coldroom` + `room_coldroom` | The cold room (green): frost, shelves, `item_canister` (the ice cream mix, a heavy tray: no jumps at all) | `room`; E at the canister | Drawn by hand |
+| 185 | `rdr_coldroom` + `room_coldroom` | The cold room (green): frost, shelves, `item_canister` (the ice cream mix, a heavy tray: no jumps at all; on the shelf only once the kid is fed, 2026-12-02) | `room`; E at the canister | Drawn by hand |
 | 192 | `cp_garden` | The service door | Checkpoint | |
 
 **The aft lobby 194-202.** `blk_fans` on the flights 10-11 and 11-12.
@@ -795,7 +795,7 @@ are on the stairs).
 | 211 | `src_coffee` | The coffee machines | `source(coffee)`: a hot cup on a tray; a "keep it hot" meter, 50 s | A cup |
 | 213 | `src_icecream` | The soft serve machine | `machine`: hold E; perfect, stub or toppled; empty after the first cone until `item_canister` is poured in (E); a cone melts in 45 s; a cone is gull bait | The meter, three cones |
 | 213 | `sec_cone` | A cone for herself | `quirk(E)` with no errand open: she eats it where she stands | A clip |
-| 216 | `npc_husband` | Her husband at the first table, a cone in hand, looking at the wake | `static`; bubble (the canister) once the machine is empty; bubble (a cone) once it is refilled and the kid is fed; E with a perfect cone: `scn_table` (they eat together, `book_1` the first time; their photo is on La Cucina's wall after, `slot_cucina`), every time while he is at his table (2026-11-23); E with her hands empty: his wave before he is fed, **the kiss** after (he stands facing us, she steps up with her back to us, they embrace, hearts; he sits back down) | From the user's photo; sit, eat, wave, the moment. **2026-11-22:** his own character (`husband-raw/`), seated in the patio chair at 219.73 m, its near arm over him (`cover`), his far leg behind the table (`under`); `idle` built. **2026-11-23:** his `wave`, `laugh`, `give` (the book from his fist) and `eat` (a soft serve), all seated |
+| 216 | `npc_husband` | Her husband at the first table, a cone in hand, looking at the wake | `static`; bubble (the canister) once the machine is empty; bubble (a cone) once it is refilled and the kid is fed; E with a perfect cone: `scn_table` (they eat together, `book_1` the first time; their photo hangs on La Cucina's wall from the start since 2026-12-02, `slot_cucina`), every time while he is at his table (2026-11-23); E with her hands empty: his wave before he is fed, **the kiss** after (he stands facing us, she steps up with her back to us, they embrace, hearts; he sits back down) | From the user's photo; sit, eat, wave, the moment. **2026-11-22:** his own character (`husband-raw/`), seated in the patio chair at 219.73 m, its near arm over him (`cover`), his far leg behind the table (`under`); `idle` built. **2026-11-23:** his `wave`, `laugh`, `give` (the book from his fist) and `eat` (a soft serve), all seated |
 | 210-222 | the climb | The service station's roof (2 m), the first table's parasol top (2.6 m), a wall jump off deck 12's end wall at 220 onto the sun cover's low end at 222, up the cover to the aft terrace | The socks | Built cover |
 | 225, 235 | `gull_go` | Perched gulls | Dive at food within 4 m; a cone as bait; a swoop otherwise when she lingers | **As built (2026-11-23):** one, on the Great Outdoors' rail at 210.9 m (its forward end, away from the machine), over 210.6 to 219.2 m: it hangs 600 ms over where she will be, no shadow, then dives; with her cone it flies off the screen, is away 5 s and flies back to its rail (each leg placed by the clock: `FLIGHT` in `src/world/hazards.js`) |
 | 230-240 | `amb_tables_go` | Two tables of guests | | |
@@ -856,7 +856,7 @@ forward end, the ladder behind it up to the roof (the plan's "by Teppanyaki" mov
 base is solid and the stairway climbs its forward face, so the ladder must come up forward of it);
 `npc_engineer` stands at it (below); 166 `tan_12_cagneys`; 173 `src_cake`: Cagney's pass behind a crew
 door, `npc_pastrychef` (`static`, sighs when a cake is dropped), `source(cake)` once the planner has
-asked; `amb_cagneys` diners.
+asked (and on its table only from then: 2026-12-02; its delivery is made over in deck 12's fill step, plan-the-rest §7f row C); `amb_cagneys` diners.
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
@@ -1011,8 +1011,8 @@ Input locked unless said; each sets its save flag.
    **`scn_table`:** E at her husband with a perfect cone: she sits down across from him in the patio
    chair with her cone, they eat looking at the wake for 4 s (her cone his cone's look; the clips:
    `assets/source/her/sit-cone/`); he hands her `book_1` (*Atomic Habits*) from his fist; she gets up.
-   Their photo is on La Cucina's wall from then on (`slot_cucina`, deck 5; till 2026-11-23 a frame
-   that came on the table at the same moment as the book).
+   Their photo hangs on La Cucina's wall (`slot_cucina`, deck 5) from the start since 2026-12-02 (from this scene on
+   till then; till 2026-11-23 a frame that came on the table at the same moment as the book).
 8. **`scn_engineer`:** E at the technical door with the hot coffee: he drinks, hands her `book_9`, waves
    her up, unhooks the ladder's chain and goes back to his door. **`scn_horn`** (remade 2026-11-27,
    `docs/horn-remake-log.md`; `src/world/horn.js`, `HORN` in the config): E at the cord, nobody else on the top: the

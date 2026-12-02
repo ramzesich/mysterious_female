@@ -6552,3 +6552,20 @@ The user: "We're moving forward with the plan that the Design session added/exte
   offered to make the shrink deterministic if it shows.
 - Checked: `boot`, `keeps` pass; the bed's link (`?play&at=cabin&did=catch,home&books=5&keeps=bed`) walked. No
   generations. Both approved in the game ("The desk is approved", "Approved").
+
+## The pictures on the wall, 1: La Cucina's photo; things that pulse and things shown only when hers (2026-12-02, branch `refine`)
+
+- The user began the photo slots' round ("Let's do the pictures on the wall that we look at with E") with La Cucina's:
+  "Remove the flag logic from it. The picture always hangs there". `slot_cucina` has no condition (`tools/population.py`);
+  the table scene still sets `table` (his mask, t-shirt and handheld wait for it).
+- "It doesn't pulse": a full-colour thing pulses to the wash of the props round it, and La Cucina's are in their own colours
+  (0%, the user, 2026-11-26), so it pulsed between itself and itself. Of every usable thing in the three own-colour places
+  (La Cucina, Bliss, Cagney's) only Cagney's wedding cake was the same; "Both of them": a pulse that would be 0 goes to the
+  deck's own level (`deckLevel` in `src/highlight.js`), 20% on decks 5 and 12. Approved.
+- The cake then pulsed where E did nothing (hers only once the planner has asked). "Place all of them there only when they
+  are collectible": the cake (`region:8&flag:cake_asked`) and the ice cream canister (`flag:kid_fed`) are shown only then;
+  each appears far from where she is. The officer's lunch, the third tray of the kind, would pop in beside her as
+  near-catch 1 ends: asked, the user kept it on the pass from the start (their choice of 2026-11-24).
+- "Good enough for now. The cake delivery will be fixed when we're on that deck": marked in the fill plan (plan-the-rest
+  §7f, the whole ship's fill, deck 12, row C).
+- Checked: `region6`, `region9`, `loads`, `highlight` pass; the pulses recorded in the game. No generations.
