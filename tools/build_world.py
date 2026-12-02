@@ -309,9 +309,12 @@ def build_world():
     for gid, (where, at, up) in GULLS.items():
         x, y, route = spot(where, at)
         ents.append(dict(kind="gull", id=gid, x=x, y=y - up, route=route))
-    for sid, (where, at, up, *after) in SLOTS.items():
+    for sid, (where, at, up, *rest) in SLOTS.items():
         x, y, route = spot(where, at)
-        ents.append(dict(kind="slot", id=sid, x=x, y=y, route=route, dy=up, after=after[0] if after else ""))
+        # (A condition, and a dict of options: `art`, a picture standing on the floor instead of a small frame on the wall.)
+        after = next((r for r in rest if isinstance(r, str)), "")
+        opts = next((r for r in rest if isinstance(r, dict)), {})
+        ents.append(dict(kind="slot", id=sid, x=x, y=y, route=route, dy=up, after=after, **opts))
 
     for lid, (deck, m, flag, short, long, amp, period) in LIGHTS.items():
         ents.append(dict(kind="light", id=lid, x=B.exact_x(m), top=B.floor_y(deck) - 128, floor=B.floor_y(deck), route="inside",
@@ -510,6 +513,13 @@ def build_world():
     # end (as far as her picture can reach past her body), where the game cuts her picture.
     covers = []
     units = balcony_units()
+    # The balconies a slot's `stop` keeps her from crossing (deck, the balcony's forward x).
+    stopped = set()
+    for where, at, up, *rest in SLOTS.values():
+        opts = next((r for r in rest if isinstance(r, dict)), {})
+        if opts.get("stop") and isinstance(where, str) and where[0] == "b" and where[1:].isdigit():
+            d, sx = int(where[1:]), B.exact_x(at)
+            stopped |= {(d, u) for dd, u in units if dd == d and u <= sx < u + UNIT}
     # A laundry line: the partition nearest to it is folded open (no panel, no pole).
     lines = {}
     for lid, (deck, m) in LINES.items():
@@ -528,9 +538,17 @@ def build_world():
         # by its fin, which runs on up the slab where a partition stands over it.)
         has = lambda d, u: (d, u) in units
         fin = lambda d: has(d, ux) and (d, ux) not in lines
+        # (She climbs a partition holding it from both its sides: only where both decks the climb crosses have a
+        # balcony on each side of it; a row's first partition, nothing forward of it, is not climbed (the user,
+        # 2026-12-02: "we hold onto the partition from both of its sides"; "other similar partitions have to work/not
+        # work the same"). And a balcony stopped short of its forward partition by a thing on it, `stop` in SLOTS: no
+        # way up from it there, nor down onto it from the balcony above.)
+        both = lambda d: has(d, ux - UNIT)
         partitions.append(dict(x=ux + 3, y=y, deck=deck, fore=has(deck, ux - UNIT), aft=True,
-                               upFore=fin(deck + 1) and has(deck + 1, ux - UNIT), upAft=fin(deck + 1),
-                               downFore=fin(deck - 1) and has(deck - 1, ux - UNIT), downAft=fin(deck - 1)))
+                               upFore=fin(deck + 1) and both(deck) and both(deck + 1),
+                               upAft=fin(deck + 1) and both(deck) and both(deck + 1) and (deck, ux) not in stopped,
+                               downFore=fin(deck - 1) and both(deck) and both(deck - 1),
+                               downAft=fin(deck - 1) and both(deck) and both(deck - 1) and (deck - 1, ux) not in stopped))
         # A row's last balcony ends in the ship's wall.
         if (deck, ux + UNIT) not in units:
             walls.append(dict(x=ux + UNIT + 3, y0=y - 128, y1=y, w=6))

@@ -5554,7 +5554,7 @@ def scenario_region7(b):
     b.hold("left", 0.5)
     ok &= check(scared(b, "Whoops", 2.5), "a tray far from its door: ridden off as well", (b.state(), alert(b)))
     ok &= check(wait_js(b, "window.__ship.mode === 'play'", 8), "and back at a checkpoint", b.state())
-    # The first balcony of all: the framed picture.
+    # The first balcony of all: the painting on its easel.
     sl = js(b, f"(t => ({{ x: t.x, y: t.y }}))({W}.things.find(t => t.id === 'slot_balcony'))")
     b.teleport(sl["x"], D8, "promenade")
     wait(0.3)

@@ -1014,9 +1014,16 @@ SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "slot_lighting": ("lighting", 4
          # also provide a photo for that"; "between the entrance and the first window". Hung there from the start since
          # 2026-12-02, the user: "Remove the flag logic from it. The picture always hangs there".)
          "slot_cucina": (5, 154.25, 52),
-         # On the wall of deck 8's first balcony of all, at the forward end of the row (the plan's
-         # `slot_stern`: the stern's terraces are out of sight behind its plating).
-         "slot_balcony": ("b8", 74.9, 62)}
+         # On deck 8's first balcony of all, at the forward end of the row (the plan's `slot_stern`: the stern's
+         # terraces are out of sight behind its plating). A painting on an easel standing on the balcony's floor, behind
+         # its glass front, seen in profile, its face aft (the user, 2026-12-02: "a picture hung on the window is weird.
+         # Let's replace it with a painting on an easel"; their easel 3 of three, "where she stands in your screenshots").
+         # `up`: the canvas's middle, for the telescope's glint; `art`: the picture standing there in place of a frame;
+         # `stop`: she is stopped this many px aft of it, in front of it, as at her crew cabin's mirror (the user: "Make it
+         # work like the mirror in the crew cabin on deck 3. We cannot pass it, we're stopped in front of it"); so the
+         # balcony's forward partition has no way up from it nor down onto it (the aft one has both: "Can't we go up and
+         # down through the partition behind us?"). 20 px: at 14 "This is too close. Make her stop earlier. 4px earlier", then "2 more px earlier".)
+         "slot_balcony": ("b8", 74.1667, 45, {"art": "easel-profile", "stop": 20})}
 # The Photo Studio's flash (`haz_flash`): deck, from m, to m (between its softboxes), every s.
 FLASH = (6, 132.45, 134.75, 6)
 # Part 11's third round (17): every flash, the studio's first. Deck 5's: the photographer's session at the atrium

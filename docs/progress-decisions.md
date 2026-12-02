@@ -6569,3 +6569,25 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - "Good enough for now. The cake delivery will be fixed when we're on that deck": marked in the fill plan (plan-the-rest
   §7f, the whole ship's fill, deck 12, row C).
 - Checked: `region6`, `region9`, `loads`, `highlight` pass; the pulses recorded in the game. No generations.
+
+## The pictures on the wall, 2: deck 8's first balcony, a painting on an easel (2026-12-02, branch `refine`)
+
+- Asked how the funnel's telescope works (it looks at this slot), the user put its change in the fill plan (row T), then:
+  "a picture hung on the window is weird. Let's replace it with a painting on an easel, standing on that balcony ...
+  behind the balcony's side on the z-axis ... seen in profile ... E activates it in a regular picture-viewing way."
+  Removing the slot was weighed first: it is the only thing at the row's forward end ("Ok, we're not removing it").
+- The easel: the game's auction easel redrawn in strict profile (`edit_image_pro_flash`, three tries), the user's 3,
+  mirrored so the painting faces aft, "where she stands in your screenshots" (74.17 m); under her depth, so behind the
+  glass front, its legs through the glass as hers are (a first preview had painted the front over them).
+- The painting: three photos of the user's; "the sturgeon one has to be cut from the photo"; "Crop the fish. The sturgeon
+  should be painted swimming in the sea. Also its tail has to be completed": cut out, set in a plain sea with room for its
+  tail, painted by `edit_image_pro_flash`; the user's 1a. The rest kept ("maybe I'll use them later"), with what to mend.
+- "Make it work like the mirror in the crew cabin on deck 3. We cannot pass it": a route wall `stop` px aft of it (14,
+  then "4px earlier", "2 more px earlier": 20), E's reach the stop plus 4. That cut off the balcony's forward partition;
+  "Can't we go up and down through the partition behind us?" (yes), and "we hold onto the partition from both of its
+  sides ... other similar partitions have to work/not work the same": a partition is climbed only where both decks the
+  climb crosses have a balcony on each side of it (`tools/build_world.py`). It took two more moves, at deck 9's row's
+  forward end (65.5 m): up to deck 10, down from deck 10; each balcony keeps both at its next partition aft.
+- A start place `easel8`; its link needs `&cards=all` for the socks (first given without: "Cannot climb without the socks").
+- Checked: `region7` (the slot opened at the easel, the partitions climbed), `region8` (the telescope), `boot` pass. 35
+  generations. Approved ("Approved").

@@ -113,6 +113,7 @@ new one added there should be added here too.
 | `hall9a`: deck 9's aft hallway near its forward lobby door (delivery 3: the pillows on the laundry cart there) | <http://localhost:8000/?play&at=hall9a> |
 | `home`: the corridor, a few doors from cabin 8206 | <http://localhost:8000/?play&at=home&cards=all> |
 | `occupied8`: outside, on the balcony aft of the sunbather's (hold ← and press Space at the partition: she sees him from the rail and goes back, 24, no tangerine on her; `cards=all` for the grip socks) | <http://localhost:8000/?play&at=occupied8&cards=all> |
+| `easel8`: outside, on deck 8's first balcony, the forward end of its row: the painting on its easel just forward of her (E opens it, the sturgeon; `cards=all` for the grip socks, to climb at the aft partition) | <http://localhost:8000/?play&at=easel8&cards=all> |
 | `mask10`: outside, deck 10's first balcony, aft of its long lounger (his sleep mask on it after the table scene, 14) | <http://localhost:8000/?play&at=mask10&did=table> |
 
 ## Deck 9

@@ -1661,11 +1661,17 @@ export class World {
             case 'slot': {
                 // A photo slot (§6.1.11): a framed picture in a secret place; E opens it full screen.
                 this.library.textures();
-                // (its own picture small in a frame, where it has one: `thumb-<id>`; the gold frame with a heart otherwise)
-                const img = s.add.image(e.x, e.y - (e.dy ?? 56), s.textures.exists(`thumb-${e.id}`) ? `thumb-${e.id}` : 'photo-frame')
-                    .setDepth(depth + 0.01);
+                // (its own picture small in a frame, where it has one: `thumb-<id>`; the gold frame with a heart otherwise;
+                // or, `art`, a picture standing on the floor: deck 8's first balcony's painting on its easel, behind the
+                // balcony's glass front and her, the user, 2026-12-02)
+                const img = e.art
+                    ? s.add.image(e.x, e.y, e.art).setOrigin(0.5, 1).setDepth(s.DEPTH.player - 0.01)
+                    : s.add.image(e.x, e.y - (e.dy ?? 56), s.textures.exists(`thumb-${e.id}`) ? `thumb-${e.id}` : 'photo-frame')
+                        .setDepth(depth + 0.01);
+                // (`stop`: she is stopped in front of it, as at her crew cabin's mirror: a wall that far aft of it.)
+                if (e.stop) s.addRouteWall(e.x + e.stop, -1, e.y, e.route);
                 this.add([img]);
-                this.things.push({ ...e, items: [img], reach: 16, interact: () => {
+                this.things.push({ ...e, items: [img], reach: e.stop ? e.stop + 4 : 16, interact: () => {
                     this.cut(async () => {
                         if (!this.save.seen.includes(e.id)) sfx.secret();
                         await this.library.panel(`photo-${e.id}`);

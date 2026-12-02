@@ -137,6 +137,7 @@ A framed picture; E opens it full screen; the picture is the user's (§6.4).
 | `slot_lifeboat` | Inside the lifeboat at 143, standing on its bench aft (336 px in; 2026-11-25, the user's "I ❤ BAT YAM") | `room_lifeboat` |
 | `slot_lighting` | The lighting bridge's end, over the stage | `room_lighting` (red) |
 | `slot_stern` | Deck 7's stern strip, 253, on the stern structure | A drop from deck 8's stern terrace; the socks to climb back |
+| `slot_balcony` | Deck 8's first balcony of all, 74.17 m (the plan's `slot_stern` moved there) | **A painting on an easel** standing on the balcony's floor behind its glass front, seen in profile (2026-12-02; it was a small frame on the door's glass); she is stopped 20 px aft of it, as at her crew cabin's mirror; E opens the painting: the user's sturgeon swimming in the sea (`assets/source/photos/balcony/`) |
 | `slot_chapel` | The chapel, on its wall | After the cake |
 | `slot_nook` | The reading nook's wall, over its table | All fourteen books, the odd book (her armchair at home, the user's photo) |
 | `slot_cucina` | La Cucina's wall, deck 5, 154.25 m, between its entrance and its first window | A perfect cone for him: the photo of the two of them at La Cucina's window table (the user's), on its wall from the start (since 2026-12-02, the user: "The picture always hangs there"; till then up once the table scene was done; it stood on his table till 2026-11-23: "I would leave only the book") |
