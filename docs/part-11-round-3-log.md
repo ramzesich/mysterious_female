@@ -2068,6 +2068,16 @@ her cry wakes him, he starts, yawns, stands aside 3 s washed; a tangerine eaten 
   on the corridor (`r86_left_end.py`, `r86-left-end.png`): **A, his forward turn at 55.4 m** (his round 55.4 to 62.65 m,
   25.4 s there and back at 0.6 m/s). From forward she follows him aft behind the duvet's end and slips in once he is
   past his door (about 6 s before he is back at it). The user: "Approved".
-- **Open:** whether the cloth dragging behind him is stepped over freely or counts as him when she runs onto it.
-  Next: his figure (the cast's pro style, the look chosen), shown before anything else.
+- **The cloth dragging behind him:** "If he's moving slowly, like in the rough, then let her bounce off him at the
+  regular boundaries (relative to his body). Meaning, yes, she just runs over it. But I will see it in the game and who
+  knows what I decide".
+- **His figure** (`assets/source/people/sleepwalker-raw/README.md` has every job): "Make him a middle aged bald man.
+  Similar idea, yes. Give him some other pyjamas, they don't have to be all striped". Three tries at 61 px; "And are
+  those unhoppable? I'm not convinced, visually" (her feet at the top of her jump, 65 px, over his head): offered the
+  duvet piled high on his head or held up over it like a tent: **"1. Let's try this and see"**; the tries edited with
+  a heap (85 to 90 px): "I like the green pyjamas guy. But this thing on his head looks weird. Let's try to generate him
+  from scratch, explaining carefully to PixelLab what we want to achieve here"; two made afresh in try b's style:
+  **"h1"** (the plaid pyjamas, the duvet pulled over his bald head like a hood with a soft peak, its end on the floor
+  behind him; 70 px tall, 5 px over her jump's top; he is unhoppable by rule, `over` past his top). About 75 generations.
+  Next: his clips, one at a time, each shown first.
 
