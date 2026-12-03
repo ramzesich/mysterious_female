@@ -6823,4 +6823,9 @@ The user: "We're moving forward with the plan that the Design session added/exte
   cleared the raised dome's box 4 rows deep and drew it 4 px lower, leaving the dome's widest row's ends; the row is
   cleared too now. The builder reproduced every committed picture before the change; only `station-down.png` differs.
 - Tests: `region5`, `region6`, `region9`, `finale`, `boot`, the look-outs pass. Approved: "All approved".
+- Merged to `main` and pushed on the user's word ("Let's carefully merge to main and push"): a fast-forward to `ca05a141`
+  (`main` had nothing new since `546885ba`), with region 7's stale secret line mended first (the user: "Let's update that
+  too"). Before it: the builders reproduce the tree; `boot`, `finale`, `region4` to `region7`, `region9`, `stairs`, `lift`,
+  `deliveries`, `highlight` pass, but for `finale`'s gust check under four browsers (8 px of 12), which passes alone twice:
+  the check's own timing, offered, not changed.
 
