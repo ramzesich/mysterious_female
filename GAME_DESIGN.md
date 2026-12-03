@@ -1484,9 +1484,11 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   flights (the Sports Bar's crowd); the forward core's 11-12 flight (the wedding party in deck 12's
   forward lobby); the spa's door at 74 m (gold). **Lifted now:** the towel animals (midship 10-11).
 - **The ways on:** **region 7**, the balcony cabin on deck 9 or the boat walkway, with the socks;
-  **region 8**, a platforming run from the service station's roof over the first table's parasol to a
-  wall jump off deck 12's end wall onto the canvas sun cover's low end, then up its curve to deck 12's
-  aft terrace: the climb to the top deck starts at his machine.
+  **region 8**, with the socks, a wall jump up the canvas sun cover's aft post (233 m) onto its low end,
+  then up its curve to deck 12's aft edge (220 m) and over the aft terrace's rail: the climb to the top
+  deck starts at the Great Outdoors, by his machine. (Corrected 2026-12-03 to the game as built: the
+  run from the service station's roof over a parasol to a wall jump off deck 12's end wall was the
+  first plan.)
 - **Checkpoints:** the gym's crew door (the forward lobby, 80 m); the Garden Café's service door (192 m).
 - **The book:** her husband's (above).
 - **Secrets:** **the hot tub** (E: she sits in it, steam rising, a relax idle); **the ice cream machine**
