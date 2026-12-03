@@ -287,31 +287,44 @@ export class World {
         // Region 5: an open cabin with the sea in its window. (The party's balloons, drawn here until 2026-11-28, are the
         // generated ones now, all of them alike: tools/build_balloons.py. Bumbot's paw prints, drawn here until
         // 2026-11-24, are gone: the user, "None of those looks like his prints. Let's drop the prints entirely.")
-        make('peek-sea', 34, 74, g => {
-            g.fillStyle(0x2e222f, 1).fillRect(0, 0, 34, 74);
-            g.fillStyle(0xece3cf, 1).fillRect(2, 2, 30, 72);
+        // (In the corridors' own cabin door frame since 2026-12-03, the user: "let's give it a normal door frame, as the other
+        // doors have": the washed door's frame (`door-cabin-bg`, a 5 px ring: outline, gold surround, the dark line round the
+        // leaf) kept pixel for pixel, the room drawn in its opening (x 5 to 28, y 5 to 73), 1 px left of where it stood in
+        // the old dark box, its leaf swung in against the jamb in the cabin door's own washed tones.)
+        if (!s.textures.exists('peek-sea')) {
+            const fr = s.textures.getFrame('shipart', 'door-cabin-bg');
+            const tex = s.textures.createCanvas('peek-sea', 34, 74), ctx = tex.getContext();
+            ctx.drawImage(fr.source.image, fr.cutX, fr.cutY, fr.cutWidth, fr.cutHeight, 0, 0, 34, 74);
+            const X0 = 5, X1 = 29, Y0 = 5, Y1 = 74;
             // (Inside a room, washed 30% toward the wall, as the knitting lady's: the user, 2026-11-18,
             // "Let's make its interior more washed out colors, like we usually do".)
-            const wash = c => {
-                const w = 0xece3cf, k = 0.3, ch = sh => Math.round(((c >> sh) & 255) * (1 - k) + ((w >> sh) & 255) * k);
+            const wash = (c, k) => {
+                const w = 0xece3cf, ch = sh => Math.round(((c >> sh) & 255) * (1 - k) + ((w >> sh) & 255) * k);
                 return (ch(16) << 16) | (ch(8) << 8) | ch(0);
             };
-            const fill = c => g.fillStyle(wash(c), 1);
-            fill(0x7f708a).fillRect(7, 9, 24, 2);
-            fill(0xcd683d).fillRect(10, 12, 20, 28);
-            fill(0x8fd3ff).fillRect(12, 14, 16, 24);
-            fill(0x4d9be6).fillRect(12, 27, 16, 11);
-            fill(0xffffff).fillRect(12, 26, 16, 1).fillRect(15, 17, 6, 2).fillRect(14, 31, 4, 1).fillRect(21, 34, 5, 1);
-            fill(0x7f708a).fillRect(8, 11, 3, 31).fillRect(29, 11, 3, 31);
-            fill(0x9e4539).fillRect(8, 66, 24, 6);
-            fill(0xffffff).fillRect(8, 52, 24, 14);
-            fill(0xc7dcd0).fillRect(8, 59, 24, 1);
-            fill(0x0b5e65).fillRect(15, 52, 8, 14);
-            g.fillStyle(0x9babb2, 1).fillRect(2, 72, 30, 2);
-            // The door's leaf, swung in against the wall.
-            g.fillStyle(0x9e4539, 1).fillRect(2, 2, 5, 70);
-            g.fillStyle(0xcd683d, 1).fillRect(3, 3, 3, 68);
-        });
+            const rect = (c, x, y, w, h, k = 0.3) => {
+                const ax = Math.max(X0, x - 1), bx = Math.min(X1, x - 1 + w), ay = Math.max(Y0, y), by = Math.min(Y1, y + h);
+                if (bx <= ax || by <= ay) return;
+                ctx.fillStyle = '#' + wash(c, k).toString(16).padStart(6, '0');
+                ctx.fillRect(ax, ay, bx - ax, by - ay);
+            };
+            rect(0xece3cf, 0, 0, 40, 80, 0);
+            rect(0x7f708a, 7, 9, 24, 2);
+            rect(0xcd683d, 10, 12, 20, 28);
+            rect(0x8fd3ff, 12, 14, 16, 24);
+            rect(0x4d9be6, 12, 27, 16, 11);
+            for (const [x, y, w, h] of [[12, 26, 16, 1], [15, 17, 6, 2], [14, 31, 4, 1], [21, 34, 5, 1]]) rect(0xffffff, x, y, w, h);
+            rect(0x7f708a, 8, 11, 3, 31); rect(0x7f708a, 29, 11, 3, 31);
+            rect(0x9e4539, 8, 66, 24, 6);
+            rect(0xffffff, 8, 52, 24, 14);
+            rect(0xc7dcd0, 8, 59, 24, 1);
+            rect(0x0b5e65, 15, 52, 8, 14);
+            rect(0x9babb2, 2, 72, 32, 2, 0);
+            // The leaf, swung in against the jamb: the washed cabin door's edge and face.
+            ctx.fillStyle = '#b87b6c'; ctx.fillRect(5, 5, 3, 68);
+            ctx.fillStyle = '#d7926f'; ctx.fillRect(6, 6, 1, 66);
+            tex.refresh();
+        }
         make('hatch-lid', 28, 5, g => {
             g.fillStyle(0x2e222f, 1).fillRect(0, 0, 28, 5);
             g.fillStyle(0x9babb2, 1).fillRect(1, 1, 26, 3);
@@ -1605,14 +1618,7 @@ export class World {
                     }
                 }
                 this.add(items);
-                // (`shutHolding`: shut while she holds Bumbot, from the catch until home, the corridor's own shut door in its
-                // place, washed as theirs: the way home's, the user, 2026-12-03.)
-                if (e.shutHolding) {
-                    const shut = s.add.image(e.x, e.y, 'shipart', 'door-cabin-bg').setOrigin(0.5, 1).setDepth(D.decor + 0.1);
-                    this.add([shut]);
-                    this.things.push({ id: `${e.id}_shut`, x: e.x, y: e.y, route: e.route, items: [shut], after: 'flag:catch', until: 'flag:home' });
-                    this.things.push({ ...e, items, until: 'flag:catch&!flag:home' });
-                } else this.things.push({ ...e, items });
+                this.things.push({ ...e, items });
                 break;
             }
             case 'low': {
@@ -2742,8 +2748,9 @@ export class World {
         const s = this.scene, p = s.player, door = this.things.find(t => t.id === thing.door);
         if (!door || this.carry || s.holding || s.towel) return false;
         const meta = s.cache.json.get('her-meta');
-        // (The opening, past the leaf swung in: the picture's columns 7 to 31, rows 2 to 72.)
-        const x0 = door.x - 10, x1 = door.x + 14, top = door.y - 72, BED = 22;
+        // (The opening, past the leaf swung in: the picture's columns 8 to 28, from row 5, inside the cabin door's own frame
+        // since 2026-12-03; it was columns 7 to 31 from row 2 in the old dark box.)
+        const x0 = door.x - 9, x1 = door.x + 11, top = door.y - 69, BED = 22;
         const ghost = s.add.sprite(p.x, p.y, 'her').setOrigin(0.5, 1).setTint(0xece3cf).setTintMode(Phaser.TintModes.FILL).setAlpha(0.3).setVisible(false);
         this.add([ghost]);
         let inside = false;

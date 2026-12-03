@@ -414,9 +414,8 @@ def build_world():
                          reach=round(reach * 48), delay=delay, who=who))
     for did, (deck, m, who) in DND.items():
         ents.append(dict(kind="dnd", id=did, x=slot_x(deck, m), y=B.floor_y(deck), route="inside", who=who))
-    for oid, (deck, m, what, *opts) in OPENDOORS.items():
-        ents.append(dict(kind="opendoor", id=oid, x=slot_x(deck, m), y=B.floor_y(deck), route="inside", what=what,
-                         **{"shutHolding": True} if opts and opts[0].get("shut_holding") else {}))
+    for oid, (deck, m, what) in OPENDOORS.items():
+        ents.append(dict(kind="opendoor", id=oid, x=slot_x(deck, m), y=B.floor_y(deck), route="inside", what=what))
 
     # Region 1's decks filled (docs/plan-three-uses.md §4.2; src/world/movers.js).
     for rid, (deck, a, b, v, *opts) in ROLLERS.items():

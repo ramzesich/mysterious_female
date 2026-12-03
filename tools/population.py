@@ -901,7 +901,7 @@ QUIRKS = {
     "sec_cat_look": (7, 140.0, "still:1.5", "idle-look", 1700, dict(reach=16)),
     # An open cabin, the sea in its window: E, she steps in and bounces on its bed
     # (the user, 2026-11-18: standing still there played only her look-around, and "nothing happened").
-    "sec_peek_sea": (8, 55.27, "E", "bed-joy", 0, dict(reach=20, gag="bed", door="amb_peek_sea")),
+    "sec_peek_sea": (10, 139.604, "E", "bed-joy", 0, dict(reach=20, gag="bed", door="amb_peek_sea")),
     # The restrooms' hand dryer (deck 12, the user, 2026-11-24): E switches it on, its roar and a puff of warm air under
     # its nozzle for its `ms`; she is not held. (Its reach kept clear of the mirror's, 14 to 42, and the door's, 54 to 86.)
     "sec_dryer": ("restroom", 49, "E", None, 2400, dict(reach=5, gag="dryer", nozzle=48)),
@@ -1245,10 +1245,11 @@ LOWS = {"haz_fort_9": ("adjoin", 236, 300, "@fort"),
 # --- Region 5's own things (docs/population.md, deck 8 forward) --------------------------------------
 # Cabin doors standing open, each in a cabin door's place: id: (deck, m, what shows: "party" the
 # door with the balloons (`amb_party`), "sea" a made-up cabin with the sea in its window
-# (`amb_peek_sea`); options: `shut_holding`, shut while she holds Bumbot, the corridor's own shut door in its place).
-# (The sea cabin's door shut on the way home: off it, the user, 2026-12-03: "This door has to be shut (only when we're
-# with Bumbot in our hands)".)
-OPENDOORS = {"amb_party": (8, 72, "party"), "amb_peek_sea": (8, 56, "sea", {"shut_holding": True})}
+# (`amb_peek_sea`)).
+# (The sea cabin moved from deck 8 forward (56 m), a few doors from cabin 8206, to deck 10 midships, the emptiest stretch
+# of the hallways (131.6 to 143.6 m): the user, 2026-12-03, "Here it is very close to our own cabin 8206"; their door
+# there is a shut one again, and the rule that shut it while she held Bumbot went with the move.)
+OPENDOORS = {"amb_party": (8, 72, "party"), "amb_peek_sea": (10, 139.6, "sea")}
 
 # Where Bumbot shows from the balcony cabin's balcony (`bb_glimpse_balcony`): the deck her balcony
 # is on, the cabin's door (m). He sits on the top of its aft partition, and is gone up to the next deck.

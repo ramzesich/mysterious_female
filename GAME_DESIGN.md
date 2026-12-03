@@ -1890,8 +1890,11 @@ The plan keeps it so: the windscreen stops the jump, and the hatch is the only w
   What stops her at 1 and 3 is a wall that holds only while she holds him; the wedding guests are in her way, so
   in full colour, in front of the lift's frame; the photographer and the lady, not in her way, at half their
   place's wash (deck 8's 35% too strong: the user's choice of four), as the party's birthday girl now is all game.
-  The cabin standing open with the sea in its window, on deck 8's corridor (56 m), is shut while she holds him
-  (the user: "This door has to be shut (only when we're with Bumbot in our hands)").
+  The cabin standing open with the sea in its window, on deck 8's corridor (56 m), was first shut while she held
+  him; then **moved (Decided 2026-12-03)** to deck 10 midships, the door at 139.6 m, the emptiest stretch of the
+  hallways (the user: "Here it is very close to our own cabin 8206"; of three free spots, deck 10), in the corridors'
+  own cabin door frame ("let's give it a normal door frame, as the other doors have"); deck 8's door there is an
+  ordinary shut one, always, and the rule for her with Bumbot went with the move.
   And at the tip of the bow, while she holds him (only then), the forward rail is a wall to the sky: she
   cannot hop over it into the sea (the user's; a fall there had sent her back to her last checkpoint, him
   in her arms, far off the way home).
@@ -2716,7 +2719,8 @@ Nothing blocks the start of the build. These get settled along the way:
       Playtest `region4`
 - [x] **Step 5, region 5: deck 8 forward** (done 2026-11-13, branch `the-build`): out of the
       duct's grille (it hangs open in the ceiling after; ~~paw prints lead to the lobby's door~~, dropped 2026-11-24); the
-      birthday party's door with its balloons and music; an open cabin with the sea in its window;
+      birthday party's door with its balloons and music; an open cabin with the sea in its window
+      (moved to deck 10 midships, 139.6 m, 2026-12-03);
       cabin 8206: a checkpoint, the fifth book on the bed (standing still on the bed with it she
       sits and reads it there), the basket's tangerines; the swan's cart; the forward stairs on up
       to deck 11. Playtest `region5`

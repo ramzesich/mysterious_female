@@ -6789,3 +6789,23 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Tests: `finale`, `boot`, `stairs`, `lift`, `region5`, `region9`, `deliveries`, `highlight` pass. The recording
   `home-blocks.gif` walks the whole way meeting each block. Approved: "Great, approved!" Not merged into main.
 
+## The sea cabin moved to deck 10, in a cabin door's frame (2026-12-03, branch `refine`)
+
+- The user: "I wish to move this enterable cabin where she bounces to some other deck. Here it is very close to our own
+  cabin 8206. Maybe, deck 5, aft?" Deck 5's aft half has no cabins (shore excursions to the Seven Seas: a strip shown);
+  the corridor measure's emptiest cabin corridors offered; the user: "Deck 9 or 10: we have to consult the plan". The
+  plan (`docs/plan-the-rest.md`, the third round's rows 51, 63, 25/64, 65, 66, S) and the built things laid side by
+  side; three free spots shown as strips (deck 10 139.6 m, deck 9 155.6 m, deck 9 227.6 m); rendered in place at deck 9
+  and deck 10; the user: "Deck 10".
+- And: "if we're moving the cabin, then the one on the deck 8 is just shut always. The rule about her with Bumbot
+  regarding the cabin should be removed": `shutHolding`/`shut_holding` and their `finale` checks out; deck 8's 56 m slot
+  is the corridor's own shut door again.
+- "let's give it a normal door frame, as the other doors have": `peek-sea` drawn on the washed cabin door's own frame
+  (`door-cabin-bg`, kept pixel for pixel, its opening x 5 to 28, y 5 to 73), the room in it 1 px left of where it stood,
+  its leaf against the jamb in the door's washed tones; her cut while she bounces matched to the new opening (columns 8
+  to 28 from row 5; it had been the old box's, 7 to 31 from row 2).
+- `region5`'s sea-cabin checks go to deck 10. `region5`, `region7`, `finale`, `boot`, `highlight` pass; overlaps none.
+  Approved ("Approved").
+- Not changed (the Implementation session's document): the plan's row 52 names "the sea-view cabin's door at 55.3 m"
+  beside deck 8's conga line; that door is now a shut one.
+

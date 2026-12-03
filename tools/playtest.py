@@ -4661,17 +4661,17 @@ def scenario_region5(b):
     # The lobby's door opens from the corridor.
     ok &= check(use_door(b, 8, 74, -1), "the lobby's door opens from the corridor")
     # The cabin with the sea in its window: E, in, and a bounce on its bed, seen
-    # through the door (2026-11-18).
+    # through the door (2026-11-18; on deck 10 midships since 2026-12-03, the user's).
     sx = js(b, f"{thing('amb_peek_sea')}.x")
-    b.teleport(sx + 16, D8)
+    b.teleport(sx + 16, D10)
     wait(2.5)
     ok &= check(b.state()["mode"] == "play", "standing at the open cabin does nothing by itself", b.state())
     b.tap("e")
     wait(1.3)
     b.shot("region5-sea")
-    ok &= check(b.state()["mode"] == "scripted" and b.eval("window.__ship.player.isCropped") and b.state()["y"] < D8 - 15,
+    ok &= check(b.state()["mode"] == "scripted" and b.eval("window.__ship.player.isCropped") and b.state()["y"] < D10 - 15,
                 "E: she is in, bouncing on its bed, seen only through the door", b.state())
-    ok &= check(wait_js(b, "window.__ship.mode === 'play'", 6) and b.state()["y"] == D8 and not b.eval("window.__ship.player.isCropped"),
+    ok &= check(wait_js(b, "window.__ship.mode === 'play'", 6) and b.state()["y"] == D10 and not b.eval("window.__ship.player.isCropped"),
                 "and back out in the corridor", b.state())
     ok &= check("sec_peek_sea" in save_list(b, "seen"), "a find of hers", save_list(b, "seen"))
     # Her own cabin: a checkpoint at its door; the basket; the fifth book on the bed, read there.
@@ -7207,9 +7207,6 @@ def scenario_finale(b):
     b.eval("(s => { const d = s.bulkheads.find(d => d.id === 'part-door-8-74'); if (!s.save.opened.includes(d.id)) s.save.opened.push(d.id); s.propOpen(d); })(window.__ship)")
     s = hold_until(b, "left", lambda s: s["x"] < exact_x(73.5), 4)
     ok &= check(s["x"] < exact_x(73.5) and s["y"] == D8, "  and forward, to her corridor, is open", s)
-    sea = lambda tid: b.eval(f"(id => {{ const t = {W}.things.find(t => t.id === id); return !!t && {W}.shown(t) && t.items[0].visible; }})('{tid}')")
-    ok &= check(sea("amb_peek_sea_shut") and not sea("amb_peek_sea"), "the sea cabin's door is shut while she holds him",
-                (sea("amb_peek_sea_shut"), sea("amb_peek_sea")))
     # The game closed and opened again on the way home: still evening, he is still in her arms.
     b.open("?play")
     wait(1.2)
@@ -7254,8 +7251,6 @@ def scenario_finale(b):
                 "Bumbot sleeps on the bed; her husband stays on the sofa, his table empty")
     ok &= check(not b.eval(f"{W}.things.find(t => t.id === 'haz_fort_7').items[0].visible"), "the kids' fort still down for the night")
     ok &= check(all(placed(p) for p in own), "those she helped are still at their own places", [(p, placed(p)) for p in own])
-    ok &= check(sea("amb_peek_sea") and not sea("amb_peek_sea_shut"), "  and open again once she is home",
-                (sea("amb_peek_sea"), sea("amb_peek_sea_shut")))
     # E by him from the floor: a purr, and the bed seen close (§4 2.4, the user's); on the bed E is her reading.
     # (Book 5 still lies on the bed in this run, by him: the first E takes it, as in play.)
     cat = b.eval(f"{S}.bedCat.x")
