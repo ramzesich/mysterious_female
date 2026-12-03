@@ -236,6 +236,11 @@ HER = {
         # calmer of two tries (walk-a: the template's own, its head dipping once a cycle). Its
         # planted foot rolls back about 4.4 px a frame; a foot comes down on frames 3 and 7.
         "walk": [(f"walk-b-calm/{i}.png", "feet") for i in range(8)],
+        # At a pool's rim without the Gdańsk winter swimmers' badge (the user, 2026-12-03: "she probes the water with her
+        # leg and goes: Brrrr"): her toe to the water and back, into her `shiver` (`pool-probe/`, its cut.py). Its frames
+        # are 92 rows, 8 under the floor for the toe in the water: row 91 on the cell's bottom, her feet 8 rows up, and the
+        # game draws it 8 px lower (`PROBE.under` in src/config.js). Last, so no frame of hers before it is renumbered.
+        "probe": [(f"pool-probe/probe/{i}.png", 91) for i in range(16)],
     },
     # The standing baseline: this frame's lowest pixel row is where the feet are in "keep" frames
     # of the same canvas size. Frames on another canvas use their own animation's lowest row.

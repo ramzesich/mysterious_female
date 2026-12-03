@@ -1,4 +1,4 @@
-import { PLAYER, BUMBOT, THROW, GAG_CELL, BOOKS, DESK_THINGS, BED_THINGS, SHRUG, QUIET, STAGE, SWIM } from '../config.js';
+import { PLAYER, BUMBOT, THROW, GAG_CELL, BOOKS, DESK_THINGS, BED_THINGS, SHRUG, PROBE, QUIET, STAGE, SWIM } from '../config.js';
 import { makeTextures } from '../textures.js';
 
 export class BootScene extends Phaser.Scene {
@@ -366,6 +366,8 @@ export class BootScene extends Phaser.Scene {
         if (meta.anims.hair) this.anims.create({ key: 'her-hair', frames: frames('hair'), frameRate: 8 });
         // Facing us, a shrug: a way she cannot go, a near-catch missed (SHRUG).
         if (meta.anims.shrug) this.anims.create({ key: 'her-shrug', frames: frames('shrug'), frameRate: SHRUG.fps });
+        // Her toe to a pool's water without the winter swimmers' badge (the ship scene's `coldProbe`).
+        if (meta.anims.probe) this.anims.create({ key: 'her-probe', frames: frames('probe'), frameRate: PROBE.fps });
         // At her husband's table: down into the patio chair with her cone, licking it, getting up after the book.
         if (meta.anims['sit-cone']) {
             this.anims.create({ key: 'her-sit-cone', frames: frames('sit-cone'), frameRate: 8 });

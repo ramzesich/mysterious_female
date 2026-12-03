@@ -530,6 +530,19 @@ venue's position along the ship. Use it whenever a position or proportion needs 
   the surface from where she breaks it, a short trail behind her while she moves; the stroke's splash sounds on the
   kick's frame. Generated from her old stroke's first frame (`assets/source/her/swim-rich/`, 12 generations); in the
   game `swimShow`, `swimY`, `swimRings` in the ship scene, `SWIM` in the config.
+  **Only with the Gdańsk winter swimmers' badge (Decided, the user, 2026-12-03: "giving her the option to swim when
+  having this badge. Without it, she probes the water with her leg and goes: Brrrr"; approved in play):** the badge
+  (the flag `morsow`) is earned by her first look through deck 6's binoculars (region 2), and is now a utility, a key
+  to the game's way: deck 11's first pool is on the only way to near-catch 5, so the binoculars are no longer optional.
+  Without it, walked up to a rim she stops just short of the water, her toe goes to it (a ring in the surface) and back,
+  and she shivers hugging herself, trembling, with "Brrrr!" and a chattering sound; pushing on, she is held there; she
+  probes again once she has stepped back or turned to the water with her back to it. Jumped in, a splash, she goes on
+  down to her shoulders in her fall and jumps straight back out onto the rim she came from, then the shiver and
+  "Brrrr!" there (the user's rounds: "she has to jump out, not swim out"; "Without the swim pose delay"; "deeper
+  still"; "Brrrr when she landed back, not in the flight"). Only her "Brrrr!": nothing tells where the badge is (the
+  user's choice), and no hint for swimming. `?cards=all` gives the badge. Her clip `probe` (PixMiniMax on a green copy
+  of the pool's rim, `assets/source/her/pool-probe/`, 4 generations); `PROBE` in the config; the ship scene's
+  `coldRim`, `coldProbe`, `coldWater`, `tremble`; `region6.cold`.
 - **Below deck 4 only deck 3's crew corridor is played** (Decided, the user, 2026-11-14: "a
   relatively small section of deck 3 where the game will now start", her crew cabin in it and
   "a service ladder (with the door) to the deck 4"). NCL's plan names one place on deck 3, the
@@ -1115,7 +1128,7 @@ opens full screen. Six places are fixed here (§6.1.11); the pictures come from 
 | Step | Region | What it covers | What opens it | The verb it gives | Bumbot |
 |---|---|---|---|---|---|
 | 1 | Lower ship | Decks 4 and 5, deck 3's crew corridor | The start, at her crew cabin's door on deck 3 | The dash | Eating the officer's lunch at the Seven Seas: near-catch 1 |
-| 2 | Atrium + promenade | Deck 6 from the bow to the Library, the promenade, the atrium on 6-7, the boat walkway's gate | The Deck card, on the midships crew trunk up into Bliss | | Rides the glass elevator up where she can't; in the Library, near-catch 2: asleep on the return trolley, he bolts through a roped-off door and leaves it open |
+| 2 | Atrium + promenade | Deck 6 from the bow to the Library, the promenade, the atrium on 6-7, the boat walkway's gate | The Deck card, on the midships crew trunk up into Bliss | Swimming: the Gdańsk winter swimmers' badge, at the promenade's binoculars (2026-12-03) | Rides the glass elevator up where she can't; in the Library, near-catch 2: asleep on the return trolley, he bolts through a roped-off door and leaves it open |
 | 3 | Showtime | The theatre, its balcony, deck 7 from Magnum's to the Arcade | The door he left open | | On stage in the spotlight: near-catch 3, the rival on the lamp, he up the fly rope |
 | 4 | Housekeeping | Deck 9 midships round the linen room, the atrium's walks and midship lobbies on 8-10 | The Entertainment card, on the crew trunk from Bliss up to deck 9 | Pushing carts, crawling | Asleep on the linen room's shelf: near-catch 4, into the vent, the cart's pillows scattered |
 | 5 | Deck 8 forward | Deck 8 forward of the atrium, cabin 8206 | The ventilation shaft from the linen room, dropping her past the corridor's shut door | | A glimpse: his tail up the forward stairs |

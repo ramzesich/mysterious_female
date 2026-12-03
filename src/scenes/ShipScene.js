@@ -1,4 +1,4 @@
-import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, FUNNEL_SMOKE } from '../config.js';
+import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE } from '../config.js';
 import { wire } from '../wire.js';
 import { Controls } from '../controls.js';
 import { scenario } from '../world/mishaps.js';
@@ -3395,6 +3395,10 @@ export class ShipScene extends Phaser.Scene {
         }
         // (The lunge carries her on the way she faces whether a way is held or not.)
         if (lunging && !dir && !aside) dir = p.flipX ? -1 : 1;
+        // (A pool's rim without the winter swimmers' badge: she stops short of the water, and probes it: `coldRim`.)
+        const rim = this.coldRim(dir, onFloor);
+        if (rim === 'probe') return;
+        if (rim) dir = 0;
         if (time < this.kickUntil) dir = this.kickDir;      // a wall kick carries her off the wall a moment
         // On wet tiles without the grip socks (src/world/hazards.js) she slides on the way she came.
         const slipping = onFloor && !!this.slipDir;
@@ -3440,7 +3444,8 @@ export class ShipScene extends Phaser.Scene {
                 this.world.say(t('say.meow'), 900, { from: 'bumbot' });
                 sfx.meow();
             }
-        } else if (pool) return this.enterPool(pool);
+        } else if (pool && !this.maySwim()) return this.coldWater(pool);
+        else if (pool) return this.enterPool(pool);
 
         if (!onFloor) {
             if (p.x < this.hullMinX || p.x > this.hullMaxX) {
@@ -3843,6 +3848,149 @@ export class ShipScene extends Phaser.Scene {
         sfx.splash();
         this.splash(p.x, pool.y);
         this.pose('swim');
+    }
+
+    // --- The pools without the Gdańsk winter swimmers' badge (PROBE; the user, 2026-12-03) -------------------------
+    // "giving her the option to swim when having this badge. Without it, she probes the water with her leg and goes:
+    // Brrrr". The badge is the flag `morsow` (her first look through deck 6's binoculars); `?cards=all` gives it, as it
+    // opens everything. Only "Brrrr!" over her head, nothing of where the badge is (the user's choice: no hint).
+
+    maySwim() {
+        return this.progress.flagSet('morsow');
+    }
+
+    // Walking up to a pool's rim without it: she stops `PROBE.at` px short of the water ('stop'), and the first time since
+    // she came to that rim, or turned to it from the water's way, her toe goes to the water ('probe': `coldProbe`). Held
+    // there she faces the water and is put back on the rim only once past it (put back every frame, she stood frozen
+    // with her back to the water after her jump out: the user, 2026-12-03, "she glitches"). Bumbot in her arms has his
+    // own rule (the water's, `updatePlay`); with a load she only stops.
+    coldRim(dir, onFloor) {
+        const p = this.player, way = dir || Math.sign(p.body.velocity.x);    // (a slide on after a key let go too)
+        if (!onFloor || !way || this.holding || this.maySwim()) return null;
+        if (this.coldAt && Math.abs(p.x - this.coldAt.x) > PROBE.rearm) this.coldAt = null;
+        for (const pool of this.pools) {
+            if (p.y > pool.y || p.y < pool.y - 8 || this.route !== 'inside') continue;     // on the floor round it
+            const side = way > 0 ? -1 : 1, edge = side < 0 ? pool.x0 - PROBE.at : pool.x1 + PROBE.at;
+            if (side < 0 ? p.x < edge - 2 || p.x >= pool.x0 : p.x > edge + 2 || p.x <= pool.x1) continue;
+            if (this.coldAt && dir && p.flipX === (side < 0)) this.coldAt = null;     // (her back was to the water)
+            if (side < 0 ? p.x > edge : p.x < edge) p.body.reset(edge, p.y);
+            else p.body.setVelocityX(0);
+            if (dir) p.setFlipX(side > 0);
+            if (this.coldAt || this.world.carry || !dir) return 'stop';
+            this.coldProbe(pool, side, edge);
+            return 'probe';
+        }
+        return null;
+    }
+
+    // Her toe to the water and back, then her shiver and "Brrrr!" (her clip `probe` keeps rows under the floor for the
+    // toe: drawn `PROBE.under` px lower; her shiver on her toes `PROBE.low` px lower: the user's word).
+    coldProbe(pool, side, x) {
+        const p = this.player, w = this.world;
+        this.coldAt = { x };
+        w.cut(async () => {
+            const y = p.y;
+            p.body.enable = false;
+            p.x = x;
+            p.setFlipX(side > 0);
+            p.y = y + PROBE.under;
+            this.herClip('her-probe');
+            let touched = false;
+            while (p.anims.currentAnim?.key === 'her-probe' && p.anims.isPlaying) {
+                if (!touched && p.anims.currentFrame.index - 1 >= PROBE.touch) {
+                    touched = true;
+                    sfx.splashSmall();
+                    this.toeRipple(x - side * PROBE.toe, pool.y);
+                }
+                await w.wait(16);
+            }
+            p.y = y + PROBE.low;
+            this.herClip('her-shiver');
+            sfx.brrr();
+            w.say(t('say.brrr'), PROBE.shiverMs);
+            await this.tremble(x);
+            p.y = y;
+            p.body.enable = true;
+            p.body.reset(x, y);
+            this.pose('stand');
+        });
+    }
+
+    // Jumped (or dropped) into a pool without it: a splash, and she jumps straight out onto the nearer rim (the one she
+    // jumped from: her jump carries her 110 px, the narrowest pool is 182), and shivers there with "Brrrr!".
+    coldWater(pool) {
+        const p = this.player, w = this.world, D = DEPTH;
+        if (w.carry) w.carryBox.spill(p.x - (p.flipX ? -1 : 1), true);   // her own doing, as into the water
+        const side = p.x - pool.x0 < pool.x1 - p.x ? -1 : 1;
+        const floor = pool.y - PROBE.lip, rimX = side < 0 ? pool.x0 - PROBE.at : pool.x1 + PROBE.at;
+        this.coldAt = { x: rimX };
+        w.cut(async () => {
+            p.body.setVelocity(0, 0);
+            p.body.enable = false;
+            // The splash and the jump straight out (the user, 2026-12-03: "she has to jump out, not swim out"; "It has to
+            // be the splash and the jump out. Without the swim pose delay"): in her fall she goes on down `dip` px into
+            // the water over `dipMs`, under its surface (it covers her legs), and springs back out onto the rim.
+            p.setDepth(D.swimmer);
+            sfx.splash();
+            this.splash(p.x, pool.y);
+            this.pose('fall');
+            const x0 = p.x, hopMs = PROBE.hopMs + Math.abs(rimX - x0) * PROBE.hopPerPx;
+            let t0 = this.time.now;
+            const yIn = p.y, yDip = pool.y + PROBE.dip;
+            while (this.time.now - t0 < PROBE.dipMs) {
+                const k = Math.min(1, (this.time.now - t0) / PROBE.dipMs);
+                p.y = yIn + (yDip - yIn) * k * (2 - k);
+                await w.wait(16);
+            }
+            // Out over the rim: up and across in an arc, her back to the water.
+            p.setFlipX(side < 0);
+            sfx.jump();
+            t0 = this.time.now;
+            const y0 = p.y;
+            while (this.time.now - t0 < hopMs) {
+                const k = Math.min(1, (this.time.now - t0) / hopMs);
+                p.x = x0 + (rimX - x0) * k;
+                p.y = y0 + (floor - y0) * k - PROBE.hopRise * 4 * k * (1 - k);
+                if (p.y < pool.y) p.setDepth(D.player);
+                this.pose(k < 0.5 ? 'rise' : 'fall');
+                await w.wait(16);
+            }
+            p.x = rimX;
+            p.y = floor + PROBE.low;
+            this.herClip('her-shiver');
+            // ("Brrrr!" once she has landed back on the rim, not in her flight: the user, 2026-12-03.)
+            sfx.brrr();
+            w.say(t('say.brrr'), PROBE.shiverMs);
+            await this.tremble(rimX);
+            p.y = floor;
+            p.body.enable = true;
+            p.body.reset(rimX, floor);
+            this.takeoffY = floor;
+            this.pose('stand');
+        });
+    }
+
+    // Her shiver trembles (the user, 2026-12-03: "when she goes Brrrr, make her shaking/trembling"): her picture a px to
+    // one side, back, to the other, back, a step every `trembleMs`, for `shiverMs`.
+    async tremble(x) {
+        const p = this.player, t0 = this.time.now, steps = [0, 1, 0, -1];
+        while (this.time.now - t0 < PROBE.shiverMs) {
+            p.x = x + steps[Math.floor((this.time.now - t0) / PROBE.trembleMs) % 4];
+            await this.world.wait(16);
+        }
+        p.x = x;
+    }
+
+    // A ring or two going out along the surface from where her toe touched it (as her swimming's rings).
+    toeRipple(x, y) {
+        const g = this.add.graphics().setDepth(DEPTH.poolWater + 0.02);
+        this.worldLayer.add(g);
+        const o = { k: 0 };
+        this.tweens.add({ targets: o, k: 1, duration: PROBE.rippleMs, onUpdate: () => {
+            g.clear();
+            const r = 2 + o.k * 10, w = 2 + Math.round(o.k * 2);
+            g.fillStyle(0xffffff, 0.85 * (1 - o.k)).fillRect(Math.round(x - r - w), Math.round(y), w, 1).fillRect(Math.round(x + r), Math.round(y), w, 1);
+        }, onComplete: () => g.destroy() });
     }
 
     // Her height in the water: lying in her stroke the waterline is at her shoulders; upright she kneels on the pool's

@@ -380,6 +380,12 @@ const her = {
     herCough: () => [0, 0.18].forEach((t, i) => { noise(0.08, { band: [1500, 900], q: 1, vol: 0.2 - i * 0.05, t, attack: 0.008 }); voice([[0, 560], [1, 440]], 0.07, 0.035, t); }),
     // Her sneeze, soaked (16, 11a, 11b): a little breath in, then the "choo".
     herSneeze: () => { voice([[0, 520], [1, 680]], 0.14, 0.04, 0, { lp: [[0, 900], [1, 1800]] }); noise(0.16, { hp: [2400, 3800], vol: 0.1, t: 0.18, attack: 0.008 }); voice([[0, 780], [1, 460]], 0.12, 0.05, 0.18); },
+    // Her "Brrrr!" at a pool's cold water, without the Gdańsk winter swimmers' badge (the user, 2026-12-03): her voice
+    // trilled fast through closed lips and falling, her teeth chattering under it.
+    brrr: () => {
+        tone(400, 0.75, { type: 'sawtooth', path: [[0, 400], [1, 300]], vol: 0.07, lp: [[0, 1100], [1, 700]], lq: 2.2, attack: 0.02, release: 0.25, trem: [24, 0.8], vib: [24, 8] });
+        [0.08, 0.17, 0.26, 0.35, 0.44, 0.53].forEach(t => noise(0.02, { band: 3000, q: 3, vol: 0.08, t }));
+    },
     // A fright: her yelp.
     scare: () => { tone(760, 0.11, { type: 'square', to: 1480, vol: 0.08, lp: 3400 }); tone(1480, 0.14, { type: 'square', to: 1000, vol: 0.07, t: 0.11, lp: 3400 }); },
     // Running off after one.
