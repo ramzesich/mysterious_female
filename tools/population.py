@@ -425,8 +425,8 @@ SWITCHES = {
 # Grip surfaces besides the balconies' partitions (which the builder adds): (route, m, deck its foot
 # stands on, px up to its foot, px up to its top, side she is on: -1 forward of it, 1 aft, 0 either).
 GRIPS = [
-    # The atrium's pillars, deck 5's floor to deck 10's walk.
-    ("inside", 86, 5, 0, 5 * 144, 0), ("inside", 98, 5, 0, 5 * 144, 0),
+    # (The atrium's two "pillars" at 86 and 98 m, deck 5's floor to deck 10's walk, were dropped on 2026-12-03, the
+    # user: no pillar was ever drawn at either, they were grips on bare wall.)
     # (The boat walkway's ways up to deck 8's balconies, its end walls and the white columns the
     # boats hang between, are added by the builder from the promenade's layout.)
     # The Great Outdoors' sun cover: its aft post, the climb up to deck 12 (region 8's way in).
