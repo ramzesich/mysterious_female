@@ -2318,6 +2318,13 @@ def scenario_golden(b):
     b.hold("up", 5.0)
     b.hold("right", 0.6)
     ok &= check(2 in save_list(b, "regions"), "with it, up the trunk to deck 6: region 2 opens", b.state())
+    # The Gdańsk winter swimmers' badge, by her first look through the promenade's binoculars: without it she does not
+    # swim (the user, 2026-12-03), and deck 11's first pool is on her way to near-catch 5.
+    assert region_at(6, 101.2, "promenade") in save_list(b, "regions"), "golden: the binoculars are not open yet"
+    b.teleport(x_of(101.2), floor_y(6), "promenade")
+    wait(0.4)
+    b.tap("e")
+    ok &= check(wait_flag(b, "morsow", 6), "the binoculars on the promenade: the winter swimmers' badge", flags(b))
     s = climb(b, "stairs-forward-5-6", 2.6)
     ok &= check(s["mode"] == "stairs", "and the forward stairs' rope is gone", s)
     # The Library's aft door stays shut until Bumbot bolts through it (near-catch 2).
@@ -4543,7 +4550,8 @@ def enter_region5(b):
 def enter_region6(b):
     """A save at region 6's door: regions 1-5 done, she has come up the forward stairs to deck 11."""
     enter_region5(b)
-    b.eval("(P => { P.open('regions', 6); })(window.__ship.progress)")
+    # (She has the winter swimmers' badge by now: deck 11's first pool is on her way, the user, 2026-12-03.)
+    b.eval("(P => { P.open('regions', 6); if (!P.save.flags.includes('morsow')) P.save.flags.push('morsow'); })(window.__ship.progress)")
     b.eval("window.__ship.world.refresh(); window.__ship.lockedUntil = 0; window.__ship.alert.setVisible(false)")
     b.teleport(exact_x(79.5), D11)
     wait(0.3)
@@ -9129,6 +9137,78 @@ def scenario_region3__lookout(b):
     wait(1.5)
     v = b.eval(f"[{S}.player.y, JSON.stringify({S}.world.lookOpen), {S}.shellAlpha[6], {S}.shellAlpha[7]]")
     ok &= check(v[0] == D6 and v[1] == "{}" and v[2] == 0 and v[3] == 1, "landed: the stage hers, deck 7 closed again", v)
+    return ok
+
+
+def scenario_region6__cold(b):
+    """The pools without the Gdańsk winter swimmers' badge (the user, 2026-12-03: "Without it, she probes the water with
+    her leg and goes: Brrrr"): walked up to a rim she stops short of the water, her toe to it, her shiver and "Brrrr!";
+    pushing on, no second probe until she has stepped back; jumped in, a splash and a jump straight back out onto the rim
+    she came from, never swimming, then turned to the water at once, a probe; with the badge she walks straight in and
+    swims."""
+    S, W = "window.__ship", "window.__ship.world"
+    b.open("?reset&play&at=pool")
+    wait(0.4)
+    pool = js(b, f"{W}.data.lido")["pools"][0]
+    rim = pool["x0"] - 8
+    anim = f"({S}.player.anims.currentAnim && {S}.player.anims.currentAnim.key)"
+    ok = check(not js(b, f"{S}.maySwim()"), "a new game: no badge, no swimming")
+    b.teleport(pool["x0"] - 70, D11)
+    wait(0.5)
+    b.key("right", True)
+    probe = wait_js(b, f"{anim} === 'her-probe'", 3)
+    s = b.state()
+    ok &= check(probe and s["x"] == rim and s["mode"] == "scripted", "at the rim she stops short of the water and probes it", s)
+    brrr = wait_js(b, f"{anim} === 'her-shiver' && {S}.alert.visible && {S}.alert.text === 'Brrrr!'", 3)
+    ok &= check(brrr, "then her shiver, and \"Brrrr!\" over her", js(b, f"[{anim}, {S}.alert.text]"))
+    s = hold_until(b, [], lambda s: s["mode"] == "play", 4)
+    wait(1.0)
+    s = b.state()
+    ok &= check(s["mode"] == "play" and s["x"] == rim and s["y"] == D11 and js(b, f"{anim}") != "her-probe",
+                "hers again on the rim, pushing on: held there, no second probe", (s, js(b, f"{anim}")))
+    b.key("right", False)
+    b.hold("left", 0.4)
+    b.key("right", True)
+    ok &= check(wait_js(b, f"{anim} === 'her-probe'", 3), "stepped back and come again: she probes again")
+    b.key("right", False)
+    hold_until(b, [], lambda s: s["mode"] == "play", 6)
+    # Jumped in: a splash, "Brrrr!", back out onto the rim she came from.
+    b.teleport(pool["x0"] - 60, D11)
+    wait(0.4)
+    b.key("right", True)
+    hold_until(b, [], lambda s: s["x"] > pool["x0"] - 30, 2)
+    b.tap("space")
+    went = wait_js(b, f"{S}.mode === 'scripted' && {S}.player.y > {D11 + 14}", 3)
+    b.key("right", False)
+    modes, early, landed = set(), False, False
+    end = now() + 6
+    while now() < end:
+        s = b.state()
+        modes.add(s["mode"])
+        said = js(b, f"{S}.alert.visible && {S}.alert.text === 'Brrrr!'")
+        on_rim = s["y"] in (D11, D11 + 1) and abs(s["x"] - rim) <= 1      # (her shiver 1 px low, trembling a px)
+        early |= bool(said and not on_rim)
+        landed |= bool(said and on_rim)
+        if s["mode"] == "play" and s["y"] == D11:
+            break
+        wait(0.05)
+    s = b.state()
+    ok &= check(went and "swim" not in modes and s["x"] == rim and s["y"] == D11 and s["mode"] == "play",
+                "jumped in: a splash, a jump straight back out onto the rim she came from, never swimming", (went, modes, s))
+    ok &= check(landed and not early, "\"Brrrr!\" once she has landed back on the rim, not in the water or the flight",
+                (landed, early))
+    # (Out of the water her back is to it: turned to it again, she probes; she stood frozen there, the user: "she glitches".)
+    b.key("right", True)
+    turned = wait_js(b, f"{anim} === 'her-probe' && !{S}.player.flipX", 2)
+    b.key("right", False)
+    ok &= check(turned and b.state()["x"] == rim, "and turned to the water at once from there: she faces it and probes", b.state())
+    # With the badge: straight in.
+    b.open("?reset&play&at=pool&did=morsow")
+    wait(0.4)
+    b.teleport(pool["x0"] - 70, D11)
+    wait(0.4)
+    s = hold_until(b, "right", lambda s: s["mode"] == "swim", 3)
+    ok &= check(s["mode"] == "swim", "with the badge she walks straight in and swims", s)
     return ok
 
 

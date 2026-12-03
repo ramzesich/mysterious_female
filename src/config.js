@@ -167,6 +167,22 @@ export const PASS = {
 // (`reader`: a ladder's card reader's middle from its middle, on the column it is fixed to: the user's D6, 2026-12-02.)
 export const LADDER = { fold: 72, slideMs: 280, reader: 12 };
 export const SHRUG = { fps: 14, againMs: 2500, flashMs: 600, glow: 0.55, signReach: 90 };
+// The pools without the Gdańsk winter swimmers' badge (the user, 2026-12-03: "giving her the option to swim when having
+// this badge. Without it, she probes the water with her leg and goes: Brrrr"; the badge is the flag `morsow`, from her
+// first look through deck 6's binoculars). Walked up to a rim she stops `at` px short of the water, her toe to it and
+// back (`her-probe`, `fps`; its frames keep `under` rows under the floor for the toe, so it is drawn that much lower; the
+// toe in the water from its frame `touch`), then she shivers, hugging herself, `shiverMs` with "Brrrr!" (`her-shiver`
+// drawn `low` px lower: on her toes in it, the user's word; trembling a px either way every `trembleMs`); probed again
+// once she has left the rim by `rearm` px, or turned to the water with her back to it. Jumped in, she splashes, goes
+// on down `dip` px into it in `dipMs` (the pools are 28 deep: her feet 2 px off the floor; "deeper still in that
+// same pose", the user), and jumps straight out onto the nearer rim (the one she jumped from: her jump carries her
+// 110 px, the narrowest pool is 182; "It has to be the splash and the jump out. Without the swim pose delay", the user),
+// and shivers there with "Brrrr!" ("when she landed back, not in the flight").
+// (`toe`: her toe's px ahead of her middle where it meets the water, a ring going out there over `rippleMs`; `lip`: the
+// floor round a pool over its water's surface; her jump out: `hopMs` and `hopPerPx` of the way, its arc `hopRise` over
+// the line from the surface to the rim.)
+export const PROBE = { at: 8, fps: 10, under: 8, touch: 4, toe: 27, rippleMs: 600, low: 1, shiverMs: 1500,
+    trembleMs: 25, rearm: 24, dip: 26, dipMs: 170, lip: 4, hopMs: 380, hopPerPx: 2.5, hopRise: 26 };
 
 // Cabin 8206's bed (§5.3, the user, 2026-11-06): standing still on it this long, she bounces on it
 // for joy, in place, hopping from one foot to the other, her arms waving up and down: one cycle

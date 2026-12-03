@@ -6651,3 +6651,29 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - On 83's roughs the user simplified his round (always back first, pushing with his legs, fast; turns at the ends) and
   laid out the cafe: the printer's desk a fourth station at the others' pitch, the fern taken out, then all four stations
   84 px apart and centred between the forward wall and the crew door. The girl at the middle desk moved with her chair.
+
+## The Gdańsk winter swimmers' badge a utility: no swimming without it (2026-12-03, branch `refine`)
+
+- The user: "I want to rethink the Gdanski Klub Morsow badge. Right now it sits together with the other utilities. So,
+  let's make it a utility as well ... giving her the option to swim when having this badge. Without it, she probes the
+  water with her leg and goes: Brrrr. Let's consider the implications." Weighed first: deck 11's first pool fills the
+  deck and is the only way to near-catch 5 (from aft, the second pool stands in the way), so the badge becomes a key and
+  the binoculars (an optional look in region 2, no glint) a must; the kids' pool and the drops into the pools come later.
+  The socks and the parasol are required too (deck 12's first way up; the finale's glide). The user: no glint at the
+  binoculars ("she doesn't pick up the binoculars").
+- Their answers: required; jumped in, "Splash, Brrrr, back out"; only "Brrrr!" over her, no thought of the badge; no
+  swimming hint.
+- Her probe: PixMiniMax on a green copy of the game's own rim (floor, rim tiles, water), from her stand to her
+  shiver's first frame, two tries (s27 used: the toe into the water; s11's hovered over the tiles), 4 generations;
+  set down 1 px where her planted foot stood a px up, then "When she stands on her toes, move her 1 px down" (probe
+  frame 15 and her shiver after it, here only), "These two frames: 1 px down" (13, 14). Approved. Built as her clip
+  `probe` (92 rows, the toe under the floor; drawn 8 px lower); the game ends it in her existing `shiver`.
+- In play: "When I jump into the pool, she has to jump out, not swim out"; "After she swims out and goes Brrrr, if I try
+  to enter the pool immediately from that same point, she glitches" (held at the rim every frame before she could turn,
+  her back to the water: now turning to the water is a fresh approach, and she is put back only when past the edge);
+  "It has to be the splash and the jump out. Without the swim pose delay"; "when she goes Brrrr, make her
+  shaking/trembling" (a px either way); "deeper still in that same pose", "the tremble a bit faster" (25 ms); "she has to
+  go Brrrr when she landed back, not in the flight". Walk-in approved, then the jump-in approved.
+- Tests: `region6.cold` new; `golden` takes the badge at the binoculars on its way; the region 6 save carries it (and
+  every later one). `boot`, `pool`, `golden`, `region6` (all cases), `region9` (all cases), `lang` pass; `sound` passes
+  alone (under six browsers its real-time footsteps counted 2 of 3); `tools/check_sound.py` all within bounds.
