@@ -257,7 +257,10 @@ def main():
             r, g, b, a = dp[xx, yy]
             if a:
                 dp[xx, yy] = (round(r * BUTTON_DARK), round(g * BUTTON_DARK), round(b * BUTTON_DARK), a)
-    down.paste((0, 0, 0, 0), (bx0, by0, bx1, by0 + BUTTON_DOWN))
+    # (Its first row down cleared too: the raised dome's widest row is there, and the lowered dome's top covers only its
+    # middle; its ends stayed as red pixels over the station's top, the user, 2026-12-03: "those red pixels need to be
+    # cleaned".)
+    down.paste((0, 0, 0, 0), (bx0, by0, bx1, by0 + BUTTON_DOWN + 1))
     down.alpha_composite(dome, (bx0, by0 + BUTTON_DOWN))
     wash(down, red).save(OUT / "station-down.png")
     lamp = Image.new("RGBA", (LAMP[2] - LAMP[0] + 4, LAMP[3] - LAMP[1] + 4), (0, 0, 0, 0))

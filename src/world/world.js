@@ -2751,7 +2751,8 @@ export class World {
         // (The opening, past the leaf swung in: the picture's columns 8 to 28, from row 5, inside the cabin door's own frame
         // since 2026-12-03; it was columns 7 to 31 from row 2 in the old dark box.)
         const x0 = door.x - 9, x1 = door.x + 11, top = door.y - 69, BED = 22;
-        const ghost = s.add.sprite(p.x, p.y, 'her').setOrigin(0.5, 1).setTint(0xece3cf).setTintMode(Phaser.TintModes.FILL).setAlpha(0.3).setVisible(false);
+        // (Her wash inside it, 15% toward the room's wall: it was the room's 30%, "too strong", the user's choice of five, 2026-12-03.)
+        const ghost = s.add.sprite(p.x, p.y, 'her').setOrigin(0.5, 1).setTint(0xece3cf).setTintMode(Phaser.TintModes.FILL).setAlpha(0.15).setVisible(false);
         this.add([ghost]);
         let inside = false;
         const cut = () => {

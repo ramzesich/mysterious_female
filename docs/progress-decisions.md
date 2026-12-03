@@ -6809,3 +6809,18 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Not changed (the Implementation session's document): the plan's row 52 names "the sea-view cabin's door at 55.3 m"
   beside deck 8's conga line; that door is now a shut one.
 
+## Deck 10's veil, the sea cabin's wash, the alarm button's red pixels (2026-12-03, branch `refine`)
+
+- The user: on deck 10 the deck above showed its outside through the dim; "not show what's above deck 10 at all. Just
+  for the deck 10. Dim, fading into black or something like that". Three drawn in the running game (a 24 px fade, a 64 px
+  fade, solid): only about 35 px of deck 11 is ever on screen over deck 10's ceiling, so the fades left the loungers' legs
+  showing. Built with a soft edge first; the user: "let's try solid the way you showed me on the screenshot": `DECK_VEIL`
+  (`decks: [10]`, no fade), a veil drawn with the decks' dim, shown while she is on deck 10 with all of her under its edge,
+  never while a look-out opens a deck. Up the bridge's hatch it went at once as her head passed; the user: "transition
+  from the black more gradually": it lifts by her height on the ladder (`climb` 64 px), gone as her head reaches the edge.
+- Her wash while she bounces in the sea cabin: the room's 30% "too strong"; five strengths shot; the user's "15".
+- The alarm station's pressed button (`station-down.png`) had red pixels at its corners: `tools/build_bridge.py`
+  cleared the raised dome's box 4 rows deep and drew it 4 px lower, leaving the dome's widest row's ends; the row is
+  cleared too now. The builder reproduced every committed picture before the change; only `station-down.png` differs.
+- Tests: `region5`, `region6`, `region9`, `finale`, `boot`, the look-outs pass. Approved: "All approved".
+

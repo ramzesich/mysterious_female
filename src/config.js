@@ -521,6 +521,15 @@ export const VERBS = {
 
 // With Bumbot in her arms, on the way home (§6.1.9): a calm walk, a lower jump; and nothing she
 // needs her hands for (ladders, trunks, the crawl, the dash, the parasol, E at things).
+// What is above a deck she is on, hidden instead of shown through the decks' dim (the user, 2026-12-03: on deck 10 the deck
+// above showed its outside through the dim; "not show what's above deck 10 at all. Just for the deck 10"; of a mock-up of
+// three, "let's try solid the way you showed me on the screenshot"): solid dark over everything above the deck's ceiling,
+// to the deck above's floor line; `up`, `down`: px of a fade into the dim over the deck above and the slab under its
+// floor, none.
+// `climb`: px of her climb up a ladder over which it lifts, by her height on it, gone as her head reaches its edge (the
+// bridge's hatch; the user: "when she climbs from the bridge, let's transition from the black more gradually").
+export const DECK_VEIL = { decks: [10], up: 0, down: 0, climb: 64 };
+
 export const HOLDING = {
     speed: 0.8,
     jump: 0.86,

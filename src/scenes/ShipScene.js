@@ -1,4 +1,4 @@
-import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE } from '../config.js';
+import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL } from '../config.js';
 import { wire } from '../wire.js';
 import { Controls } from '../controls.js';
 import { scenario } from '../world/mishaps.js';
@@ -481,7 +481,19 @@ export class ShipScene extends Phaser.Scene {
             p.gfx = panel().fillRect(p.x0, p.y0, p.x1 - p.x0, p.y1 - p.y0);
             p.dim = 1;
         }
-        this.deckDim = { outer, pieces, shown: 0 };
+        // The veils over what is above a deck (`DECK_VEIL`): one per deck, everything above its ceiling, its edge faded.
+        const veils = {};
+        for (const deck of DECK_VEIL.decks) {
+            const above = this.deckFloors[deck + 1];
+            if (above === undefined) continue;
+            const y = above * 16, a = y - DECK_VEIL.up, b = y + DECK_VEIL.down, X0 = left - far, X1 = right + far;
+            const g = this.add.graphics().setDepth(DEPTH.deckDim + 0.05).setAlpha(0).setVisible(false);
+            this.worldLayer.add(g);
+            g.fillStyle(0x0d0b14, 1).fillRect(X0, top - far, X1 - X0, a - (top - far));
+            if (b > a) g.fillGradientStyle(0x0d0b14, 0x0d0b14, 0x0d0b14, 0x0d0b14, 1, 1, 0, 0).fillRect(X0, a, X1 - X0, b - a);
+            veils[deck] = { g, bottom: b, shown: 0 };
+        }
+        this.deckDim = { outer, pieces, shown: 0, veils };
     }
 
     // Each frame, with the cut-away. Never over her: a piece she is in stays clear (she is drawn
@@ -513,6 +525,18 @@ export class ShipScene extends Phaser.Scene {
                 : hers ? 0 : Math.min(...c.keys.map(k => this.shellAlpha[k]));
             c.dim = smooth && !looked ? approach(c.dim, dim, dt * 8) : dim;
             c.gfx.setVisible(d.shown > 0 && c.dim > 0).setAlpha(d.shown * c.dim);
+        }
+        // The veil over what is above her deck, where that deck has one: only while all of her is under its edge (up a
+        // ladder or a hatch into the deck above, her head is never under it), and not while a look-out opens a deck.
+        for (const [deck, v] of Object.entries(d.veils ?? {})) {
+            // (Up a ladder it lifts by her height on it, over `climb` px, gone as her head reaches its edge, so that it never
+            // darkens her; elsewhere gone at once once her head is past it.)
+            const head = p.y - PLAYER.height, headIn = head <= v.bottom;
+            const want = Math.round(this.viewDeck ?? -1) === Number(deck) && !headIn
+                && !(this.world?.lookOpen && Object.values(this.world.lookOpen).some(Boolean)) ? 1 : 0;
+            v.shown = this.mode === 'ladder' && want ? Math.min(v.shown, Phaser.Math.Clamp((head - v.bottom) / DECK_VEIL.climb, 0, 1))
+                : headIn ? 0 : smooth ? approach(v.shown, want, dt * 6) : want;
+            v.g.setVisible(d.shown > 0 && v.shown > 0).setAlpha(d.shown * v.shown);
         }
     }
 

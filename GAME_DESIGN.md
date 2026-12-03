@@ -2670,6 +2670,11 @@ Nothing blocks the start of the build. These get settled along the way:
       other decks, sky, sea and the deck's end walls, as round a room; nothing dimmed out in the
       open. The bridge and the spa open with their decks for now (`LOCKED_PARTS` off). The picture
       by the spa's wall on deck 11 moved clear of its sign
+      **On deck 10, what is above it is not shown at all (Decided 2026-12-03, the user: "not show what's above deck 10
+      at all. Just for the deck 10"):** solid dark over everything above its ceiling while she is on it (deck 11's
+      outside had shown through the dim), from a mock-up of three, "solid"; up the bridge's hatch it lifts by her height
+      on the ladder ("transition from the black more gradually"), gone before it can cover her (`DECK_VEIL` in
+      `src/config.js`, the ship scene's `updateDeckDim`)
 - [x] **Step 0 of `docs/build-plan.md`, the skeleton** (done 2026-11-13, branch `the-build`): the
       locks (`src/progression.js`); the plan's world as data (`tools/population.py` →
       `maps/world.json` → `src/world/`): eighteen bare rooms behind doors, the outside route (the
