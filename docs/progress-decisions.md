@@ -6727,3 +6727,10 @@ The user: "We're moving forward with the plan that the Design session added/exte
   at his. A tangerine rolls by him (the user's "Nothing").
 - Rolling he bumps her as the housekeeper does, by his motion (`techroll`); at his stops he is washed and passable.
   About 80 generations.
+
+## 84: the jammed printer (2026-12-03, branch `fill-ship`)
+
+- The plan's toner cloud across her lane is not built: the user's own sequence instead. The printer jams 1.5 s before
+  the technician leaves his desk (its light blinking red, thin wisps of smoke), he rolls over and thumps it (a new clip
+  of his, 2 generations, mended by rule), its light goes green and the smoke stops, he rolls back. The smoke does
+  nothing to her; his moment sat at the printer is the thump now. A thud and a beep from the game's own effects.

@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). 83, the cafe's technician, BUILT and APPROVED (this file's last section); main's grip socks round merged in and 83 MERGED to `main` and pushed, `8ce44cb5`. Next: 84 to 87, the robot.**
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). 83, the cafe's technician, BUILT and APPROVED; main's grip socks round merged in and 83 MERGED to `main` and pushed, `8ce44cb5`. 84, the jammed printer and his thump, BUILT and APPROVED (this file's last section). Next: 85 to 87, the robot.**
 
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
@@ -1969,3 +1969,31 @@ surfer sits (her picture edited with him as the reference), set in the cafe's ow
   (`m1_floor_probe.py tech`; the one hit deck 5's paperwoman); seen from decks 7 and 5 and outside (`r83-layers.png`);
   `check_overlaps` 0; `boot`, `region2`, `highlight`, `mishaps`, `golden` pass. The people sheet 7,760 px of 8,192. The
   user, in the game: "Approved".
+
+### 84: the jammed printer and his thump (2026-12-03, the Implementation session, branch `fill-ship`)
+
+The plan's row (he thumps the printer; it coughs a black cloud across her lane for a second, gag 19) clashed with 83's
+approved moment at the printer ("Let him just sit there for a moment"): asked, **"He thumps it"**. The rough
+(`deck6/r84_rough.py`, flat shapes in the running game: two thumps, the red light, a cloud 50 px each way for 1.2 s).
+The user: **"Ok, the sequence is off. Let's do it like this: 1. The printer blinks its red light and starts to emit
+black smoke (but a little bit, neither dense, nor volumous) 2. The IT guy rolls over, thumps it 3. The printer shows
+green light, the smoke stops 4. The IT guys rolls back"**; the rough again: "Great! Now, the thump has to look good. The
+hand movement has to be consistent with its position, with how the guy is sitting there".
+
+- **The thump** (`assets/source/people/technician-raw/clips/thump/`): his pose at the printer (`knees-aft.png`) on a
+  green set 96 x 64 with the printer's desk (magenta, over him) and the printer (blue) as flat shapes of their game
+  pictures (`set.py`); PixMiniMax, 12 frames pinned back to the start, two tries (1 generation each: `thump-1`
+  `b996af11-92a4-45e7-b553-0d3edd9e9623`, `thump-2` `9f64db07-80eb-4879-bad0-3139d022019c`). Try 2: try 1's fist sank into
+  the paper tray. Mended by rule (`thump_fix.py`): the shapes and the generator's leftovers along the desk out, from the
+  seat down every frame frame 0's, the last frame the start exactly; a paste of frame 0's head into every frame gave two
+  heads and was dropped (his glasses read thinner in a few frames). Shown in place (`deck6/r84_thump.py`). "Approved".
+- **The smoke does nothing to her** (asked: "Nothing").
+- **In the game** (`src/world/tech.js`, `TECH` in the config): `sit` is now `thump` (13 frames at 15 a second, his fist on
+  the printer's top at frame 6); the printer jams `jam` 1.5 s before he swivels away from his desk: its own light pixel
+  (22 x 15 picture, at 19, 9) blinks red, a thin wisp of the soot's greys out of its top every 0.25 s, rising 16 px and
+  fading over 1.4 s; at his fist the map's printer shakes 0.15 s, a thud (`doorShut`) and a beep, its light green until
+  he is back at his desk. Drawn only while she is inside on deck 6, within 700 px. His round about 10.2 s.
+- **Checks:** recorded (`deck6/r84_play.py watch|pass`): the whole round; she walks past him at the smoking printer,
+  nothing. His bumps as before (`r83_play.py head`: 9a; `hop`: cleared). `boot`, `region2`, `highlight`, `mishaps`,
+  `sound` pass; nothing new hits her (no jump test under it). The people sheet 7,760 px of 8,192. The user, in the game:
+  "Approved".

@@ -451,12 +451,17 @@ export const OFFICER_LUNCH = {
 // Deck 6's Internet Cafe's technician (83; src/world/tech.js), his round on one clock (the user's, 2026-12-03): typing at
 // his desk `type` s (his fingers `typeFps` a second), the swivel (`turnFps`), the push (`pushFps`, the chair moved by the
 // clip's own `dx` so his feet stay on the floor), the glide back first at `speed` px a second (3 m/s, "a little faster"),
-// easing to a stop over `ease` s, his feet down (`feetFps`), the swivel to face the printer, `sit` s there ("Let him just
-// sit there for a moment, and then roll back"), back the same way to `past` px past his spot, his hands up (`liftFps`)
+// easing to a stop over `ease` s, his feet down (`feetFps`), the swivel to face the printer, his thump on it (84,
+// `thumpFps`, his fist on its top at frame `hit`), back the same way to `past` px past his spot, his hands up (`liftFps`)
 // and in over `slide` s. Rolling (the push and the glide) he is in her way; a hop clears him (`over` px, her feet).
+// The printer (84, the user's sequence): `jam` s before his swivel away from his desk it jams, its light blinking red
+// (`blinkMs`) and a thin wisp of smoke out of its top every `wispMs`, each rising `wispRise` px and fading over
+// `wispLife` ms; at his thump it shakes (`shakeMs`), its light goes green and stays so until he is back at his desk. The smoke does
+// nothing to her (the user: "Nothing").
 export const TECH = {
-    type: 3, typeFps: 8, turnFps: 25, pushFps: 25, feetFps: 16, liftFps: 14, sit: 1, slide: 0.32,
+    type: 3, typeFps: 8, turnFps: 25, pushFps: 25, feetFps: 16, liftFps: 14, thumpFps: 15, hit: 6, slide: 0.32,
     speed: 144, ease: 0.35, past: 18, dx: [0, 3, 9, 15, 18, 21], over: 44, reach: 10,
+    jam: 1.5, blinkMs: 200, wispMs: 250, wispLife: 1400, wispRise: 16, shakeMs: 150,
 };
 
 export const VIKING = {

@@ -49,3 +49,8 @@ About 76 generations so far.
   **At the printer's desk the whole desk is drawn again over him** (the user: "His entire sprite is obscured by the
   table, whenever the table is visible"), from his swivel to face it until his legs are out from under it; at his own
   desk `cafe-desk-under` as over the surfer. Rolling, he is drawn over the other stations.
+- **The thump at the printer** `clips/thump/` (row 84, APPROVED 2026-12-03): his pose at the printer (`knees-aft.png`)
+  on a green set 96 x 64 with the printer's desk (magenta) and the printer (blue) as flat shapes (`thump/set.py`);
+  PixMiniMax, 12 frames pinned back to the start: `thump-1` `b996af11-92a4-45e7-b553-0d3edd9e9623` (its fist in the paper
+  tray), **`thump-2` `9f64db07-80eb-4879-bad0-3139d022019c`**; `thump/thump_fix.py` (the shapes and leftovers out, from
+  the seat down frame 0's, the end exact) into `thump/frames/`; `thump/preview.py`. 2 generations. About 78 in all.
