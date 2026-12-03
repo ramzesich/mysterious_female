@@ -2054,6 +2054,20 @@ her cry wakes him, he starts, yawns, stands aside 3 s washed; a tangerine eaten 
      on the clock until he has come in at the door (yawning, washed); then he lies down and sleeps, she is free.
   5. His cabin's picture: **new, in the style of the nine redecorated guest cabins** (his bed unmade, a shelf by it
      with the alarm clock), shown to the user before it is placed.
-  All four questions answered. Next: the plan's whole, then the rough moving (his round, the turns at both ends, the
-  scene), before any art.
+  All four questions answered.
+- **The rough moving, APPROVED** (`deck6/r86_rough.py`, `r86-rough.gif`, `r86-rough-frames.png`; flat shapes on the
+  corridor's strip, `tools/walk.py strip 6 50 70 --name r86`): his round, the bounce from aft, a hop knocked back (her feet
+  65 px, his top 68), the cry, a tangerine rolling past, the cabin from forward. The user's corrections on it:
+  "The pillows are partly obscured by the door, they have to be moved left" (36 px forward of the door's middle);
+  "You yourself said that the duvet stops short of the glass door, but that's not what I see here" (the glass door's
+  frame measured in the picture at 63.96 m at the floor, not the map piece's 64.25 m: his aft turn at 62.65 m, the
+  cloth's end 6 px short of the frame once turned, `r86_rough_ends.py`, `r86-rough-ends.png`); "The pillow on top is
+  placed incorrectly. It has to touch the floor with its left end, and to lean on the pillow lying on the floor" (the
+  lying one 22 x 7, the other's foot on the floor forward of it, leaning on its top corner, `r86-rough-pillows.png`);
+  **"Stretch his route further to the left. The right end is approved. The pillows are approved"**, shown the choices
+  on the corridor (`r86_left_end.py`, `r86-left-end.png`): **A, his forward turn at 55.4 m** (his round 55.4 to 62.65 m,
+  25.4 s there and back at 0.6 m/s). From forward she follows him aft behind the duvet's end and slips in once he is
+  past his door (about 6 s before he is back at it). The user: "Approved".
+- **Open:** whether the cloth dragging behind him is stepped over freely or counts as him when she runs onto it.
+  Next: his figure (the cast's pro style, the look chosen), shown before anything else.
 
