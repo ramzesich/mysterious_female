@@ -1,0 +1,4 @@
+woman-b-1 (hold pose, edit_image_pro_flash seed 1) a5001169-651a-47a9-a462-71aa41146bde
+man-b-1 (hold pose, edit_image_pro_flash seed 1) fae3c33a-842b-43be-81a2-16b977423b6a
+clip-woman-b (bite, pixminimax 8, pinned) ee7b4c37-1e25-4c4e-bbda-278b343e1691
+clip-man-b (bite, pixminimax 8, pinned) a8e0a7ec-2bc4-4b29-b9a8-c9da493dc4d5

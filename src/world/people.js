@@ -19,8 +19,11 @@ const FISTS = {
     // (Deck 5's strollers, pacer, browsers at the posters and cleaner, deck 4's tourist: their `bite` made 2026-11-30 as
     // the porter's is, from a holding pose back to it, the user's approval; each hand traced frame by frame on a grid,
     // assets/source/people/tries-eat/, `hold/fists.json` there.)
-    atriumwoman: [[11, 32], [8, 38], [7, 44], [7, 46], [7, 46], [11, 36], [11, 32], [11, 32]],
-    railman: [[9, 33], [10, 40], [7, 46], [6, 47], [6, 47], [8, 44], [11, 37], [9, 33]],
+    // (The two made again on 2026-12-03, row 82: their new `bite`'s hand set on a grid, the trace having fallen on her
+    // arm and their foreheads: assets/source/people/couple6-remake/fists_by_hand.py.)
+    // (Then 1 px out and 1 px up in every frame, the user's.)
+    atriumwoman: [[9, 38], [10, 42], [9, 44], [6, 46], [6, 46], [6, 46], [8, 45], [10, 43]],
+    railman: [[9, 32], [11, 37], [11, 46], [7, 49], [7, 49], [8, 48], [12, 40], [10, 35]],
     res_pacer: [[9, 31], [10, 36], [10, 45], [7, 46], [6, 48], [10, 45], [12, 38], [9, 33]],
     line_a: [[11, 32], [10, 36], [9, 44], [7, 46], [6, 47], [9, 45], [11, 37], [11, 32]],
     line_b: [[13, 32], [14, 36], [10, 43], [7, 45], [8, 45], [12, 39], [15, 31], [13, 32]],
@@ -52,7 +55,7 @@ const BITE_AT = { atriumwoman: [3, 5], railman: [3, 5], res_pacer: [3, 5], line_
 // (The bitten pictures moved a little on some hands, px forward and down, by bite: the user, 2026-11-30: "Move the not
 // whole tangerine 1 px out (right) and 1 px up"; the man beside her: the half under his hand, lifted onto it.)
 const BITE_OFF = Object.fromEntries(['res_pacer', 'line_a', 'line_c', 'tourist'].map(w => [w, { 1: [1, -1], 2: [1, -1] }]));
-BITE_OFF.railman = { 2: [0, -3] };
+// (The rail couple's man had { 2: [0, -3] } until he was made again, 2026-12-03: his new hand holds the half where it lies.)
 // Whose hand the fruit is drawn over, covering the palm (the user, 2026-11-16: the steward's sat
 // behind his palm); the others' fingers close over it.
 const FRUIT_OVER = new Set(['paperboy', 'paperwoman', 'atriumwoman', 'railman', 'res_pacer', 'line_a', 'line_b', 'line_c', 'cleaner', 'tourist', 'maitre', 'agent',
@@ -141,7 +144,8 @@ export class People {
         if (def.serve && s.textures.exists('waiter-serve')) {
             const m = s.cache.json.get('waiter-serve-meta');
             p.serveMeta = m;
-            p.serveSprite = s.add.sprite(def.x, def.y, 'waiter-serve', 0).setDepth(depth).setVisible(false);
+            // (His clip at a table and the plate it leaves stand as he does, `dy`: 1 px down since 2026-12-03.)
+            p.serveSprite = s.add.sprite(def.x, def.y - (def.dy ?? 0), 'waiter-serve', 0).setDepth(depth).setVisible(false);
             this.world.add([p.serveSprite]);
             const pw = s.textures.getFrame('waiter-plate').width;
             p.tables = def.serve.map(t => {
@@ -150,7 +154,7 @@ export class People {
                 const x = t.x - t.dir * WAITER.stand, flip = t.dir > 0;
                 const sx = flip ? m.cell[0] - 1 - m.stand[0] : m.stand[0];
                 const col = flip ? m.cell[0] - m.plate[0] - pw : m.plate[0];
-                const plate = s.add.image(x - sx + col, def.y - m.stand[1] + m.plate[1], 'waiter-plate').setOrigin(0)
+                const plate = s.add.image(x - sx + col, def.y - (def.dy ?? 0) - m.stand[1] + m.plate[1], 'waiter-plate').setOrigin(0)
                     .setFlipX(flip).setDepth(D.props + 0.01).setVisible(false);
                 this.world.add([plate]);
                 return { x, dir: t.dir, plate, plated: false };
@@ -364,7 +368,7 @@ export class People {
         this.place(p);
         const flip = t.dir > 0;
         p.serveSprite.setFlipX(flip).setOrigin((flip ? m.cell[0] - 1 - m.stand[0] : m.stand[0]) / m.cell[0], m.stand[1] / m.cell[1])
-            .setPosition(p.x, p.y).setFrame(t.plated ? m.frames - 1 : 0).setVisible(true);
+            .setPosition(p.x, p.y - (p.dy ?? 0)).setFrame(t.plated ? m.frames - 1 : 0).setVisible(true);
         p.sprite.setVisible(false);
         for (const i of p.attached) i.img.setVisible(false);
         if (t.plated) t.plate.setVisible(false);

@@ -472,8 +472,9 @@ PEOPLE = {
     # his net, now it just stands in front of him". His old `idle` was a redraw, thinner, the net by itself; the
     # promenade's rival still plays it, until deck 6's step. **Named `idle2`, an idle clip's name, so that it is on the
     # idles' slow clock** (`PEOPLE_IDLE`, a frame a second: as `hold` it played at eight, the user: "looks too fast").)
-    "riv_rope": dict(at=(5, 81.05), who="rival", face=-1, idle="idle2", until="region:2"),
-    "amb_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind"),
+    # (Deck 5's standing people 1 px down, level with her and the Restaurant Reservations trio, the user, 2026-12-03: "All of the standing NPC's (except for the kid with his toy car) move one pixel down. Both their walking and standing states".)
+    "riv_rope": dict(at=(5, 81.05), who="rival", face=-1, idle="idle2", until="region:2", dy=-1),
+    "amb_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind", dy=-1),
     # (The photographer, the lady he photographs and the cleaner stand in her way since 2026-11-29, each a standing line
     # of one: `haz_photo_5`, `haz_posed_5`, `haz_cleaner_5` in `QUEUES`. The gentleman who posed with the lady is gone:
     # the user, "one of the people, whom he photographs, should go".)
@@ -485,8 +486,9 @@ PEOPLE = {
     # steadies his tray (the user, 2026-11-28; he only spilled her tray before). At his loop's ends he stands as he walks,
     # his tray up (`hold`): his still facing us has a dish of its own drawn in, "a double dish".)
     "haz_waiter": dict(at=(5, 172), who="waiter", face=1, walk=(170.2, 192.2, 1.5, "serve"), serve=[(175.4, -1), (184.2, 1)],
-                       hold="serve", end_ms=900, touch=("scare", 22, 56, "waiter"),
-                       carry=[("@tray", 9, 42, True), ("@load-cloche", 9, 45, True)]),
+                       hold="serve", end_ms=900, touch=("scare", 22, 56, "waiter"), dy=-1,
+                       # (His tray and cloche 1 px lower with him, 2026-12-03: 42 and 45 before.)
+                       carry=[("@tray", 9, 41, True), ("@load-cloche", 9, 44, True)]),
     # (The Seven Seas' host stands in her way since 2026-11-29, the user: "Yes, the host is an obstacle too":
     # `haz_host_5` in `QUEUES`.)
     "amb_chef_7s": dict(at=("galley", 182), who="chef", face=-1, idle="idle"),
@@ -515,13 +517,11 @@ PEOPLE = {
     # 4 px up and 2 back, the user's, her feet on a footrest, the desk's legs drawn again over them. The Seven Seas' two have their table drawn again in front of them, `cover`, as her husband his chair's arm.)
     "amb_surfer": dict(hear="shh", at=(6, 67.6 + 8 / 48), who="surfer_braids", face=1, layer="back", dy=4,
                        cover=[("office-chair-arm-w20", 67.6 + 2 / 48, 19), ("cafe-desk-under-w20", 68.15, 0)]),
-    # (At their rail once the lunch is delivered: until then they stroll on deck 5's atrium floor, `haz_stroll_5`.)
-    "amb_couple_6_her": dict(at=(6, 84.3), who="atriumwoman", pose="front", layer="back", after="flag:lunch"),
-    "amb_couple_6_him": dict(at=(6, 85.2), who="railman", pose="front", layer="back", after="flag:lunch"),
+    # (The couple at the atrium's rail are `haz_couple_6` in QUEUES since 2026-12-03, row 82.)
     # Part 11's third round, deck 5: the boy whose car it is, by the wall map (20); La Cucina's waiter at his cheese
     # trolley, facing the lady's table (21: his `flourish` is the flare's tell).
     "amb_rc_boy": dict(at=(5, 129.3), who="rc_boy", face=1, idle="idle"),
-    "amb_cucina_waiter": dict(at=(5, 157.35), who="cucina_waiter", face=1),
+    "amb_cucina_waiter": dict(at=(5, 157.35), who="cucina_waiter", face=1, dy=-1),
     # (Standing, hands down, until she dances; then his `bob`, slower: the world's dance quirk. 2 px aft: the user, 2026-12-02.)
     "amb_dj": dict(at=(6, 121.3 + 2 / 48), who="dj", face=-1, layer="behind"),
     # (The Photo Studio's photographer and the model ship's guest are standing lines of one since deck 6's fill, `QUEUES`
@@ -1295,17 +1295,19 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # played at the pace they move at. And they move at a walk, about half a metre a second: at 0.3 their six
           # frames at 8 a second were 2.4 times too fast, and slowed to match they would crawl.)
           "haz_stroll_5": (5, 93.0, 97.5, 0.5, ["atriumwoman", "railman"],
-                           {"gaps": [48, 172], "roam": [[0, 101, 0.5], [115, 216, 0.44]], "bounce": True, "until": "flag:lunch", "slide": 4.5}),
+                           {"gaps": [48, 172], "roam": [[0, 101, 0.5], [115, 216, 0.44]], "bounce": True, "until": "flag:lunch", "slide": 4.7, "dy": -1}),
+          # (`slide` 4.7 since the two were made again, 2026-12-03: their new walks' planted foot, measured in both.)
           # (Those who stood on deck 5 and did nothing, in her way since 2026-11-29, the user: "I wanted to turn them
           # into an obstacle ... the cleaning lady ... and basically all who were standing there": each a standing line
           # of one (`stand`): over their head she is clear, a load near and they turn their back, her cry turns them.
           # Tried in the running game first, docs/part-11-round-3/standing_proto.py: two hops in a row over the
           # photographer and the lady, the flash between them; the cleaner by her wet floor.)
-          "haz_photo_5": (5, 87.9, 88.1, 0, ["photographer"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "until": "region:3"}),
-          "haz_posed_5": (5, 90.4, 90.6, 0, ["lady"], {"stand": True, "gaps": [0], "bounce": True, "face": -1, "until": "region:3"}),
-          "haz_cleaner_5": (5, 106.1, 106.3, 0, ["cleaner"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "idle": "mop",
+          # (Deck 5's standing people 1 px down, level with her and the Restaurant Reservations trio, the user, 2026-12-03: "All of the standing NPC's (except for the kid with his toy car) move one pixel down. Both their walking and standing states".)
+          "haz_photo_5": (5, 87.9, 88.1, 0, ["photographer"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "until": "region:3", "dy": -1}),
+          "haz_posed_5": (5, 90.4, 90.6, 0, ["lady"], {"stand": True, "gaps": [0], "bounce": True, "face": -1, "until": "region:3", "dy": -1}),
+          "haz_cleaner_5": (5, 106.1, 106.3, 0, ["cleaner"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "idle": "mop", "dy": -1,
                                                              "until": "region:3"}),
-          "haz_host_5": (5, 205.3, 205.5, 0, ["maitre"], {"stand": True, "gaps": [0], "bounce": True, "face": -1}),
+          "haz_host_5": (5, 205.3, 205.5, 0, ["maitre"], {"stand": True, "gaps": [0], "bounce": True, "face": -1, "dy": -1}),
           # Deck 6's blues guitarist (the user, 2026-12-01: "Between bar and sofa", placed by the user in the editor):
           # she passes in front of him, he never bumps her (`pass`; the user: "Does he also bump me? That isn't supposed
           # to happen"); his riff his idle; a tangerine: his hands are full, his back turned (`fed`); 2 px into the floor
@@ -1381,12 +1383,24 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # (35, her husband: he paces with his phone at his ear, forward of the two, to and fro over 2.8 m, at a walk;
           # he bounces her, and turns his back to a load. His walk: the template's, his arms held, 4.5 px a frame.)
           "haz_pacer_5": (5, 134.4, 137.2, 0.5, ["res_pacer"], {"gaps": [30], "roam": [[0, 134, 0.5]], "bounce": True, "slide": 4.5, "dy": -1}),
+          # (82, the couple at deck 6's atrium rail, the user, 2026-12-03, of a still of them face to face 24 px apart:
+          # "When they talk to each other, they look at each other like you showed me. Move them closer together a little
+          # bit. It is when they are obstacles"; "Periodically, they turn to look out, facing the screen ... we move freely
+          # past them. They obscure us, we run behind them": 20 px apart, talking 6 s, out 4 s (`chat`), one hop over the
+          # two as Restaurant Reservations' pair. At their rail once the lunch is delivered, `after`: until then they stroll
+          # on deck 5's atrium floor, `haz_stroll_5`. Made again the same day, couple6-remake.)
+          # (Him forward, her aft: "Switch those two", their places, the user, 2026-12-03.)
+          "haz_couple_6": (6, 84.3, 84.7167, 0, ["railman", "atriumwoman"], {"stand": True, "gaps": [0, 20], "faces": [1, -1], "bounce": True,
+                                                                             "over": 30, "reach": 4, "chat": [6000, 4000], "after": "flag:lunch",
+                                                                             "dy": -1}),
+          # (`dy` -1: 1 px down, level with her, as on deck 5, the user, 2026-12-03.)
           "haz_talk_5": (5, 138.75, 139.25, 0, ["res_wife", "res_clerk"], {"stand": True, "gaps": [0, 24], "faces": [1, -1], "bounce": True,
                                                                          "over": 30, "reach": 4, "dy": -1}),
           # (`dy` -1: the three of them stand 1 px lower, the user, 2026-11-29: "The husband, the wife and the clerk one
           # pixel down".)
           "haz_line_5": (5, 111.8, 123.0, 0.3, ["agent", "line_a", "line_b", "line_c"],
-                         {"browse": [[10, 120, 0.5, 72], [163, 264, 0.46, 221], [288, 379, 0.52, 317], [403, 518, 0.44, 490]], "bounce": True, "slide": 4.5})}
+                         {"browse": [[10, 120, 0.5, 72], [163, 264, 0.46, 221], [288, 379, 0.52, 317], [403, 518, 0.44, 490]], "bounce": True, "slide": 4.5,
+                          "dy": -1})}
 # Room-service trays left on a hallway's floor (`haz_trays`): id: (deck, from m, to m, the "Do Not
 # Disturb" door their clatter opens, the flag set by the first clatter). Under two metres: a jump clears them.
 TRAYS = {"haz_trays_10m": (10, 128.9, 130.7, "haz_dnd_10m", "trays_10m"),
@@ -1508,13 +1522,15 @@ ROLLERS = {"haz_suitcase_4": (4, 38.5, 45.5, 1.85),
 DOGS = {"haz_dog_4": (4, 99.6, "dogowner", 4.0, "keep:cat:ball")}
 # The paper round: a steward skimming folded papers along the carpet to each door: id: (deck, m
 # from, m to, m/s, who).
-SKIMMERS = {"haz_papers_5": (5, 26.0, 42.0, 0.7, "paperboy"),        # (clear of the knitting lady at 23.3)
+# (An optional dict of options last: `dy`. (Deck 5's standing people 1 px down, level with her and the Restaurant Reservations trio, the user, 2026-12-03: "All of the standing NPC's (except for the kid with his toy car) move one pixel down. Both their walking and standing states".))
+SKIMMERS = {"haz_papers_5": (5, 26.0, 42.0, 0.7, "paperboy", {"dy": -1}),        # (clear of the knitting lady at 23.3)
             # (A second round where the forward cabins meet the stair hall: the user, 2026-11-16.)
-            "haz_papers_5b": (5, 57.5, 72.0, 0.7, "paperwoman")}      # (the stair hall's wall is at 73.9)
+            "haz_papers_5b": (5, 57.5, 72.0, 0.7, "paperwoman", {"dy": -1})}      # (the stair hall's wall is at 73.9)
 # The breakfast round (the user, 2026-11-16: the stewardess with a tray given a purpose): door to
 # door with a tray from her room-service trolley: id: (deck, the doors' m, who).
 # (Doors where none is drawn, beside a lift's or a crew door, are passed over in the game.)
-BREAKFASTS = {"haz_breakfast_5": (5, [44.9, 48.9, 52.9], "roomservice")}      # (48.9: a lift's door, passed over)
+# (An optional dict of options last: `dy`, 1 px down since 2026-12-03 as deck 5's standing people.)
+BREAKFASTS = {"haz_breakfast_5": (5, [44.9, 48.9, 52.9], "roomservice", {"dy": -1})}      # (48.9: a lift's door, passed over)
 # The climb on deck 4 (the feather on its shelf: ITEMS `keep_feather`): a laundry cart, a shelf
 # on the wall under the ceiling. Each: (m, atlas piece or "shelf", px up its top).
 # (The laundry cart is its own generated picture: the linen room's, drawn in code, had stood in for

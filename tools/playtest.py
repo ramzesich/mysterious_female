@@ -8533,8 +8533,8 @@ def scenario_region1__fill(b):
     b.eval(f"{S}.progress.setFlag('lunch')")
     b.teleport(exact_x(92.0), D5)
     wait(0.6)
-    ok &= check(b.eval(f"{st}.people.every(p => !p.sprite.visible)") and b.eval(f"{W}.people.byId.amb_couple_6_her.on && {W}.people.byId.amb_couple_6_him.on"),
-                "once the lunch is delivered the two are at their rail on deck 6", b.eval(f"[{W}.people.byId.amb_couple_6_her.on, {st}.people.map(p => p.sprite.visible)]"))
+    ok &= check(b.eval(f"{st}.people.every(p => !p.sprite.visible)") and b.eval(f"{W}.people.byId.haz_couple_6_1.on && {W}.people.byId.haz_couple_6_2.on"),
+                "once the lunch is delivered the two are at their rail on deck 6", b.eval(f"[{W}.people.byId.haz_couple_6_1.on, {st}.people.map(p => p.sprite.visible)]"))
     b.eval(f"{S}.progress.open('regions', 2); {S}.progress.open('regions', 3); {W}.refresh()")
     b.teleport(exact_x(104.5), D5)
     wait(0.6)

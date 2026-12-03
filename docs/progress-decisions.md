@@ -6620,3 +6620,14 @@ The user: "We're moving forward with the plan that the Design session added/exte
   before it (`rail_end` in `tools/draw_rooms.py`, checked first to give back the committed picture exactly).
 - `sec_engraving` (in `SLOTS`, `inroom`: nothing of its own drawn, it pulses by the rail's shapes, `IN_ROOM`; E shows
   `view` with no gold frame); start place `catwalk`. `region3`, `boot` pass. 18 generations. Approved.
+
+## 82: the couple at deck 6's atrium rail (2026-12-03, branch `fill-ship`)
+
+- The two at the rail talk face to face 20 px apart in her way (the bounce; one hop over the two), and every 6 s turn out
+  to us for 4 s, washed 12% (0.6 of the place's wash), in front of her: she passes behind them (`chat` on a standing
+  line; `washBy` read by src/highlight.js's people's wash, the user's leave to touch the Refinement session's file).
+  From the lunch on (`after` on a `QUEUES` line). Him forward, her aft.
+- The pair made again on the user's word (disproportional): her side and front from two tries, as the user circled; he in
+  his own colours. Their clips, the tangerine in the hand set on a grid; also deck 5's strollers, their pace 4.7.
+- Deck 5's standing and walking people 1 px down, level with her (the kid and the seated left), what they carry with them;
+  the deck 6 pair too. About 58 generations.

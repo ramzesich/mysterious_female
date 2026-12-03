@@ -1960,7 +1960,8 @@ export class Skimmer {
         // (`inWay`: the steward stands in her way, in full colour: the user's play, 2026-11-29, of the stewardess of the
         // second round, "Remove the wash from her and make her an obstacle too"; of the first round's steward, "Both of
         // them".)
-        this.p = world.people.add({ id: def.id, who: def.who, x: def.x0, y: def.y, route: 'inside', face: 1, owned: true, inWay: true });
+        // (`dy`: drawn that much higher, -1 a px lower: deck 5's, level with her, the user, 2026-12-03.)
+        this.p = world.people.add({ id: def.id, who: def.who, x: def.x0, y: def.y, route: 'inside', face: 1, owned: true, inWay: true, dy: def.dy ?? 0 });
         this.x = def.x0;
         this.dir = 1;
         this.until = 0;
@@ -2150,7 +2151,7 @@ export class Breakfast {
         this.def = def;             // { doors: [x], y, who }
         this.i = 0;                 // the door she is at, or going to
         this.dir = 1;
-        this.p = world.people.add({ id: def.id, who: def.who, x: def.doors[0] - 80, y: def.y, route: 'inside', face: 1, owned: true, inWay: true });
+        this.p = world.people.add({ id: def.id, who: def.who, x: def.doors[0] - 80, y: def.y, route: 'inside', face: 1, owned: true, inWay: true, dy: def.dy ?? 0 });
         this.cartX = def.doors[0] - 46;
         this.x = this.cartX - HANDLE;
         // (Under her, a hair below her depth: her hands are on its handle.)
@@ -2295,7 +2296,7 @@ export class Breakfast {
         }
         const i = p.sprite.anims.isPlaying ? (p.sprite.anims.currentFrame?.index ?? 1) - 1 : 0;
         const [hx, hy] = TRAY_HANDS[i] ?? TRAY_HANDS[0];
-        this.tray.setPosition(p.x + p.dir * hx, p.y - hy).setFlipX(p.dir < 0).setDepth(p.sprite.depth + 0.01);
+        this.tray.setPosition(p.x + p.dir * hx, p.y - (p.dy ?? 0) - hy).setFlipX(p.dir < 0).setDepth(p.sprite.depth + 0.01);
         this.fruit?.setPosition(this.tray.x + p.dir * 9, this.tray.y - 3).setDepth(this.tray.depth + 0.01);
     }
 

@@ -387,7 +387,9 @@ export class Highlight {
         if (!P) return;
         for (const p of P.list) {
             if (!p.on || !p.sprite?.scene) continue;
-            const lv = this.figureLevel(p), want = this.peopleOff || this.inHerWay(p) ? 0 : lv.k * (p.eating ? EATING_WASH : 1);
+            // (`washBy`: a part of the place's wash someone takes while out of her way, set by their mover: deck 6's rail
+            // couple turned out to us, 0.6, the user's choice, 2026-12-03.)
+            const lv = this.figureLevel(p), want = this.peopleOff || this.inHerWay(p) ? 0 : lv.k * (p.eating ? EATING_WASH : p.washBy ?? 1);
             if (!want && !p.washed) continue;
             const step = lv.k * delta / PEOPLE_EASE;
             p.washK = p.washed ? (p.washK < want ? Math.min(want, p.washK + step) : Math.max(want, p.washK - step)) : want;

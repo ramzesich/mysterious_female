@@ -126,8 +126,13 @@ CAST = {
     # On the Internet Cafe's own office chair at its middle terminal (the diners' note above). (A first surfer,
     # 2c479d41-d01d-46ea-90c3-36cb855461c8, came out a grey figure with a monitor in the air.)
     "surfer_braids": ("cb667334-c2c7-58a5-b78f-3f60f37e3d51", {}, {"scale": 0.8}),
-    "atriumwoman": ("7a2ebdab-d174-463f-8636-6f915cfe60e8", {"walk": 8, "bite": 6}, {}),
-    "railman": ("0c8faf8c-a4f6-4920-8785-658c177af315", {"walk": 8, "bite": 6}, {}),
+    # (The deck 6 rail couple, deck 5's strollers before the lunch, made again on 2026-12-03, the user: "We need to
+    # regenerate this pair, all their sprites. Right now they look disproportional"; their circled choice: her side view
+    # of one try, her front of the other, him whole. Sources: assets/source/people/couple6-remake/ (its README); the
+    # first pair, 7a2ebdab-d174-463f-8636-6f915cfe60e8 and 0c8faf8c-a4f6-4920-8785-658c177af315, kept in its `old/`.)
+    "atriumwoman": ("5d9ebe23-fa73-45d7-bc95-8c12a4a2e619", {"walk": 8, "bite": 6}, {}),
+    # (His own colours: on the palette his brown hair went orange in places, the user, 2026-12-03.)
+    "railman": ("8ff1bc9d-8a21-4b5b-8fdc-c1010fec0fec", {"walk": 8, "bite": 6}, {"own_colours": True}),
     # Part 11's third round, deck 5 (plan-the-rest §7f; docs/part-11-round-3/deck5-art.md, 2026-11-29). The three at
     # Shore excursions' desk (19): pro characters in the cast's style, 64 px, side view. The boy with the remote
     # control (20): in the pool kid's style, shrunk as the kids are.

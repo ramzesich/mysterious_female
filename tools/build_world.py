@@ -413,10 +413,10 @@ def build_world():
     for did, (deck, m, who, reach, gives) in DOGS.items():
         ents.append(dict(kind="dog", id=did, x=slot_x(deck, m), y=B.floor_y(deck), who=who, reach=round(reach * 48),
                          gives=gives, route="inside"))
-    for sid, (deck, a, b, v, who) in SKIMMERS.items():
+    for sid, (deck, a, b, v, who, *opts) in SKIMMERS.items():
         x0, x1 = B.exact_x(a), B.exact_x(b)
         ents.append(dict(kind="skimmer", id=sid, x=(x0 + x1) // 2, x0=x0, x1=x1, y=B.floor_y(deck), v=v, who=who,
-                         doors=[x for x in sorted(cabin_slots(deck)) if x0 + 40 < x < x1 + 60], route="inside"))
+                         doors=[x for x in sorted(cabin_slots(deck)) if x0 + 40 < x < x1 + 60], route="inside", **(opts[0] if opts else {})))
     for i, (m, piece) in enumerate(CLIMB["steps"]):
         x, y = B.exact_x(m), B.floor_y(CLIMB["deck"])
         if piece == "shelf":
@@ -430,9 +430,9 @@ def build_world():
                      y=B.floor_y(KNITTER["deck"]), route="inside", what="ajar"))
     ents.append(dict(kind="knitter", id="amb_knitter", x=B.exact_x(KNITTER["chair"]), y=B.floor_y(KNITTER["deck"]),
                      route="inside", who=KNITTER["who"], basket=B.exact_x(KNITTER["basket"])))
-    for bid, (deck, doors, who) in BREAKFASTS.items():
+    for bid, (deck, doors, who, *opts) in BREAKFASTS.items():
         xs = [slot_x(deck, m) for m in doors]
-        ents.append(dict(kind="breakfast", id=bid, x=xs[0], y=B.floor_y(deck), doors=xs, who=who, route="inside"))
+        ents.append(dict(kind="breakfast", id=bid, x=xs[0], y=B.floor_y(deck), doors=xs, who=who, route="inside", **(opts[0] if opts else {})))
     ents.append(dict(kind="deskflags", id="deskflags", x=B.exact_x(DESK_FLAGS["m"]), y=B.floor_y(DESK_FLAGS["deck"]),
                      on=DESK_FLAGS["on"], flags=DESK_FLAGS["flags"], route="inside"))
     for lid, (where, a, b, frame, *rest) in LOWS.items():

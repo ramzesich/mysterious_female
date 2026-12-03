@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance) and 81, the Photo Studio's Viking, BUILT and APPROVED (this file's last sections). Next: 82 (the couple at the rail), L10, 83 to 87, the robot.**
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), BUILT and APPROVED (this file's last sections). Next: L10, 83 to 87, the robot.**
 
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
@@ -1849,3 +1849,38 @@ shield is), he simultaneously raises his shield, as if defending himself. Works 
   under him, nothing (`m1_floor_probe.py viking`, 27); the hop: going aft 6 of 8 take-offs, going forward 3 of 6 (two
   more behind the glass door), from 52 px clear of him walking at her; `boot`, `region2`, `loads`, `keeps` pass;
   `check_overlaps` 0. The user played it: "Great work! Approved".
+
+### 82: the couple at deck 6's atrium rail (2026-12-03, the Implementation session, branch `fill-ship`)
+
+The plan's row (24 px apart, one hop over the two) shown as a still of today and the plan's way (`deck6/r82_still.py`).
+The user: **"When they talk to each other, they look at each other like you showed me. Move them closer together a little
+bit. It is when they are obstacles"; "Periodically, they turn to look out, facing the screen, like now ... It is when they
+become a bit washed out (slightly less washed out than in the game today), and we move freely past them. They obscure us,
+we run behind them"** (`deck6/r82_states.py`: 20 px apart; washed 12% of three, "12% (panel 4)"; the hook in
+`src/highlight.js`, the Refinement session's file, on the user's "Yes, add it").
+
+- **The pair made again** ("We need to regenerate this pair, all their sprites. Right now they look disproportional. Let
+  me see the candidates"; about 58 generations, `assets/source/people/couple6-remake/README.md`): two tries each, pro in
+  the cast's styles; the user circled woman-a's front and woman-b's side ("I mean exactly what I circled") and man-b
+  whole. Their walk (skeleton-v3), holding pose and bite (the eaters' way, people-rules B), the crumbs taken out; the
+  tangerine set on a grid (the trace fell on her arm and their foreheads), then "move the tangerine 1 px out (right) and 1
+  px up" in every frame. The new pair is also deck 5's strollers: asked "Where do they walk to?", then "we'll have to test
+  everything what this update touches, including deck 5"; deck 5 shown before and after (`deck6/r82_deck5.py`), their
+  walk's planted foot 4.7 px a frame (was 4.5). "Recoloring made guy's hair orange in places": his own colours; hers "as
+  on your gifs" (the palette).
+- **Deck 5 levelled:** "Let me see all of currently placed NPC's on deck 5. I want to level them all equally" (each shot
+  beside her, `deck6/r82_deck5_people.py`: only the Restaurant Reservations trio stood on her level, 25 were 1 px higher),
+  then **"All of the standing NPC's (except for the kid with his toy car) move one pixel down. Both their walking and
+  standing states. Including the remade pair"**: `dy` -1 on every standing and walking person there (PEOPLE, QUEUES, the
+  paper rounds and the breakfast stewardess, whose data took options for it), the stewardess's tray, the waiter's tray,
+  cloche, serving clip and the plate it leaves coming down with them; the seated and the kid as they were. Walked
+  (`deck6/r82_deck5_walkers.py`). Then the deck 6 pair too ("Yes").
+- **In the game** (`haz_couple_6` in `QUEUES`: 84.3 m, 20 px apart, `chat` [6000, 4000], `after` the lunch, `dy` -1; the
+  two out of `PEOPLE`): `Queue.standing`'s `chat`: talking face to face in her way (the bounce, 10f; the hop), then turned
+  out to us, washed 0.6 of the place's wash (`washBy`), drawn in front of her, out of her way; back to talking only once
+  she is clear of them. A `QUEUES` line takes `after` (the people's own). "Switch those two": him forward, her aft. Start
+  `couple6`.
+- **Checks:** recorded (`deck6/r82_play.py pass|bump|eat`): she passes behind them turned out; walked into, 10f and her
+  checkpoint; a tangerine eaten where she stands. The hop, talking (`deck6/r82_hop.py`): 12 of 17 take-offs each way, 40
+  to 84 px short. Jumps on deck 5 under them, 13, nothing (`m1_floor_probe.py couple`). `boot`, `region1`, `region2`,
+  `highlight`, `mishaps` pass; `check_overlaps` 0. The user: "Approved".

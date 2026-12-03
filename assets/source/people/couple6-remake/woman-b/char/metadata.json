@@ -1,0 +1,47 @@
+{
+  "group_id": "33afa18e-fbf0-4889-b7e1-fcdea607c374",
+  "states": [
+    {
+      "character": {
+        "id": "5d9ebe23-fa73-45d7-bc95-8c12a4a2e619",
+        "name": "Idle",
+        "prompt": "a woman tourist on a cruise ship, adult, slender, realistic adult proportions, long legs; long wavy light auburn-blonde hair to her shoulder blades, round sunglasses resting on top of her head; simple sleeveless turquoise summer dress to the knee; a small yellow purse on a strap across her body; flat white sandals",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-03T10:13:06.520708+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "walk": {
+            "east": [
+              "Idle/animations/walk/east/frame_000.png",
+              "Idle/animations/walk/east/frame_001.png",
+              "Idle/animations/walk/east/frame_002.png",
+              "Idle/animations/walk/east/frame_003.png",
+              "Idle/animations/walk/east/frame_004.png",
+              "Idle/animations/walk/east/frame_005.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-03T10:20:56.680808"
+}

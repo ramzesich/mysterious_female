@@ -1100,7 +1100,7 @@ def build_objects():
     # aisle (the usher, the cup, the two popcorns); `prom6` at the promenade's forward end by the binoculars, walk aft
     # (the deckhand, the reader, the power walkers).)
     # (`viking6`: deck 6's atrium walk, forward of the PHOTO SESSION sign, walk aft at the Photo Studio's Viking (81).)
-    for name, deck, m in [("fill6", 6, 124.4), ("aisle6", 6, 207.5), ("viking6", 6, 93.8)]:
+    for name, deck, m in [("fill6", 6, 124.4), ("aisle6", 6, 207.5), ("viking6", 6, 93.8), ("couple6", 6, 87.5)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))
     add(point("prom6", "place", exact_x(102.2), floor_y(6), [prop("route", "promenade")]))
     # (At 184.3 m since 2026-11-26: at 180.5 the walkway's gull, 181 m (plan-the-rest §7f, 6), dove on her as the page loaded;

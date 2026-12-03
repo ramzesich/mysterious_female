@@ -437,7 +437,10 @@ export class Queue {
         this.people = def.who.map((who, i) => {
             // (`inWay`: in her way, so in full colour, src/highlight.js's `restPeople`; `blocking` says it frame by frame.)
             // (`faces`: each their own way: two who talk face each other.)
-            const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.x0, y: def.y, route: def.route ?? 'inside', face: def.faces?.[i] ?? def.face ?? 1, owned: true, dy: def.dy ?? 0, inWay: true });
+            // (`after`: not there until it holds, the people's own `after`: deck 6's rail couple from the lunch on.)
+            const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.x0, y: def.y, route: def.route ?? 'inside', face: def.faces?.[i] ?? def.face ?? 1, owned: true, dy: def.dy ?? 0, inWay: true,
+                                         ...(def.after ? { after: def.after } : {}) });
+            if (p) p.depth0 = p.sprite.depth;
             if (p) p.along = (this.len * 0.2 + offsets[i % offsets.length] + Math.floor(i / offsets.length) * 520) % this.len;
             // (`stand`: a standing line, each at their own place, px along: the three at Shore excursions' desk.)
             if (p && def.stand) p.x = def.x0 + offsets[i % offsets.length];
@@ -590,6 +593,10 @@ export class Queue {
                     p.on = false;
                 }
             }
+            return;
+        }
+        if (d.after && !this.world.cond(d.after)) {
+            for (const p of this.people) p.blocking = false;
             return;
         }
         if (!nearby(s, d)) return;
@@ -844,8 +851,38 @@ export class Queue {
     standing(dt, time) {
         const s = this.scene, her = s.player, d = this.def, P = this.world.people;
         const tray = !!this.world.carry;
+        // (`chat`: [talk, out] ms. Two who talk face to face in her way, then turn out to us at the rail a while, washed
+        // and drawn in front of her, and she passes behind them: deck 6's rail couple, the user, 2026-12-03: "When they
+        // talk to each other, they look at each other ... It is when they are obstacles"; "Periodically, they turn to look
+        // out, facing the screen ... It is when they become a bit washed out (slightly less washed out than in the game
+        // today), and we move freely past them. They obscure us, we run behind them". Washed at 0.6 of their place's wash
+        // (`washBy`, src/highlight.js), the user's choice of three. Back to talking only once she is clear of them.)
+        if (d.chat) {
+            const [talk, out] = d.chat, wantOut = time % (talk + out) >= talk;
+            const reach = PLAYER.bodyWidth / 2 + (d.reach ?? 8) + 2;
+            const clear = !here(s, d) || Math.abs(her.y - d.y) >= 60 || this.people.every(p => Math.abs(her.x - p.x) > reach);
+            if (wantOut) this.out = true;
+            else if (this.out && clear) this.out = false;
+        }
         for (const p of this.people) {
             if (this.busy(p, time)) continue;
+            if (d.chat && this.out) {
+                p.aside = false;
+                p.sprite.anims.stop();
+                p.sprite.setFrame(p.meta.front ?? p.meta.stand);
+                p.moving = 0;
+                P.place(p);
+                p.sprite.setFlipX(false);
+                p.sprite.setDepth(s.DEPTH.player + 0.02);
+                p.washBy = 0.6;
+                p.blocking = false;
+                continue;
+            }
+            if (d.chat && p.washBy) {
+                p.washBy = undefined;
+                p.sprite.setDepth(p.depth0);
+                p.sprite.setFrame(p.meta.stand);
+            }
             const yields = (tray && here(s, d) && Math.abs(her.y - d.y) < 60 && Math.abs(her.x - p.x) < 62) || time < (this.criedUntil ?? 0);
             if (yields !== p.aside) {
                 p.aside = yields;
