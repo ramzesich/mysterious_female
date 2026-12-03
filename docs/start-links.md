@@ -155,6 +155,7 @@ new one added there should be added here too.
 | `spa`: the spa's reception | <http://localhost:8000/?play&at=spa&cards=all> |
 | `gym`: the fitness centre | <http://localhost:8000/?play&at=gym&cards=all> |
 | `pool`: the pool deck | <http://localhost:8000/?play&at=pool&cards=all> |
+| `pool` without the Gdańsk winter swimmers' badge (no swimming: walk aft 3 m to the first pool's rim, her toe to the water and "Brrrr!"; jump in, a splash and straight back out; `&did=morsow` and she swims) | <http://localhost:8000/?play&at=pool> |
 | `buffet`: the Garden Café | <http://localhost:8000/?play&at=buffet&cards=all> |
 | `diner`: the Great Outdoors | <http://localhost:8000/?play&at=diner&cards=all> |
 | `wet`: deck 11, aft of the wet patch and its deck chair (walk forward past the chair onto the tiles: she slides away from it) | <http://localhost:8000/?play&at=wet> |
