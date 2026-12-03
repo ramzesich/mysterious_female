@@ -2086,5 +2086,7 @@ her cry wakes him, he starts, yawns, stands aside 3 s washed; a tangerine eaten 
   beside the cabin's picture if the alarm catches him far off).
 - **His cabin** (`assets/source/ship/redeco/sleeper6/README.md`): an inside cabin 240 px wide, its door on its right at
   his corridor door (57.1 to 62.1 m), drawn flat by the cabins' own helpers and redrawn in place as the nine were; seed
-  5 with seed 6's mattress. "Approved". Next: the alarm clock, then his lying down, sleeping and getting up with its bed.
+  5 with seed 6's mattress. "Approved".
+- **The alarm clock** (`assets/source/things/tries/alarm-clock/README.md`): the first at 24 px were far too big; "Regenerate a
+  few candidates, size of c": **"f"** (14 x 14). Next: his lying down, sleeping and getting up with its bed.
 
