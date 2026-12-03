@@ -20,3 +20,20 @@ The user: "I like the green pyjamas guy. But this thing on his head looks weird.
 **`h1` `7fb5b976-51ca-4c01-b111-ea16b9b79657`: THE USER'S CHOICE** (the duvet pulled over his head like a hood with a
 soft peak, falling to its end dragging on the floor; 70 px tall from the side); `h2`
 `78036f37-8738-4849-a322-575beaefa489` (a lumpy pile, 69 px). About 75 generations so far.
+
+**Clips** (`clips/raw/<clip>/`, PixMiniMax on transparency from his h1 side view, 96 px canvas; sheets `clips/*-raw.png`,
+shown in place by `docs/part-11-round-3/deck6/r86_walk.py`, `r86_turn.py`, `r86_wake.py`, `r86_home.py`). **He stands 2
+px lower than his frames** (the user: "Move him 1px lower", then "1 more px down").
+- **The sleepwalk** `walk-1` `afc25c5d-ba62-4e91-9ca7-c96342b28be2` (APPROVED; `walk-2` `8dc6120f-…` near the same): a
+  loop of one shuffling step; its planted foot slides 2 px a frame, so he moves 2 px a frame at 14.4 a second (0.6 m/s).
+- **The turn** `turn-1` `53e8e3ba-7a42-401d-bc73-029470768a13` (APPROVED; `turn-2` `bfd902f7-…`): from the walk's first
+  pose to it mirrored, through facing us.
+- **Standing aside** `clips/aside/aside-1.png` (`edit_image_pro_flash` of his front view, `79066cc1-73d1-4e65-a471-72bbd8170f82`;
+  `aside-2` `3d38b046-…` looked asleep): facing us, drowsy, arms down.
+- **The wake** `wake-1` `e1e846cf-7bc5-4bf1-8ba7-698fbcab02cf` (APPROVED; `wake-2` `65150c46-…`): from the walk's first pose
+  to `aside-1`: a start (a little hop), a yawn, turned to us. **The doze** `doze-1` `f11f1c1b-c301-42cd-ad0c-434995729301`
+  (APPROVED; `doze-2` `22be4307-…`): from `aside-1` back to the walk's first pose.
+- **His walk home** `home-1` `da787a19-00ca-4187-bdd2-e8fc7afb1613` (APPROVED; `home-2` `76fbe0c8-…` had specks), from the
+  wake's frame 8 (`clips/awake/yawn-start.png`): awake, yawning, two steps a loop. The awake side poses edited from his
+  walk (`clips/awake/side-1.png` `3b8c95f1-…`, `side-2` `d538559b-…`) lost his belly: not used.
+About 100 generations so far.

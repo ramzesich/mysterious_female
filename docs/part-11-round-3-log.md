@@ -2079,5 +2079,10 @@ her cry wakes him, he starts, yawns, stands aside 3 s washed; a tangerine eaten 
   from scratch, explaining carefully to PixelLab what we want to achieve here"; two made afresh in try b's style:
   **"h1"** (the plaid pyjamas, the duvet pulled over his bald head like a hood with a soft peak, its end on the floor
   behind him; 70 px tall, 5 px over her jump's top; he is unhoppable by rule, `over` past his top). About 75 generations.
-  Next: his clips, one at a time, each shown first.
+- **His clips so far, each shown in place first** (the sources' README): the sleepwalk ("Move him 1px lower, otherwise,
+  approved"; then "let's move him 1 more px down": 2 px lower than his frames), the turn at his ends through facing us
+  ("1"), his wake at her cry with standing aside 3 s and the doze back ("1"), his walk home awake and yawning ("1"; asked
+  "But when do we see him walking home?": inside his cabin from the door to his bed, and along the dimmed corridor
+  beside the cabin's picture if the alarm catches him far off). Next: his cabin's picture, then lying down, sleeping and
+  getting up with its bed.
 
