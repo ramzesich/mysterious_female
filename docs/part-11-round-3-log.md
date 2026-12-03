@@ -2083,6 +2083,8 @@ her cry wakes him, he starts, yawns, stands aside 3 s washed; a tangerine eaten 
   approved"; then "let's move him 1 more px down": 2 px lower than his frames), the turn at his ends through facing us
   ("1"), his wake at her cry with standing aside 3 s and the doze back ("1"), his walk home awake and yawning ("1"; asked
   "But when do we see him walking home?": inside his cabin from the door to his bed, and along the dimmed corridor
-  beside the cabin's picture if the alarm catches him far off). Next: his cabin's picture, then lying down, sleeping and
-  getting up with its bed.
+  beside the cabin's picture if the alarm catches him far off).
+- **His cabin** (`assets/source/ship/redeco/sleeper6/README.md`): an inside cabin 240 px wide, its door on its right at
+  his corridor door (57.1 to 62.1 m), drawn flat by the cabins' own helpers and redrawn in place as the nine were; seed
+  5 with seed 6's mattress. "Approved". Next: the alarm clock, then his lying down, sleeping and getting up with its bed.
 
