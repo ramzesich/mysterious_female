@@ -6690,7 +6690,7 @@ The user: "We're moving forward with the plan that the Design session added/exte
     the hop waits for a calm with 2.5 s of it left.
   - Each found by logging the game's state at the failing check; four runs of six at once pass after each.
 
-## The grip socks climb everywhere the same; the wall jump gone (2026-12-03, branch `refine`)
+## The grip socks climb everywhere the same; the wall jump gone (2026-12-03, branch `refine`, merged to `main`)
 
 - Asked how the socks take her from deck 11 to deck 12, I first described the wall jump wrongly (two presses with no
   direction drop her back); in the game it needs ← held through the kick, and its grips could not be found: the sun
@@ -6713,4 +6713,5 @@ The user: "We're moving forward with the plan that the Design session added/exte
   `region7`, `region8`, `sweep`, `falls` pass; `sound` passes alone.
 - Not changed, for the user: `GAME_DESIGN.md` region 7's secret "deck 7's stern strip ... back up with a wall jump"
   describes a place the game moved to deck 8's first balcony (`slot_stern`).
-
+- Merged to `main` and pushed on the user's word ("merge it main carefully, and push"): a fast-forward, `main`
+  had nothing new since `a04ea3d0`.
