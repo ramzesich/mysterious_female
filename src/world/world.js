@@ -1605,7 +1605,14 @@ export class World {
                     }
                 }
                 this.add(items);
-                this.things.push({ ...e, items });
+                // (`shutHolding`: shut while she holds Bumbot, from the catch until home, the corridor's own shut door in its
+                // place, washed as theirs: the way home's, the user, 2026-12-03.)
+                if (e.shutHolding) {
+                    const shut = s.add.image(e.x, e.y, 'shipart', 'door-cabin-bg').setOrigin(0.5, 1).setDepth(D.decor + 0.1);
+                    this.add([shut]);
+                    this.things.push({ id: `${e.id}_shut`, x: e.x, y: e.y, route: e.route, items: [shut], after: 'flag:catch', until: 'flag:home' });
+                    this.things.push({ ...e, items, until: 'flag:catch&!flag:home' });
+                } else this.things.push({ ...e, items });
                 break;
             }
             case 'low': {

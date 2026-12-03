@@ -1873,7 +1873,7 @@ The plan keeps it so: the windscreen stops the jump, and the hatch is the only w
   **taken out, Decided 2026-12-03**, the user: "let's remove all of the greeting people from there. They
   return to their normal placements".)
 - **The way home is the only way (Decided 2026-12-03, the user: "a player isn't necessary aware that
-  they're supposed to go to the cabin"; in progress on `refine`).** Checked in the game: with him in her
+  they're supposed to go to the cabin"; built and approved the same day).** Checked in the game: with him in her
   arms she could go almost anywhere on decks 4 to 12 (stairs, lifts, doors, all 22 rooms, the guest
   balconies), and nothing said where to go. Off the mooring deck, deck 7 has no way up or down before the
   forward lobby (74 to 82 m), and deck 8's forward corridor holds only cabin 8206 and the terrace; so the
@@ -1883,9 +1883,15 @@ The plan keeps it so: the windscreen stops the jump, and the hatch is the only w
   2. deck 7, the stairs down: she just cannot go down them while she holds him, nothing placed there
      (the user: "Simplify");
   3. deck 8, aft of the stairs, in front of the lift and the aft door: the evening's art auction, a rope
-     with its card ART AUCTION, crates and a canvas on its easel;
+     with its card ART AUCTION and a gallery cart of framed paintings (generated, the user's choice of three;
+     the old code-drawn crates' orange label read as a tangerine);
   4. deck 8, the stairs up: gala-night portraits, the photographer at the flight's foot and the lady he
-     photographs on its steps.
+     photographs on its steps; she just cannot go up them.
+  What stops her at 1 and 3 is a wall that holds only while she holds him; the wedding guests are in her way, so
+  in full colour, in front of the lift's frame; the photographer and the lady, not in her way, at half their
+  place's wash (deck 8's 35% too strong: the user's choice of four), as the party's birthday girl now is all game.
+  The cabin standing open with the sea in its window, on deck 8's corridor (56 m), is shut while she holds him
+  (the user: "This door has to be shut (only when we're with Bumbot in our hands)").
   And at the tip of the bow, while she holds him (only then), the forward rail is a wall to the sky: she
   cannot hop over it into the sea (the user's; a fall there had sent her back to her last checkpoint, him
   in her arms, far off the way home).

@@ -6769,3 +6769,23 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Next: the user's choice of crates; then the blocks made solid (the guests bounce her, the rope and crates a wall, the
   flight up from deck 8 blocked), their checks in `finale`, a recording of the way home, the user's play.
 
+## The way home, finished (2026-12-03, branch `refine`)
+
+- The crates: the user, "Let's generate something appropriate". Three art-auction looks generated (15 generations,
+  `assets/source/things/tries/auction/`, `create_image_pro_flash` styled on the game's easel), shown in place; the user:
+  "2. But keep all of them saved, just in case": the gallery cart (`thing:auction-cart`, own colours, in the things atlas;
+  the atlas rebuilt and compared frame by frame, only the cart new); the easel out (no room beside it).
+- The blocks made to hold, only while she holds him: walls at their forward faces (`walls` in the finale's home data:
+  deck 7's at 79.45 m, 5 px short of the first guest; deck 8's at 78.45 m, 8 px short of the rope's card, where her
+  picture had stood in the rope), deck 8's card lit when met (`blockedBy`; no shrug with him), deck 8's stairs up refused
+  (`upShut`). `finale` checks each, and that her corridor stays open (deck 8's one-way door opened by hand as the shaft
+  opens it in play).
+- The user's play, two screenshots: deck 7, "Fix the layering here" (the lift's frame, DEPTH.props + 0.1, drew over the
+  guests: their `layer: "ahead"`, props + 0.15) and "They are obstacles, they don't have to be washed out" (the wall beside
+  them is what stops her: `in_way` puts them in full colour); deck 8, "their wash is too strong anyway" (deck 8's 35%, not
+  the evening): four strengths in the running game, the user's "50% of it" (`wash_by`), and the birthday girl the same
+  ("Her wash has to be tuned"), all game.
+- The sea cabin's door at 56 m on deck 8 shut while she holds him (`shut_holding`; the corridor's own shut door).
+- Tests: `finale`, `boot`, `stairs`, `lift`, `region5`, `region9`, `deliveries`, `highlight` pass. The recording
+  `home-blocks.gif` walks the whole way meeting each block. Approved: "Great, approved!" Not merged into main.
+

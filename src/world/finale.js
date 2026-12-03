@@ -179,6 +179,14 @@ export const finale = {
         // once her body exists (`updateFinale`).
         this.tipWall = s.add.zone(Mo.railX - TIP_WALL.w / 2, Mo.y - TIP_WALL.h / 2, TIP_WALL.w, TIP_WALL.h);
         s.physics.add.existing(this.tipWall, true);
+        // The way home's walls in the forward lobbies of decks 7 and 8, aft of the stairs, while she holds him (the wedding
+        // guests at deck 7's lift, the auction's rope at deck 8's): their forward faces at `x`; meeting one with a sign, it
+        // lights up (her shrug is not hers with him in her arms).
+        this.homeWalls = (F.home.walls ?? []).map(h => {
+            const zone = s.add.zone(h.x + TIP_WALL.w / 2, h.y - TIP_WALL.h / 2, TIP_WALL.w, TIP_WALL.h);
+            s.physics.add.existing(zone, true);
+            return { ...h, zone };
+        });
 
         // At home, from the day after: asleep on the cabin's bed; E by him, and he purrs, and the bed is seen close with
         // his things round him, each from its find (the user, 2026-11-22: `world.seenClose('bed')`). From the floor only:
@@ -210,6 +218,12 @@ export const finale = {
         if (!this.tipWallOn && her?.body) {
             this.tipWallOn = true;
             s.physics.add.collider(her, this.tipWall, null, () => s.holding && s.route === 'inside');
+            for (const h of this.homeWalls) {
+                s.physics.add.collider(her, h.zone, () => {
+                    const sign = h.sign && this.world.things.find(t => t.id === h.sign)?.items[0];
+                    if (sign) s.blockedBy(sign);
+                }, () => s.holding && s.route === 'inside');
+            }
         }
         // Out of the hatch, onto the balcony forward of the spa, the first time: the sky turns.
         const B = F.balcony;

@@ -242,6 +242,12 @@ def build_world():
         e = dict(kind="person", id=pid, x=x, y=y, route=route, who=d["who"], face=d.get("face", 1),
                  idle=d.get("idle", ""), cycle=d.get("cycle", []), layer=d.get("layer", ""), until=d.get("until", ""), after=d.get("after", ""),
                  pose=d.get("pose", ""), still=d.get("still", ""), dy=d.get("dy", 0), hear=d.get("hear", ""))
+        # (`in_way`: in her way, in full colour, though what stops her is not their own body (src/highlight.js's `inHerWay`);
+        # `wash_by`: their place's wash times this, for people out of her way whose place's wash is too strong for them.)
+        if d.get("in_way"):
+            e["inWay"] = True
+        if "wash_by" in d:
+            e["washBy"] = d["wash_by"]
         if "walk" in d:
             a, b, v, *clip = d["walk"]
             e["walk"] = dict(a=spot(d["at"][0], a)[0], b=spot(d["at"][0], b)[0], v=v, clip=clip[0] if clip else "walk",
@@ -408,8 +414,9 @@ def build_world():
                          reach=round(reach * 48), delay=delay, who=who))
     for did, (deck, m, who) in DND.items():
         ents.append(dict(kind="dnd", id=did, x=slot_x(deck, m), y=B.floor_y(deck), route="inside", who=who))
-    for oid, (deck, m, what) in OPENDOORS.items():
-        ents.append(dict(kind="opendoor", id=oid, x=slot_x(deck, m), y=B.floor_y(deck), route="inside", what=what))
+    for oid, (deck, m, what, *opts) in OPENDOORS.items():
+        ents.append(dict(kind="opendoor", id=oid, x=slot_x(deck, m), y=B.floor_y(deck), route="inside", what=what,
+                         **{"shutHolding": True} if opts and opts[0].get("shut_holding") else {}))
 
     # Region 1's decks filled (docs/plan-three-uses.md §4.2; src/world/movers.js).
     for rid, (deck, a, b, v, *opts) in ROLLERS.items():
@@ -767,7 +774,8 @@ def build_world():
         mooring=dict(y=my, x0=B.exact_x(fm["a"]), x1=B.exact_x(fm["b"]), catX=B.exact_x(fm["cat"]), wallX=B.exact_x(fm["wall"]),
                      railX=B.exact_x(fm["rail"])),
         home=dict(x0=room_x0["cabin"], y=room_floor["cabin"], stepX=room_x0["cabin"] + fh["step"], sitX=room_x0["cabin"] + fh["sit"],
-                  catX=room_x0["cabin"] + fh["cat"], husbandX=room_x0["cabin"] + fh["husband"], downShut=fh["down_shut"]),
+                  catX=room_x0["cabin"] + fh["cat"], husbandX=room_x0["cabin"] + fh["husband"], downShut=fh["down_shut"], upShut=fh["up_shut"],
+                  walls=[dict(x=B.exact_x(m), y=B.floor_y(deck), sign=sign) for deck, m, sign in fh["walls"]]),
         totals=dict(tangerines=sum(e.get("count", 1) for e in ents if e["kind"] == "tangerine"),
                     slots=sum(1 for e in ents if e["kind"] == "slot"), keeps=KEEPS))
 

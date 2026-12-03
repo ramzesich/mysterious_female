@@ -4699,6 +4699,8 @@ export class ShipScene extends Phaser.Scene {
             const walkUp = f.outside && !input.down && (down < 0 ? input.right : input.left);
             const walkDown = f.outside && !input.up && (down < 0 ? input.left : input.right);
             if ((input.up || walkUp) && Math.abs(p.x - f.bottom.x) < reach && Math.abs(p.y - f.bottom.y) < 4) {
+                // (With Bumbot in her arms, not up the forward stairs from deck 8, the gala portraits on them: `upShut`.)
+                if (this.holding && f.name === this.world.data.finale?.home?.upShut) return true;
                 const res = this.progress.flightPasses(f, true);
                 if (!res.ok && f.lockSpec?.kind === 'block') this.world.story.onBlocked(f.lockSpec.id);
                 return res.ok ? this.enterStairs(f, 0) : this.showLock(res);

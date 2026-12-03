@@ -10,5 +10,5 @@ game's own `assets/source/things/wine-crates.png`:
 | A (`try-a.png`) | `8ff80340-9030-43a5-9882-a576a748c8c8` | 11 | two tall upright art shipping crates side by side, the left taller, pine planks, metal corner brackets, flat front elevation, no text |
 | B (`try-b.png`) | `50f3aab8-cb38-4ce0-8ba4-daa2d17451af` | 23 | one tall thin upright crate and a wider low crate at its foot, the same look |
 
-Both shown to the user in place (2026-12-03); the choice is theirs, not made yet. Each has 2 to 3 empty rows under it:
+Both shown to the user in place (2026-12-03); neither used: the user asked for something more fitting, the gallery cart (`../auction/`). Each has 2 to 3 empty rows under it:
 trim to its bounds before use.
