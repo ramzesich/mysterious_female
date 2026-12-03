@@ -2088,5 +2088,30 @@ her cry wakes him, he starts, yawns, stands aside 3 s washed; a tangerine eaten 
   his corridor door (57.1 to 62.1 m), drawn flat by the cabins' own helpers and redrawn in place as the nine were; seed
   5 with seed 6's mattress. "Approved".
 - **The alarm clock** (`assets/source/things/tries/alarm-clock/README.md`): the first at 24 px were far too big; "Regenerate a
-  few candidates, size of c": **"f"** (14 x 14). Next: his lying down, sleeping and getting up with its bed.
+  few candidates, size of c": **"f"** (14 x 14).
+- **Lying down and getting up** (his sources' README, "Bed clips"; `deck6/r86_cabin.py`, `r86-cabin-1.gif`, `-2.gif`,
+  `r86-cabin.png`, `r86-ground.png`): the lying pose on a green set with the bed a flat magenta shape (the first two
+  stretched him and the bed 30 px past its end; curled on his side, `bed/lying-3.png`, he fits); the clips made on green
+  turned his plaid grey and left green rims, so made again on the cabin's own picture (`bed/roomset.py`) and cut by what
+  differs from it (`bed/roomcut.py`, his largest piece kept); getting up mended by rule (`bed/upfix.py`: the duvet's
+  ghosts on the wall out, his pixels to his own colours; his pyjamas still read a little darker while he sits up).
+  "his ground level should match his in the corridor": standing in the cabin as in the corridor (his lowest row 1 px
+  under the floor line), the bed clips lowered 3 px where his feet are on the floor, eased to 0 on the bed (`drop`).
+- **STOPPED HERE (2026-12-03), the user's points for when we continue, word for word:**
+  "1. In gif 1, there's some grey pixel leftover line (I think, frame 3), but this is what I choose, just clean it.
+  2. He should come in through the door.
+  3. The door in the corridor should be slightly open, that yellow-line door that we already have.
+  4. The door in the cabin view has to be open in the same way (opposite direction).
+  5. Don't understand when we actually see him come up and leave, if he isn't suppose to do that while we're in his
+  cabin. But in any case, he should leave through the door.
+  6. The main branch is updated, we'll have to merge from it carefully."
+  Notes for them: (1) try 1 is the user's (`rlie-1`, `rup-1-fix`): clean the grey leftover line in `rlie-1` about frame
+  3 (the mattress's edge smeared as he lies back). (2)/(5) He walks in at the door and out at it, not across it: the
+  cabin's door at x 181 open, him through its opening (drawn behind its leaf where the leaf is in front). (3) The
+  corridor's door at 60.9 m is the game's `door-cabin-ajar` (the yellow edge of the opening), as in the roughs. (4) The
+  cabin's own door drawn open the same way, mirrored (the inside view). (5) As planned he sleeps while she is inside and
+  gets up 5 s after she has left: by then the cabin is not on the screen, so the getting-up clip is never seen; what she
+  sees is him coming out of his ajar door in the corridor, sleepwalking, to his round (a way out through the door to
+  make). To ask: keep the get-up clip at all? (6) `main` has new commits: merge it into `fill-ship` carefully before
+  building (conflicts kept both sides, built files rebuilt, the touched playtests run).
 

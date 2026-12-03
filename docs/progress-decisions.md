@@ -6742,3 +6742,14 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - The way past without a tangerine: his cabin behind the ajar door (85), entered; E at the alarm clock by his bed; he
   comes home yawning and washed, sleeps while she is inside, and 5 s after she leaves goes back to his round. Four
   questions open (the round's log). Saved on the user's word, to continue later.
+
+## 86: the sleepwalker's art (2026-12-03, branch `fill-ship`; not built)
+
+- Him: a middle-aged bald man in green plaid pyjamas, the duvet pulled over his head like a hood, its end dragging
+  (made afresh after a heaped duvet looked "weird"; 70 px, unhoppable by rule). His clips: the sleepwalk (2 px lower
+  than his frames, then 1 more: his lowest row 1 px under the floor), the turn, the wake at her cry with standing aside
+  and the doze, his walk home yawning, lying down and getting up in his cabin (made on the cabin's own picture; on green
+  his plaid went grey). His cabin: an inside cabin 240 px wide, drawn by the cabins' helpers and redrawn in place. The
+  alarm clock "f". About 170 generations for row 86 so far.
+- Stopped with the user's six points (the round's log): clean a grey line, in and out through the door, the corridor's
+  door ajar and the cabin's opened the same way, when the get-up is seen at all, and merge `main` first.
