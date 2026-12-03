@@ -2435,9 +2435,13 @@ def scenario_golden(b):
     s = b.state()
     ok &= check(s["y"] < D11 - 100, "a wall jump up the post lands her on the sun cover", s)
     # (Up the cover to the rail's foot, however long that takes: a jump begun short of it meets the
-    # rail's side. Then over the rail early in a lull of the terrace's gusts: a jump in one falls short.)
-    hold_until(b, "left", lambda s: s["x"] < exact_x(220) + 9, 6)
-    wait_js(b, "(window.__ship.time.now / 1000) % window.__ship.world.data.topdeck.terrace.gust.every < 2.2", 9)
+    # rail's side. Then over the rail early in a lull of the terrace's gusts: a jump in one falls short.
+    # The lull is waited for at 223 m, out of the end rail's gull's reach (2.6 m of 219.15): waited for at the rail's foot,
+    # she lingered by it more than 2 s whenever the lull was far, and it dived and took her tangerine as she jumped (gag
+    # 20), one run in three under six browsers once the binoculars' badge (main, 2026-12-03) moved her arrival's phase.)
+    hold_until(b, "left", lambda s: s["x"] < exact_x(223), 6)
+    wait_js(b, "(window.__ship.time.now / 1000) % window.__ship.world.data.topdeck.terrace.gust.every < 0.6", 9)
+    hold_until(b, "left", lambda s: s["x"] < exact_x(220) + 9, 3)
     b.hold(["left", "space"], 0.8)
     b.hold("left", 0.5)
     s = b.state()
@@ -6417,11 +6421,16 @@ def scenario_region8__horn(b):
     ok = check(js(b, f"{W}.story.hornCat.visible") and not js(b, f"{W}.people.list.some(q => q.on && q.y < {top} + 8)"),
                "on the top: Bumbot on the horn's bar, and nobody else")
     b.eval(f"(w => {{ w.def.swoop = 1000; w.nextAt = Infinity; }})({W}.story.funnelWind)")
-    hold_until(b, "right", lambda s: abs(s["x"] - cord) < 14, 6)
+    # (Toward the cord from whichever side she stands: from the funnel's start she is a few px either side of it, and a
+    # walk to the right from its right side took her 21 px past, out of E's reach, under six browsers; 2026-12-03.)
+    side = "right" if b.state()["x"] < cord else "left"
+    hold_until(b, side, lambda s: abs(s["x"] - cord) < 8, 6)
     wait(0.5)
     hl = js(b, f"{S}.highlight.state()")
     ok &= check(any("sec_horn" in q["key"] and len(q["parts"]) == 2 for q in hl), "at the cord its rope and handle pulse", hl)
-    # E in the air does nothing.
+    # E in the air does nothing. (In a calm of the funnel's gusts with 2.5 s of it left: a hop in a blow carried her 30 to
+    # 60 px past the cord, out of E's reach, whenever the page's load put her there in one; 2026-12-03.)
+    wait_js(b, f"(G => {{ const g = G.def.gust, t = ({S}.time.now / 1000) % g.every; return t < g.every - g.blow - g.tell - 2.5; }})({W}.story.funnelGusts)", 9)
     b.key("space", True); wait(0.12); b.tap("e"); b.key("space", False); wait(0.9)
     ok &= check(b.state()["mode"] == "play", "E in the air: nothing", b.state())
     t0 = now()

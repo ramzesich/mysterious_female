@@ -6677,3 +6677,15 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Tests: `region6.cold` new; `golden` takes the badge at the binoculars on its way; the region 6 save carries it (and
   every later one). `boot`, `pool`, `golden`, `region6` (all cases), `region9` (all cases), `lang` pass; `sound` passes
   alone (under six browsers its real-time footsteps counted 2 of 3); `tools/check_sound.py` all within bounds.
+
+## Two playtests that failed under six browsers, mended (2026-12-03, branch `fill-ship`)
+
+- Found merging main (the winter swimmers' badge) into `fill-ship`, both in the tests, not the game:
+  - **`golden`, over the aft terrace's rail** (one run in three): it waited for the gusts' lull at the rail's foot, by
+    the end rail's gull; when the lull was far she lingered there over 2 s, the gull dived and took her tangerine as
+    she jumped (gag 20). The binoculars' badge step moved her arrival's phase. Now the lull is waited for at 223 m, out
+    of the gull's reach.
+  - **`region8.horn`** (on `main` and on `fill-ship` before the merge too): its hop with E in the air met the funnel's
+    gusts, on the game's clock, whenever the page's load put it there, and carried her 30 to 60 px past the cord. Now
+    the hop waits for a calm with 2.5 s of it left.
+  - Each found by logging the game's state at the failing check; four runs of six at once pass after each.
