@@ -393,4 +393,9 @@ CAST = {
     # he faces has its own clips (`-w` facing forward): never mirrored, the axe and the shield in the same hands (the
     # user: "His walk cannot be simply mirrored"). His frames are set from one clock by src/world/viking.js.
     "viking": ("", {"walk": 8, "walk-w": 5}, {"own_colours": True}),
+    # Deck 6's Internet Cafe's technician (row 83, the user, 2026-12-03: Crew IT, white shirt, lanyard; seated in his
+    # rolling chair, his round between his desk and the printer's): try a seated (s1) in the cafe's own office chair, his
+    # clips by PixMiniMax and by rule (assets/source/people/technician-raw/README.md), one canvas 80 x 64, the chair's
+    # middle at x 42; in his own colours as approved. His frames are set from one clock by src/world/tech.js.
+    "technician": ("", {}, {"own_colours": True}),
 }

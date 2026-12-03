@@ -77,6 +77,9 @@ const PICK = {
     // Deck 4's housekeeper running (47), the jogger's rule without his apology: head on the spin, at her back the shove,
     // she into the housekeeper's back the bounce.
     runner: f => !f.front ? '9e' : f.faces ? '9a' : '9d',
+    // Deck 6's cafe technician rolling back first (83; the user: "As the housekeeper"), by his motion, not his facing:
+    // he rolls at her, the spin; into her back, the shove; she into him rolling away, the bounce (`dir` his motion's).
+    techroll: f => !f.front ? '9e' : f.faces ? '9a' : '9d',
 };
 
 export function scenario(what, f) {

@@ -449,6 +449,17 @@ export const OFFICER_LUNCH = {
 // at a bump into his front or at her cry, the catch of a tangerine in the air (it is caught `catchMs` before it would
 // reach the blade), the chop at one on the floor ahead (within his reach and a loop, `chopAhead` px more), the fruit on the blade for `look` ms, faded
 // over `fade` ms. Frames a second of each.
+// Deck 6's Internet Cafe's technician (83; src/world/tech.js), his round on one clock (the user's, 2026-12-03): typing at
+// his desk `type` s (his fingers `typeFps` a second), the swivel (`turnFps`), the push (`pushFps`, the chair moved by the
+// clip's own `dx` so his feet stay on the floor), the glide back first at `speed` px a second (3 m/s, "a little faster"),
+// easing to a stop over `ease` s, his feet down (`feetFps`), the swivel to face the printer, `sit` s there ("Let him just
+// sit there for a moment, and then roll back"), back the same way to `past` px past his spot, his hands up (`liftFps`)
+// and in over `slide` s. Rolling (the push and the glide) he is in her way; a hop clears him (`over` px, her feet).
+export const TECH = {
+    type: 3, typeFps: 8, turnFps: 25, pushFps: 25, feetFps: 16, liftFps: 14, sit: 1, slide: 0.32,
+    speed: 144, ease: 0.35, past: 18, dx: [0, 3, 9, 15, 18, 21], over: 44, reach: 10,
+};
+
 export const VIKING = {
     slide: 4.25, slideW: 6.5, stepPx: 2, fps: { stop: 10, start: 10, turn: 8, cry: 10, cryDown: 12, guard: 12, guardDown: 8,
         catch: 12, chop: 10, lift: 10, lower: 10 },
@@ -574,6 +585,7 @@ export const MISHAPS = {
     blast: {},              // deck 6's blues guitarist's solo, its blast (the user's, 2026-12-01)
     cable: {},              // his cable's floor run
     runner: {},             // deck 4's housekeeper in a hurry (47)
+    techroll: {},           // deck 6's cafe technician rolling in his chair (83)
     railgull: {},           // the gulls on the balcony rails
     funnelgull: {},         // the funnel's gulls, on the stairway
     crossgull: {},          // the gulls across her glide to the bow

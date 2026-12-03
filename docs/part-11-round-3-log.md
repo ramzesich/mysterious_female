@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). Next: 83 to 87, the robot.**
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). 83, the cafe's technician, BUILT and APPROVED (this file's last section). Next: 84 to 87, the robot.**
 
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
@@ -1933,3 +1933,39 @@ at her 9a, into her back 9e, she into him 9d; at a stop washed, she passes in fr
   between the cafe's forward wall and the crew door, 51 px free at each end. "Good". Built (`tools/build_ship_map.py`:
   chairs at 73 m less 366, 282, 198 px, desks 26 px aft of each, the printer's desk at less 88; the girl `amb_surfer` and
   her cover with her chair). `check_overlaps` 0; `boot`, `region2`, `highlight` pass. The user: "Approved".
+
+### 83: the Internet Cafe's technician (2026-12-03, the Implementation session, branch `fill-ship`)
+
+His look (`assets/source/people/technician-raw/README.md`, about 80 generations): three pro tries in the drill officer's
+style; the user: **a** (dark hair, glasses, blue lanyard). Asked "The candidate sits on his chair, doesn't he? Just
+wondering, why would we need him stading": the character tool draws standing figures only; seated as the approved
+surfer sits (her picture edited with him as the reference), set in the cafe's own chair in the game's picture
+(`deck6/r83_seated.py`): **s1**. Every clip made with him in the game's own office chair, on green, shown in his place
+(`deck6/r83_clips.py`, `r83_roll.py`, `r83_round.py`):
+
+- **Typing:** "His hands are inside his table, they should be higher, or the table—lower": his forearms raised 2 px from
+  the elbow (the desks are shared, so the hands). "When he's typing, his chair's legs have moving pixels. That shouldn't
+  happen": the generated typing dipped his hands into the desk again; made by rule from his still, the fingers only.
+  "his typing part of the hand has a different tone from the rest of it": the hand in the forearm's skin (`hand_tone.py`).
+  "decrease his typing amplitude by lowering his fingers by 1px at their max typing height": 1 px down and back only.
+- **The swivel:** the first tries redrew the mesh chair as leather (a pop at the end); kept the mesh; the chair's base
+  held still by rule. "when he turns away, he has to lower his hands on his knees"; turned toward us "he lowers the hands
+  through the table ... So it's either one option, or the other": turned through his back, the hands down behind the
+  chair. Approved.
+- **The push and glide:** the generator rolled the chair in the picture; each frame set back on it, the game moving him
+  by the clip's own px during the push so his feet stay on the floor. Approved. "Make him roll a little faster": 3 m/s.
+- **At the printer:** asked what he does there: "I wouldn't implement all that. Let him just sit there for a moment, and
+  then roll back": a swivel with his hands on his knees (one more clip), a moment, the push mirrored back, past his spot
+  by 18 px (his knees clear of his desk), his hands up (the lowering backwards), in. "the printer table has to obscure
+  him, the same way as his own desk does"; "His hands should be obscured as well"; "Don't overthink. His entire sprite is
+  obscured by the table, whenever the table is visible": the whole printer desk drawn again over him there.
+- **A tangerine:** "Nothing" (it rolls by).
+- **In the game** (`src/world/tech.js` `TechRound`, `TECHS` in tools/population.py, `TECH` in src/config.js; his sheet
+  in the people's, `assets/source/people/technician/`, his own colours): one clock of about 10.5 s; the map's chair at
+  his desk is his; washed at his stops, she passes him; rolling in her way, `techroll` (the housekeeper's rule by his
+  motion): head on 9a, at her back 9e, she into him 9d (only as he eases to a stop: at 3 m/s he out-rolls her run). A hop
+  clears him (`over` 44; a sweep: 12 of 17 take-offs each way). Start `cafe6`.
+- **Checks:** recorded (`deck6/r83_play.py watch|head|back|into|hop|pass`); deck 5 under him, 29 jumps, nothing of his
+  (`m1_floor_probe.py tech`; the one hit deck 5's paperwoman); seen from decks 7 and 5 and outside (`r83-layers.png`);
+  `check_overlaps` 0; `boot`, `region2`, `highlight`, `mishaps`, `golden` pass. The people sheet 7,760 px of 8,192. The
+  user, in the game: "Approved".

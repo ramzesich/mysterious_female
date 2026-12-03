@@ -6689,3 +6689,15 @@ The user: "We're moving forward with the plan that the Design session added/exte
     gusts, on the game's clock, whenever the page's load put it there, and carried her 30 to 60 px past the cord. Now
     the hop waits for a calm with 2.5 s of it left.
   - Each found by logging the game's state at the failing check; four runs of six at once pass after each.
+
+## 83: the Internet Cafe's technician (2026-12-03, branch `fill-ship`)
+
+- Crew IT (try a), seated (the surfer's approved pose with him drawn in), in the cafe's own chair, which rolls with him
+  (the map's chair at his desk is his). His round on one clock (`src/world/tech.js`): typing 3 s; the swivel through his
+  back, his hands to his knees; the push (the clip's own px, his feet planted) and the glide back first at 3 m/s; a
+  swivel to the printer with his hands on his knees, a moment; back the same way, past his spot, hands up, in.
+- Every clip mended by rule where the generator broke it: the chair's base held still, his hands kept above the desk and
+  in the forearm's tone, the typing made by rule. The whole printer desk drawn over him at it; his own desk's near part
+  at his. A tangerine rolls by him (the user's "Nothing").
+- Rolling he bumps her as the housekeeper does, by his motion (`techroll`); at his stops he is washed and passable.
+  About 80 generations.

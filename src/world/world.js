@@ -16,6 +16,7 @@ import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
 import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
+import { TechRound } from './tech.js';
 import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
 import { PillowSiege } from './splash.js';
@@ -1582,6 +1583,9 @@ export class World {
                 break;
             case 'hurry':
                 this.movers.push(new Hurry(this, e));
+                break;
+            case 'tech':
+                this.movers.push(new TechRound(this, e));
                 break;
             case 'swingdoor':
                 this.movers.push(new SwingDoor(this, e));

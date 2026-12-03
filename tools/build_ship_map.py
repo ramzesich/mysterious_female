@@ -1100,7 +1100,9 @@ def build_objects():
     # aisle (the usher, the cup, the two popcorns); `prom6` at the promenade's forward end by the binoculars, walk aft
     # (the deckhand, the reader, the power walkers).)
     # (`viking6`: deck 6's atrium walk, forward of the PHOTO SESSION sign, walk aft at the Photo Studio's Viking (81).)
-    for name, deck, m in [("fill6", 6, 124.4), ("aisle6", 6, 207.5), ("viking6", 6, 93.8), ("couple6", 6, 87.5)]:
+    # (`cafe6`: the Internet Cafe's aft end by its crew door, walk forward at the technician rolling between his desk and
+    # the printer's (83).)
+    for name, deck, m in [("fill6", 6, 124.4), ("aisle6", 6, 207.5), ("viking6", 6, 93.8), ("couple6", 6, 87.5), ("cafe6", 6, 72.4)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))
     add(point("prom6", "place", exact_x(102.2), floor_y(6), [prop("route", "promenade")]))
     # (At 184.3 m since 2026-11-26: at 180.5 the walkway's gull, 181 m (plan-the-rest §7f, 6), dove on her as the page loaded;
@@ -1508,9 +1510,11 @@ def build_objects():
     # be moved left somewhat. To make more space near the checkpoint", "move all of the desks closer together a little
     # bit. Centered" (`docs/part-11-round-3/deck6/r83_layout.py`). The chairs stood at 65.6, 67.6, 69.6 m; the fern by
     # the printer is gone. The middle chair's x is the girl's in `tools/population.py`.)
+    # (The forward station's chair is the technician's own, in his pictures; it rolls with him: `TECHS`.)
     for k in range(3):
         cx = exact_x(73) - 366 + 84 * k
-        put(6, 0, "office-chair-side-bg", x=cx)
+        if k:
+            put(6, 0, "office-chair-side-bg", x=cx)
         put(6, 0, "cafe-desk-bg", x=cx + 26)
     # (A footrest under the middle desk, under the feet of the girl at it: the desk drawn again over both, her `cover`.)
     put(6, 0, "footrest-bg", x=exact_x(73) - 282 + 19)

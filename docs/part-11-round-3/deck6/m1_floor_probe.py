@@ -23,6 +23,8 @@ FLOORS = {  # name: deck jumped on, from, to (m), link, what is above
     "viking": (5, 95.0, 101.5, LUNCH, "deck 6's Viking (his walk 95.6 to 100.9 m)"),
     # (Row 82, 2026-12-03: the couple at deck 6's atrium rail, in her way while they talk.)
     "couple": (5, 83.0, 86.0, LUNCH, "deck 6's rail couple (84.3 and 84.7 m)"),
+    # (Row 83, 2026-12-03: the Internet Cafe's technician rolling between his desk and the printer's.)
+    "tech": (5, 64.5, 71.5, "?reset&play", "deck 6's cafe technician (his chair 65.0 to 70.6 m)"),
 }
 
 
