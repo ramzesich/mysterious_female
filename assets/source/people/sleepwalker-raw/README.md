@@ -37,3 +37,17 @@ px lower than his frames** (the user: "Move him 1px lower", then "1 more px down
   wake's frame 8 (`clips/awake/yawn-start.png`): awake, yawning, two steps a loop. The awake side poses edited from his
   walk (`clips/awake/side-1.png` `3b8c95f1-…`, `side-2` `d538559b-…`) lost his belly: not used.
 About 100 generations so far.
+
+**Bed clips** (in his cabin, `assets/source/ship/redeco/sleeper6/`; `clips/bed/`):
+- The lying pose, `edit_image_pro_flash` of `bed/set.py`'s green set (the bed a flat magenta shape), 6 each:
+  `lying-1` `7e8d6056-…`, `lying-2` `bff12a33-…` (on his back: stretched him and the bed 30 px past its end), `lying-3`
+  `2181c574-4b32-443e-9afd-d3362362309d` (**used**: curled on his side, he fits the bed), `lying-4` `72a487fe-…`.
+- On green (not used: his plaid went grey, green rims): `lie-1` `3e51fc46-…`, `lie-2` `648300e1-…`, `up-1` `cc3a3062-…`,
+  `up-2` `334833f4-…`.
+- On the cabin's own picture (`bed/roomset.py`: `room.png`, `r-start.png`, `r-lying.png`, `r-up-end.png`), cut by
+  `bed/roomcut.py` into `rlie-<n>/`, getting up mended by `bed/upfix.py` into `rup-<n>-fix/`: `rlie-1`
+  `da3b3e83-b957-4857-8de8-5f152e1aee7e` (**the user's: try 1**; a grey leftover line about frame 3 to clean), `rlie-2`
+  `e5e4a287-…`, `rup-1` `3bca469e-9c27-44ac-8d22-edbb404444cd` (**try 1**), `rup-2` `303d78ac-…`.
+- In the game he stands as in the corridor: his lowest row 1 px under the floor line; the bed clips lowered 3 px where
+  his feet are on the floor, eased to 0 on the bed (`drop` in `docs/part-11-round-3/deck6/r86_cabin.py`).
+About 170 generations for him and his cabin so far.
