@@ -1916,3 +1916,20 @@ printer needs to be smaller, and sit on an office desk table"**.
   at 71.27 m (24 px from the PC desk), the fern at 72.06 m (10 and 10.5 px), `layout.py`. "Ok, let's proceed. I will see it
   live in the game". Placed (`tools/build_ship_art.py` `cafe-desk-bare`, `printer-small`; `tools/build_ship_map.py`), the
   old floor printer no longer placed. `check_overlaps` 0; `boot`, `region2`, `highlight` pass. The user: "Approved".
+
+### 83's roughs and the cafe laid out again (2026-12-03, the Implementation session, branch `fill-ship`)
+
+The rough moving (`deck6/r83_rough.py`, flat shapes on the cafe's strip): his round with the first answers (aft face first,
+back a glide backwards), five meetings. The user: **"Let's simplify a bit. He is always rolling with his back forward, by
+pushing out with his legs. The roll is fast. So he needs turn-around animations. If he ends up sitting at the printer
+desk, then the plant has to be removed, and the printer desk spaced evenly with the other desks"**. The rough again: type
+3 s facing aft, turn to face forward 0.5 s, roll aft back first at 2.6 m/s (easing in and out), turn to face the printer
+0.5 s, print 3 s, roll forward back first arriving facing his desk: 12.3 s; two turn clips. Meetings by motion: he rolls
+at her 9a, into her back 9e, she into him 9d; at a stop washed, she passes in front; a hop over him.
+
+- The layout (`deck6/r83_layout.py`): the printer desk at the PC desks' pitch, the fern gone; **"Now I can see that all the
+  desks have to be moved left somewhat. To make more space near the checkpoint"** (29 px, equal room at each end);
+  **"Now, move all of the desks closer together a little bit. Centered"**: four stations 84 px apart (was 96), centred
+  between the cafe's forward wall and the crew door, 51 px free at each end. "Good". Built (`tools/build_ship_map.py`:
+  chairs at 73 m less 366, 282, 198 px, desks 26 px aft of each, the printer's desk at less 88; the girl `amb_surfer` and
+  her cover with her chair). `check_overlaps` 0; `boot`, `region2`, `highlight` pass. The user: "Approved".

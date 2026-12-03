@@ -520,8 +520,10 @@ PEOPLE = {
     "amb_maid": dict(at=("maid6", 150), who="maid", face=1, idle="make", cycle=[("make", 2), ("stretch", 1)]),
     # (On the café's office chair at its middle terminal, an ergonomic one side-on, its armrest drawn again over her;
     # 4 px up and 2 back, the user's, her feet on a footrest, the desk's legs drawn again over them. The Seven Seas' two have their table drawn again in front of them, `cover`, as her husband his chair's arm.)
-    "amb_surfer": dict(hear="shh", at=(6, 67.6 + 8 / 48), who="surfer_braids", face=1, layer="back", dy=4,
-                       cover=[("office-chair-arm-w20", 67.6 + 2 / 48, 19), ("cafe-desk-under-w20", 68.15, 0)]),
+    # (Her chair at 73 m less 282 px since 2026-12-03, the café's desks closer together and centred, the user; it was
+    # at 67.6 m: `tools/build_ship_map.py`.)
+    "amb_surfer": dict(hear="shh", at=(6, 73 - (282 - 8) / 48), who="surfer_braids", face=1, layer="back", dy=4,
+                       cover=[("office-chair-arm-w20", 73 - (282 - 2) / 48, 19), ("cafe-desk-under-w20", 73 - (282 - 26) / 48, 0)]),
     # (The couple at the atrium's rail are `haz_couple_6` in QUEUES since 2026-12-03, row 82.)
     # Part 11's third round, deck 5: the boy whose car it is, by the wall map (20); La Cucina's waiter at his cheese
     # trolley, facing the lady's table (21: his `flourish` is the flare's tell).

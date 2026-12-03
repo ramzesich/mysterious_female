@@ -6645,3 +6645,9 @@ The user: "We're moving forward with the plan that the Design session added/exte
   monitor and PC (by rule), a printer generated at its size (try 6 of six, 30 generations), the desk at 71.27 m and the
   fern at 72.06 m as the user spaced them (room for the technician's chair at the printer, 83). The old printer piece is
   kept in the atlas, no longer placed.
+
+## The Internet Cafe laid out again for 83 (2026-12-03, branch `fill-ship`)
+
+- On 83's roughs the user simplified his round (always back first, pushing with his legs, fast; turns at the ends) and
+  laid out the cafe: the printer's desk a fourth station at the others' pitch, the fern taken out, then all four stations
+  84 px apart and centred between the forward wall and the crew door. The girl at the middle desk moved with her chair.

@@ -1502,17 +1502,21 @@ def build_objects():
     # and the promenade doors (111, 138, 162, 186).
     # The Internet Café, at the end of the cabin corridor by the forward lobby.
     decor("cafe-doorway", "doorway", x_of(64) - 8, x_of(64) - 8, deck=6, text="Internet Café")
-    for m in (65.6, 67.6, 69.6):
-        put(6, m, "office-chair-side-bg")
-        put(6, m + 0.55, "cafe-desk-bg")
+    # (Four stations, a chair with its desk 26 px aft of it, 84 px apart and centred between the café's forward wall and
+    # L10's crew door, 51 px free at each end; the last is the printer's desk, where the technician's chair stops (83):
+    # the user, 2026-12-03, on 83's roughs, "the printer desk spaced evenly with the other desks", "all the desks have to
+    # be moved left somewhat. To make more space near the checkpoint", "move all of the desks closer together a little
+    # bit. Centered" (`docs/part-11-round-3/deck6/r83_layout.py`). The chairs stood at 65.6, 67.6, 69.6 m; the fern by
+    # the printer is gone. The middle chair's x is the girl's in `tools/population.py`.)
+    for k in range(3):
+        cx = exact_x(73) - 366 + 84 * k
+        put(6, 0, "office-chair-side-bg", x=cx)
+        put(6, 0, "cafe-desk-bg", x=cx + 26)
     # (A footrest under the middle desk, under the feet of the girl at it: the desk drawn again over both, her `cover`.)
-    put(6, 67.6 + 19 / 48, "footrest-bg")
-    # (The printer smaller, on a desk of its own, and the fern beside it, the user, 2026-12-03: the desk 24 px aft of the
-    # last PC desk, room for the technician's chair at it (83); the fern 10 px from the desk and 10.5 from L10's crew door.
-    # The printer was on the floor at 71.6 m, the fern at 72.8 and then 72.2.)
-    put(6, 0, "cafe-desk-bare-bg", x=exact_x(73) - 83)
-    put(6, 0, "printer-small-bg", height("cafe-desk-bare-bg"), x=exact_x(73) - 83)
-    put(6, 0, "fern-bg", x=exact_x(73) - 45)
+    put(6, 0, "footrest-bg", x=exact_x(73) - 282 + 19)
+    # (The printer smaller, on a desk of its own, the user, 2026-12-03; it was on the floor at 71.6 m.)
+    put(6, 0, "cafe-desk-bare-bg", x=exact_x(73) - 114 + 26)
+    put(6, 0, "printer-small-bg", height("cafe-desk-bare-bg"), x=exact_x(73) - 114 + 26)
     # The Bliss Ultra Lounge: near-black walls, a dotted carpet, a wooden dance floor under a disco
     # ball, the DJ booth, purple velvet seats round cocktail tables, a bar with a neon sign.
     put(6, 112.4, "velvet-sofa-bg")
