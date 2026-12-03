@@ -6631,3 +6631,10 @@ The user: "We're moving forward with the plan that the Design session added/exte
   his own colours. Their clips, the tangerine in the hand set on a grid; also deck 5's strollers, their pace 4.7.
 - Deck 5's standing and walking people 1 px down, level with her (the kid and the seated left), what they carry with them;
   the deck 6 pair too. About 58 generations.
+
+## L10: a checkpoint at deck 6's Internet Cafe (2026-12-03, branch `fill-ship`)
+
+- `cp_6_cafe`: the white crew door with its lamp on the cafe's aft wall, the user's choice of the five checkpoint doors;
+  a hit among the cabins forward of it comes back here, not 50 to 100 m aft at the trunk. At 72.86 m, not the plan's 73:
+  at 73 the lobby's glass door (74 m) opened against its frame (the user's "1" of two ways). The fern moved forward of
+  it, beside the printer (72.2 m, the user's "A").

@@ -138,6 +138,11 @@ CHECKPOINTS = {
     # (Deck 6's, L3 (part 11's third round, the user: "Ok"): the lamp over the midships trunk's door she arrives by; a bounce
     # on her way to the Library sends her back there, not down to deck 4 or 5.)
     "cp_6_trunk": (6, 125.2, "inside", False, "trunk:midships"),
+    # (Deck 6 forward again, L10 (part 11's third round, the fill of deck 6 forward of the trunk): on the Internet Cafe's
+    # aft wall, the white crew door, the user's choice of five, 2026-12-03; a hit among the cabins forward of it comes
+    # back here, not 50 to 100 m aft at the trunk. The fern moved forward of it, beside the printer. At 73.0 the lobby's
+    # glass door at 74 m opened against its frame, 0 px between: 7 px of wall now, the user's "1".)
+    "cp_6_cafe": (6, 72.86, "inside", False, None),
     "cp_9_mid": (9, 190, "inside", True, None),
     # (On the strip of wall between the lobby's door and the gym's windows: at 84 m it stood on a
     # treadmill, in the windows.)

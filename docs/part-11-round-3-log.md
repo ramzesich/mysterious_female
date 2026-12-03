@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), BUILT and APPROVED (this file's last sections). Next: L10, 83 to 87, the robot.**
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). Next: 83 to 87, the robot.**
 
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
@@ -1884,3 +1884,18 @@ we run behind them"** (`deck6/r82_states.py`: 20 px apart; washed 12% of three, 
   checkpoint; a tangerine eaten where she stands. The hop, talking (`deck6/r82_hop.py`): 12 of 17 take-offs each way, 40
   to 84 px short. Jumps on deck 5 under them, 13, nothing (`m1_floor_probe.py couple`). `boot`, `region1`, `region2`,
   `highlight`, `mishaps` pass; `check_overlaps` 0. The user: "Approved".
+
+### L10: a checkpoint at deck 6's Internet Cafe (2026-12-03, the Implementation session, branch `fill-ship`)
+
+Explained on a still of the place today (`deck6/l10_still.py`). The user: "Ok, let's move forward with this. Suggest
+your options for the decisions to take". The five checkpoint doors laid at 73 m by the game's own `addCheckpoint`, shut
+and lit, and the fern's four places (`deck6/l10_options.py`: `l10-doors.png`, `l10-fern.png`); the user chose **the
+white crew door** and **the fern at A, beside the printer**.
+
+- **Built** (`cp_6_cafe` in `CHECKPOINTS`, the crew door by default; the fern `put` moved): walked, the lobby's glass door
+  at 74 m opened against the crew door's frame, 0 px between (`deck6/l10_gap.py`, measured by pixels); offered with two
+  ways, the user's "1": **the door at 72.86 m, the fern at 72.2 m** (7 px of wall to the open glass door, the fern 4 px
+  from the printer and from the door).
+- **Checks** (`deck6/l10_check.py`): walking forward from 78 m she lights it (`lastCheckpoint` `cp_6_cafe`); a hit at
+  55 m in the cabins brings her back to 72.85 m. 18 jumps on deck 5 under it, none lit it (`deck6/l10_below.py`).
+  `boot`, `region2` pass; `check_overlaps` 0. The user: "Approved".
