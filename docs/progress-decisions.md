@@ -6734,3 +6734,11 @@ The user: "We're moving forward with the plan that the Design session added/exte
   the technician leaves his desk (its light blinking red, thin wisps of smoke), he rolls over and thumps it (a new clip
   of his, 2 generations, mended by rule), its light goes green and the smoke stops, he rolls back. The smoke does
   nothing to her; his moment sat at the printer is the thump now. A thud and a beep from the game's own effects.
+
+## 85 and 86 re-planned by the user (2026-12-03, branch `fill-ship`; nothing made)
+
+- The sleepwalker cannot be hopped: wrapped in the ship's white duvet heaped over his head, its end dragging behind him
+  (the user's choice of three ways). A tangerine rolls past him. Her cry wakes him and he stands aside 3 s.
+- The way past without a tangerine: his cabin behind the ajar door (85), entered; E at the alarm clock by his bed; he
+  comes home yawning and washed, sleeps while she is inside, and 5 s after she leaves goes back to his round. Four
+  questions open (the round's log). Saved on the user's word, to continue later.
