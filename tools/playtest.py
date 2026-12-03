@@ -1280,6 +1280,12 @@ def scenario_falls(b):
     wait(1.2)
     s = b.state()
     ok &= check(s["mode"] == "play" and s["y"] == D11 - 90, "over the hot tub she lands on its canopy", s)
+    # (Its tangerine is reached only so since 2026-12-03: no climb up the canopy's posts.)
+    had = len(save_list(b, "collected"))
+    fruit = exact_x(132.5)       # (the tangerine on the canopy: `tan_11_canopy`)
+    hold_until(b, "right" if s["x"] < fruit else "left", lambda s: abs(s["x"] - fruit) < 6, 3)
+    wait(0.2)
+    ok &= check(len(save_list(b, "collected")) == had + 1, "and walks to the tangerine on it", save_list(b, "collected")[-3:])
     # Two decks: off deck 12's aft end, past deck 11, onto the deck 10 terrace below.
     b.teleport(x_of(245.5), D12)  # past deck 12's (233 m) and deck 11's (244 m) aft ends
     wait(0.6)
@@ -2153,6 +2159,22 @@ def hold_until(b, keys, cond, timeout=10):
     return s
 
 
+def climb_post(b, m, side, deck_y):
+    """The grip socks up a lone post (2026-12-03: the wall jump is gone): stood `side` of the post at `m` (-1 forward),
+    facing it, ↑ and Space; the state once she is back in play (on what it holds up)."""
+    b.teleport(exact_x(m) + side * 11, deck_y)
+    b.eval(f"window.__ship.player.setFlipX({'true' if side > 0 else 'false'})")
+    wait(0.3)
+    b.key("up", True)
+    b.key("space", True)
+    wait(0.05)
+    b.key("space", False)
+    s = hold_until(b, [], lambda s: s["mode"] == "play" and s["y"] < deck_y - 60, 4)
+    b.key("up", False)
+    wait(0.3)
+    return b.state()
+
+
 # --- A walk as a player (docs/fill-method.md, step 1): real keys only, nothing set by hand ------------------------
 HER = """(() => { const s = window.__ship, p = s.player, w = s.world, a = p.anims.currentAnim;
     return { x: p.x, y: p.y, m: Math.round((p.x - 480) / 4.8) / 10, mode: s.mode, vx: Math.round(p.body.velocity.x),
@@ -2420,20 +2442,9 @@ def scenario_golden(b):
     b.tap("e")
     s = hold_until(b, [], lambda s: s["mode"] == "play" and s["y"] == D10, 8)
     ok &= check(s["y"] == D10, "the hatch in its floor: down its ladder, and out of deck 10's hallway's ceiling", s)
-    # Region 8: with the socks, up the sun cover's post at the Great Outdoors, along it to deck 12.
-    b.teleport(exact_x(233) + 13, D11)
-    b.key("space", True)
-    wait(0.34)
-    b.key("space", False)
-    wait(0.02)
-    b.key("left", True)
-    b.key("space", True)
-    wait(0.2)
-    b.key("space", False)
-    wait(1.0)
-    b.key("left", False)
-    s = b.state()
-    ok &= check(s["y"] < D11 - 100, "a wall jump up the post lands her on the sun cover", s)
+    # Region 8: with the socks, up the sun cover's post at the Great Outdoors (↑ and Space), along it to deck 12.
+    s = climb_post(b, 233, 1, D11)
+    ok &= check(s["y"] < D11 - 100, "↑ and Space at the sun cover's post: she climbs it onto the canvas", s)
     # (Up the cover to the rail's foot, however long that takes: a jump begun short of it meets the
     # rail's side. Then over the rail early in a lull of the terrace's gusts: a jump in one falls short.
     # The lull is waited for at 223 m, out of the end rail's gull's reach (2.6 m of 219.15): waited for at the rail's foot,
@@ -3923,17 +3934,10 @@ def scenario_sweep(b):
     b.hold("left", 0.6)
     s = b.state()
     ok &= check(s["y"] == D12, "deck 12's windscreen can't be jumped", s)
-    # The verbs are learned: no wall jump without the socks, no glide without the parasol, no crawl
+    # The verbs are learned: no climb up a post without the socks, no glide without the parasol, no crawl
     # before the linen room's beat, no dash before the first sight of him.
-    b.teleport(exact_x(233) + 13, D11)
-    b.key("space", True)
-    wait(0.34)
-    b.key("space", False)
-    wait(0.02)
-    b.hold(["left", "space"], 0.2)
-    b.hold("left", 1.0)
-    s = b.state()
-    ok &= check(s["y"] == D11, "no wall jump up the sun cover's post without the socks", s)
+    s = climb_post(b, 233, 1, D11)
+    ok &= check(s["y"] == D11 and s["mode"] == "play", "no climb up the sun cover's post without the socks", s)
     # (Jump is pressed once she is in the air: pressed on the floor first, she would jump, and
     # could come down on the sun cover's top.)
     b.eval(f"window.__ship.spawnAt({{x: {x_of(238)}, y: {D11 - 110}, route: 'inside'}})")       # in the air over the Great Outdoors
@@ -4888,31 +4892,22 @@ def scenario_region6(b):
     b.tap("e")
     wait(0.3)
     ok &= check(door_open(b, "part-door-10-110"), "the hallway's lobby door opens from inside")
-    # Back on deck 11. The hot tub's canopy: up by a wall jump off its post, a tangerine on its roof.
+    # Back on deck 11. The hot tub's canopy: a second press of jump in the air beside its post no longer kicks her up it
+    # (the wall jump is gone, 2026-12-03), nor do ↑ and Space climb it (the user: her head went through deck 12's
+    # floor); its tangerine is reached from above, ↓ through deck 12's walk (`falls`: here, deck 12 would open region 8).
     post = exact_x(131.03)
-    had = len(save_list(b, "collected"))
-    b.teleport(post + 30, D11)
-    wait(0.5)
-    b.key("left", True)
+    b.teleport(post + 11, D11)
+    wait(0.4)
     b.key("space", True)
-    wait(0.16)
-    b.key("space", False)
-    wait(0.06)
-    b.key("space", True)
-    b.key("left", False)
-    b.key("right", True)
-    wait(0.3)
-    b.key("space", False)
-    wait(0.12)
-    b.key("right", False)
-    wait(0.8)
-    s = b.state()
-    ok &= check(s["y"] == D11 - 90, "a kick off the canopy's post takes her up onto its roof", s)
-    b.shot("region6-canopy")
-    fruit = exact_x(132.5)       # (the tangerine on the canopy: `tan_11_canopy`)
-    hold_until(b, "right" if s["x"] < fruit else "left", lambda s: abs(s["x"] - fruit) < 6, 3)
     wait(0.2)
-    ok &= check(len(save_list(b, "collected")) == had + 1, "and to the tangerine on it")
+    b.key("space", False)
+    wait(0.05)
+    b.tap("space")
+    wait(1.0)
+    s = b.state()
+    ok &= check(s["y"] == D11 and s["mode"] == "play", "a second press in the air by the canopy's post: no kick, back on the floor", s)
+    s = climb_post(b, 131.03, 1, D11)
+    ok &= check(s["y"] == D11 and s["mode"] == "play", "no climb up the canopy's post", s)
     # The hot tub.
     b.teleport(L["tubX"] - 10, D11)
     wait(0.5)
@@ -6039,23 +6034,12 @@ def scenario_region8(b):
     b.tap("e")
     wait(0.2)
     ok &= check(not carrying(b), "no coffee to take before the engineer has asked", carrying(b))
-    # The climb from the machine: a kick up the sun cover's post, along the cover, over the rail.
+    # The climb from the machine: up the sun cover's post in the socks (↑ and Space), along the cover, over the rail.
     # (Early in a lull of the terrace's gusts: a jump in one falls short.)
     tg = f"({NOW} / 1000) % {W}.data.topdeck.terrace.gust.every < 2.2"
     wait_js(b, tg, 9)
-    b.teleport(exact_x(233) + 13, D11)
-    b.key("space", True)
-    wait(0.34)
-    b.key("space", False)
-    wait(0.02)
-    b.key("left", True)
-    b.key("space", True)
-    wait(0.2)
-    b.key("space", False)
-    wait(1.0)
-    b.key("left", False)
-    s = b.state()
-    ok &= check(s["y"] < D11 - 100, "a kick off the sun cover's post lands her on the cover", s)
+    s = climb_post(b, 233, 1, D11)
+    ok &= check(s["y"] < D11 - 100, "↑ and Space at the sun cover's post: she climbs it onto the canvas", s)
     # (To the rail's foot, however long that takes: a jump begun short of it meets the rail's side.)
     hold_until(b, "left", lambda s: s["x"] < exact_x(220) + 9, 6)
     wait_js(b, tg, 9)

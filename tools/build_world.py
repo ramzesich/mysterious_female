@@ -1,7 +1,7 @@
 """The world of the plan as the game reads it: maps/world.json, built from tools/population.py with
 the map builder's positions (called by tools/build_ship_map.py). Rooms behind doors, checkpoints,
 tangerines, pickups, Bumbot's beats, switches, the outside route's platforms and walls (the boat
-walkway, the balconies and their partitions), grips for wall jumps, ladders between routes, the
+walkway, the balconies and their partitions), the posts she climbs, ladders between routes, the
 funnel's top.
 """
 
@@ -17,7 +17,7 @@ from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LA
 from population import BELL_GULL, BOW, FINALE, PROM_AFT
 from population import BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
-                        GRIPS, GULLS, ITEMS, JACKPOTS, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
+                        POSTS, GULLS, ITEMS, JACKPOTS, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
                         SEAT_SPOTS, SEATS, SLOTS, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TRAPDOOR_LANDS, TRAPDOOR_M)
 from ship_layout import CHAPEL, EXTENT, FUNNEL, LINEN_ROOM, OUR_CABIN, PROMENADE, VENUES
 
@@ -509,7 +509,7 @@ def build_world():
     pa, pb = (B.x_of(m) for m in PROMENADE["span"])
     platforms = [dict(x0=pa, x1=pb, y=B.floor_y(6), solid=True, id="promenade"),
                  dict(x0=pa, x1=pb, y=B.floor_y(7), solid=False, drop=False, id="walkway")]
-    walls, grips, glass = [], [], []
+    walls, posts, glass = [], [], []
     # Each partition she can go round, up or down at (src/world/balcony.js): its middle, its balcony's floor, and where
     # there is a balcony for her: forward and aft of it on its deck, and on those two sides a deck up and a deck down.
     partitions = []
@@ -627,9 +627,9 @@ def build_world():
     drill = dict(x=B.exact_x(DRILL["m"]), y=B.floor_y(7), top=B.floor_y(8), period=DRILL["period"], down=DRILL["down"],
                  tell=DRILL["tell"], winch=B.exact_x(DRILL["winch"]))
 
-    for route, m, deck, y0, y1, side in GRIPS:
+    for deck, m, height, land, inward in POSTS:
         fy = B.floor_y(deck)
-        grips.append(dict(route=route_of(route), x=B.exact_x(m), y0=fy - y1, y1=fy - y0, side=side, w=8))
+        posts.append(dict(x=B.exact_x(m), y=fy, top=fy - height, land=fy - land, inward=inward))
 
     # Ladders between routes: the lifeboat station's on the promenade, up its column to the walkway; folded up out of
     # her reach until the Deck card is used at its reader, ↑ at its foot or E at the reader (`latch`, the flag, kept);
@@ -785,7 +785,7 @@ def build_world():
                 library=library, flash=flash, flashes=flashes, stage=stage,
                 outside=dict(platforms=platforms, walls=walls, ropes=ropes, glass=glass, covers=covers, partition=PARTITION_H, rail=RAIL_H, partitions=partitions, columns=columns,
                              unit=UNIT, units=[dict(x=ux, y=B.floor_y(deck), deck=deck) for deck, ux in units]),
-                grips=grips, ladders=ladders, ladderGates=gates,
+                posts=posts, ladders=ladders, ladderGates=gates,
                 hatchPool=dict(x=B.exact_x(LIDO["hatch"]), y=B.floor_y(11), toY=B.floor_y(10)),
                 trapdoor=dict(x=B.exact_x(TRAPDOOR_M), y=B.floor_y(6), room=TRAPDOOR_LANDS[0],
                               landX=room_x0[TRAPDOOR_LANDS[0]] + TRAPDOOR_LANDS[1]),

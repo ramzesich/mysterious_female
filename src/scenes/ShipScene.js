@@ -3372,6 +3372,10 @@ export class ShipScene extends Phaser.Scene {
         if (this.route === OUTSIDE) {
             this.balconyHints();
             if (hands && input.jumpPressed && this.tryBalcony(input)) return;
+        } else {
+            // Inside, the same climb up a lone post: ↑ and Space at it (the sun cover's two).
+            this.postHint(onFloor);
+            if (hands && onFloor && input.up && input.jumpPressed && this.tryPost()) return;
         }
         // Through a side walk with ↓ (inside: deck 12's walk over the pools).
         if (onFloor && this.route !== OUTSIDE && input.downPressed && this.dropThroughWalk()) return;
@@ -3399,7 +3403,6 @@ export class ShipScene extends Phaser.Scene {
         const rim = this.coldRim(dir, onFloor);
         if (rim === 'probe') return;
         if (rim) dir = 0;
-        if (time < this.kickUntil) dir = this.kickDir;      // a wall kick carries her off the wall a moment
         // On wet tiles without the grip socks (src/world/hazards.js) she slides on the way she came.
         const slipping = onFloor && !!this.slipDir;
         if (slipping) dir = this.slipDir;
@@ -3417,19 +3420,14 @@ export class ShipScene extends Phaser.Scene {
             this.lastGroundedAt = -Infinity;
             jumped = true;
             if (this.jumpScale() < 1) sfx.hop(); else sfx.jump();
-        } else if (!onFloor && this.tryWallJump(input, time)) {
-            this.jumpBufferedAt = -Infinity;
-            jumped = true;
         }
-        // (A press in the air that was not a jump or a wall kick: the parasol's, `updateGlide`.)
+        // (A press in the air that was not a jump: the parasol's, `updateGlide`. The wall jump that took such a press
+        // beside a grip is gone, 2026-12-03, the user: "this jump mechanic is ridiculous ... A second jump usually just
+        // ends in her opening her parasol, which it should". The socks climb a post as they climb a partition's fin:
+        // src/world/balcony.js, `tryPost`.)
         this.glidePress = !onFloor && !jumped && input.jumpPressed;
-        if (input.jumpReleased && body.velocity.y < -PLAYER.jumpCutVelocity && !(time - this.kickedAt < 700)) {
+        if (input.jumpReleased && body.velocity.y < -PLAYER.jumpCutVelocity) {
             body.velocity.y = -PLAYER.jumpCutVelocity;
-        }
-        const sliding = !onFloor && this.updateWallSlide(dir);
-        if (sliding && time > (this.slideSoundAt ?? 0)) {
-            this.slideSoundAt = time + 170;
-            sfx.wallSlide();
         }
         const gliding = !onFloor && this.updateGlide(input, dt);
         this.world.push(dt, onFloor);
@@ -3458,8 +3456,6 @@ export class ShipScene extends Phaser.Scene {
         if (crawling) this.poseCrawl(body.velocity.x);
         else if (aside) this.pose('back');
         else if (gliding) this.pose(this.anims.exists('her-glide') ? 'glide' : 'apex');
-        else if (sliding) this.pose(this.herFrames.wallslide !== undefined ? 'wallslide' : 'fall');
-        else if (!onFloor && time < this.kickUntil + 160 && this.herFrames.wallkick !== undefined) this.pose('wallkick');
         else if (!onFloor && time < this.airThrowUntil) {
             // (Her throw in the air plays over her jump; until its clip is approved, her jump's top stands in.)
             if (!this.anims.exists('her-airtoss')) this.pose('apex');
@@ -5330,7 +5326,7 @@ export class ShipScene extends Phaser.Scene {
     tryThrow(input, time, onFloor) {
         if (this.crawling || this.holding || this.gliding || this.world.carry || this.isLunging()) return false;
         // (In the air: once a jump, and not kicking off a wall.)
-        if (!onFloor && (this.airThrown || this.throwing || time < this.kickUntil + 160)) return false;
+        if (!onFloor && (this.airThrown || this.throwing)) return false;
         if (this.save.tangerines <= 0 && !this.infiniteTangerines()) {
             this.blinkCount();
             return false;

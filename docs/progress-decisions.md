@@ -6690,6 +6690,32 @@ The user: "We're moving forward with the plan that the Design session added/exte
     the hop waits for a calm with 2.5 s of it left.
   - Each found by logging the game's state at the failing check; four runs of six at once pass after each.
 
+## The grip socks climb everywhere the same; the wall jump gone (2026-12-03, branch `refine`, merged to `main`)
+
+- Asked how the socks take her from deck 11 to deck 12, I first described the wall jump wrongly (two presses with no
+  direction drop her back); in the game it needs ← held through the kick, and its grips could not be found: the sun
+  cover's aft post hidden behind the crates of cones (moved there on 2026-11-23, after the climb was built), the atrium's
+  two "pillars" at 86 and 98 m grips on bare wall. Two `GAME_DESIGN.md` lines brought to the game as built first.
+- The user: "this jump mechanic is ridiculous and it should be removed. A second jump usually just ends in her opening
+  her parasol, which it should. The socks mechanic should be the same everywhere—the way it is explained on the
+  tooltip." Shown the three places in the game (outlined): "add the other pole as well" (the sun cover's 226 m post),
+  the canopy's posts kept, the atrium's "Drop these two" (done first, `c533c3ab`).
+- Built: her grip on a lone post, one PixMiniMax clip (8 frames, 128 px, on a green copy of the game's own picture of
+  the 226 m post, from her socks stand to the balconies' perch figure on the floor), try 1 of two (try 2's hands up
+  like ears), 2 generations; then the balconies' climb frames 33 px lower, to her raised hand at the post's top, and a
+  hop onto the canvas with her own jump's frames. Previewed over the spot, approved; in the game: "Canopy doesn't make
+  sense to me. Her head is poking through the floor above. Let's remove it from the canopy poles. Otherwise, approved".
+- So: ↑ and Space at the sun cover's two posts only; the canopy's tangerine from deck 12 above (↓ through its walk,
+  checked in `falls`). Gone: `tryWallJump`, `updateWallSlide`, `VERBS.kick*`, `slideFall`, `gripReach`, `GRIPS`,
+  `world.gripAt`, `sfx.wallSlide`, the `wallkick`/`wallslide` poses in play (her sheet keeps the clips: unchanged).
+- Tests: `golden` and `region8` climb the sun cover's post; `region6` checks no kick and no climb at the canopy's post;
+  `falls` takes the canopy's tangerine from above; `sweep`, no climb without the socks. `boot`, `golden`, `region6`,
+  `region7`, `region8`, `sweep`, `falls` pass; `sound` passes alone.
+- Not changed, for the user: `GAME_DESIGN.md` region 7's secret "deck 7's stern strip ... back up with a wall jump"
+  describes a place the game moved to deck 8's first balcony (`slot_stern`).
+- Merged to `main` and pushed on the user's word ("merge it main carefully, and push"): a fast-forward, `main`
+  had nothing new since `a04ea3d0`.
+
 ## 83: the Internet Cafe's technician (2026-12-03, branch `fill-ship`)
 
 - Crew IT (try a), seated (the surfer's approved pose with him drawn in), in the cafe's own chair, which rolls with him

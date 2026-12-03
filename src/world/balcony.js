@@ -302,4 +302,127 @@ export const balcony = {
             this.world.say(t(`hint.climb${pad}`), BALCONY.hintMs, { kind: 'plate' });
         }
     },
+
+    // --- Up a lone post (2026-12-03, the user: "The socks mechanic should be the same everywhere—the way it is
+    // explained on the tooltip"; the wall jump is gone) ----------------------------------------------------------------
+    // ↑ and Space at one of `data.posts` (the sun cover's two): she takes hold of it (`post`,
+    // her own clip, made on the post), climbs it with the fin's frames from the floor (`BALCONY.postLow` px lower than
+    // from a rail) until her raised hand is at its top, and hops onto what it holds up with her own jump's frames, in the
+    // socks. Drawn for her forward of the post; aft of it, mirrored. Down is off the canvas's end.
+
+    // The post she stands at: on its floor, within reach of it; her side of it (-1 forward), at its very foot the side
+    // she faces it from.
+    postAt() {
+        const p = this.player;
+        for (const P of this.world.data.posts ?? []) {
+            if (Math.abs(p.y - P.y) > 2) continue;
+            const dx = p.x - P.x;
+            if (Math.abs(dx) > BALCONY.reach) continue;
+            return { P, side: Math.abs(dx) < 3 ? (p.flipX ? 1 : -1) : Math.sign(dx) };
+        }
+        return null;
+    },
+
+    tryPost() {
+        if (!this.progress.knows('socks') || this.world.carry || this.holding || this.crawling) return false;
+        const at = this.postAt();
+        if (!at) return false;
+        this.startPost(at.P, at.side);
+        return true;
+    },
+
+    // The move's steps, each { key, frame, ms, x, y (the picture's corner), bx, by (her body: middle, feet) }.
+    postSteps(P, side) {
+        const B = BALCONY, L = this.cache.json.get('balcony-layout').moves.clips;
+        const A = this.cache.json.get('her-meta').anims, mirror = side > 0, out = [];
+        const bx = P.x + side * B.stand;
+        const cellX = ox => mirror ? P.x - ox : P.x + ox;
+        L.post.at.forEach(([ox, oy], k) => out.push({ key: 'balcony-moves', frame: L.post.first + k, ms: B.mountMs,
+            x: cellX(ox), y: P.y + oy, bx, by: P.y }));
+        let feet = P.y;
+        for (let k = 1; k < L.climb.at.length; k++) {
+            const [ox, oy, low] = L.climb.at[k];
+            if (P.y + oy + 1 + B.postLow < P.top - 2) break;           // her raised hand past the post's top: no higher
+            feet = P.y - (low - B.postLow);
+            out.push({ key: 'balcony-moves', frame: L.climb.first + k, ms: B.climbMs, x: cellX(ox), y: P.y + oy + B.postLow, bx, by: feet, rung: k % 4 === 0 });
+        }
+        // The hop: from her feet on the post up over what it holds and down onto it, toward its middle.
+        const lx = P.x + P.inward, ly = this.coverTopAt(lx) ?? P.land;
+        const rise = 4 * (feet - (ly - B.postApex) - (feet - ly) / 2), cell = PLAYER.cell;
+        for (let s = 1; s <= B.postHop; s++) {
+            const k = s / B.postHop;
+            const fy = Math.round((1 - k) * feet + k * ly - rise * k * (1 - k)), fx = Math.round(P.x + (lx - P.x) * k);
+            const frame = (k < 0.45 ? A.rise : k < 0.6 ? A.apex : A.fall)[0];
+            out.push({ key: 'her-socks', frame, ms: B.postHopMs, x: mirror ? fx + cell / 2 : fx - cell / 2, y: fy - cell + 1, bx: fx, by: fy });
+        }
+        return { steps: out, lx, ly };
+    },
+
+    startPost(P, side) {
+        const p = this.player;
+        const { steps, lx, ly } = this.postSteps(P, side);
+        this.postRun = { P, side, steps, lx, ly, i: 0, t: 0, hopped: false };
+        this.mode = 'scripted';
+        this.script = dt => this.updatePost(dt);
+        this.idle = null;
+        this.jumpBufferedAt = -Infinity;
+        p.body.setVelocity(0, 0);
+        p.body.setAllowGravity(false);
+        p.setVisible(false);
+        const q = this.postPic ??= this.add.image(0, 0, 'balcony-moves', 0).setOrigin(0, 0);
+        if (!this.worldLayer.list.includes(q)) this.worldLayer.add(q);
+        q.setDepth(this.DEPTH.player).setVisible(true);
+        sfx.wallKick();
+        this.showPost();
+    },
+
+    showPost() {
+        const r = this.postRun, p = this.player, s = r.steps[r.i];
+        this.postPic.setTexture(s.key, s.frame).setPosition(s.x, s.y).setScale(r.side > 0 ? -1 : 1, 1);
+        p.setPosition(s.bx, s.by);
+        p.body.reset(s.bx, s.by);
+        p.body.setAllowGravity(false);
+    },
+
+    updatePost(dt) {
+        const r = this.postRun;
+        if (!r) return;
+        r.t += dt * 1000;
+        while (r.t >= r.steps[r.i].ms) {
+            r.t -= r.steps[r.i].ms;
+            r.i += 1;
+            if (r.i >= r.steps.length) return this.endPost();
+            const s = r.steps[r.i];
+            if (s.rung) sfx.rung();
+            if (s.key === 'her-socks' && !r.hopped) { r.hopped = true; sfx.jump(); }
+        }
+        this.showPost();
+    },
+
+    endPost() {
+        const r = this.postRun, p = this.player;
+        this.postRun = null;
+        this.script = null;
+        this.mode = 'play';
+        this.postPic.setVisible(false);
+        // (A px over what she lands on: the canvas's own landing and a roof's collider take her the last of it.)
+        p.setPosition(r.lx, r.ly - 1).setVisible(true);
+        p.body.reset(r.lx, r.ly - 1);
+        p.body.setAllowGravity(true);
+        p.setFlipX(r.side > 0);
+        this.feetWas = r.ly - 1;
+        this.grounded = false;
+        this.takeoffY = r.ly;
+        this.lastGroundedAt = -Infinity;
+        this.progress.setFlag('did_post');
+    },
+
+    // Its hint, once, the first time she stands at a post in the socks: the balconies' climb hint, the same keys (unless
+    // a balcony has shown it already).
+    postHint(onFloor) {
+        const P = this.progress;
+        if (!onFloor || P.has('hint_climb') || !P.knows('socks') || this.world.carry || this.holding || !this.postAt()) return;
+        P.setFlag('hint_climb');
+        this.world.say(t(`hint.climb${this.controls.device === 'pad' ? '.pad' : ''}`), BALCONY.hintMs, { kind: 'plate' });
+    },
 };

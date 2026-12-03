@@ -1132,9 +1132,9 @@ opens full screen. Six places are fixed here (§6.1.11); the pictures come from 
 | 3 | Showtime | The theatre, its balcony, deck 7 from Magnum's to the Arcade | The door he left open | | On stage in the spotlight: near-catch 3, the rival on the lamp, he up the fly rope |
 | 4 | Housekeeping | Deck 9 midships round the linen room, the atrium's walks and midship lobbies on 8-10 | The Entertainment card, on the crew trunk from Bliss up to deck 9 | Pushing carts, crawling | Asleep on the linen room's shelf: near-catch 4, into the vent, the cart's pillows scattered |
 | 5 | Deck 8 forward | Deck 8 forward of the atrium, cabin 8206 | The ventilation shaft from the linen room, dropping her past the corridor's shut door | | A glimpse: his tail up the forward stairs |
-| 6 | Lido | Deck 11 from the forward lobby aft: gym, pool deck, Garden Café, Great Outdoors and his ice cream machine | The forward stairs on up from deck 8 | Grip socks (wall jumps) | Fishing at the pool: near-catch 5, he falls in and drains it; the hatch into deck 10 |
+| 6 | Lido | Deck 11 from the forward lobby aft: gym, pool deck, Garden Café, Great Outdoors and his ice cream machine | The forward stairs on up from deck 8 | Grip socks (climbs: a balcony's partition, the sun cover's posts) | Fishing at the pool: near-catch 5, he falls in and drains it; the hatch into deck 10 |
 | 7 | Outside | The balconies of decks 8-10, the boat walkway, the hallways inside | Grip socks, out through the balcony cabin on deck 9 or up from the boat walkway | | A glimpse: swiping at a gull on a rail a deck up; his balcony door is ajar |
-| 8 | Top deck + funnel | Deck 12 from Champs aft, the roof, the funnel's stairway and top | Grip socks: a wall jump from the Great Outdoors onto the sun cover and up to deck 12's aft terrace | The parasol (a glide) | A silhouette on the funnel; at the horn he bolts for the bow |
+| 8 | Top deck + funnel | Deck 12 from Champs aft, the roof, the funnel's stairway and top | Grip socks: up a post of the Great Outdoors' sun cover (↑ and Space) and along it to deck 12's aft terrace | The parasol (a glide) | A silhouette on the funnel; at the horn he bolts for the bow |
 | 9 | The bow | Deck 12 forward (chapel, kids' pool, Spinnaker), the spa, the officers' cabins, the bridge, the kids' clubs | The wedding cake clears deck 12's forward lobby; the Officer's card opens the gold doors down the bow | | On the bridge: near-catch 6, the rival hits the alarm, the hatch opens |
 | 10 | Sunset | The balcony forward of the spa, the air, the mooring deck, the tip of the bow | The hatch | | The catch |
 
@@ -1420,9 +1420,19 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Covers:** deck 11 from the forward lobby aft (74-244 m): Fitness, the pool deck, the Garden Café,
   the Sports Bar, the Great Outdoors; the pool's hatch into deck 10's midships corridor.
 - **The way in:** up the forward core from deck 8.
-- **Grip socks:** on the rack by the yoga mats in the gym (a glyph: jump at a wall). From now she
-  wall-jumps: up the atrium's pillars from deck 5 to 10 in the open shaft; up the stern tiers outside;
-  up the balcony partitions; off deck 12's end wall. Wet tiles no longer slide her.
+- **Grip socks:** on the free treadmill in the gym (89.2 m; no glyph, no hint). **Decided (the user, 2026-12-03):
+  the socks work the same everywhere, as the hint says: ↑ and Space to climb.** On the balconies, her three moves
+  outside the rail (region 7); inside, **up the Great Outdoors' sun cover's two posts** (226 and 233 m, `POSTS` in
+  `tools/population.py`): she takes hold of the post (her own clip, made on the post, `assets/source/her/post-climb/`),
+  climbs it with the balconies' climb frames from the floor until her raised hand is at its top, and hops onto the
+  canvas, the way to deck 12 (`tryPost` in `src/world/balcony.js`). The first time she stands at a post, the balconies'
+  climb hint, once for both. Wet tiles no longer slide her. **The wall jump is gone** (the user: "this jump mechanic is
+  ridiculous and it should be removed. A second jump usually just ends in her opening her parasol, which it should"):
+  its kick, its wall slide and every grip (the atrium's two "pillars" at 86 and 98 m, deck 5 to 10, where no pillar was
+  ever drawn; the sun cover's aft post; the hot tub canopy's posts). The canopy's posts are not climbed either (the
+  user: "Canopy doesn't make sense to me. Her head is poking through the floor above"): its tangerine is reached from
+  above, ↓ through deck 12's walk. (The first plan's rack by the yoga mats, glyph, stern tiers, balcony partitions and
+  deck 12's end wall were never built so.)
 - **Bumbot:** **fishing at the pool's edge** (batting at the water). **The scene as remade (the user, 2026-11-24;
   the whole record: `docs/pool-remake-log.md`):** ~~she swims to the rim under him, looks up out of the water and
   stretches an arm up after him (her own generated clip, `swim-reach`), her hand a few px short of him~~ **from the
@@ -1484,9 +1494,10 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   flights (the Sports Bar's crowd); the forward core's 11-12 flight (the wedding party in deck 12's
   forward lobby); the spa's door at 74 m (gold). **Lifted now:** the towel animals (midship 10-11).
 - **The ways on:** **region 7**, the balcony cabin on deck 9 or the boat walkway, with the socks;
-  **region 8**, a platforming run from the service station's roof over the first table's parasol to a
-  wall jump off deck 12's end wall onto the canvas sun cover's low end, then up its curve to deck 12's
-  aft terrace: the climb to the top deck starts at his machine.
+  **region 8**, with the socks, up either post of the canvas sun cover (226 or 233 m, ↑ and Space) onto the
+  canvas, then up its curve to deck 12's aft edge (220 m) and over the aft terrace's rail: the climb to the top
+  deck starts at the Great Outdoors, by his machine. (2026-12-03: the first plan's run from the service station's
+  roof over a parasol to a wall jump off deck 12's end wall, then the wall jump up the aft post, are gone.)
 - **Checkpoints:** the gym's crew door (the forward lobby, 80 m); the Garden Café's service door (192 m).
 - **The book:** her husband's (above).
 - **Secrets:** **the hot tub** (E: she sits in it, steam rising, a relax idle); **the ice cream machine**
