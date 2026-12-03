@@ -340,10 +340,8 @@ const her = {
     },
     // A ladder's rung under her hand.
     rung: () => { tone(r(600, 700), 0.05, { vol: 0.08 }); noise(0.015, { hp: 3000, vol: 0.06 }); },
-    // A kick off a wall in the grip socks: the sole's squeak, then up.
+    // The grip socks taking hold, as a move of theirs begins (a partition, a post): the sole's squeak, then up.
     wallKick: () => { tone(1500, 0.05, { type: 'sine', to: 2100, vol: 0.04 }); noise(0.05, { band: 900, vol: 0.1 }); tone(330, 0.11, { to: 640, vol: 0.1, t: 0.02 }); },
-    // Sliding down a wall on the socks.
-    wallSlide: () => noise(0.14, { band: [1800, 1300], q: 3, vol: 0.15, attack: 0.03 }),
     // The parasol snapping open over her, and folding.
     parasolOpen: () => { noise(0.16, { band: [450, 1500], q: 0.9, vol: 0.2, attack: 0.06 }); thud(210, 0.06, 0.14, 0.14); },
     parasolShut: () => noise(0.1, { band: [1300, 420], q: 0.9, vol: 0.3 }),

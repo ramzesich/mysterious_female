@@ -5,7 +5,8 @@ assets/source/balconies/ and assets/sprites/her.png into assets/ship/balconies/ 
   assets/ship/balconies/unit-ajar.png  the same with the door slid open on the lit cabin, a sheer curtain in the doorway
   assets/ship/balconies/washing.png    a clothes line between two poles that stand on the floor
   assets/ship/balconies/moves.png      her three moves' frames (the mount onto the rail, the swing onto the partition's
-                                       fin, the climb from perch to perch, the crossing round a partition), one cell each
+                                       fin, the climb from perch to perch, the crossing round a partition), one cell each;
+                                       and her grip on a lone post before the same climb (`post`)
   assets/ship/balconies/balconies.json the cells, each frame's place from the partition's middle and the balcony's floor
   assets/sprites/her-socks.png         her whole sheet in the grip socks, by rule: the same cells as her.png
 
@@ -28,7 +29,13 @@ RAIL = 32                      # the rail's top over a balcony's floor (BALCONY_
 UNIT_X, UNIT_W, UNIT_H = 6, 119, 116 - RAIL      # the recess beside its partition, from the ceiling's edge to the rail
 # The clips, in the order they are packed: (name, the try's folder, its frames).
 CLIPS = [("mount", "mount-2m", range(0, 9)), ("swing", "swing-1", range(1, 5)), ("climb", "climb-1", range(0, 25)),
-         ("along", "along-4", range(0, 13))]
+         ("along", "along-4", range(0, 13)),
+         # Up a lone post (the sun cover's two; 2026-12-03, the user: the socks the same everywhere): her
+         # step in and her grip on the post, from her stand to the climb's first frame on the floor
+         # (`assets/source/her/post-climb/`, made on its own set: the post at column 64, the floor at row 120). Last, so
+         # that no frame before it is renumbered.
+         ("post", ROOT / "assets/source/her/post-climb/tries/start-1", range(1, 9))]
+POST_SET = (64, 120)           # the post's column and the floor's row in the post's set
 ROW = 16                       # cells in a row of the sheet
 
 # --- The grip socks on her feet, by rule ------------------------------------------------------------------------------
@@ -154,8 +161,10 @@ def moves():
     frames = []
     for name, folder, ids in CLIPS:
         x0, y0 = box["along" if name == "along" else "up"][:2]
+        if name == "post":
+            x0, y0 = part - POST_SET[0], floor - POST_SET[1]
         for k, i in enumerate(ids):
-            c = Image.open(SRC / "tries" / folder / f"cut-{i:02d}.png").convert("RGBA")
+            c = Image.open((folder if isinstance(folder, Path) else SRC / "tries" / folder) / f"cut-{i:02d}.png").convert("RGBA")
             c = PZ.blouse_grey(PZ.palettize(c)).convert("RGBA")
             if name == "along":
                 c = feet_band(c)

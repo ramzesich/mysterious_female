@@ -360,9 +360,8 @@ export const SWIM = {
     restMs: 450, riseMs: 520, diveMs: 300, ringMs: 1300,
 };
 
-// The verbs of §6.1.2 (src/world/verbs.js). Crawling: her speed and her height on all fours. The
-// wall jump in grip socks: a kick up (a share of her jump) and away from the wall (px/s), her
-// steering held for kickMs; pressed to a wall she slides down it slowly. The parasol: how fast she
+// The verbs of §6.1.2 (src/world/verbs.js). Crawling: her speed and her height on all fours. (The
+// wall jump in grip socks is gone, 2026-12-03: the socks climb, src/world/balcony.js.) The parasol: how fast she
 // sinks under it. Pushing a cart. With a tray in her hands a jump is a low hop.
 // The shaft from the linen room to deck 8 forward (src/world/world.js `buildDuct`; docs/shaft-remake-log.md): the dark
 // round it (black: the user, 2026-11-23, "make the cut away black"; coming out of the linen room it starts from a
@@ -494,17 +493,16 @@ export const CHUTE = { fadeMs: 150, dropMs: 2000, leadMs: 60, sink: 30, goneFram
 // first. At a column of the boat walkway (the same climb): `lift`, her picture's px up on the walkway; over it on deck 8
 // she hops onto and off the rail, her feet `hop` px up for `hopMs`.
 export const BALCONY = { reach: 22, stand: 11, drop: 5, front: 0.36, mountMs: 45, swingMs: 35, climbMs: 50, alongMs: 50, peek: 6, peekMs: 600, hintMs: 3200,
-    hop: 16, hopMs: 80, lift: 2, hintGap: 3800 };
+    hop: 16, hopMs: 80, lift: 2, hintGap: 3800,
+    // Up a lone post (2026-12-03): her grip on it `mountMs` a frame, the climb's frames from the floor (the fin's are
+    // made from the rail, `postLow` px higher) until her raised hand is at the post's top, then a hop onto what it holds
+    // up in `postHop` frames of `postHopMs`, its top `postApex` px over the landing.
+    postLow: 33, postHop: 8, postHopMs: 40, postApex: 12 };
 
 export const VERBS = {
     crawlSpeed: 88,
     crawlHeight: 26,
     crawlDrop: 1,         // px her picture is drawn under her body on hands and knees (the user, 2026-11-26), `setCrawl`
-    kickUp: 0.96,
-    kickAway: 120,
-    kickMs: 110,
-    slideFall: 50,
-    gripReach: 5,
     glideFall: 55,
     pushSpeed: 40,        // px/s: her push clip's steps at 11 frames a second (it was 60, her feet slid)
     hop: 0.62,

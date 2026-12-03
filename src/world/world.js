@@ -2,7 +2,7 @@
 // ship, read from maps/world.json: the rooms behind doors, the outside route (the promenade, the
 // boat walkway, the balconies), the funnel's top, the duct, and every thing in place: checkpoints,
 // tangerines, pickups, Bumbot's beats, switches, carts to push. The ship scene asks it what is at
-// her feet (E, ladders, grips for a wall jump) and tells it what has happened (flags).
+// her feet (E, ladders, the posts she climbs) and tells it what has happened (flags).
 
 import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE } from '../config.js';
 import { parseLock } from '../progression.js';
@@ -74,7 +74,6 @@ export class World {
         this.pushables = [];
         this.low = [];              // things she must crawl under: { route, x0, x1, y }
         this.lows = [];             // and what stands over each: its zone, its picture
-        this.grips = this.data.grips;
         this.pending = [];          // tangerines that appear on a flag
         this.solids = [];           // things to hop: standing carts
         this.breakables = [];       // things the dash goes through: stacked luggage, crates
@@ -766,20 +765,6 @@ export class World {
             this.story.onBlocked(gate.needs);
         }
         return !!gate;
-    }
-
-    // A grip beside her for a wall jump: { away } the side to kick to (0: either, a pillar).
-    gripAt(p) {
-        const s = this.scene, half = PLAYER.bodyWidth / 2;
-        for (const g of this.grips) {
-            if (g.route !== s.route) continue;
-            if (p.y < g.y0 + 4 || p.y - PLAYER.bodyHeight > g.y1) continue;
-            const dx = p.x - g.x;
-            if (Math.abs(dx) - (g.w / 2 + half) > 5) continue;
-            if (g.side && Math.sign(dx) !== g.side) continue;
-            return { away: Math.abs(dx) < 3 ? 0 : Math.sign(dx), x: g.x };
-        }
-        return null;
     }
 
     lowAt(x, y) {

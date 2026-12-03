@@ -1,5 +1,5 @@
-// Her new ways to move (GAME_DESIGN.md §6.1.2), mixed into the ship scene: crawling, the wall jump
-// in grip socks, the glide under the parasol, pushing a cart. Each is learned on the way (the
+// Her new ways to move (GAME_DESIGN.md §6.1.2), mixed into the ship scene: crawling, the glide under
+// the parasol, pushing a cart (the grip socks' climb is src/world/balcony.js). Each is learned on the way (the
 // progression's `knows`), and none of them works with a tray in her hands.
 
 import { PLAYER, VERBS, HOLDING } from '../config.js';
@@ -11,9 +11,6 @@ const PUSH_GAP = 2.5;
 
 export const verbs = {
     resetVerbs() {
-        this.kickUntil = 0;
-        this.kickDir = 0;
-        this.kickedAt = -Infinity;
         this.gliding = false;
         this.glideArmed = false;
         this.stairWind = false;
@@ -27,6 +24,12 @@ export const verbs = {
         }
         this.balLow?.setVisible(false);
         this.balHigh?.setVisible(false);
+        if (this.postRun) {
+            this.postRun = null;
+            this.player.body.setAllowGravity(true);
+            this.player.setVisible(true);
+        }
+        this.postPic?.setVisible(false);
         this.pushing = null;
         this.aside = false;
         if (this.crawling) this.setCrawl(false);
@@ -84,47 +87,6 @@ export const verbs = {
         // Until her crawl is drawn: bent right down, as when she reaches for Bumbot.
         p.anims.stop();
         p.setTexture('her', this.cache.json.get('her-meta').anims.reach[4]);
-    },
-
-    // --- The wall jump: grip socks (region 6) -----------------------------------------------------
-    // In the air beside a grip (a pillar, a column, plating marked for it), jump kicks her up and away; she can steer
-    // back and kick again, so one wall is enough to climb. (Not on the balconies: a partition is no wall to kick off;
-    // her moves there are her own, src/world/balcony.js.)
-    tryWallJump(input, time) {
-        const p = this.player, body = p.body;
-        if (!this.progress.knows('socks') || this.world.carry || this.holding) return false;
-        if (!(time - this.jumpBufferedAt < PLAYER.jumpBufferMs)) return false;
-        const grip = this.world.gripAt(p);
-        if (!grip) return false;
-        if (input.up) {
-            // With up held: straight up it (a pole, a pillar, the plating), kick after kick.
-            body.velocity.y = -PLAYER.jumpVelocity * VERBS.kickUp;
-            body.velocity.x = 0;
-            this.kickDir = 0;
-        } else {
-            const away = grip.away || (p.flipX ? 1 : -1);
-            body.velocity.y = -PLAYER.jumpVelocity * VERBS.kickUp;
-            body.velocity.x = away * VERBS.kickAway;
-            this.kickDir = away;
-        }
-        const away = this.kickDir || (p.flipX ? -1 : 1);
-        this.kickUntil = time + VERBS.kickMs;
-        this.kickedAt = time;           // (letting go of jump doesn't cut a kick short)
-        this.takeoffY = p.y;           // a fall is measured from her last hold
-        p.setFlipX(away < 0);
-        sfx.wallKick();
-        return true;
-    },
-
-    // Pressed against a grip while falling, she slides down it slowly.
-    updateWallSlide(dir) {
-        const p = this.player, body = p.body;
-        if (!this.progress.knows('socks') || this.world.carry || this.holding || body.velocity.y <= 0 || !dir) return false;
-        const grip = this.world.gripAt(p);
-        if (!grip || (grip.away && grip.away !== -dir)) return false;
-        body.velocity.y = Math.min(body.velocity.y, VERBS.slideFall);
-        this.takeoffY = p.y;
-        return true;
     },
 
     // --- The glide: the parasol (region 8) --------------------------------------------------------

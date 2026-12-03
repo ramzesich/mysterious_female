@@ -1,5 +1,5 @@
 """Everything the plan puts on the ship (docs/population.md), as data: the rooms behind doors, the
-checkpoints, the tangerines, the books, the pickups, Bumbot's beats, the grips for wall jumps, the
+checkpoints, the tangerines, the books, the pickups, Bumbot's beats, the posts she climbs, the
 ladders between routes, the things outside. Positions are metres from the bow on the deck named
 (the builder's `x_of`), or pixels from a room's left edge for things inside a room.
 
@@ -206,7 +206,7 @@ TANGERINES = {
     # 187.2 m, past the queue and the cold room's door; the user, 2026-11-25. Its place in the bowl: `SEATS`.)
     "tan_11_fruit": (11, 187.2, 2, 0, None),
     "tan_11_crates": (11, 232.8, 2, 0, "broken:haz_crates_11"),
-    # On the hot tub's canopy: up by a wall jump off one of its posts, from under it.
+    # On the hot tub's canopy: dropped onto from deck 12 above, ↓ through its walk (no climb up its posts, 2026-12-03).
     "tan_11_canopy": (11, 132.5, 1, 90, None),
     "tan_10_tray": (10, 129.8, 1, 0, "flag:trays_10m"),
     # Region 7: in the ice bucket's tray on deck 8 (the steward's rounds go by it), on deck 9 aft's
@@ -421,18 +421,17 @@ CATCH_M = 6
 SWITCHES = {
 }
 
-# --- Wall jumps (GAME_DESIGN.md §6.1.3, region 6) --------------------------------------------------
-# Grip surfaces besides the balconies' partitions (which the builder adds): (route, m, deck its foot
-# stands on, px up to its foot, px up to its top, side she is on: -1 forward of it, 1 aft, 0 either).
-GRIPS = [
-    # (The atrium's two "pillars" at 86 and 98 m, deck 5's floor to deck 10's walk, were dropped on 2026-12-03, the
-    # user: no pillar was ever drawn at either, they were grips on bare wall.)
-    # (The boat walkway's ways up to deck 8's balconies, its end walls and the white columns the
-    # boats hang between, are added by the builder from the promenade's layout.)
-    # The Great Outdoors' sun cover: its aft post, the climb up to deck 12 (region 8's way in).
-    ("inside", 233, 11, 0, 124, 1),
-    # The hot tub canopy's two posts (the socks' first use: a tangerine on its roof).
-    ("inside", 131.03, 11, 0, 84, 0), ("inside", 133.93, 11, 0, 84, 0),
+# --- Posts she climbs in the grip socks (region 6; 2026-12-03, the user: "this jump mechanic is ridiculous and it should
+# be removed ... The socks mechanic should be the same everywhere", the balconies' ↑ and Space): ↑ and Space at one, she
+# takes hold, climbs it as a partition's fin (src/world/balcony.js, `tryPost`) and hops onto what it holds up.
+# (deck, m, px up to the post's top, px up to where she lands, px along from the post to her landing: toward the
+# middle of what she lands on.) The wall jump's grips are gone with it: the atrium's two "pillars" at 86 and 98 m (no
+# pillar was ever drawn at either), the sun cover's aft post and the canopy's posts as kick grips.
+POSTS = [
+    # The Great Outdoors' sun cover, its two posts: the climb up to deck 12 (region 8's way in) starts on the canvas.
+    (11, 226, 112, 112, 0), (11, 233, 112, 112, -6),
+    # (Not the hot tub canopy's two posts: climbed, her head went through deck 12's floor over it, the user, 2026-12-03:
+    # "Canopy doesn't make sense to me". Its tangerine is reached from above, ↓ through deck 12's walk.)
 ]
 
 # --- People (GAME_DESIGN.md §6.1.6, docs/population.md §3 and §7) ----------------------------------
