@@ -1557,9 +1557,10 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   it. (The parasol's glide from the balconies went with the drop through their floors, 2026-11-25.)
 - **Checkpoints:** the five balcony cabins (deck 9's at its balcony door; the four hallways' cabins both sides). (The walkway's station and the guest's cabin went, §5.5.)
 - **The book:** the balcony guest's (above).
-- **Secrets:** the lifeboat (region 2); **deck 7's stern strip** (dropping from deck 8's stern terrace,
-  back up with a wall jump: a framed photo slot, and the funnel's telescope points at it). Tangerines:
-  balcony tables (2).
+- **Secrets:** the lifeboat (region 2); **deck 8's first balcony**, at the forward end of the row: a painting
+  on an easel (the photo slot `slot_stern`), and the funnel's telescope points at it. (It was planned on deck 7's
+  stern strip, dropped onto from deck 8's stern terrace and left by a wall jump; the slot moved to the balcony
+  (2026-12-02) and the wall jump is gone (2026-12-03).) Tangerines: balcony tables (2).
 
 **Region 8: Top deck + funnel.**
 
