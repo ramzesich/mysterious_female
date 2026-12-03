@@ -1420,9 +1420,14 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Covers:** deck 11 from the forward lobby aft (74-244 m): Fitness, the pool deck, the Garden Café,
   the Sports Bar, the Great Outdoors; the pool's hatch into deck 10's midships corridor.
 - **The way in:** up the forward core from deck 8.
-- **Grip socks:** on the rack by the yoga mats in the gym (a glyph: jump at a wall). From now she
-  wall-jumps: up the atrium's pillars from deck 5 to 10 in the open shaft; up the stern tiers outside;
-  up the balcony partitions; off deck 12's end wall. Wet tiles no longer slide her.
+- **Grip socks:** on the free treadmill in the gym (89.2 m; no glyph, no hint). From now she
+  wall-jumps (`GRIPS` in `tools/population.py`): up the atrium's pillars from deck 5 to 10 in the open
+  shaft; up the hot tub canopy's two posts (a tangerine on its roof); up the sun cover's aft post at the
+  Great Outdoors (233 m), the way to deck 12. On the balconies they give her three moves outside the
+  rail instead (region 7). Wet tiles no longer slide her. (Corrected 2026-12-03 to the game as built:
+  the rack by the yoga mats, the glyph, the stern tiers (left out, behind the stern's plating), the
+  balcony partitions (no wall to kick off since the balconies' remake) and deck 12's end wall were the
+  first plan.)
 - **Bumbot:** **fishing at the pool's edge** (batting at the water). **The scene as remade (the user, 2026-11-24;
   the whole record: `docs/pool-remake-log.md`):** ~~she swims to the rim under him, looks up out of the water and
   stretches an arm up after him (her own generated clip, `swim-reach`), her hand a few px short of him~~ **from the
