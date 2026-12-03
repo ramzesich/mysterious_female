@@ -1899,3 +1899,20 @@ white crew door** and **the fern at A, beside the printer**.
 - **Checks** (`deck6/l10_check.py`): walking forward from 78 m she lights it (`lastCheckpoint` `cp_6_cafe`); a hit at
   55 m in the cabins brings her back to 72.85 m. 18 jumps on deck 5 under it, none lit it (`deck6/l10_below.py`).
   `boot`, `region2` pass; `check_overlaps` 0. The user: "Approved".
+
+### The Internet Cafe's printer on a desk (2026-12-03, the Implementation session, branch `fill-ship`)
+
+Item 83 explained (`deck6/r83_still.py`) and four of its questions answered (the look "Crew IT, shirt and lanyard"; at a
+collision the housekeeper's 9a, 9e, 9d; side-on at his two stops, washed and passable; aft he paddles face first, back
+he pushes off the printer and glides backwards). Then, circled on that still: **"A separate issue, while we're here. This
+printer needs to be smaller, and sit on an office desk table"**.
+
+- The desk: the cafe's own with its monitor, keyboard and PC tower taken out by rule, the crossbar run through
+  (`assets/source/ship/cafe-desk-bare/make.py`). The printer generated at its size with the old one as the style, six
+  tries (30 generations; `assets/source/ship/printer-small/README.md`): **"Try 6"**.
+- Laid out: **"move both the printer table and the plant to the left, with equal spacing between the four of them (the PC
+  table, the printer table, the plant, the checkpoint)"** (15, 15, 14.5 px); with the technician's chair at the printer
+  (83) 9 px in front of the PC desk, **"Ok, move the printer table and the plant a bit to the right"**: 9 px aft, the desk
+  at 71.27 m (24 px from the PC desk), the fern at 72.06 m (10 and 10.5 px), `layout.py`. "Ok, let's proceed. I will see it
+  live in the game". Placed (`tools/build_ship_art.py` `cafe-desk-bare`, `printer-small`; `tools/build_ship_map.py`), the
+  old floor printer no longer placed. `check_overlaps` 0; `boot`, `region2`, `highlight` pass. The user: "Approved".

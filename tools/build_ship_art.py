@@ -317,6 +317,11 @@ for _side in ("dining-chair-side", "office-chair-side", "sushi-stool"):
 # And their tables and La Cucina's chairs, bigger (the user, 2026-11-26: "too low and too small"; `cucina-table/README.md`).
 for _big in ("cucina-chair", "cucina-table", "seas-table-flowers", "seas-table-dinner", "cafe-desk", "office-chair-arm", "footrest", "cafe-desk-under"):
     PIECES[_big] = (_big, 0, None, {})
+# The Internet Café's printer, smaller, on a desk of its own (the user, 2026-12-03: "This printer needs to be smaller, and
+# sit on an office desk table"): the café's desk with its monitor and PC taken out (`cafe-desk-bare/make.py`) and a
+# generated printer, the user's try 6 (`printer-small/README.md`).
+for _cafe in ("cafe-desk-bare", "printer-small"):
+    PIECES[_cafe] = (_cafe, 0, None, {})
 # Shore excursions' fourth poster (the user, 2026-11-29, of the fourth of those who browse its wall, who stood at the
 # orchid: "hang another picture for her to admire, right to the flower"; their choice of four tries, the sailing
 # boat): generated at the posters' size with the fjord poster as its style (`poster-4/README.md`).

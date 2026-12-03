@@ -6638,3 +6638,10 @@ The user: "We're moving forward with the plan that the Design session added/exte
   a hit among the cabins forward of it comes back here, not 50 to 100 m aft at the trunk. At 72.86 m, not the plan's 73:
   at 73 the lobby's glass door (74 m) opened against its frame (the user's "1" of two ways). The fern moved forward of
   it, beside the printer (72.2 m, the user's "A").
+
+## The Internet Cafe's printer on a desk (2026-12-03, branch `fill-ship`)
+
+- The user, while 83 was being explained: the cafe's printer smaller, on an office desk. The cafe's own desk without its
+  monitor and PC (by rule), a printer generated at its size (try 6 of six, 30 generations), the desk at 71.27 m and the
+  fern at 72.06 m as the user spaced them (room for the technician's chair at the printer, 83). The old printer piece is
+  kept in the atlas, no longer placed.

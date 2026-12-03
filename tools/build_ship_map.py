@@ -1507,8 +1507,12 @@ def build_objects():
         put(6, m + 0.55, "cafe-desk-bg")
     # (A footrest under the middle desk, under the feet of the girl at it: the desk drawn again over both, her `cover`.)
     put(6, 67.6 + 19 / 48, "footrest-bg")
-    put(6, 71.6, "printer-bg")
-    put(6, 72.2, "fern-bg")      # (72.8 before L10's checkpoint door at 72.86 m, 4 px from it and the printer, 2026-12-03)
+    # (The printer smaller, on a desk of its own, and the fern beside it, the user, 2026-12-03: the desk 24 px aft of the
+    # last PC desk, room for the technician's chair at it (83); the fern 10 px from the desk and 10.5 from L10's crew door.
+    # The printer was on the floor at 71.6 m, the fern at 72.8 and then 72.2.)
+    put(6, 0, "cafe-desk-bare-bg", x=exact_x(73) - 83)
+    put(6, 0, "printer-small-bg", height("cafe-desk-bare-bg"), x=exact_x(73) - 83)
+    put(6, 0, "fern-bg", x=exact_x(73) - 45)
     # The Bliss Ultra Lounge: near-black walls, a dotted carpet, a wooden dance floor under a disco
     # ball, the DJ booth, purple velvet seats round cocktail tables, a bar with a neon sign.
     put(6, 112.4, "velvet-sofa-bg")
