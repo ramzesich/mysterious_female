@@ -6727,3 +6727,45 @@ The user: "We're moving forward with the plan that the Design session added/exte
   at his. A tangerine rolls by him (the user's "Nothing").
 - Rolling he bumps her as the housekeeper does, by his motion (`techroll`); at his stops he is washed and passable.
   About 80 generations.
+
+## The way home: the greeters out, the tip's wall, the forward lobby closed (2026-12-03, branch `refine`, in progress)
+
+- `refine` brought up to `main` (546885ba, 83 the cafe technician; a fast-forward). The ending recorded for the user
+  as it is, in GIFs from the running game (real keys, the stepped clock, the renderer's snapshot): the hatch and the
+  sunset, the glide, the catch, the way home (first with the tests' teleport from deck 7 to deck 8; then whole: off
+  the mooring deck, deck 7, the forward stairs, deck 8's corridor; deck 8's one-way door at 74 m opened by hand, as the
+  shaft opens it in play), the cabin and the win screen. The green card's place in those recordings was the tests'
+  save giving `hk` twice (the region helpers hand it while the steward's toss is under way; a second flight lands half
+  a card off): the user, "ignore the card on your recordings".
+- 1, the user: "remove all of the greeting people from there. They return to their normal placements": `amb_home_*`
+  out, `updateWelcome` out, the steward, the stage manager, the engineer and the planner no longer away that evening.
+  Their clap, thanks and wave clips stay in the sheets, unplayed.
+- 2, the user: "check where she can actually go to with Bumbot on her". Probed in the game holding him: every room's
+  door both ways (22 rooms), the lifeboat (a trap if reached: no ladder with him; reached only by the walkway's ladders),
+  both pools (put back where she came from), the guest balconies from their cabins (no drop), the posts (no climb):
+  decks 4 to 12 open, no dead end, nothing pointing home.
+- The user: a way with as few obstacles as possible. A stairway from the mooring deck to deck 8's terrace was turned
+  down ("visually that wouldn't make sense"). The forward lobby is the first way up or down from the mooring deck;
+  closing it on both decks is enough (measured: deck 7's stairs' foot 79.0 m, the lift called from 79.71 to 80.29 m,
+  the aft doors at 82 m; deck 8's stairs step off and up at 75.33 m).
+- The tip: a jump past it with him was the overboard scare and her last checkpoint, him in her arms. The user: "place
+  an invisible wall at the forward rail at the tip ... only when she is holding Bumbot". Built: `tipWall` in
+  `src/world/finale.js` at the rail's inner face (`rail` 1.0 m in `FINALE["mooring"]`, `railX`), its collider live only
+  while `holding`. `finale` checks it.
+- The four blocks, proposed; the user: "2. Simplify. She just cannot get down the stairs (only when holding Bumbot in
+  her hands). No need for anything placed there. Others approved". 2 built: `downShut` (`stairs-forward-6-7`) in the
+  finale's home data, refused in `tryStairs`; `finale` checks down refused, up taken.
+- 1, 3, 4 placed for the preview only (`eve_*` in `tools/population.py`: the four wedding guests at deck 7's lift, the
+  Chapel's `amb_cer_a`..`d` away that evening; deck 8's rope with its ART AUCTION card and the easel; the photographer
+  and the lady on deck 8's stairs up). Not solid yet, the flight not yet blocked. Fixed before showing: the rope, its
+  card and the crates stood behind the lift's door (drawn over them), moved clear; the card behind its posts, a sign's
+  `front` option in `src/world/world.js`; the last guest off the lobby's aft wall. The code-drawn `crate-big` (the old
+  auction's) has an orange label that reads as a tangerine: two art crates generated (10 generations,
+  `assets/source/things/tries/art-crates/`), shown in place, the choice the user's (not made).
+- Tests: `finale` (alone, twice), `boot`, `region4`, `region9`, `stairs` pass. Under four browsers at once `finale`
+  failed once at "a gust carries her aft in the air" (3 px of 12): the check waits for a gust's `blow` and may catch
+  its last moment (the blow is the last 1.1 s of each 4 s on the game's clock, whose phase at the takeover depends on
+  the page's load). The test's, not this round's; offered (wait for a gust's tell, then its blow), not changed.
+- Next: the user's choice of crates; then the blocks made solid (the guests bounce her, the rope and crates a wall, the
+  flight up from deck 8 blocked), their checks in `finale`, a recording of the way home, the user's play.
+

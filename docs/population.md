@@ -1038,7 +1038,9 @@ Input locked unless said; each sets its save flag.
     *As built (step 10, `docs/progress-decisions.md`): a miss comes back onto the balcony, not to
     `cp_bridge`; the gulls fly level, to and fro; Bumbot backs off and darts past her until she
     stands still; the fort is put away and four of those she helped clap her in on deck 8; after
-    the win screen the game goes on, the day after.*
+    the win screen the game goes on, the day after.* *(2026-12-03: the four who clapped her in taken
+    out; the forward lobby closed on decks 7 and 8 from the catch until home, the tip's rail a wall while she
+    holds him: GAME_DESIGN.md §6.1.9.)*
 12. **`scn_nook`:** E at the odd book with all fourteen shelved: it tips, the bookcase shudders with dust and slides aside behind its neighbour; `room_nook` (its armchair: all fourteen to read).
     **`scn_shelve`:** each return: the librarian takes the book to its gap.
 

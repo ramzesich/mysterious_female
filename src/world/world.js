@@ -1693,7 +1693,8 @@ export class World {
                     color: '#45293f', backgroundColor: '#d9a43b',
                     padding: { left: 2, right: 2, top: 1, bottom: 1 }, resolution: 4, wordWrap: e.wrap ? { width: e.wrap } : undefined,
                 });
-                text.setOrigin(0.5).setDepth(e.route === OUTSIDE ? D.exterior + 0.09 : D.decor + 0.25);
+                // (`front`: a card hung on a rope that stands among the props, in front of its posts as a flight's is.)
+                text.setOrigin(0.5).setDepth(e.route === OUTSIDE ? D.exterior + 0.09 : e.front ? D.props + 0.01 : D.decor + 0.25);
                 this.add([text]);
                 this.things.push({ ...e, items: [text] });
                 break;

@@ -4704,6 +4704,8 @@ export class ShipScene extends Phaser.Scene {
                 return res.ok ? this.enterStairs(f, 0) : this.showLock(res);
             }
             if ((input.down || walkDown) && Math.abs(p.x - f.top.x) < reach && Math.abs(p.y - f.top.y) < 4) {
+                // (With Bumbot in her arms, not down the forward stairs from deck 7, off the way home: `downShut`.)
+                if (this.holding && f.name === this.world.data.finale?.home?.downShut) return true;
                 const res = this.progress.flightPasses(f, false);
                 return res.ok ? this.enterStairs(f, 1) : this.showLock(res);
             }

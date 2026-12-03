@@ -1868,8 +1868,27 @@ The plan keeps it so: the windscreen stops the jump, and the hatch is the only w
   the deck, and cornered he darts past her; standing still within a few metres, he comes, and
   after three seconds the scene plays (arms wide, he comes to her feet, she bends, he jumps).
 - With him in her arms: a calm walk, a lower jump, no hands for anything but doors and
-  elevators, and nothing scares her. The kids' fort is put away for the night; four of those she
-  helped stand outside cabin 8206 and clap her in.
+  elevators, and nothing scares her. The kids' fort is put away for the night. (Four of those she
+  helped stood outside cabin 8206 and clapped her in, each away from their own place that evening:
+  **taken out, Decided 2026-12-03**, the user: "let's remove all of the greeting people from there. They
+  return to their normal placements".)
+- **The way home is the only way (Decided 2026-12-03, the user: "a player isn't necessary aware that
+  they're supposed to go to the cabin"; in progress on `refine`).** Checked in the game: with him in her
+  arms she could go almost anywhere on decks 4 to 12 (stairs, lifts, doors, all 22 rooms, the guest
+  balconies), and nothing said where to go. Off the mooring deck, deck 7 has no way up or down before the
+  forward lobby (74 to 82 m), and deck 8's forward corridor holds only cabin 8206 and the terrace; so the
+  lobby is closed on both decks, from the catch until she is home, and nothing else:
+  1. deck 7, aft of the stairs up, in front of the lift and the aft door: the four wedding guests from the
+     Chapel, waiting for the lift on their way to the reception (away from the Chapel that evening);
+  2. deck 7, the stairs down: she just cannot go down them while she holds him, nothing placed there
+     (the user: "Simplify");
+  3. deck 8, aft of the stairs, in front of the lift and the aft door: the evening's art auction, a rope
+     with its card ART AUCTION, crates and a canvas on its easel;
+  4. deck 8, the stairs up: gala-night portraits, the photographer at the flight's foot and the lady he
+     photographs on its steps.
+  And at the tip of the bow, while she holds him (only then), the forward rail is a wall to the sky: she
+  cannot hop over it into the sea (the user's; a fall there had sent her back to her last checkpoint, him
+  in her arms, far off the way home).
 - In the cabin her husband (still the stand-in) sits by the desk; she steps onto the bed, Bumbot
   curls up on it between them, she sits by him; the win screen comes over the scene, with a place
   for the personal message (`WIN_MESSAGE` in `src/config.js`, §6.4).

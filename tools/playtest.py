@@ -7142,6 +7142,17 @@ def scenario_finale(b):
     ok &= check(not b.eval(f"{S}.tipCat.visible") and not b.eval(f"{S}.crossers.birds[0].sprite.visible"), "nobody at the tip, no gulls in the air")
     ok &= check(not alert(b), "and nothing says where to", alert(b))
     b.shot("finale-held")
+    # With him in her arms the tip's rail is a wall to the sky: hops at it leave her on the deck (the user, 2026-12-03).
+    b.teleport(Mo["x0"] + 60, D7)
+    b.key("left", True)
+    for _ in range(8):
+        b.tap("space", 0.25)
+        wait(0.35)
+    b.key("left", False)
+    wait(1.0)
+    s = b.state()
+    ok &= check(s["mode"] == "play" and s["y"] == D7 and s["x"] >= Mo["railX"] and b.eval("window.__ship.holding"),
+                "with him in her arms she cannot hop over the tip's rail", (s, Mo["railX"]))
     # The way home: the mooring deck's door, the kids' club with its fort put away; nothing scares.
     b.eval("window.__ship.lockedUntil = 0")
     s = hold_until(b, "right", lambda s: s["x"] > exact_x(27), 16)
@@ -7162,24 +7173,28 @@ def scenario_finale(b):
     b.eval("window.__ship.scareContact(window.__ship.player.x + 10, 'cart')")
     wait(0.3)
     ok &= check(b.state()["mode"] == "play", "nothing scares her on the way home", b.state())
+    # Deck 7's forward lobby: not down its stairs with him (the user, 2026-12-03), up them as ever.
+    (fx, fy), _ = flight_feet("stairs-forward-7-8")
+    b.teleport(fx, fy)
+    b.hold("down", 0.8)
+    s = b.state()
+    ok &= check(s["mode"] == "play" and s["y"] == D7, "with him in her arms she does not go down the forward stairs from deck 7", s)
+    b.hold("up", 0.5)
+    ok &= check(b.state()["mode"] == "stairs" or b.state()["y"] < D7, "and up them she does", b.state())
     # The game closed and opened again on the way home: still evening, he is still in her arms.
     b.open("?play")
     wait(1.2)
     ok &= check(b.eval("window.__ship.holding") and b.eval("window.__ship.dusk") == 1 and b.eval("window.__ship.player.texture.key") == "her-cat",
                 "the game opened again on the way home: evening still, Bumbot still in her arms",
                 (b.eval("window.__ship.holding"), b.eval("window.__ship.dusk")))
-    # Deck 8: those she helped clap her in; the cabin; the win screen; the day after.
+    # Deck 8: nobody waits outside her cabin (the user, 2026-12-03); the cabin; the win screen; the day after.
     b.teleport(exact_x(52), D8)
     wait(0.6)
-    ok &= check(all(person(b, p) and person(b, p)["on"] for p in ("amb_home_steward", "amb_home_manager", "amb_home_engineer", "amb_home_planner")),
-                "four of those she helped wait outside her cabin")
     # (Placed by the story, wherever she is: the planner's place is in the chapel, shown only while she is in it.)
     own = ("npc_steward", "npc_stagemanager", "npc_engineer_break", "amb_cer_planner")
     placed = lambda pid: b.eval(f"(p => !!p && !p.gone && !(p.until && {W}.cond(p.until)) && !(p.after && !{W}.cond(p.after)))({W}.people.byId['{pid}'])")
-    ok &= check(not any(placed(p) for p in own), "and none of them is at their own place meanwhile", [(p, placed(p)) for p in own])
-    hold_until(b, "left", lambda s: s["x"] < exact_x(47.2), 8)
-    b.shot("finale-welcome")
-    ok &= check(b.eval(f"!!{W}.people.byId['amb_home_manager'].welcoming"), "they clap her in as she comes by")
+    ok &= check(b.eval(f"!Object.keys({W}.people.byId).some(k => k.startsWith('amb_home_'))") and all(placed(p) for p in own),
+                "nobody waits outside her cabin: those she helped stay at their own places", [(p, placed(p)) for p in own])
     hold_until(b, "left", lambda s: s["x"] < H["x0"] + 59 + 3, 8)
     wait(0.3)
     b.tap("e")
@@ -7209,9 +7224,7 @@ def scenario_finale(b):
     ok &= check(b.eval(f"{S}.bedCat.visible") and person(b, "npc_husband_home")["on"] and not person(b, "npc_husband")["on"],
                 "Bumbot sleeps on the bed; her husband stays on the sofa, his table empty")
     ok &= check(not b.eval(f"{W}.things.find(t => t.id === 'haz_fort_7').items[0].visible"), "the kids' fort still down for the night")
-    home = ("amb_home_steward", "amb_home_manager", "amb_home_engineer", "amb_home_planner")
-    ok &= check(all(placed(p) for p in own) and not any(placed(p) for p in home),
-                "those who clapped her home are back at their own places", [(p, placed(p)) for p in own + home])
+    ok &= check(all(placed(p) for p in own), "those she helped are still at their own places", [(p, placed(p)) for p in own])
     # E by him from the floor: a purr, and the bed seen close (§4 2.4, the user's); on the bed E is her reading.
     # (Book 5 still lies on the bed in this run, by him: the first E takes it, as in play.)
     cat = b.eval(f"{S}.bedCat.x")

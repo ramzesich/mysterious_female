@@ -764,9 +764,10 @@ def build_world():
         gust=F["gust"],
         socks=[dict(x=B.exact_x(m), y=B.floor_y(deck)) for deck, m in F["socks"]],
         gulls=[dict(y=by + g["drop"], x0=B.exact_x(g["a"]), x1=B.exact_x(g["b"]), v=round(g["v"] * 48)) for g in F["gulls"]],
-        mooring=dict(y=my, x0=B.exact_x(fm["a"]), x1=B.exact_x(fm["b"]), catX=B.exact_x(fm["cat"]), wallX=B.exact_x(fm["wall"])),
+        mooring=dict(y=my, x0=B.exact_x(fm["a"]), x1=B.exact_x(fm["b"]), catX=B.exact_x(fm["cat"]), wallX=B.exact_x(fm["wall"]),
+                     railX=B.exact_x(fm["rail"])),
         home=dict(x0=room_x0["cabin"], y=room_floor["cabin"], stepX=room_x0["cabin"] + fh["step"], sitX=room_x0["cabin"] + fh["sit"],
-                  catX=room_x0["cabin"] + fh["cat"], husbandX=room_x0["cabin"] + fh["husband"]),
+                  catX=room_x0["cabin"] + fh["cat"], husbandX=room_x0["cabin"] + fh["husband"], downShut=fh["down_shut"]),
         totals=dict(tangerines=sum(e.get("count", 1) for e in ents if e["kind"] == "tangerine"),
                     slots=sum(1 for e in ents if e["kind"] == "slot"), keeps=KEEPS))
 
