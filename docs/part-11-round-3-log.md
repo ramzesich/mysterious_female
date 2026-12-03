@@ -2036,3 +2036,24 @@ her cry wakes him, he starts, yawns, stands aside 3 s washed; a tangerine eaten 
      shown first; or one of those nine reused with the shelf and clock added?
 - Also to keep in mind: the delivery robot's lane (`ROBOTS["haz_robot"]`, deck 6, 24.6 to 60 m today) runs through his
   stretch and his door; the plan has it ending at 46 m (its own row, still to build).
+- **Answers (2026-12-03, later):**
+  1. The alarm **stops by itself** (it rings a few seconds; he comes in after and lies down).
+  2. Coming from forward: **"Then we need to change his route so that his door is in the middle of it"** (shown on
+     `deck6/r86-route.png`, `r86_route.py`: 3.2 m each side of 60.9 m, the cafe's glass front at 64.25 m aft of it). **"So
+     he should stop and turn around at the glass door, without visual overlaps that don't make any sense"**: he turns
+     short of the glass (`stopShort`), and his duvet's dragging end, aft of him once he has turned, never reaches it: with
+     an end about 1 m long his body turns at about 63.1 m and, mirrored about his door, at about 58.7 m (the cloth 57.6
+     to 64.2 m); the exact turn from his drawn picture, the cloth's tip measured against the glass's frame in every frame
+     of his turn. From either side she meets him before his door and slips in as he shuffles away from it. His old
+     stretch forward of 57.7 m goes bare to the maid's door (48.9 m).
+  3. The pillow (85): **"We can have two pillows there, one lying at an angle on the other (smth like this /_). They
+     are just for the background. Passable."** (by his door, in his round: he shuffles in front of them; washed as the
+     place's props). No longer a hop.
+  4. Leaving before he is in cannot happen: **"This all happens very fast. She hits the alarm, it rings loudly, and he
+     enters the cabin. The controls are returned when he entered the cabin."** A short scene: she is held from her hit
+     on the clock until he has come in at the door (yawning, washed); then he lies down and sleeps, she is free.
+  5. His cabin's picture: **new, in the style of the nine redecorated guest cabins** (his bed unmade, a shelf by it
+     with the alarm clock), shown to the user before it is placed.
+  All four questions answered. Next: the plan's whole, then the rough moving (his round, the turns at both ends, the
+  scene), before any art.
+
