@@ -1700,14 +1700,16 @@ export class World {
                 // balcony's glass front and her, the user, 2026-12-02)
                 // (or `inroom`, nothing of its own: it is drawn into the room's picture, the lighting catwalk's words
                 // scratched into its handrail; E shows `view`, a close-up, not a photo, so no gold frame)
-                const img = e.inroom ? null : e.art
+                // (or `piece`, the map's own piece on the wall is its picture, pulsing by src/highlight.js's PIECES: deck
+                // 7's certificate on the forward plaque wall, row 90; `level` its height, where the pulse finds it)
+                const img = e.inroom || e.piece ? null : e.art
                     ? s.add.image(e.x, e.y, e.art).setOrigin(0.5, 1).setDepth(s.DEPTH.player - 0.01)
                     : s.add.image(e.x, e.y - (e.dy ?? 56), s.textures.exists(`thumb-${e.id}`) ? `thumb-${e.id}` : 'photo-frame')
                         .setDepth(depth + 0.01);
                 // (`stop`: she is stopped in front of it, as at her crew cabin's mirror: a wall that far aft of it.)
                 if (e.stop) s.addRouteWall(e.x + e.stop, -1, e.y, e.route);
                 if (img) this.add([img]);
-                this.things.push({ ...e, items: img ? [img] : [], reach: e.stop ? e.stop + 4 : 16, interact: () => {
+                this.things.push({ ...e, ...(e.piece ? { level: e.y - e.dy } : {}), items: img ? [img] : [], reach: e.stop ? e.stop + 4 : 16, interact: () => {
                     this.cut(async () => {
                         if (e.inroom) s.player.setFlipX(e.x < s.player.x);
                         // (A picture has no chime: E opens it the same every time, the user, 2026-12-05; still

@@ -67,6 +67,7 @@ const PIECES = {
     sec_jackpot: 'slot-pair', sec_hottub: 'hot-tub', sec_slide: 'kids-slide', sec_piano: 'grand-piano',
     sec_captain: 'door-cabin', sec_chess: 'chess-pawn', sec_peek_sea: 'peek-sea',
     sec_oddbook: 'bookcase', chair: 'reading-chair', hatch_pool: ['pool-hatch-shut', 'pool-hatch-back'],
+    slot_plaque: 'certificate',     // (deck 7's forward plaque wall, row 90: the line allowed by the user, 2026-12-05)
 };
 // Things drawn into a room's picture: the room's picture, a box [x, y, w, h] in it a px wider than the thing all
 // round but at its foot (the wall round it is found from the box's edge: `boxPicture`), and whether the thing is

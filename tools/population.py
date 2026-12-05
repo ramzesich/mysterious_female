@@ -559,8 +559,8 @@ PEOPLE = {
                        touch=("scare", 14, 40, "jogger")),
     # Deck 7's lobbies and atrium walk: the carpet fitter on the 7-8 flight's foot, a couple at the plaques.
     "blk_fitter": dict(at=(7, 87.9), who="fitter", face=1, idle="work", until="region:4"),
-    # (The couple at the plaques, `amb_couple_7_her` and `_him`, are `haz_plaques_7f` and `haz_plaques_7a` in QUEUES since
-    # row 89, 2026-12-05: each walks a plaque wall of their own.)
+    # (The couple at the plaques, `amb_couple_7_her` and `_him`, are `haz_plaques_7a` in QUEUES since row 89, 2026-12-05:
+    # both walk the aft plaque wall since row 90, each a half of it.)
     # Region 3, the theatre (deck 6). The stage manager at the curtain; two dancers rehearsing on
     # the stage until Bumbot's beat, standing by the front row after; the rival where the trap
     # door dropped him, on the galley's flour sacks; three in the stalls.
@@ -1052,7 +1052,15 @@ SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "sec_engraving": ("lighting", 4
          # work like the mirror in the crew cabin on deck 3. We cannot pass it, we're stopped in front of it"); so the
          # balcony's forward partition has no way up from it nor down onto it (the aft one has both: "Can't we go up and
          # down through the partition behind us?"). 20 px: at 14 "This is too close. Make her stop earlier. 4px earlier", then "2 more px earlier".)
-         "slot_balcony": ("b8", 74.1667, 45, {"art": "easel-profile", "stop": 20})}
+         "slot_balcony": ("b8", 74.1667, 45, {"art": "easel-profile", "stop": 20}),
+         # Deck 7's forward plaque wall: its certificate (plaque 4 of the wall's eight, the second column's lower one, at
+         # her chest: tools/build_ship_map.py) is a picture frame (plan-the-rest §7f, row 90; the user, 2026-12-05: "4.
+         # The picture itself will be added later by me. This will count as another picture in the game ... It should
+         # behave as a picture frame"; "S", the certificate stays on the wall as it is). `piece`: its picture on the wall
+         # is the map's own piece, which pulses (src/highlight.js's PIECES); E opens the user's picture in the gold frame
+         # (`photo-slot_plaque`, assets/ship/photos/slot_plaque.png, to be loaded in BootScene once it is there; until
+         # then the gold frame with a heart, as the Chapel's).
+         "slot_plaque": (7, 84.03, 44, {"piece": True})}
 # The Photo Studio's flash (`haz_flash`): deck, from m, to m (between its softboxes), every s.
 FLASH = (6, 132.45, 134.75, 6)
 # Part 11's third round (17): every flash, the studio's first. Deck 5's: the photographer's session at the atrium
@@ -1395,16 +1403,16 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # (`over`, `reach`: the two one hop, as Restaurant Reservations' pair: the user, "24 px apart, one hop".)
           "haz_walkers_6": (6, 194.5, 203.5, 0.9, ["walkher", "walkhim"], {"pair": 24, "hold": 800, "bounce": True, "dy": -1,
                                                                            "route": "promenade", "over": 30, "reach": 4}),
-          # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the two who stood at the forward plaque wall, one to each wall,
-          # each walking between its first and last plaque column (tools/build_ship_map.py: 83.35 + 0.68 n, 97.75 + 0.68 n) at
-          # 0.3 m/s and standing 3 s at each with their back to us, out of her way; walking, they bounce her; each eats a
-          # tangerine (their walk and bite: assets/source/people/plaquewoman-raw/README.md). One line a wall, so each is
-          # moved while she is near it. 1 px lower than their sheet (the user, of the preview: "Move both of them 1px
-          # down"). Out of step: he starts on his way (`startAt`), as the approved rough.
-          "haz_plaques_7f": (7, 83.35, 85.39, 0.3, ["plaquewoman"], {"browse": [[0, 97.9, 0.3, [0, 97.9]]], "look": 3000,
-                                                                  "bounce": True, "dy": -1}),
-          "haz_plaques_7a": (7, 97.75, 99.79, 0.3, ["plaqueman"], {"browse": [[0, 97.9, 0.3, [0, 97.9]]], "look": 3000,
-                                                                "bounce": True, "dy": -1, "startAt": [44]}),
+          # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the couple who stood at the forward plaque wall walk the aft
+          # one (tools/build_ship_map.py: its plaque columns at 97.75 + 0.68 n), each a half of it, he the aft two columns,
+          # she the forward two, at 0.3 m/s, standing 3 s at each plaque with their back to us, out of her way; walking,
+          # they bounce her; each eats a tangerine (their walk and bite: assets/source/people/plaquewoman-raw/README.md).
+          # 1 px lower than their sheet (the user, of the preview: "Move both of them 1px down"). Out of step: he starts on
+          # his way (`startAt`). (Row 90, the user, 2026-12-05: she walked the forward wall until then; moved here, "P",
+          # so that the forward wall is free for the plaque she reads close.)
+          "haz_plaques_7a": (7, 97.75, 99.79, 0.3, ["plaqueman", "plaquewoman"],
+                             {"browse": [[65.28, 97.92, 0.3, [65.28, 97.92]], [0, 32.64, 0.3, [0, 32.64]]], "look": 3000,
+                              "bounce": True, "dy": -1, "startAt": [80, None]}),
           "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "pass": True, "face": -1,
                                                                      "idle": "play", "fed": "turn", "dy": -2}),
           # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,

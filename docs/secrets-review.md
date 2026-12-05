@@ -2,7 +2,7 @@
 
 Everything in the game that is, or has been called, a secret, as it stands today (branch `refine`), for the user's review.
 "Chime": the secret sound (`sfx.secret`) the first time. "Recorded": kept in the save as found. The pictures' chime is
-already gone (2026-12-05, the user); the five pictures are the win screen's own row and are not in this list.
+already gone (2026-12-05, the user); the five pictures (six since row 90, 2026-12-05: deck 7's certificate) are the win screen's own row and are not in this list.
 
 Links are on port 8001 (the Refinement session's server). Each starts as near as a start place allows; the way from
 there is in the link's column. **Walked**: the test walked it from the link to the thing. A hazard on the way can still
@@ -52,6 +52,6 @@ hit her (a fresh link has no checkpoint lit near: a hit sends her back to deck 3
 ## D. Not secrets in any sense today
 
 - The horn (the funnel's top): on the main way, everyone pulls it. Its id is still `sec_horn`.
-- The five pictures (the lifeboat, La Cucina, deck 8's first balcony, the reading nook, the Chapel): the win screen's
-  Pictures row.
+- The five pictures (the lifeboat, La Cucina, deck 8's first balcony, the reading nook, the Chapel; and since row 90,
+  2026-12-05, deck 7's certificate on the forward plaque wall, six): the win screen's Pictures row.
 - Cabin 8206's desk and bed: looked at close, with what she has found on them (ids `sec_desk`, `sec_bed`).

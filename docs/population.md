@@ -129,7 +129,7 @@ three in her crew cabin's bowl, 56. Every press of D costs one: GAME_DESIGN.md �
 | The funnel | 186 | `tan_funnel` | The engineer's lunch box | 1 |
 | | | | **Total** | **41** |
 
-### 2.4 The photo slots (6)
+### 2.4 The photo slots (7: six pictures and the engraving)
 
 A framed picture; E opens it full screen; the picture is the user's (§6.4).
 
@@ -141,6 +141,7 @@ A framed picture; E opens it full screen; the picture is the user's (§6.4).
 | `slot_balcony` | Deck 8's first balcony of all, 74.17 m (the plan's `slot_stern` moved there) | **A painting on an easel** standing on the balcony's floor behind its glass front, seen in profile (2026-12-02; it was a small frame on the door's glass); she is stopped 20 px aft of it, as at her crew cabin's mirror; E opens the painting: the user's sturgeon swimming in the sea (`assets/source/photos/balcony/`) |
 | `slot_chapel` | The chapel, on its wall | After the cake |
 | `slot_nook` | The reading nook's wall, over its table | All fourteen books, the odd book (her armchair at home, the user's photo) |
+| `slot_plaque` | Deck 7's forward plaque wall, 84.03 m: its certificate (the lower plaque of the second column, at her chest), the map's own piece, pulsing (plan-the-rest row 90, the user, 2026-12-05: "It should behave as a picture frame") | Nothing; its picture still to come from the user (a heart in a frame till then) |
 | `slot_cucina` | La Cucina's wall, deck 5, 154.25 m, between its entrance and its first window | A perfect cone for him: the photo of the two of them at La Cucina's window table (the user's), on its wall from the start (since 2026-12-02, the user: "The picture always hangs there"; till then up once the table scene was done; it stood on his table till 2026-11-23: "I would leave only the book") |
 
 ### 2.5 The checkpoints (21 places, 25 as the game counts them)
@@ -516,8 +517,8 @@ leaving the frame (a wink, no trigger).
 | 74 | `rdr_entourage` | The door to the forward lobby | Gold | |
 
 **The forward lobby 74-82, the atrium walk 82-102 (region 2).** `blk_carpet` at 88 on the 7-8
-flight; the couple reading the ports' plaques, one on each plaque wall since row 89 (`haz_plaques_7f`, `haz_plaques_7a`:
-walking between two plaques, their backs to us at each; walking, they bounce her; each eats a tangerine).
+flight; the couple reading the ports' plaques, both on the aft plaque wall since row 90 (`haz_plaques_7a`, each walking
+between two plaques of its half, their backs to us at each; walking, they bounce her; each eats a tangerine).
 
 **Magnum's 110-130 (region 3).** `blk_magnums` at 110 (a "CLOSED" rope until region 3); `rdr_trunk_bliss` at
 118 (the trunk's deck 7 door); `amb_barman_mag`; `amb_pianist_mag`, the pianist and his grand piano one picture at 115.35 m (made again 2026-12-05,

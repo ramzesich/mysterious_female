@@ -2307,3 +2307,26 @@ player with their piano. Remove the piano prop. Make mild piano music in the bac
   99.8 m running forward); hop sweeps (the woman 18 past; the man from a 50 px run-up 10 of 17 forward, 12 of 17 aft,
   take-offs within 28 px hit, as the other walkers'); 75 jumps on deck 6 under the walls, nothing (`m1_floor_probe.py
   plaques`); `check_overlaps` 0; `check_corridors` no fault on deck 7; `boot`, `mishaps` pass. The user: "Approved".
+
+### 90: the plaque she reads close (2026-12-05, the Implementation session, branch `fill-ship`)
+
+**First, the forward wall made free.** The user: "I think, having a walker there complicate things. Let's at first think
+where we can move that walker to, same deck." Of three ways (P: the aft wall with him; Q: Entourage's wall TV; R: taken
+out; the Art Gallery ruled out, its handlers carry their painting across all of it), "P". The plaque woman is the aft
+wall's queue's second walker (`haz_plaques_7a`, `["plaqueman", "plaquewoman"]`): he the aft two plaque columns, she the
+forward two, each standing 3 s at each with the back to us; `haz_plaques_7f` is gone. Recorded in the game
+(`docs/part-11-round-3/deck7/r90_move.py`: `r90-move.gif`, `.png`, `r90-forward-wall.png`): side by side at the middle
+two plaques now and then, never overlapping. The user: "Yes, good". `boot` passes.
+
+**The plaque.** The user: "4. The picture itself will be added later by me. This will count as another picture in the
+game. Relevant counts and numbers have to be updated. It should behave as a picture frame." Plaque 4 of the wall's eight
+(numbered on a shot of the wall), the certificate, the second column's lower one, at her chest. Asked: "S", the
+certificate stays on the wall as it is; "U", the one line in `src/highlight.js` allowed. Built: `slot_plaque` in `SLOTS`
+(7, 84.03 m, 44 px, `piece`: the map's own piece is its picture, no frame of its own; `src/world/world.js`'s slot gives
+it its `level`, where the pulse finds it), `slot_plaque: 'certificate'` in highlight's `PIECES`. E opens
+`photo-slot_plaque` in the gold frame: the heart in a frame until the user's picture is in (`assets/ship/photos/
+slot_plaque.png`, a load line in BootScene). The win screen's Pictures: 6 (counted by `tools/build_world.py`). Checked in
+the game (`r90_slot.py`, `r90-slot.png`): the pulse takes the certificate, E, a key, `seen`; no errors. Standing right
+under it she covers most of it (said; not changed). `boot`, `highlight` pass. The counts in GAME_DESIGN.md, population.md
+§2.4, secrets-review.md and plan-the-rest's U2 made six. The user: "Approved".
+
