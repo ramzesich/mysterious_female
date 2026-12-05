@@ -530,7 +530,7 @@ export const finale = {
             const title = s.add.image(cx, WIN.titleY, pixelText(s, 'win-title', 'T', t('title').toUpperCase(), { bands: TITLE_BANDS, thick: 2 })).setScale(2);
             const keeps = kind => save.keeps.filter(k => k.startsWith(`keep:${kind}:`)).length;
             const rows = [
-                ['win.tangerines', save.collected.filter(id => id.startsWith('tan_')).length, T.tangerines],
+                ['win.tangerines', save.collected.filter(id => id.startsWith('tan_') && !save.spilled.includes(id)).length, T.tangerines],
                 ['win.cat', keeps('cat'), T.keeps.cat],
                 ['win.her', keeps('her'), T.keeps.her],
                 ['win.him', keeps('him'), T.keeps.him],

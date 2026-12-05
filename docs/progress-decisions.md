@@ -6930,3 +6930,17 @@ The user: "We're moving forward with the plan that the Design session added/exte
   `docs/population.md`'s rows; plan-the-rest's chair id.
 - Stepped: boot, lang, highlight, region2, region3, region5 to region9, finale, mishaps pass (47); `sound` in real time
   passes. The rest not run.
+
+### 2026-12-05: the trays' tangerine counted when she picks it up (the Refinement session, `refine`)
+
+- Checking the win screen's counts: a tangerine on a room-service tray (deck 8's in the ice bucket, `fruitOff` in
+  `src/world/hazards.js`) was recorded as found the moment she ran into the trays and it flew off, picked up or not. The
+  user: "Yes, the pick ups should be fixed". Now it is still taken off its place for good (`collected`, so it is not put
+  back), but listed in `save.spilled` until she picks it up (the loose tangerine carries its id, `found`, kept in
+  `save.loose` too); the win screen counts `collected` less `spilled`. Taken by anything else, it is never counted.
+- The other counts were checked and are right: 56 tangerines, one id each, every way she takes one recorded once; Bumbot's
+  8 (seven lying, the massage gun handed), hers 4, his 4; the five pictures; the eighteen secrets' ids, each at its call.
+  The cat photo can not be found yet (refinement 21: the Secrets row reaches 17 at most); the Chapel's picture counts, a
+  placeholder frame for now (26).
+- `deliveries` checks it (knocked off: loose, not counted; picked up: counted). Stepped: deliveries, finale, region5,
+  region7, mishaps, boot pass.

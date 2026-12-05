@@ -56,8 +56,9 @@ export class LooseTangerines {
 
     // Thrown from her hand at (x, y) (§1.2): a roll, or a lob. `thrown` while it flies and rolls,
     // for whatever answers only a throw (Bumbot bats it back).
-    throw(x, y, vx, vy, lob) {
-        const t = this.make({ x, y, route: this.scene.route }, false);
+    // (`found`: the id of a tangerine of the world's knocked off its place, counted as found when she picks it up.)
+    throw(x, y, vx, vy, lob, found) {
+        const t = this.make({ x, y, route: this.scene.route, found }, false);
         t.img.body.setVelocity(vx, vy);
         t.thrown = true;
         t.lob = lob;
@@ -81,10 +82,10 @@ export class LooseTangerines {
         img.body.setSize(8, 8).setOffset(1, 2);
         img.body.setBounce(LOOSE.bounce, LOOSE.bounce);
         img.body.setMaxVelocity(1000, PLAYER.maxFall);
-        const t = { id, img, route: e.route, resting: false, floating: !!e.float, spin: 0, still: 0, vyWas: 0, pickableAt: 0 };
+        const t = { id, img, route: e.route, found: e.found, resting: false, floating: !!e.float, spin: 0, still: 0, vyWas: 0, pickableAt: 0 };
         img.loose = t;
         this.all.push(t);
-        if (!s.save.loose.some(o => o.id === id)) s.save.loose.push({ id, x: e.x, y: e.y, route: e.route });
+        if (!s.save.loose.some(o => o.id === id)) s.save.loose.push({ id, x: e.x, y: e.y, route: e.route, found: e.found });
         if (resting) this.rest(t);
         return t;
     }
@@ -178,6 +179,7 @@ export class LooseTangerines {
             ? Math.abs(p.x - img.x) < 14 && Math.abs(p.y - img.y) < 60
             : Math.abs(p.x - img.x) < LOOSE.reach && foot > p.y - PLAYER.height && foot - 8 < p.y;
         if (!near) return false;
+        if (t.found) s.save.spilled = s.save.spilled.filter(id => id !== t.found);
         s.gainTangerine(img.x, img.y);
         s.tweens.killTweensOf(img);
         this.all = this.all.filter(o => o !== t);

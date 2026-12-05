@@ -1087,12 +1087,16 @@ export class Trays {
         // (Raised on its things, not lying on the floor among them: deck 10's rolls out from among its trays by itself.)
         const t = s.tangerines.find(q => q.sprite.active && q.route === 'inside' && Math.abs(q.sprite.x - tx) < 14 && d.y - q.sprite.y >= 4 && d.y - q.sprite.y < 20);
         if (!t) return;
-        this.world.save.collected.push(t.id);
+        // (Off its place for good, but found only once she picks it up: `spilled`, the win screen's count, the user,
+        // 2026-12-05.)
+        const save = this.world.save;
+        save.collected.push(t.id);
+        save.spilled.push(t.id);
         const { x, y } = t.sprite;
         t.glint.destroy();
         t.sprite.destroy();
         t.sprite.active = false;
-        s.loose.throw(x, y - 4, -dir * 70, -110, true);
+        s.loose.throw(x, y - 4, -dir * 70, -110, true, t.id);
     }
 
     // (The dishes jump on it.)

@@ -5199,6 +5199,15 @@ def scenario_deliveries(b):
     wait_for = now() + 8
     while now() < wait_for and b.eval(f"{S}.mode") != "play":
         wait(0.2)
+    # Its tangerine (in the ice bucket) flew off with the things: off its place, but found only when she picks it up
+    # (`spilled`, the win screen's count; the user, 2026-12-05).
+    v = b.eval(f"(() => {{ const t = {S}.loose.all.find(o => o.found); return t ? [t.found, {S}.save.spilled.slice(), {S}.save.loose.some(o => o.found === t.found)] : null; }})()")
+    ok &= check(bool(v) and v[1] == [v[0]] and v[2], "its tangerine knocked off: lying loose, not yet counted as found", v)
+    if v:
+        b.eval(f"(() => {{ const t = {S}.loose.all.find(o => o.found); {S}.spawnAt({{ x: t.img.x, y: {D8}, route: 'inside' }}); }})()")
+        wait_js(b, f"!{S}.loose.all.some(o => o.found)", 3)
+        v2 = b.eval(f"[{S}.save.spilled.slice(), {S}.save.collected.includes('{v[0]}')]")
+        ok &= check(v2 == [[], True], "picked up: counted as found", v2)
     # Again, to the door.
     b.teleport(x - 14, D8)
     wait(0.3)
