@@ -8024,3 +8024,23 @@ The user: "We're moving forward with the plan that the Design session added/exte
   user's picture in the gold frame, a heart until it is in); the win screen's pictures six; one line in
   `src/highlight.js` on the user's word. Approved. Row 90 done.
 
+### 2026-12-05: the secrets' refinements, 10, the piano (the Refinement session, `refine`)
+
+- The user: "We need to regenerate the piano itself. It has to be shown more from the side. And her animation must fit:
+  she plays by hitting the keys"; she stands at the keys, deck 12 only. A first round, three redraws of a flat rough in
+  the room's own picture, came heavy and took the room's colours: "I don't like any of those, regenerate please". The
+  second was made the way Magnum's approved piano was: generated alone at the game's size (96 x 64) with that piano as
+  its style, so the ship's two pianos are one make; four tries, the user's 1 (black, sheet music on its stand).
+- The piano: a finished picture in the `grand-piano` piece's place (the art build's `picture`), in its own colours as
+  Magnum's is, washed 20% at rest like the lounge's props; placed with its keys' end 8 px in front of where she plays,
+  as in the picture chosen (the region9 pick check's place for it changed with it).
+- Her clip: PixMiniMax from her stand at the keys back to it, on a green copy of the place with the piano in it (try 1
+  of two; try 2 had broken frames). The generator put stray skin on her sleeve and her skin's darkest pink on her arms
+  (the user: "Clear the pinkish pixels she gets at her arms right under the sleeve"): mended by rule in frames 1 to 15,
+  her own stand at both ends untouched.
+- Her pace (the user: "Make her move her arms at a slower speed, this doesn't match the music"): some hand came down on
+  every frame, 8 a second, against a note every 330 ms; now her raise and lowering at 8 frames a second and, while her
+  hands are at the keys, one frame a note with the note on its strike (`PIANO_BEAT`), 13 notes, about 4.8 s. region9's
+  check waits for her to be free again instead of a fixed 2.4 s.
+- check_overlaps lists nothing; boot, region9, highlight pass. PixelLab: 42 (18 of them the first round).
+

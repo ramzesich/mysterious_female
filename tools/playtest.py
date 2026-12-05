@@ -6661,9 +6661,14 @@ def scenario_region9(b):
     wait(0.3)
     b.tap("e")
     wait(0.9)
-    ok &= check(b.state()["mode"] == "scripted" and b.eval(f"{S}.player.anims.currentAnim?.key") == "her-keys", "E at the grand piano: she plays", b.eval(f"{S}.player.anims.currentAnim?.key"))
+    # (Her own clip at the keys since 2026-12-05, `piano-play`, her picture hidden while it plays.)
+    play = f"[{S}.world.story.pianoPlay?.visible ?? false, {S}.player.visible]"
+    ok &= check(b.state()["mode"] == "scripted" and b.eval(play) == [True, False], "E at the grand piano: she plays", b.eval(play))
     b.shot("region9-piano")
-    wait(2.4)
+    # (Her play is one strike a note since 2026-12-05, about 4.8 s: wait until she is hers again.)
+    t0 = now()
+    while b.state()["mode"] != "play" and now() - t0 < 8:
+        wait(0.2)
     ok &= check("sec_piano" in seen() and b.state()["mode"] == "play", "a few notes, and back")
     # The kids' pool: up the slide's ladder, down its chute, into the water.
     b.teleport(B["slide"]["ladderX"], D12)
@@ -6965,8 +6970,8 @@ def scenario_region9__massage(b):
 def scenario_region9__pick(b):
     """His guitar pick (§4 2.1, thing 16; deck 12, the Spinnaker Lounge): not on the amp before the table scene; after it,
     on the amp of the new bandstand corner between the cream armchair and the sofa, resting on its wide edge (the user's),
-    and E takes it, a thing of his. The lounge as the user set it, 2026-11-21: the corner 2 px down, the piano 8 px
-    forward, the two seated guests 2 px down, hers 5 px forward."""
+    and E takes it, a thing of his. The lounge as the user set it, 2026-11-21: the corner 2 px down, the two seated guests
+    2 px down, hers 5 px forward; the piano made again (2026-12-05), its keys' end 8 px in front of where she plays."""
     S = "window.__ship"
     item = f"{S}.world.things.find(t => t.id === 'keep_pick')"
     pieces = ("JSON.stringify((() => { const out = {}; const walk = l => { for (const o of l) { if (o.list) walk(o.list);"
@@ -6977,7 +6982,7 @@ def scenario_region9__pick(b):
     wait(0.4)
     ok = check(not b.eval(f"!!({item}?.pick?.visible)"), "before the table scene: no pick on the amp")
     got = json.loads(b.eval(pieces))
-    want = {"bandstand-w20": [2777, D12 + 2], "grand-piano-w20": [exact_x(53.8) - 8 - 30, D12], "lounge-her": [2689, D12 + 2],
+    want = {"bandstand-w20": [2777, D12 + 2], "grand-piano-w20": [exact_x(53.02) + 8, D12], "lounge-her": [2689, D12 + 2],
             "lounge-him": [2965, D12 + 2]}
     ok &= check(all(got.get(k) == v for k, v in want.items()), "the corner, the piano and the two guests where the user put them",
                 got)

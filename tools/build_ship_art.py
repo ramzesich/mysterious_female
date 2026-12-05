@@ -78,7 +78,7 @@ MUTE_W20 = 0.20
 SHADE = {"sunlounger-long": 0.7}
 # Pieces kept off the palette (on it Champs' brown leather went a grey mauve, and lighter a pink), and pieces made
 # lighter before their twins, every colour times this (the sofa: "make it lighter", the user, 2026-11-21).
-OWN = {"door-restroom", "sofa-champs", "patio-chair", "patio-table", "patio-chair-arm"}  # (the patio set: on the palette its teak went olive, 2026-11-22)
+OWN = {"door-restroom", "sofa-champs", "patio-chair", "patio-table", "patio-chair-arm", "grand-piano"}  # (the patio set: on the palette its teak went olive, 2026-11-22)
 BRIGHTEN = {"sofa-champs": 1.9}
 RECOLOUR = {"towel-swan": {"fb6b1d": "ffffff", "f79617": "ffffff", "cd683d": "c7dcd0", "9e4539": "9babb2"}}
 # The theatre's seated people (`assets/source/ship/audience/`): ten, and eight more since 2026-12-02 (the user: "more
@@ -408,6 +408,10 @@ for i, name in enumerate(f"picture-d{d}-{n}" for d, ns in DECK_PICTURES.items() 
 PIECES["hot-tub"][3]["flat"] = True
 # The grand piano's far legs stopped short of the floor (the user saw it float, 2026-11-07).
 PIECES["grand-piano"][3]["legs"] = 8
+# The Spinnaker's piano made again (the user, 2026-12-05, refinement 10: "It has to be shown more from the side"): one
+# generated at the game's size with Magnum's piano as its style, try 1 of four (`assets/source/ship/spinnaker-piano/`),
+# in its own colours as Magnum's is.
+PIECES["grand-piano"][3]["picture"] = "spinnaker-piano/piano.png"
 # The notice board's red notice with a white cat on it read as a lost-cat poster, a hint (the user,
 # 2026-11-15: "I don't want such hints"): painted over as a plain notice of text lines, like the
 # others pinned beside it (`paint`: boxes x0, y0, x1, y1 inclusive, in the finished piece's pixels).

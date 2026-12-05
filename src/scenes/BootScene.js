@@ -42,6 +42,9 @@ export class BootScene extends Phaser.Scene {
         // Her climb up the kids' pool's slide and her ride down it (tools/build_slide_ride.py).
         this.load.spritesheet('slide-ride', 'assets/ship/slide/ride.png', { frameWidth: 128, frameHeight: 128 });
         this.load.json('slide-ride-meta', 'assets/ship/slide/ride.json');
+        // Her playing at the Spinnaker's piano (tools/build_piano_play.py).
+        this.load.spritesheet('piano-play', 'assets/ship/piano/play.png', { frameWidth: 128, frameHeight: 128 });
+        this.load.json('piano-play-meta', 'assets/ship/piano/play.json');
         for (const n of ['bag', 'handbag', 'duffel', 'towel']) this.load.image(`lady-${n}`, `assets/ship/horn/lady-${n}.png`);
         // The windsocks, limp, half filled and full (tools/build_windsock.py).
         for (const n of ['limp', 'half', 'full']) this.load.image(`windsock-${n}`, `assets/ship/windsock/${n}.png`);

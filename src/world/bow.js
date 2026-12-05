@@ -14,6 +14,9 @@ import { t } from '../lang.js';
 import { writeSave } from '../save.js';
 import { PillowSiege, Tag } from './splash.js';
 
+// The Spinnaker's piano: a note of her tune every this many ms (`piano()`).
+const PIANO_BEAT = 330;
+
 const M = 48;
 const HALF = PLAYER.height / 2;
 const near = (s, x, y, dx = 900, dy = 320) => Math.abs(s.player.x - x) < dx && Math.abs(s.player.y - y) < dy;
@@ -640,27 +643,58 @@ export const bow = {
         return false;
     },
 
-    // E at the Spinnaker's grand piano (population: `sec_piano`): a few notes.
+    // E at the Spinnaker's grand piano (population: `sec_piano`): a few notes, one every `PIANO_BEAT` ms. She steps to its keys and plays standing,
+    // striking them (the secrets' refinement 10, the user, 2026-12-05): her own clip made at this piano, from her stand
+    // back to it, played where it was made (tools/build_piano_play.py), her own picture hidden while it plays.
     piano() {
-        const s = this.scene, w = this.world, her = s.player, B = this.B.piano;
+        const s = this.scene, w = this.world, her = s.player, B = this.B.piano, P = s.cache.json.get('piano-play-meta');
         if (w.carry || this.playing) return false;
         this.playing = true;
         w.cut(async () => {
+            her.body.setVelocity(0, 0);
+            if (Math.abs(her.x - B.x) > 1) {
+                s.pose('run');
+                her.setFlipX(B.x < her.x);
+                await w.tween({ targets: her, x: B.x, duration: Math.abs(B.x - her.x) * 7 + 40 });
+            }
             her.setFlipX(false);
-            her.x = B.x;
-            her.body.reset(her.x, her.y);
+            her.body.reset(B.x, her.y);
+            s.pose('stand');
             await w.wait(150);
             let key = 0;
-            const notes = s.time.addEvent({ delay: 330, loop: true, callback: () => {
+            const note = () => {
                 sfx.piano(key++);
                 const n = s.add.text(B.x + 22 + Phaser.Math.Between(-6, 10), B.y - 58, Phaser.Math.Between(0, 1) ? '♪' : '♫', { fontFamily: 'Verdana, sans-serif', fontSize: '10px', color: '#2e222f', stroke: '#ffffff', strokeThickness: 2, resolution: 4 })
                     .setOrigin(0.5).setDepth(s.DEPTH.fx);
                 w.add([n]);
                 s.tweens.add({ targets: n, y: n.y - 26, x: n.x + Phaser.Math.Between(-8, 14), alpha: 0, duration: 1100, onComplete: () => n.destroy() });
-            } });
-            if (s.anims.exists('her-keys')) her.anims.play({ key: 'her-keys', repeat: 2 });
-            await w.wait(2500);
-            notes.remove();
+            };
+            if (P) {
+                const play = (this.pianoPlay ??= w.add(s.add.sprite(0, 0, 'piano-play', 0).setOrigin(0)));
+                play.setPosition(B.x + P.dx, B.y + P.dy).setFrame(0).setDepth(s.DEPTH.player).setVisible(true);
+                her.setVisible(false);
+                // (Her frames set from one clock, as the scenes' are: her raise and lowering at the clip's pace, and
+                // while her hands are at the keys one frame a note, each note on its strike: the user, "this doesn't
+                // match the music".)
+                const [p0, p1] = P.play, up = 1000 / P.fps;
+                const at = i => i <= p0 ? i * up : i <= p1 ? p0 * up + (i - p0) * PIANO_BEAT : p0 * up + (p1 - p0 + 1) * PIANO_BEAT + (i - p1 - 1) * up;
+                const t0 = s.time.now, end = at(P.n);
+                let shown = -1;
+                for (let t = 0; t < end; t = s.time.now - t0) {
+                    let i = 0;
+                    while (i + 1 < P.n && at(i + 1) <= t) i++;
+                    if (i !== shown) {
+                        play.setFrame(i);
+                        if (i >= p0 && i <= p1) note();
+                        shown = i;
+                    }
+                    await w.wait(16);
+                }
+                play.setVisible(false);
+                her.setVisible(true);
+            } else {
+                for (let k = 0; k < 8; k++) { note(); await w.wait(PIANO_BEAT); }
+            }
             s.pose('stand');
             w.secretFound('sec_piano');
             this.playing = false;
