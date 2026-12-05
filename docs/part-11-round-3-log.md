@@ -2197,3 +2197,12 @@ plays, he gets up after she has gone). The pillows: three tries in the deliverie
 - Deck 6's lane 24.6 to 46 m (`ROBOTS`), and `seek`: in its corridor (wall to wall, 23.4 to 63.8 m, the cafe's glass door)
   it runs, and as she comes in it turns toward her. `region2`'s check of it now asks for the bounce
   (`docs/part-11-round-3/deck6/robot_game.py`, `robot-bump.png`, `robot-bump9.png`). **"Approved."**
+
+### Deck 6 done (2026-12-05)
+
+- Asked whether anything of interest stands at deck 6's forward end: by the plan only the tangerine on the fire-hose
+  cabinet (26.9 m), meant to be reached from the robot's top. The user: "I can easily collect that tangerine by a regular
+  jump too": measured, a standing jump under it takes it from three spots (her body's top 121 px over the floor, the
+  tangerine at 118, the ceiling at 128: nothing on a corridor's wall is out of a jump's reach). Offered: keep it, a new
+  thing at the end, or a block only the robot passes. **"Ok, then let's leave it as it is. Deck 6 is done."** Merged to
+  `main` and pushed on the user's word.

@@ -6877,3 +6877,9 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Both bounce her when run into (10f, as a passenger); deck 6's runs to 46 m and sets off toward her as she comes into its
   corridor (it had waited at its end until she was within 900 px). With it deck 6 forward of the trunk is all built.
   Approved.
+
+## Deck 6 done (2026-12-05)
+
+- The forward end keeps only its tangerine on the fire-hose cabinet, which a plain jump reaches (the corridor's ceiling
+  is 7 px over her jump's reach, so "up high" cannot hold in a corridor); left as it is on the user's word. Deck 6 done;
+  `fill-ship` merged to `main`.
