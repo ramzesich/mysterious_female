@@ -3402,7 +3402,9 @@ def pills_for_the_stage_manager(b):
                 (b.state()["mode"], carrying(b)))
     # (The aft stairs, 4 to 6, are walked by `region3`'s own case; here she is set by him.)
     # (He stands aft of centre stage since 2026-11-24, the dancers at the aft curtain: near-catch 3 remade.)
-    b.teleport(exact_x(248.5) + 26, D6)
+    # (On his forward side: aft of him is her bow's spot since 2026-12-05, and he stands 20 px forward once the stage is
+    # cleared.)
+    b.teleport(js(b, "window.__ship.world.people.byId.npc_stagemanager.x") - 24, D6)
     wait(0.3)
     b.tap("e")
     end = now() + 12
@@ -3568,6 +3570,16 @@ def scenario_region3__stage(b):
     ok &= check(not hit, "nine seconds standing where it left her: the lamp does not reach her")
     ok &= check(sneezed, "and the stage manager sneezes again")
     ok &= check(b.eval(f"{sm}.bubbleItems[0].visible") is False, "his pills' bubble only when she is near")
+    # The stage cleared for her bow (the user, 2026-12-05): nothing of it while she can see the stage; once she has left
+    # it, the dancers gone and the stage manager 20 px forward.
+    sx = b.eval(f"{sm}.x")
+    ok &= check(b.eval(f"{P}['amb_dancer_her_off'].on && {P}['amb_dancer_him_off'].on") and "stage_clear" not in flags(b),
+                "while she is on the stage, the dancers stay and he where he was")
+    st_ = b.state()
+    b.teleport(x0 - 600, F)
+    wait(0.3)
+    ok &= check("stage_clear" in flags(b) and b.eval(f"!{P}['amb_dancer_her_off'].on && !{P}['amb_dancer_him_off'].on && {sm}.x === {sx} - 20 && {sm}.sprite.x === {sx} - 20"),
+                "out of her view: the dancers gone, the stage manager 20 px forward", b.eval(f"{sm}.x") - sx)
 
     # Arriving in a jump across his line of sight: straight down where she crossed it, and the scene from there.
     b.open("?reset&play&at=stage")
@@ -3599,8 +3611,8 @@ def scenario_region3__stage(b):
 
     # A reload after it.
     b.open("?play&at=stage&did=bb3")
-    ok &= check(b.eval(f"{cat}.away && !{cat}.sprite.visible && {q}.open.visible && !{q}.shut.visible && {q}.ropeEnd < {top} + 20 && {sm}.dir === -1 && {P}['amb_dancer_her_off'].on"),
-                "after a reload: he is gone, the hatch open, the loop up, the dancers stopped")
+    ok &= check(b.eval(f"{cat}.away && !{cat}.sprite.visible && {q}.open.visible && !{q}.shut.visible && {q}.ropeEnd < {top} + 20 && {sm}.dir === -1 && !{P}['amb_dancer_her_off'].on && {sm}.x === {places[0]} - 20"),
+                "after a reload: he is gone, the hatch open, the loop up; the stage cleared (the dancers gone, the stage manager forward)")
     b.wait(1.5)
     ok &= check(b.eval(f"{lamp}.lamp.swinging"), "and the lamp swings")
     hold_until(b, "right", lambda s: s["x"] > cx - 150, timeout=8)
@@ -3762,17 +3774,19 @@ def scenario_region3(b):
     ok &= check(b.state()["mode"] == "play", "where the scene left her it does not reach her", b.state())
     b.shot("region3-after")
     # He wants his pills; she has none yet. (Aft of centre stage since 2026-11-24.)
-    b.teleport(exact_x(248.5) + 26, D6)
+    # (On his forward side: aft of him is her bow's spot since 2026-12-05, and he stands 20 px forward once the stage is
+    # cleared.)
+    b.teleport(js(b, "window.__ship.world.people.byId.npc_stagemanager.x") - 24, D6)
     wait(0.4)
     ok &= check(js(b, "window.__ship.world.people.byId.npc_stagemanager.bubbleItems[0].visible"), "the stage manager shows a pill bottle")
     b.tap("e")
     wait(0.5)
     ok &= check("ent" not in save_list(b, "cards") and b.state()["mode"] == "play", "E without them: nothing yet")
-    # The bow, between the open trap door and the swinging light.
-    b.teleport(exact_x(247.3), D6)
-    wait(3.5)
+    # The bow, aft of the open trap door where the dancers stood (the user, 2026-12-05: there, and 1 s still, not 3).
+    b.teleport(exact_x(248.95), D6)
+    wait(1.4)
     ok &= check(b.state()["mode"] == "scripted" and js(b, "window.__ship.player.anims.currentAnim.key") == "her-bow",
-                "three seconds still at centre stage: she bows to the house", b.state())
+                "a second still where the dancers stood: she bows to the house", b.state())
     b.shot("region3-bow")
     wait(2.2)
     # The light at the bottom of its swing.

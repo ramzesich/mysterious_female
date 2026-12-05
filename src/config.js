@@ -76,6 +76,7 @@ export const BUMBOT = {
 // in ms of the scene's clock, places in px; where things stand: `STAGE` in tools/population.py, and the pieces' own
 // layout, assets/ship/stage/stage.json.
 export const STAGE = {
+    managerFwd: 20,         // once the stage is cleared after near-catch 3, the stage manager this far forward of his place, clear of her bow's spot (the user, 2026-12-05)
     sight: 154,             // she is taken this far from him: in front of the forward curtain, the wing ahead of her
     ahead: 93, aheadMs: 700,        // the picture goes this far ahead of her, in this long: the whole stage in it
     airUp: 200,             // in the air across that line, up to this high over his floor: in a jump, or off the balcony's front over the stage (she comes straight down in front of the curtain)
@@ -106,7 +107,7 @@ export const STAGE = {
     sneezeAfter: 250, sneezeEvery: 5000,    // the stage manager's first sneeze, this long after; then one this often, until his pills
     shrugAfter: 620, afterMs: 100,  // this long looking up, then turned to us, her shrug; then this long
     settleMs: 300,          // she is not freed before the rival has been gone this long
-    spot: { half: 24, cone: 0.16, pool: 0.18 },     // Bumbot's spotlight: its half width on the boards, how strong
+    spot: { half: 24, cone: 0.16, pool: 0.18, bowLantern: 3 },     // Bumbot's spotlight: its half width on the boards, how strong; once the stage is cleared, from the bar's 4th lantern onto her bow's spot
 };
 
 // Near-catch 2 at the Library's aft end (src/world/quiet.js; remade 2026-11-24, docs/near-catch-2-remake-log.md). Places

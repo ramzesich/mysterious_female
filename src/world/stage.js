@@ -33,9 +33,6 @@ export const stage = {
         const open = s.add.image(st.x + L.trap.open[0], st.top + L.trap.open[1], 'stage-trap-open').setOrigin(0).setDepth(D.decor + 0.3);
         // His spotlight: the lighting bar's lantern over him, its cone and its pool on the boards (flat by nature).
         const spot = s.add.graphics().setDepth(D.decor + 0.3);
-        const cx = cat ? cat.sprite.x : st.ropeX - ROPE_CAT.x, half = STAGE.spot.half;
-        spot.fillStyle(0xfbff86, STAGE.spot.cone).fillTriangle(st.spotX, st.top + L.stage.lens, cx - half, st.floor, cx + half, st.floor);
-        spot.fillStyle(0xfbff86, STAGE.spot.pool).fillEllipse(cx, st.floor - 2, half * 2, 5);
         // The fly rope, a loop at its end; the valance again over what goes up behind it.
         const rope = s.add.graphics().setDepth(D.props + 0.02);
         const valance = s.add.image(st.x, st.top, 'stage-valance').setOrigin(0).setDepth(D.props + 0.1);
@@ -44,10 +41,13 @@ export const stage = {
         const puff = s.add.sprite(st.x + L.puff.x, st.top + L.puff.y, 'stage-puff', 0).setOrigin(0).setDepth(D.props + 0.2).setVisible(false);
         w.add([shut, open, spot, rope, valance, snag, puff]);
         const light = w.movers.find(m => m.def?.id === 'haz_light');
-        this.stage = { cat, L, st, shut, open, rope, snag, puff, light, up: st.floor - STAGE.loop };
+        this.stage = { cat, L, st, shut, open, rope, snag, puff, light, spot, up: st.floor - STAGE.loop };
+        this.drawSpot(st.spotX, cat ? cat.sprite.x : st.ropeX - ROPE_CAT.x);
         if (cat) cat.custom = true;              // (its own scene: not the ship scene's `nearCatch`)
-        if (this.P.has('bb3')) this.stageAfter();
-        else {
+        if (this.P.has('bb3')) {
+            this.stageAfter();
+            this.stageClear(true);
+        } else {
             open.setVisible(false);
             this.drawRope(this.stage.up);
         }
@@ -80,14 +80,56 @@ export const stage = {
         const m = this.who('npc_stagemanager');
         if (m && m.state !== 'acting') {
             m.dir = -1;
+            if (this.P.has('stage_clear')) this.managerForward(m);
             this.people.place(m);
         }
+        if (this.P.has('stage_clear')) this.spotOnBow();
+    },
+
+    // The stage cleared for her bow (the user, 2026-12-05: "Move the manager forward", "Remove the two dancers"): the
+    // dancers gone (`until` in the data), the stage manager `STAGE.managerFwd` px forward. None of them has a walk, so it
+    // is done while the stage is out of her view: right after near-catch 3 they stay as they were until she has left it;
+    // on a load after it, at once.
+    stageClear(atOnce) {
+        const q = this.stage, P = this.P;
+        if (!q || !P.has('bb3') || P.has('stage_clear')) return;
+        if (!atOnce) {
+            const v = this.scene.cameras.main.worldView, st = q.st, right = st.x + q.L.stage.w;
+            if (v.right > st.x && v.x < right && v.bottom > st.top && v.y < st.floor) return;
+        }
+        P.setFlag('stage_clear');
+        this.spotOnBow();
+        const m = this.who('npc_stagemanager');
+        if (m) {
+            this.managerForward(m);
+            this.people.place(m);
+        }
+    },
+
+    // The spotlight: a lantern of the lighting bar (`lensX`), its cone and its pool on the boards round `cx`.
+    drawSpot(lensX, cx) {
+        const q = this.stage, { st, L } = q, half = STAGE.spot.half, g = q.spot.clear();
+        g.fillStyle(0xfbff86, STAGE.spot.cone).fillTriangle(lensX, st.top + L.stage.lens, cx - half, st.floor, cx + half, st.floor);
+        g.fillStyle(0xfbff86, STAGE.spot.pool).fillEllipse(cx, st.floor - 2, half * 2, 5);
+    },
+
+    // Once the stage is cleared, the spotlight is on her bow's spot (the user, 2026-12-05: "the spot is still on the old
+    // place"), from the bar's lantern nearest it.
+    spotOnBow() {
+        const q = this.stage, bow = this.world.things.find(t => t.id === 'sec_spotlight');
+        if (q && bow) this.drawSpot(q.st.x + q.L.stage.lanterns[STAGE.spot.bowLantern], bow.x);
+    },
+
+    managerForward(m) {
+        m.stageX0 ??= m.x;
+        m.x = m.stageX0 - STAGE.managerFwd;
     },
 
     // She comes within `sight` of him on his floor: the scene. In a jump across that line she comes straight down
     // where she crossed it, and the scene begins as she lands (as at the pass and in the Library).
     updateStage() {
         const q = this.stage, s = this.scene;
+        this.stageClear();
         if (!q?.cat || q.cat.gone || q.cat.hidden || s.mode !== 'play' || s.route !== 'inside') return;
         const p = s.player, F = q.st.floor, dx = q.cat.sprite.x - p.x;
         if (Math.abs(dx) > STAGE.sight || p.y > F + 1 || p.y < F - STAGE.airUp) return;

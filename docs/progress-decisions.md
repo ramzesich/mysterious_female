@@ -7028,3 +7028,16 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - The Ukrainian names reworded, the count's word first (the user: "Мандаринок знайдено", "Речей Бумбусіка знайдено",
   etc.): Мандаринок, Речей Бумбота, Речей Бумбусіка, Речей чоловіка, Світлин, Секретів знайдено. Shot from the running
   game in both languages with all fifteen books given back (the widest count); lang and finale pass.
+
+### 2026-12-05: the secrets' refinements begun; 3, the spotlight (the Refinement session, `refine`)
+
+- The user: "The game ending is complete. Let's move to the secret refinements", in `docs/plan-secrets.md`'s order.
+- 3, the spotlight: the bow's spot where the user stood in their screenshot (248.95 m, 22 px aft of the stage manager's
+  old place), 1 s of standing still (was 3 s at centre stage, 247.3); "Move the manager forward" (20 px,
+  `STAGE.managerFwd`); "Remove the two dancers" (after near-catch 3; in the scene they rehearse as before); then "the
+  spot is still on the old place": the spotlight redrawn from the lighting bar's 4th lantern onto her spot
+  (`STAGE.spot.bowLantern`, `drawSpot`, `spotOnBow`). None of the three has a walk, so the stage is cleared while it is
+  out of her view (the flag `stage_clear`, `stageClear` in src/world/stage.js), at once on a load. `region3` checks it;
+  its two pill checks stand her on his forward side now (aft of him is the bow's spot). region3, loads, boot, highlight
+  pass; `check_overlaps` 0.
+

@@ -578,8 +578,10 @@ PEOPLE = {
     # user, 2026-11-14: "What are they doing? They look weird and out of place.")
     # (Since 2026-11-24 they stay where they rehearsed, stopped, turned to the hole in the stage: they vanished from
     # it in one frame and stood by the front row.)
-    "amb_dancer_her_off": dict(at=(6, 249.3333), who="dancer_her", face=-1, idle="idle", after="flag:bb3"),
-    "amb_dancer_him_off": dict(at=(6, 250.25), who="dancer_him", face=-1, idle="idle", after="flag:bb3"),
+    # (Gone once the stage is cleared for her bow, the user, 2026-12-05: "Remove the two dancers". With no walk of their own,
+    # that is done out of her sight: `stage_clear`, src/world/stage.js.)
+    "amb_dancer_her_off": dict(at=(6, 249.3333), who="dancer_her", face=-1, idle="idle", after="flag:bb3", until="flag:stage_clear"),
+    "amb_dancer_him_off": dict(at=(6, 250.25), who="dancer_him", face=-1, idle="idle", after="flag:bb3", until="flag:stage_clear"),
     "riv_galley": dict(at=("galley", 62), who="rival", face=1, still="sit", after="flag:bb3", until="region:4"),
     "amb_audience_1": dict(at=(6, 212.29), who="aud_gent", face=1, layer="back"),
     # Region 4 (Housekeeping). The steward at his jammed cart (the story moves him with it), the
@@ -901,8 +903,9 @@ QUIRKS = {
     # (`moved`: not again until she has moved after it: the user, 2026-12-02, "Don't restart the dance if she didn't move
     # after her previous dance".)
     "sec_dance": (6, 117.2 + 113 / 48, "still:1", "dance", 10000, dict(reach=36, glitter=(119.4, 113), moved=True)),
-    # Centre stage, past the open trap door: she bows to the house.
-    "sec_spotlight": (6, 247.3, "still:3", "bow", 2000, dict(reach=14, needs="bb3", face=-1)),
+    # On the stage, aft of the open trap door, where the dancers had stood: she bows to the house. (Moved from centre stage,
+    # 247.3, to where the user stood in their screenshot, and 1 s of standing still, not 3: the user, 2026-12-05.)
+    "sec_spotlight": (6, 248.95, "still:1", "bow", 2000, dict(reach=14, needs="bb3", face=-1)),
     # The cat's portrait: a double-take (not a secret).
     "quirk_cat_look": (7, 140.0, "still:1.5", "idle-look", 1700, dict(reach=16)),
     # An open cabin, the sea in its window: E, she steps in and bounces on its bed

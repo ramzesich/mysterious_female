@@ -1273,7 +1273,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   the stage's stern end, red).
 - **Secrets:** **the casino jackpot** (one slot machine with a glint; E: lights, a ding, tangerines pour out; 16); **the
   lighting bridge**'s engraving (the balcony's lighting booth is a red crew door: a catwalk over the stage, the words
-  scratched into its handrail; 22); the spotlight (standing centre stage, she bows; 3). Tangerines: the jackpot (3),
+  scratched into its handrail; 22); the spotlight (standing in it on the stage after near-catch 3, she bows; 3). Tangerines: the jackpot (3),
   Tradewinds (1).
 
 **Region 4: Housekeeping.**
@@ -1928,7 +1928,7 @@ Their refinements, each the user's note, are in `docs/plan-secrets.md`, after th
 | # | Secret | Where | Completed when |
 |---|---|---|---|
 | 2 | Bliss's dance floor | Deck 6 | She has danced (standing still 1 s; with her husband once he is free) |
-| 3 | The spotlight | Deck 6, centre stage (after near-catch 3) | She has bowed (standing still 3 s) |
+| 3 | The spotlight | Deck 6, on the stage aft of the trap door, in the spotlight (after near-catch 3; moved there 2026-12-05, the user) | She has bowed (standing still 1 s) |
 | 5 | The sea cabin | Deck 10, 139.6 m | She has bounced on its bed |
 | 8 | The sports court | Deck 12 | Her shot goes in |
 | 9 | The telescope | The funnel's top | Her first look |
