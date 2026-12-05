@@ -1102,8 +1102,10 @@ def build_objects():
     # (`viking6`: deck 6's atrium walk, forward of the PHOTO SESSION sign, walk aft at the Photo Studio's Viking (81).)
     # (`cafe6`: the Internet Cafe's aft end by its crew door, walk forward at the technician rolling between his desk and
     # the printer's (83).) (`kid6`: aft of the sticker door's jet, walk forward at it (87).)
+    # (`cork7`: deck 7, Magnum's aft of the piano (region 3 opens as she stands there, and the rope at its door with it): walk
+    # forward at the barman's champagne, which he pops aft at her; on through to the atrium, and back aft, popped forward (88).)
     for name, deck, m in [("fill6", 6, 124.4), ("aisle6", 6, 207.5), ("viking6", 6, 93.8), ("couple6", 6, 87.5), ("cafe6", 6, 72.4),
-                          ("kid6", 6, 46.5)]:
+                          ("kid6", 6, 46.5), ("cork7", 7, 119.6)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))
     add(point("prom6", "place", exact_x(102.2), floor_y(6), [prop("route", "promenade")]))
     # (At 184.3 m since 2026-11-26: at 180.5 the walkway's gull, 181 m (plan-the-rest §7f, 6), dove on her as the page loaded;

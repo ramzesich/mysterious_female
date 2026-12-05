@@ -169,7 +169,10 @@ CAST = {
     "dancer_him": ("319870d1-ce90-41d9-b074-5c8039a85f04", {"dance": 9, "idle": 4, "startle": 12}, {}),
     "croupier": ("935328d2-d98f-44de-889a-bf04e9e86b6d", {}, {}),
     "cowboy": ("a381231b-4fde-43e6-b9fd-f90f6a6b51f0", {}, {}),
-    "barman": ("ac5b9c77-3083-4b2b-9615-e7a3a98dc860", {"idle": 4}, {}),
+    # (Magnum's barman's champagne, row 88, the user, 2026-12-05: his cork's four clips, PixMiniMax from his own idle frame and
+    # an edit of it with the bottle, cleaned by assets/source/people/barman-raw/cork/clean.py; set from one clock by
+    # src/world/cork.js, so these speeds are only the sheet's.)
+    "barman": ("ac5b9c77-3083-4b2b-9615-e7a3a98dc860", {"idle": 4, "cork-fetch": 12, "cork-shake": 10, "cork-pop": 12, "cork-away": 10}, {}),
     "shopper": ("21e8d182-fdfa-41ac-ba94-f7f0ef3df251", {"idle": 4}, {}),
     "teen": ("f761c927-d14c-4e1a-b0a8-ed090f28ae99", {}, {}),
     # Seated, each on a seat of their own (they take a built seat's place), shrunk to the others' size.

@@ -7018,3 +7018,15 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - The promenade rival's glimpse is gone (the user: not needed); the rival's next appearance is the stage's.
 - The rolling cup 14 px across, its frames the user's Paint touches (`drink-cup-by-hand.png`, read by
   `tools/build_cup.py`, set a row down onto the floor). Approved: deck 6 done for good.
+
+## 88 built: Magnum's champagne cork (2026-12-05, branch `fill-ship`)
+
+- As she comes the barman takes a bottle from under the bar, shakes it, and pops the cork at her over the stools; he
+  faces the way she comes from (the user: "from the other direction as well"), landing forward at 111.2 m or aft at
+  115.0 m. It answers her coming as the flares do (timed so the cork comes down through her head's height as she is
+  there), 2.5 s of lull, a round every 6 s while she stands near.
+- His four clips made with the bottle from his own idle (about 30 generations); his own face put back in every frame
+  (the user: "no need for him to smile") and his pale patches cleaned ("vitiligo"). The cork faster (0.35 and 0.22 s).
+- Her word "Ouch!" / «Дідько! Боляче!» (the user: "Bonk!" is the sound, not what she says), mishap 33 the dizzy sit.
+  Approved.
+

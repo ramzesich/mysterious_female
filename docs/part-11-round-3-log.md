@@ -2226,3 +2226,35 @@ The user, after the merge: "A few leftovers I just found on deck 6".
    hop 14 as before. About 32 generations in all.
 
 **"Ok, all approved. Now the deck 6 is done for good."** Merged to `main` (7b2b6a3f, a fast-forward, `boot` passing) and pushed on the user's word.
+
+### 88: the champagne cork (2026-12-05, the Implementation session, branch `fill-ship`)
+
+- **The rough** (`deck7/r88_rough.py`, `r88-rough.gif`): a bottle by rule at the barman's hands, shaken (the tell), the
+  cork in an arc over the stools to the floor forward of the bar. The user: "The barman, the champagne, the cork, the
+  direction they face, it all has to make sense and to work seamlessly. Let's proceed".
+- **The art** (`assets/source/people/barman-raw/cork/README.md`): his own idle frame edited with the bottle (held up, his
+  thumbs on the cork; popped, its neck forward), four PixMiniMax clips between them (fetch, shake, pop, away), two tries
+  each, about 30 generations. The cork is the bottle's own gold head, cut from the pop clip's frame before it leaves
+  (`champagne-cork.png`, 5 x 3), so the clip and the world hand over in one frame. Previewed in place
+  (`deck7/r88_preview.py`, `r88-preview.gif`).
+- **The user's corrections:** "There's no need for him to smile, his usual face is fine" and "He has vitiligo on some
+  frames": `clean.py` puts his own head back wherever a frame's outline matches it within 8 px, sets pale skin the palette
+  would turn pink to his own, and snaps every colour to his own pictures'. "The cork has to fly faster": 0.6 s to 0.35
+  forward, 0.22 aft. "Will he face her from the other direction as well?": yes, he faces the way she comes and pops it
+  at her, landing aft at 115.0 m (between the aft stool and the pianist's bench). "Approved".
+- **Built** (`src/world/cork.js`, `CORK`, `CORKS`, the people sheet now 2,240 x 8,000): his frames from one clock; the
+  round starts when she runs at it so that the cork comes down through 40 px over the floor where she is (the flares'
+  rule), between that lead and 0.6 of it; 2.5 s of lull; standing near, a round every 6 s toward her (the first a whole
+  period after she arrives, so the one she meets answers her coming). On her the cork drops off her and lies; with a
+  load it is a spill. Mishap `cork`, scenario 33 (`react: 'reel'`, the built dizzy sit). Sounds `corkPop`, `corkTick`.
+  Magnum's is region 3's; `?at=cork7` (119.6 m, just aft of it in the casino) opens it.
+- **Her word:** first "Bonk!" / «Бац!»; the user: "That's not what people say when they are hit with a projectile. This
+  is what people say when they try to mimic the sound of the projectile impact. Make it "Ouch!", "Дідько! Боляче!"".
+  Only the cork's own key (`fright.bonk`); the others' "Ouch!" (`fright.bonked`, «Ай!») left as it is.
+- **Checks:** recorded with real keys both ways (`deck7/r88_play.py`, `r88-play-aft.gif`, `r88-play-forward.gif`, the
+  hit at 111.7 m running aft and at 114.2 m running forward); 29 jumps on deck 6 under the bar, nothing
+  (`m1_floor_probe.py cork`; a jump into Bliss's fog machine, deck 6's own at 115.6 m, had let the probe teleport her in
+  the middle of the fog's gag and the game threw: the probe now waits for a gag begun in the air to start);
+  `check_overlaps` 0; `check_sound` within bounds; `boot`, `mishaps`, `sound`, `lang` pass. The user, in the game:
+  "Approved".
+

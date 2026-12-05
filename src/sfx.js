@@ -746,6 +746,10 @@ const things = {
     // The party's balloons on deck 8: one rolled aside by her (a rubbery squeak), one popped by her landing.
     balloonSqueak: () => { const f = r(760, 880); tone(f, 0.13, { type: 'sawtooth', path: [[0, f], [0.5, f * 1.25], [1, f * 0.9]], vol: 0.09, lp: 2600 }); },
     balloonPop: () => { noise(0.012, { vol: 0.9 }); noise(0.07, { lo: 2600, vol: 0.5, t: 0.004 }); thud(110, 0.09, 0.4); },
+    // Magnum's champagne (deck 7's fill, 88): the cork out of the neck, a sharp pop and the foam's hiss after it; the
+    // cork's light tick where it lands.
+    corkPop: () => { noise(0.012, { vol: 0.7 }); tone(560, 0.05, { type: 'sine', to: 280, vol: 0.12 }); noise(0.55, { hp: 3500, vol: 0.06, attack: 0.04, t: 0.03 }); },
+    corkTick: () => { thud(900, 0.03, 0.05); noise(0.015, { band: 2400, vol: 0.05 }); },
     popcornSpill: () => { for (let i = 0; i < 10; i++) noise(0.02, { band: r(1500, 2600), q: 2, vol: 0.1, t: r(0, 0.35) }); },
     slot: () => run([hz(84), hz(88), hz(91), hz(96)].sort(() => Math.random() - 0.5), 0.07, { vol: 0.0455, len: 1.8 }),
     // The court: a ball on the deck, through the air, through the net.

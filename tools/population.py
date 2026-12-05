@@ -1183,6 +1183,10 @@ SLEEPERS = {"haz_sleeper_6": dict(deck=6, room="sleeper6", door=60.9, fwd=55.4, 
 # Deck 6's sticker door (row 87, src/world/doorjet.js `DoorJet`, `DOORJET` in src/config.js; the user, 2026-12-05): the
 # cabin door's slot (m) and where the kid's jet comes down to the floor, aft (m).
 DOORJETS = {"haz_doorjet_6": dict(deck=6, door=40.9, land=44.2)}
+# Magnum's champagne cork (row 88, src/world/cork.js `Cork`, `CORK` in src/config.js; the user, 2026-12-05): the barman
+# who pops it, where the cork comes down forward of his bar (she comes from the atrium) and aft of it (from the casino:
+# between the aft stool, 114.6 m, and the pianist's bench, 115.35 m), m; from region 3, when Magnum's opens.
+CORKS = {"haz_cork_7": dict(deck=7, barman="amb_barman_mag", fore=111.2, aft=115.0, after="region:3")}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}
 # Deck 6's blues guitarist's solo (the user, 2026-12-01: "She's blown back by his solo, and also she can trip over his
