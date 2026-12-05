@@ -783,7 +783,8 @@ def build_world():
                   catX=room_x0["cabin"] + fh["cat"], husbandX=room_x0["cabin"] + fh["husband"], downShut=fh["down_shut"], upShut=fh["up_shut"],
                   walls=[dict(x=B.exact_x(m), y=B.floor_y(deck), sign=sign) for deck, m, sign in fh["walls"]]),
         totals=dict(tangerines=sum(e.get("count", 1) for e in ents if e["kind"] == "tangerine"),
-                    slots=sum(1 for e in ents if e["kind"] == "slot"), keeps=KEEPS))
+                    # (The pictures only: the lighting catwalk's engraving is a slot that is not a picture, the user, 2026-12-05.)
+                    slots=sum(1 for e in ents if e["kind"] == "slot" and e["id"].startswith("slot_")), keeps=KEEPS))
 
     # (An id is one thing's: an id twice among the things or among the rooms stops the build. The housekeeper of deck 4
     # stood in the map twice, and the game built her twice, one over the other, for days: plan-the-rest §7f, the fill for

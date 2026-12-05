@@ -6891,3 +6891,11 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - The secrets' count is provisional: `SECRETS` in `src/config.js`, 22 ids (every `sec_` id but the reading chairs, the
   bed and the desk), each counted once in `save.seen`; the user's review of what counts as a secret settles it.
 - `finale`, `lang`, `boot` pass; the rest not run.
+
+### 2026-12-05: the win screen's pictures counted right (the Refinement session, `refine`)
+
+- The Pictures row's total was 6 and could never be reached: the lighting catwalk's engraving is a slot (`sec_engraving`)
+  that the count of found pictures (`slot_` ids) never counts. The user: "Engraving is clearly not a picture, so it won't
+  go into totals". `totals.slots` in `tools/build_world.py` counts only the `slot_` ids: 5 (the lifeboat, La Cucina,
+  deck 8's first balcony, the reading nook, the Chapel, whose picture is still to come: row 94, U2). The engraving plays as
+  before. (The old one-line tally had the same fault.)
