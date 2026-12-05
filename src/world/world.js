@@ -1437,7 +1437,9 @@ export class World {
             case 'platform': {
                 // A roof she can stand on, landing from above (the hot tub's canopy); a bed in a room, there
                 // only while she is in it (the maid's cabin's: `route`).
-                const walk = { x0: e.x0, x1: e.x1, y: e.y, dropThrough: false, route: e.route === 'inside' ? null : e.route };
+                // (`floor`: a room's floor where the deck has none, the lighting booth's over the stage: loose tangerines
+                // land on it too, src/world/tangerine.js.)
+                const walk = { x0: e.x0, x1: e.x1, y: e.y, dropThrough: false, route: e.route === 'inside' ? null : e.route, floor: !!e.floor };
                 walk.zone = s.add.zone(e.x0, e.y, e.x1 - e.x0, 6).setOrigin(0);
                 walk.zone.walk = walk;
                 s.physics.add.existing(walk.zone, true);

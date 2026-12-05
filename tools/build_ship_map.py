@@ -1070,7 +1070,8 @@ def build_objects():
     # (Deck 8's first balcony of all, aft of its painting on the easel (`slot_balcony`, 74.17 m): the user, 2026-12-02.)
     add(point("easel8", "place", 4100, floor_y(8), [prop("route", "promenade")]))
     # (The lighting booth's catwalk, a few steps short of its railing's end and the words scratched there (`sec_engraving`).)
-    add(point("catwalk", "place", 10714, floor_y(7), [prop("route", "lighting")]))
+    # (341 px aft of the booth's door, wherever it stands: 241.65 m since 2026-12-05.)
+    add(point("catwalk", "place", exact_x(241.65) + 341, floor_y(7), [prop("route", "lighting")]))
     # (His sleep mask, 14: deck 10's first balcony, aft of its long lounger; the mask is there after the table scene.)
     add(point("mask10", "place", 3610, floor_y(10), [prop("route", "promenade")]))
     # (17: deck 11's spa, between the sauna's aft door and the salon's wall, the steam's way.)
@@ -1611,7 +1612,8 @@ def build_objects():
     USHER_SEATS = (218.95, 219.9)   # (deck 6's usher's second stop: someone sits either side, docs/plan-the-rest.md N3)
 
     def seat(deck, k, m=None):
-        # (Not beside the balcony's lighting booth door, 206.1 m: its plate is at a sitter's head.)
+        # (Not beside the balcony's lighting booth door, 206.1 m: its plate is at a sitter's head. The door is at 241.65 m
+        # since 2026-12-05; this still reads the seats' old places, `m0` in the balcony's loop, so that the deal is as it was.)
         if deck == 7 and m is not None and abs(m - 206.1) < 1.2:
             last[deck] = None
             return "theatre-seat-side-w6"
@@ -1773,9 +1775,18 @@ def build_objects():
     put(7, 193.8, "arcade-cabinet-bg")
     # The Stardust Lounge's balcony: rows of red seats down to the railing over the stage.
     decor("balcony-doorway", "doorway", exact_x(202), exact_x(202), deck=7, text="Stardust Lounge Balcony")
+    # (2026-12-05, the user: the lighting booth's door from the balcony's forward end (206.1 m, where no seat stood, k 2) to
+    # its aft end by the parapet (241.65 m), "shift the chair rows back so that there won't be any empty space", then
+    # "remove one seat row": each seat aft of the old door one seat forward, the one before the last (k 39) taken out and
+    # the last, the empty one with the massage pad, in its place (240.3 m). Each seat is dealt as at its old place `m0`
+    # (the deal's rules read it), so every sitter is the one the user approved; the named two (AUDIENCE) moved with them.)
     for k in range(int((STAGE - 1.6 - 204.2) / 0.95) + 1):
-        if k != 2 and all(abs(204.2 + k * 0.95 - s) > 0.3 for s in AUDIENCE[7]):      # (no seat at 206.1 m: the lighting booth's door is in the wall there)
-            put(7, 204.2 + k * 0.95, seat(7, k, 204.2 + k * 0.95))
+        m0 = 204.2 + k * 0.95
+        m = m0 if k < 2 else 204.2 + (k - 1) * 0.95 if k < 40 else 204.2 + (k - 2) * 0.95
+        if k != 2 and all(abs(m - s) > 0.3 for s in AUDIENCE[7]):
+            sitter = seat(7, k, m0)
+            if k != 39:
+                put(7, m, sitter)
     # Its front over the stage, seen end-on: a velvet-padded parapet with a brass rail, as tall as
     # the solid railing she hops (the tile itself is invisible).
     put(7, 0, "balcony-front", x=(col(STAGE) - 1) * TILE + TILE // 2)

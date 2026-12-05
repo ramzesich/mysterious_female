@@ -205,7 +205,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `rdr_entourage` | Deck 7, 74, the forward lobby's door into Entourage | Gold | The Officer's card |
 | `rdr_trunk_bliss` | Deck 6, 118 and deck 7, 118, the Bliss/Magnum's trunk's doors | Red | The Entertainment card |
 | `rdr_stagedoor` | Deck 6, 254, the stage door | Red | `room_dressing` |
-| `rdr_booth` | Deck 7, 206, the lighting booth | Red | `room_lighting` |
+| `rdr_booth` | Deck 7, 241.65 (206 till 2026-12-05), the lighting booth | Red | `room_lighting` |
 | `rdr_gate` | The promenade, 125, the lifeboat station's gate | Blue | The ladder to the boat walkway |
 | `rdr_balcabin` | Deck 9, 150, the balcony cabin's door | Green | `room_balcabin_9` |
 | `rdr_guest` | Deck 10, 235, the balcony guest's door | Green | `room_guest_10` |
@@ -548,8 +548,8 @@ she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 206 | `rdr_booth` + `room_lighting` | The lighting booth (red): the console, a window on the stage, a door onto the catwalk over the stage (244-254 at ceiling height), `slot_lighting` at its end, the hatch Bumbot vanished through (decor) | `room` | Drawn by hand |
-| 210-240 | `amb_balcony_seats` | Two seated | | |
+| 241.65 | `rdr_booth` + `room_lighting` | The lighting booth (red), its door at the balcony's aft end by the parapet since 2026-12-05 (the user: a catwalk "not above the stage makes zero sense"; at 206 till then): the room 240.4-250.4, the console, a window on the stage's front, the catwalk over the stage (its own floor there, `plat_booth`), `slot_lighting` at its end, the hatch Bumbot vanished through (decor) | `room` | Drawn by hand |
+| 204-240.3 | `amb_balcony_seats` | The seats, 0.95 m apart, closed up toward the entrance (2026-12-05: none missing at 206 m, one taken out by the new door; the last, with her massage pad, 240.3); the named two at 219.4 and 231.76 | | |
 | 243.5 | `look_stardust` | Look-out 1 at the rail: still half a second, the camera eases to the stage from above (built 2026-11-23) | `LOOKOUTS` | |
 | 244-254 | the rail | The railing over the stage: hop it and drop onto the stage (built); both decks stay open as she falls (the look-out's `drop`) | | |
 

@@ -474,7 +474,9 @@ def build_world():
     # Region 6's (src/world/movers.js, src/world/lido.js).
     for pid, (deck, a, b, up, *front) in PLATFORMS.items():
         (x0, y, route), (x1, _, _) = spot(deck, a), spot(deck, b)
-        ents.append(dict(kind="platform", id=pid, x0=x0, x1=x1, y=y - up, route=route, front=front[0] if front else "",
+        # (`floor`: one at a room's floor line, its floor where the deck has none, the lighting booth's over the stage:
+        # the loose tangerines land on it too.)
+        ents.append(dict(kind="platform", id=pid, x0=x0, x1=x1, y=y - up, route=route, front=front[0] if front else "", floor=up == 0,
                          roomX=room_x0.get(deck, 0) if front else 0, roomY=room_floor.get(deck, 0) if front else 0))
     for wid, (deck, a, b, chair) in WETS.items():
         ents.append(dict(kind="wet", id=wid, x=B.exact_x((a + b) / 2), x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck),

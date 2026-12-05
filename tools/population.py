@@ -48,7 +48,10 @@ ROOMS = [
     # (At 242.5 m its door and its plate lay on the speaker stack by the stage: the user, 2026-11-14.)
     dict(id="dressing", deck=6, m=241.3, width=240, look="dressing", door="crew", plate="STAGE DOOR", plate_style="navy",
          lock=("card", "ent", 0)),
-    dict(id="lighting", deck=7, m=206.1, width=480, look="lighting", door="crew", plate="LIGHTING", plate_style="navy",
+    # (Its door at the balcony's aft end, by the parapet, so that the booth's window and its catwalk are over the stage: the
+    # user, 2026-12-05, "having a light room with a catwalk which is not above the stage makes zero sense"; of the rough,
+    # "remove one seat row and move the door to the left one row". It was at 206.1 m, the balcony's forward end.)
+    dict(id="lighting", deck=7, m=241.65, width=480, look="lighting", door="crew", plate="LIGHTING", plate_style="navy",
          lock=("card", "ent", 0)),
     # (As long as the boat it is in, the user, 2026-11-21; in through its roof hatch, whose middle is 112 px from the boat's
     # forward end at 155.6 m (143 m until 2026-11-26, the user: "switch between the two red boats"), she climbing up behind
@@ -321,7 +324,8 @@ ITEMS = {
     "keep_bell": ("prom", 140.6, "keep:cat:bell", "flag:bell_dropped", 0, "thing:collar-bell"),
     # (Her massage pad in the diary's place, the user's, 2026-11-28: lying on the seat's near arm (its top outline 21 px
     # up, columns 9 to 31 of the seat's picture), along its middle, nothing over it.)
-    "keep_pad": (7, 242.25 - 2 / 48, "keep:her:pad", None, 21, "thing:massage-pad"),     # (2 px right of the arm's middle: the user)
+    # (On the balcony's last seat: 242.25 m till the lighting booth's door came to the balcony's aft end, 2026-12-05.)
+    "keep_pad": (7, 240.35 - 2 / 48, "keep:her:pad", None, 21, "thing:massage-pad"),     # (2 px right of the arm's middle: the user)
     # Bumbot's tin of sardines (7), the sushi chef's for a tangerine: handed to her across the counter (E with one;
     # `sushi()` in src/world/topdeck.js), or, for a tangerine thrown at him, set on his glass case's top at his
     # front, where his hand held it, for her to take (the user, 2026-11-20). Since 2026-12-02 his flamingo; on the case its
@@ -646,8 +650,8 @@ PEOPLE = {
     "amb_player_cowboy": dict(at=(7, 162.4), who="cowboy", pose="back", layer="back"),
     "amb_shopper": dict(hear="♥", at=(7, 177.4), who="shopper", face=1, idle="idle", layer="back"),
     "amb_teen": dict(at=(7, 187.39), who="teen", pose="back", layer="back"),
-    "amb_balcony_1": dict(at=(7, 220.35), who="aud_girl", face=1, layer="back"),
-    "amb_balcony_2": dict(hear="♥", at=(7, 232.71), who="aud_granny", face=1, layer="back"),
+    "amb_balcony_1": dict(at=(7, 219.4), who="aud_girl", face=1, layer="back"),
+    "amb_balcony_2": dict(hear="♥", at=(7, 231.76), who="aud_granny", face=1, layer="back"),
     # Region 7 (Outside). The guest locked out on his own balcony, deck 10 aft (in his cabin once
     # she has let him in: the story walks him in); the security officer looking into a tender on the
     # boat walkway (a glimpse: the story takes him away); the boat drill's two.
@@ -1295,7 +1299,11 @@ GLIMPSE_BALCONY = (9, 151.6)
 # to px, px up[, a picture drawn over her while she stands on it]), there only while she is in it.
 PLATFORMS = {"plat_canopy": (11, 130.92, 134.03, 90),
              # The maid's cabin's bed, its mattress (the user, 2026-11-20: "like in cabin 8206").
-             "plat_bed_maid6": ("maid6", 161, 228, 20, "maid6-onbed")}
+             "plat_bed_maid6": ("maid6", 161, 228, 20, "maid6-onbed"),
+             # The lighting booth's floor over the stage (2026-12-05: the booth at the balcony's aft end, the user's): in a
+             # room only the deck's floor holds her, and deck 7 has none past the balcony's parapet (244 m, the void over
+             # the stage); from 2 m short of it (room px 160) to the room's aft end.
+             "plat_booth": ("lighting", 160, 480, 0)}
 # The pool's beat (`bb5`, src/world/lido.js): the drain lever's housing on the first pool's aft rim,
 # the ladder Bumbot comes out by, the hot tub the kid squirts from, the kid's beat on the aft pool
 # deck after (from m, to m), the lounger the security officer peers under, the chess set.

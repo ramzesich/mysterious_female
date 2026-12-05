@@ -8024,3 +8024,10 @@ The user: "We're moving forward with the plan that the Design session added/exte
   user's picture in the gold frame, a heart until it is in); the win screen's pictures six; one line in
   `src/highlight.js` on the user's word. Approved. Row 90 done.
 
+## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
+
+- The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its
+  aft end by the parapet (241.65 m), after two roughs; the seats closed up toward the entrance with their sitters, one
+  taken out; the named two, the massage pad and the start place `catwalk` with them. The booth has its own floor over the
+  void above the stage (`plat_booth`), which loose tangerines land on too. Approved. Next: the ice-cream seller's look.
+

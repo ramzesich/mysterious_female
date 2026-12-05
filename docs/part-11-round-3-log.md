@@ -2330,3 +2330,27 @@ the game (`r90_slot.py`, `r90-slot.png`): the pulse takes the certificate, E, a 
 under it she covers most of it (said; not changed). `boot`, `highlight` pass. The counts in GAME_DESIGN.md, population.md
 §2.4, secrets-review.md and plan-the-rest's U2 made six. The user: "Approved".
 
+### 91: the balcony rearranged first (2026-12-05, the Implementation session, branch `fill-ship`)
+
+Asked the seller's look, the user turned first to the place: "I think that having a light room with a catwalk which is
+not above the stage makes zero sense. We need to move the door forward, and shift the chair rows back so that there won't
+be any empty space". The stage is at the balcony's aft end; the booth's door was at its forward end (206.1 m, the room
+204.9 to 214.9, its catwalk over deck 6's stalls). Read in the theatre's words (forward: to the stage; back: to the house)
+and said back so. "Let's make a rough before the actual changes": `docs/part-11-round-3/deck7/r91_rough.py` (the game's
+own balcony changed in the page: the door, its plate and reader, the seats and sitters moved; the room's picture laid at
+its new place over deck 6 opened). Of the first rough (the door at 242.6 m): "Let's remove one seat row and move the door to
+the left one row". The second (`r91-rough.png`, `-aft.png`, `-cut.png`): "Yes".
+
+Built: the room's door at 241.65 m (`ROOMS` in `tools/population.py`; the room 240.4 to 250.4 m, its window over the
+stage's front, its catwalk over the stage); the balcony's seats 0.95 m apart from 204.2 m with none missing, each dealt as
+at its old place (`m0`: the deal's rules read it), so every sitter is the one approved, one forward of where it sat; old k
+39 (a white-haired man) taken out, the last seat (empty, her massage pad) at 240.3 m; the named sitters at 219.4 and
+231.76 m; `keep_pad` with its seat; the start place `catwalk` 341 px from the door, wherever it is. Found walking it: in a
+room only the deck's floor holds her, and deck 7 has none past the parapet (244 m): she fell onto the stage (`region3`
+caught it). A floor of the booth's own over the void (`plat_booth`, a room platform at its floor line, as the maid's
+bed); a tangerine thrown there fell through too: a platform at a room's floor line is a `floor`, and loose tangerines land
+on it on its route (`src/world/tangerine.js`). Checked (`r91_booth.py`, `r91-booth.png`): the sitters compared with the
+map's before (the same, one gone); walked with real keys to the booth's aft end, a hop, a tangerine resting on the
+catwalk, the engraving's E. `check_overlaps` 0; `boot`, `region3` (its look-out at the parapet), `throw`, `highlight`
+pass. The user: "Yes, approved". Next: the seller's look (asked: W crew as the usher, X an old-time vendor, Y a woman).
+

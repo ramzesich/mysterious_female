@@ -41,7 +41,9 @@ export class LooseTangerines {
         add(s.treads || [], o => route(o) === 'inside' && !!o.setDepth(s.DEPTH.exterior + 0.13));
         if (s.cabin) add(s.cabin.bed, (o, bed) => route(o) === 'cabin' && o.body.velocity.y >= 0 && o.body.bottom <= bed.body.top + 6);
         // (A side walk, a balcony's floor: from above only.)
-        add(s.walkGroup, (o, zone) => route(o) === 'inside' && o.body.velocity.y >= 0 && o.body.bottom <= zone.body.top + 6);
+        // (And a room's own floor where the deck has none, on its route: the lighting booth's over the stage, 2026-12-05.)
+        add(s.walkGroup, (o, zone) => (route(o) === 'inside' || (zone.walk.floor && zone.walk.route === route(o)))
+            && o.body.velocity.y >= 0 && o.body.bottom <= zone.body.top + 6);
         add(s.crates, o => route(o) === 'inside');
         add(w.platZones, (o, z) => route(o) === OUTSIDE
             && (z.plat.solid || (o.body.velocity.y >= 0 && o.body.bottom <= z.body.top + 6)));
