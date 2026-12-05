@@ -2102,7 +2102,7 @@ beside it; the progress log.
 |---|---|---|
 | U1 | A photo of her husband (or a description in words) | His own character and clips (sit with a cone, eat, wave, laugh, give, a pose for the cabin) in place of the stand-in |
 | U2 | The pictures for five photo slots (~~the lifeboat~~ **done 2026-11-25**, the user's "I ❤ BAT YAM", `assets/source/photos/lifeboat/`; the lighting bridge, deck 8's first balcony, the chapel, ~~the table~~ La Cucina's wall: **done 2026-11-23**, the user's photo at La Cucina's window table, `assets/source/photos/cucina/`); "once the game is tested and verified" | Pixel art from a cutout, candidates shown; today a heart in a frame |
-| U3 | The win screen's own message, in both languages | `WIN_MESSAGE` in `src/config.js` (empty) |
+| ~~U3~~ | ~~The win screen's own message, in both languages~~ **None** (the user, 2026-12-05) | `WIN_MESSAGE` taken out |
 | U4 | The names on the crew doors (BOSUN, PURSER, DJ, STAGE MGR stand in) and on the captain's | Lines of data |
 | U5 | Whether the chapel's wedding is anyone in particular; whether the rival has a name | As answered |
 | U6 | **Their ears on the sound:** no record of any of it having been heard (about 130 effects, the ambience, and those added since: the lunge, the pocket, the dog, the papers, each gag's) | The soundboard, <http://localhost:8000/tools/soundboard.html>; changes as asked |
@@ -2180,7 +2180,7 @@ pool's 5 have scenes of their own since 2026-11-23 and earlier). Found broken wh
   11a, 11b, 12a, 12b, 13b, 14a, 14b, 15, 21 to 24 (21 to 24 and 7a built since: `stairs`, `parasol`, `sorry`, `sledge`). `src/world/mishaps.js` still returns `13b`.
 - `tools/playtest.py` has no `mishaps`, `keeps` or `deliveries`.
 - `KEY_CARDS.required` is `true`; `src/progression.js` knows no `locked`.
-- `DEV_FRESH` is `true`; `WIN_MESSAGE` is empty.
+- `DEV_FRESH` is `true`; `WIN_MESSAGE` is empty (taken out 2026-12-05: no message, the user).
 - `main` and `three-uses` hold the same files (`0c99e7d` is the merge).
 - PixelLab: 4,388 generations left, Tier 2, the cycle ends 2026-12-16. (Since 2026-11-24: Tier 3, 10,000 a cycle,
   refilled on 2026-12-24, the user's upgrade.)

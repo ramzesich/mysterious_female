@@ -6944,3 +6944,11 @@ The user: "We're moving forward with the plan that the Design session added/exte
   placeholder frame for now (26).
 - `deliveries` checks it (knocked off: loose, not counted; picked up: counted). Stepped: deliveries, finale, region5,
   region7, mishaps, boot pass.
+
+### 2026-12-05: no message on the win screen; the win screen done (the Refinement session, `refine`)
+
+- The user: "There's no message. Update the code and the documents accordingly. The ending screen is done." `WIN_MESSAGE`
+  (empty since step 10) and its helper `pick` are taken out, and the empty text it drew under the table; GAME_DESIGN.md
+  (the way home, the cabin, §6.4 Decided, the open questions, the languages) and plan-the-rest's U3 say so. The look
+  entry no longer calls the secrets Open (the eighteen, §6.1.11). Shot from the running game in both languages, every
+  count 0 of its total. finale, lang, boot pass.

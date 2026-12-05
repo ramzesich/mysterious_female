@@ -166,10 +166,5 @@ export function has(key) {
     return key in TEXTS.en;
 }
 
-// One text given in both languages where it is written (`WIN_MESSAGE` in src/config.js).
-export function pick(both) {
-    return typeof both === 'string' ? both : both?.[lang] ?? both?.en ?? '';
-}
-
 // Every key, for the playtest: both languages must have the same.
 export const KEYS = Object.fromEntries(LANGUAGES.map(l => [l, Object.keys(TEXTS[l])]));

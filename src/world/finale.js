@@ -7,11 +7,11 @@
 // are in src/background.js and src/sea.js; her look with him in her arms is the ship scene's
 // (`holding`).
 
-import { PLAYER, VIEW, WIN_MESSAGE, WIN, TITLE_BANDS, SECRETS } from '../config.js';
+import { PLAYER, VIEW, WIN, TITLE_BANDS, SECRETS } from '../config.js';
 import { pixelText } from '../pixeltext.js';
 import { sfx } from '../sfx.js';
 import { rumble } from '../rumble.js';
-import { t, pick } from '../lang.js';
+import { t } from '../lang.js';
 import { writeSave } from '../save.js';
 import { Gusts, windsock } from './outside.js';
 // The invisible wall at the bow's tip while she holds Bumbot (px): its width, and its height up from the deck, past any hop.
@@ -519,13 +519,11 @@ export const finale = {
     // The win screen (§6.1.9, §6.4): over the three of them in the cabin, the whole screen dimmed. The
     // game's name as the welcome screen has it (the menu's lettering, its sun colours), and a table of
     // what she found, each "n of N", in the popups' lettering (the user's mock-up, 2026-12-05: `WIN` in
-    // src/config.js); the user's own message under it once it is written (`WIN_MESSAGE`). Any key,
-    // after a moment, and the game goes on.
+    // src/config.js); no message (the user, 2026-12-05). Any key, after a moment, and the game goes on.
     winScreen() {
         const s = this.scene, w = this.world, save = w.save, T = this.F.totals;
         return new Promise(resolve => {
             const cx = VIEW.width / 2;
-            const serif = { fontFamily: 'Georgia, serif', color: '#ffffff', stroke: '#1d2b53' };
             const dim = s.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0d0b14, WIN.dim).setOrigin(0);
             const title = s.add.image(cx, WIN.titleY, pixelText(s, 'win-title', 'T', t('title').toUpperCase(), { bands: TITLE_BANDS, thick: 2 })).setScale(2);
             const keeps = kind => save.keeps.filter(k => k.startsWith(`keep:${kind}:`)).length;
@@ -544,10 +542,8 @@ export const finale = {
                 return [s.add.image(cx - WIN.half, y, name.key).setOrigin(0).setScale(2),
                         s.add.image(cx + WIN.half - 2 * count.w, y, count.key).setOrigin(0).setScale(2)];
             });
-            const message = pick(WIN_MESSAGE);
-            const note = s.add.text(cx, WIN.tableY + rows.length * WIN.step + 12, message, { ...serif, fontSize: '22px', strokeThickness: 4, fontStyle: 'italic', align: 'center', wordWrap: { width: VIEW.width - 160 } }).setOrigin(0.5, 0);
             const go = s.add.text(cx, VIEW.height - 34, t('win.go'), { fontFamily: 'Verdana, sans-serif', fontSize: '15px', color: '#ffffff', stroke: '#1d2b53', strokeThickness: 4 }).setOrigin(0.5).setVisible(false);
-            const shown = [dim, title, ...table, note];
+            const shown = [dim, title, ...table];
             const items = [...shown, go];                   // (its last, the key's line: the tests read it there)
             s.uiLayer.add(items);
             this.winItems = items;

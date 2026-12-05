@@ -1844,7 +1844,7 @@ background glimpses of §4 (a tail round a corner, a shape past a window) go on.
 5. **The way home:** a fade, then she carries him from the mooring deck through its door into deck 7
    (it opens from the mooring side now), up through the ship she opened, back to cabin 8206, where
    **her husband is waiting** (he has left his table for the evening) and Bumbot curls up on the bed
-   between them; the win screen and the personal message (§6.4) come there, the three of them in the
+   between them; the win screen (§6.4) comes there, the three of them in the
    cabin. The walk is hers to make, at her pace, with him on her arms (a new state of her character:
    holding him, walking, standing); nothing can scare her on it.
 
@@ -1899,8 +1899,8 @@ The plan keeps it so: the windscreen stops the jump, and the hatch is the only w
   cannot hop over it into the sea (the user's; a fall there had sent her back to her last checkpoint, him
   in her arms, far off the way home).
 - In the cabin her husband (still the stand-in) sits by the desk; she steps onto the bed, Bumbot
-  curls up on it between them, she sits by him; the win screen comes over the scene, with a place
-  for the personal message (`WIN_MESSAGE` in `src/config.js`, §6.4).
+  curls up on it between them, she sits by him; the win screen comes over the scene (§6.4; no
+  personal message, the user, 2026-12-05).
 - **The day after (an addition):** a key, a fade, and the game goes on at midday, Bumbot asleep
   on the bed for good, so everything left to find can still be found.
 - The mooring deck can be reached from deck 8's forward terrace (a jump down) at any time: before
@@ -2091,7 +2091,7 @@ half-dressed with nothing finished to review.
 3. **The user's own sprite**: from his photo through PixelLab, as hers was, or described in words.
 4. The name on the captain's cabin door; the names on crew doors.
 5. Whether the rival has a name.
-6. The win screen's message (§6.4, Later).
+6. ~~The win screen's message (§6.4, Later).~~ None (the user, 2026-12-05).
 7. Exact positions, set during the build; the user corrects from screenshots.
 
 ### 6.2 What the code can already do
@@ -2136,15 +2136,15 @@ longer takes one: typically 25 to 30 of the about 42 a first player finds.
 ### 6.4 Later
 
 - **Hidden extras** (photos/memories of the two of you). **Later**
-- **Win screen** content, a personal message. **Later** (the screen itself is built, step 10:
-  the message goes into `WIN_MESSAGE` in `src/config.js`)
+- **Win screen** content: **Decided** (the user, 2026-12-05): **no personal message**; the screen is its look below,
+  the name and the table. (`WIN_MESSAGE`, empty since step 10, taken out.)
 - **The win screen's look** (**Decided**, the user, 2026-12-05, from a mock-up in the game): the whole screen
   dimmed (86%); the game's name at the top in the welcome screen's own lettering and sun colours (БУМБУСІК in
   Ukrainian); no line under it ("Bumbot is home." dropped); a table in the popups' lettering, each "n of N" / "n з N":
   tangerines, Bumbot's items, Bumbusik's items, her husband's items, pictures, secrets (`WIN` in `src/config.js`,
   `winScreen` in `src/world/finale.js`); under it "Press E: the ship is still yours to explore" (X with the
-  controller). The HUD stays as it is under the dim (the user). **What counts as a secret is Open:** a provisional list
-  of 22 (`SECRETS` in `src/config.js`) until the user's review
+  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the eighteen of §6.1.11
+  (`SECRETS` in `src/config.js`; the user's review, 2026-12-05). **The win screen is done** (the user, 2026-12-05).
 
 ---
 
@@ -2224,8 +2224,7 @@ longer takes one: typically 25 to 30 of the about 42 a first player finds.
     text", asked about and answered "Ok" by the user, 2026-11-14), her «Кісюнічка!!!» (§3.2, the
     exact text), and everything
     said without words. The choice is kept in the browser; `?lang=ua` sets it for a session.
-    The welcome screen's LANGUAGE button switches it (item 11). `WIN_MESSAGE` in
-    `src/config.js` takes both versions.
+    The welcome screen's LANGUAGE button switches it (item 11).
 
 ### 7.2 Stack
 

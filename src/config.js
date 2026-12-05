@@ -555,10 +555,6 @@ export const HOLDING = {
     jump: 0.86,
 };
 
-// The win screen's own message (§6.4, Later: the user's to write), in the game's two languages
-// (src/lang.js). Empty, nothing is shown.
-export const WIN_MESSAGE = { en: '', ua: '' };
-
 // The game's name in the sun livery's colours, from the top of a letter down: the welcome screen's
 // (src/intro.js) and the win screen's.
 export const TITLE_BANDS = ['#fbff86', '#f9c22b', '#f9c22b', '#f79617', '#fb6b1d'];
