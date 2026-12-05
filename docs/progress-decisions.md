@@ -6986,6 +6986,10 @@ The user: "We're moving forward with the plan that the Design session added/exte
   own shot, approved, then built (her sheet, her socks' sheet, the heads: 11 frames estimated, 1.1 generations).
   PixelLab: 25.1 generations in all. boot, finale, highlight pass; recorded in the game, the hand-over from her stand
   into the clip seamless (no px of hers changes).
+- Merged with main's deck 6 work (the build log's entries both kept; `maps/world.json` and `heads.json` rebuilt from the
+  merged sources), main fast-forwarded to it and pushed, 719ce324 (the user's word: "merge back to main and push").
+  boot, lang, finale, region2, region3, region5, region6, deliveries, highlight, keeps, mishaps.jet pass; `check_overlaps`
+  0.
 
 ## 87 built: the kid with the water gun at the sticker door (2026-12-05, branch `fill-ship`)
 

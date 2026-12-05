@@ -1899,8 +1899,9 @@ The plan keeps it so: the windscreen stops the jump, and the hatch is the only w
   cannot hop over it into the sea (the user's; a fall there had sent her back to her last checkpoint, him
   in her arms, far off the way home).
 - In the cabin her husband (still the stand-in) sits by the desk; she steps onto the bed, Bumbot
-  curls up on it between them, she sits by him; the win screen comes over the scene (§6.4; no
-  personal message, the user, 2026-12-05).
+  curls up on it between them, she sits by him on the bed's edge, her near leg hanging over its side
+  (her own clip, 2026-12-05, the user's); the win screen comes over the scene (§6.4; no personal
+  message, the user, 2026-12-05).
 - **The day after (an addition):** a key, a fade, and the game goes on at midday, Bumbot asleep
   on the bed for good, so everything left to find can still be found.
 - The mooring deck can be reached from deck 8's forward terrace (a jump down) at any time: before
