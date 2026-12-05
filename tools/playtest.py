@@ -727,11 +727,11 @@ def scenario_lang(b):
         b.eval(f"{S}.lockedUntil = 0; {S}.showLocked('deck')")
         lock = alert(b)
         b.eval(f"{S}.alert.setVisible(false); {S}.lockedUntil = 0; {S}.world.say({L}.t('say.oops'), 600)")
-        said[code] = (lock, alert(b), b.eval(f"{L}.t('fright.startled')"), b.eval(f"{L}.t('win.tally', 1, 2, 3, 4, 5, 14)"))
+        said[code] = (lock, alert(b), b.eval(f"{L}.t('fright.startled')"), b.eval(f"{L}.t('win.of', 1, 2)"))
         wait(0.7)
     ok &= check(said["en"][:3] == ("🔒 Deck card", "Oops!", "Oh, sorry!"), "a lock, her word, a fright: in English", said["en"])
     ok &= check(said["ua"][:3] == ("🔒 Палубна картка", "Ой!", "Ой, вибачте!"), "and in Ukrainian", said["ua"])
-    ok &= check("1 of 2" in said["en"][3] and "1 з 2" in said["ua"][3], "the win screen's tally takes its numbers in both", (said["en"][3], said["ua"][3]))
+    ok &= check("1 of 2" in said["en"][3] and "1 з 2" in said["ua"][3], "the win screen's counts take their numbers in both", (said["en"][3], said["ua"][3]))
     ok &= check(b.eval(f"{S}.bubble.text") == "Кісюнічка!!!", "her shout is hers in both")
     ok &= check(b.eval(f"typeof {S}.world.hint + typeof {S}.world.glyph") == "undefinedundefined", "no hint and no key's cap is left in the game")
     b.open("?reset")
@@ -7233,7 +7233,7 @@ def scenario_finale(b):
     b.shot("finale-win")
     ok &= check(not b.eval("window.__ship.holding") and b.eval(f"{S}.bedCat.visible"), "he is on the bed, out of her arms")
     # (Its last line names the key, or the controller's button when that is in use: the user, 2026-11-29.)
-    go = f"{S}.world.story.winItems[5].text"
+    go = f"{S}.world.story.winItems.at(-1).text"
     ok &= check(b.eval(go).startswith("Press E"), "the win screen's line: Press E", b.eval(go))
     b.eval("window.__ship.controls.device = 'pad'")
     wait(0.1)

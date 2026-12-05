@@ -7,7 +7,8 @@
 // are in src/background.js and src/sea.js; her look with him in her arms is the ship scene's
 // (`holding`).
 
-import { PLAYER, VIEW, WIN_MESSAGE, BOOKS } from '../config.js';
+import { PLAYER, VIEW, WIN_MESSAGE, WIN, TITLE_BANDS, SECRETS } from '../config.js';
+import { pixelText } from '../pixeltext.js';
 import { sfx } from '../sfx.js';
 import { rumble } from '../rumble.js';
 import { t, pick } from '../lang.js';
@@ -515,30 +516,42 @@ export const finale = {
         return true;
     },
 
-    // The win screen (§6.1.9, §6.4): over the three of them in the cabin. The game's name, that he is
-    // home, what she found on the way; the user's own message under it once it is written
-    // (`WIN_MESSAGE` in src/config.js). Any key, after a moment, and the game goes on.
+    // The win screen (§6.1.9, §6.4): over the three of them in the cabin, the whole screen dimmed. The
+    // game's name as the welcome screen has it (the menu's lettering, its sun colours), and a table of
+    // what she found, each "n of N", in the popups' lettering (the user's mock-up, 2026-12-05: `WIN` in
+    // src/config.js); the user's own message under it once it is written (`WIN_MESSAGE`). Any key,
+    // after a moment, and the game goes on.
     winScreen() {
         const s = this.scene, w = this.world, save = w.save, T = this.F.totals;
         return new Promise(resolve => {
             const cx = VIEW.width / 2;
             const serif = { fontFamily: 'Georgia, serif', color: '#ffffff', stroke: '#1d2b53' };
-            const band = s.add.rectangle(0, 0, VIEW.width, 178, 0x0d0b14, 0.62).setOrigin(0);
-            const title = s.add.text(cx, 50, t('title'), { ...serif, fontSize: '72px', strokeThickness: 8 }).setOrigin(0.5);
-            const line = s.add.text(cx, 108, t('win.line'), { ...serif, fontSize: '30px', strokeThickness: 5 }).setOrigin(0.5);
-            const found = save.collected.filter(id => id.startsWith('tan_')).length;
-            const books = Object.values(save.books).filter(b => b === 'returned').length;
-            const photos = save.seen.filter(id => id.startsWith('slot_')).length;
-            const tally = s.add.text(cx, 148, t('win.tally', found, T.tangerines, books, photos, T.slots, BOOKS),
-                { fontFamily: 'Verdana, sans-serif', fontSize: '15px', color: '#fdcbb0' }).setOrigin(0.5);
+            const dim = s.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0d0b14, WIN.dim).setOrigin(0);
+            const title = s.add.image(cx, WIN.titleY, pixelText(s, 'win-title', 'T', t('title').toUpperCase(), { bands: TITLE_BANDS, thick: 2 })).setScale(2);
+            const keeps = kind => save.keeps.filter(k => k.startsWith(`keep:${kind}:`)).length;
+            const rows = [
+                ['win.tangerines', save.collected.filter(id => id.startsWith('tan_')).length, T.tangerines],
+                ['win.cat', keeps('cat'), T.keeps.cat],
+                ['win.her', keeps('her'), T.keeps.her],
+                ['win.him', keeps('him'), T.keeps.him],
+                ['win.photos', save.seen.filter(id => id.startsWith('slot_')).length, T.slots],
+                ['win.secrets', SECRETS.filter(id => save.seen.includes(id)).length, SECRETS.length],
+            ];
+            const table = rows.flatMap(([key, n, of], i) => {
+                const y = WIN.tableY + i * WIN.step;
+                const name = this.winWords(`win-${key}`, t(key), '#fdcbb0');
+                const count = this.winWords(`win-${key}-n`, t('win.of', n, of), '#ffffff');
+                return [s.add.image(cx - WIN.half, y, name.key).setOrigin(0).setScale(2),
+                        s.add.image(cx + WIN.half - 2 * count.w, y, count.key).setOrigin(0).setScale(2)];
+            });
             const message = pick(WIN_MESSAGE);
-            const note = s.add.text(cx, 176, message, { ...serif, fontSize: '22px', strokeThickness: 4, fontStyle: 'italic', align: 'center', wordWrap: { width: VIEW.width - 160 } }).setOrigin(0.5, 0);
+            const note = s.add.text(cx, WIN.tableY + rows.length * WIN.step + 12, message, { ...serif, fontSize: '22px', strokeThickness: 4, fontStyle: 'italic', align: 'center', wordWrap: { width: VIEW.width - 160 } }).setOrigin(0.5, 0);
             const go = s.add.text(cx, VIEW.height - 34, t('win.go'), { fontFamily: 'Verdana, sans-serif', fontSize: '15px', color: '#ffffff', stroke: '#1d2b53', strokeThickness: 4 }).setOrigin(0.5).setVisible(false);
-            if (message) band.setSize(VIEW.width, 176 + note.height + 16);
-            const items = [band, title, line, tally, note, go];
+            const shown = [dim, title, ...table, note];
+            const items = [...shown, go];                   // (its last, the key's line: the tests read it there)
             s.uiLayer.add(items);
             this.winItems = items;
-            s.tweens.add({ targets: [band, title, line, tally, note], alpha: { from: 0, to: 1 }, duration: 900 });
+            s.tweens.add({ targets: shown, alpha: { from: 0, to: 1 }, duration: 900 });
             sfx.win();
             s.time.delayedCall(2200, () => {
                 go.setVisible(true);
@@ -557,5 +570,22 @@ export const finale = {
                 s.events.on('postupdate', poll);
             });
         });
+    },
+
+    // Words in the popups' lettering (Galmuri9 at its own px, src/popup.js) in `colour`, outlined in navy
+    // as the HUD's numbers: a texture `key` (made again each time) and its width without the outline.
+    winWords(key, text, colour) {
+        const s = this.scene, P = s.popups, F = P.L.font;
+        let w = 0;
+        for (const ch of text) w += F.adv[ch.codePointAt(0)] ?? F.adv[32];
+        const c = document.createElement('canvas');
+        c.width = w + 8;
+        c.height = F.height + 4;
+        const ctx = c.getContext('2d');
+        for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]]) P.letters(ctx, text, 1 + dx, 1 + dy, false, '#1d2b53');
+        P.letters(ctx, text, 1, 1, false, colour);
+        if (s.textures.exists(key)) s.textures.remove(key);
+        s.textures.addCanvas(key, c);
+        return { key, w };
     },
 };

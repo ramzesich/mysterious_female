@@ -2131,6 +2131,13 @@ longer takes one: typically 25 to 30 of the about 42 a first player finds.
 - **Hidden extras** (photos/memories of the two of you). **Later**
 - **Win screen** content, a personal message. **Later** (the screen itself is built, step 10:
   the message goes into `WIN_MESSAGE` in `src/config.js`)
+- **The win screen's look** (**Decided**, the user, 2026-12-05, from a mock-up in the game): the whole screen
+  dimmed (86%); the game's name at the top in the welcome screen's own lettering and sun colours (БУМБУСІК in
+  Ukrainian); no line under it ("Bumbot is home." dropped); a table in the popups' lettering, each "n of N" / "n з N":
+  tangerines, Bumbot's items, Bumbusik's items, her husband's items, pictures, secrets (`WIN` in `src/config.js`,
+  `winScreen` in `src/world/finale.js`); under it "Press E: the ship is still yours to explore" (X with the
+  controller). The HUD stays as it is under the dim (the user). **What counts as a secret is Open:** a provisional list
+  of 22 (`SECRETS` in `src/config.js`) until the user's review
 
 ---
 

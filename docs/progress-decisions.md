@@ -6841,3 +6841,19 @@ The user: "We're moving forward with the plan that the Design session added/exte
   Implementation session's document).
 - The Chapel's photo slot is left to the plan's row 94 (the ceremony's rethink, which names `slot_chapel`) and U2's
   pictures, at deck 12's step (the user: "Good"). Rows C and T: later.
+
+### 2026-12-05: the win screen made over (the Refinement session, `refine`)
+
+- The user's four points, mocked up in the running game (both languages) and approved, then built and seen in the game
+  ("The win screen is approved"): the whole screen dimmed (86%, was a band at 62%); the name as the welcome screen sets
+  it (`pixelText`, 'T', its sun colours now `TITLE_BANDS` in `src/config.js`, shared with `src/intro.js`), at the
+  menu's size, at the top; "Bumbot is home." dropped; a table in the popups' lettering, cream names and white counts on
+  a navy outline: tangerines, Bumbot's, Bumbusik's and the husband's items (the keeps' totals), pictures (the slots),
+  secrets. `win.line` and `win.tally` gone from `src/lang.js`; `win.tangerines` ... `win.secrets`, `win.of` in both
+  languages ("Знайдені речі Бумбусіка", the user's correction).
+- "Press E: the ship is still yours to wander" now "...to explore" (the user); the Ukrainian line unchanged. With the
+  controller it reads "Press X" / "Натисни X" (the user asked; checked in both, and by `finale`).
+- The HUD stays on under the dim (offered hidden; the user: "keep it as it is in the game").
+- The secrets' count is provisional: `SECRETS` in `src/config.js`, 22 ids (every `sec_` id but the reading chairs, the
+  bed and the desk), each counted once in `save.seen`; the user's review of what counts as a secret settles it.
+- `finale`, `lang`, `boot` pass; the rest not run.

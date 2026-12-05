@@ -55,11 +55,15 @@ const TEXTS = {
         // Stamped beside a given-back book's title in the row (the menu's plate lettering: capitals).
         'book.returned': 'RETURNED',
         // The win screen (§6.4).
-        'win.line': 'Bumbot is home.',
-        'win.tally': (found, tangerines, books, photos, slots, shelf) =>
-            `Tangerines ${found} of ${tangerines}      Books back on the shelf ${books} of ${shelf}      Pictures found ${photos} of ${slots}`,
-        'win.go': 'Press E: the ship is still yours to wander',
-        'win.go.pad': 'Press X: the ship is still yours to wander',
+        'win.tangerines': 'Tangerines found',
+        'win.cat': "Bumbot's items found",
+        'win.her': "Bumbusik's items found",
+        'win.him': "Husband's items found",
+        'win.photos': 'Pictures found',
+        'win.secrets': 'Secrets found',
+        'win.of': (n, of) => `${n} of ${of}`,
+        'win.go': 'Press E: the ship is still yours to explore',
+        'win.go.pad': 'Press X: the ship is still yours to explore',
         // A lock she has no card for (§6.1.5).
         'lock.card': name => `🔒 ${name} card`,
         'card.deck': 'Deck', 'card.ent': 'Entertainment', 'card.hk': 'Housekeeping', 'card.off': "Officer's",
@@ -99,9 +103,13 @@ const TEXTS = {
         'hint.return': '← і → — вибрати, E — повернути, Esc — залишити решту',
         'hint.return.pad': '← і → — вибрати, X — повернути, B — залишити решту',
         'book.returned': 'ПОВЕРНЕНО',
-        'win.line': 'Бумбот удома.',
-        'win.tally': (found, tangerines, books, photos, slots, shelf) =>
-            `Мандаринки: ${found} з ${tangerines}      Книжки на полиці: ${books} з ${shelf}      Знайдені світлини: ${photos} з ${slots}`,
+        'win.tangerines': 'Знайдені мандаринки',
+        'win.cat': 'Знайдені речі Бумбота',
+        'win.her': 'Знайдені речі Бумбусіка',
+        'win.him': 'Знайдені речі чоловіка',
+        'win.photos': 'Знайдені світлини',
+        'win.secrets': 'Знайдені секрети',
+        'win.of': (n, of) => `${n} з ${of}`,
         'win.go': 'Натисни E: корабель і далі твій, гуляй скільки хочеш',
         'win.go.pad': 'Натисни X: корабель і далі твій, гуляй скільки хочеш',
         'lock.card': name => `🔒 ${name} картка`,

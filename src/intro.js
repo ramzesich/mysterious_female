@@ -31,7 +31,7 @@
 // Nothing far off drifts in these views (in play the islands and clouds drift aft, the ship being
 // under way; this camera stands still): only the gulls fly and the water glitters.
 
-import { VIEW, PLAYER, IDLE } from './config.js';
+import { VIEW, PLAYER, IDLE, TITLE_BANDS } from './config.js';
 import { sfx } from './sfx.js';
 import { t, nextLanguage } from './lang.js';
 import { writeSave } from './save.js';
@@ -58,7 +58,7 @@ const DIM = 0.36;                 // the welcome screen's shade over the sky
 // from the top of a letter down (the name's: the sun livery's; a plate's: cream, gold when chosen). The whole menu
 // stands 60 px higher than it was (the user's 3 of four, 2026-11-21).
 const MENU = { title: 118, first: 276, step: 90,
-               sunny: ['#fbff86', '#f9c22b', '#f9c22b', '#f79617', '#fb6b1d'], gold: ['#fbff86', '#f9c22b', '#f79617'],
+               sunny: TITLE_BANDS, gold: ['#fbff86', '#f9c22b', '#f79617'],
                cream: ['#ffffff', '#ffffff', '#fdcbb0'] };
 const BLUR = 2.0;                 // ...and how far out of focus it is
 const HINT_MS = 3000;             // how long a hint stays over her (6 s first, then 4; "even a bit earlier": the user, 2026-11-20)

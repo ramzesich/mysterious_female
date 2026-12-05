@@ -539,6 +539,22 @@ export const HOLDING = {
 // (src/lang.js). Empty, nothing is shown.
 export const WIN_MESSAGE = { en: '', ua: '' };
 
+// The game's name in the sun livery's colours, from the top of a letter down: the welcome screen's
+// (src/intro.js) and the win screen's.
+export const TITLE_BANDS = ['#fbff86', '#f9c22b', '#f9c22b', '#f79617', '#fb6b1d'];
+
+// The win screen (the user's mock-up, 2026-12-05): the whole screen dimmed (`dim`), the name in the
+// menu's lettering at the top (`titleY`), and a table of what she found in the popups' lettering
+// (`tableY`, a row every `step`, from `half` left of the middle to `half` right of it; screen px).
+export const WIN = { dim: 0.86, titleY: 86, tableY: 176, step: 42, half: 190 };
+
+// What counts as a secret for the win screen's count: each counted once she has seen it (`save.seen`).
+// PROVISIONAL (2026-12-05): every `sec_` id in the game but the reading chairs, the bed and the desk;
+// the user's review of what counts as a secret settles this list.
+export const SECRETS = ['sec_captain', 'sec_cat_look', 'sec_cat_painting', 'sec_cat_photo', 'sec_chess', 'sec_cone',
+    'sec_court', 'sec_dance', 'sec_dryer', 'sec_engraving', 'sec_horn', 'sec_hottub', 'sec_jackpot', 'sec_oddbook',
+    'sec_peek_sea', 'sec_piano', 'sec_pinata', 'sec_slide', 'sec_spotlight', 'sec_stall', 'sec_swan', 'sec_telescope'];
+
 // D (B on the controller): every press costs one tangerine, whatever it does (docs/plan-three-uses.md
 // §1.1). The cry, "Кісюнічка!!!", startles the people and animals within `reach` px on her deck
 // for `startleMs`; each is deaf to the next for `deafMs`. `gapMs`: no second D sooner.
