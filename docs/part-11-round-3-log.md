@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). 83, the cafe's technician, BUILT and APPROVED; main's grip socks round merged in and 83 MERGED to `main` and pushed, `8ce44cb5`. 84, the jammed printer and his thump, BUILT and APPROVED. 85 and 86, the sleepwalker in his duvet and his cabin's alarm clock, BUILT and APPROVED (this file's last sections); 84, 85 and 86 MERGED to `main` and pushed, `ed740e1f` (2026-12-05, the user's word). Next: 87, the robot.**
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). 83, the cafe's technician, BUILT and APPROVED; main's grip socks round merged in and 83 MERGED to `main` and pushed, `8ce44cb5`. 84, the jammed printer and his thump, BUILT and APPROVED. 85 and 86, the sleepwalker in his duvet and his cabin's alarm clock, BUILT and APPROVED (this file's last sections); 84, 85 and 86 MERGED to `main` and pushed, `ed740e1f`; 87, the robots and deck 6 done MERGED to `main` and pushed, `6f91223d` (2026-12-05) (2026-12-05, the user's word). Next: 87, the robot.**
 
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
@@ -2144,3 +2144,85 @@ plays, he gets up after she has gone). The pillows: three tries in the deliverie
   5 under his round, nothing (`m1_floor_probe.py sleep`); `check_overlaps` 0; `check_sound` within bounds; `boot`,
   `region2`, `highlight`, `mishaps`, `rooms`, `golden`, `deliveries`, `loads`, `sound` pass. Known: the delivery robot's
   lane still runs through his round to 60 m (its own row, to 46 m, still to build). The user, in the game: "Approved".
+
+### 87: the water pistol at the sticker door (2026-12-05, the Implementation session, branch `fill-ship`)
+
+- **The place** (`deck6/r87_place.py`, `r87-place.png`): the sticker door at 40.9 m; the next door forward a plain cabin
+  door at about 36.5 m; nothing else on the floor from 34 m; the maid's open door at 48.9 m; deck 7's tag kids over 41.3
+  to 44.6 m.
+- **The jet goes FORWARD** (the user, "Great, let's proceed. Update the plan, also"): the ship's ajar doors open with
+  their gap on the forward (left) side, so the jet comes out of it and runs 40.9 to 38.9 m, not aft to 42.9 m as planned.
+  The robot's lane is still under all of it; walking forward she is hit from behind, walking aft head-on. Plan row 87
+  updated.
+- **The rough** (`deck6/r87_rough.py watch|walk|hop|robot`): the sticker door's own ajar picture, a flat hand, the deck 11
+  kid's jet by its rule. The user: "The spray is very short, make it longer", "make it reach the floor, now it just
+  disappears mid-air. (Don't touch the upper deck spray)": an arc out of the gun, a little up, down to the floor 3.3 m on,
+  drops off the floor where it lands; it stops at her, and at the robot's near side. Not hoppable while on (her running
+  hop is 110 px, above 22 px for 82; the jet 158). "Can it be passed on top of the robot? Let's make sure": recorded, her
+  feet ride at 49 px, the arc under 26, never hit. **"The rough is approved."**
+- **The kid** (the user: "it has to be 100% clear that that is a kid with his water gun, it has to hold it properly. I
+  don't want this to look like someone's peeing"): mocked from the pool kid's own frame (`r87_kid_mock.py`); then "I don't
+  like the kid's look. We'll generate another kid. The water gun has to be hold horizontally. The gun has to look
+  something like on this image. The kid will be updated in all of its locations on the ship"; "Nothing specific about the
+  look. Just a kid, same age, a smirk on his face as he shoots water". The gun's photo kept in `reference/kid-gun/`, its
+  lettering painted out (`clean.py`). Three pro tries in the Splash Academy king's style (30 generations,
+  `assets/source/people/kid2-raw/`): **B** chosen (blond, orange tee, green shorts).
+- **At the door** (the user: "I think you're missing my point about the door. Leave the door as it is. Make the kid look
+  out from the left side of the door"): he stands in the doorway's opening on its left, facing aft, his back behind the
+  wall, the rest in front of the leaf swung into the cabin; the jet aft from his nozzle to the floor at 44.2 m
+  (`r87_kid_mock2.py`, `r87-kid-mock2.png`). **"Yes, now it makes sense visually."** So the jet is aft again (40.9 to 44.2
+  m: the robot's lane to 46 m covers it, the next door's frame 16 px on); plan row 87 updated.
+- **The kid's clips** (approved: "Approved"): PixMiniMax from B's still (walk, idle, squirt with the smirk, the cone with
+  the gun tucked under his arm, the gun raised and a squirt up for the gulls; about 47 generations on him in all, the jobs
+  in `assets/source/people/kid2-raw/README.md`), shrunk 0.76 about the canvas (`"canvas": True`) so no frame shifts. At
+  the door: "Shift him 1 px down. Make his smirk stay on his face while he shoots water": the squirt's frame 3 held while
+  the jet runs (`r87_kid_play.py`, `r87-kid-play.gif`).
+- **The swap** (the user: "The kid will be updated in all of its locations on the ship"): the old kid's sources to
+  `kid2-raw/old-kid/`; the new in `assets/source/people/kid/` (`BY_HAND`); deck 11's nozzle (`NOZZLE` in
+  `src/world/lido.js`: level 22, -21; up 13, -45), the gulls a clip of their own (`kidGulls`: raise, squirtup, raise
+  back), the cone into his fist (10, -21), the hot tub's jet from his nozzle. Deck 9's swinging door looks right with him.
+  The pool kid seen in play (`?at=pool&did=morsow`): **"Approved"**.
+- **Built** (`src/world/doorjet.js` `DoorJet`, `DOORJET` in `src/config.js`): the round from the clock, the door's own
+  ajar picture, the kid from the people's sheet cut at the wall's edge (`doorway`), the jet by the rough's rule, her hit
+  the soak (16) as the pool kid's. Compared with the approved GIF in the game: the same px but the glints' phase
+  (`r87_game.py`, `r87-compare.png`); walked into, 11a; on the robot, dry; from deck 5 nothing shows (`r87_decks.py`).
+  "Make the kid looking out of the door animation faster": out and in 0.22 s each (were 0.4). **"Great! The door kid
+  approved."** `?at=kid6` (46.5 m).
+
+### The robots (2026-12-05, branch `fill-ship`)
+
+- As planned: both run into bounce her (`robot` in the mishaps' table, 10f, her checkpoint; by her speed as the controls
+  left it, read before the physics stops her against its body, `preupdate`). Standing in its way it still stops and beeps;
+  her hop onto its top still rides it to the hose cabinet's tangerine.
+- Deck 6's lane 24.6 to 46 m (`ROBOTS`), and `seek`: in its corridor (wall to wall, 23.4 to 63.8 m, the cafe's glass door)
+  it runs, and as she comes in it turns toward her. `region2`'s check of it now asks for the bounce
+  (`docs/part-11-round-3/deck6/robot_game.py`, `robot-bump.png`, `robot-bump9.png`). **"Approved."**
+
+### Deck 6 done (2026-12-05)
+
+- Asked whether anything of interest stands at deck 6's forward end: by the plan only the tangerine on the fire-hose
+  cabinet (26.9 m), meant to be reached from the robot's top. The user: "I can easily collect that tangerine by a regular
+  jump too": measured, a standing jump under it takes it from three spots (her body's top 121 px over the floor, the
+  tangerine at 118, the ceiling at 128: nothing on a corridor's wall is out of a jump's reach). Offered: keep it, a new
+  thing at the end, or a block only the robot passes. **"Ok, then let's leave it as it is. Deck 6 is done."** Merged to
+  `main` and pushed on the user's word.
+
+### Deck 6's last leftovers (2026-12-05)
+
+The user, after the merge: "A few leftovers I just found on deck 6".
+
+1. **The Stardust Lounge's entrance** (rectangles and a browser font, "Let's generate this properly"): the game's own
+   picture of the place with the name band blanked, redrawn in place twice (`edit_image_pro_flash`, 12 generations);
+   the name stamped in Galmuri9 at 10, lit as the bulbs (of three letterings). **"B"**. Built: `tools/build_marquee.py`
+   (`assets/source/ship/marquee/`, its README has the jobs) into `assets/ship/marquee.png` + `.json`, laid by
+   `drawMarquee` (`docs/part-11-round-3/deck6/leftovers/`).
+2. **The rival's glimpse on the promenade** (`riv_prom`, 190 m, after region 2): "Not needed, let's remove that". His
+   person, `rivalOnPromenade`, `region2`'s two checks and his row in `docs/population.md` went. **"Good"**.
+3. **The rolling cup "too large"**: shrunk by colour it was lumpy; PixelLab's clean-up of that rough at its size (two
+   tries, 10 generations, and two generated at 16 px, 10, unused), 14 px across, not 16, the straw 7 rows. "Give me the
+   new frames in a single file, 1x, in Paint": `assets/source/things/drink-cup-by-hand.png` (32 frames of 18 x 18, 2 px
+   apart, magenta empty; **the user's, never written**), read by `tools/build_cup.py`; the user's cups a row shorter, so
+   the build sets them all a row down ("make it look like it rolls on the ground level"). `Roller.CUP` half 7, r 7, its
+   hop 14 as before. About 32 generations in all.
+
+**"Ok, all approved. Now the deck 6 is done for good."** Merged to `main` (7b2b6a3f, a fast-forward, `boot` passing) and pushed on the user's word.

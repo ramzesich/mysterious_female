@@ -6986,3 +6986,31 @@ The user: "We're moving forward with the plan that the Design session added/exte
   own shot, approved, then built (her sheet, her socks' sheet, the heads: 11 frames estimated, 1.1 generations).
   PixelLab: 25.1 generations in all. boot, finale, highlight pass; recorded in the game, the hand-over from her stand
   into the clip seamless (no px of hers changes).
+
+## 87 built: the kid with the water gun at the sticker door (2026-12-05, branch `fill-ship`)
+
+- The jet aft from the sticker door's left side (40.9 m) in an arc to the floor at 44.2 m, every 4.5 s, 1.2 s long; not
+  hoppable while on, passed between squirts or on the robot's top. The door keeps its own ajar picture (the user).
+- A new kid (try B of three; the old one "looked like peeing" with his pistol): the gun level like the user's product
+  photo, a smirk held while he shoots; he replaces the old kid on decks 9 and 11. About 80 generations on the kid.
+- His steps out and in made faster on the user's word (0.22 s). Approved, the pool kid too.
+
+## The delivery robots (2026-12-05, branch `fill-ship`)
+
+- Both bounce her when run into (10f, as a passenger); deck 6's runs to 46 m and sets off toward her as she comes into its
+  corridor (it had waited at its end until she was within 900 px). With it deck 6 forward of the trunk is all built.
+  Approved.
+
+## Deck 6 done (2026-12-05)
+
+- The forward end keeps only its tangerine on the fire-hose cabinet, which a plain jump reaches (the corridor's ceiling
+  is 7 px over her jump's reach, so "up high" cannot hold in a corridor); left as it is on the user's word. Deck 6 done;
+  `fill-ship` merged to `main`.
+
+## Deck 6's last leftovers (2026-12-05)
+
+- The Stardust Lounge's portal is one generated picture with its name stamped in pixel letters (`tools/build_marquee.py`),
+  not code: a browser font at 9 px was the one text on the ship not drawn as the signs are.
+- The promenade rival's glimpse is gone (the user: not needed); the rival's next appearance is the stage's.
+- The rolling cup 14 px across, its frames the user's Paint touches (`drink-cup-by-hand.png`, read by
+  `tools/build_cup.py`, set a row down onto the floor). Approved: deck 6 done for good.

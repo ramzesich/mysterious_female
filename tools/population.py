@@ -553,11 +553,10 @@ PEOPLE = {
     # The Library: she stands behind her desk; her bubble while any book is in her pocket.
     "npc_librarian": dict(hear="own", at=(6, 192.3), who="librarian", face=-1, idle="idle", layer="behind",
                           bubble=("book", "books:held", None, 4)),
-    # The promenade: the jogger's loop on the JOGGING lane (she hops him or stands aside, ↑), the
-    # rival peering under a boat (a glimpse: the story takes him away).
+    # The promenade: the jogger's loop on the JOGGING lane (she hops him or stands aside, ↑). (The rival peering under a
+    # boat at 190 m, `riv_prom`, who ran off as she came, was taken out: the user, 2026-12-05, "Not needed".)
     "haz_jogger": dict(at=("prom", 150), who="jogger", face=1, walk=(116.5, 210.6, 2.2, "run"), end_ms=400,
                        touch=("scare", 14, 40, "jogger")),
-    "riv_prom": dict(at=("prom", 190), who="rival", face=1, idle="idle", after="region:2", until="flag:riv_prom"),
     # Deck 7's lobbies and atrium walk: the carpet fitter on the 7-8 flight's foot, a couple at the plaques.
     "blk_fitter": dict(at=(7, 87.9), who="fitter", face=1, idle="work", until="region:4"),
     "amb_couple_7_her": dict(at=(7, 83.75), who="plaquewoman", pose="back", layer="back"),
@@ -1004,7 +1003,9 @@ SIGNS = {
 # the user, 2026-12-02: "Put the pile of returned books to the left of the book case, and move left the two armchairs".)
 LIBRARY = dict(deck=6, shelf=(189.4, 190.7, 62), trolley=191.04, chair=166.75, tables=(168.0, 174.0, 181.0))
 # The delivery robot (`haz_robot`): id: (deck, from m, to m, m/s). She rides on its top.
-ROBOTS = {"haz_robot": (6, 24.6, 60, 0.8),
+# (Deck 6's to 46 m since 2026-12-05, plan-the-rest §7f "The robots": the sleepwalker and the maid's door have the floor
+# aft of it; `seek`: it sets off toward her as soon as she is in its corridor, the stretch between the walls across it.)
+ROBOTS = {"haz_robot": (6, 24.6, 46, 0.8, {"seek": True}),
           # Part 11 (plan-the-rest §7f, 15): the officers' coffee, deck 9's officers' corridor from the captain's door's
           # end; the officer walks aft of it since (the user, 2026-11-26: 54 to 70 m).
           "haz_robot_9": (9, 30.5, 50, 0.8)}
@@ -1179,6 +1180,9 @@ TECHS = {"haz_tech_6": dict(deck=6, desk=-366, printer=-114, offset=0)}
 # 2026-12-03): his round's two turns (his axis, m: forward the user's "A", aft so that his duvet never reaches the cafe's
 # glass door, approved), his cabin (`room`, its door at `door` m), the two pillows by his door (px forward of its middle).
 SLEEPERS = {"haz_sleeper_6": dict(deck=6, room="sleeper6", door=60.9, fwd=55.4, aft=62.65, pillows=-36)}
+# Deck 6's sticker door (row 87, src/world/doorjet.js `DoorJet`, `DOORJET` in src/config.js; the user, 2026-12-05): the
+# cabin door's slot (m) and where the kid's jet comes down to the floor, aft (m).
+DOORJETS = {"haz_doorjet_6": dict(deck=6, door=40.9, land=44.2)}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}
 # Deck 6's blues guitarist's solo (the user, 2026-12-01: "She's blown back by his solo, and also she can trip over his

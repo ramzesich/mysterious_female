@@ -190,8 +190,12 @@ CAST = {
     "bride": ("70b0bc20-aef9-46aa-bd9d-35f56c4c0008", {"idle": 4, "kiss": 7}, {}),
     "groom": ("146b63d6-6f03-4675-9b0a-5d79914315ba", {"idle": 4, "kiss": 7}, {}),
     "spaguest": ("1f5e5ce8-8dc1-4a1a-8d25-12a80ecab7a1", {"shriek": 10}, {}),
-    # The kid with the water pistol (the pool's, region 6): first seen at his cabin's door.
-    "kid": ("59b5cce6-5f2e-45c3-8334-7b2f1eec96c4", {"idle": 4, "walk": 8, "squirt": 11, "eat": 7}, {"scale": 0.72, "repaint": "pistol"}),
+    # The kid with the water gun (the pool's, region 6; deck 9's swinging door; deck 6's sticker door, row 87). Made
+    # again 2026-12-05 (the user: "I don't like the kid's look ... The water gun has to be hold horizontally"): try B, a
+    # pro character in the Splash Academy king's style, his clips PixMiniMax from his east view, kept by hand (`BY_HAND`
+    # in tools/fetch_people.py); `assets/source/people/kid2-raw/README.md`. The old one (`59b5cce6`) in `old-kid/` there.
+    "kid": ("aadbd9aa-8895-4efb-bdde-f5c9ea240ff7", {"idle": 4, "walk": 8, "squirt": 11, "eat": 7, "raise": 10, "squirtup": 11},
+            {"scale": 0.76, "canvas": True}),
     "bedmaker": ("76a0ee8f-2daf-428c-8a0f-c83445dfbd73", {"make": 4}, {}),     # (8 read frantic: the user, 2026-11-20)
     "domeman": ("7a956cd3-6357-4fa6-a319-020144870524", {"idle": 4}, {}),
     "bagslady": ("1528b5cf-4225-4d4b-85f8-e6f67ed664df", {"walk": 8}, {}),

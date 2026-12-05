@@ -109,7 +109,6 @@ export class Story {
         this.glimpseStairs(time);
         this.glimpseLift(time);
         this.flash(time);
-        this.rivalOnPromenade(dt, time);
         this.shush(time);
         this.sneezes(time);
         this.updateHousekeeping(dt, time);
@@ -488,32 +487,8 @@ export class Story {
         return (this.lastPhoto = this.photos.pop());
     }
 
-    // The rival on the promenade, peering under the boats with his net (population: `riv_prom`): a
-    // glimpse. When she is near enough to see him well he hurries off, away from her, faster than
-    // she runs: in at the first promenade door on his way, or out of sight along the deck.
-    rivalOnPromenade(dt, time) {
-        const r = this.who('riv_prom'), s = this.scene;
-        if (!r || !r.on || this.P.has('riv_prom') || r.state === 'gone') return;
-        const her = s.player;
-        if (r.state !== 'fleeing') {
-            if (s.route !== r.route || Math.abs(her.y - r.y) > 8 || Math.abs(her.x - r.x) > 4.2 * M) return;
-            r.state = 'fleeing';
-            r.dir = her.x < r.x ? 1 : -1;
-            this.people.anim(r, 'walk', { speed: 1.9 });
-            sfx.at(r.x, r.y).oh();
-            this.fleeFrom = r.x;
-        }
-        r.x += r.dir * 185 * dt;
-        this.people.place(r);
-        const run = Math.abs(r.x - this.fleeFrom);
-        const door = (s.promenade?.doors ?? []).some(d => Math.abs(d - r.x) < 6) && run > 40;
-        if (door || run > 9 * M) {
-            r.state = 'gone';
-            if (door) sfx.at(r.x, r.y).door();
-            r.items.forEach(i => s.tweens.add({ targets: i, alpha: 0, duration: door ? 160 : 300 }));
-            s.time.delayedCall(320, () => this.P.setFlag('riv_prom'));
-        }
-    }
+    // (The rival on the promenade, peering under the boats with his net (`riv_prom`), who hurried off as she came near,
+    // was taken out: the user, 2026-12-05, "Not needed".)
 
     // (The promenade porthole's glimpse, two black ears at 168.3 m, `bb_glimpse_window`, was taken out: the user's D9 of
     // 2026-12-02, "Remove it completely, it is not needed".)

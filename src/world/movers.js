@@ -11,7 +11,9 @@ const M = 48;
 
 // The delivery robot (deck 6's forward cabins): a tall tray-carrying robot that trundles the
 // corridor. It stops and beeps while she is in its way; she hops onto its top and it carries her
-// along. Never a scare.
+// along. Run into, it bounces her as a passenger does (10f, her checkpoint; the user, 2026-12-02: "he also bounces
+// her. So does the other robot"). Deck 6's (`seek`) sets off toward her as soon as she is in its corridor (it waited at
+// its end until she was within 900 px, and the user never met it).
 const ROBOT_SINK = 2;
 
 export class Robot {
@@ -52,7 +54,15 @@ export class Robot {
             this.carry = 0;
         };
         s.events.on('postupdate', this.onPost);
-        s.events.once('shutdown', () => s.events.off('postupdate', this.onPost));
+        // (Her speed as the controls left it, before the physics stops her against it: whether she ran into it.)
+        this.onPre = () => { this.vx = s.player?.body?.velocity.x ?? 0; };
+        s.events.on('preupdate', this.onPre);
+        s.events.once('shutdown', () => {
+            s.events.off('postupdate', this.onPost);
+            s.events.off('preupdate', this.onPre);
+        });
+        // (Its corridor: from wall to wall across the deck round its run.)
+        if (def.seek) this.corridor = s.spanOn(def.x, def.x0 - 100 * M, def.x1 + 100 * M, def.y, 0);
     }
 
     addCollider(p) {
@@ -80,9 +90,26 @@ export class Robot {
 
     update(dt, time) {
         const s = this.scene, p = s.player, d = this.def;
-        if (Math.abs(p.x - this.x) > 900 || Math.abs(p.y - d.y) > 300) return;
+        if (d.seek) {
+            // (In its corridor, on its deck: it runs, and on her coming in it turns toward her.)
+            const c = this.corridor, inside = s.route === 'inside' && Math.abs(p.y - d.y) < 100 && p.x > c.lo && p.x < c.hi;
+            if (inside && !this.seen) {
+                this.dir = p.x < this.x ? -1 : 1;
+                this.pausedUntil = 0;
+            }
+            this.seen = inside;
+            if (!inside) return;
+        } else if (Math.abs(p.x - this.x) > 900 || Math.abs(p.y - d.y) > 300) return;
         const onFloor = p.body.blocked.down || p.body.touching.down;
         const riding = onFloor && s.route === 'inside' && Math.abs(p.y - (d.y - this.h)) < 4 && Math.abs(p.x - this.x) < this.w / 2 + PLAYER.bodyWidth / 2;
+        // Run into on its floor: the bounce, as off a passenger.
+        const dx = p.x - this.x;
+        if (s.mode === 'play' && s.route === 'inside' && onFloor && Math.abs(p.y - d.y) < 4 && time > (this.bouncedAt ?? 0)
+            && Math.abs(dx) <= this.w / 2 + PLAYER.bodyWidth / 2 + 2 && this.vx * dx < 0 && Math.abs(this.vx) > 20) {
+            this.bouncedAt = time + 1500;
+            const moving = time >= this.pausedUntil && !this.wasBlocked;
+            if (s.scareContact(this.x, 'robot', { vx: moving ? this.dir * d.v * M : 0, dir: this.dir })) return;
+        }
         // In its way: on the floor ahead of it, within two metres.
         const ahead = (p.x - this.x) * this.dir;
         const blocked = !riding && s.route === 'inside' && Math.abs(p.y - d.y) < 30 && ahead > 0 && ahead < 2 * M + this.w / 2;
@@ -97,12 +124,12 @@ export class Robot {
         let to = this.x + this.dir * d.v * M * dt;
         if (to >= this.x1) { to = this.x1; this.dir = -1; this.pausedUntil = time + 900; }
         else if (to <= this.x0) { to = this.x0; this.dir = 1; this.pausedUntil = time + 900; }
-        const dx = to - this.x;
+        const step = to - this.x;
         this.x = to;
         this.sprite.x = this.zone.x = to;
         this.sprite.setFlipX(this.dir < 0);
         this.zone.body.updateFromGameObject();
-        if (riding && s.mode === 'play') this.carry += dx;
+        if (riding && s.mode === 'play') this.carry += step;
     }
 }
 
@@ -1486,10 +1513,11 @@ Roller.ballFrame = Roller.BALL.frame;
 // (2026-11-29): at 20 px one take-off of thirteen cleared it with the lunch, at 14 px five (28 to 44 px short of its
 // middle), as the car; hands free ten of thirteen at any height. With a load her feet cross its top 5 px, in front of it.
 Roller.WHEEL = { half: 10, hop: 14, r: 10, frames: 16, frame: (look, rolled) => `cheese-wheel-${turned(Roller.WHEEL, rolled)}` };
-// Deck 6's cup (61): 16 px across, 18 tall with its straw's tip; thirty-two pictures over a turn, its lid with the straw
-// turned as one picture (tools/build_cup.py), by the px rolled over its radius (8); its height for her a hop's, as the
-// wheel's (the pills hop it as it comes).
-Roller.CUP = { half: 8, hop: 14, r: 8, frames: 32, frame: (look, rolled) => `drink-cup-${turned(Roller.CUP, rolled)}` };
+// Deck 6's cup (61): 14 px across (16 until 2026-12-05, the user: "too large"; the frames their Paint touches), 16 tall
+// with its straw's tip; thirty-two pictures over a turn, its lid with the straw turned as one picture
+// (tools/build_cup.py), by the px rolled over its radius (7); its height for her a hop's, as the wheel's (the pills hop
+// it as it comes).
+Roller.CUP = { half: 7, hop: 14, r: 7, frames: 32, frame: (look, rolled) => `drink-cup-${turned(Roller.CUP, rolled)}` };
 // Deck 6's step stool (22): 25 px wide, 23 tall; her feet over 20 px clear it.
 Roller.STOOL = { half: 12, hop: 20 };
 

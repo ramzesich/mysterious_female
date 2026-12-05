@@ -3078,12 +3078,17 @@ def scenario_region2(b):
     wait(0.5)
     x1 = js(b, f"{robot}.x")
     ok &= check(x1 > x0 + 4, "and trundles on when she is behind it", (x0, x1))
-    b.hold("right", 0.5)
-    ok &= check(b.state()["x"] < js(b, f"{robot}.x"), "it is in the way like a cart", b.state())
+    hold_until(b, "right", lambda s: s["mode"] != "play", 3)
+    # (Run into, it bounces her as a passenger does, and her checkpoint: the user, 2026-12-02.)
+    v = js(b, "(m => m && [m.what, m.id])(window.__ship.lastMishap)")
+    ok &= check(b.state()["x"] < js(b, f"{robot}.x") and v == ["robot", "10f"], "run into, it bounces her (10f)", (b.state(), v, js(b, f"[{robot}.x, {robot}.w, {robot}.vx]")))
+    ok &= check(wait_js(b, "window.__ship.mode === 'play'", 8), "and she is back at her checkpoint")
     # Onto its top with a hop, and along with it to the tangerine on the hose cabinet.
     js(b, f"(r => {{ r.x = {exact_x(29.5)}; r.dir = -1; r.pausedUntil = 0; }})({robot})")
     top = js(b, f"{robot}.def.y - {robot}.h")
     b.teleport(js(b, f"{robot}.x"), top)
+    # (Set on its top from her checkpoint, out of its corridor: it turned toward her as she came in; forward again.)
+    js(b, f"(r => {{ r.dir = -1; r.pausedUntil = 0; }})({robot})")
     wait(0.3)
     xa = b.state()["x"]
     wait(1.0)
@@ -3188,11 +3193,7 @@ def scenario_region2(b):
     b.teleport(exact_x(185), D6, "promenade")
     wait(3.2)
     ok &= check(js(b, f"{gull}.rise") == 0, "then settles again", js(b, f"{gull}.rise"))
-    # The rival under the boats: he hurries off as she comes.
-    ok &= check(person(b, "riv_prom")["on"], "the security officer peers under a boat on the promenade", person(b, "riv_prom"))
-    b.teleport(exact_x(193.6), D6, "promenade")
-    b.shot("region2-rival")
-    ok &= check(wait_flag(b, "riv_prom", 6) and not person(b, "riv_prom")["on"], "and hurries off, in at a promenade door, as she comes near", flags(b))
+    # (The rival under the boats, `riv_prom`, was taken out: the user, 2026-12-05.)
     # The lifeboat station's gate and ladder (the Deck card), the locker, the lifeboat's inside. The ladder folded up out
     # of her reach until its card is used (the user's D6, 2026-12-02): E at its reader lets it down, and ↑ at its foot
     # (folded again by hand between the two); with ↑ held she goes up it as it lands.
