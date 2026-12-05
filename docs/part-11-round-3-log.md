@@ -2225,4 +2225,4 @@ The user, after the merge: "A few leftovers I just found on deck 6".
    the build sets them all a row down ("make it look like it rolls on the ground level"). `Roller.CUP` half 7, r 7, its
    hop 14 as before. About 32 generations in all.
 
-**"Ok, all approved. Now the deck 6 is done for good."**
+**"Ok, all approved. Now the deck 6 is done for good."** Merged to `main` (7b2b6a3f, a fast-forward, `boot` passing) and pushed on the user's word.
