@@ -90,6 +90,9 @@ export class BootScene extends Phaser.Scene {
         this.load.image('stage-lamp', 'assets/ship/stage/lamp.png');
         this.load.image('stage-trap-shut', 'assets/ship/stage/trap-shut.png');
         this.load.image('stage-trap-open', 'assets/ship/stage/trap-open.png');
+        // The Stardust Lounge's entrance, its portal and lit name (tools/build_marquee.py; the user, 2026-12-05).
+        this.load.image('marquee', 'assets/ship/marquee.png');
+        this.load.json('marquee-layout', 'assets/ship/marquee.json');
         // (The couple's dance at Bliss, her husband and she as one picture: tools/build_couple.py.)
         this.load.spritesheet('couple-dance', 'assets/ship/couple/dance.png', { frameWidth: 132, frameHeight: 100 });
         this.load.spritesheet('stage-snag', 'assets/ship/stage/snag.png', { frameWidth: 128, frameHeight: 128 });

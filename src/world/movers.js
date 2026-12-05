@@ -1513,10 +1513,11 @@ Roller.ballFrame = Roller.BALL.frame;
 // (2026-11-29): at 20 px one take-off of thirteen cleared it with the lunch, at 14 px five (28 to 44 px short of its
 // middle), as the car; hands free ten of thirteen at any height. With a load her feet cross its top 5 px, in front of it.
 Roller.WHEEL = { half: 10, hop: 14, r: 10, frames: 16, frame: (look, rolled) => `cheese-wheel-${turned(Roller.WHEEL, rolled)}` };
-// Deck 6's cup (61): 16 px across, 18 tall with its straw's tip; thirty-two pictures over a turn, its lid with the straw
-// turned as one picture (tools/build_cup.py), by the px rolled over its radius (8); its height for her a hop's, as the
-// wheel's (the pills hop it as it comes).
-Roller.CUP = { half: 8, hop: 14, r: 8, frames: 32, frame: (look, rolled) => `drink-cup-${turned(Roller.CUP, rolled)}` };
+// Deck 6's cup (61): 14 px across (16 until 2026-12-05, the user: "too large"; the frames their Paint touches), 16 tall
+// with its straw's tip; thirty-two pictures over a turn, its lid with the straw turned as one picture
+// (tools/build_cup.py), by the px rolled over its radius (7); its height for her a hop's, as the wheel's (the pills hop
+// it as it comes).
+Roller.CUP = { half: 7, hop: 14, r: 7, frames: 32, frame: (look, rolled) => `drink-cup-${turned(Roller.CUP, rolled)}` };
 // Deck 6's step stool (22): 25 px wide, 23 tall; her feet over 20 px clear it.
 Roller.STOOL = { half: 12, hop: 20 };
 

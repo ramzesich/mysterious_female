@@ -6,29 +6,39 @@ rolling aft), into assets/source/things/drink-cup-NN.png, in their own colours, 
 lowest row (tools/build_things.py keeps the canvas: `KEEP_CANVAS`). `Roller` (src/world/movers.js) shows the frame by the
 px rolled over the cup's radius, as the gym's balls.
 
-From assets/source/things/tries/deck6/cup-base.png (`cup_base.py` there: the chosen try, made even, its straw out, the
-lid's pattern where it was) and the straw drawn by rule as the approved preview drew it
-(docs/part-11-round-3/deck6_preview.py's `cup_at`, the same code).
+From assets/source/things/tries/deck6/cup-base-14.png and the straw drawn by rule as the approved preview drew it
+(docs/part-11-round-3/deck6_preview.py's `cup_at`, the same code). **A little smaller since 2026-12-05** (the user: "shrink
+a little bit the rolling coke, it is too large"): 14 px across, not 16; the lid PixelLab's clean-up of the old one
+(`cup-base.png`, `cup_base.py` there) shrunk by majority (`cup-edit-14.png`), an outline row put back under its red side;
+the straw 7 rows, not 9 (docs/part-11-round-3/deck6/leftovers/cup_preview.py).
+
+**The user's touches: assets/source/things/drink-cup-by-hand.png**, the frames in one row at 1x, each in a cell of the
+frames' canvas with a 2 px magenta gap, magenta (#FF00FF) empty: while it is there its frames are the ones written. Never
+write it (`--write-by-hand` wrote it once, from the frames by rule, for the user to edit).
     python tools/build_cup.py"""
 import math
+import sys
 from pathlib import Path
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-LID = Image.open(ROOT / "assets/source/things/tries/deck6/cup-base.png").convert("RGBA")
+LID = Image.open(ROOT / "assets/source/things/tries/deck6/cup-base-14.png").convert("RGBA")
+BY_HAND = ROOT / "assets/source/things/drink-cup-by-hand.png"
+MAGENTA, GAP = (255, 0, 255), 2
 OUT = ROOT / "assets/source/things"
 FRAMES = 32
-LID_MID = (7.5, 8.0)          # (the straw's hole, in the base's px)
+LID_MID = (6.5, 7.0)          # (the straw's hole, in the base's px)
+STRAW_ROWS = 7
 STRAW_RED, STRAW_WHITE, STRAW_TIP, STRAW_END = (198, 39, 30, 255), (250, 248, 244, 255), (65, 48, 35, 255), (167, 36, 26, 255)
 PAD = 2                        # (room round the lid for the straw's tip at any angle)
-LID_R = 6.6                    # (the lid's disc inside the outline, px from the hole)
+LID_R = 5.6                    # (the lid's disc inside the outline, px from the hole)
 
 
 def straw_px(row, side):
     if row == 0:
         return STRAW_TIP
-    if row >= 7:
+    if row >= STRAW_ROWS - 2:
         return STRAW_END
     return STRAW_RED if row % 2 == side else STRAW_WHITE
 
@@ -38,7 +48,7 @@ def straw_up():
     im = Image.new("RGBA", (LID.width + 2 * PAD, LID.height + 2 * PAD))
     im.alpha_composite(LID, (PAD, PAD))
     cx = LID_MID[0] + PAD
-    for row in range(0, 9):
+    for row in range(STRAW_ROWS):
         for side, x in ((0, int(cx - 0.5)), (1, int(cx + 0.5))):
             im.putpixel((x, row + PAD), straw_px(row, side))
     return im
@@ -76,13 +86,52 @@ def cup_at(ang):
     return im
 
 
-def main():
+def by_rule():
     frames = [cup_at(2 * math.pi * i / FRAMES) for i in range(FRAMES)]
     # (One canvas for all, cut at the lowest row any frame draws: it stands on its outline, which never turns.)
     low = max(f.getbbox()[3] for f in frames)
+    return [f.crop((0, 0, f.width, low)) for f in frames]
+
+
+def from_hand(w, h):
+    """The user's frames, cut from their row (magenta empty)."""
+    im = Image.open(BY_HAND).convert("RGBA")
+    frames = []
+    for i in range(FRAMES):
+        f = im.crop((i * (w + GAP), 0, i * (w + GAP) + w, h))
+        f.putdata([(0, 0, 0, 0) if c[:3] == MAGENTA else c for c in f.getdata()])
+        frames.append(f)
+    # (Set on the canvas's bottom row, all by one shift: the user's cups are a row shorter, "they have all to be shifted
+    # one pixel down in order to make it look like it rolls on the ground level", 2026-12-05.)
+    down = h - max(f.getbbox()[3] for f in frames)
+    if down:
+        moved = []
+        for f in frames:
+            g = Image.new("RGBA", f.size)
+            g.alpha_composite(f.crop((0, 0, w, h - down)), (0, down))
+            moved.append(g)
+        frames = moved
+    return frames
+
+
+def main():
+    frames = by_rule()
+    w, h = frames[0].size
+    if "--write-by-hand" in sys.argv:
+        if BY_HAND.exists():
+            sys.exit(f"{BY_HAND} is the user's: never written")
+        sheet = Image.new("RGBA", (FRAMES * (w + GAP) - GAP, h), MAGENTA + (255,))
+        for i, f in enumerate(frames):
+            sheet.alpha_composite(f, (i * (w + GAP), 0))
+        sheet.save(BY_HAND)
+        print(f"wrote {BY_HAND} ({FRAMES} frames of {w} x {h}, {GAP} px apart)")
+        return
+    if BY_HAND.exists():
+        frames = from_hand(w, h)
+        print(f"(from the user's {BY_HAND.name})")
     for i, f in enumerate(frames):
-        f.crop((0, 0, f.width, low)).save(OUT / f"drink-cup-{i:02d}.png")
-    print(f"{FRAMES} frames of {frames[0].width} x {low} into {OUT}/drink-cup-NN.png")
+        f.save(OUT / f"drink-cup-{i:02d}.png")
+    print(f"{FRAMES} frames of {w} x {h} into {OUT}/drink-cup-NN.png")
 
 
 if __name__ == "__main__":

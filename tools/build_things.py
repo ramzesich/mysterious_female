@@ -103,6 +103,8 @@ MEND = {"massage-pad": PAD_MEND,
 # Generated, paid for, and not used: the folded newspaper came drawn tilted, a smudge at the 3 px
 # of a paper on the carpet; the paper round's papers are drawn in code (the user, 2026-11-16).
 SKIP = {"newspaper",
+        # (The rolling cup's frames as the user touched them, one row read by tools/build_cup.py, not a sprite.)
+        "drink-cup-by-hand",
         # (Butterflies made to circle over her head in code: the user would have them drawn with her,
         # and they are, in her dazed clips.)
         "butterfly-open", "butterfly-closed",

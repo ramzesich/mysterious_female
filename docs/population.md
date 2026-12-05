@@ -364,7 +364,7 @@ a guest in a bathrobe at the window (`amb_robe_5`, a peek, no room).
 **The forward core 74-82.** `blk_search` across the 5-6 flight's foot; `riv_rope`: the rival security
 officer, net in hand, peering up the stairs from aft of the lift, under the DECK 5 plaque (81.05 m: by
 the rope he stood in front of the lift's door; the user, 2026-11-15) (`static`; he shakes his head when she tries the
-flight; no bubble); gone once region 2 opens (`riv_prom` is his next appearance). Needs the rival's
+flight; no bubble); gone once region 2 opens (his next appearance is the stage's; `riv_prom` on the promenade was taken out, the user, 2026-12-05). Needs the rival's
 character, built in step 1 (the user, 2026-11-13).
 
 **The atrium floor 82-102.** (Part 11, §7f, 2026-11-26: the second runaway suitcase, `haz_suitcase_5`, red, a guest's case by Guest Services between the glass lift and the palm, 93.4 to 97 m, only once the lunch is delivered: a tray's low hop does not clear it.) 
@@ -493,7 +493,7 @@ leaving the frame (a wink, no trigger).
 | 208.7 | `ladders.aft` | A ladder up to the boat walkway past the drill (part 11's P1, 2026-11-28) | Its lower part folded up over her head: ↑ under it, a shrug; ↓ at its top from the walkway lets it down for good (`ladder_aft`), then both ways | Drawn by rule |
 | 211.67 | `ropes` | A rope across the promenade, "MAINTENANCE", short of the enclosed aft end (212-231: she was hidden behind the side, V5) | A wall to under the walkway; pushed into, a shrug and the card lit | The rope barrier |
 | 150, 175, 200 | `gull_prom` | Gulls perched on the railing | Flap up when she is within 3 m, settle again; harmless | Gulls |
-| 190 | `riv_prom` | The rival peering up under a boat with his net | `glimpse(region 2, once)` | The rival |
+| 190 | ~~`riv_prom`~~ | ~~The rival peering up under a boat with his net~~ (taken out 2026-12-05, the user: "Not needed") | ~~`glimpse(region 2, once)`~~ | Gone |
 | 150 | ~~`bb_glimpse_window`~~ | ~~A black shape passing behind a promenade window~~ (built at 168.3 m's porthole; taken out 2026-12-02, the user's D9: "Remove it completely, it is not needed") | ~~`glimpse(region 2, once)`~~ | Gone |
 
 ### Deck 7 (regions 2, 3, 9, 10)

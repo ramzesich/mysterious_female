@@ -553,11 +553,10 @@ PEOPLE = {
     # The Library: she stands behind her desk; her bubble while any book is in her pocket.
     "npc_librarian": dict(hear="own", at=(6, 192.3), who="librarian", face=-1, idle="idle", layer="behind",
                           bubble=("book", "books:held", None, 4)),
-    # The promenade: the jogger's loop on the JOGGING lane (she hops him or stands aside, ↑), the
-    # rival peering under a boat (a glimpse: the story takes him away).
+    # The promenade: the jogger's loop on the JOGGING lane (she hops him or stands aside, ↑). (The rival peering under a
+    # boat at 190 m, `riv_prom`, who ran off as she came, was taken out: the user, 2026-12-05, "Not needed".)
     "haz_jogger": dict(at=("prom", 150), who="jogger", face=1, walk=(116.5, 210.6, 2.2, "run"), end_ms=400,
                        touch=("scare", 14, 40, "jogger")),
-    "riv_prom": dict(at=("prom", 190), who="rival", face=1, idle="idle", after="region:2", until="flag:riv_prom"),
     # Deck 7's lobbies and atrium walk: the carpet fitter on the 7-8 flight's foot, a couple at the plaques.
     "blk_fitter": dict(at=(7, 87.9), who="fitter", face=1, idle="work", until="region:4"),
     "amb_couple_7_her": dict(at=(7, 83.75), who="plaquewoman", pose="back", layer="back"),

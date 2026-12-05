@@ -2081,23 +2081,13 @@ export class ShipScene extends Phaser.Scene {
         }
     }
 
-    // The theatre's entrance: a gilded portal, its name lit up in a marquee of bulbs over it.
+    // The theatre's entrance: a gilded portal, its name lit up in a marquee of bulbs over it. One generated picture with
+    // its name stamped in (tools/build_marquee.py; the user, 2026-12-05: "Let's generate this properly"; it was rectangles
+    // and a browser font drawn here), at the decor's depth, its feet on the floor line.
     drawMarquee(g, o, text) {
-        const cx = o.x, y = o.y, w = 96, top = y - 118;
-        for (const side of [-1, 1]) {
-            const x = cx + side * (w / 2 - 4) - 4;
-            g.fillStyle(0xd9a43b, 1).fillRect(x, top + 26, 8, y - top - 26);
-            g.fillStyle(0xf9c22b, 1).fillRect(x + 2, top + 26, 2, y - top - 26);
-        }
-        g.fillStyle(0x6e2727, 1).fillRect(cx - w / 2, top, w, 26);
-        g.fillStyle(0xd9a43b, 1).fillRect(cx - w / 2, top, w, 2).fillRect(cx - w / 2, top + 24, w, 2);
-        for (let x = cx - w / 2 + 4; x < cx + w / 2 - 2; x += 6) {
-            g.fillStyle(0xfbff86, 1).fillRect(x, top + 3, 2, 2).fillRect(x, top + 21, 2, 2);
-        }
-        const name = this.add.text(cx, top + 13, text, {
-            fontFamily: 'Georgia, serif', fontSize: '9px', fontStyle: 'bold', color: '#fbff86', resolution: 4,
-        }).setOrigin(0.5).setDepth(DEPTH.decor + 0.01);
-        this.worldLayer.add(name);
+        const L = this.cache.json.get('marquee-layout');
+        const img = this.add.image(o.x + L.dx, o.y + L.dy, 'marquee').setOrigin(0, 0).setDepth(DEPTH.decor + 0.01);
+        this.worldLayer.add(img);
     }
 
     // A burl-wood panel on a wall (the atrium on deck 7, the user's photos), for the ports' plaques.

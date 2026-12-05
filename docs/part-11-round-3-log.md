@@ -2206,3 +2206,23 @@ plays, he gets up after she has gone). The pillows: three tries in the deliverie
   tangerine at 118, the ceiling at 128: nothing on a corridor's wall is out of a jump's reach). Offered: keep it, a new
   thing at the end, or a block only the robot passes. **"Ok, then let's leave it as it is. Deck 6 is done."** Merged to
   `main` and pushed on the user's word.
+
+### Deck 6's last leftovers (2026-12-05)
+
+The user, after the merge: "A few leftovers I just found on deck 6".
+
+1. **The Stardust Lounge's entrance** (rectangles and a browser font, "Let's generate this properly"): the game's own
+   picture of the place with the name band blanked, redrawn in place twice (`edit_image_pro_flash`, 12 generations);
+   the name stamped in Galmuri9 at 10, lit as the bulbs (of three letterings). **"B"**. Built: `tools/build_marquee.py`
+   (`assets/source/ship/marquee/`, its README has the jobs) into `assets/ship/marquee.png` + `.json`, laid by
+   `drawMarquee` (`docs/part-11-round-3/deck6/leftovers/`).
+2. **The rival's glimpse on the promenade** (`riv_prom`, 190 m, after region 2): "Not needed, let's remove that". His
+   person, `rivalOnPromenade`, `region2`'s two checks and his row in `docs/population.md` went. **"Good"**.
+3. **The rolling cup "too large"**: shrunk by colour it was lumpy; PixelLab's clean-up of that rough at its size (two
+   tries, 10 generations, and two generated at 16 px, 10, unused), 14 px across, not 16, the straw 7 rows. "Give me the
+   new frames in a single file, 1x, in Paint": `assets/source/things/drink-cup-by-hand.png` (32 frames of 18 x 18, 2 px
+   apart, magenta empty; **the user's, never written**), read by `tools/build_cup.py`; the user's cups a row shorter, so
+   the build sets them all a row down ("make it look like it rolls on the ground level"). `Roller.CUP` half 7, r 7, its
+   hop 14 as before. About 32 generations in all.
+
+**"Ok, all approved. Now the deck 6 is done for good."**

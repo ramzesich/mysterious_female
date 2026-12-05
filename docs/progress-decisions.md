@@ -6883,3 +6883,11 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - The forward end keeps only its tangerine on the fire-hose cabinet, which a plain jump reaches (the corridor's ceiling
   is 7 px over her jump's reach, so "up high" cannot hold in a corridor); left as it is on the user's word. Deck 6 done;
   `fill-ship` merged to `main`.
+
+## Deck 6's last leftovers (2026-12-05)
+
+- The Stardust Lounge's portal is one generated picture with its name stamped in pixel letters (`tools/build_marquee.py`),
+  not code: a browser font at 9 px was the one text on the ship not drawn as the signs are.
+- The promenade rival's glimpse is gone (the user: not needed); the rival's next appearance is the stage's.
+- The rolling cup 14 px across, its frames the user's Paint touches (`drink-cup-by-hand.png`, read by
+  `tools/build_cup.py`, set a row down onto the floor). Approved: deck 6 done for good.

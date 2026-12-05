@@ -3193,11 +3193,7 @@ def scenario_region2(b):
     b.teleport(exact_x(185), D6, "promenade")
     wait(3.2)
     ok &= check(js(b, f"{gull}.rise") == 0, "then settles again", js(b, f"{gull}.rise"))
-    # The rival under the boats: he hurries off as she comes.
-    ok &= check(person(b, "riv_prom")["on"], "the security officer peers under a boat on the promenade", person(b, "riv_prom"))
-    b.teleport(exact_x(193.6), D6, "promenade")
-    b.shot("region2-rival")
-    ok &= check(wait_flag(b, "riv_prom", 6) and not person(b, "riv_prom")["on"], "and hurries off, in at a promenade door, as she comes near", flags(b))
+    # (The rival under the boats, `riv_prom`, was taken out: the user, 2026-12-05.)
     # The lifeboat station's gate and ladder (the Deck card), the locker, the lifeboat's inside. The ladder folded up out
     # of her reach until its card is used (the user's D6, 2026-12-02): E at its reader lets it down, and ↑ at its foot
     # (folded again by hand between the two); with ↑ held she goes up it as it lands.
