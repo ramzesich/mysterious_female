@@ -7907,3 +7907,9 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - The places that said to write into §8 changed with it (CLAUDE.md, `build-plan.md`, `plan-three-uses.md`, four code
   comments, the memory note); plan-the-rest §10.1's §8 item marked done.
 
+## 90 begun: the forward plaque wall made free (2026-12-05, branch `fill-ship`)
+
+- The user: a walker at the plaque she is to read close "complicate things". Of three places on deck 7, "P": the plaque
+  woman walks the aft plaque wall with the plaque man, one queue (`haz_plaques_7a`), each a half of the wall;
+  `haz_plaques_7f` gone. Approved on the recording ("Yes, good"). Next: the plaque, its words and picture the user's.
+
