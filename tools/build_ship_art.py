@@ -373,6 +373,9 @@ for sheet, pieces in (("tall-5", TALL_5), ("tall-6", TALL_6)):
 # Two of its names ran onto a second line (the user saw the mushroom's).
 PIECES["cue-rack"][3]["caption"] = 13
 PIECES["mushroom-fountain"][3]["caption"] = 12
+# The kids' pool's mushroom without the water hanging from its cap (the user, 2026-12-05: "clean everything that's
+# hanging from it, that looks weird"): `mushroom-dry/README.md`.
+PIECES["mushroom-fountain"][3]["picture"] = "mushroom-dry/mushroom-fountain.png"
 PROPS_7 = [
     ("margarita", 8), ("tacos", 5), ("nachos", 6), ("guacamole", 6), ("sombrero", 8), ("maracas", 9),
     ("hot-sauce", 8), ("tequila", 10), ("sake-set", 8), ("chopsticks", 5), ("nigiri", 5),
@@ -640,6 +643,10 @@ def build():
             img = fit(img, *size, lever=opts.get("lever"))
         if opts.get("height"):
             img = shrink(img, opts["height"])
+        if opts.get("picture"):
+            # (A finished piece mended by hand or by a redraw, kept in the sources at the piece's size: used in its
+            # place, from here on as any other.)
+            img = Image.open(SRC / opts["picture"]).convert("RGBA")
         if name not in OWN:
             img = palettize(img)
         if name in BRIGHTEN:

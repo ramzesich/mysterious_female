@@ -816,9 +816,11 @@ at the bar, `amb_barman_sp`; `amb_lounge` two in armchairs.
 **The kids' pool 57.5-67.** 60 `sec_slide` (`quirk`: walk onto the slide's top: she rides it into
 the pool); `gull_bow_a` six gulls about the pool until the horn (the block planned here, "they flap in her face:
 Swooped if she pushes through before the horn; the way through is then the pool itself", was never built; since
-2026-11-27 one on the forward rim, one on the slide's top, two on the splash mushroom's cap, two afloat, in poses of
-their own: `FLOCK_BIRDS`);
-`amb_kids_pool` two kids.
+2026-11-27 one on the forward rim, two on the splash mushroom's cap, two afloat, in poses of
+their own: `FLOCK_BIRDS`; the one on the slide's top gone 2026-12-05, the user);
+`amb_kids_pool` two kids: `amb_poolkid_a` by the slide, `amb_poolkid_b` **in the bubble bath** (66.1 m, since 2026-12-05,
+the user: "inside the bubble bath", the water over him from his ring's middle down: `kidInBath`, `BATH` in
+src/world/bow.js). The mushroom has no water hanging from its cap (2026-12-05, `assets/source/ship/mushroom-dry/`).
 
 **The chapel lobby 67-74.** 68.6 the chapel (built): `scn_ceremony` after the cake, `slot_chapel`
 inside; (72 `cp_chapel` went, §2.5); `blk_wedding`: the planner at 76, four guests at 70-80 across the lobbies.

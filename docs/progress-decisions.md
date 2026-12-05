@@ -7084,3 +7084,23 @@ The user: "We're moving forward with the plan that the Design session added/exte
   alone. `FUNNEL_TOP` has no `look` now; the data's look is the machine. region8 checks E only by the eyepiece, the
   view, him there, the shrug; boot, region8, highlight pass. PixelLab: 12 (telescope) + 2 (her bend) + 40 (his clips)
   + 30 (the red bowl, stopped, unused).
+
+
+### 2026-12-05: the kids' pool tidied (the Refinement session, `refine`)
+
+- The user, at the kids' pool before the slide's refinement (11): "Place the kid inside the bubble bath. Do it
+  correctly. Not in front of the bubble bath, not behind the bubble bath, but **inside** the bubble bath. He should be
+  visible from his ring up"; "Remove the gull sitting on the slide"; "Move the slide one px down"; on the mock-up,
+  "Make the water cover him from the middle of his ring and down"; then "the mushroom ... clean everything that's
+  hanging from it, that looks weird" (of two, "2").
+- The kid (`amb_poolkid_b`) at the bath's middle (66.1 m): in front of its far rim and foam, the bath's own picture
+  drawn again over him from its water row (11) down (as deck 11's hot tub does for its kid, there from its rim); his
+  ring's lowest row measured in every frame of his stand and his hop (by clip and frame, not the sheet's number) and
+  held on the row over the rim, so it never bobs out (`kidInBath`, `BATH` in src/world/bow.js).
+- The gull on the slide's top out of `FLOCK_BIRDS` (five gulls; the flock's ends, which the horn's pan uses, unchanged);
+  the slide `dy` -1.
+- The mushroom: its water taken off by rule (`dry.py`), the cap's underside, where water had been drawn into the gills,
+  from a redraw of that copy (try 2 of two, 5 generations each), the rest its own pixels: a finished picture used in the
+  piece's place by the art build's new `picture` option (`assets/source/ship/mushroom-dry/`).
+- Mocked up in the running game and approved before building; the rebuilt maps differ from the committed ones only by
+  the kid's place, the flock and the slide's 1 px. boot, region8, region9, highlight pass. PixelLab: 10.

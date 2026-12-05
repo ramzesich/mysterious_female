@@ -729,7 +729,9 @@ PEOPLE = {
     "amb_barman_sp": dict(at=(12, 55.7), who="barman_sp", face=-1, idle="shine", layer="back",
                           cover=[("bar-counter-bg", 55.7, 0), ("bar-stool-bg", 55.2, 0), ("bar-stool-bg", 56.2, 0)]),
     "amb_poolkid_a": dict(at=(12, 58.05), who="poolkid_a", face=1, idle="hop", layer="back"),
-    "amb_poolkid_b": dict(at=(12, 64.7), who="poolkid_b", face=-1, idle="hop", layer="back"),
+    # (In the kids' pool's bubble bath, not under the mushroom since 2026-12-05: the user, "inside the bubble bath ...
+    # visible from his ring up", the water over him from his ring's middle down: `kidInBath` in src/world/bow.js.)
+    "amb_poolkid_b": dict(at=(12, 66.1), who="poolkid_b", face=-1, idle="hop", layer="back"),
     "amb_spa_reception": dict(at=(11, 35.8), who="spa_reception", face=1, layer="behind"),
     # The spa's massage (the user, 2026-11-22; src/world/spa.js): the masseur behind the second table kneading his guest's
     # back, she lying on it face down in a towel wrap. E at the table: he goes to its far end and stretches, she gets up
@@ -1651,11 +1653,11 @@ FLOCKS = {"gull_bow_a": (12, 57.75, 63.3, 6, 0), "gull_bow_b": (12, 33.0, 42.5, 
 # layout approved in the running game): id: [(m, px up from the deck's floor, pose, facing aft, afloat)]. The pose is
 # `gull-<pose>` among the things; most face forward (left) unflipped. The windscreen's six at uneven gaps along its
 # rail; the kids' pool's clear of the kid, his bucket and the slide (its rims are some 18 px free each side): one on
-# the forward rim, one on the slide's top, two on the splash mushroom's cap, two afloat.
+# the forward rim, two on the splash mushroom's cap, two afloat (the one on the slide's top gone: the user, 2026-12-05).
 FLOCK_BIRDS = {
     "gull_bow_b": [(33.1667, 96, "look", 0, 0), (33.7083, 96, "perched", 1, 0), (34.1875, 96, "preen", 0, 0),
                    (37.9167, 96, "doze", 1, 0), (40.8542, 96, "perched", 0, 0), (42.25, 96, "sit", 1, 0)],
-    "gull_bow_a": [(57.625, 0, "look", 0, 0), (63.3542, 43, "perched", 0, 0), (64.5208, 60, "doze", 1, 0),
+    "gull_bow_a": [(57.625, 0, "look", 0, 0), (64.5208, 60, "doze", 1, 0),
                    (64.9375, 60, "preen", 0, 0), (59.6875, -4, "sit", 1, 1), (61.25, -4, "sit", 0, 1)],
 }
 

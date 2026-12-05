@@ -2582,7 +2582,8 @@ Nothing blocks the start of the build. These get settled along the way:
       the piano (its far legs mended to the floor, `legs`), a bar; the mast moved onto its roof (it
       stood on nothing over the kids' pool); **the kids' pool** (57.5-67 m), open to the sky: a
       splash pool she can swim in (the pools are per deck now, each hidden and passable from the
-      deck under it), the slide's chute on its rim, a mushroom fountain, the hot tub, toys; **the
+      deck under it), the slide's chute on its rim, a mushroom fountain (no water hanging from it since 2026-12-05), the hot tub
+      (a kid in it, 2026-12-05), toys; **the
       Chapel lobby** (67-74 m) with the restrooms and **the Chapel behind its door**, shown in the
       lobby's place with the deck dimmed like the linen room (`tools/draw_chapel.py`, from the
       user's photo: red carpet, cane-back chairs facing the round altar table, white flowers, amber

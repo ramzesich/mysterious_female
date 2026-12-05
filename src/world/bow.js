@@ -184,6 +184,11 @@ export class Steam {
 // The machine's picture (`fog-machine`, 31 x 17, tools/build_things.py): its light at px 10 to 13 of rows 3 and 4, its
 // nozzle's mouth at its left end, row 11.
 const FOG_PIC = { w: 31, h: 17, light: [10, 3, 4, 2], nozzle: 11 };
+// The kid in the kids' pool's bubble bath (the user, 2026-12-05: "inside the bubble bath ... visible from his ring up",
+// then "make the water cover him from the middle of his ring and down"): the bath's own picture drawn again over him
+// from its `water` row down (the ring's middle); his ring's lowest row (its outline) in his cell, measured per frame of
+// his stand and his hop, kept on the row over the bath's rim (`rim`), so the ring never bobs out of the water.
+const BATH = { water: 11, rim: 15, ring: { stand: 66, hop: [67, 65, 64, 63, 65, 66] } };
 export class Fog extends Steam {
     constructor(world, def) {
         super(world, def);
@@ -362,6 +367,7 @@ export const bow = {
         const s = this.scene, w = this.world, B = w.data.bow, D = s.DEPTH;
         if (!B) return;
         this.B = B;
+        this.kidInBath();
         w.movers.push(new Steam(w, B.steam));
         w.movers.push(this.pit = new BallPit(w, B.pit));
         // Splash Academy's kids: the pillow siege over the castle, and tag aft of it (src/world/splash.js).
@@ -598,6 +604,24 @@ export const bow = {
             if (slot) w.sparkle(slot.x, slot.y - (slot.dy ?? 60));
             if (slot) sfx.at(slot.x, slot.y).sparkle();
         });
+    },
+
+    // The kid in the kids' pool's bubble bath: in front of its far rim and its foam, behind its water and its near wall
+    // (`BATH`).
+    kidInBath() {
+        const s = this.scene, w = this.world, kid = this.who('amb_poolkid_b');
+        const tub = kid && w.mapPiece('hot-tub', kid.x, kid.y), sp = kid?.sprite;
+        if (!tub || !sp) return;
+        this.bathFront = s.add.image(tub.x, tub.y, 'shipart', tub.frame.name).setOrigin(tub.originX, tub.originY)
+            .setDepth(tub.depth + 0.004).setCrop(0, BATH.water, tub.width, tub.height - BATH.water);
+        w.add([this.bathFront]);
+        const meta = s.cache.json.get('people-meta'), own = meta.people.poolkid_b;
+        const ring = new Map([[own.stand, BATH.ring.stand], ...own.anims.hop.map((f, i) => [f, BATH.ring.hop[i]])]);
+        const top = tub.y - tub.height + BATH.rim - 1 + meta.cell;
+        const set = () => { const r = ring.get(Number(sp.frame.name)); if (r != null) sp.y = top - r; };
+        sp.setDepth(tub.depth + 0.002);
+        set();
+        sp.on('animationupdate', set);
     },
 
     // A tangerine coming down on the Spinnaker's keys: a note where it lands (docs/plan-three-uses.md
