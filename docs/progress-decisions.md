@@ -7040,3 +7040,9 @@ The user: "We're moving forward with the plan that the Design session added/exte
   with the swap asserted. The music's late start was a phrase dropped as the page opened (her ears not yet on her):
   asked again the next frame. Approved.
 
+## 89 built: the two at deck 7's plaques (2026-12-05, branch `fill-ship`)
+
+- The woman and the man who stood at the atrium's plaque walls now each walk a wall and stop 3 s at a plaque with the
+  back to us; walking, they bounce her (10f); each eats a dropped tangerine. One `QUEUES` walker a wall (a queue reaches
+  only 900 px), the man starting part way along so they do not walk in step. Their walk, hold and bite clips made (26
+  generations); both 1 px lower on the user's word. Approved.

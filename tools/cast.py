@@ -152,8 +152,10 @@ CAST = {
     "maid": ("4677d8f1-5586-41e1-b13e-53d9bdd49ffc", {"make": 6, "stretch": 8}, {}),
     "modelguest": ("a921be9c-4988-4405-8daa-71727ff85fe2", {"bite": 6}, {}),     # (deck 6's fill, 2: as the studio's)
     # A couple reading the ports' plaques on deck 7, their backs to us.
-    "plaquewoman": ("da2e0888-a560-4557-9f72-ad92e4f5e772", {}, {}),
-    "plaqueman": ("e41a23e9-edd4-4784-8de8-33b29d2de61e", {}, {}),
+    # (Row 89, 2026-12-05: each walks a plaque wall and eats a tangerine; their walk and bite made from `stand.png`:
+    # assets/source/people/plaquewoman-raw/README.md.)
+    "plaquewoman": ("da2e0888-a560-4557-9f72-ad92e4f5e772", {"walk": 7, "bite": 6}, {}),
+    "plaqueman": ("e41a23e9-edd4-4784-8de8-33b29d2de61e", {"walk": 7, "bite": 6}, {}),
     # Region 3.
     # (The stage manager's "flap" is his second, "flap2": the first, from poses, hardly moved the arms
     # that hold his clipboard.)

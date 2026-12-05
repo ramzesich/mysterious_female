@@ -29,6 +29,8 @@ FLOORS = {  # name: deck jumped on, from, to (m), link, what is above
     "sleep": (5, 54.5, 63.5, "?reset&play", "deck 6's sleepwalker (his round 55.4 to 62.65 m)"),
     # (Row 88, 2026-12-05: Magnum's champagne cork on deck 7, its region open by `cork7`.)
     "cork": (6, 108.0, 115.0, "?play&at=cork7", "deck 7's champagne cork (111.2 to 115.0 m; Bliss's fog machine from 115.6 m is deck 6's own)"),
+    # (Row 89, 2026-12-05: the two walking the plaque walls on deck 7.)
+    "plaques": (6, 82.5, 101.0, "?play&at=atrium", "deck 7's two at the plaques (83.35 to 85.39 m, 97.75 to 99.79 m)"),
 }
 
 

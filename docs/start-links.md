@@ -98,7 +98,7 @@ new one added there should be added here too.
 |---|---|
 | `bow`: the mooring deck | <http://localhost:8000/?play&at=bow&cards=all> |
 | `kids`: Splash Academy | <http://localhost:8000/?play&at=kids&cards=all> |
-| `atrium`: the atrium's walk | <http://localhost:8000/?play&at=atrium&cards=all> |
+| `atrium`: the atrium's walk (deck 7: walk aft past the two plaque walls, 83 to 86 m and 97 to 100 m: the woman and the man walking a wall each, stopping at a plaque, back to us; run into them, the bounce, 89) | <http://localhost:8000/?play&at=atrium&cards=all> |
 | `walkway`: outside, the boat walkway over the promenade, by its middle (the station's checkpoint went, plan-the-rest §7e) | <http://localhost:8000/?play&at=walkway&cards=all> |
 | `chips7`: deck 7, at the casino's door, forward of the slot machines (run aft onto a spill of chips: 1) | <http://localhost:8000/?play&at=chips7> |
 | `drill7`: outside, on the boat walkway 1.7 m forward of the drill's boat, just aft of the walkway's gull (once the boat is hoisted again, run aft at it: 15; walk forward for the gull) | <http://localhost:8000/?play&at=drill7&cards=all> |

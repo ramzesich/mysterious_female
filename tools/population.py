@@ -559,8 +559,8 @@ PEOPLE = {
                        touch=("scare", 14, 40, "jogger")),
     # Deck 7's lobbies and atrium walk: the carpet fitter on the 7-8 flight's foot, a couple at the plaques.
     "blk_fitter": dict(at=(7, 87.9), who="fitter", face=1, idle="work", until="region:4"),
-    "amb_couple_7_her": dict(at=(7, 83.75), who="plaquewoman", pose="back", layer="back"),
-    "amb_couple_7_him": dict(at=(7, 84.6), who="plaqueman", pose="back", layer="back"),
+    # (The couple at the plaques, `amb_couple_7_her` and `_him`, are `haz_plaques_7f` and `haz_plaques_7a` in QUEUES since
+    # row 89, 2026-12-05: each walks a plaque wall of their own.)
     # Region 3, the theatre (deck 6). The stage manager at the curtain; two dancers rehearsing on
     # the stage until Bumbot's beat, standing by the front row after; the rival where the trap
     # door dropped him, on the galley's flour sacks; three in the stalls.
@@ -1390,6 +1390,16 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # (`over`, `reach`: the two one hop, as Restaurant Reservations' pair: the user, "24 px apart, one hop".)
           "haz_walkers_6": (6, 194.5, 203.5, 0.9, ["walkher", "walkhim"], {"pair": 24, "hold": 800, "bounce": True, "dy": -1,
                                                                            "route": "promenade", "over": 30, "reach": 4}),
+          # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the two who stood at the forward plaque wall, one to each wall,
+          # each walking between its first and last plaque column (tools/build_ship_map.py: 83.35 + 0.68 n, 97.75 + 0.68 n) at
+          # 0.3 m/s and standing 3 s at each with their back to us, out of her way; walking, they bounce her; each eats a
+          # tangerine (their walk and bite: assets/source/people/plaquewoman-raw/README.md). One line a wall, so each is
+          # moved while she is near it. 1 px lower than their sheet (the user, of the preview: "Move both of them 1px
+          # down"). Out of step: he starts on his way (`startAt`), as the approved rough.
+          "haz_plaques_7f": (7, 83.35, 85.39, 0.3, ["plaquewoman"], {"browse": [[0, 97.9, 0.3, [0, 97.9]]], "look": 3000,
+                                                                  "bounce": True, "dy": -1}),
+          "haz_plaques_7a": (7, 97.75, 99.79, 0.3, ["plaqueman"], {"browse": [[0, 97.9, 0.3, [0, 97.9]]], "look": 3000,
+                                                                "bounce": True, "dy": -1, "startAt": [44]}),
           "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "pass": True, "face": -1,
                                                                      "idle": "play", "fed": "turn", "dy": -2}),
           # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,

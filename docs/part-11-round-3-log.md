@@ -2287,3 +2287,23 @@ player with their piano. Remove the piano prop. Make mild piano music in the bac
   suffix in `src/highlight.js` (the Refinement session's file, the user's yes), so the barman by them is washed 8% too.
   `deck7/mag_built.py`, `mag-built.png`. "The looks approved".
 - **Checks:** `check_overlaps` 0; `check_sound` within bounds; `boot`, `highlight`, `sound` pass.
+
+### 89: the two at the plaques (2026-12-05, the Implementation session, branch `fill-ship`)
+
+- **The rough** (`deck7/r89_rough.py`, `r89-rough.gif`): the woman on the forward wall (83.35 to 85.39 m), the man on the
+  aft one (97.75 to 99.79 m), each walking the wall at 0.3 m/s and stopping 3 s at a plaque with the back to us. The
+  user: "Yes".
+- **The art** (`assets/source/people/plaquewoman-raw/README.md`, the man's raw files in `plaqueman-raw/`): for each a walk
+  (PixMiniMax from the stand), a hold pose with a tangerine in the fist (`edit_image_pro_flash`) and a bite clip hold to
+  hold (PixMiniMax), two tries of each but the walk; cleaned to the stand by `build.py`, which traces the fist in each
+  bite frame (`FISTS`, the bite at frame 3, the hand down at 6: `BITE_AT`). 26 generations. Previewed in place
+  (`deck7/r89_preview.py`). The user: "Move both of them 1px down and get them into the game" (`dy: -1`).
+- **Built:** the people `amb_couple_7_her` and `amb_couple_7_him` gone; two `QUEUES` walkers, one a wall (a queue's
+  `nearby` is 900 px, too short for both): `haz_plaques_7f` and `haz_plaques_7a` with `browse`, `look` 3000, `bounce`,
+  the man starting 44 px along (`startAt`) so the two do not walk in step. A tangerine dropped by them is eaten
+  (`Queue.offered`, `People.eat`). The carpet fitter (87.9 m) as he was. `deck7/r89_built.py`, `r89-built.gif`,
+  `r89-built-eat.png`.
+- **Checks:** recorded with real keys both ways (`walk.py record`: the woman's 10f at 83.3 m running aft, the man's at
+  99.8 m running forward); hop sweeps (the woman 18 past; the man from a 50 px run-up 10 of 17 forward, 12 of 17 aft,
+  take-offs within 28 px hit, as the other walkers'); 75 jumps on deck 6 under the walls, nothing (`m1_floor_probe.py
+  plaques`); `check_overlaps` 0; `check_corridors` no fault on deck 7; `boot`, `mishaps` pass. The user: "Approved".
