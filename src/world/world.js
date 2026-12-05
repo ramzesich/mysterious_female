@@ -1623,6 +1623,13 @@ export class World {
                 }
                 this.add(items);
                 this.things.push({ ...e, items });
+                // (The party over for the night from the catch: its door shut, a cabin door as its neighbours are, washed as
+                // they are (`drawCabinDoors`); the user, 2026-12-05.)
+                if (e.what === 'party' && e.until) {
+                    const shut = s.add.image(e.x, e.y, 'shipart', 'door-cabin-bg').setOrigin(0.5, 1).setDepth(D.decor + 0.1);
+                    this.add([shut]);
+                    this.things.push({ id: `${e.id}_shut`, x: e.x, y: e.y, route: 'inside', items: [shut], after: e.until });
+                }
                 break;
             }
             case 'low': {

@@ -20,6 +20,12 @@ const TIP_WALL = { w: 8, h: 400 };
 const M = 48;
 const HALF = PLAYER.height / 2;
 const BED_TOP = 32;                 // cabin 8206's mattress over its floor (the ship scene's CABIN)
+// Bumbot on that bed 1 px lower from his lie-down's 8th frame on, and asleep there for good (the user, 2026-12-05, frame
+// by frame: "Starting from L8 and up until the end, A16"). Only on this bed: his clips are played elsewhere as they are.
+const BED_CAT = { lowFrom: 8, low: 1 };
+// Her sit on that bed (the user, 2026-12-05): her clip `sit-bed` keeps 12 rows under the bed's top for the hanging foot,
+// drawn that much lower; she squats where she stands, so nothing moves her while it plays.
+const BED_SIT = { under: 12 };
 // Bumbot at the tip: he bolts from her coming within `spook`; he minds her standing still within
 // `near`; he comes at `come` px/s, never nearer than `gap`; `stillMs` of standing still and he is hers.
 const TIP = { spook: 2.3 * M, near: 7.5 * M, come: 34, gap: 44, stillMs: 3000, back: 110, dart: 6 * M };
@@ -194,7 +200,7 @@ export const finale = {
         // on the bed E is her reading (her seat is 18 px from him; the user: "she still has to have access to the bed's
         // reading spot").
         const H = F.home;
-        this.bedCat = s.add.sprite(H.catX, H.y - BED_TOP, 'bumbot').setOrigin(0.5, 1).setDepth(w.depthFor('cabin') + 0.02).play('bumbot-asleep');
+        this.bedCat = s.add.sprite(H.catX, H.y - BED_TOP + BED_CAT.low, 'bumbot').setOrigin(0.5, 1).setDepth(w.depthFor('cabin') + 0.02).play('bumbot-asleep');
         w.add([this.bedCat]);
         w.things.push({ id: 'bb_home', x: H.catX, y: H.y, route: 'cabin', items: [this.bedCat], after: 'flag:home', reach: 26,
             interact: () => { if (s.viewing) return false; this.purr(); return w.seenClose('bed'); } });
@@ -475,14 +481,19 @@ export const finale = {
             // breathing; it was his run slowed and mirrored twice, then one still.)
             cat.play('bumbot-turn');
             await new Promise(resolve => cat.once('animationcomplete', resolve));
+            const lower = (anim, frame) => { if (frame.index >= BED_CAT.lowFrom) cat.y = top + BED_CAT.low; };
+            cat.on('animationupdate', lower);
             cat.setFlipX(false).play({ key: 'bumbot-lie-down', frameRate: 14 });
             await new Promise(resolve => cat.once('animationcomplete', resolve));
+            cat.off('animationupdate', lower);
+            cat.y = top + BED_CAT.low;
             cat.play('bumbot-asleep');
             sfx.at(cat.x, cat.y).purr(2.9);
-            // She sits down by him, her legs over the bed's side.
-            if (s.anims.exists('her-read')) {
-                her.anims.play('her-read');
-                await w.tween({ targets: her, y: top + 13, duration: 500, ease: 'Quad.easeOut' });
+            // She sits down by him on the bed's edge, her near leg over its side.
+            if (s.anims.exists('her-sit-bed')) {
+                her.y = top + BED_SIT.under;
+                s.herClip('her-sit-bed');
+                await new Promise(resolve => her.once('animationcomplete', resolve));
             }
             this.heart(cat.x, cat.y - 16, 4);
             if (husband?.on) this.heart(husband.x, husband.y - 50, 2);

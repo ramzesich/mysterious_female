@@ -6952,3 +6952,37 @@ The user: "We're moving forward with the plan that the Design session added/exte
   (the way home, the cabin, §6.4 Decided, the open questions, the languages) and plan-the-rest's U3 say so. The look
   entry no longer calls the secrets Open (the eighteen, §6.1.11). Shot from the running game in both languages, every
   count 0 of its total. finale, lang, boot pass.
+
+### 2026-12-05: the ship after the ending; the birthday party over with the catch (the Refinement session, `refine`)
+
+- Asked what is different after the win screen, the user confirmed: her husband in cabin 8206, Bumbot asleep on its bed,
+  Splash Academy as she passes it with Bumbot (it is: the kids and the castle go at the catch, the pile of pillows comes
+  then, nothing more at the ending; screenshots of both), the bow's alarm, gusts and crossing gulls over ("Sounds good to
+  me"), her own cone at the machine. A reload brings her back to the lamp she passed last, after the ending too (lamps
+  switch while she carries Bumbot; only a load holds them).
+- Deck 8's birthday party ends with the catch, as its floor balloons did (the user: "remove the kid as well, and shut that
+  door"; all of it, from the catch, the user's choice of three): `amb_birthday` until the catch; `amb_party`'s open door,
+  its tied bunch and the two at the ceiling until the catch (OPENDOORS takes a fourth field), a shut cabin door in its
+  place after (`door-cabin-bg`, as its neighbours); the party's beat and notes stop. region5, finale, highlight, boot pass;
+  `check_overlaps` 0.
+- Asked for next: a way for her to bring up the counts table after the ending (the goal after it: what she missed).
+
+### 2026-12-05: cabin 8206 at the ending, Bumbot lower on the bed and her sit remade (the Refinement session, `refine`)
+
+- Bumbot on the bed 1 px lower from his lie-down's 8th frame to the end, and asleep there for good (the user, frame by
+  frame from a sheet of his frames over the bed: "Starting from L8 and up until the end, A16"): `BED_CAT` in
+  src/world/finale.js, only on this bed.
+- Her sit down by him remade (the user: "her leg sinks through the bed as she sits down ... I do want a special animation
+  there where she sits with one of her legs down aside of the bed"; her old sit was the Library's `read` slid down 13
+  px). Her end pose an edit of her standing frame on the game's own picture of the bed (`edit_image_pro_flash`, 6
+  generations a try, two tries); the user's corrections: the shin shortened to hers (23 px to 17: "her leg has to stay
+  proportional"), then 1 px thinner. The clip PixMiniMax from her stand to that pose on a green copy of the room, cut by
+  colour (`assets/source/her/sit-bed/`, its README): the first take put her bottom down and slid it 11 px along the bed
+  (the user: "Why is she shifting forwards on the bed?"), since the edit had sat her 11 px forward of where she stood; the
+  pose moved aft, the clip made again: she squats where she stands and the leg swings over. 13 frames, the first her
+  stand to the px, the last the approved pose; 12 rows under the bed's top for the hanging foot (`BED_SIT.under`).
+- Her place on the bed 12 px aft (`home.sit` 206 to 218 in tools/population.py): at 206 her leg came down over Bumbot's
+  hindquarters; now 2 px clear at the nearest, 14 px from the cabin's wall. Shown in a preview over the running game's
+  own shot, approved, then built (her sheet, her socks' sheet, the heads: 11 frames estimated, 1.1 generations).
+  PixelLab: 25.1 generations in all. boot, finale, highlight pass; recorded in the game, the hand-over from her stand
+  into the clip seamless (no px of hers changes).

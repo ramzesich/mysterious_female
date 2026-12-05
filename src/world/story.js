@@ -1044,7 +1044,8 @@ export class Story {
         const s = this.scene, w = this.world;
         this.partyDoor ??= w.things.find(t => t.id === 'amb_party') ?? null;
         const d = this.partyDoor, her = s.player;
-        if (!d || Math.abs(her.x - d.x) > 330) return;
+        // (Over with the catch, its door shut: the user, 2026-12-05.)
+        if (!d || this.P.has('catch') || Math.abs(her.x - d.x) > 330) return;
         if (above ? s.route !== 'duct' : (s.route !== 'inside' || Math.abs(her.y - d.y) > 8)) return;
         if (time < (this.noteAt ?? 0)) return;
         this.noteAt = time + 520;

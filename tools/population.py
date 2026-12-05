@@ -599,7 +599,9 @@ PEOPLE = {
     # Region 5 (deck 8 forward, "calm, hers"): the birthday girl at the door with the balloons.
     # (Half her corridor's wash, its 35% too strong on her: the user, 2026-12-03, "Her wash has to be tuned", as the
     # photographer's and the lady's on the way home.)
-    "amb_birthday": dict(at=(8, 71.95), who="partygirl", face=-1, idle="dance", layer="back", wash_by=0.5),
+    # (Gone to bed with the catch, the party over for the night: its door shut, its balloons and music gone; the user,
+    # 2026-12-05.)
+    "amb_birthday": dict(at=(8, 71.95), who="partygirl", face=-1, idle="dance", layer="back", wash_by=0.5, until="flag:catch"),
     # Region 6 (Lido, deck 11). The gym's two; the kid with the water pistol, in the hot tub until
     # Bumbot's beat and on the aft pool deck after (the story moves him: src/world/lido.js); the
     # security officer on his knees at a lounger; Topsiders' barman; the painter and the fans on the
@@ -1257,7 +1259,8 @@ LOWS = {"haz_fort_9": ("adjoin", 236, 300, "@fort"),
 # (The sea cabin moved from deck 8 forward (56 m), a few doors from cabin 8206, to deck 10 midships, the emptiest stretch
 # of the hallways (131.6 to 143.6 m): the user, 2026-12-03, "Here it is very close to our own cabin 8206"; their door
 # there is a shut one again, and the rule that shut it while she held Bumbot went with the move.)
-OPENDOORS = {"amb_party": (8, 72, "party"), "amb_peek_sea": (10, 139.6, "sea")}
+# (A fourth field, a dict: the party's door is open until the catch, shut after it, the user, 2026-12-05.)
+OPENDOORS = {"amb_party": (8, 72, "party", dict(until="flag:catch")), "amb_peek_sea": (10, 139.6, "sea")}
 
 # Where Bumbot shows from the balcony cabin's balcony (`bb_glimpse_balcony`): the deck her balcony
 # is on, the cabin's door (m). He sits on the top of its aft partition, and is gone up to the next deck.
@@ -1697,7 +1700,9 @@ FINALE = dict(
     # (`rail`: the inner face of the tip's forward rail, where she stops walking. With Bumbot in her arms it is a wall to the
     # sky there, so that she cannot hop over it into the sea; only then: the user, 2026-12-03.)
     mooring=dict(deck=7, a=1.4, b=20.4, cat=4.0, wall=21.4, rail=1.0),
-    home=dict(step=128, sit=206, cat=178, husband=160,
+    # (`sit` 12 px aft of where it was, the user, 2026-12-05: her new sit's leg swings over the bed's side, and at 206 it came
+    # down over Bumbot's hindquarters.)
+    home=dict(step=128, sit=218, cat=178, husband=160,
               # (With Bumbot in her arms she cannot go down the forward stairs from deck 7: off the way home, nothing placed there;
               # the user, 2026-12-03: "She just cannot get down the stairs (only when holding Bumbot in her hands)".)
               down_shut="stairs-forward-6-7",

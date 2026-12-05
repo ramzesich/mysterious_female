@@ -241,6 +241,12 @@ HER = {
         # are 92 rows, 8 under the floor for the toe in the water: row 91 on the cell's bottom, her feet 8 rows up, and the
         # game draws it 8 px lower (`PROBE.under` in src/config.js). Last, so no frame of hers before it is renumbered.
         "probe": [(f"pool-probe/probe/{i}.png", 91) for i in range(16)],
+        # Her sit on cabin 8206's bed at the ending (the user, 2026-12-05: "sits with one of her legs down aside of the
+        # bed"; her old sit, the Library's `read` slid down 13 px, sank her legs through the bed): she squats where she
+        # stands and swings her near leg over its side, which hangs straight down (`sit-bed/`, its mend.py). Its frames
+        # keep 12 rows under the bed's top for the hanging foot: the game draws it 12 px lower (`BED_SIT.under` in
+        # src/world/finale.js). Last, as the probe.
+        "sit-bed": [(f"sit-bed/east/{i:02d}.png", 83) for i in range(13)],
     },
     # The standing baseline: this frame's lowest pixel row is where the feet are in "keep" frames
     # of the same canvas size. Frames on another canvas use their own animation's lowest row.
