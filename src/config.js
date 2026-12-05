@@ -174,6 +174,15 @@ export const SHRUG = { fps: 14, againMs: 2500, flashMs: 600, glow: 0.55, signRea
 // user's), three white, three black (`pieces`: picture, square; tools/build_chess.py). The black pawn on `pawn` is the one
 // she pushes, once, forward onto `pawnTo`; then the white king on `king` falls flat behind the knight (`fallMs` a frame,
 // its landing on frame `land`), and a moment (`chimeMs`) later the chime. So it stays.
+// Deck 11's hot tub (the user, 2026-12-05): her clips' paces (frames a second), her soak's loop then held on its first
+// frame `soakHold` ms, at most `soakMs` before she gets out by herself; the frames of `in` and `out` her splash is on; the
+// water's bubbling, a frame each `waterMs`; the steam while she soaks (`steam`: puffs, their life, how far they rise and
+// drift, their size, their strength).
+export const HOT_TUB = {
+    inFps: 10, soakFps: 5, soakHold: 800, soakMs: 12000, outFps: 10, splashIn: 10, splashOut: 2, waterMs: 120,
+    steam: { puffs: 18, lifeMs: 2200, rise: 34, drift: 6, r0: 1.5, grow: 4, alpha: 0.35 },
+};
+
 export const CHESS = {
     square: 20, mat: 3, pawn: 5, pawnTo: 4, king: 3, fallMs: 70, land: 5, chimeMs: 450,
     pieces: [['rook-w', 1], ['knight-w', 2], ['queen-b', 7], ['rook-b', 8]],

@@ -51,6 +51,11 @@ export class BootScene extends Phaser.Scene {
         // (The white king, standing in its first frame, lying in its last.)
         this.load.spritesheet('chess-king', 'assets/ship/chess/king-fall.png', { frameWidth: 64, frameHeight: 64 });
         this.load.json('chess-king-meta', 'assets/ship/chess/king-fall.json');
+        // Deck 11's hot tub: her soak in it and its bubbling water (tools/build_hot_tub.py).
+        this.load.spritesheet('hot-tub-her', 'assets/ship/hot-tub/her.png', { frameWidth: 128, frameHeight: 128 });
+        this.load.json('hot-tub-her-meta', 'assets/ship/hot-tub/her.json');
+        // (Its frames named as the map's washed pieces, `<n>-w20` and `<n>` its full colours, so that it pulses as they do.)
+        this.load.atlas('hot-tub-water', 'assets/ship/hot-tub/water.png', 'assets/ship/hot-tub/water.json');
         for (const n of ['bag', 'handbag', 'duffel', 'towel']) this.load.image(`lady-${n}`, `assets/ship/horn/lady-${n}.png`);
         // The windsocks, limp, half filled and full (tools/build_windsock.py).
         for (const n of ['limp', 'half', 'full']) this.load.image(`windsock-${n}`, `assets/ship/windsock/${n}.png`);

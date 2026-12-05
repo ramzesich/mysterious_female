@@ -4,7 +4,7 @@
 // and its swirl; the cone for the kid, the canister, the table with her husband; the chess set, the
 // hot tub. Places come from maps/world.json (`lido`).
 
-import { PLAYER, SWIM, POOL, CHESS } from '../config.js';
+import { PLAYER, SWIM, POOL, CHESS, HOT_TUB } from '../config.js';
 import { sfx } from '../sfx.js';
 import { t } from '../lang.js';
 import { writeSave } from '../save.js';
@@ -56,6 +56,18 @@ export const lido = {
                 .setDepth(tubPic.depth + 0.004).setCrop(0, TUB.rim, tubPic.width, tubPic.height - TUB.rim);
             w.add([this.tubFront]);
             kidIn.sprite.setDepth(tubPic.depth + 0.002).setY(this.tubBase());
+        }
+        // Its water bubbling (the user, 2026-12-05): the whole tub in each frame over the map's own, the walls, the front
+        // rim and the steps its own pixels (tools/build_hot_tub.py); her soak in it a clip of her own over it, and the
+        // steam while she soaks (`hotTub`).
+        if (tubPic) {
+            this.tubWater = w.add(s.add.sprite(tubPic.x, tubPic.y, 'hot-tub-water', '0-w20').setOrigin(tubPic.originX, tubPic.originY)
+                .setDepth(tubPic.depth + 0.001));
+            this.tubMeta = s.cache.json.get('hot-tub-her-meta');
+            const H = this.tubMeta;
+            this.tubClip = w.add(s.add.sprite(L.tubX + H.dx, L.y + H.dy, 'hot-tub-her', 0).setOrigin(0).setDepth(tubPic.depth + 0.003)
+                .setVisible(false));
+            this.steamG = w.add(s.add.graphics().setDepth(tubPic.depth + 0.005));
         }
         // (The tub's aft side: the scene starts once it is in the picture.)
         this.tubAft = tubPic ? tubPic.x + tubPic.width * (1 - tubPic.originX) : L.tubX + 26;
@@ -128,6 +140,12 @@ export const lido = {
         if (!near) return;
         // (The tub's near wall drawn again is only for the kid in it: it does not pulse with the tub.)
         this.tubFront?.setVisible(!!this.who('npc_kid_tub')?.on);
+        // (Washed as the tub on the map is; in its full colours while it pulses, src/highlight.js setting that.)
+        if (this.tubWater) {
+            const full = !String(this.tubWater.frame.name).endsWith('-w20');
+            this.tubWater.setFrame(`${Math.floor(time / HOT_TUB.waterMs) % 8}${full ? '' : '-w20'}`);
+        }
+        if (this.steamG) this.drawSteam(time);
         // (Right down in the tub his legs reach under the deck: his picture is cut at its floor, or they hang through
         // deck 10's ceiling; the user, 2026-11-24. Above the floor the tub's near wall hides him.)
         const kid = this.who('npc_kid_tub');
@@ -1080,46 +1098,78 @@ export const lido = {
     },
 
     // The hot tub: she gets in, up to her shoulders, steam rising; any key and she is out.
+    // (The user, 2026-12-05: her own clips, made on the tub's picture; the water bubbling all the while.) She goes to the
+    // foot of its steps, climbs them, sits on the rim and lowers herself in (`in`); soaks, her head back against the
+    // rim, the steam rising (`soak`, over and over), until any key after a moment, or `soakMs`; and climbs out and down
+    // the steps facing forward to where she began (`out`). The chime as she stands there.
     hotTub() {
-        const s = this.scene, w = this.world, L = this.L, her = s.player;
-        if (w.carry || this.who('npc_kid_tub')?.on) return false;
+        const s = this.scene, w = this.world, L = this.L, her = s.player, H = this.tubMeta, T = HOT_TUB;
+        if (w.carry || this.who('npc_kid_tub')?.on || !this.tubClip || this.tubSoak) return false;
+        this.tubSoak = true;
         w.cut(async () => {
-            const back = { x: her.x, depth: her.depth };
-            her.body.enable = false;
-            s.pose('rise');
-            await w.tween({ targets: her, x: L.tubX, y: L.y - 30, duration: 240, ease: 'Quad.easeOut' });
-            her.setDepth(s.DEPTH.decor + 0.095);
-            s.pose('front');
-            await w.tween({ targets: her, y: L.y + 2, duration: 200, ease: 'Quad.easeIn' });
-            s.splash(L.tubX, L.y - 38);
-            sfx.splashSmall();
-            const t0 = s.time.now;
-            const steam = s.time.addEvent({ delay: 170, loop: true, callback: () => {
-                const d = s.add.image(L.tubX + Phaser.Math.Between(-18, 18), L.y - 40, 'dot').setTint(0xffffff).setAlpha(0.7).setScale(2).setDepth(s.DEPTH.props + 0.3);
-                w.add([d]);
-                s.tweens.add({ targets: d, y: d.y - Phaser.Math.Between(20, 42), x: d.x + Phaser.Math.Between(-6, 6), alpha: 0, scale: 3.4, duration: 1500, onComplete: () => d.destroy() });
-                her.y = L.y + 2 + Math.round(Math.sin(s.time.now / 500));
-            } });
+            const stand = L.tubX + H.stand, clip = this.tubClip;
+            her.setFlipX(stand < her.x);
+            s.pose('run', 0.6);
+            await w.tween({ targets: her, x: stand, duration: Math.abs(stand - her.x) * 9 + 40 });
+            her.setFlipX(false);
+            s.pose('stand');
+            her.body.reset(stand, L.y);
+            const play = async (name, fps, splash) => {
+                const [a, b] = H.clips[name];
+                for (let i = a; i <= b; i++) {
+                    clip.setFrame(i);
+                    if (i - a === splash) sfx.at(L.tubX, L.y).splashSmall();
+                    await w.wait(1000 / fps);
+                }
+            };
+            clip.setFrame(H.clips.in[0]).setVisible(true);
+            her.setVisible(false);
+            await play('in', T.inFps, T.splashIn);
             // (Any key, after a moment: `soaking` is read each frame, in updateLido.)
+            const t0 = s.time.now, [a, b] = H.clips.soak;
             this.soaking = { from: t0 + 1800, out: false };
-            for (let at = 0; !this.soaking.out && s.time.now - t0 < 12000; await w.wait(60)) {
-                if (s.time.now < at) continue;
-                at = s.time.now + 1100;
-                sfx.bubbles(1.3);
+            this.steamFrom = t0;
+            let bubbles = 0;
+            while (!this.soaking.out && s.time.now - t0 < T.soakMs) {
+                for (let i = a; i <= b && !this.soaking.out; i++) {
+                    clip.setFrame(i);
+                    if (s.time.now >= bubbles) { sfx.at(L.tubX, L.y).bubbles(1.3); bubbles = s.time.now + 1100; }
+                    await w.wait(1000 / T.soakFps);
+                }
+                clip.setFrame(a);
+                for (const end = s.time.now + T.soakHold; s.time.now < end && !this.soaking.out;) await w.wait(60);
             }
             this.soaking = null;
-            steam.remove();
-            her.setDepth(back.depth);
-            s.pose('rise');
-            sfx.splashSmall();
-            await w.tween({ targets: her, y: L.y - 34, duration: 220, ease: 'Quad.easeOut' });
-            s.pose('fall');
-            await w.tween({ targets: her, x: back.x, y: L.y, duration: 220, ease: 'Quad.easeIn' });
-            her.body.enable = true;
-            her.body.reset(her.x, L.y);
+            this.steamFrom = null;
+            await play('out', T.outFps, T.splashOut);
+            // (Out she walks down the steps facing forward: she stands at their foot facing that way, the user, 2026-12-05.)
+            her.setFlipX(H.outFacing === 'left');
+            her.setVisible(true);
+            clip.setVisible(false);
+            her.body.reset(stand, L.y);
             s.pose('stand');
+            this.tubSoak = false;
             w.secretFound('sec_hottub');
         });
         return true;
+    },
+
+    // The steam off the tub while she soaks, as the funnel's smoke is drawn (many small soft circles, each with its own
+    // age and way up; `HOT_TUB.steam`): over the water, thinning as it rises; it dies away by itself once she is out.
+    drawSteam(time) {
+        const g = this.steamG.clear(), S = HOT_TUB.steam, L = this.L;
+        if (this.steamFrom == null && !(this.steamTo > time)) return;
+        if (this.steamFrom != null) this.steamTo = time + S.lifeMs;
+        const rnd = n => ((Math.sin(n * 12.9898 + 78.233) * 43758.5453) % 1 + 1) % 1;
+        const water = L.y - 34, fade = this.steamFrom != null ? 1 : Math.max(0, (this.steamTo - time) / S.lifeMs);
+        for (let i = 0; i < S.puffs; i++) {
+            const f = (i / S.puffs + rnd(i) * 0.5 + time / S.lifeMs) % 1;
+            const side = rnd(i + 0.25) * 2 - 1;
+            const x = L.tubX + side * 18 + Math.sin(time / 400 + i * 1.7) * (0.5 + f * S.drift);
+            const y = water - S.rise * f;
+            const r = S.r0 + f * S.grow;
+            const al = S.alpha * fade * (1 - f) * Math.min(1, f / 0.1);
+            if (al > 0.02) g.fillStyle(i % 3 ? 0xffffff : 0xdfe6ea, al).fillCircle(x, y, r);
+        }
     },
 };

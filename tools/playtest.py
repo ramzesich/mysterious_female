@@ -4935,9 +4935,9 @@ def scenario_region6(b):
     b.teleport(L["tubX"] - 10, D11)
     wait(0.5)
     b.tap("e")
-    wait(2.4)
+    # (Her own clips since 2026-12-05: a key counts once she has soaked a moment, `soaking.from`; region6.tub has the rest.)
+    ok &= check(wait_js(b, f"{W}.story.soaking && {S}.time.now > {W}.story.soaking.from", 6), "E at the hot tub: she gets in", b.state())
     b.shot("region6-hottub")
-    ok &= check(b.state()["mode"] == "scripted", "E at the hot tub: she gets in", b.state())
     b.tap("space")
     ok &= check(wait_js(b, f"{S}.mode === 'play'", 4) and "sec_hottub" in save_list(b, "seen"), "and out again at a key")
     # The second pool; the attendant's hut on its aft rim.
@@ -9342,6 +9342,40 @@ def scenario_region6__swim(b):
     ok &= check(wait_js(b, f"{S}.mode === 'play'", 1) and js(b, f"{S}.swimUp") == 0, "a jump takes her out of the water from upright too", b.state())
     ok &= check(wait_js(b, f"{S}.mode === 'swim'", 2) and js(b, f"{anim}") == "her-swim" and js(b, f"{S}.swimUp") == 0,
                 "and back in it she is in her stroke", (b.state(), js(b, f"{anim}")))
+    return ok
+
+
+def scenario_region6__tub(b):
+    """The hot tub after near-catch 5 (the secrets' refinement 15, the user, 2026-12-05): its water bubbles all the while;
+    E, she goes to the foot of its steps, her own clip in (her own picture hidden), her soak with the steam, out on a
+    key after a moment, down the steps to where she began, and the chime."""
+    S, W = "window.__ship", "window.__ship.world"
+    b.open("?reset&play&at=pool&did=bb5")
+    wait(0.4)
+    L = js(b, f"{W}.data.lido")
+    st = f"{W}.story"
+    f0 = js(b, f"{st}.tubWater.frame.name")
+    wait(0.5)
+    ok = check(js(b, f"{st}.tubWater.visible") and js(b, f"{st}.tubWater.frame.name") != f0, "the tub's water bubbles", f0)
+    b.teleport(L["tubX"] - 20, D11)
+    wait(0.3)
+    # (It pulses where E would act, by its water's own frames: the user, "Why the bath isn't pulsing?")
+    hl = js(b, f"JSON.stringify({S}.highlight.state())")
+    ok &= check("thing:sec_hottub" in hl and not js(b, f"{st}.tubWater.frame.name").endswith("-w20"), "at the tub it pulses, its bubbling water too", hl)
+    b.tap("e")
+    ok &= check(wait_js(b, f"{st}.tubClip.visible && !{S}.player.visible", 3), "E: she goes to its steps, her own clip in, her picture hidden")
+    ok &= check(wait_js(b, f"{st}.soaking && {st}.steamFrom != null", 4), "in, she soaks; the steam rises")
+    b.shot("region6-tub")
+    wait(2.0)
+    ok &= check("sec_hottub" not in save_list(b, "seen"), "no chime while she soaks")
+    b.tap("right")
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && {S}.player.visible && !{st}.tubClip.visible", 4) and "sec_hottub" in save_list(b, "seen"),
+                "a key: out and down the steps, where she began; the chime")
+    ok &= check(abs(b.state()["x"] - (L["tubX"] + js(b, f"{st}.tubMeta.stand"))) < 1 and b.state()["y"] == D11 and js(b, f"{S}.player.flipX"),
+                "she stands at the steps' foot, facing forward as she walked down them", b.state())
+    b.teleport(L["tubX"] - 80, D11)
+    ok &= check(wait_js(b, f"{st}.tubWater.frame.name.endsWith('-w20') && !{S}.highlight.state().length", 3),
+                "away from it, its water washed again as the tub, bubbling on", js(b, f"{st}.tubWater.frame.name"))
     return ok
 
 

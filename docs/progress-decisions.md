@@ -8069,3 +8069,27 @@ The user: "We're moving forward with the plan that the Design session added/exte
   has nothing more there (`until: 'seen:sec_chess'`, a new kind of condition in the world).
 - region6 checks the order (the pawn on 4 and the king falling before the chime, the king lying with it, nothing on a
   second E); region6, highlight, boot pass; check_overlaps lists nothing. PixelLab: 26 (24 the pieces, 2 the fall).
+
+### 2026-12-05: the secrets' refinements, 15, the hot tub (the Refinement session, `refine`)
+
+- The user: "Her animation; the hot tub's animation". Shown as it was (she hopped onto the rim, stood on the water, sank
+  straight down facing us; the water still; steam as white squares), a plan of five parts was approved ("Let's go like
+  this, ok"): up the steps, over the rim and in; a soak loop, her arm along the rim; out the same way; the water bubbling;
+  the steam drawn as the funnel's smoke.
+- Her clips: PixMiniMax on a green copy of the game's own spot, cut by colour, set to her sheet's colours: in (try 1 of
+  two), soak (try 2 of two, a loop: her head back against the rim, a smile). Out: try 2 of two went down the steps
+  backwards; the user: "can we try rotating her and walking down": its first seven frames (up onto the rim), then a clip
+  of its own from there to her stand facing forward (try 3 of four; the generator recoloured the green set in many frames
+  of the other three, which could not be cut). She is free facing forward.
+- The water: one loop of the game's own tub (try 1 of two), only the water and its bubbles kept. The user: "the water
+  bubbles/foam has to obscure the back rim": two redraws with foam heaped over it were "a foam bath" ("First takes were
+  better, just had the layering issue with the rim"): the fault was the cut, which had kept the water's pixels only;
+  now the loop's bubbles go over the back rim's dark edge where it drew them. On deck 11 only; deck 12's tub is the same
+  picture and keeps its still water.
+- The pulse (the user: "Why the bath isn't pulsing?"): the water, a picture of the whole tub over the map's, hid the
+  tub's own; its frames now come washed (`<n>-w20`) and in full colours (`<n>`, worked out of the wash pixel for pixel from
+  the map's pair), and highlight pulses it as a washed map piece.
+- In the game (`hotTub`, `drawSteam` in src/world/lido.js; `HOT_TUB` in the config): she goes to the steps' foot; in at 10
+  frames a second with a splash; the soak loop at 5 with a rest of 0.8 s, the bubbles' sound, the steam; any key after
+  1.8 s (or 12 s) and out at 10; the chime as she stands. region6.tub checks it all; region6.tub, highlight pass.
+  PixelLab: 30 (10 of them the foam redraws turned down).
