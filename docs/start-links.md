@@ -78,7 +78,8 @@ new one added there should be added here too.
 | `nook`: inside the reading nook, open (its armchair: all fourteen books; its frame: her armchair at home) | <http://localhost:8000/?play&at=nook&did=books_all,nook> |
 | `theatre`: the Stardust Lounge | <http://localhost:8000/?play&at=theatre&cards=all> |
 | `promenade`: outside, on the promenade | <http://localhost:8000/?play&at=promenade&cards=all> |
-| `popcorn6`: deck 6, in the theatre's stalls, 4.5 m forward of the man with the popcorn tub (walk aft: his spill, 1) | <http://localhost:8000/?play&at=popcorn6> |
+| `popcorn6`: deck 6, in the theatre's stalls, 4.5 m forward of the woman with the popcorn tub (walk aft: her spill, 1; the man is on the balcony since 2026-12-05) | <http://localhost:8000/?play&at=popcorn6> |
+| `popcorn7`: deck 7, the aft lobby, 4 m forward of the Stardust balcony's first seat and the man with the popcorn tub in it (walk aft: his spill, 1; the popsicle seller, 211.5 to 217.1 m, 10f; the dropped popsicle, 219.9 m, 1; the rolling cup, 234.5 to 238 m, 25a/25b) | <http://localhost:8000/?play&at=popcorn7> |
 | `light6`: deck 6, by the stage door, forward of the stage's swinging light (walk aft under it as it swings: 12a from in front of it, 12b at her back; it swings once near-catch 3 is done, `did=bb3`) | <http://localhost:8000/?play&at=light6&did=bb3> |
 | `maid6`: deck 6, by the maid's cabin's open door (E in; her plant on the windowsill, 12) | <http://localhost:8000/?play&at=maid6> |
 | `guitar6`: deck 6, the Windjammer, 5 m forward of the blues guitarist (walk aft: his solo's blast every 6 s, 31; his cable aft of him, 30; his audience) | <http://localhost:8000/?play&at=guitar6> |
@@ -119,7 +120,7 @@ new one added there should be added here too.
 | `home`: the corridor, a few doors from cabin 8206 | <http://localhost:8000/?play&at=home&cards=all> |
 | `occupied8`: outside, on the balcony aft of the sunbather's (hold ← and press Space at the partition: she sees him from the rail and goes back, 24, no tangerine on her; `cards=all` for the grip socks) | <http://localhost:8000/?play&at=occupied8&cards=all> |
 | `easel8`: outside, on deck 8's first balcony, the forward end of its row: the painting on its easel just forward of her (E opens it, the sturgeon; `cards=all` for the grip socks, to climb at the aft partition) | <http://localhost:8000/?play&at=easel8&cards=all> |
-| `catwalk`: inside the lighting booth, on its catwalk over the stage, a few steps short of the railing's end, where the words are scratched into the handrail (E there) | <http://localhost:8000/?play&at=catwalk> |
+| `catwalk`: inside the lighting booth (its door at the Stardust balcony's aft end, 241.65 m, since 2026-12-05), on its catwalk over the stage, a few steps short of the railing's end, where the words are scratched into the handrail (E there) | <http://localhost:8000/?play&at=catwalk> |
 | `mask10`: outside, deck 10's first balcony, aft of its long lounger (his sleep mask on it after the table scene, 14) | <http://localhost:8000/?play&at=mask10&did=table> |
 
 ## Deck 9

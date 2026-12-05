@@ -2785,12 +2785,12 @@ def scenario_region2__fill(b):
     # (The jogger held at the far end of his loop: the promenade's cases are the deckhand's and the reader's.)
     b.eval(f"(j => {{ if (j) j.pausedUntil = 1e12; }})({W}.people.list.find(p => p.who === 'jogger'))")
 
-    def at(m, route="inside"):
+    def at(m, route="inside", y=D6):
         b.eval(f"{S}.lastMishap = null")
-        b.teleport(exact_x(m), D6, route)
+        b.teleport(exact_x(m), y, route)
         if abs(her(b)["x"] - exact_x(m)) > 4:          # (once more if a respawn's last moment took her back)
             wait(1.0)
-            b.teleport(exact_x(m), D6, route)
+            b.teleport(exact_x(m), y, route)
         # (Not cleared after the move: the stool can meet her in the first moments.)
         b.wait_for(f"{S}.mode === 'play' || {S}.lastMishap", timeout=30)
 
@@ -2854,8 +2854,9 @@ def scenario_region2__fill(b):
     ok &= check(hit == "32", "the Library's cleaner's dust: a fit of coughing (32)", (hit, her(b)))
     back()
     # 22, 61: the stool and the cup roll into her standing in their lanes (25a/25b).
-    for name, m in (("the step stool", 171.0), ("the cup", 222.75)):
-        at(m)
+    # (And the same cup on the Stardust balcony, deck 7, 234.5 to 238 m: the user, 2026-12-05.)
+    for name, m, y in (("the step stool", 171.0, D6), ("the cup", 222.75, D6), ("the balcony's cup", 236.25, D7)):
+        at(m, y=y)
         hit = stand(7)
         ok &= check(hit in ("25a", "25b"), f"{name} rolls into her: 25a/25b", (hit, her(b)))
         back()
@@ -5972,11 +5973,13 @@ def scenario_eaters(b):
         done = wait_js(b, f"!{P}.eating", 12)
         ok &= check(took and done and b.eval(f"{S}.lastMishap") is None, f"{label}: takes the tangerine and eats it", (took, done))
         b.eval(f"{P}.waitUntil = 0")
-    for mid, label in (("haz_assistant_6", "the library assistant"), ("haz_usher_6", "the usher")):
+    # (And deck 7's popsicle seller, row 91, 2026-12-05.)
+    for mid, label, deck in (("haz_assistant_6", "the library assistant", D6), ("haz_usher_6", "the usher", D6),
+                             ("haz_seller_7", "the popsicle seller", D7)):
         P = f"{mv(mid)}.people[0]"
         b.eval(f"(p => {{ p.waitUntil = 1e12; p.lookUntil = 0; }})({P})")
         x = b.eval(f"{P}.x")
-        b.teleport(x - 60, D6)
+        b.teleport(x - 60, deck)
         wait(0.3)
         b.eval(f"{S}.save.tangerines = 3; {S}.refreshHud(); {S}.player.setFlipX(false); {S}.lastMishap = null")
         b.tap("f")
@@ -7737,6 +7740,74 @@ def scenario_mishaps__robe(b):
     return ok
 
 
+def scenario_mishaps__seller(b):
+    """Deck 7's popsicle seller on the Stardust balcony (row 91, 2026-12-05): walking his round he is in her way, in his
+    colours; run into, she bounces off (10f); a hop over him is clear; at a stop, his back to us, he is out of her way."""
+    b.open("?play&at=popcorn7")
+    Q = f"{MS}.world.movers.find(m => m.def?.id === 'haz_seller_7')"
+    P = f"{Q}.people[0]"
+    # (Held still in the middle of his round, facing forward, between his stops.)
+    mid = b.eval(f"({Q}.def.x0 + {Q}.def.x1) / 2")
+    b.eval(f"(p => {{ p.x = {mid}; p.waitUntil = 1e12; p.lookUntil = 0; }})({P})")
+    x = b.eval(f"{P}.x")
+    b.teleport(x - 110, D7)
+    wait(1.2)
+    got = b.eval(f"(p => [p.blocking, p.washK ?? 0, !!p.meta.back])({P})")
+    ok = check(got == [True, 0, True], "walking his round he is in her way, in his colours, with a back view", got)
+
+    def into():
+        b.teleport(x - 110, D7)
+        wait(1.2)
+        b.key("right", True)
+        wait_js(b, f"!!{MS}.lastMishap", 3)
+        b.key("right", False)
+    ok &= both(b, "into the popsicle seller", into, "10f", "^gag-cart-bounce")
+    b.teleport(x - 110, D7)
+    wait(1.2)
+    b.eval(f"{MS}.lastMishap = null")
+    why = walk_to(b, 7, (x - 480) / 48 + 1.6, hops=[(x - 480 - 54) / 48], limit=8)
+    ok &= check(why == "" and b.eval(f"!{MS}.lastMishap"), "a hop over him: past", (why, b.eval(f"{MS}.lastMishap")))
+    # At a stop, the popsicle held out to the guest: his back to us, out of her way, and she walks through.
+    b.eval(f"(p => {{ p.waitUntil = 0; }})({P})")
+    stopped = wait_js(b, f"{P}.lookUntil > {MS}.time.now", 20)
+    clip = b.eval(f"{P}.sprite.anims.currentAnim?.key ?? ''")
+    ok &= check(stopped and "seller" in clip and "hand" in clip and not b.eval(f"{P}.blocking"),
+                "at a stop: the popsicle held out, his back to us, out of her way", (stopped, clip, b.eval(f"{P}.blocking")))
+    return ok
+
+
+def scenario_mishaps__popsicle(b):
+    """Deck 7's dropped popsicle (row 92, 2026-12-05): lime, in its lime melt between the little girl's seat and the next
+    (219.625 to 220.125 m), the swan's puddle's code: standing on it is nothing; run onto, a slip (1), none on her or two;
+    a hop over it is clear."""
+    b.open("?play&at=popcorn7")
+    Q = f"{MS}.world.movers.find(m => m.def?.id === 'haz_seller_7')"
+    # (The seller held at his forward stop, out of the way.)
+    b.eval(f"(q => {{ const p = q.people[0]; p.x = q.def.x0; p.waitUntil = 1e12; p.lookUntil = 0; }})({Q})")
+    pop = f"{MS}.world.movers.find(m => m.def?.id === 'haz_popsicle_7')"
+    b.teleport(exact_x(218.6), D7)
+    wait(0.4)
+    got = b.eval(f"(m => [m.pic?.frame.name, m.pic?.visible, m.pic?.alpha, m.g.alpha])({pop})")
+    ok = check(got == ["popsicle-lying", True, 1, 1], "the popsicle lies in its melt", got)
+    b.teleport(exact_x(219.875), D7)
+    wait(0.6)
+    ok &= check(b.state()["mode"] == "play" and b.eval(f"!{MS}.lastMishap"), "standing on it is nothing", b.state())
+
+    def onto():
+        b.teleport(exact_x(218.3), D7)
+        wait(0.3)
+        b.key("right", True)
+        wait(0.9)
+        b.key("right", False)
+    ok &= both(b, "run onto the dropped popsicle (1)", onto, "1", None)
+    b.teleport(exact_x(218.3), D7)
+    wait(0.3)
+    b.eval(f"{MS}.lastMishap = null")
+    why = walk_to(b, 7, 221.3, hops=[219.875 - 44 / 48], limit=10)
+    ok &= check(why == "" and b.eval(f"!{MS}.lastMishap"), "a hop over it: past", (why, b.eval(f"{MS}.lastMishap")))
+    return ok
+
+
 def scenario_mishaps__jogger(b):
     """The jogger on the promenade (deck 6): 9a she runs into him head-on, 9b he runs into her front, 9c
     into her back, 9d she runs into his back."""
@@ -7939,18 +8010,7 @@ def scenario_mishaps__stretches(b):
     opened = wait_js(b, f"{DN}.busy", 4)
     b.key("left", False)
     ok &= check(opened, "his tray's clatter opens his door")
-    # (The second round, §7f 11, 13, 15.) The Stardust balcony's lamp, swinging once near-catch 3 has been: under it she
-    # is struck (12a or 12b by her side), none on her and two.
-    LA = f"{W}.movers.find(m => m.def?.id === 'haz_light_7')"
-    for n in (0, 2):
-        b.open("?play&reset&did=bb3")
-        b.eval(f"{MS}.save.tangerines = {n}; {MS}.refreshHud(); {MS}.lastMishap = null; {MS}.safeUntil = 0")
-        b.eval(WATCH)
-        at(b.eval(f"{LA}.def.x"), D7, True)
-        hit = wait_js(b, f"['12a', '12b'].includes({MS}.lastMishap?.id)", 8)
-        back = wait_js(b, f"{MS}.mode === 'play' && window.__respawns > 0", 15)
-        ok &= check(hit and back and b.state()["tangerines"] == n, f"the balcony's lamp, {n} on her: struck (12a/12b), her checkpoint",
-                    (b.eval(f"{MS}.lastMishap?.id"), b.state()))
+    # (The second round, §7f 11, 15; 13, the Stardust balcony's lamp, taken out 2026-12-05.)
     # The Photo Gallery's three browsers: in the gallery, shuffling, in her way.
     b.open("?play&reset")
     at(exact_x(149.0), D6, False)
@@ -8079,17 +8139,17 @@ def scenario_mishaps__stretches(b):
 def scenario_mishaps__popcorn(b):
     """The theatre's popcorn (part 11's item 12, 2026-11-27): the man with the tub tips it (his clip, the tell), it lies
     on the aisle's floor ahead of him; standing on it or a running jump over it is nothing; running onto it, 1 (the built
-    fall), none on her or two."""
+    fall), none on her or two. (On the Stardust balcony's first seat since 2026-12-05, deck 7, 204.2 m.)"""
     ok = True
-    PC = f"{MS}.world.movers.find(m => m.popcorn)"
-    b.open("?play&reset&at=popcorn6")
+    PC = f"{MS}.world.movers.find(m => m.def?.id === 'haz_popcorn')"
+    b.open("?play&reset&at=popcorn7")
     x, half = js(b, f"{PC}.def.x"), js(b, f"{PC}.def.half")
     y = b.state()["y"]
     spill = lambda: js(b, f"(m => {{ m.state = 'idle'; m.at = 0; }})({PC})")
-    spill()
-    wait(0.3)
-    ok &= check(js(b, f"[{PC}.state, {MS}.world.people.byId.amb_audience_3.state]") == ["tell", "acting"],
-                "he tips his tub: the tell", js(b, f"{PC}.state"))
+    # (His first tip a second after she is near, `POPCORN.first`: the user, 2026-12-05.)
+    told = wait_js(b, f"{PC}.state === 'tell'", 2.5)
+    ok &= check(told and js(b, f"{MS}.world.people.byId.amb_audience_3.state") == "acting",
+                "he tips his tub a second after she is near: the tell", js(b, f"{PC}.state"))
     ok &= check(wait_js(b, f"{PC}.state === 'spilled'", 3) and js(b, f"{PC}.lying.visible")
                 and js(b, f"{MS}.world.people.byId.amb_audience_3.state") == "idle",
                 "then the popcorn lies on the floor, he back in his seat")
@@ -8873,14 +8933,14 @@ def scenario_loads__pills(b):
     why = walk_to(b, 4, (fx + 4 - 480) / 48, hops=[(cart - 480) / 48 + ONTO, 213.62], waits=[(214.3, hurry, 20), (191.0, board, 10)], limit=80)
     ok &= check(why == "" and carrying(b) == "pills", "along deck 4 to the aft stairs: away from the vacuum, onto the cart and off it, the housekeeper let in, the skateboard hopped, the discharge waited out", why)
     ok &= check(stairs_to(b, 6, at=fx, limit=14) and carrying(b) == "pills", "up the aft stairs, two flights", her(b))
-    pop = f"{S}.world.movers.find(m => m.popcorn)"
     lamp = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_light')"
     # (The lamp crossing its middle on its way forward: as she comes under its place it hangs high at its forward end,
     # behind her, and she is over the hatch and down before it is back.)
     swing = f"(l => {{ const ph = (({S}.time.now - l.t0 - 900) / (l.def.period * 1000)) % 1; return l.t0 !== null && ph > 0.22 && ph < 0.3; }})({lamp})"
     hatch = b.eval(f"{S}.world.data.trapdoor.x")
     # (Deck 6's fill, 2026-12-02: the cup rolling in the aisle hopped as it comes (the plan's "the pills hop it as it comes",
-    # as the wheel's), the second popcorn guest's waited out as the first; the usher turns her back to the load.)
+    # as the wheel's), the second popcorn guest's waited out as the first was (he is on the balcony since 2026-12-05);
+    # the usher turns her back to the load.)
     pop2 = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_popcorn2')"
     cup = f"{S}.world.movers.find(m => m.def && m.def.id === 'haz_cup_6')"
     # (The cup is hopped as it comes at her: short of its lane she waits until it rolls toward her from its aft half, so
@@ -8889,12 +8949,12 @@ def scenario_loads__pills(b):
     # `docs/part-11-round-3/deck6/m2_pills_phases.py`.)
     coming = f"(c => Math.sin(c.phase) < 0 && Math.cos(c.phase) < 0)({cup})"
     # (A popcorn guest is passed once he is idle with his next tip 2 s off or more: idle alone was also true just before
-    # his tip, which then poured on her past him, now and then (his first tip comes 3 to 9 s after she is near). Found
+    # his tip, which then poured on her past him, now and then (the first tip comes 1 s after she is near). Found
     # running M2's check with the cup at each place of its round.)
     clear = lambda m: f"(p => p.state === 'idle' && p.at - {S}.time.now > 2000)({m})"
-    why = walk_to(b, 6, 248.0, hops=[(hatch - 480) / 48 - OVER], waits=[(219.8, coming, 12), (225.9, clear(pop), 30), (231.9, clear(pop2), 30),
+    why = walk_to(b, 6, 248.0, hops=[(hatch - 480) / 48 - OVER], waits=[(219.8, coming, 12), (231.9, clear(pop2), 30),
                                                                          (243.6, swing, 12)], live_hops=[(f"{cup}.x", 56)], limit=90)
-    ok &= check(why == "" and carrying(b) == "pills", "along deck 6 to the stage manager: the popcorns waited out, the cup hopped as it comes, the lamp's swing waited for, the open hatch hopped", why)
+    ok &= check(why == "" and carrying(b) == "pills", "along deck 6 to the stage manager: the popcorn waited out, the cup hopped as it comes, the lamp's swing waited for, the open hatch hopped", why)
     b.tap("e")
     end = now() + 14
     while now() < end and "ent" not in save_list(b, "cards"):

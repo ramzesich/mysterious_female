@@ -2330,3 +2330,80 @@ the game (`r90_slot.py`, `r90-slot.png`): the pulse takes the certificate, E, a 
 under it she covers most of it (said; not changed). `boot`, `highlight` pass. The counts in GAME_DESIGN.md, population.md
 §2.4, secrets-review.md and plan-the-rest's U2 made six. The user: "Approved".
 
+### 91: the balcony rearranged first (2026-12-05, the Implementation session, branch `fill-ship`)
+
+Asked the seller's look, the user turned first to the place: "I think that having a light room with a catwalk which is
+not above the stage makes zero sense. We need to move the door forward, and shift the chair rows back so that there won't
+be any empty space". The stage is at the balcony's aft end; the booth's door was at its forward end (206.1 m, the room
+204.9 to 214.9, its catwalk over deck 6's stalls). Read in the theatre's words (forward: to the stage; back: to the house)
+and said back so. "Let's make a rough before the actual changes": `docs/part-11-round-3/deck7/r91_rough.py` (the game's
+own balcony changed in the page: the door, its plate and reader, the seats and sitters moved; the room's picture laid at
+its new place over deck 6 opened). Of the first rough (the door at 242.6 m): "Let's remove one seat row and move the door to
+the left one row". The second (`r91-rough.png`, `-aft.png`, `-cut.png`): "Yes".
+
+Built: the room's door at 241.65 m (`ROOMS` in `tools/population.py`; the room 240.4 to 250.4 m, its window over the
+stage's front, its catwalk over the stage); the balcony's seats 0.95 m apart from 204.2 m with none missing, each dealt as
+at its old place (`m0`: the deal's rules read it), so every sitter is the one approved, one forward of where it sat; old k
+39 (a white-haired man) taken out, the last seat (empty, her massage pad) at 240.3 m; the named sitters at 219.4 and
+231.76 m; `keep_pad` with its seat; the start place `catwalk` 341 px from the door, wherever it is. Found walking it: in a
+room only the deck's floor holds her, and deck 7 has none past the parapet (244 m): she fell onto the stage (`region3`
+caught it). A floor of the booth's own over the void (`plat_booth`, a room platform at its floor line, as the maid's
+bed); a tangerine thrown there fell through too: a platform at a room's floor line is a `floor`, and loose tangerines land
+on it on its route (`src/world/tangerine.js`). Checked (`r91_booth.py`, `r91-booth.png`): the sitters compared with the
+map's before (the same, one gone); walked with real keys to the booth's aft end, a hop, a tangerine resting on the
+catwalk, the engraving's E. `check_overlaps` 0; `boot`, `region3` (its look-out at the parapet), `throw`, `highlight`
+pass. The user: "Yes, approved". Next: the seller's look (asked: W crew as the usher, X an old-time vendor, Y a woman).
+
+### 91: the balcony's obstacles first (2026-12-05, the Implementation session, branch `fill-ship`)
+
+Asked to show the balcony's obstacles: only the second stage lamp (`haz_light_7`, 224.8 m, §7f 13), and since the
+rearrangement it hung over a sitter at the bottom of its swing (the seats it was placed over had moved). The user: "That
+particular lamp doesn't make any sense there. Let's remove it completely": out of `LIGHTS`, its `mishaps.stretches` case
+with it; row 93 (the lighting man, planned round it) left until its step. Shown deck 6's stalls with their reaches
+(`deck6-stalls-obstacles.png` in the session's temp): "Move the popcorn man from deck 6 here, put him at the first forward
+row": `amb_audience_3` and `haz_popcorn` at deck 7, 204.2 m; the first seat still dealt, its draw thrown away, his old
+seat on deck 6 (226.54 m) an empty seat with no draw: compared seat by seat in the map, only those two changed. The start
+places `popcorn7` (the lobby, 200 m) and `popcorn6` (now forward of the woman, 228.7 m). His timings asked; the user:
+"He has to start 1s after she comes 800px of him. Delay should be 6-9s. The woman timings should be the same":
+`POPCORN.first` [1000, 1000], `again` [6000, 9000] (shared by both; each keeps her own clip's pace). `mishaps.popcorn` waits
+for his own first tip now (a forced one met it at 1 s); `loads.pills` no longer waits on deck 6 for him. Then "the same
+rolling coke cup, somewhere in the aft part": a rough of its lane (234.5 to 238 m, as deck 6's 3.5 m), "yes";
+`haz_cup_7`, its case in `region2.fill` (standing in its lane: 25a). Checked from deck 6 below and from outside (nothing
+shows). `boot`, `mishaps.popcorn`, `mishaps.stretches`, `region2.fill`, `region3`, `loads.pills`, `throw`, `highlight`
+pass. Approved, one commit at the theatre's end. The user: the seller, the scoop and the lighting man go between the two
+(205.8 to 234.5 m).
+
+### 91: the popsicle seller (2026-12-05, the Implementation session, branch `fill-ship`)
+
+Committed the obstacles first (69910902, the user: "commit and let's proceed with the plan"). A rough of the three rows'
+places between the spill and the cup, stand-ins for the people (`r91_place_rough.py` in the session's temp): the seller's
+round between two seated guests (210.85, 216.54 m), the scoop in front of the little girl (219.4 m), the lighting man
+in front of an empty seat (227.0 m): "Great, the locations approved". His look: "X, but we already have cones in the
+game. Let him sell popsicles instead"; two pro tries (the drill officer's style), "B" (a moustache, a soda-fountain cap,
+red trim). His head about 14 px under his cap (`check_people --heads`). Clips by PixMiniMax as the usher's: his stop from
+his back view, a red popsicle raised (of two, B), **mirrored** so his hand reaches to the guest: composed first behind the
+guest he covered the man's face, so he stops 0.6 m on the stage side of each guest (211.45, 217.14 m), the popsicle in
+front of the face. His walk, pinned stand to stand, was "like a sleepwalker ... half of the walk just isn't generated"
+(one step out of standing and back): made again from his mid-stride frame to itself, 12 frames, each leg in turn (3.5 px
+a frame by his planted foot; 0.75 m/s at 10 a second). "Yes". Built: `haz_seller_7` (`QUEUES`, `browse`, `bounce`,
+`fed: 'turn'`, `lookClip: 'hand'`); his guests' seats held (`SELLER_SEATS`: the deal as it was, the map's seats compared,
+none changed). The people sheet passed 8,192 px tall: 32 a row (`COLS`). `mishaps.seller` (in her way in his colours, 10f,
+a hop clear, out of her way at a stop) and his case in `eaters` (his back turned); `boot`, `region3`, `throw`,
+`highlight` pass. Recorded in the game (`docs/part-11-round-3/deck7/r91_seller_built.py`, `r91-seller-built.gif`,
+`.png`). The user: "Approved". Next: 92, the dropped scoop (219.4 m).
+
+### 92: the dropped popsicle (2026-12-05, the Implementation session, branch `fill-ship`)
+
+Committed 91 (e7fdcb45). The plan's "dropped scoop" with a seller of popsicles: asked what lies there, the user's "Z",
+a popsicle in a melt puddle. The popsicle is the seller's own, cut pixel for pixel from his `hand` clip's held frame (6 x
+11 px above his fist) and laid on its side by a quarter turn (`assets/source/things/tries/popsicle/`); the puddle the ice
+swan's (`Mop`, drawn on the floor's face) in the palette's reds, two strengths roughed in the game (`r92_rough.py` in the
+session's temp). The user: "Move it right, to be between her seat and the seat next to her" (219.875 m); "Let's make it
+lime colors, so it won't look like blood": the popsicle's reds to the palette's limes by shade (`91db69`, `cddf6c`,
+`1ebc73`, `239063`; its outline and stick kept), two lime puddles, "AF" (the paler). Built: `haz_popsicle_7` in `MOPS`
+(`still`), `Mop`'s `look` (`MELT`: water by default, lime), `thing` (a picture of the things atlas lying in it, faded with
+it) and `glints` (a 24 px puddle is too small for the swan's); `popsicle-lying` into the things atlas. `mishaps.popsicle`
+(it lies there; standing on it nothing; run onto, 1, none on her and two; a hop clear); `region1.fill` (the swan's) and
+`boot` pass. Checked from deck 6 below and from outside. The user: "Approved. Let's record everything, update the
+documents, merge to main and push". Next: 93, the lighting man (227.0 m; his reason the user's).
+

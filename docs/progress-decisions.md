@@ -8093,3 +8093,21 @@ The user: "We're moving forward with the plan that the Design session added/exte
   frames a second with a splash; the soak loop at 5 with a rest of 0.8 s, the bubbles' sound, the steam; any key after
   1.8 s (or 12 s) and out at 10; the chime as she stands. region6.tub checks it all; region6.tub, highlight pass.
   PixelLab: 30 (10 of them the foam redraws turned down).
+
+## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
+
+- The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its
+  aft end by the parapet (241.65 m), after two roughs; the seats closed up toward the entrance with their sitters, one
+  taken out; the named two, the massage pad and the start place `catwalk` with them. The booth has its own floor over the
+  void above the stage (`plat_booth`), which loose tangerines land on too. Approved. Next: the ice-cream seller's look.
+- The balcony's obstacles: the second stage lamp (`haz_light_7`) taken out (the user: it "doesn't make any sense
+  there"); the popcorn man from deck 6's stalls to the balcony's first seat (204.2 m), the deal kept; both popcorn
+  guests tip 1 s after she is near, then 6 to 9 s after each spill; the same rolling cup on the balcony, 234.5 to 238 m.
+  Approved. Next: rows 91 to 93 placed between the two (205.8 to 234.5 m), the seller's look first.
+- 91, the popsicle seller (the user: popsicles, not cones; try B): walks between two held guests on the balcony,
+  stops on the stage side of each with a popsicle held out (his stop mirrored so the hand reaches the guest); his walk
+  made again as a full cycle after "like a sleepwalker". The people sheet packed 32 a row (it passed 8,192 px).
+  Approved. Next: 92, the dropped scoop.
+- 92, the dropped popsicle: the seller's own popsicle laid on its side, in lime ("so it won't look like blood"), in a
+  pale lime melt drawn as the ice swan's puddle, between the little girl's seat and the next (219.875 m); a slip (1).
+  The puddle's code takes a colour and a picture lying in it now. Approved; merged to main. Next: 93, the lighting man.

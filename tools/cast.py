@@ -391,6 +391,10 @@ CAST = {
     # deck chair, the top of his paper fluttering in the gust.
     "assistant": ("", {"walk": 8, "shelve": 3.3}, {}),
     "usher": ("", {"walk": 8, "torch": 3.3}, {}),
+    # 91, the Stardust balcony's popsicle seller (2026-12-05, the user's "X" look with popsicles, try B of two:
+    # assets/source/people/seller-raw/README.md): his walk (a full cycle) and his stop, the popsicle held out to
+    # the guest, by hand as the usher's.
+    "seller": ("", {"walk": 10, "hand": 3.3}, {}),
     "walkher": ("", {"walk": 10, "bite": 6}, {}),
     "walkhim": ("", {"walk": 10, "bite": 6}, {}),
     "duster": ("", {"dust": 8, "shake": 6}, {}),

@@ -205,7 +205,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `rdr_entourage` | Deck 7, 74, the forward lobby's door into Entourage | Gold | The Officer's card |
 | `rdr_trunk_bliss` | Deck 6, 118 and deck 7, 118, the Bliss/Magnum's trunk's doors | Red | The Entertainment card |
 | `rdr_stagedoor` | Deck 6, 254, the stage door | Red | `room_dressing` |
-| `rdr_booth` | Deck 7, 206, the lighting booth | Red | `room_lighting` |
+| `rdr_booth` | Deck 7, 241.65 (206 till 2026-12-05), the lighting booth | Red | `room_lighting` |
 | `rdr_gate` | The promenade, 125, the lifeboat station's gate | Blue | The ladder to the boat walkway |
 | `rdr_balcabin` | Deck 9, 150, the balcony cabin's door | Green | `room_balcabin_9` |
 | `rdr_guest` | Deck 10, 235, the balcony guest's door | Green | `room_guest_10` |
@@ -264,7 +264,7 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | Hazard | Where | Scenarios | Gag | Sounds | Checked in |
 |---|---|---|---|---|---|
 | `haz_chips` (the slots' spills) | 7 | 1 | none: her slide, then the built fall (sit) | `slip` | `region3` |
-| `haz_popcorn` (the man with the tub's spills, 2026-11-27) | 6 | 1 | none: her slide, then the built fall (sit) | `popcornRustle`, `popcornSpill`, `slip` | `mishaps.popcorn` |
+| `haz_popcorn` (the man with the tub's spills, 2026-11-27; on the Stardust balcony since 2026-12-05) | 7 | 1 | none: her slide, then the built fall (sit) | `popcornRustle`, `popcornSpill`, `slip` | `mishaps.popcorn` |
 | The dog's lead (`haz_dog_4`) | 4 | 2 | the built fall, then the dog's lick | `bark` | `deck4` |
 | Room-service trays (`haz_trays_*`; the Seven Seas' `haz_trays_5a` to `5c` until the lunch, §7f) | 5, 8, 10 | 3 | her ride on a tray | `crash` | `region6`, `region7`, `mishaps.things`, `mishaps.stretches` |
 | The papers (`haz_papers_5`, `5b`) | 5 | 4a, 4b | her leg up behind (belly) / in front (bottom) | `paperSlide` | `deck4`, `pocket` |
@@ -473,7 +473,7 @@ leaving the frame (a wink, no trigger).
 |---|---|---|---|---|
 | 205.3 | `cp_foyer` | The foyer's burgundy padded door | Checkpoint | Built |
 | 206-240 | decor | Rows of seats (built); `amb_audience` three seated | | |
-| 226.54 | `haz_popcorn` | The man with the popcorn tub (`amb_audience_3`) tips it (part 11, §7f 12, 2026-11-27) | `random(8-14 s)`: his tub tips 1 s with a rustle (the tell), the popcorn pours and lies 17 to 79 px ahead of him for 4 s: a slip ("Slipped"), her slide first | His clip `tip`, generated; `assets/source/people/aud_popcorn-raw/tip/` |
+| ~~226.54~~ | `haz_popcorn` | **On the Stardust balcony's first seat since 2026-12-05 (deck 7, below); his seat here empty.** The man with the popcorn tub (`amb_audience_3`) tips it (part 11, §7f 12, 2026-11-27) | `random(8-14 s)`: his tub tips 1 s with a rustle (the tell), the popcorn pours and lies 17 to 79 px ahead of him for 4 s: a slip ("Slipped"), her slide first | His clip `tip`, generated; `assets/source/people/aud_popcorn-raw/tip/` |
 | 242 | `haz_pit` | The orchestra pit in front of the stage (not built: the rival goes down the stage's hatch) | A one-deck drop for the rival only (she can hop it) | Drawn |
 | 244-254 | `haz_lights` | The stage lights, swinging after `bb_3` (as built: one, at 245.9 over the drum kit since 2026-11-19, the user's swap with the stage manager; a generated lantern since 2026-11-24, let down by the rival's weight on it in `bb_3`) | `timed(4, 1.2, 244-254)` over the stage, two lights alternating; contact "Bonked" | Drawn |
 | 246 | `npc_stagemanager` | The stage manager (as built: at 248.5, aft of centre stage, turned to his dancers, his back to the cat, since 2026-11-24: the user, "switch places: the stage manager and the dancers"; turned to the hole after `bb_3`) | `static`; sneezes every 5 s from his first sneeze in `bb_3` (not before: the user); bubble (a pill bottle) after `bb_3`; E with the pills: `item_card_ent` (`scn_card_ent`); 20 px forward once the stage is cleared for her bow (`stage_clear`, the user, 2026-12-05) | Sneeze, flap, talk |
@@ -548,8 +548,13 @@ she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 206 | `rdr_booth` + `room_lighting` | The lighting booth (red): the console, a window on the stage, a door onto the catwalk over the stage (244-254 at ceiling height), `slot_lighting` at its end, the hatch Bumbot vanished through (decor) | `room` | Drawn by hand |
-| 210-240 | `amb_balcony_seats` | Two seated | | |
+| 241.65 | `rdr_booth` + `room_lighting` | The lighting booth (red), its door at the balcony's aft end by the parapet since 2026-12-05 (the user: a catwalk "not above the stage makes zero sense"; at 206 till then): the room 240.4-250.4, the console, a window on the stage's front, the catwalk over the stage (its own floor there, `plat_booth`), `slot_lighting` at its end, the hatch Bumbot vanished through (decor) | `room` | Drawn by hand |
+| 204.2 | `haz_popcorn` | The man with the popcorn tub (`amb_audience_3`) in the first seat (from deck 6's stalls, 2026-12-05, the user: "put him at the first forward row"; the seat still dealt, its draw thrown away): his tub tips 1 s after she is within 800 px, then 6 to 9 s after each spill is gone (`POPCORN.first`, `again`, as the woman's on deck 6); the spill lies 204.5 to 205.8 m, a slip (1) | `Popcorn` | Built |
+| 211.45-217.14 | `haz_seller_7` | The popsicle seller (row 91, 2026-12-05): an old-time vendor in a white jacket and cap, a tray of popsicles on a strap; walks between two seated guests (210.85, 216.54 m: their seats held, `SELLER_SEATS`) at 0.75 m/s and stops 0.6 m on the stage side of each, his back to us, a popsicle held out (`hand`) 2.6 s; walking, he bounces her (10f), a hop clears him; hands full, at a tangerine he turns his back | `QUEUES` `browse`, `bounce`, `fed: 'turn'` | Built |
+| 219.625-220.125 | `haz_popsicle_7` | A popsicle dropped from the seller's tray (row 92, 2026-12-05), between the little girl's seat and the next: the seller's own popsicle laid on its side in lime (`popsicle-lying`, the things atlas), in a melt puddle drawn as the ice swan's in the palette's limes (`Mop`'s `look: 'lime'`, `thing`, `glints`); wet for good (`still`): run onto, a slip (1), standing or hopped nothing | `MOPS` | Built |
+| 234.5-238 | `haz_cup_7` | The rolling cup, as deck 6's (2026-12-05, the user: "the same rolling coke cup, somewhere in the aft part"): 2 m short of the massage pad's seat, 3.4 m of the booth's door; 25a/25b | `ROLLERS` | Built |
+| ~~224.8~~ | ~~`haz_light_7`~~ | The second lamp of the stage's rig (§7f 13), taken out 2026-12-05 (the user: "doesn't make any sense there") | | |
+| 204-240.3 | `amb_balcony_seats` | The seats, 0.95 m apart, closed up toward the entrance (2026-12-05: none missing at 206 m, one taken out by the new door; the last, with her massage pad, 240.3); the named two at 219.4 and 231.76 | | |
 | 243.5 | `look_stardust` | Look-out 1 at the rail: still half a second, the camera eases to the stage from above (built 2026-11-23) | `LOOKOUTS` | |
 | 244-254 | the rail | The railing over the stage: hop it and drop onto the stage (built); both decks stay open as she falls (the look-out's `drop`) | | |
 

@@ -605,25 +605,32 @@ export class Popcorn {
 // The cleaner's wet floor (population: `haz_mop`; part 11's third round, 18; the user, 2026-11-29: the tell her own
 // mopping): by turns the cleaner turns round and mops the strip behind her, it shines wet, and it dries (`MOP`). Run
 // onto wet, "Slipped!", as on the casino's chips: standing on it or hopping it is nothing. The puddle is drawn as the
-// pool deck's (`WetPatch.drawPuddle`: on the floor's face, a darker rim, glints).
+// pool deck's (`WetPatch.drawPuddle`: on the floor's face, a darker rim, glints). `look`: its colours (`MELT`; water by
+// default); `thing`: a picture of the things atlas lying in it (deck 7's dropped popsicle, row 92, 2026-12-05: the
+// seller's own popsicle laid on its side, in lime, "so it won't look like blood", its melt the paler lime, the user's AF);
+// `glints`: its own glints ([px in, width, px down]) for a puddle too small for the swan's.
+const MELT = { water: [0x4d9be6, 0x8fd3ff, 0x4d65b4], lime: [0x91db69, 0xcddf6c, 0x1ebc73] };
 export class Mop {
     constructor(world, def) {
         const s = world.scene, D = s.DEPTH;
         this.world = world;
         this.scene = s;
-        this.def = def;             // { x, x0, x1, y, who: the cleaner, until }
+        this.def = def;             // { x, x0, x1, y, who: the cleaner, until, look, thing, glints }
         const g = this.g = s.add.graphics().setDepth(D.props + 0.04).setAlpha(0);
         const mid = (def.x0 + def.x1) / 2, half = (def.x1 - def.x0) / 2, y = def.y;
+        const [body, lit, rim] = MELT[def.look ?? 'water'];
         for (let x = def.x0 + 2; x < def.x1 - 2; x++) {
             const u = (x - mid) / half, h = Math.round(2.6 * Math.sqrt(1 - u * u) + 0.3 * Math.sin(x * 0.7));
-            g.fillStyle(0x4d9be6, 1).fillRect(x, y + 2 - h, 1, 2 * h);
-            g.fillStyle(0x8fd3ff, 1).fillRect(x, y + 3 - h, 1, Math.max(1, 2 * h - 2));
-            g.fillStyle(0x4d65b4, 1).fillRect(x, y + 1 + h, 1, 1);
+            g.fillStyle(body, 1).fillRect(x, y + 2 - h, 1, 2 * h);
+            g.fillStyle(lit, 1).fillRect(x, y + 3 - h, 1, Math.max(1, 2 * h - 2));
+            g.fillStyle(rim, 1).fillRect(x, y + 1 + h, 1, 1);
         }
         // (Its glints, those that fall inside it: the swan's puddle is 29 px.)
         g.fillStyle(0xffffff, 1);
-        for (const [dx, w, dy] of [[14, 6, 1], [40, 9, 2], [58, 4, 1]]) if (dx + w < def.x1 - def.x0 - 4) g.fillRect(def.x0 + dx, y + dy, w, 1);
-        world.add([g]);
+        for (const [dx, w, dy] of def.glints ?? [[14, 6, 1], [40, 9, 2], [58, 4, 1]]) if (dx + w <= def.x1 - def.x0 - 4) g.fillRect(def.x0 + dx, y + dy, w, 1);
+        // (What lies in it: on the floor's face, 3 px forward of its middle, its foot 2 px down the face.)
+        this.pic = def.thing ? s.add.image(mid - 3, y + 2, 'things', def.thing).setOrigin(0.5, 1).setDepth(D.props + 0.05).setAlpha(0) : null;
+        world.add([g, ...(this.pic ? [this.pic] : [])]);
         this.t0 = null;
         this.state = 'dry';
     }
@@ -643,6 +650,7 @@ export class Mop {
         const s = this.scene, p = s.player, d = this.def, c = this.cleaner;
         if (d.until && this.world.cond(d.until)) {
             this.g.setVisible(false);
+            this.pic?.setVisible(false);
             return;
         }
         if (!nearby(s, d)) return;
@@ -655,6 +663,7 @@ export class Mop {
         }
         this.state = state;
         this.g.setAlpha(state === 'dry' ? 0 : state === 'tell' ? k : k < MOP.fadeMs ? (Math.floor(time / 90) % 2 ? 0.35 : 0.8) : 1);
+        this.pic?.setAlpha(this.g.alpha);
         if (state !== 'wet') return;
         const onFloor = p.body.blocked.down || p.body.touching.down;
         if (s.mode === 'play' && s.route === 'inside' && onFloor && Math.abs(p.y - d.y) < 3 && p.x > d.x0 && p.x < d.x1

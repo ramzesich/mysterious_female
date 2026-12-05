@@ -48,7 +48,10 @@ ROOMS = [
     # (At 242.5 m its door and its plate lay on the speaker stack by the stage: the user, 2026-11-14.)
     dict(id="dressing", deck=6, m=241.3, width=240, look="dressing", door="crew", plate="STAGE DOOR", plate_style="navy",
          lock=("card", "ent", 0)),
-    dict(id="lighting", deck=7, m=206.1, width=480, look="lighting", door="crew", plate="LIGHTING", plate_style="navy",
+    # (Its door at the balcony's aft end, by the parapet, so that the booth's window and its catwalk are over the stage: the
+    # user, 2026-12-05, "having a light room with a catwalk which is not above the stage makes zero sense"; of the rough,
+    # "remove one seat row and move the door to the left one row". It was at 206.1 m, the balcony's forward end.)
+    dict(id="lighting", deck=7, m=241.65, width=480, look="lighting", door="crew", plate="LIGHTING", plate_style="navy",
          lock=("card", "ent", 0)),
     # (As long as the boat it is in, the user, 2026-11-21; in through its roof hatch, whose middle is 112 px from the boat's
     # forward end at 155.6 m (143 m until 2026-11-26, the user: "switch between the two red boats"), she climbing up behind
@@ -321,7 +324,8 @@ ITEMS = {
     "keep_bell": ("prom", 140.6, "keep:cat:bell", "flag:bell_dropped", 0, "thing:collar-bell"),
     # (Her massage pad in the diary's place, the user's, 2026-11-28: lying on the seat's near arm (its top outline 21 px
     # up, columns 9 to 31 of the seat's picture), along its middle, nothing over it.)
-    "keep_pad": (7, 242.25 - 2 / 48, "keep:her:pad", None, 21, "thing:massage-pad"),     # (2 px right of the arm's middle: the user)
+    # (On the balcony's last seat: 242.25 m till the lighting booth's door came to the balcony's aft end, 2026-12-05.)
+    "keep_pad": (7, 240.35 - 2 / 48, "keep:her:pad", None, 21, "thing:massage-pad"),     # (2 px right of the arm's middle: the user)
     # Bumbot's tin of sardines (7), the sushi chef's for a tangerine: handed to her across the counter (E with one;
     # `sushi()` in src/world/topdeck.js), or, for a tangerine thrown at him, set on his glass case's top at his
     # front, where his hand held it, for her to take (the user, 2026-11-20). Since 2026-12-02 his flamingo; on the case its
@@ -633,7 +637,9 @@ PEOPLE = {
     "amb_go_her": dict(at=(11, 240.52), who="go_her", face=1, layer="back"),
     "amb_go_him": dict(at=(11, 241.48), who="go_him", face=-1, layer="back"),
     "amb_audience_2": dict(hear="shh", at=(6, 213.25), who="aud_lady", face=1, layer="back"),
-    "amb_audience_3": dict(at=(6, 226.54), who="aud_popcorn", face=1, layer="back"),
+    # (The man with the popcorn tub, `haz_popcorn`: in deck 6's stalls at 226.54 m until 2026-12-05, then the Stardust
+    # balcony's first seat, the user: "Move the popcorn man from deck 6 here, put him at the first forward row".)
+    "amb_audience_3": dict(at=(7, 204.2), who="aud_popcorn", face=1, layer="back"),
     # (Deck 6's 12, the second popcorn guest (the user, 2026-12-02: "a", "A woman"): in the aisle seat at 233.2 m, her tub
     # tipped now and then as the man's, `POPCORN`.)
     "amb_popcorn2": dict(at=(6, 233.2), who="aud_popcorn2", face=1, layer="back"),
@@ -646,8 +652,8 @@ PEOPLE = {
     "amb_player_cowboy": dict(at=(7, 162.4), who="cowboy", pose="back", layer="back"),
     "amb_shopper": dict(hear="♥", at=(7, 177.4), who="shopper", face=1, idle="idle", layer="back"),
     "amb_teen": dict(at=(7, 187.39), who="teen", pose="back", layer="back"),
-    "amb_balcony_1": dict(at=(7, 220.35), who="aud_girl", face=1, layer="back"),
-    "amb_balcony_2": dict(hear="♥", at=(7, 232.71), who="aud_granny", face=1, layer="back"),
+    "amb_balcony_1": dict(at=(7, 219.4), who="aud_girl", face=1, layer="back"),
+    "amb_balcony_2": dict(hear="♥", at=(7, 231.76), who="aud_granny", face=1, layer="back"),
     # Region 7 (Outside). The guest locked out on his own balcony, deck 10 aft (in his cabin once
     # she has let him in: the story walks him in); the security officer looking into a tender on the
     # boat walkway (a glimpse: the story takes him away); the boat drill's two.
@@ -1078,7 +1084,12 @@ FLASHES = [(*FLASH, {"lamps": [(132.2, 6, 21, 8, 16), (135.0, -6, 21, 8, 16)]}),
 # Seas' ice swan drips, a puddle in front of it that nobody mops, `still`: 37 of the third round; 29 px, half a load's
 # hop.)
 MOPS = {"haz_mop_5": (5, 103.7, 105.3, "haz_cleaner_5_1", {"until": "region:3"}),
-        "haz_puddle_5": (5, 177.0, 177.6, None, {"still": True})}
+        "haz_puddle_5": (5, 177.0, 177.6, None, {"still": True}),
+        # (Row 92, 2026-12-05: a popsicle dropped from the seller's tray on the Stardust balcony, between the little girl's
+        # seat and the next (the user: "between her seat and the seat next to her"), the seller's own popsicle on its side
+        # in lime ("so it won't look like blood"), its melt the paler lime (AF); 24 px, as the swan's puddle a slip (1).)
+        "haz_popsicle_7": (7, 219.625, 220.125, None, {"still": True, "look": "lime", "thing": "popsicle-lying",
+                                                       "glints": [[14, 4, 1]]})}
 # (The promenade's porthole where two black ears showed once, `bb_glimpse_window` at 168.3 m: taken out, the user's D9
 # of 2026-12-02, "Remove it completely, it is not needed". The porthole is the ship's own and stays.)
 
@@ -1088,11 +1099,9 @@ MOPS = {"haz_mop_5": (5, 103.7, 105.3, "haz_cleaner_5_1", {"until": "region:3"})
 # (At 249.1 m by the piano until 2026-11-19; the user: it and the stage manager change places. At his
 # 244.42 m it swung out over the wings' speakers, its cable across the curtain: 1.5 m in, over the drums,
 # its whole swing on the stage.)
-LIGHTS = {"haz_light": (6, 245.9, "bb3", 30, 74, 55, 3.2),
-          # Part 11 (plan-the-rest §7f, 13): a second lamp of the stage's rig, over the Stardust balcony's aisle, swinging
-          # once near-catch 3 has been, out of step with the stage's; over the run of empty seats 223.5 to 226 m, clear of
-          # the seated guests and the diary's seat (242.2 m).
-          "haz_light_7": (7, 224.8, "bb3", 30, 74, 55, 3.7)}
+LIGHTS = {"haz_light": (6, 245.9, "bb3", 30, 74, 55, 3.2)}
+# (Part 11's 13, a second lamp over the Stardust balcony's aisle at 224.8 m, `haz_light_7`, built 2026-11-27: taken out
+# 2026-12-05, the user: "That particular lamp doesn't make any sense there. Let's remove it completely".)
 # The look-outs (plan-the-rest §5 3.1, docs/plan-three-uses.md §4.3): standing still two seconds on the spot eases the
 # camera from her to the view; it holds while she is still and comes back when she moves. Nothing is counted.
 # id: (deck, m, reach m either side, the view's middle from her middle in px (x, y), decks opened while she looks,
@@ -1127,7 +1136,7 @@ PORTHOLES = {"look_wake": (4, 249.96, 52)}
 CHIPS = {"haz_chips_1": (7, 151.9, 0.9), "haz_chips_2": (7, 154.29, 0.9), "haz_chips_3": (7, 166.79, 0.9)}
 # The theatre's popcorn (part 11's item 12, 2026-11-27): the man with the tub tips it now and then, and it lies on the
 # aisle's floor ahead of him (`Popcorn` in src/world/movers.js). id: (deck, m of the man, his person's id).
-POPCORN = {"haz_popcorn": (6, 226.54, "amb_audience_3"),
+POPCORN = {"haz_popcorn": (7, 204.2, "amb_audience_3"),     # (deck 6, 226.54 m until 2026-12-05: `amb_audience_3`)
            # (Deck 6's 12: the second guest, her own clip and her own popcorn, assets/ship/popcorn2.png; tools/build_popcorn.py.
            # Her clip at 10 a second throughout, as the approved preview (`slow` 0); slippery from its frame 7, the popcorn
            # out on the floor (`live`).)
@@ -1295,7 +1304,11 @@ GLIMPSE_BALCONY = (9, 151.6)
 # to px, px up[, a picture drawn over her while she stands on it]), there only while she is in it.
 PLATFORMS = {"plat_canopy": (11, 130.92, 134.03, 90),
              # The maid's cabin's bed, its mattress (the user, 2026-11-20: "like in cabin 8206").
-             "plat_bed_maid6": ("maid6", 161, 228, 20, "maid6-onbed")}
+             "plat_bed_maid6": ("maid6", 161, 228, 20, "maid6-onbed"),
+             # The lighting booth's floor over the stage (2026-12-05: the booth at the balcony's aft end, the user's): in a
+             # room only the deck's floor holds her, and deck 7 has none past the balcony's parapet (244 m, the void over
+             # the stage); from 2 m short of it (room px 160) to the room's aft end.
+             "plat_booth": ("lighting", 160, 480, 0)}
 # The pool's beat (`bb5`, src/world/lido.js): the drain lever's housing on the first pool's aft rim,
 # the ladder Bumbot comes out by, the hot tub the kid squirts from, the kid's beat on the aft pool
 # deck after (from m, to m), the lounger the security officer peers under, the chess set.
@@ -1392,6 +1405,15 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # 2026-12-02: "Maybe the face of the sitting person there should be lit up a bit from the light"): world px of each
           # face's middle, measured on the game's own picture (docs/part-11-round-3/deck6_preview.py's `find_face`), and the
           # torch's frames that light it, with their strength.
+          # Part 11's third round (91): the Stardust balcony's popsicle seller (the user, 2026-12-05: look "X", "Let him
+          # sell popsicles instead", try "B"; his places approved on a rough between the popcorn man's spill and the rolling
+          # cup). He walks between two seated guests and stops 0.6 m on the stage side of each, his back to us, a popsicle
+          # held out in front of the guest's face (`hand`, its frames mirrored: never mirrored in the game); 0.75 m/s by his
+          # planted foot (3.5 px a frame at 10 a second); walking, he bounces her; hands full, he turns his back at a
+          # tangerine. The guests' seats are held (`SELLER_SEATS` in tools/build_ship_map.py).
+          "haz_seller_7": (7, 211.45, 217.14, 0.75, ["seller"], {"browse": [[0, 273.12, 0.75, [0, 273.12]]], "look": 2600,
+                                                                 "lookClip": "hand", "bounce": True, "slide": 3.5, "dy": -1,
+                                                                 "fed": "turn"}),
           "haz_usher_6": (6, 212.8, 219.4, 0.5, ["usher"], {"browse": [[0, 316.8, 0.5, [0, 316.8]]], "look": 2600, "lookClip": "torch",
                                                             "bounce": True, "slide": 3.0, "dy": -1, "fed": "turn",
                                                             "light": {"faces": [FACE_212, FACE_219],
@@ -1581,7 +1603,10 @@ ROLLERS = {"haz_suitcase_4": (4, 38.5, 45.5, 1.85),
            # its side) here. Make it the tripping gag"), its lid with the straw turned as one picture by the distance rolled
            # (tools/build_cup.py); 25a or 25b.
            "haz_stool_6": (6, 169.95, 172.05, 1.85, {"thing": "stool"}),
-           "haz_cup_6": (6, 221.0, 224.5, 1.85, {"thing": "cup"})}
+           "haz_cup_6": (6, 221.0, 224.5, 1.85, {"thing": "cup"}),
+           # (The same cup on the Stardust balcony's aft part, the user, 2026-12-05: "put the same rolling coke cup, somewhere
+           # in the aft part"; the lane as deck 6's, 2 m short of the massage pad's seat and 3.4 m of the booth's door.)
+           "haz_cup_7": (7, 234.5, 238.0, 1.85, {"thing": "cup"})}
 # A small dog on a long lead, its owner in her cabin's doorway: id: (deck, the door's m, owner,
 # the lead's reach in m, what the owner gives after three fetches).
 DOGS = {"haz_dog_4": (4, 99.6, "dogowner", 4.0, "keep:cat:ball")}
