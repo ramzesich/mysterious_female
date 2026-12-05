@@ -7041,3 +7041,19 @@ The user: "We're moving forward with the plan that the Design session added/exte
   its two pill checks stand her on his forward side now (aft of him is the bow's spot). region3, loads, boot, highlight
   pass; `check_overlaps` 0.
 
+### 2026-12-05: the secrets' refinements, 8, the court (the Refinement session, `refine`)
+
+- The user's note: "The animation; the basket and the ball's layering". Found: the ball floated up to her by itself, her
+  clip was the tangerine's one-handed throw with the ball never in her hands, it fell in front of the rim and the net,
+  and rolled back with its spin unwinding; the hoop's player shot at the same hoop meanwhile.
+- Her own clip `court-shot` (PixMiniMax on a green copy of the spot from the running game, seed 7 of two, 4
+  generations; her heads 0.6): she steps to the ball, picks it up and makes a two-handed set shot, ending on her
+  standing frame. The ball is the clip's until her hands open (frame 11), then the game's from where they held it; one
+  parabola to the rim, through the net at its speed, two hops back toward her and a roll to her toes, turning the way
+  it moves (`COURT_SHOT`). The hoop's player keeps her ball once she holds it after her dribble while the shot is in
+  the air (`Balls.hold`, her round's clock stood still by `lag`).
+- The user's corrections: the spark at the ring removed; "the ball has to be layered between the ring and the shooter's
+  square": sat on the ring it is cut at the ring's top row (the side that faces down at its quarter turn). My first cut
+  took the ball out all the way down from the net (found by the user: I had looked at one frame in two, round the ring
+  only); every frame from the approach to the landing looked at after the fix. Approved.
+

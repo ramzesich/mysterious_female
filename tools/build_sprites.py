@@ -247,6 +247,7 @@ HER = {
         # keep 12 rows under the bed's top for the hanging foot: the game draws it 12 px lower (`BED_SIT.under` in
         # src/world/finale.js). Last, as the probe.
         "sit-bed": [(f"sit-bed/east/{i:02d}.png", 83) for i in range(13)],
+        "court-shot": [(f"court-shot/east/{i:02d}.png", 83) for i in range(17)],
     },
     # The standing baseline: this frame's lowest pixel row is where the feet are in "keep" frames
     # of the same canvas size. Frames on another canvas use their own animation's lowest row.

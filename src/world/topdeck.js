@@ -7,7 +7,7 @@
 // her book, the gulls leave the bow, Bumbot runs for it), the engineer's book, the court's quirk.
 // Places come from maps/world.json (`topdeck`).
 
-import { PLAYER, GAGS, FLARE, HAND_OVER, HORN_FISTS, HORN_REST } from '../config.js';
+import { PLAYER, GAGS, FLARE, HAND_OVER, HORN_FISTS, HORN_REST, COURT_SHOT } from '../config.js';
 import { sfx } from '../sfx.js';
 import { rumble, rumbleNow } from '../rumble.js';
 import { t } from '../lang.js';
@@ -168,6 +168,11 @@ export class Balls {
         this.hitAt = 0;
         this.turn = null;
         this.sounded = {};      // (not `heard`: every mover's `heard()` answers her cry)
+        // (`hold`: once she stands with the ball after her dribble she keeps it, her round stopped there, while the
+        // court's secret has its ball in the air at her hoop: `lag`, the ms her round has stood.)
+        this.hold = false;
+        this.lag = 0;
+        this.last = null;
     }
 
     // A lobbed tangerine coming down through the rim: it scores, a cheer, and it comes down again
@@ -206,7 +211,13 @@ export class Balls {
     }
 
     clock(time) {
-        return (time / 1000 + this.def.offset) % this.def.period;
+        return ((time - this.lag) / 1000 + this.def.offset) % this.def.period;
+    }
+
+    // Where in her round she stands holding the ball (after her dribble, or her pick-up when no dribble fits).
+    holdAt() {
+        const pk = this.turn.pickAt;
+        return pk + 1.6 <= this.def.period ? pk + 1.6 : pk + 0.8;
     }
 
     // Where the ball is `t` s into the round: { x, h: px over the floor, lt: how washed (0 to 1), behind, hits,
@@ -281,13 +292,16 @@ export class Balls {
 
     update(dt, time) {
         const s = this.scene, d = this.def, p = s.player;
+        const last = this.last ?? time;
+        this.last = time;
         if (!near(s, d.x, d.y, 700, 200) || !onDeck(s, d.y)) {
             this.ball.setVisible(false);
             this.ballLt.setVisible(false);
             this.shadow.setVisible(false);
             return;
         }
-        const t = this.clock(time), n = Math.floor((time / 1000 + d.offset) / d.period);
+        if (this.hold && this.turn && this.clock(time) >= this.holdAt() && this.clock(last) >= this.holdAt()) this.lag += time - last;
+        const t = this.clock(time), n = Math.floor(((time - this.lag) / 1000 + d.offset) / d.period);
         if (this.turn?.n !== n) this.turn = { n, pickAt: PICK, off: null };
         this.player.setFrame(this.frame(t));
         const q = this.at(t);
@@ -1197,43 +1211,114 @@ export const topdeck = {
         return tin;
     },
 
-    // E at the ball by the court (population: `sec_court`): she shoots, and scores.
+    // E at the ball by the court (population: `sec_court`): she picks it up and shoots, and scores (the user,
+    // 2026-12-05). Her clip has the ball from its first frame to her release; the game's ball flies from her hands, in
+    // front of the board over the rim and behind the rim's front and the net through them (as the players' balls); sat
+    // on the ring, it is cut at the ring's top row, as if the ring hid its lower part (the user: "layered between the
+    // ring and the shooter's square"). It rolls back to its place. The hoop's own player keeps her ball meanwhile
+    // (`hold`).
     court() {
-        const s = this.scene, w = this.world, C = this.T.court, her = s.player, ball = this.courtBall;
-        if (w.carry || this.shooting) return false;
+        const s = this.scene, w = this.world, C = this.T.court, her = s.player, ball = this.courtBall, K = COURT_SHOT;
+        if (w.carry || this.shooting || !s.anims.exists('her-court-shot')) return false;
         this.shooting = true;
+        const keeper = w.movers.find(m => m instanceof Balls && Math.abs(m.def.x - C.hoopX) < 4);
+        if (keeper) keeper.hold = true;
+        const D = s.DEPTH, front = D.player + 0.03, rest = ball.depth;
+        const dir = C.hoopX < C.ballX ? -1 : 1;
+        const rim = { x: C.hoopX - dir * 24, y: C.y - 93 }, floor = C.y - 5;
+        // (Moved on the scene's clock, frame by frame: `fn(k)` with k the s since it began, until it says it is done.)
+        const run = fn => new Promise(resolve => {
+            const t0 = s.time.now;
+            const step = () => { if (fn((s.time.now - t0) / 1000)) { s.events.off('update', step); resolve(); } };
+            s.events.on('update', step);
+        });
         w.cut(async () => {
-            const dir = C.hoopX < her.x ? -1 : 1;
-            const rim = { x: C.hoopX - dir * 24, y: C.y - 93 };
+            // To the ball, at her toes, facing the hoop.
+            const at = C.ballX - dir * K.toes;
+            if (Math.abs(at - her.x) > 1) {
+                her.setFlipX(at < her.x);
+                s.pose('run', 0.6);
+                await w.tween({ targets: her, x: at, duration: Math.abs(at - her.x) / 0.08 });
+            }
+            her.x = at;
             her.setFlipX(dir < 0);
-            sfx.take();
-            await w.tween({ targets: ball, x: her.x + dir * 8, y: her.y - 40, duration: 220 });
-            if (s.anims.exists('her-throw')) her.anims.play('her-throw');
-            else s.pose('rise');
-            await w.tween({ targets: ball, y: her.y - 62, duration: 240, ease: 'Quad.easeOut' });
+            ball.setVisible(false);
+            s.herClip('her-court-shot');
+            await new Promise(resolve => {
+                const on = (anim, frame) => {
+                    if (anim.key !== 'her-court-shot') return;
+                    const i = frame.index - 1;
+                    if (i === 3) sfx.take();
+                    if (i >= K.release) { her.off('animationupdate', on); resolve(); }
+                };
+                her.on('animationupdate', on);
+            });
             sfx.toss();
-            // Up, over, and through.
-            const from = { x: ball.x, y: ball.y }, peak = rim.y - 34;
-            await new Promise(resolve => s.tweens.addCounter({
-                from: 0, to: 1, duration: 760,
-                onUpdate: tw => {
-                    const k = tw.getValue();
-                    const y = k < 0.6 ? from.y + (peak - from.y) * (1 - (1 - k / 0.6) ** 2) : peak + (rim.y - peak) * ((k - 0.6) / 0.4) ** 2;
-                    ball.setPosition(from.x + (rim.x - from.x) * k, y).setAngle(k * 720);
-                },
-                onComplete: resolve,
-            }));
-            s.pose('stand');
+            her.once('animationcomplete', () => s.pose('stand'));
+            // Up from her hands, over the rim and down into it: one parabola, its top `peak` px over the rim.
+            const from = { x: her.x + dir * K.hand.x, y: her.y - K.hand.y }, top = rim.y - K.peak, T = K.flight;
+            const r = Math.sqrt((from.y - top) / (rim.y - top)), ta = T * r / (1 + r);
+            const g = 2 * (from.y - top) / ta ** 2, vy0 = -g * ta, vx = (rim.x - from.x) / T;
+            const spin = -dir * 600;
+            ball.setPosition(from.x, from.y).setDepth(front).setVisible(true);
+            const ringTop = rim.y + COURT_SHOT.ring, half = ball.height / 2;
+            const place = (x, y) => {
+                const over = Math.abs(x - rim.x) < 12, inNet = over && y > rim.y + 1 && y < C.y - 62;
+                ball.setPosition(x, y).setDepth(inNet && keeper ? keeper.behind : front);
+                // (On the ring: square to the picture for that frame, so the cut stays level, and cut at its top row.)
+                // (Its texture's side that faces down at that quarter turn is the one cut: Phaser's angle is clockwise.)
+                if (over && y <= rim.y + 1 && y + half > ringTop) {
+                    const q = ((Math.round(ball.angle / 90) % 4) + 4) % 4, W = ball.width, H = ball.height;
+                    const n = Math.max(0, Math.round(ringTop - (y - half)));
+                    ball.setAngle(q * 90);
+                    if (q === 0) ball.setCrop(0, 0, W, n);
+                    else if (q === 1) ball.setCrop(0, 0, n, H);
+                    else if (q === 2) ball.setCrop(0, H - n, W, n);
+                    else ball.setCrop(W - n, 0, n, H);
+                } else ball.setCrop();
+            };
+            await run(k => {
+                const u = Math.min(k, T);
+                ball.setAngle(spin * u);
+                place(from.x + vx * u, from.y + vy0 * u + g * u * u / 2);
+                return k >= T;
+            });
             sfx.at(rim.x, rim.y).swish();
             w.secretFound('sec_court');
-            w.sparkle(rim.x, rim.y + 6, 0xfbff86);
-            await w.tween({ targets: ball, y: C.y - 5, duration: 330, ease: 'Quad.easeIn' });
+            // Through the net, falling on at its speed, a little toward her as the net lets it go, onto the walk.
+            const v = g * (T - ta), dy = floor - rim.y, td = (-v + Math.sqrt(v * v + 2 * g * dy)) / g;
+            const a0 = ball.angle;
+            await run(k => {
+                const u = Math.min(k, td);
+                ball.setAngle(a0 + spin * 0.3 * u);
+                place(rim.x - dir * 4 * (u / td), rim.y + v * u + g * u * u / 2);
+                return k >= td;
+            });
             sfx.at(ball.x, C.y).bounce();
-            await w.tween({ targets: ball, y: C.y - 30, x: ball.x - dir * 20, duration: 220, ease: 'Quad.easeOut' });
-            await w.tween({ targets: ball, y: C.y - 5, x: ball.x - dir * 20, duration: 220, ease: 'Quad.easeIn' });
-            sfx.at(ball.x, C.y).bounce();
-            await w.tween({ targets: ball, x: C.ballX, angle: 0, duration: 700, ease: 'Sine.easeOut' });
-            this.shooting = false;
+            if (keeper) keeper.hold = false;
+            // Back toward her in two hops, and rolling the rest of the way to its place (turning the way it rolls).
+            ball.setDepth(front);
+            const x0 = ball.x, a1 = ball.angle;
+            const turn = x => a1 + (x - x0) * 6;
+            let x = x0;
+            for (const [i, [h, len]] of K.hops.entries()) {
+                const xa = x, xb = x - dir * len, dur = Math.sqrt(h / 200) * 2;
+                await run(k => {
+                    const u = Math.min(1, k / dur);
+                    x = xa + (xb - xa) * u;
+                    ball.setPosition(x, floor - 4 * h * u * (1 - u)).setAngle(turn(x));
+                    return u >= 1;
+                });
+                sfx.at(ball.x, C.y).bounce();
+            }
+            // (She is hers again; it rolls back to its place by itself, slowing.)
+            const xa = ball.x, a2 = ball.angle;
+            run(k => {
+                const u = Math.min(1, k / K.roll), e = 1 - (1 - u) ** 2;
+                const x = xa + (C.ballX - xa) * e;
+                ball.setPosition(x, floor).setAngle(a2 + (x - xa) * 6);
+                return u >= 1;
+            }).then(() => { ball.setDepth(rest); this.shooting = false; });
         });
         return true;
     },

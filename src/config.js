@@ -489,6 +489,14 @@ export const VIKING = {
 
 export const COUPLE = { runIn: 1, dance: 9, frames: 97, gap: 28, her: 52, floor: 93, edge: 40, off: 220, hearts: 4, linger: 400 };
 
+// The court's secret (deck 12, `sec_court`; the user, 2026-12-05): her own clip `court-shot`
+// (assets/source/her/court-shot/) at 10 frames a second, the ball lying `toes` px in front of her middle; hers until
+// frame `release` (from 0), then the game's from where her hands held it (`hand`: px in front of her middle, px over
+// her feet), up to `peak` px over the rim and down through it in `flight` s, through the net and onto the walk; it
+// hops back toward her (`hops`: px high, px along) and rolls back to its place in `roll` s. `ring`: the ring's top
+// row, px under the rim's point (the ball sat on it is cut there).
+export const COURT_SHOT = { ring: 2, toes: 14, release: 11, hand: { x: 13, y: 46 }, peak: 34, flight: 0.76, hops: [[22, 26], [9, 14]], roll: 1.3 };
+
 export const POPCORN = { slow: 60, tell: 6, live: 8, lie: 4000, first: [3000, 9000], again: [8000, 14000] };
 
 export const SIEGE = {

@@ -850,8 +850,8 @@ alternating, a basketball bounces out, twice, and rolls back: "Bonked" (**since 
 has its player, a man in red at 146.9 m's and a woman in blue at 154.4 m's, standing 1.6 m out where the ball comes
 to rest, lightly washed: a jump shot through the ring every 5 s, half a round apart, the ball bouncing back to
 their feet, picked up, a dribble; "Bonked" from the throw to its second landing; 14a and 14b); 161-164 shuffleboard,
-`amb_shuffle` two players; `sec_court` (`quirk(E)` at the court's gate with a ball lying there: she
-scores).
+`amb_shuffle` two players; `sec_court` (E at the ball lying by the court: she picks it up and shoots, her own clip
+`court-shot`; it goes in through the ring and rolls back to her toes; the hoop's player keeps her ball meanwhile).
 
 **Cagney's 164-174.** 165 `cp_technical`: the "TECHNICAL, CREW ONLY" door at the restaurants'
 forward end, the ladder behind it up to the roof (the plan's "by Teppanyaki" moved here: the funnel's

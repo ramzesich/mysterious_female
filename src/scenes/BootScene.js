@@ -399,6 +399,8 @@ export class BootScene extends Phaser.Scene {
         // Reading in the library's chair: she sits down, and stays sat with the book.
         if (meta.anims.read) this.anims.create({ key: 'her-read', frames: frames('read'), frameRate: 8 });
         if (meta.anims['sit-bed']) this.anims.create({ key: 'her-sit-bed', frames: frames('sit-bed'), frameRate: 10 });
+        // Her pick-up and shot at the court's hoop (its secret; assets/source/her/court-shot/).
+        if (meta.anims['court-shot']) this.anims.create({ key: 'her-court-shot', frames: frames('court-shot'), frameRate: 10 });
         // Bending down to pick Bumbot up (a near-catch), and straightening up again.
         this.anims.create({ key: 'her-reach', frames: frames('reach'), frameRate: 10 });
         this.anims.create({ key: 'her-straighten', frames: frames('reach').reverse(), frameRate: 12 });

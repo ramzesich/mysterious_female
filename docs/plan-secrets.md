@@ -17,7 +17,7 @@ record and their `sec_` ids (the ice swan's E and the dryer's E are gone, the st
 | # | What | The user's note |
 |---|---|---|
 | 3 | The spotlight (deck 6, centre stage) | Standing still 3 s -> 1 s; its place should change. **Done 2026-12-05**: the spot where the user stood in their screenshot (248.95 m), 1 s, the spotlight on it from the bar's 4th lantern; the stage manager 20 px forward, the two dancers gone after near-catch 3, done out of her view (`stage_clear`) |
-| 8 | The court (deck 12) | The animation; the basket and the ball's layering |
+| 8 | The court (deck 12) | The animation; the basket and the ball's layering. **Done 2026-12-05**: her own clip, `court-shot` (she picks the ball up and makes a two-handed set shot; the ball hers until her hands open, then the game's from there); the ball in front of the board, cut at the ring's top as it sits on it (the user: "layered between the ring and the shooter's square"), behind the ring and the net through them; the spark gone (the user); it hops back toward her and rolls to her toes, turning the way it rolls; the hoop's player keeps her ball while it is in the air |
 | 9 | The telescope (the funnel's top) | Which way it points, and what she looks at (plan-the-rest row T) |
 | 10 | The piano (deck 12, the Spinnaker) | The animation |
 | 11 | The slide (deck 12, the kids' pool) | The animation |

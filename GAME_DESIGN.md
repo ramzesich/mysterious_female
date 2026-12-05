@@ -1613,7 +1613,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Checkpoints:** the technical door at 165 m (the ladder's foot), its mahogany door; none on the top (§5.5).
 - **The books:** the old lady's, after the horn; the engineer's, from his hand with his thanks for the coffee.
 - **Secrets:** the telescope (9); Los Lobos' piñata (the dash or a lob breaks it: tangerines; 17); the sports court (E
-  with a ball: she scores; 8). Tangerines: the piñata (3), Cagney's (1), the old lady (2).
+  at the ball: she picks it up and scores with a two-handed shot, 2026-12-05; 8). Tangerines: the piñata (3), Cagney's (1), the old lady (2).
 
 **Region 9: The bow.**
 
