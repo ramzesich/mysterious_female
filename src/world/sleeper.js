@@ -192,6 +192,13 @@ export class Sleeper {
                 this.go('enter');
                 this.setRoute(d.room);
                 if (this.held) { this.held = false; if (s.mode === 'scripted') s.mode = 'play'; }
+                // (This frame already his first in the cabin: at its jamb, cut there, its door starting to open; not one
+                // frame of him whole at his corridor place, which the cabin's picture now shows.)
+                room = true;
+                this.show('home', k, true);
+                this.cutRight(d.roomX0 + JAMB);
+                this.swing(this.cdoor, 0, true);
+                if (s.route !== d.room) this.cdoor.setVisible(false);
             }
             break;
         }
