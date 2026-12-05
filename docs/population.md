@@ -519,7 +519,8 @@ leaving the frame (a wink, no trigger).
 flight; `amb_couple_7` reading the ports' plaques.
 
 **Magnum's 110-130 (region 3).** `blk_magnums` at 110 (a "CLOSED" rope until region 3); `rdr_trunk_bliss` at
-118 (the trunk's deck 7 door); `amb_barman_mag`, `amb_pianist` at the bar's piano.
+118 (the trunk's deck 7 door); `amb_barman_mag`; `amb_pianist_mag`, the pianist and his grand piano one picture at 115.35 m (made again 2026-12-05,
+`PIANIST`, `tools/build_pianist.py`), his music within 12 m.
 
 **The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: a painting of a black cat on an
 easel, which she looks at twice if she stands still (a 1 s double-take, `quirk_cat_look`; no reward, no secret). `haz_painting` (part 11's item 10,

@@ -553,14 +553,21 @@ def muted(img, k=MUTE):
 # everything meets in the middle"; the stage's picture is washed 12%, `STAGE_WASH` in tools/build_stage.py).
 MUTE_W6 = 0.06
 THEATRE = {"theatre-seat-side", "speaker-stack"} | {f"audience-{k}" for k in range(AUDIENCE_N)}
+# "<name>-w8", 8%, for Magnum's pieces (the user, 2026-12-05, of its own colours, then 12%, shown with the new pianist:
+# "Let's make the props 8%"; the pianist is washed 20%, `WASH` in tools/build_pianist.py).
+MUTE_W8 = 0.08
+MAGNUMS = {"back-bar", "bar-counter", "chrome-stool", "marble-table", "leather-club-chair", "deco-lamp", "painting-sea",
+           "painting-flowers", "brass-ceiling-lamp"}
 
 
 def twins(pieces, name):
     """The lighter twins of a piece: "-lt" (12%) and "-w20" (20%), which `tools/wash_levels.py` gives each place
     in the map and the world (the user's levels, 2026-11-20), but for doors and railings, which keep "-bg"; and
-    "-w6" for the theatre's."""
+    "-w6" for the theatre's, "-w8" for Magnum's."""
     if name in THEATRE:
         pieces[f"{name}-w6"] = muted(pieces[name], MUTE_W6)
+    if name in MAGNUMS:
+        pieces[f"{name}-w8"] = muted(pieces[name], MUTE_W8)
     if name in LIGHT or not name.startswith(WASH_KEEP):
         pieces[f"{name}-lt"] = muted(pieces[name], MUTE_LIGHT)
     if not name.startswith(WASH_KEEP):

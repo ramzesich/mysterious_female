@@ -7030,3 +7030,13 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Her word "Ouch!" / «Дідько! Боляче!» (the user: "Bonk!" is the sound, not what she says), mishap 33 the dizzy sit.
   Approved.
 
+## Magnum's made over before 89 (2026-12-05, branch `fill-ship`)
+
+- The user's three: the decanter off the floor; a new pianist at his piano, one generated picture of the two from the
+  side, playing (the old pianist and piano prop gone), with mild piano music within 12 m (`sfx.pianoPhrase`); the props
+  washed 8% (a `-w8` twin, `tools/wash_levels.py`; the suffix added to `src/highlight.js` with the user's yes), the
+  pianist 20%.
+- My wash comparisons had swapped the wrong objects and showed the old 12% throughout; caught by the user, shown again
+  with the swap asserted. The music's late start was a phrase dropped as the page opened (her ears not yet on her):
+  asked again the next frame. Approved.
+

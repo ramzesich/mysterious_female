@@ -2258,3 +2258,32 @@ The user, after the merge: "A few leftovers I just found on deck 6".
   `check_overlaps` 0; `check_sound` within bounds; `boot`, `mishaps`, `sound`, `lang` pass. The user, in the game:
   "Approved".
 
+## Magnum's made over before 89 (2026-12-05)
+
+Before row 89 the user stopped at Magnum's: "Wait. Let's fix Magnum's before we proceed. 1. Screenshot: remove this huge
+bottle from the floor. 2. Reduce the wash of the props and NPC's. 3. The piano player: generate a nice side looking piano
+player with their piano. Remove the piano prop. Make mild piano music in the background."
+
+- **1, the decanter** on the floor at 128.6 m taken out of `tools/build_ship_map.py`.
+- **3, the pianist** (`amb_pianist_mag`, a world thing of its own kind, `pianist`, `PIANIST` in `tools/population.py` at
+  115.35 m; the old `amb_pianist` and `prop_piano_mag` gone, his cast entry too). The first tries, edits and redraws of
+  the old figure and piano, were "a mess. Two pianos on three of the pictures. Some of the pianos are angled" (the old
+  sprite had a piece of piano drawn into it); then "Don't reuse anything. Generate a normally looking pianist with the
+  piano, from the side, playing": four from text at 96 x 64, the user's "E"; his hands' clip by PixMiniMax, cleaned to
+  the still but his arms (`assets/source/people/pianist-raw/piano/README.md`, about 82 generations). `tools/build_pianist.py`
+  into `assets/ship/pianist.png` + `.json`, played at 8 frames a second (`world.js`'s `pianist`).
+- **The music:** `sfx.pianoPhrase(n)`, four phrases of eight beats (a bass, a chord on beats 1 and 3, a tune), in the
+  soundscape's `PLACES`, heard within 12 m of the piano. The user: "a bit quieter" (0.7 of the first volumes), and "the
+  music starts playing with a delay": a phrase starts the moment she is within its 12 m (`fresh`), and one asked for and
+  not played is asked again the next frame (as the page opens her ears are not on her yet: the first phrase had been
+  dropped as out of earshot, and the next came 4.4 s later; found by tracing `sfx.log` against `sfx.played`, the
+  user's Chrome running sound from the page's start, `sfx.playedCount`). Approved.
+- **2, the wash:** first "C", the props and people in their own colours; then the pianist "too strong ... washed out a bit",
+  20% (the user's "Y"). **My comparisons had swapped frames in the wrong list** (the map's props are in
+  `worldLayer.list`): every shot showed the props at the old 12% (the user: "So you were showing me the washed props all
+  this time"). Shown again by `deck7/mag_compare.py` (the swap counted and asserted), 12% for both "doesn't work", then
+  "Let's make the props 8%", with the pianist at 20% ("L", `deck7/mag_props8.py`). Built: a `-w8` twin of Magnum's pieces
+  (`MAGNUMS`, `MUTE_W8` in `tools/build_ship_art.py`), level 8 for 110 to 130 m in `tools/wash_levels.py`, and the
+  suffix in `src/highlight.js` (the Refinement session's file, the user's yes), so the barman by them is washed 8% too.
+  `deck7/mag_built.py`, `mag-built.png`. "The looks approved".
+- **Checks:** `check_overlaps` 0; `check_sound` within bounds; `boot`, `highlight`, `sound` pass.

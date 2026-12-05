@@ -4,7 +4,7 @@
 // Each layer's loudness is set here from where she is; the layers themselves are in src/sfx.js.
 
 import { SOUND } from '../config.js';
-import { sfx, STALL_TUNES, STALL_BEAT } from '../sfx.js';
+import { sfx, STALL_TUNES, STALL_BEAT, PIANO_TUNES, PIANO_BEAT } from '../sfx.js';
 import { OUTSIDE } from './world.js';
 
 const M = 48;
@@ -14,6 +14,14 @@ const M = 48;
 const PLACES = [
     // The casino on deck 7: chips somewhere, a machine paying out.
     { deck: 7, x: 480 + 161 * M, reach: 13 * M, every: [1.8, 5], play: (x, y) => (Math.random() < 0.6 ? sfx.at(x, y).chips() : sfx.at(x, y).slot()), spread: 9 * M },
+    // Magnum's pianist on deck 7 (the user, 2026-12-05: "mild piano music in the background"): his tune phrase after
+    // phrase, each 8 beats, heard within 12 m of his piano (116.0 m).
+    // (`fresh`: a phrase starts the moment she can hear him, not up to a phrase's length later (the user, 2026-12-05: it
+    // "starts playing with a delay"; a phrase is as loud as where she was as it began, and one begun at the edge of
+    // earshot was hardly heard): outside its reach, or before the page's sound runs, nothing is counted; and a phrase
+    // asked for and not played (as the page opens, her ears not yet on her) is asked again the next frame.)
+    { deck: 7, x: 480 + 116.0 * M, reach: 12 * M, every: [8 * PIANO_BEAT, 8 * PIANO_BEAT], phrase: 0, fresh: true,
+      play(x, y) { sfx.at(x, y).pianoPhrase(this.phrase++); } },
     // The bridge on deck 10: the radar's sweep.
     { deck: 10, x: 2040, reach: 8 * M, every: [3.6, 3.6], play: (x, y) => sfx.at(x, y).ping() },
     // The restrooms by the Chapel (deck 12): someone in the shut stall humming a phrase now and then, heard only inside
@@ -179,11 +187,18 @@ export class Soundscape {
                 if (s.route !== place.room || !room?.def) return;
                 place.x = room.def.x0 + place.at;
             } else if (s.route !== 'inside' || place.deck !== deck || Math.abs(p.x - place.x) > place.reach + SOUND.far) return;
+            if (place.fresh && (!sfx.running || Math.abs(p.x - place.x) > place.reach)) {
+                this.placeAt[i] = 0;
+                return;
+            }
             this.placeAt[i] -= dt;
             if (this.placeAt[i] > 0) return;
             const [a, b] = place.every;
             this.placeAt[i] = a + Math.random() * (b - a);
+            const before = sfx.playedCount;
             const sung = place.play(place.x + (Math.random() - 0.5) * 2 * (place.spread ?? 0), p.y - 30);
+            // (Not heard after all, in the scene's first moments before her ears are on her: the next frame tries again.)
+            if (place.fresh && sfx.playedCount === before) this.placeAt[i] = 0;
             if (place.notes && sung) this.notes(place, sung);
         });
     }

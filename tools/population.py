@@ -638,7 +638,7 @@ PEOPLE = {
     # Region 3, deck 7: Magnum's, the casino, Tradewinds, the Arcade, the Stardust balcony.
     "amb_barman_mag": dict(at=(7, 113.6), who="barman", face=1, idle="idle", layer="back",
                            cover=[("bar-counter-bg", 113.6, 0), ("chrome-stool-bg", 113.6, 0)]),
-    "amb_pianist": dict(at=(7, 115.55), who="pianist", face=1, idle="play", layer="back"),
+    # (Magnum's pianist is one picture with his piano since 2026-12-05: `PIANIST` below, tools/build_pianist.py.)
     "amb_croupier": dict(at=(7, 158.0), who="croupier", pose="front", layer="behind"),
     "amb_player_lady": dict(at=(7, 157.29), who="casinolady", face=1, layer="back"),
     "amb_player_cowboy": dict(at=(7, 162.4), who="cowboy", pose="back", layer="back"),
@@ -777,10 +777,9 @@ PROPS = {
     # label read as a tangerine).
     "eve_rope_8": (8, 78.95, "rope-barrier", 0, dict(after="flag:catch", until="flag:home")),
     "eve_cart_8": (8, 81.1, "thing:auction-cart", 0, dict(after="flag:catch", until="flag:home")),
-    # Region 3. The microphone's cable the rival trips on; Magnum's piano; the painting of a black
+    # Region 3. The microphone's cable the rival trips on; the painting of a black
     # cat on an easel (`prop_cat_painting`); the theatre's scenery flats across the aft flight up.
     "prop_cable": (6, 245.75, "@cable", 0, {}),
-    "prop_piano_mag": (7, 116.6, "grand-piano-bg", 0, dict(back=True)),
     "prop_cat_painting": (7, 140.0, "@easel-cat", 0, dict(back=True)),
     "prop_flat_1": (7, 198.15, "@flat-palm", 0, dict(until="region:4")),
     "prop_flat_2": (7, 197.3, "@flat-sun", 0, dict(until="region:4")),
@@ -1186,6 +1185,10 @@ DOORJETS = {"haz_doorjet_6": dict(deck=6, door=40.9, land=44.2)}
 # Magnum's champagne cork (row 88, src/world/cork.js `Cork`, `CORK` in src/config.js; the user, 2026-12-05): the barman
 # who pops it, where the cork comes down forward of his bar (she comes from the atrium) and aft of it (from the casino:
 # between the aft stool, 114.6 m, and the pianist's bench, 115.35 m), m; from region 3, when Magnum's opens.
+# Magnum's pianist at his grand piano (the user, 2026-12-05; tools/build_pianist.py, `pianist` in src/world/world.js):
+# one generated picture of the two, his bench's first column at `m`, his playing loop; the old pianist and the piano
+# prop gone.
+PIANIST = dict(deck=7, m=115.35)
 CORKS = {"haz_cork_7": dict(deck=7, barman="amb_barman_mag", fore=111.2, aft=115.0, after="region:3")}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}

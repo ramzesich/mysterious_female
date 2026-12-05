@@ -1728,7 +1728,7 @@ def build_objects():
         around(7, m, "marble-table-bg", "leather-club-chair-bg", "deco-lamp-bg")
         put(7, m, painting, 52)
         put(7, m, "brass-ceiling-lamp-bg", DECK_PITCH - TILE - height("brass-ceiling-lamp-bg"))
-    put(7, 128.6, "decanter-bg")
+    # (The decanter that stood on the floor at 128.6 m taken out, the user, 2026-12-05: "remove this huge bottle from the floor".)
     # The Art Gallery: white, paintings on the walls and on easels, benches, a dancer in marble,
     # spotlights on a track.
     decor("gallery-doorway", "doorway", exact_x(130), exact_x(130), deck=7, text="Art Gallery")

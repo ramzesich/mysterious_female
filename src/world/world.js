@@ -1306,6 +1306,17 @@ export class World {
                 this.things.push({ ...e, items: [img], img });
                 break;
             }
+            case 'pianist': {
+                // Magnum's pianist at his grand piano (tools/build_pianist.py; the user, 2026-12-05): one picture of the
+                // two, his playing loop on the scene's clock, behind her as the place's props; his music is the
+                // soundscape's (`PIANO`).
+                const M = s.cache.json.get('pianist-meta');
+                const img = s.add.sprite(e.x - M.left, e.y + M.foot, 'pianist', 0).setOrigin(0, 1).setDepth(D.decor + 0.11);
+                this.add([img]);
+                this.things.push({ ...e, items: [img], img });
+                s.events.on('update', time => img.active && img.setFrame(Math.floor(time * M.fps / 1000) % M.n));
+                break;
+            }
             case 'solid': {
                 // Something standing in the way that she hops (a room-service cart).
                 const img = this.image(e.x, e.y, e.frame).setOrigin(0.5, 1).setDepth(depth - 0.01).setFlipX(!!e.flip);

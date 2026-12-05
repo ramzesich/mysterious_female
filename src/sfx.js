@@ -39,6 +39,7 @@ const lastAt = {};
 const log = [], counts = {};
 // (What was played, not only asked for: out of earshot or on another deck it is asked and not played; for the tests.)
 const played = [];
+let playedN = 0;        // (how many were played since the page opened: `played` keeps only the last 300)
 const GAP = 0.03;       // the same effect twice within this many seconds is one
 
 // Effects -> fx \
@@ -115,6 +116,7 @@ function play(name, args, held = false) {
         if (!held && now - (lastAt[name] ?? -1) < GAP) return;
         lastAt[name] = now;
         played.push(name);
+        playedN++;
         if (played.length > 300) played.shift();
         if (pos && ear.set) {
             const g = a.ctx.createGain();
@@ -283,6 +285,25 @@ export const STALL_TUNES = [
     [[64, 1], [67, 1], [69, 2], [67, 3]],
     [[71, 1], [72, 1], [74, 1.5], [72, 0.5], [71, 3]],
 ];
+
+// Magnum's pianist's music (the user, 2026-12-05: "Make mild piano music in the background"): four phrases of a gentle
+// lounge tune, played one after another while she is near (src/world/soundscape.js, `PIANO`); each two chords of four
+// beats, a beat PIANO_BEAT s: [bass, [chord], ...] and the right hand's [MIDI note, beats].
+export const PIANO_BEAT = 0.55;
+export const PIANO_TUNES = [
+    { chords: [[48, [52, 55, 59]], [45, [48, 52, 55]]], tune: [[76, 1.5], [74, 0.5], [72, 2], [69, 1], [71, 1], [72, 2]] },
+    { chords: [[50, [53, 57, 60]], [43, [53, 59, 62]]], tune: [[74, 1], [77, 1], [76, 1], [74, 1], [72, 1.5], [71, 0.5], [67, 2]] },
+    { chords: [[52, [55, 59, 62]], [45, [55, 61, 64]]], tune: [[71, 1.5], [72, 0.5], [74, 2], [73, 1], [76, 1], [74, 2]] },
+    { chords: [[50, [53, 57, 60]], [43, [53, 59, 62]]], tune: [[77, 1], [76, 1], [74, 1], [72, 1], [71, 2], [72, 2]] },
+];
+// A piano's string struck: the note, its octave and twelfth dying sooner, a soft felt knock, the top rolled off.
+function pianoNote(m, dur, vol, t = 0) {
+    const f = hz(m);
+    tone(f, dur, { type: 'sine', vol, t, attack: 0.004, lp: 2600 });
+    tone(f * 2, dur * 0.55, { type: 'sine', vol: vol * 0.32, t, attack: 0.004 });
+    tone(f * 3, dur * 0.3, { type: 'triangle', vol: vol * 0.1, t, attack: 0.004, lp: 3000 });
+    noise(0.012, { band: 1800, q: 0.9, vol: vol * 0.25, t });
+}
 
 // A struck bell or glass: a note with its overtones, the high ones dying first.
 function bell(f, dur, vol, t = 0, ratios = [1, 2.76, 5.4, 8.93]) {
@@ -543,6 +564,22 @@ const cat = {
 };
 
 const people = {
+    // Magnum's pianist (deck 7), mild in the background: a phrase of his lounge tune (n: which of PIANO_TUNES), the left
+    // hand a bass note on each chord's first beat and the chord soft on its second and fourth, the right hand the tune.
+    pianoPhrase: (n = 0) => {
+        // (Its volumes 0.7 of the first ones: the user, 2026-12-05, "make it a bit quieter".)
+        const P = PIANO_TUNES[n % PIANO_TUNES.length], B = PIANO_BEAT;
+        P.chords.forEach(([bass, chord], i) => {
+            const t0 = i * 4 * B;
+            pianoNote(bass, 2.4, 0.035, t0);
+            for (const beat of [1, 3]) chord.forEach((m, k) => pianoNote(m, 1.4, 0.015, t0 + beat * B + k * 0.012));
+        });
+        let at = 0;
+        for (const [m, beats] of P.tune) {
+            pianoNote(m, Math.max(0.9, beats * B * 1.8), 0.038, at);
+            at += beats * B;
+        }
+    },
     // Someone humming in a shut stall (the restrooms by the Chapel): a phrase of a tune through the door, muffled (n: which).
     stallHum: (n = 0) => {
         // (Louder than at first and its door a little less thick: the user could not hear anyone, 2026-11-25. Its phrases
@@ -923,6 +960,9 @@ export const sfx = {
     counts,
     log,
     played,
+    get playedCount() {
+        return playedN;
+    },
     // For the tools: the effects by group, and one of them (or the ambience at some levels)
     // rendered to samples.
     groups: Object.fromEntries(Object.entries(GROUPS).map(([k, v]) => [k, Object.keys(v)])),

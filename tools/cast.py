@@ -176,7 +176,8 @@ CAST = {
     "shopper": ("21e8d182-fdfa-41ac-ba94-f7f0ef3df251", {"idle": 4}, {}),
     "teen": ("f761c927-d14c-4e1a-b0a8-ed090f28ae99", {}, {}),
     # Seated, each on a seat of their own (they take a built seat's place), shrunk to the others' size.
-    "pianist": ("f3cc44c3-8f12-4e1f-95af-3e95eb44c59f", {"play": 8}, {"scale": 0.8}),
+    # ("pianist", f3cc44c3-8f12-4e1f-95af-3e95eb44c59f: Magnum's old pianist, gone 2026-12-05 for one picture of him at his
+    # piano, tools/build_pianist.py.)
     "casinolady": ("1e62b76d-ee89-41aa-adba-a443c7b5d23f", {}, {"scale": 0.8}),
     # (The theatre's audience, 2026-11-19, the user: all in the one seat, the empty seats', and lightly washed as the
     # theatre's pieces: their pictures are at the game's size now, `assets/source/people/audience-seated/`; their

@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BLASTS, DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CORKS)
+from population import (BLASTS, DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CORKS, PIANIST)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -386,6 +386,7 @@ def build_world():
         ents.append(dict(kind="cork", id=cid, barman=ck["barman"], x=round(B.exact_x((ck["fore"] + ck["aft"]) / 2)),
                          y=B.floor_y(ck["deck"]), route="inside", fore=round(B.exact_x(ck["fore"])),
                          aft=round(B.exact_x(ck["aft"])), after=ck["after"]))
+    ents.append(dict(kind="pianist", id="amb_pianist_mag", x=B.exact_x(PIANIST["m"]), y=B.floor_y(PIANIST["deck"]), route="inside"))
     # (Deck 4's fill, 46: the electrician at his power board, src/world/movers.js `Sparker`.)
     for sid, sp in SPARKERS.items():
         y = B.floor_y(sp["deck"])
