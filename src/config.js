@@ -620,6 +620,7 @@ export const MISHAPS = {
     balcony: {},            // the occupied balcony
     gymball: {},            // the gym's balls rolling with the ship (deck 11)
     carrier: {},            // a paper round's steward run into (deck 5; the user's play, 2026-11-29)
+    robot: {},              // a delivery robot run into (decks 6 and 9; the user, 2026-12-02: it bounces her)
     passenger: {},          // a passenger run into: the two strolling and the three at the desk (deck 5), the gallery's (part 11's third round)
     mop: {},                // the cleaner's wet floor (deck 5)
     car: {},                // the boy's remote-control car (deck 5)

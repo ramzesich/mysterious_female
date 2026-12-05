@@ -2188,3 +2188,12 @@ plays, he gets up after she has gone). The pillows: three tries in the deliverie
   (`r87_game.py`, `r87-compare.png`); walked into, 11a; on the robot, dry; from deck 5 nothing shows (`r87_decks.py`).
   "Make the kid looking out of the door animation faster": out and in 0.22 s each (were 0.4). **"Great! The door kid
   approved."** `?at=kid6` (46.5 m).
+
+### The robots (2026-12-05, branch `fill-ship`)
+
+- As planned: both run into bounce her (`robot` in the mishaps' table, 10f, her checkpoint; by her speed as the controls
+  left it, read before the physics stops her against its body, `preupdate`). Standing in its way it still stops and beeps;
+  her hop onto its top still rides it to the hose cabinet's tangerine.
+- Deck 6's lane 24.6 to 46 m (`ROBOTS`), and `seek`: in its corridor (wall to wall, 23.4 to 63.8 m, the cafe's glass door)
+  it runs, and as she comes in it turns toward her. `region2`'s check of it now asks for the bounce
+  (`docs/part-11-round-3/deck6/robot_game.py`, `robot-bump.png`, `robot-bump9.png`). **"Approved."**

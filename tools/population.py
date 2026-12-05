@@ -1002,7 +1002,9 @@ SIGNS = {
 # the user, 2026-12-02: "Put the pile of returned books to the left of the book case, and move left the two armchairs".)
 LIBRARY = dict(deck=6, shelf=(189.4, 190.7, 62), trolley=191.04, chair=166.75, tables=(168.0, 174.0, 181.0))
 # The delivery robot (`haz_robot`): id: (deck, from m, to m, m/s). She rides on its top.
-ROBOTS = {"haz_robot": (6, 24.6, 60, 0.8),
+# (Deck 6's to 46 m since 2026-12-05, plan-the-rest §7f "The robots": the sleepwalker and the maid's door have the floor
+# aft of it; `seek`: it sets off toward her as soon as she is in its corridor, the stretch between the walls across it.)
+ROBOTS = {"haz_robot": (6, 24.6, 46, 0.8, {"seek": True}),
           # Part 11 (plan-the-rest §7f, 15): the officers' coffee, deck 9's officers' corridor from the captain's door's
           # end; the officer walks aft of it since (the user, 2026-11-26: 54 to 70 m).
           "haz_robot_9": (9, 30.5, 50, 0.8)}

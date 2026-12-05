@@ -6871,3 +6871,9 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - A new kid (try B of three; the old one "looked like peeing" with his pistol): the gun level like the user's product
   photo, a smirk held while he shoots; he replaces the old kid on decks 9 and 11. About 80 generations on the kid.
 - His steps out and in made faster on the user's word (0.22 s). Approved, the pool kid too.
+
+## The delivery robots (2026-12-05, branch `fill-ship`)
+
+- Both bounce her when run into (10f, as a passenger); deck 6's runs to 46 m and sets off toward her as she comes into its
+  corridor (it had waited at its end until she was within 900 px). With it deck 6 forward of the trunk is all built.
+  Approved.

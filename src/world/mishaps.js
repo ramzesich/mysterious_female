@@ -55,6 +55,8 @@ const PICK = {
     // or bigger, moves relatively fast into her. And the lamp in the theater"): head-on into one walking at her it
     // played until then. A passenger never walks into her standing: he stops and turns (`Queue`).
     passenger: () => '10f',
+    // (A delivery robot run into: the bounce, as off a passenger; the user, 2026-12-02: "he also bounces her".)
+    robot: () => '10f',
     // (A paper round's steward run into: she bounces off, as off the breakfast stewardess.)
     carrier: () => '10f',
     mop: () => '1',

@@ -306,9 +306,9 @@ def build_world():
         x, y, route = spot(where, at)
         ents.append(dict(kind="sign", id=sid, x=x, y=y, route=route, text=text, style=style, dy=dy, **opts))
 
-    for rid, (deck, a, b, v) in ROBOTS.items():
+    for rid, (deck, a, b, v, *opts) in ROBOTS.items():
         ents.append(dict(kind="robot", id=rid, x=B.exact_x(a), y=B.floor_y(deck), route="inside", x0=B.exact_x(a),
-                         x1=B.exact_x(b), v=v))
+                         x1=B.exact_x(b), v=v, **(opts[0] if opts else {})))
     x, y, route = spot(*BELL_GULL["at"])
     ents.append(dict(kind="bellgull", id="gull_bell", x=x, y=y - BELL_GULL["up"], floor=y, route=route,
                      item=BELL_GULL["item"], flag=BELL_GULL["flag"]))
