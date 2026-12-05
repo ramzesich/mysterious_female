@@ -14,3 +14,6 @@ cabins redecorated (this folder's parent's README, "take 3").
   glassy), seed 6 `6921951c-6f61-46bd-970c-dc0759f55394` (`sleeper6-s6.png`: walls turned orange wood; a clean mattress).
 - **Approved: `sleeper6-s5m.png`**, seed 5 with seed 6's mattress pasted in by its rim (x 37 to 96, rows 102 to 116).
   `redraws.png`, `s5m-zoom.png`, `bed-zoom.png`. 18 generations.
+- 2026-12-05: `mend.py` makes `sleeper6-s5m.png` (seed 5, seed 6's mattress) and fills row 101 (x 38 to 96), seed 5's glassy
+  mattress top left over above the rim, with the wall's row over it (the user: "that same leftover ... on the
+  middle-bottom part of the bed").

@@ -60,13 +60,17 @@ def cabin_frame(deg, him=None, at=(0, 0), ring=False, t=0):
 
 
 seq, t = [], 0
-for deg in [29] * 3 + ease(29, 70, 5):
-    seq.append((cabin_frame(deg, ring=True, t=t), 100)); t += 1
-x, k = JAMB + 22.0, 0
+for _ in range(3):
+    seq.append((cabin_frame(29, ring=True, t=t), 100)); t += 1
+# (The door swings open as he comes in, together: the user, "The opening of the door and him entering should happen
+# simultaneously, without a delay".)
+opening = ease(29, 70, 4)
+x, k = JAMB + 8.0, 0
 while x > 112:
-    deg = 70 if x > JAMB - 40 else max(29, 70 - (JAMB - 40 - x) * 2)
+    deg = opening[k] if k < len(opening) else 70 if x > JAMB - 40 else max(29, 70 - (JAMB - 40 - x) * 2)
     seq.append((cabin_frame(deg, home[k % 8], (round(x) - 46, FLOOR - STAND), ring=t < 30, t=t), 100)); x -= 3.5; k += 1; t += 1
-for i in range(1, 13):
+# (Frame 9 the generator's smeared in-between, its duvet half drawn: left out, 10 held twice.)
+for i in [1, 2, 3, 4, 5, 6, 7, 8, 10, 10, 11, 12]:
     seq.append((cabin_frame(29, lie[i], (0, 40 + drop(lie[i])), ring=t < 30, t=t), 100)); t += 1
 for _ in range(12):
     seq.append((cabin_frame(29, lie[12], (0, 40)), 100))
@@ -99,23 +103,35 @@ def corridor_frame(deg, him=None, at=(0, 0)):
             for xx in range(hinge + 1, layer.width):
                 px[xx, y] = (0, 0, 0, 0)
         im.alpha_composite(layer)
+        # (He comes from inside the cabin: its leaf, which swings away from us into the cabin, is in front of him until he
+        # is through; only the leaf, not the frame he steps out past.)
+        door = DR.corridor(deg)
+        dp = door.load()
+        leaf = Image.new("RGBA", im.size)
+        lp = leaf.load()
+        for y in range(5, 74):
+            for xx in range(5, 29):
+                c = dp[xx, y]
+                if c[3] and c[:3] != DR.LIGHT[:3]:
+                    lp[dx + xx, F - 74 + y] = c
+        im.alpha_composite(leaf)
     return im
 
 
 cseq = []
-for deg in [29] * 4 + ease(29, 70, 5):
-    cseq.append((corridor_frame(deg), 100))
-x, k = hinge + 20.0, 0
+for _ in range(4):
+    cseq.append((corridor_frame(29), 100))
+x, k = hinge + 8.0, 0
 while x > P(56.2):
-    deg = 70 if x > dx - 20 else max(29, 70 - (dx - 20 - x) * 2)
+    deg = opening[k] if k < len(opening) else 70 if x > dx - 20 else max(29, 70 - (dx - 20 - x) * 2)
     cseq.append((corridor_frame(deg, walkf[k % 8].transpose(Image.FLIP_LEFT_RIGHT), (round(x) - 48, F - STAND)), 70)); x -= 2; k += 1
 big = [im.convert("RGB").resize((1440, im.height * 3), Image.NEAREST) for im, _ in cseq]
 big[0].save(HERE / "r86-doors-corridor.gif", save_all=True, append_images=big[1:], duration=[d for _, d in cseq], loop=0)
 
 # A sheet: the cabin's coming in, and the corridor's coming out, every few frames.
 Z = 3
-pick_c = [cab[i] for i in (7, 10, 13, 16, 19, 22)]
-pick_r = [cseq[i][0] for i in (8, 12, 18, 24, 30, 40)]
+pick_c = [cab[i] for i in (2, 3, 4, 5, 7, 9)]
+pick_r = [cseq[i][0] for i in (4, 6, 8, 12, 18, 26)]
 sheet = Image.new("RGB", (6 * (120 * Z + 4), 2 * (96 * Z + 4)), (255, 255, 255))
 for k, im in enumerate(pick_c):
     sheet.paste(im.crop((100, 40, 220, 136)).convert("RGB").resize((120 * Z, 96 * Z), Image.NEAREST), (k * (120 * Z + 4), 0))
