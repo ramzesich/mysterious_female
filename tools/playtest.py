@@ -7761,6 +7761,38 @@ def scenario_mishaps__seller(b):
     return ok
 
 
+def scenario_mishaps__popsicle(b):
+    """Deck 7's dropped popsicle (row 92, 2026-12-05): lime, in its lime melt between the little girl's seat and the next
+    (219.625 to 220.125 m), the swan's puddle's code: standing on it is nothing; run onto, a slip (1), none on her or two;
+    a hop over it is clear."""
+    b.open("?play&at=popcorn7")
+    Q = f"{MS}.world.movers.find(m => m.def?.id === 'haz_seller_7')"
+    # (The seller held at his forward stop, out of the way.)
+    b.eval(f"(q => {{ const p = q.people[0]; p.x = q.def.x0; p.waitUntil = 1e12; p.lookUntil = 0; }})({Q})")
+    pop = f"{MS}.world.movers.find(m => m.def?.id === 'haz_popsicle_7')"
+    b.teleport(exact_x(218.6), D7)
+    wait(0.4)
+    got = b.eval(f"(m => [m.pic?.frame.name, m.pic?.visible, m.pic?.alpha, m.g.alpha])({pop})")
+    ok = check(got == ["popsicle-lying", True, 1, 1], "the popsicle lies in its melt", got)
+    b.teleport(exact_x(219.875), D7)
+    wait(0.6)
+    ok &= check(b.state()["mode"] == "play" and b.eval(f"!{MS}.lastMishap"), "standing on it is nothing", b.state())
+
+    def onto():
+        b.teleport(exact_x(218.3), D7)
+        wait(0.3)
+        b.key("right", True)
+        wait(0.9)
+        b.key("right", False)
+    ok &= both(b, "run onto the dropped popsicle (1)", onto, "1", None)
+    b.teleport(exact_x(218.3), D7)
+    wait(0.3)
+    b.eval(f"{MS}.lastMishap = null")
+    why = walk_to(b, 7, 221.3, hops=[219.875 - 44 / 48], limit=10)
+    ok &= check(why == "" and b.eval(f"!{MS}.lastMishap"), "a hop over it: past", (why, b.eval(f"{MS}.lastMishap")))
+    return ok
+
+
 def scenario_mishaps__jogger(b):
     """The jogger on the promenade (deck 6): 9a she runs into him head-on, 9b he runs into her front, 9c
     into her back, 9d she runs into his back."""

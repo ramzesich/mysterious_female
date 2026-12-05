@@ -2392,3 +2392,18 @@ a hop clear, out of her way at a stop) and his case in `eaters` (his back turned
 `highlight` pass. Recorded in the game (`docs/part-11-round-3/deck7/r91_seller_built.py`, `r91-seller-built.gif`,
 `.png`). The user: "Approved". Next: 92, the dropped scoop (219.4 m).
 
+### 92: the dropped popsicle (2026-12-05, the Implementation session, branch `fill-ship`)
+
+Committed 91 (e7fdcb45). The plan's "dropped scoop" with a seller of popsicles: asked what lies there, the user's "Z",
+a popsicle in a melt puddle. The popsicle is the seller's own, cut pixel for pixel from his `hand` clip's held frame (6 x
+11 px above his fist) and laid on its side by a quarter turn (`assets/source/things/tries/popsicle/`); the puddle the ice
+swan's (`Mop`, drawn on the floor's face) in the palette's reds, two strengths roughed in the game (`r92_rough.py` in the
+session's temp). The user: "Move it right, to be between her seat and the seat next to her" (219.875 m); "Let's make it
+lime colors, so it won't look like blood": the popsicle's reds to the palette's limes by shade (`91db69`, `cddf6c`,
+`1ebc73`, `239063`; its outline and stick kept), two lime puddles, "AF" (the paler). Built: `haz_popsicle_7` in `MOPS`
+(`still`), `Mop`'s `look` (`MELT`: water by default, lime), `thing` (a picture of the things atlas lying in it, faded with
+it) and `glints` (a 24 px puddle is too small for the swan's); `popsicle-lying` into the things atlas. `mishaps.popsicle`
+(it lies there; standing on it nothing; run onto, 1, none on her and two; a hop clear); `region1.fill` (the swan's) and
+`boot` pass. Checked from deck 6 below and from outside. The user: "Approved. Let's record everything, update the
+documents, merge to main and push". Next: 93, the lighting man (227.0 m; his reason the user's).
+

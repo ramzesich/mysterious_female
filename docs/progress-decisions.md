@@ -8038,3 +8038,6 @@ The user: "We're moving forward with the plan that the Design session added/exte
   stops on the stage side of each with a popsicle held out (his stop mirrored so the hand reaches the guest); his walk
   made again as a full cycle after "like a sleepwalker". The people sheet packed 32 a row (it passed 8,192 px).
   Approved. Next: 92, the dropped scoop.
+- 92, the dropped popsicle: the seller's own popsicle laid on its side, in lime ("so it won't look like blood"), in a
+  pale lime melt drawn as the ice swan's puddle, between the little girl's seat and the next (219.875 m); a slip (1).
+  The puddle's code takes a colour and a picture lying in it now. Approved; merged to main. Next: 93, the lighting man.

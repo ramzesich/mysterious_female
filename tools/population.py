@@ -1084,7 +1084,12 @@ FLASHES = [(*FLASH, {"lamps": [(132.2, 6, 21, 8, 16), (135.0, -6, 21, 8, 16)]}),
 # Seas' ice swan drips, a puddle in front of it that nobody mops, `still`: 37 of the third round; 29 px, half a load's
 # hop.)
 MOPS = {"haz_mop_5": (5, 103.7, 105.3, "haz_cleaner_5_1", {"until": "region:3"}),
-        "haz_puddle_5": (5, 177.0, 177.6, None, {"still": True})}
+        "haz_puddle_5": (5, 177.0, 177.6, None, {"still": True}),
+        # (Row 92, 2026-12-05: a popsicle dropped from the seller's tray on the Stardust balcony, between the little girl's
+        # seat and the next (the user: "between her seat and the seat next to her"), the seller's own popsicle on its side
+        # in lime ("so it won't look like blood"), its melt the paler lime (AF); 24 px, as the swan's puddle a slip (1).)
+        "haz_popsicle_7": (7, 219.625, 220.125, None, {"still": True, "look": "lime", "thing": "popsicle-lying",
+                                                       "glints": [[14, 4, 1]]})}
 # (The promenade's porthole where two black ears showed once, `bb_glimpse_window` at 168.3 m: taken out, the user's D9
 # of 2026-12-02, "Remove it completely, it is not needed". The porthole is the ship's own and stays.)
 
