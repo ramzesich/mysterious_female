@@ -660,6 +660,7 @@ export const MISHAPS = {
     cup: {},                // a cup with a straw rolling in the theatre's aisle (deck 6's fill, 61)
     dust: {},               // the Library's cleaner's dust (deck 6's fill, 60)
     hose: {},               // the deckhand's water on the promenade's planks (deck 6's fill, 75)
+    cork: {},               // Magnum's champagne cork in the air (deck 7's fill, 88)
 };
 
 // The scenarios of a hit, numbered as in the plan's tables (§1.6). `word`: what she cries
@@ -757,6 +758,8 @@ export const MISHAP_SCENES = {
     // The Art Gallery's painting, the two bumped into or landed on while they carry it (part 11's item 10): they drop it,
     // she sits dizzy (the user, 2026-11-28: "we play our usual dizzy sitting on the floor gag").
     '28': { word: 'bumped', react: 'reel', down: 'sit' },
+    // Magnum's champagne cork on her (deck 7's fill, 88): "Bonk!", the built dizzy sit.
+    '33': { word: 'bonk', react: 'reel', down: 'sit' },
 };
 
 // Her gags with a thing (§1.6): whichever side it hit her on, she rides it off (the user,
@@ -1084,4 +1087,19 @@ export const DOORJET = {
     cycle: 4500, offset: 0,
     stages: [['ajar', 100], ['out', 220], ['squirt', 400], ['jet', 1200], ['unsquirt', 400], ['back', 220], ['closing', 100]],
     out: 9, in: -19, edge: 4, drop: 1, hold: 3, steps: 4, nozzle: [20, -22],
+};
+
+// Magnum's champagne cork (part 11's third round, row 88; src/world/cork.js `Cork`; the user, 2026-12-05). The barman's four
+// clips, each at its frames a second (his cork's: assets/source/people/barman-raw/cork/); the cork leaves the neck where
+// `leave` (clip, frame from 0) starts, from `mouth` (px from his axis the way he faces, px over the floor: the cork's
+// middle in that frame); in the air `fly` s each way (forward -1, aft 1; the user: "The cork has to fly faster"), along
+// the bottle's line (45 degrees up) to its landing; one bounce (`bounceS`, `bouncePx` on, `bounceUp` high); a quarter
+// turn each `tumbleMs`. Like the flares it answers her coming: the round starts so that the cork comes down through
+// `meetPx` over the floor (her head) as she is there, not once she is nearer than `nearK` of that; `coolMs` after a round before the next; with her
+// near and not coming, one every `periodMs`. He faces the way she comes from, and stays so.
+export const CORK = {
+    clips: [['cork-fetch', 12], ['cork-shake', 10], ['cork-pop', 12], ['cork-away', 10]],
+    leave: ['cork-pop', 4], mouth: [18.5, 43.5],
+    fly: { '-1': 0.35, '1': 0.22 }, meetPx: 40, bounceS: 0.2, bouncePx: 8, bounceUp: 6, tumbleMs: 40,
+    coolMs: 2500, periodMs: 6000, nearK: 0.6,
 };

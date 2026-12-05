@@ -13,7 +13,7 @@ already built and complete it").
 
 **Where the build stood when this was written (2026-11-16, branch `three-uses`):** steps 1 to 4
 committed (the last `2ee244b`). **Next: the revisions of steps 1 to 4, then step 4a, then step
-5.** `GAME_DESIGN.md` §8 has the latest.
+5.** What is left is `docs/plan-the-rest.md`.
 
 It follows `docs/brainstorm/dash-rework.md` (the "shout, throw, pocket" proposal) and
 `docs/audit-2026-11-15.md` (findings C1 to C10; its visual faults were fixed separately,

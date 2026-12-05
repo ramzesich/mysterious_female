@@ -152,8 +152,10 @@ CAST = {
     "maid": ("4677d8f1-5586-41e1-b13e-53d9bdd49ffc", {"make": 6, "stretch": 8}, {}),
     "modelguest": ("a921be9c-4988-4405-8daa-71727ff85fe2", {"bite": 6}, {}),     # (deck 6's fill, 2: as the studio's)
     # A couple reading the ports' plaques on deck 7, their backs to us.
-    "plaquewoman": ("da2e0888-a560-4557-9f72-ad92e4f5e772", {}, {}),
-    "plaqueman": ("e41a23e9-edd4-4784-8de8-33b29d2de61e", {}, {}),
+    # (Row 89, 2026-12-05: each walks a plaque wall and eats a tangerine; their walk and bite made from `stand.png`:
+    # assets/source/people/plaquewoman-raw/README.md.)
+    "plaquewoman": ("da2e0888-a560-4557-9f72-ad92e4f5e772", {"walk": 7, "bite": 6}, {}),
+    "plaqueman": ("e41a23e9-edd4-4784-8de8-33b29d2de61e", {"walk": 7, "bite": 6}, {}),
     # Region 3.
     # (The stage manager's "flap" is his second, "flap2": the first, from poses, hardly moved the arms
     # that hold his clipboard.)
@@ -169,11 +171,15 @@ CAST = {
     "dancer_him": ("319870d1-ce90-41d9-b074-5c8039a85f04", {"dance": 9, "idle": 4, "startle": 12}, {}),
     "croupier": ("935328d2-d98f-44de-889a-bf04e9e86b6d", {}, {}),
     "cowboy": ("a381231b-4fde-43e6-b9fd-f90f6a6b51f0", {}, {}),
-    "barman": ("ac5b9c77-3083-4b2b-9615-e7a3a98dc860", {"idle": 4}, {}),
+    # (Magnum's barman's champagne, row 88, the user, 2026-12-05: his cork's four clips, PixMiniMax from his own idle frame and
+    # an edit of it with the bottle, cleaned by assets/source/people/barman-raw/cork/clean.py; set from one clock by
+    # src/world/cork.js, so these speeds are only the sheet's.)
+    "barman": ("ac5b9c77-3083-4b2b-9615-e7a3a98dc860", {"idle": 4, "cork-fetch": 12, "cork-shake": 10, "cork-pop": 12, "cork-away": 10}, {}),
     "shopper": ("21e8d182-fdfa-41ac-ba94-f7f0ef3df251", {"idle": 4}, {}),
     "teen": ("f761c927-d14c-4e1a-b0a8-ed090f28ae99", {}, {}),
     # Seated, each on a seat of their own (they take a built seat's place), shrunk to the others' size.
-    "pianist": ("f3cc44c3-8f12-4e1f-95af-3e95eb44c59f", {"play": 8}, {"scale": 0.8}),
+    # ("pianist", f3cc44c3-8f12-4e1f-95af-3e95eb44c59f: Magnum's old pianist, gone 2026-12-05 for one picture of him at his
+    # piano, tools/build_pianist.py.)
     "casinolady": ("1e62b76d-ee89-41aa-adba-a443c7b5d23f", {}, {"scale": 0.8}),
     # (The theatre's audience, 2026-11-19, the user: all in the one seat, the empty seats', and lightly washed as the
     # theatre's pieces: their pictures are at the game's size now, `assets/source/people/audience-seated/`; their

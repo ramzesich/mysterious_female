@@ -19,6 +19,7 @@ import { VikingRound } from './viking.js';
 import { TechRound } from './tech.js';
 import { Sleeper } from './sleeper.js';
 import { DoorJet } from './doorjet.js';
+import { Cork } from './cork.js';
 import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
 import { PillowSiege } from './splash.js';
@@ -1305,6 +1306,17 @@ export class World {
                 this.things.push({ ...e, items: [img], img });
                 break;
             }
+            case 'pianist': {
+                // Magnum's pianist at his grand piano (tools/build_pianist.py; the user, 2026-12-05): one picture of the
+                // two, his playing loop on the scene's clock, behind her as the place's props; his music is the
+                // soundscape's (`PIANO`).
+                const M = s.cache.json.get('pianist-meta');
+                const img = s.add.sprite(e.x - M.left, e.y + M.foot, 'pianist', 0).setOrigin(0, 1).setDepth(D.decor + 0.11);
+                this.add([img]);
+                this.things.push({ ...e, items: [img], img });
+                s.events.on('update', time => img.active && img.setFrame(Math.floor(time * M.fps / 1000) % M.n));
+                break;
+            }
             case 'solid': {
                 // Something standing in the way that she hops (a room-service cart).
                 const img = this.image(e.x, e.y, e.frame).setOrigin(0.5, 1).setDepth(depth - 0.01).setFlipX(!!e.flip);
@@ -1592,6 +1604,9 @@ export class World {
                 break;
             case 'doorjet':
                 this.movers.push(new DoorJet(this, e));
+                break;
+            case 'cork':
+                this.movers.push(new Cork(this, e));
                 break;
             case 'swingdoor':
                 this.movers.push(new SwingDoor(this, e));

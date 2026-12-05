@@ -31,7 +31,7 @@ const ROOM_WASH = 0.3;      // a room's wash toward its own wall (tools/draw_roo
 // A room's door back out washed less than that, by its route (the linen room's: "a bit more full color, also
 // proportionally affecting its pulse range", the user, 2026-11-23; its pulse from there to full colour).
 const ROOM_DOOR_WASH = { linen: 0.2 };
-const SUFFIX = { '-bg': 0.35, '-w20': 0.20, '-lt': 0.12, '-w6': 0.06 };      // (`-w6`: the theatre's own pieces, 2026-11-24)
+const SUFFIX = { '-bg': 0.35, '-w20': 0.20, '-lt': 0.12, '-w8': 0.08, '-w6': 0.06 };      // (`-w6`: the theatre's own pieces, 2026-11-24; `-w8`: Magnum's, 2026-12-05)
 // (Her crew cabin's door pulsed down to 40% once, "only for this door here"; muted at rest since, it pulses up.)
 // The books lying in the world rest a little washed toward the wall where they lie (the corridor's, or their room's), and
 // pulse up to full colour (the user, 2026-11-28: "give all of them a little bit of wash"); `restBooks`.
@@ -344,7 +344,7 @@ export class Highlight {
     floorProps() {
         if (!this.props) {
             this.props = []; this.cabinDoors = [];
-            for (const o of this.find(o => o.texture.key === 'shipart' && /-(bg|w20|lt|w6)$/.test(o.frame.name))) {
+            for (const o of this.find(o => o.texture.key === 'shipart' && /-(bg|w20|lt|w8|w6)$/.test(o.frame.name))) {
                 const b = o.getBounds(), name = o.frame.name;
                 if (/^door-cabin/.test(name)) this.cabinDoors.push([b.centerX, b.bottom]);
                 else if (!/^(door|railing)/.test(name)) this.props.push([b.centerX, b.bottom, SUFFIX[Object.keys(SUFFIX).find(k => name.endsWith(k))], o.depth >= this.s.DEPTH.exterior]);

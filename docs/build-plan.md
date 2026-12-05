@@ -4,7 +4,7 @@ How the plan of `GAME_DESIGN.md` §6.1 and the population spec `docs/population.
 (Decided, 2026-11-11, the user's choice: the hybrid cut, the ambient cast built with each region).
 **One short skeleton step, then one step per region in play order.** Each region step populates its
 whole area from the spec, with the mechanics that first appear there, its art, its playtest and the
-user's review. `GAME_DESIGN.md` §8 "Next up" names the current step; a new session starts there.
+user's review. (All built; what is left is `docs/plan-the-rest.md`, where a new session starts.)
 
 ## The shape of every step
 

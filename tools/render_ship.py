@@ -1,5 +1,5 @@
 """Renders the whole ship from outside, every deck closed, at full size (one game pixel to one image
-pixel), for work on the outer shell (GAME_DESIGN.md §8, the outside of the ship). She and the HUD
+pixel), for work on the outer shell (docs/progress-decisions.md, before the build log: the outside of the ship). She and the HUD
 are hidden; the camera steps across the world and the game's own frames are stitched together.
 
 Writes ship-full.png (13344 x 2160) and ship-full-preview.png (1600 wide) into the exterior

@@ -1,4 +1,4 @@
-"""The livery's generation inputs, from the user's side photo (GAME_DESIGN.md §8, the livery).
+"""The livery's generation inputs, from the user's side photo (docs/progress-decisions.md, before the build log: the livery).
 
 Only needed to generate the livery's tiles again; `tools/build_livery.py` builds the game's livery
 from the tiles already in assets/source/livery/. Reads reference/photos/side-full.jpg (git-ignored,

@@ -483,7 +483,7 @@ def build_layers():
     fill(solid, col(STAGE) - 1, col(STAGE) - 1, FLOOR_ROW[7] - 2, FLOOR_ROW[7] - 1, BALCONY_RAIL)
     # Deck 7's stern: the open strip past deck 8's end, on the stern structure, stays (she can drop
     # onto it from deck 8's terrace), but it has no way in to the theatre's balcony: the wall there
-    # is solid, no doorway (the user, 2026-11-06: maybe a secret place later, GAME_DESIGN.md §8).
+    # is solid, no doorway (the user, 2026-11-06: maybe a secret place later, docs/progress-decisions.md, before the build log).
     wall = next(c - 1 for c in range(col(STAGE), col(EXTENT[7][1]))
                 if indoor(7, metres(c - 1)) and not indoor(7, metres(c)))
     fill(solid, wall, wall, FLOOR_ROW[7] - DECK_ROWS + 1, FLOOR_ROW[7] - 1, STEEL)
@@ -1102,8 +1102,10 @@ def build_objects():
     # (`viking6`: deck 6's atrium walk, forward of the PHOTO SESSION sign, walk aft at the Photo Studio's Viking (81).)
     # (`cafe6`: the Internet Cafe's aft end by its crew door, walk forward at the technician rolling between his desk and
     # the printer's (83).) (`kid6`: aft of the sticker door's jet, walk forward at it (87).)
+    # (`cork7`: deck 7, Magnum's aft of the piano (region 3 opens as she stands there, and the rope at its door with it): walk
+    # forward at the barman's champagne, which he pops aft at her; on through to the atrium, and back aft, popped forward (88).)
     for name, deck, m in [("fill6", 6, 124.4), ("aisle6", 6, 207.5), ("viking6", 6, 93.8), ("couple6", 6, 87.5), ("cafe6", 6, 72.4),
-                          ("kid6", 6, 46.5)]:
+                          ("kid6", 6, 46.5), ("cork7", 7, 119.6)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))
     add(point("prom6", "place", exact_x(102.2), floor_y(6), [prop("route", "promenade")]))
     # (At 184.3 m since 2026-11-26: at 180.5 the walkway's gull, 181 m (plan-the-rest §7f, 6), dove on her as the page loaded;
@@ -1317,7 +1319,7 @@ def build_objects():
             props.append(prop("card", opts["card"]))
         add(point(f"trunk-{name}", "trunk", x_of(m), floor_y(max(decks)), props))
 
-    # Furnishing, a first test from the art style test (§8): muted, so it never reads as
+    # Furnishing, a first test from the art style test (docs/progress-decisions.md, before the build log): muted, so it never reads as
     # interactive. Each piece stands on the floor, on another piece, or hangs on the wall `dy`
     # pixels up. Sizes come from the art atlas (tools/build_ship_art.py).
     art = json.loads((ROOT / "assets" / "ship" / "ship.json").read_text(encoding="utf-8"))["frames"]
@@ -1726,7 +1728,7 @@ def build_objects():
         around(7, m, "marble-table-bg", "leather-club-chair-bg", "deco-lamp-bg")
         put(7, m, painting, 52)
         put(7, m, "brass-ceiling-lamp-bg", DECK_PITCH - TILE - height("brass-ceiling-lamp-bg"))
-    put(7, 128.6, "decanter-bg")
+    # (The decanter that stood on the floor at 128.6 m taken out, the user, 2026-12-05: "remove this huge bottle from the floor".)
     # The Art Gallery: white, paintings on the walls and on easels, benches, a dancer in marble,
     # spotlights on a track.
     decor("gallery-doorway", "doorway", exact_x(130), exact_x(130), deck=7, text="Art Gallery")

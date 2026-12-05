@@ -2226,3 +2226,84 @@ The user, after the merge: "A few leftovers I just found on deck 6".
    hop 14 as before. About 32 generations in all.
 
 **"Ok, all approved. Now the deck 6 is done for good."** Merged to `main` (7b2b6a3f, a fast-forward, `boot` passing) and pushed on the user's word.
+
+### 88: the champagne cork (2026-12-05, the Implementation session, branch `fill-ship`)
+
+- **The rough** (`deck7/r88_rough.py`, `r88-rough.gif`): a bottle by rule at the barman's hands, shaken (the tell), the
+  cork in an arc over the stools to the floor forward of the bar. The user: "The barman, the champagne, the cork, the
+  direction they face, it all has to make sense and to work seamlessly. Let's proceed".
+- **The art** (`assets/source/people/barman-raw/cork/README.md`): his own idle frame edited with the bottle (held up, his
+  thumbs on the cork; popped, its neck forward), four PixMiniMax clips between them (fetch, shake, pop, away), two tries
+  each, about 30 generations. The cork is the bottle's own gold head, cut from the pop clip's frame before it leaves
+  (`champagne-cork.png`, 5 x 3), so the clip and the world hand over in one frame. Previewed in place
+  (`deck7/r88_preview.py`, `r88-preview.gif`).
+- **The user's corrections:** "There's no need for him to smile, his usual face is fine" and "He has vitiligo on some
+  frames": `clean.py` puts his own head back wherever a frame's outline matches it within 8 px, sets pale skin the palette
+  would turn pink to his own, and snaps every colour to his own pictures'. "The cork has to fly faster": 0.6 s to 0.35
+  forward, 0.22 aft. "Will he face her from the other direction as well?": yes, he faces the way she comes and pops it
+  at her, landing aft at 115.0 m (between the aft stool and the pianist's bench). "Approved".
+- **Built** (`src/world/cork.js`, `CORK`, `CORKS`, the people sheet now 2,240 x 8,000): his frames from one clock; the
+  round starts when she runs at it so that the cork comes down through 40 px over the floor where she is (the flares'
+  rule), between that lead and 0.6 of it; 2.5 s of lull; standing near, a round every 6 s toward her (the first a whole
+  period after she arrives, so the one she meets answers her coming). On her the cork drops off her and lies; with a
+  load it is a spill. Mishap `cork`, scenario 33 (`react: 'reel'`, the built dizzy sit). Sounds `corkPop`, `corkTick`.
+  Magnum's is region 3's; `?at=cork7` (119.6 m, just aft of it in the casino) opens it.
+- **Her word:** first "Bonk!" / «Бац!»; the user: "That's not what people say when they are hit with a projectile. This
+  is what people say when they try to mimic the sound of the projectile impact. Make it "Ouch!", "Дідько! Боляче!"".
+  Only the cork's own key (`fright.bonk`); the others' "Ouch!" (`fright.bonked`, «Ай!») left as it is.
+- **Checks:** recorded with real keys both ways (`deck7/r88_play.py`, `r88-play-aft.gif`, `r88-play-forward.gif`, the
+  hit at 111.7 m running aft and at 114.2 m running forward); 29 jumps on deck 6 under the bar, nothing
+  (`m1_floor_probe.py cork`; a jump into Bliss's fog machine, deck 6's own at 115.6 m, had let the probe teleport her in
+  the middle of the fog's gag and the game threw: the probe now waits for a gag begun in the air to start);
+  `check_overlaps` 0; `check_sound` within bounds; `boot`, `mishaps`, `sound`, `lang` pass. The user, in the game:
+  "Approved".
+
+## Magnum's made over before 89 (2026-12-05)
+
+Before row 89 the user stopped at Magnum's: "Wait. Let's fix Magnum's before we proceed. 1. Screenshot: remove this huge
+bottle from the floor. 2. Reduce the wash of the props and NPC's. 3. The piano player: generate a nice side looking piano
+player with their piano. Remove the piano prop. Make mild piano music in the background."
+
+- **1, the decanter** on the floor at 128.6 m taken out of `tools/build_ship_map.py`.
+- **3, the pianist** (`amb_pianist_mag`, a world thing of its own kind, `pianist`, `PIANIST` in `tools/population.py` at
+  115.35 m; the old `amb_pianist` and `prop_piano_mag` gone, his cast entry too). The first tries, edits and redraws of
+  the old figure and piano, were "a mess. Two pianos on three of the pictures. Some of the pianos are angled" (the old
+  sprite had a piece of piano drawn into it); then "Don't reuse anything. Generate a normally looking pianist with the
+  piano, from the side, playing": four from text at 96 x 64, the user's "E"; his hands' clip by PixMiniMax, cleaned to
+  the still but his arms (`assets/source/people/pianist-raw/piano/README.md`, about 82 generations). `tools/build_pianist.py`
+  into `assets/ship/pianist.png` + `.json`, played at 8 frames a second (`world.js`'s `pianist`).
+- **The music:** `sfx.pianoPhrase(n)`, four phrases of eight beats (a bass, a chord on beats 1 and 3, a tune), in the
+  soundscape's `PLACES`, heard within 12 m of the piano. The user: "a bit quieter" (0.7 of the first volumes), and "the
+  music starts playing with a delay": a phrase starts the moment she is within its 12 m (`fresh`), and one asked for and
+  not played is asked again the next frame (as the page opens her ears are not on her yet: the first phrase had been
+  dropped as out of earshot, and the next came 4.4 s later; found by tracing `sfx.log` against `sfx.played`, the
+  user's Chrome running sound from the page's start, `sfx.playedCount`). Approved.
+- **2, the wash:** first "C", the props and people in their own colours; then the pianist "too strong ... washed out a bit",
+  20% (the user's "Y"). **My comparisons had swapped frames in the wrong list** (the map's props are in
+  `worldLayer.list`): every shot showed the props at the old 12% (the user: "So you were showing me the washed props all
+  this time"). Shown again by `deck7/mag_compare.py` (the swap counted and asserted), 12% for both "doesn't work", then
+  "Let's make the props 8%", with the pianist at 20% ("L", `deck7/mag_props8.py`). Built: a `-w8` twin of Magnum's pieces
+  (`MAGNUMS`, `MUTE_W8` in `tools/build_ship_art.py`), level 8 for 110 to 130 m in `tools/wash_levels.py`, and the
+  suffix in `src/highlight.js` (the Refinement session's file, the user's yes), so the barman by them is washed 8% too.
+  `deck7/mag_built.py`, `mag-built.png`. "The looks approved".
+- **Checks:** `check_overlaps` 0; `check_sound` within bounds; `boot`, `highlight`, `sound` pass.
+
+### 89: the two at the plaques (2026-12-05, the Implementation session, branch `fill-ship`)
+
+- **The rough** (`deck7/r89_rough.py`, `r89-rough.gif`): the woman on the forward wall (83.35 to 85.39 m), the man on the
+  aft one (97.75 to 99.79 m), each walking the wall at 0.3 m/s and stopping 3 s at a plaque with the back to us. The
+  user: "Yes".
+- **The art** (`assets/source/people/plaquewoman-raw/README.md`, the man's raw files in `plaqueman-raw/`): for each a walk
+  (PixMiniMax from the stand), a hold pose with a tangerine in the fist (`edit_image_pro_flash`) and a bite clip hold to
+  hold (PixMiniMax), two tries of each but the walk; cleaned to the stand by `build.py`, which traces the fist in each
+  bite frame (`FISTS`, the bite at frame 3, the hand down at 6: `BITE_AT`). 26 generations. Previewed in place
+  (`deck7/r89_preview.py`). The user: "Move both of them 1px down and get them into the game" (`dy: -1`).
+- **Built:** the people `amb_couple_7_her` and `amb_couple_7_him` gone; two `QUEUES` walkers, one a wall (a queue's
+  `nearby` is 900 px, too short for both): `haz_plaques_7f` and `haz_plaques_7a` with `browse`, `look` 3000, `bounce`,
+  the man starting 44 px along (`startAt`) so the two do not walk in step. A tangerine dropped by them is eaten
+  (`Queue.offered`, `People.eat`). The carpet fitter (87.9 m) as he was. `deck7/r89_built.py`, `r89-built.gif`,
+  `r89-built-eat.png`.
+- **Checks:** recorded with real keys both ways (`walk.py record`: the woman's 10f at 83.3 m running aft, the man's at
+  99.8 m running forward); hop sweeps (the woman 18 past; the man from a 50 px run-up 10 of 17 forward, 12 of 17 aft,
+  take-offs within 28 px hit, as the other walkers'); 75 jumps on deck 6 under the walls, nothing (`m1_floor_probe.py
+  plaques`); `check_overlaps` 0; `check_corridors` no fault on deck 7; `boot`, `mishaps` pass. The user: "Approved".

@@ -71,7 +71,7 @@ const TEXTS = {
         // Her frights, one for each hazard (§5.6).
         'fright.vacuum': 'Eeek!', 'fright.bumped': 'Oops!', 'fright.bonked': 'Ouch!', 'fright.slipped': 'Whoa!', 'fright.tripped': 'Whoops!',
         'fright.drenched': 'Brrr!', 'fright.buried': 'Mmmph!', 'fright.startled': 'Oh, sorry!', 'fright.splashed': 'Aaah!',
-        'fright.swooped': 'Shoo!', 'fright.fogged': 'Pfff!', 'fright.singed': 'Hot!', 'fright.zapped': 'Zzzt!', 'fright.blasted': 'Whoa!', 'fright.dusted': 'Cough!',
+        'fright.swooped': 'Shoo!', 'fright.fogged': 'Pfff!', 'fright.singed': 'Hot!', 'fright.zapped': 'Zzzt!', 'fright.blasted': 'Whoa!', 'fright.dusted': 'Cough!', 'fright.bonk': 'Ouch!',
         'fright.ride': 'Weeeee!',      // carried off on the vacuum (docs/plan-three-uses.md §1.6, 5b)
         'fright.bumpy': 'Ow-ow-ow!',   // bumped down the funnel's stairway on her bottom (21)
         'fright.whoa': 'Whoa-whoa-whoa!',   // her parasol blown inside out, she drops (22)
@@ -118,7 +118,7 @@ const TEXTS = {
         'card.deck': 'Палубна', 'card.ent': 'Розважальна', 'card.hk': 'Господарська', 'card.off': 'Офіцерська',
         'fright.vacuum': 'Іііі!', 'fright.bumped': 'Ой!', 'fright.bonked': 'Ай!', 'fright.slipped': 'Ой-йой!', 'fright.tripped': 'Ой-ой!',
         'fright.drenched': 'Бррр!', 'fright.buried': 'Мммф!', 'fright.startled': 'Ой, вибачте!', 'fright.splashed': 'Ааа!',
-        'fright.swooped': 'Киш!', 'fright.fogged': 'Пхх!', 'fright.singed': 'Гаряче!', 'fright.zapped': 'Ой!', 'fright.blasted': 'Ого!', 'fright.dusted': 'Кхе-кхе!',
+        'fright.swooped': 'Киш!', 'fright.fogged': 'Пхх!', 'fright.singed': 'Гаряче!', 'fright.zapped': 'Ой!', 'fright.blasted': 'Ого!', 'fright.dusted': 'Кхе-кхе!', 'fright.bonk': 'Дідько! Боляче!',
         'fright.ride': 'Уіііііііі!',
         'fright.bumpy': 'Ай-ай-ай!',
         'fright.whoa': 'Ой-ой-ой!',

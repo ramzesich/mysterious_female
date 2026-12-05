@@ -559,8 +559,8 @@ PEOPLE = {
                        touch=("scare", 14, 40, "jogger")),
     # Deck 7's lobbies and atrium walk: the carpet fitter on the 7-8 flight's foot, a couple at the plaques.
     "blk_fitter": dict(at=(7, 87.9), who="fitter", face=1, idle="work", until="region:4"),
-    "amb_couple_7_her": dict(at=(7, 83.75), who="plaquewoman", pose="back", layer="back"),
-    "amb_couple_7_him": dict(at=(7, 84.6), who="plaqueman", pose="back", layer="back"),
+    # (The couple at the plaques, `amb_couple_7_her` and `_him`, are `haz_plaques_7f` and `haz_plaques_7a` in QUEUES since
+    # row 89, 2026-12-05: each walks a plaque wall of their own.)
     # Region 3, the theatre (deck 6). The stage manager at the curtain; two dancers rehearsing on
     # the stage until Bumbot's beat, standing by the front row after; the rival where the trap
     # door dropped him, on the galley's flour sacks; three in the stalls.
@@ -640,7 +640,7 @@ PEOPLE = {
     # Region 3, deck 7: Magnum's, the casino, Tradewinds, the Arcade, the Stardust balcony.
     "amb_barman_mag": dict(at=(7, 113.6), who="barman", face=1, idle="idle", layer="back",
                            cover=[("bar-counter-bg", 113.6, 0), ("chrome-stool-bg", 113.6, 0)]),
-    "amb_pianist": dict(at=(7, 115.55), who="pianist", face=1, idle="play", layer="back"),
+    # (Magnum's pianist is one picture with his piano since 2026-12-05: `PIANIST` below, tools/build_pianist.py.)
     "amb_croupier": dict(at=(7, 158.0), who="croupier", pose="front", layer="behind"),
     "amb_player_lady": dict(at=(7, 157.29), who="casinolady", face=1, layer="back"),
     "amb_player_cowboy": dict(at=(7, 162.4), who="cowboy", pose="back", layer="back"),
@@ -781,10 +781,9 @@ PROPS = {
     # label read as a tangerine).
     "eve_rope_8": (8, 78.95, "rope-barrier", 0, dict(after="flag:catch", until="flag:home")),
     "eve_cart_8": (8, 81.1, "thing:auction-cart", 0, dict(after="flag:catch", until="flag:home")),
-    # Region 3. The microphone's cable the rival trips on; Magnum's piano; the painting of a black
+    # Region 3. The microphone's cable the rival trips on; the painting of a black
     # cat on an easel (`prop_cat_painting`); the theatre's scenery flats across the aft flight up.
     "prop_cable": (6, 245.75, "@cable", 0, {}),
-    "prop_piano_mag": (7, 116.6, "grand-piano-bg", 0, dict(back=True)),
     "prop_cat_painting": (7, 140.0, "@easel-cat", 0, dict(back=True)),
     "prop_flat_1": (7, 198.15, "@flat-palm", 0, dict(until="region:4")),
     "prop_flat_2": (7, 197.3, "@flat-sun", 0, dict(until="region:4")),
@@ -1188,6 +1187,14 @@ SLEEPERS = {"haz_sleeper_6": dict(deck=6, room="sleeper6", door=60.9, fwd=55.4, 
 # Deck 6's sticker door (row 87, src/world/doorjet.js `DoorJet`, `DOORJET` in src/config.js; the user, 2026-12-05): the
 # cabin door's slot (m) and where the kid's jet comes down to the floor, aft (m).
 DOORJETS = {"haz_doorjet_6": dict(deck=6, door=40.9, land=44.2)}
+# Magnum's champagne cork (row 88, src/world/cork.js `Cork`, `CORK` in src/config.js; the user, 2026-12-05): the barman
+# who pops it, where the cork comes down forward of his bar (she comes from the atrium) and aft of it (from the casino:
+# between the aft stool, 114.6 m, and the pianist's bench, 115.35 m), m; from region 3, when Magnum's opens.
+# Magnum's pianist at his grand piano (the user, 2026-12-05; tools/build_pianist.py, `pianist` in src/world/world.js):
+# one generated picture of the two, his bench's first column at `m`, his playing loop; the old pianist and the piano
+# prop gone.
+PIANIST = dict(deck=7, m=115.35)
+CORKS = {"haz_cork_7": dict(deck=7, barman="amb_barman_mag", fore=111.2, aft=115.0, after="region:3")}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}
 # Deck 6's blues guitarist's solo (the user, 2026-12-01: "She's blown back by his solo, and also she can trip over his
@@ -1388,6 +1395,16 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # (`over`, `reach`: the two one hop, as Restaurant Reservations' pair: the user, "24 px apart, one hop".)
           "haz_walkers_6": (6, 194.5, 203.5, 0.9, ["walkher", "walkhim"], {"pair": 24, "hold": 800, "bounce": True, "dy": -1,
                                                                            "route": "promenade", "over": 30, "reach": 4}),
+          # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the two who stood at the forward plaque wall, one to each wall,
+          # each walking between its first and last plaque column (tools/build_ship_map.py: 83.35 + 0.68 n, 97.75 + 0.68 n) at
+          # 0.3 m/s and standing 3 s at each with their back to us, out of her way; walking, they bounce her; each eats a
+          # tangerine (their walk and bite: assets/source/people/plaquewoman-raw/README.md). One line a wall, so each is
+          # moved while she is near it. 1 px lower than their sheet (the user, of the preview: "Move both of them 1px
+          # down"). Out of step: he starts on his way (`startAt`), as the approved rough.
+          "haz_plaques_7f": (7, 83.35, 85.39, 0.3, ["plaquewoman"], {"browse": [[0, 97.9, 0.3, [0, 97.9]]], "look": 3000,
+                                                                  "bounce": True, "dy": -1}),
+          "haz_plaques_7a": (7, 97.75, 99.79, 0.3, ["plaqueman"], {"browse": [[0, 97.9, 0.3, [0, 97.9]]], "look": 3000,
+                                                                "bounce": True, "dy": -1, "startAt": [44]}),
           "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "pass": True, "face": -1,
                                                                      "idle": "play", "fed": "turn", "dy": -2}),
           # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,

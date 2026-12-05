@@ -3,7 +3,8 @@
 The user's order of 2026-11-13: build the whole plan (`docs/build-plan.md`) autonomously on branch
 `the-build`, deciding alone for fun, variety and richness, and **record here every change or
 addition made to the plan, with its reason**. One section per step, saved with the step's commit.
-`GAME_DESIGN.md` §8 says where work stands; this file says what was decided on the way and why.
+`docs/plan-the-rest.md` says what is left; this file says what was decided on the way and why. Its first part, before
+the build log, is the record of 2026-10-31 to 11-12, moved here from `GAME_DESIGN.md` §8 (2026-12-05).
 
 How the build is put together (for whoever picks it up):
 
@@ -16,6 +17,846 @@ How the build is put together (for whoever picks it up):
   edge. A room is a route of its own (`route === room id`), shown in the corridor's place.
 - **`python tools/playtest.py golden`** walks the whole route with real keys; **`sweep`** tries
   every lock from the wrong side. Both must pass at the end of every step.
+
+## Before the build log (2026-10-31 to 2026-11-12), moved from GAME_DESIGN.md §8
+
+GAME_DESIGN.md §8's checklist as it stood, the entries from 2026-11-01 to 2026-11-08 (this log starts at step 0, 2026-11-13). Kept word for word; much of it has been changed since (the locks, the checkpoints, the sound, the doors are no longer "for now").
+
+- [x] Climbing out of a hatch at the top of a ladder (§3)
+- [x] Her idles: foot tap, look back (§3)
+- [x] Bumbot's sprite and his activities, plus run, leap and eating (§4)
+- [ ] The finale's art: her holding Bumbot (a state of her character, ~10 generations, or her
+      arms-out pose with his sprite on top), designed with the win sequence (§4)
+- [x] The whole ship laid out as a blockout from the real profile (§5.3, §7.3)
+- [x] The user's playtest of the blockout (2026-11-01): getting around, scale, venues, movement and
+      camera all good; it feels empty, as expected for now. Only the vacuum scare tried so far
+- [x] **Escape trunks** (§5.1): ladder doors between decks, four test ones in the blockout. Tried
+      by the user and merged 2026-11-01. Serve with `python tools/serve.py` (no stale caching)
+- [x] **Elevators** (§5.1): one per core (decks 4–12) and the atrium's glass one (decks 5–9), E to
+      open and to confirm; the panel goes once a deck is chosen. Tried by the user 2026-11-01
+- [x] **Art style test** (2026-11-02, 27 generations): two PixelLab object sheets in Resurrect 64,
+      sidescroller view. **Doors** (16 at 85px) and **props** (64 at 32px) came out well and the
+      user liked both; the two side-scroller **tilesets** did not (generic chunky platform blocks)
+      and were dropped: floors, walls, ceilings and railings are hand-drawn from her photos
+      instead. `tools/build_ship_art.py` packs the pieces into `assets/ship/ship.png`: doors fitted
+      to 74px without resampling, **every closed door's lever at the same height** (the user's
+      rule), and a muted `-bg` twin of every piece. In the game: cabin corridors (muted doors, a
+      few with stickers, pictures, handrail, ceiling lights, blue wave carpet), the crew door for
+      checkpoints and trunks, the gangway lobby, a Windjammer-style corner in the deck 6 bars and
+      the promenade railing with life rings. **The user keeps the style** (2026-11-02), the
+      background fade is right as it is
+- [x] **Overboard scare** (user, 2026-11-02): no 👋 emoji; **she raises her hand and waves**
+      herself (skeleton-v3's `wave` move facing the camera, 3 generations; frames 1-5 loop) from a
+      **life ring seen from the side**, its far half behind her and its near half in front. The
+      ring came from a second 32px props sheet (10 generations), whose other pieces went into the
+      atlas too: Bumbot's fish on a plate, a key card on a lanyard, a captain's hat, poker chips,
+      a suitcase, ice cream, a pool ladder and more
+- [x] **Ship structure, part 1** (2026-11-02, merged): **(1) the atrium**, an open space 20 m long
+      (the midship core moved 10 m aft), decks 6-9 crossing it on **side walks level with their
+      floor** (no step-up: tried and dropped), a skylight dome under deck 10 (under deck 11 since 2026-11-06, deck 10 opened over the atrium), burl-wood pillars;
+      **(2) deck 12's side walk over deck 11**, where ↓ drops her through into a pool, glass side
+      walls on decks 11-12, **two pools with swimming** (a side-on breaststroke; a crawl is kept in
+      `assets/source/her/swim-crawl/`); **(3) the stairs** drawn from her photos (blue carpet,
+      glass and brass balustrades, wooden rails), the atrium's **curving staircase winding round
+      the wider glass elevator**, behind and in front of it. All approved by the user. Testing
+      aid: `?at=<place>` starts her at a named place (`README.md`)
+- [x] **(4) The bow and stern** (2026-11-03, merged; approved by the user): every deck's ends
+      **measured off NCL's profile** (`tools/ship_layout.py` EXTENT). **Bow:** a raked stem from
+      the waterline up to its tip at deck 7, its edge a smooth line; the hull forward of 20 m on
+      decks 3-6 is drawn from outside, white plating painted with **the ship's sun as on the real
+      bow**: concentric rings round a white centre, swirling flame rays with grey shadows, a gap
+      round its rim, and two bands from the stem (red above, red-orange-yellow below) running
+      behind it and parting after it, one up and one down; scaled to cover most of the bow's side
+      (`assets/ship/livery.png`, built with the map; no lettering: the name stays hidden, §5.1).
+      On top, the **open mooring deck** on deck 7 (2.5-20.5 m), reached through a doorway, with
+      bollards, cleats and a side railing.
+      **Bridge:** deck 10's front at 24 m with windows. **Stern:** a
+      near-upright transom on decks 3-6 (255 m), decks 7-11 stepping back in open tiers (254 down
+      to 244 m). Deck ends are white outer plating; railings ending open decks look like the
+      decks' side railings
+- [x] **The bow view** (the user's idea, 2026-11-03): standing still on the mooring deck for 3 s,
+      she walks to the very tip and, **facing the sea ahead (her left side to us)**, spreads her
+      arms back into the wind, her hair blowing (a skeleton-v3 pose drawn facing west, 3
+      generations; a first try facing the camera is kept in `assets/source/her/arms-wide-front/`),
+      and the camera draws back to frame the whole bow, its sun included; any key brings it
+      back. Bow only for now; other scenic spots (the stern terraces, deck 12 over the pools)
+      maybe later. **Removed (2026-11-07, the user):** drawn back to the whole ship after 2 s it
+      didn't work visually, so it is gone, its test too; the user may think of something else
+      **Later**. Her arms-wide pose stays in her sprites
+- [x] **Deck 4 furnished** (2026-11-03, merged): the gangway lobby after the user's photo (cream
+      panelling, fire doors held open (folded flat against the wall, seen face on, each in its frame where the lobby meets the next part of the deck, so the wall changes at a doorway; the runner mat dropped, it read as a glitch side-on), exit sign, fire-hose cabinet); the stair
+      and elevator lobbies on every deck (mahogany panelling, blue mosaic carpet, bronze elevator
+      doors in brass frames, a brass deck plaque, a picture); cabin corridors on every deck
+      (trolleys and room-service carts by doors, extinguishers, exit signs, brass cabin-number
+      plaques by the cores, numbered from the bow; a faint diamond wallpaper, approved). Her
+      speech bubble lives in the world now (it smeared on the screen camera). Testing aids:
+      `?tangerines=infinite`, `?at=gangway`
+- [x] **Elevators fetch smoothly** (2026-11-03, merged): a car on another deck comes to her
+      first, out of sight in a core, the panel counting it in; no more jumps
+- [x] **The outer shell** (2026-11-03, merged; §5.3 "The outer shell"): the ship seen from
+      outside, the current deck cut away; its outline from the profile; windows, balconies,
+      portholes, funnel, mast and domes; the hand-drawn lifeboats; deck 6's promenade with its
+      doors (two routes), as the user corrected it
+- [x] **Deck 5 furnished** (2026-11-03): from the user's photos. The atrium floor (blue-green
+      carpet, the Atrium Café's marble tables and cane chairs, a pastry case; Guest Services: a
+      counter, a desk, a brass plaque); shore excursions and reservations (desks, brochure stands,
+      travel posters; no photo); **La Cucina** (the white marble portico with its name on a
+      grey-blue wall, the dark wood beyond it (starting the wood in the portico's middle was tried;
+      the user preferred it as first built); dark tables with lamps,
+      windows with beige drapes, a wine barrel, an olive tree, a dark diamond carpet); **the Four
+      Seasons** (cream, burl pillars with brass rings, chandeliers, white-cloth tables, beige
+      chairs, sheer curtains, the ice swan, a dark floral carpet); **the Seven Seas** (its backlit
+      blue wave panel between marble columns, white-cloth tables; it starts right off the aft lobby
+      at 202 m with a welcome station, the host's counter, the menu lectern and a brass "Seven
+      Seas" plaque (the user: make the entrance clear); the crew door at its far end). Windows on the back wall in the
+      restaurants (the user: yes). A third PixelLab props sheet (64 at 32px, 10 generations,
+      `assets/source/ship/props-3/`). The user's corrections: **chairs sit the same distance from
+      their table on both sides** (props are placed exactly, not snapped to tiles; `around()` in
+      the map builder); **no cabin door right beside a trunk or crew door** (100 px apart, centre
+      to centre); the livery's bands run on past the bow onto the decks' fixed ends and **taper to
+      a tip**. Placeholder venue signs are gone from decks 4 and 5 (`FURNISHED`)
+- [x] **Deck 6 furnished** (2026-11-03, merged): laid out after
+      **NCL's deck plan** (`reference/norwegian-sun-ship-map.pdf`: its profile lists each deck's
+      rooms by part of the ship): the Photo Gallery is on deck 6 beside the Library (deck 7 has
+      the Art Gallery); Restaurant Reservations is on deck 5 (its desk there now has the look of
+      the user's photo: burl-wood walls, a curved grey counter with a black top, brass letters).
+      Bow to stern: the Internet Café (64-74), the Bliss Ultra Lounge (110-124: near-black, a
+      dotted carpet throughout, disco ball, DJ booth, purple velvet, a bar under a neon
+      sign), the Gift Shops and Perspectives Photo Studio (124-136), **the Windjammer Bar**
+      (136-150, the user's photos: dark green walls, a coffered mahogany ceiling, brass lamps,
+      planks, teal club chairs, the back bar, a chesterfield, the lit cabinet with a model ship
+      by the gallery), **the Photo Gallery** (150-160, white, its name in grey letters, photos in
+      two rows), **the Library** (160-194: lit dark-wood bookcases, the red-and-white striped
+      carpet, red reading chairs, a chess table, a globe), **the Stardust Lounge** (202-255:
+      deep navy, rows of red velvet seats in profile facing the stage, the stage with red
+      curtains, a valance, lamps and their pools of light, drums, piano, guitar, speakers). Deck
+      6's lobbies: a purple-navy carpet with gold (her photo). Art: two PixelLab sheets (64 at
+      32px, `props-4`; 16 at 64px, `tall-1`; 10 generations each) and a theatre seat
+      (`create_map_object`, 2 tries, 1 generation each: both three-quarter views, try 1 used);
+      front-facing armchairs and seats left out. The user's corrections: the crew door moved
+      from the Windjammer to the Library's aft end by the lobby; **no "Promenade" signs** (the
+      doors say it); **no promenade door in the theatre** (four doors: 111, 138, 162, 186); the
+      Internet Café opens off the corridor through a wood doorway with a brass plaque; the
+      theatre's entrance is a gilded portal with "STARDUST LOUNGE" in a marquee of bulbs; a brass
+      "Windjammer Bar" plaque; **decks 3-7 all end at 254 m**, one straight wall at the stern (a
+      deck sticking out past the one above left a strip of open terrace with half a wall), and the
+      stage runs to it between its two curtains; at the promenade's ends she stops in the first
+      opening, partly behind the end pier (she used to slip behind it with bits poking out)
+- [ ] **Open: no checkpoints in the game for now** (the user, 2026-11-03): a scare always brings
+      her back at the gangway until they are placed, spaced well apart (§5.5; their places: §6.1)
+- [x] **Deck 7 furnished** (2026-11-03, merged): after NCL's plan
+      and the user's photos (`deck_7_central_area`). Bow to stern: **Splash Academy** (21-45:
+      sunny walls, a blue dotted carpet, a play kitchen, toys, low tables), **Entourage** (45-74:
+      deep teal, TV and console, beanbags, foosball, air hockey, darts, an arcade cabinet); **the
+      atrium on deck 7**: burl-wood panels behind the side walk covered in the ports' plaques
+      (her photos; the palm-leaf carpet is not drawn, the side walk has its own floor);
+      **Magnum's** (110-130: dark wood, the back bar with chrome stools, leather club chairs
+      round marble tables, art-deco lamps), **the Art Gallery** (130-150: white, paintings on
+      walls and easels, benches, a marble dancer, track spotlights), **the Sun Club Casino**
+      (150-172: deep red, slot machines, roulette and blackjack, a jackpot sign, the ATM),
+      **Tradewinds** duty-free (172-186), **the Arcade** (186-194), **the Stardust Lounge
+      balcony** (202-254: rows of red seats down to **a railing over the stage**: deck 7's floor
+      is open above the stage, so she can hop the railing and drop onto it, no scare; the user's
+      choice; a playtest, `balcony`). Rooms open off each other at wood posts with brass
+      plaques. Art: two PixelLab sheets (`props-5`, `tall-2`, 10 generations each) and the
+      roulette and blackjack tables (`create_map_object`, 1 each; the sheet's came out plain)
+      The user's corrections (2026-11-03): **deck 7's front wall**, the ship's white wall 2 m
+      thick between the mooring deck and Splash Academy, as at every deck's end, with a deck door
+      and **no door drawn**: she passes straight through, hidden by the wall, a door implied (the
+      user: the drawn door was dropped) (`bowdoor`); **the casino tables and the balcony's front drawn by hand in
+      strict side view** (`tools/draw_casino.py`; PixelLab's tries, 6 generations in all, kept
+      tilting to three-quarters): the front is a padded parapet with a rail seen end-on, as tall
+      as the solid rail she hops, **in the floor's colours and contrast** (the user: the bright
+      gold and red stood out); doorway plaques start just right of their post
+- [x] **The bow, longer and from the user's photo** (2026-11-03): the stem is one smooth convex
+      curve measured in deck heights off her side-view photo (NCL's diagram draws it short): tip
+      at 0.5 m on deck 7, where the forecastle's deck edge meets it (the deck runs out to it), about 30 degrees below level there, steepening to about 60 at the
+      waterline, which it meets near 26.5 m (`BOW["rake"]`); deck 3 starts at 21.5 m behind it.
+      **The forward hull is plain white plating** with the livery, no windows forward of 30 m
+      (`HULL_PLAIN_TO`, her photos). The sun moved 1.5 m aft to stay clear of the stem; it is to
+      be moved and enlarged later (the user)
+- [ ] **Open: the locks are off for now** (the user, 2026-11-03): every flight, trunk and
+      elevator is open until the plan's phase 1 turns them on (§6.1.4, §6.2)
+- [x] **Deck 8 furnished** (2026-11-06, merged): NCL's plan has
+      only cabins there and the atrium. **Cabin 8206, the user's own cabin on the cruise**
+      (`OUR_CABIN` in `tools/ship_layout.py`): an oceanview with a picture window, starboard,
+      forward, the fourth cabin aft of the Sky Suite (cruisedeckplans.com's deck 8 plan, kept in
+      `reference/web/deck8/`). Its door stands open with a brass "8206" and the steward's linen
+      cart; **E at it and she is inside** (a third route, like the promenade's): the room, drawn by hand
+      from her photo, shows where the corridor was, the deck around it dimmed almost to black (the
+      user, 2026-11-06, as deck 9's linen room; it was first shown in a hole cut in the ship's side)
+      (`tools/draw_cabin.py`: mirrored wardrobe (the shower room's door since 2026-11-08), the door back out, the wood desk unit, TV and
+      pouf, the window in its wood surround with grey curtains, the grey sofa with teal cushions,
+      the painting over it, the bed with its teal runner). The user's corrections: the door stands
+      on the same line as the wardrobe and desk; **the painting is the one in her photo**, cropped
+      from it and converted by PixelLab (`image_to_pixelart`, faithful, 1 generation; a version
+      remapped to blues was tried, the user preferred the first); everything but the bed washed
+      out a little; **she can jump onto the bed** and stand on it. **Standing still on the bed for a second,
+      she bounces on it for joy** (the user's idea): turned to us, in place, from one foot to the
+      other, hopping a little off the bed onto the other foot, her arms waving up and down; any
+      key stops it (skeleton-v3 custom poses facing the camera, 3 generations,
+      `assets/source/her/bed-bounce/`, drawn as PixelLab made them, the user's choice; PixelLab
+      kept her feet down, so the hops are the game's, frames and hops run off one clock, a hop on
+      each foot every 0.64 s, `BED_JOY` in `src/config.js`). A first try, skeleton-v3's `cheer` with the game hopping her side to side,
+      was not what the user meant (kept in `bed-cheer/`). `?at=cabin` starts her inside by its
+      door, where she comes in. The user's corrections to the rest of the deck: **deck 8's two
+      terraces** (its ends past deck 9, fore and aft) are reached behind a stretch of the ship's
+      white wall, 2 m thick, as deck 7's mooring deck is (`end_walls()` in the map builder);
+      **railings at a deck's end lean in along the slope of the ship's side under them**, carrying
+      it on up over the deck (a first try leaned them out, mirroring it), drawn in front of her, so she
+      stands behind them, stopping a little short of them, their outer foot where the floor ends
+      (on every deck: the user, 2026-11-06); the walls before the other decks' terraces (deck 9
+      fore and aft, deck 10 aft) come as those decks are furnished; **the lifeboats hang from
+      deck 7's ceiling**, the underside of deck 8's floor (their davits had hung from deck 8's
+      carpet), **washed out a little like every background piece**, boats, davits, cables and
+      columns alike, each cable down to its own hook. **Deck 7's stern strip** (dropping from deck
+      8's stern terrace lands on it): no way in to the theatre's balcony (a solid wall), and while
+      she is on it the ship's side stays closed, deck 7's sloped stern plating in front of her,
+      hiding her (see the reminder in "After the ship is populated"). Cabins are numbered as on the real
+      ship: the corridor's back wall is the starboard side, `d2xx` one by one from the bow. The
+      lobbies (the user's deck 8 photo): the panelling lighter, a warm terracotta, on every deck
+      (the user's choice); a red disc with the deck's number beside every elevator; on deck 8 the
+      blue directory board and an exit sign over the stairs. The atrium's walk on deck 8:
+      downlights, a warm cove light, paintings. 7 generations (the painting, two tries at the bounce)
+- [x] **Deck 9 furnished** (2026-11-06): NCL's plan and cruisedeckplans.com's (kept in
+      `reference/web/deck9/`) have only cabins and the atrium's top there; no photos, the user
+      remembers it **like deck 8**, so it is built the same way: the lobbies' directory boards and
+      exit signs, the atrium walk's downlights, cove and paintings, the ship's wall before both
+      terraces. No extras (terrace furniture, a penthouse door, corridor details: offered, left out
+      for now). Deck 9's aft cabins start where the lobby ends (a cabin door had stood behind the
+      elevator). **The linen room is a room she can enter** (the user): a white crew door held
+      open off the corridor (`LINEN_ROOM` in `tools/ship_layout.py`) with a "LINEN" plate; E and she
+      is inside (`tools/draw_linen.py`, drawn by hand, no generations): pale painted steel, a
+      fluorescent tube, grey-green vinyl, a laundry cart, a clipboard, chrome racks of folded
+      towels, bath mats, sheets, pillows, toilet rolls and toiletries; a heap of
+      fresh towels on the floor and a low vent, its grille hanging open.
+      **A room she enters shows in the corridor's place, the deck around it dimmed almost to
+      black** (`ROOM_DIM`; the user chose this over a hole in the hull or a scene of its own, and
+      cabin 8206 changed to match). **The aft terraces of decks 8-10 and deck 7's stern strip**
+      (the user): the ship's side stays closed while she is on them, and the sloped stern plating
+      and the floor's edge stay drawn at all times, deck cut open or not: she is always hidden
+      behind them. Deck 10's aft terrace got its wall now too. Also (the user): **sound is off for
+      now** (`SOUND.on` in `src/config.js`; `?sound` turns it on), and **the dash is D** (was
+      Shift). `?at=linen` starts in the linen room; a `linen` playtest
+- [x] **Deck 10 furnished** (2026-11-06): cruisedeckplans.com's plan (`reference/web/deck10/`):
+      balcony cabins, inside cabins, aft-facing suites, the atrium open below; no photos, the user
+      remembers it like deck 8, so its lobbies and corridors are deck 8's. **The atrium is open
+      through deck 10** as on the real ship (the user's choice): a side walk with the glass railing,
+      the dome moved up under deck 11; the curving staircase and the glass elevator still run 5-9
+      (`ATRIUM["lift"]`). **The bridge** (25-40 m; its inside starts about 28.5 m, the deck's front
+      being structure): one PixelLab sheet (`bridge-1`, 16 at 64px, 10 generations, all kept),
+      shrunk to her scale in the art packer (a new `height` option; the main console was drawn
+      across two frames and is joined whole): the main console, the helm, the engine telegraph,
+      the captain's chair, the compass binnacle,
+      the radar, the chart display, the chart table, the alarm panel, the clock and barometer and
+      three monitors on the wall; real side windows, big panes with the sky over the sea, in two
+      runs; pale grey-blue steel walls, a dark grey floor. Spare for later: a radio desk, a joystick
+      console, a coffee counter, a logbook lectern. **Its back wall across the deck at 40 m** with a
+      crew door seen from the side (`BRIDGE_WALL_M`), a red "BRIDGE / CREW ONLY" sign: shut, it
+      stops her; **E opens it**, swung flat against the wall on the bridge side, seen face on; it
+      shuts once she is away. **The bridge has its
+      own piece of the ship's side** (`shell_rooms()` in the map builder): out of sight from the
+      corridor, and on the bridge only it is cut open, the rest of the deck closed, with the cut's
+      shadowed edges (the user chose this over dimming the deck there; since 2026-11-08 the bridge
+      opens with its deck for now, `LOCKED_PARTS`, §5.5). **Deck 11's pools, from deck
+      10**: their tanks reach below deck 11's floor into deck 10's ceiling; seen from deck 10 or
+      below they are not drawn, and she passes through them (the user: not moved). A `bridge`
+      playtest
+- [x] **Deck 11 furnished** (2026-11-06): after NCL's plan, cruisedeckplans.com's
+      (`reference/web/deck11/`) and the user's photos; three PixelLab sheets (`tall-3`, `tall-4`,
+      `props-6`, 30 generations, all 96 pieces kept, each shrunk to its real size next to her) and
+      two sauna tries (2 generations, both outdoor huts, unused). Bow to stern: **the open front**
+      (teak; its white bulwark and glass windscreen drawn in front of her, she is hidden behind the
+      white and seen through the glass; like the stern terraces the ship's side stays closed while
+      she is on it, the sloped plating and the floor's edge always there), the ship's wall before
+      the spa (`END_WALL_FORE_ONLY`); **the Spa & Salon**: reception (orchid desk, bamboo, towel
+      shelf), massage & sauna (pine walls, massage tables, a robe and slippers by each sauna door;
+      **the sauna built into the spa**, drawn by the game: cedar, its front cut away, a lamp, the
+      two-tier benches and stove, **a glass door at each end opening with E**), the salon (lit
+      mirrors, salon chairs, hood dryer, manicure table), aerobics; rooms open at wood posts with
+      plaques; **its wall by the forward lobby with a door, its own piece of the ship's side**, as
+      the bridge's (`SPA_WALL_M`, `shell_rooms()`); **Fitness** over the atrium's dome (machines
+      before big windows); **the pool deck** (teak; the giant chess set from the user's photo,
+      loungers, a parasol, the hot tub between the pools under a canopy, ladders into the pools,
+      the towel cart, a shower in a frosted cubicle, palms, Topsiders' bar); the pools' tiled tanks
+      drawn over the hull so their floor shows from deck 11, still hidden and passable from deck 10;
+      **the Garden Café** (buffet counters, light blue chairs at wood tables, windows in runs,
+      the Ice Cream Bar with its sign between windows, wicker window
+      seats); **the Sports Bar** inside by the aft lobby; **the Great Outdoors** (the self-service
+      station: coffee machines and the soft serve ice cream machine, then round
+      white tables in wicker chairs, palms, parasols where the sky is open). The glass elevator
+      runs to deck 10 now, its column up to the dome (the user). **After a scare she reappears
+      with her deck already cut open** (the view no longer slides over from where she fell).
+      `?at=spa`, `?at=gym`; `?at=diner` is at the Great Outdoors' tables
+- [x] **Walls with a door between every part of the ship** (the user, 2026-11-06; done
+      2026-11-07): between every two indoor parts of decks 4-12 (rooms, stair lobbies, cabin
+      corridor stretches, the atrium as one part over its decks) a wall across the deck with a
+      **glass door in a steel frame** seen from the side, E to open it, shut again once she is away
+      (70 of them, `part_doors()`); each swings away from a stair lobby. Ways out to open decks:
+      **wooden deck doors** (with the porthole) on all of deck 12's and, the user's choice from
+      screenshots, deck 11's to the pool deck, the Garden Café and the Great Outdoors
+      (`DOOR_PASSAGES`); the others (deck 7's front, the small terraces of decks 8-10, deck 11's
+      open front) keep their white end walls she passes through. The bridge's crew door and the
+      spa's stay. Doorway posts gave way to the walls, their plaques kept; the gangway lobby's
+      drawn fire doors went. **All doors open for now** (§6.2). The rest of the bridge and spa rule (each part's own piece of the ship's side, cut
+      open only while she is in it) waits for the locked-out areas (the user)
+- [x] **Deck 12 furnished** (2026-11-07): after NCL's plan (the Spinnaker is on deck 12 there and
+      on cruisedeckplans.com's, `reference/web/deck12/`) and the user's photos; three PixelLab sheets
+      (`tall-5`, `tall-6`, `props-7`, 30 generations, all 96 pieces kept; `tall-5` wrote each piece's
+      name into its frame, blanked by `caption`). **Deck 12 now ends at 220 m** as on the plan, its
+      restaurants then a small open terrace; the Great Outdoors below is open to the sky past it.
+      Bow to stern: **the Spinnaker's balcony** (31-44 m), the curved open deck in front of the
+      lounge (the user remembered it), with deck 11's front's treatment: she is hidden behind the
+      white bulwark, seen through the glass; **the Spinnaker Lounge** (44-57.5 m): its own windows
+      from the user's photos (white-framed panes, beige curtains tied back under a wood pelmet, a
+      white sill, a brass handrail), ceiling fans, cream armchairs at marble tables, a navy sofa,
+      the piano (its far legs mended to the floor, `legs`), a bar; the mast moved onto its roof (it
+      stood on nothing over the kids' pool); **the kids' pool** (57.5-67 m), open to the sky: a
+      splash pool she can swim in (the pools are per deck now, each hidden and passable from the
+      deck under it), the slide's chute on its rim, a mushroom fountain, the hot tub, toys; **the
+      Chapel lobby** (67-74 m) with the restrooms and **the Chapel behind its door**, shown in the
+      lobby's place with the deck dimmed like the linen room (`tools/draw_chapel.py`, from the
+      user's photo: red carpet, cane-back chairs facing the round altar table, white flowers, amber
+      glass doors); **Champs Bar** over the atrium (the bar, TVs, trophies, high tables by the
+      windows; the radar domes on its roof); **the sun deck** round the walk over the pools;
+      **sports**: the basketball and volleyball court in its net cage, shuffleboard lanes, a
+      putting green (a golf driving net read as a football goal, dropped); **Cagney's**, **the
+      Sushi Bar**, **Teppanyaki** (more of it after the user found it empty), **Le Bistro**, **Los
+      Lobos Cantina** (paper flags, a pinata), **the aft terrace**. **Every passage between deck
+      12's indoors and an open deck has a deck door**, seen from the side, E to open it, as the
+      spa's (`DOOR_PASSAGES_12`). Deck 11, seen again from deck 12 (the user's photo): **glass walls
+      along the pool deck**, from its floor up to deck 12's, behind everything on it, and white pipes
+      on blue posts over the chess set; **the Great Outdoors keeps a glass railing** on its far side
+      (no stub at its end), and **a canvas sun cover** from deck 12's end over the first tables,
+      **which she can walk on**: from deck 12's terrace she hops the rail onto it, walks its curve
+      and drops off its end (a curved floor of its own, `coverTopAt`). `?at=spinnaker`, `chapel`,
+      `champs`, `court`, `sushi`, `bistro`
+- [x] **Decided: deck 11's front stays as NCL's 2022 map has it** (the spa forward; the user,
+      2026-11-08). cruisedeckplans.com's 2025 plan (`deck11-2025`, kept in `reference/web/deck11/`:
+      suites forward with a curved hot-tub terrace, the spa further aft) is not followed
+- [ ] **The outside of the ship, after the user's photos and videos** (in progress, 2026-11-07,
+      branch `exterior`; references: the side photo `reference/photos/side-full.jpg`, two videos and
+      a photo in `reference/videos/`, frames in `reference/videos/frames/`). Done, zone by zone
+      from the bottom: **the hull** (no windows below deck 3; a few tiny portholes on deck 3; one
+      row of round portholes on deck 4; two-pane cabin windows with curtains in runs on deck 5;
+      the stern block's rows on decks 4-7); **the lifeboat deck** (a shaded recess two decks tall,
+      100-231 m, rounded at its ends, the promenade lengthened to match; the real boats, drawn by
+      hand at 85% of life: lifeboats, two tenders, a rescue boat, on davit arms and cables under deck
+      8's overhang; white columns, the walkway at deck 7's height, portholes and a glazed bay on its
+      back wall; life rings only on the open railing; the end columns behind the enclosed walls);
+      **the forward block** (single cabin windows in a grid on decks 6-10); **the balconies** on
+      decks 8-10 (about 2.6 m each: dark door in a shaded recess, pale blue glass front with a white
+      rail, white partitions; the rows stepped, starting about 73, 66 and 63 m). **O shows the whole
+      ship from outside** (paused, the window filled with sky and sea, the wheel zooms toward the
+      pointer, the movement keys do nothing there). **Tried and dropped:** moving the
+      superstructure's front aft into a slope as in the photos (decks 8-12 shortened at the front):
+      too much broke inside (the user); the fronts stay where NCL's profile has them, and the photos'
+      front face (its bridge band and window hoods) is not drawn on the side. **Decks 11 and 12:**
+      bands of tall dark panes between white mullions in runs by the rooms behind them (the spa,
+      fitness, the Garden Café, the Sports Bar; the Spinnaker, Champs Bar, the restaurants), the
+      open decks open. **On top:** the funnel after the photos (drawn by the game: a taller white
+      base with the NORWEGIAN SUN name board, a navy casing, the open navy lattice raked back at the
+      front, the NCL logo, exhaust pipes, white smoke drifting aft, still drifting in the outside
+      view); the real ship's angled radar mast on the Spinnaker's roof, the antenna mast moved to
+      the roof over the forward lobby (75 m). **Next:** the livery and the ship's movement and
+      background (the user)
+- [x] **The livery, the real one** (2026-11-07). The user's side photo (from across the water,
+      no quay in front) straightened into game pixels: calibrated on the deck rows, the boats and
+      the bow, the ship's name and its hull door painted out (`tools/livery_photo.py`; the photo
+      never leaves `reference/`). Cut into eight
+      tiles at a third of the game's scale and generated with PixelLab's `create_image_pixflux` in
+      two passes (img2img at 150 from the photo, which kept its windows; then at 120 from that,
+      the windows painted over from the paint round them): `assets/source/livery/gen-*`, `p2-*`
+      (24 generations with the tries). `python tools/build_livery.py` sorts each tile's few dozen
+      exact colours into the livery's (dark red, red, red-orange, orange, amber, yellow, lemon,
+      the grey strokes; Resurrect 64), enlarges each colour smoothly to full size, keeps grey only
+      as long strokes along the paint, merges spots left by windows into their band, smooths the
+      bow's swooshes hard, and draws the sun's disc as exact rings. **Placement (the user):** the
+      sun moved forward 30 m from where the photo has it, centred about 40 m on deck 6, filling the
+      forward block's plain side; the bow's bands squeezed between the stem and the sun; the whole
+      livery a deck lower than the photo. The map builder cuts it by the wall each part is painted
+      on (`livery_pieces()`: each deck's side, the fixed ends, the hull below deck 3, the walls at
+      the decks' ends; none over the balconies or the promenade's opening) into an atlas
+      (`assets/ship/livery.png` + `.json`), so it fades with each deck's cut-away like the windows,
+      which are drawn over it; the game draws it over the strips of wall at the decks' ends too.
+      **Railings:** the forecastle's side railing is in front of her; the leaning railings at the
+      decks' fronts hide behind their sloped walls unless she is on that deck. **The bow view is
+      removed** (entry above)
+- [x] **The sea** (2026-11-07, approved by the user): waves, foam, the bow wave and the wake,
+      drawn in code (§5.2). With it: the upright railings at deck 7's ends are in front of her; a
+      jump from a deck's end bulwark (32px over its floor) down one deck no longer counts as a long
+      fall (`LONG_FALL_MARGIN` 56, was 24: the user fell through at deck 9's stern)
+- [x] **The background** (2026-11-08, approved by the user): the Baltic archipelago, the far sea,
+      the clouds, the horizon fixed on the screen, the outside view's framing (§5.2)
+- [x] **The windows** (2026-11-08, approved by the user): every sea-view window shows the live
+      background, level with the sea outside; the horizon tied to her floor, still through jumps;
+      fixed with it: the outside view now returns with the camera as it was (its follow offset was
+      lost), and a stray white wedge at deck 4's forward end (the bow plating's outline crossed
+      itself) is gone
+- [x] **Far gulls** (2026-11-08, approved by the user): drawn in code, crossing the sky (§5.2)
+- [x] **Cabin 8206's shower, a secret** (2026-11-08, approved by the user): the mirrored wardrobe by
+      the cabin's door is now **the shower room's door**, frosted glass in an aluminium frame, a
+      lighter band across its top. **E at it**: it slides open, she walks to the opening, turns her
+      back and steps in; the door closes and through its glass **she washes her hair** (lather on
+      it), her head and hands softly seen through the top band, **from her chin down only a faint
+      body-coloured silhouette**, never her clothes (the user); steam curls up over the door and
+      **small notes rise as she sings**, no sound; 4.5 s (`SHOWER` in `src/config.js`). She steps
+      out facing us **with a towel wrapped round her head**, and keeps it in the cabin (walking,
+      jumping, both idles, the bed bounce). **On her way out (E at the cabin's door) the towel goes
+      from her head onto the shower door's handle**, a moment to see it, and she leaves as usual
+      (she doesn't walk over: the user); it stays there (in the save) until her next shower,
+      sliding aside with the door, and goes back to her head as she steps out. A respawn elsewhere
+      hangs it there too. No reward: the scene is the secret. Art (about 32 generations):
+      PixelLab's "Towel turban" state of her character (10; its profile's far eye and lower face
+      mended by hand to match hers, `assets/source/her-towel/rotations/east.png`, PixelLab's as
+      `east-raw.png`), her run and jump redone with the same skeleton-v3 templates, her idles and
+      bed bounce redone with their own poses read off their frames (`tools/estimate_skeleton.py`),
+      the shower clip (skeleton-v3 custom poses facing us); sheet `assets/sprites/her-towel.png`.
+      The door, the stall, the slid-open door, the see-through glass and the hung towel drawn by
+      hand (`tools/draw_cabin.py`). Also: the window seen through the cabin's open door, from the
+      corridor, shows the live sea (§5.2)
+- [x] **The world dimmed around the deck she is on** (2026-11-08, approved by the user; §5.3):
+      other decks, sky, sea and the deck's end walls, as round a room; nothing dimmed out in the
+      open. The bridge and the spa open with their decks for now (`LOCKED_PARTS` off). The picture
+      by the spa's wall on deck 11 moved clear of its sign
+      **On deck 10, what is above it is not shown at all (Decided 2026-12-03, the user: "not show what's above deck 10
+      at all. Just for the deck 10"):** solid dark over everything above its ceiling while she is on it (deck 11's
+      outside had shown through the dim), from a mock-up of three, "solid"; up the bridge's hatch it lifts by her height
+      on the ladder ("transition from the black more gradually"), gone before it can cover her (`DECK_VEIL` in
+      `src/config.js`, the ship scene's `updateDeckDim`)
+
+Also from §8, not recorded elsewhere (the outside's "Later" and the candidates of 2026-11-08, the sun emblem, deck 10's atrium, the decisions left for after the ship was populated, the first PixelLab subscription, the doc's first open questions):
+
+- [ ] **The outside of the ship is done** (the sea, the background,
+      the windows, the far gulls). **Later** (the user, 2026-11-08): closer gulls generated after
+      the user's herring gull photo (`reference/photos/european_herring_gull_on_a_railing.heic`;
+      a glide, a flap, perched on a railing; about 12 generations), and gulls as a hazard (§5.8).
+      Pick the next piece of work from the candidates below with the user. The whole ship:
+      `python tools/render_ship.py`, or O in the game; pictures of the outside work go in
+      `%TEMP%/bumbusik-playtest/exterior` (the user's wish). Other candidates, after the outside: **the progression plan
+      (§6.1, decided 2026-11-10)**: how the ship is split, what locks it, Bumbot and the
+      checkpoints; doors along the decks into small separate rooms
+      (§5.1); hazards and people placed on the real decks (§5.8; people need new character art).
+      NCL's map has no cabin numbers: cruisedeckplans.com's deck plans do
+      (`https://www.cruisedeckplans.com/ships/deckbydeck.php?ship=Norwegian-Sun&deck=N`; decks 8
+      to 12 are kept in `reference/web/`). The way each deck went: read NCL's plan for it
+      (`reference/norwegian-sun-ship-map.pdf`) and the user's photos of it
+      (`reference/photos/small/`), propose the rooms bow to stern as a numbered list with the art
+      and its cost (usually two PixelLab sheets, 64 pieces at 32px and 16 at 64px, 10 generations
+      each; strict side views drawn by hand when PixelLab tilts to three-quarters), build on a
+      branch, show screenshots, take the user's circled corrections, merge when approved.
+      **Populate the ship deck by deck** (the user: start at deck 4 and move up, deck by deck), from her photos (§5.3); more sheets where pieces are missing
+      (restaurants, the pool deck), cost stated first. Then doors along the decks into small
+      separate rooms (§5.1), hazards and people placed on the real decks (§5.8). People need new
+      character art: later
+- [ ] **Later: move and enlarge the sun emblem on the bow** (the user, 2026-11-03), now that the
+      bow is longer
+- [x] **Settled (2026-11-06):** on the real ship deck 10 is open over the atrium; in the game too
+      now, crossed on a side walk, the dome under deck 11
+- [ ] **After the ship is populated** (decided 2026-11-01: these come more naturally once she can
+      travel a furnished ship): the user tours it and decides, with suggestions from Claude welcome:
+  - Where the real escape trunks go (the four in the blockout are tests, §5.1)
+  - **Deck 7's stern strip** (the user, 2026-11-06; **remind the user when placing gameplay
+    items, NPCs and the like**): the open strip at deck 7's level behind deck 8's end, on the stern
+    structure, is kept, reachable only by dropping from deck 8's stern terrace; its wall into the
+    Stardust balcony is solid. Maybe a secret place later. For now she can only leave it by
+    jumping off the ship (a scare)
+- [x] PixelLab: Tier 1 subscription bought 2026-10-31, 2000 generations until it renews on
+      2026-11-30 (~1710 left on 2026-11-07). Skeleton-v3 clips cost 2 (3 frames),
+      3 (4-14 frames) or 4 (15 frames); a 1-direction object sheet 10 (64 pieces at 32px) or 15
+      (16 at 85px); a map object up to 400x100 (transparent) 1. Side-scroller tilesets came out
+      unusable; draw floors by hand. **Show art for approval as pictures in the chat**
+
+- [ ] Art: which tools you pick (§2.1)
+- [ ] Her quirks: added as we build (§3)
+- [ ] Secrets, ship name markings (§5.1, §5.8) — **Later**
+- [ ] Hidden extras, win screen (§6.4) — **Later**
+
+## From GAME_DESIGN.md, before 2026-11-13 (moved here in the cleanup of 2026-12-05)
+
+Verbatim from GAME_DESIGN.md §1 to §5.8 as they stood before the cleanup: how the game was first decided and built.
+
+### §2.1 Art: the options weighed
+
+**Options:**
+
+| Option | How | For | Against |
+|---|---|---|---|
+| **A. AI pixel-art tools** (e.g. PixelLab, Retro Diffusion) | Describe or sketch a character, get it plus walk/run/jump/climb animations; tiles and props the same way. | Cheap, fast, unlimited iteration. Pixel art hides small flaws. Built for game sprites and animation frames. | Keeping a character identical across all animations takes effort; output needs cleanup (palette, alignment). |
+| **B. Commission a pixel artist** (itch.io, Fiverr, r/gameDevClassifieds) | An artist draws her and Bumbot from photos, with animation sheets; maybe key tiles too. | Best likeness and charm; drawn by a person, which suits a gift. | Money (a few hundred dollars and up for two animated characters) and turnaround time. |
+| **C. Asset packs** (Kenney, itch.io, CraftPix) | Ready-made tiles, props, UI, particles. | Instant and polished. | No side-view cruise ship packs to speak of; mixing packs clashes. Good for small generic pieces only. |
+| **D. Code-drawn** (Bumbot's approach) | I draw shapes in code. | Free and instant. | The look we are moving away from. |
+
+### §2.1 Art: the first decisions
+
+**Decided:**
+
+- **Style: pixel art**, drawn at a low internal resolution (e.g. **480×270**) and scaled up crisply
+  to fill the screen. At that resolution she is about 32px tall.
+- **No artists.** Nobody outside the two of us should be able to block progress.
+- **Sources:** her, Bumbot, ship tiles and props from an **AI pixel-art tool**. Small generic pieces
+  (particles, UI) from free asset packs.
+- **As cheap as possible.** I provide links; you choose what to use, subscribe to or buy.
+- **One fixed palette** for everything, enforced by script, so pieces from different sources match.
+- **Division of work:** I can't run image tools myself. I write the art specs and prompts, then take
+  what comes out and do the technical side: palette enforcement, slicing sheets, alignment, hitboxes,
+  animation setup in Phaser.
+- **Reference photos** of her and Bumbot, for the AI tool, are **never committed**: the repo is public
+  through GitHub Pages. They live outside the repo.
+- **Placeholders first:** gameplay is built with simple placeholder art, so the ship is playable and
+  tuned while the real art is made, then the art is swapped in.
+
+### §2.1 Art: the tools evaluated, the cheapest path, PixelLab chosen
+
+**Tools to evaluate** (prices from third-party listings, unverified; check each site):
+
+| Tool | What for | Cost |
+|---|---|---|
+| [PixelLab](https://www.pixellab.ai/) | AI characters with animations (walk/run/jump), rotations, tilesets; Aseprite plugin | Subscription, reportedly from ~$12/mo; free trial reported. One month may be enough for the characters. |
+| [Retro Diffusion](https://www.retrodiffusion.ai/) | AI pixel-art images, tiles, props | Pay per image (~$0.01–0.18), prepaid, no subscription, credits don't expire |
+| [Pixelorama](https://pixelorama.org/) | Pixel editor for cleanup and small edits | Free, open source |
+| [LibreSprite](https://libresprite.github.io/) | Pixel editor (free fork of an older Aseprite) | Free, open source |
+| [Aseprite](https://www.aseprite.org/) | The standard pixel editor; needed for PixelLab's plugin | ~$20 one-off, or free if you compile it from its public source yourself |
+| [Piskel](https://www.piskelapp.com/) | Browser pixel editor, nothing to install | Free |
+| [Lospec palettes](https://lospec.com/palette-list) | Ready-made pixel-art palettes to pick our one palette from | Free |
+| [Kenney](https://kenney.nl/assets) | UI, particles, generic props | Free (CC0) |
+| [Tiled](https://www.mapeditor.org/) | The ship map editor (§7.2) | Free (pay-what-you-want) |
+
+**Cheapest path:** placeholders first (free), a free editor, Retro Diffusion credits for tiles and
+props, and **one month** of PixelLab when the characters are drawn, ideally all of them at once.
+
+**Decided: PixelLab, connected to Claude Code** through its MCP server, so assets are generated,
+checked and dropped into the game from here. Started on the free trial (40 generations).
+
+### §3 Her first sprite and idles
+
+- **Her sprite (Decided):** generated with PixelLab (natural proportions, the most detailed of four
+  tries), then edited for longer hair flipping outward at the ends and fair skin, and converted to
+  Resurrect 64. Animations so far: run, jump (rise / apex / fall poses) and a ladder climb from
+  behind, hands alternating, and climbing out of a hatch (hands on the rim at head, shoulder,
+  then waist height as she rises). Run, climb and the idles use PixelLab's skeleton mode, which moves her standing
+  sprite rather than redrawing it, so her hair stays the length it is when standing still.
+- **Idle (Decided):** standing still is her plain side pose. After 4 seconds one idle plays once,
+  then another every 6 to 10 seconds, never the same twice in a row; any move ends it at once.
+  Two so far: hands on hips tapping a foot (the taps repeat), and looking back over her shoulder,
+  held for about a second. More can join the rotation as her quirks come up. Tried and dropped: a
+  nail-buffing idle, which read as checking her phone.
+
+### §4 Bumbot: status of 2026-11-10
+
+**Status (the plan, 2026-11-10): his beats are decided in §6.1.8**: six near-catches, three glimpses
+and the catch, one per region, each at the lock she cannot pass yet. None of it is in the game yet.
+His sprite, his animations and the near-catch itself are in the code (a `bumbot` map point: activity
+and escape direction).
+
+### §4 Bumbot: his first sprite (replaced 2026-11-24)
+
+- **His sprite (Decided):** PixelLab pro mode designed him from a photo of the real Bumbot: slim,
+  glossy black, pale yellow-green eyes, a small grey patch below the throat where a bow tie would
+  be, no collar. It came out about 42px tall standing, too big next to her, and PixelLab's own
+  smaller redraws lost his look, so we shrank it ourselves (box resampling to 2/3, snapped back to
+  Resurrect 64): about **28px tall standing**, a little above her knee. Faint grey streaks from
+  each ear to the outer corner of the eye were added by hand, as on the real cat.
+
+### §4 Bumbot: his first animations and the first near-catch
+
+- **His animations as first decided:** run (his escape), washing, a leap, sitting down and staying sat,
+  eating, batting with a paw, and asleep, which breathes in code.
+  Asleep is side-on, lying down with eyes closed and the tail out behind. A curled-up "bagel" was
+  dropped: from the side it barely reads, and PixelLab drew it as a ball seen from above.
+- **A near-catch (Decided):** she tries to **pick him up**: she walks up to him, bends down with
+  both arms out, and just before her hands reach him he leaps away and runs. She stays bent a
+  moment, straightens, and turns to the camera. Then play goes on.
+
+### §5.1 The first test trunks
+
+  - **For now (blockout):** four test trunks, to try the mechanic: a two-deck one (deck 4–5,
+    forward cabins), a three-deck one (decks 4–6, midships), a one-way shortcut from the theatre
+    on deck 6 down to deck 4 (passing deck 5 with no door) and one between decks 6 and 7. The
+    real ones are placed when the interiors are filled. Listed in `tools/ship_layout.py`.
+
+### §5.3 The open question of deck 10 over the atrium (2026-11-02; deck 10 opened 2026-11-06)
+
+  - **Open (the user, 2026-11-02):** on the real ship, the upper decks' corridors run along the
+    ship's sides, while the middle above the atrium is the atrium itself and its glass dome. In
+    the game, deck 10's cabin corridor runs straight over the atrium, under which the dome hangs.
+    Revisit when the upper decks are laid out properly.
+
+### §5.3 The earlier deck list
+
+**The earlier deck list** (before the profile), kept for reference:
+
+| Deck | Role in the game |
+|---|---|
+| 1–3 | Crew and engine decks: machinery, laundry, galley stores, crew corridors and cabins. |
+| 3 | Closed but for its crew corridor: **the start**, her crew cabin, the Medical Center's door, the service ladder up. |
+| 4–5 | Lower guest decks: gangway, reception, cabins. |
+| 6–7 | Public decks: atrium, restaurants, theatre, shops, casino; the outdoor promenade and lifeboats. |
+| 8–10 | Cabin decks: long corridors, room-service and housekeeping carts. |
+| 11 | Pool deck, buffet, and the open diner aft with the ice cream machine. |
+| 12 | Sun / sports deck. |
+| Bridge | Forward, on deck 10. |
+| Top | Funnel and mast. |
+
+### §5.3 Photos not yet checked
+
+- Not yet checked against her photos: the atrium (`central_area`, `glass_elevators_in_central_area`,
+  `round_stairs_central_area`), the restaurants, deck 11 and 12, the outside of the ship.
+
+### §5.3 The outer shell's build steps 1 to 3, the promenade and the lifeboats
+
+- **Built (branch `outer-shell`):** step 1, the shell and the cut-away (the `exterior` tile layer,
+  `EXT` tiles cut, `EXT_FIXED` never; `updateCutaway` in the scene); the outline: where a deck
+  steps back by up to 8 m the shell slopes across the step (`shell_slopes`), so the bow's
+  superstructure front (measured row by row: 18.7 m at deck 7 to 25 m at the bridge; deck 11's
+  wall at 29.5 m behind its open roof, `FRONT_WALL`) and the stern's tiers run smoothly; **two
+  crew decks of hull (1-2) show above the waterline** (`HULL_DECKS_BELOW`), so the ship is ~7.6
+  times as long as tall, near the profile's 7.8; the stern went straight down to the water until 2026-11-14, when the
+  user asked for it to be like the real ship's without touching the playable decks: **under
+  deck 3's floor the transom curves forward down to the waterline** (a counter, as in the side
+  photo: plumb at its top, raking in more toward the water; `COUNTER`, `stern_x` in the map
+  builder).
+  Step 2, the details drawn on the shell (`shell_details`): round portholes on the lower hull, a
+  navy waterline band, square windows on the cabin decks, balconies on decks 8-10 midships and
+  aft, big windows on the public rooms, the bridge's window band, the white bulwark and glass
+  windscreen on the open parts of decks 11-12, the roof's edge, the navy funnel with its grille,
+  the white mast, three radar domes. The user approved the outline; step 2 shown.
+- **Step 3, next: deck 6's promenade, two routes (Decided, 2026-11-03):** along deck 6 from about
+  85 m to 225 m (the user's photo) she can walk **inside** (the rooms, cut away as on any deck;
+  the open stretch at 150-194 m becomes indoor rooms, the library and photo gallery) **or
+  outside on the promenade**, switching through varnished doors with porthole windows (the
+  user's `doors_to_outside_deck`) at about five places: **E** at a door, a quick fade. On the
+  promenade the rooms are hidden; she walks along the ship's white wall (its windows, the doors
+  back in). **The promenade is two decks tall**: white columns between bays, **the lifeboats
+  hanging high up** (deck 7's level), a white railing at the edge. Its fore and aft parts are
+  enclosed by a wall with **large glassless window openings**, drawn in front of her, so she is
+  partly concealed there. Its ends are closed: back in only through the doors.
+  **Built (2026-11-03, `PROMENADE` in `tools/ship_layout.py`):** 102-226 m, enclosed ends 102-116
+  and 212-226 m (white wall, 80 px openings between piers, a 30 px sill hiding her legs), doors
+  at 111, 138, 162 and 186 m (E, a 140 ms fade; 218 m, in the theatre, removed by the user, as
+  were the paper signs over them).
+  On the promenade nothing on the deck is cut away (`route`, "inside" or "promenade"); the rooms'
+  stairs, elevators, trunks and ladders are out of reach. A beige deck strip, a white railing
+  with a wooden handrail and life rings, in front of her; white columns from deck 6 up past deck
+  7, between the boats, holding the davit arms. The shell along it, the user's corrections: **only
+  a few windows on the promenade's wall** (one every 4 m, clear of the doors), **none on deck 7
+  where the boats hang**, and **deck 5's windows are round**, bigger (20 px) and few (every 160 px).
+  The life rings hang from the railing's handrail between two posts (plain `life-ring`). 150-194 m inside is now the library
+  and photo gallery (a few muted pieces; furnished properly with deck 6). `?at=promenade` starts
+  on it, `?at=library` inside.
+- **Lifeboats:** the real ones (the user's photos) have a **red-orange canopy roof over a white
+  hull**, hanging from white davits; seen from below on the promenade, white undersides with
+  propellers. Three PixelLab tries from text (1 generation each, `create_map_object` 400x100 side
+  view, kept in `assets/source/ship/lifeboats/`) were all rejected; so were three
+  `image_to_pixelart` tries from the user's photo crop (`photo-try-4..6`, 1 generation each: the
+  crop is too soft, they came out as red and white stripes). **Approved (2026-11-03): drawn by
+  hand**, `tools/draw_lifeboat.py` (free; writes `assets/ship/lifeboat.png`): 300x100, red canopy
+  over a white hull, a row of small windows, the hatch amidships, the steering cupola aft, a
+  release hook at each end. **Size approved**: 300 px, about five times her height. Ten hang
+  over the promenade's open middle at deck 7's level, every 9 m, from davit arms on the white
+  columns; they fade when she is inside deck 6 or 7. The photo crops
+  (`reference/photos/lifeboat-ref*.png/jpg`) stay git-ignored.
+
+### §5.5 The first checkpoint rules (replaced 2026-11-19 and 2026-11-30)
+
+- A checkpoint is a **crew cabin door**. She is activated at it by passing it, and when she comes
+  back after a scare she **steps out of that door**.
+- **An activated checkpoint must be obvious** from across the deck, not a small indicator: the door
+  stands ajar with the cabin light spilling out, and a green lamp above it glows. Activating one
+  gives a short burst of light and a chime.
+- Checkpoints sit where a crew cabin door plausibly would, following the real layout.
+- **Where they go: §6.1** (one at each region's entrance, a second at the foot of each long
+  gauntlet, cabin 8206's door for deck 8 forward).
+- ~~She comes back at the **closest one** to where she was scared, among the checkpoints she has
+  **already activated**.~~ (Replaced 2026-11-30: her one checkpoint, above.) Otherwise she could come back somewhere she has never been, possibly past a
+  locked door.
+- "Closest" follows the ship's layout rather than straight-line distance, or a checkpoint on the
+  deck above could win over the one just down the corridor. First version: prefer checkpoints on the
+  same deck, then the nearest deck.
+- A scare keeps everything collected (cards, keys, opened doors). Only her position resets. Unlimited.
+- The game **auto-saves at each checkpoint** (in the browser), so she can close it and continue later.
+
+### §5.8 The first list of hazards and the plan of 2026-11-10
+
+- **All of these are in:** seagulls, a kid with a water pistol, a robot vacuum cleaner, a strict
+  security officer, a waiter with a tray who doesn't look where he's going, a sliding deck chair on
+  wet tiles, steam vents in the engine room, an old lady guarding her sunbed. More may come later.
+- **Hidden traps**, alongside visible hazards: a floor hatch that opens, a slippery wet patch, a towel
+  stack that collapses, a sprinkler that triggers, a deck chair that snaps shut.
+- The wet patch is **fair but hidden**: a "wet floor" sign stands in the **background decoration
+  layer**, drawn in the same muted, greyed-out colours as the other background props, so it is just
+  one of them unless she is paying attention.
+- **Passengers and machinery are the obstacles. Fellow crew are friendly**, background characters
+  at most, to begin with.
+- **The plan (2026-11-10, §6.1.6 and §6.1.7) places every one of them**, with its tell, its response
+  and the verb that tames it. Two changes to the list above: the security officer is not a touch
+  hazard but her comic rival, a cat-hunter whose blunders open the ship (crew never scare her); the
+  waiter only spills a tray she carries. Added: the porter's luggage cart, a delivery robot, a jogger
+  on the promenade, the photo flash, the stage lights, the trap door, the casino's chip spills, the
+  swinging cabin door, room-service trays on the floor, laundry lines, a boat drill, the buffet queue,
+  gusts, basketballs, Teppanyaki's flare, the sauna's steam, a pillow fort and a ball pit, a sunbather
+  behind a "Do Not Disturb" sign. Passengers who are hazards become errand-givers, and nothing is
+  used twice (the user, 2026-11-10; **the rule dropped by the user, 2026-11-21**, below).
+
+## From GAME_DESIGN.md §6 (cut in the cleanup of 2026-12-05; written before 2026-11-13)
+
+### §6.1 The plan: how it came about (2026-11-10)
+
+**How it came about.** The brainstorm of 2026-11-09/10 (ten regions, four kinds of lock, the cat as
+the map, the ending at the bow) was reviewed as a metroidvania by Claude on 2026-11-10. Its structure
+was sound: scattered locks, staggered stairs, the ship folding back on itself, the hidden parts, the
+sunset finale. Its first half was flat: five regions played with only run, jump and E; four of the
+nine transitions were key cards; both movement abilities came together at step 6; Bumbot had no
+moment in six of the ten regions; the hazards were listed but not placed, and none answered to an
+ability; the errands were walks. Claude proposed 24 changes, and **the user asked Claude to answer
+them itself for the most fun and engagement, with no limit on new art, and to save the result as the
+plan to build from.** The same day the user added three wishes, mixed in below: **the library, used
+in a lovely and fun way** (she loves reading); **more variety of people and obstacles, less reuse** of
+a sprite or an idea already met; and **the user himself on the ship**, with **mechanics round the ice
+cream machine** at the Great Outdoors' entrance, which he loved. So everything in this section is
+**Decided as the plan**: the user steers during the build and can overrule any item; what then
+changes is recorded here. The maps come from `python tools/draw_regions.py` (after
+`python tools/render_ship.py`). **Every entity in place, with its position and behaviour, is in
+`docs/population.md`** (2026-11-10): the spec the build populates the ship from; where it is finer
+than this section, it is the later word.
+
+Kept from the brainstorm, as agreed then: all four kinds of lock; staggered stairs; new ways to move
+required to finish; a locked part hidden behind the closed ship's side until she enters it, the first
+cut-away being the reward (`LOCKED_PARTS`, §6.2); the start at the gangway; no target for how long the
+game takes; carrying things for colleagues; the laundry chute to deck 4; cabin 8206 unreachable until
+its region, around the middle; the glass elevator's panel as the progress meter; the ending.
+
+### §6.1.9 The ending: what it takes, and the balcony checked (2026-11-09/10)
+
+What it takes: the balcony closed off from deck 12 by the tall glass windscreen along the front of the
+Spinnaker balcony (a real, visible barrier); the bridge's ladder and hatch; the sunset version of the
+sky and sea; her holding Bumbot. Bumbot comes through to her side of the railing in the scene: in the
+mock-up the railing hides him.
+
+Checked in the game (2026-11-09): the balcony forward of the spa
+(`docs/brainstorm/balcony-forward-of-the-spa.png`, deck 11's open strip, about 24-29.5 m) can only be
+reached today by jumping off the front of deck 12; she lands on it, and its back wall has no door.
+The plan keeps it so: the windscreen stops the jump, and the hatch is the only way.
+
+### §6.1.10 The funnel's top: the mock-ups (2026-11-09)
+
+Mock-ups from when the top was the catch's place: `docs/brainstorm/funnel-top-close.png`,
+`docs/brainstorm/funnel-top-where.png`. The exhaust damper idea is dropped.
+
+### §6.1.12 Art to make (the plan of 2026-11-10; all made or dropped since)
+
+No limit on art (the user, 2026-11-10), but generations are stated before they are spent, and the
+Tier 1 month renews on 2026-11-30 (§8). Rough counts; the build prices each batch.
+
+- **Her new moves** (skeleton-v3 clips, 2-4 generations each): push, crawl, wall jump and wall slide,
+  the parasol opening, gliding and closing, the tray walk and hop, the hand-over, the spill, the horn
+  pull, the wave, the camera (the honeymooners' picture), the swirl at the machine; the frights:
+  splashed, slipped, drenched, buried, bonked, startled, swooped, fogged, singed, posed; the quirks:
+  reading in the chair, reading standing, eating with him, the hot tub, the ice cream, the dance, the
+  bow, the shiver, the piano, the score, the wade. About 36 clips, about 110 generations. **A new state
+  of her character holding Bumbot** (10), with its walk and stand (6).
+- **Bumbot's new clips:** hanging on a rope, the squeeze into the vent, the wet shake, the jump into
+  her arms; the rest reuse his clips. About 12 generations.
+- **People:** about 35 characters (§6.1.6), the crew first; a character and its few clips each. **Her
+  husband from the user's photo**, as her own sprite was made, if the user wants it so. The crowds
+  from shared bodies, recoloured.
+- **The books:** ten small covers (the titles the user's), the shelf with its gaps, the trolley, the
+  rolling ladder, the odd book, the swinging bookcase, ten hint pages (drawn by hand, or PixelLab
+  images at the page's size).
+- **The ice cream machine:** its swirl meter and the three cones (perfect, stub, toppled), the
+  canister, the coffee cup, the gulls pouncing on a toppled cone.
+- **Hazards and props:** the gulls (after the user's herring gull photo: perched, flap, swoop, glide),
+  the luggage cart, the delivery robot, the sliding deck chair, the basketball, the swinging lifeboat
+  on its davits, the parasol (an object and her state), the grip socks, the tray and its loads (lunch,
+  cone, coffee, cocktail, cake box, canister), the pill bottle, the camera, the net and the pet
+  carrier, the telescope, the horn's cord, the towel animals, the carpet roll. Hand-drawn: the
+  swinging door, the towel stack, the sprinkler, the stage lights, the trap door, the chip spill, the
+  steam, the flare, the gusts, the laundry lines, the room-service trays, the pillow fort, the ball
+  pit.
+- **Rooms and places, drawn by hand or from sheets:** the laundry (deck 4), the pantries and the cold
+  room, the duct, the lifeboat's inside, the galley pass, the stage's wings, the dressing room and the
+  lighting bridge, the reading nook, the balcony cabins (the cabin drawing reused), the funnel's
+  stairway and top, the bridge's hatch and ladder, the pool's hatch, the chapel's ceremony, the
+  balcony rails as platforms.
+- **The finale:** the sunset sky and sea; her holding him; her husband in the cabin.
+- **HUD:** the card slots, the carried thing with its melt or heat meter, the books' count,
+  the pictogram bubbles. (The key glyphs were taken out with every hint, 2026-11-14: §7.1.)
+
+### §6.1.13 How we proceed: the build order (2026-11-11)
+
+**Decided (the user, 2026-11-11): the step-by-step plan is `docs/build-plan.md`.** A short skeleton
+step first (the locks, the new vertical ways, the verbs bare, the beats as flags, a golden-path
+playtest and a sequence-break sweep), then one step per region in play order, each populating its
+whole area from `docs/population.md` with the systems that first appear there, its art priced before
+spending, its own playtest, the user's review, a commit and a §8 update; the ambient figures built
+with each region; sound, the controller and the tuning after the regions. The earlier order by kind
+(all systems, then all art, then all people) was dropped for it: it would have left the whole ship
+half-dressed with nothing finished to review.
+
+### §6.1.14 Considered and dropped (2026-11-10/11)
+
+- **The funnel's top as the place of the catch:** not romantic (the user). With it went its stairway as
+  a finale, a gold gate on the roof and a gold card on the bridge.
+- **Cabin 8206 as a home base, as the last region, or as the place of the catch:** it is a surprise
+  around the middle of the game; it is a respawn door for deck 8 forward only.
+- **A whole-ship camera pull-back to show where he went:** the same kind of pull-back was removed from
+  the bow view because it didn't work visually (§8).
+- **Other places for the catch:** the antenna mast (narrow, no room for a scene), the theatre stage
+  (she has been there since region 3), the ice cream machine at the Great Outdoors (little drama).
+- **Gliding down from the Spinnaker balcony:** replaced by the balcony reached from inside the bridge.
+- **Fire doors dropping all over the ship after the alarm:** with one way forward from the bridge they
+  have no job; the routine blocks and the lockdown's card doors do it instead.
+- **Both abilities at step 6:** the parasol moved to region 8, from the old lady's sunbed.
+- **The parasol surviving any long drop:** it opens only while she holds jump, so the long fall stays.
+- **The Entertainment card driving the glass elevator up to decks 8-10:** an elevator mirrors her
+  access, it is never a lock; the red trunk from Bliss does it.
+- **Cards opening guest stairs by department logic:** every stair lock is a lockdown fire door with a
+  reader, or a person; the colour is the rule.
+- **Lockdown fire doors with card readers on the guest stairs** (built in step 0 and taken out,
+  2026-11-11): a door can't appear on a public staircase, and an escape route never locks (the user).
+  Cards open crew ways only; public stairs and doors are roped off by people or routine.
+- **The medical centre as the stage manager's pills' place:** NCL's plan has it on deck 3, which is not
+  playable; the pills are in his cabin on deck 4.
+- **The engineer's lunch carried up the funnel's ladder:** a tray can't take a ladder; he drinks at the
+  ladder's foot and she follows him up empty-handed. His lunch became coffee from the machines by the
+  ice cream, so that lunch is carried once, not twice.
+- **The exhaust damper** (the funnel's top): dropped for the horn and the telescope.
+- **The strict security officer as a touch hazard:** crew never scare her; he is the rival instead.
+- **Wet paint as the reason for every closed flight:** kept once, as a joke, on the midship 11-12 flight.
+- **Bumbot's SUSHI sign:** it had leaked in from the Bumbot game and is irrelevant here; dropped entirely
+  (the user, 2026-11-10).
+- **Repeats swapped for variety (the user, 2026-11-10):** the vacuum on deck 6 forward (the delivery
+  robot instead), gulls as the promenade's hazard (the jogger), the waiters in the Garden Café (the
+  buffet queue), the croupier's chip cart (the chip spill), the art auction and the yoga class on the
+  flights (the carpet roll and the towel animals), the locked-out guest on deck 9 (the honeymoon
+  couple's picture), a rolling toy car in the kids' clubs (the pillow fort and the ball pit), Bumbot
+  washing twice (he swipes at a gull on the balcony), tangerines as everyone's thanks (books instead;
+  only the old lady's cocktail pays in tangerines), Bumbot batting the chess pieces (he sleeps on her
+  book).
+
+### §6.2 What the code can already do (the blockout, 2026-11-08 to 11)
+
+Mechanisms from the blockout, there to be used or dropped as the design needs. They are not plans.
+
+- **A wall with a door between every two parts of the ship:** each room, stair lobby, cabin
+  corridor stretch, the atrium (one part over all its decks; so is the theatre with its balcony),
+  and the ways out to open decks. All of them open with E for now.
+- **A locked-out part** can have its own piece of the ship's side, cut open only while she is in
+  it, and dimmed from the other side of its wall. The bridge and the spa have such a piece, not in
+  use for now (`LOCKED_PARTS` in `src/config.js` is off); until it is on, the deck she is on is cut
+  open whole.
+- **The locks of §6.1** (`src/progression.js`, data in `tools/ship_layout.py`): on since step 0
+  (`KEY_CARDS.required`; `?cards=all` opens everything and gives every verb, for testing round the
+  ship).
+- **The plan's world** (`src/world/`, data in `tools/population.py`, since step 0): rooms behind
+  doors with several ways out and their own locks; the outside route; grips for wall jumps; things
+  placed on decks and in rooms that appear on a flag; flags that give verbs or other flags.
+
+### §6.3 Tangerines: the first number (2026-11-10)
+
+**Decided (the plan, 2026-11-10):** about 30 tangerines go back on the ship, each where food
+plausibly is, a few as rewards from people (listed per region in §6.1.3). No carrying cap, scarce,
+and the game can be finished without them.
 
 ## Step 0: the skeleton (2026-11-13)
 
@@ -7104,3 +7945,51 @@ The user: "We're moving forward with the plan that the Design session added/exte
   piece's place by the art build's new `picture` option (`assets/source/ship/mushroom-dry/`).
 - Mocked up in the running game and approved before building; the rebuilt maps differ from the committed ones only by
   the kid's place, the flock and the slide's 1 px. boot, region8, region9, highlight pass. PixelLab: 10.
+
+## 88 built: Magnum's champagne cork (2026-12-05, branch `fill-ship`)
+
+- As she comes the barman takes a bottle from under the bar, shakes it, and pops the cork at her over the stools; he
+  faces the way she comes from (the user: "from the other direction as well"), landing forward at 111.2 m or aft at
+  115.0 m. It answers her coming as the flares do (timed so the cork comes down through her head's height as she is
+  there), 2.5 s of lull, a round every 6 s while she stands near.
+- His four clips made with the bottle from his own idle (about 30 generations); his own face put back in every frame
+  (the user: "no need for him to smile") and his pale patches cleaned ("vitiligo"). The cork faster (0.35 and 0.22 s).
+- Her word "Ouch!" / «Дідько! Боляче!» (the user: "Bonk!" is the sound, not what she says), mishap 33 the dizzy sit.
+  Approved.
+
+## Magnum's made over before 89 (2026-12-05, branch `fill-ship`)
+
+- The user's three: the decanter off the floor; a new pianist at his piano, one generated picture of the two from the
+  side, playing (the old pianist and piano prop gone), with mild piano music within 12 m (`sfx.pianoPhrase`); the props
+  washed 8% (a `-w8` twin, `tools/wash_levels.py`; the suffix added to `src/highlight.js` with the user's yes), the
+  pianist 20%.
+- My wash comparisons had swapped the wrong objects and showed the old 12% throughout; caught by the user, shown again
+  with the swap asserted. The music's late start was a phrase dropped as the page opened (her ears not yet on her):
+  asked again the next frame. Approved.
+
+## 89 built: the two at deck 7's plaques (2026-12-05, branch `fill-ship`)
+
+- The woman and the man who stood at the atrium's plaque walls now each walk a wall and stop 3 s at a plaque with the
+  back to us; walking, they bounce her (10f); each eats a dropped tangerine. One `QUEUES` walker a wall (a queue reaches
+  only 900 px), the man starting part way along so they do not walk in step. Their walk, hold and bite clips made (26
+  generations); both 1 px lower on the user's word. Approved.
+
+## CLAUDE.md and GAME_DESIGN.md cleaned (2026-12-05, branch `fill-ship`)
+
+- The user: "analyze CLAUDE.md and remove anything redundant and unused and unnecessary from there. Same for the
+  GAME_DESIGN.md. Think in terms that we have the plan-the-rest/fill plan, which is our main document". Audited in five
+  parts against the code and the other docs, proposed as fifteen items, done on the user's word ("Let's do this here").
+- **CLAUDE.md** 267 KB to 72 KB: the Layout's rows to pointers (each system's story stays in its log or README, every
+  rebuild order and rule kept in its row); the forty-six "Lessons learned" blocks to one "Rules learned" list by topic
+  (the scene-level lessons are in `docs/sequence-remake-plan.md`, `docs/fill-method.md`, `docs/people-rules.md`); stale
+  facts fixed (no wall jump, vault or grips; one checkpoint; the release step is plan-the-rest §10); the swimmers'
+  by-hand file added to the never-write list. The user's rulings: whoever stands behind a railing is obscured by it (the
+  old "Bumbot on our side" dropped); small art is generated at its size, a map object shrunk by commonest colour, a
+  picture near its size cut by whole rows, never resampled.
+- **GAME_DESIGN.md** 310 KB to 134 KB, the reference of what the game is: §8 a pointer (what is left is plan-the-rest;
+  its record of 2026-10-31 to 11-12, with the history cut from §1 to §6, moved word for word to the top of this file);
+  §7 condensed; §6.1.12 to §6.1.15 and §6.2 one-line stubs; stale design rewritten to the game as it is; the people and
+  hazards tables pointing to `docs/population.md`. Every section number kept (the code cites them).
+- The places that said to write into §8 changed with it (CLAUDE.md, `build-plan.md`, `plan-three-uses.md`, four code
+  comments, the memory note); plan-the-rest §10.1's §8 item marked done.
+

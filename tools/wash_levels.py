@@ -17,7 +17,8 @@ DECKS = {3: 20, 4: 20, 5: 20, 6: 20, 7: 20, 8: 35, 9: 35, 10: 20, 11: 20, 12: 20
 # Places with their own level: (deck, from m, to m, level), as tools/ship_layout.py's VENUES has them.
 PLACES = [
     (6, 160, 194, 12),      # the Library
-    (7, 110, 130, 12),      # Magnum's, the dark wood bar
+    (7, 110, 130, 8),       # Magnum's, the dark wood bar, at 8% (the user, 2026-12-05: 12% before, then its own colours, then
+                            # with the new pianist "Let's make the props 8%")
     (11, 202, 210, 12),     # the Sports Bar, its dark green wall
     (6, 110, 124, 0),       # Bliss, the dark lounge with the DJ: its props in their own colours (the user, 2026-11-26, of 20%, 12%
                             # and their own colours shown in place: "3")
@@ -31,7 +32,7 @@ BALCONIES = 20
 # Pieces with a level of their own wherever they stand: the casino's slot machines, washed less than the casino
 # round them (the user, 2026-11-23, with the highlight of what she can use: "too washed out").
 PIECES = {"slot-pair": 12}
-SUFFIX = {35: "-bg", 20: "-w20", 12: "-lt", 0: ""}
+SUFFIX = {35: "-bg", 20: "-w20", 12: "-lt", 8: "-w8", 0: ""}
 KEEP = ("door", "railing")
 
 

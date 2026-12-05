@@ -516,10 +516,12 @@ leaving the frame (a wink, no trigger).
 | 74 | `rdr_entourage` | The door to the forward lobby | Gold | |
 
 **The forward lobby 74-82, the atrium walk 82-102 (region 2).** `blk_carpet` at 88 on the 7-8
-flight; `amb_couple_7` reading the ports' plaques.
+flight; the couple reading the ports' plaques, one on each plaque wall since row 89 (`haz_plaques_7f`, `haz_plaques_7a`:
+walking between two plaques, their backs to us at each; walking, they bounce her; each eats a tangerine).
 
 **Magnum's 110-130 (region 3).** `blk_magnums` at 110 (a "CLOSED" rope until region 3); `rdr_trunk_bliss` at
-118 (the trunk's deck 7 door); `amb_barman_mag`, `amb_pianist` at the bar's piano.
+118 (the trunk's deck 7 door); `amb_barman_mag`; `amb_pianist_mag`, the pianist and his grand piano one picture at 115.35 m (made again 2026-12-05,
+`PIANIST`, `tools/build_pianist.py`), his music within 12 m.
 
 **The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: a painting of a black cat on an
 easel, which she looks at twice if she stands still (a 1 s double-take, `quirk_cat_look`; no reward, no secret). `haz_painting` (part 11's item 10,
