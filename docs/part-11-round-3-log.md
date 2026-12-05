@@ -2154,3 +2154,21 @@ plays, he gets up after she has gone). The pillows: three tries in the deliverie
   their gap on the forward (left) side, so the jet comes out of it and runs 40.9 to 38.9 m, not aft to 42.9 m as planned.
   The robot's lane is still under all of it; walking forward she is hit from behind, walking aft head-on. Plan row 87
   updated.
+- **The rough** (`deck6/r87_rough.py watch|walk|hop|robot`): the sticker door's own ajar picture, a flat hand, the deck 11
+  kid's jet by its rule. The user: "The spray is very short, make it longer", "make it reach the floor, now it just
+  disappears mid-air. (Don't touch the upper deck spray)": an arc out of the gun, a little up, down to the floor 3.3 m on,
+  drops off the floor where it lands; it stops at her, and at the robot's near side. Not hoppable while on (her running
+  hop is 110 px, above 22 px for 82; the jet 158). "Can it be passed on top of the robot? Let's make sure": recorded, her
+  feet ride at 49 px, the arc under 26, never hit. **"The rough is approved."**
+- **The kid** (the user: "it has to be 100% clear that that is a kid with his water gun, it has to hold it properly. I
+  don't want this to look like someone's peeing"): mocked from the pool kid's own frame (`r87_kid_mock.py`); then "I don't
+  like the kid's look. We'll generate another kid. The water gun has to be hold horizontally. The gun has to look
+  something like on this image. The kid will be updated in all of its locations on the ship"; "Nothing specific about the
+  look. Just a kid, same age, a smirk on his face as he shoots water". The gun's photo kept in `reference/kid-gun/`, its
+  lettering painted out (`clean.py`). Three pro tries in the Splash Academy king's style (30 generations,
+  `assets/source/people/kid2-raw/`): **B** chosen (blond, orange tee, green shorts).
+- **At the door** (the user: "I think you're missing my point about the door. Leave the door as it is. Make the kid look
+  out from the left side of the door"): he stands in the doorway's opening on its left, facing aft, his back behind the
+  wall, the rest in front of the leaf swung into the cabin; the jet aft from his nozzle to the floor at 44.2 m
+  (`r87_kid_mock2.py`, `r87-kid-mock2.png`). **"Yes, now it makes sense visually."** So the jet is aft again (40.9 to 44.2
+  m: the robot's lane to 46 m covers it, the next door's frame 16 px on); plan row 87 updated.
