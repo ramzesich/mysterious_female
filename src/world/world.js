@@ -17,6 +17,7 @@ import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, Galle
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
 import { TechRound } from './tech.js';
+import { Sleeper } from './sleeper.js';
 import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
 import { PillowSiege } from './splash.js';
@@ -1584,6 +1585,9 @@ export class World {
                 break;
             case 'tech':
                 this.movers.push(new TechRound(this, e));
+                break;
+            case 'sleeper':
+                this.movers.push(new Sleeper(this, e));
                 break;
             case 'swingdoor':
                 this.movers.push(new SwingDoor(this, e));

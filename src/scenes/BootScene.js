@@ -208,6 +208,14 @@ export class BootScene extends Phaser.Scene {
         this.load.spritesheet('binoc-swimmers', 'assets/ship/binoculars/swimmers.png', { frameWidth: 48, frameHeight: 48 });
         this.load.json('binoc-meta', 'assets/ship/binoculars/binoculars.json');
         this.load.json('popcorn2-meta', 'assets/ship/popcorn2.json');
+        // Deck 6's sleepwalker's own pictures (rows 85 and 86, tools/build_sleeper.py): his lying down, his doors swinging,
+        // the alarm clock, the two pillows by his door.
+        this.load.spritesheet('sleeper-lie', 'assets/ship/sleeper/lie.png', { frameWidth: 160, frameHeight: 96 });
+        this.load.spritesheet('sleeper-cdoor', 'assets/ship/sleeper/cdoor.png', { frameWidth: 29, frameHeight: 88 });
+        this.load.spritesheet('sleeper-corr', 'assets/ship/sleeper/corr.png', { frameWidth: 34, frameHeight: 74 });
+        this.load.spritesheet('sleeper-leaf', 'assets/ship/sleeper/leaf.png', { frameWidth: 34, frameHeight: 74 });
+        this.load.image('sleeper-clock', 'assets/ship/sleeper/clock.png');
+        this.load.image('sleeper-pillows', 'assets/ship/sleeper/pillows.png');
         // The party's balloons on deck 8, all generated (tools/build_balloons.py): the drift's, the bunch on its door, the two
         // against the ceiling.
         this.load.spritesheet('balloons', 'assets/ship/balloons.png', { frameWidth: 22, frameHeight: 22 });

@@ -424,6 +424,9 @@ const ship = {
     // A card reader: yes, and no (also a rope or a sign in her way).
     beep: () => { tone(1320, 0.07, { type: 'square', vol: 0.04, lp: 4000 }); tone(1760, 0.11, { type: 'square', vol: 0.04, lp: 4000, t: 0.08 }); },
     deny: () => [0, 0.15].forEach(t => tone(185, 0.12, { type: 'square', vol: 0.07, lp: 1200, t })),
+    // An old twin-bell alarm clock ringing (the sleepwalker's, row 86: "it rings loudly"): its hammer between the two
+    // bells, a fast trill of 0.6 s, played again while it rings.
+    alarmClock: () => { for (let i = 0; i < 9; i++) bell(i % 2 ? 2350 : 2093, 0.09, 0.07, i * 0.066, [1, 2.4, 4.1]); },
     // A ladder's folded lower part let down from above (the promenade's aft end, part 11's P1): it slides down its
     // rails, 0.28 s, and lands on the deck.
     ladderDrop: () => { noise(0.26, { band: 2200, vol: 0.1 }); clank(380, 0.24, 0.13, 0.27); thud(110, 0.14, 0.16, 0.27); },

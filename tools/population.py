@@ -41,6 +41,10 @@ ROOMS = [
     dict(id="maid6", deck=6, m=48, slot=True, width=240, look="cabin", door="open",
          windows=[(181, 35, 19, 37), (202, 35, 20, 37)]),
     dict(id="nook", deck=6, m=189.4, width=240, look="nook", door="bookcase", needs="nook"),
+    # The sleepwalker's cabin (rows 85 and 86, the user's plan, 2026-12-03): his door left ajar, she goes in; E at the
+    # alarm clock on his nightstand rings it and he comes home (src/world/sleeper.js). Its door on its right (x 181), so the
+    # cabin reaches forward from it, 57.1 to 62.1 m, clear of the cafe's glass door. Its picture: tools/build_sleeper.py.
+    dict(id="sleeper6", deck=6, m=60.9, slot=True, width=240, door_x=181, look="cabin", door="open"),
     # (At 242.5 m its door and its plate lay on the speaker stack by the stage: the user, 2026-11-14.)
     dict(id="dressing", deck=6, m=241.3, width=240, look="dressing", door="crew", plate="STAGE DOOR", plate_style="navy",
          lock=("card", "ent", 0)),
@@ -1169,6 +1173,10 @@ HURRIES = {"haz_hurry_4": dict(deck=4, who="housekeeper", a=207.6, b=211.6, v=84
 # middle at his desk (the forward station, the map's chair there is his) and at the printer's desk (the fourth), px from
 # 73 m as tools/build_ship_map.py lays the stations; `offset` s into his round at the game's start.
 TECHS = {"haz_tech_6": dict(deck=6, desk=-366, printer=-114, offset=0)}
+# Deck 6's sleepwalker (rows 85 and 86, src/world/sleeper.js `Sleeper`, `SLEEP` in src/config.js; the user's plan of
+# 2026-12-03): his round's two turns (his axis, m: forward the user's "A", aft so that his duvet never reaches the cafe's
+# glass door, approved), his cabin (`room`, its door at `door` m), the two pillows by his door (px forward of its middle).
+SLEEPERS = {"haz_sleeper_6": dict(deck=6, room="sleeper6", door=60.9, fwd=55.4, aft=62.65, pillows=-36)}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}
 # Deck 6's blues guitarist's solo (the user, 2026-12-01: "She's blown back by his solo, and also she can trip over his

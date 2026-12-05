@@ -464,6 +464,21 @@ export const TECH = {
     jam: 1.5, blinkMs: 200, wispMs: 250, wispLife: 1400, wispRise: 16, shakeMs: 150,
 };
 
+// Deck 6's sleepwalker (rows 85 and 86; src/world/sleeper.js, the user's plan of 2026-12-03): his shuffle `speed` px a
+// second (one step of his clip's planted foot, 2 px a frame, at `walkFps`), his turn at each end (`turnFps`); woken by her
+// cry, the start and the yawn (`wakeFps`), aside `asideMs`, back asleep (`dozeFps`); a walker who meets her standing
+// `stopShort` px off turns back. In her way: `half` px round his middle (`ahead` px more on the side he faces: his arms),
+// her body's half more; a hop never clears him (the user: "She cannot hop him"). The alarm (E at the clock in his cabin):
+// it rings `ringMs` and stops by itself; he hurries home awake at `homeSpeed` (his walk home's planted foot 3.5 px a frame);
+// she is hers again as he comes in; he lies down (`lieFps`); `outMs` after she has left his cabin he sleepwalks out of his
+// door. His doors swing open with him over `swingMs`. His clips' windows on their canvases: `win`
+// (assets/source/people/sleepwalker-raw/clips/win.json); he stands `dy` px (2 px lower than his frames, the user).
+export const SLEEP = {
+    speed: 28.8, walkFps: 14.4, turnFps: 10, wakeFps: 10, dozeFps: 10, asideMs: 3000, stopShort: 40,
+    half: 10, ahead: 12, ringMs: 2500, homeSpeed: 72, homeStep: 3.5, lieFps: 10, outMs: 5000, swingMs: 250,
+    win: { walk: 2, turn: 5, wake: 1, aside: 10, doze: 1, home: 0 }, dy: -2,
+};
+
 export const VIKING = {
     slide: 4.25, slideW: 6.5, stepPx: 2, fps: { stop: 10, start: 10, turn: 8, cry: 10, cryDown: 12, guard: 12, guardDown: 8,
         catch: 12, chop: 10, lift: 10, lower: 10 },
