@@ -4,7 +4,7 @@
 // and its swirl; the cone for the kid, the canister, the table with her husband; the chess set, the
 // hot tub. Places come from maps/world.json (`lido`).
 
-import { PLAYER, SWIM, POOL } from '../config.js';
+import { PLAYER, SWIM, POOL, CHESS } from '../config.js';
 import { sfx } from '../sfx.js';
 import { t } from '../lang.js';
 import { writeSave } from '../save.js';
@@ -33,7 +33,6 @@ export const lido = {
         const s = this.scene, w = this.world, L = w.data.lido, D = s.DEPTH, P = this.P;
         if (!L) return;
         this.L = L;
-        this.lidoTextures();
         // Near-catch 5 has its own scene: he fishes at the first pool's aft rim, facing the water (his `fish` clip since
         // he was made again, 2026-11-24: a paw down over the rim at the water; he batted at the air, the lever behind him,
         // and the user read it as scratching a pole).
@@ -63,8 +62,14 @@ export const lido = {
         // The kid's jets of water; the chess pawn she moves. (No wet paw prints after Bumbot: the user dropped his
         // prints everywhere, 2026-11-24.)
         this.jetG = s.add.graphics().setDepth(D.player + 0.2);
-        this.pawn = s.add.image(L.chessX + 14, L.y - 2, 'chess-pawn').setOrigin(0.5, 1).setDepth(D.decor + 0.3);
-        if (this.P.save.seen.includes('sec_chess')) this.pawn.x += 16;
+        // The pawn she pushes and the king that falls, each on its square, standing on the board's mat (`CHESS`; the
+        // board's middle is `chessX`); once she has, the pawn on its new square and the king lying, for good. The king
+        // is behind the knight (the user, 2026-12-05).
+        const sq = n => L.chessX + (n - 4.5) * CHESS.square, done = this.P.save.seen.includes('sec_chess');
+        this.pawn = s.add.image(sq(done ? CHESS.pawnTo : CHESS.pawn), L.y - CHESS.mat, 'chess-pawn').setOrigin(0.5, 1).setDepth(D.decor + 0.3);
+        const K = this.kingMeta = s.cache.json.get('chess-king-meta');
+        this.king = s.add.sprite(sq(CHESS.king) - Math.floor(K.width / 2) - K.left, L.y - CHESS.mat - K.foot, 'chess-king', done ? K.n - 1 : 0)
+            .setOrigin(0, 0).setDepth(D.decor + 0.29);
         // The machine: its light (green: it has mix), the cone under its spout, the swirl's meter.
         this.mLight = s.add.rectangle(L.machineX + 9, L.y - 39, 3, 2, 0x1ebc73).setDepth(D.decor + 0.3);
         this.mCone = s.add.graphics().setDepth(D.props + 0.04).setVisible(false);
@@ -88,9 +93,9 @@ export const lido = {
                 this.jumpGap[f.name] = cv.height - 1 - last;
             }
         }
-        w.add([this.lever, this.jetG, this.catG, this.pawn, this.mLight, this.mCone, this.mMeter]);
+        w.add([this.lever, this.jetG, this.catG, this.pawn, this.king, this.mLight, this.mCone, this.mMeter]);
         w.things.push({ id: 'src_icecream', x: L.machineX, y: L.y, route: 'inside', items: [], reach: 22, interact: () => this.machine() });
-        w.things.push({ id: 'sec_chess', x: L.chessX, y: L.y, route: 'inside', items: [], reach: 26, interact: () => this.chess() });
+        w.things.push({ id: 'sec_chess', x: L.chessX, y: L.y, route: 'inside', items: [], reach: 26, until: 'seen:sec_chess', interact: () => this.chess() });
         w.things.push({ id: 'sec_hottub', x: L.tubX, y: L.y, route: 'inside', needs: 'bb5', items: [], reach: 22, interact: () => this.hotTub() });
         // The kid: ducked down in the hot tub until the beat (his cap over its rim); on the deck after.
         const kid = this.who('npc_kid');
@@ -101,21 +106,6 @@ export const lido = {
             kid.pauseUntil = 0;
         }
         this.refreshLido();
-    },
-
-    lidoTextures() {
-        const s = this.scene;
-        const make = (key, w, h, draw) => {
-            if (s.textures.exists(key)) return;
-            const g = s.make.graphics({ x: 0, y: 0 }, false);
-            draw(g);
-            g.generateTexture(key, w, h);
-            g.destroy();
-        };
-        make('chess-pawn', 12, 20, g => {
-            g.fillStyle(0x625565, 1).fillRect(0, 18, 12, 2);
-            g.fillStyle(0x2e222f, 1).fillRect(1, 16, 10, 2).fillRect(3, 8, 6, 8).fillCircle(6, 5, 4);
-        });
     },
 
     // What shows by what has happened: the lever, the machine's light, his bubble's picture.
@@ -1057,13 +1047,16 @@ export const lido = {
 
     // --- Secrets ------------------------------------------------------------------------------
 
-    // The giant chess set: she moves a pawn.
+    // The giant chess set (the user, 2026-12-05): she pushes the black pawn forward one square, from its aft side; as it
+    // stops, the white king falls flat behind the knight (his clip, `chess-king`, frame by frame from the scene's clock),
+    // and then the chime. Once: the pawn and the king stay so (`setupLido`), and E has nothing more here.
     chess() {
-        const s = this.scene, w = this.world, her = s.player;
-        if (w.carry) return false;
+        const s = this.scene, w = this.world, her = s.player, K = this.kingMeta;
+        if (w.carry || this.chessBusy || this.P.save.seen.includes('sec_chess')) return false;
+        this.chessBusy = true;
         w.cut(async () => {
-            const p = this.pawn, from = p.x, to = from + (this.pawnOut ? -16 : 16);
-            const stand = p.x + (this.pawnOut ? 14 : -14);
+            const p = this.pawn, from = p.x, to = from + (CHESS.pawnTo - CHESS.pawn) * CHESS.square;
+            const stand = p.x + Math.sign(from - to) * 14;
             her.setFlipX(stand < her.x);
             s.pose('run', 0.6);
             await w.tween({ targets: her, x: stand, duration: Math.abs(stand - her.x) * 9 + 40 });
@@ -1071,12 +1064,17 @@ export const lido = {
             if (s.anims.exists('her-push')) her.anims.play('her-push');
             sfx.scrape();
             await w.tween({ targets: [p, her], x: `+=${to - from}`, duration: 520, ease: 'Sine.easeInOut' });
-            this.pawnOut = !this.pawnOut;
             sfx.knock();
             s.pose('stand');
             her.body.reset(her.x, her.y);
-            await w.wait(250);
+            for (let i = 1; i < K.n; i++) {
+                await w.wait(CHESS.fallMs);
+                this.king.setFrame(i);
+                if (i === CHESS.land) sfx.at(this.king.x + K.left, this.king.y + K.foot).tumble();
+            }
+            await w.wait(CHESS.chimeMs);
             w.secretFound('sec_chess');
+            this.chessBusy = false;
         });
         return true;
     },

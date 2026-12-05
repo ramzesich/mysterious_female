@@ -168,6 +168,16 @@ export const PASS = {
 // (`reader`: a ladder's card reader's middle from its middle, on the column it is fixed to: the user's D6, 2026-12-02.)
 export const LADDER = { fold: 72, slideMs: 280, reader: 12 };
 export const SHRUG = { fps: 14, againMs: 2500, flashMs: 600, glow: 0.55, signReach: 90 };
+
+// Deck 11's giant chess set (the user, 2026-12-05): its board one row of eight squares seen from the side, each `square`
+// px wide, the mat `mat` px tall; six generated pieces on squares 1, 2, 3, 5, 7, 8 (from the board's forward end, the
+// user's), three white, three black (`pieces`: picture, square; tools/build_chess.py). The black pawn on `pawn` is the one
+// she pushes, once, forward onto `pawnTo`; then the white king on `king` falls flat behind the knight (`fallMs` a frame,
+// its landing on frame `land`), and a moment (`chimeMs`) later the chime. So it stays.
+export const CHESS = {
+    square: 20, mat: 3, pawn: 5, pawnTo: 4, king: 3, fallMs: 70, land: 5, chimeMs: 450,
+    pieces: [['rook-w', 1], ['knight-w', 2], ['queen-b', 7], ['rook-b', 8]],
+};
 // The pools without the Gdańsk winter swimmers' badge (the user, 2026-12-03: "giving her the option to swim when having
 // this badge. Without it, she probes the water with her leg and goes: Brrrr"; the badge is the flag `morsow`, from her
 // first look through deck 6's binoculars). Walked up to a rim she stops `at` px short of the water, her toe to it and

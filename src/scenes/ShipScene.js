@@ -1,4 +1,4 @@
-import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL } from '../config.js';
+import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS } from '../config.js';
 import { wire } from '../wire.js';
 import { Controls } from '../controls.js';
 import { scenario } from '../world/mishaps.js';
@@ -2191,7 +2191,7 @@ export class ShipScene extends Phaser.Scene {
     // Over deck 11's chess set (the user's photo from deck 12): white pipes on tall blue posts.
     drawPergola(g, o) {
         const top = o.y - 112;
-        const posts = [o.x, o.x + o.width / 2, o.x + o.width - 4].map(Math.round);
+        const posts = [o.x, o.x + o.width - 4].map(Math.round);
         for (const x of posts) {
             g.fillStyle(0x4d65b4, 1).fillRect(x, top, 4, o.y - top);
             g.fillStyle(0x4d9be6, 1).fillRect(x + 1, top, 1, o.y - top);
@@ -2278,28 +2278,19 @@ export class ShipScene extends Phaser.Scene {
         for (let x = x0 + 10; x < x1; x += 64) g.fillStyle(0xab947a, 1).fillRect(x, rail + 2, 2, 5);
     }
 
-    // The giant chess set on deck 11 (the user's photo from deck 12): its board a checked mat on the
-    // deck, knee-high pieces standing on it, white and black, seen from the side.
+    // The giant chess set on deck 11 (the user's photo from deck 12): its board a mat on the deck, seen from the side,
+    // one row of eight squares as a real board has (`CHESS.square` px each, 3 px tall, centred on its place: the user,
+    // 2026-12-05, "they ought to be wider ... the entire width of the board may shrink a bit"), and its generated pieces
+    // standing on the mat in the middle of their squares (`CHESS.pieces`, whole px); the pawn she pushes is the lido's.
     drawChess(g, o) {
-        const y = o.y;
-        for (let x = o.x, i = 0; x < o.x + o.width; x += 8, i++) {
-            g.fillStyle(i % 2 ? 0x2e222f : 0xf4f4f4, 1).fillRect(x, y - 2, Math.min(8, o.x + o.width - x), 2);
+        const y = o.y, SQ = CHESS.square, x0 = Math.round(o.x + (o.width - 8 * SQ) / 2);
+        for (let i = 0; i < 8; i++) g.fillStyle(i % 2 ? 0x2e222f : 0xf4f4f4, 1).fillRect(x0 + i * SQ, y - CHESS.mat, SQ, CHESS.mat);
+        for (const [name, square] of CHESS.pieces) {
+            const key = `chess-${name}`, w = this.textures.get(key).getSourceImage().width;
+            const piece = this.add.image(x0 + (square - 1) * SQ + SQ / 2 - Math.floor(w / 2), y - CHESS.mat, key)
+                .setOrigin(0, 1).setDepth(DEPTH.decor + 0.3);
+            this.worldLayer.add(piece);
         }
-        const piece = (cx, kind, white) => {
-            const [fill, edge] = white ? [0xf4f4f4, 0x9babb2] : [0x2e222f, 0x625565];
-            const r = (x, yy, w, h) => g.fillStyle(fill, 1).fillRect(cx + x, y - 2 - yy - h, w, h);
-            g.fillStyle(edge, 1).fillRect(cx - 6, y - 4, 12, 2);
-            r(-5, 0, 10, 2);
-            if (kind === 'pawn') { r(-3, 2, 6, 8); g.fillStyle(fill, 1).fillCircle(cx, y - 16, 4); }
-            if (kind === 'rook') { r(-4, 2, 8, 14); r(-5, 16, 10, 3); r(-5, 19, 2, 2); r(-1, 19, 2, 2); r(3, 19, 2, 2); }
-            if (kind === 'knight') { r(-4, 2, 8, 10); r(-4, 12, 6, 8); r(-7, 15, 5, 4); r(0, 20, 2, 2); }
-            if (kind === 'bishop') { r(-3, 2, 6, 12); g.fillStyle(fill, 1).fillEllipse(cx, y - 19, 7, 10); r(-1, 23, 2, 2); }
-            if (kind === 'queen') { r(-3, 2, 6, 16); r(-5, 18, 10, 3); r(-5, 21, 2, 3); r(-1, 21, 2, 4); r(3, 21, 2, 3); }
-            if (kind === 'king') { r(-3, 2, 6, 18); r(-5, 20, 10, 3); r(-1, 23, 2, 6); r(-3, 25, 6, 2); }
-            g.fillStyle(edge, 1).fillRect(cx + (white ? 2 : -3), y - 8, 1, 4);
-        };
-        const set = ['rook', 'pawn', 'knight', 'king', 'pawn', 'queen', 'bishop', 'pawn'];
-        set.forEach((kind, i) => piece(o.x + 10 + i * ((o.width - 20) / (set.length - 1)), kind, i % 3 !== 1));
     }
 
     // The sauna, built into the spa (the user): a small room of dark cedar, its front cut away like

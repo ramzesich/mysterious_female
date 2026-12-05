@@ -4801,9 +4801,17 @@ def scenario_region6(b):
     wait(0.3)
     px = js(b, f"{W}.story.pawn.x")
     b.tap("e")
-    wait(1.6)
-    ok &= check(js(b, f"{W}.story.pawn.x") != px and "sec_chess" in save_list(b, "seen"), "the giant chess set: she moves a pawn")
+    # (She pushes the black pawn forward one square; the white king falls flat behind the knight; then the chime. The
+    # user, 2026-12-05.)
+    ok &= check(wait_js(b, f"{W}.story.pawn.x === {px} - 20 && {W}.story.king.frame.name > 0", 3) and "sec_chess" not in save_list(b, "seen"),
+                "the giant chess set: she pushes the pawn forward a square, the king starts to fall, no chime yet",
+                (js(b, f"{W}.story.pawn.x"), px, js(b, f"{W}.story.king.frame.name")))
+    ok &= check(wait_js(b, f"{S}.mode === 'play'", 3) and "sec_chess" in save_list(b, "seen") and js(b, f"{W}.story.king.frame.name") == 8,
+                "the king lies flat, then the chime", js(b, f"{W}.story.king.frame.name"))
     b.shot("region6-chess")
+    b.tap("e")
+    wait(0.5)
+    ok &= check(js(b, f"{W}.story.pawn.x") == px - 20 and b.state()["mode"] == "play", "once only: E has nothing more there")
     # Near-catch 5: she comes to him swimming; the kid in the hot tub; the pool drains with her in it.
     ok &= check(person(b, "npc_kid_tub")["on"] and not person(b, "npc_kid")["on"], "the kid is in the hot tub, his cap over its rim")
     # (The pool's scene remade, 2026-11-24, docs/pool-remake-log.md.)

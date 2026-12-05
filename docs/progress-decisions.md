@@ -8051,3 +8051,21 @@ The user: "We're moving forward with the plan that the Design session added/exte
   telescope ends), free to move as it plays. Asked whether the "…" popup should stay before it: dropped (no words, as at
   the telescope and the roped-off ways). Approved on the recording.
 - region9's check waits for the knock to end (not a fixed 3.6 s) and checks her shrug; region9 passes.
+
+### 2026-12-05: the secrets' refinements, 14, the chess set (the Refinement session, `refine`)
+
+- The board (the user: "regenerating the chess board properly, to have white-black sections as a real board should. They
+  ought to be wider ... The entire width of the board may shrink a bit. Also, remove the middle blue pole"): two looks
+  drawn by rule in the running game, the user's A: the board's edge, one row of eight squares, 20 px each and 3 px tall,
+  160 px in all (it was 192 of 8 px stripes), centred where it stood. The pergola's middle post is gone.
+- The pieces (the user: "Remove all the chess pieces, and let's generate 6 chess pieces, 3 whites and 3 blacks. We'll
+  place them on rows 1, 2, 3, 5, 7, 8"; whites on 1 to 3, blacks on 5, 7, 8, the user's pick): one row of six generated
+  at the game's size, four tries, the user's 1; cut piece by piece, in their own colours, unwashed as the drawn pieces
+  were, each in the middle of its square on the mat. The drawn pieces and the drawn pawn are gone.
+- The logic (the user: "She always moves the pawn from row 5 to row 4. As soon as the move is done, the white king falls
+  flat (behind the knight), and then the chime plays"): once; she pushes from the pawn's aft side; the king's fall is a
+  PixMiniMax clip from the game's own king to the same king lying on its side (its lit side up; two tries, the user's 1),
+  played from the scene's clock, a tumble's thuds as it lands; 0.45 s later the chime. So it stays after a reload, and E
+  has nothing more there (`until: 'seen:sec_chess'`, a new kind of condition in the world).
+- region6 checks the order (the pawn on 4 and the king falling before the chime, the king lying with it, nothing on a
+  second E); region6, highlight, boot pass; check_overlaps lists nothing. PixelLab: 26 (24 the pieces, 2 the fall).

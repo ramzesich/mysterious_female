@@ -45,6 +45,12 @@ export class BootScene extends Phaser.Scene {
         // Her playing at the Spinnaker's piano (tools/build_piano_play.py).
         this.load.spritesheet('piano-play', 'assets/ship/piano/play.png', { frameWidth: 128, frameHeight: 128 });
         this.load.json('piano-play-meta', 'assets/ship/piano/play.json');
+        // Deck 11's giant chess pieces (tools/build_chess.py); the black pawn, the one she pushes, is `chess-pawn`.
+        for (const n of ['rook-w', 'knight-w', 'queen-b', 'rook-b']) this.load.image(`chess-${n}`, `assets/ship/chess/${n}.png`);
+        this.load.image('chess-pawn', 'assets/ship/chess/pawn-b.png');
+        // (The white king, standing in its first frame, lying in its last.)
+        this.load.spritesheet('chess-king', 'assets/ship/chess/king-fall.png', { frameWidth: 64, frameHeight: 64 });
+        this.load.json('chess-king-meta', 'assets/ship/chess/king-fall.json');
         for (const n of ['bag', 'handbag', 'duffel', 'towel']) this.load.image(`lady-${n}`, `assets/ship/horn/lady-${n}.png`);
         // The windsocks, limp, half filled and full (tools/build_windsock.py).
         for (const n of ['limp', 'half', 'full']) this.load.image(`windsock-${n}`, `assets/ship/windsock/${n}.png`);

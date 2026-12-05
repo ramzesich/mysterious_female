@@ -2236,6 +2236,8 @@ export class World {
             case 'broken': return save.broken.includes(v);
             // (A one-way door she has been through, propped open since: "opened:part-door-8-194".)
             case 'opened': return save.opened.includes(v);
+            // (A secret found: "seen:sec_chess".)
+            case 'seen': return save.seen.includes(v);
             case 'block': return this.progress.blockLifted(v) && !this.progress.openAll;
         }
         return false;
