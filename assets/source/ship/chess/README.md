@@ -23,3 +23,21 @@ shading lit from the upper left. All six bases on the same bottom row. Transpare
 
 Checked: six pieces, each one piece of pixels with no specks, all on one bottom row; 14 to 17 px wide (a square is 20),
 the king 36 px tall (her 59).
+
+## The white king's fall
+
+Once she has pushed the pawn, the king falls flat behind the knight (the user, 2026-12-05). `fall/first.png` is the
+game's own king (`assets/ship/chess/king-w.png`) in a 64 px cell, its left column 40, its foot on row 56; `fall/last.png`
+the same king turned flat with its top forward, then flipped top to bottom (a king is round: the same piece lying, its
+lit side up). `animate_image_pixminimax`, 8 frames, 1 generation each (2 in all), "The chess piece tips over to the left,
+pivoting on the left edge of its base, slowly at first then faster, and falls flat on its side onto the floor with a
+small bounce; it stays the same rigid piece, same size, nothing else moves." (subject "a white chess king piece", view
+side, direction east):
+
+| Try | Seed | Job | |
+|---|---|---|---|
+| `fall/raw/f1/` | 1 | `49bc6ed5-c13e-4357-9b2a-bec4ec9034a9` | **chosen** (the user, "1") |
+| `fall/raw/f2/` | 2 | `367d6a2a-a3df-4a62-8c4c-bee295de55b6` | |
+
+Checked frame by frame: one piece of pixels throughout, the same size; frame 0 is the game's king px for px (the build
+asserts it); it pivots on its base's left edge, lands on the mat in frame 5, bounces 2 px and 1 px, lies in frame 8.
