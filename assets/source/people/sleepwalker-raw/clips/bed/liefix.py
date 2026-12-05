@@ -35,6 +35,18 @@ for i in range(13):
             for x in range(34, 100):
                 if fr[y, x, 3] and not dark[y, x] and not held[x]:
                     fr[y, x] = 0
+    # (The bed's face, rows 66 on, x 34 to 81: nothing of his is ever there (he lies on top; his duvet hangs only off the
+    # bed's right end, x 82 on). Frame 6 kept the generator's repainted mattress rim and base there, invisible on the
+    # room's own until the game lowers him 3 px with his feet on the floor: a grey line across the bed, the user's.)
+    fr[66:, 34:82] = 0
+    if i == 6:
+        # (Frame 6: the rest of that rim line, x 82 to 96, joined to his duvet hanging off the bed's end at x 97 on; only
+        # in this frame, his legs and duvet hang over the bed's end there in frames 4 and 5. Light pixels only.)
+        light = fr[66:, 82:97, :3].astype(int).sum(2) >= 250
+        fr[66:, 82:97][light] = 0
+        # (And the stub the user circled on the mattress's top edge under him, x 55 to 58, rows 61 to 64: light pixels.)
+        stub = fr[61:65, 55:59, :3].astype(int).sum(2) >= 250
+        fr[61:65, 55:59][stub] = 0
     # (The magenta bed shape's leftovers in the pinned pose: purple specks on his duvet's edge, out.)
     r, g, b = (fr[:, :, k].astype(int) for k in range(3))
     fr[(fr[:, :, 3] > 0) & (r > 90) & (b > 90) & (g < r - 40) & (g < b - 40)] = 0
