@@ -7,7 +7,7 @@
 // are in src/background.js and src/sea.js; her look with him in her arms is the ship scene's
 // (`holding`).
 
-import { PLAYER, VIEW, WIN, TITLE_BANDS, SECRETS } from '../config.js';
+import { PLAYER, VIEW, WIN, TITLE_BANDS, SECRETS, BOOKS } from '../config.js';
 import { pixelText } from '../pixeltext.js';
 import { sfx } from '../sfx.js';
 import { rumble } from '../rumble.js';
@@ -544,6 +544,8 @@ export const finale = {
                 ['win.her', keeps('her'), T.keeps.her],
                 ['win.him', keeps('him'), T.keeps.him],
                 ['win.photos', save.seen.filter(id => id.startsWith('slot_')).length, T.slots],
+                // (The books she gave back at the Library's return trolley: the user, 2026-12-05, "We forgot about the books".)
+                ['win.books', Object.values(save.books ?? {}).filter(b => b === 'returned').length, BOOKS],
                 ['win.secrets', SECRETS.filter(id => save.seen.includes(id)).length, SECRETS.length],
             ];
             const table = rows.flatMap(([key, n, of], i) => {

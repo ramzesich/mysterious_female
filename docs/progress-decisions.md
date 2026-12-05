@@ -7018,3 +7018,13 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - The promenade rival's glimpse is gone (the user: not needed); the rival's next appearance is the stage's.
 - The rolling cup 14 px across, its frames the user's Paint touches (`drink-cup-by-hand.png`, read by
   `tools/build_cup.py`, set a row down onto the floor). Approved: deck 6 done for good.
+
+### 2026-12-05: the books on the win screen; its Ukrainian names reworded (the Refinement session, `refine`)
+
+- The user: "We forgot about the books in the ending screen." A row for the books given back at the Library's return
+  trolley, after the pictures, secrets last: `win.books`, the count of `save.books` marked returned, of `BOOKS` (15).
+  First worded as asked, "Books returned to the library", it ran into its count in both languages; shortened on the
+  user's word to "Books returned" / "Книжок повернуто" (no colon, as the other rows).
+- The Ukrainian names reworded, the count's word first (the user: "Мандаринок знайдено", "Речей Бумбусіка знайдено",
+  etc.): Мандаринок, Речей Бумбота, Речей Бумбусіка, Речей чоловіка, Світлин, Секретів знайдено. Shot from the running
+  game in both languages with all fifteen books given back (the widest count); lang and finale pass.

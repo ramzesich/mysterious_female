@@ -2142,8 +2142,10 @@ longer takes one: typically 25 to 30 of the about 42 a first player finds.
 - **The win screen's look** (**Decided**, the user, 2026-12-05, from a mock-up in the game): the whole screen
   dimmed (86%); the game's name at the top in the welcome screen's own lettering and sun colours (БУМБУСІК in
   Ukrainian); no line under it ("Bumbot is home." dropped); a table in the popups' lettering, each "n of N" / "n з N":
-  tangerines, Bumbot's items, Bumbusik's items, her husband's items, pictures, secrets (`WIN` in `src/config.js`,
-  `winScreen` in `src/world/finale.js`); under it "Press E: the ship is still yours to explore" (X with the
+  tangerines, Bumbot's items, Bumbusik's items, her husband's items, pictures, the books given back at the Library
+  ("Books returned", of 15; added 2026-12-05, the user: "We forgot about the books"), secrets (`WIN` in `src/config.js`,
+  `winScreen` in `src/world/finale.js`); in Ukrainian each name the count's word first ("Мандаринок знайдено", "Речей
+  Бумбусіка знайдено", "Книжок повернуто": the user, 2026-12-05); under it "Press E: the ship is still yours to explore" (X with the
   controller). The HUD stays as it is under the dim (the user). What counts as a secret: the eighteen of §6.1.11
   (`SECRETS` in `src/config.js`; the user's review, 2026-12-05). **The win screen is done** (the user, 2026-12-05).
 
