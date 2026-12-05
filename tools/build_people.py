@@ -26,6 +26,9 @@ DEFAULT_FPS = 8
 # dog sat, a lady stood, a kid idled in the air (the user, 2026-11-17: "not even placed properly on
 # the floor"). By clip name, or (figure, clip).
 OFF_THE_FLOOR = {"run", "jump", "shriek", "bounce", "step", "steps", "lunge", "kiss", "flap", "flap2",
+                 # (The sleepwalker's clips as generated, on the stand's floor: approved so, his wake's start a hop.)
+                 ("sleepwalker", "walk"), ("sleepwalker", "turn"), ("sleepwalker", "wake"), ("sleepwalker", "aside"),
+                 ("sleepwalker", "doze"), ("sleepwalker", "home"),
                  "dance", "clap", "cheer", "bolt", "fleeing",
                  ("rival", "swat"), ("rival", "swing"),
                  # (The dog's owner with the dog running round her legs: her feet stay where she

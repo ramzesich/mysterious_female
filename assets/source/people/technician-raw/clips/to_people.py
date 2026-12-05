@@ -2,7 +2,8 @@
 the chair's middle at x 42 and its wheels on row 59 (the 64 px clips moved 16 px right; `push/` as it is; `push-aft/`
 its 88 px cut to 80, nothing drawn past 79), into assets/source/people/technician/ (`stand.png` his typing still, and a
 folder a clip: type, turn (the swivel from typing to facing forward, hands to his knees), turnk (the swivel at the
-printer, hands on his knees), push, push-aft (the push mirrored), lift (his hands from his knees to the keys)).
+printer, hands on his knees), push, push-aft (the push mirrored), lift (his hands from his knees to the keys), thump
+(row 84: his fist on the jammed printer, `thump/thump_fix.py`)).
 Built by tools/build_people.py in his own colours (`own_colours` in tools/cast.py), as the user approved them.
 
     python to_people.py        (from this folder)
@@ -15,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "technician"
 W, H = 80, 64
 CLIPS = {"type": ("type", 16), "turn": ("turn-8", 16), "turnk": ("turnk-1", 16), "push": ("push", 0),
-         "push-aft": ("push-aft", 0), "lift": ("lift", 16)}
+         "push-aft": ("push-aft", 0), "lift": ("lift", 16), "thump": ("thump/frames", 16)}
 
 
 def canvas(src, dx):

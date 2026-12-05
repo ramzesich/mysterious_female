@@ -6829,6 +6829,40 @@ The user: "We're moving forward with the plan that the Design session added/exte
   `deliveries`, `highlight` pass, but for `finale`'s gust check under four browsers (8 px of 12), which passes alone twice:
   the check's own timing, offered, not changed.
 
+## 84: the jammed printer (2026-12-03, branch `fill-ship`)
+
+- The plan's toner cloud across her lane is not built: the user's own sequence instead. The printer jams 1.5 s before
+  the technician leaves his desk (its light blinking red, thin wisps of smoke), he rolls over and thumps it (a new clip
+  of his, 2 generations, mended by rule), its light goes green and the smoke stops, he rolls back. The smoke does
+  nothing to her; his moment sat at the printer is the thump now. A thud and a beep from the game's own effects.
+
+## 85 and 86 re-planned by the user (2026-12-03, branch `fill-ship`; nothing made)
+
+- The sleepwalker cannot be hopped: wrapped in the ship's white duvet heaped over his head, its end dragging behind him
+  (the user's choice of three ways). A tangerine rolls past him. Her cry wakes him and he stands aside 3 s.
+- The way past without a tangerine: his cabin behind the ajar door (85), entered; E at the alarm clock by his bed; he
+  comes home yawning and washed, sleeps while she is inside, and 5 s after she leaves goes back to his round. Four
+  questions open (the round's log). Saved on the user's word, to continue later.
+
+## 86: the sleepwalker's art (2026-12-03, branch `fill-ship`; not built)
+
+- Him: a middle-aged bald man in green plaid pyjamas, the duvet pulled over his head like a hood, its end dragging
+  (made afresh after a heaped duvet looked "weird"; 70 px, unhoppable by rule). His clips: the sleepwalk (2 px lower
+  than his frames, then 1 more: his lowest row 1 px under the floor), the turn, the wake at her cry with standing aside
+  and the doze, his walk home yawning, lying down and getting up in his cabin (made on the cabin's own picture; on green
+  his plaid went grey). His cabin: an inside cabin 240 px wide, drawn by the cabins' helpers and redrawn in place. The
+  alarm clock "f". About 170 generations for row 86 so far.
+- Stopped with the user's six points (the round's log): clean a grey line, in and out through the door, the corridor's
+  door ajar and the cabin's opened the same way, when the get-up is seen at all, and merge `main` first.
+
+## 85 and 86 built: the sleepwalker (2026-12-05, branch `fill-ship`)
+
+- `main` merged into `fill-ship` first. The sleepwalker built as the user planned it: unhoppable (in the air knocked back,
+  no gag), his cry and his cabin's alarm the ways past; he comes in and goes out through his doors (drawn by one rule
+  from the doors' own pictures, swinging open with him), lies on his bed while she is in the cabin, out again 5 s after.
+  The get-up clip dropped (never seen). Pillows by his door, try 1. A new sound, the alarm clock's trill.
+- His clips in the people's sheet each on an 80 px window of their canvas, placed by his axis (the generator's mirror
+  line); turned by a scale of -1, since Phaser crops a flipX'd picture wrong. About 200 generations for rows 85 and 86.
 
 ### 2026-12-05: the finale's gust check, and the plan's row 52 (the Refinement session, `refine`)
 

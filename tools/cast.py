@@ -398,4 +398,9 @@ CAST = {
     # clips by PixMiniMax and by rule (assets/source/people/technician-raw/README.md), one canvas 80 x 64, the chair's
     # middle at x 42; in his own colours as approved. His frames are set from one clock by src/world/tech.js.
     "technician": ("", {}, {"own_colours": True}),
+    # Deck 6's sleepwalker (rows 85 and 86, the user, 2026-12-03 to 05): a middle-aged bald man in green plaid pyjamas, the
+    # ship's white duvet over his head like a hood, its end dragging (h1); his clips by PixMiniMax from it
+    # (assets/source/people/sleepwalker-raw/README.md), each on an 80 px window of its 96 px canvas (`clips/win.json`), set on
+    # the floor as generated (OFF_THE_FLOOR); in his own colours. His frames are set from one clock by src/world/sleeper.js.
+    "sleepwalker": ("", {}, {"own_colours": True}),
 }

@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BLASTS, DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES)
+from population import (BLASTS, DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -370,6 +370,13 @@ def build_world():
         x0 = round(B.exact_x(73))
         ents.append(dict(kind="tech", id=tid, x=x0 + h["desk"], y=B.floor_y(h["deck"]), route="inside",
                          desk=x0 + h["desk"], printer=x0 + h["printer"], offset=h["offset"]))
+    # (Deck 6's sleepwalker, 85 and 86, src/world/sleeper.js `Sleeper`: his round's turns, his door, his cabin's left edge.)
+    for sid, sl in SLEEPERS.items():
+        door = slot_x(sl["deck"], sl["door"])
+        room = next(r for r in ROOMS if r["id"] == sl["room"])
+        ents.append(dict(kind="sleeper", id=sid, x=round(B.exact_x(sl["fwd"])), y=B.floor_y(sl["deck"]), route="inside",
+                         fwd=round(B.exact_x(sl["fwd"])), aft=round(B.exact_x(sl["aft"])), door=door,
+                         room=sl["room"], roomX0=door - room["door_x"], pillows=door + sl["pillows"]))
     # (Deck 4's fill, 46: the electrician at his power board, src/world/movers.js `Sparker`.)
     for sid, sp in SPARKERS.items():
         y = B.floor_y(sp["deck"])

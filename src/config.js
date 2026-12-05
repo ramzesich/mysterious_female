@@ -451,12 +451,32 @@ export const OFFICER_LUNCH = {
 // Deck 6's Internet Cafe's technician (83; src/world/tech.js), his round on one clock (the user's, 2026-12-03): typing at
 // his desk `type` s (his fingers `typeFps` a second), the swivel (`turnFps`), the push (`pushFps`, the chair moved by the
 // clip's own `dx` so his feet stay on the floor), the glide back first at `speed` px a second (3 m/s, "a little faster"),
-// easing to a stop over `ease` s, his feet down (`feetFps`), the swivel to face the printer, `sit` s there ("Let him just
-// sit there for a moment, and then roll back"), back the same way to `past` px past his spot, his hands up (`liftFps`)
+// easing to a stop over `ease` s, his feet down (`feetFps`), the swivel to face the printer, his thump on it (84,
+// `thumpFps`, his fist on its top at frame `hit`), back the same way to `past` px past his spot, his hands up (`liftFps`)
 // and in over `slide` s. Rolling (the push and the glide) he is in her way; a hop clears him (`over` px, her feet).
+// The printer (84, the user's sequence): `jam` s before his swivel away from his desk it jams, its light blinking red
+// (`blinkMs`) and a thin wisp of smoke out of its top every `wispMs`, each rising `wispRise` px and fading over
+// `wispLife` ms; at his thump it shakes (`shakeMs`), its light goes green and stays so until he is back at his desk. The smoke does
+// nothing to her (the user: "Nothing").
 export const TECH = {
-    type: 3, typeFps: 8, turnFps: 25, pushFps: 25, feetFps: 16, liftFps: 14, sit: 1, slide: 0.32,
+    type: 3, typeFps: 8, turnFps: 25, pushFps: 25, feetFps: 16, liftFps: 14, thumpFps: 15, hit: 6, slide: 0.32,
     speed: 144, ease: 0.35, past: 18, dx: [0, 3, 9, 15, 18, 21], over: 44, reach: 10,
+    jam: 1.5, blinkMs: 200, wispMs: 250, wispLife: 1400, wispRise: 16, shakeMs: 150,
+};
+
+// Deck 6's sleepwalker (rows 85 and 86; src/world/sleeper.js, the user's plan of 2026-12-03): his shuffle `speed` px a
+// second (one step of his clip's planted foot, 2 px a frame, at `walkFps`), his turn at each end (`turnFps`); woken by her
+// cry, the start and the yawn (`wakeFps`), aside `asideMs`, back asleep (`dozeFps`); a walker who meets her standing
+// `stopShort` px off turns back. In her way: `half` px round his middle (`ahead` px more on the side he faces: his arms),
+// her body's half more; a hop never clears him (the user: "She cannot hop him"). The alarm (E at the clock in his cabin):
+// it rings `ringMs` and stops by itself; he hurries home awake at `homeSpeed` (his walk home's planted foot 3.5 px a frame);
+// she is hers again as he comes in; he lies down (`lieFps`); `outMs` after she has left his cabin he sleepwalks out of his
+// door. His doors swing open with him over `swingMs`. His clips' windows on their canvases: `win`
+// (assets/source/people/sleepwalker-raw/clips/win.json); he stands `dy` px (2 px lower than his frames, the user).
+export const SLEEP = {
+    speed: 28.8, walkFps: 14.4, turnFps: 10, wakeFps: 10, dozeFps: 10, asideMs: 3000, stopShort: 40,
+    half: 10, ahead: 12, ringMs: 2500, homeSpeed: 72, homeStep: 3.5, lieFps: 10, outMs: 5000, swingMs: 250,
+    win: { walk: 2, turn: 5, wake: 1, aside: 10, doze: 1, home: 0 }, dy: -2,
 };
 
 export const VIKING = {

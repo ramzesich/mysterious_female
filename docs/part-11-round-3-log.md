@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). 83, the cafe's technician, BUILT and APPROVED (this file's last section); main's grip socks round merged in and 83 MERGED to `main` and pushed, `8ce44cb5`. Next: 84 to 87, the robot.**
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). 83, the cafe's technician, BUILT and APPROVED; main's grip socks round merged in and 83 MERGED to `main` and pushed, `8ce44cb5`. 84, the jammed printer and his thump, BUILT and APPROVED. 85 and 86, the sleepwalker in his duvet and his cabin's alarm clock, BUILT and APPROVED (this file's last sections); 84, 85 and 86 MERGED to `main` and pushed, `ed740e1f` (2026-12-05, the user's word). Next: 87, the robot.**
 
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
@@ -1969,3 +1969,178 @@ surfer sits (her picture edited with him as the reference), set in the cafe's ow
   (`m1_floor_probe.py tech`; the one hit deck 5's paperwoman); seen from decks 7 and 5 and outside (`r83-layers.png`);
   `check_overlaps` 0; `boot`, `region2`, `highlight`, `mishaps`, `golden` pass. The people sheet 7,760 px of 8,192. The
   user, in the game: "Approved".
+
+### 84: the jammed printer and his thump (2026-12-03, the Implementation session, branch `fill-ship`)
+
+The plan's row (he thumps the printer; it coughs a black cloud across her lane for a second, gag 19) clashed with 83's
+approved moment at the printer ("Let him just sit there for a moment"): asked, **"He thumps it"**. The rough
+(`deck6/r84_rough.py`, flat shapes in the running game: two thumps, the red light, a cloud 50 px each way for 1.2 s).
+The user: **"Ok, the sequence is off. Let's do it like this: 1. The printer blinks its red light and starts to emit
+black smoke (but a little bit, neither dense, nor volumous) 2. The IT guy rolls over, thumps it 3. The printer shows
+green light, the smoke stops 4. The IT guys rolls back"**; the rough again: "Great! Now, the thump has to look good. The
+hand movement has to be consistent with its position, with how the guy is sitting there".
+
+- **The thump** (`assets/source/people/technician-raw/clips/thump/`): his pose at the printer (`knees-aft.png`) on a
+  green set 96 x 64 with the printer's desk (magenta, over him) and the printer (blue) as flat shapes of their game
+  pictures (`set.py`); PixMiniMax, 12 frames pinned back to the start, two tries (1 generation each: `thump-1`
+  `b996af11-92a4-45e7-b553-0d3edd9e9623`, `thump-2` `9f64db07-80eb-4879-bad0-3139d022019c`). Try 2: try 1's fist sank into
+  the paper tray. Mended by rule (`thump_fix.py`): the shapes and the generator's leftovers along the desk out, from the
+  seat down every frame frame 0's, the last frame the start exactly; a paste of frame 0's head into every frame gave two
+  heads and was dropped (his glasses read thinner in a few frames). Shown in place (`deck6/r84_thump.py`). "Approved".
+- **The smoke does nothing to her** (asked: "Nothing").
+- **In the game** (`src/world/tech.js`, `TECH` in the config): `sit` is now `thump` (13 frames at 15 a second, his fist on
+  the printer's top at frame 6); the printer jams `jam` 1.5 s before he swivels away from his desk: its own light pixel
+  (22 x 15 picture, at 19, 9) blinks red, a thin wisp of the soot's greys out of its top every 0.25 s, rising 16 px and
+  fading over 1.4 s; at his fist the map's printer shakes 0.15 s, a thud (`doorShut`) and a beep, its light green until
+  he is back at his desk. Drawn only while she is inside on deck 6, within 700 px. His round about 10.2 s.
+- **Checks:** recorded (`deck6/r84_play.py watch|pass`): the whole round; she walks past him at the smoking printer,
+  nothing. His bumps as before (`r83_play.py head`: 9a; `hop`: cleared). `boot`, `region2`, `highlight`, `mishaps`,
+  `sound` pass; nothing new hits her (no jump test under it). The people sheet 7,760 px of 8,192. The user, in the game:
+  "Approved".
+
+### 85 and 86: the sleepwalker, the user's plan (2026-12-03, the Implementation session, branch `fill-ship`; NOTHING MADE)
+
+85 explained on a still (`deck6/r85_still.py`, `r85-still.png`: the corridor now, and with the plan's pillow
+(`delivery-pillow-mid`, a few px high lying flat) at 59.7 m and the cabin door at 60.9 m swapped for the open one; 86's
+stretch 51.5 to 58 m marked). Then 86 explained as the plan has it (pyjamas, nightcap, arms out, to and fro; the bounce;
+her cry wakes him, he starts, yawns, stands aside 3 s washed; a tangerine eaten in his sleep; a hop clears him).
+
+- The user: **"Let's think how we can make him unhoppable, but still make sense"**. Offered: 1 tall with his arms out
+  (his whole figure counted, a hop knocked back), 2 wrapped in his duvet, heaped over his head like a hood, its end
+  dragging a metre behind him (taller and longer than her jump), 3 a hop wakes him with a jolt (the bounce). **"2"**.
+- His look: **the ship's plain white duvet, blue striped pyjamas showing at his front, bare feet, his face peeking out
+  under the heap** (the recommended of three; "And, we're not moving forward yet").
+- **The user's plan, word for word:**
+  "1. She cannot hop him.
+  2. Her cry works exactly as you suggested above.
+  3. A tangerine just rolls past him, no effect.
+  4. So, other than a cry (if she's out of tangerines), she has only one way, and that's what I lead to:
+      a) She has to enter his cabin (we're adding it), and hit an alarm clock standing on a shelf by his bed.
+      b) The alarm rings (both visually and audibly)
+      c) He enters the door, yawning, with the wash that represents him not being an obstacle, lies on his bed and falls
+         asleep.
+      d) As long as we're in the cabin, he sleeps.
+      e) When we exit the cabin, he returns to his routine after 5 seconds, by exiting the door in his sleep-walking
+         state, heading to his route and doing it."
+- How it plays, as measured: going forward from the cafe she meets his door (60.9 m, ajar, the pillow at 59.7 m) before
+  him (51.5 to 58 m); run into, the bounce (10f) and the cafe's checkpoint (L10, 72.86 m); his cabin a room behind the
+  door, shown in the corridor's place as the guest cabins; E at the clock. She runs 140 px/s: from his door past his
+  stretch's forward end in 3.2 s, well inside the 5 s.
+- **Open, asked, not yet answered** (the user: "Save this plan, so that nothing gets lost. We'll continue later"):
+  1. The alarm: does he switch it off as he reaches it, before lying down, or does it stop by itself?
+  2. Coming aft along this corridor (from the theatre's end) his cabin is behind him: only the cry gets her by. Fine,
+     or something forward of him doing the same as the alarm?
+  3. Leaving the cabin before he is in: he goes in and sleeps anyway (the 5 s from when he lies down), or turns back to
+     his round at once?
+  4. The cabin's picture: a new guest cabin generated in the style of the nine redecorated (bed, a shelf with the clock),
+     shown first; or one of those nine reused with the shelf and clock added?
+- Also to keep in mind: the delivery robot's lane (`ROBOTS["haz_robot"]`, deck 6, 24.6 to 60 m today) runs through his
+  stretch and his door; the plan has it ending at 46 m (its own row, still to build).
+- **Answers (2026-12-03, later):**
+  1. The alarm **stops by itself** (it rings a few seconds; he comes in after and lies down).
+  2. Coming from forward: **"Then we need to change his route so that his door is in the middle of it"** (shown on
+     `deck6/r86-route.png`, `r86_route.py`: 3.2 m each side of 60.9 m, the cafe's glass front at 64.25 m aft of it). **"So
+     he should stop and turn around at the glass door, without visual overlaps that don't make any sense"**: he turns
+     short of the glass (`stopShort`), and his duvet's dragging end, aft of him once he has turned, never reaches it: with
+     an end about 1 m long his body turns at about 63.1 m and, mirrored about his door, at about 58.7 m (the cloth 57.6
+     to 64.2 m); the exact turn from his drawn picture, the cloth's tip measured against the glass's frame in every frame
+     of his turn. From either side she meets him before his door and slips in as he shuffles away from it. His old
+     stretch forward of 57.7 m goes bare to the maid's door (48.9 m).
+  3. The pillow (85): **"We can have two pillows there, one lying at an angle on the other (smth like this /_). They
+     are just for the background. Passable."** (by his door, in his round: he shuffles in front of them; washed as the
+     place's props). No longer a hop.
+  4. Leaving before he is in cannot happen: **"This all happens very fast. She hits the alarm, it rings loudly, and he
+     enters the cabin. The controls are returned when he entered the cabin."** A short scene: she is held from her hit
+     on the clock until he has come in at the door (yawning, washed); then he lies down and sleeps, she is free.
+  5. His cabin's picture: **new, in the style of the nine redecorated guest cabins** (his bed unmade, a shelf by it
+     with the alarm clock), shown to the user before it is placed.
+  All four questions answered.
+- **The rough moving, APPROVED** (`deck6/r86_rough.py`, `r86-rough.gif`, `r86-rough-frames.png`; flat shapes on the
+  corridor's strip, `tools/walk.py strip 6 50 70 --name r86`): his round, the bounce from aft, a hop knocked back (her feet
+  65 px, his top 68), the cry, a tangerine rolling past, the cabin from forward. The user's corrections on it:
+  "The pillows are partly obscured by the door, they have to be moved left" (36 px forward of the door's middle);
+  "You yourself said that the duvet stops short of the glass door, but that's not what I see here" (the glass door's
+  frame measured in the picture at 63.96 m at the floor, not the map piece's 64.25 m: his aft turn at 62.65 m, the
+  cloth's end 6 px short of the frame once turned, `r86_rough_ends.py`, `r86-rough-ends.png`); "The pillow on top is
+  placed incorrectly. It has to touch the floor with its left end, and to lean on the pillow lying on the floor" (the
+  lying one 22 x 7, the other's foot on the floor forward of it, leaning on its top corner, `r86-rough-pillows.png`);
+  **"Stretch his route further to the left. The right end is approved. The pillows are approved"**, shown the choices
+  on the corridor (`r86_left_end.py`, `r86-left-end.png`): **A, his forward turn at 55.4 m** (his round 55.4 to 62.65 m,
+  25.4 s there and back at 0.6 m/s). From forward she follows him aft behind the duvet's end and slips in once he is
+  past his door (about 6 s before he is back at it). The user: "Approved".
+- **The cloth dragging behind him:** "If he's moving slowly, like in the rough, then let her bounce off him at the
+  regular boundaries (relative to his body). Meaning, yes, she just runs over it. But I will see it in the game and who
+  knows what I decide".
+- **His figure** (`assets/source/people/sleepwalker-raw/README.md` has every job): "Make him a middle aged bald man.
+  Similar idea, yes. Give him some other pyjamas, they don't have to be all striped". Three tries at 61 px; "And are
+  those unhoppable? I'm not convinced, visually" (her feet at the top of her jump, 65 px, over his head): offered the
+  duvet piled high on his head or held up over it like a tent: **"1. Let's try this and see"**; the tries edited with
+  a heap (85 to 90 px): "I like the green pyjamas guy. But this thing on his head looks weird. Let's try to generate him
+  from scratch, explaining carefully to PixelLab what we want to achieve here"; two made afresh in try b's style:
+  **"h1"** (the plaid pyjamas, the duvet pulled over his bald head like a hood with a soft peak, its end on the floor
+  behind him; 70 px tall, 5 px over her jump's top; he is unhoppable by rule, `over` past his top). About 75 generations.
+- **His clips so far, each shown in place first** (the sources' README): the sleepwalk ("Move him 1px lower, otherwise,
+  approved"; then "let's move him 1 more px down": 2 px lower than his frames), the turn at his ends through facing us
+  ("1"), his wake at her cry with standing aside 3 s and the doze back ("1"), his walk home awake and yawning ("1"; asked
+  "But when do we see him walking home?": inside his cabin from the door to his bed, and along the dimmed corridor
+  beside the cabin's picture if the alarm catches him far off).
+- **His cabin** (`assets/source/ship/redeco/sleeper6/README.md`): an inside cabin 240 px wide, its door on its right at
+  his corridor door (57.1 to 62.1 m), drawn flat by the cabins' own helpers and redrawn in place as the nine were; seed
+  5 with seed 6's mattress. "Approved".
+- **The alarm clock** (`assets/source/things/tries/alarm-clock/README.md`): the first at 24 px were far too big; "Regenerate a
+  few candidates, size of c": **"f"** (14 x 14).
+- **Lying down and getting up** (his sources' README, "Bed clips"; `deck6/r86_cabin.py`, `r86-cabin-1.gif`, `-2.gif`,
+  `r86-cabin.png`, `r86-ground.png`): the lying pose on a green set with the bed a flat magenta shape (the first two
+  stretched him and the bed 30 px past its end; curled on his side, `bed/lying-3.png`, he fits); the clips made on green
+  turned his plaid grey and left green rims, so made again on the cabin's own picture (`bed/roomset.py`) and cut by what
+  differs from it (`bed/roomcut.py`, his largest piece kept); getting up mended by rule (`bed/upfix.py`: the duvet's
+  ghosts on the wall out, his pixels to his own colours; his pyjamas still read a little darker while he sits up).
+  "his ground level should match his in the corridor": standing in the cabin as in the corridor (his lowest row 1 px
+  under the floor line), the bed clips lowered 3 px where his feet are on the floor, eased to 0 on the bed (`drop`).
+- **STOPPED HERE (2026-12-03), the user's points for when we continue, word for word:**
+  "1. In gif 1, there's some grey pixel leftover line (I think, frame 3), but this is what I choose, just clean it.
+  2. He should come in through the door.
+  3. The door in the corridor should be slightly open, that yellow-line door that we already have.
+  4. The door in the cabin view has to be open in the same way (opposite direction).
+  5. Don't understand when we actually see him come up and leave, if he isn't suppose to do that while we're in his
+  cabin. But in any case, he should leave through the door.
+  6. The main branch is updated, we'll have to merge from it carefully."
+  Notes for them: (1) try 1 is the user's (`rlie-1`, `rup-1-fix`): clean the grey leftover line in `rlie-1` about frame
+  3 (the mattress's edge smeared as he lies back). (2)/(5) He walks in at the door and out at it, not across it: the
+  cabin's door at x 181 open, him through its opening (drawn behind its leaf where the leaf is in front). (3) The
+  corridor's door at 60.9 m is the game's `door-cabin-ajar` (the yellow edge of the opening), as in the roughs. (4) The
+  cabin's own door drawn open the same way, mirrored (the inside view). (5) As planned he sleeps while she is inside and
+  gets up 5 s after she has left: by then the cabin is not on the screen, so the getting-up clip is never seen; what she
+  sees is him coming out of his ajar door in the corridor, sleepwalking, to his round (a way out through the door to
+  make). To ask: keep the get-up clip at all? (6) `main` has new commits: merge it into `fill-ship` carefully before
+  building (conflicts kept both sides, built files rebuilt, the touched playtests run).
+
+### 85 and 86 built: the sleepwalker and his cabin (2026-12-05, the Implementation session, branch `fill-ship`)
+
+`main` (the way home is the only way, deck 10's sea cabin) merged in first (`f701e46f`: the progress log kept both
+sections, the maps rebuilt identical; ten playtests pass). Then the user's six points: try 1's lie-down cleaned (the
+user's circles on the GIF's frames: frame 6's mattress rim and base kept by the generator, invisible on the room's own
+until the game lowers him 3 px with his feet on the floor; the cabin's own row 101, seed 5's glassy mattress top, filled
+from the wall, `mend.py`; frame 9, half drawn, left out); in and out through the doors (`door/door_rule.py`: the
+corridor's the game's ajar door turned further into the cabin, the cabin's its own leaf turned toward us; "The opening of
+the door and him entering should happen simultaneously, without a delay"); the get-up clip dropped ("Drop it": it never
+plays, he gets up after she has gone). The pillows: three tries in the deliveries' style, **"1, but move them up 1px"**.
+
+- **In the game** (`src/world/sleeper.js` `Sleeper`, `SLEEP` in the config, `SLEEPERS` and the room `sleeper6` in the
+  population, `tools/build_sleeper.py`, his clips in the people's sheet on 80 px windows, `clips/to_people.py`):
+  his round 55.4 to 62.65 m at 0.6 m/s, turning through facing us; a passenger in her way (the bounce; pressed, held;
+  in the air knocked back 70 px/s, down in front of him, no gag: "She cannot hop him"; standing in his way, he turns
+  back short of her); a tangerine rolls past; her cry: wake, aside 3 s washed, doze; the alarm: E at the clock in his
+  cabin, it rings 2.5 s (a bell trill, `sfx.alarmClock`, shaken a px, rings drawn), she is held while he hurries home at
+  1.5 m/s, hers again as he comes in through the cabin's door (it swings open with him, he from behind its right jamb);
+  he lies down, sleeps while she is in the cabin; 5 s after she has left he comes out from behind his corridor door's
+  leaf (it swings into the cabin, washed as at rest) to his round.
+- **The user's faults in the game and their mends:** "The sequence of him entering his room is broken": the room's
+  pictures stand on row 128, not 144 (his lying 16 px over the bed); Phaser crops a flipX'd picture wrong (he came in 40
+  px aside, through the shut door): turned by a scale of -1; his front started past the jamb; the cabin's door washed
+  twice (the game's own box wash stays over the swing). "Check the first frame when he enters the room": one frame of him
+  whole at his corridor place; now his first frame in the cabin is at its jamb, cut (`r86_enter60.py`, 60 a second).
+- **Checks:** recorded (`deck6/r86_play.py watch|bump|hop|cry|tan|alarm`, `r86_enter.py`, `r86_exit.py`); 37 jumps on deck
+  5 under his round, nothing (`m1_floor_probe.py sleep`); `check_overlaps` 0; `check_sound` within bounds; `boot`,
+  `region2`, `highlight`, `mishaps`, `rooms`, `golden`, `deliveries`, `loads`, `sound` pass. Known: the delivery robot's
+  lane still runs through his round to 60 m (its own row, to 46 m, still to build). The user, in the game: "Approved".
