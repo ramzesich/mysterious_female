@@ -1044,3 +1044,15 @@ export function devFresh() {
 }
 
 export const SAVE_KEY = 'bumbusik-save-v3';   // v2: the progression (§6.1); v3: the verbs, the books
+
+// Deck 6's sticker door, the kid's water gun (part 11's third round, row 87; src/world/doorjet.js `DoorJet`). Its round in
+// ms, stage by stage from the door coming ajar (the rest of `cycle` it is shut); his axis out and in from the door's left
+// edge (`out`: his face clear of the wall's edge as the squirt leans him back; `in`: all of him behind it), his picture cut
+// `edge` px in from it; `drop` px under the floor line (the user); the squirt's frame `hold` (his smirk) held while the
+// jet runs; the walk's `steps` frames over a step in or out; the nozzle in that frame from his axis and the floor.
+// (Composed and approved in docs/part-11-round-3/deck6/r87_kid_play.py.)
+export const DOORJET = {
+    cycle: 4500, offset: 0,
+    stages: [['ajar', 100], ['out', 220], ['squirt', 400], ['jet', 1200], ['unsquirt', 400], ['back', 220], ['closing', 100]],
+    out: 9, in: -19, edge: 4, drop: 1, hold: 3, steps: 4, nozzle: [20, -22],
+};

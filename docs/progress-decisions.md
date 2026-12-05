@@ -6863,3 +6863,11 @@ The user: "We're moving forward with the plan that the Design session added/exte
   The get-up clip dropped (never seen). Pillows by his door, try 1. A new sound, the alarm clock's trill.
 - His clips in the people's sheet each on an 80 px window of their canvas, placed by his axis (the generator's mirror
   line); turned by a scale of -1, since Phaser crops a flipX'd picture wrong. About 200 generations for rows 85 and 86.
+
+## 87 built: the kid with the water gun at the sticker door (2026-12-05, branch `fill-ship`)
+
+- The jet aft from the sticker door's left side (40.9 m) in an arc to the floor at 44.2 m, every 4.5 s, 1.2 s long; not
+  hoppable while on, passed between squirts or on the robot's top. The door keeps its own ajar picture (the user).
+- A new kid (try B of three; the old one "looked like peeing" with his pistol): the gun level like the user's product
+  photo, a smirk held while he shoots; he replaces the old kid on decks 9 and 11. About 80 generations on the kid.
+- His steps out and in made faster on the user's word (0.22 s). Approved, the pool kid too.

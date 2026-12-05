@@ -18,6 +18,7 @@ import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
 import { TechRound } from './tech.js';
 import { Sleeper } from './sleeper.js';
+import { DoorJet } from './doorjet.js';
 import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
 import { PillowSiege } from './splash.js';
@@ -1588,6 +1589,9 @@ export class World {
                 break;
             case 'sleeper':
                 this.movers.push(new Sleeper(this, e));
+                break;
+            case 'doorjet':
+                this.movers.push(new DoorJet(this, e));
                 break;
             case 'swingdoor':
                 this.movers.push(new SwingDoor(this, e));

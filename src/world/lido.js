@@ -17,6 +17,9 @@ const SWIRL = { ms: 2400, none: 0.14, perfect: 0.58, over: 0.84, max: 1.08, asid
 // The kiss at his table: her place from his middle (px), how many hearts, ms between them.
 const KISS = { dx: 6, hearts: 7, every: 450 };
 const KID = { walk: 46, run: 150, sees: 4 * M, jet: 3 * M, every: 2500, tell: 480, hide: 10000, fruit: 15000 };
+// (His gun's nozzle from his feet: level, and tilted up at the gulls; measured in the built sheet, the kid made again
+// 2026-12-05, `assets/source/people/kid2-raw/`. The old pistol's was 13 ahead, 25 up.)
+const NOZZLE = { level: [22, -21], up: [13, -45] };
 // Near-catch 5's scene (docs/pool-remake-log.md). The hot tub: the rows of its picture from `rim` down are its near
 // wall, drawn again in front of whoever is in it; the kid stands in it `in` px over the deck, `duck` px lower right
 // down out of sight, `peek` px lower with his cap showing over the near rim; his pistol's muzzle from his feet.
@@ -297,7 +300,8 @@ export const lido = {
             this.people.play(tub, 'squirt', { stay: true });
         }
         await w.wait(300);
-        const mx = L.tubX + TUB.muzzle[0], my = tubUp + TUB.muzzle[1];
+        // (From his gun's nozzle as he stands up in the tub, the kid made again 2026-12-05; `TUB.muzzle` was the old pistol's.)
+        const mx = tub ? tub.sprite.x + tub.dir * NOZZLE.level[0] : L.tubX + TUB.muzzle[0], my = tubUp + (tub ? NOZZLE.level[1] : TUB.muzzle[1]);
         sfx.at(mx, my).jet();
         this.jet(mx, my, c.x + 7, L.y - 13, 420);
         await w.wait(200);
@@ -493,7 +497,7 @@ export const lido = {
             k.pauseUntil = time + 420;
             k.nextSquirt = time + KID.every;
             const end = k.x + k.dir * KID.jet;
-            this.jet(k.x + k.dir * 13, k.y - 25, end, k.y - 22, 380);
+            this.jet(k.x + k.dir * NOZZLE.level[0], k.y + NOZZLE.level[1], end, k.y + NOZZLE.level[1] + 3, 380);
             sfx.at(k.x, k.y).jet();
             s.time.delayedCall(110, () => {
                 const ahead = (her.x - k.x) * k.dir;
@@ -556,18 +560,15 @@ export const lido = {
             k.nextRival = time + 14000;
             k.pauseUntil = time + 700;
             stand();
-            this.jet(k.x + k.dir * 13, k.y - 25, riv.x, riv.y - 20, 380);
+            this.jet(k.x + k.dir * NOZZLE.level[0], k.y + NOZZLE.level[1], riv.x, riv.y - 20, 380);
             sfx.at(k.x, k.y).jet();
             s.time.delayedCall(200, () => sfx.at(riv.x, riv.y).grumble());
             this.people.play(riv, 'shake');
             return;
         }
         if (fed && time > (k.nextGull ?? 0)) {
-            k.nextGull = time + 5200;
-            k.pauseUntil = time + 800;
-            stand();
-            this.jet(k.x + k.dir * 10, k.y - 30, k.x + k.dir * 46, k.y - 118, 420);
-            sfx.at(k.x, k.y).jet();
+            k.nextGull = time + 6400;
+            this.kidGulls(k);
             return;
         }
         step(KID.walk);
@@ -575,6 +576,28 @@ export const lido = {
             face(k.x <= L.kidA ? 1 : -1);
             k.pauseUntil = time + 500;
         }
+    },
+
+    // At the gulls overhead, once he is on her side: the gun tilted up (`raise`), a squirt up into the sky with his smirk
+    // (`squirtup`, the jet from its nozzle), the gun lowered (`raise` played back). (The user, 2026-12-05: the gun held
+    // level; tilted up for the gulls.)
+    async kidGulls(k) {
+        const s = this.scene, w = this.world, R = k.meta.anims.raise;
+        k.state = 'acting';
+        k.pose = 'gulls';
+        await this.people.play(k, 'raise', { stay: true });
+        const shot = this.people.play(k, 'squirtup', { stay: true });
+        await w.wait(180);
+        this.jet(k.x + k.dir * NOZZLE.up[0], k.y + NOZZLE.up[1], k.x + k.dir * 46, k.y - 118, 420);
+        sfx.at(k.x, k.y).jet();
+        await shot;
+        for (let i = R.length - 1; i >= 0; i--) {
+            k.sprite.setFrame(R[i]);
+            await w.wait(100);
+        }
+        k.state = 'idle';
+        k.pose = null;
+        k.pauseUntil = s.time.now + 300;
     },
 
     // Her cry draws his fire: he turns and squirts at her at once (in a lunge he runs and hides
@@ -654,9 +677,9 @@ export const lido = {
             const img = s.add.image(her.x + (her.flipX ? -12 : 12), her.y - 31, kind === 'cone' ? 'load-cone' : 'load-stub').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.05);
             w.add([img]);
             sfx.give();
-            // (A proper cone into his fist as his eating clip's first frame holds it: 3 px before his middle, its tip
-            // 19 px up; a stub to his hand.)
-            const to = kind === 'cone' ? { x: k.x + k.dir * 3, y: k.y - 19 } : { x: k.x + k.dir * 9, y: k.y - 22 };
+            // (A proper cone into his fist as his eating clip's first frame holds it: 10 px before his middle, its tip
+            // 21 px up (the kid made again, 2026-12-05); a stub to his hand.)
+            const to = kind === 'cone' ? { x: k.x + k.dir * 10, y: k.y - 21 } : { x: k.x + k.dir * 9, y: k.y - 22 };
             await w.tween({ targets: img, ...to, duration: 340, ease: 'Sine.easeInOut' });
             img.setDepth(k.sprite.depth + 0.01);
             // (In his hand: she is free; what he does with it goes on by itself.)
@@ -691,8 +714,8 @@ export const lido = {
             k.nextSquirt = s.time.now + 3000;
             return;
         }
-        // (His eating clip has the cone in his fist, his pistol tucked in his waistband: three licks, the swirl
-        // smaller each time, then a bite of the cone. `assets/source/people/kid-eat-cone/`.)
+        // (His eating clip has the cone in his fist, his gun tucked under his other arm: licks, the swirl smaller,
+        // then a bite of the cone. `assets/source/people/kid2-raw/README.md`; the old one's `kid-eat-cone/`.)
         img.destroy();
         // (Fed from the moment he has it: his bubble asking for one goes, and the machine has given its last.)
         this.P.setFlag('kid_fed');

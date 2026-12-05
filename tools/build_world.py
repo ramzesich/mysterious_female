@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BLASTS, DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS)
+from population import (BLASTS, DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -377,6 +377,10 @@ def build_world():
         ents.append(dict(kind="sleeper", id=sid, x=round(B.exact_x(sl["fwd"])), y=B.floor_y(sl["deck"]), route="inside",
                          fwd=round(B.exact_x(sl["fwd"])), aft=round(B.exact_x(sl["aft"])), door=door,
                          room=sl["room"], roomX0=door - room["door_x"], pillows=door + sl["pillows"]))
+    # (Deck 6's sticker door, 87, src/world/doorjet.js `DoorJet`: the door's middle, the jet's landing.)
+    for jid, dj in DOORJETS.items():
+        ents.append(dict(kind="doorjet", id=jid, x=slot_x(dj["deck"], dj["door"]), y=B.floor_y(dj["deck"]), route="inside",
+                         land=round(B.exact_x(dj["land"]))))
     # (Deck 4's fill, 46: the electrician at his power board, src/world/movers.js `Sparker`.)
     for sid, sp in SPARKERS.items():
         y = B.floor_y(sp["deck"])

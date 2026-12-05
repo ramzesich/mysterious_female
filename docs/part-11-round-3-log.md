@@ -2172,3 +2172,19 @@ plays, he gets up after she has gone). The pillows: three tries in the deliverie
   wall, the rest in front of the leaf swung into the cabin; the jet aft from his nozzle to the floor at 44.2 m
   (`r87_kid_mock2.py`, `r87-kid-mock2.png`). **"Yes, now it makes sense visually."** So the jet is aft again (40.9 to 44.2
   m: the robot's lane to 46 m covers it, the next door's frame 16 px on); plan row 87 updated.
+- **The kid's clips** (approved: "Approved"): PixMiniMax from B's still (walk, idle, squirt with the smirk, the cone with
+  the gun tucked under his arm, the gun raised and a squirt up for the gulls; about 47 generations on him in all, the jobs
+  in `assets/source/people/kid2-raw/README.md`), shrunk 0.76 about the canvas (`"canvas": True`) so no frame shifts. At
+  the door: "Shift him 1 px down. Make his smirk stay on his face while he shoots water": the squirt's frame 3 held while
+  the jet runs (`r87_kid_play.py`, `r87-kid-play.gif`).
+- **The swap** (the user: "The kid will be updated in all of its locations on the ship"): the old kid's sources to
+  `kid2-raw/old-kid/`; the new in `assets/source/people/kid/` (`BY_HAND`); deck 11's nozzle (`NOZZLE` in
+  `src/world/lido.js`: level 22, -21; up 13, -45), the gulls a clip of their own (`kidGulls`: raise, squirtup, raise
+  back), the cone into his fist (10, -21), the hot tub's jet from his nozzle. Deck 9's swinging door looks right with him.
+  The pool kid seen in play (`?at=pool&did=morsow`): **"Approved"**.
+- **Built** (`src/world/doorjet.js` `DoorJet`, `DOORJET` in `src/config.js`): the round from the clock, the door's own
+  ajar picture, the kid from the people's sheet cut at the wall's edge (`doorway`), the jet by the rough's rule, her hit
+  the soak (16) as the pool kid's. Compared with the approved GIF in the game: the same px but the glints' phase
+  (`r87_game.py`, `r87-compare.png`); walked into, 11a; on the robot, dry; from deck 5 nothing shows (`r87_decks.py`).
+  "Make the kid looking out of the door animation faster": out and in 0.22 s each (were 0.4). **"Great! The door kid
+  approved."** `?at=kid6` (46.5 m).
