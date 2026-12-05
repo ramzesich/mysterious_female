@@ -5965,11 +5965,13 @@ def scenario_eaters(b):
         done = wait_js(b, f"!{P}.eating", 12)
         ok &= check(took and done and b.eval(f"{S}.lastMishap") is None, f"{label}: takes the tangerine and eats it", (took, done))
         b.eval(f"{P}.waitUntil = 0")
-    for mid, label in (("haz_assistant_6", "the library assistant"), ("haz_usher_6", "the usher")):
+    # (And deck 7's popsicle seller, row 91, 2026-12-05.)
+    for mid, label, deck in (("haz_assistant_6", "the library assistant", D6), ("haz_usher_6", "the usher", D6),
+                             ("haz_seller_7", "the popsicle seller", D7)):
         P = f"{mv(mid)}.people[0]"
         b.eval(f"(p => {{ p.waitUntil = 1e12; p.lookUntil = 0; }})({P})")
         x = b.eval(f"{P}.x")
-        b.teleport(x - 60, D6)
+        b.teleport(x - 60, deck)
         wait(0.3)
         b.eval(f"{S}.save.tangerines = 3; {S}.refreshHud(); {S}.player.setFlipX(false); {S}.lastMishap = null")
         b.tap("f")
@@ -7720,6 +7722,42 @@ def scenario_mishaps__robe(b):
     b.eval(f"{MS}.lastMishap = null")
     why = walk_to(b, 4, (x - 480) / 48 - 1.6, hops=[(x - 480 + 54) / 48], limit=8)
     ok &= check(why == "" and b.eval(f"!{MS}.lastMishap"), "a hop over her: past", (why, b.eval(f"{MS}.lastMishap")))
+    return ok
+
+
+def scenario_mishaps__seller(b):
+    """Deck 7's popsicle seller on the Stardust balcony (row 91, 2026-12-05): walking his round he is in her way, in his
+    colours; run into, she bounces off (10f); a hop over him is clear; at a stop, his back to us, he is out of her way."""
+    b.open("?play&at=popcorn7")
+    Q = f"{MS}.world.movers.find(m => m.def?.id === 'haz_seller_7')"
+    P = f"{Q}.people[0]"
+    # (Held still in the middle of his round, facing forward, between his stops.)
+    mid = b.eval(f"({Q}.def.x0 + {Q}.def.x1) / 2")
+    b.eval(f"(p => {{ p.x = {mid}; p.waitUntil = 1e12; p.lookUntil = 0; }})({P})")
+    x = b.eval(f"{P}.x")
+    b.teleport(x - 110, D7)
+    wait(1.2)
+    got = b.eval(f"(p => [p.blocking, p.washK ?? 0, !!p.meta.back])({P})")
+    ok = check(got == [True, 0, True], "walking his round he is in her way, in his colours, with a back view", got)
+
+    def into():
+        b.teleport(x - 110, D7)
+        wait(1.2)
+        b.key("right", True)
+        wait_js(b, f"!!{MS}.lastMishap", 3)
+        b.key("right", False)
+    ok &= both(b, "into the popsicle seller", into, "10f", "^gag-cart-bounce")
+    b.teleport(x - 110, D7)
+    wait(1.2)
+    b.eval(f"{MS}.lastMishap = null")
+    why = walk_to(b, 7, (x - 480) / 48 + 1.6, hops=[(x - 480 - 54) / 48], limit=8)
+    ok &= check(why == "" and b.eval(f"!{MS}.lastMishap"), "a hop over him: past", (why, b.eval(f"{MS}.lastMishap")))
+    # At a stop, the popsicle held out to the guest: his back to us, out of her way, and she walks through.
+    b.eval(f"(p => {{ p.waitUntil = 0; }})({P})")
+    stopped = wait_js(b, f"{P}.lookUntil > {MS}.time.now", 20)
+    clip = b.eval(f"{P}.sprite.anims.currentAnim?.key ?? ''")
+    ok &= check(stopped and "seller" in clip and "hand" in clip and not b.eval(f"{P}.blocking"),
+                "at a stop: the popsicle held out, his back to us, out of her way", (stopped, clip, b.eval(f"{P}.blocking")))
     return ok
 
 

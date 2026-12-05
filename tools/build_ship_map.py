@@ -1610,8 +1610,9 @@ def build_objects():
     other, last, decks = random.Random(1123), {}, {}
     AUDIENCE_N = 18                 # (the theatre's seated people: tools/build_ship_art.py)
     USHER_SEATS = (218.95, 219.9)   # (deck 6's usher's second stop: someone sits either side, docs/plan-the-rest.md N3)
+    SELLER_SEATS = (210.85, 216.54)  # (deck 7's popsicle seller's two guests, row 91, 2026-12-05: never dealt empty)
 
-    def seat(deck, k, m=None):
+    def seat(deck, k, m=None, keep=False):
         # (Not beside the balcony's lighting booth door, 206.1 m: its plate is at a sitter's head. The door is at 241.65 m
         # since 2026-12-05; this still reads the seats' old places, `m0` in the balcony's loop, so that the deal is as it was.)
         if deck == 7 and m is not None and abs(m - 206.1) < 1.2:
@@ -1623,7 +1624,7 @@ def build_objects():
         # (Never empty: the seats at the theatre usher's stops, the faces her torch lights (deck 6's N3, 218.96 and 219.9 m;
         # her first stop is between the two named sitters); the user, 2026-12-02: "The current obstacles are not broken
         # by this filling, correct?".)
-        held = deck == 6 and m is not None and any(abs(m - s) < 0.1 for s in USHER_SEATS)
+        held = keep or (deck == 6 and m is not None and any(abs(m - s) < 0.1 for s in USHER_SEATS))
         if fill.random() >= 0.70 and not held:
             return "theatre-seat-side-w6"
         deck_ = decks.setdefault(deck, [])
@@ -1789,7 +1790,7 @@ def build_objects():
         m0 = 204.2 + k * 0.95
         m = m0 if k < 2 else 204.2 + (k - 1) * 0.95 if k < 40 else 204.2 + (k - 2) * 0.95
         if k != 2 and all(abs(m - s) > 0.3 for s in AUDIENCE[7]):
-            sitter = seat(7, k, m0)
+            sitter = seat(7, k, m0, keep=any(abs(m - s) < 0.1 for s in SELLER_SEATS))
             if k != 39:
                 put(7, m, sitter)
         elif k == 0:

@@ -2373,3 +2373,22 @@ shows). `boot`, `mishaps.popcorn`, `mishaps.stretches`, `region2.fill`, `region3
 pass. Approved, one commit at the theatre's end. The user: the seller, the scoop and the lighting man go between the two
 (205.8 to 234.5 m).
 
+### 91: the popsicle seller (2026-12-05, the Implementation session, branch `fill-ship`)
+
+Committed the obstacles first (69910902, the user: "commit and let's proceed with the plan"). A rough of the three rows'
+places between the spill and the cup, stand-ins for the people (`r91_place_rough.py` in the session's temp): the seller's
+round between two seated guests (210.85, 216.54 m), the scoop in front of the little girl (219.4 m), the lighting man
+in front of an empty seat (227.0 m): "Great, the locations approved". His look: "X, but we already have cones in the
+game. Let him sell popsicles instead"; two pro tries (the drill officer's style), "B" (a moustache, a soda-fountain cap,
+red trim). His head about 14 px under his cap (`check_people --heads`). Clips by PixMiniMax as the usher's: his stop from
+his back view, a red popsicle raised (of two, B), **mirrored** so his hand reaches to the guest: composed first behind the
+guest he covered the man's face, so he stops 0.6 m on the stage side of each guest (211.45, 217.14 m), the popsicle in
+front of the face. His walk, pinned stand to stand, was "like a sleepwalker ... half of the walk just isn't generated"
+(one step out of standing and back): made again from his mid-stride frame to itself, 12 frames, each leg in turn (3.5 px
+a frame by his planted foot; 0.75 m/s at 10 a second). "Yes". Built: `haz_seller_7` (`QUEUES`, `browse`, `bounce`,
+`fed: 'turn'`, `lookClip: 'hand'`); his guests' seats held (`SELLER_SEATS`: the deal as it was, the map's seats compared,
+none changed). The people sheet passed 8,192 px tall: 32 a row (`COLS`). `mishaps.seller` (in her way in his colours, 10f,
+a hop clear, out of her way at a stop) and his case in `eaters` (his back turned); `boot`, `region3`, `throw`,
+`highlight` pass. Recorded in the game (`docs/part-11-round-3/deck7/r91_seller_built.py`, `r91-seller-built.gif`,
+`.png`). The user: "Approved". Next: 92, the dropped scoop (219.4 m).
+

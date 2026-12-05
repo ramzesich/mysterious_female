@@ -8034,3 +8034,7 @@ The user: "We're moving forward with the plan that the Design session added/exte
   there"); the popcorn man from deck 6's stalls to the balcony's first seat (204.2 m), the deal kept; both popcorn
   guests tip 1 s after she is near, then 6 to 9 s after each spill; the same rolling cup on the balcony, 234.5 to 238 m.
   Approved. Next: rows 91 to 93 placed between the two (205.8 to 234.5 m), the seller's look first.
+- 91, the popsicle seller (the user: popsicles, not cones; try B): walks between two held guests on the balcony,
+  stops on the stage side of each with a popsicle held out (his stop mirrored so the hand reaches the guest); his walk
+  made again as a full cycle after "like a sleepwalker". The people sheet packed 32 a row (it passed 8,192 px).
+  Approved. Next: 92, the dropped scoop.

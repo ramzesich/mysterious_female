@@ -1400,6 +1400,15 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # 2026-12-02: "Maybe the face of the sitting person there should be lit up a bit from the light"): world px of each
           # face's middle, measured on the game's own picture (docs/part-11-round-3/deck6_preview.py's `find_face`), and the
           # torch's frames that light it, with their strength.
+          # Part 11's third round (91): the Stardust balcony's popsicle seller (the user, 2026-12-05: look "X", "Let him
+          # sell popsicles instead", try "B"; his places approved on a rough between the popcorn man's spill and the rolling
+          # cup). He walks between two seated guests and stops 0.6 m on the stage side of each, his back to us, a popsicle
+          # held out in front of the guest's face (`hand`, its frames mirrored: never mirrored in the game); 0.75 m/s by his
+          # planted foot (3.5 px a frame at 10 a second); walking, he bounces her; hands full, he turns his back at a
+          # tangerine. The guests' seats are held (`SELLER_SEATS` in tools/build_ship_map.py).
+          "haz_seller_7": (7, 211.45, 217.14, 0.75, ["seller"], {"browse": [[0, 273.12, 0.75, [0, 273.12]]], "look": 2600,
+                                                                 "lookClip": "hand", "bounce": True, "slide": 3.5, "dy": -1,
+                                                                 "fed": "turn"}),
           "haz_usher_6": (6, 212.8, 219.4, 0.5, ["usher"], {"browse": [[0, 316.8, 0.5, [0, 316.8]]], "look": 2600, "lookClip": "torch",
                                                             "bounce": True, "slide": 3.0, "dy": -1, "fed": "turn",
                                                             "light": {"faces": [FACE_212, FACE_219],
