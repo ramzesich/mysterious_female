@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). 83, the cafe's technician, BUILT and APPROVED; main's grip socks round merged in and 83 MERGED to `main` and pushed, `8ce44cb5`. 84, the jammed printer and his thump, BUILT and APPROVED. 85 and 86 re-planned by the user (the sleepwalker in his duvet, unhoppable; his cabin and its alarm clock; four questions open: this file's last section). Next: those questions, then 85 and 86, 87, the robot.**
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). 83, the cafe's technician, BUILT and APPROVED; main's grip socks round merged in and 83 MERGED to `main` and pushed, `8ce44cb5`. 84, the jammed printer and his thump, BUILT and APPROVED. 85 and 86, the sleepwalker in his duvet and his cabin's alarm clock, BUILT and APPROVED (this file's last sections). Next: 87, the robot.**
 
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
@@ -2115,3 +2115,32 @@ her cry wakes him, he starts, yawns, stands aside 3 s washed; a tangerine eaten 
   make). To ask: keep the get-up clip at all? (6) `main` has new commits: merge it into `fill-ship` carefully before
   building (conflicts kept both sides, built files rebuilt, the touched playtests run).
 
+### 85 and 86 built: the sleepwalker and his cabin (2026-12-05, the Implementation session, branch `fill-ship`)
+
+`main` (the way home is the only way, deck 10's sea cabin) merged in first (`f701e46f`: the progress log kept both
+sections, the maps rebuilt identical; ten playtests pass). Then the user's six points: try 1's lie-down cleaned (the
+user's circles on the GIF's frames: frame 6's mattress rim and base kept by the generator, invisible on the room's own
+until the game lowers him 3 px with his feet on the floor; the cabin's own row 101, seed 5's glassy mattress top, filled
+from the wall, `mend.py`; frame 9, half drawn, left out); in and out through the doors (`door/door_rule.py`: the
+corridor's the game's ajar door turned further into the cabin, the cabin's its own leaf turned toward us; "The opening of
+the door and him entering should happen simultaneously, without a delay"); the get-up clip dropped ("Drop it": it never
+plays, he gets up after she has gone). The pillows: three tries in the deliveries' style, **"1, but move them up 1px"**.
+
+- **In the game** (`src/world/sleeper.js` `Sleeper`, `SLEEP` in the config, `SLEEPERS` and the room `sleeper6` in the
+  population, `tools/build_sleeper.py`, his clips in the people's sheet on 80 px windows, `clips/to_people.py`):
+  his round 55.4 to 62.65 m at 0.6 m/s, turning through facing us; a passenger in her way (the bounce; pressed, held;
+  in the air knocked back 70 px/s, down in front of him, no gag: "She cannot hop him"; standing in his way, he turns
+  back short of her); a tangerine rolls past; her cry: wake, aside 3 s washed, doze; the alarm: E at the clock in his
+  cabin, it rings 2.5 s (a bell trill, `sfx.alarmClock`, shaken a px, rings drawn), she is held while he hurries home at
+  1.5 m/s, hers again as he comes in through the cabin's door (it swings open with him, he from behind its right jamb);
+  he lies down, sleeps while she is in the cabin; 5 s after she has left he comes out from behind his corridor door's
+  leaf (it swings into the cabin, washed as at rest) to his round.
+- **The user's faults in the game and their mends:** "The sequence of him entering his room is broken": the room's
+  pictures stand on row 128, not 144 (his lying 16 px over the bed); Phaser crops a flipX'd picture wrong (he came in 40
+  px aside, through the shut door): turned by a scale of -1; his front started past the jamb; the cabin's door washed
+  twice (the game's own box wash stays over the swing). "Check the first frame when he enters the room": one frame of him
+  whole at his corridor place; now his first frame in the cabin is at its jamb, cut (`r86_enter60.py`, 60 a second).
+- **Checks:** recorded (`deck6/r86_play.py watch|bump|hop|cry|tan|alarm`, `r86_enter.py`, `r86_exit.py`); 37 jumps on deck
+  5 under his round, nothing (`m1_floor_probe.py sleep`); `check_overlaps` 0; `check_sound` within bounds; `boot`,
+  `region2`, `highlight`, `mishaps`, `rooms`, `golden`, `deliveries`, `loads`, `sound` pass. Known: the delivery robot's
+  lane still runs through his round to 60 m (its own row, to 46 m, still to build). The user, in the game: "Approved".

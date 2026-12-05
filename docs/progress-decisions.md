@@ -6854,3 +6854,12 @@ The user: "We're moving forward with the plan that the Design session added/exte
   alarm clock "f". About 170 generations for row 86 so far.
 - Stopped with the user's six points (the round's log): clean a grey line, in and out through the door, the corridor's
   door ajar and the cabin's opened the same way, when the get-up is seen at all, and merge `main` first.
+
+## 85 and 86 built: the sleepwalker (2026-12-05, branch `fill-ship`)
+
+- `main` merged into `fill-ship` first. The sleepwalker built as the user planned it: unhoppable (in the air knocked back,
+  no gag), his cry and his cabin's alarm the ways past; he comes in and goes out through his doors (drawn by one rule
+  from the doors' own pictures, swinging open with him), lies on his bed while she is in the cabin, out again 5 s after.
+  The get-up clip dropped (never seen). Pillows by his door, try 1. A new sound, the alarm clock's trill.
+- His clips in the people's sheet each on an 80 px window of their canvas, placed by his axis (the generator's mirror
+  line); turned by a scale of -1, since Phaser crops a flipX'd picture wrong. About 200 generations for rows 85 and 86.
