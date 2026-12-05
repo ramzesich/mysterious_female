@@ -7062,8 +7062,9 @@ def scenario_finale(b):
     def fresh_lull():
         wait_js(b, f"({W}.scene.time.now / 1000) % {F['gust']['every']} < 0.4", 6)
 
-    # The wind: in the air, a gust carries her aft.
-    wait_js(b, f"{S}.finaleWind.phase({W}.scene.time.now) === 'blow'", 6)
+    # The wind: in the air, a gust carries her aft. (From a blow's start: waiting for "blow" alone could catch its end.)
+    wait_js(b, f"{S}.finaleWind.phase({W}.scene.time.now) === 'tell'", 6)
+    wait_js(b, f"{S}.finaleWind.phase({W}.scene.time.now) === 'blow'", 2)
     b.eval("window.__ship.player.body.velocity.y = -330")
     x0 = b.state()["x"]
     wait(0.45)

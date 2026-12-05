@@ -6829,3 +6829,15 @@ The user: "We're moving forward with the plan that the Design session added/exte
   `deliveries`, `highlight` pass, but for `finale`'s gust check under four browsers (8 px of 12), which passes alone twice:
   the check's own timing, offered, not changed.
 
+
+### 2026-12-05: the finale's gust check, and the plan's row 52 (the Refinement session, `refine`)
+
+- `finale`'s "a gust carries her aft in the air" waited for the bow's wind to be blowing and could catch a blow's last
+  moment (8 px of 12 under four browsers). It now waits for the tell, then the blow, so her 0.45 s in the air is all
+  inside the 1.1 s blow (the user: "Do it", after the change was shown). Only the test changed. `finale` alone, and
+  `finale region9 region7 region5` four times with four browsers: all pass, 34 px each time.
+- The plan's row 52 (the conga line, not built) named "the sea-view cabin's door at 55.3 m" as a landmark; since the
+  sea cabin moved to deck 10 it reads "an ordinary shut cabin door at 55.3 m" (the user's word; a few words in the
+  Implementation session's document).
+- The Chapel's photo slot is left to the plan's row 94 (the ceremony's rethink, which names `slot_chapel`) and U2's
+  pictures, at deck 12's step (the user: "Good"). Rows C and T: later.
