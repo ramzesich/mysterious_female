@@ -2318,3 +2318,15 @@ forward two, each standing 3 s at each with the back to us; `haz_plaques_7f` is 
 (`docs/part-11-round-3/deck7/r90_move.py`: `r90-move.gif`, `.png`, `r90-forward-wall.png`): side by side at the middle
 two plaques now and then, never overlapping. The user: "Yes, good". `boot` passes.
 
+**The plaque.** The user: "4. The picture itself will be added later by me. This will count as another picture in the
+game. Relevant counts and numbers have to be updated. It should behave as a picture frame." Plaque 4 of the wall's eight
+(numbered on a shot of the wall), the certificate, the second column's lower one, at her chest. Asked: "S", the
+certificate stays on the wall as it is; "U", the one line in `src/highlight.js` allowed. Built: `slot_plaque` in `SLOTS`
+(7, 84.03 m, 44 px, `piece`: the map's own piece is its picture, no frame of its own; `src/world/world.js`'s slot gives
+it its `level`, where the pulse finds it), `slot_plaque: 'certificate'` in highlight's `PIECES`. E opens
+`photo-slot_plaque` in the gold frame: the heart in a frame until the user's picture is in (`assets/ship/photos/
+slot_plaque.png`, a load line in BootScene). The win screen's Pictures: 6 (counted by `tools/build_world.py`). Checked in
+the game (`r90_slot.py`, `r90-slot.png`): the pulse takes the certificate, E, a key, `seen`; no errors. Standing right
+under it she covers most of it (said; not changed). `boot`, `highlight` pass. The counts in GAME_DESIGN.md, population.md
+§2.4, secrets-review.md and plan-the-rest's U2 made six. The user: "Approved".
+

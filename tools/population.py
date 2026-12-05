@@ -1047,7 +1047,15 @@ SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "sec_engraving": ("lighting", 4
          # work like the mirror in the crew cabin on deck 3. We cannot pass it, we're stopped in front of it"); so the
          # balcony's forward partition has no way up from it nor down onto it (the aft one has both: "Can't we go up and
          # down through the partition behind us?"). 20 px: at 14 "This is too close. Make her stop earlier. 4px earlier", then "2 more px earlier".)
-         "slot_balcony": ("b8", 74.1667, 45, {"art": "easel-profile", "stop": 20})}
+         "slot_balcony": ("b8", 74.1667, 45, {"art": "easel-profile", "stop": 20}),
+         # Deck 7's forward plaque wall: its certificate (plaque 4 of the wall's eight, the second column's lower one, at
+         # her chest: tools/build_ship_map.py) is a picture frame (plan-the-rest §7f, row 90; the user, 2026-12-05: "4.
+         # The picture itself will be added later by me. This will count as another picture in the game ... It should
+         # behave as a picture frame"; "S", the certificate stays on the wall as it is). `piece`: its picture on the wall
+         # is the map's own piece, which pulses (src/highlight.js's PIECES); E opens the user's picture in the gold frame
+         # (`photo-slot_plaque`, assets/ship/photos/slot_plaque.png, to be loaded in BootScene once it is there; until
+         # then the gold frame with a heart, as the Chapel's).
+         "slot_plaque": (7, 84.03, 44, {"piece": True})}
 # The Photo Studio's flash (`haz_flash`): deck, from m, to m (between its softboxes), every s.
 FLASH = (6, 132.45, 134.75, 6)
 # Part 11's third round (17): every flash, the studio's first. Deck 5's: the photographer's session at the atrium

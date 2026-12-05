@@ -797,7 +797,7 @@ Scarce enough that each one counts.
 5-7 in region 2; 5-10 from region 4). The cores' elevators do the same (4-5, then 4-7, 4-10, 4-11,
 4-12). An elevator never opens onto a place she can't reach yet (§5.1).
 
-**Hidden pictures** (§6.4's hidden extras, the user's photos) get **slots**: five, a framed picture in a hidden
+**Hidden pictures** (§6.4's hidden extras, the user's photos) get **slots**: six, a framed picture in a hidden
 place that E opens full screen (§6.1.11).
 
 #### 6.1.3 The regions and the order they open in
@@ -1464,10 +1464,11 @@ Their refinements, each the user's note, are in `docs/plan-secrets.md`, after th
 | 24 | Cabin 8206's shower | Deck 8 | Her shower is over |
 | 26 | The Chapel's ceremony | Deck 12 (after the cake) | It has been seen |
 
-**The pictures** (the hidden extras of §6.4, the user's photos): five slots, a framed picture E opens full screen, the
+**The pictures** (the hidden extras of §6.4, the user's photos): six slots, a framed picture E opens full screen, the
 same every time, no chime (the user, 2026-12-05); counted on the win screen ("Pictures found"): the lifeboat, La
 Cucina's wall, deck 8's first balcony (the easel), the reading nook, the Chapel (its picture still to come: plan-the-rest
-row 94, U2). The lighting catwalk's engraving is no picture: secret 22.
+row 94, U2), and deck 7's certificate on the forward plaque wall (`slot_plaque`, plan-the-rest row 90, 2026-12-05: the
+plaque itself is the frame on the wall; its picture still to come from the user, U2). The lighting catwalk's engraving is no picture: secret 22.
 
 **Not secrets** (the user, 2026-12-05): no chime, no record, never called secrets. They stay as moments of hers:
 the cat portrait's double-take (deck 7, standing still 1.5 s), the occupied stall's knock (deck 12's restrooms), the ice

@@ -7912,4 +7912,7 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - The user: a walker at the plaque she is to read close "complicate things". Of three places on deck 7, "P": the plaque
   woman walks the aft plaque wall with the plaque man, one queue (`haz_plaques_7a`), each a half of the wall;
   `haz_plaques_7f` gone. Approved on the recording ("Yes, good"). Next: the plaque, its words and picture the user's.
+- The plaque: plaque 4, the certificate, is a picture frame (`slot_plaque`, the map's own piece, pulsing; E opens the
+  user's picture in the gold frame, a heart until it is in); the win screen's pictures six; one line in
+  `src/highlight.js` on the user's word. Approved. Row 90 done.
 
