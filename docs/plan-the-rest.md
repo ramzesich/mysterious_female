@@ -2152,7 +2152,8 @@ pool's 5 have scenes of their own since 2026-11-23 and earlier). Found broken wh
 
 1. **Documents out of step with the game, found while reading** (text only; `CLAUDE.md` and
    `README.md` were brought up to date on 2026-11-18):
-   - `GAME_DESIGN.md` §8: "Next up" is dated 2026-11-03, and about fifteen boxes are open that
+   - **Done 2026-12-05** (the user's cleanup of `CLAUDE.md` and `GAME_DESIGN.md`: §8 is now a pointer, its record before
+     the build moved to `docs/progress-decisions.md`, §4 and §6.1.3 brought up to date): `GAME_DESIGN.md` §8: "Next up" is dated 2026-11-03, and about fifteen boxes are open that
      are built or dropped (the locks "off for now", the checkpoints, the outside, the finale's
      art, the sun emblem, the glyphs, the gulls); §4 opens with "None of it is in the game yet"
      (Bumbot's six beats and his glimpses are all placed); §6.1.3 and §6.1.11 still describe the

@@ -483,7 +483,7 @@ def build_layers():
     fill(solid, col(STAGE) - 1, col(STAGE) - 1, FLOOR_ROW[7] - 2, FLOOR_ROW[7] - 1, BALCONY_RAIL)
     # Deck 7's stern: the open strip past deck 8's end, on the stern structure, stays (she can drop
     # onto it from deck 8's terrace), but it has no way in to the theatre's balcony: the wall there
-    # is solid, no doorway (the user, 2026-11-06: maybe a secret place later, GAME_DESIGN.md §8).
+    # is solid, no doorway (the user, 2026-11-06: maybe a secret place later, docs/progress-decisions.md, before the build log).
     wall = next(c - 1 for c in range(col(STAGE), col(EXTENT[7][1]))
                 if indoor(7, metres(c - 1)) and not indoor(7, metres(c)))
     fill(solid, wall, wall, FLOOR_ROW[7] - DECK_ROWS + 1, FLOOR_ROW[7] - 1, STEEL)
@@ -1319,7 +1319,7 @@ def build_objects():
             props.append(prop("card", opts["card"]))
         add(point(f"trunk-{name}", "trunk", x_of(m), floor_y(max(decks)), props))
 
-    # Furnishing, a first test from the art style test (§8): muted, so it never reads as
+    # Furnishing, a first test from the art style test (docs/progress-decisions.md, before the build log): muted, so it never reads as
     # interactive. Each piece stands on the floor, on another piece, or hangs on the wall `dy`
     # pixels up. Sizes come from the art atlas (tools/build_ship_art.py).
     art = json.loads((ROOT / "assets" / "ship" / "ship.json").read_text(encoding="utf-8"))["frames"]
