@@ -7993,3 +7993,25 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - The places that said to write into §8 changed with it (CLAUDE.md, `build-plan.md`, `plan-three-uses.md`, four code
   comments, the memory note); plan-the-rest §10.1's §8 item marked done.
 
+### 2026-12-05: main merged in; the secrets' refinements, 11, the slide (the Refinement session, `refine`)
+
+- Main (212615f7: the cleaned CLAUDE.md and GAME_DESIGN.md, Magnum's cork, pianist and plaques) merged into `refine`
+  before any document was touched (the user's word): GAME_DESIGN.md took main's cleaned text with refine's facts as
+  built; this log kept both sides; the built files (ship art, people's sheet, heads, maps) rebuilt from the merged
+  sources, each exactly both sides' changes.
+- The slide (plan-secrets row 11; the user: "analyze the water sliding animation carefully, and let's generate something
+  that looks good and with seamless transition"): the old ride was her climb clip moved up the air and her fall pose
+  slid down. Settled with the user step by step: the badge's rule as it is; her seat at the chute's top (try 1 of two
+  edits, 1 px right); the climb (c1 of two PixMiniMax clips from her standing frame to that seat, on a green copy of the
+  game's own picture of the spot); the ride down with her body leaning with the chute (d1 of two: the user, "her legs
+  need to be adjusted" when they were held at one angle and lifted off the steep middle).
+- In the game (`slide()`, `SLIDE_RIDE`, `tools/build_slide_ride.py`): she steps to the ladder's foot, the clips play
+  where they were made (her picture hidden, her body moved with the clip's middle for the view), the ride timed by her
+  measured path under a steady pull (0.6 s); off the foot her last frame flies on in an arc and, where its seat meets
+  the water, the game's own entry takes her (swim, or "Brrrr!" and out). Her colours set to her sheet's nearest.
+- Her legs behind the slide as she climbs (the user: "obscure her legs behind the slide. The hands and the upper body
+  still in front"; then the knees circled frame by frame): her leg pixels (under the skirt's hem, and skin not by her
+  blouse, the blouse counted only over the hem since her shoes' shine shares its grey) left out of the climb's frames 0
+  to 13 wherever the slide is under them; from 14 she steps into the chute, legs in front as all the way down.
+- boot, region9 pass. PixelLab: 18.
+

@@ -7,7 +7,7 @@
 // the alarm panel, the hatch's ladder drops, Bumbot is up it), and the Library's odd book, which
 // opens the reading nook once all fourteen books are back. Places come from maps/world.json (`bow`).
 
-import { PLAYER, GAGS } from '../config.js';
+import { PLAYER, GAGS, SLIDE_RIDE, SWIM } from '../config.js';
 import { sfx } from '../sfx.js';
 import { rumble } from '../rumble.js';
 import { t } from '../lang.js';
@@ -668,29 +668,77 @@ export const bow = {
         return true;
     },
 
-    // E at the kids' pool's slide (population: `sec_slide`): up its ladder, down its chute, and
-    // into the pool with a splash.
+    // E at the kids' pool's slide (population: `sec_slide`): up its ladder, down its chute, and into the pool (the
+    // secrets' refinement 11, the user, 2026-12-05). Her two clips made on the slide's own picture (her climb, her ride
+    // leaning with the chute: tools/build_slide_ride.py) play where they were made, her own picture hidden and her body
+    // moved with the clip's middle for the view; off the chute's foot her last frame flies on in an arc, and where it
+    // meets the water the game's own entry takes her (her swim with the swimmers' badge, "Brrrr!" and out without).
     slide() {
-        const s = this.scene, w = this.world, her = s.player, S = this.B.slide;
-        if (w.carry || this.sliding) return false;
+        const s = this.scene, w = this.world, her = s.player, S = this.B.slide, R = s.cache.json.get('slide-ride-meta');
+        if (w.carry || this.sliding || !R) return false;
         this.sliding = true;
+        const D = s.DEPTH, G = SLIDE_RIDE, pool = s.pools.find(p => Math.abs(p.x1 - S.x0) < 24);
+        const water = pool ? pool.y : S.y + 4;
         w.cut(async () => {
+            her.body.setVelocity(0, 0);
             her.body.enable = false;
+            // To the ladder's foot, facing it.
+            const atX = S.x0 + R.stand;
+            if (Math.abs(her.x - atX) > 1) {
+                s.pose('run');
+                her.setFlipX(atX < her.x);
+                await w.tween({ targets: her, x: atX, duration: Math.abs(atX - her.x) * 7 + 40 });
+            }
             her.setFlipX(true);
-            her.x = S.ladderX;
-            if (s.anims.exists('her-climb')) her.anims.play('her-climb');
-            s.time.addEvent({ delay: 150, repeat: 3, callback: () => sfx.rung() });
-            await w.tween({ targets: her, y: S.y - S.top, x: S.topX, duration: 620 });
-            s.pose('rise');
-            await w.wait(180);
+            s.pose('stand');
+            const ox = S.x0 + R.dx, oy = S.y + R.dy;
+            const ride = (this.ride ??= w.add(s.add.sprite(0, 0, 'slide-ride', 0).setOrigin(0)));
+            ride.setPosition(ox, oy).setFrame(0).setDepth(D.player).setVisible(true);
+            her.setVisible(false);
+            // (Her legs go behind the slide as she climbs by the clip's own frames: tools/build_slide_ride.py.)
+            const show = (i, fx = 0, fy = 0) => {
+                ride.setFrame(i).setPosition(ox + Math.round(fx), oy + Math.round(fy));
+                her.x = atX + R.mid[i] - R.mid[0] + fx;
+            };
+            // (One clock for each part, read on the scene's own time.)
+            const run = async (each) => {
+                const t0 = s.time.now;
+                while (each((s.time.now - t0) / 1000) !== false) await w.wait(16);
+            };
+            const [c0, c1] = R.clips.climb, [d0, d1] = R.clips.down;
+            // Up the ladder, a rung's sound on her steps.
+            let last = -1;
+            await run(t => {
+                const i = Math.min(c1, c0 + Math.floor(t * G.climbFps));
+                if (i !== last && G.rungs.includes(i - c0)) sfx.rung();
+                last = i;
+                show(i);
+                return t * G.climbFps < c1 - c0 + 1;
+            });
+            await w.wait(G.sitMs);
+            // Down the chute, gathering speed: each frame shown when her path so far is what a steady pull gives.
             sfx.slide();
-            s.pose('fall');
-            await w.tween({ targets: her, x: S.x0 + 4, y: S.y - 8, duration: 420, ease: 'Quad.easeIn' });
-            // Off the chute's foot, over the rim.
-            await w.tween({ targets: her, x: S.poolX, y: S.y - 14, duration: 200 });
+            const at = G.path.map(p => Math.sqrt(2 * p / G.pull)), end = at[at.length - 1];
+            await run(t => {
+                const n = at.filter(a => a <= t).length;
+                show(n ? d0 + n - 1 : c1);
+                return t < end;
+            });
+            // Off the foot, her last frame flying on; under the water's surface once her feet reach it, handed to the
+            // game as her seat does.
+            const v = G.pull * end;
+            let fy = 0;
+            await run(t => {
+                fy = G.fall * t * t / 2;
+                show(d1, -v * t, fy);
+                if (oy + R.low[d1] + fy > water) ride.setDepth(D.swimmer);
+                return oy + R.seat + fy < water;
+            });
+            ride.setVisible(false).setDepth(D.player);
+            her.setVisible(true);
             her.body.enable = true;
-            her.body.reset(her.x, her.y);
-            her.body.setVelocity(-60, 40);
+            her.body.reset(her.x, water + SWIM.entry + 1);
+            her.body.setVelocity(-v, Math.sqrt(2 * fy * G.fall));
             w.secretFound('sec_slide');
             this.sliding = false;
         });

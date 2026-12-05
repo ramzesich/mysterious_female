@@ -815,8 +815,8 @@ second, the camera zooms out forward over the bow (-63.4 to 60.6 m, every deck c
 **The Spinnaker Lounge 44-57.5.** A bandstand corner between the cream armchair and the sofa (a guitar on its stand by a small amp, 47.6 to 48.3); **`keep_pick` at 47.94**, his guitar pick (16) on the amp, `pickup` after the table scene (`flag:table`); E; its close-up (the user, 2026-11-21; the piano 8 px forward, the two guests in their armchairs 2 px down). 48 `sec_piano` (`quirk(E)`: a few notes); 54 `tan_12_spinnaker`
 at the bar, `amb_barman_sp`; `amb_lounge` two in armchairs.
 
-**The kids' pool 57.5-67.** 60 `sec_slide` (`quirk`: walk onto the slide's top: she rides it into
-the pool); `gull_bow_a` six gulls about the pool until the horn (the block planned here, "they flap in her face:
+**The kids' pool 57.5-67.** 60 `sec_slide` (E at its ladder: she climbs it, rides down its chute and off its foot into
+the pool; her own clips since 2026-12-05, `tools/build_slide_ride.py`); `gull_bow_a` six gulls about the pool until the horn (the block planned here, "they flap in her face:
 Swooped if she pushes through before the horn; the way through is then the pool itself", was never built; since
 2026-11-27 one on the forward rim, two on the splash mushroom's cap, two afloat, in poses of
 their own: `FLOCK_BIRDS`; the one on the slide's top gone 2026-12-05, the user);

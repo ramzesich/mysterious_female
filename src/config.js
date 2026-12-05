@@ -352,6 +352,14 @@ export const POOL = {
 // frames where her knees are drawn up, `tucked`, she comes up from there, at `tuckedAt` of the rise) and, `restMs` on,
 // comes upright in `riseMs`, kneeling on the pool's floor with her head out of the water; a way pressed, she is back
 // in her stroke in `diveMs`. The rings she makes in the surface: one every `ringMs`.)
+// Her ride on the kids' pool's slide (the secrets' refinement 11, the user, 2026-12-05; `slide()` in src/world/bow.js):
+// the climb's frames a second, the steps a rung sounds on (frames of the climb), her beat seated at the top (ms); the
+// path her middle has come down the chute by each frame of the ride (px, measured in its frames), the pull that brings
+// her down it (px/s/s: 0.6 s, as the user saw it), and her fall off the chute's foot (px/s/s). (Her legs behind the
+// slide as she climbs are in the clip's frames: tools/build_slide_ride.py.)
+export const SLIDE_RIDE = { climbFps: 10, rungs: [2, 5, 8, 11], sitMs: 250,
+    path: [1, 4.6, 10.3, 18.4, 27.8, 34.2, 38.2, 41.2], pull: 228, fall: 900 };
+
 export const SWIM = {
     speed: 70,
     entry: 6,
