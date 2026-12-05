@@ -2144,3 +2144,13 @@ plays, he gets up after she has gone). The pillows: three tries in the deliverie
   5 under his round, nothing (`m1_floor_probe.py sleep`); `check_overlaps` 0; `check_sound` within bounds; `boot`,
   `region2`, `highlight`, `mishaps`, `rooms`, `golden`, `deliveries`, `loads`, `sound` pass. Known: the delivery robot's
   lane still runs through his round to 60 m (its own row, to 46 m, still to build). The user, in the game: "Approved".
+
+### 87: the water pistol at the sticker door (2026-12-05, the Implementation session, branch `fill-ship`)
+
+- **The place** (`deck6/r87_place.py`, `r87-place.png`): the sticker door at 40.9 m; the next door forward a plain cabin
+  door at about 36.5 m; nothing else on the floor from 34 m; the maid's open door at 48.9 m; deck 7's tag kids over 41.3
+  to 44.6 m.
+- **The jet goes FORWARD** (the user, "Great, let's proceed. Update the plan, also"): the ship's ajar doors open with
+  their gap on the forward (left) side, so the jet comes out of it and runs 40.9 to 38.9 m, not aft to 42.9 m as planned.
+  The robot's lane is still under all of it; walking forward she is hit from behind, walking aft head-on. Plan row 87
+  updated.
