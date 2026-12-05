@@ -1185,9 +1185,9 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Shortcuts:** the forward-cabins trunk (deck 4-5, 50 m) is free from the start: the trunk lesson.
 - **Checkpoints:** her crew cabin's door (deck 3, 90 m), lit from the start; the gangway
   lobby's crew door (deck 4, 72 m). (Deck 4 aft went, §5.5.)
-- **Secrets:** the galley pass behind the Seven Seas' crew door (a crate of tangerines, breakable);
-  the Four Seasons' ice swan (E: she shivers, a quirk). Tangerines: the bowl (3), the Atrium Café
-  (1), La Cucina (1), the crate (2).
+- **Secrets:** the galley's crate, inside the galley behind the Seven Seas' crew door (the dash breaks it: two
+  tangerines; 19). (The Four Seasons' ice swan is a background piece since 2026-12-05.) Tangerines: the bowl (3), the Atrium
+  Café (1), La Cucina (1), the crate (2).
 
 **Region 2: Atrium + promenade.**
 
@@ -1227,9 +1227,9 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Shortcuts opened:** the forward stairs 5-6 for good (the search rope lifts as region 2 opens).
 - **Checkpoints:** the Library's walnut door beside its promenade door (deck 6, 160.9 m). (Deck 6 forward went, §5.5.)
 - **The book:** **in the lifeboat** (someone has been reading in there: a book on the bench).
-- **Secrets:** **a lifeboat** (E at a boat's hatch from the walkway: inside, benches, an oar, the book,
-  a photo slot); **the reading chair** and, in the end, **the reading nook** (§6.1.2); Bliss's dance
-  floor (standing still on it, she dances: a quirk). Tangerines: the Windjammer's bar (1).
+- **Secrets:** the odd book, which opens **the reading nook** (§6.1.2; 18); Bliss's dance floor (standing still on it,
+  she dances; 2); the Photo Gallery's cat photo (21; it does not work yet). (The lifeboat holds a picture, §6.1.11; the
+  reading chairs are no secret.) Tangerines: the Windjammer's bar (1).
 
 **Region 3: Showtime.**
 
@@ -1271,10 +1271,10 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Checkpoints:** the theatre's foyer, its burgundy padded door (deck 6, 205.3 m); the Arcade's navy padded door (deck 7, 189.15 m).
 - **The book:** **in the dancers' dressing room** backstage, on the make-up table (the stage door at
   the stage's stern end, red).
-- **Secrets:** **the casino jackpot** (one slot machine with a glint; E: lights, a ding, tangerines
-  pour out); **the lighting bridge** (the balcony's lighting booth is a red crew door: a catwalk over
-  the stage, a photo slot, the view of the stage); the spotlight (standing centre stage for three
-  seconds, she bows: a quirk). Tangerines: the jackpot (3), Tradewinds (1).
+- **Secrets:** **the casino jackpot** (one slot machine with a glint; E: lights, a ding, tangerines pour out; 16); **the
+  lighting bridge**'s engraving (the balcony's lighting booth is a red crew door: a catwalk over the stage, the words
+  scratched into its handrail; 22); the spotlight (standing centre stage, she bows; 3). Tangerines: the jackpot (3),
+  Tradewinds (1).
 
 **Region 4: Housekeeping.**
 
@@ -1396,8 +1396,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
     past the sprinkler.
 - **Checkpoints:** deck 9, the lamp over the crew trunk's door (118 m) and a crew door at the corridor's aft end (190 m); the laundry's door (deck 4). (The balcony cabin's corridor side went, §5.5.)
 - **The book:** the honeymooners' (above).
-- **Secrets:** the shaft's grilles (looks down at deck 8 as it is under them: the lift halls, the atrium, the party's door);
-  the pantries' crates. Tangerines: the pantries (2 and 2), the balcony cabin's basket (1).
+- **Secrets:** none (the user, 2026-12-05: the shaft's grilles' looks down at deck 8 are no secret, and the pantries'
+  crates were never built). Tangerines: the pantries (2 and 2), the balcony cabin's basket (1).
 
 **Region 5: Deck 8 forward.**
 
@@ -1413,7 +1413,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   10 are the officers' area (their doors fore and aft gold), so she passes through them on the stairs
   without leaving the stairwell; deck 11's lobby opens aft onto the gym.
 - **Checkpoint:** cabin 8206's door.
-- **Secrets:** the shower (built). Tangerines: the cabin's welcome basket (2).
+- **Secrets:** the shower (built; 24). Tangerines: the cabin's welcome basket (2).
 
 **Region 6: Lido.**
 
@@ -1500,11 +1500,10 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   roof over a parasol to a wall jump off deck 12's end wall, then the wall jump up the aft post, are gone.)
 - **Checkpoints:** the gym's crew door (the forward lobby, 80 m); the Garden Café's service door (192 m).
 - **The book:** her husband's (above).
-- **Secrets:** **the hot tub** (E: she sits in it, steam rising, a relax idle); **the ice cream machine**
-  with no errand on (E: a cone for herself, eaten where she stands, a quirk); the giant chess set (E:
-  she moves a piece); **the table with him** (its photo slot on La Cucina's wall, deck 5). Tangerines: the Garden Café's fruit
-  counter (2), Topsiders' bar (1), the Great Outdoors' service station behind stacked crates
-  (breakable, 2).
+- **Secrets:** **the hot tub** (E: she sits in it, steam rising, a relax idle; 15); the giant chess set (E: she moves a
+  pawn; 14). (The ice cream machine's cone for herself is no secret, the user, 2026-12-05; the table with him gives La
+  Cucina's picture, §6.1.11.) Tangerines: the Garden Café's fruit counter (2), Topsiders' bar (1), the Great Outdoors'
+  service station behind stacked crates (breakable, 2).
 
 **Region 7: Outside (optional).**
 
@@ -1557,9 +1556,9 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   it. (The parasol's glide from the balconies went with the drop through their floors, 2026-11-25.)
 - **Checkpoints:** the five balcony cabins (deck 9's at its balcony door; the four hallways' cabins both sides). (The walkway's station and the guest's cabin went, §5.5.)
 - **The book:** the balcony guest's (above).
-- **Secrets:** the lifeboat (region 2); **deck 8's first balcony**, at the forward end of the row: a painting
-  on an easel (the photo slot `slot_stern`), and the funnel's telescope points at it. (It was planned on deck 7's
-  stern strip, dropped onto from deck 8's stern terrace and left by a wall jump; the slot moved to the balcony
+- **Secrets:** none of its own (the user, 2026-12-05). **Deck 8's first balcony**, at the forward end of the row, holds a
+  picture: a painting on an easel (the photo slot `slot_balcony`), and the funnel's telescope points at it. (It was planned on
+  deck 7's stern strip, dropped onto from deck 8's stern terrace and left by a wall jump; the slot moved to the balcony
   (2026-12-02) and the wall jump is gone (2026-12-03).) Tangerines: balcony tables (2).
 
 **Region 8: Top deck + funnel.**
@@ -1613,8 +1612,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   gusts on the aft terrace.
 - **Checkpoints:** the technical door at 165 m (the ladder's foot), its mahogany door; none on the top (§5.5).
 - **The books:** the old lady's, after the horn; the engineer's, from his hand with his thanks for the coffee.
-- **Secrets:** the telescope; Los Lobos' piñata (the dash breaks it: tangerines); the sports court (E with a
-  ball: she scores, a quirk). Tangerines: the piñata (3), Cagney's (1), the old lady (2).
+- **Secrets:** the telescope (9); Los Lobos' piñata (the dash or a lob breaks it: tangerines; 17); the sports court (E
+  with a ball: she scores; 8). Tangerines: the piñata (3), Cagney's (1), the old lady (2).
 
 **Region 9: The bow.**
 
@@ -1638,9 +1637,9 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Checkpoints:** the crew door by the bridge (deck 10, 43 m). (The officer's door and the chapel lobby's went, §5.5.)
 - **The book:** **the captain's, on the bridge's chart table** (a sea story), the tenth: the shelf is
   full, and the reading nook can open (§6.1.2).
-- **Secrets:** **the chapel** (E at its door: the ceremony seen from the back, a moment; a photo slot);
-  the Spinnaker's piano (E: she plays a few notes); the kids' pool's slide (she rides it); the
-  captain's cabin door (a name plate: the user's in-joke). Tangerines: the spa's reception (1), the
+- **Secrets:** **the chapel**'s ceremony (seen from the back, a moment; 26; then its picture on the wall, §6.1.11); the
+  Spinnaker's piano (E: she plays a few notes; 10); the kids' pool's slide (she rides it; 11); the captain's cabin door
+  (a name plate, the user's in-joke; nobody answers her knock; 12). Tangerines: the spa's reception (1), the
   Spinnaker's bar (2), Splash Academy's snack table (1).
 - **As built (Decided by the build, 2026-11-14; the reasons are in `docs/progress-decisions.md`,
   "Step 9"):** the planner stands at the rope on Champs' side of the lobby's door, the bride and
@@ -1918,40 +1917,48 @@ top (about 640 px over the floor; the camera shows about 135 px over her): the c
 Mock-ups from when the top was the catch's place: `docs/brainstorm/funnel-top-close.png`,
 `docs/brainstorm/funnel-top-where.png`. The exhaust damper idea is dropped.
 
-#### 6.1.11 Secrets and quirks
+#### 6.1.11 Secrets, pictures and quirks
 
-The hidden extras of §6.4 get slots here (a framed picture E opens full screen; the pictures are the
-user's, later): the lifeboat, the lighting bridge, deck 7's stern strip, the chapel, the reading nook,
-the table with her husband. The rest are quirks: a moment that happens when she stands somewhere, her
-personality showing (§3). All free of reward except the tangerines named. The books' pages (§6.1.2)
-each hint at one of the hidden ones, drawn, no words.
+**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): eighteen, and nothing else is one.** A secret
+chimes when it is completed (the first time only), is recorded, and is counted on the win screen ("Secrets found");
+every one goes through the same code (`world.secretFound(id)`, the list `SECRETS` in `src/config.js`, their ids `sec_`).
+Their refinements, each the user's note, are in `docs/plan-secrets.md`, after the ending's work.
 
-| Place | What happens | Needs |
-|---|---|---|
-| **The reading chair** | With a book in hand: she reads, feet tucked up; the book's page shows its hint | A clip; ten drawn pages |
-| **The reading nook** | All fifteen books shelved (fourteen until 2026-11-27), E at the odd book: the bookcase slides aside on an armchair (all fifteen to read), a lamp, a porthole, a photo slot (her armchair at home) | Drawn by hand; its pictures generated |
-| **The table with her husband** | A perfect cone for him: they eat looking at the wake; his book; a photo slot on La Cucina's wall (deck 5) | A clip for each |
-| A lifeboat (from the boat walkway) | Inside: benches, an oar, a book, a photo slot | The boat's inside, drawn by hand |
-| The lighting bridge over the stage | The catwalk, the view down onto the stage, a photo slot | The red card; drawn by hand |
-| Deck 7's stern strip | A framed photo slot on the stern structure; the telescope points at it | The socks to climb back |
-| The chapel | The ceremony seen from the back; a photo slot | After the cake |
-| The casino's jackpot | One machine with a glint: lights, a ding, three tangerines | |
-| Los Lobos' piñata | The dash breaks it: three tangerines | |
-| The galley pass, the pantries, the service station | Tangerine crates, some behind breakables | |
-| Cabin 8206's shower | Built (§8) | |
-| ~~Reading anywhere~~ | ~~Standing still with a book: she opens it where she stands~~ **Dropped 2026-11-22** (the user): she reads in the Library's armchairs, on her bed and in the nook's armchair | ~~A clip~~ |
-| The hot tub | She sits in it, steam rising, a relax idle | A clip |
-| The ice cream machine | A cone for herself, eaten where she stands | A clip |
-| Bliss's dance floor | Standing still, she dances | A clip |
-| The spotlight, centre stage | Standing three seconds, she bows | A clip |
-| The Four Seasons' ice swan | She shivers | A clip |
-| The Spinnaker's piano | She plays a few notes | A clip |
-| The kids' pool's slide | She rides it into the pool | |
-| The sports court | E with a ball: she scores | A clip |
-| The giant chess set | She moves a piece | |
-| The shaft (the linen room's mouth to deck 8 forward) | Its steel generated from a flat drawing, its grilles' looks the ship itself (2026-11-23) | `tools/build_shaft.py` |
-| The captain's cabin door | A name plate: the user's in-joke | |
-| The tip of the bow | Standing still before he comes: the arms-wide pose | Built |
+| # | Secret | Where | Completed when |
+|---|---|---|---|
+| 2 | Bliss's dance floor | Deck 6 | She has danced (standing still 1 s; with her husband once he is free) |
+| 3 | The spotlight | Deck 6, centre stage (after near-catch 3) | She has bowed (standing still 3 s) |
+| 5 | The sea cabin | Deck 10, 139.6 m | She has bounced on its bed |
+| 8 | The sports court | Deck 12 | Her shot goes in |
+| 9 | The telescope | The funnel's top | Her first look |
+| 10 | The Spinnaker's piano | Deck 12 | She has played |
+| 11 | The kids' pool's slide | Deck 12 | She has ridden it |
+| 12 | The captain's door | Deck 9, 30 m | Nobody answers her knock |
+| 14 | The giant chess set | Deck 11 | She has moved a pawn (it stays moved) |
+| 15 | The hot tub | Deck 11 (after near-catch 5) | She is out of it again |
+| 16 | The casino's jackpot | Deck 7 | It pays out (three tangerines) |
+| 17 | Los Lobos' piñata | Deck 12 | It breaks (the dash or a lob: three tangerines) |
+| 18 | The odd book | Deck 6, the Library | It opens the reading nook (only then) |
+| 19 | The galley's crate | Deck 5, inside the galley | It breaks (the dash: two tangerines) |
+| 21 | The cat photo | Deck 6, the Photo Gallery | Nothing yet: it does not work today (its refinement makes it) |
+| 22 | The engraving | Deck 7, the lighting catwalk | E opens its close-up |
+| 24 | Cabin 8206's shower | Deck 8 | Her shower is over |
+| 26 | The Chapel's ceremony | Deck 12 (after the cake) | It has been seen |
+
+**The pictures** (the hidden extras of §6.4, the user's photos): five slots, a framed picture E opens full screen, the
+same every time, no chime (the user, 2026-12-05); counted on the win screen ("Pictures found"): the lifeboat, La
+Cucina's wall, deck 8's first balcony (the easel), the reading nook, the Chapel (its picture still to come: plan-the-rest
+row 94, U2). (Deck 7's stern strip had one until 2026-12-02; the lighting catwalk's engraving is no picture: secret 22.)
+
+**Not secrets** (the user, 2026-12-05): no chime, no record, never called secrets. They stay as moments of hers:
+the cat portrait's double-take (deck 7, standing still 1.5 s), the occupied stall's knock (deck 12's restrooms), the ice
+cream for herself (deck 11), the reading chairs and the reading nook's armchair (only the odd book's opening of the nook
+is a secret), the shaft's grilles' looks down (the linen room to deck 8), the arms-wide pose at the bow's tip before he
+comes. **The Four Seasons' ice swan** (deck 5) is a background piece only: E at it made her shiver until 2026-12-05;
+now nothing. **The restrooms' hand dryer** is not interactable (its E, a roar and warm
+air, 2026-11-24, gone). ~~Reading anywhere~~ was dropped 2026-11-22. (The books' pages once each hinted at a hidden
+place; the hints and the drawings are gone.) The tangerines lying behind crates elsewhere (the Great Outdoors' service
+station) are tangerines, not secrets; "the pantries' crates" were never built (deck 5's pantry has one tangerine).
 
 **The things to find (Decided, the user, 2026-11-15; `docs/plan-three-uses.md` §4.1): twenty, of
 four kinds** (Bumbot's eight, four more books, four of hers, four of her husband's). **Built

@@ -11,7 +11,8 @@ Each entity has an **id** for the layout file (`tools/ship_layout.py`) and the m
 `npc_` a person, `amb_` scenery people (no collision, no bubble), `haz_` a hazard or obstacle, `blk_`
 a block on a flight, `rdr_` a card reader on a door or flight, `door_` a one-way or scripted door,
 `tan_` a tangerine, `book_` a library book, `item_` another pickup, `src_` a tray source, `cp_` a
-checkpoint, `sec_` a secret or quirk, `slot_` a photo slot, `room_` an enterable room, `bb_` a Bumbot
+checkpoint, `sec_` a secret (the eighteen of GAME_DESIGN.md §6.1.11, the user, 2026-12-05), `quirk_` a quirk that is
+none, `prop_` a thing only to look at, `slot_` a photo slot, `room_` an enterable room, `bb_` a Bumbot
 beat, `riv_` a rival appearance, `scn_` a scripted scene, `sign_` a sign, `gull_` and `gust_` the
 weather.
 
@@ -65,7 +66,7 @@ still name one: the user, 2026-11-14, "part of the game is figuring things out".
 
 ### 2.2 The books (ten here; fourteen in all)
 
-Pocket items; the HUD counts them. Returned at `src_trolley` (deck 6, 167); read at `sec_chair`
+Pocket items; the HUD counts them. Returned at `src_trolley` (deck 6, 167); read at `chair`
 (deck 6, 172). The titles are the user's, given 2026-11-18: GAME_DESIGN.md §6.1.2 has the table
 (fourteen books with the four of docs/plan-three-uses.md §4.1), and where a title shows (the cover
 over the screen when she gets a book; ~~the shelf seen close, E at `sec_shelf`~~, dropped 2026-11-22). ~~Each book's page,
@@ -103,7 +104,7 @@ three in her crew cabin's bowl, 56. Every press of D costs one: GAME_DESIGN.md �
 | 5 | 90 | `tan_5_cafe` | On the Atrium Café's table beside its fruit bowl (the user, 2026-11-25) | 1 |
 | 5 | 190 | `tan_5_dessert` | The Four Seasons' dessert cart, on its plate | 1 |
 | 5 | 244-245 | `tan_5_bowl_1` to `_3` | Out of the Seven Seas' fruit bowl as Bumbot knocks it off the pass's counter: each where it rolls to rest (2026-11-24) | 3 |
-| 5 | 253 | `tan_5_galley` | The crate in the galley (`room_galley`), breakable | 2 |
+| 5 | 253 | `tan_5_galley` | The crate in the galley (`room_galley`), breakable: `sec_crate_galley`, a secret (2026-12-05) | 2 |
 | 6 | 26 | `tan_6_high` | The fire-hose cabinet's top, reached from the delivery robot's roof | 1 |
 | 6 | 142 | `tan_6_windjammer` | The Windjammer's bar | 1 |
 | 7 | 160 | `tan_7_jackpot` | The jackpot machine (`sec_jackpot`) | 2 |
@@ -402,7 +403,7 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 | 169 | `rdr_pantry_5b` | The pantry's other door | Green | |
 | 170-192 | `haz_waiter` | The waiter with a tray, the only one in the game | `loop(170, 192, 1.5)`; forward he serves table 2's diner, aft table 4's, the next visit clears it (2026-11-28); bumped into: 10f, he steadies his tray; with her tray a spill | Walk with tray, his serve clip |
 | 175.4, 184.2 | `amb_7s_green`, `amb_7s_burgundy` | The waiter's two diners (2026-11-28) | Seated, the table drawn again over them | |
-| 180 | `sec_swan` | The ice swan | `quirk(E)`: she shivers | A clip |
+| 180 | | The ice swan | A background piece (its E, her shiver, taken out: the user, 2026-12-05) | |
 | 190 | `tan_5_dessert` | The dessert cart | | |
 
 **The Seven Seas 202-255.** (Part 11, §7f, 2026-11-26: Bumbot's knocked-down trays, `haz_trays_5a` to `5c`, at 219.4, 226.8 and 236.4 m between the tables and palms, from the start until the lunch is delivered; no door behind them; a low hop with the lunch clears each.) 
@@ -456,7 +457,7 @@ leaving the frame (a wink, no trigger).
 | 162-166 | `sec_shelf` | The shelf with fourteen gaps over the bookcases behind the desk | Fills as books come back | Its board generated |
 | 164 | `npc_librarian` | The librarian at her desk | `static`; bubble (a book and the gapped shelf) within 4 m while any book is out; shelves each book (`scn_shelve`); a finger to her lips when she runs past | Shelve, idle, shush |
 | 167 | `src_trolley` | The return trolley, "RETURN" | E with a book: returned | A trolley |
-| 172 | `sec_chair` | The red reading chair by the window (and `sec_chair_1` to `_6`, the armchairs at the three reading tables; `sec_bed`, her bed) | E: she sits facing us, the books she carries in a row, she chooses one and its first page shows (§2.2, 2026-11-21) | Her two reading clips, fourteen pages |
+| 172 | `chair` | The red reading chair by the window (and `chair_1` to `_6`, the armchairs at the three reading tables; `bed`, her bed) | E: she sits facing us, the books she carries in a row, she chooses one and its first page shows (§2.2, 2026-11-21) | Her two reading clips, fourteen pages |
 | 191 | `bb_2` | Bumbot asleep on top of the return trolley (2026-11-24, the user; he was on the reading table at 181) | `scene` §9.3 | His `asleep` |
 | 184-190 | `sec_ladder` | The rolling ladder on the bookcase | Pushed along 170-192 (the push verb); climbable (ladder) | Drawn |
 | 186 | decor | The chess table, the globe | | Built |
@@ -520,8 +521,8 @@ flight; `amb_couple_7` reading the ports' plaques.
 **Magnum's 110-130 (region 3).** `blk_magnums` at 110 (a "CLOSED" rope until region 3); `rdr_trunk_bliss` at
 118 (the trunk's deck 7 door); `amb_barman_mag`, `amb_pianist` at the bar's piano.
 
-**The Art Gallery 130-150.** Decor; `sec_cat_painting` at 140: a painting of a black cat on an
-easel, which she looks at twice if she stands still (a 1 s double-take; no reward). `haz_painting` (part 11's item 10,
+**The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: a painting of a black cat on an
+easel, which she looks at twice if she stands still (a 1 s double-take, `quirk_cat_look`; no reward, no secret). `haz_painting` (part 11's item 10,
 2026-11-28): two art handlers carry a lighthouse painting to and fro, 134.2 to 145.5 m, setting it down against the wall
 at each end (the way free); her cry or dash sets it down; bumped into or landed on while they carry it, they drop it and
 she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build_painting.py`).
@@ -571,7 +572,7 @@ In: a drop from deck 8's stern terrace. Out: a wall jump up the stern plating (t
 |---|---|---|---|---|
 | 18.7-21.4 | the terrace | The forward terrace past the wall (built) | | |
 | 30 | `amb_swan_cart` | A steward's cart with a towel swan on it | Decor | A towel animal |
-| 41.4 | cabin 8206 | Her cabin (built): `tan_8_8206` on the desk, `book_5` on the bed, the shower (§8); `sec_desk`: E at the desk shows it close, her four things and his four as found; `bb_home` (the day after): E by Bumbot on the bed, from the floor, he purrs and the bed shows close with his eight as found (2026-11-22) | `cp_8206` | Built |
+| 41.4 | cabin 8206 | Her cabin (built): `tan_8_8206` on the desk, `book_5` on the bed, the shower (§8); `desk`: E at the desk shows it close, her four things and his four as found; `bb_home` (the day after): E by Bumbot on the bed, from the floor, he purrs and the bed shows close with his eight as found (2026-11-22) | `cp_8206` | Built |
 | 56 | `amb_peek_sea` + `sec_peek_sea` | An open cabin door, the sea in its window, nobody in; its inside washed 30% toward the wall (2026-11-18). **Moved to deck 10 midships, 139.6 m (2026-12-03, the user's), in the corridors' own cabin door frame; its door here is a shut one** | E (X): she steps in and bounces on its made-up bed, seen through the door (cut to its opening, her head under the lintel at each bounce, washed as the room is), then out, straightening her badge; one of her finds (the user, 2026-11-18: standing still there had played only her look-around) | Her own clips |
 | 66 | `door_duct_exit` | The shaft's last grille in the ceiling: the cover of its mouth again, shut; hanging open once it has given way | She drops out of it (`scn_duct`) | `tools/build_shaft.py` |
 | 70-73 | `amb_balloons` | The party's balloons drifted across the corridor, eleven on the floor (part 11's item 14, 2026-11-28) | Wading at half speed within 4 px of one lying; they roll aside; a hop onto them pops one; no fright; `until flag:catch` | Generated balloons (`tools/build_balloons.py`) |
@@ -795,7 +796,7 @@ are on the stairs).
 | 232.8 | `haz_crates` | Stacked crates between the Garden Café's two palms, aft of her husband's table (off every carrying route: the cones go from the machine to him and to the kid, the coffee forward to the stairs; moved from 217.9 m, 2026-11-23, the user), `tan_11_crates` behind | Breakable | Crates |
 | 211 | `src_coffee` | The coffee machines | `source(coffee)`: a hot cup on a tray; a "keep it hot" meter, 50 s | A cup |
 | 213 | `src_icecream` | The soft serve machine | `machine`: hold E; perfect, stub or toppled; empty after the first cone until `item_canister` is poured in (E); a cone melts in 45 s; a cone is gull bait | The meter, three cones |
-| 213 | `sec_cone` | A cone for herself | `quirk(E)` with no errand open: she eats it where she stands | A clip |
+| 213 | | A cone for herself | E at the machine with no errand open (after the table and the catch): she eats it where she stands; no secret (2026-12-05) | A clip |
 | 216 | `npc_husband` | Her husband at the first table, a cone in hand, looking at the wake | `static`; bubble (the canister) once the machine is empty; bubble (a cone) once it is refilled and the kid is fed; E with a perfect cone: `scn_table` (they eat together, `book_1` the first time; their photo hangs on La Cucina's wall from the start since 2026-12-02, `slot_cucina`), every time while he is at his table (2026-11-23); E with her hands empty: his wave before he is fed, **the kiss** after (he stands facing us, she steps up with her back to us, they embrace, hearts; he sits back down) | From the user's photo; sit, eat, wave, the moment. **2026-11-22:** his own character (`husband-raw/`), seated in the patio chair at 219.73 m, its near arm over him (`cover`), his far leg behind the table (`under`); `idle` built. **2026-11-23:** his `wave`, `laugh`, `give` (the book from his fist) and `eat` (a soft serve), all seated |
 | 210-222 | the climb | The service station's roof (2 m), the first table's parasol top (2.6 m), a wall jump off deck 12's end wall at 220 onto the sun cover's low end at 222, up the cover to the aft terrace | The socks | Built cover |
 | 225, 235 | `gull_go` | Perched gulls | Dive at food within 4 m; a cone as bait; a swoop otherwise when she lingers | **As built (2026-11-23):** one, on the Great Outdoors' rail at 210.9 m (its forward end, away from the machine), over 210.6 to 219.2 m: it hangs 600 ms over where she will be, no shadow, then dives; with her cone it flies off the screen, is away 5 s and flies back to its rail (each leg placed by the clock: `FLIGHT` in `src/world/hazards.js`) |
@@ -886,7 +887,7 @@ down to the Great Outdoors (built); `gull_terrace` at 218 perched.
 | The roof, 166-169 | the ladder's top, a walk to the stairway's foot | Built ladder, moved to 166 | | |
 | The stairway, 169 up to 177 | `gust_funnel` + `gull_funnel` | Gusts every 5 s: **while one blows she crouches and holds on to the rail and cannot move** (2026-11-18; it slid her back down the flight before). Two gulls circling; **every 2.5 to 5.5 s, between gusts, one dives straight at her from wherever it is in its flight** (2026-11-18; it hovered over her and marked her spot before): "Swooped" (with a tangerine: she ducks and it carries the tangerine off in its beak; with none: gag 21, "Ow-ow-ow!", she bumps down the flight on her bottom to the foot and sits dizzy, butterflies over her head; built 2026-11-18). Walked into at either end she steps onto it (2026-11-18). The stairway stands 12 px out from the lattice, the funnel's white base and navy frame carried out under it | | |
 | The horn, 185 | `bb_glimpse_funnel` | Bumbot sitting on the horn's top bar as she comes up; at the blast he shoots straight up, lands on the platform forward of her and is gone down the stairway | `glimpse(region 8)` | |
-| 184 | `sec_horn` | The horn's cord (its rope and handle pulse where E would pull) | E: `scn_horn` the first time (below), a toot after | A cord, a clip |
+| 184 | `horn_cord` | The horn's cord (its rope and handle pulse where E would pull) | E: `scn_horn` the first time (below), a toot after | A cord, a clip |
 | 186 | `tan_funnel` | His lunch box | | |
 | 188 | `sec_telescope` | The lookout telescope | `quirk(E)`: the view swings to deck 7's stern strip for 3 s and back | A telescope |
 

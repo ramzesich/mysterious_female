@@ -89,7 +89,7 @@ export class Library {
         // (Her clip in an armchair is 68 px square, the chair's foot on its bottom row, its middle at column 34.)
         (data.chairs ?? [data.chair]).forEach((c, i) => {
             const seat = { kind: 'chair', x: c.x, left: c.x - 34, top: c.y - 68 };
-            w.things.push({ id: i ? `sec_chair_${i}` : 'sec_chair', x: c.x, y: c.y, route: 'inside', items: i ? [] : [chair, lamp], reach: 14,
+            w.things.push({ id: i ? `chair_${i}` : 'chair', x: c.x, y: c.y, route: 'inside', items: i ? [] : [chair, lamp], reach: 14,
                 interact: () => this.read(seat) });
         });
         // The reading nook's armchair (the same red reading chair, `tools/draw_rooms.py`'s `nook`, at its column 124):
@@ -98,7 +98,7 @@ export class Library {
         if (nook) {
             const x = nook.x0 + 124;
             const seat = { kind: 'nook', x, left: x - 34, top: nook.floor - 68 };
-            w.things.push({ id: 'sec_chair_nook', x, y: nook.floor, route: 'nook', items: [], reach: 14, interact: () => this.read(seat) });
+            w.things.push({ id: 'chair_nook', x, y: nook.floor, route: 'nook', items: [], reach: 14, interact: () => this.read(seat) });
         }
         // Her bed in cabin 8206 (the ship scene's `cabin`, built after the world): E standing on it. Her clip there is
         // the cabin picture's columns 108 to 239 and rows 28 to 127; she sits at column 196.
@@ -107,7 +107,7 @@ export class Library {
             if (!cab) return;
             const x0 = cab.door - 59, top = cab.floor - 32;
             const seat = { kind: 'bed', x: x0 + 196, left: x0 + 108, top: cab.floor - 100 };
-            w.things.push({ id: 'sec_bed', x: x0 + 187, y: top, route: 'cabin', items: [], reach: 50,
+            w.things.push({ id: 'bed', x: x0 + 187, y: top, route: 'cabin', items: [], reach: 50,
                 interact: () => s.onBed() && this.read(seat) });
         });
         this.refresh();

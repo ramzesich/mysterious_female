@@ -3658,6 +3658,7 @@ export class ShipScene extends Phaser.Scene {
         p.body.reset(p.x, p.y);
         this.pose('stand');
         this.stillSince = this.time.now;
+        this.world.secretFound('sec_shower');
     }
 
     // --- Bouncing on the cabin's bed (§5.3) ---------------------------------------------------

@@ -4,14 +4,12 @@
 // Each layer's loudness is set here from where she is; the layers themselves are in src/sfx.js.
 
 import { SOUND } from '../config.js';
-import { sfx } from '../sfx.js';
+import { sfx, STALL_TUNES, STALL_BEAT } from '../sfx.js';
 import { OUTSIDE } from './world.js';
 
 const M = 48;
 // Places with a sound of their own, heard only near them: where (px), within what reach, what, and
 // how often (seconds, from..to).
-// The stall's four phrases, as src/sfx.js's `stallHum` sings them (its notes' count draws as many notes over the stall).
-const STALL_TUNES = [[67, 69, 71, 67], [72, 71, 69, 67, 69], [64, 67, 69, 67], [71, 72, 74, 72, 71]];
 
 const PLACES = [
     // The casino on deck 7: chips somewhere, a machine paying out.
@@ -20,10 +18,10 @@ const PLACES = [
     { deck: 10, x: 2040, reach: 8 * M, every: [3.6, 3.6], play: (x, y) => sfx.at(x, y).ping() },
     // The restrooms by the Chapel (deck 12): someone in the shut stall humming a phrase now and then, heard only inside
     // (`room`: its route; `at`: px from its left edge, the stall's middle); a note rises over the stall's top for each
-    // note sung (`notes`: px up, how many, s apart; the party's notes' look), so it shows with the sound off too (the
+    // note sung, as it starts (`play` returns their times; `notes.up`: px up; the party's notes' look), so it shows with the sound off too (the
     // user, 2026-11-25: "I just imagined there would be notes coming up from the stall").
-    { room: 'restroom', at: 104, every: [3, 6.5], notes: { up: 76, gap: 0.32 },
-      play: (x, y) => { const n = Math.floor(Math.random() * 4); sfx.at(x, y).stallHum(n); return STALL_TUNES[n % 4].length; } },
+    { room: 'restroom', at: 104, every: [3, 6.5], notes: { up: 76 },
+      play: (x, y) => { const n = Math.floor(Math.random() * 4); sfx.at(x, y).stallHum(n); let at = 0.14; return STALL_TUNES[n % 4].map(([, beats]) => { const s = at; at += beats * STALL_BEAT; return s; }); } },
 ];
 
 export class Soundscape {
@@ -155,11 +153,11 @@ export class Soundscape {
         }
     }
 
-    // Notes rising over a place that sings (the restrooms' stall): one a sung note, at its time, the party's look.
-    notes(place, count) {
+    // Notes rising over a place that sings (the restrooms' stall): one a sung note, at its time (`times`, s), the party's look.
+    notes(place, times) {
         const s = this.scene, room = s.world.rooms[place.room], top = room.def.floor - place.notes.up;
-        for (let i = 0; i < count; i++) {
-            s.time.delayedCall(i * place.notes.gap * 1000, () => {
+        times.forEach((when, i) => {
+            s.time.delayedCall(when * 1000, () => {
                 if (s.route !== place.room) return;
                 const note = s.add.text(place.x + Phaser.Math.Between(-10, 10), top, ['♪', '♫', '♪'][i % 3], {
                     fontFamily: 'Verdana, sans-serif', fontSize: '9px', color: ['#e83b3b', '#4d9be6', '#905ea9'][i % 3], resolution: 4,
@@ -168,7 +166,7 @@ export class Soundscape {
                 s.tweens.add({ targets: note, y: top - 30, x: note.x + Phaser.Math.Between(-10, 10), alpha: 0, duration: 1400,
                     ease: 'Sine.easeOut', onComplete: () => note.destroy() });
             });
-        }
+        });
     }
 
     places(dt) {

@@ -24,7 +24,7 @@ const HALF = PLAYER.height / 2;
 const CLIP_COLS = 9;            // assets/ship/horn/clips.png: a clip to a row, cells of 96 x 112 (tools/build_horn.py)
 
 export const horn = {
-    // E at the horn's cord (population: `sec_horn`).
+    // E at the horn's cord (population: `horn_cord`).
     horn() {
         const s = this.scene, w = this.world, her = s.player;
         if (w.carry || s.holding || s.mode !== 'play') return false;

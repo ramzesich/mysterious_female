@@ -274,6 +274,15 @@ function noise(dur, o = {}) {
 
 const r = (a, b) => a + Math.random() * (b - a);
 const hz = m => 440 * 2 ** ((m - 69) / 12);         // a MIDI note's pitch
+// The stall's four hummed phrases (`stallHum`): [MIDI note, beats], a beat STALL_BEAT s; src/world/soundscape.js draws a
+// note over the stall as each starts.
+export const STALL_BEAT = 0.22;
+export const STALL_TUNES = [
+    [[67, 1], [69, 1], [71, 2], [67, 3]],
+    [[72, 1.5], [71, 0.5], [69, 1], [67, 1], [69, 3]],
+    [[64, 1], [67, 1], [69, 2], [67, 3]],
+    [[71, 1], [72, 1], [74, 1.5], [72, 0.5], [71, 3]],
+];
 
 // A struck bell or glass: a note with its overtones, the high ones dying first.
 function bell(f, dur, vol, t = 0, ratios = [1, 2.76, 5.4, 8.93]) {
@@ -537,9 +546,34 @@ const people = {
     // Someone humming in a shut stall (the restrooms by the Chapel): a phrase of a tune through the door, muffled (n: which).
     stallHum: (n = 0) => {
         // (Louder than at first and its door a little less thick: the user could not hear anyone, 2026-11-25. Its phrases
-        // are src/world/soundscape.js's STALL_TUNES, which draws a note over the stall for each.)
-        const tunes = [[67, 69, 71, 67], [72, 71, 69, 67, 69], [64, 67, 69, 67], [71, 72, 74, 72, 71]];
-        tunes[n % 4].forEach((m, i) => voice([[0, hz(m - 12)], [1, hz(m - 12) * 1.01]], 0.3, 0.1, i * 0.32, { lp: [[0, 600], [0.5, 950], [1, 700]] }));
+        // are STALL_TUNES below, which src/world/soundscape.js also reads to draw a note over the stall as each starts.)
+        // (A man humming through a closed mouth (the user, 2026-12-05: separate buzzing notes were "playing it on a flute",
+        // and joining them alone was not enough): one voice that never stops through the phrase, each note scooped up into
+        // its pitch and swelling a little, a dip between notes but no gap; notes of a tune's uneven lengths; a nearly pure
+        // tone (a triangle and a sine under it), with a nasal murmur (a sawtooth through a narrow peak near 300 Hz); a
+        // breath in through the nose before it.)
+        const tune = STALL_TUNES[n % 4], lead = 0.14;
+        let at = 0;
+        const notes = tune.map(([m, beats]) => { const s = at; at += beats * STALL_BEAT; return { f: hz(m - 17), s, e: at }; });
+        const dur = at + 0.25, path = [];
+        notes.forEach(({ f, s, e }, i) => {
+            if (i) path.push([s / dur, notes[i - 1].f]);
+            path.push([Math.min(1, (s + 0.05) / dur), f * 0.975], [Math.min(1, (s + 0.11) / dur), f], [Math.min(1, e / dur), f]);
+        });
+        path[0] = [0, notes[0].f * 0.95];
+        path.push([1, notes.at(-1).f * 0.985]);
+        const loud = shape(Math.round(dur * 120), k => {
+            const x = k * dur, note = notes.findLast(o => o.s <= x) ?? notes[0], local = x - note.s;
+            const swell = 0.62 + 0.38 * Math.min(1, local / 0.07) * (1 - 0.25 * Math.min(1, local / (note.e - note.s + 0.001)));
+            const fadeOut = x > notes.at(-1).e - 0.15 ? Math.max(0, 1 - (x - (notes.at(-1).e - 0.15)) / 0.4) : 1;
+            return swell * Math.min(1, x / 0.05) * fadeOut;
+        });
+        noise(0.12, { band: 1100, q: 0.7, vol: 0.018 });
+        const vib = [4.6, notes[0].f * 0.011];
+        tone(path[0][1], dur, { type: 'triangle', path, vol: 0.095, t: lead, lp: [[0, 520], [1, 480]], lq: 0.8, shape: loud, vib });
+        tone(path[0][1], dur, { type: 'sine', path, vol: 0.07, t: lead, shape: loud, vib });
+        tone(path[0][1], dur, { type: 'sawtooth', path: path.map(([x, f]) => [x, f * 1.004]), vol: 0.042, t: lead,
+            lp: [[0, 300], [1, 290]], lq: 6, shape: loud, vib });
     },
     // Voices without words. A shout at her ("Гей!"), a startled "oh", a kid's giggle, a man's yelp
     // as his feet go, a grumble, a pleased "aah".

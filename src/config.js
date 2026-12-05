@@ -568,12 +568,11 @@ export const TITLE_BANDS = ['#fbff86', '#f9c22b', '#f9c22b', '#f79617', '#fb6b1d
 // (`tableY`, a row every `step`, from `half` left of the middle to `half` right of it; screen px).
 export const WIN = { dim: 0.86, titleY: 86, tableY: 176, step: 42, half: 190 };
 
-// What counts as a secret for the win screen's count: each counted once she has seen it (`save.seen`).
-// PROVISIONAL (2026-12-05): every `sec_` id in the game but the reading chairs, the bed and the desk;
-// the user's review of what counts as a secret settles this list.
-export const SECRETS = ['sec_captain', 'sec_cat_look', 'sec_cat_painting', 'sec_cat_photo', 'sec_chess', 'sec_cone',
-    'sec_court', 'sec_dance', 'sec_dryer', 'sec_engraving', 'sec_horn', 'sec_hottub', 'sec_jackpot', 'sec_oddbook',
-    'sec_peek_sea', 'sec_piano', 'sec_pinata', 'sec_slide', 'sec_spotlight', 'sec_stall', 'sec_swan', 'sec_telescope'];
+// The secrets (the user's list, 2026-12-05: docs/plan-secrets.md): each one, completed, chimes the first time and is
+// recorded (`world.secretFound(id)`, `save.seen`); the win screen counts them. Nothing else in the game is a secret.
+export const SECRETS = ['sec_dance', 'sec_spotlight', 'sec_peek_sea', 'sec_court', 'sec_telescope', 'sec_piano',
+    'sec_slide', 'sec_captain', 'sec_chess', 'sec_hottub', 'sec_jackpot', 'sec_pinata', 'sec_oddbook', 'sec_crate_galley',
+    'sec_cat_photo', 'sec_engraving', 'sec_shower', 'sec_ceremony'];
 
 // D (B on the controller): every press costs one tangerine, whatever it does (docs/plan-three-uses.md
 // §1.1). The cry, "Кісюнічка!!!", startles the people and animals within `reach` px on her deck

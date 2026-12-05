@@ -1,0 +1,38 @@
+# The secrets: what is left to refine (the user, 2026-12-05)
+
+**When:** after the win screen and the game's ending mechanics and logic are done (the user: "We'll do those when we're
+done with the ending screen and the game ending mechanics/logics").
+
+**Where the list comes from:** `docs/secrets-review.md` (every thing that was, or had been called, a secret, with a link
+to each and the way there). The numbers below are its rows; the user marked each one.
+
+**Already done the same day** (the user: "All the fixes, the cleanup, the numbers' update ... The document updates"):
+the eighteen secrets go through one function, `world.secretFound(id)` (the chime the first time, recorded, written),
+`SECRETS` in `src/config.js` is those eighteen and the win screen counts them; the not-secrets lost their chime, their
+record and their `sec_` ids (the ice swan's E and the dryer's E are gone, the stall's humming is a hum); GAME_DESIGN.md
+§6.1.11 lists them. What is below is only what the user marked for refinement, with the user's notes.
+
+## To refine
+
+| # | What | The user's note |
+|---|---|---|
+| 3 | The spotlight (deck 6, centre stage) | Standing still 3 s -> 1 s; its place should change |
+| 8 | The court (deck 12) | The animation; the basket and the ball's layering |
+| 9 | The telescope (the funnel's top) | Which way it points, and what she looks at (plan-the-rest row T) |
+| 10 | The piano (deck 12, the Spinnaker) | The animation |
+| 11 | The slide (deck 12, the kids' pool) | The animation |
+| 12 | The captain's door (deck 9) | She faces the screen and shrugs after no response |
+| 14 | The chess set (deck 11) | The user rethinks how it works and looks |
+| 15 | The hot tub (deck 11) | Her animation; the hot tub's animation |
+| 16 | The jackpot (deck 7, the casino) | The animation |
+| 19 | The galley's crate (deck 5, inside the galley) | The crates' look |
+| 21 | The cat photo (deck 6, the Photo Gallery) | It does not work at all right now: make it a secret that works (until then it cannot be found, and the win screen's Secrets row cannot reach 18) |
+| 26 | The Chapel's ceremony (deck 12) | The picture's logic and placement (`slot_chapel`) |
+
+Each is a step of its own, shown and approved as always (pictures in the chat, then the game). The documents that a
+refinement changes are updated with it.
+
+## Settled with the user
+
+- The horn's cord, cabin 8206's desk and Bumbot's bed had `sec_` ids though none is a secret: renamed `horn_cord`,
+  `desk`, `bed` (the user, 2026-12-05). Only the eighteen secrets carry `sec_`.

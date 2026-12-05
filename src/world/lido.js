@@ -837,7 +837,7 @@ export const lido = {
         if (kind === 'toppled') return this.toppled(cx, cy);
         if (kind === 'cone') sfx.done();
         // With every errand done and him away from his table (from the catch on, after the ending too), it is hers: she
-        // eats it where she stands (population: `sec_cone`). While he is at his table every cone can be his (the user,
+        // eats it where she stands (not a secret). While he is at his table every cone can be his (the user,
         // 2026-11-23).
         if (this.P.has('table') && this.P.has('catch')) return this.forHerself(kind);
         this.world.carryBox.take(kind);
@@ -874,11 +874,6 @@ export const lido = {
             img.destroy();
             await w.wait(200);
             s.pose('stand');
-            if (!this.P.save.seen.includes('sec_cone')) {
-                sfx.secret();
-                this.P.save.seen.push('sec_cone');
-                writeSave(this.P.save);
-            }
         });
     },
 
@@ -1058,11 +1053,7 @@ export const lido = {
             s.pose('stand');
             her.body.reset(her.x, her.y);
             await w.wait(250);
-            if (!this.P.save.seen.includes('sec_chess')) {
-                sfx.secret();
-                this.P.save.seen.push('sec_chess');
-                writeSave(this.P.save);
-            }
+            w.secretFound('sec_chess');
         });
         return true;
     },
@@ -1106,11 +1097,7 @@ export const lido = {
             her.body.enable = true;
             her.body.reset(her.x, L.y);
             s.pose('stand');
-            if (!this.P.save.seen.includes('sec_hottub')) {
-                sfx.secret();
-                this.P.save.seen.push('sec_hottub');
-                writeSave(this.P.save);
-            }
+            w.secretFound('sec_hottub');
         });
         return true;
     },

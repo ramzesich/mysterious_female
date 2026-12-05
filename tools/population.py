@@ -182,7 +182,7 @@ TANGERINES = {
     "tan_5_bowl_1": (5, 245.25, 1, 0, "bb1"),
     "tan_5_bowl_2": (5, 244.7083, 1, 0, "bb1"),
     "tan_5_bowl_3": (5, 244.0833, 1, 0, "bb1"),
-    "tan_5_galley": ("galley", 36, 2, 0, "broken:haz_crate_galley"),
+    "tan_5_galley": ("galley", 36, 2, 0, "broken:sec_crate_galley"),
     "tan_6_high": (6, 26.94, 1, 118, None),
     # (Along the bar's counter to its aft end, off the barmaid's hands: plan-the-rest §7d.)
     "tan_6_windjammer": (6, 142.5208, 1, 32, None),       # (with the bar, 0.5 m forward: step 5)
@@ -777,10 +777,10 @@ PROPS = {
     "eve_rope_8": (8, 78.95, "rope-barrier", 0, dict(after="flag:catch", until="flag:home")),
     "eve_cart_8": (8, 81.1, "thing:auction-cart", 0, dict(after="flag:catch", until="flag:home")),
     # Region 3. The microphone's cable the rival trips on; Magnum's piano; the painting of a black
-    # cat on an easel (`sec_cat_painting`); the theatre's scenery flats across the aft flight up.
+    # cat on an easel (`prop_cat_painting`); the theatre's scenery flats across the aft flight up.
     "prop_cable": (6, 245.75, "@cable", 0, {}),
     "prop_piano_mag": (7, 116.6, "grand-piano-bg", 0, dict(back=True)),
-    "sec_cat_painting": (7, 140.0, "@easel-cat", 0, dict(back=True)),
+    "prop_cat_painting": (7, 140.0, "@easel-cat", 0, dict(back=True)),
     "prop_flat_1": (7, 198.15, "@flat-palm", 0, dict(until="region:4")),
     "prop_flat_2": (7, 197.3, "@flat-sun", 0, dict(until="region:4")),
     # Region 4. The wet-floor sign under the sprinkler; the "Do Not Disturb" card; the towel animals
@@ -877,7 +877,7 @@ BREAKABLES = {
     # from this heap, and let her walk on top of the third row of the bags there".)
     # (`inset` 1: her shoes on the top case's lid, not 3 px into it.)
     "haz_luggage_4": (4, 30, [("suitcases", -13, 0), ("suitcases", 14, 0)], {"inset": 1}),
-    "haz_crate_galley": ("galley", 36, [("@crate-big", 0, 0)]),
+    "sec_crate_galley": ("galley", 36, [("@crate-big", 0, 0)]),
     # Delivered luggage, stacked to the ceiling outside a cabin: no hopping it.
     "haz_luggage_9": (9, 180, [("suitcases", 0, 0), ("suitcases", 3, 25), ("suitcases", -2, 50), ("suitcases", 2, 75),
                                ("suitcases", -1, 100)]),
@@ -888,10 +888,11 @@ BREAKABLES = {
     # up to its foot): under it on hands and knees, or the dash through it: its tangerines.
     "sec_pinata": (12, 210.75, [("pinata", 0, 40)], dict(hang=40, string=True)),
 }
-# Quirks (§6.1.11): a moment with no reward. id: (deck or room, m or x, trigger: "E" or "still:<s>",
-# her clip, ms it lasts, options: needs).
+# Quirks: a moment of hers. id: (deck or room, m or x, trigger: "E" or "still:<s>", her clip, ms it lasts, options: needs).
+# A `sec_` one is a secret (`SECRETS` in src/config.js: its chime and its count); the rest are not (the user's list,
+# 2026-12-05, docs/plan-secrets.md). (The Four Seasons' ice swan had one, E: she shivered; since 2026-12-05 it is a
+# background piece only, the user.)
 QUIRKS = {
-    "sec_swan": (5, 177.6, "E", "shiver", 1700, {}),
     # (While she dances the disco ball over the floor throws its lights: `glitter` = m, px up.)
     # (Under the disco ball between the trunk's door and the DJ, set off by a second standing still: the user's Bliss in
     # the editor, 2026-12-02, docs/editor/2026-12-02-185817, "Trigger the dance on one second idle". It was at 117.2 m,
@@ -901,17 +902,16 @@ QUIRKS = {
     "sec_dance": (6, 117.2 + 113 / 48, "still:1", "dance", 10000, dict(reach=36, glitter=(119.4, 113), moved=True)),
     # Centre stage, past the open trap door: she bows to the house.
     "sec_spotlight": (6, 247.3, "still:3", "bow", 2000, dict(reach=14, needs="bb3", face=-1)),
-    # The cat's portrait: a double-take.
-    "sec_cat_look": (7, 140.0, "still:1.5", "idle-look", 1700, dict(reach=16)),
+    # The cat's portrait: a double-take (not a secret).
+    "quirk_cat_look": (7, 140.0, "still:1.5", "idle-look", 1700, dict(reach=16)),
     # An open cabin, the sea in its window: E, she steps in and bounces on its bed
     # (the user, 2026-11-18: standing still there played only her look-around, and "nothing happened").
     "sec_peek_sea": (10, 139.604, "E", "bed-joy", 0, dict(reach=20, gag="bed", door="amb_peek_sea")),
-    # The restrooms' hand dryer (deck 12, the user, 2026-11-24): E switches it on, its roar and a puff of warm air under
-    # its nozzle for its `ms`; she is not held. (Its reach kept clear of the mirror's, 14 to 42, and the door's, 54 to 86.)
-    "sec_dryer": ("restroom", 49, "E", None, 2400, dict(reach=5, gag="dryer", nozzle=48)),
-    # Its stall, shut, someone in it (their shoes under its door, their humming): E, she knocks; "Occupied!" from over its
-    # top (`top` px up); her embarrassed gag (23) and her checkpoint (the user, 2026-11-25).
-    "sec_stall": ("restroom", 104, "E", None, 0, dict(reach=12, gag="stall", top=74)),
+    # (The restrooms' hand dryer had E, its roar and warm air (2026-11-24); not interactable since 2026-12-05, the user.)
+    # The restrooms' stall (deck 12), shut, someone in it (their shoes under its door, their humming): E, she knocks;
+    # "Occupied!" from over its top (`top` px up); her embarrassed gag (23) and her checkpoint (the user, 2026-11-25).
+    # Not a secret.
+    "quirk_stall": ("restroom", 104, "E", None, 0, dict(reach=12, gag="stall", top=74)),
 }
 # Trays to take: id: (deck or room, m or x, what, after, [(texture, dy)] shown there, when hers to take, until, options).
 # `lift`: it is one tray, gone from its place while she carries it (back as a fresh one if she spills it).
@@ -1625,7 +1625,7 @@ SUNDECK = dict(deck=12, gust=dict(every=7.0, blow=1.5, tell=0.7, drift=60), span
                towels=[(111.02 - 33 / 48, 32), (112.9 - 33 / 48, 32)],
                # (Muted, and drawn just over the loungers, under the deck's door: the user, 2026-11-26.)
                colours=[0xa9c4d6, 0xdccba6])
-# The funnel (`gust_funnel`, `gull_funnel`, `sec_horn`, `sec_telescope`): gusts on the roof and the
+# The funnel (`gust_funnel`, `gull_funnel`, `horn_cord`, `sec_telescope`): gusts on the roof and the
 # stairway (climbing in one she slips back down the flight), two gulls circling (one comes down at
 # her every `swoop` s, in a lull); on the top (m): the horn's post and cord, the engineer's toolbox
 # with his lunch box, the telescope (it looks at the photo slot `look`).

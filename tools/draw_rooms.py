@@ -1380,7 +1380,7 @@ def restroom(width):
     """The restrooms by the Chapel, deck 12 (the user, 2026-11-24: "entreable to a small restroom cabin, not too wide",
     between the checkpoint's crew door and the glass doors; 124 px, its door 70 in): tiles to waist height, at the forward
     wall a tall mirror where she fixes her hair (`mirror`, as in her crew cabin), a washbasin in a stone counter with a
-    small plant and a print over it, a hand dryer on the wall that E switches on (`sec_dryer`), a bin; aft of the door a
+    small plant and a print over it, a hand dryer on the wall (nothing to do with it, the user, 2026-12-05), a bin; aft of the door a
     stall, shut, its lock red (someone hums in it: the soundscape's `PLACES`)."""
     TILE, GROUT, PAINT = "#f4f4ee", "#c7cfcc", "#dfe6e2"
     R = Room(width, PAINT, "#cdd6d2", ceiling=WHITE, skirting=GREY, floor="#9babb2", fleck=SLATE, pitch=240)
@@ -1426,7 +1426,7 @@ def restroom(width):
     box(44, FLOOR - 64, 54, FLOOR - 52, WHITE, SLATE)
     r(46, FLOOR - 61, 52, FLOOR - 60, PALE)
     box(47, FLOOR - 52, 51, FLOOR - 49, GREY, SLATE)
-    R.full.append((43, FLOOR - 65, 55, FLOOR - 48))
+    # (Washed with the room since 2026-12-05: nothing E does to it, the user's "not interactable, as we planned".)
     box(48, FLOOR - 11, 54, FLOOR - 1, GREY, SLATE)
     r(48, FLOOR - 11, 54, FLOOR - 10, SLATE)
     # Its door (the corridor's own, from inside).

@@ -414,7 +414,7 @@ All seven armchairs are seats she reads in, in full colours; they turned out to 
 she sits in each facing us (her new clip), not side-on as below.
 
 Asked in the Refinement session's audit of the background props' wash (the user: "Make all three chairs
-interactable ... she can sit in either of them"). Today one red reading chair is hers (`sec_chair`,
+interactable ... she can sit in either of them"). Today one red reading chair is hers (`chair`, `sec_chair` until 2026-12-05,
 `src/world/library.js`: the game's own `reading-chair` and `floor-lamp`, in full colours) and the four
 beside the two reading tables are the map's background (`around(6, m, "reading-table-bg",
 "reading-chair-bg")` in `tools/build_ship_map.py`), washed, so one chair of three read differently.

@@ -876,7 +876,7 @@ export const topdeck = {
         const scope = s.add.image(F.telescopeX, top, 'shipart', 'telescope').setOrigin(0.5, 1).setFlipX(true).setDepth(D.exterior + 0.08);
         w.add([post, this.cordRope, this.cordHandle, box, scope]);
         // (Its rope and handle are its pictures: they pulse where E would pull, as everything she can use does.)
-        w.things.push({ id: 'sec_horn', x: this.cordAt.x, y: top, route: 'inside', items: [this.cordRope, this.cordHandle], reach: 20, interact: () => this.horn() });
+        w.things.push({ id: 'horn_cord', x: this.cordAt.x, y: top, route: 'inside', items: [this.cordRope, this.cordHandle], reach: 20, interact: () => this.horn() });
         w.things.push({ id: 'sec_telescope', x: F.telescopeX, y: top, route: 'inside', items: [], reach: 18, interact: () => this.telescope() });
 
         // Bumbot on the horn's top bar, out of reach, against the sky (population:
@@ -1225,7 +1225,7 @@ export const topdeck = {
             }));
             s.pose('stand');
             sfx.at(rim.x, rim.y).swish();
-            if (!w.save.seen.includes('sec_court')) sfx.secret();
+            w.secretFound('sec_court');
             w.sparkle(rim.x, rim.y + 6, 0xfbff86);
             await w.tween({ targets: ball, y: C.y - 5, duration: 330, ease: 'Quad.easeIn' });
             sfx.at(ball.x, C.y).bounce();
@@ -1233,10 +1233,6 @@ export const topdeck = {
             await w.tween({ targets: ball, y: C.y - 5, x: ball.x - dir * 20, duration: 220, ease: 'Quad.easeIn' });
             sfx.at(ball.x, C.y).bounce();
             await w.tween({ targets: ball, x: C.ballX, angle: 0, duration: 700, ease: 'Sine.easeOut' });
-            if (!w.save.seen.includes('sec_court')) {
-                w.save.seen.push('sec_court');
-                writeSave(w.save);
-            }
             this.shooting = false;
         });
         return true;
@@ -1283,8 +1279,7 @@ export const topdeck = {
             await w.tween({ targets: s.fade, alpha: 0, duration: 250 });
             // It swings along the balconies to the frame.
             await new Promise(resolve => cam.pan(look.x, look.y - 10, 1300, 'Sine.easeInOut', true, (_, k) => { if (k === 1) resolve(); }));
-            if (w.save.seen.includes('sec_telescope')) sfx.sparkle();
-            else sfx.secret();
+            if (!w.secretFound('sec_telescope')) sfx.sparkle();
             await w.wait(1900);
             await w.tween({ targets: s.fade, alpha: 1, duration: 200 });
             glint.destroy();
@@ -1296,10 +1291,6 @@ export const topdeck = {
             cam.centerOn(her.x, her.y - HALF);
             s.pose('stand');
             await w.tween({ targets: s.fade, alpha: 0, duration: 250 });
-            if (!w.save.seen.includes('sec_telescope')) {
-                w.save.seen.push('sec_telescope');
-                writeSave(w.save);
-            }
         });
         return true;
     },

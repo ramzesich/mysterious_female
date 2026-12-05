@@ -593,6 +593,7 @@ export const bow = {
             confetti.remove();
             await w.wait(700);
             this.P.setFlag('ceremony');
+            w.secretFound('sec_ceremony');
             const slot = w.things.find(t => t.id === 'slot_chapel');
             if (slot) w.sparkle(slot.x, slot.y - (slot.dy ?? 60));
             if (slot) sfx.at(slot.x, slot.y).sparkle();
@@ -637,11 +638,7 @@ export const bow = {
             await w.wait(2500);
             notes.remove();
             s.pose('stand');
-            if (!w.save.seen.includes('sec_piano')) {
-                sfx.secret();
-                w.save.seen.push('sec_piano');
-                writeSave(w.save);
-            }
+            w.secretFound('sec_piano');
             this.playing = false;
         });
         return true;
@@ -670,11 +667,7 @@ export const bow = {
             her.body.enable = true;
             her.body.reset(her.x, her.y);
             her.body.setVelocity(-60, 40);
-            if (!w.save.seen.includes('sec_slide')) {
-                sfx.secret();
-                w.save.seen.push('sec_slide');
-                writeSave(w.save);
-            }
+            w.secretFound('sec_slide');
             this.sliding = false;
         });
         return true;
@@ -703,10 +696,7 @@ export const bow = {
             w.say('…', 900);
             await w.wait(900);
             s.pose('stand');
-            if (!w.save.seen.includes('sec_captain')) {
-                w.save.seen.push('sec_captain');
-                writeSave(w.save);
-            }
+            w.secretFound('sec_captain');
             this.knocking = false;
         });
         return true;
@@ -775,7 +765,7 @@ export const bow = {
                 await w.tween({ targets: this.nookWay, alpha: { from: 0, to: 1 }, duration: 700 });
             }
             w.sparkle(N.x, N.y - 30);
-            sfx.secret();
+            w.secretFound('sec_oddbook');            // (found as it opens the nook: the user, 2026-12-05)
             s.pose('stand');
             this.pulling = false;
             this.P.setFlag('nook');

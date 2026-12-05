@@ -4,7 +4,7 @@
 // tangerines, pickups, Bumbot's beats, switches, carts to push. The ship scene asks it what is at
 // her feet (E, ladders, the posts she climbs) and tells it what has happened (flags).
 
-import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE } from '../config.js';
+import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS } from '../config.js';
 import { parseLock } from '../progression.js';
 import { writeSave } from '../save.js';
 import { sfx } from '../sfx.js';
@@ -248,7 +248,7 @@ export class World {
             g.fillStyle(0x2e222f, 1).fillRect(0, 3, 24, 2).fillRect(8, 1, 9, 2).fillRect(6, 2, 2, 2).fillRect(17, 2, 2, 2);
             g.fillStyle(0x625565, 1).fillRect(9, 2, 7, 1);
         });
-        // The Art Gallery's painting of a black cat on its easel (`sec_cat_painting`).
+        // The Art Gallery's painting of a black cat on its easel (`prop_cat_painting`).
         make('easel-cat', 36, 61, g => {
             const ink = 0x2e222f, wood = 0x7a4528;
             g.fillStyle(wood, 1).fillRect(17, 0, 2, 8).fillRect(6, 40, 2, 21).fillRect(28, 40, 2, 21).fillRect(17, 40, 2, 16).fillRect(4, 38, 28, 3);
@@ -1658,7 +1658,7 @@ export class World {
                             await this.wait(140);
                         }
                         sfx.chips();
-                        sfx.secret();
+                        this.secretFound(e.id);
                         this.progress.setFlag(e.flag);
                     });
                     return true;
@@ -1684,7 +1684,9 @@ export class World {
                 this.things.push({ ...e, items: img ? [img] : [], reach: e.stop ? e.stop + 4 : 16, interact: () => {
                     this.cut(async () => {
                         if (e.inroom) s.player.setFlipX(e.x < s.player.x);
-                        if (!this.save.seen.includes(e.id)) sfx.secret();
+                        // (A picture has no chime: E opens it the same every time, the user, 2026-12-05; still
+                        // recorded, for the win screen's Pictures row. The engraving is a secret: its chime, once.)
+                        this.secretFound(e.id);
                         await this.library.panel(e.view ?? `photo-${e.id}`);
                         if (!this.save.seen.includes(e.id)) {
                             this.save.seen.push(e.id);
@@ -1974,7 +1976,7 @@ export class World {
             // Its desk (the cabin picture's columns 92 to 128): E there shows it close, her things and his on it as she
             // finds them (the user, 2026-11-22: the room has no space for the eight at the game's size).
             // (Any time she is in the cabin, whatever the story's moment, Bumbot in her arms too: `look`; the user.)
-            if (own) this.things.push({ id: 'sec_desk', x: own.door - 59 + 110, y: own.floor, route: 'cabin', items: [], reach: 16, look: true,
+            if (own) this.things.push({ id: 'desk', x: own.door - 59 + 110, y: own.floor, route: 'cabin', items: [], reach: 16, look: true,
                 interact: () => this.seenClose('desk') });
             // The laundry chute's hatch, low in the wall by the door (drawn in the room's picture):
             // E, and down she goes to the laundry on deck 4 (population: `scn_chute`).
@@ -2498,11 +2500,21 @@ export class World {
         then?.();
     }
 
+    // A secret completed (the user's list, 2026-12-05: `SECRETS` in src/config.js, docs/plan-secrets.md): the chime the
+    // first time, recorded in the save (the win screen counts it). Anything not on the list is no secret: nothing. Every
+    // secret goes through here, so none chimes or records otherwise. True the first time.
+    secretFound(id) {
+        if (!SECRETS.includes(id) || this.save.seen.includes(id)) return false;
+        sfx.secret();
+        this.save.seen.push(id);
+        writeSave(this.save);
+        return true;
+    }
+
     // One of her quirks: she turns to the thing and does her bit; any key after a moment ends it.
     quirk(thing) {
         const s = this.scene, p = s.player;
         if (thing.gag === 'bed') return this.peekBed(thing);
-        if (thing.gag === 'dryer') return this.dryer(thing);
         if (thing.gag === 'stall') return this.stallKnock(thing);
         if (this.carry || !s.anims.exists(`her-${thing.clip}`)) return false;
         if (thing.clip === 'dance' && this.progress.has('table') && s.textures.exists('couple-dance')) return this.coupleDance(thing);
@@ -2535,11 +2547,7 @@ export class World {
                 if (dj) this.people.idle(dj);
             }
             s.pose('stand');
-            if (!this.save.seen.includes(thing.id)) {
-                sfx.secret();
-                this.save.seen.push(thing.id);
-                writeSave(this.save);
-            }
+            this.secretFound(thing.id);
         });
         return true;
     }
@@ -2660,11 +2668,7 @@ export class World {
             h.gone = true;
             h.state = 'idle';
             P.refresh();
-            if (!this.save.seen.includes(thing.id)) {
-                sfx.secret();
-                this.save.seen.push(thing.id);
-                writeSave(this.save);
-            }
+            this.secretFound(thing.id);
         });
         return true;
     }
@@ -2674,42 +2678,7 @@ export class World {
     // bed, seen through the door: cut to its opening (her head under the lintel at each bounce), washed
     // 30% toward the wall as the room is ("she's in the background"); out again, she straightens her
     // badge. Any key ends the bouncing.
-    // The restrooms' hand dryer (`sec_dryer`): its roar and warm air out of its nozzle (`nozzle` px up) for its `ms`; once
-    // at a time, and she is free the whole while.
-    dryer(thing) {
-        const s = this.scene, now = s.time.now;
-        if (now < (thing.runsUntil ?? 0)) return true;
-        thing.runsUntil = now + thing.ms;          // (not `until`: that is a thing's condition to go)
-        sfx.at(thing.x, thing.y).dryer(thing.ms / 1000);
-        // (Its warm air as the sauna's steam is drawn (src/world/bow.js's `Steam`), smaller: soft round puffs out of the
-        // nozzle, each drifting out to its own side as it falls and thinning; behind her, as the dryer is. The user,
-        // 2026-11-25: "using the steam from the sauna, just smaller circles, a bit dispersing".)
-        const top = thing.y - thing.nozzle, t0 = now, g = s.add.graphics().setDepth(s.DEPTH.player - 0.1);
-        this.add([g]);
-        const draw = (time) => {
-            const k = (time - t0) / thing.ms;
-            g.clear();
-            if (k >= 1 || s.route !== thing.route) {
-                s.events.off('update', draw);
-                g.destroy();
-                return;
-            }
-            const env = k < 0.12 ? k / 0.12 : k > 0.8 ? (1 - k) / 0.2 : 1;
-            for (let i = 0; i < 18; i++) {
-                const f = (i * 0.618 + (time - t0) / 650) % 1;          // how far down this puff is, 0 at the nozzle
-                const side = ((Math.sin(i * 12.9898 + 4.1) * 43758.5453) % 1 + 1) % 1 * 2 - 1;
-                const x = thing.x + side * Math.sqrt(f) * 22 + Math.sin(time / 180 + i * 1.3) * (1 + f * 2);
-                const y = top + 2 + f * 30;
-                const r = 1 + f * 2.5 + ((i * 7) % 2) * 0.5;
-                // (White and a steel grey: on the pale wall and tiles the sauna's white and pale green did not show.)
-                g.fillStyle(i % 2 ? 0xffffff : 0x9babb2, (0.95 - f * 0.7) * env).fillCircle(x, y, r);
-            }
-        };
-        s.events.on('update', draw);
-        return true;
-    }
-
-    // The restrooms' stall (`sec_stall`): she knocks at its shut door; from inside, an irritated "Occupied!" over its
+    // The restrooms' stall (`quirk_stall`, not a secret): she knocks at its shut door; from inside, an irritated "Occupied!" over its
     // top; then her embarrassed gag, the "Do Not Disturb" door's (23: her hands over her eyes, she tiptoes off), and her
     // checkpoint (the user, 2026-11-25).
     stallKnock(thing) {
@@ -2835,11 +2804,7 @@ export class World {
                 p.body.reset(p.x, floor);
                 s.pose('stand');
             }
-            if (!this.save.seen.includes(thing.id)) {
-                sfx.secret();
-                this.save.seen.push(thing.id);
-                writeSave(this.save);
-            }
+            this.secretFound(thing.id);
         });
         return true;
     }
@@ -3482,6 +3447,7 @@ export class World {
         if (t.hang) this.confetti(t.x, t.y - t.hang - 10, t.y);
         if (t.lowZone) this.low = this.low.filter(z => z !== t.lowZone);
         this.save.broken.push(t.id);
+        this.secretFound(t.id);                 // (the piñata, the galley's crate)
         t.items.forEach(i => i.destroy());
         t.items = [];
         t.zone.destroy();

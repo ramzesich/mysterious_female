@@ -5150,7 +5150,7 @@ def scenario_region6(b):
     wait(0.5)
     ok &= check(b.state()["mode"] == "scripted" and carrying(b) is None, "him away: a cone for herself, eaten where she stands", b.state())
     b.shot("region6-herself")
-    ok &= check(wait_js(b, f"{S}.mode === 'play'", 5) and "sec_cone" in save_list(b, "seen"), "and done")
+    ok &= check(wait_js(b, f"{S}.mode === 'play'", 5) and "sec_cone" not in save_list(b, "seen"), "and done (not a secret: nothing recorded)")
     b.eval(f"{S}.save.flags = {S}.save.flags.filter(f => f !== 'catch')")
     # The crates behind the service station.
     crates = js(b, f"{thing('haz_crates_11')}.x")
@@ -6411,7 +6411,7 @@ def scenario_region8__horn(b):
     hold_until(b, side, lambda s: abs(s["x"] - cord) < 8, 6)
     wait(0.5)
     hl = js(b, f"{S}.highlight.state()")
-    ok &= check(any("sec_horn" in q["key"] and len(q["parts"]) == 2 for q in hl), "at the cord its rope and handle pulse", hl)
+    ok &= check(any("horn_cord" in q["key"] and len(q["parts"]) == 2 for q in hl), "at the cord its rope and handle pulse", hl)
     # E in the air does nothing. (In a calm of the funnel's gusts with 2.5 s of it left: a hop in a blow carried her 30 to
     # 60 px past the cord, out of E's reach, whenever the page's load put her there in one; 2026-12-03.)
     wait_js(b, f"(G => {{ const g = G.def.gust, t = ({S}.time.now / 1000) % g.every; return t < g.every - g.blow - g.tell - 2.5; }})({W}.story.funnelGusts)", 9)
@@ -6785,7 +6785,7 @@ def scenario_region9(b):
     ok &= check(route(b) == "nook", "E in the doorway: the reading nook", route(b))
     ok &= check(b.eval(f"!!{W}.things.find(t => t.id === 'slot_nook')"), "a frame on its wall")
     # Its armchair: all fourteen to read again (the user, 2026-11-22).
-    chair = b.eval(f"(t => t && [t.x, t.y])({W}.things.find(t => t.id === 'sec_chair_nook'))")
+    chair = b.eval(f"(t => t && [t.x, t.y])({W}.things.find(t => t.id === 'chair_nook'))")
     b.teleport(chair[0], chair[1], "nook")
     wait(0.3)
     b.tap("e")
@@ -8969,14 +8969,17 @@ def scenario_highlight(b):
     ok &= check(bool(st) and st[0]["key"].startswith("door:") and b.eval(f"{H}.on.get('{st[0]['key']}').parts[0].o.texture.key") == "room-crewcabin"
                 and st[0]["parts"][0]["mode"] == "rest" and abs(st[0]["parts"][0]["k"] - 0.3) < 1e-6,
                 "inside her crew cabin: its door, in the room's picture, washed 30% like the room, pulses up", st)
-    # A muted piece (the ice swan): its full twin while she is there, its muted one again once she has gone.
-    x, y = thing("sec_swan")
+    # A muted piece (the Spinnaker's grand piano): its full twin while she is there, its muted one again once she has gone.
+    x, y = thing("sec_piano")
     st = at(x - 10, y)
-    ok &= check(bool(st) and st[0]["key"] == "thing:sec_swan" and st[0]["parts"][0]["mode"] == "muted" and st[0]["parts"][0]["frame"] == "ice-swan",
-                "at the ice swan: shown by its full twin, the wash pulsing off it", st)
+    ok &= check(bool(st) and st[0]["key"] == "thing:sec_piano" and st[0]["parts"][0]["mode"] == "muted" and st[0]["parts"][0]["frame"] == "grand-piano",
+                "at the grand piano: shown by its full twin, the wash pulsing off it", st)
     at(x - 160, y, settle=0.8)
-    ok &= check(b.eval(f"{H}.state()") == [] and b.eval(f"{H}.find(o => o.frame.name === 'ice-swan-w20').length") == 1,
+    ok &= check(b.eval(f"{H}.state()") == [] and b.eval(f"{H}.find(o => o.frame.name === 'grand-piano-w20').length") == 1,
                 "away from it: muted again, nothing left over", b.eval(f"{H}.state()"))
+    # The Four Seasons' ice swan is a background piece only (the user, 2026-12-05): nothing pulses at it.
+    st = at(exact_x(177.6) - 10, D5)
+    ok &= check(st == [], "at the ice swan: nothing to do, nothing pulses", st)
     # Only where E would act: the pool bar's mojito is region 8's, so before it nothing pulses there.
     x, y = thing("src_cocktail")
     at(x - 10, y)

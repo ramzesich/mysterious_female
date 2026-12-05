@@ -6899,3 +6899,34 @@ The user: "We're moving forward with the plan that the Design session added/exte
   go into totals". `totals.slots` in `tools/build_world.py` counts only the `slot_` ids: 5 (the lifeboat, La Cucina,
   deck 8's first balcony, the reading nook, the Chapel, whose picture is still to come: row 94, U2). The engraving plays as
   before. (The old one-line tally had the same fault.)
+
+### 2026-12-05: the secrets cleaned up (the Refinement session, `refine`)
+
+- The user marked every row of `docs/secrets-review.md` (26 things that were, or had been called, secrets): eighteen
+  are secrets, the rest not. "All the fixes, the cleanup, the numbers' update" and the documents now; what they marked for
+  refinement waits in `docs/plan-secrets.md` (after the ending's work).
+- **One mechanism:** `world.secretFound(id)` chimes the first time, records in `save.seen` and writes the save, only for
+  an id in `SECRETS` (`src/config.js`, now the eighteen). Every secret calls it at its completion: the dance, the
+  spotlight, the sea cabin, the court (at the score), the telescope, the piano, the slide, the captain's door (it had no
+  chime), the chess, the hot tub, the jackpot (it had only its flag), the piñata and the galley's crate (only "broken":
+  `breakThing`; the crate's id `haz_crate_galley` became `sec_crate_galley`), the odd book (at the nook's opening), the
+  cat photo (not working yet: refinement 21), the engraving (its chime back), the shower (`endShower`), the ceremony.
+- **Not secrets:** the ice swan (its E and her shiver gone: a background piece, nothing pulses at it), the cat
+  portrait's double-take (`quirk_cat_look`, the painting `prop_cat_painting`), the hand dryer (its E and `dryer()` gone;
+  the restroom's picture had no full-colour twin to drop), the occupied stall (`quirk_stall`), her own cone (no chime, no
+  record), the pantries' crates (never built: the documents only), the shaft's grilles (the documents only), the reading
+  chairs (`chair`, `chair_1` to `_6`, `chair_nook`). The horn's cord, the desk and the bed had `sec_` ids too: renamed
+  `horn_cord`, `desk`, `bed` (the user's choice).
+- **The stall's humming** (the user: "like someone humming a tune, not a flute"). A first try (the notes joined by glides,
+  still a filtered sawtooth) sounded "the same, or very similar" in the game; made again: a man's closed-mouth hum (a fifth
+  lower, a triangle and a sine under a sawtooth through a narrow peak near 300 Hz for the nasal murmur), one voice through
+  the whole phrase, each note scooped up into its pitch and swelling, a dip between notes but no gap, the notes of a tune's
+  uneven lengths (`STALL_TUNES`, `STALL_BEAT` in `src/sfx.js`, which `src/world/soundscape.js` now reads to draw each note
+  over the stall as it starts), a breath in through the nose first. Measured within bounds at the old loudness; the user
+  judges it on the soundboard.
+- The stall's "teleport" to the mirror: not reproduced (stepped and in real time, three knocks each, she tiptoes there
+  every time); dismissed (the user: "If you can't reproduce it, then let's dismiss the issue").
+- Documents: GAME_DESIGN.md §6.1.11 (the eighteen, the pictures, the not-secrets) and each region's "Secrets:" line;
+  `docs/population.md`'s rows; plan-the-rest's chair id.
+- Stepped: boot, lang, highlight, region2, region3, region5 to region9, finale, mishaps pass (47); `sound` in real time
+  passes. The rest not run.

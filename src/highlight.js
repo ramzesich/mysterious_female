@@ -64,9 +64,9 @@ const FIGURES = /^(people|bumbot|her|court|reading|drill|gags|towels)/;
 // it stood on, gone with near-catch 1's remake, 2026-11-24. The user: "the tray is a pickable object, it should pulsate".)
 const PIECES = {
     src_icecream: 'ice-cream-machine', src_coffee: 'coffee-station', src_cocktail: 'pool-bar',
-    sec_swan: 'ice-swan', sec_jackpot: 'slot-pair', sec_hottub: 'hot-tub', sec_slide: 'kids-slide', sec_piano: 'grand-piano',
+    sec_jackpot: 'slot-pair', sec_hottub: 'hot-tub', sec_slide: 'kids-slide', sec_piano: 'grand-piano',
     sec_captain: 'door-cabin', sec_telescope: 'telescope', sec_chess: 'chess-pawn', sec_peek_sea: 'peek-sea',
-    sec_oddbook: 'bookcase', sec_chair: 'reading-chair', hatch_pool: ['pool-hatch-shut', 'pool-hatch-back'],
+    sec_oddbook: 'bookcase', chair: 'reading-chair', hatch_pool: ['pool-hatch-shut', 'pool-hatch-back'],
 };
 // Things drawn into a room's picture: the room's picture, a box [x, y, w, h] in it a px wider than the thing all
 // round but at its foot (the wall round it is found from the box's edge: `boxPicture`), and whether the thing is
@@ -80,18 +80,17 @@ const IN_ROOM = {
     // should pulse. Without the trash bin, without the TV, without the desk's other parts"): by the shapes
     // tools/draw_cabin.py draws it with (`keep`, its own px), the bin standing in it cut out (`cut`), the phone and
     // the programme on its top left out (above its top's row).
-    sec_desk: { key: 'cabin-8206', box: [92, 88, 37, 36], full: false,
+    desk: { key: 'cabin-8206', box: [92, 88, 37, 36], full: false,
         keep: [[92, 88, 128, 92], [94, 93, 126, 123]], cut: [[105, 104, 119, 123]] },
     // Her bed (ShipScene's CABIN.bed) by its shapes, tools/draw_cabin.py's: the mattress and its sheets, the two pillows
     // (the top left corner of the front one, rounded, is the sofa's). The sofa behind it pulsed with it once the room was
     // redecorated (the user, 2026-11-25: "the sofa is pulsing, where only the bed has to").
-    sec_bed: { key: 'cabin-8206', box: [137, 57, 101, 71], full: false,
+    bed: { key: 'cabin-8206', box: [137, 57, 101, 71], full: false,
         keep: [[138, 96, 236, 127], [212, 86, 236, 99], [200, 90, 222, 100]], cut: [[200, 90, 201, 91]] },
     chute: { key: 'linen-room', box: [112, 82, 35, 37], full: true },           // tools/draw_linen.py: the chute's hatch (kept)
     // The restrooms by the Chapel (tools/draw_rooms.py's `restroom`, the user, 2026-11-24): its mirror, as her crew
-    // cabin's, and its hand dryer (`sec_dryer`).
+    // cabin's. (Its hand dryer pulsed too until 2026-12-05: no longer interactable, the user.)
     'mirror:restroom': { key: 'room-restroom', box: [4, 52, 19, 57], full: true, depth: 0.4 },   // (18 px lower, 2026-11-25)
-    sec_dryer: { key: 'room-restroom', box: [43, 62, 13, 19], full: true },
     // The lighting catwalk's railing at its far end, the words scratched into it (tools/draw_rooms.py's `rail_end`, the
     // user, 2026-12-02): its last stretch of handrail and its end post, by their shapes.
     sec_engraving: { key: 'room-lighting', box: [446, 90, 34, 37], full: false,
@@ -204,7 +203,7 @@ export class Highlight {
             const o = this.piece(tg.piece.name, tg.piece.x, tg.piece.y, 40);
             if (o) add(o);
         } else if (tg.thing) {
-            const t = tg.thing, name = PIECES[t.id] ?? (t.id.startsWith('sec_chair_') ? 'reading-chair' : null)
+            const t = tg.thing, name = PIECES[t.id] ?? (t.id.startsWith('chair_') ? 'reading-chair' : null)
                 ?? (t.id.startsWith('haz_dnd') ? 'door-cabin-dnd' : null);
             if (name) {
                 // (A thing with a picture for each of its states names them all: the first one showing.)
