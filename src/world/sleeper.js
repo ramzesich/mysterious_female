@@ -22,9 +22,11 @@ import { PLAYER, SLEEP as S, CRY } from '../config.js';
 import { sfx } from '../sfx.js';
 
 const JAMB = 195;              // (the cabin's door's right edge, room px: he comes in from behind it)
-const ENTER = 204;             // (his axis as he starts in, room px)
+const ENTER = 214;             // (his axis as he starts in, room px: his front, 19 px ahead of it, at the jamb as the door opens)
 const BED = 113;               // (his axis where his lying down starts, room px)
 const NIGHT = 15;
+const ROOM_TOP = 128;
+const CORRIDOR_DOOR_K = 0.35, CORRIDOR_WALL = 0xe9dfcc;   // (src/highlight.js's `-bg`, WALL)          // (a room's picture stands with its row 128 on the floor: world.js `ROOM.height`)
 const KNOCK = 70;             // (px a second: a hop that meets him knocks her back, as the walkers' do)              // (the clock's middle on the nightstand, room px, its foot 30 px over the floor)
 
 export class Sleeper {
@@ -41,11 +43,11 @@ export class Sleeper {
                                     owned: true, dy: S.dy });
         const q = this.p;
         if (q) q.touch = null;
-        // His lying down, a picture of the room's size (washed with him: one of his pictures).
+        // His lying down, 160 x 96 in the room's px, its top the room's row 40 (washed with him: one of his pictures).
         const floor = def.y;
-        this.lie = s.add.sprite(def.roomX0, floor - 104, 'sleeper-lie', 0).setOrigin(0, 0).setDepth(D.exterior + 0.135).setVisible(false);
+        this.lie = s.add.sprite(def.roomX0, floor - ROOM_TOP + 40, 'sleeper-lie', 0).setOrigin(0, 0).setDepth(D.exterior + 0.135).setVisible(false);
         // The cabin's door swinging (over the room's picture, which has it ajar), the corridor's door and its leaf.
-        this.cdoor = s.add.sprite(def.roomX0 + 167, floor - 144 + 48 - 6, 'sleeper-cdoor', 0).setOrigin(0, 0)
+        this.cdoor = s.add.sprite(def.roomX0 + 167, floor - ROOM_TOP + 48 - 6, 'sleeper-cdoor', 0).setOrigin(0, 0)
             .setDepth(D.exterior + 0.125).setVisible(false);
         this.corr = s.add.sprite(def.door - 17, floor, 'sleeper-corr', 0).setOrigin(0, 1).setDepth(D.props + 0.001).setVisible(false);
         this.leaf = s.add.sprite(def.door - 17, floor, 'sleeper-leaf', 0).setOrigin(0, 1).setDepth(D.props + 0.06).setVisible(false);
@@ -56,6 +58,17 @@ export class Sleeper {
             .setVisible(false);
         this.rings = s.add.graphics().setDepth(D.exterior + 0.131);
         world.add([this.lie, this.cdoor, this.corr, this.leaf, this.pillows, this.clock, this.rings]);
+        // (His corridor door swinging is washed as the game washes it at rest, a copy filled with the wall's colour over it:
+        // 35% toward the corridor wall, as the cabin doors beside it. The cabin's door needs none: the game's own wash of
+        // the room's door, a picture over its box, stays over the frames that swing there.)
+        this.washes = [[this.corr, CORRIDOR_DOOR_K, CORRIDOR_WALL],
+                       [this.leaf, CORRIDOR_DOOR_K, CORRIDOR_WALL]].map(([o, k, wall]) => {
+            const c = s.add.sprite(o.x, o.y, o.texture.key, 0).setOrigin(o.originX, o.originY).setDepth(o.depth + 0.0005)
+                .setTintMode(Phaser.TintModes.FILL).setAlpha(k).setVisible(false);
+            if (wall !== null) c.setTint(wall);
+            world.add([c]);
+            return { o, c, wall };
+        });
         if (q) q.items.push(this.lie);
         world.things.push({ id: 'sleep_clock', x: def.roomX0 + NIGHT, y: floor, route: def.room, items: [this.clock], reach: 16,
                             interact: () => this.alarm() });
@@ -89,7 +102,8 @@ export class Sleeper {
     show(clip, k, flip) {
         const q = this.p, fs = q.meta.anims[clip], a = S.win[clip];
         q.sprite.anims.stop();
-        q.sprite.setFrame(fs[Math.max(0, Math.min(fs.length - 1, k))]).setFlipX(flip);
+        // (Turned by a scale of -1, not flipX: Phaser 4 crops a flipped picture wrong, and he is cut at his doors' jambs.)
+        q.sprite.setFrame(fs[Math.max(0, Math.min(fs.length - 1, k))]).setFlipX(false).setScale(flip ? -1 : 1, 1);
         q.sprite.x = this.b + (flip ? 8 - a : a - 8);
         q.sprite.y = this.def.y - S.dy;
         q.x = this.b;
@@ -99,9 +113,13 @@ export class Sleeper {
     // Hidden past `right` (world px): behind a door's jamb, in the doorway.
     cutRight(right) {
         const sp = this.p.sprite, fw = sp.frame.width, fh = sp.frame.height;
-        const left = sp.x - fw * sp.originX;
-        const b = Math.max(0, Math.min(fw, right - left));
-        sp.setCrop(sp.flipX ? fw - b : 0, 0, b, fh);
+        if (sp.scaleX < 0) {
+            // (Turned: frame column j is drawn at x + 39 - j.)
+            const j = Math.max(0, Math.min(fw, Math.round(sp.x + 39 - right)));
+            sp.setCrop(j, 0, fw - j, fh);
+        } else {
+            sp.setCrop(0, 0, Math.max(0, Math.min(fw, Math.round(right - sp.x + 40))), fh);
+        }
     }
 
     // (Walking his round, just ahead of a ride going `dir` at x: it ends there, `Trays.ride`, as at the technician.)
@@ -193,7 +211,7 @@ export class Sleeper {
             const k = this.state === 'lie' ? Math.floor(t * S.lieFps) : 10;
             if (this.state === 'lie' && k >= 10) this.go('sleep');
             sp.setVisible(false);
-            this.lie.setFrame(Math.min(10, k)).setY(d.y - 104 + this.dropOf(k)).setVisible(s.route === d.room);
+            this.lie.setFrame(Math.min(10, k)).setY(d.y - ROOM_TOP + 40 + this.dropOf(k)).setVisible(s.route === d.room);
             // (Asleep while she is in his cabin; out again `outMs` after she has left it.)
             if (this.state === 'sleep') {
                 if (s.route === d.room) this.leftAt = null;
@@ -224,6 +242,9 @@ export class Sleeper {
         q.leg = this.state;
         this.ring(time);
         this.clock.setVisible(s.route === d.room);
+        for (const w of this.washes) {
+            w.c.setFrame(w.o.frame.name).setVisible(w.o.visible);
+        }
         if (blocking) this.hold(time);
     }
 
