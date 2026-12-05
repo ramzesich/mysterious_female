@@ -6728,6 +6728,107 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Rolling he bumps her as the housekeeper does, by his motion (`techroll`); at his stops he is washed and passable.
   About 80 generations.
 
+## The way home: the greeters out, the tip's wall, the forward lobby closed (2026-12-03, branch `refine`, in progress)
+
+- `refine` brought up to `main` (546885ba, 83 the cafe technician; a fast-forward). The ending recorded for the user
+  as it is, in GIFs from the running game (real keys, the stepped clock, the renderer's snapshot): the hatch and the
+  sunset, the glide, the catch, the way home (first with the tests' teleport from deck 7 to deck 8; then whole: off
+  the mooring deck, deck 7, the forward stairs, deck 8's corridor; deck 8's one-way door at 74 m opened by hand, as the
+  shaft opens it in play), the cabin and the win screen. The green card's place in those recordings was the tests'
+  save giving `hk` twice (the region helpers hand it while the steward's toss is under way; a second flight lands half
+  a card off): the user, "ignore the card on your recordings".
+- 1, the user: "remove all of the greeting people from there. They return to their normal placements": `amb_home_*`
+  out, `updateWelcome` out, the steward, the stage manager, the engineer and the planner no longer away that evening.
+  Their clap, thanks and wave clips stay in the sheets, unplayed.
+- 2, the user: "check where she can actually go to with Bumbot on her". Probed in the game holding him: every room's
+  door both ways (22 rooms), the lifeboat (a trap if reached: no ladder with him; reached only by the walkway's ladders),
+  both pools (put back where she came from), the guest balconies from their cabins (no drop), the posts (no climb):
+  decks 4 to 12 open, no dead end, nothing pointing home.
+- The user: a way with as few obstacles as possible. A stairway from the mooring deck to deck 8's terrace was turned
+  down ("visually that wouldn't make sense"). The forward lobby is the first way up or down from the mooring deck;
+  closing it on both decks is enough (measured: deck 7's stairs' foot 79.0 m, the lift called from 79.71 to 80.29 m,
+  the aft doors at 82 m; deck 8's stairs step off and up at 75.33 m).
+- The tip: a jump past it with him was the overboard scare and her last checkpoint, him in her arms. The user: "place
+  an invisible wall at the forward rail at the tip ... only when she is holding Bumbot". Built: `tipWall` in
+  `src/world/finale.js` at the rail's inner face (`rail` 1.0 m in `FINALE["mooring"]`, `railX`), its collider live only
+  while `holding`. `finale` checks it.
+- The four blocks, proposed; the user: "2. Simplify. She just cannot get down the stairs (only when holding Bumbot in
+  her hands). No need for anything placed there. Others approved". 2 built: `downShut` (`stairs-forward-6-7`) in the
+  finale's home data, refused in `tryStairs`; `finale` checks down refused, up taken.
+- 1, 3, 4 placed for the preview only (`eve_*` in `tools/population.py`: the four wedding guests at deck 7's lift, the
+  Chapel's `amb_cer_a`..`d` away that evening; deck 8's rope with its ART AUCTION card and the easel; the photographer
+  and the lady on deck 8's stairs up). Not solid yet, the flight not yet blocked. Fixed before showing: the rope, its
+  card and the crates stood behind the lift's door (drawn over them), moved clear; the card behind its posts, a sign's
+  `front` option in `src/world/world.js`; the last guest off the lobby's aft wall. The code-drawn `crate-big` (the old
+  auction's) has an orange label that reads as a tangerine: two art crates generated (10 generations,
+  `assets/source/things/tries/art-crates/`), shown in place, the choice the user's (not made).
+- Tests: `finale` (alone, twice), `boot`, `region4`, `region9`, `stairs` pass. Under four browsers at once `finale`
+  failed once at "a gust carries her aft in the air" (3 px of 12): the check waits for a gust's `blow` and may catch
+  its last moment (the blow is the last 1.1 s of each 4 s on the game's clock, whose phase at the takeover depends on
+  the page's load). The test's, not this round's; offered (wait for a gust's tell, then its blow), not changed.
+- Next: the user's choice of crates; then the blocks made solid (the guests bounce her, the rope and crates a wall, the
+  flight up from deck 8 blocked), their checks in `finale`, a recording of the way home, the user's play.
+
+## The way home, finished (2026-12-03, branch `refine`)
+
+- The crates: the user, "Let's generate something appropriate". Three art-auction looks generated (15 generations,
+  `assets/source/things/tries/auction/`, `create_image_pro_flash` styled on the game's easel), shown in place; the user:
+  "2. But keep all of them saved, just in case": the gallery cart (`thing:auction-cart`, own colours, in the things atlas;
+  the atlas rebuilt and compared frame by frame, only the cart new); the easel out (no room beside it).
+- The blocks made to hold, only while she holds him: walls at their forward faces (`walls` in the finale's home data:
+  deck 7's at 79.45 m, 5 px short of the first guest; deck 8's at 78.45 m, 8 px short of the rope's card, where her
+  picture had stood in the rope), deck 8's card lit when met (`blockedBy`; no shrug with him), deck 8's stairs up refused
+  (`upShut`). `finale` checks each, and that her corridor stays open (deck 8's one-way door opened by hand as the shaft
+  opens it in play).
+- The user's play, two screenshots: deck 7, "Fix the layering here" (the lift's frame, DEPTH.props + 0.1, drew over the
+  guests: their `layer: "ahead"`, props + 0.15) and "They are obstacles, they don't have to be washed out" (the wall beside
+  them is what stops her: `in_way` puts them in full colour); deck 8, "their wash is too strong anyway" (deck 8's 35%, not
+  the evening): four strengths in the running game, the user's "50% of it" (`wash_by`), and the birthday girl the same
+  ("Her wash has to be tuned"), all game.
+- The sea cabin's door at 56 m on deck 8 shut while she holds him (`shut_holding`; the corridor's own shut door).
+- Tests: `finale`, `boot`, `stairs`, `lift`, `region5`, `region9`, `deliveries`, `highlight` pass. The recording
+  `home-blocks.gif` walks the whole way meeting each block. Approved: "Great, approved!" Not merged into main.
+
+## The sea cabin moved to deck 10, in a cabin door's frame (2026-12-03, branch `refine`)
+
+- The user: "I wish to move this enterable cabin where she bounces to some other deck. Here it is very close to our own
+  cabin 8206. Maybe, deck 5, aft?" Deck 5's aft half has no cabins (shore excursions to the Seven Seas: a strip shown);
+  the corridor measure's emptiest cabin corridors offered; the user: "Deck 9 or 10: we have to consult the plan". The
+  plan (`docs/plan-the-rest.md`, the third round's rows 51, 63, 25/64, 65, 66, S) and the built things laid side by
+  side; three free spots shown as strips (deck 10 139.6 m, deck 9 155.6 m, deck 9 227.6 m); rendered in place at deck 9
+  and deck 10; the user: "Deck 10".
+- And: "if we're moving the cabin, then the one on the deck 8 is just shut always. The rule about her with Bumbot
+  regarding the cabin should be removed": `shutHolding`/`shut_holding` and their `finale` checks out; deck 8's 56 m slot
+  is the corridor's own shut door again.
+- "let's give it a normal door frame, as the other doors have": `peek-sea` drawn on the washed cabin door's own frame
+  (`door-cabin-bg`, kept pixel for pixel, its opening x 5 to 28, y 5 to 73), the room in it 1 px left of where it stood,
+  its leaf against the jamb in the door's washed tones; her cut while she bounces matched to the new opening (columns 8
+  to 28 from row 5; it had been the old box's, 7 to 31 from row 2).
+- `region5`'s sea-cabin checks go to deck 10. `region5`, `region7`, `finale`, `boot`, `highlight` pass; overlaps none.
+  Approved ("Approved").
+- Not changed (the Implementation session's document): the plan's row 52 names "the sea-view cabin's door at 55.3 m"
+  beside deck 8's conga line; that door is now a shut one.
+
+## Deck 10's veil, the sea cabin's wash, the alarm button's red pixels (2026-12-03, branch `refine`)
+
+- The user: on deck 10 the deck above showed its outside through the dim; "not show what's above deck 10 at all. Just
+  for the deck 10. Dim, fading into black or something like that". Three drawn in the running game (a 24 px fade, a 64 px
+  fade, solid): only about 35 px of deck 11 is ever on screen over deck 10's ceiling, so the fades left the loungers' legs
+  showing. Built with a soft edge first; the user: "let's try solid the way you showed me on the screenshot": `DECK_VEIL`
+  (`decks: [10]`, no fade), a veil drawn with the decks' dim, shown while she is on deck 10 with all of her under its edge,
+  never while a look-out opens a deck. Up the bridge's hatch it went at once as her head passed; the user: "transition
+  from the black more gradually": it lifts by her height on the ladder (`climb` 64 px), gone as her head reaches the edge.
+- Her wash while she bounces in the sea cabin: the room's 30% "too strong"; five strengths shot; the user's "15".
+- The alarm station's pressed button (`station-down.png`) had red pixels at its corners: `tools/build_bridge.py`
+  cleared the raised dome's box 4 rows deep and drew it 4 px lower, leaving the dome's widest row's ends; the row is
+  cleared too now. The builder reproduced every committed picture before the change; only `station-down.png` differs.
+- Tests: `region5`, `region6`, `region9`, `finale`, `boot`, the look-outs pass. Approved: "All approved".
+- Merged to `main` and pushed on the user's word ("Let's carefully merge to main and push"): a fast-forward to `ca05a141`
+  (`main` had nothing new since `546885ba`), with region 7's stale secret line mended first (the user: "Let's update that
+  too"). Before it: the builders reproduce the tree; `boot`, `finale`, `region4` to `region7`, `region9`, `stairs`, `lift`,
+  `deliveries`, `highlight` pass, but for `finale`'s gust check under four browsers (8 px of 12), which passes alone twice:
+  the check's own timing, offered, not changed.
+
 ## 84: the jammed printer (2026-12-03, branch `fill-ship`)
 
 - The plan's toner cloud across her lane is not built: the user's own sequence instead. The printer jams 1.5 s before

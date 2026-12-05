@@ -564,12 +564,10 @@ PEOPLE = {
     # (He is all in black: in front of the red curtain's leg, where he shows; at 245 m he stood in the
     # drum kit, black on the dark stage. The user, 2026-11-19: he and the swinging light change places,
     # he to the stage's aft curtain, facing it.)
-    # (Each of those who clap her home is away from their own place while they stand outside 8206, the evening of the
-    # catch till she is home; back after: never in two places, the user, 2026-11-23.)
     # (Near-catch 3 remade, 2026-11-24, the user: "switch places: the stage manager and the dancers": he between
     # Bumbot's spot and the dancers, turned to them, his back to the cat until the scene; they at the aft curtain.
     # After it he faces the hole: the Story turns him, `stageAfter`.)
-    "npc_stagemanager": dict(at=(6, 248.5), who="stagemanager", face=1, idle="idle", until="flag:catch&!flag:home",
+    "npc_stagemanager": dict(at=(6, 248.5), who="stagemanager", face=1, idle="idle",
                              bubble=("pills", "flag:bb3", "card:ent", 4)),
     "amb_dancer_her": dict(at=(6, 249.3333), who="dancer_her", face=1, idle="dance", until="flag:bb3"),
     "amb_dancer_him": dict(at=(6, 250.25), who="dancer_him", face=-1, idle="dance", until="flag:bb3"),
@@ -584,7 +582,7 @@ PEOPLE = {
     # Region 4 (Housekeeping). The steward at his jammed cart (the story moves him with it), the
     # honeymooners at their door, the bedmaker in the cabin being cleaned; strollers on the atrium's
     # walks; the security officer in the laundry, waiting for his uniform.
-    "npc_steward": dict(at=(9, 186.0), who="steward", face=-1, idle="tug", until="flag:catch&!flag:home",
+    "npc_steward": dict(at=(9, 186.0), who="steward", face=-1, idle="tug",
                         bubble=("cart", "!flag:cart_free", None, 4)),
     "npc_bride": dict(at=(9, 135.0), who="bride", face=-1, idle="idle", until="flag:photo",
                       bubble=("camera", None, "flag:photo", 3)),
@@ -595,7 +593,9 @@ PEOPLE = {
     "amb_domeman": dict(at=(10, 86.6), who="domeman", face=1, idle="idle", layer="back"),
     "riv_laundry": dict(at=("laundry", 124), who="rival_towel", face=1, after="region:4", until="region:6"),
     # Region 5 (deck 8 forward, "calm, hers"): the birthday girl at the door with the balloons.
-    "amb_birthday": dict(at=(8, 71.95), who="partygirl", face=-1, idle="dance", layer="back"),
+    # (Half her corridor's wash, its 35% too strong on her: the user, 2026-12-03, "Her wash has to be tuned", as the
+    # photographer's and the lady's on the way home.)
+    "amb_birthday": dict(at=(8, 71.95), who="partygirl", face=-1, idle="dance", layer="back", wash_by=0.5),
     # Region 6 (Lido, deck 11). The gym's two; the kid with the water pistol, in the hot tub until
     # Bumbot's beat and on the aft pool deck after (the story moves him: src/world/lido.js); the
     # security officer on his knees at a lounger; Topsiders' barman; the painter and the fans on the
@@ -675,7 +675,7 @@ PEOPLE = {
                          bubble=("coffee", None, "flag:engineer", 4)),
     # (He stays at his door once he has had his coffee: the user, 2026-11-27, the horn's scene remade, "Remove the
     # engineer from there". He stood by the cord with a cloud of a horn, and read on the top after it.)
-    "npc_engineer_break": dict(at=(12, 166.2), who="engineer", face=1, idle="idle", after="flag:engineer", until="flag:catch&!flag:home"),
+    "npc_engineer_break": dict(at=(12, 166.2), who="engineer", face=1, idle="idle", after="flag:engineer"),
     "amb_cagneys_her": dict(at=(12, 169.4), who="cagneys_pearl", face=1, layer="back"),
     "amb_cagneys_him": dict(at=(12, 170.6), who="cagneys_tweed", face=-1, layer="back"),
     # (His cloud shows a tangerine once she is near, until he has one: the tin of sardines is his for it, 7.)
@@ -711,13 +711,13 @@ PEOPLE = {
     "amb_wed_b": dict(at=(12, 78.3), who="wed_guest_b", face=1, until="flag:wedding"),
     "amb_wed_c": dict(at=(12, 77.2), who="wed_guest_c", face=-1, until="flag:wedding"),
     "amb_wed_d": dict(at=(12, 76.4), who="wed_guest_d", face=1, until="flag:wedding"),
-    "amb_cer_planner": dict(at=("chapel", 88), who="planner", face=1, idle="idle", after="flag:wedding", until="flag:catch&!flag:home"),
-    "amb_cer_a": dict(at=("chapel", 108), who="wed_guest_a", face=1, after="flag:wedding"),
-    "amb_cer_b": dict(at=("chapel", 128), who="wed_guest_b", face=1, after="flag:wedding"),
-    "amb_cer_c": dict(at=("chapel", 148), who="wed_guest_c", face=1, after="flag:wedding"),
+    "amb_cer_planner": dict(at=("chapel", 88), who="planner", face=1, idle="idle", after="flag:wedding"),
+    "amb_cer_a": dict(at=("chapel", 108), who="wed_guest_a", face=1, after="flag:wedding", until="flag:catch&!flag:home"),
+    "amb_cer_b": dict(at=("chapel", 128), who="wed_guest_b", face=1, after="flag:wedding", until="flag:catch&!flag:home"),
+    "amb_cer_c": dict(at=("chapel", 148), who="wed_guest_c", face=1, after="flag:wedding", until="flag:catch&!flag:home"),
     "amb_cer_groom": dict(at=("chapel", 192), who="wed_groom", face=1, after="flag:wedding"),
     "amb_cer_bride": dict(at=("chapel", 218), who="wed_bride", face=-1, idle="idle", after="flag:wedding"),
-    "amb_cer_d": dict(at=("chapel", 254), who="wed_guest_d", face=-1, after="flag:wedding"),
+    "amb_cer_d": dict(at=("chapel", 254), who="wed_guest_d", face=-1, after="flag:wedding", until="flag:catch&!flag:home"),
     "npc_pastrychef": dict(at=(12, 168.5), who="pastrychef", face=-1, idle="idle"),
     "amb_barman_sp": dict(at=(12, 55.7), who="barman_sp", face=-1, idle="shine", layer="back",
                           cover=[("bar-counter-bg", 55.7, 0), ("bar-stool-bg", 55.2, 0), ("bar-stool-bg", 56.2, 0)]),
@@ -766,6 +766,12 @@ PROPS = {
     "prop_auction_1": (7, 106.25, "@crate-big", 0, dict(until="region:4")),
     "prop_auction_2": (7, 105.55, "@crate-big", 0, dict(until="region:4")),
     "prop_auction_3": (7, 104.6, "easel-painting", 0, dict(until="region:4")),
+    # The way home's block 3 (the user, 2026-12-03): deck 8's forward lobby aft of the stairs, in front of the lift and the
+    # aft door: the evening's art auction being set up, a rope with its card, the gallery cart of paintings aft of the lift
+    # (the user's choice of three generated looks, `assets/source/things/tries/auction/`; the code-drawn crates' orange
+    # label read as a tangerine).
+    "eve_rope_8": (8, 78.95, "rope-barrier", 0, dict(after="flag:catch", until="flag:home")),
+    "eve_cart_8": (8, 81.1, "thing:auction-cart", 0, dict(after="flag:catch", until="flag:home")),
     # Region 3. The microphone's cable the rival trips on; Magnum's piano; the painting of a black
     # cat on an easel (`sec_cat_painting`); the theatre's scenery flats across the aft flight up.
     "prop_cable": (6, 245.75, "@cable", 0, {}),
@@ -895,7 +901,7 @@ QUIRKS = {
     "sec_cat_look": (7, 140.0, "still:1.5", "idle-look", 1700, dict(reach=16)),
     # An open cabin, the sea in its window: E, she steps in and bounces on its bed
     # (the user, 2026-11-18: standing still there played only her look-around, and "nothing happened").
-    "sec_peek_sea": (8, 55.27, "E", "bed-joy", 0, dict(reach=20, gag="bed", door="amb_peek_sea")),
+    "sec_peek_sea": (10, 139.604, "E", "bed-joy", 0, dict(reach=20, gag="bed", door="amb_peek_sea")),
     # The restrooms' hand dryer (deck 12, the user, 2026-11-24): E switches it on, its roar and a puff of warm air under
     # its nozzle for its `ms`; she is not held. (Its reach kept clear of the mirror's, 14 to 42, and the door's, 54 to 86.)
     "sec_dryer": ("restroom", 49, "E", None, 2400, dict(reach=5, gag="dryer", nozzle=48)),
@@ -967,6 +973,7 @@ SIGNS = {
     # any sense there". The rope's own card on deck 5 stays.)
     # (Each 3 px clear of its door's frame, as the stage manager's plate is: BOSUN touched it, PURSER lay over it, the
     # user, 2026-11-24.)
+    "eve_sign_8": (8, 78.95, "ART AUCTION", "rope", 15, dict(after="flag:catch", until="flag:home", front=True)),
     "sign_name_1": (4, 224.27, "BOSUN", "plate", 52, {}),
     "sign_name_2": (4, 228.29, "PURSER", "plate", 52, {}),
     "sign_name_3": (4, 236.12, "DJ", "plate", 52, {}),
@@ -1239,7 +1246,10 @@ LOWS = {"haz_fort_9": ("adjoin", 236, 300, "@fort"),
 # Cabin doors standing open, each in a cabin door's place: id: (deck, m, what shows: "party" the
 # door with the balloons (`amb_party`), "sea" a made-up cabin with the sea in its window
 # (`amb_peek_sea`)).
-OPENDOORS = {"amb_party": (8, 72, "party"), "amb_peek_sea": (8, 56, "sea")}
+# (The sea cabin moved from deck 8 forward (56 m), a few doors from cabin 8206, to deck 10 midships, the emptiest stretch
+# of the hallways (131.6 to 143.6 m): the user, 2026-12-03, "Here it is very close to our own cabin 8206"; their door
+# there is a shut one again, and the rule that shut it while she held Bumbot went with the move.)
+OPENDOORS = {"amb_party": (8, 72, "party"), "amb_peek_sea": (10, 139.6, "sea")}
 
 # Where Bumbot shows from the balcony cabin's balcony (`bb_glimpse_balcony`): the deck her balcony
 # is on, the cabin's door (m). He sits on the top of its aft partition, and is gone up to the next deck.
@@ -1676,8 +1686,18 @@ FINALE = dict(
     gust=dict(every=4.0, tell=0.7, blow=1.1, drift=48),
     socks=[(11, 24.475), (7, 1.05)],     # (the balcony's 30 px forward of 25.1 m: the user, 2026-11-27)
     gulls=[dict(drop=190, a=9.0, b=23.2, v=2.3), dict(drop=395, a=2.5, b=19.5, v=2.0)],
-    mooring=dict(deck=7, a=1.4, b=20.4, cat=4.0, wall=21.4),
-    home=dict(step=128, sit=206, cat=178, husband=160),
+    # (`rail`: the inner face of the tip's forward rail, where she stops walking. With Bumbot in her arms it is a wall to the
+    # sky there, so that she cannot hop over it into the sea; only then: the user, 2026-12-03.)
+    mooring=dict(deck=7, a=1.4, b=20.4, cat=4.0, wall=21.4, rail=1.0),
+    home=dict(step=128, sit=206, cat=178, husband=160,
+              # (With Bumbot in her arms she cannot go down the forward stairs from deck 7: off the way home, nothing placed there;
+              # the user, 2026-12-03: "She just cannot get down the stairs (only when holding Bumbot in her hands)".)
+              down_shut="stairs-forward-6-7",
+              # (Nor up the forward stairs from deck 8, the gala portraits on them: block 4. And walls in the lobbies, aft of
+              # the stairs, while she holds him: (deck, m of the wall's forward face, the sign that lights when she meets it):
+              # deck 7's at the wedding guests (block 1), deck 8's at the auction's rope (block 3), 8 px short of its card: at its
+              # edge her picture stood in the rope, its card over her legs.)
+              up_shut="stairs-forward-8-9", walls=[(7, 79.45, ""), (8, 78.45, "eve_sign_8")]),
 )
 PEOPLE.update({
     # Her husband, waiting in the cabin on the evening of the catch: on the sofa under the window, behind the bed, facing
@@ -1687,11 +1707,21 @@ PEOPLE.update({
     # its bottom the slab's, 16 px under the floor).
     "npc_husband_home": dict(at=("cabin", FINALE["home"]["husband"]), who="husband", face=1, pose="front",
                              carry=[("@cabin-8206-bed", -40, -16, True)], after="flag:catch"),
-    # The way home: those she helped, outside her cabin, clapping her in (deck 8, between the doors).
-    "amb_home_steward": dict(at=(8, 50.1), who="steward", face=1, idle="idle", after="flag:catch", until="flag:home"),
-    "amb_home_manager": dict(at=(8, 48.2), who="stagemanager", face=1, idle="idle", after="flag:catch", until="flag:home"),
-    "amb_home_engineer": dict(at=(8, 46.1), who="engineer", face=1, idle="idle", after="flag:catch", until="flag:home"),
-    "amb_home_planner": dict(at=(8, 44.42), who="planner", face=1, idle="idle", after="flag:catch", until="flag:home"),
+    # The way home's blocks (the user, 2026-12-03: the route to cabin 8206 the only one, from the catch until she is
+    # home). 1, deck 7's forward lobby aft of the stairs: the four wedding guests from the Chapel, waiting for the lift on
+    # their way to the reception (in the chapel again after). 4, deck 8's stairs up: the photographer at the flight's
+    # foot and the lady he photographs on its steps, gala-night portraits. (Half their place's wash, deck 8's 35% too strong
+    # on them: the user's choice of four strengths, "50% of it". The wedding guests stop her: in full colour, and in front
+    # of the lift's frame, `ahead`.)
+    "eve_wed_a": dict(at=(7, 79.8), who="wed_guest_a", face=1, layer="ahead", in_way=True, idle="sip", after="flag:catch", until="flag:home"),
+    "eve_wed_b": dict(at=(7, 80.5), who="wed_guest_b", face=-1, layer="ahead", in_way=True, after="flag:catch", until="flag:home"),
+    "eve_wed_c": dict(at=(7, 81.1), who="wed_guest_c", face=1, layer="ahead", in_way=True, after="flag:catch", until="flag:home"),
+    "eve_wed_d": dict(at=(7, 81.65), who="wed_guest_d", face=-1, layer="ahead", in_way=True, after="flag:catch", until="flag:home"),
+    "eve_photo": dict(at=(8, 77.7), who="photographer", face=-1, wash_by=0.5, after="flag:catch", until="flag:home"),
+    "eve_posed": dict(at=(8, 76.3), who="lady", face=1, dy=38, wash_by=0.5, after="flag:catch", until="flag:home"),
+    # (The way home had four of those she helped outside her cabin, clapping her in, each away from their own place that
+    # evening: taken out, the user, 2026-12-03: "let's remove all of the greeting people from there. They return to their
+    # normal placements".)
 })
 # The promenade's wall lights (the user, 2026-11-20: "a few along the promenade, with our gull sitting on
 # top of one of them"): round and oval in turn, their middles 80 px up, clear of the doors, the portholes,

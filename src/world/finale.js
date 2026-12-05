@@ -13,6 +13,8 @@ import { rumble } from '../rumble.js';
 import { t, pick } from '../lang.js';
 import { writeSave } from '../save.js';
 import { Gusts, windsock } from './outside.js';
+// The invisible wall at the bow's tip while she holds Bumbot (px): its width, and its height up from the deck, past any hop.
+const TIP_WALL = { w: 8, h: 400 };
 
 const M = 48;
 const HALF = PLAYER.height / 2;
@@ -172,6 +174,19 @@ export const finale = {
         w.add([this.tipCat]);
         w.things.push({ id: 'bb_tip', x: Mo.catX, y: Mo.y, route: 'inside', items: [this.tipCat], after: 'flag:sunset', until: 'flag:catch' });
         this.tip = { still: 0, hearts: 0, spooks: 0, busy: false, coming: false };
+        // With Bumbot in her arms the tip's forward rail is a wall to the sky: she cannot hop over it into the sea (the user,
+        // 2026-12-03: "This wall has to be there only when she is holding Bumbot in her hands"). Its collider is added
+        // once her body exists (`updateFinale`).
+        this.tipWall = s.add.zone(Mo.railX - TIP_WALL.w / 2, Mo.y - TIP_WALL.h / 2, TIP_WALL.w, TIP_WALL.h);
+        s.physics.add.existing(this.tipWall, true);
+        // The way home's walls in the forward lobbies of decks 7 and 8, aft of the stairs, while she holds him (the wedding
+        // guests at deck 7's lift, the auction's rope at deck 8's): their forward faces at `x`; meeting one with a sign, it
+        // lights up (her shrug is not hers with him in her arms).
+        this.homeWalls = (F.home.walls ?? []).map(h => {
+            const zone = s.add.zone(h.x + TIP_WALL.w / 2, h.y - TIP_WALL.h / 2, TIP_WALL.w, TIP_WALL.h);
+            s.physics.add.existing(zone, true);
+            return { ...h, zone };
+        });
 
         // At home, from the day after: asleep on the cabin's bed; E by him, and he purrs, and the bed is seen close with
         // his things round him, each from its find (the user, 2026-11-22: `world.seenClose('bed')`). From the floor only:
@@ -200,6 +215,16 @@ export const finale = {
         const s = this.scene, P = this.P, F = this.F, her = s.player;
         if (!F) return;
         const play = s.mode === 'play';
+        if (!this.tipWallOn && her?.body) {
+            this.tipWallOn = true;
+            s.physics.add.collider(her, this.tipWall, null, () => s.holding && s.route === 'inside');
+            for (const h of this.homeWalls) {
+                s.physics.add.collider(her, h.zone, () => {
+                    const sign = h.sign && this.world.things.find(t => t.id === h.sign)?.items[0];
+                    if (sign) s.blockedBy(sign);
+                }, () => s.holding && s.route === 'inside');
+            }
+        }
         // Out of the hatch, onto the balcony forward of the spa, the first time: the sky turns.
         const B = F.balcony;
         if (play && P.has('alarm') && !P.has('sunset') && !this.turning && s.route === 'inside' && s.grounded
@@ -209,7 +234,6 @@ export const finale = {
         // do there, and the only way off is over the rail: hers to find out.)
         // Home: the cabin, with him in her arms.
         if (play && s.holding && s.route === 'cabin' && !this.homing) this.homeScene();
-        if (s.holding && play) this.updateWelcome(time);
     },
 
     // After a fright over the bow (the gulls, the sea), she is back where the glide starts: the
@@ -413,45 +437,6 @@ export const finale = {
             await w.tween({ targets: s.fade, alpha: 0, duration: 700 });
             this.catching = false;
         });
-    },
-
-    // The way home: those she helped stand outside her cabin; each claps her in as she comes by.
-    updateWelcome(time) {
-        const s = this.scene, her = s.player;
-        for (const [id, clip] of [['amb_home_steward', 'thanks'], ['amb_home_manager', 'applaud'], ['amb_home_engineer', 'wave'], ['amb_home_planner', 'applaud']]) {
-            const p = this.who(id);
-            if (!p?.on || s.route !== p.route || Math.abs(her.y - p.y) > 8) continue;
-            const d = Math.abs(her.x - p.x);
-            if (p.walk) {
-                // (For these she has a heart as well.)
-                if (d < 2 * M && !p.hearted) {
-                    p.hearted = true;
-                    this.heart(p.x, p.y - PLAYER.height - 4);
-                }
-                continue;
-            }
-            // Turned to her as she comes and as she goes; clapping while she is near.
-            const near = d < 5.5 * M;
-            if (near && p.state !== 'acting') {
-                p.dir = her.x < p.x ? -1 : 1;
-                this.people.place(p);
-                if (!this.people.anim(p, clip)) this.people.idle(p);
-                if (!p.greeted) {
-                    p.greeted = true;
-                    if (clip === 'applaud') sfx.at(p.x, p.y).clap(2.2);
-                    else if (clip === 'wave') sfx.at(p.x, p.y).hey();
-                    else sfx.at(p.x, p.y).aah();
-                }
-                p.welcoming = true;
-                if (!p.hearted && d < 1.6 * M) {
-                    p.hearted = true;
-                    this.heart(p.x, p.y - PLAYER.height - 4);
-                }
-            } else if (!near && p.welcoming) {
-                p.welcoming = false;
-                this.people.idle(p);
-            }
-        }
     },
 
     // Cabin 8206 (population: `scn_home`): her husband is waiting. She steps up onto the bed, Bumbot

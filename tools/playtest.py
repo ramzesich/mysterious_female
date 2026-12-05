@@ -4661,17 +4661,17 @@ def scenario_region5(b):
     # The lobby's door opens from the corridor.
     ok &= check(use_door(b, 8, 74, -1), "the lobby's door opens from the corridor")
     # The cabin with the sea in its window: E, in, and a bounce on its bed, seen
-    # through the door (2026-11-18).
+    # through the door (2026-11-18; on deck 10 midships since 2026-12-03, the user's).
     sx = js(b, f"{thing('amb_peek_sea')}.x")
-    b.teleport(sx + 16, D8)
+    b.teleport(sx + 16, D10)
     wait(2.5)
     ok &= check(b.state()["mode"] == "play", "standing at the open cabin does nothing by itself", b.state())
     b.tap("e")
     wait(1.3)
     b.shot("region5-sea")
-    ok &= check(b.state()["mode"] == "scripted" and b.eval("window.__ship.player.isCropped") and b.state()["y"] < D8 - 15,
+    ok &= check(b.state()["mode"] == "scripted" and b.eval("window.__ship.player.isCropped") and b.state()["y"] < D10 - 15,
                 "E: she is in, bouncing on its bed, seen only through the door", b.state())
-    ok &= check(wait_js(b, "window.__ship.mode === 'play'", 6) and b.state()["y"] == D8 and not b.eval("window.__ship.player.isCropped"),
+    ok &= check(wait_js(b, "window.__ship.mode === 'play'", 6) and b.state()["y"] == D10 and not b.eval("window.__ship.player.isCropped"),
                 "and back out in the corridor", b.state())
     ok &= check("sec_peek_sea" in save_list(b, "seen"), "a find of hers", save_list(b, "seen"))
     # Her own cabin: a checkpoint at its door; the basket; the fifth book on the bed, read there.
@@ -7142,6 +7142,17 @@ def scenario_finale(b):
     ok &= check(not b.eval(f"{S}.tipCat.visible") and not b.eval(f"{S}.crossers.birds[0].sprite.visible"), "nobody at the tip, no gulls in the air")
     ok &= check(not alert(b), "and nothing says where to", alert(b))
     b.shot("finale-held")
+    # With him in her arms the tip's rail is a wall to the sky: hops at it leave her on the deck (the user, 2026-12-03).
+    b.teleport(Mo["x0"] + 60, D7)
+    b.key("left", True)
+    for _ in range(8):
+        b.tap("space", 0.25)
+        wait(0.35)
+    b.key("left", False)
+    wait(1.0)
+    s = b.state()
+    ok &= check(s["mode"] == "play" and s["y"] == D7 and s["x"] >= Mo["railX"] and b.eval("window.__ship.holding"),
+                "with him in her arms she cannot hop over the tip's rail", (s, Mo["railX"]))
     # The way home: the mooring deck's door, the kids' club with its fort put away; nothing scares.
     b.eval("window.__ship.lockedUntil = 0")
     s = hold_until(b, "right", lambda s: s["x"] > exact_x(27), 16)
@@ -7162,24 +7173,54 @@ def scenario_finale(b):
     b.eval("window.__ship.scareContact(window.__ship.player.x + 10, 'cart')")
     wait(0.3)
     ok &= check(b.state()["mode"] == "play", "nothing scares her on the way home", b.state())
+    # Deck 7's forward lobby: not down its stairs with him (the user, 2026-12-03), up them as ever.
+    (fx, fy), _ = flight_feet("stairs-forward-7-8")
+    b.teleport(fx, fy)
+    b.hold("down", 0.8)
+    s = b.state()
+    ok &= check(s["mode"] == "play" and s["y"] == D7, "with him in her arms she does not go down the forward stairs from deck 7", s)
+    b.hold("up", 0.5)
+    ok &= check(b.state()["mode"] == "stairs" or b.state()["y"] < D7, "and up them she does", b.state())
+    # The forward lobbies closed aft of the stairs while she holds him (the user, 2026-12-03): deck 7's wedding guests at
+    # the lift, deck 8's art auction (its card lights), deck 8's stairs up refused; her way forward on deck 8 open.
+    lift = lambda: b.eval("!!window.__ship.liftAt(window.__ship.player.x, window.__ship.player.y)")
+    b.teleport(exact_x(78.4), D7)
+    s = hold_until(b, "right", lambda s: s["x"] > exact_x(80.5), 2.5)
+    ok &= check(s["x"] < exact_x(79.71) and not lift(), "deck 7: the wedding guests' wall stops her short of the lift", s)
+    ok &= check(all(person(b, p) and person(b, p)["on"] for p in ("eve_wed_a", "eve_wed_b", "eve_wed_c", "eve_wed_d"))
+                and not any(person(b, p)["on"] for p in ("amb_cer_a", "amb_cer_b", "amb_cer_c", "amb_cer_d")),
+                "the four wedding guests wait at the lift, away from the Chapel")
+    b.tap("e")
+    wait(0.4)
+    ok &= check(b.state()["mode"] == "play", "  and E there calls no lift", b.state())
+    b.teleport(exact_x(75.4), D8)
+    b.hold("up", 0.8)
+    s = b.state()
+    ok &= check(s["mode"] == "play" and s["y"] == D8, "deck 8: not up the stairs, the gala portraits on them", s)
+    b.eval("window.__ship.lockedUntil = 0")
+    s = hold_until(b, "right", lambda s: s["x"] > exact_x(80.5), 3)
+    lb = b.eval("window.__ship.lastBlocked")
+    ok &= check(s["x"] < exact_x(78.45) and not lift() and lb and "AUCTION" in lb["text"],
+                "deck 8: the auction's rope stops her short of the lift, its card lit", (s, lb))
+    # (Deck 8's one-way door into her corridor, propped open for good as she came out of the shaft in play: the region
+    # helpers skip the shaft.)
+    b.eval("(s => { const d = s.bulkheads.find(d => d.id === 'part-door-8-74'); if (!s.save.opened.includes(d.id)) s.save.opened.push(d.id); s.propOpen(d); })(window.__ship)")
+    s = hold_until(b, "left", lambda s: s["x"] < exact_x(73.5), 4)
+    ok &= check(s["x"] < exact_x(73.5) and s["y"] == D8, "  and forward, to her corridor, is open", s)
     # The game closed and opened again on the way home: still evening, he is still in her arms.
     b.open("?play")
     wait(1.2)
     ok &= check(b.eval("window.__ship.holding") and b.eval("window.__ship.dusk") == 1 and b.eval("window.__ship.player.texture.key") == "her-cat",
                 "the game opened again on the way home: evening still, Bumbot still in her arms",
                 (b.eval("window.__ship.holding"), b.eval("window.__ship.dusk")))
-    # Deck 8: those she helped clap her in; the cabin; the win screen; the day after.
+    # Deck 8: nobody waits outside her cabin (the user, 2026-12-03); the cabin; the win screen; the day after.
     b.teleport(exact_x(52), D8)
     wait(0.6)
-    ok &= check(all(person(b, p) and person(b, p)["on"] for p in ("amb_home_steward", "amb_home_manager", "amb_home_engineer", "amb_home_planner")),
-                "four of those she helped wait outside her cabin")
     # (Placed by the story, wherever she is: the planner's place is in the chapel, shown only while she is in it.)
     own = ("npc_steward", "npc_stagemanager", "npc_engineer_break", "amb_cer_planner")
     placed = lambda pid: b.eval(f"(p => !!p && !p.gone && !(p.until && {W}.cond(p.until)) && !(p.after && !{W}.cond(p.after)))({W}.people.byId['{pid}'])")
-    ok &= check(not any(placed(p) for p in own), "and none of them is at their own place meanwhile", [(p, placed(p)) for p in own])
-    hold_until(b, "left", lambda s: s["x"] < exact_x(47.2), 8)
-    b.shot("finale-welcome")
-    ok &= check(b.eval(f"!!{W}.people.byId['amb_home_manager'].welcoming"), "they clap her in as she comes by")
+    ok &= check(b.eval(f"!Object.keys({W}.people.byId).some(k => k.startsWith('amb_home_'))") and all(placed(p) for p in own),
+                "nobody waits outside her cabin: those she helped stay at their own places", [(p, placed(p)) for p in own])
     hold_until(b, "left", lambda s: s["x"] < H["x0"] + 59 + 3, 8)
     wait(0.3)
     b.tap("e")
@@ -7209,9 +7250,7 @@ def scenario_finale(b):
     ok &= check(b.eval(f"{S}.bedCat.visible") and person(b, "npc_husband_home")["on"] and not person(b, "npc_husband")["on"],
                 "Bumbot sleeps on the bed; her husband stays on the sofa, his table empty")
     ok &= check(not b.eval(f"{W}.things.find(t => t.id === 'haz_fort_7').items[0].visible"), "the kids' fort still down for the night")
-    home = ("amb_home_steward", "amb_home_manager", "amb_home_engineer", "amb_home_planner")
-    ok &= check(all(placed(p) for p in own) and not any(placed(p) for p in home),
-                "those who clapped her home are back at their own places", [(p, placed(p)) for p in own + home])
+    ok &= check(all(placed(p) for p in own), "those she helped are still at their own places", [(p, placed(p)) for p in own])
     # E by him from the floor: a purr, and the bed seen close (§4 2.4, the user's); on the bed E is her reading.
     # (Book 5 still lies on the bed in this run, by him: the first E takes it, as in play.)
     cat = b.eval(f"{S}.bedCat.x")

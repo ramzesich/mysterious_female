@@ -1557,9 +1557,10 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   it. (The parasol's glide from the balconies went with the drop through their floors, 2026-11-25.)
 - **Checkpoints:** the five balcony cabins (deck 9's at its balcony door; the four hallways' cabins both sides). (The walkway's station and the guest's cabin went, §5.5.)
 - **The book:** the balcony guest's (above).
-- **Secrets:** the lifeboat (region 2); **deck 7's stern strip** (dropping from deck 8's stern terrace,
-  back up with a wall jump: a framed photo slot, and the funnel's telescope points at it). Tangerines:
-  balcony tables (2).
+- **Secrets:** the lifeboat (region 2); **deck 8's first balcony**, at the forward end of the row: a painting
+  on an easel (the photo slot `slot_stern`), and the funnel's telescope points at it. (It was planned on deck 7's
+  stern strip, dropped onto from deck 8's stern terrace and left by a wall jump; the slot moved to the balcony
+  (2026-12-02) and the wall jump is gone (2026-12-03).) Tangerines: balcony tables (2).
 
 **Region 8: Top deck + funnel.**
 
@@ -1868,8 +1869,36 @@ The plan keeps it so: the windscreen stops the jump, and the hatch is the only w
   the deck, and cornered he darts past her; standing still within a few metres, he comes, and
   after three seconds the scene plays (arms wide, he comes to her feet, she bends, he jumps).
 - With him in her arms: a calm walk, a lower jump, no hands for anything but doors and
-  elevators, and nothing scares her. The kids' fort is put away for the night; four of those she
-  helped stand outside cabin 8206 and clap her in.
+  elevators, and nothing scares her. The kids' fort is put away for the night. (Four of those she
+  helped stood outside cabin 8206 and clapped her in, each away from their own place that evening:
+  **taken out, Decided 2026-12-03**, the user: "let's remove all of the greeting people from there. They
+  return to their normal placements".)
+- **The way home is the only way (Decided 2026-12-03, the user: "a player isn't necessary aware that
+  they're supposed to go to the cabin"; built and approved the same day).** Checked in the game: with him in her
+  arms she could go almost anywhere on decks 4 to 12 (stairs, lifts, doors, all 22 rooms, the guest
+  balconies), and nothing said where to go. Off the mooring deck, deck 7 has no way up or down before the
+  forward lobby (74 to 82 m), and deck 8's forward corridor holds only cabin 8206 and the terrace; so the
+  lobby is closed on both decks, from the catch until she is home, and nothing else:
+  1. deck 7, aft of the stairs up, in front of the lift and the aft door: the four wedding guests from the
+     Chapel, waiting for the lift on their way to the reception (away from the Chapel that evening);
+  2. deck 7, the stairs down: she just cannot go down them while she holds him, nothing placed there
+     (the user: "Simplify");
+  3. deck 8, aft of the stairs, in front of the lift and the aft door: the evening's art auction, a rope
+     with its card ART AUCTION and a gallery cart of framed paintings (generated, the user's choice of three;
+     the old code-drawn crates' orange label read as a tangerine);
+  4. deck 8, the stairs up: gala-night portraits, the photographer at the flight's foot and the lady he
+     photographs on its steps; she just cannot go up them.
+  What stops her at 1 and 3 is a wall that holds only while she holds him; the wedding guests are in her way, so
+  in full colour, in front of the lift's frame; the photographer and the lady, not in her way, at half their
+  place's wash (deck 8's 35% too strong: the user's choice of four), as the party's birthday girl now is all game.
+  The cabin standing open with the sea in its window, on deck 8's corridor (56 m), was first shut while she held
+  him; then **moved (Decided 2026-12-03)** to deck 10 midships, the door at 139.6 m, the emptiest stretch of the
+  hallways (the user: "Here it is very close to our own cabin 8206"; of three free spots, deck 10), in the corridors'
+  own cabin door frame ("let's give it a normal door frame, as the other doors have"); deck 8's door there is an
+  ordinary shut one, always, and the rule for her with Bumbot went with the move.
+  And at the tip of the bow, while she holds him (only then), the forward rail is a wall to the sky: she
+  cannot hop over it into the sea (the user's; a fall there had sent her back to her last checkpoint, him
+  in her arms, far off the way home).
 - In the cabin her husband (still the stand-in) sits by the desk; she steps onto the bed, Bumbot
   curls up on it between them, she sits by him; the win screen comes over the scene, with a place
   for the personal message (`WIN_MESSAGE` in `src/config.js`, §6.4).
@@ -2642,6 +2671,11 @@ Nothing blocks the start of the build. These get settled along the way:
       other decks, sky, sea and the deck's end walls, as round a room; nothing dimmed out in the
       open. The bridge and the spa open with their decks for now (`LOCKED_PARTS` off). The picture
       by the spa's wall on deck 11 moved clear of its sign
+      **On deck 10, what is above it is not shown at all (Decided 2026-12-03, the user: "not show what's above deck 10
+      at all. Just for the deck 10"):** solid dark over everything above its ceiling while she is on it (deck 11's
+      outside had shown through the dim), from a mock-up of three, "solid"; up the bridge's hatch it lifts by her height
+      on the ladder ("transition from the black more gradually"), gone before it can cover her (`DECK_VEIL` in
+      `src/config.js`, the ship scene's `updateDeckDim`)
 - [x] **Step 0 of `docs/build-plan.md`, the skeleton** (done 2026-11-13, branch `the-build`): the
       locks (`src/progression.js`); the plan's world as data (`tools/population.py` →
       `maps/world.json` → `src/world/`): eighteen bare rooms behind doors, the outside route (the
@@ -2691,7 +2725,8 @@ Nothing blocks the start of the build. These get settled along the way:
       Playtest `region4`
 - [x] **Step 5, region 5: deck 8 forward** (done 2026-11-13, branch `the-build`): out of the
       duct's grille (it hangs open in the ceiling after; ~~paw prints lead to the lobby's door~~, dropped 2026-11-24); the
-      birthday party's door with its balloons and music; an open cabin with the sea in its window;
+      birthday party's door with its balloons and music; an open cabin with the sea in its window
+      (moved to deck 10 midships, 139.6 m, 2026-12-03);
       cabin 8206: a checkpoint, the fifth book on the bed (standing still on the bed with it she
       sits and reads it there), the basket's tangerines; the swan's cart; the forward stairs on up
       to deck 11. Playtest `region5`

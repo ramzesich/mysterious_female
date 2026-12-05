@@ -572,7 +572,7 @@ In: a drop from deck 8's stern terrace. Out: a wall jump up the stern plating (t
 | 18.7-21.4 | the terrace | The forward terrace past the wall (built) | | |
 | 30 | `amb_swan_cart` | A steward's cart with a towel swan on it | Decor | A towel animal |
 | 41.4 | cabin 8206 | Her cabin (built): `tan_8_8206` on the desk, `book_5` on the bed, the shower (§8); `sec_desk`: E at the desk shows it close, her four things and his four as found; `bb_home` (the day after): E by Bumbot on the bed, from the floor, he purrs and the bed shows close with his eight as found (2026-11-22) | `cp_8206` | Built |
-| 56 | `amb_peek_sea` + `sec_peek_sea` | An open cabin door, the sea in its window, nobody in; its inside washed 30% toward the wall (2026-11-18) | E (X): she steps in and bounces on its made-up bed, seen through the door (cut to its opening, her head under the lintel at each bounce, washed as the room is), then out, straightening her badge; one of her finds (the user, 2026-11-18: standing still there had played only her look-around) | Her own clips |
+| 56 | `amb_peek_sea` + `sec_peek_sea` | An open cabin door, the sea in its window, nobody in; its inside washed 30% toward the wall (2026-11-18). **Moved to deck 10 midships, 139.6 m (2026-12-03, the user's), in the corridors' own cabin door frame; its door here is a shut one** | E (X): she steps in and bounces on its made-up bed, seen through the door (cut to its opening, her head under the lintel at each bounce, washed as the room is), then out, straightening her badge; one of her finds (the user, 2026-11-18: standing still there had played only her look-around) | Her own clips |
 | 66 | `door_duct_exit` | The shaft's last grille in the ceiling: the cover of its mouth again, shut; hanging open once it has given way | She drops out of it (`scn_duct`) | `tools/build_shaft.py` |
 | 70-73 | `amb_balloons` | The party's balloons drifted across the corridor, eleven on the floor (part 11's item 14, 2026-11-28) | Wading at half speed within 4 px of one lying; they roll aside; a hop onto them pops one; no fright; `until flag:catch` | Generated balloons (`tools/build_balloons.py`) |
 | 72 | `amb_party` | A cabin's door with balloons spilling out (its bunch tied to the handle, two against the ceiling: the generated balloons since 2026-11-28), music | Decor; a grille of the shaft over it shows it from above, its beat coming up | Balloons |
@@ -1038,7 +1038,9 @@ Input locked unless said; each sets its save flag.
     *As built (step 10, `docs/progress-decisions.md`): a miss comes back onto the balcony, not to
     `cp_bridge`; the gulls fly level, to and fro; Bumbot backs off and darts past her until she
     stands still; the fort is put away and four of those she helped clap her in on deck 8; after
-    the win screen the game goes on, the day after.*
+    the win screen the game goes on, the day after.* *(2026-12-03: the four who clapped her in taken
+    out; the forward lobby closed on decks 7 and 8 from the catch until home, the tip's rail a wall while she
+    holds him: GAME_DESIGN.md §6.1.9.)*
 12. **`scn_nook`:** E at the odd book with all fourteen shelved: it tips, the bookcase shudders with dust and slides aside behind its neighbour; `room_nook` (its armchair: all fourteen to read).
     **`scn_shelve`:** each return: the librarian takes the book to its gap.
 
