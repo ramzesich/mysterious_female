@@ -78,7 +78,8 @@ new one added there should be added here too.
 | `nook`: inside the reading nook, open (its armchair: all fourteen books; its frame: her armchair at home) | <http://localhost:8000/?play&at=nook&did=books_all,nook> |
 | `theatre`: the Stardust Lounge | <http://localhost:8000/?play&at=theatre&cards=all> |
 | `promenade`: outside, on the promenade | <http://localhost:8000/?play&at=promenade&cards=all> |
-| `popcorn6`: deck 6, in the theatre's stalls, 4.5 m forward of the man with the popcorn tub (walk aft: his spill, 1) | <http://localhost:8000/?play&at=popcorn6> |
+| `popcorn6`: deck 6, in the theatre's stalls, 4.5 m forward of the woman with the popcorn tub (walk aft: her spill, 1; the man is on the balcony since 2026-12-05) | <http://localhost:8000/?play&at=popcorn6> |
+| `popcorn7`: deck 7, the aft lobby, 4 m forward of the Stardust balcony's first seat and the man with the popcorn tub in it (walk aft: his spill, 1; on to the rolling cup, 234.5 to 238 m, 25a/25b) | <http://localhost:8000/?play&at=popcorn7> |
 | `light6`: deck 6, by the stage door, forward of the stage's swinging light (walk aft under it as it swings: 12a from in front of it, 12b at her back; it swings once near-catch 3 is done, `did=bb3`) | <http://localhost:8000/?play&at=light6&did=bb3> |
 | `maid6`: deck 6, by the maid's cabin's open door (E in; her plant on the windowsill, 12) | <http://localhost:8000/?play&at=maid6> |
 | `guitar6`: deck 6, the Windjammer, 5 m forward of the blues guitarist (walk aft: his solo's blast every 6 s, 31; his cable aft of him, 30; his audience) | <http://localhost:8000/?play&at=guitar6> |

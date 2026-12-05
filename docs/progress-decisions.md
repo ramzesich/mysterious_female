@@ -8030,4 +8030,7 @@ The user: "We're moving forward with the plan that the Design session added/exte
   aft end by the parapet (241.65 m), after two roughs; the seats closed up toward the entrance with their sitters, one
   taken out; the named two, the massage pad and the start place `catwalk` with them. The booth has its own floor over the
   void above the stage (`plat_booth`), which loose tangerines land on too. Approved. Next: the ice-cream seller's look.
-
+- The balcony's obstacles: the second stage lamp (`haz_light_7`) taken out (the user: it "doesn't make any sense
+  there"); the popcorn man from deck 6's stalls to the balcony's first seat (204.2 m), the deal kept; both popcorn
+  guests tip 1 s after she is near, then 6 to 9 s after each spill; the same rolling cup on the balcony, 234.5 to 238 m.
+  Approved. Next: rows 91 to 93 placed between the two (205.8 to 234.5 m), the seller's look first.

@@ -2354,3 +2354,22 @@ map's before (the same, one gone); walked with real keys to the booth's aft end,
 catwalk, the engraving's E. `check_overlaps` 0; `boot`, `region3` (its look-out at the parapet), `throw`, `highlight`
 pass. The user: "Yes, approved". Next: the seller's look (asked: W crew as the usher, X an old-time vendor, Y a woman).
 
+### 91: the balcony's obstacles first (2026-12-05, the Implementation session, branch `fill-ship`)
+
+Asked to show the balcony's obstacles: only the second stage lamp (`haz_light_7`, 224.8 m, §7f 13), and since the
+rearrangement it hung over a sitter at the bottom of its swing (the seats it was placed over had moved). The user: "That
+particular lamp doesn't make any sense there. Let's remove it completely": out of `LIGHTS`, its `mishaps.stretches` case
+with it; row 93 (the lighting man, planned round it) left until its step. Shown deck 6's stalls with their reaches
+(`deck6-stalls-obstacles.png` in the session's temp): "Move the popcorn man from deck 6 here, put him at the first forward
+row": `amb_audience_3` and `haz_popcorn` at deck 7, 204.2 m; the first seat still dealt, its draw thrown away, his old
+seat on deck 6 (226.54 m) an empty seat with no draw: compared seat by seat in the map, only those two changed. The start
+places `popcorn7` (the lobby, 200 m) and `popcorn6` (now forward of the woman, 228.7 m). His timings asked; the user:
+"He has to start 1s after she comes 800px of him. Delay should be 6-9s. The woman timings should be the same":
+`POPCORN.first` [1000, 1000], `again` [6000, 9000] (shared by both; each keeps her own clip's pace). `mishaps.popcorn` waits
+for his own first tip now (a forced one met it at 1 s); `loads.pills` no longer waits on deck 6 for him. Then "the same
+rolling coke cup, somewhere in the aft part": a rough of its lane (234.5 to 238 m, as deck 6's 3.5 m), "yes";
+`haz_cup_7`, its case in `region2.fill` (standing in its lane: 25a). Checked from deck 6 below and from outside (nothing
+shows). `boot`, `mishaps.popcorn`, `mishaps.stretches`, `region2.fill`, `region3`, `loads.pills`, `throw`, `highlight`
+pass. Approved, one commit at the theatre's end. The user: the seller, the scoop and the lighting man go between the two
+(205.8 to 234.5 m).
+

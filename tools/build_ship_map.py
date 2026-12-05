@@ -1093,7 +1093,7 @@ def build_objects():
     # 15, run aft at it once it is hoisted.)
     # (`guitar6`: deck 6, the Windjammer, 5.2 m forward of the blues guitarist (part 11's third round, step 5): walk
     # aft at him, his solo's blast on its clock, his cable aft of him.)
-    for name, deck, m in [("chips7", 7, 148.5), ("jet11", 11, 140.8), ("light6", 6, 241.5), ("popcorn6", 6, 222.0), ("towels9", 9, 144.5),
+    for name, deck, m in [("chips7", 7, 148.5), ("jet11", 11, 140.8), ("light6", 6, 241.5), ("popcorn6", 6, 228.7), ("popcorn7", 7, 200.0), ("towels9", 9, 144.5),
                           ("guitar6", 6, 138.9)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))
     # (Deck 6's fill, its play (2026-12-02): `fill6` at the midships trunk's door and its lamp (L3), walk aft through the
@@ -1642,10 +1642,15 @@ def build_objects():
     # (A seat given since the deal to a person of their own, deck 6's second popcorn guest at 233.2 m (2026-12-02): still
     # dealt, its draw thrown away, so that every other seat keeps the sitter the user approved.)
     dealt_through = (233.2,)
+    # (The popcorn man's seat, 226.54 m, his till 2026-12-05 (he is on the balcony now): an empty seat, with no draw, as
+    # while he sat in it, so that the deal is as it was.)
+    vacated = (226.54,)
     for k in range(int((238.4 - 206.6) / 0.95) + 1):
         m = 206.6 + k * 0.95
         if any(abs(m - s) < 0.1 for s in dealt_through):
             seat(6, k, m)
+        elif any(abs(m - s) < 0.1 for s in vacated):
+            put(6, m, "theatre-seat-side-w6")
         elif all(abs(m - s) > 0.3 for s in AUDIENCE[6]):
             put(6, m, seat(6, k, m))
     # (The stage's own things are in its picture since 2026-11-24, tools/build_stage.py: the drum kit redrawn in its
@@ -1787,6 +1792,10 @@ def build_objects():
             sitter = seat(7, k, m0)
             if k != 39:
                 put(7, m, sitter)
+        elif k == 0:
+            # (The first seat, the popcorn man's since 2026-12-05 (`amb_audience_3`): still dealt, its draw thrown away,
+            # as deck 6's second popcorn guest's, so that every other sitter is the one the user approved.)
+            seat(7, k, m0)
     # Its front over the stage, seen end-on: a velvet-padded parapet with a brass rail, as tall as
     # the solid railing she hops (the tile itself is invisible).
     put(7, 0, "balcony-front", x=(col(STAGE) - 1) * TILE + TILE // 2)

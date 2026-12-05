@@ -513,7 +513,7 @@ export const SCOPE = { stand: -24, reach: 12, view: [35, -40], from: [-180, -130
     walkFps: 8, stride: 5, walk: 1.6, turn: 16 };
 export const COURT_SHOT = { ring: 2, toes: 14, release: 11, hand: { x: 13, y: 46 }, peak: 34, flight: 0.76, hops: [[22, 26], [9, 14]], roll: 1.3 };
 
-export const POPCORN = { slow: 60, tell: 6, live: 8, lie: 4000, first: [3000, 9000], again: [8000, 14000] };
+export const POPCORN = { slow: 60, tell: 6, live: 8, lie: 4000, first: [1000, 1000], again: [6000, 9000] };   // (first, again: the user, 2026-12-05)
 
 export const SIEGE = {
     wait: 0.9, fps: 10, flight: 1.5, peak: 112, lie: 14, lieUp: 5, cheerS: 1.8, duckS: 1.0,

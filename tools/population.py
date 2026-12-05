@@ -637,7 +637,9 @@ PEOPLE = {
     "amb_go_her": dict(at=(11, 240.52), who="go_her", face=1, layer="back"),
     "amb_go_him": dict(at=(11, 241.48), who="go_him", face=-1, layer="back"),
     "amb_audience_2": dict(hear="shh", at=(6, 213.25), who="aud_lady", face=1, layer="back"),
-    "amb_audience_3": dict(at=(6, 226.54), who="aud_popcorn", face=1, layer="back"),
+    # (The man with the popcorn tub, `haz_popcorn`: in deck 6's stalls at 226.54 m until 2026-12-05, then the Stardust
+    # balcony's first seat, the user: "Move the popcorn man from deck 6 here, put him at the first forward row".)
+    "amb_audience_3": dict(at=(7, 204.2), who="aud_popcorn", face=1, layer="back"),
     # (Deck 6's 12, the second popcorn guest (the user, 2026-12-02: "a", "A woman"): in the aisle seat at 233.2 m, her tub
     # tipped now and then as the man's, `POPCORN`.)
     "amb_popcorn2": dict(at=(6, 233.2), who="aud_popcorn2", face=1, layer="back"),
@@ -1092,11 +1094,9 @@ MOPS = {"haz_mop_5": (5, 103.7, 105.3, "haz_cleaner_5_1", {"until": "region:3"})
 # (At 249.1 m by the piano until 2026-11-19; the user: it and the stage manager change places. At his
 # 244.42 m it swung out over the wings' speakers, its cable across the curtain: 1.5 m in, over the drums,
 # its whole swing on the stage.)
-LIGHTS = {"haz_light": (6, 245.9, "bb3", 30, 74, 55, 3.2),
-          # Part 11 (plan-the-rest §7f, 13): a second lamp of the stage's rig, over the Stardust balcony's aisle, swinging
-          # once near-catch 3 has been, out of step with the stage's; over the run of empty seats 223.5 to 226 m, clear of
-          # the seated guests and the diary's seat (242.2 m).
-          "haz_light_7": (7, 224.8, "bb3", 30, 74, 55, 3.7)}
+LIGHTS = {"haz_light": (6, 245.9, "bb3", 30, 74, 55, 3.2)}
+# (Part 11's 13, a second lamp over the Stardust balcony's aisle at 224.8 m, `haz_light_7`, built 2026-11-27: taken out
+# 2026-12-05, the user: "That particular lamp doesn't make any sense there. Let's remove it completely".)
 # The look-outs (plan-the-rest §5 3.1, docs/plan-three-uses.md §4.3): standing still two seconds on the spot eases the
 # camera from her to the view; it holds while she is still and comes back when she moves. Nothing is counted.
 # id: (deck, m, reach m either side, the view's middle from her middle in px (x, y), decks opened while she looks,
@@ -1131,7 +1131,7 @@ PORTHOLES = {"look_wake": (4, 249.96, 52)}
 CHIPS = {"haz_chips_1": (7, 151.9, 0.9), "haz_chips_2": (7, 154.29, 0.9), "haz_chips_3": (7, 166.79, 0.9)}
 # The theatre's popcorn (part 11's item 12, 2026-11-27): the man with the tub tips it now and then, and it lies on the
 # aisle's floor ahead of him (`Popcorn` in src/world/movers.js). id: (deck, m of the man, his person's id).
-POPCORN = {"haz_popcorn": (6, 226.54, "amb_audience_3"),
+POPCORN = {"haz_popcorn": (7, 204.2, "amb_audience_3"),     # (deck 6, 226.54 m until 2026-12-05: `amb_audience_3`)
            # (Deck 6's 12: the second guest, her own clip and her own popcorn, assets/ship/popcorn2.png; tools/build_popcorn.py.
            # Her clip at 10 a second throughout, as the approved preview (`slow` 0); slippery from its frame 7, the popcorn
            # out on the floor (`live`).)
@@ -1589,7 +1589,10 @@ ROLLERS = {"haz_suitcase_4": (4, 38.5, 45.5, 1.85),
            # its side) here. Make it the tripping gag"), its lid with the straw turned as one picture by the distance rolled
            # (tools/build_cup.py); 25a or 25b.
            "haz_stool_6": (6, 169.95, 172.05, 1.85, {"thing": "stool"}),
-           "haz_cup_6": (6, 221.0, 224.5, 1.85, {"thing": "cup"})}
+           "haz_cup_6": (6, 221.0, 224.5, 1.85, {"thing": "cup"}),
+           # (The same cup on the Stardust balcony's aft part, the user, 2026-12-05: "put the same rolling coke cup, somewhere
+           # in the aft part"; the lane as deck 6's, 2 m short of the massage pad's seat and 3.4 m of the booth's door.)
+           "haz_cup_7": (7, 234.5, 238.0, 1.85, {"thing": "cup"})}
 # A small dog on a long lead, its owner in her cabin's doorway: id: (deck, the door's m, owner,
 # the lead's reach in m, what the owner gives after three fetches).
 DOGS = {"haz_dog_4": (4, 99.6, "dogowner", 4.0, "keep:cat:ball")}
