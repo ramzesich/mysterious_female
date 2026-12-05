@@ -797,13 +797,14 @@ export const bow = {
                 w.add([knock]);
                 s.tweens.add({ targets: knock, y: knock.y - 10, alpha: 0, duration: 700, onComplete: () => knock.destroy() });
             }
-            await w.wait(900);
-            s.pose('back');
-            w.say('…', 900);
+            // (Nobody answers: she turns to us and shrugs, her usual one, free as it plays; no words. The user,
+            // 2026-12-05: "She faces the screen and shrugs after no response".)
             await w.wait(900);
             s.pose('stand');
             w.secretFound('sec_captain');
             this.knocking = false;
+            s.mode = 'play';
+            s.shrug();
         });
         return true;
     },

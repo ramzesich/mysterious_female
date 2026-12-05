@@ -8044,3 +8044,10 @@ The user: "We're moving forward with the plan that the Design session added/exte
   check waits for her to be free again instead of a fixed 2.4 s.
 - check_overlaps lists nothing; boot, region9, highlight pass. PixelLab: 42 (18 of them the first round).
 
+### 2026-12-05: the secrets' refinements, 12, the captain's door (the Refinement session, `refine`)
+
+- The user: "She faces the screen and shrugs after no response". Her three knocks with her back to us are as they were;
+  after the same 0.9 s of nobody answering she turns to us and does her usual shrug (the ship scene's `shrug()`, as the
+  telescope ends), free to move as it plays. Asked whether the "…" popup should stay before it: dropped (no words, as at
+  the telescope and the roped-off ways). Approved on the recording.
+- region9's check waits for the knock to end (not a fixed 3.6 s) and checks her shrug; region9 passes.

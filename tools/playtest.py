@@ -6741,8 +6741,10 @@ def scenario_region9(b):
     wait(0.7)
     ok &= check(b.state()["mode"] == "scripted" and b.eval(f"{S}.player.anims.currentAnim?.key") == "her-knock", "E at the captain's door: a polite knock", b.eval(f"{S}.player.anims.currentAnim?.key"))
     b.shot("region9-knock")
-    wait(3.6)
-    ok &= check("sec_captain" in seen() and b.state()["mode"] == "play", "nobody answers")
+    ok &= check(wait_js(b, f"{S}.mode === 'play'", 4) and "sec_captain" in seen(), "nobody answers")
+    # (Then she turns to us and shrugs: the user, 2026-12-05.)
+    ok &= check(b.eval(f"{S}.player.anims.currentAnim?.key") == "her-shrug", "she turns to us and shrugs", b.eval(f"{S}.player.anims.currentAnim?.key"))
+    b.shot("region9-knock-shrug")
     # The fourteenth book, on the console table at the corridor's end (§4 2.1, 20; the user, 2026-11-21).
     bk = b.eval(f"(t => t && [t.x, t.y])({S}.world.things.find(t => t.id === 'book_14'))")
     b.teleport(bk[0], bk[1])

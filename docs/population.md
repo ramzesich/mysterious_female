@@ -627,7 +627,7 @@ cabin at 150 or from the lobbies once opened.
 ### Deck 9 (regions 4, 7, 9)
 
 **The forward corridor 23.6-74 (region 9), "officers' country".** Calm. 30 `sign_captain`: the
-captain's cabin door with its name plate (the user's in-joke; E: it is locked, a polite knock); 40-70
+captain's cabin door with its name plate (the user's in-joke; E: it is locked, a polite knock; nobody answers, and she turns to us and shrugs, no words: secrets' refinement 12, 2026-12-05); 40-70
 `amb_officer_9` an officer walking with a clipboard (`loop(40, 70, 1.0)`, friendly, she passes him);
 the forward terrace past 23.6.
 
