@@ -42,3 +42,7 @@ front frame) seed 3 `-c` **used** `b8064f1e-d663-4fab-aa80-5e3b5f89fb01`, `69ab7
 `e46445ce-7d4d-4915-8434-60f22ad42a85`, `55b73868-15cc-449b-bdab-8e262f95054b`. `cut.py` cuts `-c` to `clips/`;
 **`couple-by-hand.png` is the user's** (cleaned in Paint; never written by a tool); `tools/build_couple.py` builds the game's
 sheet from it.
+
+**Through the telescope** (2026-12-05): `scope-bowl/` (its README): his big bowl overfilled at the Great Outdoors'
+soft-serve machine, a spoonful, the smile, his walk off with it; into `../husband/bowl-fill/`, `bowl-eat/`, `bowl-walk/`.
+`scope-bowl/at-machine-by-hand.png` is the user's own edit, never written by a tool.

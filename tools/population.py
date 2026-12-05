@@ -1638,9 +1638,10 @@ SUNDECK = dict(deck=12, gust=dict(every=7.0, blow=1.5, tell=0.7, drift=60), span
 # The funnel (`gust_funnel`, `gull_funnel`, `horn_cord`, `sec_telescope`): gusts on the roof and the
 # stairway (climbing in one she slips back down the flight), two gulls circling (one comes down at
 # her every `swoop` s, in a lull); on the top (m): the horn's post and cord, the engineer's toolbox
-# with his lunch box, the telescope (it looks at the photo slot `look`).
+# with his lunch box, the telescope (aimed aft and down: it looks at the Great Outdoors' soft-serve machine, deck 11,
+# `LIDO["machine"]`, where her husband overfills a bowl; the user, 2026-12-05).
 FUNNEL_TOP = dict(gust=dict(every=5.0, blow=1.2, tell=0.7, drift=60), gulls=2, swoop=10.0,
-                  horn=185.0, toolbox=189.2, telescope=192.3, look="slot_balcony")
+                  horn=185.0, toolbox=189.2, telescope=192.3)
 # Flocks of gulls on the bow until the horn sends them off (`gull_bow_a`, `gull_bow_b`): id: (deck,
 # from m, to m, how many, px up: the kids' pool's rims, the Spinnaker balcony's windscreen). (Since 2026-11-27 each
 # gull's own place is `FLOCK_BIRDS`; the stretch and the count here are the world builder's no more, only the deck and

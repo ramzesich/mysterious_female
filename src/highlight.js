@@ -65,7 +65,7 @@ const FIGURES = /^(people|bumbot|her|court|reading|drill|gags|towels)/;
 const PIECES = {
     src_icecream: 'ice-cream-machine', src_coffee: 'coffee-station', src_cocktail: 'pool-bar',
     sec_jackpot: 'slot-pair', sec_hottub: 'hot-tub', sec_slide: 'kids-slide', sec_piano: 'grand-piano',
-    sec_captain: 'door-cabin', sec_telescope: 'telescope', sec_chess: 'chess-pawn', sec_peek_sea: 'peek-sea',
+    sec_captain: 'door-cabin', sec_chess: 'chess-pawn', sec_peek_sea: 'peek-sea',
     sec_oddbook: 'bookcase', chair: 'reading-chair', hatch_pool: ['pool-hatch-shut', 'pool-hatch-back'],
 };
 // Things drawn into a room's picture: the room's picture, a box [x, y, w, h] in it a px wider than the thing all

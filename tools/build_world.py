@@ -707,7 +707,6 @@ def build_world():
     # pinata, the aft terrace's gusts and gull, the funnel's wind, gulls and top, the bow's flocks.
     y12 = B.floor_y(12)
     ft = funnel_top()
-    look = next(e for e in ents if e["id"] == FUNNEL_TOP["look"])
     topdeck = dict(
         y=y12,
         lady=dict(x=B.exact_x(LADY["m"]), y=y12, half=LADY["half"], tall=LADY["tall"], rivalX=B.exact_x(LADY["rival"]),
@@ -729,7 +728,7 @@ def build_world():
                     hornX=B.exact_x(FUNNEL_TOP["horn"]), toolboxX=B.exact_x(FUNNEL_TOP["toolbox"]),
                     telescopeX=B.exact_x(FUNNEL_TOP["telescope"]), y=ft["y"], roofY=ft["foot"][1], ladderX=ladder_x,
                     x0=ladder_x - 60, x1=ft["x1"] + 40,
-                    look=dict(x=look["x"], y=look["y"] - look["dy"], id=look["id"])),
+                    look=dict(x=B.exact_x(LIDO["machine"]), y=ly, id="src_icecream")),
         # (`front`: a flock on the windscreen's rail, nearer to us than she is on the balcony, the user, 2026-11-23.)
         # (`birds`: each gull's place, pose, facing and whether it floats, FLOCK_BIRDS.)
         # (`x0`, `x1`: from its first gull to its last.)

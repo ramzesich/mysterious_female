@@ -8,6 +8,7 @@ their own colours (on the palette the pole went green and the lunch box purple),
   (Bumbot sits there), `hang` [x, y] where the cord hangs from (under the bar's aft end).
 - `cord-rope.png`: the rope, one column strip repeating every two rows, long enough for any pull; the game crops it.
 - `cord-handle.png`: the knot and the red pull handle; `knot` the rows of it over the handle's wood.
+- `telescope.png`: the telescope on its pedestal, aimed aft and down (`telescope/`).
 - `toolbox.png`: the box on its bottom row; `lid` its lid's top row, `spot` the middle of its free lid between the
   carry handle and the lunch box (where the tangerine lies).
 
@@ -64,6 +65,14 @@ def main():
     # (In the try: the lid's top at row 15, free from column 24 to 29 between the handle and the lunch box; the
     # tangerine 2 px left of their middle, clear of the lunch box's open lid.)
     data["toolbox"] = {"w": box.width, "h": box.height, "lid": 15 - y0, "spot": 25 - x0}
+
+    # The telescope (the user, 2026-12-05: "directed out and down in the general direction of the great outdoors";
+    # try 2 of a rough redrawn in place, cut by `assets/source/funnel-top/telescope/cut.py`): its picture's bottom row
+    # is the try's row 112, a row under the floor line's (`foot`); `post` its pedestal's middle column, `eye` its
+    # eyepiece's end.
+    scope = opaque(Image.open(ROOT / "assets" / "source" / "funnel-top" / "telescope" / "telescope.png"))
+    scope.save(OUT / "telescope.png")
+    data["telescope"] = {"w": scope.width, "h": scope.height, "post": 14, "eye": [1, 2], "foot": 1}
 
     (OUT / "funnel-top.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf8")
     print(json.dumps(data))

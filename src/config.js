@@ -495,6 +495,14 @@ export const COUPLE = { runIn: 1, dance: 9, frames: 97, gap: 28, her: 52, floor:
 // her feet), up to `peak` px over the rim and down through it in `flight` s, through the net and onto the walk; it
 // hops back toward her (`hops`: px high, px along) and rolls back to its place in `roll` s. `ring`: the ring's top
 // row, px under the rim's point (the ball sat on it is cut there).
+// The telescope on the funnel's top (src/world/topdeck.js `telescope`): her spot from its post (her bend was made there,
+// `assets/source/her/scope-look/`), and how near it E finds it (only standing by it, as her mirror's 14); the view's middle from the soft-serve machine and where it starts from that (along
+// the tube's line, aft and down); the pan (ms); her husband's place from the machine (his clips' canvas: the spout at
+// its column 61, so the sprite stands 3 px aft of the spout), the s a frame of his filling and eating, his smile's two
+// frames, his walk's frames a second, px a frame (its planted foot) and how long it is watched; his walk's sprite from his
+// machine sprite (its canvas against theirs; it faces aft as drawn).
+export const SCOPE = { stand: -24, reach: 12, view: [35, -40], from: [-180, -130], pan: 1400, at: 6, fill: 0.2, eat: 0.13, smile: 0.4,
+    walkFps: 8, stride: 5, walk: 1.6, turn: 16 };
 export const COURT_SHOT = { ring: 2, toes: 14, release: 11, hand: { x: 13, y: 46 }, peak: 34, flight: 0.76, hops: [[22, 26], [9, 14]], roll: 1.3 };
 
 export const POPCORN = { slow: 60, tell: 6, live: 8, lie: 4000, first: [3000, 9000], again: [8000, 14000] };

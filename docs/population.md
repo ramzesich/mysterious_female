@@ -889,7 +889,7 @@ down to the Great Outdoors (built); `gull_terrace` at 218 perched.
 | The horn, 185 | `bb_glimpse_funnel` | Bumbot sitting on the horn's top bar as she comes up; at the blast he shoots straight up, lands on the platform forward of her and is gone down the stairway | `glimpse(region 8)` | |
 | 184 | `horn_cord` | The horn's cord (its rope and handle pulse where E would pull) | E: `scn_horn` the first time (below), a toot after | A cord, a clip |
 | 186 | `tan_funnel` | His lunch box | | |
-| 188 | `sec_telescope` | The lookout telescope | `quirk(E)`: the view swings to deck 7's stern strip for 3 s and back | A telescope |
+| 188 | `sec_telescope` | The lookout telescope (its own picture, aimed aft and down, behind the railing) | E standing at its eyepiece: she bends to it, the view swings to the Great Outdoors' soft-serve machine, her husband overfills a bowl, eats a spoonful, smiles and walks off (the machine alone after the ending); she shrugs (2026-12-05) | A telescope |
 
 ### The stern tiers (outside, decks 7-11 at the stern)
 

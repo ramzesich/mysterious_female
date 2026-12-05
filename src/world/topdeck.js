@@ -7,7 +7,7 @@
 // her book, the gulls leave the bow, Bumbot runs for it), the engineer's book, the court's quirk.
 // Places come from maps/world.json (`topdeck`).
 
-import { PLAYER, GAGS, FLARE, HAND_OVER, HORN_FISTS, HORN_REST, COURT_SHOT } from '../config.js';
+import { PLAYER, GAGS, FLARE, HAND_OVER, HORN_FISTS, HORN_REST, COURT_SHOT, SCOPE } from '../config.js';
 import { sfx } from '../sfx.js';
 import { rumble, rumbleNow } from '../rumble.js';
 import { t } from '../lang.js';
@@ -887,11 +887,14 @@ export const topdeck = {
         this.drawCord(0);
         const B = FT.toolbox;
         const box = s.add.image(F.toolboxX - B.spot, top, 'funnel-toolbox').setOrigin(0, 1).setDepth(D.exterior + 0.08);
-        const scope = s.add.image(F.telescopeX, top, 'shipart', 'telescope').setOrigin(0.5, 1).setFlipX(true).setDepth(D.exterior + 0.08);
+        // (Its own, aimed aft and down at the Great Outdoors, 2026-12-05; behind the railing, the user.)
+        const TS = FT.telescope;
+        const scope = s.add.image(F.telescopeX - TS.post, top + TS.foot, 'funnel-telescope').setOrigin(0, 1).setDepth(D.exterior + 0.08);
         w.add([post, this.cordRope, this.cordHandle, box, scope]);
         // (Its rope and handle are its pictures: they pulse where E would pull, as everything she can use does.)
         w.things.push({ id: 'horn_cord', x: this.cordAt.x, y: top, route: 'inside', items: [this.cordRope, this.cordHandle], reach: 20, interact: () => this.horn() });
-        w.things.push({ id: 'sec_telescope', x: F.telescopeX, y: top, route: 'inside', items: [], reach: 18, interact: () => this.telescope() });
+        // (Hers to use only standing by it, at her spot at its eyepiece, as at her cabin's mirror: the user, 2026-12-05.)
+        w.things.push({ id: 'sec_telescope', x: F.telescopeX + SCOPE.stand, y: top, route: 'inside', items: [scope], reach: SCOPE.reach, interact: () => this.telescope() });
 
         // Bumbot on the horn's top bar, out of reach, against the sky (population:
         // `bb_glimpse_funnel`) until it sounds under him.
@@ -1325,13 +1328,29 @@ export const topdeck = {
 
     // E at the telescope (population: `sec_telescope`): through it, a balcony far forward, and a
     // frame on its wall.
+    // The telescope (its secret; plan-the-rest row T, the user, 2026-12-05): she bends to its eyepiece (`her-scope-look`,
+    // her spot `SCOPE.stand` px from its post, where the clip was made over it), and the round view opens where it
+    // points, aft and down, and swings to the Great Outdoors' soft-serve machine on deck 11 (opened by
+    // `world.lookOpen`). There her husband holds a big bowl under its nozzle and overfills it, takes a spoonful, eats,
+    // smiles and walks off aft with it (his clips `bowl-fill`, `bowl-eat`, `bowl-walk`, made on the game's own picture
+    // of the machine: assets/source/people/husband-raw/scope-bowl/); the chime the first time, at his smile. From the
+    // catch on he is not at the Great Outdoors: the machine alone. One clock, his frames set from it.
     telescope() {
-        const s = this.scene, w = this.world, look = this.T.funnel.look, her = s.player, cam = s.cameras.main;
-        if (w.carry) return false;
+        const s = this.scene, w = this.world, F = this.T.funnel, L = w.data.lido, her = s.player, cam = s.cameras.main;
+        if (w.carry || !s.anims.exists('her-scope-look')) return false;
+        const meta = s.cache.json.get('people-meta')?.people?.husband;
+        const him = !this.P.has('catch') && meta?.anims?.['bowl-eat'] ? meta.anims : null;
         w.cut(async () => {
-            her.setFlipX(this.T.funnel.telescopeX < her.x);
-            if (s.anims.exists('her-idle-look')) her.anims.play('her-idle-look');
-            await w.wait(350);
+            const at = F.telescopeX + SCOPE.stand;
+            if (Math.abs(at - her.x) > 1) {
+                her.setFlipX(at < her.x);
+                s.pose('run', 0.6);
+                await w.tween({ targets: her, x: at, duration: Math.abs(at - her.x) / 0.08 });
+            }
+            her.x = at;
+            her.setFlipX(false);
+            s.herClip('her-scope-look');
+            await new Promise(resolve => her.once('animationcomplete', resolve));
             sfx.scope();
             await w.tween({ targets: s.fade, alpha: 1, duration: 200 });
             if (!s.textures.exists('scope-mask')) {
@@ -1354,28 +1373,76 @@ export const topdeck = {
             const mask = s.add.image(0, 0, 'scope-mask').setOrigin(0);
             s.uiLayer.add(mask);
             s.uiLayer.bringToTop(s.fade);
+            // The view: from along the tube's line (aft and down) to the machine, him at its side.
+            const view = { x: L.machineX + SCOPE.view[0], y: L.y + SCOPE.view[1] };
             cam.stopFollow();
-            cam.centerOn(look.x - 60, look.y - 10);
-            w.peek = 'promenade';
-            w.refresh();
-            const glint = s.add.image(look.x, look.y, 'dot').setTint(0xfbff86).setDepth(s.DEPTH.fx);
-            w.add([glint]);
-            s.tweens.add({ targets: glint, alpha: { from: 0.2, to: 1 }, scale: { from: 1, to: 3 }, duration: 420, yoyo: true, repeat: -1 });
+            cam.centerOn(view.x + SCOPE.from[0], view.y + SCOPE.from[1]);
+            const open = w.lookOpen ??= {};
+            open[11] = 1;
+            let man = null;
+            if (him) {
+                man = s.add.sprite(L.machineX + SCOPE.at, L.y, 'people', him['bowl-fill'][0]).setOrigin(0.5, 1).setDepth(s.DEPTH.player);
+                w.add([man]);
+            }
             await w.tween({ targets: s.fade, alpha: 0, duration: 250 });
-            // It swings along the balconies to the frame.
-            await new Promise(resolve => cam.pan(look.x, look.y - 10, 1300, 'Sine.easeInOut', true, (_, k) => { if (k === 1) resolve(); }));
-            if (!w.secretFound('sec_telescope')) sfx.sparkle();
-            await w.wait(1900);
+            await new Promise(resolve => cam.pan(view.x, view.y, SCOPE.pan, 'Sine.easeInOut', true, (_, k) => { if (k === 1) resolve(); }));
+            if (man) {
+                // His clips on one clock: the filling (the machine's motor while it pours), the spoonful and the smile,
+                // then off aft at his walk's own pace (its planted foot: 5 px a frame).
+                const fill = him['bowl-fill'], eat = him['bowl-eat'], walk = him['bowl-walk'];
+                const tFill = fill.length * SCOPE.fill, tEat = (eat.length - 2) * SCOPE.eat + 2 * SCOPE.smile;
+                const motor = sfx.at(L.machineX, L.y).hold('whirr');
+                let smiled = false, poured = true;
+                await new Promise(resolve => {
+                    const t0 = s.time.now;
+                    const step = () => {
+                        const t = (s.time.now - t0) / 1000;
+                        if (t < tFill) man.setFrame(fill[Math.min(fill.length - 1, Math.floor(t / SCOPE.fill))]);
+                        else {
+                            if (poured) {
+                                poured = false;
+                                motor?.stop(0.08);
+                                sfx.at(L.machineX, L.y).whirrDown();
+                            }
+                            const e = t - tFill;
+                            if (e < tEat) {
+                                const i = e < (eat.length - 2) * SCOPE.eat ? Math.floor(e / SCOPE.eat) : eat.length - 2 + Math.min(1, Math.floor((e - (eat.length - 2) * SCOPE.eat) / SCOPE.smile));
+                                man.setFrame(eat[i]);
+                                if (i >= eat.length - 2 && !smiled) {
+                                    smiled = true;
+                                    if (!w.secretFound('sec_telescope')) sfx.sparkle();
+                                }
+                            } else {
+                                const k = e - tEat, n = Math.floor(k * SCOPE.walkFps);
+                                man.setFrame(walk[n % walk.length]);
+                                man.x = L.machineX + SCOPE.at + SCOPE.turn + Math.round(n * SCOPE.stride);
+                                if (k >= SCOPE.walk) {
+                                    s.events.off('update', step);
+                                    resolve();
+                                }
+                            }
+                        }
+                    };
+                    s.events.on('update', step);
+                });
+            } else {
+                if (!w.secretFound('sec_telescope')) sfx.sparkle();
+                await w.wait(1900);
+            }
             await w.tween({ targets: s.fade, alpha: 1, duration: 200 });
-            glint.destroy();
+            man?.destroy();
             mask.destroy();
-            w.peek = null;
-            w.refresh();
+            delete open[11];
             cam.startFollow(her, true, 0.15, 0.15);
             cam.setFollowOffset(0, HALF);
             cam.centerOn(her.x, her.y - HALF);
-            s.pose('stand');
             await w.tween({ targets: s.fade, alpha: 0, duration: 250 });
+            s.herClip('her-scope-up');
+            await new Promise(resolve => her.once('animationcomplete', resolve));
+            s.pose('stand');
+            // Looking away from it, her usual shrug (the user, 2026-12-05).
+            s.mode = 'play';
+            s.shrug();
         });
         return true;
     },

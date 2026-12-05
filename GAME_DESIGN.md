@@ -1557,7 +1557,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Checkpoints:** the five balcony cabins (deck 9's at its balcony door; the four hallways' cabins both sides). (The walkway's station and the guest's cabin went, §5.5.)
 - **The book:** the balcony guest's (above).
 - **Secrets:** none of its own (the user, 2026-12-05). **Deck 8's first balcony**, at the forward end of the row, holds a
-  picture: a painting on an easel (the photo slot `slot_balcony`), and the funnel's telescope points at it. (It was planned on
+  picture: a painting on an easel (the photo slot `slot_balcony`); the funnel's telescope pointed at it until 2026-12-05 (it looks at the Great Outdoors now). (It was planned on
   deck 7's stern strip, dropped onto from deck 8's stern terrace and left by a wall jump; the slot moved to the balcony
   (2026-12-02) and the wall jump is gone (2026-12-03).) Tangerines: balcony tables (2).
 
@@ -1590,8 +1590,9 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   sunbed and she is up and away with her book, **her parasol, another book, her bags and her towel left** where they
   were; the officer goes after him, over the sunbed in his stride. At the bow he runs by the kids' pool and its gulls
   go up one by one as he reaches each; the windscreen's go a moment later. She shrugs, and is hers: 13 s. After that
-  the cord gives a toot. Also up there: **the telescope** (E: the view swings to deck 7's stern strip, the secret's
-  hint), his toolbox and his lunch box.
+  the cord gives a toot. Also up there: **the telescope** (aimed aft and down; E standing at its eyepiece: she bends to it,
+  the view swings to the Great Outdoors' soft-serve machine where her husband overfills a bowl, eats a spoonful, smiles and
+  walks off; she shrugs; 2026-12-05), his toolbox and his lunch box.
 - **The card and the parasol:** the **Officer's card** glints on the sun deck where he dropped it;
   the **parasol** stands at the empty sunbed (a glyph: hold jump in the air). The parasol **opens only
   while she holds jump in the air**, a press made in the air (2026-11-19, the user: "it should open only on
@@ -1913,7 +1914,7 @@ The plan keeps it so: the windscreen stops the jump, and the hatch is the only w
 A steel stairway up the funnel's sloped front (about 45 degrees, so the game's normal stairs work),
 starting where the existing ladder from deck 12 comes up on the roof. Up there: Bumbot on the horn's bar, **the horn** (her pull sends him off through three places she knows: §6.1.3,
 region 8; the engineer stays at his door since 2026-11-27) and
-**the lookout telescope** (a look at deck 7's stern strip, the secret). From deck 12 she can't see the
+**the lookout telescope** (a look down at the Great Outdoors, her husband at the soft-serve machine, the secret). From deck 12 she can't see the
 top (about 640 px over the floor; the camera shows about 135 px over her): the climb is a discovery.
 Mock-ups from when the top was the catch's place: `docs/brainstorm/funnel-top-close.png`,
 `docs/brainstorm/funnel-top-where.png`. The exhaust damper idea is dropped.

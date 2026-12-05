@@ -248,6 +248,8 @@ HER = {
         # src/world/finale.js). Last, as the probe.
         "sit-bed": [(f"sit-bed/east/{i:02d}.png", 83) for i in range(13)],
         "court-shot": [(f"court-shot/east/{i:02d}.png", 83) for i in range(17)],
+        # Her bend to the telescope's eyepiece on the funnel's top (its secret; assets/source/her/scope-look/).
+        "scope-look": [(f"scope-look/east/{i:02d}.png", 83) for i in range(9)],
     },
     # The standing baseline: this frame's lowest pixel row is where the feet are in "keep" frames
     # of the same canvas size. Frames on another canvas use their own animation's lowest row.

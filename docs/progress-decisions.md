@@ -7057,3 +7057,30 @@ The user: "We're moving forward with the plan that the Design session added/exte
   took the ball out all the way down from the net (found by the user: I had looked at one frame in two, round the ring
   only); every frame from the approach to the landing looked at after the fix. Approved.
 
+
+### 2026-12-05: the secrets' refinements, 9, the telescope (the Refinement session, `refine`)
+
+- The user's answers: her bend to the eyepiece ("the telescope should be directed out and down in the general direction
+  of the great outdoors. If needed, generate that too"); "He is holding a relatively big bowl, and is overfilling it.
+  Then, takes a scoop, eats, smiles and leaves"; the view and the machine alone after the catch as offered.
+- The telescope: its own picture, generated aimed aft and down (try 2 of the user's, "placed behind the railings"),
+  `assets/source/funnel-top/telescope/`, built by `tools/build_funnel_top.py`; the map piece's pulse (`PIECES`) gone, it
+  pulses by its own picture. Her bend `scope-look` (PixMiniMax on a green copy of the spot, her sheet's frame laid whole
+  over it; `assets/source/her/scope-look/`), back up by the same frames reversed.
+- His clips (`assets/source/people/husband-raw/scope-bowl/`, its README): an edit of his own side view with a bowl, on
+  a green copy of the game's shot of the machine with the bowl lowered under its nozzle, overfilled, then a PixMiniMax
+  clip of the spoonful and the smile, and a walk with the bowl. The filling by rule (the heap rising row by row from
+  the empty bowl's picture to the full one). The user liked the clip and named one fault, the white bowl lost in the
+  white ice cream; I began regenerating it all with a red bowl and was stopped ("Don't regenerate, don't assume
+  things"): the bowl darkened in its own frames instead (`bowl.py`), the drips under it out; the user's own touches to
+  the 26 cells (`at-machine-by-hand.png`, never written by a tool, read back by `byhand.py`); the moustache out of the
+  smiling frames, the nose's underside kept (`shave.py`; my first rule took the spoon for his teeth and cleared the nose
+  too). His hair came out half again as bright as his own through the edits; darkening it was offered, done, and dropped
+  by the user's choice (the GIF as approved).
+- In the game (`telescope()` in src/world/topdeck.js, `SCOPE` in the config): E only at her spot at the eyepiece (the
+  user: "as in the case with the mirror", reach 12); she bends, the eyepiece opens where it points and swings to the
+  machine with deck 11 opened (`world.lookOpen`), his clips on one clock (the motor while it pours), the chime at his
+  smile the first time, his walk off aft; she straightens up and shrugs (the user). From the catch on the machine
+  alone. `FUNNEL_TOP` has no `look` now; the data's look is the machine. region8 checks E only by the eyepiece, the
+  view, him there, the shrug; boot, region8, highlight pass. PixelLab: 12 (telescope) + 2 (her bend) + 40 (his clips)
+  + 30 (the red bowl, stopped, unused).

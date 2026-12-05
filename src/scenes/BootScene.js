@@ -34,7 +34,7 @@ export class BootScene extends Phaser.Scene {
         this.load.image('tender', 'assets/ship/tender.png');
         this.load.image('rescue-boat', 'assets/ship/rescue-boat.png');
         // The funnel's top: the horn on its post, its cord, the engineer's toolbox (tools/build_funnel_top.py).
-        for (const n of ['horn', 'cord-rope', 'cord-handle', 'toolbox']) this.load.image(`funnel-${n}`, `assets/ship/funnel-top/${n}.png`);
+        for (const n of ['horn', 'cord-rope', 'cord-handle', 'toolbox', 'telescope']) this.load.image(`funnel-${n}`, `assets/ship/funnel-top/${n}.png`);
         this.load.json('funnel-top', 'assets/ship/funnel-top/funnel-top.json');
         // (The horn's scene remade, 2026-11-27: the officer's and the old lady's own clips, tools/build_horn.py.)
         this.load.spritesheet('horn-clips', 'assets/ship/horn/clips.png', { frameWidth: 96, frameHeight: 112 });
@@ -401,6 +401,11 @@ export class BootScene extends Phaser.Scene {
         if (meta.anims['sit-bed']) this.anims.create({ key: 'her-sit-bed', frames: frames('sit-bed'), frameRate: 10 });
         // Her pick-up and shot at the court's hoop (its secret; assets/source/her/court-shot/).
         if (meta.anims['court-shot']) this.anims.create({ key: 'her-court-shot', frames: frames('court-shot'), frameRate: 10 });
+        // Her bend to the telescope's eyepiece (its secret; assets/source/her/scope-look/), and up again.
+        if (meta.anims['scope-look']) {
+            this.anims.create({ key: 'her-scope-look', frames: frames('scope-look'), frameRate: 10 });
+            this.anims.create({ key: 'her-scope-up', frames: frames('scope-look').reverse(), frameRate: 12 });
+        }
         // Bending down to pick Bumbot up (a near-catch), and straightening up again.
         this.anims.create({ key: 'her-reach', frames: frames('reach'), frameRate: 10 });
         this.anims.create({ key: 'her-straighten', frames: frames('reach').reverse(), frameRate: 12 });
