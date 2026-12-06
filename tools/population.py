@@ -1064,8 +1064,9 @@ SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "sec_engraving": ("lighting", 4
          # The picture itself will be added later by me. This will count as another picture in the game ... It should
          # behave as a picture frame"; "S", the certificate stays on the wall as it is). `piece`: its picture on the wall
          # is the map's own piece, which pulses (src/highlight.js's PIECES); E opens the user's picture in the gold frame
-         # (`photo-slot_plaque`, assets/ship/photos/slot_plaque.png, to be loaded in BootScene once it is there; until
-         # then the gold frame with a heart, as the Chapel's).
+         # (`photo-slot_plaque`, assets/ship/photos/slot_plaque.png). Since 2026-12-06 the picture is the user's watercolour
+         # of a reader ("It is not a certificate, as I planned"; BO, assets/source/photos/plaque/), and the wall's piece in
+         # the certificate's place is it small in a gold frame (`plaque-reader`, BT, at the wall's 20%).
          "slot_plaque": (7, 84.03, 44, {"piece": True})}
 # The Photo Studio's flash (`haz_flash`): deck, from m, to m (between its softboxes), every s.
 FLASH = (6, 132.45, 134.75, 6)

@@ -1468,8 +1468,8 @@ Their refinements, each the user's note, are in `docs/plan-secrets.md`, after th
 **The pictures** (the hidden extras of §6.4, the user's photos): six slots, a framed picture E opens full screen, the
 same every time, no chime (the user, 2026-12-05); counted on the win screen ("Pictures found"): the lifeboat, La
 Cucina's wall, deck 8's first balcony (the easel), the reading nook, the Chapel (its picture still to come: plan-the-rest
-row 94, U2), and deck 7's certificate on the forward plaque wall (`slot_plaque`, plan-the-rest row 90, 2026-12-05: the
-plaque itself is the frame on the wall; its picture still to come from the user, U2). The lighting catwalk's engraving is no picture: secret 22.
+row 94, U2), and deck 7's forward plaque wall (`slot_plaque`, plan-the-rest row 90, 2026-12-05: the piece on the wall is the
+frame; since 2026-12-06 the user's watercolour of a reader, small in a gold frame in the certificate's place). The lighting catwalk's engraving is no picture: secret 22.
 
 **Not secrets** (the user, 2026-12-05): no chime, no record, never called secrets. They stay as moments of hers:
 the cat portrait's double-take (deck 7, standing still 1.5 s), the occupied stall's knock (deck 12's restrooms), the ice

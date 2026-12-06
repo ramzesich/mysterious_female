@@ -1706,7 +1706,8 @@ export class World {
                 // (or `inroom`, nothing of its own: it is drawn into the room's picture, the lighting catwalk's words
                 // scratched into its handrail; E shows `view`, a close-up, not a photo, so no gold frame)
                 // (or `piece`, the map's own piece on the wall is its picture, pulsing by src/highlight.js's PIECES: deck
-                // 7's certificate on the forward plaque wall, row 90; `level` its height, where the pulse finds it)
+                // 7's forward plaque wall, row 90, the user's watercolour small in the certificate's place, `plaque-reader`;
+                // `level` its height, where the pulse finds it)
                 const img = e.inroom || e.piece ? null : e.art
                     ? s.add.image(e.x, e.y, e.art).setOrigin(0.5, 1).setDepth(s.DEPTH.player - 0.01)
                     : s.add.image(e.x, e.y - (e.dy ?? 56), s.textures.exists(`thumb-${e.id}`) ? `thumb-${e.id}` : 'photo-frame')

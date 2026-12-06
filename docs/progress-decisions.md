@@ -8116,3 +8116,9 @@ The user: "We're moving forward with the plan that the Design session added/exte
   edit of it) fixing a lamp on the ceiling; sparks fall as he flinches, then two thin orange bolts come down, a narrow
   reach clear of the seated: her shock (29). Something other than another walker or slip (the user: "we've being reusing
   the same mechanics for too long"). Washed 10%. Approved. Next: deck 9's placeholder P.
+
+## 2026-12-06: the plaque wall's picture (part 11, row 90's slot, U2)
+
+- The user's watercolour of a reader in deck 7's forward plaque wall's photo slot (not a certificate: the user could not
+  find one). E opens it (BO, 168 x 224); on the wall, in the certificate's place, it small in a gold frame (BT, BO shrunk
+  by box, a ship-art piece `plaque-reader` at the wall's 20%, pulsing). Pictures stay six. Approved.

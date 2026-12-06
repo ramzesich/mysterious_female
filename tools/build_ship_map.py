@@ -1727,7 +1727,10 @@ def build_objects():
         decor(f"plaque-wall-{a}", "burlpanel", exact_x(a), exact_x(b), deck=7)
         for m in [a + 0.45 + i * 0.68 for i in range(int((b - a - 0.4) / 0.68))]:
             for dy in (44, 80):
-                put(7, m, plaques[k % len(plaques)] + "-bg", dy)
+                # (The forward wall's certificate, 84.03 m low, is the photo slot `slot_plaque`: the user's watercolour
+                # in its place, 2026-12-06; the count goes on, so the rest stay as they were.)
+                name = "plaque-reader" if abs(m - 84.03) < 0.01 and dy == 44 else plaques[k % len(plaques)]
+                put(7, m, name + "-bg", dy)
                 k += 1
     # Magnum's Champagne & Whiskey Bar: dark wood, the back bar and chrome stools, leather club
     # chairs round marble tables, art-deco lamps.

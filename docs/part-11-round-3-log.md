@@ -2453,3 +2453,19 @@ spots on the balcony and in the stalls (`deck7/theatre_overlaps.py`): the stage 
 nothing across them; one pair, near-catch 3's lantern over the stage's picture (deck 6, 245.8 m;
 `theatre_overlap_shot.py`, `theatre-overlap.png`), meant. The user: "Yes, add": `("stage-back", "stage-lamp")` in
 `ALLOWED`. Run again: 0. The certificate's picture (`slot_plaque`, U2): the user will put it in the folder.
+
+### The plaque wall's picture (2026-12-06, the Implementation session, branch `fill-ship`)
+
+Row 90's slot (`slot_plaque`) gets its picture. The user: "It is not a certificate, as I planned, because I couldn't find
+her certificates": a watercolour of a reader (`reference/photos/portrait_drawing.heic`, git-ignored), "let's keep the
+place that we already chose". Cut inside its paper to 3:4 (no tape, no room), redrawn by `image_to_pixelart` at 168 x 224,
+four tries (BL, BM redrawn; BN, BO faithful): "BO", `assets/ship/photos/slot_plaque.png`, a load line in BootScene.
+**On the wall:** the certificate would no longer match what E opens; the user: "Yes" to a small framed copy. Five
+PixelLab tries at 18 x 22 did not read (hollow heads, a blob, stripes); one from the painting (BS) and BO shrunk by box
+(BT, no generation) were shown on the wall, full and washed 20%: "BT, 20%, but it also pulses". A ship-art piece
+`plaque-reader` (`assets/source/ship/plaque-reader/`, own colours, 24 x 28 as the certificate) at that one spot in the
+map's plaque loop (the count goes on, the rest as they were); `slot_plaque` in highlight's `PIECES` names it (the line the
+user allowed). Checked: the atlas only gained its four frames; the map differs by that one piece; in the game it rests at
+20%, pulses, E opens BO, `seen`, Pictures 6 (`plaque_built.py`, `plaque-built.png`); `boot`, `highlight` pass. 9
+generations. The user: "Great. Approved." The counts stay six; every mention of the certificate's picture "to come"
+updated (plan-the-rest 90 and U2, population.md, secrets-review.md, GAME_DESIGN.md, start-links, the code's comments).

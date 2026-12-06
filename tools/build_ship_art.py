@@ -326,6 +326,10 @@ for _cafe in ("cafe-desk-bare", "printer-small"):
 # orchid: "hang another picture for her to admire, right to the flower"; their choice of four tries, the sailing
 # boat): generated at the posters' size with the fjord poster as its style (`poster-4/README.md`).
 PIECES["poster-sail"] = ("poster-sail", 0, None, {})
+# Deck 7's forward plaque wall: the user's watercolour of a reader small in a gold frame, in the certificate's place, its
+# photo slot (`slot_plaque`; the user, 2026-12-06: "BT, 20%, but it also pulses"; `plaque-reader/README.md`). Its own colours.
+PIECES["plaque-reader"] = ("plaque-reader", 0, None, {})
+OWN.add("plaque-reader")
 # The tangerines' seats (plan-the-rest §7d, the user's choices of 2026-11-25; `assets/source/things/tangerine-seats/`,
 # its README has the jobs): a room-service tray on a slim chrome stand in two loads, in the early side table's place; a
 # low bowl of grapes, a green apple and a banana; the dessert cart with a plate for its right dome and the room-service
