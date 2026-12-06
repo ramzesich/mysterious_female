@@ -1271,6 +1271,12 @@ HAMMOCKS = {"src_hammock_7": dict(edge=100)}
 # past them: it stops short of the door's face, ShipScene `stopShort`), where she opens the door by E from its top; in the
 # shop's middle, the shopper moved to its forward end. How it meets the shopper is settled with row 23.)
 DOLLIES = {"haz_carton_7": dict(deck=7, at=180.5, fore=171.0, aft=187.0, frame="thing:duty-carton", roll=2.5)}
+# Tradewinds' perfume tester (row 23; the user, 2026-12-06): the shopper (`amb_shopper`, her bottle in every clip) tries a
+# perfume now and then, the bottle at arm's length, the spray back at her and its cloud covering her (the user: "That
+# leaves us with only one variant"); caught in it, the Library dust's coughing fit (32). As the carton (`dolly`) rolls past she holds her spray (EK), lowers the
+# bottle and turns to us, annoyed, a foot tapping; if it stops in front of her she waits in profile until it is moved
+# off. The shop's glass doors at 172 and 186 m are the puff's walls. src/world/perfume.js `Perfume`, `PERFUME` in config.
+PERFUMES = {"haz_perfume_7": dict(deck=7, shopper="amb_shopper", dolly="haz_carton_7", walls=(172.0, 186.0))}
 LAMPS = {"haz_lamp_7": dict(deck=7, seat=227.0, left=-50, lamp=50, lens=20, zone=14, tell=0.8, burst=1.2, period=3.5, offset=0.0)}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}

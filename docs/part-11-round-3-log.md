@@ -2615,3 +2615,33 @@ Main had three commits of the Refinement session (secret 26: the Chapel's pictur
 notes). Merged into `fill-ship` (7cb18533): only `maps/world.json` met, rebuilt from the merged data (both the carton and
 `slot_sushi` in it); `src/highlight.js` kept both sides. `region3.carton`, `region3`, `region9`, `highlight`, `boot` pass;
 `check_overlaps` 0. Main fast-forwarded to `fill-ship`, both pushed: row 31 is on main.
+
+### 23: the perfume tester (2026-12-06, deck 7)
+
+Updated from main first (the Refinement session's `slot_` to `pic_` rename; merged into `fill-ship` f3d76982, the map
+rebuilt the same). The spot as built after row 31 (`deck7/r23_spot.py`): "swap the two props around her": the jewellery
+counter 173.0, the perfume display 174.6, the way she faces. How the carton meets her: **EK** (as it rolls past she holds
+her spray, so a ride past her is always safe); "Lowers the bottle and looks at the screen, in portrait", and "she has to
+have a small idle animation, when she's in portrait. She is annoyed, and looks around, foot tapping"; "if the carton stops
+obscuring the lady, she stays in her profile mode, bottle down. Waiting, until the carton is cleared. That way we can
+block her for good". Two puffs mocked up in the running game (`r23_puffs.py`: EN, a jet aft at arm's length; EO, a cloud
+round her wrist): "Let's do both puffs, randomly interchanging".
+
+Her pictures (`assets/source/people/shopper-raw/bottle/`, its README has the jobs): the game shows her `idle`, not her
+bagged `stand.png` (four tries from that set aside); the bottle "indistinguishable", made bigger; front F, and "The side
+has to have the bottle in a correct hand": **EQ**, side F with front F mirrored (the bottle in her right hand in both),
+the front cut to 59 px by three shirt rows and its hair set to the profile's (`match.py`); her profile **the user's own
+Paint edit, `side-by-hand.png`** (two rounds: a speck, a line under her hand). Her clips (`shopper-raw/spray/`):
+PixMiniMax from those, jet A, wrist A, **tap B** (the user's), and her idle again with the bottle; cut by `cut.py` (the
+generator's own spray taken out, specks out, the shirt's blues set back to her old shirt's: the edit had muted them, and
+the palette sent them purple-grey). 77 generations.
+
+Built (`src/world/perfume.js`, `PERFUME`, `PERFUMES`; the spritz in `src/sfx.js`), then seen in the game: "Now, that I see
+it visually. This makes little sense ... She has to hold it like on the jet preview. And the spray has to go back at
+herself, and cover her in the perfume cloud. That leaves us with only one variant": the jet clip pressed twice, each press
+a stream from the cap back at her face and a cloud over her head and chest (the wrist clip out of her sheet). "The gag
+should be as the one in the library": caught in the cloud, the Library dust's coughing fit standing (32, `Duster.ride`),
+the cloud behind Bumbusik as the dust's (a pink burst on gag 17 and its 1 px sit fix, made on the way, taken out again).
+"reduce the delay between sprays a bit": 3.6 s to 2.8 s between sprays (about 3.7 s a round). `region3.perfume` (new),
+`region3.carton` (the tester held still in it: the carton's case), `region3`, `boot` pass; `check_sound` all within
+bounds; the measure counts her cloud (deck 7 forward: 7 hazards, the longest walk with nothing 17 m). "Yes, approved".

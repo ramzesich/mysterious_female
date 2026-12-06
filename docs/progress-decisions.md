@@ -8300,3 +8300,12 @@ The user: "We're moving forward with the plan that the Design session added/exte
   it 2.5 m the way of the hop, she held standing on it until it almost stops; the shop's glass doors its only limits, and
   from its top E opens the door. The shop laid out again: the shopper's group to the forward end (row 23 to be set with
   the user). Drawn over the basket's tangerine. One line in `src/highlight.js` on the user's word. 30 generations. Approved.
+
+## 2026-12-06: the perfume tester (part 11, row 23, deck 7)
+
+- Tradewinds' shopper (173.8 m, the counter and the perfume display swapped round her) tries a perfume: the bottle at
+  arm's length, two presses, the spray back at her and a pink cloud over her (one variant, the user's, after seeing two at
+  random); caught in it, the Library dust's coughing fit (32, the user's). The carton (31): rolling past her she holds the
+  spray, faces us and taps her foot (EK); stopped in front of her it blocks her for good. Her pictures with the bottle
+  (EQ), her profile the user's Paint edit (`side-by-hand.png`); her clips cut by rule (her old shirt's blues kept). A spray
+  about every 3.7 s. 77 generations. Approved.

@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CORKS, PIANIST, TARPS, HAMMOCKS, DOLLIES)
+from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CORKS, PIANIST, TARPS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -408,6 +408,12 @@ def build_world():
     for did, dp in DOLLIES.items():
         ents.append(dict(kind="dolly", id=did, x=round(B.exact_x(dp["at"])), y=B.floor_y(dp["deck"]), route="inside",
                          x0=round(B.exact_x(dp["fore"])), x1=round(B.exact_x(dp["aft"])), frame=dp["frame"], roll=dp["roll"]))
+    # (Tradewinds' perfume tester, row 23, src/world/perfume.js `Perfume`: at the shopper's place; the shop's doors its walls.)
+    for pid, pp in PERFUMES.items():
+        y = B.floor_y(pp["deck"])
+        ents.append(dict(kind="perfume", id=pid, x=B.exact_x(PEOPLE[pp["shopper"]]["at"][1]), y=y, route="inside",
+                         shopper=pp["shopper"], dolly=pp["dolly"], x0=B.exact_x(pp["walls"][0]) + 10,
+                         x1=B.exact_x(pp["walls"][1]) - 10, top=y - 122))
     # (Deck 7's stage tech on his ladder at the Stardust balcony's lamp, row 93, src/world/movers.js `LampSparker`.)
     for lid, lp in LAMPS.items():
         y = B.floor_y(lp["deck"])

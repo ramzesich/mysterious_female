@@ -175,7 +175,9 @@ CAST = {
     # an edit of it with the bottle, cleaned by assets/source/people/barman-raw/cork/clean.py; set from one clock by
     # src/world/cork.js, so these speeds are only the sheet's.)
     "barman": ("ac5b9c77-3083-4b2b-9615-e7a3a98dc860", {"idle": 4, "cork-fetch": 12, "cork-shake": 10, "cork-pop": 12, "cork-away": 10}, {}),
-    "shopper": ("21e8d182-fdfa-41ac-ba94-f7f0ef3df251", {"idle": 4}, {}),
+    # (The perfume tester since 2026-12-06, row 23: her bottle in every clip, assets/source/people/shopper-raw/spray/cut.py;
+    # set from one clock by src/world/perfume.js, so the sprays' and the tap's speeds are only the sheet's.)
+    "shopper": ("21e8d182-fdfa-41ac-ba94-f7f0ef3df251", {"idle": 4, "spray-jet": 8, "tap": 8}, {}),
     "teen": ("f761c927-d14c-4e1a-b0a8-ed090f28ae99", {}, {}),
     # Seated, each on a seat of their own (they take a built seat's place), shrunk to the others' size.
     # ("pianist", f3cc44c3-8f12-4e1f-95af-3e95eb44c59f: Magnum's old pianist, gone 2026-12-05 for one picture of him at his

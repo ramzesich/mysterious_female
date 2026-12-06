@@ -1199,6 +1199,20 @@ export const DOORJET = {
 // of her hop in `secs` s, slowing evenly to a stop (or to the shop's door); its wheels' sound every `click` px rolled. She
 // is held standing where she lands until its speed is down to `free` of its start (the user, 2026-12-06).
 export const DOLLY = { secs: 1.1, click: 22, minVx: 20, free: 0.15 };
+// Tradewinds' perfume tester (row 23, src/world/perfume.js; the user, 2026-12-06: EK, the tap, the carton's block, and
+// "She has to hold it like on the jet preview. And the spray has to go back at herself, and cover her in the perfume
+// cloud"). Her clip at `fps`; a spray every `periodMs` (from the last one's end, her idle between), unless the carton is
+// near. Its cap at `nozzle` (px in her 64 px canvas, its lowest row 61 on her floor), pressed at the clip's frames `press`:
+// each press a stream back from the cap to her face (`face`) in `streamMs`, then a cloud round her (its middle `at`)
+// swelling to `radius` px, living `lifeMs`. Caught in it while it is thick (`thick`, of its life): the Library dust's
+// coughing fit (32; the user: "The gag should be as the one in the library"). `nearPx`: the
+// carton rolling that near her, she holds her spray and turns to us (`tap`); stopped within `coverPx` of her middle, it
+// blocks her; `resumeMs` after it has gone, she starts again. Her cloud's colours `tints`.
+export const PERFUME = {
+    fps: 8, periodMs: 2800, nearPx: 150, coverPx: 32, resumeMs: 1200, thick: [0.12, 0.75],
+    clip: 'spray-jet', press: [3, 5], nozzle: [54, 19], face: [40, 14], at: [31, 22], radius: 28, streamMs: 180, lifeMs: 1500,
+    tints: [0xfbd9e4, 0xf2b6c9, 0xffffff],
+};
 export const TARP = { fps: 10, flutters: 2, out: [5, 24], gagFps: 12, front: 17, hit: 3, lands: 9, stack: [102, 250, 44], lull: 0.3, full: 7, near: 900 };
 
 export const CORK = {

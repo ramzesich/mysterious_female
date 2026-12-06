@@ -804,6 +804,8 @@ const things = {
     crackle: () => { for (let i = 0; i < 6; i++) noise(0.018, { hp: 2600, vol: 0.07, t: r(0, 0.7) }); },
     zap: (s = 1.2) => { tone(120, s, { type: 'sawtooth', vol: 0.03, lp: 1400, attack: 0.02, release: 0.15 }); noise(s, { band: 3000, q: 0.7, vol: 0.05, attack: 0.02, release: 0.15 }); for (let i = 0; i < 10; i++) noise(0.02, { hp: 3000, vol: 0.08, t: r(0, s) }); },
     steam: (s = 1) => noise(s, { hp: 4200, vol: 0.066, attack: Math.min(0.15, s / 3), release: Math.min(0.4, s / 2) }),
+    // Tradewinds' perfume tester (row 23): one press of an atomiser, a short fine hiss with a click of its pump.
+    spritz: () => { noise(0.006, { band: 2600, q: 2, vol: 0.12 }); noise(0.22, { hp: 5200, vol: 0.11, attack: 0.008, release: 0.12, t: 0.01 }); },
     // A net swung through the air.
     net: () => noise(0.18, { band: [900, 3600], q: 1.5, vol: 0.2, attack: 0.07 }),
     // The kids' slide under her.

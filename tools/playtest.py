@@ -3687,6 +3687,86 @@ def scenario_region3__painting(b):
     return ok
 
 
+def scenario_region3__perfume(b):
+    """Tradewinds' perfume tester (row 23, as the user settled it, 2026-12-06): out of her reach she sprays now and then,
+    no hit; the spray comes back at her and its cloud covers her: standing beside her on either side, the dust's coughing fit (32); the carton
+    rolled past her by a hop, a spray of hers under way: the cloud gone, she turns to us tapping her foot, no hit (EK: a
+    ride past her is always safe); stopped in front of her, the carton blocks her (no spray, in profile); moved off, she
+    sprays again."""
+    S = "window.__ship"
+    PF = f"{S}.world.movers.find(m => m.def?.id === 'haz_perfume_7')"
+    DL = f"{S}.world.movers.find(m => m.def?.id === 'haz_carton_7')"
+    st = lambda: b.eval(f"{PF}.state()")
+    hit = lambda: b.eval(f"{S}.lastMishap?.id ?? null")
+
+    def fresh():
+        """A new game at the carton, her own first spray (begun as she came) waited out and the next held."""
+        b.open("?reset&play&at=carton7")
+        b.eval(f"{PF}.next = 1e12")
+        wait_js(b, f"{PF}.state().mode === 'idle' && {PF}.puffs.length === 0", 4)
+
+    b.open("?reset&play&at=carton7")
+    floor, sx = b.eval(f"[{PF}.def.y, {PF}.def.x]")
+    # Out of her reach: she sprays now and then, no hit.
+    b.teleport(exact_x(177.5), floor, "inside"); wait(0.3)
+    sprays, was, end = 0, False, now() + 12
+    while now() < end and sprays < 2:
+        wait(0.1)
+        on = st()["spraying"]
+        sprays += on and not was
+        was = on
+    ok = check(sprays >= 2 and hit() is None, "out of her reach she sprays now and then, no hit", (sprays, hit()))
+    # The cloud round her, on either side of her: 32.
+    for m in (174.2, 173.4):
+        fresh()
+        b.teleport(exact_x(m), floor, "inside"); wait(0.3)
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; {PF}.begin()")
+        got = wait_js(b, f"{S}.lastMishap?.id === '32'", 3)
+        ok &= check(got, f"standing by her at {m} m, her cloud: the dust's coughing fit (32)", (hit(), st()))
+    # The carton rolled past her by a hop, a spray of hers under way: the cloud gone, she faces us tapping, no hit.
+    fresh()
+    b.eval(f"(m => {{ m.x = m.img.x = m.zone.x = {exact_x(176.4)}; m.zone.body.updateFromGameObject(); }})({DL})")
+    c = b.eval(f"{DL}.x")
+    b.teleport(c + 88, floor, "inside"); wait(0.3)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; {PF}.begin()")
+    b.key("left", True)
+    end, jumped, fronts, taps, puffs = now() + 6, 0, 0, True, []
+    while now() < end:
+        wait(1 / 60)
+        dx, rolling, s1, fr = b.eval(f"[{S}.player.x - {DL}.x, {DL}.rolling !== null, {PF}.state(), {PF}.person().meta.anims.tap]")
+        if not jumped and abs(dx) <= 44:
+            b.key("space", True); jumped = now()
+        elif jumped and now() - jumped >= 0.08:
+            b.key("space", False)
+        if jumped and abs(dx) <= 8:
+            b.key("left", False)
+        if rolling and s1["mode"] == "front":
+            fronts += 1
+            taps &= s1["frame"] in fr
+            puffs.append(s1["puffs"])
+        if jumped and not rolling and fronts:
+            break
+    b.key("left", False); b.key("space", False)
+    ok &= check(fronts > 5 and taps and not any(puffs) and hit() is None,
+                "the carton rolled past her: her spray held, the cloud gone, she faces us tapping, no hit", (fronts, taps, puffs[:3], hit()))
+    wait(0.5)
+    gap = b.eval(f"Math.abs({DL}.x - {sx})")
+    ok &= check(gap < 32 and st()["mode"] == "blocked", "stopped in front of her: it blocks her", (gap, st()))
+    b.teleport(exact_x(178.0), floor, "inside")
+    b.eval(f"{PF}.next = 0")
+    sprays, end = 0, now() + 7
+    while now() < end:
+        wait(0.1)
+        sprays += st()["spraying"]
+    idle = b.eval(f"(p => p.meta.anims.idle.includes(p.sprite.frame.name) || p.sprite.frame.name === p.meta.stand)({PF}.person())")
+    ok &= check(not sprays and st()["mode"] == "blocked" and idle, "blocked, she never sprays, in profile with the bottle down", (sprays, st(), idle))
+    # Moved off: she sprays again.
+    b.eval(f"(m => {{ m.x = m.img.x = m.zone.x = {exact_x(180.5)}; m.zone.body.updateFromGameObject(); }})({DL})")
+    again = wait_js(b, f"{PF}.state().spraying", 8)
+    ok &= check(again, "the carton moved off: she sprays again", st())
+    return ok
+
+
 def scenario_region3__carton(b):
     """Deck 7's duty-free carton on its cart (row 31, as the user had it after playing, 2026-12-06): in the shop's middle;
     every hop onto it rolls it 2.5 m the way of the hop, slowing to a stop, she held standing where she lands (a key held
@@ -3697,6 +3777,8 @@ def scenario_region3__carton(b):
     S = "window.__ship"
     M = f"{S}.world.movers.find(m => m.def?.id === 'haz_carton_7')"
     b.open("?reset&play&at=carton7")
+    # (Row 23's perfume tester held still: this case is the carton's; `region3.perfume` is hers.)
+    b.eval(f"{S}.world.movers.find(m => m.def?.id === 'haz_perfume_7').update = () => {{}}")
     x, lo, hi, floor = b.eval(f"(m => [m.def.x, m.span.lo, m.span.hi, m.def.y])({M})")
     cx = lambda: b.eval(f"Math.round({M}.x)")
     on = lambda: b.eval(f"(m => m.on({S}.player))({M})")

@@ -26,6 +26,7 @@ import { DoorJet } from './doorjet.js';
 import { Cork } from './cork.js';
 import { Tarp } from './tarp.js';
 import { Dolly } from './dolly.js';
+import { Perfume } from './perfume.js';
 import { Hammock } from './hammock.js';
 import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
@@ -1617,6 +1618,9 @@ export class World {
                 break;
             case 'dolly':
                 this.movers.push(new Dolly(this, e));
+                break;
+            case 'perfume':
+                this.movers.push(new Perfume(this, e));
                 break;
             case 'hammock':
                 new Hammock(this, e);
