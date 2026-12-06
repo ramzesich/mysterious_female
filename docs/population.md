@@ -139,7 +139,7 @@ A framed picture; E opens it full screen; the picture is the user's (§6.4).
 | ~~`slot_lighting`~~ `sec_engraving` | The lighting catwalk's end, over the stage | `room_lighting` (red). **Since 2026-12-02 no picture:** the words of the user's photo, "ФСБ ПАСУТ СУКИ!", scratched into the handrail where the railing now ends at a post; E shows its close-up (`assets/source/closeups/engraving/`) |
 | `slot_stern` | Deck 7's stern strip, 253, on the stern structure | A drop from deck 8's stern terrace; the socks to climb back |
 | `slot_balcony` | Deck 8's first balcony of all, 74.17 m (the plan's `slot_stern` moved there) | **A painting on an easel** standing on the balcony's floor behind its glass front, seen in profile (2026-12-02; it was a small frame on the door's glass); she is stopped 20 px aft of it, as at her crew cabin's mirror; E opens the painting: the user's sturgeon swimming in the sea (`assets/source/photos/balcony/`) |
-| `slot_chapel` | The chapel, on its wall | After the cake |
+| ~~`slot_chapel`~~ `slot_sushi` | The Sushi Bar's wall, deck 12, 180.04 m, right of the chef's counter (the Chapel's until 2026-12-06: the user, "I'm taking the photo out of here") | From the start: the user's photo of Bumbot eyeing a packet of crab sticks; washed 12% at rest, pulsing up to full colour |
 | `slot_nook` | The reading nook's wall, over its table | All fourteen books, the odd book (her armchair at home, the user's photo) |
 | `slot_plaque` | Deck 7's forward plaque wall, 84.03 m: the lower piece of the second column, at her chest, the map's own piece, pulsing (plan-the-rest row 90, the user, 2026-12-05: "It should behave as a picture frame"); since 2026-12-06 the user's watercolour small in a gold frame in the certificate's place (`plaque-reader`, at the wall's 20%) | Nothing; E opens the user's watercolour of a reader |
 | `slot_cucina` | La Cucina's wall, deck 5, 154.25 m, between its entrance and its first window | A perfect cone for him: the photo of the two of them at La Cucina's window table (the user's), on its wall from the start (since 2026-12-02, the user: "The picture always hangs there"; till then up once the table scene was done; it stood on his table till 2026-11-23: "I would leave only the book") |
@@ -835,7 +835,7 @@ their own: `FLOCK_BIRDS`; the one on the slide's top gone 2026-12-05, the user);
 the user: "inside the bubble bath", the water over him from his ring's middle down: `kidInBath`, `BATH` in
 src/world/bow.js). The mushroom has no water hanging from its cap (2026-12-05, `assets/source/ship/mushroom-dry/`).
 
-**The chapel lobby 67-74.** 68.6 the chapel (built): `scn_ceremony` after the cake, `slot_chapel`
+**The chapel lobby 67-74.** 68.6 the chapel (built): `scn_ceremony` after the cake (a secret; its picture, `slot_chapel`, went to the Sushi Bar 2026-12-06)
 inside; (72 `cp_chapel` went, §2.5); `blk_wedding`: the planner at 76, four guests at 70-80 across the lobbies.
 
 | m | Id | What | Behaviour | Needs |
@@ -879,7 +879,8 @@ asked (and on its table only from then: 2026-12-02; its delivery is made over in
 |---|---|---|---|---|
 | 165 | `npc_engineer` | The engineer at the technical door | `static`; bubble (a steaming cup) within 4 m; E with the hot coffee: he drinks, hands her `book_9`, waves her up, unhooks the ladder's chain and goes back to his door (`scn_engineer`); he stays there (`npc_engineer_break`; since 2026-11-27, the user: "Remove the engineer from there") | Idle, drink, wave, walk |
 
-**The Sushi Bar 174-182.** `amb_sushi_chef` behind the counter; two diners. (No sign secret: dropped.) His cloud shows a tangerine once she is near: Bumbot's tin of sardines (7) is his for one, by E or a throw that reaches him (then on his case, `keep_sardines`; 2026-11-20). The nigiri stand behind him, by the sake set.
+**The Sushi Bar 174-182.** `amb_sushi_chef` behind the counter; two diners; at 180.04 m on the wall right of the counter one
+of the six pictures, `slot_sushi` (Bumbot and the crab sticks, 2026-12-06). (No sign secret: dropped.) His cloud shows a tangerine once she is near: Bumbot's tin of sardines (7) is his for one, by E or a throw that reaches him (then on his case, `keep_sardines`; 2026-11-20). The nigiri stand behind him, by the sake set.
 
 **Teppanyaki 182-194.** 186-190 `haz_flare`: the chef (`amb_teppan_chef`) flares the grill
 `timed(6, 1, 186-190)`: "Singed"; the flourish is the tell. **The chef answers her coming**
@@ -1040,7 +1041,7 @@ Input locked unless said; each sets its save flag.
    block (her things stay), the gulls are gone.
 9. **`scn_wedding`:** E at the planner with the cake box: she takes it, the party walks into the
    chapel over 5 s, the lobbies clear, `blk_wedding` lifts; **`scn_ceremony`:** E at the chapel's
-   door after: the ceremony seen from the back for 5 s, `slot_chapel` on the wall.
+   door after: the ceremony seen from the back for 5 s, a secret (no frame on the wall since 2026-12-06).
    **`scn_guest`:** E at the balcony guest's balcony door from inside: he comes in, thanks,
    `book_7`; his balcony door is an entry for good.
 10. **`bb_6` near-catch 6 (the bridge; remade 2026-11-25, `docs/near-catch-6-remake-log.md`):** she enters at 40. He washes on the console's aft end, the alarm station beside him (one big red button, a beacon); behind him, in front of the console, the security officer, who ran up here at the horn, frozen mid-creep with his net raised; under the ceiling at the forward end the escape hatch, shut. At the sight of them she is taken: she goes down on her heels, holds out a hand and calls him softly ("Pss-pss-pss", never her cry); he gets up and hops onto the station, over its button, toward her hand; the officer hurries after him on tiptoe and swings; Bumbot springs, and **the hoop comes down on the alarm's button**: it goes down, the beacon lights, the alarm. The hatch's lid drops and its ladder comes down; Bumbot, back on the console behind the officer, runs, leaps onto the ladder and climbs it into the hatch. The officer tugs his net free and goes over backward, the net over his own head; he sits so until the end. She looks up after him and is hers after 6.3 s, facing the ladder. In a jump across the line she comes straight down there. Her way out: up the ladder into the hatch (the bridge kept open, her picture cut at the hatch's mouth) onto the balcony forward of the spa.

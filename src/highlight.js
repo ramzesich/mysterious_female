@@ -36,6 +36,9 @@ const SUFFIX = { '-bg': 0.35, '-w20': 0.20, '-lt': 0.12, '-w8': 0.08, '-w6': 0.0
 // The books lying in the world rest a little washed toward the wall where they lie (the corridor's, or their room's), and
 // pulse up to full colour (the user, 2026-11-28: "give all of them a little bit of wash"); `restBooks`.
 const BOOK_REST = 0.15;
+// A picture on a wall that rests a little washed toward the wall, and pulses up to full colour as the books do: the Sushi
+// Bar's (the user, 2026-12-06: "Give it a small wash", 12% of four strengths drawn in the game); `restBooks`.
+const PICTURE_REST = { slot_sushi: 0.12 };
 const TRUNK_ALONE = 0.2;    // a trunk's door with no background door and no prop round it (the user, 2026-11-23)
 const SKIP_DOORS = /^(roof|balcony|bookcase)$/;   // a room's doors left as they are: the lifeboat's hatch, the
                                                   // balconies' (the user: to be worked on), the nook's bookcase (muted)
@@ -317,7 +320,8 @@ export class Highlight {
         this.restDone = true;
     }
 
-    // The books lying in the world, each as it is placed (one may come later: book 8 after the horn): washed at rest.
+    // The books lying in the world, each as it is placed (one may come later: book 8 after the horn), and the pictures of
+    // `PICTURE_REST`: washed at rest.
     restBooks() {
         const s = this.s;
         for (const t of s.world.things) {
@@ -326,6 +330,10 @@ export class Highlight {
             const key = t.route === 'cabin' ? 'cabin-8206' : t.route === 'linen' ? 'linen-room' : t.route === 'chapel' ? 'chapel-room'
                 : `room-${t.route}`;
             this.rest.set(o, { over: this.copy(o, s.textures.exists(key) ? this.wallOf(key) : WALL), k: BOOK_REST });
+        }
+        for (const t of s.world.things) {
+            const o = PICTURE_REST[t.id] != null && t.items?.[0];
+            if (o?.scene && !this.rest.has(o)) this.rest.set(o, { over: this.copy(o, WALL), k: PICTURE_REST[t.id] });
         }
     }
 

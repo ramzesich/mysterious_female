@@ -1057,8 +1057,13 @@ GULLS = {"gull_prom_1": ("prom", 135.0, 31), "gull_prom_2": ("prom", 175, 31), "
 # at a post (tools/draw_rooms.py's `rail_end`). No picture stands there (`inroom`: its pixels are the room's, pulsed by
 # `IN_ROOM.sec_engraving` in src/highlight.js); E shows the close-up `view` (assets/source/closeups/engraving/).)
 SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "sec_engraving": ("lighting", 459, 0, {"view": "engraving-fsb", "inroom": True}),
-         # Region 9: on the chapel's wall once the ceremony has been seen; in the reading nook.
-         "slot_chapel": ("chapel", 112, 92, "flag:ceremony"), "slot_nook": ("nook", 152, 70),
+         # In the reading nook. (The Chapel's, `slot_chapel`, once the ceremony had been seen, went on 2026-12-06: the
+         # user, "I'm taking the photo out of here"; the ceremony stays, a secret. Its place is the Sushi Bar's, below.)
+         "slot_nook": ("nook", 152, 70),
+         # The Sushi Bar's wall (deck 12), right of the chef's counter, from the start: the user's photo of Bumbot eyeing a
+         # packet of crab sticks (the secrets' refinement 26, 2026-12-06: "Sushi bar"; the mock's place, "Move it left a
+         # little bit"; "From the start"). assets/source/photos/sushi/.
+         "slot_sushi": (12, 180.04, 66),
          # (The photo of the two of them at his table: on La Cucina's wall between its entrance and its first window,
          # once the table scene is done; it stood on his table and came at the same moment as his book, the user,
          # 2026-11-23: "I would leave only the book. The picture has to move somewhere else"; "La Cucina wall. I will
