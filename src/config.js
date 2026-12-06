@@ -221,6 +221,17 @@ export const SLOT = {
     colours: [0xe83b3b, 0x4d9be6, 0x1ebc73, 0xf3ecdd, 0xf9c22b],
 };
 
+// The galley's crate broken (src/world/crate.js; the user, 2026-12-06): its picture's pieces (x0, y0, x1, y1: the two
+// posts, six bits of plank), splinters of its wood, px/s² down, ms a quarter turn, ms lying and fading; its tangerines
+// (px out toward where she came from, ms after the hit they leave it), their hop (px up, ms in the air) and the wait
+// on the floor before she can take one.
+export const CRATE = {
+    cuts: [[0, 0, 4, 18], [16, 0, 20, 18], [4, 0, 10, 6], [4, 6, 10, 12], [4, 12, 10, 18], [10, 0, 16, 6], [10, 6, 16, 12], [10, 12, 16, 18]],
+    specks: 9, wood: [0xddbe8a, 0xc59e71, 0x694c38, 0xa97e55],
+    gravity: 900, spinMs: 90, lie: 650, speckLie: 150, fade: 250,
+    tans: [[15, 60], [28, 300]], hop: 14, fly: 380, wait: 500,
+};
+
 export const CHESS = {
     square: 20, mat: 3, pawn: 5, pawnTo: 4, king: 3, fallMs: 70, land: 5, chimeMs: 450,
     pieces: [['rook-w', 1], ['knight-w', 2], ['queen-b', 7], ['rook-b', 8]],

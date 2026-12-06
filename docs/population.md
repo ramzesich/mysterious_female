@@ -104,7 +104,7 @@ three in her crew cabin's bowl, 56. Every press of D costs one: GAME_DESIGN.md Â
 | 5 | 90 | `tan_5_cafe` | On the Atrium CafÃ©'s table beside its fruit bowl (the user, 2026-11-25) | 1 |
 | 5 | 190 | `tan_5_dessert` | The Four Seasons' dessert cart, on its plate | 1 |
 | 5 | 244-245 | `tan_5_bowl_1` to `_3` | Out of the Seven Seas' fruit bowl as Bumbot knocks it off the pass's counter: each where it rolls to rest (2026-11-24) | 3 |
-| 5 | 253 | `tan_5_galley` | The crate in the galley (`room_galley`), breakable: `sec_crate_galley`, a secret (2026-12-05) | 2 |
+| 5 | 253 | `tan_5_galley` | The crate in the galley (`room_galley`), breakable: `sec_crate_galley`, a secret (2026-12-05); 18 px from its left wall since 2026-12-06 (was 36), its own picture; broken, its two hop out and are hers after a moment (`src/world/crate.js`) | 2 |
 | 6 | 26 | `tan_6_high` | The fire-hose cabinet's top, reached from the delivery robot's roof | 1 |
 | 6 | 142 | `tan_6_windjammer` | The Windjammer's bar | 1 |
 | 7 | 160 | `tan_7_jackpot` | The jackpot machine (`sec_jackpot`): out of its tray onto the carpet ahead of her (2026-12-06) | 3 |

@@ -4969,7 +4969,8 @@ export class ShipScene extends Phaser.Scene {
     checkPickups() {
         const p = this.player;
         for (const t of this.tangerines) {
-            if (!t.sprite.active || t.route !== this.route) continue;
+            // (`held`: out of a crate just broken, not hers until it has lain a moment: src/world/crate.js.)
+            if (!t.sprite.active || t.route !== this.route || t.held) continue;
             if (Math.abs(p.x - t.sprite.x) < 12 && t.sprite.y > p.y - PLAYER.height && t.sprite.y - 8 < p.y) {
                 this.save.collected.push(t.id);
                 this.gainTangerine(t.sprite.x, t.sprite.y - 5);

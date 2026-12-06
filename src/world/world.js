@@ -16,6 +16,7 @@ import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
 import { Robot, Gull, BellGull, SwingLight, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
 import { Jackpot } from './jackpot.js';
 import { ChipMachine } from './chips.js';
+import { CrateBreak } from './crate.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
 import { TechRound } from './tech.js';
@@ -1809,7 +1810,9 @@ export class World {
         } else {
             y -= e.on;
         }
-        s.addTangerine(e.id, e.x, y, e.route);
+        const tt = s.addTangerine(e.id, e.x, y, e.route);
+        // (Out of a crate just broken: it hops out and waits a moment on the floor before it is hers.)
+        if (tt && this.popping && e.needs === `broken:${this.popping.id}`) this.popping.tangerine(tt);
     }
 
     // E at a pickup: a verb, a book, a pocket item. (Nothing says how a verb is used: no hint
@@ -3468,7 +3471,12 @@ export class World {
     breakThing(t) {
         const s = this.scene;
         t.done = true;
-        s.smash(t.x, t.y - (t.hang ?? 0) - 12);
+        // (The galley's crate breaks into its own pieces, its tangerines hopping out: src/world/crate.js.)
+        if (t.splinters) {
+            sfx.at(t.x, t.y).smash();
+            this.popping = new CrateBreak(this, t, s.player.flipX ? -1 : 1);
+            this.movers.push(this.popping);
+        } else s.smash(t.x, t.y - (t.hang ?? 0) - 12);
         if (t.hang) this.confetti(t.x, t.y - t.hang - 10, t.y);
         if (t.lowZone) this.low = this.low.filter(z => z !== t.lowZone);
         this.save.broken.push(t.id);
@@ -3477,6 +3485,7 @@ export class World {
         t.items = [];
         t.zone.destroy();
         this.refresh();
+        this.popping = null;
     }
 
     // A lobbed tangerine that meets a thing hung up (the piñata) brings it down: three for one

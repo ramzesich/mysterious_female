@@ -185,7 +185,7 @@ TANGERINES = {
     "tan_5_bowl_1": (5, 245.25, 1, 0, "bb1"),
     "tan_5_bowl_2": (5, 244.7083, 1, 0, "bb1"),
     "tan_5_bowl_3": (5, 244.0833, 1, 0, "bb1"),
-    "tan_5_galley": ("galley", 36, 2, 0, "broken:sec_crate_galley"),
+    "tan_5_galley": ("galley", 18, 2, 0, "broken:sec_crate_galley"),       # (where the crate stood: 36 until 2026-12-06)
     "tan_6_high": (6, 26.94, 1, 118, None),
     # (Along the bar's counter to its aft end, off the barmaid's hands: plan-the-rest §7d.)
     "tan_6_windjammer": (6, 142.5208, 1, 32, None),       # (with the bar, 0.5 m forward: step 5)
@@ -890,7 +890,10 @@ BREAKABLES = {
     # from this heap, and let her walk on top of the third row of the bags there".)
     # (`inset` 1: her shoes on the top case's lid, not 3 px into it.)
     "haz_luggage_4": (4, 30, [("suitcases", -13, 0), ("suitcases", 14, 0)], {"inset": 1}),
-    "sec_crate_galley": ("galley", 36, [("@crate-big", 0, 0)]),
+    # The galley's crate (refinement 19, the user, 2026-12-06): its own generated picture, 20 x 18, a tangerine painted on
+    # its side (assets/source/things/tries/crate-galley/), moved from 36 to 18; the other crates keep `crate-big`.
+    # (`splinters`: it breaks into its own pieces and its tangerines hop out, src/world/crate.js.)
+    "sec_crate_galley": ("galley", 18, [("@crate-galley", 0, 0)], {"splinters": True}),
     # Delivered luggage, stacked to the ceiling outside a cabin: no hopping it.
     "haz_luggage_9": (9, 180, [("suitcases", 0, 0), ("suitcases", 3, 25), ("suitcases", -2, 50), ("suitcases", 2, 75),
                                ("suitcases", -1, 100)]),

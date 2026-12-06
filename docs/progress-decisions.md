@@ -8151,6 +8151,23 @@ The user: "We're moving forward with the plan that the Design session added/exte
   slip; the test holds the chips down with `hold`). check_overlaps skips the machine's reels and lady as the jackpot's.
   boot, region3, sound, mishaps, highlight pass; check_overlaps 0. Approved in the game.
 
+### 2026-12-06: the secrets' refinements, 19, the galley's crate (the Refinement session, `refine`)
+
+- The user: "Let's take care of this one (galley), then you show me all others on the screenshots, and we'll discuss
+  them. I want this crate be moved to the left a bit, and also have smaller dimensions." Three sizes mocked up on the
+  game's own picture of the galley: B, 20 x 17. Two tries generated at that size (Pro Flash, 10 generations): try 2,
+  the galley's flour sacks as its style, at 18 px from the room's left wall (was 36). "Let's draw a tangerine on its
+  side, in the center": of the game's own and a small painted one, the painted one (B). `crate-galley`
+  (`assets/source/things/tries/crate-galley/make.py`), the breakable's own picture; its two tangerines moved with it.
+  The other crates keep `crate-big` (a correction stays where it was made).
+- Then: "When we dash and break the crate, I want a small animation. With splinters, that vanish shortly after", and
+  "The tangerines are not picked up automatically when the crate breaks. There has to be some small delay". An animatic
+  over the galley (its pieces and splinters out of its own pixels, the tangerines' hops and wait) approved; built as
+  `CrateBreak` (src/world/crate.js, `CRATE` in the config; the breakable's `splinters`), its tangerines `held` until
+  0.5 s after they land (the ship scene's `checkPickups`). Recorded in the game: she dashes through, both lie a moment
+  beside her, walking back takes both. boot, dash pass; check_overlaps 0. Approved.
+- Not changed: GAME_DESIGN.md's line on the crate (a shared document, not touched without the user's word).
+
 ## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
 
 - The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its
