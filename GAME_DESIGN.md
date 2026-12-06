@@ -1189,7 +1189,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Shortcuts opened:** the hallways; the boat walkway's ladder both ways once she has come down to it.
 - **The book:** the balcony guest's (above).
 - **Secrets:** none of its own. **Deck 8's first balcony**, at the forward end of the row, holds a
-  picture: a painting on an easel (the photo slot `slot_balcony`).
+  picture: a painting on an easel (the photo slot `pic_balcony`).
   Tangerines: balcony tables (2).
 
 **Region 8: Top deck + funnel.**
@@ -1470,8 +1470,8 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 
 **The pictures** (the hidden extras of §6.4, the user's photos): six slots, a framed picture E opens full screen, the
 same every time, no chime (the user, 2026-12-05); counted on the win screen ("Pictures found"): the lifeboat, La
-Cucina's wall, deck 8's first balcony (the easel), the reading nook, the Sushi Bar's wall (`slot_sushi`, 2026-12-06: the user's photo of
-Bumbot eyeing crab sticks; it was the Chapel's, which the user took out: secret 26), and deck 7's forward plaque wall (`slot_plaque`, plan-the-rest row 90, 2026-12-05: the piece on the wall is the
+Cucina's wall, deck 8's first balcony (the easel), the reading nook, the Sushi Bar's wall (`pic_sushi`, 2026-12-06: the user's photo of
+Bumbot eyeing crab sticks; it was the Chapel's, which the user took out: secret 26), and deck 7's forward plaque wall (`pic_plaque`, plan-the-rest row 90, 2026-12-05: the piece on the wall is the
 frame; since 2026-12-06 the user's watercolour of a reader, small in a gold frame in the certificate's place). The lighting catwalk's engraving is no picture: secret 22.
 
 **Not secrets** (the user, 2026-12-05): no chime, no record, never called secrets. They stay as moments of hers:

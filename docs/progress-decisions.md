@@ -8227,6 +8227,23 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Checked: `boot`, `region9` (its check of the Chapel's frame now checks the ceremony's secret), `highlight`;
   `tools/check_overlaps.py` lists nothing; the link `?play&at=sushi` walked as given. The whole suite not run.
 
+### 2026-12-06: the pictures renamed (the Refinement session, `refine`)
+
+- The user: `slot_` "is a very misleading prefix to count/reference pictures with" (the win screen counted ids that start
+  with it, and the lighting catwalk's engraving, secret 22, was built as a `slot` too); agreed then, done on "let's ...
+  work on the renames".
+- The six pictures' ids `slot_x` are `pic_x` (`pic_lifeboat`, `pic_nook`, `pic_sushi`, `pic_cucina`, `pic_balcony`,
+  `pic_plaque`), their files in `assets/ship/photos/` and textures (`photo-pic_x`, `thumb-pic_x`) with them; the data's dict
+  `SLOTS` is `PICTURES` (tools/population.py) and the kind `slot` is `picture`; the engraving has its own entry and kind,
+  `ENGRAVING`, `engraving`, played by the same code. The win screen counts the list `PICTURES` in src/config.js, as the
+  secrets are counted (the build's `totals.slots` gone); a picture placed but not in the list is a console error.
+- The current documents and the art's READMEs name the new ids; the logs keep the old ones as written, and ids that are
+  gone stay as they were (`slot_chapel`, `slot_stern`). Nothing is saved between loads for now, so no old save to carry
+  over.
+- Checked: the world data (six `picture`, one `engraving`), the thumbs rebuilt byte for byte under their new names,
+  `check_corridors.py` the same before and after, a picture seen counted 1 of 6; `boot`, `region2`, `region3`, `region6`,
+  `region7`, `region9`, `highlight`, `finale` (30 scenarios) pass. The whole suite not run.
+
 ## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
 
 - The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its

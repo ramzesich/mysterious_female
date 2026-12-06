@@ -1,4 +1,4 @@
-# Deck 8's first balcony: the painting on its easel (`slot_balcony`)
+# Deck 8's first balcony: the painting on its easel (`pic_balcony`)
 
 The user, 2026-12-02: "a picture hung on the window is weird. Let's replace it with a painting on an easel, standing on
 that balcony. It stands on the balcony's floor, behind the balcony's side on the z-axis. It is seen in profile. When we're
@@ -31,7 +31,7 @@ full detail (2048 x 1536 or 1536 x 2048):
   px long on a 224 x 168 sea gradient with room for its tail (`sturgeon-sea-in.png`), then `edit_image_pro_flash` (9
   generations each): "A pixel-art painting of this same Atlantic sturgeon swimming in the open sea ... Complete its tail
   on the right: a sturgeon's shark-like tail, a long pointed upper lobe and a short lower lobe."
-  - `sturgeon-a.png`, seed 7, job 3bf06a81-7289-4d7d-bfd9-a825998760bf: **used**, as `assets/ship/photos/slot_balcony.png`
+  - `sturgeon-a.png`, seed 7, job 3bf06a81-7289-4d7d-bfd9-a825998760bf: **used**, as `assets/ship/photos/pic_balcony.png`
     (shown in its gold frame at 2x by `library.panel`).
   - `sturgeon-b.png`, seed 21, job ad1f7ac4-f8f1-4cb3-9ec7-a4ee37799915: the deeper sea.
 - **2, the rail** ("ФСБ ПАСУТ СУКИ!"): `rail-try1.png`, `image_to_pixelart` 168 x 224, redrawn, seed 7, job

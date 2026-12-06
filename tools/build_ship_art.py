@@ -327,7 +327,7 @@ for _cafe in ("cafe-desk-bare", "printer-small"):
 # boat): generated at the posters' size with the fjord poster as its style (`poster-4/README.md`).
 PIECES["poster-sail"] = ("poster-sail", 0, None, {})
 # Deck 7's forward plaque wall: the user's watercolour of a reader small in a gold frame, in the certificate's place, its
-# photo slot (`slot_plaque`; the user, 2026-12-06: "BT, 20%, but it also pulses"; `plaque-reader/README.md`). Its own colours.
+# photo slot (`pic_plaque`; the user, 2026-12-06: "BT, 20%, but it also pulses"; `plaque-reader/README.md`). Its own colours.
 PIECES["plaque-reader"] = ("plaque-reader", 0, None, {})
 OWN.add("plaque-reader")
 # The tangerines' seats (plan-the-rest §7d, the user's choices of 2026-11-25; `assets/source/things/tangerine-seats/`,

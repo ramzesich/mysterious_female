@@ -1,5 +1,5 @@
-"""A photo slot's picture small on its wall (`thumb-slot_<name>`): PixelLab's 20 x 26 redraw of its picture, in a gold
-frame with a dark outline: `assets/ship/photos/thumb-slot_<name>.png` (26 x 32).
+"""A picture small on its wall (`thumb-pic_<name>`): PixelLab's 20 x 26 redraw of its picture, in a gold
+frame with a dark outline: `assets/ship/photos/thumb-pic_<name>.png` (26 x 32).
 
 - `nook`: the reading nook's (`assets/source/photos/nook/thumb2.png`), faded as an old print and its oranges and yellows
   (the lion, the cream ground) taken mostly out (the user, 2026-11-22: "a bit more washed-out coloring", "the
@@ -46,8 +46,8 @@ def frame(name):
     f.paste((0xf0, 0xc8, 0x60, 255), (1, 1, W - 1, 2))
     f.alpha_composite(t, (3, 3))
     f.save(SRC / "framed.png")
-    f.save(ROOT / "assets" / "ship" / "photos" / f"thumb-slot_{name}.png")
-    print(f"wrote thumb-slot_{name}.png", f.size)
+    f.save(ROOT / "assets" / "ship" / "photos" / f"thumb-pic_{name}.png")
+    print(f"wrote thumb-pic_{name}.png", f.size)
 
 
 if __name__ == "__main__":

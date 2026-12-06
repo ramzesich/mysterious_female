@@ -18,7 +18,7 @@ from population import BELL_GULL, BOW, FINALE, PROM_AFT
 from population import BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
                         POSTS, GULLS, ITEMS, JACKPOTS, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
-                        SEAT_SPOTS, SEATS, SLOTS, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TRAPDOOR_LANDS, TRAPDOOR_M)
+                        SEAT_SPOTS, SEATS, PICTURES, ENGRAVING, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TRAPDOOR_LANDS, TRAPDOOR_M)
 from ship_layout import CHAPEL, EXTENT, FUNNEL, LINEN_ROOM, OUR_CABIN, PROMENADE, VENUES
 
 OUTSIDE = "promenade"       # the game's name for the outside route (deck 6's promenade came first)
@@ -316,12 +316,13 @@ def build_world():
     for gid, (where, at, up) in GULLS.items():
         x, y, route = spot(where, at)
         ents.append(dict(kind="gull", id=gid, x=x, y=y - up, route=route))
-    for sid, (where, at, up, *rest) in SLOTS.items():
-        x, y, route = spot(where, at)
-        # (A condition, and a dict of options: `art`, a picture standing on the floor instead of a small frame on the wall.)
-        after = next((r for r in rest if isinstance(r, str)), "")
-        opts = next((r for r in rest if isinstance(r, dict)), {})
-        ents.append(dict(kind="slot", id=sid, x=x, y=y, route=route, dy=up, after=after, **opts))
+    for kind, table in (("picture", PICTURES), ("engraving", ENGRAVING)):
+        for sid, (where, at, up, *rest) in table.items():
+            x, y, route = spot(where, at)
+            # (A condition, and a dict of options: `art`, a picture standing on the floor instead of a small frame on the wall.)
+            after = next((r for r in rest if isinstance(r, str)), "")
+            opts = next((r for r in rest if isinstance(r, dict)), {})
+            ents.append(dict(kind=kind, id=sid, x=x, y=y, route=route, dy=up, after=after, **opts))
 
     for lid, (deck, m, flag, short, long, amp, period) in LIGHTS.items():
         ents.append(dict(kind="light", id=lid, x=B.exact_x(m), top=B.floor_y(deck) - 128, floor=B.floor_y(deck), route="inside",
@@ -565,9 +566,9 @@ def build_world():
     # end (as far as her picture can reach past her body), where the game cuts her picture.
     covers = []
     units = balcony_units()
-    # The balconies a slot's `stop` keeps her from crossing (deck, the balcony's forward x).
+    # The balconies a picture's `stop` keeps her from crossing (deck, the balcony's forward x).
     stopped = set()
-    for where, at, up, *rest in SLOTS.values():
+    for where, at, up, *rest in PICTURES.values():
         opts = next((r for r in rest if isinstance(r, dict)), {})
         if opts.get("stop") and isinstance(where, str) and where[0] == "b" and where[1:].isdigit():
             d, sx = int(where[1:]), B.exact_x(at)
@@ -593,7 +594,7 @@ def build_world():
         # (She climbs a partition holding it from both its sides: only where both decks the climb crosses have a
         # balcony on each side of it; a row's first partition, nothing forward of it, is not climbed (the user,
         # 2026-12-02: "we hold onto the partition from both of its sides"; "other similar partitions have to work/not
-        # work the same"). And a balcony stopped short of its forward partition by a thing on it, `stop` in SLOTS: no
+        # work the same"). And a balcony stopped short of its forward partition by a thing on it, `stop` in PICTURES: no
         # way up from it there, nor down onto it from the balcony above.)
         both = lambda d: has(d, ux - UNIT)
         partitions.append(dict(x=ux + 3, y=y, deck=deck, fore=has(deck, ux - UNIT), aft=True,
@@ -644,7 +645,7 @@ def build_world():
     busy |= {(o["y"], o["x0"]) for o in occupied}
     busy |= {(d["outY"], nearest_balcony(r["deck"], d["outX"])) for r in rooms for d in r["doors"] if d["kind"] == "balcony"}
     busy |= {(e["y"], nearest_balcony(deck, e["x"])) for e in ents for deck in (8, 9, 10)
-             if e.get("route") == OUTSIDE and e["y"] == B.floor_y(deck) and e["kind"] in ("tangerine", "slot", "person")}
+             if e.get("route") == OUTSIDE and e["y"] == B.floor_y(deck) and e["kind"] in ("tangerine", "picture", "person")}
     towels, furniture = [], []
     sets = [[("cafe-chair-bg", 34, False), ("cafe-table-bg", 62, False), ("cafe-chair-bg", 90, True)],
             [("sunlounger-bg", 60, False)], [("deck-chair-bg", 40, False), ("small-plant-bg", 104, False)],
@@ -817,9 +818,8 @@ def build_world():
         home=dict(x0=room_x0["cabin"], y=room_floor["cabin"], stepX=room_x0["cabin"] + fh["step"], sitX=room_x0["cabin"] + fh["sit"],
                   catX=room_x0["cabin"] + fh["cat"], husbandX=room_x0["cabin"] + fh["husband"], downShut=fh["down_shut"], upShut=fh["up_shut"],
                   walls=[dict(x=B.exact_x(m), y=B.floor_y(deck), sign=sign) for deck, m, sign in fh["walls"]]),
-        totals=dict(tangerines=sum(e.get("count", 1) for e in ents if e["kind"] == "tangerine"),
-                    # (The pictures only: the lighting catwalk's engraving is a slot that is not a picture, the user, 2026-12-05.)
-                    slots=sum(1 for e in ents if e["kind"] == "slot" and e["id"].startswith("slot_")), keeps=KEEPS))
+        # (The pictures are counted by the list `PICTURES` in src/config.js, as the secrets are.)
+        totals=dict(tangerines=sum(e.get("count", 1) for e in ents if e["kind"] == "tangerine"), keeps=KEEPS))
 
     # (An id is one thing's: an id twice among the things or among the rooms stops the build. The housekeeper of deck 4
     # stood in the map twice, and the game built her twice, one over the other, for days: plan-the-rest §7f, the fill for

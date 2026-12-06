@@ -1045,7 +1045,7 @@ export const lido = {
             if (w.carry) w.carryBox.give();
             // (Both cones eaten.)
             if (sat) her.anims.play('her-sat');
-            // Done: here only his book follows (their photo hangs on La Cucina's wall from the start, `slot_cucina`, deck 5).
+            // Done: here only his book follows (their photo hangs on La Cucina's wall from the start, `pic_cucina`, deck 5).
             this.P.setFlag('table');
             sfx.done();
             await w.wait(700);

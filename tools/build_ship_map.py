@@ -1067,7 +1067,7 @@ def build_objects():
     add(point("gull9", "place", 8660, floor_y(9), [prop("route", "promenade")]))
     # (24: deck 8's balcony aft of the sunbather's: vault the partition forward onto it.)
     add(point("occupied8", "place", 9310, floor_y(8), [prop("route", "promenade")]))
-    # (Deck 8's first balcony of all, aft of its painting on the easel (`slot_balcony`, 74.17 m): the user, 2026-12-02.)
+    # (Deck 8's first balcony of all, aft of its painting on the easel (`pic_balcony`, 74.17 m): the user, 2026-12-02.)
     add(point("easel8", "place", 4100, floor_y(8), [prop("route", "promenade")]))
     # (The lighting booth's catwalk, a few steps short of its railing's end and the words scratched there (`sec_engraving`).)
     # (341 px aft of the booth's door, wherever it stands: 241.65 m since 2026-12-05.)
@@ -1737,7 +1737,7 @@ def build_objects():
         decor(f"plaque-wall-{a}", "burlpanel", exact_x(a), exact_x(b), deck=7)
         for m in [a + 0.45 + i * 0.68 for i in range(int((b - a - 0.4) / 0.68))]:
             for dy in (44, 80):
-                # (The forward wall's certificate, 84.03 m low, is the photo slot `slot_plaque`: the user's watercolour
+                # (The forward wall's certificate, 84.03 m low, is the photo slot `pic_plaque`: the user's watercolour
                 # in its place, 2026-12-06; the count goes on, so the rest stay as they were.)
                 name = "plaque-reader" if abs(m - 84.03) < 0.01 and dy == 44 else plaques[k % len(plaques)]
                 put(7, m, name + "-bg", dy)

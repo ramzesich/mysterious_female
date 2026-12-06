@@ -1045,7 +1045,8 @@ BELL_GULL = dict(at=("prom", 140.6), up=90, item="keep_bell", flag="bell_dropped
 # water, 150.5 m, to 135.0 m, between the life ring and crew door 138: the user's D7, 2026-12-02, "Place the sitting gull,
 # that's currently at the puddle, here, where I stand".)
 GULLS = {"gull_prom_1": ("prom", 135.0, 31), "gull_prom_2": ("prom", 175, 31), "gull_prom_3": ("prom", 200, 31)}
-# Photo slots (population §2.4): id: (where, m or x, px up).
+# The pictures (population §2.4; counted on the win screen by the list `PICTURES` in src/config.js; their ids `pic_`, the
+# user, 2026-12-06: `slot_` "is a very misleading prefix"): id: (where, m or x, px up).
 # (The lifeboat's: where the forward oar's blade was, its top just under the oar's shaft: the user, 2026-11-21; 2 px lower,
 # 2026-11-25, "shift the picture two pixels down"; then, with its photo, standing on the bench under it, its foot on the
 # bench's top row (17 px up): "Shift the photo down, place it on the lifeboat's shelf"; and aft along it, where the user
@@ -1056,39 +1057,42 @@ GULLS = {"gull_prom_1": ("prom", 135.0, 31), "gull_prom_2": ("prom", 175, 31), "
 # secret": the words of their photo, "ФСБ ПАСУТ СУКИ!", scratched into the handrail's far end, where the railing now ends
 # at a post (tools/draw_rooms.py's `rail_end`). No picture stands there (`inroom`: its pixels are the room's, pulsed by
 # `IN_ROOM.sec_engraving` in src/highlight.js); E shows the close-up `view` (assets/source/closeups/engraving/).)
-SLOTS = {"slot_lifeboat": ("lifeboat", 336, 32), "sec_engraving": ("lighting", 459, 0, {"view": "engraving-fsb", "inroom": True}),
-         # In the reading nook. (The Chapel's, `slot_chapel`, once the ceremony had been seen, went on 2026-12-06: the
-         # user, "I'm taking the photo out of here"; the ceremony stays, a secret. Its place is the Sushi Bar's, below.)
-         "slot_nook": ("nook", 152, 70),
-         # The Sushi Bar's wall (deck 12), right of the chef's counter, from the start: the user's photo of Bumbot eyeing a
-         # packet of crab sticks (the secrets' refinement 26, 2026-12-06: "Sushi bar"; the mock's place, "Move it left a
-         # little bit"; "From the start"). assets/source/photos/sushi/.
-         "slot_sushi": (12, 180.04, 66),
-         # (The photo of the two of them at his table: on La Cucina's wall between its entrance and its first window,
-         # once the table scene is done; it stood on his table and came at the same moment as his book, the user,
-         # 2026-11-23: "I would leave only the book. The picture has to move somewhere else"; "La Cucina wall. I will
-         # also provide a photo for that"; "between the entrance and the first window". Hung there from the start since
-         # 2026-12-02, the user: "Remove the flag logic from it. The picture always hangs there".)
-         "slot_cucina": (5, 154.25, 52),
-         # On deck 8's first balcony of all, at the forward end of the row (the plan's `slot_stern`: the stern's
-         # terraces are out of sight behind its plating). A painting on an easel standing on the balcony's floor, behind
-         # its glass front, seen in profile, its face aft (the user, 2026-12-02: "a picture hung on the window is weird.
-         # Let's replace it with a painting on an easel"; their easel 3 of three, "where she stands in your screenshots").
-         # `up`: the canvas's middle, for the telescope's glint; `art`: the picture standing there in place of a frame;
-         # `stop`: she is stopped this many px aft of it, in front of it, as at her crew cabin's mirror (the user: "Make it
-         # work like the mirror in the crew cabin on deck 3. We cannot pass it, we're stopped in front of it"); so the
-         # balcony's forward partition has no way up from it nor down onto it (the aft one has both: "Can't we go up and
-         # down through the partition behind us?"). 20 px: at 14 "This is too close. Make her stop earlier. 4px earlier", then "2 more px earlier".)
-         "slot_balcony": ("b8", 74.1667, 45, {"art": "easel-profile", "stop": 20}),
-         # Deck 7's forward plaque wall: its certificate (plaque 4 of the wall's eight, the second column's lower one, at
-         # her chest: tools/build_ship_map.py) is a picture frame (plan-the-rest §7f, row 90; the user, 2026-12-05: "4.
-         # The picture itself will be added later by me. This will count as another picture in the game ... It should
-         # behave as a picture frame"; "S", the certificate stays on the wall as it is). `piece`: its picture on the wall
-         # is the map's own piece, which pulses (src/highlight.js's PIECES); E opens the user's picture in the gold frame
-         # (`photo-slot_plaque`, assets/ship/photos/slot_plaque.png). Since 2026-12-06 the picture is the user's watercolour
-         # of a reader ("It is not a certificate, as I planned"; BO, assets/source/photos/plaque/), and the wall's piece in
-         # the certificate's place is it small in a gold frame (`plaque-reader`, BT, at the wall's 20%).
-         "slot_plaque": (7, 84.03, 44, {"piece": True})}
+PICTURES = {"pic_lifeboat": ("lifeboat", 336, 32),
+            # In the reading nook. (The Chapel's, `slot_chapel`, once the ceremony had been seen, went on 2026-12-06: the
+            # user, "I'm taking the photo out of here"; the ceremony stays, a secret. Its place is the Sushi Bar's, below.)
+            "pic_nook": ("nook", 152, 70),
+            # The Sushi Bar's wall (deck 12), right of the chef's counter, from the start: the user's photo of Bumbot eyeing a
+            # packet of crab sticks (the secrets' refinement 26, 2026-12-06: "Sushi bar"; the mock's place, "Move it left a
+            # little bit"; "From the start"). assets/source/photos/sushi/.
+            "pic_sushi": (12, 180.04, 66),
+            # (The photo of the two of them at his table: on La Cucina's wall between its entrance and its first window,
+            # once the table scene is done; it stood on his table and came at the same moment as his book, the user,
+            # 2026-11-23: "I would leave only the book. The picture has to move somewhere else"; "La Cucina wall. I will
+            # also provide a photo for that"; "between the entrance and the first window". Hung there from the start since
+            # 2026-12-02, the user: "Remove the flag logic from it. The picture always hangs there".)
+            "pic_cucina": (5, 154.25, 52),
+            # On deck 8's first balcony of all, at the forward end of the row (the plan's `slot_stern`: the stern's
+            # terraces are out of sight behind its plating). A painting on an easel standing on the balcony's floor, behind
+            # its glass front, seen in profile, its face aft (the user, 2026-12-02: "a picture hung on the window is weird.
+            # Let's replace it with a painting on an easel"; their easel 3 of three, "where she stands in your screenshots").
+            # `up`: the canvas's middle, for the telescope's glint; `art`: the picture standing there in place of a frame;
+            # `stop`: she is stopped this many px aft of it, in front of it, as at her crew cabin's mirror (the user: "Make it
+            # work like the mirror in the crew cabin on deck 3. We cannot pass it, we're stopped in front of it"); so the
+            # balcony's forward partition has no way up from it nor down onto it (the aft one has both: "Can't we go up and
+            # down through the partition behind us?"). 20 px: at 14 "This is too close. Make her stop earlier. 4px earlier", then "2 more px earlier".)
+            "pic_balcony": ("b8", 74.1667, 45, {"art": "easel-profile", "stop": 20}),
+            # Deck 7's forward plaque wall: its certificate (plaque 4 of the wall's eight, the second column's lower one, at
+            # her chest: tools/build_ship_map.py) is a picture frame (plan-the-rest §7f, row 90; the user, 2026-12-05: "4.
+            # The picture itself will be added later by me. This will count as another picture in the game ... It should
+            # behave as a picture frame"; "S", the certificate stays on the wall as it is). `piece`: its picture on the wall
+            # is the map's own piece, which pulses (src/highlight.js's PIECES); E opens the user's picture in the gold frame
+            # (`photo-pic_plaque`, assets/ship/photos/pic_plaque.png). Since 2026-12-06 the picture is the user's watercolour
+            # of a reader ("It is not a certificate, as I planned"; BO, assets/source/photos/plaque/), and the wall's piece in
+            # the certificate's place is it small in a gold frame (`plaque-reader`, BT, at the wall's 20%).
+            "pic_plaque": (7, 84.03, 44, {"piece": True})}
+# The lighting catwalk's engraving (secret 22, above): as a picture is, E opens its close-up, but it is no picture (its own
+# kind, `engraving`, built and played by the pictures' code).
+ENGRAVING = {"sec_engraving": ("lighting", 459, 0, {"view": "engraving-fsb", "inroom": True})}
 # The Photo Studio's flash (`haz_flash`): deck, from m, to m (between its softboxes), every s.
 FLASH = (6, 132.45, 134.75, 6)
 # Part 11's third round (17): every flash, the studio's first. Deck 5's: the photographer's session at the atrium
