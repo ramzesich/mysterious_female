@@ -158,6 +158,8 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
   - `assets/source/things/drink-cup-by-hand.png` (deck 6's rolling cup, its 32 frames in a row; read by
     `tools/build_cup.py`, skipped by `tools/build_things.py`)
   - `assets/source/binoculars/swimmers/swimmers-by-hand.png` (the binoculars' swimmers; `tools/build_binoculars.py`)
+  - `assets/source/things/tries/auction-crates/crates-by-hand.png` (deck 7's auction crates, the glasses touched up;
+    magenta empty; read by its `mend.py`)
 
   When the user is given a file to edit, a build must not write that file on its next run.
 - Sprites face east; west is `flipX`. Background props are muted so they never read as interactive.
