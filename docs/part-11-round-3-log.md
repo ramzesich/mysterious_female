@@ -2439,3 +2439,17 @@ within 14 px, on the floor or in the air, her shock 29 with the bolts into her; 
 `mishaps.seller`, `mishaps.popsicle`, `mishaps.popcorn`, `mishaps.stretches`, `region2.fill` pass. Pictures:
 `docs/part-11-round-3/deck7/r93_*.py` and their PNGs and GIFs. The left bolt passes in front of him in the discharge (said,
 left as it is). Next: deck 9's placeholder P, then row 94.
+
+### The theatre's overlaps (2026-12-06, the Implementation session, branch `fill-ship`)
+
+**"Next: deck 9's placeholder P" above was wrong:** the plan puts P in the bow's step ("the bow's step takes deck 9's
+robot and the placeholder"); the user asked "How did we jump to deck 9, suddenly?". By the plan, deck 7's step still
+has 78 (the lifejacket box at 134 m) and H (the crew's hammock), then step 4 (51, 52). Shot of the corridor kept:
+`docs/part-11-round-3/deck9/p_spot.py`, `p-spot-1.png`, `-2.png`.
+
+**`check_overlaps` at the theatre, owed since the balcony changed:** the whole ship in its four states, 0. Since it
+counts only what is shown, and the stage tech is drawn only while she is near, it was run again with her at twelve
+spots on the balcony and in the stalls (`deck7/theatre_overlaps.py`): the stage tech, his ladder and the lamp seen,
+nothing across them; one pair, near-catch 3's lantern over the stage's picture (deck 6, 245.8 m;
+`theatre_overlap_shot.py`, `theatre-overlap.png`), meant. The user: "Yes, add": `("stage-back", "stage-lamp")` in
+`ALLOWED`. Run again: 0. The certificate's picture (`slot_plaque`, U2): the user will put it in the folder.
