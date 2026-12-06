@@ -53,3 +53,11 @@ the copied hand, two finger spikes and holes in the arm); (5) a lone outline pix
 **As played** (`preview.py`'s `SEQ`, the knob px under its rest from her fist): reach 0, 1, 2, 3, 5, 8 at 70 ms, 8 held
 120; down 1 to 4 at 80 (the knob 5, 10, 12, 12); back 0 (12), back 1 (6: she lets go, it springs up), back 2 to 8 at 90;
 2.3 s from sitting to sitting.
+
+## The round
+
+`pull/animatic.py` plays the whole round over the shot by the clock that became the config's `SLOT` (a loss, a win, the
+lights, 60 chips poured out of the tray behind her, lying 4 s, flickering, gone): approved 2026-12-06 after the reels'
+two corrections, this machine's own (`SLOT_STRIPS` in tools/build_jackpot.py): green sevens ("the 7's should be green")
+and its own cherry, two lit balls low on a brown stem ("The cherry looks very close to the 7's", the fifth of five). In
+the game: `ChipMachine`, src/world/chips.js; her frames are packed by tools/build_jackpot.py (`slot-lady`).

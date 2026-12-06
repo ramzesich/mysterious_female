@@ -64,7 +64,9 @@ SKIP_KEYS = {"people", "her", "her-towel", "her-cat", "bumbot", "tangerine", "do
              "lifeboat", "lifeboat-round", "tender", "rescue-boat",
              # (The jackpot machine's reels and lights, parts of its own picture drawn again over it (tools/build_jackpot.py,
              # 2026-12-06): read as small wall pictures over the pair; the pair itself, `jackpot-pair`, is counted.)
-             "jackpot-reels", "jackpot-lights"}
+             "jackpot-reels", "jackpot-lights",
+             # (The chip machine's own reels and its player on the pair's stool, the same way (src/world/chips.js, 2026-12-06).)
+             "jackpot-slot-reels", "jackpot-slot-lady"}
 
 DUMP = """(() => { const s = window.__ship, out = [];
   const walk = list => { for (const o of list) {

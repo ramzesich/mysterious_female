@@ -10,7 +10,9 @@ tools/build_ship_art.py), by rule:
   fist, the shaft shortening;
 - its three reels (`reels-*`): their own symbols at rest, spinning (a strip of symbols scrolled), stopped one by one on
   a tangerine, and all three tangerines for good;
-- its lights (`lights-<n>`): the beacon, the marquee and the belly panel lit, in two frames that alternate.
+- its lights (`lights-<n>`): the beacon, the marquee and the belly panel lit, in two frames that alternate;
+- the chip machine's reels (`slot-reels-*`, the same pair at 166.8 m, the lady's: after refinement 16): a win on three
+  green sevens, a loss on one of `SLOT_LOSSES`, each spinning and stopping one by one as the jackpot's.
 
 Each picture twice, `<name>` in full colour and `<name>-lt` washed as the pair is at rest, so the highlight pulses it as a
 muted map piece (src/highlight.js). Into `assets/ship/jackpot/`: `pair.png`, `lever.png`, `reels.png`, `lights.png`, each
@@ -24,6 +26,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "ship" / "jackpot"
+LADY = ROOT / "assets" / "source" / "people" / "slotlady-raw" / "pull"   # (the chip machine's player: her README)
+LADY_AT = (-20, -3)          # her frames' canvas (96 x 64) on the pair's picture: the set she was made on
 
 # The pair's picture in the map's atlas (56 x 61) and the wash its twin has.
 WASH = 0.12
@@ -113,10 +117,15 @@ SYM = {
     "tangerine3": [".l.", ".o.", "ooO", ".O."],
     "cherry": ["..l.", ".l.l", "r..r", "r..r"],
     "seven": ["yyyy", "...y", "..y.", ".y.."],
+    "sevengreen": ["gggg", "...g", "..g.", ".g.."],     # (the chip machine's: the user, 2026-12-06, "the 7's should be green")
+    "sevengreen3": ["ggg", "..g", ".g.", ".g."],        # (its own on the 3-wide reel: cut from the 4-wide it lost its stroke)
+    "cherrylow": ["...b", "..b.", "hrhr", "rRrR"],      # (the chip machine's cherry, the user's 5 of five: "The cherry looks
+    "cherrylow3": ["..b", ".b.", "hrh", "rRr"],         #  very close to the 7's": two lit balls low, a brown stem)
     "bar": ["....", "kkkk", "kwwk", "kkkk"],
 }
 SCOL = {"l": (35, 144, 99), "o": (251, 107, 29), "O": (234, 79, 54), "r": (232, 59, 59), "y": (249, 194, 43),
-        "k": (46, 34, 47), "w": (251, 255, 134)}
+        "k": (46, 34, 47), "w": (251, 255, 134), "g": (30, 188, 115), "b": (113, 65, 59), "h": (252, 167, 144),
+        "R": (174, 35, 52)}
 STRIPS = [["tangerine", "cherry", "seven", "bar"], ["seven", "bar", "tangerine", "cherry"],
           ["bar", "tangerine", "cherry", "seven"]]
 
@@ -134,10 +143,10 @@ def strip(order, w):
     return img
 
 
-def reel_window(k, at):
+def reel_window(k, at, strips=STRIPS):
     """Reel `k`'s window (its width x REEL_H) with its strip `at` rows down (its first symbol in the middle at 0)."""
     x, w = REELS[k]
-    s = strip(STRIPS[k], w)
+    s = strip(strips[k], w)
     n = s.height
     img = Image.new("RGBA", (w, REEL_H))
     for y in range(REEL_H):
@@ -152,7 +161,23 @@ def tangerine_at(k):
     return n * PITCH
 
 
-def reels(full, state):
+def symbol_at(k, name, strips=STRIPS):
+    """The strip's offset that shows reel `k`'s `name` in the window's middle."""
+    return strips[k].index(name) * PITCH
+
+
+# The chip machine's outcomes (`haz_chips_3`, 166.8 m, the same pair; the user, 2026-12-06): a win is three sevens
+# ("Three sevens": tangerines stay the jackpot's); a loss is one of these mixes, never three alike, never a tangerine.
+# Its sevens are green (the user: "the 7's should be green") and its cherry its own (`cherrylow`), on the jackpot's
+# strips otherwise.
+SLOT_OWN = {"seven": "sevengreen", "cherry": "cherrylow"}
+SLOT_STRIPS = [[SLOT_OWN.get(n, n) for n in s] for s in STRIPS]
+SLOT_WIN = ["sevengreen"] * 3
+SLOT_LOSSES = [["cherrylow", "sevengreen", "bar"], ["sevengreen", "sevengreen", "cherrylow"],
+               ["bar", "cherrylow", "sevengreen"], ["cherrylow", "cherrylow", "bar"], ["bar", "sevengreen", "sevengreen"]]
+
+
+def reels(full, state, strips=STRIPS):
     """The three reels' window (12 x REEL_H, from REELS[0]'s column): `state` a reel's offset each, or None for its own
     picture (the machine's own symbols)."""
     x0 = REELS[0][0]
@@ -161,7 +186,7 @@ def reels(full, state):
     img.alpha_composite(own)
     for k, at in enumerate(state):
         if at is not None:
-            img.paste(reel_window(k, at), (REELS[k][0] - x0, 0))
+            img.paste(reel_window(k, at, strips), (REELS[k][0] - x0, 0))
     return img
 
 
@@ -241,9 +266,27 @@ def build():
             rf[f"s{stopped}-{p}"] = reels(full, [tangerine_at(k) if k < stopped else (p * STEP + 7 * k) % 20
                                                  for k in range(3)])
     atlas(rf, "reels")
+    # (the chip machine's reels: `win`, `lose<n>` at rest and `<outcome>-s<stopped>-<p>` spinning, stopped one by one)
+    sf = {"own": rf["own"]}
+    for name, syms in [("win", SLOT_WIN)] + [(f"lose{n}", m) for n, m in enumerate(SLOT_LOSSES)]:
+        sf[name] = reels(full, [symbol_at(k, syms[k], SLOT_STRIPS) for k in range(3)], SLOT_STRIPS)
+        for stopped in range(3):
+            for p in range(PHASES):
+                sf[f"{name}-s{stopped}-{p}"] = reels(full, [symbol_at(k, syms[k], SLOT_STRIPS) if k < stopped
+                                                            else (p * STEP + 7 * k) % 20 for k in range(3)], SLOT_STRIPS)
+    atlas(sf, "slot-reels")
+    # (the chip machine's player, the casino lady on its stool, her back to us: her reach, pull and letting go, as cut
+    # and mended in her folder (`cut.py`, then `mend.py`), in her own colours; `-lt` washed as the pair is, the wash the
+    # casino's people have out of her way)
+    lady = {}
+    for clip, n in (("reach", 9), ("down", 5), ("back", 9)):
+        for i in range(n):
+            lady[f"{clip}-{i}"] = Image.open(LADY / clip / f"{i}.png").convert("RGBA")
+    atlas(lady, "slot-lady")
     atlas({str(n): lights(full, n) for n in range(2)}, "lights")
     json.dump({"width": WIDTH, "height": full.height, "pivot": PIVOT, "knobRest": KNOB_REST, "pull": PULL,
-               "reels": [REELS[0][0], REEL_TOP], "phases": PHASES, "tray": TRAY}, open(OUT / "jackpot.json", "w"), indent=1)
+               "reels": [REELS[0][0], REEL_TOP], "phases": PHASES, "tray": TRAY, "losses": len(SLOT_LOSSES),
+               "lady": LADY_AT}, open(OUT / "jackpot.json", "w"), indent=1)
     print("wrote", OUT)
 
 

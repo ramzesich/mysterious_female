@@ -197,6 +197,29 @@ export const JACKPOT = {
     reelMs: 60, spinMs: 900, stopMs: 400, lightsMs: 150, lightsFor: 2600, pourAfter: 300, pourEvery: 350,
     drop: { out: 450, hop: 4, bounce: 250, up: 5, roll: 400 }, tray: [42, 42],
 };
+// The casino's chip machine (`haz_chips_3`, 166.8 m; after refinement 16, the user, 2026-12-06, "a similar logic" to the
+// jackpot's, settled one question at a time): the casino lady on the pair's stool pulls the right machine's lever
+// (src/world/chips.js; her frames `jackpot-slot-lady`, assets/source/people/slotlady-raw/README.md). Her pull is `pull`:
+// [clip, frame, the knob's px under its rest, ms] (the approved animatic, her `preview.py`); she lets go on `letGo`
+// (its index; `click`, the lever's sound as the knob first goes down), the reels spin from then as the jackpot's
+// (`reelMs`, `spinMs`, `stopMs`). Half her pulls win (`win`), at random: three green sevens, the lights (`lightsMs`,
+// `lightsFor`), and `chips` chips out of the right machine's tray (`tray` on the pair's picture), one each `pourEvery`
+// from `pourAfter` after the last reel, each out in an arc (`out` ms, up `hop` px), a bounce (`bounce`, `up`) and a roll
+// (`roll`) to where it lies; they lie `lie` ms from the last one's landing, flicker the last `flicker` ms and go. A loss
+// stops on a mix. Her next pull comes `wait` ms after the reels' stop, after a loss, or after the chips go, after a win
+// (the user: "count the delay from the moment the chips disappear"). Running on the chips, a slip (1), as before; a
+// tangerine at her is nothing to her (the user: "Nothing, keeps playing").
+export const SLOT = {
+    pull: [['reach', 0, 0, 70], ['reach', 1, 0, 70], ['reach', 2, 0, 70], ['reach', 3, 0, 70], ['reach', 5, 0, 70],
+        ['reach', 8, 0, 70], ['reach', 8, 0, 120], ['down', 1, 5, 80], ['down', 2, 10, 80], ['down', 3, 12, 80],
+        ['down', 4, 12, 80], ['back', 0, 12, 90], ['back', 1, 6, 90], ['back', 2, 0, 90], ['back', 3, 0, 90],
+        ['back', 4, 0, 90], ['back', 5, 0, 90], ['back', 6, 0, 90], ['back', 7, 0, 90], ['back', 8, 0, 90]],
+    letGo: 12, click: 7, win: 0.5, wait: 1500,
+    reelMs: 60, spinMs: 900, stopMs: 400, lightsMs: 150, lightsFor: 1500,
+    pourAfter: 200, pourEvery: 12, chips: 60, drop: { out: 350, hop: 5, bounce: 180, up: 2, roll: 220 },
+    lie: 4000, flicker: 700, tray: [42, 44],
+    colours: [0xe83b3b, 0x4d9be6, 0x1ebc73, 0xf3ecdd, 0xf9c22b],
+};
 
 export const CHESS = {
     square: 20, mat: 3, pawn: 5, pawnTo: 4, king: 3, fallMs: 70, land: 5, chimeMs: 450,

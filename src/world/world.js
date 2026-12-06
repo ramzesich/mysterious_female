@@ -13,8 +13,9 @@ import { People } from './people.js';
 import { Carry, LOADS } from './carry.js';
 import { Story } from './story.js';
 import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
-import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
+import { Robot, Gull, BellGull, SwingLight, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
 import { Jackpot } from './jackpot.js';
+import { ChipMachine } from './chips.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
 import { TechRound } from './tech.js';
@@ -1542,7 +1543,8 @@ export class World {
                 break;
             }
             case 'spill':
-                this.movers.push(new Spill(this, e));
+                // (The casino's chip machine: the lady on its stool pulls it, and its wins pour chips: src/world/chips.js.)
+                this.movers.push(new ChipMachine(this, e));
                 break;
             case 'mop':
                 this.movers.push(new Mop(this, e));

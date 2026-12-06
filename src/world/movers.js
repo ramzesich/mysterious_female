@@ -1,6 +1,6 @@
 // Things that move by themselves (docs/population.md §1): the delivery robot she can ride (a
-// `platform`), the gulls (one creature with a few states and a rule per place), the stage's light,
-// the casino's chips, and deck 9's housekeeping hour: the vacuum that darts out of a doorway, the
+// `platform`), the gulls (one creature with a few states and a rule per place), the stage's light
+// (the casino's chips are its chip machine's now: src/world/chips.js), and deck 9's housekeeping hour: the vacuum that darts out of a doorway, the
 // towel stack, the sprinkler, the door that flies open, the "Do Not Disturb" door. Pictures:
 // assets/sprites/things (tools/build_things.py).
 
@@ -445,76 +445,6 @@ export class SwingLight {
     }
 }
 
-// A slot machine that pays out by itself (population: `haz_chips`): every so often its lights race
-// (the tell), then chips spill across the floor in front of it for a few seconds. Running on them
-// she slips; standing still or hopped over, they are nothing.
-export class Spill {
-    constructor(world, def) {
-        const s = world.scene, D = s.DEPTH;
-        this.world = world;
-        this.scene = s;
-        this.def = def;             // { x, y, half (px), top (px up to the machine's lights) }
-        this.state = 'idle';
-        this.at = null;
-        this.lights = s.add.graphics().setDepth(D.decor + 0.3);
-        this.chips = s.add.graphics().setDepth(D.props + 0.1);
-        world.add([this.lights, this.chips]);
-    }
-
-    update(dt, time) {
-        const s = this.scene, p = s.player, d = this.def;
-        if (Math.abs(p.x - d.x) > 800 || Math.abs(p.y - d.y) > 200) return;
-        this.at ??= time + Phaser.Math.Between(3000, 9000);
-        if (this.state === 'idle' && time > this.at) {
-            this.state = 'tell';
-            this.at = time + 1500;
-            sfx.at(d.x, d.y).slot();
-        } else if (this.state === 'tell') {
-            // The lights race along its top.
-            const g = this.lights.clear(), lit = Math.floor(time / 90) % 6;
-            for (let i = 0; i < 6; i++) g.fillStyle(i === lit || i === (lit + 3) % 6 ? 0xfbff86 : 0xae2334, 1).fillRect(d.x - 17 + i * 6, d.y - d.top, 4, 3);
-            if (time > this.at) {
-                this.state = 'spilled';
-                this.at = time + 4000;
-                this.lights.clear();
-                this.pour();
-                sfx.at(d.x, d.y).chips();
-            }
-        } else if (this.state === 'spilled') {
-            const left = this.at - time;
-            this.chips.setAlpha(left < 700 ? (Math.floor(time / 90) % 2 ? 0.35 : 1) : 1);
-            const onFloor = p.body.blocked.down || p.body.touching.down;
-            if (s.mode === 'play' && s.route === 'inside' && onFloor && Math.abs(p.y - d.y) < 3 && Math.abs(p.x - d.x) < d.half
-                && Math.abs(p.body.velocity.x) > 20) {
-                if (this.world.carry) this.world.carryBox.spill(d.x, false, 'chips');
-                else if (s.lungeSafe()) this.world.lunged('chips', d.x);
-                else {
-                    sfx.slip();
-                    s.scareContact(p.x - Math.sign(p.body.velocity.x) * 10, 'chips');
-                }
-            }
-            if (left <= 0) {
-                this.state = 'idle';
-                this.at = time + Phaser.Math.Between(8000, 14000);
-                this.chips.clear();
-            }
-        }
-    }
-
-    // The chips, scattered over its two metres of floor.
-    pour() {
-        const d = this.def, g = this.chips.clear();
-        const colours = [0xe83b3b, 0x4d9be6, 0x1ebc73, 0xf3ecdd, 0xf9c22b];
-        // (Thick on the floor, heaped toward the machine: seen at a glance.)
-        for (let i = 0; i < 70; i++) {
-            const off = Phaser.Math.Between(-d.half + 4, d.half - 4);
-            const x = d.x + off, up = Phaser.Math.Between(0, Math.abs(off) < d.half / 2 ? 5 : 2);
-            g.fillStyle(0x2e222f, 1).fillRect(x - 3, d.y - 3 - up, 7, 3);
-            g.fillStyle(colours[i % colours.length], 1).fillRect(x - 2, d.y - 3 - up, 5, 2);
-            g.fillStyle(0xffffff, 0.7).fillRect(x - 1, d.y - 3 - up, 2, 1);
-        }
-    }
-}
 // The theatre's popcorn (part 11's item 12, the user, 2026-11-27): the man with the tub (`def.who`, a person) tips it;
 // the popcorn pours out in his own clip and lies on the aisle's floor ahead of him, frame by frame from his clip's frame
 // (`assets/ship/popcorn.png`, tools/build_popcorn.py), then for `POPCORN.lie`; running on it, the chips' slip.

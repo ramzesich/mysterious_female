@@ -181,6 +181,9 @@ CAST = {
     # ("pianist", f3cc44c3-8f12-4e1f-95af-3e95eb44c59f: Magnum's old pianist, gone 2026-12-05 for one picture of him at his
     # piano, tools/build_pianist.py.)
     "casinolady": ("1e62b76d-ee89-41aa-adba-a443c7b5d23f", {}, {"scale": 0.8}),
+    # (The roulette lady since 2026-12-06: the casino lady went to the chip machine's stool, the user's word, "New lady at
+    # roulette"; her side picture edited into another lady, the same pose and stool (B): slotlady-raw/README.md.)
+    "roulettelady": ("", {}, {"scale": 0.8}),
     # (The theatre's audience, 2026-11-19, the user: all in the one seat, the empty seats', and lightly washed as the
     # theatre's pieces: their pictures are at the game's size now, `assets/source/people/audience-seated/`; their
     # PixelLab ones in their own chairs kept as `stand-own-chair.png`.)

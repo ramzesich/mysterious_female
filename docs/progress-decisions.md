@@ -8125,6 +8125,32 @@ The user: "We're moving forward with the plan that the Design session added/exte
   as wall pictures over it). boot, region3, highlight, sound, mishaps pass; check_sound within bounds; check_overlaps 0.
   PixelLab: 17 (9 on tries not used).
 
+### 2026-12-06: the chip machine, after refinement 16 (the Refinement session, `refine`)
+
+- The user's "similar logic" for the one machine still spilling chips (166.8 m), settled one question at a time: B, a
+  guest pulls it; an older lady; on the pair's own stool in its middle, her back to us; Bumbusik passes in front of her,
+  only the chips trip her; "Some pulls win. Make the delay between pulls small. And make her win 50% of her pulls,
+  randomly"; the chips as before ("Why not leave the same mechanic? They disappear before her next winning pull ... count
+  the delay from the moment the chips disappear. And if there are not chips: from the moment the roll ends"); she leans
+  from the stool to the right lever. A new older lady was made (try 1, its cup taken out on the user's word); the user:
+  "Why can't we use this lady? I think she looks better here" (the roulette lady, the rough's stand-in): she plays the
+  machine, and a new lady (an edit of her own side picture, B) took her seat at roulette (`roulettelady`).
+- Her pull (assets/source/people/slotlady-raw/README.md): two edits of the set for the top and the bottom of the pull and
+  three PixMiniMax clips on the game's own picture of the spot (a first pull let go of the knob at its third frame and was
+  replaced by two clips pinned at the bottom); cut and mended by rule (`cut.py`, `mend.py`): the generator's lever and the
+  reels' pixels out, her forearm lengthened onto the game's knob, then, on the user's "Fix the wobbly hand on these
+  frames" and "tell me if her hand looks right to you", one closed fist drawn by pixels round the knob in four frames and
+  the same hand opened in the fifth, and a lone pixel under her elbow out. 44 generations.
+- An animatic of the round over the real spot (`animatic.py`, its clock the config's `SLOT`) was approved after two
+  corrections of the reels: "the 7's should be green", "The cherry looks very close to the 7's" (the fifth of five drawn,
+  two lit balls low on a brown stem); both this machine's own (`SLOT_STRIPS` in tools/build_jackpot.py), the jackpot's
+  sevens left yellow (asked, not answered). A tangerine is nothing to her (the user: "Nothing, keeps playing").
+- In the game: `ChipMachine` (src/world/chips.js) in place of the old `Spill` (src/world/movers.js), the pair drawn by the
+  jackpot's pieces, her frames at the people's 12% (`jackpot-slot-lady`); the chips under her (out of the tray behind
+  her). region3's chips check rewritten (the pull, a loss with no chips, a win with them, standing, a running jump, the
+  slip; the test holds the chips down with `hold`). check_overlaps skips the machine's reels and lady as the jackpot's.
+  boot, region3, sound, mishaps, highlight pass; check_overlaps 0. Approved in the game.
+
 ## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
 
 - The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its

@@ -3698,8 +3698,11 @@ def scenario_region3(b):
     s = climb(b, "stairs-aft-5-6", 2.6)
     ok &= check(s["mode"] == "stairs", "the aft stairs 5-6: the rehearsal's rope is gone", s)
     ok &= check(use_door(b, 7, 110, -1), "Magnum's door opens from the midship lobby")
-    # The casino: a machine pays out over the floor; running on the chips she slips.
-    spill = "window.__ship.world.movers.filter(m => m.pour)[0]"
+    # The casino's chip machine (after refinement 16, 2026-12-06): the casino lady on its stool pulls its lever; a loss
+    # stops its reels on a mix, a win on three sevens and pours its chips out of the tray onto the floor; running on the
+    # chips she slips.
+    spill = "window.__ship.world.movers.find(m => m.constructor.name === 'ChipMachine')"
+    ok &= check(js(b, f"!!{spill} && {spill}.ok"), "the chip machine is drawn by its pieces, the lady on its stool")
     x = js(b, f"{spill}.def.x")
     # (The one machine that spills now, 166.8 m, since the two by the jackpot went, 2026-12-06, is under deck 8's
     # steward's round, whose cart stops her at the top of a hop on deck 7 (his test is her feet within 100 px of his
@@ -3707,11 +3710,16 @@ def scenario_region3(b):
     js(b, f"(r => {{ if (r) {{ r.x = Math.abs(r.def.x0 - {x}) > Math.abs(r.def.x1 - {x}) ? r.def.x0 : r.def.x1; r.until = window.__ship.time.now + 600000; }} }})"
           f"(window.__ship.world.movers.find(m => m.constructor.name === 'Rounds' && m.def.x0 < {x} && m.def.x1 > {x}))")
     b.teleport(x - 150, D7)
-    js(b, f"(m => {{ m.state = 'idle'; m.at = 0; }})({spill})")
-    wait(0.5)
-    ok &= check(js(b, f"{spill}.state") == "tell", "a slot machine's lights race: the tell", js(b, f"{spill}.state"))
-    wait(1.4)
-    ok &= check(js(b, f"{spill}.state") == "spilled", "then its chips are all over the floor")
+    js(b, f"(m => {{ m.round = null; m.forceWin = false; m.next = window.__ship.time.now; }})({spill})")
+    pours = js(b, f"{spill}.pours")
+    ok &= check(wait_js(b, f"{spill}.lever.frame.name === '12-lt'", 3), "the lady pulls its lever: the knob down in her fist")
+    ok &= check(wait_js(b, f"!{spill}.round", 6) and js(b, f"{spill}.reels.frame.name").startswith("lose")
+                and js(b, f"{spill}.pours") == pours, "a loss: its reels stop on a mix, no chips",
+                (js(b, f"{spill}.reels.frame.name"), js(b, f"{spill}.pours")))
+    js(b, f"(m => {{ m.forceWin = true; m.next = window.__ship.time.now; m.hold = true; }})({spill})")
+    ok &= check(wait_js(b, f"!!({spill}.round && {spill}.round.lying)", 8) and js(b, f"{spill}.reels.frame.name") == "win-lt",
+                "a win: three sevens, and its chips are on the floor", js(b, f"{spill}.reels.frame.name"))
+    wait(1.0)
     b.shot("region3-chips")
     b.teleport(x - 20, D7)
     wait(0.5)
@@ -3722,11 +3730,10 @@ def scenario_region3(b):
     b.hold(["right", "space"], 0.85)
     ok &= check(b.state()["mode"] == "play" and b.state()["x"] > x + half, "nor is a running jump over them", b.state())
     b.teleport(x + 20, D7)
-    js(b, f"(m => {{ m.at = window.__ship.time.now + 4000; }})({spill})")
     b.hold("left", 0.5)
     ok &= check(b.state()["mode"] == "scripted" and "Whoa" in alert(b), "running on them: slipped", alert(b))
     wait(2.8)
-    js(b, "window.__ship.world.movers.filter(m => m.pour).forEach(m => { m.state = 'idle'; m.chips.clear(); m.at = window.__ship.time.now + 600000; })")
+    js(b, f"(m => {{ m.hold = false; m.round = null; m.chips.clear(); m.next = window.__ship.time.now + 600000; }})({spill})")
     js(b, "window.__ship.world.movers.filter(m => m.constructor.name === 'Rounds').forEach(r => { r.until = 0; })")
     # The jackpot machine pays her (refinement 16, 2026-12-06, its glint gone): she pulls its lever from its side, its reels stop on
     # three tangerines, and they come out of its tray onto the carpet ahead of her, not under her; she walks over them.

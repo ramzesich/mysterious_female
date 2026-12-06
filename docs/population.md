@@ -534,9 +534,9 @@ she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 166 | `haz_chips` | A slot machine that pays out (the two either side of the jackpot's pair taken out, the user, 2026-12-06) | `random(8-14, 4)`: the lights race 1.5 s (the tell), then chips spill 2 m in front for 4 s: a slip ("Slipped") | Drawn |
+| 166 | `haz_chips` | The chip machine (the two either side of the jackpot's pair taken out, the user, 2026-12-06): the casino lady (who played roulette) on the pair's stool, her back to us, pulls its right lever (`src/world/chips.js`, `SLOT`) | her pull, the reels stop one by one; half her pulls win, at random: three green sevens, the lights, 60 chips poured out of the tray (behind her) over the 1.8 m in front of the pair, each a bounce and a roll; 4 s on the floor, then gone; her next pull 1.5 s after the reels' stop (a loss) or the chips' going (a win). Running on them, a slip ("Slipped"); a tangerine is nothing to her | Drawn by the jackpot's pieces; her clip `assets/source/people/slotlady-raw/` |
 | 153 | `sec_jackpot` | The jackpot machine (the pair under the MONEY JACKPOT sign, its right one) | E once: she pulls its lever from its side, its reels stop on three tangerines, lights and bells, `tan_7_jackpot` out of its tray (refinement 16, 2026-12-06; src/world/jackpot.js) | Its pulse (its glint taken off, 2026-12-06) |
-| 166-171 | `amb_tables` | The croupier and two players at roulette and blackjack | `static` | Characters |
+| 166-171 | `amb_tables` | The croupier and two players at roulette and blackjack (at roulette since 2026-12-06 a new lady, `roulettelady`: the casino lady plays the chip machine) | `static` | Characters |
 
 **Tradewinds 172-186.** `tan_7_tradewinds` at 180 in a gift basket; `amb_shopper`.
 

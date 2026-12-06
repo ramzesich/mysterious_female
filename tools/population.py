@@ -650,7 +650,8 @@ PEOPLE = {
                            cover=[("bar-counter-bg", 113.6, 0), ("chrome-stool-bg", 113.6, 0)]),
     # (Magnum's pianist is one picture with his piano since 2026-12-05: `PIANIST` below, tools/build_pianist.py.)
     "amb_croupier": dict(at=(7, 158.0), who="croupier", pose="front", layer="behind"),
-    "amb_player_lady": dict(at=(7, 157.29), who="casinolady", face=1, layer="back"),
+    # (The casino lady plays the chip machine since 2026-12-06 (src/world/chips.js); a new lady in her seat, the user's B.)
+    "amb_player_lady": dict(at=(7, 157.29), who="roulettelady", face=1, layer="back"),
     "amb_player_cowboy": dict(at=(7, 162.4), who="cowboy", pose="back", layer="back"),
     "amb_shopper": dict(hear="♥", at=(7, 177.4), who="shopper", face=1, idle="idle", layer="back"),
     "amb_teen": dict(at=(7, 187.39), who="teen", pose="back", layer="back"),

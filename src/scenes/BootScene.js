@@ -58,7 +58,8 @@ export class BootScene extends Phaser.Scene {
         this.load.atlas('hot-tub-water', 'assets/ship/hot-tub/water.png', 'assets/ship/hot-tub/water.json');
         // The casino's jackpot machine: the pair, its lever, reels and lights, each frame `<n>-lt` washed as the pair is
         // and `<n>` in full colour, so that they pulse as the map's washed pieces do (tools/build_jackpot.py).
-        for (const n of ['pair', 'lever', 'reels', 'lights']) this.load.atlas(`jackpot-${n}`, `assets/ship/jackpot/${n}.png`, `assets/ship/jackpot/${n}.json`);
+        // (The chip machine's reels and its player, the casino lady: `slot-reels`, `slot-lady`, src/world/chips.js.)
+        for (const n of ['pair', 'lever', 'reels', 'lights', 'slot-reels', 'slot-lady']) this.load.atlas(`jackpot-${n}`, `assets/ship/jackpot/${n}.png`, `assets/ship/jackpot/${n}.json`);
         this.load.json('jackpot', 'assets/ship/jackpot/jackpot.json');
         for (const n of ['bag', 'handbag', 'duffel', 'towel']) this.load.image(`lady-${n}`, `assets/ship/horn/lady-${n}.png`);
         // The windsocks, limp, half filled and full (tools/build_windsock.py).
