@@ -978,7 +978,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   - **The luggage stack**, full height, has its two answers (the lunge, or the way through the adjoining cabins):
     the one puzzle on this deck's way.
   - **The way back is the corridor changed, not the corridor again:** the towel stack stays
-    fallen and the luggage stays broken if she broke it; the door, the vacuum and the sprinkler
+    fallen until her next respawn (then, or on a reload, it stands again: the user, 2026-12-06: "19. Respawn", "22. Respawn"; "a respawn has to also include a reload case in itself, logically") and the luggage
+    stays broken if she broke it; the door, the vacuum and the sprinkler
     reach her from the other side (other scenarios of docs/plan-three-uses.md §1.6); the balcony
     cabin at 150 m opens to the card now: its tangerine, Bumbot's glimpse.
   - **The glass door at 194 m is shut from the aft lobby's side** until she opens it from the
@@ -1050,8 +1051,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **The way in:** the shaft's last grille, which gives way under her. Then the lobby door from inside, the forward
   core's 7-8 door (free from above) and the atrium walk on 8 all connect.
 - **Calm:** no one in her way. Only the party behind its door at 71.6 m, the birthday girl dancing there until the
-  catch, and its balloons drifting on the floor by it (she wades past one still lying, a hop pops one; gone after the
-  catch: `BALLOON_DRIFT`). The cabin is the surprise, as agreed: nothing gives it away before.
+  catch, and its balloons drifting on the floor by it (she wades past one still lying, a hop pops one, back on the floor at her next respawn or a reload; gone after
+  the catch: `BALLOON_DRIFT`). The cabin is the surprise, as agreed: nothing gives it away before.
 - **The book:** **her own, on the bed in cabin 8206**, the one she was reading on the cruise (the title
   is the user's). E on the bed sits her up against its pillows to read (§6.1.2).
 - **Bumbot:** a glimpse at the lobby, his tail up the forward stairs 8-9 (planned; not built).

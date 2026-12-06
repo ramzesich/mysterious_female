@@ -8261,6 +8261,22 @@ The user: "We're moving forward with the plan that the Design session added/exte
   art's READMEs); the logs and the old tries keep "bell" as written.
 - Checked: `boot`, `throw` (the gull), `keeps` (the bed), `region3`, `highlight`, `sound`. The whole suite not run.
 
+### 2026-12-06: after-states, rows 19 and 22 (the Refinement session, `refine`)
+
+- Going over `docs/after-states.md`, the user: "a respawn has to also include a reload case in itself, logically. These
+  are the items we're going to change, all the others are good as they are. 19. Respawn 22. Respawn"; the document's
+  rule now.
+- 19, the towel stacks: down, a heap stays until her next respawn (her own under it too), when it stands again on its
+  stool (`TowelStack.respawned`); not saved now (`broken`, `heaps` no longer written for it). The table had listed only
+  deck 9's; deck 4's (§7f) is the same thing, and I first changed deck 9's alone (a correction stays local); the user:
+  "Both stacks should behave the same. I assumed, the same code handles them". GAME_DESIGN.md's "the way back is the
+  corridor changed" says so now.
+- 22, the party's balloons: the popped ones lie on the floor again at her next respawn, where they lay at first
+  (`Balloons.respawned`); after the catch they stay gone.
+- Checked: `region4` (its check of deck 9's stack: standing again after her respawn), `region5.balloons` (a respawn
+  brings back every popped one), `loads` (deck 4's stack with the lunch), `mishaps`, `boot`; deck 4's stack falls and
+  stands again after a respawn in the game. The whole suite not run.
+
 ## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
 
 - The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its

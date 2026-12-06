@@ -8,10 +8,14 @@ to be addressed". It is not decided yet.
 **Two rules that hold for every row:**
 
 - **A scare** (a hit, then the fade back to her checkpoint, `respawn()` in `src/scenes/ShipScene.js`) puts back only the
-  thing that hit her (`gagEnd`) and drops a tray she carried. Nothing else in the world is reset.
+  thing that hit her (`gagEnd`) and drops a tray she carried. Besides, only what a row
+  below says a respawn puts back (`world.respawned`: 19, 22, 39); nothing else in the world is reset.
 - **A reload:** for now every load is a new game (`DEV_FRESH` in `src/config.js`), so everything is new again. Once
   saving is on for the gift, the rows marked **saved** stay over a reload (`src/save.js`: `broken`, `seen`, `flags`,
   `books`, `loose`, `towelHung`...); the others come back as new.
+
+**A respawn includes a reload** (the user, 2026-12-06: "a respawn has to also include a reload case in itself, logically"):
+what a respawn puts back is never saved, so a reload puts it back too.
 
 Rows are numbered once across all the tables.
 
@@ -49,10 +53,10 @@ Each plays and the world is as it was; she can do it again, the chime only the f
 
 | # | What she does | What changes | Stays? | Reset when | Saved | Again? |
 |---|---|---|---|---|---|---|
-| 19 | Deck 9's towel stack falls on her | A heap on the floor, the stool beside it | For good (the heap crossed on the way back) | Never | Yes (`broken`, `heaps`) | No |
+| 19 | A towel stack falls (deck 9's, and deck 4's, which this table had missed) | A heap on the floor, the stool beside it | Until her next respawn | A respawn (the user, 2026-12-06: "Respawn"; "Both stacks should behave the same") | No | Yes, once it stands again |
 | 20 | She pushes the steward's trolley (deck 9) | It stands at the end it was pushed to | For good | Never | Yes (`cart_free`) | No |
 | 21 | She pushes the linen room's laundry cart (near-catch 4) | The cart moved, its pillows scattered on the floor, the vent cover on the floor | For good | Never | Yes (`bb4`) | No |
-| 22 | A hop pops a party balloon (deck 8) | That balloon gone | Until the catch, then all of them go | A reload | No | No |
+| 22 | A hop pops a party balloon (deck 8) | That balloon gone | Until her next respawn; after the catch all of them go | A respawn (the user, 2026-12-06: "Respawn") | No | Yes, until the catch |
 | 23 | A bump spills her delivery or tray | Its things fly, lie 0.7 s, fade | No | A fresh one at its table at once | No | Yes |
 | 24 | Her delivery's top pillow slides off (she stops short) | It lies on the floor | Until she puts it back (E and her crouch) | When she puts it back | No | Yes |
 | 25 | She bumps or lands on the art handlers' painting | They drop it, pick it up, go on | No | Their own round | No | Yes |
@@ -90,7 +94,6 @@ Each leaves its place as the scene ended, for good, saved by its flag.
 
 ## The pattern so far
 
-- What she sets off for the story, and the secrets that change a thing, stay for good and are saved (1 to 7, 19 to 21,
+- What she sets off for the story, and the secrets that change a thing, stay for good and are saved (1 to 7, 20, 21,
   29 to 38).
-- A hazard's mess clears itself (23, 25 to 28).
-- A few optional things stay until the end without being saved (22).
+- A hazard's mess clears itself (23, 25 to 28), or at her next respawn (19, the towel stacks; 22, the balloons; 39).

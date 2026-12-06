@@ -4395,11 +4395,11 @@ def scenario_region4(b):
     b.shot("region4-buried")
     ok &= check(hit, "running past the towel stack: it falls on her, buried", alert(b))
     wait_js(b, "window.__ship.mode === 'play'", 8)
-    # (Fallen for good, its heap crossed on the way back from the steward: 2026-11-18.)
+    # (Back at her checkpoint it stands again: a respawn puts it back, not saved; the user, 2026-12-06, "19. Respawn".)
     b.teleport(sx - 700, D9)
     wait(0.6)
-    ok &= check(js(b, f"{stk}.state") == "down" and "haz_towels_9" in save_list(b, "broken"),
-                "it stays fallen once she has gone (kept with what she broke)", js(b, f"{stk}.state"))
+    ok &= check(js(b, f"{stk}.state") == "up" and js(b, f"{stk}.stack.visible") and "haz_towels_9" not in save_list(b, "broken"),
+                "after her respawn it stands again on its stool (not kept in the save)", js(b, f"{stk}.state"))
     # (Stood up again by hand for the other way past it.)
     restack(b, stk)
     b.teleport(sx - 160, D9)
@@ -4750,6 +4750,11 @@ def scenario_region5__balloons(b):
     b.eval(f"{M}.balloons.forEach(q => q.popped || {M}.pop(q))"); wait(0.3)
     steps, wading, _ = walk()
     ok &= check(wading == 0, "with every one popped she is not slowed there", (steps, wading))
+    # A respawn: they lie on the floor again where they lay at first (the user, 2026-12-06: "22. Respawn").
+    b.eval(f"{S}.respawn()")
+    wait_js(b, f"{S}.mode === 'play' && !{S}.respawning", 6); wait(0.3)
+    back = b.eval(f"{M}.balloons.filter(q => !q.popped && q.img.visible && q.img.x === q.x).length")
+    ok &= check(back == n, "after a respawn every popped one lies where it lay at first", back)
     # After the catch: gone, and the walk home is not slowed.
     b.open("?reset&play&at=party8&did=catch")
     wait(0.5)

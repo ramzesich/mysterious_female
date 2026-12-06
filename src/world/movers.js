@@ -752,7 +752,9 @@ export class Darter {
 // ("Buried"); she gets past by stopping short of it and waiting while it falls, then crossing the
 // heap (the user, 2026-11-17: "What if it falls on top of her the moment she passes it? And the
 // getting past will be having to stop at the stack and wait while it falls"). A jump landed beside
-// it, or the dash, brings it down on that side. It is stacked again once she has gone.
+// it, or the dash, brings it down on that side. Down, it stays a heap until her next respawn (a reload too: nothing of it is
+// saved), when it stands again on its stool (`respawned`; the user, 2026-12-06: "19. Respawn", "a respawn has to also
+// include a reload case in itself, logically"; deck 4's the same: "Both stacks should behave the same").
 // Its pictures are its own clips (the user, 2026-11-18: "The animations have to be generated";
 // `towels` sheet, tools/build_towels.py): the stack and its stool apart while it stands (it sways on
 // the stool's top), its fall and scatter alone, and with her under it the fall on her, then her
@@ -787,22 +789,18 @@ export class TowelStack {
         world.add([this.stool, this.stack, this.pic]);
         this.state = 'up';
         this.wasOnFloor = true;
-        // (Once fallen it stays fallen, its heap crossed on the way back: the corridor is the way to the
-        // steward, 2026-11-18. Kept with what she has broken, the way it fell with it.)
-        if (world.save.broken.includes(def.id)) {
-            this.dir = world.save.heaps?.[def.id] ?? 1;
-            this.show(this.dir, D.props + TOWELS.heapDepth);
-            this.pic.setFrame(m.anims.fall[m.anims.fall.length - 1]);
-            this.state = 'down';
-        }
     }
 
-    // (Down for good: kept in the save.)
-    fallen() {
-        const save = this.world.save, id = this.def.id;
-        if (!id || save.broken.includes(id)) return;
-        save.broken.push(id);
-        (save.heaps ??= {})[id] = this.dir;
+    // Back at her checkpoint after a scare (hers under it too): it stands again on its stool, still.
+    respawned() {
+        if (this.state === 'up') return;
+        this.pic.anims.stop();
+        this.pic.setVisible(false);
+        this.stack.setVisible(true).setAngle(0);
+        this.stool.setVisible(true);
+        this.state = 'up';
+        this.tried = this.landed = false;
+        this.caught = null;
     }
 
     update(dt, time) {
@@ -873,7 +871,6 @@ export class TowelStack {
         this.dir = dir;
         this.tried = this.landed = false;
         this.show(dir, s.DEPTH.props + TOWELS.heapDepth);
-        this.fallen();
         this.pic.play('towels-fall');
         this.pic.once('animationcomplete-towels-fall', () => {
             // The heap: behind her as she crosses it (the user, 2026-11-18).
@@ -3125,6 +3122,17 @@ export class Balloons {
     }
 
     get gone() { return this.world.progress.has(BALLOONS.until); }
+
+    // Back at her checkpoint after a scare: those she popped lie on the floor again, where they lay at first (a reload
+    // too: their popping is not saved). After the catch they stay gone (the user, 2026-12-06: "22. Respawn").
+    respawned() {
+        if (this.gone) return;
+        for (const b of this.balloons) {
+            b.popped = b.pushed = false;
+            b.off = 0;
+            b.img.x = b.x;
+        }
+    }
 
     update(dt, time) {
         const s = this.scene, d = this.def, p = s.player;
