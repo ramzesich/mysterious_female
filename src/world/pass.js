@@ -12,7 +12,6 @@
 
 import { PLAYER, BUMBOT, CRY, LUNGE, PASS } from '../config.js';
 import { sfx } from '../sfx.js';
-import { t } from '../lang.js';
 import { rumble } from '../rumble.js';
 
 export const pass = {
@@ -145,8 +144,9 @@ export const pass = {
             s.mode = 'play';
             this.P.setFlag('bb1');          // (the lunge is hers, the lunch is hers to take: `flagGives`, `src_lunch`)
             s.reachCheckpoint('cp_galley');  // (the galley's door behind the pass: the lunch's way starts here, 2026-11-28)
-            // The one hint of a new move (the user: "D to dash", both languages, and the controller's button).
-            w.say(t(s.controls.device === 'pad' ? 'hint.dash.pad' : 'hint.dash'), PASS.hintMs, { kind: 'plate' });
+            // The one hint of a new move (the user: "D to dash", both languages, and the controller's button), once the
+            // scene has quite ended (`world.hint`).
+            w.hint('hint.dash');
         };
 
         // She stops where she is and cries; the dash, with its own sound and rumble, comes after the pause.

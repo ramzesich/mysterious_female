@@ -156,7 +156,6 @@ export const PASS = {
     turnHer: 220,           // she turns after him this long after the bowl goes
     watchMs: 800,           // and to us this long after she is there
     afterMs: 250,           // after her shrug, before she is free
-    hintMs: 3000,           // "D to dash" over her
 };
 
 // A way she cannot go (the user, 2026-11-24): where a sign already says why (a rope's card, a ladder's chain) she says
@@ -168,6 +167,19 @@ export const PASS = {
 // (`reader`: a ladder's card reader's middle from its middle, on the column it is fixed to: the user's D6, 2026-12-02.)
 export const LADDER = { fold: 72, slideMs: 280, reader: 12 };
 export const SHRUG = { fps: 14, againMs: 2500, flashMs: 600, glow: 0.55, signReach: 90 };
+
+// Every hint of a new mechanic (`world.hint`; the user, 2026-12-06, "Hint popup refactor": "I want it to be blocking.
+// The screen is dimmed, the hint appears in the center of the screen on some plaque ... in order to continue, Esc, or B
+// (controller) has to be pressed"). The hints' brass plate in the middle of the screen over the close-up's dim, she held
+// as in a close-up; the hint's line at `scale` screen px to the plate's px (the user's B of two mock-ups), a smaller line
+// under it at `subScale` saying how to go on ("a smaller line on the bottom of the plaque, centered"), `space` plate px
+// below it (their 12 of 12 and 17). The plate is `grow` times what fits them with a gap of `sizeGap` ("Enlarge the
+// plaque at least 1.5x each side"), as wide as the screen at most, `margin` px from its edges (the longest hints, their
+// L1). A hint due waits until she is hers, on her feet, with no scene, close-up or flight to the HUD under way, then
+// `beat` ms more ("make sure, it doesn't show too early"); Esc or B closes it, not before `closeAfter` ms.
+// A hint of several lines (the move hint with E's under it: "add this as a line to the first hint"), `lineGap` apart.
+export const HINT = { scale: 3, subScale: 2, grow: 1.5, sizeGap: 7, space: 12, lineGap: 4, margin: 12, dim: 0.62, beat: 600,
+    closeAfter: 300, fadeIn: 200, fadeOut: 160, ink: '#fbb954', subInk: '#e4a672' };
 
 // Deck 11's giant chess set (the user, 2026-12-05): its board one row of eight squares seen from the side, each `square`
 // px wide, the mat `mat` px tall; six generated pieces on squares 1, 2, 3, 5, 7, 8 (from the board's forward end, the
@@ -471,8 +483,8 @@ export const SHAFT = {
 // `up` px over the shaft's floor for her (the mouth as drawn opens 5 px higher than that floor: he "is shown from below
 // the entrance", the user), the cover knocked `coverAt` ms into it, as his fore paws reach it (it fell only once he was
 // in the mouth); in on his belly, `crawlMs`. `fps`: the pillows' clip, paced so that the cart, pushed at her 40 px a
-// second, is where the clip's own cart stood as the last two leave it (28 px on, frame 10). `hintMs`: "↓ to crawl" over
-// her, the first time she stands on the cart once he is gone. `sounds`: on the clip's frames (frame, effect, which of the lying pairs it comes from).
+// second, is where the clip's own cart stood as the last two leave it (28 px on, frame 10).
+// `sounds`: on the clip's frames (frame, effect, which of the lying pairs it comes from).
 // Splash Academy's pillow siege (src/world/splash.js; plan-the-rest §7f, the user, 2026-11-27): the knight forward of the
 // castle and the king aft of it lob one pillow over it to each other. The holder stands over it lying at their toes `wait`
 // s, picks it up and throws (`throw`, `fps`); it leaves their hands at `release` [frame, px ahead of their feet, px up]
@@ -604,7 +616,7 @@ export const SIEGE = {
 export const TAG = { lead: 1.6, chase: 1.8, pace: 2.1, tagS: 0.6, countS: 0.8, freezeS: 3, fps: 12, reach: 9, clear: 26 };
 
 export const PILLOWS = {
-    gap: -6, leapMs: 320, up: 5, coverAt: 140, crawlMs: 420, fps: 14.3, hintMs: 3000,
+    gap: -6, leapMs: 320, up: 5, coverAt: 140, crawlMs: 420, fps: 14.3,
     sounds: [[10, 'towelFlump', 'far'], [13, 'towelFlump', 'near']],
 };
 
@@ -618,10 +630,9 @@ export const CHUTE = { fadeMs: 150, dropMs: 2000, leadMs: 60, sink: 30, goneFram
 // middle Space starts one; the clips' paces (ms a frame); `stand`: her middle from the partition's where a move sets her
 // down, `drop` px over the floor after the crossing; `front`: over her depth, the part of her that is in front of the
 // balcony's glass, rail and partition; `peek`: the crossing's frame at which she sees who is on the next balcony, held
-// `peekMs` before she goes back; `hintMs`: each move's hint over her, the second no sooner than `hintGap` after the
-// first. At a column of the boat walkway (the same climb): `lift`, her picture's px up on the walkway; over it on deck 8
+// `peekMs` before she goes back; `hintGap`: each move's hint, the second no sooner than this after the first. At a column of the boat walkway (the same climb): `lift`, her picture's px up on the walkway; over it on deck 8
 // she hops onto and off the rail, her feet `hop` px up for `hopMs`.
-export const BALCONY = { reach: 22, stand: 11, drop: 5, front: 0.36, mountMs: 45, swingMs: 35, climbMs: 50, alongMs: 50, peek: 6, peekMs: 600, hintMs: 3200,
+export const BALCONY = { reach: 22, stand: 11, drop: 5, front: 0.36, mountMs: 45, swingMs: 35, climbMs: 50, alongMs: 50, peek: 6, peekMs: 600,
     hop: 16, hopMs: 80, lift: 2, hintGap: 3800,
     // Up a lone post (2026-12-03): her grip on it `mountMs` a frame, the climb's frames from the floor (the fin's are
     // made from the rail, `postLow` px higher) until her raised hand is at the post's top, then a hop onto what it holds
@@ -1143,7 +1154,6 @@ export const THROW = {
     airFps: 20,
     airReleaseMs: 150,
     carry: 0.5,
-    hintMs: 3500,       // "F to throw a tangerine, ↑ + F to lob" over her, the first time one is hers
 };
 
 // A fall longer than one deck is a scare (§5.6). The margin keeps an ordinary one-deck drop, plus

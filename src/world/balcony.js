@@ -19,7 +19,6 @@
 
 import { BALCONY, PLAYER } from '../config.js';
 import { sfx } from '../sfx.js';
-import { t } from '../lang.js';
 
 const OUT = 'promenade';
 
@@ -289,17 +288,16 @@ export const balcony = {
         if (round && climb) return;
         const at = this.partitionAt();
         if (!at || !(this.player.body.blocked.down || this.player.body.touching.down)) return;
-        const pad = this.controls.device === 'pad' ? '.pad' : '';
         const { P: part, side } = at;
         if (!round) {
             if (!(side < 0 ? part.aft : part.fore) || this.balconyTaken(part, -side, part.y)) return;
             P.setFlag('hint_round');
             this.hintRoundAt = this.time.now;
-            this.world.say(t(`hint.round${pad}`), BALCONY.hintMs, { kind: 'plate' });
+            this.world.hint('hint.round');
         } else if (P.has('did_round') && this.time.now - (this.hintRoundAt ?? -Infinity) > BALCONY.hintGap
             && (side < 0 ? part.upFore || part.downFore : part.upAft || part.downAft)) {
             P.setFlag('hint_climb');
-            this.world.say(t(`hint.climb${pad}`), BALCONY.hintMs, { kind: 'plate' });
+            this.world.hint('hint.climb');
         }
     },
 
@@ -423,6 +421,6 @@ export const balcony = {
         const P = this.progress;
         if (!onFloor || P.has('hint_climb') || !P.knows('socks') || this.world.carry || this.holding || !this.postAt()) return;
         P.setFlag('hint_climb');
-        this.world.say(t(`hint.climb${this.controls.device === 'pad' ? '.pad' : ''}`), BALCONY.hintMs, { kind: 'plate' });
+        this.world.hint('hint.climb');
     },
 };

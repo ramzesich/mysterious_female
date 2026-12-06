@@ -4,7 +4,7 @@
 // tangerines, pickups, Bumbot's beats, switches, carts to push. The ship scene asks it what is at
 // her feet (E, ladders, the posts she climbs) and tells it what has happened (flags).
 
-import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES } from '../config.js';
+import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, HINT, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES } from '../config.js';
 import { parseLock } from '../progression.js';
 import { writeSave } from '../save.js';
 import { sfx } from '../sfx.js';
@@ -2410,6 +2410,89 @@ export class World {
         s.alert.setText(text, opts).setVisible(true);
         sfx.bubble();
         s.time.delayedCall(ms, () => { if (s.alert.text === text) s.alert.setVisible(false); });
+    }
+
+    // The hint of a new mechanic (`key` in src/lang.js, or several, a line each; its `.pad` words while the controller
+    // is in use; the user,
+    // 2026-12-06, "Hint popup refactor"): on the hints' plate in the middle of the screen over a dim, she held as in a
+    // close-up, until Esc or B (`HINT` in the config). Queued: it waits until she is hers and on her feet, no scene, no
+    // close-up, no flight to the HUD under way, then `HINT.beat` more ("make sure, it doesn't show too early"); several,
+    // one after the other. The playtests skip the plate (`window.__skipHints`, read as it would show) but where it is
+    // what they check: each still waits for its moment, and goes into `hintLog` instead.
+    hint(key) {
+        const s = this.scene;
+        (this.hintQueue ??= []).push(key);
+        if (this.hintPoll) return;
+        let since = null;
+        this.hintPoll = () => {
+            if (!this.hintQueue.length) {
+                s.events.off('postupdate', this.hintPoll);
+                this.hintPoll = null;
+                return;
+            }
+            if (!this.hintReady()) { since = null; return; }
+            since ??= s.time.now;
+            if (s.time.now - since < HINT.beat) return;
+            since = null;
+            const next = this.hintQueue.shift();
+            if (window.__skipHints) (this.hintLog ??= []).push(this.hintWords(next).text);
+            else this.cut(() => this.showHint(next));
+        };
+        s.events.on('postupdate', this.hintPoll);
+    }
+
+    // Whether a hint may show now: she is hers (play, no scene of the world's, no close-up, not the outside view, the
+    // camera on her), on her feet, and no tangerine is still flying to the HUD's count.
+    hintReady() {
+        const s = this.scene, b = s.player.body;
+        return s.mode === 'play' && !this.cuts && !s.viewing && !s.intro && !s.overview && s.viewOverride == null
+            && !(s.flying > 0) && !!(b?.blocked.down || b?.touching.down);
+    }
+
+    // A hint's words in what she plays with now: its lines (`text`, them joined by a line's end), and the small line.
+    hintWords(key) {
+        const pad = this.scene.controls.device === 'pad' ? '.pad' : '';
+        const lines = [key].flat().map(k => t(k + pad));
+        return { lines, text: lines.join('\n'), sub: t(`hint.continue${pad}`) };
+    }
+
+    // The plate itself, until Esc or B (a promise; run in a `cut`). Its words follow the device while it shows.
+    showHint(key) {
+        const s = this.scene, k = HINT.scale, cx = VIEW.width / 2, cy = VIEW.height / 2;
+        return new Promise(resolve => {
+            s.viewing = true;
+            sfx.bubble();
+            const dim = s.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0d1422, HINT.dim).setOrigin(0);
+            const plate = s.add.image(0, 0, '__DEFAULT').setOrigin(0).setScale(k);
+            const line = s.add.image(0, 0, '__DEFAULT').setOrigin(0).setScale(HINT.subScale);
+            const all = [dim, plate, line];
+            let device = null;
+            const draw = () => {
+                device = s.controls.device;
+                const { lines, text, sub } = this.hintWords(key);
+                const P = s.popups.hintPlate(lines, sub, { ...HINT, maxW: Math.floor((VIEW.width - 2 * HINT.margin) / k) });
+                plate.setTexture(P.key).setPosition(Math.round(cx - P.w * k / 2), Math.round(cy - P.h * k / 2));
+                line.setTexture(P.sub).setPosition(Math.round(cx - P.subW * HINT.subScale / 2),
+                    Math.round(plate.y + P.subY * k - P.subTop * HINT.subScale));
+                this.hintShown = text;
+            };
+            draw();
+            s.uiLayer.add(all);
+            s.tweens.add({ targets: all, alpha: { from: 0, to: 1 }, duration: HINT.fadeIn });
+            const from = s.time.now;
+            const poll = () => {
+                if (s.controls.device !== device) draw();
+                if (s.time.now - from < HINT.closeAfter || !s.controls.state.escapePressed) return;
+                s.events.off('postupdate', poll);
+                this.hintShown = null;
+                s.tweens.add({ targets: all, alpha: 0, duration: HINT.fadeOut, onComplete: () => {
+                    all.forEach(o => o.destroy());
+                    s.viewing = false;
+                    resolve();
+                } });
+            };
+            s.events.on('postupdate', poll);
+        });
     }
 
     // Someone who wants something shows it again: their bubble hops.

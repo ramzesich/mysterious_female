@@ -1554,8 +1554,14 @@ furniture, balanced on a thing, in the air or behind someone (`SEATS` in `tools/
   `src/intro.js`), play, and the win screen (§6.4).
 - **Hints** (Decided, the user, 2026-11-14, revised 2026-11-20): no progression hints, never a text or a sign
   saying where to go or what to do next; but every new mechanic is explained once, the first time it is hers, by
-  a popup over her giving its keys or the controller's buttons, whichever she plays with (`hint.*` in
-  `src/lang.js`). Labels, the ship's signs and plates and the people's pictogram bubbles are not hints.
+  a hint giving its keys or the controller's buttons, whichever she plays with (`hint.*` in `src/lang.js`). Labels,
+  the ship's signs and plates and the people's pictogram bubbles are not hints. **A hint holds the game** (Decided,
+  the user, 2026-12-06, "Hint popup refactor"): the screen is dimmed, the hint on the hints' brass plate in the middle
+  of the screen, a smaller line at its bottom saying how to go on ("Esc to continue", "B to continue"), and only Esc
+  or the controller's B closes it; she is held as in a close-up. It never comes in the middle of something: after a
+  scene (near-catch 1's dash), a close-up or her first tangerine's flight to the HUD, a beat (0.6 s) later. The first
+  plate, as the intro hands her over, has two lines: how to move and jump, and what E is for (no hint of its own at
+  her door since then). The reading rows' two hints (choosing, giving back) stay over her as they were.
 - **Two languages** (Decided, the user, 2026-11-14): English (the default) and Ukrainian; every word the game says
   is in `src/lang.js` in both; the ship's own signs and plates and her «Кісюнічка!!!» stay as they are. The welcome
   screen's LANGUAGE button switches it; `?lang=ua` for a session.

@@ -8333,3 +8333,30 @@ The user: "We're moving forward with the plan that the Design session added/exte
   it 2.5 m the way of the hop, she held standing on it until it almost stops; the shop's glass doors its only limits, and
   from its top E opens the door. The shop laid out again: the shopper's group to the forward end (row 23 to be set with
   the user). Drawn over the basket's tangerine. One line in `src/highlight.js` on the user's word. 30 generations. Approved.
+
+## 2026-12-06: the hints hold the game (the user's "Hint popup refactor", branch `refine`)
+
+- The user: "I want it to be blocking. The screen is dimmed, the hint appears in the center of the screen on some
+  plaque (can be same style as the current popup), and in order to continue, Esc, or B (controller) has to be
+  pressed." Answers: the reading rows' two hints stay as they are; "a smaller line on the bottom of the plaque,
+  centered"; held "like a close-up"; mock-ups first.
+- The mock-ups over near-catch 1's end (`docs/hint-popups/`: `mock.py`, `mock2.py`, `mock3.py`): B of two sizes (the
+  lettering 3 screen px to the plate's px, the small line at 2); the plate "at least 1.5x each side"; for the longest
+  (the Ukrainian throw, 1161 px at 1.5x) L1, the plate capped at the screen's width, not two lines; the small line 12
+  plate px under the hint (of 12 and 17).
+- The user: "make sure, it doesn't show too early" after a sequence. A hint is queued and waits until she is hers, on her
+  feet, no scene, close-up or tangerine's flight to the HUD under way, then 0.6 s (`HINT.beat`): the dash's plate 0.6 s
+  after near-catch 1 frees her, the throw's 0.6 s after her first tangerine lands in its count (`record.py`,
+  `record.gif`, `record-sheet.png`).
+- Built: `world.hint(key)` (several keys, a line each), `hintReady`, `showHint` (the close-up's dim, she held, `viewing`;
+  only Esc or B closes it, a press that is swallowed: it neither dashes nor opens a door; the words follow the device
+  while it shows), `Popups.hintPlate`; `HINT` in the config; `hint.continue` in both languages. The seven calls moved to
+  it; the old seconds over her (`hintMs`, the intro's `HINT_MS`) gone. The playtests skip the plate as they do the
+  close-ups (`window.__skipHints`), each hint still waiting for its moment and logged (`world.hintLog`); the `intro`
+  scenario checks the plate itself. `lang`'s old check that no in-world hint is left now asks only for the key's cap
+  (`world.glyph`): `world.hint` is the plate's.
+- Then the user: "Drop the separate 'E to interact' hint. Let's add this as a line to the first hint": one plate as
+  the intro hands her over, the move hint and E's line under it ("X to interact" with the controller). Approved.
+- `docs/intro.md` (the user's) still says "The first time she walks past her door, a popup says 'E to interact'": left
+  for the user.
+

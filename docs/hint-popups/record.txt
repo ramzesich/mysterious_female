@@ -1,0 +1,14 @@
+  0.0 s  mode scripted, plate None, in flight 0, tangerines 0
+  2.4 s  mode play, plate None, in flight 0, tangerines 0
+  3.0 s  mode scripted, plate 'D to dash', in flight 0, tangerines 0
+  3.0 s  mode scripted, plate 'D to dash', in flight 0, tangerines 0
+  4.2 s  Esc
+  4.2 s  mode scripted, plate None, in flight 0, tangerines 0
+  4.3 s  mode play, plate None, in flight 0, tangerines 0
+  5.3 s  mode play, plate None, in flight 1, tangerines 1
+  5.4 s  mode play, plate None, in flight 1, tangerines 1
+  5.8 s  mode play, plate None, in flight 0, tangerines 1
+  6.4 s  mode scripted, plate 'F to throw a tangerine, ↑ + F to lob', in flight 0, tangerines 1
+  6.4 s  mode scripted, plate 'F to throw a tangerine, ↑ + F to lob', in flight 0, tangerines 1
+  7.6 s  mode scripted, plate None, in flight 0, tangerines 1
+  7.7 s  mode play, plate None, in flight 0, tangerines 1

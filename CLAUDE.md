@@ -610,9 +610,13 @@ The scene-level kinds of correction are in `docs/sequence-remake-plan.md`, the c
 - **No progression hints; every new mechanic explained once** (the user: "no game progression hints, like 'go
   there', or 'jump down here'. But every new mechanic introduced, has to be explained once"; "Labels and namings are
   not considered hints"). Never a text or a sign that says where to go or what to do next. But the first time a
-  mechanic is hers, one popup over her says how it is used, in the keys or the controller's buttons, whichever she
-  plays with (`hint.*` in `src/lang.js`, both languages; **every hint has its `.pad` twin**, its directions as
-  arrows, as the keyboard's). Signs, plates and the people's pictogram bubbles are fine.
+  mechanic is hers, a hint says how it is used, in the keys or the controller's buttons, whichever she plays with
+  (`hint.*` in `src/lang.js`, both languages; **every hint has its `.pad` twin**, its directions as arrows, as the
+  keyboard's). **A hint holds the game** (the user, 2026-12-06): `world.hint(key)`, on the hints' brass plate in the
+  middle of the screen over a dim, a smaller line under it ("Esc to continue", "B to continue"), she held as in a
+  close-up until Esc or B (`HINT` in `src/config.js`); it waits until a scene, a close-up or a tangerine's flight to
+  the HUD is over, then a beat. The reading rows' two keep their plate over her. Signs, plates and the people's
+  pictogram bubbles are fine.
 - Do only what was asked: when a request could reach further (another deck, a layout change),
   ask first rather than assume.
 - The user circles things on screenshots and numbers them; fix each, show the result as

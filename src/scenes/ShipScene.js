@@ -3099,7 +3099,7 @@ export class ShipScene extends Phaser.Scene {
         // 2026-11-28); `has`, not `flagSet`, so that `?cards=all` does not take it away.
         if (!this.progress.has('hint_throw')) {
             this.progress.setFlag('hint_throw');
-            this.world.say(t(this.controls.device === 'pad' ? 'hint.throw.pad' : 'hint.throw'), THROW.hintMs, { kind: 'plate' });
+            this.world.hint('hint.throw');       // (once the tangerine has landed in its count: `world.hint`)
         }
         const cam = this.cameras.main, view = cam.worldView, time = this.time.now;
         const from = { x: (x - view.x) * cam.zoom, y: (y - view.y) * cam.zoom };
