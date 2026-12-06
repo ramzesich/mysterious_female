@@ -803,6 +803,11 @@ export class Queue {
             p.waitUntil = time + Phaser.Math.Between(700, 1300);
             return false;
         }
+        // (`apart`: not to a picture another of the line stands at or makes for and is nearer to, until it is free: deck 6's
+        // gallery, two browsers sharing one photo, the user, 2026-12-06. The nearer has it, so the two never wait on each
+        // other.)
+        if (d.apart && p.plan[p.k].look && this.people.some(q => q !== p && q.plan && Math.abs(q.goal - p.goal) < 2
+            && Math.abs(q.x - q.goal) < Math.abs(p.x - p.goal))) return false;
         if (Math.abs(p.goal - p.x) > step) {
             p.x += to * step;
             return true;

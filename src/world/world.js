@@ -17,6 +17,7 @@ import { Robot, Gull, BellGull, SwingLight, Mop, Popcorn, Balloons, GalleryPaint
 import { Jackpot } from './jackpot.js';
 import { ChipMachine } from './chips.js';
 import { CrateBreak } from './crate.js';
+import { CatPhoto } from './catphoto.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
 import { TechRound } from './tech.js';
@@ -239,16 +240,7 @@ export class World {
             g.fillStyle(0xf9c22b, 1).fillRect(1, 1, 12, 20);
             g.fillStyle(0xae2334, 1).fillRect(5, 4, 4, 10);
         });
-        // One photo in the gallery's rows (`sec_cat_photo`): an empty deck, a black tail leaving the frame.
-        make('photo-cat', 26, 25, g => {
-            g.fillStyle(0x7a4528, 1).fillRect(0, 0, 26, 25);
-            g.fillStyle(0xd8cdb8, 1).fillRect(2, 2, 22, 21);
-            g.fillStyle(0x9fc4d6, 1).fillRect(3, 3, 20, 10);
-            g.fillStyle(0x7fa8bd, 1).fillRect(3, 11, 20, 2);
-            g.fillStyle(0xc9b79a, 1).fillRect(3, 13, 20, 9);
-            g.fillStyle(0xab947a, 1).fillRect(3, 16, 20, 1).fillRect(3, 19, 20, 1);
-            g.fillStyle(0x2e222f, 1).fillRect(20, 14, 3, 6).fillRect(18, 9, 2, 6).fillRect(19, 8, 2, 2).fillRect(19, 13, 3, 2);
-        });
+        // (The gallery's cat photo was drawn here until the secrets' refinement 21, 2026-12-06: src/world/catphoto.js.)
         // The stage: the microphone's cable, coiled on the boards.
         make('cable', 24, 5, g => {
             g.fillStyle(0x2e222f, 1).fillRect(0, 3, 24, 2).fillRect(8, 1, 9, 2).fillRect(6, 2, 2, 2).fillRect(17, 2, 2, 2);
@@ -1733,6 +1725,11 @@ export class World {
                 // A moment of hers with no reward (§6.1.11): E on the thing, or standing still by it.
                 const thing = { reach: 20, ...e, items: [], quirk: true };
                 if (e.trigger === 'E') thing.interact = () => this.quirk(thing);
+                // (The Photo Gallery's cat photo: its picture and its round, src/world/catphoto.js.)
+                if (e.gag === 'catphoto') {
+                    this.catPhoto = new CatPhoto(this, thing);
+                    this.movers.push(this.catPhoto);
+                }
                 this.things.push(thing);
                 break;
             }
@@ -2552,6 +2549,7 @@ export class World {
         const s = this.scene, p = s.player;
         if (thing.gag === 'bed') return this.peekBed(thing);
         if (thing.gag === 'stall') return this.stallKnock(thing);
+        if (thing.gag === 'catphoto') return this.catPhoto?.look() ?? false;
         if (this.carry || !s.anims.exists(`her-${thing.clip}`)) return false;
         if (thing.clip === 'dance' && this.progress.has('table') && s.textures.exists('couple-dance')) return this.coupleDance(thing);
         this.cut(async () => {
@@ -2845,13 +2843,30 @@ export class World {
         return true;
     }
 
-    // Standing still by a quirk's spot long enough sets it off.
-    updateQuirks(time) {
+    // Back at her checkpoint after a scare (the ship scene's `respawn`): whatever a respawn puts back (`respawned` on a
+    // mover: the cat photo's Bumbot, the user, 2026-12-06).
+    respawned() {
+        for (const m of this.movers) m.respawned?.();
+    }
+
+    // Standing still by a quirk's spot long enough sets it off (or ↑ there, where it says `up`: the cat photo).
+    updateQuirks(time, input) {
         const s = this.scene, p = s.player;
         if (s.mode !== 'play') return;
-        const still = Math.abs(p.body.velocity.x) < 5 && (p.body.blocked.down || p.body.touching.down);
+        const onFloor = p.body.blocked.down || p.body.touching.down;
+        const still = Math.abs(p.body.velocity.x) < 5 && onFloor;
         for (const t of this.things) {
             if (!t.quirk || !t.trigger.startsWith('still') || !this.shown(t)) continue;
+            // (The cat photo only while he sits in it: once he has gone, nothing until her respawn.)
+            if (t.gag === 'catphoto' && !this.catPhoto?.ready) {
+                t.stillSince = null;
+                continue;
+            }
+            if (t.up && input?.upPressed && onFloor && Math.abs(p.x - t.x) <= (t.reach ?? 20) && Math.abs(p.y - t.y) <= 8) {
+                t.stillSince = null;
+                this.quirk(t);
+                continue;
+            }
             // (Still at the spot: counted from when she stopped there, not from before she came.)
             if (!still || Math.abs(p.x - t.x) > (t.reach ?? 20) || Math.abs(p.y - t.y) > 8) {
                 t.stillSince = null;
@@ -3188,7 +3203,7 @@ export class World {
         sfx.speaker(null);
         this.carryBox.update();
         this.story.update(dt, time, input);
-        this.updateQuirks(time);
+        this.updateQuirks(time, input);
         this.updateHud();
         // (Her raised fist is 6 to 9 px in front of her middle, 49 to 53 px over her feet, in both
         // frames of the glide: the shaft comes up out of it, the crook hangs under it, and the

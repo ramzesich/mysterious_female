@@ -769,10 +769,9 @@ PROPS = {
     "prop_bowl_cafe": (5, 83.6, "fruit-bowl-2", 23, {}),
     "prop_bowl_7s": (5, 247.1875, "fruit-bowl", 33, {}),      # (on the pass's counter's forward end, 33 px up)
     "prop_board": (4, 190.6, "notice-board", 40, dict(back=True)),
-    # Region 2. The fire-hose cabinet high on the wall (a tangerine on its top), the photo with a
-    # black tail leaving the frame (`sec_cat_photo`), the rope stand Bumbot knocked over.
+    # Region 2. The fire-hose cabinet high on the wall (a tangerine on its top), the rope stand Bumbot knocked over. (The
+    # Photo Gallery's cat photo, `sec_cat_photo`, is a quirk since the secrets' refinement 21: QUIRKS.)
     "prop_hose": (6, 26.94, "hose-cabinet", 91, dict(back=True)),
-    "sec_cat_photo": (6, 157.4, "@photo-cat", 72, dict(back=True)),
     # (The Library's fallen rope stand, `prop_rope_down`, went with near-catch 2's remake, 2026-11-24: what lies in the
     # doorway is the last frame of the stand's own fall, src/world/quiet.js.)
     # What stands in the way on deck 7's flights up: the carpet's roll, the florist's flowers for
@@ -925,6 +924,13 @@ QUIRKS = {
     "sec_spotlight": (6, 248.95, "still:1", "bow", 2000, dict(reach=14, needs="bb3", face=-1)),
     # The cat's portrait: a double-take (not a secret).
     "quirk_cat_look": (7, 140.0, "still:1.5", "idle-look", 1700, dict(reach=16)),
+    # The Photo Gallery's cat photo (the secrets' refinement 21, the user, 2026-12-06): Bumbot sitting on a deck, in the
+    # upper row of its last column, 158.8 m (`dy` px up, its foot; the user moved it there from 157.4 m, out of the browsers'
+    # reach: `haz_gallery`). Standing under it a second (within a photo's width, `reach`), or ↑
+    # there (`up`): she looks at it, her back to us; he yawns and lazily walks out of the picture to the right; the chime;
+    # she turns to us and shrugs. Empty after, until her next respawn or a reload; under the empty photo nothing happens.
+    # No pulse. (src/world/catphoto.js, tools/build_cat_photo.py.)
+    "sec_cat_photo": (6, 158.8, "still:1", None, 0, dict(reach=26, gag="catphoto", up=True, dy=72)),
     # An open cabin, the sea in its window: E, she steps in and bounces on its bed
     # (the user, 2026-11-18: standing still there played only her look-around, and "nothing happened").
     "sec_peek_sea": (10, 139.604, "E", "bed-joy", 0, dict(reach=20, gag="bed", door="amb_peek_sea")),
@@ -1375,12 +1381,18 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # 154.0 to 156.0, 157.4 to 158.7 m) and their pace as the approved preview (docs/part-11-round-3/deck6_preview.py's
           # `g33`); 2 px lower than their sheet in every state (the user, 2026-12-02: "shift them down by 1 px. All of their
           # states: standing, walking, eating"; they were 1 px lower).)
+          # (The cat photo, the secret, in the last column since 2026-12-06, the user: "reshuffle the walkers, so that they
+          # don't reach that column"; of three ways, 2: the third walks 156.0 to 157.4 m, sharing the 156.0 photo with the
+          # second, never at it together. The third walks slower, 0.21 m/s, so that both take the second's time a way; they
+          # start in step, the second at 156.0 as the third is at 157.4; and `apart`: none makes for a photo another stands at
+          # or makes for, whatever has held either up.)
           "haz_gallery": (6, 150.3, 158.8, 0.3, ["gallery_a", "gallery_b", "gallery_e"],
                           {"browse": [[48.0, 110.4, 0.3, [48.0, 110.4]], [177.6, 273.6, 0.3, [177.6, 273.6]],
-                                      [340.8, 403.2, 0.3, [340.8, 403.2]]], "look": 3000, "bounce": True, "dy": -2,
+                                      [273.6, 340.8, 0.21, [273.6, 340.8]]], "look": 3000, "bounce": True, "dy": -2,
+                           "apart": True,
                            # (Out of step from the first moment, as the preview: the first at its photo, the other two
-                           # on their way.)
-                           "startAt": [None, 225.6, 356.4]}),
+                           # on their way, in step with each other.)
+                           "startAt": [None, 225.6, 307.2]}),
           # Part 11's third round (plan-the-rest §7f, N1 and 19; the user, 2026-11-28: "I would like all of the
           # passengers bounce her, except for the queue on deck 11"). `bounce`: run into, her gag and her
           # checkpoint, in place of being held back. N1: deck 6's couple strolling on the atrium floor, each over a

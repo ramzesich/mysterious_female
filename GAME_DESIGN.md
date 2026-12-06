@@ -908,7 +908,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Shortcuts opened:** the forward stairs 5-6 for good (the search rope lifts as region 2 opens).
 - **The book:** **in the lifeboat** (someone has been reading in there: a book on the bench).
 - **Secrets:** the odd book, which opens **the reading nook** (§6.1.2; 18); Bliss's dance floor (standing still on it,
-  she dances; 2); the Photo Gallery's cat photo (21; it does not work yet). (The lifeboat holds a picture, §6.1.11; the
+  she dances; 2); the Photo Gallery's cat photo (21: Bumbot in it yawns and strolls out of the picture as she looks at it). (The lifeboat holds a picture, §6.1.11; the
   reading chairs are no secret.) Tangerines: the Windjammer's bar (1).
 
 **Region 3: Showtime.**
@@ -1460,7 +1460,7 @@ Their refinements, each the user's note, are in `docs/plan-secrets.md`, after th
 | 17 | Los Lobos' piñata | Deck 12 | It breaks (the dash or a lob: three tangerines) |
 | 18 | The odd book | Deck 6, the Library | It opens the reading nook (only then) |
 | 19 | The galley's crate | Deck 5, inside the galley | It breaks into splinters (the dash: two tangerines, hers after a moment) |
-| 21 | The cat photo | Deck 6, the Photo Gallery | Nothing yet: it does not work today (its refinement makes it) |
+| 21 | The cat photo | Deck 6, the Photo Gallery, 158.8 m | She has looked at it (standing under it a second, or ↑ there): Bumbot in it yawns and strolls out of the picture; empty until her next respawn |
 | 22 | The engraving | Deck 7, the lighting catwalk | E opens its close-up |
 | 24 | Cabin 8206's shower | Deck 8 | Her shower is over |
 | 26 | The Chapel's ceremony | Deck 12 (after the cake) | It has been seen |

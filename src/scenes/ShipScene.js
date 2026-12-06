@@ -6335,6 +6335,7 @@ export class ShipScene extends Phaser.Scene {
                 cleanup?.();
                 this.gagEnd?.();                     // a gag's picture gone, the thing back in its place
                 this.gagEnd = null;
+                this.world.respawned();              // (what a respawn puts back: the cat photo's Bumbot)
                 this.world.carryBox.drop();          // a tray is not hers to keep through a scare
                 this.tweens.killTweensOf(this.player);
                 this.herDrop(0);

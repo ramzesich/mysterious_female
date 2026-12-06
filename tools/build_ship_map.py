@@ -1584,9 +1584,13 @@ def build_objects():
     # The Photo Gallery: white walls, its name in big grey letters, the ship's photographers'
     # pictures in two rows.
     decor("gallery-name", "lettering", exact_x(155), exact_x(155), deck=6, text="PHOTO GALLERY")
-    for i, m in enumerate((151.2, 152.6, 154.0, 156.0, 157.4, 158.8)):
+    # (The upper one of the last column, 158.8 m, is the cat photo, the world's: `sec_cat_photo`, src/world/catphoto.js. The
+    # last two columns swapped for it, the user, 2026-12-06: "placing the one with Bumbot on the right", where the
+    # gallery's browsers do not come.)
+    for i, m in enumerate((151.2, 152.6, 154.0, 156.0, 158.8, 157.4)):
         put(6, m, ("photo-couple-bg", "photo-sunset-bg", "photo-family-bg")[i % 3], 44)
-        put(6, m, ("photo-family-bg", "photo-couple-bg", "photo-sunset-bg")[i % 3], 72)
+        if m != 158.8:
+            put(6, m, ("photo-family-bg", "photo-couple-bg", "photo-sunset-bg")[i % 3], 72)
     put(6, 155.0, "leaflet-stand-bg")
     # The Library (the user's photos): lit dark-wood bookcases with glass doors, the red-and-white
     # striped carpet, red reading chairs round lamp tables, a chess table, a writing desk.

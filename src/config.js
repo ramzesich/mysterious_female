@@ -232,6 +232,11 @@ export const CRATE = {
     tans: [[15, 60], [28, 300]], hop: 14, fly: 380, wait: 500,
 };
 
+// The Photo Gallery's cat photo (src/world/catphoto.js; the secrets' refinement 21, the user, 2026-12-06): ms she
+// looks at it, her back to us, before he yawns; ms on the empty photo before the chime and her shrug. (His round's own
+// frames and times are its build's: tools/build_cat_photo.py, `cat-photo.json`.)
+export const CAT_PHOTO = { lookMs: 600, afterMs: 600 };
+
 export const CHESS = {
     square: 20, mat: 3, pawn: 5, pawnTo: 4, king: 3, fallMs: 70, land: 5, chimeMs: 450,
     pieces: [['rook-w', 1], ['knight-w', 2], ['queen-b', 7], ['rook-b', 8]],

@@ -8178,6 +8178,31 @@ The user: "We're moving forward with the plan that the Design session added/exte
   exist). Then "Update the documents accordingly": population.md, GAME_DESIGN.md's crate lines, start-links. boot, dash
   pass; check_overlaps 0. Approved in the game.
 
+### 2026-12-06: the secrets' refinements, 21, the cat photo (the Refinement session, `refine`)
+
+- What it was: a placeholder drawn in code (an empty deck, a black tail at its edge), no trigger. The user's design:
+  "The picture has Bumbot on it, sitting. She stands 1s roughly below it ..., or: She presses up, and then: 1. She looks
+  at the wall (turns her back to the screen). 2. Bumbot is yawning, and leaves (to the right). 3. The chime plays, the
+  secret is found." Then, one question at a time: the photo at its own size (A of two mock-ups); the mock's look; she
+  turns to us and shrugs (b); he walks out cut at the photo's inner edge; "roughly below" is within a photo's width;
+  what happens after was asked of every other changed state first (`docs/after-states.md`, the user's ask, to be
+  addressed once the secrets are done), then: "his state is reloaded on a game reload, or a respawn"; no pulse; the
+  empty photo does nothing; after the catch the photo still shows him.
+- The art: two tries of the photo (10 generations), try 2, the mock redrawn, in the gallery's own frame. Clips made at
+  the photo's size (PixMiniMax, then key poses by Pro Flash edits, 34 generations) were "really bad": at 13 px his face
+  has no room. The user: "What if we generate a larger animated picture, but then shrink it ourselves, frame by frame?"
+  A free test on his approved walk, then a yawn made at his game size from his sitting pose (4 generations), his own
+  stand-up and walk, all shrunk from one fixed box; both ways shown in the game's full view, "Majority". 48 generations.
+- Built: `tools/build_cat_photo.py` (whole framed photos and their times, washed at the place's level: 20% there, not
+  the 35% of the previews, corrected before it was shown in the game), `CatPhoto` (src/world/catphoto.js) on the world's
+  quirk (`still:1`, `up`), the world's `respawned`. The map's photo under it taken out.
+- In the game the third gallery browser stood under the photo and bounced her on the way from the Library, every time.
+  The user: "switch the two photo columns, placing the one with Bumbot on the right" and "reshuffle the walkers, so that
+  they don't reach that column", 2 of three: the cat photo at 158.8 m; the third browser 156.0 to 157.4 m at 0.21 m/s, in
+  step with the second, and `apart` (none makes for a photo another stands at or makes for and is nearer to). 150 s of
+  them: never at the shared photo together, none past 157.4 m. The link `?play&at=library` walked three times: the round,
+  the chime, her shrug. boot passes. Approved in the game.
+
 ## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
 
 - The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its
