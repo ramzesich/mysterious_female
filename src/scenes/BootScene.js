@@ -33,7 +33,8 @@ export class BootScene extends Phaser.Scene {
         this.load.image('lifeboat-round', 'assets/ship/lifeboat-round.png');   // (the one she goes into, round windows)
         this.load.image('tender', 'assets/ship/tender.png');
         this.load.image('rescue-boat', 'assets/ship/rescue-boat.png');
-        this.load.image('crate-galley', 'assets/ship/crate-galley.png');   // (the galley's crate: assets/source/things/tries/crate-galley/make.py)
+        this.load.image('crate-galley', 'assets/ship/crate-galley.png');
+        this.load.image('auction-crates', 'assets/ship/auction-crates.png');   // (deck 7's auction crates: assets/source/things/tries/auction-crates/mend.py)   // (the galley's crate: assets/source/things/tries/crate-galley/make.py)
         // The funnel's top: the horn on its post, its cord, the engineer's toolbox (tools/build_funnel_top.py).
         for (const n of ['horn', 'cord-rope', 'cord-handle', 'toolbox', 'telescope']) this.load.image(`funnel-${n}`, `assets/ship/funnel-top/${n}.png`);
         this.load.json('funnel-top', 'assets/ship/funnel-top/funnel-top.json');

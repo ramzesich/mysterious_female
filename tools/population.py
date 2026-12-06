@@ -214,7 +214,7 @@ TANGERINES = {
     # (Off the bare side table inside the buffet queue (plan-the-rest §7d, 4): in the green fruit bowl on the patio table at
     # 187.2 m, past the queue and the cold room's door; the user, 2026-11-25. Its place in the bowl: `SEATS`.)
     "tan_11_fruit": (11, 187.2, 2, 0, None),
-    "tan_11_crates": (11, 232.8, 2, 0, "broken:haz_crates_11"),
+    "tan_11_crates": (11, 232.38, 2, 0, "broken:haz_crates_11"),     # (where the crates stand: 232.8 until 2026-12-06)
     # On the hot tub's canopy: dropped onto from deck 12 above, ↓ through its walk (no climb up its posts, 2026-12-03).
     "tan_11_canopy": (11, 132.5, 1, 90, None),
     "tan_10_tray": (10, 129.8, 1, 0, "flag:trays_10m"),
@@ -781,8 +781,10 @@ PROPS = {
     "prop_florist_1": (7, 78.4, "flower-vase", 0, dict(until="region:5")),
     "prop_florist_2": (7, 77.95, "rose-vase", 0, dict(until="region:5")),
     "prop_florist_3": (7, 77.45, "flower-vase", 0, dict(until="region:5", flip=True)),
-    "prop_auction_1": (7, 106.25, "@crate-big", 0, dict(until="region:4")),
-    "prop_auction_2": (7, 105.55, "@crate-big", 0, dict(until="region:4")),
+    # (The auction's two crates one generated picture since 2026-12-06, the user: "Proper auction crates have to be generated
+    # and placed there"; try 1, its stencils drawn again by pixels and its glasses touched up by the user in Paint:
+    # assets/source/things/tries/auction-crates/. Where the two code-drawn ones stood, 105.55 and 106.25 m.)
+    "prop_auction_1": (7, 105.9, "@auction-crates", 0, dict(until="region:4")),
     "prop_auction_3": (7, 104.6, "easel-painting", 0, dict(until="region:4")),
     # The way home's block 3 (the user, 2026-12-03): deck 8's forward lobby aft of the stairs, in front of the lift and the
     # aft door: the evening's art auction being set up, a rope with its card, the gallery cart of paintings aft of the lift
@@ -899,7 +901,9 @@ BREAKABLES = {
                                ("suitcases", -1, 100)]),
     # Crates of cones and syrup, stacked between the Garden Café's two palms aft of her husband's table (the user, 2026-11-23:
     # at 217.9 m they stood between the soft serve machine and his table, and a cone cannot go over or through them).
-    "haz_crates_11": (11, 232.8, [("@crate-big", 0, 0), ("@crate-big", 1, 26)]),
+    # (The galley's crate twice since 2026-12-06, the user: "the same crates with all the same mechanics", moved forward
+    # "by one crate width", 20 px, from 232.8 m; the upper one on the lower one's posts, 1 px aft.)
+    "haz_crates_11": (11, 232.38, [("@crate-galley", 0, 0), ("@crate-galley", 1, 18)], {"splinters": True}),
     # Los Lobos' pinata (`sec_pinata`), hung on a string at head height across the way (`hang`: px
     # up to its foot): under it on hands and knees, or the dash through it: its tangerines.
     "sec_pinata": (12, 210.75, [("pinata", 0, 40)], dict(hang=40, string=True)),

@@ -8166,7 +8166,17 @@ The user: "We're moving forward with the plan that the Design session added/exte
   `CrateBreak` (src/world/crate.js, `CRATE` in the config; the breakable's `splinters`), its tangerines `held` until
   0.5 s after they land (the ship scene's `checkPickups`). Recorded in the game: she dashes through, both lie a moment
   beside her, walking back takes both. boot, dash pass; check_overlaps 0. Approved.
-- Not changed: GAME_DESIGN.md's line on the crate (a shared document, not touched without the user's word).
+- Not changed then: GAME_DESIGN.md's line on the crate (a shared document, not touched without the user's word).
+- The other crates, shown on screenshots (the user's order): deck 11's stack, "the same crates with all the same
+  mechanics": two of the galley's crate, then "move them left, by one crate width" (232.8 to 232.38 m, its tangerines
+  with it); `CrateBreak` breaks a stack, each crate by its own pieces. Deck 7's auction crates, "those are not
+  breakable? Proper auction crates have to be generated and placed there": not breakable (props in the way until region
+  4, `blk_auction`); three tries with deck 8's auction cart as the style (15 generations), try 1, "fix the arrows and the
+  glasses, they are distorted" (drawn again by pixels, `mend.py`), then the user's own touch to the glasses in Paint
+  (`crates-by-hand.png`, theirs); one prop where the two stood. No crate uses `crate-big` now. A start place
+  `auction7` by them (the user: "Always find the right places before suggesting me links", after a `?at=` that does not
+  exist). Then "Update the documents accordingly": population.md, GAME_DESIGN.md's crate lines, start-links. boot, dash
+  pass; check_overlaps 0. Approved in the game.
 
 ## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
 

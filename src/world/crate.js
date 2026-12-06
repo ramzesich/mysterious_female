@@ -20,24 +20,28 @@ export class CrateBreak {
         this.dir = dir;
         this.from = null;
         this.tans = [];
-        const key = t.pieces[0][0].slice(1), tex = s.textures.get(key), src = tex.getSourceImage();
         const room = world.rooms?.[t.route]?.def;
         this.walls = room ? [room.x0, room.x0 + room.width] : [-Infinity, Infinity];
         this.depth = t.items[0]?.depth ?? s.DEPTH.props;
-        const left = t.x - src.width / 2, top = t.y - src.height;
         const R = Phaser.Math.FloatBetween;
         const fly = () => (Math.random() < 0.7 ? dir * R(25, 85) : -dir * R(15, 45));
-        this.pieces = CRATE.cuts.map(([x0, y0, x1, y1], i) => {
-            const frame = `break-${i}`;
-            if (!tex.has(frame)) tex.add(frame, 0, x0, y0, x1 - x0, y1 - y0);
-            const img = s.add.image(left + (x0 + x1) / 2, top + y1, key, frame).setDepth(this.depth);
-            return { img, x: left + (x0 + x1) / 2, y: top + y1, w: x1 - x0, h: y1 - y0, vx: fly(), vy: -R(110, 200),
-                     spin: Math.random() < 0.5 ? -1 : 1 };
+        // (Each crate of a stack by its own picture where it stood: deck 11's two.)
+        this.pieces = [];
+        t.items.forEach((img, n) => {
+            const key = img.texture.key, tex = s.textures.get(key);
+            const left = img.x - img.width / 2, top = img.y - img.height;
+            CRATE.cuts.forEach(([x0, y0, x1, y1], i) => {
+                const frame = `break-${i}`;
+                if (!tex.has(frame)) tex.add(frame, 0, x0, y0, x1 - x0, y1 - y0);
+                const pic = s.add.image(left + (x0 + x1) / 2, top + y1, key, frame).setDepth(this.depth + n * 0.0001);
+                this.pieces.push({ img: pic, x: left + (x0 + x1) / 2, y: top + y1, w: x1 - x0, h: y1 - y0, vx: fly(),
+                                   vy: -R(110, 200) * (n ? 0.6 : 1), spin: Math.random() < 0.5 ? -1 : 1 });
+            });
         });
-        for (let i = 0; i < CRATE.specks; i++) {
+        for (let i = 0; i < CRATE.specks * t.items.length; i++) {
             const w = Math.random() < 0.5 ? 1 : 2;
             const img = s.add.rectangle(0, 0, w, 1, CRATE.wood[i % CRATE.wood.length]).setDepth(this.depth);
-            this.pieces.push({ img, x: t.x + R(-6, 6), y: t.y - R(4, 14), w, h: 1, speck: true, spin: 0,
+            this.pieces.push({ img, x: t.x + R(-6, 6), y: t.y - R(4, 14 + 18 * (t.items.length - 1)), w, h: 1, speck: true, spin: 0,
                                vx: dir * R(40, 130) * (Math.random() < 0.33 ? -0.6 : 1), vy: -R(140, 240) });
         }
         world.add(this.pieces.map(p => p.img));
