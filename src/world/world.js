@@ -25,6 +25,7 @@ import { Sleeper } from './sleeper.js';
 import { DoorJet } from './doorjet.js';
 import { Cork } from './cork.js';
 import { Tarp } from './tarp.js';
+import { Hammock } from './hammock.js';
 import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
 import { PillowSiege } from './splash.js';
@@ -1612,6 +1613,9 @@ export class World {
                 break;
             case 'tarp':
                 this.movers.push(new Tarp(this, e));
+                break;
+            case 'hammock':
+                new Hammock(this, e);
                 break;
             case 'swingdoor':
                 this.movers.push(new SwingDoor(this, e));

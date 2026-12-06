@@ -2527,3 +2527,56 @@ from the merged sources and checked as multisets: exactly the base, main's chang
 against her new sheet: unchanged. `boot`, `lang`, `highlight`, `region2`, `region3`, `region6`, `region7` and their cases,
 `mishaps.tarp`, `mishaps.lamp`, `mishaps.stretches` pass; `check_overlaps` 0. Main fast-forwarded to `fill-ship`, both
 pushed: rows 93 and 78, the theatre's overlap allowance and the plaque wall's watercolour are on main.
+
+### H: the walkway's forward end made free (2026-12-06)
+
+BY (a wind gap on the walkway) skipped: "Let's skip the wind gap, since she cannot crawl there". H's spot shown
+(`h_spot.py`, `h_end.py`): the plan's "between the forward lifeboat's davit and the column at 112.2 m" has no davit (the
+boat hangs from the ceiling) and only 3 m of open floor. The user played it and chose the forward end, 100 m: "Move the
+red and the yellow boats to the right somewhat, in order to make space for the hammock". Three moves shown in the test
+browser only (the map parsed with the boats moved, `h_boats.py`): 2, 3 and 4 m aft (CP, CQ, CR). "3 m aft".
+
+My note that the moved column's climb to deck 8 moves with it ("What are you talking about here?"; "I didn't even know
+that. Let me test that first"): "As I suspected, this looks badly. Is it the only way to get to those balconies?" From
+any column but the aft one she climbed over nothing and came over the rail in front of a balcony's glass. The ways onto
+deck 8's balconies: deck 9's balcony cabin and down a partition, or a column. Of CS (only the aft column, 219.23 m,
+under deck 8's partition), CT (none), CU (as it was): "CS". `CLIMB_COLUMN` in `tools/build_world.py` (only it in the
+data's `outside.columns`; the rest drawn); `region7`'s climb moved to it. Tried with the links: up at 112.2, 131.4,
+142.3 m nothing; at the aft column up and down; on deck 8 over 142.3 no way down. "Yes".
+
+The move: `PROMENADE` in `tools/ship_layout.py`, the lifeboat 100.8 to 103.8 m, the rescue boat 113.0 to 116.0 m, the
+column 112.2 to 115.2 m; 100 to 103.8 m open. Deck 6's promenade under it: the column shows through the end wall's next
+opening, as it did through the last (`h_boats6.py`; its "JOGGING TRACK" sign cut by an opening's edge, as before, offered
+not touched). `boot`, `region7` and its cases pass. "Approved". Next: H's look (how it hangs), asked again for the new end.
+
+### H: the hammock (2026-12-06)
+
+How it hangs at the new end: CV (a stand), CW (tied to the end wall, a ceiling strap aft), CX (two straps): "CW". What
+of: CY striped canvas, CZ rope net, DA olive canvas: "Show me all three, I will choose"; three map objects (3
+generations) laid in the game's picture of the end (`h_tries.py`): "CY, but the forward end must be obscured by the
+hull's outer wall. It is fixed inside the walkway, it cannot be fixed to the outer wall". Its forward ring 12 px inside,
+the wall over it; the try's two dangling hooks taken out (`clean.py`; `h_cy.py`). "Approved".
+
+Her pose: DB (head aft) or DC (head forward): "DC". DD (flat, the book over her face) or DE (half sitting, knees up, the
+book against them): "DE". Two edits of the place with her own bed-reading frame laid in (12 generations): DF, DG: "DG,
+but open it in Paint for me, 1px, I'll do some touches" (`de/dg-by-hand.png`, the user's; 8 px, then 20). The plan of
+three clips (in, a reading sway, out): "Yes". Made on a green copy of the place (the wall's greys flooded green from its
+open edges, the canvas's pale stripes kept by the rough it was redrawn from), PixMiniMax pinned both ends (3
+generations); cut: the held end frames out, the pinned ends the pictures themselves, the generator's strap copy, specks
+and blended green out. "We don't need the reading animation, no other place have it. We need the getting in and getting
+out animations only": the sway dropped; her shoes' maroon set to her own colour by rule. "Approved".
+
+Built (`tools/build_hammock.py`, `src/world/hammock.js`, `HAMMOCKS`, `?at=hammock7`): the empty hammock at the
+walkway's depth less its columns behind the wall, the strap by rule; E anywhere along it, she runs to its middle and
+`Library.read()` plays the seat's own clips (`seat.clips`: sitting in to her lying with no book, held while she
+chooses; the book up and open to DG; out from lying to her standing frame), the world's hammock hidden meanwhile. Found
+in the running game: her standing frame in the clips 2 px lower than the game draws her (set at the game's height, the
+generated 2 px absorbed in the first and last moves); an idle began at once after getting out (her idles wait their
+first while). At E her picture and the clip's first frame are the same px, and the clip's last and her standing frame.
+From deck 6's promenade under it E does nothing. `region7.hammock` (new), `region2`, `region5`, `region7`,
+`highlight`, `boot` pass; `check_overlaps` 0. "Approved". 18 generations.
+
+### Merged with main (2026-12-06, the user's word: "Let's update from the latest main, then merge to main and push")
+
+Main had nothing new since 5c67f8fc; main fast-forwarded to `fill-ship` (ccabc90f), both pushed: H (the boats moved, the
+walkway's climb at its aft column only, the hammock) is on main.
