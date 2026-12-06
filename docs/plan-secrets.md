@@ -1,5 +1,9 @@
 # The secrets: what is left to refine (the user, 2026-12-05)
 
+**All done, 2026-12-06:** every row below, each approved in the game, merged to `main`. Left outside this plan: the
+Chapel's ceremony itself, checked by plan-the-rest's row 94 (the user's word); `docs/after-states.md` ("when the
+secrets are dealt with"); the pictures' rename (`PICTURES`, `pic_`, below), on the user's word.
+
 **When:** after the win screen and the game's ending mechanics and logic are done (the user: "We'll do those when we're
 done with the ending screen and the game ending mechanics/logics").
 

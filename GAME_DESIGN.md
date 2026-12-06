@@ -1443,7 +1443,9 @@ top (about 640 px over the floor; the camera shows about 135 px over her): the c
 **The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): eighteen, and nothing else is one.** A secret
 chimes when it is completed (the first time only), is recorded, and is counted on the win screen ("Secrets found");
 every one goes through the same code (`world.secretFound(id)`, the list `SECRETS` in `src/config.js`, their ids `sec_`).
-Their refinements, each the user's note, are in `docs/plan-secrets.md`, after the ending's work.
+Their refinements, each the user's note, are in `docs/plan-secrets.md`: **all twelve done 2026-12-06** (the Chapel's
+ceremony as built, its own check left to plan-the-rest's row 94; what each changed state does afterwards is
+`docs/after-states.md`, to be addressed next).
 
 | # | Secret | Where | Completed when |
 |---|---|---|---|
