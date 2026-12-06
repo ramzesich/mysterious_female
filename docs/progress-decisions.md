@@ -8203,6 +8203,30 @@ The user: "We're moving forward with the plan that the Design session added/exte
   them: never at the shared photo together, none past 157.4 m. The link `?play&at=library` walked three times: the round,
   the chime, her shrug. boot passes. Approved in the game.
 
+### 2026-12-06: the secrets' refinements, 26, the Chapel's picture (the Refinement session, `refine`)
+
+- The user chose to take all of plan-the-rest's row 94 here ("1"), then turned down every design for a photo taken at the
+  ceremony ("None of that feels right") and settled it otherwise: "I'm taking the photo out of here. The wedding ceremony
+  stays, and the plan will still have to verify the ceremony." Row 94 now names the ceremony a secret and says where its
+  picture went; the ceremony is as built, without the frame and the sparkle that pointed at it.
+- The picture is one of the six pictures, never a secret. Counted by the prefix `slot_` (the win screen and its total),
+  which the user called misleading: a `PICTURES` list and `pic_` names are agreed, to do when the user says so
+  (docs/plan-secrets.md).
+- The user chose the picture first ("Choosing the picture first will help me deciding about its location"): their photo
+  `crab_meat` (git-ignored `reference/photos/Bumbot/`), Bumbot behind a table eyeing a packet of crab sticks. Four places on
+  decks 9 to 12 were shown with a mock (the Sushi Bar, Teppanyaki, the Garden Café's buffet, the cold room), with the
+  nearest picture to each (none of the six above deck 8): "Sushi bar", the mock's place "a little bit" left (12 px).
+- The art (assets/source/photos/sushi/README.md): sent whole (the user's "a"), the pack's printing left a scribble ("a").
+  Two redraws at La Cucina's size were "bad" (the pack a book, the eyes yellow, a smile he has not got) and the
+  photo-like ones are "none of our pictures": `image_to_pixelart_pro_flash` with the pack described (try 4, 79 x 116, its
+  own size) kept the packet, the green eyes; the user's "4". The full view picks 3x for it (the user's "3x"; I first
+  misread the panel's scale as game px and said 2x). On the wall: two small redraws (an orange ground, a muddy one) and
+  try 4 shrunk by each pixel's commonest colour: the user's third. "Give it a small wash": 8, 12 and 20% drawn in the game,
+  "12", as the books lying in the world rest (`PICTURE_REST` in src/highlight.js: washed at rest, the pulse up to full).
+  13 generations.
+- Checked: `boot`, `region9` (its check of the Chapel's frame now checks the ceremony's secret), `highlight`;
+  `tools/check_overlaps.py` lists nothing; the link `?play&at=sushi` walked as given. The whole suite not run.
+
 ## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
 
 - The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its

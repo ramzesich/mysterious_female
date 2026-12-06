@@ -6790,7 +6790,7 @@ def scenario_region9(b):
     ok &= check(use_door(b, 12, 82, 1), "and Champs' door opens")
     b.hold("left", 1.0)
     ok &= check(9 in save_list(b, "regions"), "region 9: deck 12's forward lobby", b.state())
-    # The chapel: the ceremony, the first time she looks in; then a frame on its wall.
+    # The chapel: the ceremony, the first time she looks in.
     ok &= check(not b.eval("window.__ship.checkpoints.some(c => c.id === 'cp_chapel')"), "(the chapel's lobby has no checkpoint since plan-the-rest §7e)")
     b.teleport(B["wedding"]["chapelX"], D12)
     wait(0.3)
@@ -6799,7 +6799,7 @@ def scenario_region9(b):
     ok &= check(route(b) == "chapel" and person(b, "amb_cer_bride")["on"], "E at the chapel's door: the couple at the altar, the guests", route(b))
     b.shot("region9-ceremony")
     ok &= check(wait_flag(b, "ceremony", 12), "the ceremony: a kiss", flags(b)[-3:])
-    ok &= check(b.eval(f"{W}.things.find(t => t.id === 'slot_chapel').items[0].visible"), "and a frame on the chapel's wall that was not there")
+    ok &= check("sec_ceremony" in save_list(b, "seen"), "a secret: recorded (no frame on the chapel's wall since 2026-12-06)")
     b.tap("e")
     wait(0.9)
     ok &= check(route(b) == "inside", "out again", route(b))

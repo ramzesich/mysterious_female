@@ -43,7 +43,7 @@ Each plays and the world is as it was; she can do it again, the chime only the f
 | 15 | The captain's door (12) | Yes |
 | 16 | The hot tub (15) | Yes |
 | 17 | The engraving (22) | Yes |
-| 18 | The Chapel's ceremony (26) | (its refinement to come) |
+| 18 | The Chapel's ceremony (26) | No: once (as built; plan-the-rest row 94 checks it). Its picture went to the Sushi Bar, 2026-12-06 |
 
 ## C. Things she knocks, breaks, pushes or spills
 

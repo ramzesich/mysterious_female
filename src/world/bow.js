@@ -568,7 +568,7 @@ export const bow = {
     },
 
     // The ceremony (population: `scn_ceremony`): the first time she steps into the chapel after the
-    // party. A kiss, hearts, confetti; then a frame on the wall that was not there (`slot_chapel`).
+    // party. A kiss, hearts, confetti. (Its frame on the wall, `slot_chapel`, went on 2026-12-06: the Sushi Bar's now.)
     ceremony() {
         const s = this.scene, w = this.world, D = s.DEPTH;
         this.inCeremony = true;
@@ -603,9 +603,6 @@ export const bow = {
             await w.wait(700);
             this.P.setFlag('ceremony');
             w.secretFound('sec_ceremony');
-            const slot = w.things.find(t => t.id === 'slot_chapel');
-            if (slot) w.sparkle(slot.x, slot.y - (slot.dy ?? 60));
-            if (slot) sfx.at(slot.x, slot.y).sparkle();
         });
     },
 

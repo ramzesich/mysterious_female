@@ -1,4 +1,4 @@
-# What is a secret? The review (2026-12-05; done: the user marked every row, `docs/plan-secrets.md` keeps what is left)
+# What is a secret? The review (2026-12-05; done: the user marked every row, `docs/plan-secrets.md` keeps what is left, all of it done 2026-12-06)
 
 Everything in the game that is, or has been called, a secret, as it stands today (branch `refine`), for the user's review.
 "Chime": the secret sound (`sfx.secret`) the first time. "Recorded": kept in the save as found. The pictures' chime is
