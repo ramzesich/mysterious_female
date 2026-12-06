@@ -128,6 +128,11 @@ export class World {
             }
         };
         for (const f of (did ?? '').split(',')) setDid(f);
+        // ?regions=8: those regions as if she had been in them (README; for testing what waits for one, the Great
+        // Outdoors' coffee for region 8: the user, 2026-12-06).
+        for (const n of (new URLSearchParams(location.search).get('regions') ?? '').split(',').map(Number)) {
+            if (n && !this.save.regions.includes(n)) this.save.regions.push(n);
+        }
         // ?books=3,8,11 (or `all`): she starts carrying those books, in that order (README; for testing reading).
         const books = new URLSearchParams(location.search).get('books');
         const list = books === 'all' ? Array.from({ length: BOOKS }, (_, i) => i + 1) : (books ?? '').split(',').map(Number);
