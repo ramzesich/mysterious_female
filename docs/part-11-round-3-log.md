@@ -2608,3 +2608,10 @@ only limits the shop's glass doors at 172 and 186 m (`stopShort`), a bump there;
 `Dolly.atDoor`, asked by `useBulkheadDoor` and, on the user's yes, by `src/highlight.js` (the door pulses there).
 `region3.carton` (new, stepped and real time), `region3`, `highlight`, `boot` pass; `check_overlaps` 0; the measure no
 faults. `?at=carton7` (184.5 m). "Approved". 30 generations.
+
+### Merged with main (2026-12-06, the user's word: "Update carefully from the latest main, then merge our own changes back to main, and push")
+
+Main had three commits of the Refinement session (secret 26: the Chapel's picture moved to the Sushi Bar's wall; its
+notes). Merged into `fill-ship` (7cb18533): only `maps/world.json` met, rebuilt from the merged data (both the carton and
+`slot_sushi` in it); `src/highlight.js` kept both sides. `region3.carton`, `region3`, `region9`, `highlight`, `boot` pass;
+`check_overlaps` 0. Main fast-forwarded to `fill-ship`, both pushed: row 31 is on main.
