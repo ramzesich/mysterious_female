@@ -147,6 +147,8 @@ for e in w["ents"]:
         add(d, i, "H", "siege", "the pillow fight", (metres(min(e["xs"])), metres(max(e["xs"]))), 0.5, e=e)
     elif k == "sparker":
         add(d, i, "H", "sprinkler", "the electrician's discharge", (metres(e["z0"]), metres(e["z1"])), 1.0, e=e)
+    elif k == "tarp":           # the walkway's tarp (row 78 made over): its flap's reach to the stack; the gag ends 0.4 m forward
+        add(d, i, "H", "sprinkler", "the tarp's flap", (metres(e["left"]), metres(e["x"])), 0.5, e=e)
     elif k == "hurry":
         add(d, i, "H", "walker", "the housekeeper in a hurry", (metres(e["a"]), metres(e["b"])), 0.5, e=e)
     elif k == "darter":         # its reach and its dart either way (`DARTERS`)

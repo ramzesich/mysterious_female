@@ -1125,6 +1125,19 @@ export const DOORJET = {
 // turn each `tumbleMs`. Like the flares it answers her coming: the round starts so that the cork comes down through
 // `meetPx` over the floor (her head) as she is there, not once she is nearer than `nearK` of that; `coolMs` after a round before the next; with her
 // near and not coming, one every `periodMs`. He faces the way she comes from, and stays so.
+// The boat walkway's tarp (row 78 made over, src/world/tarp.js): its round at `fps` frames a second after `rest` s lying
+// (the data's): the lift, the flutter twice, the settle; out (her head's height, the flap's reach at the front) from its
+// step `out[0]` to `out[1]` (the lift's last two, the flutters, the settle's first two); her gag at `gagFps`; `front`: px from her middle to her front as she runs aft (the
+// gag's first frame: her front at the flap's reach); `hit`, the gag's frame the canvas closes over her (a sound), `lands`,
+// the pull-off's frame it lies on the deck again; `stack`: the solid stack's from and to (px from the canvas's left) and
+// its height (the canvas's top, 45 px over the floor, a px down for her picture's sink).
+// It answers her coming (the user, 2026-12-06: "it is really hard to get trapped in this ... almost a secret"): running aft
+// at it at rest, once `lull` s have passed since its last round, the gust begins so that the flap is fully out (its step
+// `full`) as her front reaches its reach; while she runs aft at it on the floor within `near` px forward of its reach it
+// starts no round of its own (it waits for her, so that her run always meets it; standing and watching, it flaps on); and
+// while she runs at it, it flutters on rather than settle (the flutter loops by itself).
+export const TARP = { fps: 10, flutters: 2, out: [5, 24], gagFps: 12, front: 17, hit: 3, lands: 9, stack: [102, 250, 44], lull: 0.3, full: 7, near: 900 };
+
 export const CORK = {
     clips: [['cork-fetch', 12], ['cork-shake', 10], ['cork-pop', 12], ['cork-away', 10]],
     leave: ['cork-pop', 4], mouth: [18.5, 43.5],

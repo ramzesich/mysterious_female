@@ -29,3 +29,21 @@ mended by rule (`mend.py`). Approved 2026-12-06.
 
 The round (`docs/part-11-round-3/deck7/r78_tarp_loop.py`, 10 frames a second): lying 2 s (`lift-b-0`), lift-b 2-8,
 flutter 1-8 twice, settle-b 1-5. 70 generations.
+
+## The wrap (CB, the user's, 2026-12-06), `gag/`
+
+On a green copy of the bay (`gag/start.py`: the stack with no corner, `set.png`; her own run frame from her built sheet,
+her front at the flap's reach, the world's flutter-1 at her face; canvas 256 x 96, the tarp's canvas at (64, 16)). Cut
+by `gag/cut.py`, the frayed rope rejoined by `gag/mend.py`; built by `tools/build_tarp.py`. 10 generations.
+
+| Clip | What | Job id | |
+|---|---|---|---|
+| `wrap-a` | run phase 4: the wrap and her blind stagger, unpinned | 0cf5689d-97ea-4e89-84fb-6d60a9ed1026 | **used**; its last frame ends the other three |
+| `wrap-b` | the same | cea5e17b-2616-482e-bb55-5bd518c6a39a | its green drifted to brown |
+| `off-a` | the pull-off to her stand and the lying corner (`end-stand.png`) | 61a640e9-a359-4e86-be25-469650972dbb | the canvas ballooned |
+| `off-b` | the same | ab6bb06e-3708-48de-b23b-8f83429b8ef5 | **used** for all four |
+| `wrap0-a`, `wrap0-b` | run phase 0, pinned to wrap-a's last | 00960b09-bff2-4785-a9ed-2803168f9b01, c85cf1f5-7084-4c26-8063-c3f3306c155f | **b used** |
+| `wrap2-a`, `wrap2-b` | run phase 2 | 5404a785-47af-4373-8a19-ba3089aae547, 84347f89-abc3-4bba-8df3-fffa582d0922 | **b used** |
+| `wrap6-a`, `wrap6-b` | run phase 6 | 2fb13c90-1251-4d18-83b3-03463b24d225, e57f6270-f362-4a8f-b93d-50dde16a6177 | **a used** |
+
+`board-bare.png`: the stack with no corner (flutter-1 forward of x 100 cleared), shown while the corner is on her.

@@ -2469,3 +2469,50 @@ user allowed). Checked: the atlas only gained its four frames; the map differs b
 20%, pulses, E opens BO, `seen`, Pictures 6 (`plaque_built.py`, `plaque-built.png`); `boot`, `highlight` pass. 9
 generations. The user: "Great. Approved." The counts stay six; every mention of the certificate's picture "to come"
 updated (plan-the-rest 90 and U2, population.md, secrets-review.md, GAME_DESIGN.md, start-links, the code's comments).
+
+### 78: the tarp (2026-12-06, the Implementation session, branch `fill-ship`)
+
+**Made over.** Shown the plan's lifejacket box at 134 m (the game's own picture, a hop), the user: "What is the mechanic
+here, just a box?", "Give me some unique ideas that can be done here". Five (BW a flapping tarp, BX a painter on a
+bosun's chair, BY a wind gap between two boats, BZ a davit test, CA a fire-hose drill); "Draw me a rough of BW ... Also,
+we could add BY to some other place at the walkway, if that makes sense". The rough showed the bay at 134 m empty
+(131.5-142.2 m between two columns; the walkway's lifeboats are hard-topped, no canvas): the canvas became a tarp over
+stacked deck chairs at the bay's aft end. Said: the walkway's gusts were dropped by the user on 2026-11-26 ("No gusts
+there"), BY would bring them back; asked separately, after BW.
+
+**Its look:** of four colours, the user asked mine: CE, olive-khaki ("stands off her dark hair, white blouse and navy
+skirt; reads as a work tarp"); of two redraws of a flat rough (`edit_image_pro_flash`), CJ. **Its round:** the corner's
+states as edits of CJ, its moves PixMiniMax between them (the stack CJ's own pixels in every frame, only the corner
+generated; `frames.py`, `mend.py` for a rope end come off and a line through the drape). First hanging and blown out;
+the user: "Instead of extending and retracting, make the loose end lay on the ground. Now it looks like a snake going
+out and back in. The flap animation itself is fine": lying crumpled on the deck at rest (as long as the flap out; the
+railing's bottom band hides the floor's lowest 5 px, so it is 8-10 px high), its lift and settle made again, the flutter
+kept. "Yes".
+
+**The gag, CB** (of three: CB the canvas wraps her head, new; CC and CD reused; the user: "I would pick CB, but that has
+to be generated very carefully, make sense visually, and have seamless transitions"). A storyboard of six beats from her
+own sheet's frames ("Yes"); the clips on a green copy of the bay (`gag/start.py`): her own run frame with the world's
+flutter-1 at her face, PixMiniMax to the wrapped stagger (wrap-a; wrap-b's green drifted to brown, dropped), then the
+pull-off pinned to her own stand and the round's lying corner (off-b; off-a's canvas ballooned). "Approved". The other
+three phases of her stride pinned to wrap-a's last frame, so the one pull-off serves all four (wrap0-b, wrap2-b, wrap6-a
+of two tries each). "Approved". 80 generations in all.
+
+**Built** (`tools/build_tarp.py`, `src/world/tarp.js`, `TARP`, `TARPS`, `?at=tarp7`): first as a hit (34, the ship
+scene's `thingGag`, "Mmmph!", her checkpoint). The tarp showed inside the Art Gallery behind the walkway: a mover shows
+itself only from its route, as the world's `shown()` does. The user played it: "1. When I walk into the flapping tarp
+from the right, nothing happens 2. Remove the speech bubble 3. She just unwraps and respawns? Make little sense. Drop
+the respawn. Make the wrapped thing an obstacle, let jump jump on top and walk on it. The wrap animation stays, but
+that's just a small nuisance, a visual addition, not a respawn". Asked (the reading of 3; from the right CK, the flap
+wrapping her as she drops off the stack, or CL, the stack alone): "Let's start with CL, and I will test it". So: the
+wrap a nuisance (held by `world.cut`, she goes on from where the clip leaves her, no mishap, no checkpoint, her
+tangerines as they were; a load spilt); scenario 34, its gag and its word taken out; the stack solid (a zone in the
+world's `solids`, 44 px), hopped onto and walked along. "It all looks good. The only issue left: it is really hard to
+get trapped in this": it answers her coming (the flap fully out as her front reaches it; while she runs at it, no round
+of its own, and its flutter loops on instead of settling; a 0.3 s lull after a round); 6 of 6 runs from 3.7 m and 8 of 8
+from the ladder at 125 m caught. "Approved".
+
+**Checks:** `mishaps.tarp` (new: the wrap with none and two on her, no hit, her place after; the sweep of runs; the stack
+at both ends and on top; the jump over; the gust waiting), `boot`, `lang`, `region2`, `region7` and their cases,
+`mishaps.stretches` pass; `check_overlaps` 0; `check_corridors` taught the tarp: the walkway 4 hits (3), longest gap
+38.8 m (62.8). Its layers from deck 7 inside, deck 6's promenade and the walkway (`r78_layers.py`). Pictures and scripts:
+`docs/part-11-round-3/deck7/r78_*.py` and their PNGs and GIFs. Not built: CK (the flap from aft), BY (asked next).

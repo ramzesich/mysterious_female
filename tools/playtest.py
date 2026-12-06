@@ -7839,6 +7839,83 @@ def scenario_mishaps__lamp(b):
     return ok
 
 
+def scenario_mishaps__tarp(b):
+    """The boat walkway's tarp (row 78 made over, 2026-12-06): run aft into it while its flap is out, it wraps her head,
+    a nuisance (the user: "Drop the respawn"): she is held for its clip and goes on from where it leaves her, no hit, her
+    tangerines as they were, no word; the stack is solid: stopped at either end on the floor, hopped onto and stood on;
+    jumped over while it is out, the flap is cleared; standing within its reach at rest, the gust waits."""
+    T = f"{MS}.world.movers.find(m => m.def?.id === 'haz_tarp_7')"
+    fresh = lambda: (b.open("?reset&play&at=tarp7"), wait(0.4))     # noqa: E731
+    fresh()
+    left = b.eval(f"{T}.def.left")
+    ok = check(abs(left + 100 - exact_x(138.6)) < 1 and b.eval(f"{T}.pic.texture.key") == "tarp", "the tarp's stack at 138.6 m", left)
+    for n in (0, 2):
+        fresh()
+        b.eval(f"{MS}.save.tangerines = {n}; {MS}.refreshHud(); {MS}.lastMishap = null; window.__respawns = 0")
+        wait_js(b, f"(t => t.state === 'blow' && t.step({MS}.time.now) >= 3)({T})", 8)
+        hold_until(b, ["right"], lambda st: b.eval(f"{T}.state") == "gag", 4)
+        during = b.eval(f"[{T}.state, {T}.gag.visible, {T}.key, {T}.pic.frame.name === {T}.meta.bare, {MS}.mode, {MS}.player.visible]")
+        ok &= check(during[:2] == ["gag", True] and str(during[2]).startswith("wrap") and during[3] and during[4] == "scripted" and not during[5],
+                    f"{n} on her: run into its flap, its clip on her, she held, the stack bare", during)
+        back = wait_js(b, f"{MS}.mode === 'play' && {T}.state === 'rest'", 5)
+        st = b.state()
+        want = left - 64 + b.eval(f"{T}.meta.herEnd")
+        ok &= check(back and b.eval(f"{MS}.lastMishap") is None and b.eval("window.__respawns || 0") == 0 and abs(st["x"] - want) < 2
+                    and st["tangerines"] == n and b.eval(f"{MS}.player.visible") and not b.eval(f"{T}.gag.visible"),
+                    f"{n} on her: then she goes on from where it leaves her, no hit, no checkpoint, {n} on her", [st, want])
+    # It answers her coming (the user: "really hard to get trapped in this"): run at from any moment of its round, caught.
+    caught = []
+    for k in range(6):
+        fresh()
+        wait(0.8 * k)
+        hold_until(b, ["right"], lambda st: b.eval(f"{T}.state") == "gag" or st["x"] > left + 90, 4)
+        caught.append(b.eval(f"{T}.state") == "gag")
+        wait_js(b, f"{MS}.mode === 'play'", 5)
+    ok &= check(all(caught), "run at from six moments of its round, caught every time", caught)
+    # The stack is solid: stopped at its forward end, and at its aft end coming forward.
+    fresh()
+    wait_js(b, f"({T}).state === 'rest'", 8)
+    b.teleport(left + 80, D7, "promenade")
+    hold_until(b, ["right"], lambda st: False, 1.0)
+    x = b.state()["x"]
+    ok &= check(x < left + 102 and b.state()["y"] == D7, "walked aft into the stack, stopped at its forward end", x)
+    b.teleport(left + 290, D7, "promenade")
+    hold_until(b, ["left"], lambda st: False, 1.0)
+    x = b.state()["x"]
+    ok &= check(x > left + 250 and b.state()["y"] == D7, "walked forward into it from aft, stopped at its aft end", x)
+    # Hopped onto and stood on.
+    b.key("left", True)
+    wait(0.05)
+    b.tap("space", 0.3)
+    wait(0.9)
+    b.key("left", False)
+    wait(0.5)
+    st = b.state()
+    ok &= check(st["y"] == D7 - 44 and left + 102 < st["x"] < left + 250, "hopped onto it, she stands on its top", st)
+    # Jumped over while it is out: cleared.
+    fresh()
+    edge = b.eval(f"{T}.edge")
+    b.teleport(edge - 70, D7, "promenade")
+    wait(0.3)
+    wait_js(b, f"(t => t.state === 'blow' && t.step({MS}.time.now) >= 6)({T})", 8)
+    b.key("right", True)
+    wait(0.12)
+    b.tap("space", 0.3)
+    wait(1.2)
+    b.key("right", False)
+    ok &= check(b.eval(f"{T}.state") != "gag" and b.state()["mode"] == "play", "jumped over while it is out, cleared",
+                [b.eval(f"{T}.state"), b.state()])
+    # Standing within its reach at rest: the gust waits.
+    fresh()
+    wait_js(b, f"({T}).state === 'rest'", 8)
+    b.teleport(edge + 40, D7, "promenade")
+    wait(4.0)
+    ok &= check(b.eval(f"{T}.state") == "rest", "standing within its reach, the gust waits", b.eval(f"{T}.state"))
+    b.teleport(edge - 400, D7, "promenade")
+    ok &= check(bool(wait_js(b, f"({T}).state === 'blow'", 5)), "once she has left it (well forward of it), it blows again", b.eval(f"{T}.state"))
+    return ok
+
+
 def scenario_mishaps__jogger(b):
     """The jogger on the promenade (deck 6): 9a she runs into him head-on, 9b he runs into her front, 9c
     into her back, 9d she runs into his back."""

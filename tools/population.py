@@ -1223,6 +1223,14 @@ CORKS = {"haz_cork_7": dict(deck=7, barman="amb_barman_mag", fore=111.2, aft=115
 # middle `lamp` px from its left, its lens's lowest row 20; a round of `period` s: the tell (`tell` s: sparks out of the
 # lamp, his flinch), the discharge (`burst` s: two bolts to the floor, `reach` px either side of the lamp's middle at most;
 # in it within `zone` px of the lamp's middle, shocked), then quiet (his work). (src/world/movers.js `LampSparker`.)
+# The boat walkway's tarp (row 78 made over; the user, 2026-12-06: of five ideas "BW", its look CE (olive-khaki canvas)
+# and CJ, "make the loose end lay on the ground", the gag CB): deck chairs stacked under a canvas tarp in the walkway's
+# empty bay between its columns (131.5 to 142.2 m), its forward end at `at` m, one corner loose; at rest it lies on the
+# deck (`rest` s), a gust lifts it and it flaps out forward at her head's height, then settles. Run into it while it is
+# out, coming aft, it wraps her head (CB): a nuisance, no hit ("Drop the respawn"); the stack is solid, hopped onto and
+# walked along ("Make the wrapped thing an obstacle"); from aft the stack alone (CL). It waits while she stands within its reach. Pictures: tools/build_tarp.py.
+# (src/world/tarp.js `Tarp`.)
+TARPS = {"haz_tarp_7": dict(at=138.6, rest=2.0)}
 LAMPS = {"haz_lamp_7": dict(deck=7, seat=227.0, left=-50, lamp=50, lens=20, zone=14, tell=0.8, burst=1.2, period=3.5, offset=0.0)}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}

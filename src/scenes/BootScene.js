@@ -220,6 +220,11 @@ export class BootScene extends Phaser.Scene {
         // The Stardust balcony's stage tech on his ladder at the lamp (row 93, tools/build_stagetech.py): one frame of 88 x 136
         // for every picture, 0 the ladder, 1 the lamp, 2..9 his work, 10..18 his flinch.
         this.load.spritesheet('stagetech', 'assets/ship/stagetech.png', { frameWidth: 88, frameHeight: 136 });
+        // The boat walkway's tarp and its gag (row 78 made over, tools/build_tarp.py): its round (256 x 80) and her caught
+        // in it (256 x 96), with their frames' numbers.
+        this.load.spritesheet('tarp', 'assets/ship/tarp/round.png', { frameWidth: 256, frameHeight: 80 });
+        this.load.spritesheet('tarp-gag', 'assets/ship/tarp/gag.png', { frameWidth: 256, frameHeight: 96 });
+        this.load.json('tarp-meta', 'assets/ship/tarp/tarp.json');
         // The theatre's popcorn lying on the aisle's floor, frame by frame (tools/build_popcorn.py).
         this.load.spritesheet('popcorn', 'assets/ship/popcorn.png', { frameWidth: 80, frameHeight: 8 });
         this.load.json('popcorn-meta', 'assets/ship/popcorn.json');

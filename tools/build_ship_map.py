@@ -1111,6 +1111,8 @@ def build_objects():
     add(point("prom6", "place", exact_x(102.2), floor_y(6), [prop("route", "promenade")]))
     # (At 184.3 m since 2026-11-26: at 180.5 the walkway's gull, 181 m (plan-the-rest §7f, 6), dove on her as the page loaded;
     # 0.7 m aft of its reach, 1.7 m forward of the drill's boat.)
+    # (The walkway's tarp, row 78 made over: 3.7 m forward of its flap's reach, she runs aft into it.)
+    add(point("tarp7", "place", exact_x(132.5), floor_y(7), [prop("route", "promenade")]))
     add(point("drill7", "place", exact_x(184.3), floor_y(7), [prop("route", "promenade")]))
     # The walkway past the drill, a step forward of its last column (219.23 m: the climb to deck 8 aft), book 11 aft of it.
     add(point("walkway_aft", "place", exact_x(218.5), floor_y(7), [prop("route", "promenade")]))

@@ -8122,3 +8122,10 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - The user's watercolour of a reader in deck 7's forward plaque wall's photo slot (not a certificate: the user could not
   find one). E opens it (BO, 168 x 224); on the wall, in the certificate's place, it small in a gold frame (BT, BO shrunk
   by box, a ship-art piece `plaque-reader` at the wall's 20%, pulsing). Pictures stay six. Approved.
+
+## 2026-12-06: row 78 made over, the walkway's tarp (part 11, deck 7)
+
+- The plan's lifejacket box at 134 m became the user's BW: a tarp over stacked deck chairs in the walkway's empty bay,
+  its loose corner lying on the deck and flapping out at her head's height in a gust; run into aft, it wraps her head, a
+  nuisance with no hit (held 2.7 s); it answers her coming; the stack is solid and walked on. 80 generations. Approved.
+  The flap from aft (CK) not built; BY (a wind gap) to be asked: the walkway's gusts were dropped on 2026-11-26.
