@@ -8360,3 +8360,33 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - `docs/intro.md` (the user's own document) updated on their word ("Update the docs/intro as well"): the two popups'
   lines became the one plate's.
 
+## 2026-12-06: the coffee station's treatment, as the ice cream machine's (branch `refine`)
+
+- The user: "give it a similar treatment as the ice cream machine has. But at first, please put me there". No link could:
+  the coffee is there only once region 8 has been reached, and every load is a new game; three walks from deck 12 failed
+  (Los Lobos' host, Teppanyaki's flares, the sun cover's post). On the user's "Yes": `?regions=8` (README), as `did=`.
+- The user's three: "It has to work when I stand anywhere, covering the coffee machine"; "the same meter, with two
+  sections: not full, full. The coffee cup has to be full in order for whoever asked for it, to accept it"; "a proper
+  coffee cup on a proper cup carrier, with the steam animation". Then: she steps beside the nearer urn as at the swirl
+  ("Yes"); past full, an overflow: "she drops the cup, it shatters, she is burnt gag, respawn"; a cup not full "disappears
+  when he refuses"; an open cup on a saucer, "the meter as we agreed, not inside the cup"; the meter "Grey and Orange. It
+  has to be orange. Make it a small section. If she's past it, the overflow happens"; her word "Ouch!".
+- The cup: eight tries at its size (`assets/source/things/tries/coffee-cup/`, 40 generations), the user's "Try 6, but why
+  two trays? Let's remove the grey one" (`no_tray.py`), approved; then the user's own Paint edit
+  (`assets/source/things/coffee-cup-by-hand.png`, never written by a tool; `coffee-saucer` in the things atlas, `BY_HAND`).
+- The station's taps face us and the counter is 4 px under them: no cup fits under one on the counter. The user: "Keep
+  the station as it is. Since she is holding the cup in her hand, while it's being filled, the cup's level can be lower":
+  her `carry-crouch`'s lowest frame, the cup at her fists 18 px up, its rim just under the tap (`docs/coffee/at_tap.py`;
+  the user: "Yes").
+- Built: `src/world/coffee.js` (the station's E, the crouch, the meter, the three ends, the overflow), `COFFEE` in the
+  config, `coffee`/`coffee-short`/`coffee-pour` loads, the source's `pour` and `reach` (`tools/population.py`,
+  `tools/build_world.py`), the engineer's refusal, `MISHAPS.coffee` and scenario 34 (her start and off until the burnt
+  gag). The meter ends where the orange does (past it is the overflow). Played with real keys (`docs/coffee/pour_check.py`):
+  the grey, the orange, past it, and the engineer refusing a cup not full. The user: "Looks good to me".
+- The tests: `pour_coffee()` in the playtests (the engineer's errand holds E into the orange). region8's basketball check
+  (14a) failed six at a time: the throw hits her too, from behind (14b), and it stood her there at whatever moment the
+  round was in, which the longer pour had moved; it now waits for the ball dropping through the net. boot, region8,
+  mishaps, deliveries, loads, region6 pass six at a time; sound alone.
+- Next: the burnt gag (one clip of her with the cup: the coffee over the rim onto her hand, she jerks back, the cup falls
+  and breaks, she shakes her hand and blows on her fingers), shown first.
+

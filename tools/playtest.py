@@ -5794,6 +5794,21 @@ def scenario_region7(b):
     return ok
 
 
+def pour_coffee(b, to="full"):
+    """At the Great Outdoors' coffee station (she overlaps it): E held into the meter's orange and let go (`to="full"`), or
+    let go in the grey (`"short"`), or held past the orange (`"over"`); True once she carries what that gives."""
+    b.eval("import('./src/config.js').then(m => { window.__COFFEE = m.COFFEE; })")
+    wait(0.05)
+    k = {"full": "(window.__COFFEE.full + window.__COFFEE.over) / 2", "short": "window.__COFFEE.full / 2", "over": "9"}[to]
+    P = "window.__ship.world.story.pour"
+    b.key("e", True)
+    ready = wait_js(b, f"!!({P} && {P}.ready)", 4)
+    wait_js(b, f"!{P} || !{P}.ready || {P}.k >= {k}", 6)
+    b.key("e", False)
+    want = json.dumps({"full": "coffee", "short": "coffee-short", "over": None}[to])
+    return ready and wait_js(b, f"!{P} && (window.__ship.world.carry ? window.__ship.world.carry.kind : null) === {want}", 3)
+
+
 def coffee_for_the_engineer(b):
     """Region 8's errand, start to end (the golden path's): a hot cup from the Great Outdoors' coffee
     station, up the aft stairs, through Teppanyaki between its flares, to the engineer at the
@@ -5801,9 +5816,7 @@ def coffee_for_the_engineer(b):
     src = b.eval("window.__ship.world.things.find(t => t.id === 'src_coffee').x")
     b.teleport(src - 6, D11)
     wait(0.3)
-    b.tap("e")
-    wait(0.3)
-    if carrying(b) != "coffee":
+    if not pour_coffee(b):
         return False
     (x0, y0), (x1, y1) = flight_feet("stairs-aft-11-12")
     b.teleport(x0, y0)
@@ -6388,6 +6401,10 @@ def scenario_region8(b):
     # The court: a ball off the rim; her own shot.
     bl = b.eval(f"{T}.balls[0]")
     # (14a, whatever she carries: facing the hoop the ball comes off, stiff as a skittle onto her back, and lying so.)
+    # (Stood there as the ball drops through the net (its round's clock past the throw): the throw itself hits her too, from
+    # behind, 14b; met that way, which the round's phase at this moment decided, the check caught the wrong one, 2026-12-06.)
+    BL = f"window.__ship.world.movers.find(m => m.constructor.name === 'Balls' && m.def.x === {bl['x']})"
+    wait_js(b, f"(m => {{ const k = m.clock(window.__ship.time.now) - m.tR; return k > 0.62 && k < 0.7; }})({BL})", 12)
     b.teleport(bl["x"] + 80, D12)
     b.eval("window.__ship.player.setFlipX(true)")
     got = scared(b, "Ouch", 9.0)

@@ -1014,6 +1014,12 @@ export const topdeck = {
     engineerCoffee() {
         const e = this.near('npc_engineer', 46), w = this.world, s = this.scene, F = this.T.funnel;
         if (!e || this.P.has('engineer')) return false;
+        // (A cup not full: he will not have it; it is gone (the user, 2026-12-06: "The cup disappears when he refuses").)
+        if (w.carry?.kind === 'coffee-short') {
+            w.carryBox.give();
+            w.nudge(e);
+            return true;
+        }
         if (w.carry?.kind !== 'coffee') {
             if (w.carry) return false;
             w.nudge(e);
@@ -1027,7 +1033,7 @@ export const topdeck = {
             this.people.place(e);
             await w.wait(200);
             w.carryBox.give();
-            const cup = s.add.image(her.x + (her.flipX ? -12 : 12), her.y - 34, 'shipart', 'coffee-cup').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.05);
+            const cup = s.add.image(her.x + (her.flipX ? -14 : 14), her.y - 31, 'things', 'coffee-saucer').setOrigin(0.5, 1).setFlipX(her.flipX).setDepth(s.DEPTH.player + 0.05);
             w.add([cup]);
             sfx.give();
             await w.tween({ targets: cup, x: e.x + e.dir * 11, y: e.y - 36, duration: 380, ease: 'Sine.easeInOut' });

@@ -950,7 +950,9 @@ SOURCES = {
     "src_lunch": (5, 249.3542, "lunch", None, [("tray", 32), ("load-cloche", 35)], "flag:bb1", "flag:lunch", {"lift": True}),
     # Region 8's two errands: the engineer's coffee from the Great Outdoors' coffee station (hot for
     # 50 s), the old lady's mojito from Topsiders' bar.
-    "src_coffee": (11, 212.42, "coffee", "region:8", [("coffee-cup", 22)], None, "flag:engineer"),
+    # (Filled at the station since 2026-12-06, the user: "It has to work when I stand anywhere, covering the coffee
+    # machine": `pour`, the station's middle in metres, E anywhere she overlaps it, `reach` px; src/world/coffee.js.)
+    "src_coffee": (11, 212.42, "coffee", "region:8", [("coffee-cup", 22)], None, "flag:engineer", {"pour": 212.8, "reach": 31}),
     "src_cocktail": (11, 155.38, "cocktail", "region:8", [("umbrella-cocktail", 30)], None, "flag:lady"),
     # The ice cream mix, on the cold room's shelf: taken once the machine has run empty. (One canister: off the shelf
     # while she carries it, as the lunch's tray, 2026-11-24.)

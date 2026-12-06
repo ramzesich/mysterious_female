@@ -1429,12 +1429,16 @@ export class World {
                 const lifted = e.until?.startsWith('flag:dlv_')
                     ? items.filter(i => i.texture.key.startsWith('tray') || [LOADS[e.gives]?.thing, ...(LOADS[e.gives]?.stack ?? [])].includes(i.frame?.name))
                     : e.lift ? items.slice() : null;
-                this.things.push({ ...e, items, lifted, reach: 22, interact: () => {
+                // (`pour`: a station she fills the load at, its middle, E anywhere along it (`reach`): the coffee's,
+                // src/world/coffee.js.)
+                const source = { ...e, items, lifted, x: e.pour ?? e.x, reach: e.reach ?? 22, interact: () => {
+                    if (e.pour) return this.story.coffeeStation(source);
                     // (`when`: there to see, but hers to take only then.)
                     if (this.carry || (e.when && !this.cond(e.when))) return false;
                     this.carryBox.take(e.gives);
                     return true;
-                } });
+                } };
+                this.things.push(source);
                 break;
             }
             case 'platform': {

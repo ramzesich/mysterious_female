@@ -294,6 +294,7 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | The crossing gulls | the finale | 22 | the parasol inside out, she drops; with one, it takes it | `gull`, `parasolShut` | `finale`, `mishaps.gulls` |
 | "Do Not Disturb" doors (`haz_dnd_*`) | 8 to 10 | 23 | hands over her eyes, she tiptoes off | `knock`, `door`, `oh`, `tiptoe` | `region4`, `pocket` |
 | The occupied balconies (`haz_sunbather`, `haz_breakfast`), seen from the rail since 2026-11-25: she goes back and the gag is hers on her own balcony | 8, 10 | 24 | as 23, to the partition | `hey`, `tiptoe` | `region7`, `mishaps.balcony` |
+| The Great Outdoors' coffee station (`src_coffee`, `MISHAPS.coffee`, 2026-12-06): E held past the meter's orange, it overflows; the cup falls and breaks | 11 | 34 | none yet: her start and off ("Ouch!"); the burnt gag to come (the user: "she drops the cup, it shatters, she is burnt gag, respawn") | `pour`, `crash` | `docs/coffee/pour_check.py` |
 
 ## 3. The decks, bow to stern
 
@@ -1031,7 +1032,8 @@ Input locked unless said; each sets its save flag.
    `assets/source/her/sit-cone/`); he hands her `book_1` (*Atomic Habits*) from his fist; she gets up.
    Their photo hangs on La Cucina's wall (`pic_cucina`, deck 5) from the start since 2026-12-02 (from this scene on
    till then; till 2026-11-23 a frame that came on the table at the same moment as the book).
-8. **`scn_engineer`:** E at the technical door with the hot coffee: he drinks, hands her `book_9`, waves
+8. **`scn_engineer`:** E at the technical door with the hot coffee (filled full at the Great Outdoors' station since
+   2026-12-06, `src/world/coffee.js`: a cup not full, `coffee-short`, he refuses and it is gone): he drinks, hands her `book_9`, waves
    her up, unhooks the ladder's chain and goes back to his door. **`scn_horn`** (remade 2026-11-27,
    `docs/horn-remake-log.md`; `src/world/horn.js`, `HORN` in the config): E at the cord, nobody else on the top: the
    pull, a blast of 1.5 s (the shake, the smoke, her hands over her ears), Bumbot off the horn's bar in a fright and

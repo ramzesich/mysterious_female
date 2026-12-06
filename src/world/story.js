@@ -18,6 +18,7 @@ import { stage } from './stage.js';
 import { bridge } from './bridge.js';
 import { horn } from './horn.js';
 import { linen } from './linen.js';
+import { coffee } from './coffee.js';
 
 // (The flash's look, of three drawn in the running game: C, the lamps' burst and the place lit from them; the user,
 // 2026-12-02.)
@@ -101,6 +102,7 @@ export class Story {
         this.updateQuiet();
         this.updateStage();
         this.updateLido(dt, time, input);
+        this.updateCoffee(dt, time, input);
         this.updateOutside(dt, time, input);
         this.updateTopdeck(dt, time, input);
         this.updateBow(dt, time, input);
@@ -1050,3 +1052,4 @@ Object.assign(Story.prototype, stage);
 Object.assign(Story.prototype, bridge);
 Object.assign(Story.prototype, horn);
 Object.assign(Story.prototype, linen);
+Object.assign(Story.prototype, coffee);

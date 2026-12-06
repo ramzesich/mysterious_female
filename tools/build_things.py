@@ -208,9 +208,11 @@ WASH = {"lifejacket-box": (0.20, (0xc9, 0xce, 0xd3)),
 # user's C of three, 2026-12-02), in its own colours; her flag of Ukraine (9), the user's edit of its close-up shrunk to
 # 10 x 16 with a 3 x 4 shield set by hand (their M1), in its own colours; her Casio clock (10, `bookmark-book` by name), the
 # user's edit of its close-up shrunk to 10 x 10 by majority with a dark rim (their D), in its own colours.
+# The coffee's cup on its saucer (`coffee-saucer`, what she carries from the Great Outdoors' station): the user's own Paint
+# edit of the approved try (`tries/coffee-cup/`, try 6 without its grey tray), 2026-12-06, in its own colours.
 BY_HAND = {"handheld": "handheld-by-hand", "snack-tube": "snack-tube-by-hand", "flag-ua": "flag-ua-by-hand",
-           "bookmark-book": "bookmark-book-by-hand"}
-MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand"}
+           "bookmark-book": "bookmark-book-by-hand", "coffee-saucer": "coffee-cup-by-hand"}
+MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand", "coffee-cup-by-hand"}
 
 
 def by_hand(path):

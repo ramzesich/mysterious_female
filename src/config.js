@@ -168,6 +168,12 @@ export const PASS = {
 export const LADDER = { fold: 72, slideMs: 280, reader: 12 };
 export const SHRUG = { fps: 14, againMs: 2500, flashMs: 600, glow: 0.55, signReach: 90 };
 
+// The Great Outdoors' coffee station (src/world/coffee.js; the user, 2026-12-06): a full meter in `ms` of E held; under
+// `none` no cup, under `full` a cup not full (the grey), to `over` a full one (the small orange section), past it the
+// overflow. `taps`: px of the station's two urns' taps from its middle (its picture's columns 18.5 and 32.5 of 49);
+// `meterAside`: the meter's middle from the tap, on the far side from her; the pouring's sound every `pourEveryMs`.
+export const COFFEE = { ms: 2600, none: 0.05, full: 0.8, over: 0.92, taps: [-6, 8], meterAside: 22, pourEveryMs: 520 };
+
 // Every hint of a new mechanic (`world.hint`; the user, 2026-12-06, "Hint popup refactor": "I want it to be blocking.
 // The screen is dimmed, the hint appears in the center of the screen on some plaque ... in order to continue, Esc, or B
 // (controller) has to be pressed"). The hints' brass plate in the middle of the screen over the close-up's dim, she held
@@ -759,6 +765,7 @@ export const MISHAPS = {
     dust: {},               // the Library's cleaner's dust (deck 6's fill, 60)
     hose: {},               // the deckhand's water on the promenade's planks (deck 6's fill, 75)
     cork: {},               // Magnum's champagne cork in the air (deck 7's fill, 88)
+    coffee: {},             // the Great Outdoors' coffee overflowing her cup (deck 11; the user, 2026-12-06)
 };
 
 // The scenarios of a hit, numbered as in the plan's tables (§1.6). `word`: what she cries
@@ -858,6 +865,9 @@ export const MISHAP_SCENES = {
     '28': { word: 'bumped', react: 'reel', down: 'sit' },
     // Magnum's champagne cork on her (deck 7's fill, 88): "Bonk!", the built dizzy sit.
     '33': { word: 'bonk', react: 'reel', down: 'sit' },
+    // The coffee overflowing (the user, 2026-12-06): "she drops the cup, it shatters, she is burnt gag, respawn". Until the
+    // burnt gag is made, her start and off (no `down`).
+    '34': { word: 'bonked', react: 'hit' },
 };
 
 // Her gags with a thing (§1.6): whichever side it hit her on, she rides it off (the user,
