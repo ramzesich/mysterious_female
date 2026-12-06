@@ -33,6 +33,8 @@ export class BootScene extends Phaser.Scene {
         this.load.image('lifeboat-round', 'assets/ship/lifeboat-round.png');   // (the one she goes into, round windows)
         this.load.image('tender', 'assets/ship/tender.png');
         this.load.image('rescue-boat', 'assets/ship/rescue-boat.png');
+        this.load.image('crate-galley', 'assets/ship/crate-galley.png');
+        this.load.image('auction-crates', 'assets/ship/auction-crates.png');   // (deck 7's auction crates: assets/source/things/tries/auction-crates/mend.py)   // (the galley's crate: assets/source/things/tries/crate-galley/make.py)
         // The funnel's top: the horn on its post, its cord, the engineer's toolbox (tools/build_funnel_top.py).
         for (const n of ['horn', 'cord-rope', 'cord-handle', 'toolbox', 'telescope']) this.load.image(`funnel-${n}`, `assets/ship/funnel-top/${n}.png`);
         this.load.json('funnel-top', 'assets/ship/funnel-top/funnel-top.json');
@@ -56,6 +58,11 @@ export class BootScene extends Phaser.Scene {
         this.load.json('hot-tub-her-meta', 'assets/ship/hot-tub/her.json');
         // (Its frames named as the map's washed pieces, `<n>-w20` and `<n>` its full colours, so that it pulses as they do.)
         this.load.atlas('hot-tub-water', 'assets/ship/hot-tub/water.png', 'assets/ship/hot-tub/water.json');
+        // The casino's jackpot machine: the pair, its lever, reels and lights, each frame `<n>-lt` washed as the pair is
+        // and `<n>` in full colour, so that they pulse as the map's washed pieces do (tools/build_jackpot.py).
+        // (The chip machine's reels and its player, the casino lady: `slot-reels`, `slot-lady`, src/world/chips.js.)
+        for (const n of ['pair', 'lever', 'reels', 'lights', 'slot-reels', 'slot-lady']) this.load.atlas(`jackpot-${n}`, `assets/ship/jackpot/${n}.png`, `assets/ship/jackpot/${n}.json`);
+        this.load.json('jackpot', 'assets/ship/jackpot/jackpot.json');
         for (const n of ['bag', 'handbag', 'duffel', 'towel']) this.load.image(`lady-${n}`, `assets/ship/horn/lady-${n}.png`);
         // The windsocks, limp, half filled and full (tools/build_windsock.py).
         for (const n of ['limp', 'half', 'full']) this.load.image(`windsock-${n}`, `assets/ship/windsock/${n}.png`);

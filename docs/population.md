@@ -104,10 +104,10 @@ three in her crew cabin's bowl, 56. Every press of D costs one: GAME_DESIGN.md �
 | 5 | 90 | `tan_5_cafe` | On the Atrium Café's table beside its fruit bowl (the user, 2026-11-25) | 1 |
 | 5 | 190 | `tan_5_dessert` | The Four Seasons' dessert cart, on its plate | 1 |
 | 5 | 244-245 | `tan_5_bowl_1` to `_3` | Out of the Seven Seas' fruit bowl as Bumbot knocks it off the pass's counter: each where it rolls to rest (2026-11-24) | 3 |
-| 5 | 253 | `tan_5_galley` | The crate in the galley (`room_galley`), breakable: `sec_crate_galley`, a secret (2026-12-05) | 2 |
+| 5 | 253 | `tan_5_galley` | The crate in the galley (`room_galley`), breakable: `sec_crate_galley`, a secret (2026-12-05); 18 px from its left wall since 2026-12-06 (was 36), its own picture; broken, its two hop out and are hers after a moment (`src/world/crate.js`) | 2 |
 | 6 | 26 | `tan_6_high` | The fire-hose cabinet's top, reached from the delivery robot's roof | 1 |
 | 6 | 142 | `tan_6_windjammer` | The Windjammer's bar | 1 |
-| 7 | 160 | `tan_7_jackpot` | The jackpot machine (`sec_jackpot`) | 2 |
+| 7 | 160 | `tan_7_jackpot` | The jackpot machine (`sec_jackpot`): out of its tray onto the carpet ahead of her (2026-12-06) | 3 |
 | 7 | 180 | `tan_7_tradewinds` | A gift basket in Tradewinds | 1 |
 | 8 | 41.4 | `tan_8_8206` | On cabin 8206's desk, right of the phone (the welcome basket: prop B, §7d); still there on the day after if not picked up (the user, 2026-11-22) | 2 |
 | 8 | 246 | `tan_8_aft` | A room-service tray on its stand, deck 8 aft | 1 |
@@ -121,7 +121,7 @@ three in her crew cabin's bowl, 56. Every press of D costs one: GAME_DESIGN.md �
 | 11 | 32 | `tan_11_spa` | The green fruit bowl on the spa reception's desk | 1 |
 | 11 | 145 | `tan_11_topsiders` | The green fruit bowl on Topsiders' counter | 1 |
 | 11 | 187.2 | `tan_11_fruit` | The green fruit bowl on the Garden Café's patio table, past the queue (2026-11-25) | 2 |
-| 11 | 232.8 | `tan_11_crates` | Behind stacked crates between the Garden Café's two palms, aft of her husband's table, breakable (at 209, then 217.9 by the build, they stood on the cone's way to him: moved 2026-11-23, the user) | 2 |
+| 11 | 232.38 | `tan_11_crates` | Behind stacked crates between the Garden Café's two palms, aft of her husband's table, breakable (at 209, then 217.9 by the build, they stood on the cone's way to him: moved 2026-11-23, the user; two of the galley's crate since 2026-12-06, moved forward one crate width from 232.8: broken, its two hop out and are hers after a moment, `src/world/crate.js`) | 2 |
 | 12 | 54 | `tan_12_spinnaker` | The Spinnaker's bar | 2 |
 | 12 | 128 | `tan_12_lady` | The old lady's thanks for her cocktail | 2 |
 | 12 | 72.6 | `tan_12_restroom` | The restrooms' counter by the Chapel, right of the tap (was `tan_12_cagneys`, balanced on Cagney's trolley; moved 2026-11-24, the user) | 1 |
@@ -193,7 +193,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `blk_rehearsal` | Aft core, flight 5-6 | A rope, "REHEARSAL IN PROGRESS" | Region 3 opens |
 | `haz_photo_5` (was `blk_photographer`) | The atrium's stairs, 5-6, on deck 5 at 87.9 | The photographer, a backdrop across the stairs; **in her way since 2026-11-29**, as the lady he photographs (`haz_posed_5`, 90.4 m; the gentleman is gone) | Region 3 opens |
 | `blk_florist` | Forward core, flight 7-8 | The florist's buckets of flowers for the wedding, "DELIVERY" | Region 5 opens |
-| `blk_auction` | Midship core, flight 7-8 | The Art Gallery's auction crates, "ART AUCTION" | Region 4 opens |
+| `blk_auction` | Midship core, flight 7-8 | The Art Gallery's auction crates (generated, 2026-12-06: `assets/source/things/tries/auction-crates/`), "ART AUCTION" | Region 4 opens |
 | `blk_scenery` | Aft core, flight 7-8 | The theatre's scenery flats, "SCENERY MOVE" | Region 4 opens |
 | `blk_carpet` | The atrium's stairs, 7-8, on deck 7 at 88 | A roll of carpet across the flight, the fitter kneeling | Region 4 opens |
 | `rdr_fwd_9_lobby`, `rdr_fwd_10_lobby` | The forward lobbies of decks 9 and 10: their doors at 74 and 82 | Gold | The Officer's card; the flights pass through untouched |
@@ -534,9 +534,9 @@ she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 152, 156, 166 | `haz_chips` | Three slot machines that pay out | `random(8-14, 4)`: the lights race 1.5 s (the tell), then chips spill 2 m in front for 4 s: a slip ("Slipped") | Drawn |
-| 160 | `sec_jackpot` | The machine with a glint | `quirk(E)` once: lights, a ding, `tan_7_jackpot` pour out | A glint |
-| 166-171 | `amb_tables` | The croupier and two players at roulette and blackjack | `static` | Characters |
+| 166 | `haz_chips` | The chip machine (the two either side of the jackpot's pair taken out, the user, 2026-12-06): the casino lady (who played roulette) on the pair's stool, her back to us, pulls its right lever (`src/world/chips.js`, `SLOT`) | her pull, the reels stop one by one; half her pulls win, at random: three green sevens, the lights, 60 chips poured out of the tray (behind her) over the 1.8 m in front of the pair, each a bounce and a roll; 4 s on the floor, then gone; her next pull 1.5 s after the reels' stop (a loss) or the chips' going (a win). Running on them, a slip ("Slipped"); a tangerine is nothing to her | Drawn by the jackpot's pieces; her clip `assets/source/people/slotlady-raw/` |
+| 153 | `sec_jackpot` | The jackpot machine (the pair under the MONEY JACKPOT sign, its right one) | E once: she pulls its lever from its side, its reels stop on three tangerines, lights and bells, `tan_7_jackpot` out of its tray (refinement 16, 2026-12-06; src/world/jackpot.js) | Its pulse (its glint taken off, 2026-12-06) |
+| 166-171 | `amb_tables` | The croupier and two players at roulette and blackjack (at roulette since 2026-12-06 a new lady, `roulettelady`: the casino lady plays the chip machine) | `static` | Characters |
 
 **Tradewinds 172-186.** `tan_7_tradewinds` at 180 in a gift basket; `amb_shopper`.
 
@@ -803,7 +803,7 @@ are on the stairs).
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 232.8 | `haz_crates` | Stacked crates between the Garden Café's two palms, aft of her husband's table (off every carrying route: the cones go from the machine to him and to the kid, the coffee forward to the stairs; moved from 217.9 m, 2026-11-23, the user), `tan_11_crates` behind | Breakable | Crates |
+| 232.38 | `haz_crates` | Stacked crates between the Garden Café's two palms, aft of her husband's table (off every carrying route: the cones go from the machine to him and to the kid, the coffee forward to the stairs; moved from 217.9 m, 2026-11-23, the user; two of the galley's crate, 20 px forward of 232.8, since 2026-12-06), `tan_11_crates` behind | Breakable | Crates |
 | 211 | `src_coffee` | The coffee machines | `source(coffee)`: a hot cup on a tray; a "keep it hot" meter, 50 s | A cup |
 | 213 | `src_icecream` | The soft serve machine | `machine`: hold E; perfect, stub or toppled; empty after the first cone until `item_canister` is poured in (E); a cone melts in 45 s; a cone is gull bait | The meter, three cones |
 | 213 | | A cone for herself | E at the machine with no errand open (after the table and the catch): she eats it where she stands; no secret (2026-12-05) | A clip |

@@ -183,6 +183,55 @@ export const HOT_TUB = {
     steam: { puffs: 18, lifeMs: 2200, rise: 34, drift: 6, r0: 1.5, grow: 4, alpha: 0.35 },
 };
 
+// The casino's jackpot (deck 7, the secrets' refinement 16, the user, 2026-12-06: "the lever has to be on the side of the
+// machine, she has to stand close to it, pull it. This way, when the three tangerines fall, they don't fall on top of
+// her, they fall nearby"; src/world/jackpot.js, tools/build_jackpot.py). She walks to `stand` px aft of the pair's middle
+// (`walk` ms a px) and faces it; her pull (`her` sheet's `lever-pull`) at `pullFps`, the lever's knob `grip[i]` px under
+// its rest in her frame i (her fist, measured), let go on her frame `release`, back at rest in `springMs`; the reels spin
+// from then, a step each `reelMs`, the first stopping after `spinMs` and the next each `stopMs`, every one on a tangerine;
+// the jackpot's lights, a frame each `lightsMs` for `lightsFor`; the tangerines out of the tray one each `pourEvery`
+// from `pourAfter` after the last reel: out over the lip to the floor (`out` ms, up `hop` px), a bounce (`bounce` ms,
+// `up` px), and a roll to where it lies (`roll` ms). `tray`: where they come out on the pair's picture.
+export const JACKPOT = {
+    stand: 39, walk: 9, pullFps: 10, grip: [0, 2, 2, 4, 8, 12, 14, 14, 14, 5, 0, 0], release: 9, springMs: 120,
+    reelMs: 60, spinMs: 900, stopMs: 400, lightsMs: 150, lightsFor: 2600, pourAfter: 300, pourEvery: 350,
+    drop: { out: 450, hop: 4, bounce: 250, up: 5, roll: 400 }, tray: [42, 42],
+};
+// The casino's chip machine (`haz_chips_3`, 166.8 m; after refinement 16, the user, 2026-12-06, "a similar logic" to the
+// jackpot's, settled one question at a time): the casino lady on the pair's stool pulls the right machine's lever
+// (src/world/chips.js; her frames `jackpot-slot-lady`, assets/source/people/slotlady-raw/README.md). Her pull is `pull`:
+// [clip, frame, the knob's px under its rest, ms] (the approved animatic, her `preview.py`); she lets go on `letGo`
+// (its index; `click`, the lever's sound as the knob first goes down), the reels spin from then as the jackpot's
+// (`reelMs`, `spinMs`, `stopMs`). Half her pulls win (`win`), at random: three green sevens, the lights (`lightsMs`,
+// `lightsFor`), and `chips` chips out of the right machine's tray (`tray` on the pair's picture), one each `pourEvery`
+// from `pourAfter` after the last reel, each out in an arc (`out` ms, up `hop` px), a bounce (`bounce`, `up`) and a roll
+// (`roll`) to where it lies; they lie `lie` ms from the last one's landing, flicker the last `flicker` ms and go. A loss
+// stops on a mix. Her next pull comes `wait` ms after the reels' stop, after a loss, or after the chips go, after a win
+// (the user: "count the delay from the moment the chips disappear"). Running on the chips, a slip (1), as before; a
+// tangerine at her is nothing to her (the user: "Nothing, keeps playing").
+export const SLOT = {
+    pull: [['reach', 0, 0, 70], ['reach', 1, 0, 70], ['reach', 2, 0, 70], ['reach', 3, 0, 70], ['reach', 5, 0, 70],
+        ['reach', 8, 0, 70], ['reach', 8, 0, 120], ['down', 1, 5, 80], ['down', 2, 10, 80], ['down', 3, 12, 80],
+        ['down', 4, 12, 80], ['back', 0, 12, 90], ['back', 1, 6, 90], ['back', 2, 0, 90], ['back', 3, 0, 90],
+        ['back', 4, 0, 90], ['back', 5, 0, 90], ['back', 6, 0, 90], ['back', 7, 0, 90], ['back', 8, 0, 90]],
+    letGo: 12, click: 7, win: 0.5, wait: 1500,
+    reelMs: 60, spinMs: 900, stopMs: 400, lightsMs: 150, lightsFor: 1500,
+    pourAfter: 200, pourEvery: 12, chips: 60, drop: { out: 350, hop: 5, bounce: 180, up: 2, roll: 220 },
+    lie: 4000, flicker: 700, tray: [42, 44],
+    colours: [0xe83b3b, 0x4d9be6, 0x1ebc73, 0xf3ecdd, 0xf9c22b],
+};
+
+// The galley's crate broken (src/world/crate.js; the user, 2026-12-06): its picture's pieces (x0, y0, x1, y1: the two
+// posts, six bits of plank), splinters of its wood, px/s² down, ms a quarter turn, ms lying and fading; its tangerines
+// (px out toward where she came from, ms after the hit they leave it), their hop (px up, ms in the air) and the wait
+// on the floor before she can take one.
+export const CRATE = {
+    cuts: [[0, 0, 4, 18], [16, 0, 20, 18], [4, 0, 10, 6], [4, 6, 10, 12], [4, 12, 10, 18], [10, 0, 16, 6], [10, 6, 16, 12], [10, 12, 16, 18]],
+    specks: 9, wood: [0xddbe8a, 0xc59e71, 0x694c38, 0xa97e55],
+    gravity: 900, spinMs: 90, lie: 650, speckLie: 150, fade: 250,
+    tans: [[15, 60], [28, 300]], hop: 14, fly: 380, wait: 500,
+};
+
 export const CHESS = {
     square: 20, mat: 3, pawn: 5, pawnTo: 4, king: 3, fallMs: 70, land: 5, chimeMs: 450,
     pieces: [['rook-w', 1], ['knight-w', 2], ['queen-b', 7], ['rook-b', 8]],

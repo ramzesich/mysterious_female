@@ -185,11 +185,13 @@ TANGERINES = {
     "tan_5_bowl_1": (5, 245.25, 1, 0, "bb1"),
     "tan_5_bowl_2": (5, 244.7083, 1, 0, "bb1"),
     "tan_5_bowl_3": (5, 244.0833, 1, 0, "bb1"),
-    "tan_5_galley": ("galley", 36, 2, 0, "broken:sec_crate_galley"),
+    "tan_5_galley": ("galley", 18, 2, 0, "broken:sec_crate_galley"),       # (where the crate stood: 36 until 2026-12-06)
     "tan_6_high": (6, 26.94, 1, 118, None),
     # (Along the bar's counter to its aft end, off the barmaid's hands: plan-the-rest §7d.)
     "tan_6_windjammer": (6, 142.5208, 1, 32, None),       # (with the bar, 0.5 m forward: step 5)
-    "tan_7_jackpot": (7, 153.1, 2, 0, "jackpot"),
+    # (Three, the user, 2026-12-06, refinement 16: out of the jackpot machine's tray and rolled forward onto the carpet in
+    # front of the pair, 1 px forward to 17 px aft of its middle; she pulls from 39 px aft, none under her.)
+    "tan_7_jackpot": (7, 153.24, 3, 0, "jackpot"),
     "tan_7_tradewinds": (7, 182.21, 1, 20, None),
     # (Cabin 8206's two on its desk's top, 40 px up (tools/draw_cabin.py), right of the phone and the daily
     # programme: at 104 and 33 px they hung 7 px low in front of its edge, one over the phone; the user, 2026-11-22.)
@@ -212,7 +214,7 @@ TANGERINES = {
     # (Off the bare side table inside the buffet queue (plan-the-rest §7d, 4): in the green fruit bowl on the patio table at
     # 187.2 m, past the queue and the cold room's door; the user, 2026-11-25. Its place in the bowl: `SEATS`.)
     "tan_11_fruit": (11, 187.2, 2, 0, None),
-    "tan_11_crates": (11, 232.8, 2, 0, "broken:haz_crates_11"),
+    "tan_11_crates": (11, 232.38, 2, 0, "broken:haz_crates_11"),     # (where the crates stand: 232.8 until 2026-12-06)
     # On the hot tub's canopy: dropped onto from deck 12 above, ↓ through its walk (no climb up its posts, 2026-12-03).
     "tan_11_canopy": (11, 132.5, 1, 90, None),
     "tan_10_tray": (10, 129.8, 1, 0, "flag:trays_10m"),
@@ -648,7 +650,8 @@ PEOPLE = {
                            cover=[("bar-counter-bg", 113.6, 0), ("chrome-stool-bg", 113.6, 0)]),
     # (Magnum's pianist is one picture with his piano since 2026-12-05: `PIANIST` below, tools/build_pianist.py.)
     "amb_croupier": dict(at=(7, 158.0), who="croupier", pose="front", layer="behind"),
-    "amb_player_lady": dict(at=(7, 157.29), who="casinolady", face=1, layer="back"),
+    # (The casino lady plays the chip machine since 2026-12-06 (src/world/chips.js); a new lady in her seat, the user's B.)
+    "amb_player_lady": dict(at=(7, 157.29), who="roulettelady", face=1, layer="back"),
     "amb_player_cowboy": dict(at=(7, 162.4), who="cowboy", pose="back", layer="back"),
     "amb_shopper": dict(hear="♥", at=(7, 177.4), who="shopper", face=1, idle="idle", layer="back"),
     "amb_teen": dict(at=(7, 187.39), who="teen", pose="back", layer="back"),
@@ -778,8 +781,10 @@ PROPS = {
     "prop_florist_1": (7, 78.4, "flower-vase", 0, dict(until="region:5")),
     "prop_florist_2": (7, 77.95, "rose-vase", 0, dict(until="region:5")),
     "prop_florist_3": (7, 77.45, "flower-vase", 0, dict(until="region:5", flip=True)),
-    "prop_auction_1": (7, 106.25, "@crate-big", 0, dict(until="region:4")),
-    "prop_auction_2": (7, 105.55, "@crate-big", 0, dict(until="region:4")),
+    # (The auction's two crates one generated picture since 2026-12-06, the user: "Proper auction crates have to be generated
+    # and placed there"; try 1, its stencils drawn again by pixels and its glasses touched up by the user in Paint:
+    # assets/source/things/tries/auction-crates/. Where the two code-drawn ones stood, 105.55 and 106.25 m.)
+    "prop_auction_1": (7, 105.9, "@auction-crates", 0, dict(until="region:4")),
     "prop_auction_3": (7, 104.6, "easel-painting", 0, dict(until="region:4")),
     # The way home's block 3 (the user, 2026-12-03): deck 8's forward lobby aft of the stairs, in front of the lift and the
     # aft door: the evening's art auction being set up, a rope with its card, the gallery cart of paintings aft of the lift
@@ -887,13 +892,18 @@ BREAKABLES = {
     # from this heap, and let her walk on top of the third row of the bags there".)
     # (`inset` 1: her shoes on the top case's lid, not 3 px into it.)
     "haz_luggage_4": (4, 30, [("suitcases", -13, 0), ("suitcases", 14, 0)], {"inset": 1}),
-    "sec_crate_galley": ("galley", 36, [("@crate-big", 0, 0)]),
+    # The galley's crate (refinement 19, the user, 2026-12-06): its own generated picture, 20 x 18, a tangerine painted on
+    # its side (assets/source/things/tries/crate-galley/), moved from 36 to 18; the other crates keep `crate-big`.
+    # (`splinters`: it breaks into its own pieces and its tangerines hop out, src/world/crate.js.)
+    "sec_crate_galley": ("galley", 18, [("@crate-galley", 0, 0)], {"splinters": True}),
     # Delivered luggage, stacked to the ceiling outside a cabin: no hopping it.
     "haz_luggage_9": (9, 180, [("suitcases", 0, 0), ("suitcases", 3, 25), ("suitcases", -2, 50), ("suitcases", 2, 75),
                                ("suitcases", -1, 100)]),
     # Crates of cones and syrup, stacked between the Garden Café's two palms aft of her husband's table (the user, 2026-11-23:
     # at 217.9 m they stood between the soft serve machine and his table, and a cone cannot go over or through them).
-    "haz_crates_11": (11, 232.8, [("@crate-big", 0, 0), ("@crate-big", 1, 26)]),
+    # (The galley's crate twice since 2026-12-06, the user: "the same crates with all the same mechanics", moved forward
+    # "by one crate width", 20 px, from 232.8 m; the upper one on the lower one's posts, 1 px aft.)
+    "haz_crates_11": (11, 232.38, [("@crate-galley", 0, 0), ("@crate-galley", 1, 18)], {"splinters": True}),
     # Los Lobos' pinata (`sec_pinata`), hung on a string at head height across the way (`hang`: px
     # up to its foot): under it on hands and knees, or the dash through it: its tangerines.
     "sec_pinata": (12, 210.75, [("pinata", 0, 40)], dict(hang=40, string=True)),
@@ -1134,7 +1144,8 @@ LOOKOUTS = {"look_stardust": (7, 243.45, 0.5, (180, 44), [6], {"drop": (244, 256
 # of the corridor's picture there. id: (deck, m, px up its middle).
 PORTHOLES = {"look_wake": (4, 249.96, 52)}
 # Slot machines that pay out over the floor (`haz_chips`): id: (deck, m, half the spill's width m).
-CHIPS = {"haz_chips_1": (7, 151.9, 0.9), "haz_chips_2": (7, 154.29, 0.9), "haz_chips_3": (7, 166.79, 0.9)}
+# (The two either side of the jackpot's machine, 151.9 and 154.29, taken out: the user, 2026-12-06, refinement 16.)
+CHIPS = {"haz_chips_3": (7, 166.79, 0.9)}
 # The theatre's popcorn (part 11's item 12, 2026-11-27): the man with the tub tips it now and then, and it lies on the
 # aisle's floor ahead of him (`Popcorn` in src/world/movers.js). id: (deck, m of the man, his person's id).
 POPCORN = {"haz_popcorn": (7, 204.2, "amb_audience_3"),     # (deck 6, 226.54 m until 2026-12-05: `amb_audience_3`)
@@ -1156,8 +1167,9 @@ BALLOON_DRIFT = dict(deck=8, items=[
     ("green", "u", 72.9, 0, 0),
     ("yellow", "r", 70.3, 0, 1), ("pink", "l", 70.75, 0, 1), ("green", "r", 71.2, 0, 1), ("blue", "l", 70.55, 14, 1),
     ("red", "u", 72.35, 0, 1), ("blue", "r", 72.75, 0, 1)])
-# The machine with a glint (`sec_jackpot`): id: (deck, m, flag it sets, px up to its glint).
-JACKPOTS = {"sec_jackpot": (7, 153.1, "jackpot", 44)}
+# The jackpot machine (`sec_jackpot`, the pair of slot machines under the MONEY JACKPOT sign; src/world/jackpot.js): id:
+# (deck, m, flag it sets). (Its glint taken off, the user, 2026-12-06: its pulse shows it, as every secret's.)
+JACKPOTS = {"sec_jackpot": (7, 153.1, "jackpot")}
 
 # --- Region 4's own things (docs/population.md, deck 9: "housekeeping hour") ------------------------
 # The robot vacuum that darts out of the cabin being cleaned (`haz_vacuum_9`): id: (deck, m of the

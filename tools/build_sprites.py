@@ -99,6 +99,10 @@ HER = {
         # poses (assets/source/her/creep-tiptoe/README.md). Each frame on its lowest pixel: her planted toes.
         "creep-tiptoe": [(f"creep-tiptoe/{i}.png", "feet") for i in range(8)],
         "creep-reach": [(f"creep-reach/{i}.png", "feet") for i in range(8)],
+        # (The jackpot, the secrets' refinement 16, 2026-12-06: her pull at the slot machine's lever, her fist closing on its
+        # knob 40 px up and taking it down to 27. Her own character's, skeleton-v3 by poses: assets/source/her/jackpot/
+        # README.md. Her feet planted: each frame on its lowest pixel.)
+        "lever-pull": [(f"lever-pull/{i}.png", "feet") for i in range(12)],
         # (Near-catch 3 remade, 2026-11-24: out of her tiptoe she starts back, hands up, as the rival bursts out of
         # the wing; then straightens and looks up after Bumbot gone up the fly rope. Her own character's, by poses:
         # assets/source/her/start-back/README.md.)

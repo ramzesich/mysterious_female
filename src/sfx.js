@@ -789,6 +789,11 @@ const things = {
     corkTick: () => { thud(900, 0.03, 0.05); noise(0.015, { band: 2400, vol: 0.05 }); },
     popcornSpill: () => { for (let i = 0; i < 10; i++) noise(0.02, { band: r(1500, 2600), q: 2, vol: 0.1, t: r(0, 0.35) }); },
     slot: () => run([hz(84), hz(88), hz(91), hz(96)].sort(() => Math.random() - 0.5), 0.07, { vol: 0.0455, len: 1.8 }),
+    // The jackpot (deck 7, the secrets' refinement 16): its reels whirring for `s` seconds (a quick ticking over a low
+    // hum), a reel coming to a stop (a clack and a ding), and the jackpot's bells ringing over a rising run.
+    reels: (s = 1.7) => { for (let i = 0, n = Math.round(s * 18); i < n; i++) noise(0.012, { band: 2200, q: 2, vol: 0.05, t: i / 18 }); tone(110, s, { type: 'square', vol: 0.012, lp: 600, attack: 0.05, release: 0.1 }); },
+    reelStop: () => { thud(300, 0.05, 0.12); bell(hz(88), 0.35, 0.05, 0.02, [1, 2.4]); },
+    jackpot: () => { for (let i = 0; i < 16; i++) bell(i % 2 ? hz(96) : hz(91), 0.16, 0.045, i * 0.12, [1, 2.4, 4.1]); run([hz(84), hz(88), hz(91), hz(96)], 0.09, { vol: 0.04, len: 2 }); },
     // The court: a ball on the deck, through the air, through the net.
     bounce: () => { thud(165, 0.1, 0.26); noise(0.025, { band: 650, q: 2, vol: 0.14 }); tone(420, 0.06, { type: 'sine', vol: 0.03, t: 0.01 }); },
     toss: () => noise(0.2, { band: [700, 1300], vol: 0.1, attack: 0.07 }),

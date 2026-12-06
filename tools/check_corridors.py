@@ -111,7 +111,6 @@ SCENES = {"bb1": (244.1, 250.6), "bb2": (189.7, 195.0), "bb3": (244.1, 250.7)}
 TOGETHER = {
     frozenset(("haz_vacuum_9", "haz_towels_9")): "deck 9: the vacuum darts out by the towel stack (made as a pair)",
     frozenset(("haz_flare_a", "haz_flare_b")): "Teppanyaki's two flares, out of step (made as a pair)",
-    frozenset(("haz_chips_1", "haz_chips_2")): "the casino's chips, two patches by one table (made as a pair)",
     frozenset(("haz_balls_a", "haz_balls_b")): "the court's two players (made as a pair)",
     # (2026-11-30, deck 4's fill: 47 made over after the measure had 48 clear 5.5 m each way; ridden forward the board's
     # ride now ends where it meets her, `Hurry.inPath`, as at a door across the deck. Said to the user at the play stop.)

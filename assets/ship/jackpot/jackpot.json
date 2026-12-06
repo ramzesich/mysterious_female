@@ -1,0 +1,25 @@
+{
+ "width": 58,
+ "height": 61,
+ "pivot": [
+  54,
+  30
+ ],
+ "knobRest": 20,
+ "pull": 14,
+ "reels": [
+  35,
+  20
+ ],
+ "phases": 10,
+ "tray": [
+  34,
+  44,
+  50
+ ],
+ "losses": 5,
+ "lady": [
+  -20,
+  -3
+ ]
+}

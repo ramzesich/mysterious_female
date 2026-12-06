@@ -13,7 +13,10 @@ import { People } from './people.js';
 import { Carry, LOADS } from './carry.js';
 import { Story } from './story.js';
 import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
-import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, LampSparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
+import { Robot, Gull, BellGull, SwingLight, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, LampSparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
+import { Jackpot } from './jackpot.js';
+import { ChipMachine } from './chips.js';
+import { CrateBreak } from './crate.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
 import { TechRound } from './tech.js';
@@ -1542,7 +1545,8 @@ export class World {
                 break;
             }
             case 'spill':
-                this.movers.push(new Spill(this, e));
+                // (The casino's chip machine: the lady on its stool pulls it, and its wins pour chips: src/world/chips.js.)
+                this.movers.push(new ChipMachine(this, e));
                 break;
             case 'mop':
                 this.movers.push(new Mop(this, e));
@@ -1680,24 +1684,14 @@ export class World {
                 break;
             }
             case 'jackpot': {
-                // The slot machine with a glint (population: `sec_jackpot`): E, once: its lights, a
-                // ding, and what it pays out (tangerines that need its flag).
-                const glint = s.add.image(e.x + 9, e.y - (e.dy ?? 40), 'dot').setTint(0xfbff86).setDepth(depth + 0.02);
-                this.add([glint]);
-                s.tweens.add({ targets: glint, alpha: { from: 0.1, to: 1 }, scale: { from: 0.6, to: 1.6 }, duration: 500, yoyo: true, repeat: -1, repeatDelay: 900 });
-                const thing = { ...e, items: [glint], reach: 16, until: `flag:${e.flag}`, interact: () => {
-                    this.cut(async () => {
-                        sfx.slot();
-                        for (let i = 0; i < 5; i++) {
-                            this.sparkle(e.x + Phaser.Math.Between(-14, 14), e.y - 30 - i * 9, [0xfbff86, 0xe83b3b, 0xffffff][i % 3]);
-                            await this.wait(140);
-                        }
-                        sfx.chips();
-                        this.secretFound(e.id);
-                        this.progress.setFlag(e.flag);
-                    });
-                    return true;
-                } };
+                // The jackpot machine (population: `sec_jackpot`; remade as the secrets' refinement 16, the user,
+                // 2026-12-06, its glint taken off: it is a secret, shown by its pulse alone): E, once: she pulls its
+                // lever, its reels stop on three tangerines, its lights and bells, and it pays them out of its tray
+                // (src/world/jackpot.js; tangerines that need its flag).
+                const machine = new Jackpot(this, e);
+                this.movers.push(machine);
+                this.jackpot = machine;
+                const thing = { ...e, items: [], reach: 16, until: `flag:${e.flag}`, interact: () => machine.pull() };
                 this.things.push(thing);
                 break;
             }
@@ -1824,7 +1818,9 @@ export class World {
         } else {
             y -= e.on;
         }
-        s.addTangerine(e.id, e.x, y, e.route);
+        const tt = s.addTangerine(e.id, e.x, y, e.route);
+        // (Out of a crate just broken: it hops out and waits a moment on the floor before it is hers.)
+        if (tt && this.popping && e.needs === `broken:${this.popping.id}`) this.popping.tangerine(tt);
     }
 
     // E at a pickup: a verb, a book, a pocket item. (Nothing says how a verb is used: no hint
@@ -3483,7 +3479,12 @@ export class World {
     breakThing(t) {
         const s = this.scene;
         t.done = true;
-        s.smash(t.x, t.y - (t.hang ?? 0) - 12);
+        // (The galley's crate breaks into its own pieces, its tangerines hopping out: src/world/crate.js.)
+        if (t.splinters) {
+            sfx.at(t.x, t.y).smash();
+            this.popping = new CrateBreak(this, t, s.player.flipX ? -1 : 1);
+            this.movers.push(this.popping);
+        } else s.smash(t.x, t.y - (t.hang ?? 0) - 12);
         if (t.hang) this.confetti(t.x, t.y - t.hang - 10, t.y);
         if (t.lowZone) this.low = this.low.filter(z => z !== t.lowZone);
         this.save.broken.push(t.id);
@@ -3492,6 +3493,7 @@ export class World {
         t.items = [];
         t.zone.destroy();
         this.refresh();
+        this.popping = null;
     }
 
     // A lobbed tangerine that meets a thing hung up (the piñata) brings it down: three for one

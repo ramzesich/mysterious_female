@@ -869,8 +869,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   170-192 m): at a table he is busy and she passes in front, at his loop's ends he stands, bumped into she sits and
   he steadies his tray.
 - **Shortcuts:** the forward-cabins trunk (deck 4-5, 50 m) is free from the start: the trunk lesson.
-- **Secrets:** the galley's crate, inside the galley behind the Seven Seas' crew door (the dash breaks it: two
-  tangerines; 19). Tangerines: the bowl (3), the Atrium Café (1), La Cucina (1), the crate (2).
+- **Secrets:** the galley's crate, inside the galley behind the Seven Seas' crew door (the dash breaks it into
+  splinters; its two tangerines hop out and are hers after a moment; 19). Tangerines: the bowl (3), the Atrium Café (1), La Cucina (1), the crate (2).
 
 **Region 2: Atrium + promenade.**
 
@@ -1140,7 +1140,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **The book:** her husband's (above).
 - **Secrets:** **the hot tub** (E: she sits in it, steam rising, a relax idle; 15); the giant chess set (E: she moves a
   pawn; 14). (The table with him gives La Cucina's picture, §6.1.11.) Tangerines: the Garden Café's fruit counter (2),
-  Topsiders' bar (1), the Great Outdoors' service station behind stacked crates (breakable, 2).
+  Topsiders' bar (1), the Great Outdoors' service station behind stacked crates (breakable, 2: the galley's crates, broken the same way).
 
 **Region 7: Outside (optional).**
 
@@ -1459,7 +1459,7 @@ Their refinements, each the user's note, are in `docs/plan-secrets.md`, after th
 | 16 | The casino's jackpot | Deck 7 | It pays out (three tangerines) |
 | 17 | Los Lobos' piñata | Deck 12 | It breaks (the dash or a lob: three tangerines) |
 | 18 | The odd book | Deck 6, the Library | It opens the reading nook (only then) |
-| 19 | The galley's crate | Deck 5, inside the galley | It breaks (the dash: two tangerines) |
+| 19 | The galley's crate | Deck 5, inside the galley | It breaks into splinters (the dash: two tangerines, hers after a moment) |
 | 21 | The cat photo | Deck 6, the Photo Gallery | Nothing yet: it does not work today (its refinement makes it) |
 | 22 | The engraving | Deck 7, the lighting catwalk | E opens its close-up |
 | 24 | Cabin 8206's shower | Deck 8 | Her shower is over |

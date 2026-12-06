@@ -8094,6 +8094,90 @@ The user: "We're moving forward with the plan that the Design session added/exte
   1.8 s (or 12 s) and out at 10; the chime as she stands. region6.tub checks it all; region6.tub, highlight pass.
   PixelLab: 30 (10 of them the foam redraws turned down).
 
+### 2026-12-06: the secrets' refinements, 16, the jackpot (the Refinement session, `refine`)
+
+- Shown as it was (a dot blinking on the machine; E: five sparkles, and two tangerines simply on the floor at her feet;
+  the machine itself never changed), a proposal was approved by number: she pulls the lever, the reels spin and stop on
+  tangerines, the lights, the payout out of the tray. The user, asked about the chip-spilling machines: there were three,
+  two either side of the jackpot's pair and one aft; "Ok, let's remove the two that surround the secret ... the lever has
+  to be on the side of the machine, she has to stand close to it, pull it. This way, when the three tangerines fall,
+  they don't fall on top of her, they fall nearby". `haz_chips_1`, `_2` out; the aft one's logic is next, to be talked
+  over.
+- The machine (tools/build_jackpot.py): the map's own pair drawn again by its pieces from its own picture, by rule (no
+  generations): the lever redrawn chrome with a red knob (the old one, dark on the dark red wall, could hardly be seen),
+  first on a pivot moved lower to meet a first clip's grip; the user: "Can you place the lever at the exact same spot
+  where the other levers are?": on the machine's own pivot again, and her clip made again to reach it. The reels' symbols
+  4 px tall, the tangerine one a round of orange with a leaf; the lights the machine's own colours a step up.
+- Her pull (assets/source/her/jackpot/README.md): four PixMiniMax tries on a green copy of the spot failed (the generator
+  flashed the set's colours, as if "slot machine" meant jackpot lights, or turned it navy: she could not be cut); her
+  character by poses, three tries (the first drew the lever as a walking stick: it was named), the third used.
+- Storyboarded over the real spot at the game's px, the knob in her fist checked at 6x frame by frame; approved; then in
+  the game (`Jackpot` in src/world/jackpot.js, `JACKPOT` in the config, three sounds in the casino's group: `reels`,
+  `reelStop`, `jackpot`): she walks round to the lever's side, pulls; the reels from her letting go, stopped 0.4 s apart;
+  the lights 2.6 s; three tangerines (two before) out of the tray, a bounce, a roll to where the world's own lie (153.24 m:
+  22 to 40 px ahead of her); then those take their places, the chime. The reels keep their tangerines. Its glint taken
+  off (the user: "Remove the glint from the machine, and all approved").
+- region3 had three things to mend, none the game's: its jackpot checks (now: from the lever's side, nothing at her feet,
+  three ahead of her, walked over); its chips check on the aft machine now, whose spill lies under deck 8's steward's
+  round, and his cart stops her at the top of a hop on deck 7 (his test is her feet within 100 px of his floor: a fault
+  of the game's from before, offered to the user, not mended); the art handlers held at the black-cat painting (the
+  scenario's clock moved, and their painting bumped her there). check_overlaps skips the machine's reels and lights (read
+  as wall pictures over it). boot, region3, highlight, sound, mishaps pass; check_sound within bounds; check_overlaps 0.
+  PixelLab: 17 (9 on tries not used).
+
+### 2026-12-06: the chip machine, after refinement 16 (the Refinement session, `refine`)
+
+- The user's "similar logic" for the one machine still spilling chips (166.8 m), settled one question at a time: B, a
+  guest pulls it; an older lady; on the pair's own stool in its middle, her back to us; Bumbusik passes in front of her,
+  only the chips trip her; "Some pulls win. Make the delay between pulls small. And make her win 50% of her pulls,
+  randomly"; the chips as before ("Why not leave the same mechanic? They disappear before her next winning pull ... count
+  the delay from the moment the chips disappear. And if there are not chips: from the moment the roll ends"); she leans
+  from the stool to the right lever. A new older lady was made (try 1, its cup taken out on the user's word); the user:
+  "Why can't we use this lady? I think she looks better here" (the roulette lady, the rough's stand-in): she plays the
+  machine, and a new lady (an edit of her own side picture, B) took her seat at roulette (`roulettelady`).
+- Her pull (assets/source/people/slotlady-raw/README.md): two edits of the set for the top and the bottom of the pull and
+  three PixMiniMax clips on the game's own picture of the spot (a first pull let go of the knob at its third frame and was
+  replaced by two clips pinned at the bottom); cut and mended by rule (`cut.py`, `mend.py`): the generator's lever and the
+  reels' pixels out, her forearm lengthened onto the game's knob, then, on the user's "Fix the wobbly hand on these
+  frames" and "tell me if her hand looks right to you", one closed fist drawn by pixels round the knob in four frames and
+  the same hand opened in the fifth, and a lone pixel under her elbow out. 44 generations.
+- An animatic of the round over the real spot (`animatic.py`, its clock the config's `SLOT`) was approved after two
+  corrections of the reels: "the 7's should be green", "The cherry looks very close to the 7's" (the fifth of five drawn,
+  two lit balls low on a brown stem); both this machine's own (`SLOT_STRIPS` in tools/build_jackpot.py), the jackpot's
+  sevens left yellow (asked, not answered). A tangerine is nothing to her (the user: "Nothing, keeps playing").
+- In the game: `ChipMachine` (src/world/chips.js) in place of the old `Spill` (src/world/movers.js), the pair drawn by the
+  jackpot's pieces, her frames at the people's 12% (`jackpot-slot-lady`); the chips under her (out of the tray behind
+  her). region3's chips check rewritten (the pull, a loss with no chips, a win with them, standing, a running jump, the
+  slip; the test holds the chips down with `hold`). check_overlaps skips the machine's reels and lady as the jackpot's.
+  boot, region3, sound, mishaps, highlight pass; check_overlaps 0. Approved in the game.
+
+### 2026-12-06: the secrets' refinements, 19, the galley's crate (the Refinement session, `refine`)
+
+- The user: "Let's take care of this one (galley), then you show me all others on the screenshots, and we'll discuss
+  them. I want this crate be moved to the left a bit, and also have smaller dimensions." Three sizes mocked up on the
+  game's own picture of the galley: B, 20 x 17. Two tries generated at that size (Pro Flash, 10 generations): try 2,
+  the galley's flour sacks as its style, at 18 px from the room's left wall (was 36). "Let's draw a tangerine on its
+  side, in the center": of the game's own and a small painted one, the painted one (B). `crate-galley`
+  (`assets/source/things/tries/crate-galley/make.py`), the breakable's own picture; its two tangerines moved with it.
+  The other crates keep `crate-big` (a correction stays where it was made).
+- Then: "When we dash and break the crate, I want a small animation. With splinters, that vanish shortly after", and
+  "The tangerines are not picked up automatically when the crate breaks. There has to be some small delay". An animatic
+  over the galley (its pieces and splinters out of its own pixels, the tangerines' hops and wait) approved; built as
+  `CrateBreak` (src/world/crate.js, `CRATE` in the config; the breakable's `splinters`), its tangerines `held` until
+  0.5 s after they land (the ship scene's `checkPickups`). Recorded in the game: she dashes through, both lie a moment
+  beside her, walking back takes both. boot, dash pass; check_overlaps 0. Approved.
+- Not changed then: GAME_DESIGN.md's line on the crate (a shared document, not touched without the user's word).
+- The other crates, shown on screenshots (the user's order): deck 11's stack, "the same crates with all the same
+  mechanics": two of the galley's crate, then "move them left, by one crate width" (232.8 to 232.38 m, its tangerines
+  with it); `CrateBreak` breaks a stack, each crate by its own pieces. Deck 7's auction crates, "those are not
+  breakable? Proper auction crates have to be generated and placed there": not breakable (props in the way until region
+  4, `blk_auction`); three tries with deck 8's auction cart as the style (15 generations), try 1, "fix the arrows and the
+  glasses, they are distorted" (drawn again by pixels, `mend.py`), then the user's own touch to the glasses in Paint
+  (`crates-by-hand.png`, theirs); one prop where the two stood. No crate uses `crate-big` now. A start place
+  `auction7` by them (the user: "Always find the right places before suggesting me links", after a `?at=` that does not
+  exist). Then "Update the documents accordingly": population.md, GAME_DESIGN.md's crate lines, start-links. boot, dash
+  pass; check_overlaps 0. Approved in the game.
+
 ## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
 
 - The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its
