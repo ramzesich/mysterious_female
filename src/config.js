@@ -664,6 +664,7 @@ export const MISHAPS = {
     towels: {},             // the towel stack
     flare: { mark: 'soot' },    // Teppanyaki's flares
     sparks: {},             // deck 4's electrician's power board, its discharge (46)
+    lampsparks: {},         // the Stardust balcony's stage tech's lamp, its discharge (row 93)
     blast: {},              // deck 6's blues guitarist's solo, its blast (the user's, 2026-12-01)
     cable: {},              // his cable's floor run
     runner: {},             // deck 4's housekeeper in a hurry (47)

@@ -8111,3 +8111,8 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - 92, the dropped popsicle: the seller's own popsicle laid on its side, in lime ("so it won't look like blood"), in a
   pale lime melt drawn as the ice swan's puddle, between the little girl's seat and the next (219.875 m); a slip (1).
   The puddle's code takes a colour and a picture lying in it now. Approved; merged to main. Next: 93, the lighting man.
+- 93, made over by the user (2026-12-06): the two sitters either side of the empty seat at 227.0 m out of their seats;
+  in front of the three empty seats a stage tech on a step ladder (seen a little from the side, the user's own Paint
+  edit of it) fixing a lamp on the ceiling; sparks fall as he flinches, then two thin orange bolts come down, a narrow
+  reach clear of the seated: her shock (29). Something other than another walker or slip (the user: "we've being reusing
+  the same mechanics for too long"). Washed 10%. Approved. Next: deck 9's placeholder P.

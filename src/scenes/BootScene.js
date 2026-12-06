@@ -216,6 +216,9 @@ export class BootScene extends Phaser.Scene {
         this.load.json('reading-meta', 'assets/sprites/reading.json');
         // The boat drill's own clips (tools/build_drill.py): the crewman turning his winch; her gag under the boat.
         this.load.spritesheet('drill', 'assets/sprites/drill.png', { frameWidth: 96, frameHeight: 96 });
+        // The Stardust balcony's stage tech on his ladder at the lamp (row 93, tools/build_stagetech.py): one frame of 88 x 136
+        // for every picture, 0 the ladder, 1 the lamp, 2..9 his work, 10..18 his flinch.
+        this.load.spritesheet('stagetech', 'assets/ship/stagetech.png', { frameWidth: 88, frameHeight: 136 });
         // The theatre's popcorn lying on the aisle's floor, frame by frame (tools/build_popcorn.py).
         this.load.spritesheet('popcorn', 'assets/ship/popcorn.png', { frameWidth: 80, frameHeight: 8 });
         this.load.json('popcorn-meta', 'assets/ship/popcorn.json');

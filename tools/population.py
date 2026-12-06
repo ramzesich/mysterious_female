@@ -1212,6 +1212,17 @@ DOORJETS = {"haz_doorjet_6": dict(deck=6, door=40.9, land=44.2)}
 # prop gone.
 PIANIST = dict(deck=7, m=115.35)
 CORKS = {"haz_cork_7": dict(deck=7, barman="amb_barman_mag", fore=111.2, aft=115.0, after="region:3")}
+# The Stardust balcony's stage tech on his ladder (row 93; the user, 2026-12-06: "an electrician on a ladder, fixing a
+# lamp above? Sparks flying down, and an electricity discharge from above shocks us. The discharge has to look a bit
+# differently from the one that we already have, it has to cover a narrower area, clear of the sitting neighbors"; his
+# place in front of the three empty seats (AK, AS), he and the ladder centred as one on the middle seat's drawn middle
+# (`seat` m, its picture's 3 px forward of its point), the lamp flush on the ceiling over the seat; his look the theatre's
+# stage tech (AX), try B; the discharge AT made over: two thin bolts; her shock, 29 (BA)). Its pictures: tools/build_stagetech.py,
+# one frame of 88 x 136 placed with its left `left` px from the seat's point and its row 135 on the floor's; the lamp's
+# middle `lamp` px from its left, its lens's lowest row 20; a round of `period` s: the tell (`tell` s: sparks out of the
+# lamp, his flinch), the discharge (`burst` s: two bolts to the floor, `reach` px either side of the lamp's middle at most;
+# in it within `zone` px of the lamp's middle, shocked), then quiet (his work). (src/world/movers.js `LampSparker`.)
+LAMPS = {"haz_lamp_7": dict(deck=7, seat=227.0, left=-50, lamp=50, lens=20, zone=14, tell=0.8, burst=1.2, period=3.5, offset=0.0)}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}
 # Deck 6's blues guitarist's solo (the user, 2026-12-01: "She's blown back by his solo, and also she can trip over his

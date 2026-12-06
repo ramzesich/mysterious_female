@@ -7808,6 +7808,37 @@ def scenario_mishaps__popsicle(b):
     return ok
 
 
+def scenario_mishaps__lamp(b):
+    """The Stardust balcony's stage tech on his ladder at the lamp (row 93, 2026-12-06): stood under the lamp as the tell
+    begins, the discharge shocks her (29, her gag `shock`), none on her or two; in the quiet she stands there unharmed;
+    beside it, at the three empty seats' ends (226.4 and 227.6 m, under neither bolt), a whole discharge passes her by."""
+    b.open("?reset&play&at=lamp7")
+    wait(0.4)
+    L = f"{MS}.world.movers.find(m => m.def?.id === 'haz_lamp_7')"
+    lx = b.eval(f"{L}.def.x")
+    ok = check(abs(lx - exact_x(227.0)) < 1 and b.eval(f"{L}.man.texture.key") == "stagetech", "the lamp over the middle seat, he on his ladder", lx)
+
+    def under():
+        wait_js(b, f"(m => m.phase({MS}.time.now)[0] === 'tell')({L})", 6)
+        b.teleport(lx, D7)
+
+    ok &= both(b, "the lamp's discharge", under, "29", "^gag-shock", within=4, fresh=lambda: (b.open("?reset&play&at=lamp7"), wait(0.4)))
+    b.open("?reset&play&at=lamp7")
+    wait(0.4)
+    wait_js(b, f"(m => {{ const [ph, c] = m.phase({MS}.time.now); return ph === 'quiet' && c < 0.2; }})({L})", 6)
+    b.teleport(lx, D7)
+    b.eval(f"{MS}.lastMishap = null")
+    wait(1.0)
+    ok &= check(b.eval(f"{MS}.lastMishap") is None and b.state()["mode"] == "play", "in the quiet she stands under it unharmed", b.eval(f"{MS}.lastMishap"))
+    for m in (226.4, 227.6):
+        wait_js(b, f"(m => m.phase({MS}.time.now)[0] === 'tell')({L})", 6)
+        b.teleport(exact_x(m), D7)
+        b.eval(f"{MS}.lastMishap = null")
+        wait_js(b, f"(m => m.phase({MS}.time.now)[0] === 'quiet')({L})", 4)
+        ok &= check(b.eval(f"{MS}.lastMishap") is None and b.state()["mode"] == "play", f"at {m} m a whole discharge passes her by", b.eval(f"{MS}.lastMishap"))
+    return ok
+
+
 def scenario_mishaps__jogger(b):
     """The jogger on the promenade (deck 6): 9a she runs into him head-on, 9b he runs into her front, 9c
     into her back, 9d she runs into his back."""

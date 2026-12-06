@@ -1093,7 +1093,7 @@ def build_objects():
     # 15, run aft at it once it is hoisted.)
     # (`guitar6`: deck 6, the Windjammer, 5.2 m forward of the blues guitarist (part 11's third round, step 5): walk
     # aft at him, his solo's blast on its clock, his cable aft of him.)
-    for name, deck, m in [("chips7", 7, 148.5), ("jet11", 11, 140.8), ("light6", 6, 241.5), ("popcorn6", 6, 228.7), ("popcorn7", 7, 200.0), ("towels9", 9, 144.5),
+    for name, deck, m in [("chips7", 7, 148.5), ("jet11", 11, 140.8), ("light6", 6, 241.5), ("popcorn6", 6, 228.7), ("popcorn7", 7, 200.0), ("lamp7", 7, 224.0), ("towels9", 9, 144.5),
                           ("guitar6", 6, 138.9)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))
     # (Deck 6's fill, its play (2026-12-02): `fill6` at the midships trunk's door and its lamp (L3), walk aft through the
@@ -1611,6 +1611,10 @@ def build_objects():
     AUDIENCE_N = 18                 # (the theatre's seated people: tools/build_ship_art.py)
     USHER_SEATS = (218.95, 219.9)   # (deck 6's usher's second stop: someone sits either side, docs/plan-the-rest.md N3)
     SELLER_SEATS = (210.85, 216.54)  # (deck 7's popsicle seller's two guests, row 91, 2026-12-05: never dealt empty)
+    # (Row 93, 2026-12-06, the user: "clear the two seats, one on each side of the line" (AK): the old man and the boy either
+    # side of the empty seat at 227.0 m leave theirs, three empty seats in a row; still dealt, their draws thrown away, so that
+    # every other sitter is the one the user approved.)
+    CLEARED_7 = (226.05, 227.95)
 
     def seat(deck, k, m=None, keep=False):
         # (Not beside the balcony's lighting booth door, 206.1 m: its plate is at a sitter's head. The door is at 241.65 m
@@ -1791,6 +1795,8 @@ def build_objects():
         m = m0 if k < 2 else 204.2 + (k - 1) * 0.95 if k < 40 else 204.2 + (k - 2) * 0.95
         if k != 2 and all(abs(m - s) > 0.3 for s in AUDIENCE[7]):
             sitter = seat(7, k, m0, keep=any(abs(m - s) < 0.1 for s in SELLER_SEATS))
+            if any(abs(m - s) < 0.1 for s in CLEARED_7):
+                sitter = "theatre-seat-side-w6"
             if k != 39:
                 put(7, m, sitter)
         elif k == 0:

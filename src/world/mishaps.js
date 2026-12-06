@@ -68,6 +68,7 @@ const PICK = {
     painting: () => '28',
     // Deck 4's electrician's discharge (46): her shock.
     sparks: () => '29',
+    lampsparks: () => '29',     // the Stardust balcony's lamp (row 93): her shock again (the user's BA)
     blast: () => '31',          // deck 6's guitarist's solo: blown back
     cable: () => '30',          // his cable's floor run: tripped
     // Deck 6's fill: the Library's step stool and the theatre's rolling cup, as the balls (22, 61); the cleaner's dust, her

@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BLASTS, DARTERS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CORKS, PIANIST)
+from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CORKS, PIANIST)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -393,6 +393,13 @@ def build_world():
         ents.append(dict(kind="sparker", id=sid, x=round(B.exact_x(sp["at"])), y=y, route="inside", left=round(B.exact_x(sp["board"])),
                          top=y - sp["top"], z0=B.exact_x(sp["z"][0]), z1=B.exact_x(sp["z"][1]), tell=sp["tell"], burst=sp["burst"],
                          period=sp["period"], offset=sp["offset"], clear=[B.exact_x(m) for m in sp["clear"]]))
+    # (Deck 7's stage tech on his ladder at the Stardust balcony's lamp, row 93, src/world/movers.js `LampSparker`.)
+    for lid, lp in LAMPS.items():
+        y = B.floor_y(lp["deck"])
+        left = round(B.exact_x(lp["seat"])) + lp["left"]
+        ents.append(dict(kind="lampsparker", id=lid, x=left + lp["lamp"], y=y, route="inside", left=left, top=y - 136,
+                         lensY=y - 136 + lp["lens"] + 1, z0=left + lp["lamp"] - lp["zone"], z1=left + lp["lamp"] + lp["zone"],
+                         tell=lp["tell"], burst=lp["burst"], period=lp["period"], offset=lp["offset"]))
     # (Deck 6's blues guitarist's solo and cable, src/world/movers.js `Blaster`.)
     for bid, bl in BLASTS.items():
         y = B.floor_y(bl["deck"])

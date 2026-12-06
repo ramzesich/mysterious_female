@@ -2407,3 +2407,35 @@ it) and `glints` (a 24 px puddle is too small for the swan's); `popsicle-lying` 
 `boot` pass. Checked from deck 6 below and from outside. The user: "Approved. Let's record everything, update the
 documents, merge to main and push". Next: 93, the lighting man (227.0 m; his reason the user's).
 
+
+### 93: the stage tech on his ladder (2026-12-06, the Implementation session, branch `fill-ship`)
+
+Main merged in first (the Refinement session's piano, captain's door, chess set, hot tub). The spot at 227.0 m shown; the
+user: "clear the two seats, one on each side of the line", read three ways in the game, "AK": the old man (226.05 m) and
+the boy (227.95 m) out of their seats, three empty seats in a row (`CLEARED_7` in tools/build_ship_map.py, their draws
+kept: the map compared, only those two seats changed). "I want us to place something more unique there, because I feel
+like we've being reusing the same mechanics for too long"; of four ideas offered, the user's own: "an electrician on a
+ladder, fixing a lamp above? Sparks flying down, and an electricity discharge from above shocks us. The discharge has to
+look a bit differently from the one that we already have, it has to cover a narrower area, clear of the sitting
+neighbors". A rough of two places: "AS" (the ladder in front of the seats), "but 1. ... their shared center has to be at
+the center of the middle empty seat 2. The lamp has to be mounted at the ceiling, above him and to the right of him,
+above the middle seat" (the seat's drawn middle measured, 11373 px); "Good". Three discharges drawn over the spot: "AT as
+a basis. Draw two thinner lines ... further apart and less straight"; "Yes". His look: the theatre's stage tech (AX), two
+pro tries, "B" (shaved head, beard, headlamp, cable coil); her gag: deck 4's shock (BA). Him on the ladder: an edit of a
+rough at the game's size (his hands on the lamp), a generated step ladder: "No, ladder has to be higher. He has to stand
+on the side of it, top part"; a taller one: "I approve him and the lamp, and the ladder's height. The ladder has to be
+generated from a bit of a side angle, so that the stairs would be seen and he would stand on them"; an edit at an angle
+(treads between two rails), him on its tread 59 px up: "The ladder's legs are uneven now" (its feet at three heights,
+brought to the floor by their own px), "fix the left-most leg at the bottom part ... It should continue the same angle";
+then "Open the ladder, 1x, in Paint": **`ladder-by-hand.png` is the user's** (two edits); "Approved". His clips by
+PixMiniMax on the still's green set: `work` (his hands at the lamp) and `flinch` (hands to his chest, a look round);
+"Yes, but the lamp has to look better (having the same dimensions)": redrawn 17 x 13 (an edit, two rows of its plain
+housing repeated), its lens filled from the generator's own where his gloves had hidden it; "Yes". Built: `haz_lamp_7`
+(`LAMPS`), `LampSparker` (a round of 3.5 s: 0.8 s of sparks and his flinch, 1.2 s of two bolts, then his work; under it
+within 14 px, on the floor or in the air, her shock 29 with the bolts into her; a load spilt), `lampsparks` in `MISHAPS`,
+`tools/build_stagetech.py` (one 88 x 136 frame a picture), the place `lamp7`. Checked from deck 8 above and deck 6 below
+(nothing shows). "Add him a little bit of wash. Let me see a few versions": none, 6, 10, 14%, "BG" (10%); "Approved".
+`mishaps.lamp` (the shock with none on her and two; nothing in the quiet; nothing at the empty seats' ends) and `boot`,
+`mishaps.seller`, `mishaps.popsicle`, `mishaps.popcorn`, `mishaps.stretches`, `region2.fill` pass. Pictures:
+`docs/part-11-round-3/deck7/r93_*.py` and their PNGs and GIFs. The left bolt passes in front of him in the discharge (said,
+left as it is). Next: deck 9's placeholder P, then row 94.

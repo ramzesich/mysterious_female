@@ -80,6 +80,7 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
 | `tools/draw_key_cards.py` | The key cards in the world, upright and lying. Run `tools/build_things.py` after |
 | `tools/build_gym_ball.py`, `tools/build_cheese_wheel.py` | The gym's two balls and La Cucina's parmesan wheel, rolling frames for `Roller`. Run before `tools/build_things.py` |
 | `tools/build_popcorn.py` | The theatre's popcorn (`Popcorn`, `POPCORN`). Run `tools/build_people.py`, `tools/build_heads.py` after. `?at=popcorn7` (the man, on the Stardust balcony's first seat since 2026-12-05), `?at=popcorn6` (the woman) |
+| `tools/build_stagetech.py`, `assets/source/people/stagetech-raw/` | The Stardust balcony's stage tech on his ladder at the lamp (row 93; `LampSparker`, `LAMPS`): the ladder, the lamp and his `work` and `flinch` in one frame of 88 x 136 each, washed 10% (`stagetech-raw/ladder/compose.py` composes the still from the user's ladder; `clips/cut.py` cuts his clips). `?at=lamp7`; `mishaps.lamp` |
 | `tools/build_binoculars.py`, `assets/source/binoculars/`, `src/world/binoculars.js` | The view through deck 6's binoculars (the winter swimmers; the first look earns the badge, `morsow`). `swimmers/swimmers-by-hand.png` is the user's Paint file |
 | `tools/build_balloons.py` | The party's balloons on deck 8, every balloon of the party in one art (`Balloons`, `BALLOONS`). `?at=party8` |
 | Part 11's fill: `src/world/viking.js`, `sleeper.js`, `doorjet.js`, `cork.js`, `tech.js`, `splash.js`; `tools/build_painting.py`, `build_pianist.py`, `build_sleeper.py`; `assets/source/people/*-raw/` | The walks' things (the waiter, the gallery's painting, the Viking, the rail couple, the sleepwalker, the door kid, the cork, the pianist, the technician, Splash Academy's kids, …): each in `docs/part-11-round-3-log.md` and its sources' README; `?at=` links in `docs/start-links.md`. **A figure whose clips are cropped is turned by a scale of -1, not `flipX`**; the Viking's and the technician's clips are never mirrored (each way they face has its own); deck 5's standing and walking people stand 1 px down, level with her (`dy` -1); rooms stand with their row 128 on the floor (`ROOM.height`) |
@@ -156,6 +157,8 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
   - `assets/source/things/drink-cup-by-hand.png` (deck 6's rolling cup, its 32 frames in a row; read by
     `tools/build_cup.py`, skipped by `tools/build_things.py`)
   - `assets/source/binoculars/swimmers/swimmers-by-hand.png` (the binoculars' swimmers; `tools/build_binoculars.py`)
+  - `assets/source/people/stagetech-raw/ladder/ladder-by-hand.png` (the balcony stage tech's ladder, magenta empty; read
+    by `stagetech-raw/ladder/compose.py` in place of the mended generated one)
 
   When the user is given a file to edit, a build must not write that file on its next run.
 - Sprites face east; west is `flipX`. Background props are muted so they never read as interactive.

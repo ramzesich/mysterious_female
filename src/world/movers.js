@@ -2787,6 +2787,170 @@ export class Sparker {
     }
 }
 
+// The Stardust balcony's stage tech on his ladder at the lamp (row 93; the user, 2026-12-06: "an electrician on a ladder,
+// fixing a lamp above? Sparks flying down, and an electricity discharge from above shocks us. The discharge has to look a
+// bit differently from the one that we already have, it has to cover a narrower area, clear of the sitting neighbors").
+// Population: `LAMPS`; pictures: tools/build_stagetech.py (the ladder, the lamp, his `work` and `flinch`, all in one
+// frame placed at `left`, `top`), in front of the three empty seats and behind her. A round of `period` s on its own
+// clock: the tell (`tell` s: sparks out of the lamp's lens falling to the floor, a crackle; his flinch, his hands to his
+// chest and a look round, held), the discharge (`burst` s: two thin bolts out of the lamp's two ends to the floor, a white
+// core with an orange glow on its outer side, a glow at the lamp, a splash of sparks at each foot: the user's AT made
+// over, "two thinner lines ... further apart and less straight"), then his hands back up and his work. Under it, between
+// `z0` and `z1` (on the floor or in the air), she is shocked: her gag 29 as at deck 4's board (the user's BA), the bolts
+// into her from the lamp; a load is spilt. Drawn only while she is on its deck, as the sprinklers' rain.
+const LAMP_ARC = { glow: 0xffb030, core: 0xfffad2, splash: 0xffd25a, spark: 0xff9628, head: 0xfff5c8, halo: 0xffe696 };
+export class LampSparker {
+    constructor(world, def) {
+        const s = world.scene, D = s.DEPTH;
+        this.world = world;
+        this.scene = s;
+        this.def = def;             // { x: the lamp's middle, y: the floor, left, top, lensY, z0, z1, tell, burst, period, offset }
+        const at = (f, dz) => s.add.image(def.left, def.top, 'stagetech', f).setOrigin(0, 0).setDepth(D.decor + dz);
+        this.ladder = at(0, 0.15);
+        this.lamp = at(1, 0.16);
+        this.man = at(2, 0.17);
+        this.g = s.add.graphics().setDepth(D.player + 0.05);
+        world.add([this.ladder, this.lamp, this.man, this.g]);
+        this.sparks = [];
+        this.emitAt = 0;
+        this.was = null;
+    }
+
+    phase(time) {
+        const d = this.def, t = ((time / 1000 + d.offset) % d.period + d.period) % d.period;
+        return t < d.tell ? ['tell', t] : t < d.tell + d.burst ? ['burst', t - d.tell] : ['quiet', t - d.tell - d.burst];
+    }
+
+    // His frame by the round's clock: the flinch's 1..3 in 0.25 s, its 3..6 over and over while the lamp sparks, its 7 and
+    // 8 back to the lamp in 0.2 s, then his work, a loop of eight at 8 a second.
+    frame(time) {
+        const d = this.def, t = ((time / 1000 + d.offset) % d.period + d.period) % d.period;
+        const hot = d.tell + d.burst;
+        if (t < 0.25) return 10 + 1 + Math.min(2, Math.floor(t / (0.25 / 3)));
+        if (t < hot) return 10 + 3 + Math.floor((t - 0.25) * 6) % 4;
+        if (t < hot + 0.2) return 10 + 7 + Math.floor((t - hot) / 0.1);
+        return 2 + Math.floor((t - hot - 0.2) * 8) % 8;
+    }
+
+    // A pixel line, Bresenham's, in whole px.
+    px(x0, y0, x1, y1) {
+        Sparker.prototype.px.call(this, x0, y0, x1, y1);
+    }
+
+    // A thin bolt from (ax, ay) to (bx, by): its knees pushed across by up to `amp` px (none at the ends, most in the
+    // middle), a white core, one px of orange glow on its `side` (-1 left, 1 right).
+    bolt(ax, ay, bx, by, amp, side) {
+        const g = this.g, n = Math.max(3, Math.floor((by - ay) / 5)), pts = [];
+        for (let i = 0; i <= n; i++) {
+            const k = i / n, off = i === 0 || i === n ? 0 : (Math.random() * 2 - 1) * amp * Math.sqrt(Math.sin(Math.PI * k));
+            pts.push([Math.round(ax + (bx - ax) * k + off), Math.round(ay + (by - ay) * k)]);
+        }
+        g.fillStyle(LAMP_ARC.glow, 1);
+        for (let i = 0; i < n; i++) this.px(pts[i][0] + side, pts[i][1], pts[i + 1][0] + side, pts[i + 1][1]);
+        g.fillStyle(LAMP_ARC.core, 1);
+        for (let i = 0; i < n; i++) this.px(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]);
+    }
+
+    // The tell's sparks: out of the lens, falling, a short trail, one bounce on the floor (px a second, 60 a second's step).
+    stepSparks(dt, time, emit) {
+        const d = this.def, g = this.g, fy = d.y - 1;
+        if (emit && time >= this.emitAt) {
+            this.emitAt = time + 1000 / 15;
+            const k = 1 + Math.floor(Math.random() * 3);
+            for (let i = 0; i < k; i++) {
+                this.sparks.push({ x: d.x + Math.random() * 6 - 3, y: d.lensY, vx: (Math.random() * 3.2 - 1.6) * 15,
+                                   vy: (Math.random() * 2 - 1) * 15, b: 0 });
+            }
+        }
+        const s = dt / 1000;
+        for (const p of this.sparks) {
+            p.vy = Math.min(p.vy + 135 * s, 105);
+            p.x += p.vx * s;
+            p.y += p.vy * s;
+            if (p.y >= fy) { p.y = fy; p.vy = -p.vy * 0.3; p.b++; }
+            const v = Math.hypot(p.vx, p.vy) || 1, k = Math.min(1, 3 / (v / 15));
+            g.fillStyle(LAMP_ARC.spark, 1);
+            this.px(p.x - p.vx / 15 * k, p.y - p.vy / 15 * k, p.x, p.y);
+            g.fillStyle(LAMP_ARC.head, 1);
+            g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1);
+        }
+        this.sparks = this.sparks.filter(p => p.b < 2);
+    }
+
+    // The discharge: two bolts out of the lens's ends to the floor 9 px either side, a splash at each foot, a glow at the lamp.
+    discharge() {
+        const d = this.def, g = this.g, fy = d.y - 1;
+        g.fillStyle(LAMP_ARC.halo, 0.35);
+        g.fillEllipse(d.x, d.lensY, 18, 12);
+        for (const side of [-1, 1]) {
+            const x1 = d.x + side * 9;
+            this.bolt(d.x + side * 4, d.lensY, x1, fy, 7, side);
+            g.fillStyle(LAMP_ARC.splash, 1);
+            for (let i = 0; i < 2; i++) {
+                const a = -0.5 - Math.random() * 2.1, r = 3 + Math.random() * 3;
+                this.px(x1, fy, x1 + Math.cos(a) * r, fy + Math.sin(a) * r);
+            }
+        }
+    }
+
+    update(dt, time) {
+        const s = this.scene, d = this.def, p = s.player;
+        const [ph] = this.phase(time);
+        this.man.setFrame(this.frame(time));
+        const near = Math.abs(p.x - d.x) < 800 && s.route === 'inside' && Math.abs(p.y - d.y) <= 72;
+        if (ph !== this.was && near) {
+            if (ph === 'tell') sfx.at(d.x, d.y).crackle();
+            if (ph === 'burst') sfx.at(d.x, d.y).zap(d.burst);
+        }
+        this.was = ph;
+        this.g.clear();
+        if (!near) { this.sparks.length = 0; return; }
+        this.stepSparks(dt, time, ph === 'tell');
+        if (ph !== 'burst') return;
+        this.discharge();
+        // Under it, on the floor or in the air under the lamp: shocked (a load spilt).
+        if (s.mode !== 'play' || time < (this.hitAt ?? 0)) return;
+        if (p.x < d.z0 || p.x > d.z1 || p.y > d.y + 4 || p.y < d.lensY) return;
+        this.hitAt = time + 1500;
+        if (this.world.carry) return this.world.carryBox.spill(p.x, false, 'sparks');
+        s.scareContact(d.x, 'lampsparks', { ride: this.ride() });
+    }
+
+    // Her gag (`thingGag`): her own clip where she stands, the bolts from the lamp into her while she trembles, then her
+    // dizzy loop; `done` after `GAGS.shock.dazedMs`.
+    ride() {
+        const s = this.scene, d = this.def, g = GAGS.shock;
+        let pic = null, on = null;
+        return {
+            play: (done) => {
+                const p = s.player;
+                pic = s.add.sprite(p.x, p.y, 'her-mishaps').setOrigin(0.5, 1).setFlipX(p.flipX).setDepth(p.depth);
+                s.worldLayer.add(pic);
+                s.seated(pic, g);
+                pic.play('gag-shock');
+                on = s.time.addEvent({ delay: 60, loop: true, callback: () => {
+                    const f = pic.anims.currentFrame?.index ?? 99;
+                    this.g.clear();
+                    if (f >= 2 && f <= 13 && Math.random() < 0.8) {
+                        this.bolt(d.x - 4, d.lensY, pic.x - 2, d.y - 44, 4, -1);
+                        this.bolt(d.x + 4, d.lensY, pic.x + 2, d.y - 44, 4, 1);
+                    }
+                } });
+                pic.once('animationcomplete-gag-shock', () => {
+                    on?.remove();
+                    pic.play('gag-shock-dazed');
+                    s.time.delayedCall(g.dazedMs, done);
+                });
+            },
+            show: () => {
+                on?.remove();
+                pic?.destroy();
+                pic = null;
+            },
+        };
+    }
+}
+
 // Deck 6's blues guitarist (part 11's third round, step 5; the user, 2026-12-01: "Middle-aged bald man, playing hard
 // blues solos on his guitar"; "She's blown back by his solo, and also she can trip over his cable"; the blast "On his own
 // clock"; placed by the user in the editor, docs/editor/take-windjammer). He is a standing line of one (`QUEUES`
