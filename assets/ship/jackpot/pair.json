@@ -1,0 +1,52 @@
+{
+ "frames": {
+  "pair": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 58,
+    "h": 61
+   }
+  },
+  "pair-lt": {
+   "frame": {
+    "x": 58,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 58,
+    "h": 61
+   }
+  }
+ },
+ "meta": {
+  "image": "pair.png",
+  "size": {
+   "w": 116,
+   "h": 61
+  },
+  "scale": "1"
+ }
+}

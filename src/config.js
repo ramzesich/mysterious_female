@@ -183,6 +183,21 @@ export const HOT_TUB = {
     steam: { puffs: 18, lifeMs: 2200, rise: 34, drift: 6, r0: 1.5, grow: 4, alpha: 0.35 },
 };
 
+// The casino's jackpot (deck 7, the secrets' refinement 16, the user, 2026-12-06: "the lever has to be on the side of the
+// machine, she has to stand close to it, pull it. This way, when the three tangerines fall, they don't fall on top of
+// her, they fall nearby"; src/world/jackpot.js, tools/build_jackpot.py). She walks to `stand` px aft of the pair's middle
+// (`walk` ms a px) and faces it; her pull (`her` sheet's `lever-pull`) at `pullFps`, the lever's knob `grip[i]` px under
+// its rest in her frame i (her fist, measured), let go on her frame `release`, back at rest in `springMs`; the reels spin
+// from then, a step each `reelMs`, the first stopping after `spinMs` and the next each `stopMs`, every one on a tangerine;
+// the jackpot's lights, a frame each `lightsMs` for `lightsFor`; the tangerines out of the tray one each `pourEvery`
+// from `pourAfter` after the last reel: out over the lip to the floor (`out` ms, up `hop` px), a bounce (`bounce` ms,
+// `up` px), and a roll to where it lies (`roll` ms). `tray`: where they come out on the pair's picture.
+export const JACKPOT = {
+    stand: 39, walk: 9, pullFps: 10, grip: [0, 2, 2, 4, 8, 12, 14, 14, 14, 5, 0, 0], release: 9, springMs: 120,
+    reelMs: 60, spinMs: 900, stopMs: 400, lightsMs: 150, lightsFor: 2600, pourAfter: 300, pourEvery: 350,
+    drop: { out: 450, hop: 4, bounce: 250, up: 5, roll: 400 }, tray: [42, 42],
+};
+
 export const CHESS = {
     square: 20, mat: 3, pawn: 5, pawnTo: 4, king: 3, fallMs: 70, land: 5, chimeMs: 450,
     pieces: [['rook-w', 1], ['knight-w', 2], ['queen-b', 7], ['rook-b', 8]],

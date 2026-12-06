@@ -107,7 +107,7 @@ three in her crew cabin's bowl, 56. Every press of D costs one: GAME_DESIGN.md ย
 | 5 | 253 | `tan_5_galley` | The crate in the galley (`room_galley`), breakable: `sec_crate_galley`, a secret (2026-12-05) | 2 |
 | 6 | 26 | `tan_6_high` | The fire-hose cabinet's top, reached from the delivery robot's roof | 1 |
 | 6 | 142 | `tan_6_windjammer` | The Windjammer's bar | 1 |
-| 7 | 160 | `tan_7_jackpot` | The jackpot machine (`sec_jackpot`) | 2 |
+| 7 | 160 | `tan_7_jackpot` | The jackpot machine (`sec_jackpot`): out of its tray onto the carpet ahead of her (2026-12-06) | 3 |
 | 7 | 180 | `tan_7_tradewinds` | A gift basket in Tradewinds | 1 |
 | 8 | 41.4 | `tan_8_8206` | On cabin 8206's desk, right of the phone (the welcome basket: prop B, ยง7d); still there on the day after if not picked up (the user, 2026-11-22) | 2 |
 | 8 | 246 | `tan_8_aft` | A room-service tray on its stand, deck 8 aft | 1 |
@@ -534,8 +534,8 @@ she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 152, 156, 166 | `haz_chips` | Three slot machines that pay out | `random(8-14, 4)`: the lights race 1.5 s (the tell), then chips spill 2 m in front for 4 s: a slip ("Slipped") | Drawn |
-| 160 | `sec_jackpot` | The machine with a glint | `quirk(E)` once: lights, a ding, `tan_7_jackpot` pour out | A glint |
+| 166 | `haz_chips` | A slot machine that pays out (the two either side of the jackpot's pair taken out, the user, 2026-12-06) | `random(8-14, 4)`: the lights race 1.5 s (the tell), then chips spill 2 m in front for 4 s: a slip ("Slipped") | Drawn |
+| 153 | `sec_jackpot` | The jackpot machine (the pair under the MONEY JACKPOT sign, its right one) | E once: she pulls its lever from its side, its reels stop on three tangerines, lights and bells, `tan_7_jackpot` out of its tray (refinement 16, 2026-12-06; src/world/jackpot.js) | Its pulse (its glint taken off, 2026-12-06) |
 | 166-171 | `amb_tables` | The croupier and two players at roulette and blackjack | `static` | Characters |
 
 **Tradewinds 172-186.** `tan_7_tradewinds` at 180 in a gift basket; `amb_shopper`.

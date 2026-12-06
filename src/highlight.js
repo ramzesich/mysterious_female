@@ -64,7 +64,7 @@ const FIGURES = /^(people|bumbot|her|court|reading|drill|gags|towels)/;
 // it stood on, gone with near-catch 1's remake, 2026-11-24. The user: "the tray is a pickable object, it should pulsate".)
 const PIECES = {
     src_icecream: 'ice-cream-machine', src_coffee: 'coffee-station', src_cocktail: 'pool-bar',
-    sec_jackpot: 'slot-pair', sec_hottub: ['hot-tub-water', 'hot-tub'], sec_slide: 'kids-slide', sec_piano: 'grand-piano',
+    sec_jackpot: ['jackpot-pair', 'jackpot-reels', 'jackpot-lever'], sec_hottub: ['hot-tub-water', 'hot-tub'], sec_slide: 'kids-slide', sec_piano: 'grand-piano',
     sec_captain: 'door-cabin', sec_chess: 'chess-pawn', sec_peek_sea: 'peek-sea',
     sec_oddbook: 'bookcase', chair: 'reading-chair', hatch_pool: ['pool-hatch-shut', 'pool-hatch-back'],
     slot_plaque: 'certificate',     // (deck 7's forward plaque wall, row 90: the line allowed by the user, 2026-12-05)

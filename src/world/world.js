@@ -14,6 +14,7 @@ import { Carry, LOADS } from './carry.js';
 import { Story } from './story.js';
 import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
 import { Robot, Gull, BellGull, SwingLight, Spill, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
+import { Jackpot } from './jackpot.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
 import { TechRound } from './tech.js';
@@ -1673,24 +1674,14 @@ export class World {
                 break;
             }
             case 'jackpot': {
-                // The slot machine with a glint (population: `sec_jackpot`): E, once: its lights, a
-                // ding, and what it pays out (tangerines that need its flag).
-                const glint = s.add.image(e.x + 9, e.y - (e.dy ?? 40), 'dot').setTint(0xfbff86).setDepth(depth + 0.02);
-                this.add([glint]);
-                s.tweens.add({ targets: glint, alpha: { from: 0.1, to: 1 }, scale: { from: 0.6, to: 1.6 }, duration: 500, yoyo: true, repeat: -1, repeatDelay: 900 });
-                const thing = { ...e, items: [glint], reach: 16, until: `flag:${e.flag}`, interact: () => {
-                    this.cut(async () => {
-                        sfx.slot();
-                        for (let i = 0; i < 5; i++) {
-                            this.sparkle(e.x + Phaser.Math.Between(-14, 14), e.y - 30 - i * 9, [0xfbff86, 0xe83b3b, 0xffffff][i % 3]);
-                            await this.wait(140);
-                        }
-                        sfx.chips();
-                        this.secretFound(e.id);
-                        this.progress.setFlag(e.flag);
-                    });
-                    return true;
-                } };
+                // The jackpot machine (population: `sec_jackpot`; remade as the secrets' refinement 16, the user,
+                // 2026-12-06, its glint taken off: it is a secret, shown by its pulse alone): E, once: she pulls its
+                // lever, its reels stop on three tangerines, its lights and bells, and it pays them out of its tray
+                // (src/world/jackpot.js; tangerines that need its flag).
+                const machine = new Jackpot(this, e);
+                this.movers.push(machine);
+                this.jackpot = machine;
+                const thing = { ...e, items: [], reach: 16, until: `flag:${e.flag}`, interact: () => machine.pull() };
                 this.things.push(thing);
                 break;
             }

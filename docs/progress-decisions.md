@@ -8094,6 +8094,37 @@ The user: "We're moving forward with the plan that the Design session added/exte
   1.8 s (or 12 s) and out at 10; the chime as she stands. region6.tub checks it all; region6.tub, highlight pass.
   PixelLab: 30 (10 of them the foam redraws turned down).
 
+### 2026-12-06: the secrets' refinements, 16, the jackpot (the Refinement session, `refine`)
+
+- Shown as it was (a dot blinking on the machine; E: five sparkles, and two tangerines simply on the floor at her feet;
+  the machine itself never changed), a proposal was approved by number: she pulls the lever, the reels spin and stop on
+  tangerines, the lights, the payout out of the tray. The user, asked about the chip-spilling machines: there were three,
+  two either side of the jackpot's pair and one aft; "Ok, let's remove the two that surround the secret ... the lever has
+  to be on the side of the machine, she has to stand close to it, pull it. This way, when the three tangerines fall,
+  they don't fall on top of her, they fall nearby". `haz_chips_1`, `_2` out; the aft one's logic is next, to be talked
+  over.
+- The machine (tools/build_jackpot.py): the map's own pair drawn again by its pieces from its own picture, by rule (no
+  generations): the lever redrawn chrome with a red knob (the old one, dark on the dark red wall, could hardly be seen),
+  first on a pivot moved lower to meet a first clip's grip; the user: "Can you place the lever at the exact same spot
+  where the other levers are?": on the machine's own pivot again, and her clip made again to reach it. The reels' symbols
+  4 px tall, the tangerine one a round of orange with a leaf; the lights the machine's own colours a step up.
+- Her pull (assets/source/her/jackpot/README.md): four PixMiniMax tries on a green copy of the spot failed (the generator
+  flashed the set's colours, as if "slot machine" meant jackpot lights, or turned it navy: she could not be cut); her
+  character by poses, three tries (the first drew the lever as a walking stick: it was named), the third used.
+- Storyboarded over the real spot at the game's px, the knob in her fist checked at 6x frame by frame; approved; then in
+  the game (`Jackpot` in src/world/jackpot.js, `JACKPOT` in the config, three sounds in the casino's group: `reels`,
+  `reelStop`, `jackpot`): she walks round to the lever's side, pulls; the reels from her letting go, stopped 0.4 s apart;
+  the lights 2.6 s; three tangerines (two before) out of the tray, a bounce, a roll to where the world's own lie (153.24 m:
+  22 to 40 px ahead of her); then those take their places, the chime. The reels keep their tangerines. Its glint taken
+  off (the user: "Remove the glint from the machine, and all approved").
+- region3 had three things to mend, none the game's: its jackpot checks (now: from the lever's side, nothing at her feet,
+  three ahead of her, walked over); its chips check on the aft machine now, whose spill lies under deck 8's steward's
+  round, and his cart stops her at the top of a hop on deck 7 (his test is her feet within 100 px of his floor: a fault
+  of the game's from before, offered to the user, not mended); the art handlers held at the black-cat painting (the
+  scenario's clock moved, and their painting bumped her there). check_overlaps skips the machine's reels and lights (read
+  as wall pictures over it). boot, region3, highlight, sound, mishaps pass; check_sound within bounds; check_overlaps 0.
+  PixelLab: 17 (9 on tries not used).
+
 ## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
 
 - The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its

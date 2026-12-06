@@ -1,0 +1,92 @@
+{
+ "frames": {
+  "0": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 58,
+    "h": 61
+   }
+  },
+  "0-lt": {
+   "frame": {
+    "x": 58,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 58,
+    "h": 61
+   }
+  },
+  "1": {
+   "frame": {
+    "x": 116,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 58,
+    "h": 61
+   }
+  },
+  "1-lt": {
+   "frame": {
+    "x": 174,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 58,
+    "h": 61
+   },
+   "sourceSize": {
+    "w": 58,
+    "h": 61
+   }
+  }
+ },
+ "meta": {
+  "image": "lights.png",
+  "size": {
+   "w": 232,
+   "h": 61
+  },
+  "scale": "1"
+ }
+}

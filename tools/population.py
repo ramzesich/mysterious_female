@@ -189,7 +189,9 @@ TANGERINES = {
     "tan_6_high": (6, 26.94, 1, 118, None),
     # (Along the bar's counter to its aft end, off the barmaid's hands: plan-the-rest §7d.)
     "tan_6_windjammer": (6, 142.5208, 1, 32, None),       # (with the bar, 0.5 m forward: step 5)
-    "tan_7_jackpot": (7, 153.1, 2, 0, "jackpot"),
+    # (Three, the user, 2026-12-06, refinement 16: out of the jackpot machine's tray and rolled forward onto the carpet in
+    # front of the pair, 1 px forward to 17 px aft of its middle; she pulls from 39 px aft, none under her.)
+    "tan_7_jackpot": (7, 153.24, 3, 0, "jackpot"),
     "tan_7_tradewinds": (7, 182.21, 1, 20, None),
     # (Cabin 8206's two on its desk's top, 40 px up (tools/draw_cabin.py), right of the phone and the daily
     # programme: at 104 and 33 px they hung 7 px low in front of its edge, one over the phone; the user, 2026-11-22.)
@@ -1133,7 +1135,8 @@ LOOKOUTS = {"look_stardust": (7, 243.45, 0.5, (180, 44), [6], {"drop": (244, 256
 # of the corridor's picture there. id: (deck, m, px up its middle).
 PORTHOLES = {"look_wake": (4, 249.96, 52)}
 # Slot machines that pay out over the floor (`haz_chips`): id: (deck, m, half the spill's width m).
-CHIPS = {"haz_chips_1": (7, 151.9, 0.9), "haz_chips_2": (7, 154.29, 0.9), "haz_chips_3": (7, 166.79, 0.9)}
+# (The two either side of the jackpot's machine, 151.9 and 154.29, taken out: the user, 2026-12-06, refinement 16.)
+CHIPS = {"haz_chips_3": (7, 166.79, 0.9)}
 # The theatre's popcorn (part 11's item 12, 2026-11-27): the man with the tub tips it now and then, and it lies on the
 # aisle's floor ahead of him (`Popcorn` in src/world/movers.js). id: (deck, m of the man, his person's id).
 POPCORN = {"haz_popcorn": (7, 204.2, "amb_audience_3"),     # (deck 6, 226.54 m until 2026-12-05: `amb_audience_3`)
@@ -1155,8 +1158,9 @@ BALLOON_DRIFT = dict(deck=8, items=[
     ("green", "u", 72.9, 0, 0),
     ("yellow", "r", 70.3, 0, 1), ("pink", "l", 70.75, 0, 1), ("green", "r", 71.2, 0, 1), ("blue", "l", 70.55, 14, 1),
     ("red", "u", 72.35, 0, 1), ("blue", "r", 72.75, 0, 1)])
-# The machine with a glint (`sec_jackpot`): id: (deck, m, flag it sets, px up to its glint).
-JACKPOTS = {"sec_jackpot": (7, 153.1, "jackpot", 44)}
+# The jackpot machine (`sec_jackpot`, the pair of slot machines under the MONEY JACKPOT sign; src/world/jackpot.js): id:
+# (deck, m, flag it sets). (Its glint taken off, the user, 2026-12-06: its pulse shows it, as every secret's.)
+JACKPOTS = {"sec_jackpot": (7, 153.1, "jackpot")}
 
 # --- Region 4's own things (docs/population.md, deck 9: "housekeeping hour") ------------------------
 # The robot vacuum that darts out of the cabin being cleaned (`haz_vacuum_9`): id: (deck, m of the

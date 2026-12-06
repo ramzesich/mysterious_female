@@ -3701,6 +3701,11 @@ def scenario_region3(b):
     # The casino: a machine pays out over the floor; running on the chips she slips.
     spill = "window.__ship.world.movers.filter(m => m.pour)[0]"
     x = js(b, f"{spill}.def.x")
+    # (The one machine that spills now, 166.8 m, since the two by the jackpot went, 2026-12-06, is under deck 8's
+    # steward's round, whose cart stops her at the top of a hop on deck 7 (his test is her feet within 100 px of his
+    # floor; offered to the user as a fault): parked at the far end of his round while the chips are checked.)
+    js(b, f"(r => {{ if (r) {{ r.x = Math.abs(r.def.x0 - {x}) > Math.abs(r.def.x1 - {x}) ? r.def.x0 : r.def.x1; r.until = window.__ship.time.now + 600000; }} }})"
+          f"(window.__ship.world.movers.find(m => m.constructor.name === 'Rounds' && m.def.x0 < {x} && m.def.x1 > {x}))")
     b.teleport(x - 150, D7)
     js(b, f"(m => {{ m.state = 'idle'; m.at = 0; }})({spill})")
     wait(0.5)
@@ -3722,21 +3727,35 @@ def scenario_region3(b):
     ok &= check(b.state()["mode"] == "scripted" and "Whoa" in alert(b), "running on them: slipped", alert(b))
     wait(2.8)
     js(b, "window.__ship.world.movers.filter(m => m.pour).forEach(m => { m.state = 'idle'; m.chips.clear(); m.at = window.__ship.time.now + 600000; })")
-    # The machine with a glint pays her.
+    js(b, "window.__ship.world.movers.filter(m => m.constructor.name === 'Rounds').forEach(r => { r.until = 0; })")
+    # The jackpot machine pays her (refinement 16, 2026-12-06, its glint gone): she pulls its lever from its side, its reels stop on
+    # three tangerines, and they come out of its tray onto the carpet ahead of her, not under her; she walks over them.
     jx = js(b, "window.__ship.world.things.find(t => t.id === 'sec_jackpot').x")
-    b.teleport(jx, D7)
+    b.teleport(jx - 8, D7)
+    wait(0.3)
+    had = b.state()["tangerines"]
     b.tap("e")
-    ok &= check(wait_flag(b, "jackpot", 5), "E at the machine with a glint: jackpot", flags(b))
-    wait(0.4)
-    ok &= check(b.state()["tangerines"] >= 2, "it pays out two tangerines", b.state())
+    ok &= check(wait_js(b, "window.__ship.world.jackpot.run !== null", 3), "E at the jackpot machine: she pulls its lever")
+    ok &= check(wait_flag(b, "jackpot", 10), "its reels stop, it pays: jackpot", flags(b))
+    st = b.state()
+    lie = js(b, "window.__ship.tangerines.filter(t => t.id.startsWith('tan_7_jackpot') && t.sprite.active).map(t => t.sprite.x)")
+    ok &= check(abs(st["x"] - (jx + 39)) <= 1 and st["tangerines"] == had, "she pulled from the lever's side, nothing at her feet", st)
+    ok &= check(len(lie) == 3 and all(st["x"] - x > 12 for x in lie), "three tangerines lie ahead of her, none under her", lie)
+    ok &= check(js(b, "window.__ship.world.jackpot.reels.frame.name").startswith("won"), "its reels stay on three tangerines")
     b.shot("region3-jackpot")
-    # The Art Gallery's cat: a double-take.
+    b.hold("left", 1.4)
+    ok &= check(b.state()["tangerines"] == had + 3, "she walks over them: three tangerines", b.state())
+    # The Art Gallery's cat: a double-take. (The art handlers carrying their painting through the gallery held meanwhile:
+    # by the clock they can be at the cat's picture just then, and bump her, gag 28; `region3.painting` is theirs.)
+    hold_hands = "window.__ship.world.movers.filter(m => m.constructor.name === 'GalleryPainting')"
+    js(b, f"{hold_hands}.forEach(m => {{ m.heldUpdate = m.update; m.update = () => {{}}; }})")
     b.teleport(exact_x(140.0), D7)
     wait(1.9)
     ok &= check(b.state()["mode"] == "scripted" and js(b, "window.__ship.player.anims.currentAnim.key") == "her-idle-look",
                 "a painting of a black cat: she looks twice", b.state())
     b.shot("region3-painting")
     wait(1.9)
+    js(b, f"{hold_hands}.forEach(m => {{ m.update = m.heldUpdate; }})")
     # The lighting booth and the stage door want the Entertainment card.
     booth = room(b, "lighting")
     b.teleport(booth["doors"][0]["outX"], D7)

@@ -350,8 +350,8 @@ def build_world():
              for c, k, m, up, f in BALLOON_DRIFT["items"]]
     ents.append(dict(kind="balloons", id="amb_balloons", x=min(i["x"] for i in items), y=B.floor_y(BALLOON_DRIFT["deck"]),
                      route="inside", items=items, x0=min(i["x"] for i in items) - 8, x1=max(i["x"] for i in items) + 8))
-    for jid, (deck, m, flag, up) in JACKPOTS.items():
-        ents.append(dict(kind="jackpot", id=jid, x=B.exact_x(m), y=B.floor_y(deck), route="inside", flag=flag, dy=up))
+    for jid, (deck, m, flag) in JACKPOTS.items():
+        ents.append(dict(kind="jackpot", id=jid, x=B.exact_x(m), y=B.floor_y(deck), route="inside", flag=flag))
 
     # Region 4's hazards (src/world/movers.js).
     for did, (deck, m, reach, dart) in DARTERS.items():
