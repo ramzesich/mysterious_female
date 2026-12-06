@@ -232,6 +232,10 @@ export class BootScene extends Phaser.Scene {
         this.load.spritesheet('tarp', 'assets/ship/tarp/round.png', { frameWidth: 256, frameHeight: 80 });
         this.load.spritesheet('tarp-gag', 'assets/ship/tarp/gag.png', { frameWidth: 256, frameHeight: 96 });
         this.load.json('tarp-meta', 'assets/ship/tarp/tarp.json');
+        // The boat walkway's hammock (row H, tools/build_hammock.py): the empty hammock, her getting in and out (160 x 96).
+        this.load.image('hammock', 'assets/ship/hammock/hammock.png');
+        this.load.spritesheet('hammock-clips', 'assets/ship/hammock/clips.png', { frameWidth: 160, frameHeight: 96 });
+        this.load.json('hammock-meta', 'assets/ship/hammock/hammock.json');
         // The theatre's popcorn lying on the aisle's floor, frame by frame (tools/build_popcorn.py).
         this.load.spritesheet('popcorn', 'assets/ship/popcorn.png', { frameWidth: 80, frameHeight: 8 });
         this.load.json('popcorn-meta', 'assets/ship/popcorn.json');

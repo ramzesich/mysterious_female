@@ -1243,6 +1243,9 @@ CORKS = {"haz_cork_7": dict(deck=7, barman="amb_barman_mag", fore=111.2, aft=115
 # walked along ("Make the wrapped thing an obstacle"); from aft the stack alone (CL). It waits while she stands within its reach. Pictures: tools/build_tarp.py.
 # (src/world/tarp.js `Tarp`.)
 TARPS = {"haz_tarp_7": dict(at=138.6, rest=2.0)}
+# The crew's hammock at the boat walkway's forward end (row H; the user, 2026-12-06: CY, CW, DC, DE, DG): placed from the
+# recess's forward edge (`PROMENADE["span"][0]`), src/world/hammock.js, tools/build_hammock.py.
+HAMMOCKS = {"src_hammock_7": dict(edge=100)}
 LAMPS = {"haz_lamp_7": dict(deck=7, seat=227.0, left=-50, lamp=50, lens=20, zone=14, tell=0.8, burst=1.2, period=3.5, offset=0.0)}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}

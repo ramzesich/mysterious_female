@@ -2548,3 +2548,30 @@ The move: `PROMENADE` in `tools/ship_layout.py`, the lifeboat 100.8 to 103.8 m, 
 column 112.2 to 115.2 m; 100 to 103.8 m open. Deck 6's promenade under it: the column shows through the end wall's next
 opening, as it did through the last (`h_boats6.py`; its "JOGGING TRACK" sign cut by an opening's edge, as before, offered
 not touched). `boot`, `region7` and its cases pass. "Approved". Next: H's look (how it hangs), asked again for the new end.
+
+### H: the hammock (2026-12-06)
+
+How it hangs at the new end: CV (a stand), CW (tied to the end wall, a ceiling strap aft), CX (two straps): "CW". What
+of: CY striped canvas, CZ rope net, DA olive canvas: "Show me all three, I will choose"; three map objects (3
+generations) laid in the game's picture of the end (`h_tries.py`): "CY, but the forward end must be obscured by the
+hull's outer wall. It is fixed inside the walkway, it cannot be fixed to the outer wall". Its forward ring 12 px inside,
+the wall over it; the try's two dangling hooks taken out (`clean.py`; `h_cy.py`). "Approved".
+
+Her pose: DB (head aft) or DC (head forward): "DC". DD (flat, the book over her face) or DE (half sitting, knees up, the
+book against them): "DE". Two edits of the place with her own bed-reading frame laid in (12 generations): DF, DG: "DG,
+but open it in Paint for me, 1px, I'll do some touches" (`de/dg-by-hand.png`, the user's; 8 px, then 20). The plan of
+three clips (in, a reading sway, out): "Yes". Made on a green copy of the place (the wall's greys flooded green from its
+open edges, the canvas's pale stripes kept by the rough it was redrawn from), PixMiniMax pinned both ends (3
+generations); cut: the held end frames out, the pinned ends the pictures themselves, the generator's strap copy, specks
+and blended green out. "We don't need the reading animation, no other place have it. We need the getting in and getting
+out animations only": the sway dropped; her shoes' maroon set to her own colour by rule. "Approved".
+
+Built (`tools/build_hammock.py`, `src/world/hammock.js`, `HAMMOCKS`, `?at=hammock7`): the empty hammock at the
+walkway's depth less its columns behind the wall, the strap by rule; E anywhere along it, she runs to its middle and
+`Library.read()` plays the seat's own clips (`seat.clips`: sitting in to her lying with no book, held while she
+chooses; the book up and open to DG; out from lying to her standing frame), the world's hammock hidden meanwhile. Found
+in the running game: her standing frame in the clips 2 px lower than the game draws her (set at the game's height, the
+generated 2 px absorbed in the first and last moves); an idle began at once after getting out (her idles wait their
+first while). At E her picture and the clip's first frame are the same px, and the clip's last and her standing frame.
+From deck 6's promenade under it E does nothing. `region7.hammock` (new), `region2`, `region5`, `region7`,
+`highlight`, `boot` pass; `check_overlaps` 0. "Approved". 18 generations.

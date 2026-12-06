@@ -4,7 +4,7 @@
 // of the Library's armchairs or on her bed she chooses one of the books she carries and reads it: its
 // first page shows (`read()`). Also here: the photo slots' and the pages' full-screen panel.
 
-import { VIEW, BOOKS, PLAYER } from '../config.js';
+import { VIEW, BOOKS, PLAYER, IDLE } from '../config.js';
 import { t } from '../lang.js';
 import { pixelText } from '../pixeltext.js';
 import { writeSave } from '../save.js';
@@ -197,16 +197,21 @@ export class Library {
     // (she opens it, its first page shows), and back to the row; ↓ its cover seen close (`choose()`); Esc, B or Space stand her up. Any book she carries,
     // as often as she likes; none carried, she sits a moment and gets up. The row shows every book she has found
     // (the user, 2026-11-22), those given back greyed and stamped, not to be read; in the reading nook's armchair
-    // (`kind: 'nook'`, open once all fourteen are back) all fourteen are hers to read again.
+    // (`kind: 'nook'`, open once all fourteen are back) all fourteen are hers to read again. And the boat walkway's
+    // hammock (`kind: 'hammock'`, src/world/hammock.js, the user, 2026-12-06), with its own clips (`seat.clips`).
     read(seat) {
         const w = this.world, s = this.scene, p = s.player;
         if (w.carry || this.reading) return false;
         const bed = seat.kind === 'bed';
+        // (A seat with clips of its own, the walkway's hammock (src/world/hammock.js): its sitting down, its book opening
+        // and its getting up, numbers of its sheet; the world's picture of the seat hidden while hers shows it.)
+        const C = seat.clips;
         // (Each clip's frames: sitting down, the pose she holds while she chooses, opening the book and reading.)
-        const SIT = bed ? [0, 1, 2, 3] : [0, 1, 2, 3, 4];
-        const OPEN = bed ? [4, 5, 6, 7, 8, 9] : [7, 8, 9, 10, 11, 12, 13];
+        const SIT = C ? C.sit : bed ? [0, 1, 2, 3] : [0, 1, 2, 3, 4];
+        const OPEN = C ? C.open : bed ? [4, 5, 6, 7, 8, 9] : [7, 8, 9, 10, 11, 12, 13];
         // (With the towel round her hair after the shower, the bed's clip with it: the user, 2026-11-23.)
         const name = bed ? (s.towel ? 'bed-towel' : 'bed') : 'chair';
+        const frame = i => C ? i : `${name}-${i}`;
         this.reading = true;
         w.cut(async () => {
             const y = p.y;
@@ -214,12 +219,13 @@ export class Library {
             p.setFlipX(bed);
             p.body.enable = false;
             p.setVisible(false);
-            const pic = s.add.image(seat.left, seat.top, 'reading', `${name}-0`).setOrigin(0).setDepth(s.DEPTH.player);
+            const pic = s.add.image(seat.left, seat.top, C ? C.key : 'reading', frame(SIT[0])).setOrigin(0).setDepth(s.DEPTH.player);
             w.add([pic]);
+            for (const h of seat.hide ?? []) h.setAlpha(0);
             this.readingPic = pic;
             const play = async (frames, fps = 9) => {
                 for (const i of frames) {
-                    pic.setFrame(`${name}-${i}`);
+                    pic.setFrame(frame(i));
                     await w.wait(1000 / fps);
                 }
             };
@@ -249,14 +255,18 @@ export class Library {
                 }
             }
             s.alertOver = 0;
-            await play([...SIT].reverse(), 11);
+            await play(C ? C.up : [...SIT].reverse(), C ? 9 : 11);
+            for (const h of seat.hide ?? []) h.setAlpha(1);
             pic.destroy();
             this.readingPic = null;
             p.setVisible(true);
             p.y = y;
             p.body.enable = true;
             p.body.reset(p.x, y);
-            if (!bed) s.pose('front');
+            // (The hammock's getting up ends on her standing frame, facing aft; her idles wait their first while, as after
+            // a walk, or one began at once in place of the clip's last frame.)
+            if (C) { s.pose('stand'); s.idle = null; s.idleAt = s.time.now + IDLE.firstMs; }
+            else if (!bed) s.pose('front');
             s.stillSince = s.time.now + 4000;       // (on the bed: no bounce right after)
             this.reading = false;
         });

@@ -6017,6 +6017,37 @@ def scenario_eaters(b):
     return ok
 
 
+def scenario_region7__hammock(b):
+    """The crew's hammock at the boat walkway's forward end (part 11's row H; the user, 2026-12-06): E at it, she gets in
+    (from anywhere along it she runs to her place; its own clip, the world's empty hammock hidden while hers shows it) and the books she carries are in the row; E reads
+    one (its page); Esc gets her out, on her own standing frame where she got in, facing aft, the hammock back."""
+    S, L = "window.__ship", "window.__ship.world.library"
+    b.open("?reset&play&cards=all&books=3")
+    h = js(b, f"(t => ({{ x: t.x, y: t.y }}))({S}.world.things.find(t => t.id === 'src_hammock_7'))")
+    b.teleport(h["x"] + 60, h["y"], "promenade")         # (its aft part: E anywhere along it, she runs to her place)
+    wait(0.5)
+    b.tap("e")
+    wait_js(b, f"!!{L}.choosing", 5)
+    pic = js(b, f"[{L}.readingPic.texture.key, {L}.readingPic.frame.name, {S}.player.visible, "
+                f"{S}.world.things.find(t => t.id === 'src_hammock_7').items[0].alpha]")
+    sit = js(b, "window.__ship.cache.json.get('hammock-meta').sit")
+    ok = check(pic == ["hammock-clips", sit[-1], False, 0] and js(b, f"JSON.stringify({L}.choosing.books)") == "[3]",
+               "E at the hammock: she gets in (its own clip, the world's hammock hidden), her book in the row", pic)
+    b.tap("e")
+    wait_js(b, f"!{L}.choosing && {S}.uiLayer.list.some(o => o.texture && o.texture.key === 'page-3')", 4)
+    wait(0.6)
+    ok &= check(True, "E: she opens it, its first page shows")
+    b.tap("e")
+    wait_js(b, f"!!{L}.choosing", 4)
+    b.tap("escape")
+    wait_js(b, f"!{L}.reading && {S}.mode === 'play'", 4)
+    st = js(b, f"[{S}.player.x, {S}.player.visible, {S}.player.flipX, {S}.player.frame.name, "
+               f"{S}.world.things.find(t => t.id === 'src_hammock_7').items[0].alpha]")
+    ok &= check(st[1:] == [True, False, 0, 1] and abs(st[0] - (h["x"] - 14)) <= 1,
+                "Esc: she gets out, standing at the hammock's middle where she got in, facing aft, the hammock back", st)
+    return ok
+
+
 def scenario_region7__mask(b):
     """His sleep mask (§4 2.1, thing 14; deck 10's first balcony, the plan's §7f P3): not there before the table scene;
     after it, on the slats of deck 12's long lounger set on that balcony (the user's placing), and E takes it. The

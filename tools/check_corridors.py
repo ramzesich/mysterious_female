@@ -280,7 +280,7 @@ for r in w["rooms"]:
             cp = bool(r.get("checkpoint"))
             places.append(Place(deck_of(door["outY"]), metres(door["outX"]), 2.0 if cp else 1.5, "room:" + r["id"],
                                 "a room's door, a checkpoint" if cp else "a room's door", ""))
-E_KINDS = {"quirk": "something E acts on", "source": "a thing to take up", "delivery": "a delivery's door", "slot": "a photo's slot",
+E_KINDS = {"hammock": "the walkway's hammock (she reads there)", "quirk": "something E acts on", "source": "a thing to take up", "delivery": "a delivery's door", "slot": "a photo's slot",
            "jackpot": "the jackpot machine", "shelf": "the Library's shelf", "lookout": "a look-out", "porthole": "a porthole",
            "opendoor": "a door to open", "knitter": "the knitter", "deskflags": "the desk's flags", "item": "a thing to find (its close-up)"}
 for e in w["ents"]:

@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CORKS, PIANIST, TARPS)
+from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CORKS, PIANIST, TARPS, HAMMOCKS)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -399,6 +399,10 @@ def build_world():
     for tid, tp in TARPS.items():
         ents.append(dict(kind="tarp", id=tid, x=round(B.exact_x(tp["at"])), y=B.floor_y(7), route=OUTSIDE,
                          left=round(B.exact_x(tp["at"])) - 100, rest=tp["rest"]))
+    # (The boat walkway's hammock, row H, src/world/hammock.js: `x` the recess's forward edge, `ceiling` its ceiling, the
+    # underside of deck 8 where the boats' davits hang, 16 px under deck 8's floor.)
+    for hid, hp in HAMMOCKS.items():
+        ents.append(dict(kind="hammock", id=hid, x=B.x_of(hp["edge"]), y=B.floor_y(7), ceiling=B.floor_y(8) + 16, route=OUTSIDE))
     # (Deck 7's stage tech on his ladder at the Stardust balcony's lamp, row 93, src/world/movers.js `LampSparker`.)
     for lid, lp in LAMPS.items():
         y = B.floor_y(lp["deck"])

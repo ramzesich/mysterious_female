@@ -8219,3 +8219,10 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - BY skipped (the user: she cannot crawl there). The first lifeboat, the rescue boat and the column between them 3 m aft
   (the user's choice of three), leaving 100 to 103.8 m open for the hammock. The walkway's climb to deck 8 only at its
   aft column under deck 8's partition (the user, CS: from the others she climbed over nothing). Approved.
+
+## 2026-12-06: the crew's hammock (part 11, row H)
+
+- At the walkway's forward end: striped canvas (CY) tied inside behind the hull's outer wall and on a ceiling strap
+  (CW); E along it, she gets in and reads as at the armchairs, her pose the user's own touched picture (DG); getting in
+  and out are clips of their own, no reading sway (the user: no other place has one). `Library.read()` takes a seat's
+  own clips. 18 generations. Approved.
