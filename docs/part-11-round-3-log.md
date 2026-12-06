@@ -2575,3 +2575,8 @@ generated 2 px absorbed in the first and last moves); an idle began at once afte
 first while). At E her picture and the clip's first frame are the same px, and the clip's last and her standing frame.
 From deck 6's promenade under it E does nothing. `region7.hammock` (new), `region2`, `region5`, `region7`,
 `highlight`, `boot` pass; `check_overlaps` 0. "Approved". 18 generations.
+
+### Merged with main (2026-12-06, the user's word: "Let's update from the latest main, then merge to main and push")
+
+Main had nothing new since 5c67f8fc; main fast-forwarded to `fill-ship` (ccabc90f), both pushed: H (the boats moved, the
+walkway's climb at its aft column only, the hammock) is on main.
