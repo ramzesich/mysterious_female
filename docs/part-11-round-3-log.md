@@ -2516,3 +2516,14 @@ at both ends and on top; the jump over; the gust waiting), `boot`, `lang`, `regi
 `mishaps.stretches` pass; `check_overlaps` 0; `check_corridors` taught the tarp: the walkway 4 hits (3), longest gap
 38.8 m (62.8). Its layers from deck 7 inside, deck 6's promenade and the walkway (`r78_layers.py`). Pictures and scripts:
 `docs/part-11-round-3/deck7/r78_*.py` and their PNGs and GIFs. Not built: CK (the flap from aft), BY (asked next).
+
+### Merged with main (2026-12-06, the user's word: "carefully update from the latest main, and then merge our own changes back to main and push")
+
+Main's six commits (the Refinement session's jackpot, chip machine and its player, the galley's and the auction's crates)
+merged into `fill-ship` (8e52a3ee). Conflicts: CLAUDE.md's list of the user's Paint files (both: the ladder and
+`crates-by-hand.png`), world.js's imports (main took `Spill` out with the chip spills; ours adds `LampSparker`; main's
+`Jackpot`, `ChipMachine`, `CrateBreak`), the start places (both: `lamp7`, `tarp7` and `auction7`); the two maps rebuilt
+from the merged sources and checked as multisets: exactly the base, main's changes and ours. The tarp's sheets rebuilt
+against her new sheet: unchanged. `boot`, `lang`, `highlight`, `region2`, `region3`, `region6`, `region7` and their cases,
+`mishaps.tarp`, `mishaps.lamp`, `mishaps.stretches` pass; `check_overlaps` 0. Main fast-forwarded to `fill-ship`, both
+pushed: rows 93 and 78, the theatre's overlap allowance and the plaque wall's watercolour are on main.
