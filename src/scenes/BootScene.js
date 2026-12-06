@@ -37,6 +37,9 @@ export class BootScene extends Phaser.Scene {
         // (The Photo Gallery's cat photo, whole framed photos a frame: tools/build_cat_photo.py.)
         this.load.spritesheet('cat-photo', 'assets/ship/cat-photo.png', { frameWidth: 26, frameHeight: 25 });
         this.load.json('cat-photo', 'assets/ship/cat-photo.json');
+        // Her burnt gag at the coffee station (tools/build_coffee_burn.py; the frame's size is its json's `w`, `h`).
+        this.load.spritesheet('coffee-burn', 'assets/ship/coffee-burn.png', { frameWidth: 53, frameHeight: 63 });
+        this.load.json('coffee-burn', 'assets/ship/coffee-burn.json');
         this.load.image('auction-crates', 'assets/ship/auction-crates.png');   // (deck 7's auction crates: assets/source/things/tries/auction-crates/mend.py)   // (the galley's crate: assets/source/things/tries/crate-galley/make.py)
         // The funnel's top: the horn on its post, its cord, the engineer's toolbox (tools/build_funnel_top.py).
         for (const n of ['horn', 'cord-rope', 'cord-handle', 'toolbox', 'telescope']) this.load.image(`funnel-${n}`, `assets/ship/funnel-top/${n}.png`);

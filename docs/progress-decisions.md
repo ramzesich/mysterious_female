@@ -8390,3 +8390,17 @@ The user: "We're moving forward with the plan that the Design session added/exte
 - Next: the burnt gag (one clip of her with the cup: the coffee over the rim onto her hand, she jerks back, the cup falls
   and breaks, she shakes her hand and blows on her fingers), shown first.
 
+## 2026-12-06: the coffee's burnt gag (branch `refine`)
+
+- Made as agreed (`assets/source/her/coffee-burn/`, its README; 4 generations): PixMiniMax from the game's own frame of her
+  crouched with the cup, on a green copy of the spot. Of two tries s11 (s27's spill was red and read as blood). Fixed
+  before it was shown: the teal ground out by colour, the coffee orange to brown, her 63 px standing cut to her 59 from
+  her skirt's plain rows, her shoes on the floor row, the puddle carried on. The user: "Yes".
+- In the game (`tools/build_coffee_burn.py`, `coffeeOver` in src/world/coffee.js, `GAGS.coffeeBurn`, scenario 34's `gag`):
+  played as a thing's gag (`thingGag`), turned the way she faces; its first frame her exact frame in the game (the
+  generator's first had its colours redrawn); the mirrored side was 1 px off her own mirrored sprite, mended; "Ouch!"
+  over her head in every frame (`coffee-burn` in `HER_SHEETS`, its heads by frame).
+- The user: "Almost good. Add a little bit of smoke when she burns herself": puffs off her hand, its place per frame by
+  her skin's colours, drawn by rule; pale grey was lost on the sky and her blouse, a darker grey core shows. "Approved".
+- boot, mishaps, region8, lang, loads pass; sound alone.
+

@@ -172,7 +172,8 @@ export const SHRUG = { fps: 14, againMs: 2500, flashMs: 600, glow: 0.55, signRea
 // `none` no cup, under `full` a cup not full (the grey), to `over` a full one (the small orange section), past it the
 // overflow. `taps`: px of the station's two urns' taps from its middle (its picture's columns 18.5 and 32.5 of 49);
 // `meterAside`: the meter's middle from the tap, on the far side from her; the pouring's sound every `pourEveryMs`.
-export const COFFEE = { ms: 2600, none: 0.05, full: 0.8, over: 0.92, taps: [-6, 8], meterAside: 22, pourEveryMs: 520 };
+// `puffMs`, `puffLife`: her burnt gag's smoke off her hand, a puff every so often, each this long.
+export const COFFEE = { ms: 2600, none: 0.05, full: 0.8, over: 0.92, taps: [-6, 8], meterAside: 22, pourEveryMs: 520, puffMs: 120, puffLife: 900 };
 
 // Every hint of a new mechanic (`world.hint`; the user, 2026-12-06, "Hint popup refactor": "I want it to be blocking.
 // The screen is dimmed, the hint appears in the center of the screen on some plaque ... in order to continue, Esc, or B
@@ -865,9 +866,9 @@ export const MISHAP_SCENES = {
     '28': { word: 'bumped', react: 'reel', down: 'sit' },
     // Magnum's champagne cork on her (deck 7's fill, 88): "Bonk!", the built dizzy sit.
     '33': { word: 'bonk', react: 'reel', down: 'sit' },
-    // The coffee overflowing (the user, 2026-12-06): "she drops the cup, it shatters, she is burnt gag, respawn". Until the
-    // burnt gag is made, her start and off (no `down`).
-    '34': { word: 'bonked', react: 'hit' },
+    // The coffee overflowing (the user, 2026-12-06): "she drops the cup, it shatters, she is burnt gag, respawn": her burnt
+    // gag, `GAGS.coffeeBurn`, played by src/world/coffee.js.
+    '34': { word: 'bonked', react: 'hit', gag: 'coffeeBurn' },
 };
 
 // Her gags with a thing (§1.6): whichever side it hit her on, she rides it off (the user,
@@ -968,6 +969,9 @@ export const GAGS = {
     // The towel stack (18): its own clips with her in them, played by the stack (`TowelStack.ride` in
     // src/world/movers.js, the ship scene's `thingGag`): buried, then her head up in a towel turban, a
     // towel swan on it; `holdMs` after, her checkpoint.
+    // Her burnt gag at the coffee station (34; tools/build_coffee_burn.py): played by the station itself (`thingGag`), its
+    // last frame held `holdMs` before her checkpoint.
+    coffeeBurn: { holdMs: 500 },
     towels: { holdMs: 1400, sounds: { 'towels-bury': { 6: 'towelFlump' }, ...onClips(['towels-run0', 'towels-run2', 'towels-run4', 'towels-run6'], { 7: 'towelFlump' }) } },
     // Step 4a's first gags, each the thing's own clip with her (`gags` sheet, tools/build_gags.py),
     // played by the thing (`thingGag`). The door (13a): slammed flat on the wall, she slides down. The

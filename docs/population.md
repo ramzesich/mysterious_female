@@ -294,7 +294,7 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | The crossing gulls | the finale | 22 | the parasol inside out, she drops; with one, it takes it | `gull`, `parasolShut` | `finale`, `mishaps.gulls` |
 | "Do Not Disturb" doors (`haz_dnd_*`) | 8 to 10 | 23 | hands over her eyes, she tiptoes off | `knock`, `door`, `oh`, `tiptoe` | `region4`, `pocket` |
 | The occupied balconies (`haz_sunbather`, `haz_breakfast`), seen from the rail since 2026-11-25: she goes back and the gag is hers on her own balcony | 8, 10 | 24 | as 23, to the partition | `hey`, `tiptoe` | `region7`, `mishaps.balcony` |
-| The Great Outdoors' coffee station (`src_coffee`, `MISHAPS.coffee`, 2026-12-06): E held past the meter's orange, it overflows; the cup falls and breaks | 11 | 34 | none yet: her start and off ("Ouch!"); the burnt gag to come (the user: "she drops the cup, it shatters, she is burnt gag, respawn") | `pour`, `crash` | `docs/coffee/pour_check.py` |
+| The Great Outdoors' coffee station (`src_coffee`, `MISHAPS.coffee`, 2026-12-06): E held past the meter's orange, it overflows; the cup falls and breaks | 11 | 34 | her burnt gag, the station's own (`thingGag`; tools/build_coffee_burn.py): the coffee over the rim, she jerks back, the cup falls and breaks, she shakes her hand and blows on her fingers, a little smoke off her hand ("Ouch!") | `pour`, `crash` | `docs/coffee/pour_check.py`, `docs/coffee/burn_record.py` |
 
 ## 3. The decks, bow to stern
 

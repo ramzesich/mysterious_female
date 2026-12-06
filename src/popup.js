@@ -25,7 +25,7 @@ const INK = { speech: '#2e222f', thought: '#2e222f', shout: '#ae2334', plate: '#
 // What a popup's text says in pictures (the old emoji), and what is no picture at all.
 const EMOJI = { '🔒': 'padlock', '🪜': 'ladder', '✋': 'hand', '💧': 'drop', '❄': 'snow' };
 const DROPPED = new Set(['🚧']);
-const HER_SHEETS = ['her', 'her-towel', 'her-cat', 'her-mishaps', 'gags', 'towels', 'reading', 'drill'];
+const HER_SHEETS = ['her', 'her-towel', 'her-cat', 'her-mishaps', 'gags', 'towels', 'reading', 'drill', 'coffee-burn'];
 
 export class Popups {
     constructor(scene) {
@@ -36,6 +36,8 @@ export class Popups {
         this.heads.reading = scene.cache.json.get('reading-meta')?.heads ?? {};
         // And her gag under the drill's boat (tools/build_drill.py), by frame.
         this.heads.drill = scene.cache.json.get('drill-meta')?.heads ?? {};
+        // And her burnt gag at the coffee station (tools/build_coffee_burn.py), by frame.
+        this.heads['coffee-burn'] = Object.fromEntries((scene.cache.json.get('coffee-burn')?.heads ?? []).map((h, i) => [i, h]));
         this.list = [];
         this.pixels = {};
         scene.events.on('postupdate', this.update, this);

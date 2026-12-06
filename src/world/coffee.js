@@ -84,38 +84,72 @@ export const coffee = {
         q.resolve(q.k < COFFEE.none ? 'none' : q.k < COFFEE.full ? 'short' : 'full');
     },
 
-    // Past the orange: the cup goes from her hands to the floor and breaks, a little coffee spilt; and her hit.
-    async coffeeOver(q) {
-        const s = this.scene, w = this.world, her = s.player, cup = w.carryBox.items[0];
-        const img = s.add.image(cup.x, cup.y, 'things', 'coffee-saucer').setOrigin(0.5, 1).setFlipX(cup.flipX).setDepth(her.depth + 0.002);
-        w.add([img]);
+    // A puff of smoke at (x, y), rising and drifting a little back from the way she faces, growing and fading; drawn by rule
+    // (small soft circles, as the game's other smoke), over her.
+    coffeePuff(x, y, face) {
+        const s = this.scene, her = s.player, t0 = s.time.now, life = COFFEE.puffLife;
+        const drift = -face * Phaser.Math.FloatBetween(2, 5), rise = Phaser.Math.FloatBetween(11, 16);
+        const g = s.add.graphics().setDepth(her.depth + 0.02);
+        this.world.add([g]);
+        const draw = () => {
+            const u = (s.time.now - t0) / life;
+            g.clear();
+            if (u >= 1) {
+                s.events.off('postupdate', draw);
+                g.destroy();
+                return;
+            }
+            // (A darker grey core in it: pale alone, it was lost on the sky and her blouse.)
+            const px = x + drift * u + Math.sin(u * 6) * 0.8, py = y - rise * u, r = 1.5 + 2 * u, a = 0.85 * (1 - u * u);
+            g.fillStyle(0xd9dee2, a).fillCircle(px, py, r);
+            g.fillStyle(0x8f9aa3, a * 0.75).fillCircle(px - 0.5, py + 0.5, r * 0.6);
+        };
+        s.events.on('postupdate', draw);
+    },
+
+    // Past the orange: her burnt gag (tools/build_coffee_burn.py: the coffee over the rim onto her hands, she jerks back,
+    // the cup falls and breaks, she shakes her hand and blows on her fingers), played as a thing's gag (the ship scene's
+    // `thingGag`: she hidden, the clip where she crouched, turned the way she faces; then her checkpoint).
+    coffeeOver(q) {
+        const s = this.scene, w = this.world, her = s.player, M = s.cache.json.get('coffee-burn');
         w.carryBox.crouchHold = null;
         w.carryBox.drop();
         w.refresh();
         this.pour = null;
-        await w.tween({ targets: img, y: q.floor, angle: q.side * 40, duration: 170, ease: 'Quad.easeIn' });
-        img.destroy();
-        sfx.at(img.x, q.floor).crash();
-        // (Its pieces and the spilt coffee, drawn: a few white and navy bits flying out, a brown pool that fades.)
-        const g = s.add.graphics().setDepth(her.depth + 0.002);
+        const east = !her.flipX, px = Math.round(her.x);
+        // (Mirrored as her own sprite is: her column at +d east is at -1 - d west.)
+        const left = east ? px - M.mid + M.x0 : px - (M.w - (M.mid - M.x0));
+        const g = s.add.sprite(left, q.floor - M.floor + M.y0, 'coffee-burn', 0).setOrigin(0, 0).setFlipX(!east).setDepth(her.depth);
         w.add([g]);
-        const bits = Array.from({ length: 7 }, (_, i) => ({ x: img.x, y: q.floor - 2, vx: (i - 3) * 16 + Phaser.Math.Between(-6, 6),
-            vy: -Phaser.Math.Between(30, 60), c: i % 3 === 2 ? 0x2e3a6b : 0xf4f4f8 }));
-        const t0 = s.time.now;
-        const draw = () => {
-            const t = (s.time.now - t0) / 1000;
-            g.clear();
-            g.fillStyle(0x5a3a22, Math.max(0, 1 - t / 1.4)).fillRect(Math.round(img.x) - 6, q.floor - 1, 13, 1);
-            for (const b of bits) {
-                const bx = b.x + b.vx * Math.min(t, 0.35), by = Math.min(q.floor - 1, b.y + b.vy * t + 220 * t * t);
-                g.fillStyle(b.c, 1).fillRect(Math.round(bx), Math.round(by), 1, 1);
-            }
-            if (t > 1.4) {
-                s.events.off('postupdate', draw);
-                g.destroy();
-            }
-        };
-        s.events.on('postupdate', draw);
-        s.scareContact(q.tap, 'coffee', { force: true });
+        sfx.at(q.tap, q.floor).pour();
+        s.gagEnd = null;
+        s.scareContact(q.tap, 'coffee', { force: true, ride: {
+            play: done => {
+                const t0 = s.time.now, ms = 1000 / M.fps;
+                let broke = false, puffAt = 0;
+                const step = () => {
+                    const k = Math.min(M.frames - 1, Math.floor((s.time.now - t0) / ms));
+                    if (g.frame.name !== k) g.setFrame(k);
+                    // (A little smoke off her burnt hand: the user, 2026-12-06. A puff from her hand in this frame, every
+                    // `COFFEE.puffMs` through the burn and her first shakes.)
+                    if (k >= M.smoke[0] && k <= M.smoke[1] && s.time.now >= puffAt) {
+                        puffAt = s.time.now + COFFEE.puffMs;
+                        const [hx, hy] = M.hands[k];
+                        this.coffeePuff(g.x + (east ? hx : M.w - 1 - hx) + 0.5, g.y + hy, east ? 1 : -1);
+                    }
+                    if (!broke && k >= M.breakAt) {
+                        broke = true;
+                        sfx.at(g.x, q.floor).crash();
+                    }
+                    if (s.time.now - t0 < M.frames * ms) return;
+                    s.events.off('postupdate', step);
+                    done();
+                };
+                s.events.on('postupdate', step);
+            },
+            show: () => g.destroy(),
+        } });
+        // (Nothing took her, a blink after a gull's take: no gag, the clip goes.)
+        if (!s.gagEnd) g.destroy();
     },
 };
