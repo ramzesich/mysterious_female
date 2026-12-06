@@ -167,7 +167,9 @@ export class Highlight {
             return { key: `door:${x}:${Math.round(p.y)}`, door: { x, y: p.y } };
         }
         if (s.route === 'inside') {
-            const b = s.bulkheads.find(b => !b.open && Math.abs(p.y - b.floor) <= 4 && Math.abs(p.x - b.x) <= 24);
+            // (Also from the top of deck 7's carton stopped against it, as ShipScene `useBulkheadDoor` asks: src/world/dolly.js `atDoor`.)
+            const b = s.bulkheads.find(b => !b.open && ((Math.abs(p.y - b.floor) <= 4 && Math.abs(p.x - b.x) <= 24)
+                || s.world.movers.some(m => m.atDoor?.(b))));
             if (b) return { key: `bulkhead:${b.id}`, bulkhead: b };
             const lift = s.liftAt(p.x, p.y);
             if (lift) return { key: `lift:${lift.lift.x}:${lift.i}`, lift: { x: lift.lift.x, y: lift.lift.floors[lift.i].y } };

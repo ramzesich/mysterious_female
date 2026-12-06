@@ -3687,6 +3687,87 @@ def scenario_region3__painting(b):
     return ok
 
 
+def scenario_region3__carton(b):
+    """Deck 7's duty-free carton on its cart (row 31, as the user had it after playing, 2026-12-06): in the shop's middle;
+    every hop onto it rolls it 2.5 m the way of the hop, slowing to a stop, she held standing where she lands (a key held
+    moves her not at all on it) until it has almost stopped; hopped onto again from behind, again and again, it rolls on,
+    until the shop's forward glass door stops it at its face; from its top there she opens that door by E; a hop on the
+    spot facing aft rolls it back, and riding over the basket she takes its tangerine; the carton is drawn in front of the
+    tangerine and behind her."""
+    S = "window.__ship"
+    M = f"{S}.world.movers.find(m => m.def?.id === 'haz_carton_7')"
+    b.open("?reset&play&at=carton7")
+    x, lo, hi, floor = b.eval(f"(m => [m.def.x, m.span.lo, m.span.hi, m.def.y])({M})")
+    cx = lambda: b.eval(f"Math.round({M}.x)")
+    on = lambda: b.eval(f"(m => m.on({S}.player))({M})")
+    R = 120                                 # (2.5 m)
+    ok = check(cx() == x and lo < exact_x(173) and hi > exact_x(185), "the carton stands in the shop's middle, its way door to door",
+               (cx(), x, lo, hi))
+    ok &= check(b.eval(f"(m => {S}.tangerines.filter(t => t.id === 'tan_7_tradewinds').every(t => t.sprite.depth < m.img.depth) && m.img.depth < {S}.player.depth)({M})"),
+                "drawn in front of the basket's tangerine and behind her")
+
+    def hop_on(key, run=88):
+        """From `run` px behind it, running with `key` held, a short hop onto it; the key let go over it, held again while
+        it rolls (it must not move her). The samples of her place on it and the scene's mode while it rolls."""
+        c = b.eval(f"{M}.x")
+        b.teleport(c + (run if key == "left" else -run), floor, "inside"); wait(0.3)
+        b.key(key, True)
+        end, jumped, gaps, modes = now() + 5, 0, [], []
+        while now() < end:
+            wait(1 / 60)
+            dx = b.eval(f"{S}.player.x - {M}.x")
+            if not jumped and abs(dx) <= 44:
+                b.key("space", True); jumped = now()
+            elif jumped and now() - jumped >= 0.08:
+                b.key("space", False)       # (a short hop, timed by the clock: her running jump is 103 px long)
+            if jumped and abs(dx) <= 8 and not gaps:
+                b.key(key, False)           # (over it: let go, as a player lands on it)
+            rolling, gap, mode = b.eval(f"(m => [m.rolling !== null, {S}.player.x - m.x, {S}.mode])({M})")   # (one look)
+            if rolling:
+                b.key(key, True)
+                gaps.append(round(gap, 1)); modes.append(mode)
+            elif gaps:
+                break
+        b.key(key, False); b.key("space", False)
+        return gaps, modes
+
+    # Hopped onto running forward: 2.5 m, held where she lands, free as it almost stops.
+    gaps, modes = hop_on("left")
+    held = [g for g, m in zip(gaps, modes) if m == "scripted"]
+    ok &= check(len(held) > 5 and max(held) - min(held) <= 0.5 and modes[0] == "scripted",
+                "held where she lands, the key held moving her not at all", (len(gaps), held[:2], held[-2:], modes[-3:]))
+    wait(0.3)
+    ok &= check(cx() == x - R and b.state()["mode"] == "play", "it rolled 2.5 m forward, she free", (cx(), x - R, b.state()))
+    # Again and again from behind it: it rolls on each time, until the forward door stops it.
+    for k in range(4):
+        before = cx()
+        hop_on("left"); wait(0.3)
+        ok &= check(cx() < before, f"hopped onto again ({k + 2}): it rolls on", (before, cx()))
+        if cx() == round(lo):
+            break
+    ok &= check(cx() == round(lo), "until the forward glass door stops it at its face", (cx(), lo))
+    # From its top there, E opens that door.
+    b.teleport(cx(), floor - b.eval(f"{M}.h"), "inside"); wait(0.4)
+    ok &= check(on(), "standing on it at the door", b.state())
+    door = "part-door-7-172"
+    ok &= check(f"bulkhead:{door}" in b.eval(f"JSON.stringify({S}.highlight.state())"), "there the door pulses",
+                b.eval(f"JSON.stringify({S}.highlight.state())"))
+    b.tap("e"); wait(0.3)
+    ok &= check(b.eval(f"{S}.bulkheads.find(d => d.id === '{door}').open"), "from its top, E opens the door", b.state())
+    # A hop on the spot facing aft: back 2.5 m; then over the basket, her taking its tangerine.
+    b.tap("right", 0.05); wait(0.3)
+    a0 = cx()
+    b.tap("space", 0.1)
+    ok &= check(wait_js(b, f"{M}.rolling !== null", 2) and wait_js(b, f"{M}.rolling === null", 4) and cx() == a0 + R,
+                "a hop on the spot facing aft: 2.5 m aft", (a0, cx()))
+    b.eval(f"(m => {{ m.x = m.img.x = m.zone.x = {round(exact_x(181.2))}; m.zone.body.updateFromGameObject(); }})({M})")
+    t0 = b.state()["tangerines"]
+    hop_on("right"); wait(0.3)
+    ok &= check(b.state()["tangerines"] == t0 + 1, "riding over the basket she took its tangerine", (cx(), b.state()))
+    print("errors:", b.eval("window.__errors || []"))
+    return ok
+
+
 def scenario_region3(b):
     """Region 3 (docs/build-plan.md, step 3): the theatre and deck 7 aft: the casino's chips, the
     jackpot, the drop onto the stage, near-catch 3 (the rival down the trap door, Bumbot up the fly

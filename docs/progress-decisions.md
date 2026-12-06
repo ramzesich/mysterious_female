@@ -8251,3 +8251,11 @@ The user: "We're moving forward with the plan that the Design session added/exte
   (CW); E along it, she gets in and reads as at the armchairs, her pose the user's own touched picture (DG); getting in
   and out are clips of their own, no reading sway (the user: no other place has one). `Library.read()` takes a seat's
   own clips. 18 generations. Approved.
+
+## 2026-12-06: the duty-free carton (part 11, row 31, deck 7)
+
+- Deck 7's step was not done (23, 31, 32, 50 missed); 31 built first. The plan's carton to hop became, after the user's
+  play, a ride: a wide carton on a wheeled cart (try E, widened) in Tradewinds' middle (180.5 m), every hop onto it rolls
+  it 2.5 m the way of the hop, she held standing on it until it almost stops; the shop's glass doors its only limits, and
+  from its top E opens the door. The shop laid out again: the shopper's group to the forward end (row 23 to be set with
+  the user). Drawn over the basket's tangerine. One line in `src/highlight.js` on the user's word. 30 generations. Approved.

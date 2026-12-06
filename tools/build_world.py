@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CORKS, PIANIST, TARPS, HAMMOCKS)
+from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CORKS, PIANIST, TARPS, HAMMOCKS, DOLLIES)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -403,6 +403,10 @@ def build_world():
     # underside of deck 8 where the boats' davits hang, 16 px under deck 8's floor.)
     for hid, hp in HAMMOCKS.items():
         ents.append(dict(kind="hammock", id=hid, x=B.x_of(hp["edge"]), y=B.floor_y(7), ceiling=B.floor_y(8) + 16, route=OUTSIDE))
+    # (Deck 7's duty-free carton on its cart, row 31, src/world/dolly.js `Dolly`: `x0`, `x1` its way, cut short at the doors.)
+    for did, dp in DOLLIES.items():
+        ents.append(dict(kind="dolly", id=did, x=round(B.exact_x(dp["at"])), y=B.floor_y(dp["deck"]), route="inside",
+                         x0=round(B.exact_x(dp["fore"])), x1=round(B.exact_x(dp["aft"])), frame=dp["frame"], roll=dp["roll"]))
     # (Deck 7's stage tech on his ladder at the Stardust balcony's lamp, row 93, src/world/movers.js `LampSparker`.)
     for lid, lp in LAMPS.items():
         y = B.floor_y(lp["deck"])

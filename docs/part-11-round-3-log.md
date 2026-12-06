@@ -2580,3 +2580,31 @@ From deck 6's promenade under it E does nothing. `region7.hammock` (new), `regio
 
 Main had nothing new since 5c67f8fc; main fast-forwarded to `fill-ship` (ccabc90f), both pushed: H (the boats moved, the
 walkway's climb at its aft column only, the hammock) is on main.
+
+### 31: the duty-free carton (2026-12-06, deck 7's step resumed)
+
+Deck 7 was not done: 23, 31, 32 and 50 had been missed when 78 and H were counted (the user: "Did we finish deck 7
+according with our plan?"); in the plan's order, 31 first. The spot (`deck7/r31_spot.py`): the plan's 183.1 m stood in
+front of the handbag stand. Of three layouts (`r31_layouts.py`): **DL** (the sunglasses, the basket with its tangerine,
+the handbags moved forward, the carton at 184.0 m by the chocolates). The shopper: left to row 23. Its look: "One big
+carton, on a low cart with wheels. When we hop on top of it, it slides a few meters in the direction of our hop"; three
+tries (A to C), "Try again. Make it wider somewhat", three more (D to F): **try E** (`assets/source/things/tries/duty-carton/`,
+its README has the jobs; 30 generations). The slide: **EB** (she rides, stays up, no mishap), **EF** (2.5 m a hop, it stays
+where it stops). Built as `Dolly` (`src/world/dolly.js`), a solid that carries her as the delivery robot does.
+
+After the user's play: "It works as I asked. But now I see that in the game it's not really a good mechanic": (1) wider
+and a bit higher: 44 x 23 px from its own plain columns and rows (`widen.py`, nothing resampled); (2) "When she jumps on top
+of it, she stops where she lands, the crate moves, and when the crate almost stopped, she can move again": held standing
+(the scene `scripted`, as the hammock's walk) until its speed is down to 15%. Then: (1) "The tangerine should be obscured
+by the carton, when we ride past it" (drawn over the tangerines, behind her; held, she still takes it: the carton looks at
+the pickups); (2) the carton to the shop's middle and the shopper to its forward end (`r31_layout2.py`), then "Swap these
+two" (the till and the carton): the shopper's group at the forward end as it stood (the perfume 173.0, she 173.8, the
+counter 174.6), the liquor 175.9, the shelves 177.3, the till 179.0, **the carton 180.5**, the sunglasses 181.6, the basket
+182.7, the handbags 183.8, the chocolates 185.0; (3) a roll to the doors was built and taken back: "not what I meant ...
+The ride stays as it was before the change. But then, if I jumped back over the crate, and jumped on it again, it didn't
+move. I just meant that any time we jump on it, it must move" (it had stood at its old fixed limit): the 2.5 m roll, its
+only limits the shop's glass doors at 172 and 186 m (`stopShort`), a bump there; (4) the shopper's part is row 23's. And
+"Make her be able to open the glass doors, when standing on the carton, when the carton is blocking her way to the door":
+`Dolly.atDoor`, asked by `useBulkheadDoor` and, on the user's yes, by `src/highlight.js` (the door pulses there).
+`region3.carton` (new, stepped and real time), `region3`, `highlight`, `boot` pass; `check_overlaps` 0; the measure no
+faults. `?at=carton7` (184.5 m). "Approved". 30 generations.

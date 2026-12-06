@@ -1115,6 +1115,7 @@ def build_objects():
     # 0.7 m aft of its reach, 1.7 m forward of the drill's boat.)
     # (The walkway's tarp, row 78 made over: 3.7 m forward of its flap's reach, she runs aft into it.)
     add(point("tarp7", "place", exact_x(132.5), floor_y(7), [prop("route", "promenade")]))
+    add(point("carton7", "place", exact_x(184.5), floor_y(7)))   # (row 31: Tradewinds' aft end, the duty-free carton 4 m forward)
     add(point("hammock7", "place", exact_x(103.0), floor_y(7), [prop("route", "promenade")]))   # (row H: the hammock, 1 m aft of her seat in it)
     add(point("drill7", "place", exact_x(184.3), floor_y(7), [prop("route", "promenade")]))
     # The walkway past the drill, a step forward of its last column (219.23 m: the climb to deck 8 aft), book 11 aft of it.
@@ -1778,14 +1779,19 @@ def build_objects():
     put(7, 170.6, "atm-bg")
     # Tradewinds duty-free: shelves of liquor and perfume, watches, chocolates, sunglasses, the till.
     decor("tradewinds-doorway", "doorway", exact_x(172), exact_x(172), deck=7, text="Tradewinds")
-    put(7, 173.6, "shop-shelves-bg")
-    put(7, 175.4, "liquor-shelf-bg")
-    put(7, 176.6, "perfume-display-bg")
-    put(7, 178.2, "jewellery-counter-bg")
-    put(7, 179.6, "till-bg")
-    put(7, 181.0, "sunglasses-stand-bg")
-    put(7, 182.2, "shop-basket-bg")
-    put(7, 183.6, "handbag-shelf-bg")
+    # (Laid out again for the duty-free carton on its cart in the shop's middle, 180.5 m, row 31, the user, 2026-12-06:
+    # "put the carton further to the middle, and move the lady further to the forward end of this shop. Things can just be
+    # swapped around", then the till and the carton swapped. The shopper's group (the perfume display, she at 173.8 m, the
+    # jewellery counter) at the forward end, as it stood; the rest spread aft. They were: the shelves 173.6, the liquor
+    # 175.4, the perfume 176.6, the counter 178.2, the till 179.6, the sunglasses 181.0, the basket 182.2, the handbags 183.6.)
+    put(7, 173.0, "perfume-display-bg")
+    put(7, 174.6, "jewellery-counter-bg")
+    put(7, 175.9, "liquor-shelf-bg")
+    put(7, 177.3, "shop-shelves-bg")
+    put(7, 179.0, "till-bg")
+    put(7, 181.6, "sunglasses-stand-bg")
+    put(7, 182.7, "shop-basket-bg")
+    put(7, 183.8, "handbag-shelf-bg")
     put(7, 185.0, "chocolates-bg")
     # The Arcade: night blue, cabinets, a claw machine, pinball.
     decor("arcade-doorway", "doorway", exact_x(186), exact_x(186), deck=7, text="Arcade")

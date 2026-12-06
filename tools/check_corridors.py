@@ -136,6 +136,9 @@ for e in w["ents"]:
     lane = (metres(e["x0"]), metres(e["x1"])) if isinstance(e.get("x0"), (int, float)) and isinstance(e.get("x1"), (int, float)) else (x, x)
     if k == "solid":            # her jump leaves the floor and comes down 1.1 m each side (measured: 103 px long)
         add(d, i, "S", "solid", f"a standing thing to hop ({e.get('frame')})", (x - 0.3, x + 0.3), span=(x - 1.1, x + 1.1), e=e)
+    elif k == "dolly":          # (row 31: a cart she hops onto and rides to the shop's door at either end)
+        lo, hi = metres(e["x0"]) + 1.5, metres(e["x1"]) - 1.5
+        add(d, i, "S", "solid", f"a cart she rides when hopped onto ({e.get('frame')})", (lo - 0.33, hi + 0.33), span=(lo - 1.1, hi + 1.1), e=e)
     elif k == "trays":
         add(d, i, "H", "trays", "a skateboard (a ride)" if e.get("base") else "a lot of plates or trays", lane, ride=RIDE, e=e)
     # Deck 4's fill (part 11's third round, step 3b): the rail of uniforms, a wade; the pillow fight between two doorways;
@@ -527,7 +530,7 @@ def print_free():
 def print_decks(every):
     reward = {"tangerine", "item", "slot", "quirk", "jackpot", "keep", "dog"}     # (the dog's: its owner's tennis ball)
     beat = {"swingdoor", "sprinkler", "trays", "dnd", "spill", "wet", "queue", "darter", "stack", "gull", "foodgull", "robot",
-            "light", "low", "breakable", "rounds", "opendoor", "push", "solid", "roller", "fetcher", "skimmer", "climb",
+            "light", "low", "breakable", "rounds", "opendoor", "push", "solid", "dolly", "roller", "fetcher", "skimmer", "climb",
             "source", "cat", "checkpoint"}
     limits = {"beat": 20, "reward": 30}
     rows = collections.defaultdict(list)            # deck -> [(m, class)]

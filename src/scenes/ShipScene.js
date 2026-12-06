@@ -1440,10 +1440,11 @@ export class ShipScene extends Phaser.Scene {
         this.setBulkheadOpen(b, true);
     }
 
-    // E at a wall's shut door: it opens.
+    // E at a wall's shut door: it opens. (Also from the top of deck 7's carton stopped against it: src/world/dolly.js `atDoor`.)
     useBulkheadDoor() {
         const p = this.player;
-        const b = this.bulkheads.find(b => !b.open && Math.abs(p.y - b.floor) <= 4 && Math.abs(p.x - b.x) <= 24);
+        const b = this.bulkheads.find(b => !b.open && ((Math.abs(p.y - b.floor) <= 4 && Math.abs(p.x - b.x) <= 24)
+            || this.world.movers.some(m => m.atDoor?.(b))));
         if (!b || this.route !== 'inside') return false;
         // Its lock (§6.1): a card, a one-way door, a rope until something has happened.
         const res = this.progress.doorPasses(b, p.x < b.x ? -1 : 1);

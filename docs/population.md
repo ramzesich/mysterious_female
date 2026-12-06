@@ -108,7 +108,7 @@ three in her crew cabin's bowl, 56. Every press of D costs one: GAME_DESIGN.md ย
 | 6 | 26 | `tan_6_high` | The fire-hose cabinet's top, reached from the delivery robot's roof | 1 |
 | 6 | 142 | `tan_6_windjammer` | The Windjammer's bar | 1 |
 | 7 | 160 | `tan_7_jackpot` | The jackpot machine (`sec_jackpot`): out of its tray onto the carpet ahead of her (2026-12-06) | 3 |
-| 7 | 180 | `tan_7_tradewinds` | A gift basket in Tradewinds | 1 |
+| 7 | 182.7 | `tan_7_tradewinds` | A gift basket in Tradewinds (moved with the basket for row 31, 2026-12-06) | 1 |
 | 8 | 41.4 | `tan_8_8206` | On cabin 8206's desk, right of the phone (the welcome basket: prop B, ยง7d); still there on the day after if not picked up (the user, 2026-11-22) | 2 |
 | 8 | 246 | `tan_8_aft` | A room-service tray on its stand, deck 8 aft | 1 |
 | 8 (out) | 100 | `tan_8_balc_fwd` | A balcony table | 1 |
@@ -540,7 +540,7 @@ she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build
 | 153 | `sec_jackpot` | The jackpot machine (the pair under the MONEY JACKPOT sign, its right one) | E once: she pulls its lever from its side, its reels stop on three tangerines, lights and bells, `tan_7_jackpot` out of its tray (refinement 16, 2026-12-06; src/world/jackpot.js) | Its pulse (its glint taken off, 2026-12-06) |
 | 166-171 | `amb_tables` | The croupier and two players at roulette and blackjack (at roulette since 2026-12-06 a new lady, `roulettelady`: the casino lady plays the chip machine) | `static` | Characters |
 
-**Tradewinds 172-186.** `tan_7_tradewinds` at 180 in a gift basket; `amb_shopper`.
+**Tradewinds 172-186.** `tan_7_tradewinds` at 182.7 in a gift basket; `amb_shopper` at 173.8, between the perfume display and the jewellery counter at the shop's forward end; **`haz_carton_7`**, the duty-free carton on its wheeled cart at 180.5 (row 31, 2026-12-06): every hop onto it rolls it 2.5 m the way of the hop, she held standing on it until it almost stops; the glass doors at 172 and 186 its only limits, where from its top E opens the door (laid out again for it: the perfume 173.0, the counter 174.6, the liquor 175.9, the shelves 177.3, the till 179.0, the sunglasses 181.6, the basket 182.7, the handbags 183.8, the chocolates 185.0).
 
 **The Arcade 186-194.** Decor (the claw machine); `amb_teen`; `cp_7_aft` at 189.15 (since 2026-11-26).
 

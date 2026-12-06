@@ -192,7 +192,7 @@ TANGERINES = {
     # (Three, the user, 2026-12-06, refinement 16: out of the jackpot machine's tray and rolled forward onto the carpet in
     # front of the pair, 1 px forward to 17 px aft of its middle; she pulls from 39 px aft, none under her.)
     "tan_7_jackpot": (7, 153.24, 3, 0, "jackpot"),
-    "tan_7_tradewinds": (7, 182.21, 1, 20, None),
+    "tan_7_tradewinds": (7, 182.71, 1, 20, None),   # (in the shop's basket, moved with it for the carton, row 31's layout)
     # (Cabin 8206's two on its desk's top, 40 px up (tools/draw_cabin.py), right of the phone and the daily
     # programme: at 104 and 33 px they hung 7 px low in front of its edge, one over the phone; the user, 2026-11-22.)
     "tan_8_8206": ("cabin", 118, 2, 40, None),
@@ -653,7 +653,7 @@ PEOPLE = {
     # (The casino lady plays the chip machine since 2026-12-06 (src/world/chips.js); a new lady in her seat, the user's B.)
     "amb_player_lady": dict(at=(7, 157.29), who="roulettelady", face=1, layer="back"),
     "amb_player_cowboy": dict(at=(7, 162.4), who="cowboy", pose="back", layer="back"),
-    "amb_shopper": dict(hear="♥", at=(7, 177.4), who="shopper", face=1, idle="idle", layer="back"),
+    "amb_shopper": dict(hear="♥", at=(7, 173.8), who="shopper", face=1, idle="idle", layer="back"),
     "amb_teen": dict(at=(7, 187.39), who="teen", pose="back", layer="back"),
     "amb_balcony_1": dict(at=(7, 219.4), who="aud_girl", face=1, layer="back"),
     "amb_balcony_2": dict(hear="♥", at=(7, 231.76), who="aud_granny", face=1, layer="back"),
@@ -1252,6 +1252,16 @@ TARPS = {"haz_tarp_7": dict(at=138.6, rest=2.0)}
 # The crew's hammock at the boat walkway's forward end (row H; the user, 2026-12-06: CY, CW, DC, DE, DG): placed from the
 # recess's forward edge (`PROMENADE["span"][0]`), src/world/hammock.js, tools/build_hammock.py.
 HAMMOCKS = {"src_hammock_7": dict(edge=100)}
+# Deck 7's duty-free carton on its cart in Tradewinds (row 31; the user, 2026-12-06: the layout DL, the look try E,
+# "When we hop on top of it, it slides a few meters in the direction of our hop", EB, EF): she hops onto it and it rolls
+# about `roll` m the way of her hop, slowing to a stop, with her riding on its top; it stays where it stops and rolls
+# again on her next hop; its middle never past `fore` m forward (short of the perfume's puff, row 23, from 180.4 m) or
+# `aft` m aft (short of the Arcade's doorway at 186 m). A thing to hop; no hit. src/world/dolly.js `Dolly`.
+# (After the user's play, 2026-12-06: made wider and higher, 44 x 23 px, `tries/duty-carton/widen.py`; she is held where she
+# lands while it rolls; every hop rolls it, `roll` m, its only limits the shop's glass doors at 172 and 186 m (`fore`, `aft`
+# past them: it stops short of the door's face, ShipScene `stopShort`), where she opens the door by E from its top; in the
+# shop's middle, the shopper moved to its forward end. How it meets the shopper is settled with row 23.)
+DOLLIES = {"haz_carton_7": dict(deck=7, at=180.5, fore=171.0, aft=187.0, frame="thing:duty-carton", roll=2.5)}
 LAMPS = {"haz_lamp_7": dict(deck=7, seat=227.0, left=-50, lamp=50, lens=20, zone=14, tell=0.8, burst=1.2, period=3.5, offset=0.0)}
 SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.27, z=(188.3, 190.2), tell=0.8, burst=1.2,
                                 period=3.5, offset=0, clear=(188.0, 189.7))}

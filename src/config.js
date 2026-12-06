@@ -1190,6 +1190,10 @@ export const DOORJET = {
 // `full`) as her front reaches its reach; while she runs aft at it on the floor within `near` px forward of its reach it
 // starts no round of its own (it waits for her, so that her run always meets it; standing and watching, it flaps on); and
 // while she runs at it, it flutters on rather than settle (the flutter loops by itself).
+// Deck 7's duty-free carton on its cart (row 31, src/world/dolly.js): hopped onto, it rolls its data's `roll` m the way
+// of her hop in `secs` s, slowing evenly to a stop (or to the shop's door); its wheels' sound every `click` px rolled. She
+// is held standing where she lands until its speed is down to `free` of its start (the user, 2026-12-06).
+export const DOLLY = { secs: 1.1, click: 22, minVx: 20, free: 0.15 };
 export const TARP = { fps: 10, flutters: 2, out: [5, 24], gagFps: 12, front: 17, hit: 3, lands: 9, stack: [102, 250, 44], lull: 0.3, full: 7, near: 900 };
 
 export const CORK = {
