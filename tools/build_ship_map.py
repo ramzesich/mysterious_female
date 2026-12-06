@@ -1784,8 +1784,10 @@ def build_objects():
     # swapped around", then the till and the carton swapped. The shopper's group (the perfume display, she at 173.8 m, the
     # jewellery counter) at the forward end, as it stood; the rest spread aft. They were: the shelves 173.6, the liquor
     # 175.4, the perfume 176.6, the counter 178.2, the till 179.6, the sunglasses 181.0, the basket 182.2, the handbags 183.6.)
-    put(7, 173.0, "perfume-display-bg")
-    put(7, 174.6, "jewellery-counter-bg")
+    # (Row 23, the user, 2026-12-06: "swap the two props around her": the jewellery counter forward of her, the perfume
+    # display aft, the way she faces.)
+    put(7, 173.0, "jewellery-counter-bg")
+    put(7, 174.6, "perfume-display-bg")
     put(7, 175.9, "liquor-shelf-bg")
     put(7, 177.3, "shop-shelves-bg")
     put(7, 179.0, "till-bg")
