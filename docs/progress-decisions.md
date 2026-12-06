@@ -8357,6 +8357,6 @@ The user: "We're moving forward with the plan that the Design session added/exte
   (`world.glyph`): `world.hint` is the plate's.
 - Then the user: "Drop the separate 'E to interact' hint. Let's add this as a line to the first hint": one plate as
   the intro hands her over, the move hint and E's line under it ("X to interact" with the controller). Approved.
-- `docs/intro.md` (the user's) still says "The first time she walks past her door, a popup says 'E to interact'": left
-  for the user.
+- `docs/intro.md` (the user's own document) updated on their word ("Update the docs/intro as well"): the two popups'
+  lines became the one plate's.
 

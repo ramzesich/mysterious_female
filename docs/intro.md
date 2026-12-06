@@ -27,8 +27,7 @@ The camera moves right and the ship comes into view from the right. When the shi
 The camera stops there at the usual gameplay scale, on the door with the sign "CREW" over it: her crew cabin's door.
 The door opens and Bumbusik walks out of it, a few steps to the left (a walk, not a run), and stops. She straightens her name badge, then turns to go on to the left.
 The controls are given to the player and the game starts. The HUD is empty at first: each count shows up with its first find.
-A popup over her says how to move and jump ("← and → to move, Space to jump", or the controller's buttons when she plays with a controller), for three seconds.
-The first time she walks past her door, a popup says "E to interact".
+A moment later the screen dims and a plate in its middle says how to move and jump, and under it what E is for ("← and → to move, Space to jump" and "E to interact", or the controller's buttons when she plays with a controller), with "Esc to continue" (or "B to continue") smaller at its bottom. The game waits until Esc or B is pressed.
 
 A game already under way gets the same welcome screen and the same sky, sea and ship, a little quicker; then the camera closes in on wherever she is and fades over to the game.
 Esc ends the intro at once.
