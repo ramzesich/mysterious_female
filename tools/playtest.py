@@ -3242,7 +3242,7 @@ def scenario_region2(b):
     b.shot("region2-photo")
     b.tap("e")
     wait(0.6)
-    ok &= check(b.state()["mode"] == "play" and "slot_lifeboat" in save_list(b, "seen"), "and closes on a key", b.state())
+    ok &= check(b.state()["mode"] == "play" and "pic_lifeboat" in save_list(b, "seen"), "and closes on a key", b.state())
     b.teleport(boat["doors"][0]["x"], boat["floor"], "lifeboat")
     b.key("up", True)
     out = wait_js(b, "window.__ship.route === 'promenade'", 5)
@@ -5262,7 +5262,7 @@ def scenario_region6(b):
     b.shot("region6-table")
     ok &= check(wait_flag(b, "table", 12), "E with it: she sits down with him, and they eat looking at the wake", flags(b))
     ok &= check(js(b, f"{S}.save.books['1']") == "held", "he gives her the first book, Atomic Habits")
-    ok &= check(js(b, f"{thing('slot_cucina')}.items[0].visible"), "their photo is on La Cucina's wall now")
+    ok &= check(js(b, f"{thing('pic_cucina')}.items[0].visible"), "their photo is on La Cucina's wall now")
     b.shot("region6-picture")
     # Every perfect cone while he is at his table: they sit down together again; his book only the first time.
     wait_js(b, f"{S}.mode === 'play'", 10)
@@ -5702,7 +5702,7 @@ def scenario_region7(b):
     ok &= check(scared(b, "Whoops", 2.5), "a tray far from its door: ridden off as well", (b.state(), alert(b)))
     ok &= check(wait_js(b, "window.__ship.mode === 'play'", 8), "and back at a checkpoint", b.state())
     # The first balcony of all: the painting on its easel.
-    sl = js(b, f"(t => ({{ x: t.x, y: t.y }}))({W}.things.find(t => t.id === 'slot_balcony'))")
+    sl = js(b, f"(t => ({{ x: t.x, y: t.y }}))({W}.things.find(t => t.id === 'pic_balcony'))")
     b.teleport(sl["x"], D8, "promenade")
     wait(0.3)
     b.shot("region7-slot")
@@ -5711,7 +5711,7 @@ def scenario_region7(b):
     ok &= check(b.state()["mode"] == "scripted", "the photo on deck 8's first balcony opens", b.state())
     b.tap("e")
     wait(0.6)
-    ok &= check(b.state()["mode"] == "play" and "slot_balcony" in save_list(b, "seen"), "and closes on a key", b.state())
+    ok &= check(b.state()["mode"] == "play" and "pic_balcony" in save_list(b, "seen"), "and closes on a key", b.state())
     # Down to the boat walkway, and up its column again (only the aft one, under deck 8's partition, is climbed: the
     # user, 2026-12-06).
     col_x = exact_x(219.23)
@@ -6976,7 +6976,7 @@ def scenario_region9(b):
     wait(1.0)
     b.shot("region9-nook")
     ok &= check(route(b) == "nook", "E in the doorway: the reading nook", route(b))
-    ok &= check(b.eval(f"!!{W}.things.find(t => t.id === 'slot_nook')"), "a frame on its wall")
+    ok &= check(b.eval(f"!!{W}.things.find(t => t.id === 'pic_nook')"), "a frame on its wall")
     # Its armchair: all fourteen to read again (the user, 2026-11-22).
     chair = b.eval(f"(t => t && [t.x, t.y])({W}.things.find(t => t.id === 'chair_nook'))")
     b.teleport(chair[0], chair[1], "nook")

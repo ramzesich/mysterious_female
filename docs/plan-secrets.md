@@ -2,7 +2,7 @@
 
 **All done, 2026-12-06:** every row below, each approved in the game, merged to `main`. Left outside this plan: the
 Chapel's ceremony itself, checked by plan-the-rest's row 94 (the user's word); `docs/after-states.md` ("when the
-secrets are dealt with"); the pictures' rename (`PICTURES`, `pic_`, below), on the user's word.
+secrets are dealt with"); the pictures' rename (`PICTURES`, `pic_`, below), done the same day.
 
 **When:** after the win screen and the game's ending mechanics and logic are done (the user: "We'll do those when we're
 done with the ending screen and the game ending mechanics/logics").
@@ -40,4 +40,4 @@ refinement changes are updated with it.
 
 - The horn's cord, cabin 8206's desk and Bumbot's bed had `sec_` ids though none is a secret: renamed `horn_cord`,
   `desk`, `bed` (the user, 2026-12-05). Only the eighteen secrets carry `sec_`.
-- **The pictures' names, to do when the user says so** (2026-12-06: "Ok, let's do it, but not now. I will tell you when"): `slot_` is misleading (the user). The pictures counted by an explicit list, `PICTURES` in src/config.js, as `SECRETS` are (the win screen's "Pictures found" and its total, `src/world/finale.js`, `tools/build_world.py`, now count ids that start with `slot_`); the prefix `slot_` renamed `pic_` and the kind `slot` `picture` (about 100 references in some 20 files, eight files in `assets/ship/photos/`; the old logs left as written). The fill session's next merge takes the new names (its `slot_plaque`, row 90).
+- **The pictures' names, done 2026-12-06** (the user: "let's ... work on the renames"; agreed earlier that day: "Ok, let's do it, but not now. I will tell you when"): `slot_` is misleading (the user). The pictures counted by an explicit list, `PICTURES` in src/config.js, as `SECRETS` are (the win screen's "Pictures found" and its total, `src/world/finale.js`, `tools/build_world.py`, now count ids that start with `slot_`); the prefix `slot_` renamed `pic_` and the kind `slot` `picture` (about 100 references in some 20 files, eight files in `assets/ship/photos/`; the old logs left as written). The fill session's next merge takes the new names (its `pic_plaque`, row 90).

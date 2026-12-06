@@ -176,7 +176,7 @@ export class BootScene extends Phaser.Scene {
         this.load.json('bed-arrangement', 'assets/ship/bed/arrangement.json');
         // The photo slots' pictures (§6.1.11; E at a slot's frame opens its picture over the screen: world.js's `slot`):
         // the reading nook's, her armchair at home (the user's photo, cut out, redrawn by PixelLab, recoloured to her greys).
-        for (const id of ['slot_nook', 'slot_cucina', 'slot_lifeboat', 'slot_sushi']) {
+        for (const id of ['pic_nook', 'pic_cucina', 'pic_lifeboat', 'pic_sushi']) {
             this.load.image(`photo-${id}`, `assets/ship/photos/${id}.png`);
             this.load.image(`thumb-${id}`, `assets/ship/photos/thumb-${id}.png`);     // (on the wall: small, framed)
         }
@@ -185,8 +185,8 @@ export class BootScene extends Phaser.Scene {
         for (let n = 1; n <= 9; n++) this.load.image(`photo-bumbusik-${n}`, `assets/ship/photos/bumbusik-${n}.png`);
         // Deck 8's first balcony: its photo slot is a painting on an easel, seen in profile (assets/source/photos/balcony/).
         this.load.image('easel-profile', 'assets/ship/photos/easel-profile.png');
-        this.load.image('photo-slot_balcony', 'assets/ship/photos/slot_balcony.png');     // (its painting: the sturgeon)
-        this.load.image('photo-slot_plaque', 'assets/ship/photos/slot_plaque.png');       // (deck 7's plaque wall: the user's watercolour of a reader, BO; assets/source/photos/plaque/)
+        this.load.image('photo-pic_balcony', 'assets/ship/photos/pic_balcony.png');     // (its painting: the sturgeon)
+        this.load.image('photo-pic_plaque', 'assets/ship/photos/pic_plaque.png');       // (deck 7's plaque wall: the user's watercolour of a reader, BO; assets/source/photos/plaque/)
         // The lighting catwalk's railing seen close: the words scratched into it (assets/source/closeups/engraving/).
         this.load.image('engraving-fsb', 'assets/ship/engraving-fsb.png');
         // A small puff of dust (the Library's bookcase sliding open; assets/source/things/dust-puff/README.md).

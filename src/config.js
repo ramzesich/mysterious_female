@@ -668,6 +668,11 @@ export const SECRETS = ['sec_dance', 'sec_spotlight', 'sec_peek_sea', 'sec_court
     'sec_slide', 'sec_captain', 'sec_chess', 'sec_hottub', 'sec_jackpot', 'sec_pinata', 'sec_oddbook', 'sec_crate_galley',
     'sec_cat_photo', 'sec_engraving', 'sec_shower', 'sec_ceremony'];
 
+// The pictures (the user's photos and paintings in frames, §6.4): E opens one full screen, the same every time, no chime;
+// recorded as seen and counted on the win screen ("Pictures found") by this list, as the secrets are by theirs (the
+// user, 2026-12-06: `slot_` "is a very misleading prefix"). Placed by `PICTURES` in tools/population.py.
+export const PICTURES = ['pic_lifeboat', 'pic_nook', 'pic_sushi', 'pic_cucina', 'pic_balcony', 'pic_plaque'];
+
 // D (B on the controller): every press costs one tangerine, whatever it does (docs/plan-three-uses.md
 // §1.1). The cry, "Кісюнічка!!!", startles the people and animals within `reach` px on her deck
 // for `startleMs`; each is deaf to the next for `deafMs`. `gapMs`: no second D sooner.

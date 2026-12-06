@@ -4,7 +4,7 @@
 // tangerines, pickups, Bumbot's beats, switches, carts to push. The ship scene asks it what is at
 // her feet (E, ladders, the posts she climbs) and tells it what has happened (flags).
 
-import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS } from '../config.js';
+import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES } from '../config.js';
 import { parseLock } from '../progression.js';
 import { writeSave } from '../save.js';
 import { sfx } from '../sfx.js';
@@ -1695,8 +1695,11 @@ export class World {
                 this.things.push(thing);
                 break;
             }
-            case 'slot': {
-                // A photo slot (§6.1.11): a framed picture in a secret place; E opens it full screen.
+            case 'picture':
+            case 'engraving': {
+                // A picture (§6.1.11): a framed picture in a secret place; E opens it full screen. (And the lighting
+                // catwalk's engraving, secret 22: E opens its close-up the same way.)
+                if (e.kind === 'picture' && !PICTURES.includes(e.id)) console.error(`a picture not in PICTURES (src/config.js): ${e.id}`);
                 this.library.textures();
                 // (its own picture small in a frame, where it has one: `thumb-<id>`; the gold frame with a heart otherwise;
                 // or, `art`, a picture standing on the floor: deck 8's first balcony's painting on its easel, behind the

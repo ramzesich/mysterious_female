@@ -935,7 +935,7 @@ by E (a rattle, a padlock over her). A naming of the door, not a hint.
   with every script needed, at whole pixels; Hebrew from right to left. Texts of the ship's own
   kind, the same in both languages: they do not go through `src/lang.js`.
 - **The reading nook's photo** (the user's, of her armchair at home): pixel art from a cutout on
-  a flat ground (`image_to_pixelart`), candidates shown first; in the nook's frame (`slot_nook`).
+  a flat ground (`image_to_pixelart`), candidates shown first; in the nook's frame (`pic_nook`).
 - **Proposed with it, for the user's word:** the small shelf and the return trolley in the
   Library, drawn in code since step 2, generated as well (the art rule of 2026-11-16).
 - Art: about 30 generations more than this step's estimate (the covers, the shelf, the photo),

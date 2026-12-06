@@ -2,7 +2,7 @@
 // A book is a pocket item; the return trolley takes the ones she carries and the librarian shelves
 // each into its gap on the shelf behind her desk, so the shelf shows how far the collection is. In any
 // of the Library's armchairs or on her bed she chooses one of the books she carries and reads it: its
-// first page shows (`read()`). Also here: the photo slots' and the pages' full-screen panel.
+// first page shows (`read()`). Also here: the pictures' and the pages' full-screen panel.
 
 import { VIEW, BOOKS, PLAYER, IDLE } from '../config.js';
 import { t } from '../lang.js';
@@ -120,7 +120,7 @@ export class Library {
         if (s.textures.exists('photo-frame')) return;
         const g = s.make.graphics({ x: 0, y: 0 }, false);
         const ink = 0x2e222f;
-        // A photo slot's frame on a wall, and an open book in her hands.
+        // A picture's frame on a wall, and an open book in her hands.
         g.fillStyle(ink, 1).fillRect(0, 0, 20, 16);
         g.fillStyle(0xd9a43b, 1).fillRect(1, 1, 18, 14);
         g.fillStyle(0xf3ecdd, 1).fillRect(3, 3, 14, 10);
@@ -513,7 +513,7 @@ export class Library {
         return new Promise(resolve => {
             const dim = s.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0d0b14, 0.82).setOrigin(0);
             const exists = s.textures.exists(key);
-            // (A photo slot's picture in its gold frame, as the small one on the wall: the user, 2026-11-22.)
+            // (A picture in its gold frame, as the small one on the wall: the user, 2026-11-22.)
             const framed = exists && key.startsWith('photo-');
             const pic = s.add.image(VIEW.width / 2, VIEW.height / 2, framed ? this.framed(key) : exists ? key : 'photo-frame');
             // (A framed photo leaves 38 px over and under it: La Cucina's, 176 x 232 framed, then shows at 2x, the nook's at 3x.)

@@ -1,4 +1,4 @@
-# The picture on deck 7's plaque wall (`slot_plaque`)
+# The picture on deck 7's plaque wall (`pic_plaque`)
 
 The user's watercolour of a reader (`reference/photos/portrait_drawing.heic`, git-ignored, never committed; "It is not a
 certificate, as I planned"). Cut inside its paper (no tape, no room) to 3:4, sent at 432 x 576. PixelLab

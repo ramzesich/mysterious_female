@@ -38,7 +38,7 @@ const SUFFIX = { '-bg': 0.35, '-w20': 0.20, '-lt': 0.12, '-w8': 0.08, '-w6': 0.0
 const BOOK_REST = 0.15;
 // A picture on a wall that rests a little washed toward the wall, and pulses up to full colour as the books do: the Sushi
 // Bar's (the user, 2026-12-06: "Give it a small wash", 12% of four strengths drawn in the game); `restBooks`.
-const PICTURE_REST = { slot_sushi: 0.12 };
+const PICTURE_REST = { pic_sushi: 0.12 };
 const TRUNK_ALONE = 0.2;    // a trunk's door with no background door and no prop round it (the user, 2026-11-23)
 const SKIP_DOORS = /^(roof|balcony|bookcase)$/;   // a room's doors left as they are: the lifeboat's hatch, the
                                                   // balconies' (the user: to be worked on), the nook's bookcase (muted)
@@ -70,7 +70,7 @@ const PIECES = {
     sec_jackpot: ['jackpot-pair', 'jackpot-reels', 'jackpot-lever'], sec_hottub: ['hot-tub-water', 'hot-tub'], sec_slide: 'kids-slide', sec_piano: 'grand-piano',
     sec_captain: 'door-cabin', sec_chess: 'chess-pawn', sec_peek_sea: 'peek-sea',
     sec_oddbook: 'bookcase', chair: 'reading-chair', hatch_pool: ['pool-hatch-shut', 'pool-hatch-back'],
-    slot_plaque: 'plaque-reader',   // (deck 7's forward plaque wall, row 90: the line allowed by the user, 2026-12-05; the watercolour, 2026-12-06)
+    pic_plaque: 'plaque-reader',   // (deck 7's forward plaque wall, row 90: the line allowed by the user, 2026-12-05; the watercolour, 2026-12-06)
 };
 // Things drawn into a room's picture: the room's picture, a box [x, y, w, h] in it a px wider than the thing all
 // round but at its foot (the wall round it is found from the box's edge: `boxPicture`), and whether the thing is

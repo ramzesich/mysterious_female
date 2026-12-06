@@ -844,7 +844,7 @@ def nook(width):
     """The reading nook behind the Library's bookcase, deck 6 (population: `room_nook`, the reward
     for bringing all ten books back): dark red walls over wood panelling, a red reading chair under
     a floor lamp, a cup on a side table, a wall of books, a rug; its way out is the gap the swung
-    bookcase left. A frame hangs over the bookcase (`slot_nook`, 176, 70 px up)."""
+    bookcase left. A frame hangs over the bookcase (`pic_nook`, 176, 70 px up)."""
     R = Room(width, "#7a3045", "#6e2740", ceiling=CREAM_SHADE, skirting=WOOD_DARK, floor="#9e4539", fleck="#7a3045", pitch=240)
     r, box, d = R.r, R.box, R.d
     # Panelling to waist height, a rail on it.

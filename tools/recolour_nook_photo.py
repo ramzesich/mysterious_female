@@ -1,9 +1,9 @@
-"""The reading nook's photo (`slot_nook`): PixelLab's try 2 of her armchair (`assets/source/photos/nook/try2.png`) put
+"""The reading nook's photo (`pic_nook`): PixelLab's try 2 of her armchair (`assets/source/photos/nook/try2.png`) put
 back to her own colours (the user, 2026-11-22): the chair's navy to the grey of her throw by its lightness, with the
 throw's woolly weave as light and dark flecks that follow the shading (not on the outlines); the patterned cushion,
 found by its own outline, a lighter mauve grey with a white pattern; the lion as it came.
 
-    python tools/recolour_nook_photo.py   ->  assets/source/photos/nook/try2-grey.png, assets/ship/photos/slot_nook.png
+    python tools/recolour_nook_photo.py   ->  assets/source/photos/nook/try2-grey.png, assets/ship/photos/pic_nook.png
 """
 import random
 from pathlib import Path
@@ -60,8 +60,8 @@ def main():
     pic = Image.fromarray(out.astype(np.uint8))
     pic.save(SRC / "try2-grey.png")
     (ROOT / "assets" / "ship" / "photos").mkdir(parents=True, exist_ok=True)
-    pic.save(ROOT / "assets" / "ship" / "photos" / "slot_nook.png")
-    print("wrote try2-grey.png and assets/ship/photos/slot_nook.png")
+    pic.save(ROOT / "assets" / "ship" / "photos" / "pic_nook.png")
+    print("wrote try2-grey.png and assets/ship/photos/pic_nook.png")
 
 
 if __name__ == "__main__":
