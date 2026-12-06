@@ -73,9 +73,11 @@ PROMENADE = {"deck": 6, "span": (100, 231), "enclosed": [(100, 116), (212, 231)]
              # opening, 100-231 m, too.
              # (The one at 155.6 m is the lifeboat she goes into: its round windows, `lifeboat-round`, tools/draw_lifeboat.py.
              # It was the one at 143 m until 2026-11-26, the user: "switch between the two red boats".)
-             "boats": [(100.8, "lifeboat"), (113.0, "rescue-boat"), (143.0, "lifeboat"), (155.6, "lifeboat-round"),
+             # (The first two and the column between them 3 m aft, the user, 2026-12-06, "3 m aft": room at the walkway's
+             # forward end for the crew's hammock, row H; they were at 100.8, 113.0 and 112.2 m.)
+             "boats": [(103.8, "lifeboat"), (116.0, "rescue-boat"), (143.0, "lifeboat"), (155.6, "lifeboat-round"),
                        (166.6, "lifeboat"), (199.3, "tender"), (209.9, "tender"), (220.4, "lifeboat")],
-             "columns": [112.2, 122.8, 131.4, 142.3, 155.1, 178.9, 183.9, 196.0, 209.5, 219.23],
+             "columns": [115.2, 122.8, 131.4, 142.3, 155.1, 178.9, 183.9, 196.0, 209.5, 219.23],
              # (219.23: straight under deck 8's partition over it, which she climbs on to from it; it was at 220.1, the user,
              # 2026-11-28: "so that the climb would make more sense visually".)
              # Its back wall (the photo): round portholes on deck 6, a glazed bay two decks tall.

@@ -8213,3 +8213,9 @@ The user: "We're moving forward with the plan that the Design session added/exte
   its loose corner lying on the deck and flapping out at her head's height in a gust; run into aft, it wraps her head, a
   nuisance with no hit (held 2.7 s); it answers her coming; the stack is solid and walked on. 80 generations. Approved.
   The flap from aft (CK) not built; BY (a wind gap) to be asked: the walkway's gusts were dropped on 2026-11-26.
+
+## 2026-12-06: the walkway's forward end made free for the hammock (part 11, row H)
+
+- BY skipped (the user: she cannot crawl there). The first lifeboat, the rescue boat and the column between them 3 m aft
+  (the user's choice of three), leaving 100 to 103.8 m open for the hammock. The walkway's climb to deck 8 only at its
+  aft column under deck 8's partition (the user, CS: from the others she climbed over nothing). Approved.

@@ -5631,8 +5631,9 @@ def scenario_region7(b):
     b.tap("e")
     wait(0.6)
     ok &= check(b.state()["mode"] == "play" and "slot_balcony" in save_list(b, "seen"), "and closes on a key", b.state())
-    # Down to the boat walkway, and up one of its columns again.
-    col_x = exact_x(142.3)
+    # Down to the boat walkway, and up its column again (only the aft one, under deck 8's partition, is climbed: the
+    # user, 2026-12-06).
+    col_x = exact_x(219.23)
     b.teleport(col_x - 12, D8, "promenade")
     calm(1.0)
     b.key("down", True); b.tap("space"); b.key("down", False)

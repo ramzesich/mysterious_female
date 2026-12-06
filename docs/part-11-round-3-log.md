@@ -2527,3 +2527,24 @@ from the merged sources and checked as multisets: exactly the base, main's chang
 against her new sheet: unchanged. `boot`, `lang`, `highlight`, `region2`, `region3`, `region6`, `region7` and their cases,
 `mishaps.tarp`, `mishaps.lamp`, `mishaps.stretches` pass; `check_overlaps` 0. Main fast-forwarded to `fill-ship`, both
 pushed: rows 93 and 78, the theatre's overlap allowance and the plaque wall's watercolour are on main.
+
+### H: the walkway's forward end made free (2026-12-06)
+
+BY (a wind gap on the walkway) skipped: "Let's skip the wind gap, since she cannot crawl there". H's spot shown
+(`h_spot.py`, `h_end.py`): the plan's "between the forward lifeboat's davit and the column at 112.2 m" has no davit (the
+boat hangs from the ceiling) and only 3 m of open floor. The user played it and chose the forward end, 100 m: "Move the
+red and the yellow boats to the right somewhat, in order to make space for the hammock". Three moves shown in the test
+browser only (the map parsed with the boats moved, `h_boats.py`): 2, 3 and 4 m aft (CP, CQ, CR). "3 m aft".
+
+My note that the moved column's climb to deck 8 moves with it ("What are you talking about here?"; "I didn't even know
+that. Let me test that first"): "As I suspected, this looks badly. Is it the only way to get to those balconies?" From
+any column but the aft one she climbed over nothing and came over the rail in front of a balcony's glass. The ways onto
+deck 8's balconies: deck 9's balcony cabin and down a partition, or a column. Of CS (only the aft column, 219.23 m,
+under deck 8's partition), CT (none), CU (as it was): "CS". `CLIMB_COLUMN` in `tools/build_world.py` (only it in the
+data's `outside.columns`; the rest drawn); `region7`'s climb moved to it. Tried with the links: up at 112.2, 131.4,
+142.3 m nothing; at the aft column up and down; on deck 8 over 142.3 no way down. "Yes".
+
+The move: `PROMENADE` in `tools/ship_layout.py`, the lifeboat 100.8 to 103.8 m, the rescue boat 113.0 to 116.0 m, the
+column 112.2 to 115.2 m; 100 to 103.8 m open. Deck 6's promenade under it: the column shows through the end wall's next
+opening, as it did through the last (`h_boats6.py`; its "JOGGING TRACK" sign cut by an opening's edge, as before, offered
+not touched). `boot`, `region7` and its cases pass. "Approved". Next: H's look (how it hangs), asked again for the new end.

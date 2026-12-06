@@ -1149,14 +1149,15 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   deck 8 midships (110-194) and aft (202-251.5), deck 9 aft (202-249.5), deck 10 aft (202-247); the
   decks' aft terraces, reached through the aft hallways.
 - **The way in:** the socks, out through the balcony cabin on deck 9, or up from the boat walkway by one of its
-  white columns between the boats (↑ and Space at its foot: the same climb as a partition's, below).
+  white columns, the aft one (219.23 m, under deck 8's partition: ↑ and Space at its foot, the same climb as a
+  partition's, below; the others are not climbed since 2026-12-06, the user: from them she went up over nothing).
 - **The climb** (remade 2026-11-25, `docs/balconies-remake-log.md`, `src/world/balcony.js`): a balcony has no wall to
   kick off, and the only way from one to another is outside its rail. A partition is a panel from the floor to the
   ceiling, seen edge on, with a fin that runs on up the slab to the balcony above. In the socks, three moves of her
   own, each drawn: **Space at a partition** takes her round its outer edge onto the next balcony (0.6 s); **↑ or ↓
   with Space**, from anywhere on a balcony, takes her to its nearest partition with that way, onto the rail on her
   own side, onto the fin, and up or down it to the rail of the next balcony and in off it (about 2.3 s; once begun it
-  runs through). Between deck 8 and the boat walkway the ways are the walkway's columns, climbed the same way. **Her
+  runs through). Between deck 8 and the boat walkway the way is the walkway's aft column, climbed the same way. **Her
   picture's layer is a rule of the rail's top:** what of her is under the top of the rail of the balcony she is
   inside of is behind its glass, its rail and its partition; what is over it, and all of her on the fin, is in front.
   Nothing takes her through a balcony's floor or out over its rail. At a row's end there is no way on. Without the

@@ -29,6 +29,7 @@ DOORWAY = 89                # a balcony's open doorway, px aft of its forward pa
 CLEAR = (30, 95)            # a balcony's furniture and towels stand between these, clear of where she comes in round a partition
 UNIT = 125                  # a balcony, px
 END_COVER = 40              # the side drawn over her past a row of balconies' end, px (her picture reaches past her body)
+CLIMB_COLUMN = 219.23        # the walkway's one column she climbs to deck 8 (under its partition; the user, 2026-12-06, "CS")
 
 
 STACK_DOOR_NUDGE, STACK_DOOR_REACH = 8, 100
@@ -600,14 +601,16 @@ def build_world():
             walls.append(dict(x=ux - 3, y0=y - 128, y1=y, w=6))
             covers.append(dict(kind="end", x0=ux - END_COVER, x1=ux, y0=y - 116, y=y, deck=deck))
     # The recess's end walls: from the walkway up to deck 8's floor, each a grip on its open side;
-    # and the white columns between the boats, deck 7's height: kicks with up held climb any of them
-    # onto deck 8's balconies.
+    # and the white column under deck 8's partition, deck 7's height, her way between the two.
     # (The white columns between the boats are her ways between the walkway and deck 8's balconies, climbed on their
     # outside as a partition's fin is: src/world/balcony.js. They and the recess's end walls were grips for the kick,
     # which took her up through deck 8's floor.)
     for m, side in zip(PROMENADE["span"], (1, -1)):
         walls.append(dict(x=B.x_of(m), y0=B.floor_y(8), y1=B.floor_y(7), w=8))
-    columns = [dict(x=B.exact_x(m), y=B.floor_y(7), top=B.floor_y(8)) for m in PROMENADE["columns"]]
+    # Only the aft column is climbed (the user, 2026-12-06, "CS": from the others she went up through the air over
+    # nothing and came over the rail in front of a balcony's glass; the aft one stands under deck 8's partition, moved
+    # there on 2026-11-28 "so that the climb would make more sense visually"). The rest are drawn, not climbed.
+    columns = [dict(x=B.exact_x(m), y=B.floor_y(7), top=B.floor_y(8)) for m in PROMENADE["columns"] if m == CLIMB_COLUMN]
     # The rope across the promenade at its enclosed aft end (part 11's P1): a wall from its forward post up to under the
     # walkway (she cannot hop it; on the walkway she is over it), its card the sign she is shown.
     rx = B.exact_x(PROM_AFT["rope"])
