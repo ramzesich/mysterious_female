@@ -2645,3 +2645,32 @@ the cloud behind Bumbusik as the dust's (a pink burst on gag 17 and its 1 px sit
 "reduce the delay between sprays a bit": 3.6 s to 2.8 s between sprays (about 3.7 s a round). `region3.perfume` (new),
 `region3.carton` (the tester held still in it: the carton's case), `region3`, `boot` pass; `check_sound` all within
 bounds; the measure counts her cloud (deck 7 forward: 7 hazards, the longest walk with nothing 17 m). "Yes, approved".
+
+### 32 made over: Magnum's sitters and waiter (2026-12-06, deck 7; IN PROGRESS)
+
+The footstool was never made. The user, explained the row: "No, we'll do something else: 1. Add people sitting (in
+portrait) on those chairs by the round tables. 2. Two people on the right one, one person of the left one. 3. A waiter
+will serve cocktails between these two tables. 4. The waiter is a bouncer, tangerine rolls past him. When he is serving
+(his back to the screen), he is passable." Asked one at a time: **EU** a new waiter, **EY** a burgundy waistcoat with a
+brass badge, **EZ** an older gentleman alone with a whisky and a dressed-up couple, **FD** the gentleman in the forward
+table's forward chair, **FK** she in a red gown with champagne, he in a white dinner jacket with a cocktail, **FN** the
+waiter young with slicked black hair and a burgundy bow tie.
+
+A moving rough on the spot with stand-ins (`deck7/r32_rough.py`; the theatre's audience out of their seats, deck 5's
+waiter, the barman's back): "The rough looks fine". The chairs are pieces of their own (`around()`: the table, a chair
+each side, the lamp on top), "We can regenerate the tables, the chairs": tries A and B (`assets/source/ship/magnums-group/`),
+**B**; the lamps kept, "Move it to stand in the middle of the table's surface", the paintings over the tables 8 px higher
+so the shades clear them: "Yes, approved". The sitters inpainted into chair B at the game's size, two tries each, **A**
+(the heads as they came: I then enlarged two heads unasked, 20 generations, not used: "I didn't ask for this"). Their sip
+loops: "Approved". The waiter (`a6a87604`), his side view edit B with the back view's glasses copied onto its tray, his
+back view edited to the same glasses: "Yes". His gag (the user): "he bounces her and his tray flies off on top of her
+head, the glasses shatter on the floor" (to come, a rough first).
+
+**Where it stopped** (the user: "Save everything, we'll continue later"): his walk (try A) and serve (try D's first
+half, then its end) shown in place (`deck7/r32_waiter_gif.py`, `r32-waiter.gif`), with two questions open: (1) his
+tray covers a sitter's head while he serves (at about 50 px, out to his left): **FT** at the forward table his back view
+mirrored, the tray over the empty aft chair, and at the aft table he stands just forward of the wife's chair, the tray
+over the open floor; or **FU** each stop at the table's middle with the tray drawn behind the sitters' heads; (2) his
+walk always shows two glasses, though after the forward table he should carry one and after the aft table none, and he
+never goes back to the bar. Nothing is in the game yet. 104 generations (4893 left). The next free letter is FV.
+

@@ -8309,3 +8309,14 @@ The user: "We're moving forward with the plan that the Design session added/exte
   spray, faces us and taps her foot (EK); stopped in front of her it blocks her for good. Her pictures with the bottle
   (EQ), her profile the user's Paint edit (`side-by-hand.png`); her clips cut by rule (her old shirt's blues kept). A spray
   about every 3.7 s. 77 generations. Approved.
+
+## 2026-12-06: row 32 made over, Magnum's sitters and waiter (part 11, deck 7; in progress)
+
+The user turned the footstool down for three sitters facing us in Magnum's club chairs (one at the forward table, a
+couple at the aft) and a cocktail waiter between the tables who bounces her (his gag: his tray onto her head, the
+glasses shattering), passable while serving with his back to us, the tangerine rolling past him. The club chair and
+marble table made again bigger (try B), the lamp kept in the middle of the new table top, the paintings 8 px higher;
+the sitters inpainted into the chair (try A) with sip loops; the waiter a pro character (`a6a87604`) with side and back
+views; his walk and serve tried. Stopped by the user at two open questions (his tray over the sitters' heads; the
+glasses he carries): `docs/part-11-round-3-log.md`, "32 made over". Nothing placed yet; 104 generations.
+
