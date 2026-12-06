@@ -13,7 +13,7 @@ import { People } from './people.js';
 import { Carry, LOADS } from './carry.js';
 import { Story } from './story.js';
 import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
-import { Robot, Gull, BellGull, SwingLight, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, LampSparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
+import { Robot, Gull, OwlGull, SwingLight, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, LampSparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
 import { Jackpot } from './jackpot.js';
 import { ChipMachine } from './chips.js';
 import { CrateBreak } from './crate.js';
@@ -1483,8 +1483,8 @@ export class World {
             case 'gull':
                 this.movers.push(new Gull(this, e));
                 break;
-            case 'bellgull':
-                this.movers.push(new BellGull(this, e));
+            case 'owlgull':
+                this.movers.push(new OwlGull(this, e));
                 break;
             case 'light':
                 this.movers.push(new SwingLight(this, e));
@@ -2375,7 +2375,7 @@ export class World {
     // time. Not the things handed to her or made for her, nor the tangerines. It goes with the picture:
     // hidden with it, gone once it is taken.
     // (`at()`: where it shows, if not the picture's top right corner; `when()`: only while it is true;
-    // `small`: a size smaller, its arms one px: the bell's collar in the gull's beak, the user, 2026-11-20.)
+    // `small`: a size smaller, its arms one px: the owl in the gull's beak, the user, 2026-11-20.)
     glint(img, { at = null, when = null, small = false, dark = false } = {}) {
         const s = this.scene;
         const spark = s.add.image(0, 0, dark ? 'spark-dark' : 'spark', 0).setDepth(img.depth + 0.005).setVisible(false);

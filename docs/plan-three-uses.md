@@ -421,7 +421,7 @@ and with none, by its side and by who was moving, is §1.6 (2026-11-16).
 | Robot vacuums (4, 9) | · (machines do not hear) | Sent spinning (built) | **Swallowed: it chokes, smokes and stands dead until she has left the deck.** Spent | Forgiven, and it usually eats what she dropped |
 | The delivery robot (6) | · | · | Lands on its tray and rides with it; hers to take back | · |
 | Shy gulls (promenade) | Up and away for 4 s | · | They come down to it and squabble: the rail is clear 8 s. Spent | · |
-| The gull with the bell (promenade, new) | Flaps, keeps the bell | · | **A lob: it drops the bell for the fruit.** Spent | · |
+| The gull with the bell (promenade, new; his owl toy since 2026-12-02) | Flaps, keeps the bell | · | **A lob: it drops the bell for the fruit.** Spent | · |
 | Gulls that dive at food (pool, Great Outdoors) | Scatter; a dive in its tell is called off | · | One takes it and leaves her cone alone 10 s. Spent | Her cone saved |
 | Gulls on the balcony rails | Off the rail 6 s without swooping | Missed | Goes for it: that balcony is safe until she is past. Spent | Forgiven: the gull takes it (§1.6, 20). Spent |
 | The funnel's gulls; the bow's flocks | Break off; the flock lifts and settles | Missed | One goes after it: no swoop for 10 s. Spent | Forgiven: the gull takes it (§1.6, 21, 22). Spent |
@@ -499,7 +499,7 @@ with what she has, and with twenty things to find.
 | 1 | Bumbot | An old tennis ball | Deck 4, the dog on the lead (about 86 m) | Three fetches; the owner hands it over | Region 1 |
 | 2 | Bumbot | A ball of wool | Deck 5, forward end, the knitting lady's basket (about 22 m) | E | Region 1 |
 | 3 | Bumbot | A feather on a stick | Deck 4, the shelf at the top of the climb (about 143 m) | Climb to it, or lob it down | Region 1 |
-| 4 | Bumbot | A collar bell | The promenade, a gull on a lamp | A lob | Region 2 |
+| 4 | Bumbot | A collar bell (his owl toy since 2026-12-02) | The promenade, a gull on a lamp | A lob | Region 2 |
 | 5 | Bumbot | A liquid snack in a single-use tube | Deck 4, the dry store, on a shelf | E (the room needs the green card) | Region 4 |
 | 6 | Bumbot | A massage gun (a pistol shape with a round head; he enjoys it) | Deck 11, the gym, on the bench by the weights | E | Region 6 |
 | 7 | Bumbot | A tin of sardines | The Sushi Bar | The chef's bubble shows a tangerine; he takes one for it | |

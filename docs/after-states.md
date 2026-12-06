@@ -65,7 +65,7 @@ Each plays and the world is as it was; she can do it again, the chime only the f
 | # | What she does | What changes | Stays? | Reset when | Saved |
 |---|---|---|---|---|---|
 | 29 | She throws a tangerine | It lies where it stopped, or is lost to the sea | Until she picks it up | Never | Yes (`loose`) |
-| 30 | A tangerine thrown to the bell gull | It drops the bell and is off with the fruit | For good | Never | Yes (its flag) |
+| 30 | A tangerine thrown to the gull with Bumbot's owl toy | It drops the owl and is off with the fruit | For good | Never | Yes (its flag) |
 | 31 | She gives a book back to the Library | It fills its gap on the shelf | For good | Never | Yes (`books`) |
 | 32 | A delivery handed over (the vase, the tea, the pillows) | Delivered, the thanks given | For good | Never | Yes |
 | 33 | She lets a folded ladder down | It hangs down | For good | Never | Yes (its flag) |

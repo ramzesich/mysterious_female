@@ -8244,6 +8244,23 @@ The user: "We're moving forward with the plan that the Design session added/exte
   `check_corridors.py` the same before and after, a picture seen counted 1 of 6; `boot`, `region2`, `region3`, `region6`,
   `region7`, `region9`, `highlight`, `finale` (30 scenarios) pass. The whole suite not run.
 
+### 2026-12-06: the gull's bell renamed the owl (the Refinement session, `refine`)
+
+- Going over `docs/after-states.md`, the user, of row 30: "The gull isn't holding a bell anymore, but a toy owl. Let's
+  update all relevant places in the code and in the documents." The owl took the collar bell's place on 2026-12-02 (the
+  collectibles' second round) in its pictures only; every name had stayed "bell".
+- Renamed: `keep_bell` `keep_owl` (its keep `keep:cat:owl`, the bed's `owl` in `BED_THINGS`), the flag `bell_dropped`
+  `owl_dropped`, the gull `gull_bell` `gull_owl` (kind `owlgull`, class `OwlGull`, `OWL_GULL`, `OWL_*`; its glint's place
+  `GLINT_AT`), the pictures `collar-bell` `owl-toy` and `gull-bell-*` `gull-owl-*`, the close-up's and the bed's `bell`
+  `owl` (their files), the folder `assets/source/things/gull-bell/` `gull-owl/` (its old tries keep their names). The
+  user's bed arrangement (`assets/ship/bed/arrangement.json`): its key only, on their word ("1. Ok"), the place as they
+  set it. The collar bell's jingle (`sfx.jingle`), unplayed since the owl, removed (their "Remove").
+- The builds were run first on the tree as it was and gave back what is committed; after, every frame of the close-ups'
+  and the things' atlases is the same pixels under its new name, and the bed's layouts differ by the key alone.
+- The current documents say the owl (CLAUDE.md, README's `?keeps=`, after-states row 30, the plans' current rows, the
+  art's READMEs); the logs and the old tries keep "bell" as written.
+- Checked: `boot`, `throw` (the gull), `keeps` (the bed), `region3`, `highlight`, `sound`. The whole suite not run.
+
 ## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
 
 - The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its

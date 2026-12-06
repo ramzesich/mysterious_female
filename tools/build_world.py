@@ -14,7 +14,7 @@ from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOW
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
-from population import BELL_GULL, BOW, FINALE, PROM_AFT
+from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
                         POSTS, GULLS, ITEMS, JACKPOTS, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
@@ -310,9 +310,9 @@ def build_world():
     for rid, (deck, a, b, v, *opts) in ROBOTS.items():
         ents.append(dict(kind="robot", id=rid, x=B.exact_x(a), y=B.floor_y(deck), route="inside", x0=B.exact_x(a),
                          x1=B.exact_x(b), v=v, **(opts[0] if opts else {})))
-    x, y, route = spot(*BELL_GULL["at"])
-    ents.append(dict(kind="bellgull", id="gull_bell", x=x, y=y - BELL_GULL["up"], floor=y, route=route,
-                     item=BELL_GULL["item"], flag=BELL_GULL["flag"]))
+    x, y, route = spot(*OWL_GULL["at"])
+    ents.append(dict(kind="owlgull", id="gull_owl", x=x, y=y - OWL_GULL["up"], floor=y, route=route,
+                     item=OWL_GULL["item"], flag=OWL_GULL["flag"]))
     for gid, (where, at, up) in GULLS.items():
         x, y, route = spot(where, at)
         ents.append(dict(kind="gull", id=gid, x=x, y=y - up, route=route))

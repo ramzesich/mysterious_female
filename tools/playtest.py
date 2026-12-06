@@ -1584,22 +1584,22 @@ def scenario_throw(b):
     hold_until(b, "right", lambda st: b.eval(f"{cat}.gone"), timeout=6)
     ok &= check(b.eval(f"{cat}.gone"), "walking up to him, the near-catch goes as it always did")
 
-    # The gull with Bumbot's collar bell on the promenade's wall light (§4 2.1, thing 4): it keeps its place
-    # as she walks under it; her cry sends it up with the bell; a throw in a jump, or a lob from about 2 m, is
-    # caught, the bell drops to the deck under its beak, and E takes it (the thing to find).
-    G = f"{S}.world.movers.find(m => m.def?.id === 'gull_bell')"
-    bell = f"{S}.world.things.find(t => t.id === 'keep_bell')"
+    # The gull with Bumbot's owl toy on the promenade's wall light (§4 2.1, thing 4): it keeps its place
+    # as she walks under it; her cry sends it up with the owl; a throw in a jump, or a lob from about 2 m, is
+    # caught, the owl drops to the deck under its beak, and E takes it (the thing to find).
+    G = f"{S}.world.movers.find(m => m.def?.id === 'gull_owl')"
+    owl = f"{S}.world.things.find(t => t.id === 'keep_owl')"
     gx = b.eval(f"{G}.def.x")
     b.wait_for(f"{S}.mode === 'play'", timeout=12)        # (the near-catch above played out)
     b.teleport(gx - 120, D6, "promenade")
     wait(0.4)
-    ok &= check(not b.eval(f"{bell}.pick.visible"), "the bell gull: the bell in its beak, none on the deck")
+    ok &= check(not b.eval(f"{owl}.pick.visible"), "the owl gull: the owl in its beak, none on the deck")
     hold_until(b, "right", lambda st: st["x"] > gx + 20, timeout=4)
     ok &= check(b.eval(f"{G}.rise") == 0, "it keeps its light as she walks under it", b.eval(f"{G}.rise"))
     b.eval(f"{S}.save.tangerines = 3; {S}.refreshHud()")
     b.tap("d")
     wait(0.4)
-    ok &= check(b.eval(f"{G}.rise") > 0 and not b.eval(f"{G}.gone"), "her cry sends it up, the bell kept", b.eval(f"{G}.rise"))
+    ok &= check(b.eval(f"{G}.rise") > 0 and not b.eval(f"{G}.gone"), "her cry sends it up, the owl kept", b.eval(f"{G}.rise"))
     b.wait_for(f"{G}.rise === 0", timeout=8)
     # A throw in a jump (the user, 2026-11-20): 1.5 m short, F as she rises; a second F in the same jump
     # throws nothing; she flies on; the gull catches it.
@@ -1616,12 +1616,12 @@ def scenario_throw(b):
     b.wait_for(f"{G}.gone", timeout=3)
     ok &= check(b.state()["tangerines"] == 2, "one throw a jump: a second F threw nothing", b.state())
     b.wait_for(f"!{G}.fall && !{G}.away", timeout=4)
-    b.shot("throw-bell")
-    ok &= check(b.eval(f"{S}.save.flags.includes('bell_dropped')") and b.eval(f"{bell}.pick.visible")
-                and abs(b.eval(f"{bell}.pick.y") - D6) < 1, "the gull catches it: the bell drops to the deck",
-                b.eval(f"[{bell}.pick.x, {bell}.pick.y, {bell}.pick.visible]"))
+    b.shot("throw-owl")
+    ok &= check(b.eval(f"{S}.save.flags.includes('owl_dropped')") and b.eval(f"{owl}.pick.visible")
+                and abs(b.eval(f"{owl}.pick.y") - D6) < 1, "the gull catches it: the owl drops to the deck",
+                b.eval(f"[{owl}.pick.x, {owl}.pick.y, {owl}.pick.visible]"))
     # (Again, by a lob from the deck about 2 m off: the gull put back as it was.)
-    b.eval(f"(g => {{ g.gone = false; g.away = null; g.fall = null; g.rise = 0; {S}.save.flags = {S}.save.flags.filter(f => f !== 'bell_dropped');"
+    b.eval(f"(g => {{ g.gone = false; g.away = null; g.fall = null; g.rise = 0; {S}.save.flags = {S}.save.flags.filter(f => f !== 'owl_dropped');"
            f" g.sprite.setVisible(true).setAlpha(1); g.pose('gull-perched'); g.sprite.setPosition(g.def.x, g.def.y); g.thing.pick.setVisible(false); }})({G})")
     b.wait_for(f"{S}.mode === 'play' && {S}.player.body.blocked.down", timeout=3)
     b.teleport(gx - 117, D6, "promenade")
@@ -1632,13 +1632,13 @@ def scenario_throw(b):
     b.key("up", False)
     b.wait_for(f"{G}.gone", timeout=3)
     b.wait_for(f"!{G}.fall && !{G}.away", timeout=4)
-    ok &= check(b.eval(f"{S}.save.flags.includes('bell_dropped')") and abs(b.eval(f"{bell}.pick.y") - D6) < 1,
-                "or a lob from the deck: caught, the bell drops", b.eval(f"[{bell}.pick.x, {bell}.pick.y, {bell}.pick.visible]"))
-    b.teleport(b.eval(f"{bell}.x") - 6, D6, "promenade")
+    ok &= check(b.eval(f"{S}.save.flags.includes('owl_dropped')") and abs(b.eval(f"{owl}.pick.y") - D6) < 1,
+                "or a lob from the deck: caught, the owl drops", b.eval(f"[{owl}.pick.x, {owl}.pick.y, {owl}.pick.visible]"))
+    b.teleport(b.eval(f"{owl}.x") - 6, D6, "promenade")
     wait(0.3)
     b.tap("e")
     wait(0.4)
-    ok &= check("keep:cat:bell" in b.eval(f"{S}.save.keeps"), "and E takes it", b.eval(f"{S}.save.keeps"))
+    ok &= check("keep:cat:owl" in b.eval(f"{S}.save.keeps"), "and E takes it", b.eval(f"{S}.save.keeps"))
     return ok
 
 
@@ -9465,7 +9465,7 @@ def scenario_keeps(b):
                " if (own[k][i] > 0 && !keys.some(j => j !== k && own[j][i] > 0) && differs(i - 3)) { d = true; break; } out[k] = d; }"
                " return out; })")
     desk = ["flag", "plant", "bookmark", "pad", "tshirt", "sleepmask", "handheld", "pick"]
-    bed = ["massage", "car", "bell", "feather", "snack", "ball", "wool", "sardines"]
+    bed = ["massage", "car", "owl", "feather", "snack", "ball", "wool", "sardines"]
     own = b.eval(f"(r => [r.door, r.floor])({S}.rooms.find(r => r.route === 'cabin'))")
     def seen(scene, things, found):
         if scene == "desk":

@@ -1,7 +1,7 @@
 # Bumbot's bed seen close, the day after (§4 2.4, the user's, 2026-11-22)
 
 On the day after, E by Bumbot asleep on cabin 8206's bed (from the floor) makes him purr and shows the bed over the whole
-screen: him lying on it and round him his eight things (massage gun, car, collar bell, feather toy, snack tube, tennis
+screen: him lying on it and round him his eight things (massage gun, car, owl toy (`owl`; his collar bell until 2026-12-02), feather toy, snack tube, tennis
 ball, wool, sardine tin), each from the moment it is found; a thing not found yet leaves bare bed (the user's choice:
 "seen close, like the desk"; the room has no space for them at the game's size, the bed's reading spot kept free).
 On the bed E is her reading, as before.
@@ -15,7 +15,7 @@ On the bed E is her reading, as before.
   smoothly.
 - **The layout is the user's**, step by step: him smaller; the ball and the wool in a row of their own right of his
   face, above the car; his tail over the runner's right part; the massage gun bigger, its handle on the runner's left
-  edge; the car, the bell and the tin on the front row with the feather and the snack, 12 px apart.
+  edge; the car, the owl and the tin on the front row with the feather and the snack, 12 px apart.
 
 PixelLab `image_to_pixelart`, 400 x 225, from each rough sent at 2x (1 generation each, 9 in all):
 
