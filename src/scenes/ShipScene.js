@@ -5709,7 +5709,8 @@ export class ShipScene extends Phaser.Scene {
         p.setVisible(false);
         this.gagEnd = () => { s.destroy(); p.setVisible(true); ride?.show?.(); };
         this.seated(s, g);
-        s.play(g.fall);
+        // (`ride.from`: the clip begun later, a thing already on her: the pillow after a hit in a jump.)
+        s.play({ key: g.fall, startFrame: ride?.from ?? 0 });
         s.once(`animationcomplete-${g.fall}`, () => {
             // (`sit`: then her own dazed sit, where the clip's last frame is hers exactly, and `hat` on her head.)
             if (g.sit && this.anims.exists(g.sit)) {
@@ -6330,7 +6331,9 @@ export class ShipScene extends Phaser.Scene {
         this.down = null;
         const from = this.scareFrom || { x: this.player.x, y: this.player.y };
         // (Over the bow she comes back where the glide starts: src/world/finale.js.)
-        const target = this.world.story.respawnFor?.(from) || this.checkpoint();
+        // (`?stay`, for play-testing a deck: back where she was hit, not at her lamp.)
+        const stay = Math.abs(from.y - this.takeoffY) < 60 && new URLSearchParams(location.search).has('stay') ? { x: from.x, y: from.y, route: this.route } : null;
+        const target = this.world.story.respawnFor?.(from) || stay || this.checkpoint();
         this.tweens.add({
             targets: this.fade, alpha: 1, duration: 220,
             onComplete: () => {

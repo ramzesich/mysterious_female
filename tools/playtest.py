@@ -3880,10 +3880,13 @@ def scenario_region3__cards(b):
     ok &= check(by and hit() is None, "a hop clears the low card", hit())
 
     # Beside his outburst; then the cards lying about are nothing.
-    stand(X0 - 50)
-    begin()
-    got = wait_js(b, f"!!{S}.lastMishap", 3)
-    ok &= check(got and hit() == "37a", "beside his outburst she is thrown down", hit())
+    # (A random burst misses her there about once in a hundred: the seed's draw can be that one, so up to three.)
+    for _ in range(3):
+        stand(X0 - 50)
+        begin()
+        if wait_js(b, f"!!{S}.lastMishap", 2.3):
+            break
+    ok &= check(hit() == "37a", "beside his outburst she is thrown down", hit())
     stand(X0 - 170)
     b.eval(f"{Q}.burst({S}.time.now)")
     lay = wait_js(b, f"{Q}.state().lying >= 12 && {Q}.state().air.length === 0", 4)
@@ -8654,6 +8657,23 @@ def scenario_mishaps__stretches(b):
         b.eval(f"(m => {{ m.holder = 0; m.phase = 'wait'; m.k = 0; m.fly = null; m.lost = false; }})({SG})")
         at(b.eval(f"{SG}.kids[1].x - 14"), D7, True)
     ok &= both(b, "Splash Academy's pillow (26)", want="26", act=siege, clip="^gag-pillow-sit", within=6, fresh=lambda: b.open("?play&reset"))
+    # In a jump (the user, 2026-12-07): the pillow on her head from the hit until she lands, then the gag from its frame with it
+    # there.
+    b.open("?play&reset")
+    siege()
+    at(exact_x(36.2), D7, True)
+    b.eval(f"{MS}.lastMishap = null")
+    wait_js(b, f"{SG}.fly && {SG}.fly.u > 0.62 && Math.abs({SG}.pillow.x - {MS}.player.x) < 40", 6)
+    b.key("space", True)
+    hit = wait_js(b, f"!!{MS}.gagPending", 2)
+    b.key("space", False)
+    wait(0.15)
+    hat = b.eval(f"(h => {{ const p = {MS}.popups.headOf({MS}.player), o = {MS}.worldLayer.list.find(o => o.frame?.name === 'splash-pillow' && o.visible && o.depth > {MS}.player.depth && o.depth < {MS}.player.depth + 0.01);"
+                 f" return o && p ? [Math.abs(o.x - p.x), Math.abs(o.y - p.top)] : null; }})()")
+    air = b.eval(f"!!{MS}.gagPending")
+    f0 = wait_js(b, f"{MS}.worldLayer.list.some(o => o.anims?.currentAnim?.key === 'gag-pillow-sit')", 3)
+    at0 = b.eval(f"{MS}.worldLayer.list.find(o => o.anims?.currentAnim?.key === 'gag-pillow-sit')?.anims.currentFrame.index")
+    ok &= check(hit and air and hat and hat[0] < 4 and hat[1] < 6 and f0 and at0 >= 3, "the pillow in a jump: on her head until she lands, the gag from there", (hit, air, hat, at0))
     # Tag: in the lane, where the one ahead is running, she is run into (27, the built sit-down).
     TG = f"{W}.movers.find(m => m.def?.id === 'haz_tag')"
     def tag():

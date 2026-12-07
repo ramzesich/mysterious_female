@@ -12,7 +12,7 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
 - Run: `python tools/serve.py` (caching off, so reloads are never stale), open <http://localhost:8000>. URL flags:
   `?play` skip the welcome screen and the intro; `?intro=<part>` start the intro at a part; `?reset` clear save
   (**nothing is saved for now**: every load a new game, `DEV_FRESH` in `src/config.js`; `?real` keeps the save, and
-  every playtest opens with it); `?debug` bodies + state; `?cards=all` every lock open and every verb known (**the
+  every playtest opens with it); `?debug` bodies + state; `?stay` after a hit she comes back where she was hit (play-testing a deck; `&at=deck7` deck 7's forward end); `?cards=all` every lock open and every verb known (**the
   locks are on**, `KEY_CARDS.required` in `src/config.js`; no other flag turns them off; `?cards=deck`, or a list,
   starts her with those cards only); `?did=<flags>` start with story flags set (`README.md` has examples);
   `?tangerines=infinite`; `?carry=lunch` start with that load in her hands; `?at=pool` start at a named place (list

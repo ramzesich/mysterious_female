@@ -2728,3 +2728,34 @@ here; a tangerine is nothing to him (his back is turned, as before). Sounds: exi
 `region3.cards` (new), `region3`, `mishaps`, `highlight`, `lang`, `boot`, `keeps`, `throw`, `sound` pass; `check_overlaps` nothing.
 The next free letter is GB. **Deck 7's step is done** (78, H, 88 to 93, 31, 23, 32, 50); P is the bow's, BY skipped, CK not
 built. Next: step 4, rows 51 and 52.
+
+### Deck 7 play-tested by the user (2026-12-07): eight findings
+
+"Deck 7 is far from complete." The order the user set: 1 and 2 first, then 3, 4, 5, 6, 7, 8 one after another. (Their
+screenshots: this session's; where each is, below. The link they play with: `?play&stay&at=deck7&cards=all`, `stay` a
+test-only switch: after a hit she comes back where she was hit; `deck7` a new start, 22.6 m.)
+
+**After each item: save and record everything, the user compacts** ("We'll do that after each item in my list of deck 7
+fixes").
+
+1. **DONE, approved.** Splash Academy: the pillow hovers over the floor before any of the kids picks it up. (It is in their
+   `throw`'s first frames: brought down by the people's build, `lower` in `tools/cast.py`, 2 px the knight's, 1 the king's; a
+   stray px by the knight's knee out.)
+2. **DONE, approved.** The same place: hit with the pillow mid-jump, she falls to the floor and only then the pillow appears on
+   her head. (On her head from the hit, `PillowSiege.putOn`; her gag on landing begun at its frame with it there, `ride.from`.
+   Deck 4's pillow fight too: the same code. `mishaps.stretches` checks it.)
+3. Entourage aft of the ball pit (its end 58 m; the air hockey 58.2, the dartboard 61.4, the arcade cabinet 63.2, the vending
+   machine 65.0, the beanbags 67.2 and 68.4 under the TV, the glass door 74), the forward lobby 74 to 82 and the atrium walk to
+   the plaques (the painting `pic_plaque` 84.03 m, the two at the plaques, `haz_plaques_7a`, 97.75 to 99.79 m), so about 40 m:
+   "this entire stretch is completely empty, and it goes on until the painting (which isn't an obstacle), and finally, until the two
+   picture-lookers".
+4. The carpet fitter at the atrium's flight (about 88 m; the block `carpet` of the 7-8 flight until region 4, `tools/ship_layout.py`): "this dude with a carpet makes zero sense. We will have to put something
+   actionable here. He will fix the carpet, and be an obstacle."
+5. The easel (by the art auction's crates, `prop_auction_3` 104.6 m until region 4; the Art Gallery's are `easel-painting-bg`,
+   `tools/build_ship_map.py` by line 1768): "hanging in the air with its back leg. There are three such paintings on deck 7.
+   Let's fix and make three different versions."
+6. The cat painting on its easel in the Art Gallery (`prop_cat_painting`, 140 m, drawn in code: `easel-cat` in
+   `src/world/world.js`; another easel of the map's shows behind it): "this cat image has to be worked on".
+7. (The Arcade, 186 to 194 m: two arcade cabinets 187.4 and 193.8, the lamp's door 189.15, the claw machine 190.9, the pinball
+   192.3, `amb_teen`.) "The arcade room has to be reworked, it looks awful and holds nothing of interest."
+8. The two paintings leaning by the aft lobby's flight (the theatre's scenery flats, drawn in code: the sunset, the palm): "have to be generated and look good".

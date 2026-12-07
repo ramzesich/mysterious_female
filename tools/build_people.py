@@ -195,6 +195,26 @@ def cell_of(img, feet, flip):
     return frame
 
 
+def lowered(cell, spec):
+    """`cell` with the thing at its figure's toes `down` px lower (a cast's `"lower"`: Splash Academy's pillow, which lay over
+    the floor; the user, 2026-12-07): what is right of column `x` from row `y` down; with a fourth number its top row
+    drawn again where a hand is on it. Specks off the figure and off it are taken out."""
+    x0, y0, down = spec[:3]
+    out = cell.copy()
+    part = cell.crop((x0, y0, CELL, CELL - down))
+    # (The row over the part stays under a hand: only empty px are left behind it.)
+    out.paste((0, 0, 0, 0), (x0, y0, CELL, CELL))
+    out.alpha_composite(part, (x0, y0 + down))
+    if len(spec) > 3:
+        for k in range(down):
+            out.alpha_composite(cell.crop((x0, y0, CELL, y0 + 1)), (x0, y0 + k))
+    for y in range(1, CELL - 1):
+        for x in range(1, CELL - 1):
+            if out.getpixel((x, y))[3] and sum(1 for dx in (-1, 0, 1) for dy in (-1, 0, 1) if out.getpixel((x + dx, y + dy))[3]) == 1:
+                out.putpixel((x, y), (0, 0, 0, 0))
+    return out
+
+
 def build():
     cells, meta = [], {"cell": CELL, "cols": COLS, "people": {}}
     for name, (_cid, clips, opts) in CAST.items():
@@ -245,7 +265,10 @@ def build():
             entry["anims"][clip_dir.name] = list(range(len(cells), len(cells) + n))
             entry["fps"][clip_dir.name] = clips.get(clip_dir.name, DEFAULT_FPS)
             down = clip_dir.name not in OFF_THE_FLOOR and (name, clip_dir.name) not in OFF_THE_FLOOR
-            cells += [cell_of(f, lowest_row(f) if down else base, flip) for f in frames]
+            made = [cell_of(f, lowest_row(f) if down else base, flip) for f in frames]
+            for i, spec in opts.get("lower", {}).get(clip_dir.name, {}).items():
+                made[i] = lowered(made[i], spec)
+            cells += made
         # ("cut": {name: (clip, [frames])}: a loop made of some of a clip's frames, e.g. the frames
         # where a book is already in his hands.)
         for new, (clip, picks) in opts.get("cut", {}).items():

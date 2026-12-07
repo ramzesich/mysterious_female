@@ -90,10 +90,31 @@ export class PillowSiege {
         sfx.at(p.x, d.y).giggle();
     }
 
+    // The pillow on her head through the rest of a jump: from where it struck, as the gag has it there.
+    putOn(x, y, time) {
+        const s = this.scene, p = s.player, hat = s.add.image(x, y, 'things', this.def.pillow ?? 'splash-pillow').setOrigin(0.5, 1);
+        s.worldLayer.add(hat);
+        const place = () => {
+            const h = s.popups.headOf(p), k = Math.min(1, (s.time.now - time) / 80);
+            if (!s.gagPending) return this.takeOff();
+            if (h) hat.setPosition(Math.round(x + (h.x - x) * k), Math.round(y + (h.top + 2 - y) * k)).setFlipX(p.flipX).setDepth(p.depth + 0.001);
+        };
+        place();
+        s.events.on('postupdate', place);
+        this.takeOff = () => {
+            s.events.off('postupdate', place);
+            hat.destroy();
+            this.takeOff = () => {};
+        };
+    }
+
+    takeOff() {}
+
     // Back at her checkpoint after a bonk: the other one has it at their toes.
     restart() {
         this.lost = false;
         this.fly = null;
+        this.takeOff();
         this.pillow.setVisible(false);
         this.holder = this.target ?? 1 - this.holder;
         this.phase = 'wait';
@@ -181,8 +202,15 @@ export class PillowSiege {
         if (!hit) return;
         this.hitAt = time + 1500;
         if (this.world.carry) return this.world.carryBox.spill(x, false, 'pillow');
-        const id = s.scareContact(x, 'pillow', { vx: (F.x1 - F.x0) / this.n.flight, ride: { hide: () => this.pillow.setVisible(false), show: () => this.restart() } });
+        const ride = { hide: () => { this.takeOff(); this.pillow.setVisible(false); }, show: () => this.restart() };
+        const id = s.scareContact(x, 'pillow', { vx: (F.x1 - F.x0) / this.n.flight, ride });
         if (!id) return;
+        // Hit in a jump: it comes down with her on her head, and her gag on landing starts with it there (the user,
+        // 2026-12-07: it was gone until she was down).
+        if (s.gagPending?.ride === ride) {
+            ride.from = SIEGE.onHead;
+            this.putOn(x, y, time);
+        }
         // On her head: the thrower cheers; it is the other's again once she is back at her checkpoint.
         this.lost = true;
         this.fly = null;

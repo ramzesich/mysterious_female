@@ -8437,3 +8437,9 @@ slams the table, his cards flying both ways, then throws up to three at her, low
 Every card in the air is a hit; it sticks where it hit her and drops off as she is down: on her face she gropes (36),
 anywhere else she is thrown to the floor (37a, 37b from behind). `src/world/cards.js`; 12 generations; approved.
 `docs/part-11-round-3-log.md`, "50 made over". Deck 7's step is done.
+
+## 2026-12-07: the user's play-test of deck 7 (part 11): items 1 and 2
+
+Eight findings, listed in `docs/part-11-round-3-log.md`, "Deck 7 play-tested by the user", done in the user's order. Done: Splash
+Academy's pillow on the floor (1), on her head through a jump it hit her in (2). For play-testing: the start `deck7` (22.6 m) and
+the switch `?stay` (after a hit she comes back where she was hit). Next: 3, the empty stretch from Entourage to the plaques.

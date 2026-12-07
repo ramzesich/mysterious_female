@@ -365,8 +365,12 @@ CAST = {
     # (Their `throw` from the pillow lying at their toes back to their stand, PixMiniMax, cut by
     # `splash_king-raw/throw2/cut.py`; the v3 throw that ended mid-lunge kept in `<name>-raw/first-throw/`. One scale for
     # the two, so that the pillow they throw to each other is one size.)
-    "splash_king": ("bca491aa-ae9e-404b-8756-b3b4adf17d88", {"throw": 10, "duck": 10, "cheer": 10}, {"scale": 0.68, "canvas": True}),
-    "splash_knight": ("3b9cc743-4249-432d-964c-90ded062d9c6", {"throw": 10, "duck": 10, "cheer": 10}, {"scale": 0.68, "canvas": True}),
+    # (`lower`: the pillow at their toes brought down to the floor in the frames it lies there, 1 px the king's, 2 the knight's:
+    # frame: (from column, from row, px); the user, 2026-12-07.)
+    "splash_king": ("bca491aa-ae9e-404b-8756-b3b4adf17d88", {"throw": 10, "duck": 10, "cheer": 10}, {"scale": 0.68, "canvas": True,
+                    "lower": {"throw": {0: (47, 66, 1), 1: (47, 66, 1), 2: (47, 70, 1), 3: (50, 72, 1, 1)}}}),
+    "splash_knight": ("3b9cc743-4249-432d-964c-90ded062d9c6", {"throw": 10, "duck": 10, "cheer": 10}, {"scale": 0.68, "canvas": True,
+                      "lower": {"throw": {0: (47, 69, 2), 1: (47, 69, 2), 2: (47, 69, 2), 3: (48, 70, 2), 4: (49, 70, 2)}}}),
     "splash_chaser": ("422068f9-c163-4304-8776-cb8e8b4984ce", {"run": 12, "freeze": 8}, {"scale": 0.64, "canvas": True}),
     # Deck 4's fill (part 11's third round, step 3b; the preview approved 2026-11-30): by hand from the approved tries
     # (`assets/source/people/tries-deck4/`, `cast_deck4.py`; their characters and jobs in docs/part-11-round-3-log.md).

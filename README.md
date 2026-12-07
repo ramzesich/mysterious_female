@@ -26,6 +26,7 @@ URL flags, combinable (`?play&debug`):
 | `?intro=<part>` | Start the intro at one of its parts, for a look at it: `focus`, `sky`, `down`, `sea`, `right`, `ship`, `dive`, `corridor`, `step`, `walk`, `badge`, `turn` (with `?reset`: the whole intro is a new game's). Esc ends the intro at once |
 | `?reset` | Clear the saved progress. It does something only with `?real` for now: without that nothing is saved and every load is a new game |
 | `?debug` | Show collision boxes and her position/state |
+| `?stay` | For play-testing a deck: after a hit she comes back where she was hit, not at her lamp |
 | `?cards=all` | Every lock open and every verb known (crawl, wall jump, glide), for testing round the ship. Without it the locks are on: stairs, doors and lifts open with the key cards and the story, as in the game |
 | `?cards=deck` | She starts with those cards only (a list: `deck,ent,hk,off`), nothing else opened: a lock tried as it is met. E.g. `?play&at=prom6&cards=deck` (walk aft 24 m: the lifeboat station's ladder, folded until the card is used at its reader) |
 | `?tangerines=infinite` | A tangerine is never used up (the cry, the lunge, the throw, a gull's take), for testing |

@@ -1152,6 +1152,8 @@ def build_objects():
     add(point("cagneys", "place", exact_x(168.9), floor_y(12)))
     # (Just past Splash Academy's doorway from Entourage: 43 m was in the tag kids' lane, 2026-11-27.)
     add(point("kids", "place", exact_x(45.8), floor_y(7)))
+    # (Deck 7's forward end, Splash Academy's forward wall: to walk the whole deck aft, the user's play-test, 2026-12-07.)
+    add(point("deck7", "place", exact_x(22.6), floor_y(7)))
     add(point("captain", "place", exact_x(30.4), floor_y(9)))
     # Region 10's: the balcony forward of the spa (the hatch's top), deck 8 a few doors from
     # cabin 8206 ("home"; "cabin" is inside it). (The mooring deck is "bow".)

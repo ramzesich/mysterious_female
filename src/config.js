@@ -608,7 +608,7 @@ export const COURT_SHOT = { ring: 2, toes: 14, release: 11, hand: { x: 13, y: 46
 export const POPCORN = { slow: 60, tell: 6, live: 8, lie: 4000, first: [1000, 1000], again: [6000, 9000] };   // (first, again: the user, 2026-12-05)
 
 export const SIEGE = {
-    wait: 0.9, fps: 10, flight: 1.5, peak: 112, lie: 14, lieUp: 5, cheerS: 1.8, duckS: 1.0,
+    wait: 0.9, fps: 10, flight: 1.5, peak: 112, lie: 14, lieUp: 5, cheerS: 1.8, duckS: 1.0, onHead: 2,      // (`onHead`: her gag's frame with it already on her head, after a hit in a jump)
     release: { splash_king: [12, 24, 39], splash_knight: [13, 17, 37] },
 };
 
