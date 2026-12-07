@@ -51,13 +51,15 @@ const FISTS = {
     plaqueman: [[10, 27], [11, 34], [10, 42], [7, 45], [7, 45], [9, 41], [10, 33], [10, 27]],
     // (Deck 7's carpet fitter, 2026-12-07: set on a grid, assets/source/people/fitter-raw/README.md.)
     fitter: [[10, 33], [10, 39], [9, 44], [6, 48], [6, 48], [8, 46], [11, 41], [11, 36]],
+    // (The Arcade's girl, 2026-12-07: set on a grid, assets/source/people/vrgirl-raw/README.md.)
+    vrgirl: [[9, 25], [9, 28], [8, 29], [8, 29], [9, 29], [10, 28], [10, 26], [9, 25]],
 };
 const DECK6_EATERS = ['studio', 'modelguest', 'gallery_a', 'gallery_b', 'gallery_e', 'walkher', 'walkhim'];
 // (Their clip's frames, from 0: the bite at the mouth, and the hand coming down with a piece gone; the porter's and the
 // paper rounds' by default.)
 const BITE_AT = { atriumwoman: [3, 5], railman: [3, 5], res_pacer: [3, 5], line_a: [3, 5], line_b: [3, 5], line_c: [3, 5],
                   cleaner: [3, 5], tourist: [3, 5], maitre: [3, 5], agent: [3, 5],
-                  ...Object.fromEntries(DECK6_EATERS.map(w => [w, [3, 5]])), plaquewoman: [3, 6], plaqueman: [3, 6], fitter: [3, 5] };
+                  ...Object.fromEntries(DECK6_EATERS.map(w => [w, [3, 5]])), plaquewoman: [3, 6], plaqueman: [3, 6], fitter: [3, 5], vrgirl: [3, 5] };
 // (The bitten pictures moved a little on some hands, px forward and down, by bite: the user, 2026-11-30: "Move the not
 // whole tangerine 1 px out (right) and 1 px up"; the man beside her: the half under his hand, lifted onto it.)
 const BITE_OFF = Object.fromEntries(['res_pacer', 'line_a', 'line_c', 'tourist'].map(w => [w, { 1: [1, -1], 2: [1, -1] }]));
@@ -65,7 +67,7 @@ const BITE_OFF = Object.fromEntries(['res_pacer', 'line_a', 'line_c', 'tourist']
 // Whose hand the fruit is drawn over, covering the palm (the user, 2026-11-16: the steward's sat
 // behind his palm); the others' fingers close over it.
 const FRUIT_OVER = new Set(['paperboy', 'paperwoman', 'atriumwoman', 'railman', 'res_pacer', 'line_a', 'line_b', 'line_c', 'cleaner', 'tourist', 'maitre', 'agent',
-                            ...DECK6_EATERS, 'plaquewoman', 'plaqueman', 'fitter']);
+                            ...DECK6_EATERS, 'plaquewoman', 'plaqueman', 'fitter', 'vrgirl']);
 const BITES = ['tangerine', 'tangerine-bit1', 'tangerine-bit2'];
 const BUBBLE = { w: 22, h: 20, rise: 8 };
 

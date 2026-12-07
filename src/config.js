@@ -811,6 +811,8 @@ export const MISHAPS = {
     floristBack: {},        // her back
     bulge: {},              // the atrium walk's bulge under the carpet, popping up under her (deck 7; the play-test's 4)
     bulgeRun: {},           // the same as she runs, or run into
+    vrgirl: {},             // the Arcade's girl boxing in a VR headset (deck 7; the play-test's 7), at her front
+    vrgirlBack: {},         // the same at her back
     spider: {},             // a spider on its thread in the linen room's shaft (src/world/shaftwind.js)
 };
 
@@ -929,6 +931,10 @@ export const MISHAP_SCENES = {
     // bumped up and falls on her bottom; running, or run into, she flies forward and lies flat.
     '40': { word: 'bumped', react: 'reel', down: 'sit', gag: 'bulge' },
     '40b': { word: 'tripped', react: 'stumble', down: 'belly', gag: 'bulgeRun' },
+    // The Arcade's girl boxing in a VR headset (deck 7's play-test, 7; src/world/vrgirl.js): thrown back onto her bottom, dizzy; at
+    // her back the jogger's shove onto her belly.
+    '41': { word: 'bumped', react: 'reel', down: 'sit', gag: 'vrpunch' },
+    '41b': { word: 'bumped', react: 'stumble', down: 'belly', gag: 'lightShoved' },
     // A spider in the shaft (src/world/shaftwind.js; the user, 2026-12-07): in her hair, she tears at it.
     '42': { word: 'vacuum', react: 'hit', gag: 'spider' },
     // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
@@ -1053,6 +1059,9 @@ export const GAGS = {
     // her seat `sitPx` lower (the floor's level); flat `lieS`, `way` px on from where it caught her.
     bulge: { holdMs: 200, airS: 0.62, up: 40, sitPx: 5, sitS: 1.7 },
     bulgeRun: { holdMs: 200, airS: 0.45, up: 26, lieS: 2, way: 90 },
+    // The Arcade's girl's punch (41; src/world/vrgirl.js, `thingGag`): `airMs` the jogger's throw to its landing, `fly` px; then the funnel
+    // stairway's last scene, `way` px back from where she stood, `dazedMs`. No word (the approved preview).
+    vrpunch: { holdMs: 200, airMs: 500, fly: 36, way: 39, dazedMs: 2300, wordless: true },
     cocktails: { fall: 'gag-cart-bounce', her: 18, wordless: true, holdMs: 1800, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
     // The towel stack (18): its own clips with her in them, played by the stack (`TowelStack.ride` in
     // src/world/movers.js, the ship scene's `thingGag`): buried, then her head up in a towel turban, a
@@ -1380,6 +1389,20 @@ export const FITTER = {
     cell: [64, 32], line: 28, frames: { 'fitter-bulge': 14, 'fitter-ripple': 5 },
     beside: 30, gatherMs: 417, airMs: 460, up: 18, clear: 44, scratchFps: 8,
     high: 11, half: 19, ripple: 3, run: 260, trembleMs: 400, atHer: 0.5, near: 80, popMs: 220, under: 18, meet: 14,
+};
+
+// The Arcade's girl boxing in a VR headset (deck 7's play-test, 7; src/world/vrgirl.js), as in the approved preview
+// (docs/part-11-round-3/deck7/pt7_vr.py). `step`: px her planted foot has gone back by each frame of her walk, and by its end;
+// `push`: the same in her flurry's frames; she is moved on by as much. `flurry`: its frames and their ms; `out`: where a fist is
+// out, 1 ahead, -1 behind. `reach`, `back`: px from her middle a punch meets Bumbusik's; `fistUp`: px up her
+// feet clear the fists; `body`: bumped into; `over`: px up her feet clear the girl.
+const VR = px => px * 0.68;
+export const VRGIRL = {
+    walkFps: 18, rounds: 3, turnMs: 60, step: [0, 2, 5, 8, 10, 13, 16, 19, 22, 26, 30, 33, 37].map(VR),
+    push: [0, 0, 0, 1, 5, 6, 7, 8, 8, 9, 10, 10, 10, 10, 10.5, 12.5, 13].map(VR),
+    flurry: [[1, 80], [2, 110], [3, 90], [4, 70], [5, 60], [6, 60], [7, 90], [8, 110], [9, 90], [10, 90], [11, 130], [12, 90], [13, 90], [14, 80], [15, 80], [16, 60]],
+    out: { 2: 1, 3: 1, 8: 1, 9: 1, 11: -1, 12: -1, 13: -1 }, reach: 37, back: 31, fistUp: 28, body: 13, over: 42,
+    puffMs: 2200, afterMs: 900, punchMs: 350, jabMs: 300, fistX: 22, punchV: [250, -150], wash: 0.24, wall: 0x1d1f3a,
 };
 
 // Entourage's racing drone and vending machine (deck 7's play-test, 3; src/world/entourage.js). The drone: `near` px it flies

@@ -3,7 +3,8 @@ user, 2026-12-07; src/world/entourage.js): the racing drone and its pilot, the v
 assets/source/entourage/ (its README has the jobs), in their own colours, what stands at the back washed 12% toward the room's
 wall as its other pieces are, into assets/ship/entourage/ with entourage.json (each piece's place):
 
-  wall      the neon tubes over the snack corner, the racing band over the drone's course (drawn: flat by nature)
+  wall      the racing band over the drone's course (drawn: flat by nature; the two neon tubes over the snack corner
+            "look out of place", the user, 2026-12-07: out)
   machine   the vending machine, full colour (its cans trip her)
   tv        the drone's camera's picture, framed
   ring-*    the two racing rings on their stands: the generated hoop, 16 rows taller (the user: "stretch the rings
@@ -23,9 +24,8 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 SRC, OUT = ROOT / "assets/source/entourage", ROOT / "assets/ship/entourage"
 WALL, WASH = (11, 74, 80), 0.12
-PINK, MINT = (240, 79, 120), (48, 225, 185)
 # Where things stand, m (the user's approved layout); px over the floor of their bottom row (negative: under it).
-AT = dict(neon=(60.0, 65.0), band=(65.75, 73.0), machine=61.0, tv=(68.4, 52), rings=[("mint", 66.5, 36), ("pink", 70.3, 34)], pilot=(72.3, -1))
+AT = dict(band=(65.75, 73.0), machine=61.0, tv=(68.4, 52), rings=[("mint", 66.5, 36), ("pink", 70.3, 34)], pilot=(72.3, -1))
 
 
 def pic(n):
@@ -128,19 +128,6 @@ def turns(col):
     return [Image.fromarray(np.array(big.rotate(-45 * k, Image.NEAREST, center=(52, 52)))[4::8, 4::8]) for k in range(8)]
 
 
-def neon(w):
-    o = Image.new("RGBA", (w, 18))
-    for y, c in ((6, PINK), (12, MINT)):
-        g = Image.new("RGBA", o.size)
-        ImageDraw.Draw(g).rectangle([0, y - 3, w - 1, y + 4], fill=c + (40,))
-        o.alpha_composite(g)
-    d = ImageDraw.Draw(o)
-    for y, c in ((6, PINK), (12, MINT)):
-        d.rectangle([0, y - 1, w - 1, y + 2], fill=(20, 40, 48, 255))
-        d.rectangle([1, y, w - 2, y + 1], fill=c + (255,))
-    return o
-
-
 def band(w):
     o = Image.new("RGBA", (w // 10 * 10, 10))
     d = ImageDraw.Draw(o)
@@ -165,8 +152,6 @@ def main():
         im.save(OUT / f"{name}.png")
         if m is not None:
             places.append([name, m, up, how, depth])
-    n0, n1 = AT["neon"]
-    save(neon(round((n1 - n0) * 48)), "neon", n0, 136 - 24 - 18, "left", "wall")
     b0, b1 = AT["band"]
     save(band(round((b1 - b0) * 48)), "band", b0, 136 - 22 - 10, "left", "wall")
     save(wash(tv()), "tv", *AT["tv"], "mid", "wall")

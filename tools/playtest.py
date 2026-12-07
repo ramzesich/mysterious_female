@@ -4125,6 +4125,84 @@ def scenario_mishaps__fitter(b):
     return ok
 
 
+def scenario_mishaps__vrgirl(b):
+    """The Arcade's girl boxing in a VR headset (deck 7's play-test, 7, 2026-12-07): her round, always within her stretch, her planted
+    foot still; passable only in her breather; a punch at her front, 41, on her bottom at the floor's level; bumped into at her back,
+    41b; behind her the third punch; a hop from 60 px clears her; a tangerine punched back, and in her breather eaten; her cry;
+    gone with the catch."""
+    S = "window.__ship"
+    b.open("?reset&play&stay&at=arcade7&tangerines=infinite", start=None)
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_vrgirl_7')"
+    st = lambda: json.loads(b.eval(f"JSON.stringify({Q}.state())"))  # noqa: E731
+    hit = lambda: b.eval(f"{S}.lastMishap?.id ?? null")  # noqa: E731
+    gx, d = exact_x(192.05), json.loads(b.eval(f"JSON.stringify([{Q}.def.x0, {Q}.def.x1])"))
+    b.eval(f"{S}.save.verbs.push('dash')")
+
+    def stand(x, face=1, stage="puff", ms=0, way=-1, at=None):
+        """Bumbusik there facing so, the girl in that moment of her round."""
+        b.eval(f"{Q}.hitAt = 1e12")
+        wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom && !{S}.isSafe()", 12)
+        b.teleport(x, D7)
+        wait(0.3)
+        b.eval(f"(q => {{ const p = q.people[0]; p.x = {at or gx}; q.way = {way}; q.jab = 0; q.fit(); q.go('{stage}', {S}.time.now - {ms}); q.hitAt = 0; q.graceUntil = 0; "
+               f"{S}.player.setFlipX({'true' if face < 0 else 'false'}); {S}.lastMishap = null; }})({Q})")
+
+    ok, seen, xs, free = True, set(), [], set()
+    stand(exact_x(189.2))
+    for _ in range(240):
+        wait(0.05)
+        q = st()
+        seen.add((q["stage"], q["way"]))
+        xs.append(q["x"])
+        if not q["blocking"]:
+            free.add(q["stage"])
+    ok &= check(len(seen) >= 6 and min(xs) >= d[0] - 14 and max(xs) <= d[1] + 14 and max(xs) - min(xs) > 70, "she marches, punches and takes a breather, both ways, in her stretch", (sorted(seen), min(xs), max(xs), d))
+    ok &= check(free == {"puff"}, "she is passable only in her breather", free)
+    # Past her in the breather, through her.
+    stand(gx - 60, stage="puff")
+    b.hold("right", 0.8)
+    ok &= check(hit() is None and b.state()["x"] > gx + 30, "in her breather Bumbusik runs by", b.state())
+    # A punch from the front.
+    stand(gx - 34, stage="swing", at=gx)
+    got = wait_js(b, f"!!{S}.lastMishap", 2)
+    ok &= check(got and hit() == "41", "a punch at her front: 41", hit())
+    ok &= check(wait_js(b, f"!!{Q}.gag?.down", 3) and abs(st()["gag"]["at"][1] - D7 - 1) < 1 and st()["gag"]["at"][0] < gx - 34, "back onto her bottom on the floor's level", st())
+    ok &= check(wait_js(b, f"{Q}.stage === 'win'", 1), "the girl jumps for joy", st())
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom && !{Q}.gag", 8) and st()["stage"] != "win", "and she is back", st())
+    # Behind the girl: the third punch; nothing before it.
+    stand(gx + 18, face=-1, stage="swing", at=gx)
+    wait(0.5)
+    ok &= check(hit() is None, "behind her the first punches miss", hit())
+    ok &= check(wait_js(b, f"!!{S}.lastMishap", 1.5) and hit() == "41", "the third, round behind her, does not: 41", hit())
+    # Bumped into her back by the girl's march.
+    stand(gx - 30, face=-1, stage="walk", at=gx)
+    ok &= check(wait_js(b, f"!!{S}.lastMishap", 2) and hit() == "41b", "marched into at her back: 41b", hit())
+    # A hop, taking off 60 px short.
+    stand(gx - 170, stage="walk", at=gx)
+    b.key("right", True)
+    wait_js(b, f"{S}.player.x > {Q}.people[0].x - 66", 3)
+    b.key("space", True)
+    over = wait_js(b, f"{S}.player.x > {Q}.people[0].x + 55 || !!{S}.lastMishap", 3)
+    b.key("space", False)
+    b.key("right", False)
+    ok &= check(over and hit() is None, "a hop from 60 px clears her", hit())
+    # A tangerine at her fists; in her breather.
+    for stage, want in (("walk", False), ("puff", True)):
+        stand(gx - 150, stage=stage, at=gx)
+        b.eval(f"window.__vt = {S}.loose.throw({gx} - 60, {D7} - 30, 240, -60, false); window.__vt.pickableAt = {S}.time.now + 9e9")
+        wait(0.35)
+        back = b.eval("window.__vt.img.body && window.__vt.img.body.velocity.x < -20")
+        ok &= check(st()["eating"] == want and (want or back), "in her breather she eats a tangerine" if want else "a tangerine at her fists is punched back", (st(), back))
+    ok &= check(wait_js(b, f"!{Q}.people[0].eating", 12) and st()["stage"] == "puff", "then breathes on", st())
+    stand(gx - 100, stage="walk", at=gx)
+    b.tap("d", 0.1)
+    ok &= check(wait_js(b, f"{Q}.stage === 'puff'", 1), "her cry: a breather at once", st())
+    b.open("?reset&play&at=arcade7&did=catch", start=None)
+    wait(1.0)
+    ok &= check(st()["gone"] and not b.eval(f"{Q}.people[0].sprite.visible"), "after the catch she is gone", st())
+    return ok
+
+
 def scenario_mishaps__entourage(b):
     """Entourage's racing drone and vending machine (deck 7's play-test, 3, 2026-12-07): the drone never through a ring but by
     its opening, never lower than her crawl; crawling under it nothing; on her standing, 38, spun, then sat at the floor's level

@@ -2816,4 +2816,22 @@ fixes").
    ↑ any time; the handlers coming up end it and bump her. `region3.portrait`; `docs/part-11-round-3/deck7/pt6_*`. **Next: 7.**
 7. (The Arcade, 186 to 194 m: two arcade cabinets 187.4 and 193.8, the lamp's door 189.15, the claw machine 190.9, the pinball
    192.3, `amb_teen`.) "The arcade room has to be reworked, it looks awful and holds nothing of interest."
+   The user's order: "Let's do the makeover, fix/remove the arcade machine popping through the glass door, remove the weird looking
+   machine next to it, and talk about the VR kid. Then, let's get back to the claw machine".
+   **THE MAKEOVER DONE, approved (2026-12-07):** two bright cabinets (187.0, where the teen plays, and 187.95 m), the claw machine in pink
+   (190.9 m), an eighties sunset on the wall (HJ; HI, seagull invaders over the ship, not picked; "make the sunset picture a bit
+   smaller": 128 x 52); both old cabinets and the pinball out; the aft end, 191.8 to 193.6 m, left free for the VR kid. "Give
+   the props in the arcade room a little bit of wash": HN, 24% (the sunset 32%) toward the room's own wall. `tools/build_arcade.py`,
+   `assets/source/arcade/` (34 generations), the start `arcade7`; `docs/part-11-round-3/deck7/pt7_*`. **Entourage's two neon tubes
+   out too** ("they look out of place"). 
+   **THE VR GIRL DONE, approved in the game (2026-12-07): HK, a tiny fierce girl of nine, HP of two looks.** She marches with her fists
+   up, two punches ahead and a third round behind her (the generator's, kept), then a breather of 2.2 s, washed, when she is passable;
+   the next round the other way; after a hit she jumps for joy. "Swap these two machines in order to give the girl more movement
+   space" (the racing cabinet to 190.9 m, the claw machine to 187.95; the sunset 4 px up). **Corrections:** "Why is she sliding?" (a
+   walk of her own, paced by its planted foot, her punches pushing off it); "No tangerine being eaten on your gif" (a preview shows
+   the tangerine in the hand); "Butterflies show too late, there's some delay and a glitch"; "The tangerine slowly hovers into her
+   hand?" (a preview's throw is the game's own); the end: **"Let's use the HV one (the final scene from it)"**, the funnel stairway's
+   dizzy slump. 41 at her front, 41b at her back. Mine: bumped into while her fists are up, a punch; her cry, a breather at once; a
+   tangerine punched back. `src/world/vrgirl.js`, `tools/build_vrgirl.py` (32 generations), `mishaps.vrgirl`; `docs/part-11-round-3/deck7/pt7_*`.
+   **Next: the claw machine (HE: E slides the claw, E drops it; what it wins not settled).**
 8. The two paintings leaning by the aft lobby's flight (the theatre's scenery flats, drawn in code: the sunset, the palm): "have to be generated and look good".

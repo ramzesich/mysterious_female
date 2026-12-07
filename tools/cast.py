@@ -437,4 +437,8 @@ CAST = {
     # (assets/source/people/sleepwalker-raw/README.md), each on an 80 px window of its 96 px canvas (`clips/win.json`), set on
     # the floor as generated (OFF_THE_FLOOR); in his own colours. His frames are set from one clock by src/world/sleeper.js.
     "sleepwalker": ("", {}, {"own_colours": True}),
+    # The Arcade's girl boxing in a VR headset (deck 7's play-test, 7; HK, HP, the user, 2026-12-07): tools/build_vrgirl.py,
+    # assets/source/people/vrgirl-raw/README.md; at 0.68 as the other kids, in her own colours. Her frames are set from one clock by
+    # src/world/vrgirl.js.
+    "vrgirl": ("", {"bite": 6}, {"own_colours": True}),
 }

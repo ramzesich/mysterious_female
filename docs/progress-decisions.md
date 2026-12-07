@@ -8576,6 +8576,18 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   red. "Their holders have to be mirrored": each runs out toward its frozen, melted or crumbling end. Approved.
 - Tests: the new `deliveries.bars`; those named in the commit pass.
 
+## 2026-12-07: deck 7's play-test, 7, the Arcade's makeover (branch `fill-ship`)
+
+- Two bright cabinets, the claw machine in pink, an eighties sunset on the wall (the user's HJ, made smaller), washed toward the room's
+  own wall (HN); the cabinet through the glass door, the other old one and the pinball out (`tools/build_arcade.py`, 34
+  generations). Entourage's two neon tubes out (the user). The VR kid and the claw machine are still to come.
+
+## 2026-12-07: deck 7's play-test, 7, the VR girl (branch `fill-ship`)
+
+- The Arcade's girl boxing in a VR headset (the user's GD, HK, HP): three punches, the third behind her, then a breather, the one time she is
+  passable. Hits 41 and 41b; after 41 Bumbusik sits dizzy as at the funnel stairway's foot (the user's HV). Her planted foot stays put
+  (the user: "Why is she sliding?"). The claw machine and the racing cabinet swapped for her room. `src/world/vrgirl.js`, 32 generations.
+
 ## 2026-12-07: her crawl made again, and the shaft's faults (branch `refine`)
 
 - The user: "Let's generate a better crawling animation. Right now it is not leveled well". A new loop of 8

@@ -251,6 +251,10 @@ for i, name in enumerate(TALL_2):
 for _n in ("easel-whale", "easel-captain", "easel-sunset", "easel-cat"):
     PIECES[_n] = (_n, 0, None, {})
     OWN.add(_n)
+# (The Arcade's, made over, the user, 2026-12-07: already washed, toward its own wall: tools/build_arcade.py.)
+for _n in ("arcade-space", "arcade-race", "arcade-claw", "arcade-sunset"):
+    PIECES[_n] = (_n, 0, None, {})
+    OWN.add(_n)
 PIECES["roulette"] = ("casino-drawn", 0, None, {})
 PIECES["blackjack"] = ("casino-drawn", 1, None, {})
 PIECES["balcony-front"] = ("casino-drawn", 2, None, {})

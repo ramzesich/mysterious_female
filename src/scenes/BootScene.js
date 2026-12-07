@@ -299,7 +299,7 @@ export class BootScene extends Phaser.Scene {
         for (const n of ['urn', 'bouquet', 'bouquet-w20']) this.load.image(`florist-${n}`, `assets/ship/florist/${n}.png`);
         this.load.spritesheet('florist-bits', 'assets/ship/florist/bits.png', { frameWidth: 52, frameHeight: 52 });
         // Entourage's drone, vending machine and what the room has for them (tools/build_entourage.py).
-        for (const n of ['neon', 'band', 'tv', 'ring-mint', 'ring-mint-near', 'ring-pink', 'ring-pink-near', 'machine']) this.load.image(`entourage-${n}`, `assets/ship/entourage/${n}.png`);
+        for (const n of ['band', 'tv', 'ring-mint', 'ring-mint-near', 'ring-pink', 'ring-pink-near', 'machine']) this.load.image(`entourage-${n}`, `assets/ship/entourage/${n}.png`);
         this.load.spritesheet('entourage-pilot', 'assets/ship/entourage/pilot.png', { frameWidth: 64, frameHeight: 64 });
         this.load.spritesheet('entourage-drone', 'assets/ship/entourage/drone.png', { frameWidth: 36, frameHeight: 20 });
         this.load.spritesheet('entourage-cans', 'assets/ship/entourage/cans.png', { frameWidth: 13, frameHeight: 13 });
