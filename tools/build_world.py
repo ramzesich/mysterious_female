@@ -396,6 +396,12 @@ def build_world():
     for cid, ck in CARDSHARPS.items():
         ents.append(dict(kind="cards", id=cid, who=ck["who"], x=round(B.exact_x(PEOPLE[ck["who"]]["at"][1])), y=B.floor_y(ck["deck"]),
                          route="inside", fore=round(B.exact_x(ck["fore"])), aft=round(B.exact_x(ck["aft"]))))
+    # (Entourage's drone and vending machine, deck 7's play-test, 3, src/world/entourage.js; the places: tools/build_entourage.py.)
+    et = json.loads((B.ROOT / "assets/ship/entourage/entourage.json").read_text(encoding="utf8"))
+    ents.append(dict(kind="entourage", id="haz_entourage", x=round(B.exact_x(et["rings"][0])), y=B.floor_y(7), route="inside",
+                     machine=round(B.exact_x(et["machine"])), rings=[round(B.exact_x(m)) for m in et["rings"]],
+                     pilot=[round(B.exact_x(et["pilot"][0])), et["pilot"][1]],
+                     places=[[n, round(B.exact_x(m)), up, how, dep] for n, m, up, how, dep in et["places"]]))
     ents.append(dict(kind="pianist", id="amb_pianist_mag", x=B.exact_x(PIANIST["m"]), y=B.floor_y(PIANIST["deck"]), route="inside"))
     # (Magnum's three sitters, row 32: each where `around()` would put their chair.)
     ms = MAGNUMS_SITTERS

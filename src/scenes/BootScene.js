@@ -282,6 +282,11 @@ export class BootScene extends Phaser.Scene {
         // The casino's poker player's cards (tools/build_cards.py).
         this.load.spritesheet('cards', 'assets/ship/cards.png', { frameWidth: 9, frameHeight: 11 });
         this.load.json('cards-meta', 'assets/ship/cards.json');
+        // Entourage's drone, vending machine and what the room has for them (tools/build_entourage.py).
+        for (const n of ['neon', 'band', 'tv', 'ring-mint', 'ring-mint-near', 'ring-pink', 'ring-pink-near', 'machine']) this.load.image(`entourage-${n}`, `assets/ship/entourage/${n}.png`);
+        this.load.spritesheet('entourage-pilot', 'assets/ship/entourage/pilot.png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('entourage-drone', 'assets/ship/entourage/drone.png', { frameWidth: 36, frameHeight: 20 });
+        this.load.spritesheet('entourage-cans', 'assets/ship/entourage/cans.png', { frameWidth: 13, frameHeight: 13 });
         // The Art Gallery's painting and its two handlers (tools/build_painting.py).
         this.load.image('painting', 'assets/ship/painting.png');
         this.load.spritesheet('handlers', 'assets/ship/handlers.png', { frameWidth: 128, frameHeight: 80 });

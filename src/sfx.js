@@ -726,6 +726,8 @@ const things = {
     paperSlide: () => noise(0.4, { band: [2600, 1600], q: 1.2, vol: 0.12, attack: 0.02, release: 0.2 }),
     // A vacuum that has swallowed a tangerine: the motor chokes, sputters and winds down.
     vacChoke: () => { tone(420, 0.8, { type: 'sawtooth', path: [[0, 420], [0.25, 560], [1, 80]], vol: 0.08, lp: 1400, trem: [16, 0.6] }); [0.12, 0.34, 0.58].forEach(t => noise(0.08, { lo: [900, 300], vol: 0.22, t })); },
+    // Entourage's racing drone, a dart of it.
+    droneBuzz: () => { const f = r(205, 240); tone(f, 0.34, { type: 'sawtooth', to: f * r(1.15, 1.4), vol: 0.035, lp: 1500, attack: 0.05, release: 0.12, trem: [46, 0.4] }); },
     vacDart: () => { tone(560, 0.5, { type: 'sawtooth', path: [[0, 560], [0.2, 720], [1, 420]], vol: 0.07, lp: 1700 }); noise(0.5, { band: 1100, vol: 0.12, attack: 0.05 }); },
     // Cloth: a stack of towels leaning, and coming down; a sheet in the wind.
     cloth: () => { noise(0.1, { lo: 900, vol: 0.2, attack: 0.03 }); noise(0.1, { lo: 900, vol: 0.16, attack: 0.03, t: 0.13 }); },

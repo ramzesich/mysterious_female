@@ -3796,6 +3796,114 @@ def scenario_region3__cocktails(b):
     return ok
 
 
+def scenario_mishaps__entourage(b):
+    """Entourage's racing drone and vending machine (deck 7's play-test, 3, 2026-12-07): the drone never through a ring but by
+    its opening, never lower than her crawl; crawling under it nothing; on her standing, 38, spun, then sat at the floor's level
+    with it on her head, the girl's goggles up; hit in a jump she spins at once, all the way down; the machine's cans within
+    2.3 m of it, one rolling and one lying each the slip (1), standing by one nothing, a hop over one nothing; all of it over
+    with the catch."""
+    S = "window.__ship"
+    b.open("?reset&play&at=entourage7&cards=all", start=None)
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_entourage')"
+    hit = lambda: b.eval(f"{S}.lastMishap?.id ?? null")  # noqa: E731
+
+    def stand(m, drone=False):
+        """There, between hits; `drone`: it may touch her."""
+        b.eval(f"{Q}.hitAt = 1e12")          # (none while she is being put there)
+        wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom && !{S}.isSafe()", 12)
+        b.teleport(exact_x(m), D7)
+        b.eval(f"(m => {{ m.hitAt = {'-1e9' if drone else '1e12'}; m.slipAt = 0; }})({Q}); {S}.lastMishap = null; {S}.safeUntil = 0")
+        wait(0.3)
+
+    # Its flight, half a minute of it.
+    stand(73.2)
+    b.eval(f"(m => {{ const u = m.update; window.__fl = []; m.update = function (d, t) {{ u.call(m, d, t); window.__fl.push([m.px, m.def.y - m.py]); }}; }})({Q})")
+    wait(30)
+    fl, rings = b.eval("window.__fl"), b.eval(f"{Q}.def.rings")
+    off = [f for f in fl if any(abs(f[0] - r) < 32 and not 53 < f[1] < 86 for r in rings)]
+    sides = {sum(f[0] > r for r in rings) for f in fl}
+    ok = check(not off and sides == {0, 1, 2}, "the drone crosses a ring only by its opening, both ways", (off[:2], sides))
+    ok &= check(min(f[1] for f in fl) > 38, "and never comes down to her crawl", min(f[1] for f in fl))
+    b.eval(f"delete ({Q}).update")
+
+    # On her hands and knees, all the way under it.
+    stand(72.6, True)
+    b.key("down", True)
+    wait(0.2)
+    through = hold_until(b, ["left"], lambda _: b.eval(f"{S}.player.x < {exact_x(65.0)} || !!{S}.lastMishap"), 9)
+    b.key("down", False)
+    ok &= check(hit() is None and b.eval(f"{S}.player.x") < exact_x(65.2), "crawling, she comes through under it", (through, hit()))
+
+    # On her, standing.
+    dive = f"(m => {{ const p = {S}.player; m.x = p.x; m.h = m.def.y - p.body.top - 4; m.legs = []; m.t1 = {S}.time.now; m.leg(400, m.x, m.h); m.hitAt = -1e9; }})({Q})"
+    stand(68.6)
+    b.eval(dive)
+    on = wait_js(b, f"{S}.lastMishap?.id === '38' && !!{Q}.gag", 2)
+    head = b.eval(f"(m => [m.px, m.py])({Q})")
+    ok &= check(on and abs(head[0] - exact_x(68.6)) < 16 and not b.eval(f"!!{S}.alert?.visible"), "on her: it is on her head and she spins (38), no word", (on, hit(), head, b.eval(f"[{S}.alert?.visible, {S}.alert?.text]")))
+    sat = wait_js(b, f"{Q}.gag?.sitting", 4)
+    pic = b.eval(f"[{Q}.pic.y, {Q}.pic.texture.key, {Q}.pilot.frame.name, {Q}.on !== null]")
+    ok &= check(sat and pic[0] == D7 + 3 and pic[1] == "her" and 8 <= int(pic[2]) <= 16 and pic[3], "then she sits at the floor's level, it on her head, the girl's goggles up", (pic, D7))
+    ok &= check(wait_js(b, f"!!{Q}.away", 3), "it wobbles off her")
+
+    # In a jump: at once.
+    stand(69.0)
+    ok &= check(b.eval(f"{S}.player.visible && !{Q}.pic && !{Q}.on"), "at her checkpoint all of it is put away")
+    b.key("space", True)
+    wait(0.25)
+    b.eval(dive)
+    air = wait_js(b, f"!!{S}.gagPending && {Q}.air && !{S}.grounded && !{S}.player.visible && {Q}.pic?.texture.key === 'gags'", 1)
+    b.key("space", False)
+    down = wait_js(b, f"!!{Q}.gag && {S}.grounded", 2)
+    ok &= check(air and down and hit() == "38", "hit in a jump, she spins at once, and on when she is down", (air, down, hit()))
+
+    # The cans.
+    stand(64.6)
+    reach, lying = [], None
+    for _ in range(150):
+        wait(0.1)
+        cans = b.eval(f"{Q}.cans.map(c => [c.x, c.rolling, c.way])")
+        reach += [abs(c[0] - exact_x(61.0)) / 48 for c in cans]
+        lying = next((c for c in cans if c[1] is False and c[2] > 0), None)
+        if lying and len(reach) > 60:
+            break
+    ok &= check(lying and max(reach) < 2.3 and hit() is None, "the machine's cans stop within 2.3 m of it", (max(reach), lying, hit()))
+    b.eval(f"(m => {{ m.jam = () => {{}}; m.cans.forEach(c => {{ c.way > 0 && Math.abs(c.x - {lying[0]}) < 1 ? c.t0 = {S}.time.now - 2500 : (c.live = false); }}); }})({Q})")
+    b.teleport(lying[0], D7)
+    wait(0.4)
+    ok &= check(hit() is None, "standing on a can, nothing", hit())
+    b.eval(f"{Q}.cans.forEach(c => c.t0 = {S}.time.now - 2500)")
+    b.teleport(lying[0] + 70, D7)
+    wait(0.2)
+    b.eval(f"{Q}.cans.forEach(c => c.t0 = {S}.time.now - 2500)")
+    b.key("left", True)
+    b.key("space", True)
+    wait(0.75)
+    b.key("left", False)
+    b.key("space", False)
+    over = b.eval(f"{S}.player.x")
+    ok &= check(hit() is None and over < lying[0] - 8, "a hop clears one", (hit(), over, lying[0]))
+    wait(0.5)
+    b.teleport(lying[0] + 60, D7)
+    b.eval(f"(m => {{ m.cans.forEach(c => {{ c.t0 = {S}.time.now - 2500; }}); m.slipAt = 0; }})({Q})")
+    b.key("left", True)
+    slip = wait_js(b, f"{S}.lastMishap?.id === '1'", 1.5)
+    b.key("left", False)
+    ok &= check(slip and b.eval(f"{Q}.cans.some(c => c.kick)"), "run onto, a lying can is the slip (1), and shoots out from under her", hit())
+    stand(62.6)
+    b.eval(f"(m => {{ delete m.jam; m.shot = {{ phase: 'shake', at: 0 }}; const r = Math.random; Math.random = () => 0; m.jam({S}.time.now); Math.random = r; m.jam = () => {{}}; }})({Q})")
+    roll = wait_js(b, f"{S}.lastMishap?.id === '1'", 2)
+    ok &= check(roll, "a can rolling into her, the slip too", (hit(), b.eval(f"JSON.stringify({Q}.state().cans)")))
+
+    # The evening of the catch.
+    stand(73.2)
+    b.eval(f"{S}.progress.setFlag('catch')")
+    wait(0.5)
+    q = json.loads(b.eval(f"JSON.stringify({Q}.state())"))
+    ok &= check(int(q["pilot"]) == 17 and not q["cans"] and b.eval(f"{Q}.img.y") > D7 - 8, "after the catch: her beanbag empty, the drone on the floor", q)
+    return ok
+
+
 def scenario_region3__cards(b):
     """The casino's angry poker player (row 50 made over, 2026-12-07): as she comes he shakes, slams the table, his cards up
     and down round him; out of their reach no hit; then a high card over her head standing, a low one onto her shins: thrown

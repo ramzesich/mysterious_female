@@ -2744,11 +2744,34 @@ fixes").
 2. **DONE, approved.** The same place: hit with the pillow mid-jump, she falls to the floor and only then the pillow appears on
    her head. (On her head from the hit, `PillowSiege.putOn`; her gag on landing begun at its frame with it there, `ride.from`.
    Deck 4's pillow fight too: the same code. `mishaps.stretches` checks it.)
-3. Entourage aft of the ball pit (its end 58 m; the air hockey 58.2, the dartboard 61.4, the arcade cabinet 63.2, the vending
+3. **ENTOURAGE DONE, approved (2026-12-07); the forward lobby is its next step.** Entourage aft of the ball pit (its end 58 m; the air hockey 58.2, the dartboard 61.4, the arcade cabinet 63.2, the vending
    machine 65.0, the beanbags 67.2 and 68.4 under the TV, the glass door 74), the forward lobby 74 to 82 and the atrium walk to
    the plaques (the painting `pic_plaque` 84.03 m, the two at the plaques, `haz_plaques_7a`, 97.75 to 99.79 m), so about 40 m:
    "this entire stretch is completely empty, and it goes on until the painting (which isn't an obstacle), and finally, until the two
    picture-lookers".
+   **Settled 2026-12-07** (of GB to GG): Entourage first, the forward lobby as a step of its own after it (GF the florist, GG a
+   toddler's tricycle: still open). In Entourage **GC**, a teen in a beanbag flying a toy drone at her head's height ("The drone can
+   have erratic routes, making it harder to predict"), and **GE**, the vending machine at its real size, jammed, firing cans;
+   the room redecorated "from the table with the toy car, in order to fit our ideas better". GB, the roller skater (row 57), not
+   picked here. **The layout approved** (`docs/part-11-round-3/deck7/pt3-layout.png`: the toy car's table stays; the machine 61.0 m; a
+   snack table and two stools 63.2 to 64.6; two glowing racing rings 66.5 and 70.3; a bigger TV with the drone's camera 68.4; the
+   pilot in the orange beanbag 72.2; the dartboard, the arcade cabinet, the tiny machine, the plant out; both gone by the
+   catch). **The pilot GH**: a girl with short bright-pink hair, a baggy black hoodie, drone goggles over her eyes. **The moving
+   rough approved** (`pt3-rough.gif`: never lower than her crawl; on her head, it spins her as 9a and she sits with it on her
+   head; a moving can is the slip): "Good. Make the vending machine's spread narrower a bit" (cans 4.1 m aft and 2.5 forward
+   in the rough: 2.1 m each way).
+   **The art approved** (`pt3-art.png`; the user: "As shown on" it: the red machine GL, the slouched pilot GN, the rings, the TV, the
+   drone, the wall's neon and racing band) with both beanbags, the teenager's too, **1 px down**. Sources:
+   `assets/source/entourage/` (46 generations to here).
+   **Built and approved in the game:** `src/world/entourage.js` (`Entourage`, `ENTOURAGE` in the config, `GAGS.drone`),
+   `tools/build_entourage.py` into `assets/ship/entourage/`, hit **38** (the drone), the cans the slip (1); the start
+   `entourage7`; `mishaps.entourage`. The user's corrections: the drone crosses a ring only by its opening, the rings stretched
+   ("make sure that the drones does not pass through the ring's edge, or the stand itself"); **once again her sit on the floor's
+   level** (the jogger's spin's seated frames are 5 px over it: `sitPx`); hit in a jump she spins at once, all the way down;
+   the lying cans trip her too. By real keys: crawling under it always safe, running through hit about two times in three.
+   After the catch her beanbag is empty (one more picture) and the drone on the floor. 54 generations. **The spot's old pieces
+   taken out of the map:** the dartboard, the arcade cabinet, the small vending machine, the wall TV, two beanbags' places, the plant.
+   **GD, the teen boxing in a VR headset, goes to the Arcade (7)**: "a good idea, but it will go to the arcade room".
 4. The carpet fitter at the atrium's flight (about 88 m; the block `carpet` of the 7-8 flight until region 4, `tools/ship_layout.py`): "this dude with a carpet makes zero sense. We will have to put something
    actionable here. He will fix the carpet, and be an obstacle."
 5. The easel (by the art auction's crates, `prop_auction_3` 104.6 m until region 4; the Art Gallery's are `easel-painting-bg`,

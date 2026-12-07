@@ -8443,3 +8443,10 @@ anywhere else she is thrown to the floor (37a, 37b from behind). `src/world/card
 Eight findings, listed in `docs/part-11-round-3-log.md`, "Deck 7 play-tested by the user", done in the user's order. Done: Splash
 Academy's pillow on the floor (1), on her head through a jump it hit her in (2). For play-testing: the start `deck7` (22.6 m) and
 the switch `?stay` (after a hit she comes back where she was hit). Next: 3, the empty stretch from Entourage to the plaques.
+
+## 2026-12-07: the play-test's item 3, Entourage redecorated (part 11, deck 7)
+
+From the toy car's table aft: a racing drone on a route of its own, flown through two glowing rings by a girl in a beanbag
+(crawl under it; on her, it spins her and she sits with it on her head, 38), and a jammed vending machine that spits cans
+(the slip, lying ones too). `src/world/entourage.js`, `tools/build_entourage.py`; 54 generations; approved in the game.
+`docs/part-11-round-3-log.md`, "Deck 7 play-tested by the user", 3. Next: the forward lobby (74 to 82 m), then 4.

@@ -296,6 +296,8 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | The occupied balconies (`haz_sunbather`, `haz_breakfast`), seen from the rail since 2026-11-25: she goes back and the gag is hers on her own balcony | 8, 10 | 24 | as 23, to the partition | `hey`, `tiptoe` | `region7`, `mishaps.balcony` |
 | The Great Outdoors' coffee station (`src_coffee`, `MISHAPS.coffee`, 2026-12-06): E held past the meter's orange, it overflows; the cup falls and breaks | 11 | 34 | her burnt gag, the station's own (`thingGag`; tools/build_coffee_burn.py): the coffee over the rim, she jerks back, the cup falls and breaks, she shakes her hand and blows on her fingers, a little smoke off her hand ("Ouch!") | `pour`, `crash` | `docs/coffee/pour_check.py`, `docs/coffee/burn_record.py` |
 | The casino's angry poker player (`haz_cards_7`, row 50), every card of his in the air | 7 | 36, 37a, 37b | a thrown card on her face: she gropes about and sits; any other, thrown back onto her bottom; from behind, flat on her belly; the card stuck where it hit, then dropping off; no word | `page`, `thump`, `bellyFlop` | `region3.cards` |
+| Entourage's racing drone (`haz_entourage`, the play-test's 3, 2026-12-07) | 7 | 38 | the jogger's spin with it on her head, from the hit in a jump too; her sit with it on her head, then it wobbles off; no word | `droneBuzz`, `whirrDown`, `spin`, `thump` | `mishaps.entourage` |
+| Entourage's vending machine's cans, rolling or lying | 7 | 1 | none: her slide, then the built fall (sit); the can shoots out from under her | `rattle`, `plop`, `clink` | `mishaps.entourage` |
 | Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 
 ## 3. The decks, bow to stern
@@ -518,7 +520,9 @@ respawn or a reload (src/world/catphoto.js). The browsers (`haz_gallery`) keep o
 | 32.6 | `prop_pillow_pile` | After the catch: the castle taken down, the king and the knight asleep on it under its quilt (one picture, 65%, washed 20%; 2026-11-27) | | Generated, `assets/source/things/tries/pillow-pile-2/` |
 | 41.3-44.6 | `haz_tag` | Two kids playing tag: laps, the tagged one counting and chasing back | Into her: 27, on her bottom (no butterflies); a hop clears them; her cry or dash: they freeze 3 s | `splash_chaser`, `splash_runner` |
 | 60 (Entourage) | `haz_ballpit` | The ball pit, 50-58, across Entourage | She sinks to the waist and wades at half speed; no scare; a jump gets her out at its ends | Drawn |
-| 70 | decor | The arcade cabinet, foosball (built) | | |
+| 58.9-63.1 | `haz_entourage` | The jammed vending machine at 61.0 (2026-12-07): it shudders 0.6 s, then spits a can either way, 2.1 m at most | A can, rolling or lying, trips her (1); a hop clears it; until the catch | Generated |
+| 65.0-71.5 | `haz_entourage` | The racing drone, flown through two rings (66.5, 70.3) by a girl in a beanbag (72.3), its route random | It meets her standing or in a jump (38); never lower than her crawl; until the catch | Generated |
+| 54.6, 63.2-64.6, 68.4 | decor | Foosball; a snack table and two stools; the drone's camera on the TV, a beanbag | | |
 | 74 | `rdr_entourage` | The door to the forward lobby | Gold | |
 
 **The forward lobby 74-82, the atrium walk 82-102 (region 2).** `blk_carpet` at 88 on the 7-8

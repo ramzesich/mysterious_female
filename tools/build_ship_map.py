@@ -1096,7 +1096,7 @@ def build_objects():
     # (`auction7`: deck 7's midship lobby by the lift, the auction's crates and easel just forward of her, at the foot of
     # the flight up they block until region 4: the secrets' refinement 19, 2026-12-06. On foot she comes through Magnum's.)
     for name, deck, m in [("chips7", 7, 148.5), ("jet11", 11, 140.8), ("light6", 6, 241.5), ("popcorn6", 6, 228.7), ("popcorn7", 7, 200.0), ("lamp7", 7, 224.0), ("towels9", 9, 144.5),
-                          ("guitar6", 6, 138.9), ("auction7", 7, 109.0)]:
+                          ("guitar6", 6, 138.9), ("auction7", 7, 109.0), ("entourage7", 7, 73.4)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))
     # (Deck 6's fill, its play (2026-12-02): `fill6` at the midships trunk's door and its lamp (L3), walk aft through the
     # shop, the studio, the Windjammer, the gallery and the Library; `aisle6` in the theatre's foyer, walk aft down the
@@ -1723,13 +1723,13 @@ def build_objects():
     # (49.3-53.7 m: the ball pit, src/world/bow.js.)
     put(7, 54.6, "foosball-lt")
     put(7, 58.2, "air-hockey-lt")
-    put(7, 61.4, "dartboard-2-lt", 54)
-    put(7, 63.2, "arcade-cabinet-lt")
-    put(7, 65.0, "vending-machine-lt")
-    put(7, 67.8, "wall-tv-lt", 62)
-    put(7, 67.2, "beanbag-orange-lt")
-    put(7, 68.4, "beanbag-blue-lt")
-    put(7, 71.6, "monstera-lt")
+    # (From the table aft redecorated round its drone and its vending machine, deck 7's play-test, 3, the user, 2026-12-07:
+    # the machine, the rings, the TV, the pilot in her beanbag and the wall's neon are src/world/entourage.js; a snack table
+    # and two stools, a beanbag 1 px low. The dartboard, the arcade cabinet, the small machine, the TV, the plant out.)
+    put(7, 63.9, "bar-table-lt")
+    put(7, 63.2, "chrome-stool-lt")
+    put(7, 64.6, "chrome-stool-lt")
+    put(7, 68.4, "beanbag-blue-lt", -1)
     # The atrium on deck 7 (the user's photos): burl-wood panels behind the side walk, covered in
     # the ports' plaques, a ship's wheel and paintings among them.
     plaques = ["plaque-shield", "plaque-medallion", "certificate", "plaque-lighthouse", "plaque-crown",

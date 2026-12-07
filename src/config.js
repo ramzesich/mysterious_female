@@ -770,6 +770,8 @@ export const MISHAPS = {
     cocktails: {},          // Magnum's cocktail waiter run into (deck 7, row 32)
     card: {},               // the casino's poker player's thrown card (deck 7, row 50)
     cards: {},              // a card of his outburst's
+    drone: {},              // Entourage's racing drone (deck 7; the play-test's 3)
+    can: {},                // its vending machine's cans, on the move
 };
 
 // The scenarios of a hit, numbered as in the plan's tables (§1.6). `word`: what she cries
@@ -879,6 +881,9 @@ export const MISHAP_SCENES = {
     '36': { word: 'bonked', react: 'reel', down: 'sit', gag: 'cardFace' },
     '37a': { word: 'bonked', react: 'reel', down: 'sit', gag: 'cardsThrown' },
     '37b': { word: 'bonked', react: 'stumble', down: 'belly', gag: 'cardsFlat' },
+    // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
+    // head. (Its vending machine's cans are the slip, 1.)
+    '38': { word: 'bonked', react: 'reel', down: 'sit', gag: 'drone' },
 };
 
 // Her gags with a thing (§1.6): whichever side it hit her on, she rides it off (the user,
@@ -985,6 +990,10 @@ export const GAGS = {
     // last row a px over theirs, 5 px) then hands over to that same sit, `back` px behind where she stood.
     cardFace: { holdMs: 200, sitMs: 900, dazedMs: 1300, wordless: true, sits: { 'gag-card-grope': [18, 3], 'her-dazed-sit-plain': [0, 3] }, sounds: { 'gag-card-grope': { 19: 'thump' } } },
     cardsThrown: { holdMs: 200, sitMs: 900, dazedMs: 1300, back: 22, wordless: true, sits: { 'gags-jog-bowled': [5, 5], 'her-dazed-sit-plain': [0, 3] }, sounds: { 'gags-jog-bowled': { 4: 'thump' } } },
+    // Entourage's drone (38; played by src/world/entourage.js): the jogger's spin, `turns` round (hit in a jump from that moment on, `least`
+    // of them on the floor), then her own sit, every sit at
+    // the floor's level (`sitPx` the spin's seated frames', `dazedPx` her sit's); `headMs` with it on her head, then it goes.
+    drone: { holdMs: 200, fps: 16, turns: 4, least: 2, sitPx: 5, dazedPx: 3, headMs: 1000, dazedMs: 1200, wordless: true },
     cardsFlat: { holdMs: 200, sitMs: 900, dazedMs: 2000, wordless: true, sounds: { 'her-tripfall': { 4: 'bellyFlop' } } },
     cocktails: { fall: 'gag-cart-bounce', her: 18, wordless: true, holdMs: 1800, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
     // The towel stack (18): its own clips with her in them, played by the stack (`TowelStack.ride` in
@@ -1290,6 +1299,18 @@ export const CARDS = {
         high: { hold: [1, 2], go: 4, fist: [[2, 40], [-22, 62], [-26, 59], [-29, 57]], out: [28, 50], grip: [-2, -4], lane: 76 },
     },
     spray: { n: 13, gap: 17, vy: [100, 250], up: 34, g: 420 },
+};
+
+// Entourage's racing drone and vending machine (deck 7's play-test, 3; src/world/entourage.js). The drone: `near` px it flies
+// and is heard within; `clear` px either side of a ring it must be in its opening, `gate` (px over the floor, its middle), past
+// it in `gateMs`; `pocket` px of course past either ring; `high` its darts' heights (her crawl is always under it), `dive` how
+// often one is at her head (`diveH`), `follow` how often it makes for the side of a ring she is on. The machine: cans within
+// `canNear` px of her, `waitMs` then `shakeMs` of shudder; `atHer` how often her way; out in `outS`, then `roll` px from `v` px/s
+// to a stop (2.1 m in all at most: the user, "narrower"), lying `lieS`.
+export const ENTOURAGE = {
+    near: 620, clear: 36, gate: [56, 82], gateMs: 280, pocket: 34, high: [42, 96], dive: 0.35, diveH: [44, 58], follow: 0.5,
+    flyFps: 9, oopsFps: 10,
+    canNear: 430, waitMs: [700, 1500], shakeMs: 600, atHer: 0.65, outS: 0.36, roll: [30, 52], v: 105, lieS: 5,
 };
 
 export const CORK = {
