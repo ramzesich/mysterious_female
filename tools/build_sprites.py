@@ -254,6 +254,8 @@ HER = {
         "court-shot": [(f"court-shot/east/{i:02d}.png", 83) for i in range(17)],
         # Her bend to the telescope's eyepiece on the funnel's top (its secret; assets/source/her/scope-look/).
         "scope-look": [(f"scope-look/east/{i:02d}.png", 83) for i in range(9)],
+        # Her hand down on the Medical Center's desk bell (assets/source/her/bell-tap/README.md; src/world/medical.js).
+        "bell-tap": [(f"bell-tap/{i}.png", "feet") for i in range(8)],
     },
     # The standing baseline: this frame's lowest pixel row is where the feet are in "keep" frames
     # of the same canvas size. Frames on another canvas use their own animation's lowest row.

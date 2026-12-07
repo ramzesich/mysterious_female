@@ -8445,3 +8445,12 @@ method (`bump`) a line can have its own of. `fallGag` takes `wordless`. `docs/pa
   `ROOM_DOOR_WALL`). In the corridor both rest at 20%, as the props round them (35% while the background door was there).
 - boot, deck3, intro, highlight pass; `check_overlaps` lists nothing.
 
+## 2026-12-07: the Medical Center, step 2: the bell (plan-the-rest §7j, branch `refine`)
+
+- `quirk_bell` (`deskBell` in the new src/world/medical.js, mixed into the Story; `MEDICAL` in the config): E anywhere along
+  the desk; she steps to the nearer side of the bell, rings it (her `bell-tap`), waits 0.9 s, looks round, shrugs, free; any
+  key after the ring ends it. A new sound, `deskBell`. The plan's notice "RING FOR NURSE" kept, over her head
+  (`sign_nurse`; a sign in a room is now drawn over its picture).
+- The user: the bell in Paint (`desk-bell-by-hand.png`, theirs); "What is this grey smear?" (the handrail's bracket behind it,
+  out); "Move the bell 4px to the left" (room px 282). "Approved". 13 generations.
+

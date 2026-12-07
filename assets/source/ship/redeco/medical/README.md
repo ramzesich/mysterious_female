@@ -25,3 +25,11 @@
 | the stethoscope, `inpaint_image_pro_flash` 96 x 96, 5 each | `bb164393`, `be4a5b92`, `c199a729` |
 
 123 generations.
+
+## The desk's bell (step 2; approved 2026-12-07)
+
+`bell/`: two inpaints into the desk's picture (`inpaint_image_pro_flash`, 96 x 96, 5 each: s5 `ec755856-f5e9-495c-be95-b921fd5b386a`,
+used; s13 `b7ccd6ea`), cut out by `cut.py`; **the game's bell is the user's own Paint edit,
+`assets/source/things/desk-bell-by-hand.png` (magenta empty), never written by a tool**; struck, its button a row down. Her
+hand on it: `assets/source/her/bell-tap/`. The handrail's bracket behind it taken out of the room (`steth/draw.py`; the user).
+

@@ -19,6 +19,7 @@ import { bridge } from './bridge.js';
 import { horn } from './horn.js';
 import { linen } from './linen.js';
 import { coffee } from './coffee.js';
+import { medical } from './medical.js';
 
 // (The flash's look, of three drawn in the running game: C, the lamps' burst and the place lit from them; the user,
 // 2026-12-02.)
@@ -1053,3 +1054,4 @@ Object.assign(Story.prototype, bridge);
 Object.assign(Story.prototype, horn);
 Object.assign(Story.prototype, linen);
 Object.assign(Story.prototype, coffee);
+Object.assign(Story.prototype, medical);

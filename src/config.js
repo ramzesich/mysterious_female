@@ -175,6 +175,12 @@ export const SHRUG = { fps: 14, againMs: 2500, flashMs: 600, glow: 0.55, signRea
 // `puffMs`, `puffLife`: her burnt gag's smoke off her hand, a puff every so often, each this long.
 export const COFFEE = { ms: 2600, none: 0.05, full: 0.8, over: 0.92, taps: [-6, 8], meterAside: 22, pourEveryMs: 520, puffMs: 120, puffLife: 900 };
 
+// The Medical Center's moments (src/world/medical.js; plan-the-rest §7j). The bell: she stands `stand` px beside it; her clip's
+// frames [its frame, ms], her palm on it at `hit`; she waits `wait` ms, looks round.
+export const MEDICAL = {
+    bell: { stand: 16, frames: [[0, 90], [1, 90], [2, 140], [3, 180], [5, 100], [6, 100], [7, 100]], hit: 3, wait: 900 },
+};
+
 // Every hint of a new mechanic (`world.hint`; the user, 2026-12-06, "Hint popup refactor": "I want it to be blocking.
 // The screen is dimmed, the hint appears in the center of the screen on some plaque ... in order to continue, Esc, or B
 // (controller) has to be pressed"). The hints' brass plate in the middle of the screen over the close-up's dim, she held

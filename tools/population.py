@@ -944,6 +944,10 @@ QUIRKS = {
     # "Occupied!" from over its top (`top` px up); her embarrassed gag (23) and her checkpoint (the user, 2026-11-25).
     # Not a secret.
     "quirk_stall": ("restroom", 104, "E", None, 0, dict(reach=12, gag="stall", top=74)),
+    # The Medical Center's three plain moments (plan-the-rest §7j, deck 3; not secrets; src/world/medical.js). The desk's
+    # bell: she rings it, waits, looks round; nobody comes; she shrugs. (`frame`: its picture,
+    # its foot `up` px over the floor, on the desk's top; E anywhere along the desk.)
+    "quirk_bell": ("medical", 282, "E", None, 0, dict(reach=22, gag="bell", frame="thing:desk-bell", up=33)),
 }
 # Trays to take: id: (deck or room, m or x, what, after, [(texture, dy)] shown there, when hers to take, until, options).
 # `lift`: it is one tray, gone from its place while she carries it (back as a fresh one if she spills it).
@@ -1025,6 +1029,8 @@ SIGNS = {
     # Region 9: the captain's cabin, the first door of deck 9's officers' corridor. (The name on
     # its plate is the user's to give: GAME_DESIGN.md §6.4.)
     "sign_captain": (9, 28.604 + 0.68, "CAPTAIN", "plate", 52, {}),
+    # The Medical Center, over its desk and its bell, above her head (plan-the-rest §7j, 2026-12-07).
+    "sign_nurse": ("medical", 281, "RING FOR\nNURSE", "bulletin", 76, {}),
 }
 
 # --- Region 2's own things (docs/population.md, deck 6) ---------------------------------------------

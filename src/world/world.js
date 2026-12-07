@@ -1764,6 +1764,11 @@ export class World {
             case 'quirk': {
                 // A moment of hers with no reward (§6.1.11): E on the thing, or standing still by it.
                 const thing = { reach: 20, ...e, items: [], quirk: true };
+                // (A small thing of its own, `frame`: the Medical Center's bell.)
+                if (e.frame) {
+                    thing.items = [this.image(e.x, e.y - (e.up ?? 0), e.frame).setOrigin(0.5, 1).setDepth(depth)];
+                    this.add(thing.items);
+                }
                 if (e.trigger === 'E') thing.interact = () => this.quirk(thing);
                 // (The Photo Gallery's cat photo: its picture and its round, src/world/catphoto.js.)
                 if (e.gag === 'catphoto') {
@@ -1782,7 +1787,8 @@ export class World {
                     padding: { left: 2, right: 2, top: 1, bottom: 1 }, resolution: 4, wordWrap: e.wrap ? { width: e.wrap } : undefined,
                 });
                 // (`front`: a card hung on a rope that stands among the props, in front of its posts as a flight's is.)
-                text.setOrigin(0.5).setDepth(e.route === OUTSIDE ? D.exterior + 0.09 : e.front ? D.props + 0.01 : D.decor + 0.25);
+                // (In a room, over its picture: the Medical Center's.)
+                text.setOrigin(0.5).setDepth(e.route === OUTSIDE ? D.exterior + 0.09 : e.front ? D.props + 0.01 : e.route === 'inside' ? D.decor + 0.25 : depth - 0.005);
                 this.add([text]);
                 this.things.push({ ...e, items: [text] });
                 break;
@@ -2672,6 +2678,7 @@ export class World {
         const s = this.scene, p = s.player;
         if (thing.gag === 'bed') return this.peekBed(thing);
         if (thing.gag === 'stall') return this.stallKnock(thing);
+        if (thing.gag === 'bell') return this.story.deskBell(thing);
         if (thing.gag === 'catphoto') return this.catPhoto?.look() ?? false;
         if (this.carry || !s.anims.exists(`her-${thing.clip}`)) return false;
         if (thing.clip === 'dance' && this.progress.has('table') && s.textures.exists('couple-dance')) return this.coupleDance(thing);

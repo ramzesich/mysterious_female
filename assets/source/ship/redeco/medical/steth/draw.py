@@ -45,6 +45,10 @@ for y in range(90, 121):
         r, g, b = im.getpixel((x, y))
         if r < 182 and g < 140 and b < 112 and r - b > 32 and x % 24:
             im.putpixel((x, y), (199, 161, 129))
+# The handrail's bracket behind the desk's bell taken out (the user: "What is this grey smear?"): the wall beside it.
+for y in range(86, 95):
+    for x in (286, 287):
+        im.putpixel((x, y), im.getpixel((283, y)))
 # The porthole 14 px lower: the game's horizon is 58 px over her floor, and over it the glass showed only sky.
 hole = im.crop((109, 42, 136, 67))
 wall = im.crop((109, 12, 136, 37))
