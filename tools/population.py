@@ -1557,6 +1557,9 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_fitter_7": (7, 86.6, 95.6, 1.5, ["fitter"],
                            {"browse": [[0, 432, 1.5, [0, 432]]], "bounce": True, "slide": 6.5, "dy": -1, "fitter": True,
                             "clear": [88.6, 90.85], "until": "flag:catch"}),
+          # Deck 7's play-test, 7 (the user, 2026-12-07: GD, HK, HP): the Arcade's girl boxing in a VR headset, her middle's ends; a
+          # mover of her own (src/world/vrgirl.js).
+          "haz_vrgirl_7": (7, 192.05 - 42.16 / 48, 192.05 + 42.16 / 48, 0, ["vrgirl"], {"browse": [[0, 84, 1, 0]], "bounce": True, "dy": -1, "vrgirl": True, "until": "flag:catch"}),
           "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "pass": True, "face": -1,
                                                                      "idle": "play", "fed": "turn", "dy": -2}),
           # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,

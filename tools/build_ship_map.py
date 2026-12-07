@@ -1809,10 +1809,10 @@ def build_objects():
     decor("arcade-doorway", "doorway", exact_x(186), exact_x(186), deck=7, text="Arcade")
     # (The aft checkpoint's door stands at 189.15 m, a clear metre each side: its second cabinet out, the claw
     # machine and the rest a metre aft; plan-the-rest §7e.)
-    put(7, 191.65, "arcade-sunset", 68)
+    put(7, 191.65, "arcade-sunset", 72)
     put(7, 187.0, "arcade-space")
-    put(7, 187.95, "arcade-race")
-    put(7, 190.9, "arcade-claw")
+    put(7, 187.95, "arcade-claw")
+    put(7, 190.9, "arcade-race")
     # The Stardust Lounge's balcony: rows of red seats down to the railing over the stage.
     decor("balcony-doorway", "doorway", exact_x(202), exact_x(202), deck=7, text="Stardust Lounge Balcony")
     # (2026-12-05, the user: the lighting booth's door from the balcony's forward end (206.1 m, where no seat stood, k 2) to

@@ -302,6 +302,8 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | The florist's back | 7 | 39b | the bounce alone | `thump` | `mishaps.florist` |
 | The bulge under the atrium walk's carpet (`haz_fitter_7`, the play-test's 4, 2026-12-07), popping up under her standing | 7 | 40 | bumped up and over onto her bottom (the jogger's 9b frames) | `bounce`, `thump` | `mishaps.fitter` |
 | The bulge, popping up under her running, or run into | 7 | 40b | over it, forward, flat on her belly, dazed | `bounce`, `bellyFlop` | `mishaps.fitter` |
+| The Arcade's girl boxing in a VR headset (`haz_vrgirl_7`, the play-test's 7, 2026-12-07), a punch or bumped into, facing her | 7 | 41 | thrown back onto her bottom (the jogger's 9b frames), dizzy as at the funnel stairway's foot (21's end); no word; the girl jumps for joy | `headBonk`, `cheer`, `thump` | `mishaps.vrgirl` |
+| The same at her back | 7 | 41b | the jogger's shove (9e) | `headBonk`, `bellyFlop` | `mishaps.vrgirl` |
 | Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 
 ## 3. The decks, bow to stern
@@ -563,7 +565,7 @@ she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build
 
 **Tradewinds 172-186.** `tan_7_tradewinds` at 182.7 in a gift basket; `amb_shopper` at 173.8, between the jewellery counter (173.0) and the perfume display (174.6) at the shop's forward end, **`haz_perfume_7`, the perfume tester** (row 23, 2026-12-06): about every 3.7 s the bottle at arm's length, the spray back at her and a cloud over her 28 px each way; caught in it, the dust's coughing fit (32); while the carton rolls by she holds it and faces us tapping her foot, stopped in front of her it blocks her; **`haz_carton_7`**, the duty-free carton on its wheeled cart at 180.5 (row 31, 2026-12-06): every hop onto it rolls it 2.5 m the way of the hop, she held standing on it until it almost stops; the glass doors at 172 and 186 its only limits, where from its top E opens the door (laid out again for it: the counter 173.0, the perfume 174.6, the liquor 175.9, the shelves 177.3, the till 179.0, the sunglasses 181.6, the basket 182.7, the handbags 183.8, the chocolates 185.0).
 
-**The Arcade 186-194.** Made over 2026-12-07 (`tools/build_arcade.py`): two cabinets (187.0, 187.95), the claw machine (190.9), a sunset on the wall; `amb_teen` at the first cabinet; `cp_7_aft` at 189.15 (since 2026-11-26).
+**The Arcade 186-194.** Made over 2026-12-07 (`tools/build_arcade.py`): two cabinets (187.0, 190.9), the claw machine (187.95), a sunset on the wall; `amb_teen` at the first cabinet; `haz_vrgirl_7`, 191.2 to 192.9 m, a girl boxing in a VR headset (41, 41b; passable in her breather; a tangerine punched back, or eaten in the breather; until the catch); `cp_7_aft` at 189.15 (since 2026-11-26).
 
 **The aft lobby 194-202.**
 
