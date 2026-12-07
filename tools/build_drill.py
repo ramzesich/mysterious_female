@@ -73,3 +73,5 @@ def build():
 
 if __name__ == "__main__":
     build()
+    import epaulettes                      # (her navy epaulettes: tools/epaulettes.py)
+    epaulettes.scenes("assets/sprites/drill.png")

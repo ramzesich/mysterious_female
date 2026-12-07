@@ -8619,3 +8619,17 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   not yet up (her way in is now decided first in `updateDuct`); and the balconies, drawn over the dark, hidden all through the shaft.
 - A preview GIF lit the spider up as she moved: a GIF chooses its colours anew for every frame. Saved with one set of colours.
 - Tests: the new `region4.wind`, `region4.crawl` with the way in frame by frame; a test crawls the shaft as a player does (`shaft_crawl`).
+
+## 2026-12-07: her epaulettes navy, the stray pink pixels gone, her socks mended (branch `refine`)
+
+- The user: "When she's crawling, there's a pink pixel in her hair"; then "those pink pixels on her shoulders are there in a lot of
+  cases". They were what the palette had left of her uniform's epaulettes. "We'll have to keep her epaulettes. Maybe they'll be dark
+  navy on all of her sprites and animations?" From the front "at an angle, laying on top of her shoulder lines"; of the looks, "6"
+  (thicker, a lighter navy, `484a77`). Placed on every clip where a shoulder shows: `tools/epaulettes.py`,
+  `assets/source/her/epaulettes/`. Her outline differs by 4 px in all.
+- The balconies' socks rule had tinted her badge, her eye, her blouse and her skirt pink; and "Her socks are damaged" (bits of shoe
+  left, the soles ragged: the white dots were in the outline). The rule made again (`shoes`, `socked` in `tools/build_balconies.py`):
+  her feet only, the outline whole, the dots inside it. In the crossing's clip the raised foot, plum and black, is pink (`feet_band`).
+- Left as it was: the top of her jump (`apex`) has her head's top cut flat.
+- Next, the user's: her original colours tried, without the palette.
+- Tests: boot, region1, 4, 5, 7, 8, mishaps, highlight pass.
