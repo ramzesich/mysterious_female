@@ -410,6 +410,9 @@ CAST = {
     # magnums-raw/waiter/cut.py), by hand, in his own colours: his walk, his serve at a table, his head scratched as his
     # tray flies off (set from one clock by src/world/cocktails.js, so that speed is only the sheet's).
     "cocktailwaiter": ("", {"walk": 8, "serve": 8, "scratch": 10}, {"own_colours": True}),
+    # Deck 7's forward lobby's florist (2026-12-07: PixelLab 0b693ef2, assets/source/people/florist-raw/README.md), by
+    # tools/build_florist.py, in her own colours (`fuss`, `gasp`: set from a clock by src/world/florist.js).
+    "florist": ("", {"walk": 10, "fuss": 9, "gasp": 10}, {"own_colours": True}),
     "walkher": ("", {"walk": 10, "bite": 6}, {}),
     "walkhim": ("", {"walk": 10, "bite": 6}, {}),
     "duster": ("", {"dust": 8, "shake": 6}, {}),

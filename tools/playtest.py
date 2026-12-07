@@ -3796,6 +3796,91 @@ def scenario_region3__cocktails(b):
     return ok
 
 
+def scenario_mishaps__florist(b):
+    """The forward lobby's florist (deck 7's play-test, 3, 2026-12-07): between her two urns; at one, her back to us, washed with
+    her bouquet, passable both ways; walking, in her way and her colours; run into head on, 39, the bouquet on Bumbusik's head, no
+    word; at her back, 39b; a jump at her knocked back; stood in her way, never hit; a tangerine turns her back; gone with the
+    catch, the bouquet in the forward urn."""
+    S = "window.__ship"
+    b.open("?reset&play&stay&at=lobby7&tangerines=infinite", start=None)
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_florist_7')"
+    st = lambda: json.loads(b.eval(f"JSON.stringify({Q}.state())"))  # noqa: E731
+
+    def ready():
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; {Q}.graceUntil = 0; {Q}.bouncedAt = 0")
+
+    def put(m, d):
+        b.eval(f"(q => {{ const p = q.people[0]; p.x = {exact_x(m)}; p.dir = {d}; p.turnedUntil = 0; q.stage = 'walk'; q.at = {1 if d > 0 else 0}; q.nextAt = 0; }})({Q})")
+
+    ok = True
+    # At an urn she is passable, washed; the bouquet stands in it.
+    for at, start, key, past in ((0, 74.5, "right", f"> {exact_x(77.2)}"), (1, 81.6, "left", f"< {exact_x(79.2)}")):
+        b.teleport(exact_x(start), D7)
+        put(78.2, 1 if at else -1)
+        got = wait_js(b, f"{Q}.stage === 'fuss' && {Q}.at === {at} && {S}.time.now - {Q}.t0 > 400", 12)
+        q = st()
+        ok &= check(got and not q["blocking"] and abs(q["washK"] - 0.2) < 0.002 and q["inUrn"] == q["urns"][at], f"at the {'aft' if at else 'forward'} urn, washed, it stands in it", q)
+        ready()
+        b.key(key, True)
+        by = wait_js(b, f"{S}.player.x {past} || !!{S}.lastMishap", 4)
+        b.key(key, False)
+        ok &= check(by and b.eval(f"!{S}.lastMishap"), f"she passes her there ({key})", b.eval(f"{S}.lastMishap"))
+
+    # Run into: head on, at her back, in a jump.
+    for name, d, jump, want in (("head on", -1, False, "39"), ("at her back", 1, False, "39b"), ("in a jump", -1, True, "39")):
+        b.teleport(exact_x(76.0), D7)
+        put(79.6, -1)
+        wait(0.3)
+        put(78.8 if d < 0 else 77.4, d)
+        ready()
+        x0 = b.eval(f"{S}.player.x")
+        b.key("right", True)
+        if jump:
+            wait_js(b, f"{Q}.people[0].x - {S}.player.x < 92", 4)
+            b.key("space", True)
+        hit = wait_js(b, f"!!{S}.lastMishap", 5)
+        b.key("right", False)
+        b.key("space", False)
+        wait(0.2)
+        word = b.eval(f"!!{S}.alert?.visible")
+        if want == "39":
+            wait_js(b, f"!!{Q}.gag?.landed", 4)
+        wait(0.4)
+        q, h = st(), b.eval(f"(h => h && [h.x, h.top])({S}.popups.herHead())")
+        ok &= check(hit and b.eval(f"{S}.lastMishap?.id") == want and word == (want == "39b"), f"run into {name}: {want}", (hit, b.eval(f"{S}.lastMishap"), word, x0))
+        if want == "39":
+            g = q["gag"]
+            ok &= check(bool(g and h) and g["landed"] and abs(g["at"][0] - h[0]) < 6 and abs(g["at"][1] - h[1] - 7) < 4, f"{name}: the bouquet on her head", (g, h))
+        ok &= check(q["blocking"] and abs(b.eval(f"{S}.player.y") - D7) < 1, "she sits on the floor, the florist stands", q)
+        back = wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom && !{Q}.gag && !{Q}.frozen", 8)
+        ok &= check(back, f"{name}: back, the bouquet in her arms again", st())
+
+    # Stood in her way twenty seconds; a tangerine.
+    put(80.0, -1)               # (out from under where she is set down: there, she is moved to her side)
+    b.teleport(exact_x(78.0), D7)
+    ready()
+    wait(20)
+    ok &= check(b.eval(f"!{S}.lastMishap && Math.abs({S}.player.x - {exact_x(78.0)}) < 1"), "stood in her way she is let be", (b.eval(f"{S}.lastMishap"), b.eval(f"{S}.player.x - {exact_x(78.0)}"), st()))
+    b.teleport(exact_x(77.0), D7)
+    wait(0.4)
+    put(79.0, -1)
+    b.key("right", True)
+    wait(0.05)
+    b.key("right", False)
+    wait(0.05)
+    b.key("f", True)
+    wait(0.1)
+    b.key("f", False)
+    turned = wait_js(b, f"({Q}.people[0].turnedUntil ?? 0) > {S}.time.now", 3)
+    wait(0.3)
+    ok &= check(turned and not st()["blocking"], "a tangerine turns her back", st())
+    b.open("?reset&play&at=lobby7&did=catch", start=None)
+    wait(1.0)
+    q = st()
+    ok &= check(q["gone"] and not b.eval(f"{Q}.people[0].sprite.visible") and q["inUrn"] == q["urns"][0], "after the catch she is gone, the bouquet in the forward urn", q)
+    return ok
+
+
 def scenario_mishaps__entourage(b):
     """Entourage's racing drone and vending machine (deck 7's play-test, 3, 2026-12-07): the drone never through a ring but by
     its opening, never lower than her crawl; crawling under it nothing; on her standing, 38, spun, then sat at the floor's level

@@ -8450,3 +8450,10 @@ From the toy car's table aft: a racing drone on a route of its own, flown throug
 (crawl under it; on her, it spins her and she sits with it on her head, 38), and a jammed vending machine that spits cans
 (the slip, lying ones too). `src/world/entourage.js`, `tools/build_entourage.py`; 54 generations; approved in the game.
 `docs/part-11-round-3-log.md`, "Deck 7 play-tested by the user", 3. Next: the forward lobby (74 to 82 m), then 4.
+
+## 2026-12-07: the play-test's item 3, the forward lobby's florist (part 11, deck 7)
+
+The florist whose vases close the stairs up carries one huge bouquet between two marble urns and cannot decide which it belongs
+in. Walking she is in the way and too tall to hop; at an urn she is passable and washed with the bouquet. Run into, the bouquet
+lands on Bumbusik's head (39); at her back the bounce alone (39b). `src/world/florist.js`, `tools/build_florist.py`; 37 generations;
+approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) was turned down. Item 3 is done. Next: 4.

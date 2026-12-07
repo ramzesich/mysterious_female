@@ -21,6 +21,7 @@ import { CatPhoto } from './catphoto.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
 import { Cocktails } from './cocktails.js';
+import { Florist } from './florist.js';
 import { TechRound } from './tech.js';
 import { Sleeper } from './sleeper.js';
 import { DoorJet } from './doorjet.js';
@@ -1491,7 +1492,8 @@ export class World {
             case 'queue':
                 // (`viking`: the Photo Studio's Viking, his own walker: src/world/viking.js.)
                 // (`cocktails`: Magnum's waiter, his tray and its glasses: src/world/cocktails.js.)
-                this.movers.push(e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : new Queue(this, e));
+                // (`florist`: deck 7's forward lobby's, her urns and her bouquet: src/world/florist.js.)
+                this.movers.push(e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : new Queue(this, e));
                 break;
             case 'trays':
                 this.movers.push(new Trays(this, e));

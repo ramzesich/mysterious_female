@@ -298,6 +298,8 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | The casino's angry poker player (`haz_cards_7`, row 50), every card of his in the air | 7 | 36, 37a, 37b | a thrown card on her face: she gropes about and sits; any other, thrown back onto her bottom; from behind, flat on her belly; the card stuck where it hit, then dropping off; no word | `page`, `thump`, `bellyFlop` | `region3.cards` |
 | Entourage's racing drone (`haz_entourage`, the play-test's 3, 2026-12-07) | 7 | 38 | the jogger's spin with it on her head, from the hit in a jump too; her sit with it on her head, then it wobbles off; no word | `droneBuzz`, `whirrDown`, `spin`, `thump` | `mishaps.entourage` |
 | Entourage's vending machine's cans, rolling or lying | 7 | 1 | none: her slide, then the built fall (sit); the can shoots out from under her | `rattle`, `plop`, `clink` | `mishaps.entourage` |
+| The forward lobby's florist (`haz_florist_7`, the play-test's 3, 2026-12-07), into her bouquet | 7 | 39 | the bounce (as 35); the bouquet up out of her arms and down on Bumbusik's head, stems up; no word; a jump is knocked back | `whoosh`, `gasp`, `flump`, `popcornRustle`, `thump` | `mishaps.florist` |
+| The florist's back | 7 | 39b | the bounce alone | `thump` | `mishaps.florist` |
 | Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 
 ## 3. The decks, bow to stern
@@ -524,6 +526,7 @@ respawn or a reload (src/world/catphoto.js). The browsers (`haz_gallery`) keep o
 | 65.0-71.5 | `haz_entourage` | The racing drone, flown through two rings (66.5, 70.3) by a girl in a beanbag (72.3), its route random | It meets her standing or in a jump (38); never lower than her crawl; until the catch | Generated |
 | 54.6, 63.2-64.6, 68.4 | decor | Foosball; a snack table and two stools; the drone's camera on the TV, a beanbag | | |
 | 74 | `rdr_entourage` | The door to the forward lobby | Gold | |
+| 75.5-80.95 | `haz_florist_7` | The florist, carrying one huge bouquet to and fro between two marble urns, unable to decide (2026-12-07) | In her way walking, too tall to hop (39, 39b); at an urn, her back to us, washed and passable; until the catch, the bouquet then in the forward urn | Generated |
 
 **The forward lobby 74-82, the atrium walk 82-102 (region 2).** `blk_carpet` at 88 on the 7-8
 flight; the couple reading the ports' plaques, both on the aft plaque wall since row 90 (`haz_plaques_7a`, each walking

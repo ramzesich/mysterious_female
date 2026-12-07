@@ -5525,7 +5525,7 @@ export class ShipScene extends Phaser.Scene {
             // porter's cart and his back: flown on past them the gag "caught me in mid air", the user, 2026-11-28.)
             if (sc.gag && GAGS[sc.gag].knock) {
                 p.body.setVelocity((p.x >= fromX ? 1 : -1) * GAGS[sc.gag].knock, Math.max(0, p.body.velocity.y));
-                this.alert.setText(fright(GAGS[sc.gag].word ?? sc.word)).setVisible(true);
+                if (!GAGS[sc.gag].wordless) this.alert.setText(fright(GAGS[sc.gag].word ?? sc.word)).setVisible(true);
             }
             return;
         }

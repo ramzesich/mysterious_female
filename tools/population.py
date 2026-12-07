@@ -1524,6 +1524,12 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_cocktails_7": (7, 121.2 + 5 / 48, 125.6 + 5 / 48, 0.85, ["cocktailwaiter"],
                               {"browse": [[0, 211.2, 0.85, [0, 211.2]]], "look": 2600, "lookClip": "serve", "bounce": True,
                                "slide": 5.1, "dy": -1, "cocktails": True}),
+          # Deck 7's play-test, 3, the forward lobby (the user, 2026-12-07: GF, GQ): the florist whose vases close the stairs up,
+          # between her two urns, 75.5 and 80.95 m (she stops `stop` px short of each), 1.125 m/s by her planted foot, 5.4 px a
+          # frame at 10 a second; a mover of her own (src/world/florist.js). Her hands full, a tangerine turns her back.
+          "haz_florist_7": (7, 75.5 + 26 / 48, 80.95 - 26 / 48, 1.125, ["florist"],
+                            {"browse": [[0, (80.95 - 75.5) * 48 - 52, 1.125, [0, (80.95 - 75.5) * 48 - 52]]], "look": 2600, "bounce": True,
+                             "slide": 5.4, "dy": -1, "fed": "turn", "stop": 26, "florist": True, "until": "flag:catch"}),
           "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "pass": True, "face": -1,
                                                                      "idle": "play", "fed": "turn", "dy": -2}),
           # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,

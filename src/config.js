@@ -772,6 +772,8 @@ export const MISHAPS = {
     cards: {},              // a card of his outburst's
     drone: {},              // Entourage's racing drone (deck 7; the play-test's 3)
     can: {},                // its vending machine's cans, on the move
+    florist: {},            // the forward lobby's florist's bouquet run into (deck 7; the play-test's 3)
+    floristBack: {},        // her back
 };
 
 // The scenarios of a hit, numbered as in the plan's tables (§1.6). `word`: what she cries
@@ -881,6 +883,10 @@ export const MISHAP_SCENES = {
     '36': { word: 'bonked', react: 'reel', down: 'sit', gag: 'cardFace' },
     '37a': { word: 'bonked', react: 'reel', down: 'sit', gag: 'cardsThrown' },
     '37b': { word: 'bonked', react: 'stumble', down: 'belly', gag: 'cardsFlat' },
+    // The forward lobby's florist (deck 7's play-test, 3; src/world/florist.js): the bounce, her bouquet down on her head; off her
+    // back the bounce alone.
+    '39': { word: 'bumped', react: 'reel', down: 'sit', gag: 'florist' },
+    '39b': { word: 'bumped', react: 'reel', down: 'sit', gag: 'floristBack' },
     // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
     // head. (Its vending machine's cans are the slip, 1.)
     '38': { word: 'bonked', react: 'reel', down: 'sit', gag: 'drone' },
@@ -995,6 +1001,10 @@ export const GAGS = {
     // the floor's level (`sitPx` the spin's seated frames', `dazedPx` her sit's); `headMs` with it on her head, then it goes.
     drone: { holdMs: 200, fps: 16, turns: 4, least: 2, sitPx: 5, dazedPx: 3, headMs: 1000, dazedMs: 1200, wordless: true },
     cardsFlat: { holdMs: 200, sitMs: 900, dazedMs: 2000, wordless: true, sounds: { 'her-tripfall': { 4: 'bellyFlop' } } },
+    // The forward lobby's florist (39, 39b): the same bounce; the bouquet comes down on her head 0.75 s in. Too tall to hop, she
+    // knocks a jump back.
+    florist: { fall: 'gag-cart-bounce', her: 18, knock: 70, wordless: true, holdMs: 1800, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
+    floristBack: { fall: 'gag-cart-bounce', her: 18, knock: 70, holdMs: 1200, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
     cocktails: { fall: 'gag-cart-bounce', her: 18, wordless: true, holdMs: 1800, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
     // The towel stack (18): its own clips with her in them, played by the stack (`TowelStack.ride` in
     // src/world/movers.js, the ship scene's `thingGag`): buried, then her head up in a towel turban, a
@@ -1299,6 +1309,17 @@ export const CARDS = {
         high: { hold: [1, 2], go: 4, fist: [[2, 40], [-22, 62], [-26, 59], [-29, 57]], out: [28, 50], grip: [-2, -4], lane: 76 },
     },
     spray: { n: 13, gap: 17, vy: [100, 250], up: 34, g: 420 },
+};
+
+// The forward lobby's florist (deck 7's play-test, 3; src/world/florist.js), px and ms as in the approved preview
+// (docs/part-11-round-3/deck7/pt3b_preview.py). `rim`: the top of the bouquet in an urn, over the floor; `handMs` she stands at
+// the urn with it, `fussMs` her fuss (`shake`: its frames she goes on with while Bumbusik is within `clear` of her); `stands`: how
+// near Bumbusik standing in her way turns her back. From her middle to Bumbusik's: run into (`meet`), pressed against
+// (`press`); `over`: higher than any hop. The bouquet flies from `arms` [ahead of her, up] to `head` [behind Bumbusik's middle, its lowest
+// row over her feet], `landS`, up to `top`, its middle `sits` over that row; `gaspFps`, from `gaspFrom` round and round.
+export const FLORIST = {
+    rim: 71, handMs: 250, fussMs: 2600, shake: [14, 22], clear: 50, stands: 50, meet: { front: 44, back: 22 }, press: { front: 36, back: 18 }, over: 90,
+    arms: [17, 44], head: [21, 27], landS: 0.75, top: 88, sits: 26, gaspFps: 10, gaspFrom: 4, petals: [0xe882aa, 0xfaf0e1, 0xf07828],
 };
 
 // Entourage's racing drone and vending machine (deck 7's play-test, 3; src/world/entourage.js). The drone: `near` px it flies
