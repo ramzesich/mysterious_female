@@ -572,8 +572,7 @@ PEOPLE = {
     # boat at 190 m, `riv_prom`, who ran off as she came, was taken out: the user, 2026-12-05, "Not needed".)
     "haz_jogger": dict(at=("prom", 150), who="jogger", face=1, walk=(116.5, 210.6, 2.2, "run"), end_ms=400,
                        touch=("scare", 14, 40, "jogger")),
-    # Deck 7's lobbies and atrium walk: the carpet fitter on the 7-8 flight's foot, a couple at the plaques.
-    "blk_fitter": dict(at=(7, 87.9), who="fitter", face=1, idle="work", until="region:4"),
+    # (Deck 7's carpet fitter, by the 7-8 flight's foot, is in QUEUES since the play-test: `haz_fitter_7`.)
     # (The couple at the plaques, `amb_couple_7_her` and `_him`, are `haz_plaques_7a` in QUEUES since row 89, 2026-12-05:
     # both walk the aft plaque wall since row 90, each a half of it.)
     # Region 3, the theatre (deck 6). The stage manager at the curtain; two dancers rehearsing on
@@ -785,7 +784,6 @@ PROPS = {
     # doorway is the last frame of the stand's own fall, src/world/quiet.js.)
     # What stands in the way on deck 7's flights up: the carpet's roll, the florist's flowers for
     # the wedding, the auction's crates and a canvas.
-    "prop_carpet": (7, 88.75, "carpet-end", 0, dict(until="region:4")),
     "prop_florist_1": (7, 78.4, "flower-vase", 0, dict(until="region:5")),
     "prop_florist_2": (7, 77.95, "rose-vase", 0, dict(until="region:5")),
     "prop_florist_3": (7, 77.45, "flower-vase", 0, dict(until="region:5", flip=True)),
@@ -793,7 +791,8 @@ PROPS = {
     # and placed there"; try 1, its stencils drawn again by pixels and its glasses touched up by the user in Paint:
     # assets/source/things/tries/auction-crates/. Where the two code-drawn ones stood, 105.55 and 106.25 m.)
     "prop_auction_1": (7, 105.9, "@auction-crates", 0, dict(until="region:4")),
-    "prop_auction_3": (7, 104.6, "easel-painting", 0, dict(until="region:4")),
+    # (The easel and the crates washed 12%, the user, 2026-12-07: "Give these props a bit of a background wash", GY of 12 and 20.)
+    "prop_auction_3": (7, 104.6, "easel-whale-lt", 0, dict(until="region:4")),
     # The way home's block 3 (the user, 2026-12-03): deck 8's forward lobby aft of the stairs, in front of the lift and the
     # aft door: the evening's art auction being set up, a rope with its card, the gallery cart of paintings aft of the lift
     # (the user's choice of three generated looks, `assets/source/things/tries/auction/`; the code-drawn crates' orange
@@ -801,9 +800,9 @@ PROPS = {
     "eve_rope_8": (8, 78.95, "rope-barrier", 0, dict(after="flag:catch", until="flag:home")),
     "eve_cart_8": (8, 81.1, "thing:auction-cart", 0, dict(after="flag:catch", until="flag:home")),
     # Region 3. The microphone's cable the rival trips on; the painting of a black
-    # cat on an easel (`prop_cat_painting`); the theatre's scenery flats across the aft flight up.
+    # cat on an easel (`prop_cat_painting`, Bumbot as a nobleman since 2026-12-07); the theatre's scenery flats across the aft flight up.
     "prop_cable": (6, 245.75, "@cable", 0, {}),
-    "prop_cat_painting": (7, 140.0, "@easel-cat", 0, dict(back=True)),
+    "prop_cat_painting": (7, 140.0, "easel-cat-w20", 0, dict(back=True)),
     "prop_flat_1": (7, 198.15, "@flat-palm", 0, dict(until="region:4")),
     "prop_flat_2": (7, 197.3, "@flat-sun", 0, dict(until="region:4")),
     # Region 4. The wet-floor sign under the sprinkler; the "Do Not Disturb" card; the towel animals
@@ -931,8 +930,10 @@ QUIRKS = {
     # On the stage, aft of the open trap door, where the dancers had stood: she bows to the house. (Moved from centre stage,
     # 247.3, to where the user stood in their screenshot, and 1 s of standing still, not 3: the user, 2026-12-05.)
     "sec_spotlight": (6, 248.95, "still:1", "bow", 2000, dict(reach=14, needs="bb3", face=-1)),
-    # The cat's portrait: a double-take (not a secret).
-    "quirk_cat_look": (7, 140.0, "still:1.5", "idle-look", 1700, dict(reach=16)),
+    # The cat's portrait (not a secret): a second standing in front of it, or ↑ there: she looks at it, her back to us, scratches
+    # her head, turns to us and shrugs, as at the Medical Center's eye chart (the user, 2026-12-07; it was a double-take). `here`:
+    # where she stands; `moved`, `cool`: again as soon as she has moved.
+    "quirk_cat_look": (7, 140.0, "still:1", None, 0, dict(reach=26, gag="chart", up=True, here=True, moved=True, cool=0)),
     # The Photo Gallery's cat photo (the secrets' refinement 21, the user, 2026-12-06): Bumbot sitting on a deck, in the
     # upper row of its last column, 158.8 m (`dy` px up, its foot; the user moved it there from 157.4 m, out of the browsers'
     # reach: `haz_gallery`). Standing under it a second (within a photo's width, `reach`), or ↑
@@ -1550,6 +1551,12 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_florist_7": (7, 75.5 + 26 / 48, 80.95 - 26 / 48, 1.125, ["florist"],
                             {"browse": [[0, (80.95 - 75.5) * 48 - 52, 1.125, [0, (80.95 - 75.5) * 48 - 52]]], "look": 2600, "bounce": True,
                              "slide": 5.4, "dy": -1, "fed": "turn", "stop": 26, "florist": True, "until": "flag:catch"}),
+          # Deck 7's play-test, 4 (the user, 2026-12-07: GT): the carpet fitter after the bulge under his carpet, along the atrium
+          # walk, 1.5 m/s by his planted foot, 6.5 px a frame at 11 a second; a mover of his own (src/world/fitter.js). `clear`:
+          # metres the bulge never comes up at, the CARPET WORKS sign's.
+          "haz_fitter_7": (7, 86.6, 95.6, 1.5, ["fitter"],
+                           {"browse": [[0, 432, 1.5, [0, 432]]], "bounce": True, "slide": 6.5, "dy": -1, "fitter": True,
+                            "clear": [88.6, 90.85], "until": "flag:catch"}),
           "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "pass": True, "face": -1,
                                                                      "idle": "play", "fed": "turn", "dy": -2}),
           # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,

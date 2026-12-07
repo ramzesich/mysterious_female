@@ -39,6 +39,8 @@ export const medical = {
 
     // E at the eye chart: she turns her back to us and looks at it, scratches the back of her head and stays so a moment,
     // then turns to us and shrugs (the user, 2026-12-07: covering an eye, the plan's, did not read from behind).
+    // The Art Gallery's cat portrait too, deck 7 (the user: "Like in the medical room"): a second still there or ↑, where
+    // she stands (`here`); the handlers' painting come up to her ends it (`lookCut`, src/world/movers.js).
     eyeChart(thing) {
         const s = this.scene, w = this.world, her = s.player, M = MEDICAL.chart;
         const frames = s.cache.json.get('her-meta').anims['head-scratch'];
@@ -46,7 +48,7 @@ export const medical = {
         const left = her.flipX;
         this.momentAt = s.time.now;
         w.cut(async () => {
-            await this.stepTo(thing.x, false);
+            await this.stepTo(thing.here ? her.x : thing.x, false);
             s.pose('back');
             let key = await this.waitOrKey(M.look);
             for (const [k, ms] of M.frames) {
@@ -167,13 +169,13 @@ export const medical = {
     },
 
     // So long, or until a key is pressed afresh: whether one was. (Not one still held from her walk here, and not the E
-    // that began it, `momentAt`.)
+    // that began it, `momentAt`. `lookCut`: when the gallery's handlers came up to her, which ends it too.)
     waitOrKey(ms) {
         const s = this.scene, KEYS = ['left', 'right', 'up', 'down', 'jump', 'dash', 'throw', 'activate', 'escape'];
         return new Promise(done => {
             let t = 0;
             const step = (time, delta) => {
-                const key = s.time.now > this.momentAt + 50 && KEYS.some(k => s.controls.state[`${k}Pressed`]);
+                const key = this.lookCut > this.momentAt || (s.time.now > this.momentAt + 50 && KEYS.some(k => s.controls.state[`${k}Pressed`]));
                 t += delta;
                 if (!key && t < ms) return;
                 s.events.off('update', step);

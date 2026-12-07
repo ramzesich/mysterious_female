@@ -114,7 +114,9 @@ CAST = {
                # (9b, 9c: "sorry", his far arm up to scratch the back of his head, then "scratch" back and forth;
                # made in assets/source/her-mishaps/batch-4a/starts/jog9/sorry/, 2026-11-19.)
                {"cut": {"scratch": ("sorry", [4, 5, 6, 5])}}),
-    "fitter": ("e0de11f2-246a-40cc-b9e6-3f374eb03d66", {"work": 6}, {}),
+    # (In his own colours since deck 7's play-test, 4: on the palette his boots went olive, his cap purple; his clips by
+    # tools/build_fitter.py, assets/source/people/fitter-raw/README.md.)
+    "fitter": ("e0de11f2-246a-40cc-b9e6-3f374eb03d66", {"walk": 11, "stomp": 12, "scratch": 8, "bite": 6}, {"own_colours": True}),
     "dj": ("68e66eb2-4d14-48c8-9acc-37bb6d1001aa", {"bob": 9}, {}),
     "barmaid": ("ac7f59fe-d0ee-4962-86ae-89b4b025b051", {}, {}),
     # (Deck 6's fill, 1: in her way since 2026-12-01, the user: "Obstacle"; his `bite`, people-rules B,

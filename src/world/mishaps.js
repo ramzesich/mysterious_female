@@ -86,6 +86,8 @@ const PICK = {
     can: () => '1',              // its vending machine's cans
     florist: () => '39',         // the forward lobby's florist (deck 7's play-test, 3): into her bouquet, into her back
     floristBack: () => '39b',
+    bulge: () => '40',           // the atrium walk's bulge under the carpet (deck 7's play-test, 4): under her, or as she runs
+    bulgeRun: () => '40b',
     hose: () => '1',
     // Deck 4's housekeeper running (47), the jogger's rule without his apology: head on the spin, at her back the shove,
     // she into the housekeeper's back the bounce.

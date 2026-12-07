@@ -289,6 +289,8 @@ export class BootScene extends Phaser.Scene {
         // The casino's poker player's cards (tools/build_cards.py).
         this.load.spritesheet('cards', 'assets/ship/cards.png', { frameWidth: 9, frameHeight: 11 });
         this.load.json('cards-meta', 'assets/ship/cards.json');
+        // The bulge under the atrium walk's carpet, deck 7 (tools/build_fitter.py).
+        for (const n of ['bulge', 'ripple']) this.load.spritesheet(`fitter-${n}`, `assets/ship/fitter/${n}.png`, { frameWidth: 64, frameHeight: 32 });
         // The forward lobby's florist's urns and bouquet, deck 7 (tools/build_florist.py).
         for (const n of ['urn', 'bouquet', 'bouquet-w20']) this.load.image(`florist-${n}`, `assets/ship/florist/${n}.png`);
         this.load.spritesheet('florist-bits', 'assets/ship/florist/bits.png', { frameWidth: 52, frameHeight: 52 });

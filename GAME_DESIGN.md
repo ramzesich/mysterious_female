@@ -914,8 +914,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   lying in its doorway: the way into region 3. The librarian starts and looks at the door; she shrugs; held 2.6 s.
 - **Blocks:** the Library's aft door (the rope, until Bumbot); deck 7's midship lobby door into
   Magnum's (a "CLOSED" rope, until region 3); deck 7's forward lobby door into Entourage (gold); the forward core's 7-8
-  door (green); the atrium's staircase 7-8 (the carpet being relaid: a roll of carpet across the flight,
-  the fitter's tools).
+  door (green); the atrium's staircase 7-8 (the carpet being relaid: the sign "CARPET WORKS"; its fitter
+  chases a bulge under the atrium walk's carpet, 2026-12-07).
 - **Hazards:** gentle. **The delivery robot** in deck 6's forward cabins (a tall tray-carrying robot
   that trundles the corridor, stops and beeps when she is in its way, and carries her along if she
   hops onto its top: a slow platform, never a scare); **the jogger** on the promenade, running laps
@@ -1498,7 +1498,7 @@ frame; since 2026-12-06 the user's watercolour of a reader, small in a gold fram
 
 **Not secrets** (the user, 2026-12-05): no chime, no record, never called secrets. They stay as moments of hers:
 the Medical Center's bell, eye chart and scale (deck 3),
-the cat portrait's double-take (deck 7, standing still 1.5 s), the occupied stall's knock (deck 12's restrooms), the ice
+her look at the cat portrait and her shrug (deck 7, standing still 1 s, or ↑; Bumbot as a nobleman), the occupied stall's knock (deck 12's restrooms), the ice
 cream for herself (deck 11), the reading chairs and the reading nook's armchair (only the odd book's opening of the nook
 is a secret), the shaft's grilles' looks down (the linen room to deck 8), the arms-wide pose at the bow's tip before he
 comes. **The Four Seasons' ice swan** (deck 5) is a background piece only. **The restrooms' hand dryer** is not

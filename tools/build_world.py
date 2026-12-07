@@ -540,6 +540,8 @@ def build_world():
     for qid, (deck, a, b, v, who, *opts) in QUEUES.items():
         # (`route`: the promenade's, deck 6's power walkers; inside by default.)
         o = dict(opts[0]) if opts else {}
+        if "clear" in o:
+            o["clear"] = [B.exact_x(m) for m in o["clear"]]
         ents.append(dict(kind="queue", id=qid, x=B.exact_x(a), x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck), v=v,
                          who=who, route=o.pop("route", "inside"), **o))
     for tid, (deck, a, b, door, flag, *rest) in TRAYS.items():

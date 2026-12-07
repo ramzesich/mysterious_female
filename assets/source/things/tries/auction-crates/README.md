@@ -20,4 +20,5 @@ arrows with triangular heads over a bar, a symmetric glass), `crates.png`. Then 
 1x, in Paint?": **`crates-by-hand.png` is the user's** (magenta #FF00FF empty; 21 px of the glasses touched up; never
 written by a tool). `mend.py` makes the game's `assets/ship/auction-crates.png` from it (magenta to transparent), loaded
 as `auction-crates`, placed as one prop (`prop_auction_1`, 105.9 m) where the two drawn ones stood, in full colour as
-the easel and the sign. Start place `auction7`.
+the easel and the sign. Start place `auction7`. (**Washed 12% since 2026-12-07**, the user, with the
+easel: `mend.py`; the sign in full colour still.)

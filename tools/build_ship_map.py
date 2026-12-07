@@ -1097,7 +1097,7 @@ def build_objects():
     # (`auction7`: deck 7's midship lobby by the lift, the auction's crates and easel just forward of her, at the foot of
     # the flight up they block until region 4: the secrets' refinement 19, 2026-12-06. On foot she comes through Magnum's.)
     for name, deck, m in [("chips7", 7, 148.5), ("jet11", 11, 140.8), ("light6", 6, 241.5), ("popcorn6", 6, 228.7), ("popcorn7", 7, 200.0), ("lamp7", 7, 224.0), ("towels9", 9, 144.5),
-                          ("guitar6", 6, 138.9), ("auction7", 7, 109.0), ("entourage7", 7, 73.4), ("lobby7", 7, 74.6)]:
+                          ("guitar6", 6, 138.9), ("auction7", 7, 109.0), ("entourage7", 7, 73.4), ("lobby7", 7, 74.6), ("carpet7", 7, 85.2)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))
     # (Deck 6's fill, its play (2026-12-02): `fill6` at the midships trunk's door and its lamp (L3), walk aft through the
     # shop, the studio, the Windjammer, the gallery and the Library; `aisle6` in the theatre's foyer, walk aft down the
@@ -1765,8 +1765,8 @@ def build_objects():
     # The Art Gallery: white, paintings on the walls and on easels, benches, a dancer in marble,
     # spotlights on a track.
     decor("gallery-doorway", "doorway", exact_x(130), exact_x(130), deck=7, text="Art Gallery")
-    for m in (132.4, 140.0, 147.4):
-        put(7, m, "easel-painting-bg")
+    for m, easel in ((132.4, "easel-captain-bg"), (147.4, "easel-sunset-bg")):    # (and the cat's, `prop_cat_painting`, 140 m)
+        put(7, m, easel)
     for i, m in enumerate((134.2, 135.9, 137.6, 142.0, 143.7, 145.4)):
         put(7, m, ("painting-abstract-bg", "painting-blue-bg", "painting-harbour-bg", "painting-sea-bg",
                    "painting-flowers-bg", "painting-ship-bg")[i], 50)

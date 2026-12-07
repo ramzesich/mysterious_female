@@ -3408,7 +3408,7 @@ def scenario_region2(b):
         b.teleport(f[0], f[1])
         b.hold("up", 0.5)
         ok &= check(b.state()["y"] == f[1] and sign in blocked(b), f"deck 7, the {core} flight up: {sign}", blocked(b))
-    ok &= check(person(b, "blk_fitter")["on"], "the carpet fitter is at his roll")
+    ok &= check(person(b, "haz_fitter_7_1")["on"], "the carpet fitter is at work")
     b.shot("region2-carpet")
     return ok
 
@@ -3737,6 +3737,35 @@ def scenario_region3__stage(b):
     return ok
 
 
+def scenario_region3__portrait(b):
+    """The Art Gallery's cat portrait (deck 7's play-test, 6): a second still in front of it, or ↑: she looks at it, her hand at
+    the back of her head, then her shrug; not again until she has moved; a key ends it; the handlers come up end it."""
+    S = "window.__ship"
+    M = f"{S}.world.movers.find(m => m.def?.id === 'haz_painting')"
+    scratch = f"(s => s.mode === 'scripted' && s.player.texture.key === 'her' && s.cache.json.get('her-meta').anims['head-scratch'].includes(Number(s.player.frame.name)))({S})"
+    b.open("?reset&play&at=gallery7")
+    x = b.eval(f"{S}.world.things.find(t => t.id === 'quirk_cat_look').x")
+    # (The handlers held at their forward end.)
+    b.eval(f"(m => {{ m.x = m.def.x0; m.state = 'held'; }})({M})")
+    b.teleport(x - 70, D7, "inside"); wait(0.2)
+    hold_until(b, "right", lambda s: s["x"] >= x - 24, 3)
+    ok = check(b.state()["mode"] == "play" and wait_js(b, scratch, 3), "a second still at the cat's portrait: her back to us, her hand at the back of her head", b.state())
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && {S}.player.anims.currentAnim?.key === 'her-shrug'", 5), "then turns to us and shrugs, free")
+    wait(4)
+    ok &= check(b.state()["mode"] == "play", "standing on, not again", b.state())
+    b.tap("up")
+    ok &= check(wait_js(b, scratch, 2), "up: again", b.state())
+    b.tap("left", 0.05)
+    ok &= check(wait_js(b, f"{S}.mode === 'play'", 0.5), "a key ends it", b.state())
+    # The handlers come up to her as she looks: it ends, and they are into her.
+    b.teleport(x + 10, D7, "inside"); wait(0.1)
+    b.tap("up"); wait(0.2)
+    ok &= check(b.state()["mode"] == "scripted", "up: she looks", b.state())
+    b.eval(f"(m => {{ m.x = {x} - 70; m.state = 'carry'; m.dir = 1; m.play('walkE'); m.hitAt = 0; }})({M})")
+    ok &= check(wait_js(b, f"{M}.clip === 'dropE'", 2.2), "the handlers come up to her: into her, the painting dropped", b.eval(f"[{M}.x, {M}.state]"))
+    return ok & check(wait_js(b, f"{S}.mode === 'play'", 10), "then her checkpoint", b.state())
+
+
 def scenario_region3__painting(b):
     """The Art Gallery's painting (part 11's item 10): the two carry it to and fro and set it down at an end, rest and pick it
     up the other way; her cry sets it down where they are; she bumps into them: they drop it and she sits dizzy (28), then
@@ -3978,6 +4007,99 @@ def scenario_mishaps__florist(b):
     wait(1.0)
     q = st()
     ok &= check(q["gone"] and not b.eval(f"{Q}.people[0].sprite.visible") and q["inUrn"] == q["urns"][0], "after the catch she is gone, the bouquet in the forward urn", q)
+    return ok
+
+
+def scenario_mishaps__fitter(b):
+    """The atrium walk's carpet fitter and his bulge (deck 7's play-test, 4, 2026-12-07): he jumps on it and only his landing moves
+    it, never under the sign; under her standing, 40, on her bottom at the floor's level; under her running, 40b, and run into, 40b,
+    flat, her picture never going back; a hop clears it; stood by it nothing; a tangerine thrown as he
+    gathers is eaten, then he jumps; one in the air is not taken; run into, he bounces her; gone with the catch."""
+    S = "window.__ship"
+    b.open("?reset&play&stay&at=carpet7&tangerines=infinite", start=None)
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_fitter_7')"
+    st = lambda: json.loads(b.eval(f"JSON.stringify({Q}.state())"))  # noqa: E731
+    hit = lambda: b.eval(f"{S}.lastMishap?.id ?? null")  # noqa: E731
+
+    def stand(m, man, bulge=None, js=""):
+        """Her there, him there, the bulge up at `bulge`; nothing touches her until it is all in place."""
+        b.eval(f"{Q}.hitAt = 1e12; {Q}.bouncedAt = 1e12")
+        wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom && !{S}.isSafe()", 12)
+        b.teleport(exact_x(m), D7)
+        wait(0.3)
+        up = f"q.b = {{ at: 'up', x: {exact_x(bulge)}, t0: {S}.time.now - 5000 }};" if bulge else ""
+        b.eval(f"(q => {{ const p = q.people[0]; p.x = {exact_x(man)}; q.stage = 'walk'; q.boots = 0; {up} {js} q.hitAt = 0; q.bouncedAt = 0; q.graceUntil = 0; "
+               f"{S}.lastMishap = null; {S}.safeUntil = 0; }})({Q})")
+
+    ok = True
+    # His round: every move of the bulge is his landing on it.
+    b.eval(f"(q => {{ const o = q.off.bind(q); window.__offs = []; q.off = t => {{ o(t); window.__offs.push([q.stage, Math.abs(q.people[0].x - q.b.x), q.b.to]); }}; }})({Q})")
+    wait(40)
+    offs, clear = json.loads(b.eval("JSON.stringify(window.__offs)")), json.loads(b.eval(f"JSON.stringify({Q}.def.clear)"))
+    ok &= check(len(offs) > 3 and all(w == "stomp" and d < 1 for w, d, _ in offs), "only his landing on it moves the bulge", offs)
+    ok &= check(all(not clear[0] < to < clear[1] for _, _, to in offs), "it never comes up under the sign", (offs, clear))
+
+    # Under her standing; under her running; run into.
+    run = f"q.b = {{ at: 'run', x: {exact_x(89.5)}, to: {exact_x(92.4)}, t0: {S}.time.now }};"
+    stand(92.4, 87.4, js=run)
+    got = wait_js(b, f"!!{S}.lastMishap", 4)
+    ok &= check(got and hit() == "40", "it pops up under her standing: 40", hit())
+    down = wait_js(b, f"!!{Q}.gag?.down", 3)
+    wait(0.5)
+    g = st()["gag"]
+    ok &= check(down and bool(g) and abs(g["at"][1] - D7 - 5) < 1, "she sits on the floor's level", g)
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom && !{Q}.gag", 8), "and is back")
+    for way, key in ((1, "right"), (-1, "left")):
+        stand(92.4 - way * 0.9, 87.2 if way > 0 else 95.4, 92.4)
+        b.key(key, True)
+        got = wait_js(b, f"!!{Q}.gag", 4)
+        b.key(key, False)
+        xs = []
+        while b.eval(f"!!{Q}.gag") and len(xs) < 120:
+            # (Her picture's front edge along her run, its empty part left out: 48 px of its 128 forward of its middle in the dive,
+            # 58 flat out, 34 of her own lying one.)
+            xs.append(b.eval(f"(g => g && [(g.pic.x - g.x) * g.dir + ({{ 14: 48, 15: 58 }}[{S}.cache.json.get('gags-meta').anims['jog-shoved'].indexOf(+g.pic.frame.name)] "
+                             f"?? (g.pic.texture.key === 'her' && g.down ? 34 : 16))])({Q}.gag)")[0])
+            wait(1 / 30)
+        ok &= check(got and hit() == "40b" and len(xs) > 20 and all(q >= a - 2 for a, q in zip(xs, xs[1:])), f"run into ({key}): 40b, never back along the floor", (hit(), [round(x) for x in xs]))
+    # The same, popping up as she runs.
+    stand(92.4, 87.4, js=f"q.b = {{ at: 'tremble', x: {exact_x(92.4)} + 34, t0: {S}.time.now - 200 }};")
+    b.key("right", True)
+    got = wait_js(b, f"!!{S}.lastMishap", 2)
+    b.key("right", False)
+    ok &= check(got and hit() == "40b", "it pops up under her running: 40b", hit())
+    # A hop clears it; stood by it, nothing.
+    stand(91.0, 87.2, 92.4)
+    b.key("right", True)
+    wait_js(b, f"{S}.player.x > {exact_x(92.4) - 46}", 3)
+    b.key("space", True)
+    over = wait_js(b, f"{S}.player.x > {exact_x(92.4) + 40}", 3)
+    b.key("right", False)
+    b.key("space", False)
+    ok &= check(over and hit() is None, "a hop clears it", hit())
+    stand(92.4 - 12 / 48, 88.0, 92.4)
+    wait(5)
+    ok &= check(hit() is None and st()["b"]["at"] == "up" and st()["stage"] != "stomp", "stood by it, nothing, and he does not jump down on her", st())
+    # He himself.
+    stand(91.0, 92.0, 95.0, js="p.dir = 1;")
+    b.key("right", True)
+    got = wait_js(b, f"!!{S}.lastMishap", 3)
+    b.key("right", False)
+    ok &= check(got and hit() == "10f", "run into, he bounces her", hit())
+    # A tangerine as he gathers; one in the air.
+    for ms, eats in ((150, True), (600, False)):
+        stand(84.5, 92.0, 92.0 + 30 / 48)
+        wait_js(b, f"{Q}.stage === 'stomp'", 4)
+        wait(ms / 1000)
+        b.eval(f"window.__tan = {S}.loose.throw({Q}.people[0].x - 12, {D7} - 30, 30, 0, false)")
+        wait(0.12)
+        ok &= check(b.eval(f"!!{Q}.people[0].eating") == eats, f"a tangerine {'as he gathers: he eats it' if eats else 'in his jump: not taken'}", st())
+        ok &= check(wait_js(b, f"{Q}.b.at !== 'up' || {Q}.b.x !== {exact_x(92.0) + 30}", 16) and wait_js(b, f"!{Q}.people[0].eating", 12) and not b.eval(f"!!{Q}.people[0].eatImg"),
+                    "then he jumps on it, nothing left in his hand", st())
+    b.open("?reset&play&at=carpet7&did=catch", start=None)
+    wait(1.0)
+    q = st()
+    ok &= check(q["gone"] and not q["b"]["seen"] and not b.eval(f"{Q}.people[0].sprite.visible"), "after the catch he and the bulge are gone", q)
     return ok
 
 
@@ -4429,17 +4551,7 @@ def scenario_region3(b):
     b.shot("region3-jackpot")
     b.hold("left", 1.4)
     ok &= check(b.state()["tangerines"] == had + 3, "she walks over them: three tangerines", b.state())
-    # The Art Gallery's cat: a double-take. (The art handlers carrying their painting through the gallery held meanwhile:
-    # by the clock they can be at the cat's picture just then, and bump her, gag 28; `region3.painting` is theirs.)
-    hold_hands = "window.__ship.world.movers.filter(m => m.constructor.name === 'GalleryPainting')"
-    js(b, f"{hold_hands}.forEach(m => {{ m.heldUpdate = m.update; m.update = () => {{}}; }})")
-    b.teleport(exact_x(140.0), D7)
-    wait(1.9)
-    ok &= check(b.state()["mode"] == "scripted" and js(b, "window.__ship.player.anims.currentAnim.key") == "her-idle-look",
-                "a painting of a black cat: she looks twice", b.state())
-    b.shot("region3-painting")
-    wait(1.9)
-    js(b, f"{hold_hands}.forEach(m => {{ m.update = m.heldUpdate; }})")
+    # (The Art Gallery's cat: `region3.portrait`.)
     # The lighting booth and the stage door want the Entertainment card.
     booth = room(b, "lighting")
     b.teleport(booth["doors"][0]["outX"], D7)

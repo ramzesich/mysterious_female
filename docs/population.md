@@ -195,7 +195,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `blk_florist` | Forward core, flight 7-8 | The florist's buckets of flowers for the wedding, "DELIVERY" | Region 5 opens |
 | `blk_auction` | Midship core, flight 7-8 | The Art Gallery's auction crates (generated, 2026-12-06: `assets/source/things/tries/auction-crates/`), "ART AUCTION" | Region 4 opens |
 | `blk_scenery` | Aft core, flight 7-8 | The theatre's scenery flats, "SCENERY MOVE" | Region 4 opens |
-| `blk_carpet` | The atrium's stairs, 7-8, on deck 7 at 88 | A roll of carpet across the flight, the fitter kneeling | Region 4 opens |
+| `blk_carpet` | The atrium's stairs, 7-8, on deck 7 at 88 | The sign "CARPET WORKS" (the fitter kneeling by a red roll until 2026-12-07; he is `haz_fitter_7` now) | Region 4 opens |
 | `rdr_fwd_9_lobby`, `rdr_fwd_10_lobby` | The forward lobbies of decks 9 and 10: their doors at 74 and 82 | Gold | The Officer's card; the flights pass through untouched |
 | `blk_towels` | Midship core, flight 10-11 | A table of towel animals across the landing, "PLEASE DO NOT TOUCH" | Region 6 opens |
 | `blk_fans` | Aft core, flights 10-11 and 11-12 | Three fans with drinks, a rope, "BIG GAME" | Region 8 opens |
@@ -300,6 +300,8 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | Entourage's vending machine's cans, rolling or lying | 7 | 1 | none: her slide, then the built fall (sit); the can shoots out from under her | `rattle`, `plop`, `clink` | `mishaps.entourage` |
 | The forward lobby's florist (`haz_florist_7`, the play-test's 3, 2026-12-07), into her bouquet | 7 | 39 | the bounce (as 35); the bouquet up out of her arms and down on Bumbusik's head, stems up; no word; a jump is knocked back | `whoosh`, `gasp`, `flump`, `popcornRustle`, `thump` | `mishaps.florist` |
 | The florist's back | 7 | 39b | the bounce alone | `thump` | `mishaps.florist` |
+| The bulge under the atrium walk's carpet (`haz_fitter_7`, the play-test's 4, 2026-12-07), popping up under her standing | 7 | 40 | bumped up and over onto her bottom (the jogger's 9b frames) | `bounce`, `thump` | `mishaps.fitter` |
+| The bulge, popping up under her running, or run into | 7 | 40b | over it, forward, flat on her belly, dazed | `bounce`, `bellyFlop` | `mishaps.fitter` |
 | Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 
 ## 3. The decks, bow to stern
@@ -533,7 +535,8 @@ respawn or a reload (src/world/catphoto.js). The browsers (`haz_gallery`) keep o
 | 75.5-80.95 | `haz_florist_7` | The florist, carrying one huge bouquet to and fro between two marble urns, unable to decide (2026-12-07) | In her way walking, too tall to hop (39, 39b); at an urn, her back to us, washed and passable; until the catch, the bouquet then in the forward urn | Generated |
 
 **The forward lobby 74-82, the atrium walk 82-102 (region 2).** `blk_carpet` at 88 on the 7-8
-flight; the couple reading the ports' plaques, both on the aft plaque wall since row 90 (`haz_plaques_7a`, each walking
+flight; `haz_fitter_7`, 86.6 to 95.6 m, the carpet fitter jumping on a bulge under the carpet that pops up elsewhere (40, 40b; he
+himself the bounce), until the catch; the couple reading the ports' plaques, both on the aft plaque wall since row 90 (`haz_plaques_7a`, each walking
 between two plaques of its half, their backs to us at each; walking, they bounce her; each eats a tangerine).
 
 **Magnum's 110-130 (region 3).** `blk_magnums` at 110 (a "CLOSED" rope until region 3); `rdr_trunk_bliss` at
@@ -542,8 +545,9 @@ between two plaques of its half, their backs to us at each; walking, they bounce
 (125.6), facing us; **`haz_cocktails_7`, the cocktail waiter** between them (row 32, 2026-12-07): serving, his back to us, passable; walking, a bounce (35),
 his tray onto her head (from behind, onto the floor) and the glasses smashed.
 
-**The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: a painting of a black cat on an
-easel, which she looks at twice if she stands still (a 1 s double-take, `quirk_cat_look`; no reward, no secret). `haz_painting` (part 11's item 10,
+**The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: Bumbot painted as a Renaissance nobleman, on an
+easel; a second still in front of it, or ↑ (`quirk_cat_look`; no reward, no secret): she looks at it, her back to us, scratches her head,
+turns to us and shrugs, as at the Medical Center's eye chart (`eyeChart` in `src/world/medical.js`; until 2026-12-07 a double-take). `haz_painting` (part 11's item 10,
 2026-11-28): two art handlers carry a lighthouse painting to and fro, 134.2 to 145.5 m, setting it down against the wall
 at each end (the way free); her cry or dash sets it down; bumped into or landed on while they carry it, they drop it and
 she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build_painting.py`).
