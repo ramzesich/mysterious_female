@@ -1491,7 +1491,7 @@ frame; since 2026-12-06 the user's watercolour of a reader, small in a gold fram
 
 **Not secrets** (the user, 2026-12-05): no chime, no record, never called secrets. They stay as moments of hers:
 the Medical Center's bell, eye chart and scale (deck 3),
-the cat portrait's double-take (deck 7, standing still 1.5 s), the occupied stall's knock (deck 12's restrooms), the ice
+her look at the cat portrait and her shrug (deck 7, standing still 1 s, or ↑; Bumbot as a nobleman), the occupied stall's knock (deck 12's restrooms), the ice
 cream for herself (deck 11), the reading chairs and the reading nook's armchair (only the odd book's opening of the nook
 is a secret), the shaft's grilles' looks down (the linen room to deck 8), the arms-wide pose at the bow's tip before he
 comes. **The Four Seasons' ice swan** (deck 5) is a background piece only. **The restrooms' hand dryer** is not

@@ -2808,6 +2808,12 @@ fixes").
    old easel behind the cat, 140 m, is item 6's. **Next: 6.**
 6. The cat painting on its easel in the Art Gallery (`prop_cat_painting`, 140 m, drawn in code: `easel-cat` in
    `src/world/world.js`; another easel of the map's shows behind it): "this cat image has to be worked on".
+   **DONE, approved in the game (2026-12-07): HA, Bumbot as a Renaissance nobleman** (his HUD face in the rough; HB the pearl earring, HC
+   Napoleon, HD Chat Noir not picked), washed 20%, the old easel behind it out; `easel-cat`, `assets/source/things/tries/cat-portrait/`
+   (20 generations). **Then the user's: "If she stands there for 1s, or if up is pressed, she looks at it (back to us), scratching her
+   head, then looks at the screen and shrugs. Like in the medical room"**: the eye chart's moment (`quirk_cat_look`, `gag="chart"`,
+   `here`), in the double-take's place. Mine: she stays where she stopped (the middle hides the cat); again only once she has moved,
+   ↑ any time; the handlers coming up end it and bump her. `region3.portrait`; `docs/part-11-round-3/deck7/pt6_*`. **Next: 7.**
 7. (The Arcade, 186 to 194 m: two arcade cabinets 187.4 and 193.8, the lamp's door 189.15, the claw machine 190.9, the pinball
    192.3, `amb_teen`.) "The arcade room has to be reworked, it looks awful and holds nothing of interest."
 8. The two paintings leaning by the aft lobby's flight (the theatre's scenery flats, drawn in code: the sunset, the palm): "have to be generated and look good".

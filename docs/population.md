@@ -545,8 +545,9 @@ between two plaques of its half, their backs to us at each; walking, they bounce
 (125.6), facing us; **`haz_cocktails_7`, the cocktail waiter** between them (row 32, 2026-12-07): serving, his back to us, passable; walking, a bounce (35),
 his tray onto her head (from behind, onto the floor) and the glasses smashed.
 
-**The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: a painting of a black cat on an
-easel, which she looks at twice if she stands still (a 1 s double-take, `quirk_cat_look`; no reward, no secret). `haz_painting` (part 11's item 10,
+**The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: Bumbot painted as a Renaissance nobleman, on an
+easel; a second still in front of it, or ↑ (`quirk_cat_look`; no reward, no secret): she looks at it, her back to us, scratches her head,
+turns to us and shrugs, as at the Medical Center's eye chart (`eyeChart` in `src/world/medical.js`; until 2026-12-07 a double-take). `haz_painting` (part 11's item 10,
 2026-11-28): two art handlers carry a lighthouse painting to and fro, 134.2 to 145.5 m, setting it down against the wall
 at each end (the way free); her cry or dash sets it down; bumped into or landed on while they carry it, they drop it and
 she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build_painting.py`).

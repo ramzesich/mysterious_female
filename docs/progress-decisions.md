@@ -8543,3 +8543,9 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   with its middle post run to the floor: a whale's tail (104.6 m), a sea captain (132.4 m), the old sunset (147.4 m), in their own colours.
 - The auction's easel and crates washed 12% ("a bit of a background wash", GY of 12 and 20): `easel-whale-lt`, and the crates in
   `assets/source/things/tries/auction-crates/mend.py` (the user's Paint file only read). 20 generations. `docs/part-11-round-3-log.md`.
+
+## 2026-12-07: deck 7's play-test, 6: the cat's portrait (branch `fill-ship`)
+
+- Bumbot as a Renaissance nobleman (the user's HA of four), generated from a rough with his HUD face; the code-drawn easel and the sheet's
+  behind it are out. In front of it (a second still, or ↑) she looks, scratches her head and shrugs, as at the Medical Center's eye
+  chart (the user's); the double-take is gone. 20 generations. `region3.portrait`; `docs/part-11-round-3-log.md`.

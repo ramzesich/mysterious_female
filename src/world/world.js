@@ -263,19 +263,6 @@ export class World {
             g.fillStyle(0x2e222f, 1).fillRect(0, 3, 24, 2).fillRect(8, 1, 9, 2).fillRect(6, 2, 2, 2).fillRect(17, 2, 2, 2);
             g.fillStyle(0x625565, 1).fillRect(9, 2, 7, 1);
         });
-        // The Art Gallery's painting of a black cat on its easel (`prop_cat_painting`).
-        make('easel-cat', 36, 61, g => {
-            const ink = 0x2e222f, wood = 0x7a4528;
-            g.fillStyle(wood, 1).fillRect(17, 0, 2, 8).fillRect(6, 40, 2, 21).fillRect(28, 40, 2, 21).fillRect(17, 40, 2, 16).fillRect(4, 38, 28, 3);
-            g.fillStyle(ink, 1).fillRect(3, 6, 30, 33);
-            g.fillStyle(0xd9a43b, 1).fillRect(4, 7, 28, 31);
-            g.fillStyle(0xf68181, 1).fillRect(6, 9, 24, 27);
-            g.fillStyle(0xf9c22b, 1).fillCircle(24, 15, 4);
-            // The sitter: a black cat, its back to us, its tail curled, one ear turned.
-            g.fillStyle(0x14121a, 1).fillEllipse(16, 29, 12, 13).fillCircle(16, 20, 5).fillTriangle(11, 18, 12, 12, 15, 17).fillTriangle(21, 18, 20, 12, 17, 17);
-            g.fillRect(21, 32, 6, 2).fillRect(26, 28, 2, 5);
-            g.fillStyle(0xb9e04c, 1).fillRect(13, 19, 2, 2).fillRect(17, 19, 2, 2);
-        });
         // The theatre's scenery flats, leaning by the aft flight (`blk_scenery`): a palm, a setting sun.
         make('flat-palm', 30, 62, g => {
             g.fillStyle(0x2e222f, 1).fillRect(0, 0, 30, 62);
@@ -3008,6 +2995,7 @@ export class World {
             }
             if (t.up && input?.upPressed && onFloor && Math.abs(p.x - t.x) <= (t.reach ?? 20) && Math.abs(p.y - t.y) <= 8) {
                 t.stillSince = null;
+                if (t.moved) t.waitMove = true;
                 this.quirk(t);
                 continue;
             }
@@ -3021,7 +3009,7 @@ export class World {
             if (t.waitMove) continue;
             t.stillSince ??= time;
             if (time - t.stillSince > Number(t.trigger.split(':')[1]) * 1000 && time > (t.again ?? 0)) {
-                t.again = time + 15000;
+                t.again = time + (t.cool ?? 15000);
                 t.stillSince = null;
                 if (t.moved) t.waitMove = true;
                 this.quirk(t);

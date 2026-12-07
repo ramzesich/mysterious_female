@@ -800,9 +800,9 @@ PROPS = {
     "eve_rope_8": (8, 78.95, "rope-barrier", 0, dict(after="flag:catch", until="flag:home")),
     "eve_cart_8": (8, 81.1, "thing:auction-cart", 0, dict(after="flag:catch", until="flag:home")),
     # Region 3. The microphone's cable the rival trips on; the painting of a black
-    # cat on an easel (`prop_cat_painting`); the theatre's scenery flats across the aft flight up.
+    # cat on an easel (`prop_cat_painting`, Bumbot as a nobleman since 2026-12-07); the theatre's scenery flats across the aft flight up.
     "prop_cable": (6, 245.75, "@cable", 0, {}),
-    "prop_cat_painting": (7, 140.0, "@easel-cat", 0, dict(back=True)),
+    "prop_cat_painting": (7, 140.0, "easel-cat-w20", 0, dict(back=True)),
     "prop_flat_1": (7, 198.15, "@flat-palm", 0, dict(until="region:4")),
     "prop_flat_2": (7, 197.3, "@flat-sun", 0, dict(until="region:4")),
     # Region 4. The wet-floor sign under the sprinkler; the "Do Not Disturb" card; the towel animals
@@ -930,8 +930,10 @@ QUIRKS = {
     # On the stage, aft of the open trap door, where the dancers had stood: she bows to the house. (Moved from centre stage,
     # 247.3, to where the user stood in their screenshot, and 1 s of standing still, not 3: the user, 2026-12-05.)
     "sec_spotlight": (6, 248.95, "still:1", "bow", 2000, dict(reach=14, needs="bb3", face=-1)),
-    # The cat's portrait: a double-take (not a secret).
-    "quirk_cat_look": (7, 140.0, "still:1.5", "idle-look", 1700, dict(reach=16)),
+    # The cat's portrait (not a secret): a second standing in front of it, or ↑ there: she looks at it, her back to us, scratches
+    # her head, turns to us and shrugs, as at the Medical Center's eye chart (the user, 2026-12-07; it was a double-take). `here`:
+    # where she stands; `moved`, `cool`: again as soon as she has moved.
+    "quirk_cat_look": (7, 140.0, "still:1", None, 0, dict(reach=26, gag="chart", up=True, here=True, moved=True, cool=0)),
     # The Photo Gallery's cat photo (the secrets' refinement 21, the user, 2026-12-06): Bumbot sitting on a deck, in the
     # upper row of its last column, 158.8 m (`dy` px up, its foot; the user moved it there from 157.4 m, out of the browsers'
     # reach: `haz_gallery`). Standing under it a second (within a photo's width, `reach`), or ↑

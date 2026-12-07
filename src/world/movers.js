@@ -3310,10 +3310,15 @@ export class GalleryPainting {
         // top she is clear.
         // (Only on its own deck: within 100 px either way it hit her through the floor from deck 6 in a jump, 144 px
         // under it; the user, 2026-12-01: "Fix". Her feet are never under its floor on its deck.)
-        if (this.state !== 'carry' || s.mode !== 'play' || s.route !== 'inside' || her.y > d.y + 4 || d.y - her.y > 100 || time < this.hitAt) return;
+        if (this.state !== 'carry' || !['play', 'scripted'].includes(s.mode) || s.route !== 'inside' || her.y > d.y + 4 || d.y - her.y > 100 || time < this.hitAt) return;
         const dx = her.x - this.x, up = d.y - her.y;
         const hit = up < P.ground ? Math.abs(dx) <= P.reach : Math.abs(dx) < P.over && up < P.top - P.toe;
         if (!hit) return;
+        // (At her look at the cat's portrait: the look ends, and they are into her the next moment.)
+        if (s.mode !== 'play') {
+            this.world.story.lookCut = s.time.now;
+            return;
+        }
         this.hitAt = time + 1500;
         this.setDown(P.cryS, this.dir, 'drop');
         if (this.world.carry) this.world.carryBox.spill(this.x, false, 'painting');

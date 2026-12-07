@@ -3737,6 +3737,35 @@ def scenario_region3__stage(b):
     return ok
 
 
+def scenario_region3__portrait(b):
+    """The Art Gallery's cat portrait (deck 7's play-test, 6): a second still in front of it, or ↑: she looks at it, her hand at
+    the back of her head, then her shrug; not again until she has moved; a key ends it; the handlers come up end it."""
+    S = "window.__ship"
+    M = f"{S}.world.movers.find(m => m.def?.id === 'haz_painting')"
+    scratch = f"(s => s.mode === 'scripted' && s.player.texture.key === 'her' && s.cache.json.get('her-meta').anims['head-scratch'].includes(Number(s.player.frame.name)))({S})"
+    b.open("?reset&play&at=gallery7")
+    x = b.eval(f"{S}.world.things.find(t => t.id === 'quirk_cat_look').x")
+    # (The handlers held at their forward end.)
+    b.eval(f"(m => {{ m.x = m.def.x0; m.state = 'held'; }})({M})")
+    b.teleport(x - 70, D7, "inside"); wait(0.2)
+    hold_until(b, "right", lambda s: s["x"] >= x - 24, 3)
+    ok = check(b.state()["mode"] == "play" and wait_js(b, scratch, 3), "a second still at the cat's portrait: her back to us, her hand at the back of her head", b.state())
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && {S}.player.anims.currentAnim?.key === 'her-shrug'", 5), "then turns to us and shrugs, free")
+    wait(4)
+    ok &= check(b.state()["mode"] == "play", "standing on, not again", b.state())
+    b.tap("up")
+    ok &= check(wait_js(b, scratch, 2), "up: again", b.state())
+    b.tap("left", 0.05)
+    ok &= check(wait_js(b, f"{S}.mode === 'play'", 0.5), "a key ends it", b.state())
+    # The handlers come up to her as she looks: it ends, and they are into her.
+    b.teleport(x + 10, D7, "inside"); wait(0.1)
+    b.tap("up"); wait(0.2)
+    ok &= check(b.state()["mode"] == "scripted", "up: she looks", b.state())
+    b.eval(f"(m => {{ m.x = {x} - 70; m.state = 'carry'; m.dir = 1; m.play('walkE'); m.hitAt = 0; }})({M})")
+    ok &= check(wait_js(b, f"{M}.clip === 'dropE'", 2.2), "the handlers come up to her: into her, the painting dropped", b.eval(f"[{M}.x, {M}.state]"))
+    return ok & check(wait_js(b, f"{S}.mode === 'play'", 10), "then her checkpoint", b.state())
+
+
 def scenario_region3__painting(b):
     """The Art Gallery's painting (part 11's item 10): the two carry it to and fro and set it down at an end, rest and pick it
     up the other way; her cry sets it down where they are; she bumps into them: they drop it and she sits dizzy (28), then
@@ -4522,17 +4551,7 @@ def scenario_region3(b):
     b.shot("region3-jackpot")
     b.hold("left", 1.4)
     ok &= check(b.state()["tangerines"] == had + 3, "she walks over them: three tangerines", b.state())
-    # The Art Gallery's cat: a double-take. (The art handlers carrying their painting through the gallery held meanwhile:
-    # by the clock they can be at the cat's picture just then, and bump her, gag 28; `region3.painting` is theirs.)
-    hold_hands = "window.__ship.world.movers.filter(m => m.constructor.name === 'GalleryPainting')"
-    js(b, f"{hold_hands}.forEach(m => {{ m.heldUpdate = m.update; m.update = () => {{}}; }})")
-    b.teleport(exact_x(140.0), D7)
-    wait(1.9)
-    ok &= check(b.state()["mode"] == "scripted" and js(b, "window.__ship.player.anims.currentAnim.key") == "her-idle-look",
-                "a painting of a black cat: she looks twice", b.state())
-    b.shot("region3-painting")
-    wait(1.9)
-    js(b, f"{hold_hands}.forEach(m => {{ m.update = m.heldUpdate; }})")
+    # (The Art Gallery's cat: `region3.portrait`.)
     # The lighting booth and the stage door want the Entertainment card.
     booth = room(b, "lighting")
     b.teleport(booth["doors"][0]["outX"], D7)
