@@ -8496,3 +8496,9 @@ method (`bump`) a line can have its own of. `fallGag` takes `wordless`. `docs/pa
   (PixMiniMax from and to her stand, take a of three, the long one; 6 generations): her `hair` clip at both mirrors, at its
   own pace (`tryMirror`). Approved.
 
+## 2026-12-07: the Medical Center, step 4: the documents (plan-the-rest §7j)
+
+- Brought up to what was built: `GAME_DESIGN.md`, `docs/population.md`, `docs/progression.md`, `CLAUDE.md`; plan-the-rest §7j
+  marked built, with what differs from the plan. **The Medical Center is done**; merged to main on the user's word.
+- Open, not from this work (it fails the same on main before it): `balcony`'s "she hops the balcony railing and lands on the
+  stage" expects her free, and landing there starts near-catch 3's scene.

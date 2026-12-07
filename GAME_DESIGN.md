@@ -425,11 +425,17 @@ venue's position along the ship. Use it whenever a position or proportion needs 
   cable tray under the deck above, tube lights, vinyl on the floor. A bulkhead closes each end, and
   the forward stairs and lifts do not come down to it: the ladder is the only way up. The rest of
   deck 3 stays closed, and shows at the bottom of the screen when she is on deck 4, as it naturally
-  would. There are no other crew or engine decks to explore. **Decided (the user, 2026-12-07), not built:** the
-  Medical Center's door opens onto a room with nobody in it: three plain moments by E (a desk bell, an eye chart, a
-  scale), and, from near-catch 3 until the stage manager has his pills, a strip of tablets on its counter that goes
-  into her pocket, a second answer to his wish beside the bottle on his shelf; his bubble shows loose pills, not a
-  bottle (`docs/plan-the-rest.md` §7j).
+  would. There are no other crew or engine decks to explore.
+- **The Medical Center is a room she can go into** (Decided, the user, 2026-12-07; built the same day,
+  `docs/plan-the-rest.md` §7j): a modern cruise ship's medical bay, not a clinic, with nobody in it. Bow to stern: a
+  counter, a couch under a porthole with the live sea in it, a scale, the door, a desk with a bell, an eye chart. It runs
+  80.8 to 88.8 m, a little past the corridor's forward bulkhead, clear of her cabin. Three plain moments by E with empty
+  hands, again at every E, no chime and no count: **the bell** (a notice over it says RING FOR NURSE: she rings, waits,
+  looks round, nobody comes, she shrugs), **the eye chart** (her back to us, a hand at the back of her head, then she
+  turns and shrugs; its letters are plain until the user gives others), **the scale** (she steps on and leans in to read
+  it; its needle starts at the bottom left and swings further the more tangerines she carries). On the counter, from the
+  start until the stage manager has his pills, **a strip of tablets** for her pocket: the second answer to his wish
+  (§6.1.3, region 3).
 - **The map builder places venues by their real position** along the ship, deck by deck, from a
   list (`tools/ship_layout.py`).
 
@@ -703,7 +709,7 @@ region 6). At the very end he is in the cabin when she brings the cat home.
 | **Bumbot changes the ship** | A scripted scene | The doors he leaves open, the pool he drains, the alarm he trips (§6.1.8) |
 | **People and the ship's routine** | A person, a crowd or a thing on a flight, with a rope and a sign | A cleaner mopping, a photographer, a carpet being relaid, a table of towel animals, a painter, a crowd of fans, a wedding party. Each block lifts on an event: the next region opening, or an errand done. The flight then stays open: that is how the guest stairs become shortcuts (§6.1.4) |
 
-**Carrying.** Two classes of thing. **Pocket items** (cards, books) have no rules. **Trays**
+**Carrying.** Two classes of thing. **Pocket items** (cards, books, the Medical Center's strip of tablets) have no rules. **Trays**
 (a lunch, a cone, a coffee, a cocktail, a cake box, the ice cream mix's canister, the stage manager's pills, the
 bottle alone in her hands) follow tray rules:
 **stairs and elevators only** (no ladders, trunks, crawling, swimming or the dash), **a low
@@ -715,7 +721,9 @@ in her sprite.
 
 **The HUD's utilities (Decided, the user, 2026-11-26):** the grip socks and the parasol show at the HUD's top right
 once hers, from the right in the order she gets them, each popping in as its close-up closes; their pictures are the
-user's own Paint files (`assets/source/hud/socks-by-hand.png`, `parasol-by-hand.png`).
+user's own Paint files (`assets/source/hud/socks-by-hand.png`, `parasol-by-hand.png`). **The strip of tablets shows there
+too while it is in her pocket** (Decided, the user, 2026-12-07: "it has to be shown somehow, that we're carrying it"),
+left of the utilities, so that nothing moves when she gives it away.
 
 **Books (her own thread).** Fifteen books are out on the ship, each in a place and a
 situation of its own (the list is below; the titles are the user's: real books she loves). A book
@@ -933,14 +941,16 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   for good; the rival drops onto the stage's hatch, which gives way, and is gone into the galley's flour (a
   one-deck drop, so no harm); the lamp, let go, hangs low and swings from then on; she looks up after Bumbot and
   shrugs, free in 4.35 s; the stage manager sneezes for the first time (his allergy: not before he has seen the
-  cat), and his bubble shows a pill bottle. **The errand:** the pills are in his cabin on deck 4 aft
+  cat), and his bubble shows two loose pills (a bottle until 2026-12-07). **The errand:** the pills are in his cabin on deck 4 aft
   (a crew cabin door with his name plate, 232 m): down the theatre's trunk (she comes down it, so it
   works both ways after) or the aft stairs 5-6, which open now, the rehearsal stopped; back with the
   pills. **Decided (the user, 2026-11-26): the pills are a load, the bottle alone in her hands**, on his shelf once
   near-catch 3 is over: not up the trunk's ladder with them (her hands full), so back by the aft stairs, 4 to 6, past
   deck 4's second vacuum (a hit spills the bottle, her gag and her checkpoint, a fresh one on his shelf) and under
-  the stage's swinging lamp, which stays the last test (the user: "Keep it"). He hands her the **Entertainment card**
-  (he is cruise staff).
+  the stage's swinging lamp, which stays the last test (the user: "Keep it"). **Or the Medical Center's strip of
+  tablets** (deck 3; Decided, the user, 2026-12-07): hers to take from the start of the game, a pocket thing, so any
+  way back will do and nothing can spill it. Either is enough, and the other is gone from its place, or from her pocket,
+  once he has his pills. He hands her the **Entertainment card** (he is cruise staff).
 - **Then:** the aft stairs 6-7 (open) to the balcony; forward through the Arcade, Tradewinds, the
   casino, the Art Gallery, Magnum's; the midship lobby's door, its "CLOSED" rope gone now: the shortcut
   back to the atrium on deck 7. **The way on to region 4:** the crew trunk at 118 m (the layout's
@@ -1340,7 +1350,7 @@ or a thing are below; everyone else, where they are and what they do: `docs/popu
 |---|---|---|---|---|
 | The gangway officer | Deck 4, the shell door | The first errand | Lunch (tray) | The Deck card |
 | **The librarian** | The library, deck 6 | Her thread: the lost books | Each book, onto the trolley | The shelf filling; the nook at the end |
-| The stage manager | The theatre's stage | Errand | His pills from his cabin on deck 4 (a load) | The Entertainment card |
+| The stage manager | The theatre's stage | Errand | His pills from his cabin on deck 4 (a load), or the Medical Center's strip of tablets (deck 3, in her pocket) | The Entertainment card |
 | The steward | Deck 9's corridor | Errand, the push lesson | His cart pushed free | The Housekeeping card |
 | **The honeymoon couple** | Deck 9's corridor, at their door | A one-press errand | Their picture taken | A book |
 | **Her husband (the user)** | The Great Outdoors' entrance, by the ice cream machine; cabin 8206 at the end | The machine's keeper; the quiet moment | The mix's canister; a perfect cone | The machine never empty; a book |
@@ -1480,6 +1490,7 @@ Bumbot eyeing crab sticks; it was the Chapel's, which the user took out: secret 
 frame; since 2026-12-06 the user's watercolour of a reader, small in a gold frame in the certificate's place). The lighting catwalk's engraving is no picture: secret 22.
 
 **Not secrets** (the user, 2026-12-05): no chime, no record, never called secrets. They stay as moments of hers:
+the Medical Center's bell, eye chart and scale (deck 3),
 the cat portrait's double-take (deck 7, standing still 1.5 s), the occupied stall's knock (deck 12's restrooms), the ice
 cream for herself (deck 11), the reading chairs and the reading nook's armchair (only the odd book's opening of the nook
 is a secret), the shaft's grilles' looks down (the linen room to deck 8), the arms-wide pose at the bow's tip before he

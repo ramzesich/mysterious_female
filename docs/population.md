@@ -52,7 +52,7 @@ while she carries a tray spills the tray instead (never a scare) unless the tabl
 | Id | What | Where | How | Opens |
 |---|---|---|---|---|
 | `item_card_deck` | Deck card, blue | Deck 4, 66, the gangway officer | Given for his lunch | §6.1.5 |
-| `item_card_ent` | Entertainment card, red | Deck 6, 246, the stage manager | Given for his pills | §6.1.5 |
+| `item_card_ent` | Entertainment card, red | Deck 6, 246, the stage manager | Given for his pills: the bottle (`item_pills`) or the strip (`item_strip`) | §6.1.5 |
 | `item_card_hk` | Housekeeping card, green | Deck 9, 186, the steward | Given for his cart | §6.1.5 |
 | `item_card_off` | Officer's card, gold | Deck 12, 136, on the sun deck | Dropped by the rival at the horn; a glint; E | Every reader |
 | `item_dash` | The lunge (with the cry, which is hers from the start; the save's verb is still `dash`) | Deck 5, 247, the fruit bowl | The scream at near-catch 1 | §3.2 |
@@ -319,7 +319,11 @@ stairs and no lift come down to it.
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
 | 83.3, 84.1 | | The fire point: a hose cabinet, an extinguisher | Dressing | Atlas |
-| 85.5 | | The Medical Center's door (NCL's plan), its plaque over it; a first-aid cabinet, a seat to wait on | Dressing, shut | Atlas |
+| 85.5 | `room_medical` | The Medical Center's door (NCL's plan), its plaque over it; a first-aid cabinet, a seat to wait on. **A room since 2026-12-07** (plan-the-rest §7j): 80.8 to 88.8 m, nobody in it; a counter, a couch, a scale, the door (px 227 of 384), a desk, an eye chart, a porthole with the live sea. `?at=medical` | `room` | Generated |
+| 85.5, inside | `quirk_bell`, `sign_nurse` | The desk's bell (px 282), the notice RING FOR NURSE over it | `quirk(E)`, along the desk: she rings, waits 0.9 s, looks round, shrugs | `bell-tap` |
+| 85.5, inside | `quirk_chart` | The eye chart (px 330; its letters are `ROWS` in `tools/draw_eye_chart.py`) | `quirk(E)`: her back to us, her hand at the back of her head, then she turns and shrugs | `head-scratch` |
+| 85.5, inside | `quirk_scale` | The scale (px 184) | `quirk(E)`: she steps on, the needle swings (further by 6 degrees a tangerine, to its stop at 30), she reads it and steps down backwards | `lean-read` |
+| 85.5, inside | `item_strip` | A strip of tablets standing on the counter (px 36, 37 px up), from the start | Pickup into her pocket, shown on the HUD; gone once the stage manager has his pills | Generated |
 | 88.5 | | The crew's notice board | Dressing | Atlas |
 | 90 | `room_crewcabin`, `cp_crew` | The door marked CREW: her own crew cabin (patterned wallpaper; her standing mirror forward of the door: she stops in front of it and, turned to it, fixes her hair once or twice; a desk under Ukraine's flag with the trident; a bed for one, over it a picture of Bumbot by a bowl of fruit, from the user's photo) | The start; `room`; checkpoint, lit from the start | Drawn |
 | 91.3, 92.3 | | A clock, the water cooler | Dressing | Atlas |
@@ -355,7 +359,7 @@ stairs and no lift come down to it.
 |---|---|---|---|---|
 | 220 | `haz_cart_4_220` | A standing cart | Hop | Built |
 | 224-236 | `sign_names` | Crew cabin name plates (the user's in-jokes, §6.1.15) | Decor | Plates |
-| 232 | `room_sm_cabin` | The stage manager's cabin: a bunk, show posters, a shelf; `item_pills` on the shelf once he has asked | `room`; E at the shelf takes the pills | Drawn by hand |
+| 232 | `room_sm_cabin` | The stage manager's cabin: a bunk, show posters, a shelf; `item_pills` on the shelf once he has asked, until he has his pills (this bottle or deck 3's `item_strip`) | `room`; E at the shelf takes the pills | Drawn by hand |
 | 240 | trunk `theatre` | The trunk's lower door | `oneway(deck 6)`, as built | |
 | 250 | `look_wake` | Look-out 2: a brass porthole by the aft end wall, the live sea in its glass (the corridor's picture there out) | E: she turns her back to us at it and the outside view (O) shows; a movement key brings her back (built 2026-11-23) | The atlas's porthole |
 
@@ -480,7 +484,7 @@ respawn or a reload (src/world/catphoto.js). The browsers (`haz_gallery`) keep o
 | ~~226.54~~ | `haz_popcorn` | **On the Stardust balcony's first seat since 2026-12-05 (deck 7, below); his seat here empty.** The man with the popcorn tub (`amb_audience_3`) tips it (part 11, §7f 12, 2026-11-27) | `random(8-14 s)`: his tub tips 1 s with a rustle (the tell), the popcorn pours and lies 17 to 79 px ahead of him for 4 s: a slip ("Slipped"), her slide first | His clip `tip`, generated; `assets/source/people/aud_popcorn-raw/tip/` |
 | 242 | `haz_pit` | The orchestra pit in front of the stage (not built: the rival goes down the stage's hatch) | A one-deck drop for the rival only (she can hop it) | Drawn |
 | 244-254 | `haz_lights` | The stage lights, swinging after `bb_3` (as built: one, at 245.9 over the drum kit since 2026-11-19, the user's swap with the stage manager; a generated lantern since 2026-11-24, let down by the rival's weight on it in `bb_3`) | `timed(4, 1.2, 244-254)` over the stage, two lights alternating; contact "Bonked" | Drawn |
-| 246 | `npc_stagemanager` | The stage manager (as built: at 248.5, aft of centre stage, turned to his dancers, his back to the cat, since 2026-11-24: the user, "switch places: the stage manager and the dancers"; turned to the hole after `bb_3`) | `static`; sneezes every 5 s from his first sneeze in `bb_3` (not before: the user); bubble (a pill bottle) after `bb_3`; E with the pills: `item_card_ent` (`scn_card_ent`); 20 px forward once the stage is cleared for her bow (`stage_clear`, the user, 2026-12-05) | Sneeze, flap, talk |
+| 246 | `npc_stagemanager` | The stage manager (as built: at 248.5, aft of centre stage, turned to his dancers, his back to the cat, since 2026-11-24: the user, "switch places: the stage manager and the dancers"; turned to the hole after `bb_3`) | `static`; sneezes every 5 s from his first sneeze in `bb_3` (not before: the user); bubble (two loose pills; a bottle until 2026-12-07) after `bb_3`; E with the bottle in her hands or the strip in her pocket: `item_card_ent` (`scn_card_ent`); 20 px forward once the stage is cleared for her bow (`stage_clear`, the user, 2026-12-05) | Sneeze, flap, talk |
 | 248 | `haz_trapdoor` | The trap door, a square seam (as built: at 246.56, its picture made again in the new stage's boards, 2026-11-24) | `trap`: standing on it drops her into `room_galley` (one deck, no scare) | Drawn |
 | 249 | `sec_spotlight` | On the stage at 248.95 m, aft of the trap door, where the dancers stood (moved from centre stage, the user, 2026-12-05); after `bb_3` the spotlight on it once the stage is cleared (`stage_clear`) | `quirk(still 1)`: she bows | A clip |
 | 249 | `bb_3` | Bumbot washing in a spotlight of his own (as built: at 247.29, centre stage, where she bows afterwards) | `scene` §9.4 | His `wash`, `stand-up`, `leap`, `rope` |

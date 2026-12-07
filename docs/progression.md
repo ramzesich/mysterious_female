@@ -43,7 +43,7 @@ sitting in the spotlight washing himself as though the show were his. She creeps
 the same idea, charges out of the wings, leaps at the cat with his net and catches the stage's hanging lamp instead:
 down he comes with it, through the stage's trap door, and up goes Bumbot on the fly rope at the other end of its line,
 into the dark above the stage. Left behind is a stage manager sneezing helplessly, allergic to cats, whose pills are down
-in his cabin on deck 4. She runs down for them, and he thanks her with the Entertainment card. It opens the crew way
+in his cabin on deck 4, if she has not already pocketed a strip of them in the Medical Center. She brings him either, and he thanks her with the Entertainment card. It opens the crew way
 up from Bliss, into housekeeping country.
 
 **Housekeeping.** Deck 9's corridor is a working corridor: towels, vacuums, doors that fly open and guests who would
@@ -145,9 +145,10 @@ cleaner, a rehearsal rope, a photographer.
 8. **Near-catch 3, on the stage:** Bumbot washes himself in the spotlight during the rehearsal. She creeps up; the
    security officer bursts out of the wings and leaps at him, his net catches the hanging lamp, and his weight on it
    sends Bumbot up on the fly rope out of reach; he drops through the stage's trap door.
-9. **The stage manager** sneezes (he is allergic to cats): his bubble shows a pill bottle. His pills are in his
-   cabin on deck 4 aft. She goes down the theatre's one-way trunk to deck 4, takes them, and comes back up the aft
-   stairs (open now). He gives her the **Entertainment card**.
+9. **The stage manager** sneezes (he is allergic to cats): his bubble shows two loose pills. His own are in his
+   cabin on deck 4 aft: she goes down the theatre's one-way trunk to deck 4, takes the bottle (a load), and comes back
+   up the aft stairs (open now). Or she gives him the strip of tablets from the Medical Center on deck 3, hers to pocket
+   from the start of the game. Either way he gives her the **Entertainment card**.
 10. **The way on:** the crew trunk's red reader in Bliss (deck 6), up to deck 9's midships corridor. Deck 7 also
     opens forward through the Arcade, the casino and Magnum's, a shortcut back to the atrium.
 

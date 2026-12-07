@@ -15,7 +15,7 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
   every playtest opens with it); `?debug` bodies + state; `?cards=all` every lock open and every verb known (**the
   locks are on**, `KEY_CARDS.required` in `src/config.js`; no other flag turns them off; `?cards=deck`, or a list,
   starts her with those cards only); `?did=<flags>` start with story flags set (`README.md` has examples);
-  `?tangerines=infinite`; `?carry=lunch` start with that load in her hands; `?at=pool` start at a named place (list
+  `?tangerines=infinite`; `?carry=lunch` start with that load in her hands; `?items=strip` with that thing in her pocket; `?at=pool` start at a named place (list
   in `README.md`, a link for each in `docs/start-links.md`); `?sound=off` (M mutes in the game); `?lang=ua`.
 - Keys: D is the cry and the lunge (with a load, "Excuse me!!!" and no lunge: `cry.excuse`, `cryOut`), F the throw,
   in a jump too (`THROW.air*`, her clip `her-airtoss`). The whole mapping: GAME_DESIGN.md §3.1.
@@ -116,6 +116,7 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
 | `tools/cast.py`, `fetch_people.py`, `build_people.py` | The people's characters, their frames, `assets/sprites/people.png` (`OFF_THE_FLOOR`, `own`, `BY_HAND`). Every folder in a person's `assets/source/people/<name>/` is built as a clip: tries go in `<name>-raw/`. `tools/fetch_her.py <animation>` for a clip of hers |
 | `tools/check_people.py`, `tools/shoot_people.py`, `tools/check_overlaps.py`, `tools/check_layers.py` | The checks of "Looking closely" below |
 | `tools/build_court.py` | The court's two players and their ball (`Balls` in `src/world/topdeck.js`) |
+| `src/world/medical.js`, `tools/draw_eye_chart.py`, `assets/source/ship/redeco/medical/` | **The Medical Center** (deck 3, plan-the-rest §7j): the desk's bell, the eye chart (its letters: `ROWS`), the scale with its needle by rule (`MEDICAL` in the config); not secrets. `quirk_*`'s `frame` gives a quirk a picture of its own, which pulses. Its strip of tablets (`item_strip`) is a pocket thing from the start, the second answer to the stage manager's wish (`pills()` in `story.js`), on the HUD while she has it (`POCKET` in `src/hud.js`). `?at=medical`, `?at=manager6&did=bb3&items=strip`; `deck3`, `region3.strip` |
 | `tools/build_closeups.py`, `assets/source/closeups/` | **The close-ups** of each thing to find and each card (ids in its README), shown by `world.closeup()`; the world's sprite is its close-up shrunk (`FROM_CLOSEUP`) unless its README says otherwise; playtests skip them (`Browser(closeups=False)`) but `keeps`, the one scenario with them shown; some keep their own colours (`OWN_COLOURS`). By-hand files: `pad-`, `sardines-`, `flag-`, `tshirt-logo-by-hand.png` (`tools/draw_tshirt_logo.py`; `--write-built` writes `tshirt-logo.png`) |
 | `tools/build_things.py`, `draw_pages.py` | The things atlas (`assets/sprites/things.png`; tries in `assets/source/things/tries/README.md`; `BY_HAND`, `MAGENTA`, `CUT_ROWS`, `BY_MAJORITY`); the books' pages (`assets/source/pages/`) |
 | `tools/build_desk.py`, `tools/arrange.html` | Cabin 8206 seen close, the desk and the bed: **the user's own arrangement** (`tools/arrange.html?scene=desk`/`bed`, saved to `assets/ship/<scene>/arrangement.json`, drawn by `world.drawArranged`); only the bare pictures are the build's. `?keeps=desk`, `bed` |
@@ -160,6 +161,8 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
   - `assets/source/closeups/flag-by-hand.png` (her flag's close-up, `BY_HAND` in `tools/build_closeups.py`) and
     `assets/source/things/flag-ua-by-hand.png` (its world picture, `BY_HAND`/`MAGENTA` in `tools/build_things.py`)
   - `assets/source/things/bookmark-book-by-hand.png` (her Casio clock's world picture, the same)
+  - `assets/source/things/desk-bell-by-hand.png` (the Medical Center's bell) and
+    `assets/source/things/coffee-cup-by-hand.png` (the coffee station's cup), the same
   - `assets/source/photos/bumbusik/p5-by-hand.png` (her photo 5, fully opaque, copied as it is to
     `assets/ship/photos/bumbusik-5.png`)
   - `assets/source/things/drink-cup-by-hand.png` (deck 6's rolling cup, its 32 frames in a row; read by
