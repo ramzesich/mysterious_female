@@ -63,6 +63,7 @@ findings that decide something were checked again by hand (the list in §11).
 | 12 (§7g) | "Washie, washie, happy, happy!": the crewman with the sanitizer at the Garden Café's door by the aft lifts (deck 11), the user's and his wife's own joke: a first meeting that cannot be missed, their duet, foamy paw prints past him, a tangerine washed and tossed back, the song stuck in her head (added 2026-11-21) | The user's word | Medium | About 25 to 30 (the design session's guess) |
 | 13 (§7h) | **Built 2026-11-25, in the balconies' remake (`docs/balconies-remake-log.md`).** The balconies' doors: the five ajar balcony doors (decks 8 to 10, region 7) do not look like doors at all; made to read as doors (added 2026-11-23) | The user's word | Small to medium | A few (a picture of a balcony door) |
 | 14 (§7i) | What is still drawn in code, generated: first the last three rooms (the lifeboat's inside generated without its portholes, they pasted back; **built 2026-11-25**), then the small placeholder props, the bubbles' pictograms, the venues' furniture and fittings, the decks' walls and carpets, and last the architecture (added 2026-11-25) | The user's word; the building session's survey of the code | Large | About 3,100 with fixes (the building session's estimate from its history), the architecture's 450 of it last and the least certain |
+| 15 (§7j) | The Medical Center on deck 3, a room she can enter: three plain moments by E (a desk bell, an eye chart, a scale), and, once the stage manager has asked, a strip of tablets on its counter, a pocket thing: a second answer to his wish beside his shelf's bottle; his bubble shows loose pills, not a bottle (added 2026-12-07; planned and approved, not built) | The user's word; the Design session's options | Medium | About 50 to 80, a guess |
 | (§8) | Optional things | The log, the spec | Small each | A few each |
 
 The order is the three-uses plan's own, and the one the building session had named ("21 ...
@@ -2076,6 +2077,179 @@ the user's review) and group 6's tiling are the uncertain parts. **The time is t
 **Then, for each group:** the pieces' data where they are placed, `tools/check_overlaps.py`, the scenarios that touch
 them (by name: `grep` the playtests for each piece's key before it changes), `boot`; the art and its jobs in a README
 beside it; the progress log.
+
+## 7j. Part 15: the Medical Center, a room she can enter (medium; about 50 to 80 generations, a guess; added 2026-12-07)
+
+**Planned by the Design session and approved by the user, 2026-12-07 ("Yes, approved"). Nothing of it is built,
+nothing generated; the Implementation session builds it.**
+
+The user, 2026-12-07: "On the deck 3, there's a door to Medical Center. I want to make it enterable. Let's think
+thoroughly, what would make sense placing there? I would go for the stage manager's pills, but that move would make his
+own room pointless. Also, not sure about the delivery route. I would try to solve it somehow, so that both rooms would
+have purpose." On the options: "Let's do D, and C on top of it. Design the room carefully for both purposes. No nurse
+needed, no special day after mechanic needed. When the stage manager gets his pills, they go from the Medical Center as
+well." On how the pills leave deck 3: "5" (a strip of tablets, in her pocket). On the chart: "Plain chart for now, maybe
+I'll update it". On the three moments: "Plain". On the couch: "Background". And: "His bubble has to indicate pills, but
+not in a bottle. It should be something more generic, so both pill options would fit."
+
+### What it is
+
+The Medical Center's door on deck 3 opens. Behind it is a small room with nobody in it:
+
+- **from the first minute**, three plain moments by E with empty hands (a desk bell, an eye chart, a scale), and a
+  couch behind a curtain that is only background;
+- **once the stage manager has asked for his pills** (near-catch 3 over), a strip of tablets on its counter: a second
+  answer to his wish. His shelf keeps its bottle exactly as it is. Either one gets her the Entertainment card, and
+  whichever she did not bring is gone from its place once he has his pills.
+
+Neither room is pointless: his cabin is the near way with a load that can spill, the Medical Center the far way with
+nothing to spill. And the sign on the door no longer leads to a dead door for a player who reasons "pills, Medical
+Center".
+
+### What it rests on (read from the code and the running game on `main`, 46f15ffa)
+
+- **It is the first door she faces.** The intro leaves her 56 px forward of her cabin's door, turned forward
+  (`WALK` in `src/intro.js`); the Medical Center's door is 3.3 m ahead of her, the ladder up 6.8 m behind her. Both of
+  the intro's hints ("← and → to move", "E to interact") are up before she can reach it.
+- **Nothing in her hands leaves deck 3.** The service ladder (`TRUNKS`, "crew", 95.6 m) is the deck's only way out and
+  she does not climb with a load ("🪜 ✋"). So what the room gives is a pocket thing (the user's choice, 5): the take's
+  pocket path is still in the game (`take()` in `src/world/world.js`: `save.items.push(name)`, `closeup(name)`), unused
+  since the pills became a load on 2026-11-26.
+- **The distances.** Today: the stage (deck 6, 248.5 m), down the theatre's trunk (240.2 m), his door (231.6 m), about
+  17 m; back with the bottle by the aft stairs, about 90 m and two flights. The Medical Center: about 163 m from the
+  stage each way (deck 4's whole corridor or deck 6's, the midship lift 12 m from the ladder). With her hands free it is
+  only a walk, and nothing on it is new.
+- **The laundry chute lands 16 m from the ladder** (the laundry, 111.6 m on deck 4): later in the game deck 3 is near.
+- **Her cabin's bowl of three tangerines is 4.5 m from the door** (`tan_3_bowl_1` to `_3`).
+
+### The room
+
+`ROOMS` in `tools/population.py`: `dict(id="medical", deck=3, m=85.5, width=384, look="medical", door="crew")`, its door
+at the room's 59 px as the other rooms', so it reaches from 84.3 to 92.3 m. No plate of its own: the corridor's plaque
+"Medical Center" over the door stays as it is (whether the builder lets a crew door go without a plate is checked
+first: `maid6` and `nook` have none, but neither is a crew door), and so do the first-aid cabinet and the bench beside it. The corridor's
+background door (`put(crew, CREW_DECK["medical"], "door-crew-bg")` in `tools/build_ship_map.py`) gives way to the
+room's own, which rests washed and pulses as every door she can use does. Not a checkpoint (her cabin's door, 4.5 m
+aft, is one). A start place `medical` (`?at=medical`), with its line in `docs/start-links.md`.
+
+**The layout** (the rough: `docs/medical-center/rough.png`, drawn flat by `docs/medical-center/rough.py`, her beside
+the pieces at her size; it shows a card on the desk where this plan has a wall notice).
+Bow on the left; px from the room's left edge, heights over its floor:
+
+| Where | What | Its size | What it is to her |
+|---|---|---|---|
+| 44 to 74 | The door | the crew door's | The way out |
+| 92 to 138 | A desk, a stool pushed under it; on its top a desk bell | the top 33 px up (her waist), the bell 10 px | **1, the bell**: E within 12 px of 114 |
+| over the desk | A small wall notice, "RING FOR NURSE" | the corridor's notice look, two lines | Why nobody is here. A label, not a hint |
+| 152 to 172 | The eye chart on the back wall | 20 x 30, from 40 to 70 px up: its middle at her eyes | **2, the chart**: E within 12 px of 162 |
+| 184 to 215 | The scale: a platform, a column, a round dial; a height rod on the wall behind it | the platform 4 px, the dial's middle 54 px up, the rod to 76 px | **3, the scale**: E within 12 px of 195 |
+| 226 to 304 | The examination couch, a curtain on a rail drawn half way across it | the pad 30 px up, the rail 92 px | Background (the user) |
+| 314 to 370 | The dispensary: a steel counter, a small tray on it; on the wall over it a glass medicine cabinet with a red cross | the counter's top 37 px up, the cabinet 48 to 88 px | **4, the strip**: on the tray, E within 12 px of 341, only from `bb3` to `pills` |
+
+The five spots E acts at (59, 114, 162, 195, 341) are 33 px or more apart, so the first thing E finds is never in doubt.
+
+**Its look.** Deck 3's working look, as the corridor outside: painted panels over the green dado, tube lights, a plain
+floor; clean and a little clinical, not a guests' room. Made as the rooms are since 2026-11-24: the flat rough at the
+game's px (the Design session's, to be drawn finer), redrawn in place by `edit_image_pro_flash` ("keeping every shape
+exactly where it is"), in two parts cut where the wall is plain (between the chart and the scale, about x 178), two or
+three looks shown for the user to choose, the floor's rows the ship's own put back. Above the floor washed 30% toward
+its wall in the game, as every room she enters; its door drawn in full colours and washed by the game.
+
+**What is not part of the redraw** (taken out of what the generator is given, or pasted back by its own pixels, so
+that each stays one picture in every state):
+
+- the bell (two pictures: up, struck);
+- the scale's needle (drawn by rule over the generated dial);
+- the eye chart: a piece of its own, built by rule from a list of rows of letters (one big letter, then rows of more
+  and smaller ones down to dots), laid on the wall. **Plain for now; the user may give its rows later**, and then it is
+  one list changed. If the user wants to draw it by hand instead, it becomes a `-by-hand` file no tool writes;
+- the tray's strip (the game's own pickup).
+
+The bottles in the glass cabinet are the picture's, washed with the room, never hers: only the strip on the tray is.
+
+### The three moments (plain: no chime, no count, not secrets)
+
+`QUIRKS` in `tools/population.py`, in the room as `quirk_stall` is in the restrooms; ids `quirk_bell`, `quirk_chart`,
+`quirk_scale`; each again at every E; any key after a moment ends it, as every quirk; each piece pulses where E would
+act (`IN_ROOM` in `src/highlight.js`, by its own shapes). Each clip of hers is her own character's (`animate_character`,
+skeleton-v3, poses written for it), started from the frame of her built sheet she shows at that moment.
+
+1. **The bell.** She turns to the desk and brings one hand down on the bell: its struck picture for two frames, a
+   ding from the bell's place (a new effect, `deskBell`; the user judges it on the soundboard). A silent wait of 0.9 s,
+   her look round (`idle-look`), then she turns to us and shrugs (`shrug()`), free as it plays. The captain's door's
+   pattern (`knock()` in `src/world/bow.js`), without its chime.
+2. **The eye chart.** She turns her back to us, as at the cat photo. One hand goes up over an eye, the elbow out to
+   the side, her head leans a little toward the chart; then the other hand, the other elbow; then she turns back to us.
+   **The doubt, said now:** a hand over an eye seen from behind reads only by the elbow. If its strip does not read at
+   the game's size, the moment falls back to her looking at the chart with her back to us (the cat photo's look) and
+   nothing more, rather than rounds of fixes.
+3. **The scale.** She steps onto the platform facing the dial (her picture 4 px up while she is on it; the clip made on
+   the game's own scale, the scale the world's picture), the needle swings past its mark and settles (by rule, on the
+   scene's clock: a damped swing), a creak; she leans to read it and steps back down (a clip of its own or the same one
+   backwards: a step down backwards is how one leaves a scale, but it is looked at as a strip first).
+   **Proposed, the user's to strike:** the needle rests further round the more tangerines are in her pocket (her
+   cabin's bowl is next door), to an end stop; no words anywhere.
+
+### The strip of tablets (the far answer to his wish)
+
+- **The pickup.** `ITEMS`: `"item_strip": ("medical", 341, "item:strip", "flag:bb3", 39, "thing:pills-strip")`, and
+  gone from `flag:pills` (an `until`, as the sources have; `ITEMS` has none today). On the tray only once it is hers
+  to take (the user, 2026-12-02: "Place all of them there only when they are collectible"), glinting as every pickup,
+  pulsing where E would take it. E takes it into her pocket and its close-up shows, as for every pocket thing. Her
+  hands stay free: the ladder takes her, nothing can spill it, every hit is its own gag as always.
+- **His shelf's bottle is untouched:** still a load, still by the aft stairs, still spilled by a hit with a fresh one
+  on his shelf (`item_pills` in `SOURCES`, `until flag:pills`). She may hold both; nothing forbids it.
+- **At him** (`pills()` in `src/world/story.js`): today it asks `w.carry?.kind === 'pills'`. It becomes: the bottle in
+  her hands (as now, first), or the strip in her pocket. With the strip she turns to him and it comes out of her hand in
+  a clip of hers (the hand that offers a tangerine; placed by her fist's pixels frame by frame, never out of the air
+  beside her), crosses to his hand as the bottle does, then the same end: his last sneeze, the card, `pills`. The strip
+  leaves `save.items` with it. With neither, his bubble hops, as now.
+- **When he has his pills, both places are empty:** the shelf's bottle (already so) and the tray's strip, whichever
+  she did not bring (the user's word). A strip still in her pocket when she gave him the bottle goes too, silently.
+- **Its pictures.** A close-up `strip` (about 100 px: a blister strip of round white tablets on foil, in its own
+  colours if the palette spoils the foil: `OWN_COLOURS`), two or three tries for the user to choose. Its world picture
+  is not the close-up shrunk: a thing of about 10 x 3 px lying flat is built at its size, feature by feature (foil, a
+  row of white tablets, a lit top edge), and shown on the counter beside her, at 1:1 and enlarged, before it is placed.
+
+### His bubble: pills, not a bottle
+
+The stage manager's wish (`bubble=("pills", ...)` on `npc_stagemanager`) shows the bottle (icon 19 of
+`assets/source/popups/tries/icons/`). It becomes **two loose pills: a two-coloured capsule and a round white tablet
+with its score line**, which fit a bottle and a strip alike. Made as the icons were (18 x 18, the palette's; three or
+four tries), shown enlarged and in his bubble in the running game for the user to choose, then `ICONS["pills"]` in
+`tools/build_popups.py` points at it: the name stays, so nothing else changes. The old pictogram drawn in code
+(`icon()` in `src/world/world.js`, `pills`) is looked at: if anything still shows it, it is drawn again to match; if
+nothing does, it goes. The check at the game's size: it must read as medicine, not as sweets or eggs (the capsule's
+two colours carry that).
+
+### What it touches besides
+
+- **Tests.** `deck3`: the door opens, each of the three moments plays and hands her back, the tray empty at the start.
+  A new case `region3.strip`: after near-catch 3 the strip is on the tray; taken, she climbs the ladder with it; E at
+  him gives the card; the shelf's bottle is gone. Its twin in `pills_for_the_stage_manager`: the bottle delivered, the
+  tray empty. `highlight` (the door and the four pieces pulse), `sound` (the new effects), `boot`,
+  `tools/check_overlaps.py` must list nothing. Only these are run; the whole suite is not started unasked.
+- **Looking closely.** The room from the corridor and from inside, in each state (the start; after `bb3`; after
+  `pills`); the door's pair laid over each other; the deck above and the outside view (O) with her in the room; every
+  piece enlarged beside her; `fill-method.md`'s table run before any preview.
+- **The documents, with the build:** `GAME_DESIGN.md` (deck 3's paragraph in §5, the errand in §6.1's region 3, the
+  cards' and the people's tables), `docs/population.md` (deck 3's row for 85.5 m, the items, the stage manager's row),
+  `docs/progression.md` ("whose pills are down in his cabin on deck 4": or in the Medical Center), `docs/start-links.md`,
+  `CLAUDE.md`'s table, the raw art and its ids under `assets/source/`.
+
+### The order, each step shown and approved before the next
+
+1. The room's finer rough, then its looks; the user's choice; the room in the game with its door, nothing in it to do.
+2. The three moments, one at a time: its strip and GIF in place, then the game.
+3. The strip (its close-up tries, its world picture on the counter), `pills()`, his bubble's icon (its tries).
+4. The tests, the documents, the commit; "safe to compact".
+
+**Where it stands in the plan's order is the user's:** it is optional, and the fill's steps and the release's date come
+first unless the user says otherwise.
+
+**The cost, a guess:** the room 20 to 35 (two parts, the looks), her three clips 10 to 20, the bell and the scale's
+pieces about 5, the strip's close-up and the icon about 10 to 15: 50 to 80 generations, and about a day and a half of
+building. `get_balance` says what is left when it starts.
 
 ## 8. Optional, each only on the user's word
 

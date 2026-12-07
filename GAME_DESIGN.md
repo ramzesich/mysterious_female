@@ -425,7 +425,11 @@ venue's position along the ship. Use it whenever a position or proportion needs 
   cable tray under the deck above, tube lights, vinyl on the floor. A bulkhead closes each end, and
   the forward stairs and lifts do not come down to it: the ladder is the only way up. The rest of
   deck 3 stays closed, and shows at the bottom of the screen when she is on deck 4, as it naturally
-  would. There are no other crew or engine decks to explore.
+  would. There are no other crew or engine decks to explore. **Decided (the user, 2026-12-07), not built:** the
+  Medical Center's door opens onto a room with nobody in it: three plain moments by E (a desk bell, an eye chart, a
+  scale), and, from near-catch 3 until the stage manager has his pills, a strip of tablets on its counter that goes
+  into her pocket, a second answer to his wish beside the bottle on his shelf; his bubble shows loose pills, not a
+  bottle (`docs/plan-the-rest.md` §7j).
 - **The map builder places venues by their real position** along the ship, deck by deck, from a
   list (`tools/ship_layout.py`).
 
