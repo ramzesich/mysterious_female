@@ -8489,3 +8489,10 @@ method (`bump`) a line can have its own of. `fallGag` takes `wordless`. `docs/pa
   and 1 px left (`ICON_SHIFT` in src/popup.js); the pictogram once drawn in code is out (nothing showed it).
 - For testing: `?items=strip`, `?at=manager6`. `region3.strip`. 45 generations. Approved. **Step 4, the other documents, is left.**
 
+## 2026-12-07: her hair at the mirrors made again (branch `refine`)
+
+- The user: "let's update the mirror-looking animation. We have a new one from the tarp gag on deck 7"; its frames at her mirror were
+  "her removing the tarp, not fixing her hair", so: "let's just regenerate a smooth hair-fixing animation". `assets/source/her/hair-fix/`
+  (PixMiniMax from and to her stand, take a of three, the long one; 6 generations): her `hair` clip at both mirrors, at its
+  own pace (`tryMirror`). Approved.
+

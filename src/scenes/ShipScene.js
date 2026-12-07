@@ -3495,6 +3495,10 @@ export class ShipScene extends Phaser.Scene {
         p.body.setVelocityX(0);
         p.setFlipX(true);                  // (the mirror is forward of her: to her left)
         this.idle = 'hair';
+        // (At its own pace, not her run's leftover one, given back as it ends: her shrug's rule.)
+        const pace = p.anims.timeScale;
+        p.anims.timeScale = 1;
+        p.off('animationcomplete-her-hair').once('animationcomplete-her-hair', () => { p.anims.timeScale = pace; });
         p.anims.play('her-hair');
         this.stillSince = this.time.now;
         return true;

@@ -207,9 +207,10 @@ HER = {
         "knock": [(f"knock/{i}.png", "feet") for i in range(8)],
         # The intro's end and her crew cabin (the user, 2026-11-14; skeleton-v3, custom poses): come
         # out of her door, she straightens her name badge with both hands, facing us (south); at
-        # her cabin's mirror she runs a hand over her hair.
+        # a mirror she fixes her hair (made again 2026-12-07, the user: "a smooth hair-fixing animation": `hair-fix/`; `hair/` until
+        # then, a hand by her cheek).
         "badge": [(f"badge/{i}.png", "feet") for i in range(8)],
-        "hair": [(f"hair/{i}.png", "feet") for i in range(8)],
+        "hair": [(f"hair-fix/{i}.png", "feet") for i in range(19)],
         # A way she cannot go, and a near-catch missed: she turns to us and shrugs (the user, 2026-11-24; `shrug/`, its
         # README: skeleton-v3, custom poses).
         "shrug": [(f"shrug/{i}.png", "feet") for i in range(8)],
