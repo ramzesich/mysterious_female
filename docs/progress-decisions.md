@@ -8530,3 +8530,20 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   marked built, with what differs from the plan. **The Medical Center is done**; merged to main on the user's word.
 - Open, not from this work (it fails the same on main before it): `balcony`'s "she hops the balcony railing and lands on the
   stage" expects her free, and landing there starts near-catch 3's scene.
+
+## 2026-12-07: the ice cream's and the coffee's bars, the cone's fall, her hold of it (branch `refine`)
+
+- **The two bars are one** (the user: "Make both of them grey/green/red: 28/6/6"): src/world/meter.js, `METER`. The coffee's was grey
+  and orange, over as soon as it was past the orange. The red "should work as previously: when we let go, but we're already at
+  the red strip, the relevant animation/gag plays. Filling up to the top triggers the same".
+- **The cone's fall** ("I don't like how it looks like": it changed into another cone, slid sideways turned by the game and lay sunk
+  into the floor): a generated clip, start to pinned end, at the game's px, mended by rule (`tools/build_cone_fall.py`): the
+  swirl leans away from her, pulls the cone over, lands ice cream first, spreads and settles. The gull pulls the cone out by its
+  tip 0.5 s later; the splat stays 1.5 s and fades. 4 generations.
+- **She holds it by the cone** (the user): the spout is low, so she crouches as at the coffee station (`carry-crouch`), her hands
+  round the wafer; she keeps hold of a falling one 0.3 s, as it leans.
+- **The pinkish pixels above her hand** (her far hand's) out of her crouch, her walk, stand and hop with a load: `mend.py` in each
+  one's sources.
+- **The ice cream shrank as she let go:** what she fills is drawn now as what she carries (`coneTexture` in src/world/carry.js).
+- Tests: the new `region6.meters`; boot, region6, region8, golden, deliveries, loads, eaters, highlight, lang, mishaps.gulls pass;
+  `check_overlaps` lists nothing.

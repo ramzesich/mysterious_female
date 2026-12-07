@@ -273,8 +273,10 @@ export class FoodGulls {
     // the screen with it, back to its perch after a while, as with one taken from her hands (the user, 2026-11-27: "Let
     // the gull steal the cone in any case"; it had sat on it and pecked while it faded). False if it is not its to take.
     // (`floor`: the floor it lies on, where its picture is not stood on its bottom: a spill's are turned about their middle.
-    // `reach`: how far past its stretch it goes for it; the pool's for the kid's stub wherever he walks the rim.)
-    grab(img, kind, floor = img.y, reach = 40) {
+    // `reach`: how far past its stretch it goes for it; the pool's for the kid's stub wherever he walks the rim. `up`: how far
+    // over the floor it comes down to; `took`: what becomes of what lies there as it takes it, gone if none is given: the
+    // cone pulled out of its splat, `wafer`.)
+    grab(img, kind, floor = img.y, reach = 40, { up = 2, took = () => img.destroy() } = {}) {
         const d = this.def, s = this.scene, b = this.diver;
         // (From its perch or its round, from hanging over her for a dive, from the dive itself or on its way home; not while
         // it is off with something, nor down for a tangerine, nor once the kid has sent them off for good.)
@@ -282,7 +284,7 @@ export class FoodGulls {
             || Math.abs(floor - d.y) > 16) return false;
         b.sprite.setVisible(true);
         this.state = 'swoop';
-        this.prize = { img, kind };
+        this.prize = { kind, up, took };
         this.from = { x: b.x, y: b.y };
         this.targetX = img.x;
         this.swoopMs = Phaser.Math.Clamp(Math.hypot(img.x - b.x, d.y - b.y) * 2.2, 260, 560);
@@ -388,13 +390,14 @@ export class FoodGulls {
             // Down onto the cone, its beak to it, and straight up and away with it.
             const k = 1 - Math.max(0, this.at - time) / this.swoopMs, e = k * (2 - k);
             b.x = this.from.x + (this.targetX - this.from.x) * k;
-            b.y = this.from.y + (d.y - 2 - this.from.y) * e;
+            b.y = this.from.y + (d.y - this.prize.up - this.from.y) * e;
             b.sprite.setFrame('gull-down').setPosition(b.x, b.y);
             if (time > this.at) {
-                const { img, kind } = this.prize;
+                const { kind, took } = this.prize;
                 this.prize = null;
-                img.destroy();
-                this.loot.setTexture(kind === 'stub' ? 'load-stub' : 'load-cone').setAngle(0).setVisible(true);
+                took();
+                // (Where it lay, this very frame: it is moved with the bird only from the next.)
+                this.loot.setTexture(`load-${kind}`).setAngle(0).setPosition(b.x, b.y + 6).setVisible(true);
                 this.grabbed = (this.grabbed ?? 0) + 1;
                 sfx.at(b.x, d.y).flap();
                 this.flyOff(time, 2800);

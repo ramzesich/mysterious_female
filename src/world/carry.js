@@ -54,6 +54,30 @@ export const SLIDE = { runS: 0.3, fast: 100, still: 5, ahead: 14 };
 export const CROUCH_HOLDS = [[14, 27], [14, 23], [14, 18]];
 export const CROUCH_MS = 90;
 
+// The soft serve in its cone with `h` rows of ice cream, its top leaning `lean` px, as a texture's name: a cone of
+// `CONE_ROWS` is the one she carries (`load-cone`), so that what she fills at the machine is what she has in her hands
+// (the user, 2026-12-07: it shrank as she let go). 13 px wide, the cone's middle in the texture's, its tip on the bottom row.
+export const CONE_ROWS = 8;
+const coneWide = j => [3, 3, 5, 5, 5, 7, 7, 7][j] ?? 9;         // (a row's width by how far it is from the top)
+export function coneTexture(scene, h, lean = 0) {
+    const key = `swirl-${h}-${lean}`;
+    if (scene.textures.exists(key)) return key;
+    const g = scene.make.graphics({ x: 0, y: 0, add: false }), y = h;
+    g.fillStyle(0x2e222f, 1).fillTriangle(2, y, 11, y, 6.5, y + 9).fillRect(3, y, 7, 1);
+    g.fillStyle(0xe6904e, 1).fillTriangle(3, y + 1, 10, y + 1, 6.5, y + 8);
+    g.fillStyle(0xab6f3a, 1).fillRect(5, y + 2, 1, 1).fillRect(7, y + 3, 1, 1).fillRect(6, y + 5, 1, 1);
+    for (let i = 0; i < h; i++) {
+        const j = h - 1 - i, wide = coneWide(j), off = Math.round((lean * i) / 12);
+        // (Where a coil is wider than the one over it, its first row is mostly outline.)
+        const inner = (j === 0 ? 2 : Math.min(wide, coneWide(j - 1))) - 2;
+        g.fillStyle(0x2e222f, 1).fillRect(6.5 - wide / 2 + off, y - 1 - i, wide, 1);
+        if (inner > 0) g.fillStyle([0, 2, 8, 11].includes(i) ? 0xf9d9c8 : 0xffffff, 1).fillRect(6.5 - inner / 2 + off, y - 1 - i, inner, 1);
+    }
+    g.generateTexture(key, 13, h + 9);
+    g.destroy();
+    return key;
+}
+
 // Her hop with a load (`carry-rise`, `carry-apex`, `carry-fall` in her sheet): where the load stands in each, [px ahead of
 // her middle, px up from her feet], by her fists (the user, 2026-11-23: it hung in the air before her as she jumped).
 const HOP_HOLDS = [['carry-rise', [7, 28]], ['carry-apex', [10, 19]], ['carry-fall', [11, 18]]];
@@ -258,7 +282,8 @@ export class Carry {
         // the decks while she went up the stairs behind them. Her back to us, one step behind her, the load still over its
         // tray.)
         const n = this.items.length;
-        const near = (img, k) => img.setDepth(p.depth + 0.001 * (facing < 0 ? k - n : k + 1)).setAlpha(p.alpha);
+        // (`inHand`: her hand in front of it too, the ice cream held by its cone as she stands up from the machine.)
+        const near = (img, k) => img.setDepth(p.depth + 0.001 * (facing < 0 || this.inHand ? k - n : k + 1)).setAlpha(p.alpha);
         this.items.forEach(near);
         for (const img of this.items) {
             // (Turned the way she faces: the teapot's spout ahead of her.)

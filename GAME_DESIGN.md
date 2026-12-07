@@ -776,8 +776,10 @@ fits: the tango with the dancers, the sea with the captain, the chamber of secre
 2026-11-18: "Good"). Book 11's author is written as on her Hebrew copy (the user gave the spelling).
 
 **Ice cream (his machine).** The soft serve machine at the Great Outdoors' entrance is worked by her:
-**hold E and the swirl grows; release in the green band** for a perfect cone, early for a stub, late
-and it topples onto the deck (the gulls pounce). A cone is a melting tray (about 45 seconds). It runs
+she crouches with a cone in her hands, **hold E and the swirl grows; release in the green band** for a perfect cone, early
+for a stub, in the red (or filled to the top) and it topples onto the deck, ice cream first; the gull pulls the cone out of
+its splat. **The machine's bar and the coffee station's are the same** (Decided, the user, 2026-12-07): grey, green, red,
+28/6/6 px. A cone is a melting tray (about 45 seconds). It runs
 empty after the first cone until the mix's canister is fetched from the Garden Café's cold room
 (region 6); from then on it never runs out, and her husband keeps it. **A cone is gull bait:** a diving gull takes
 the cone and leaves her be.
@@ -1356,7 +1358,7 @@ or a thing are below; everyone else, where they are and what they do: `docs/popu
 | **Her husband (the user)** | The Great Outdoors' entrance, by the ice cream machine; cabin 8206 at the end | The machine's keeper; the quiet moment | The mix's canister; a perfect cone | The machine never empty; a book |
 | The kid with the water pistol | The pool deck | Hazard, then ally | A perfect cone (melting tray) | Gulls squirted off the pool deck |
 | The old lady | The sun deck, deck 12 | A block; leaves as Bumbot leaps her sunbed (the horn's scene) | A cocktail (optional, tray) | Two tangerines; her parasol and a book after the horn |
-| The engineer | Deck 12's technical door (he stays there) | Errand: the way up the funnel | His coffee from the station by the ice cream (hot; filled full there, 2026-12-06: E anywhere at the station, she crouches with a cup under an urn's tap and holds E, the meter grey then a small orange section; let go in the orange, a full cup; in the grey, a cup he refuses and is gone; past the orange it overflows: her burnt gag, the cup broken, a little smoke off her hand, then her checkpoint) | His book, the ladder's chain unhooked |
+| The engineer | Deck 12's technical door (he stays there) | Errand: the way up the funnel | His coffee from the station by the ice cream (hot; filled full there, 2026-12-06: E anywhere at the station, she crouches with a cup under an urn's tap and holds E, the meter grey, green, red as the ice cream's; let go in the green, a full cup; in the grey, a cup he refuses and is gone; in the red, or filled to the top, it overflows: her burnt gag, the cup broken, a little smoke off her hand, then her checkpoint) | His book, the ladder's chain unhooked |
 | The balcony guest | Deck 10 aft, on his balcony | Errand | His door opened from inside | His balcony door; a book |
 | The wedding planner | Deck 12's forward lobby | Errand | The cake from Cagney's (tray) | The lobby clears |
 | **The rival security officer** | Regions 1 (at his search rope), 3, 6, 7, 8, 9 | The comic rival: his blunders open the ship | | His card, at the horn |

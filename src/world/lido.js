@@ -4,16 +4,21 @@
 // and its swirl; the cone for the kid, the canister, the table with her husband; the chess set, the
 // hot tub. Places come from maps/world.json (`lido`).
 
-import { PLAYER, SWIM, POOL, CHESS, HOT_TUB } from '../config.js';
+import { PLAYER, SWIM, POOL, CHESS, HOT_TUB, METER } from '../config.js';
 import { sfx } from '../sfx.js';
 import { t } from '../lang.js';
 import { writeSave } from '../save.js';
 import { soakRide, runFrame } from './movers.js';
+import { drawMeter } from './meter.js';
+import { CONE_ROWS, CROUCH_HOLDS, CROUCH_MS, coneTexture } from './carry.js';
 
 const M = 48;
-// The swirl: how long a full one takes (ms), and where it is a stub, perfect, or too much.
-// (`aside`: px from the spout she stands at while it fills, to one side, so the cone shows: the user, 2026-11-23.)
-const SWIRL = { ms: 2400, none: 0.14, perfect: 0.58, over: 0.84, max: 1.08, aside: 18 };
+// The swirl: how long a full bar takes (ms), and where it is nothing, a stub, perfect (the green), or too much (the red).
+// (`aside`: px from the spout she crouches at, to one side, the cone's wafer in her hands: the user, 2026-12-07, "She should
+// hold it by the cone"; `rise`: where its tip is from her [px ahead, px up] in each frame of her standing up with it.)
+const SWIRL = { ms: 2400, none: 0.14, perfect: METER.good, over: METER.bad, aside: 13, rise: [[13, 12], [13, 19], [14, 25]] };
+// Too much of it (`toppled`): ms she still has hold of the cone as it leans; the cone stands in its splat before the gull comes; what is left lies, then fades.
+const CONE_FALL = { held: 300, gull: 500, lie: 1500, fade: 700 };
 // The kiss at his table: her place from his middle (px), how many hearts, ms between them.
 const KISS = { dx: 6, hearts: 7, every: 450 };
 const KID = { walk: 46, run: 150, sees: 4 * M, jet: 3 * M, every: 2500, tell: 480, hide: 10000, fruit: 15000 };
@@ -84,7 +89,7 @@ export const lido = {
             .setOrigin(0, 0).setDepth(D.decor + 0.29);
         // The machine: its light (green: it has mix), the cone under its spout, the swirl's meter.
         this.mLight = s.add.rectangle(L.machineX + 9, L.y - 39, 3, 2, 0x1ebc73).setDepth(D.decor + 0.3);
-        this.mCone = s.add.graphics().setDepth(D.props + 0.04).setVisible(false);
+        this.mCone = s.add.image(0, 0, coneTexture(s, 0)).setOrigin(0.5, 1).setDepth(D.props + 0.04).setVisible(false);
         this.mMeter = s.add.graphics().setDepth(D.fx + 0.4).setVisible(false);
         this.catG = s.add.graphics().setDepth(D.poolWater + 0.03);
         // (His jump's frames carry a rise of their own: how far his lowest paw is over each frame's foot, so that a leap
@@ -786,26 +791,51 @@ export const lido = {
             if (h) w.nudge(h);
             return true;
         }
-        // The swirl: hers to time. She steps to the machine's side (the side she came from), clear of its spout, and faces
-        // the cone filling under it (the user, 2026-11-23: in front of it she hid the cone).
-        s.mode = 'scripted';
-        s.script = null;
-        her.body.setVelocity(0, 0);
-        const spout = L.machineX + 3, side = her.x < spout ? -1 : 1, stand = spout + side * SWIRL.aside;
-        her.setFlipX(stand > spout);
-        const face = () => {
-            her.setFlipX(stand > spout);
-            if (s.anims.exists('her-push')) {
-                her.anims.play('her-push');
-                her.anims.pause();
-            } else s.pose('stand');
-        };
-        if (Math.abs(her.x - stand) > 1) {
-            s.pose('run', 0.6);
-            her.setFlipX(stand < her.x);
-            s.tweens.add({ targets: her, x: stand, duration: Math.abs(stand - her.x) * 9 + 40, onComplete: face });
-        } else face();
-        this.swirl = { k: 0 };
+        // The swirl: hers to time. She steps to the machine's side (the side she came from), clear of its spout, crouches facing
+        // it with a cone in her hands (its spout is low: as at the coffee station, `carry-crouch`), and it fills while E is
+        // held (`swirling`); then she stands up with it, or as it falls.
+        const spout = L.machineX + 3, side = her.x < spout ? -1 : 1, stand = side < 0 ? spout - SWIRL.aside : spout + 1 + SWIRL.aside;
+        // (`away`: the way it leans, and falls: away from her. `up`: how much higher than under the spout she has it yet.)
+        const sw = this.swirl = { k: 0, away: -side, ready: false, up: null };
+        w.cut(async () => {
+            if (Math.abs(her.x - stand) > 1) {
+                s.pose('run', 0.6);
+                her.setFlipX(stand < her.x);
+                await w.tween({ targets: her, x: stand, duration: Math.abs(stand - her.x) * 9 + 40 });
+            }
+            her.x = stand;
+            her.setFlipX(side > 0);
+            const frames = s.cache.json.get('her-meta').anims['carry-crouch'], box = w.carryBox;
+            const at = f => { her.anims.stop(); her.setTexture('her', frames[f]); };
+            for (const f of [0, 1, 2]) {
+                if (this.swirl !== sw) return;
+                at(f);
+                sw.up = CROUCH_HOLDS[f][1] - CROUCH_HOLDS[2][1];
+                await w.wait(CROUCH_MS);
+            }
+            if (this.swirl !== sw) return;
+            sw.ready = true;
+            const kind = await new Promise(resolve => { sw.resolve = resolve; });
+            if (kind === 'gone') return;
+            if (kind === 'toppled') await w.wait(CONE_FALL.held);
+            for (const [n, f] of [2, 1, 0].entries()) {
+                at(f);
+                if (box.kind) {
+                    box.crouchHold = SWIRL.rise[n];
+                    box.update();
+                }
+                await w.wait(CROUCH_MS);
+            }
+            box.crouchHold = null;
+            box.inHand = false;
+            // With every errand done and him away from his table (from the catch on, after the ending too), it is hers: she
+            // eats it where she stands (not a secret). While he is at his table every cone can be his (the user,
+            // 2026-11-23).
+            if (box.kind && this.P.has('table') && this.P.has('catch')) {
+                box.drop();
+                this.forHerself(kind);
+            }
+        });
         return true;
     },
 
@@ -824,68 +854,84 @@ export const lido = {
             this.swirl = null;
             this.mCone.setVisible(false);
             this.mMeter.setVisible(false);
+            sw.resolve?.('gone');
             return;
         }
-        if (input.activate && sw.k < SWIRL.max) sw.k += (dt * 1000) / SWIRL.ms;
-        if (input.activate && sw.k < SWIRL.max) sw.motor ??= sfx.at(L.machineX, L.y).hold('whirr');
+        // (On her way down to it: the cone in her hands.)
+        if (!sw.ready && sw.up === null) return;
+        // (Let go in the red, the last of it comes out at once, so that it always topples from full.)
+        if (sw.over) sw.k = Math.min(1, sw.k + (dt * 3000) / SWIRL.ms);
+        else if (sw.ready && input.activate) sw.k += (dt * 1000) / SWIRL.ms;
+        if (sw.ready && input.activate && !sw.over && sw.k < 1) sw.motor ??= sfx.at(L.machineX, L.y).hold('whirr');
         else motorOff();
         const k = sw.k;
-        // The cone under the spout, its swirl rising; and the meter: grey, green, red.
-        const cx = L.machineX + 3, cy = L.y - 21, h = Math.round(k * 13);
-        const c = this.mCone.clear().setVisible(true);
-        const lean = k > SWIRL.over ? Math.round((k - SWIRL.over) * 14) : 0;
-        c.fillStyle(0x2e222f, 1).fillTriangle(cx - 4, cy, cx + 5, cy, cx + 0.5, cy + 9);
-        c.fillStyle(0xe6904e, 1).fillTriangle(cx - 3, cy + 1, cx + 4, cy + 1, cx + 0.5, cy + 8);
-        for (let i = 0; i < h; i++) {
-            const wd = Math.max(1, 6 - Math.floor(i / 2.6)), off = Math.round((lean * i) / 13);
-            c.fillStyle(0x2e222f, 1).fillRect(cx - wd / 2 - 0.5 + off, cy - 1 - i, wd + 2, 1);
-            c.fillStyle(i % 3 === 2 ? 0xf9d9c8 : 0xffffff, 1).fillRect(cx - wd / 2 + 0.5 + off, cy - 1 - i, wd, 1);
+        // The cone in her hands under the spout, its swirl rising (in the green as high as the one she carries off, in the red
+        // higher and leaning); and the meter.
+        const cx = L.machineX + 3, cy = L.y - 21, over = Math.max(0, (k - SWIRL.over) / (1 - SWIRL.over));
+        const rows = over ? CONE_ROWS + Math.round(over * 5) : Math.min(CONE_ROWS, Math.floor((k / SWIRL.perfect) * CONE_ROWS));
+        this.mCone.setTexture(coneTexture(s, rows, sw.away * Math.round(over * 2))).setPosition(cx + 0.5, cy + 9 - sw.up).setVisible(true);
+        if (!sw.ready) return;
+        if (sw.over) this.mMeter.setVisible(false);
+        else drawMeter(this.mMeter, L.machineX - 31, L.y - 86, k);
+        if ((input.activate || sw.over) && k < 1) return;
+        if (k > SWIRL.over && k < 1) {
+            sw.over = true;
+            return;
         }
-        const mx = L.machineX - 31, my = L.y - 86, H = 40;
-        const m = this.mMeter.clear().setVisible(true);
-        m.fillStyle(0x2e222f, 1).fillRect(mx - 1, my - 1, 9, H + 2);
-        m.fillStyle(0x9babb2, 1).fillRect(mx, my, 7, H);
-        const band = (a, b, col) => m.fillStyle(col, 1).fillRect(mx, my + H - Math.round(Math.min(1, b) * H), 7, Math.round((Math.min(1, b) - a) * H));
-        band(SWIRL.perfect, SWIRL.over, 0x1ebc73);
-        band(SWIRL.over, 1, 0xe83b3b);
-        const at = my + H - Math.round(Math.min(1, k) * H);
-        m.fillStyle(0xffffff, 1).fillRect(mx - 3, at - 1, 13, 2);
-        m.fillStyle(0x2e222f, 1).fillRect(mx - 3, at + 1, 13, 1);
-        if (input.activate && k < SWIRL.max) return;
-        // Let go (or it has gone over by itself).
+        // Let go (or full to the top: it has gone over by itself).
         this.swirl = null;
         this.mMeter.setVisible(false);
         this.mCone.setVisible(false);
-        s.mode = 'play';
-        s.pose('stand');
-        if (k < SWIRL.none) return;
+        if (k < SWIRL.none) return sw.resolve('none');
         if (!this.P.save.seen.includes('swirl')) {
             this.P.save.seen.push('swirl');
             writeSave(this.P.save);
         }
         const kind = k < SWIRL.perfect ? 'stub' : k <= SWIRL.over ? 'cone' : 'toppled';
         this.lastSwirl = kind;
-        if (kind === 'toppled') return this.toppled(cx, cy);
-        if (kind === 'cone') sfx.done();
-        // With every errand done and him away from his table (from the catch on, after the ending too), it is hers: she
-        // eats it where she stands (not a secret). While he is at his table every cone can be his (the user,
-        // 2026-11-23).
-        if (this.P.has('table') && this.P.has('catch')) return this.forHerself(kind);
-        this.world.carryBox.take(kind);
+        if (kind === 'toppled') this.toppled(cx, sw.away);
+        else {
+            if (kind === 'cone') sfx.done();
+            // (In her hands where it filled; she stands up with it.)
+            this.world.carryBox.crouchHold = SWIRL.rise[0];
+            this.world.carryBox.inHand = true;
+            this.world.carryBox.take(kind);
+            // (A stub as high as it was filled.)
+            if (kind === 'stub') this.world.carryBox.items[0].setTexture(coneTexture(s, Math.max(1, rows)));
+        }
+        sw.resolve(kind);
     },
 
-    // Too much: it goes over, onto the deck, and the gull is down for it at once and off with it (`grab`); if it is away,
-    // the cone fades where it lies.
-    toppled(x, y) {
-        const s = this.scene, w = this.world, L = this.L;
-        const img = s.add.image(x, y + 8, 'load-cone').setOrigin(0.5, 1).setDepth(s.DEPTH.props + 0.05);
+    // Too much: the swirl leans away from her (`away`, -1 forward) and pulls the cone over; it lands ice cream first, spreads
+    // out and settles, the cone sticking up out of it (the user, 2026-12-07; tools/build_cone_fall.py, its frames set from one
+    // clock). Then the gull pulls the cone out and is off with it (`grab`), and the splat fades; if it is away, both fade.
+    toppled(x, away) {
+        const s = this.scene, w = this.world, L = this.L, C = s.cache.json.get('cone-fall');
+        // (Its box's columns round the cone's own, or mirrored about it.)
+        const left = x + (away < 0 ? C.x0 - C.tip : C.tip - C.x0 - C.w + 1);
+        const img = s.add.image(left, L.y - C.floor + C.y0, 'cone-fall', 0).setOrigin(0, 0).setFlipX(away > 0).setDepth(s.DEPTH.props + 0.05);
         w.add([img]);
         w.say(t('say.oops'), 700);
-        s.tweens.add({ targets: img, x: x - 16, y: L.y, angle: -110, duration: 380, ease: 'Quad.easeIn', onComplete: () => {
-            sfx.at(img.x, L.y).plop();
-            if (w.foodGulls?.gull_go?.grab(img, 'cone')) return;
-            s.tweens.add({ targets: img, alpha: 0, delay: 1700, duration: 700, onComplete: () => img.destroy() });
-        } });
+        const fade = () => s.tweens.add({ targets: img, alpha: 0, delay: CONE_FALL.lie, duration: CONE_FALL.fade, onComplete: () => img.destroy() });
+        const cone = { x: x + 0.5 + away * (C.tip - C.wafer), y: L.y };
+        let k = 0, next = s.time.now + C.play[0][1];
+        const step = () => {
+            while (k < C.play.length - 1 && s.time.now >= next) {
+                next += C.play[++k][1];
+                if (C.play[k][0] === C.land) sfx.at(cone.x, L.y).plop();
+            }
+            img.setFrame(C.play[k][0]);
+            if (k < C.play.length - 1) return;
+            s.events.off('postupdate', step);
+            s.time.delayedCall(CONE_FALL.gull, () => {
+                const took = () => {
+                    img.setFrame(C.splat);
+                    fade();
+                };
+                if (!w.foodGulls?.gull_go?.grab(cone, 'wafer', L.y, 40, { up: C.waferUp + 6, took })) fade();
+            });
+        };
+        s.events.on('postupdate', step);
     },
 
     forHerself(kind) {

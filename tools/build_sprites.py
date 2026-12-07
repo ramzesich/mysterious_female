@@ -129,20 +129,20 @@ HER = {
         # With a tray in her hands (§6.1.2): her walk with both forearms held out in front, empty (the
         # game puts the tray and its load there); skeleton-v3's walk with her hands posed on top.
         # Standing with it: the frame with her feet together.
-        "carry-run": [(f"carry-walk/{i}.png", "feet") for i in range(8)],
-        "carry-stand": [("carry-walk/2.png", "feet")],
+        "carry-run": [(f"carry-walk/mended/{i}.png", "feet") for i in range(8)],
+        "carry-stand": [("carry-walk/mended/2.png", "feet")],
         # Her hop with a tray or a cone in her hands (the user, 2026-11-23: "the ice cream is just hanging in the air before
         # her during the jump"): her own jump's three poses with her carry-stand's arms (`carry-jump/`, its README).
-        "carry-rise": [("carry-jump/raw3/0.png", "feet")],
-        "carry-apex": [("carry-jump/raw3/1.png", "feet")],
-        "carry-fall": [("carry-jump/raw3/2.png", "feet")],
+        "carry-rise": [("carry-jump/mended/0.png", "feet")],
+        "carry-apex": [("carry-jump/mended/1.png", "feet")],
+        "carry-fall": [("carry-jump/mended/2.png", "feet")],
         # Turned to us or away with a load (the user, 2026-11-23: "adjust her hands accordingly"): her front and back views
         # with her forearms raised to the tray at her middle (`carry-turn/`, its README), framed as `rotations/`.
         "carry-front": [("carry-turn/front.png", "feet")],
         "carry-back": [("carry-turn/back.png", "feet")],
         # Down to pick a pillow up with the stack on her forearms (delivery 3; the user, 2026-11-23): her carry-stand
         # squatting, back straight, forearms level (`carry-crouch/`, its README); played down and back up.
-        "carry-crouch": [(f"carry-crouch/raw/{i}.png", "feet") for i in range(3)],
+        "carry-crouch": [(f"carry-crouch/mended/{i}.png", "feet") for i in range(3)],
         # A start: she recoils from what bumped her (skeleton-v3's hit move), before she runs off.
         "hit": [(f"hit/{i}.png", "feet") for i in range(6)],
         # Her falls (the user, 2026-11-16; skeleton-v3 poses): a slip onto her bottom and a trip flat on

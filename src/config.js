@@ -168,12 +168,17 @@ export const PASS = {
 export const LADDER = { fold: 72, slideMs: 280, reader: 12 };
 export const SHRUG = { fps: 14, againMs: 2500, flashMs: 600, glow: 0.55, signReach: 90 };
 
+// The two bars she fills by holding E, the soft serve machine's and the coffee station's (src/world/meter.js; the user,
+// 2026-12-07: "Make both of them grey/green/red: 28/6/6. The red triggers the ice cream drop and the coffee spill/burn":
+// let go in the red, or the bar full to the top): px of each section from the bottom up; the green starts at `good` of the bar, the red at `bad`.
+export const METER = { grey: 28, green: 6, red: 6, good: 28 / 40, bad: 34 / 40 };
+
 // The Great Outdoors' coffee station (src/world/coffee.js; the user, 2026-12-06): a full meter in `ms` of E held; under
-// `none` no cup, under `full` a cup not full (the grey), to `over` a full one (the small orange section), past it the
-// overflow. `taps`: px of the station's two urns' taps from its middle (its picture's columns 18.5 and 32.5 of 49);
+// `none` no cup, under `full` a cup not full (the grey), to `over` a full one (the green), past it (let go in the red, or the bar
+// full) the overflow. `taps`: px of the station's two urns' taps from its middle (its picture's columns 18.5 and 32.5 of 49);
 // `meterAside`: the meter's middle from the tap, on the far side from her; the pouring's sound every `pourEveryMs`.
 // `puffMs`, `puffLife`: her burnt gag's smoke off her hand, a puff every so often, each this long.
-export const COFFEE = { ms: 2600, none: 0.05, full: 0.8, over: 0.92, taps: [-6, 8], meterAside: 22, pourEveryMs: 520, puffMs: 120, puffLife: 900 };
+export const COFFEE = { ms: 2400, none: 0.05, full: METER.good, over: METER.bad, taps: [-6, 8], meterAside: 22, pourEveryMs: 520, puffMs: 120, puffLife: 900 };
 
 // The Medical Center's moments (src/world/medical.js; plan-the-rest §7j). The bell: she stands `stand` px beside it; her clip's
 // frames [its frame, ms], her palm on it at `hit`; she waits `wait` ms, looks round.

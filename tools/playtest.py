@@ -5774,8 +5774,9 @@ def scenario_region6(b):
     def swirl(sec):
         b.teleport(L["machineX"] - 14, D11)
         wait(0.4)
+        # (E held `sec` s from when it fills: she crouches with her cone first.)
         b.key("e", True)
-        wait(sec)
+        if wait_js(b, f"!!({W}.story.swirl && {W}.story.swirl.ready)", 1.5): wait(sec)
         b.key("e", False)
         wait(0.35)
         return js(b, f"{W}.story.lastSwirl")
@@ -5893,6 +5894,53 @@ def scenario_region6(b):
     ok &= check("haz_crates_11" in save_list(b, "broken") and js(b, f"{S}.tangerines.some(t => t.id.startsWith('tan_11_crates'))"),
                 "the dash goes through the crates: two tangerines were behind them", save_list(b, "broken"))
     wait(0.5)
+    return ok
+
+
+def scenario_region6__meters(b):
+    """The Great Outdoors' two bars, the ice cream's and the coffee's (the user, 2026-12-07): grey, green, red, 28/6/6 px. Let
+    go in the red, or the bar full to the top: the cone falls, or she is burnt; in the red with E still held, nothing yet. She
+    crouches with the cone in her hands; it falls ice cream first, and the gull pulls the cone out of its splat."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    ok = True
+    b.open("?reset&play&at=icecream&regions=8")
+    wait(1.0)
+    x = js(b, f"{W}.story.L.machineX")
+    crouch = js(b, f"{S}.cache.json.get('her-meta').anims['carry-crouch']")
+    for side, name in ((14, "from aft"), (-14, "from forward")):
+        wait_js(b, f"{W}.foodGulls.gull_go.state === 'idle'", 14)
+        took = js(b, f"{W}.foodGulls.gull_go.grabbed ?? 0")
+        b.teleport(x + side, D11)
+        wait(0.4)
+        b.key("e", True)
+        ok &= check(wait_js(b, f"!!({W}.story.swirl && {W}.story.swirl.ready)", 2) and js(b, f"{S}.player.frame.name") == crouch[2],
+                    f"{name}: she crouches with a cone in her hands", js(b, f"{S}.player.frame.name"))
+        wait_js(b, f"!{W}.story.swirl || {W}.story.swirl.k > 0.92", 4)
+        ok &= check(js(b, f"!!{W}.story.swirl"), "in the red with E still held: nothing yet")
+        b.key("e", False)
+        ok &= check(wait_js(b, f"{W}.story.lastSwirl === 'toppled' && !{W}.carry && {S}.mode === 'play'", 2), "let go in the red: it goes over")
+        fallen = f"{S}.children.list.concat(...{S}.children.list.map(c => c.list ?? [])).filter(c => c.texture?.key === 'cone-fall')"
+        ok &= check(wait_js(b, f"({W}.foodGulls.gull_go.grabbed ?? 0) === {took + 1}", 3), "the gull pulls its cone out")
+        ok &= check(js(b, f"{fallen}.map(c => [Number(c.frame.name), Math.sign(c.x + c.width / 2 - {x + 3})])") == [[17, -1 if side > 0 else 1]],
+                    "its splat left on the deck, on the side away from her", js(b, f"{fallen}.map(c => [c.frame.name, c.x])"))
+        ok &= check(wait_js(b, f"{fallen}.length === 0", 4), "and it fades")
+    wait_js(b, f"{W}.foodGulls.gull_go.state === 'idle'", 14)
+    # The coffee: the grey, the green, the red.
+    src = js(b, f"{W}.things.find(t => t.id === 'src_coffee').x")
+    for to, what in (("short", "let go in the grey: a cup not full"), ("full", "in the green: a full one")):
+        b.teleport(src - 6, D11)
+        wait(0.4)
+        ok &= check(pour_coffee(b, to), what, carrying(b))
+        b.eval(f"{W}.carryBox.give()")
+        wait(0.2)
+    for to, what in (("red", "let go in the red: she is burnt"), ("over", "to the top: the same")):
+        b.eval(f"{S}.lastMishap = null")
+        b.teleport(src - 6, D11)
+        wait(0.4)
+        ok &= check(pour_coffee(b, to) and wait_js(b, f"{S}.lastMishap?.id === '34'", 2), what, js(b, f"{S}.lastMishap"))
+        wait_js(b, f"{S}.mode === 'play'", 12)
+        wait(1.0)
     return ok
 
 
@@ -6375,17 +6423,17 @@ def scenario_region7(b):
 
 
 def pour_coffee(b, to="full"):
-    """At the Great Outdoors' coffee station (she overlaps it): E held into the meter's orange and let go (`to="full"`), or
-    let go in the grey (`"short"`), or held past the orange (`"over"`); True once she carries what that gives."""
+    """At the Great Outdoors' coffee station (she overlaps it): E held into the meter's green and let go (`to="full"`), or
+    let go in the grey (`"short"`) or in the red (`"red"`), or held to the top (`"over"`); True once she carries what that gives."""
     b.eval("import('./src/config.js').then(m => { window.__COFFEE = m.COFFEE; })")
     wait(0.05)
-    k = {"full": "(window.__COFFEE.full + window.__COFFEE.over) / 2", "short": "window.__COFFEE.full / 2", "over": "9"}[to]
+    k = {"full": "(window.__COFFEE.full + window.__COFFEE.over) / 2", "short": "window.__COFFEE.full / 2", "red": "(window.__COFFEE.over + 1) / 2", "over": "9"}[to]
     P = "window.__ship.world.story.pour"
     b.key("e", True)
     ready = wait_js(b, f"!!({P} && {P}.ready)", 4)
     wait_js(b, f"!{P} || !{P}.ready || {P}.k >= {k}", 6)
     b.key("e", False)
-    want = json.dumps({"full": "coffee", "short": "coffee-short", "over": None}[to])
+    want = json.dumps({"full": "coffee", "short": "coffee-short", "red": None, "over": None}[to])
     return ready and wait_js(b, f"!{P} && (window.__ship.world.carry ? window.__ship.world.carry.kind : null) === {want}", 3)
 
 

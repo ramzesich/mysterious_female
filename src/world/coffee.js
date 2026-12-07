@@ -3,12 +3,13 @@
 // middle, and `reach`): she steps beside the nearer of its two urns and faces it, crouches with a cup on its saucer under
 // its tap (her `carry-crouch`'s lowest frame, the cup at her fists: the user, "since she is holding the cup in her hand,
 // while it's being filled, the cup's level can be lower"), and fills it while E is held. The meter beside her, as the
-// swirl's: grey, then a small orange section ("It has to be orange. Make it a small section"). Let go in the grey: a
-// cup not full (`coffee-short`, which the engineer refuses: the cup is gone); in the orange: a full one (`coffee`). Past
-// the orange: it overflows ("she drops the cup, it shatters, she is burnt gag, respawn"): the cup falls and breaks,
+// swirl's (src/world/meter.js): grey, green, red. Let go in the grey: a
+// cup not full (`coffee-short`, which the engineer refuses: the cup is gone); in the green: a full one (`coffee`). In
+// the red, or the bar full to the top: it overflows ("she drops the cup, it shatters, she is burnt gag, respawn"): the cup falls and breaks,
 // and her hit (`MISHAPS.coffee`). The cup is the user's own (`assets/source/things/coffee-cup-by-hand.png`).
 import { COFFEE } from '../config.js';
 import { sfx } from '../sfx.js';
+import { drawMeter } from './meter.js';
 import { CROUCH_HOLDS, CROUCH_MS } from './carry.js';
 
 export const coffee = {
@@ -53,7 +54,7 @@ export const coffee = {
         return true;
     },
 
-    // Each frame while she holds the cup under the tap: E held fills it; the meter; let go, or past the orange, it ends.
+    // Each frame while she holds the cup under the tap: E held fills it; the meter; let go, or the bar full, it ends.
     updateCoffee(dt, time, input) {
         const q = this.pour, s = this.scene;
         if (!q?.ready || q.over) return;
@@ -64,22 +65,13 @@ export const coffee = {
                 sfx.at(q.tap, q.floor).pour();
             }
         }
-        // The meter, on the far side of the tap from her: grey, the small orange section, her mark.
-        const mx = Math.round(q.tap - q.side * COFFEE.meterAside) - 4, my = q.floor - 86, H = 40;
-        const m = this.coffeeMeter.clear().setVisible(true);
-        m.fillStyle(0x2e222f, 1).fillRect(mx - 1, my - 1, 9, H + 2);
-        m.fillStyle(0x9babb2, 1).fillRect(mx, my, 7, H);
-        // (The bar ends where the orange does: past it there is nothing but the overflow.)
-        const y = k => my + H - Math.round(Math.min(1, k / COFFEE.over) * H);
-        m.fillStyle(0xf79617, 1).fillRect(mx, y(COFFEE.over), 7, y(COFFEE.full) - y(COFFEE.over));
-        const at = y(q.k);
-        m.fillStyle(0xffffff, 1).fillRect(mx - 3, at - 1, 13, 2);
-        m.fillStyle(0x2e222f, 1).fillRect(mx - 3, at + 1, 13, 1);
+        // The meter, on the far side of the tap from her.
+        drawMeter(this.coffeeMeter, Math.round(q.tap - q.side * COFFEE.meterAside) - 4, q.floor - 86, q.k);
+        if (input.activate && q.k < 1) return;
         if (q.k > COFFEE.over) {
             q.over = true;
             return q.resolve('over');
         }
-        if (input.activate) return;
         q.ready = false;
         q.resolve(q.k < COFFEE.none ? 'none' : q.k < COFFEE.full ? 'short' : 'full');
     },
@@ -107,7 +99,7 @@ export const coffee = {
         s.events.on('postupdate', draw);
     },
 
-    // Past the orange: her burnt gag (tools/build_coffee_burn.py: the coffee over the rim onto her hands, she jerks back,
+    // Too much: her burnt gag (tools/build_coffee_burn.py: the coffee over the rim onto her hands, she jerks back,
     // the cup falls and breaks, she shakes her hand and blows on her fingers), played as a thing's gag (the ship scene's
     // `thingGag`: she hidden, the clip where she crouched, turned the way she faces; then her checkpoint).
     coffeeOver(q) {
