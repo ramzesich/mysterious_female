@@ -440,9 +440,29 @@
     "h": 79
    }
   },
-  "tourist-map": {
+  "strip": {
    "frame": {
     "x": 1925,
+    "y": 0,
+    "w": 83,
+    "h": 45
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 83,
+    "h": 45
+   },
+   "sourceSize": {
+    "w": 83,
+    "h": 45
+   }
+  },
+  "tourist-map": {
+   "frame": {
+    "x": 2010,
     "y": 0,
     "w": 128,
     "h": 92
@@ -462,7 +482,7 @@
   },
   "tshirt": {
    "frame": {
-    "x": 2055,
+    "x": 2140,
     "y": 0,
     "w": 191,
     "h": 84
@@ -482,7 +502,7 @@
   },
   "wool": {
    "frame": {
-    "x": 2248,
+    "x": 2333,
     "y": 0,
     "w": 71,
     "h": 76

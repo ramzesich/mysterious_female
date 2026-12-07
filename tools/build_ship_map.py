@@ -1145,6 +1145,7 @@ def build_objects():
     add(point("quiet", "place", exact_x(185), floor_y(6)))
     # (Near-catch 3, the stage: by the stage door, 1.5 m short of the stage's forward curtain, where she is taken.)
     add(point("stage", "place", exact_x(242.5), floor_y(6)))
+    add(point("manager6", "place", exact_x(248.5 - 34 / 48), floor_y(6)))     # (by the stage manager, past the lamp and the trap door)
     # Region 8's: the aft terrace she climbs to, the sun deck by the old lady, the technical ladder's
     # foot, the funnel's top.
     for name, m in (("terrace", 217), ("sundeck", 123), ("technical", 164.6), ("teppanyaki", 183)):

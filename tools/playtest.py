@@ -3480,7 +3480,56 @@ def pills_for_the_stage_manager(b):
         wait(0.2)
     wait(0.8)
     ok &= check(carrying(b) is None, "the bottle out of her hands", carrying(b))
+    strip = f"{S}.world.things.find(t => t.id === 'item_strip')"
+    ok &= check(not b.eval(f"!!({strip} && {strip}.items.some(i => i.visible)) || {S}.world.cond({strip}?.until ?? 'flag:pills') === false"),
+                "and the Medical Center's strip is gone too")
     return ok and "ent" in save_list(b, "cards") and b.state()["mode"] == "play"
+
+
+def scenario_region3__strip(b):
+    """The Medical Center's strip of tablets (deck 3; plan-the-rest §7j), the other answer to the stage manager's wish: on its
+    counter from the start, into her pocket (her hands free, shown on the HUD), up the ladder with her; nothing from him
+    before he has asked; then E gives it to him for the Entertainment card, and his shelf's bottle is gone."""
+    S = "window.__ship"
+    b.open("?play&reset&at=medical")
+    wait(0.8)
+    b.tap("e")
+    wait(1.0)
+    x0 = b.eval(f"{S}.world.rooms.medical.def.x0")
+    strip = f"{S}.world.things.find(t => t.id === 'item_strip')"
+    ok = check(b.eval(f"{strip}.items.some(i => i.visible)"), "the strip on the Medical Center's counter from the start")
+    hold_until(b, "left", lambda s: s["x"] <= x0 + 52, 8)
+    wait(0.4)
+    b.tap("e")
+    wait(0.6)
+    ok &= check(save_list(b, "items") == ["strip"] and carrying(b) is None and b.eval(f"{S}.hud.state().pocket.join()") == "strip",
+                "E takes it into her pocket, her hands free, and it shows on the HUD", (save_list(b, "items"), b.eval(f"{S}.hud.state().pocket.join()")))
+    b.teleport(x_of(CREW_DECK["ladder"]), D3)
+    b.tap("e")
+    wait(0.4)
+    hold_until(b, "up", lambda s: s["y"] <= D4, 6)
+    b.hold("left", 0.5)
+    wait(0.9)
+    ok &= check(b.state()["y"] == D4 and b.state()["mode"] == "play" and save_list(b, "items") == ["strip"], "up the service ladder with it", b.state())
+    m = b.eval(f"(p => [p.x, p.y])({S}.world.people.byId.npc_stagemanager)")
+    b.eval(f"{S}.scareContact = () => false")
+    for asked in (False, True):
+        b.open("?play&reset&at=manager6&items=strip" + ("&did=bb1,lunch,bb_lift,bb2,riv_prom,glimpse1,bb3" if asked else ""))
+        wait(0.6)
+        if not asked:
+            b.eval(f"{S}.mode = 'play'")
+            got = b.eval(f"{S}.world.story.pills()")
+            ok &= check(got is False and save_list(b, "items") == ["strip"], "before he has asked, he takes nothing", got)
+            continue
+        b.tap("e")
+        end = now() + 12
+        while now() < end and "ent" not in save_list(b, "cards"):
+            wait(0.2)
+        wait(1.0)
+        ok &= check("ent" in save_list(b, "cards") and save_list(b, "items") == [] and b.eval(f"{S}.hud.state().pocket.length") == 0,
+                    "E gives it to him: the Entertainment card, the strip off the HUD", (save_list(b, "cards"), save_list(b, "items")))
+        ok &= check(b.eval(f"!{S}.world.shown({S}.world.things.find(t => t.id === 'item_pills'))"), "and the bottle is gone from his shelf")
+    return ok
 
 
 def scenario_region3__pills_spill(b):

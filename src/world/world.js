@@ -135,6 +135,10 @@ export class World {
         for (const n of (new URLSearchParams(location.search).get('regions') ?? '').split(',').map(Number)) {
             if (n && !this.save.regions.includes(n)) this.save.regions.push(n);
         }
+        // ?items=strip: those in her pocket from the start (README; for testing the stage manager's tablets).
+        for (const i of (new URLSearchParams(location.search).get('items') ?? '').split(',')) {
+            if (i && !this.save.items.includes(i)) this.save.items.push(i);
+        }
         // ?books=3,8,11 (or `all`): she starts carrying those books, in that order (README; for testing reading).
         const books = new URLSearchParams(location.search).get('books');
         const list = books === 'all' ? Array.from({ length: BOOKS }, (_, i) => i + 1) : (books ?? '').split(',').map(Number);
@@ -1890,8 +1894,10 @@ export class World {
             this.sparkle(thing.x, thing.pick.y - 4, 0xf9c22b);
             this.closeup(thing.what.split(':')[2], () => s.hud?.release(kind));
         } else {
+            // (A thing in her pocket shows on the HUD as its close-up closes.)
+            s.hud?.expect(name);
             this.save.items.push(name);
-            this.closeup(name);
+            this.closeup(name, () => s.hud?.release(name));
         }
         thing.done = true;
         thing.pick.destroy();
@@ -2304,12 +2310,6 @@ export class World {
                 g.fillStyle(0xc7dcd0, 1).fillRect(1, 11, 14, 1).fillEllipse(8, 10, 12, 14);
                 g.fillStyle(0xffffff, 1).fillRect(4, 5, 2, 2);
                 g.fillStyle(0xffffff, 1).fillRect(0, 13, 16, 3);
-            },
-            pills: () => {
-                g.fillStyle(ink, 1).fillRect(3, 3, 10, 12).fillRect(4, 0, 8, 4);
-                g.fillStyle(0xf9c22b, 1).fillRect(4, 4, 8, 10);
-                g.fillStyle(0xffffff, 1).fillRect(5, 1, 6, 2).fillRect(5, 7, 6, 4);
-                g.fillStyle(0xe83b3b, 1).fillRect(7, 7, 2, 4).fillRect(6, 8, 4, 2);
             },
             book: () => {
                 g.fillStyle(ink, 1).fillRect(2, 1, 12, 14);

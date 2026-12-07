@@ -49,6 +49,10 @@ for y in range(90, 121):
 for y in range(86, 95):
     for x in (286, 287):
         im.putpixel((x, y), im.getpixel((283, y)))
+# The small tray on the counter out: the strip of tablets stands on the counter itself (the user, 2026-12-07).
+for y, c in ((88, (214, 218, 220)), (89, (199, 161, 129)), (90, (199, 161, 129))):
+    for x in range(32, 49):
+        im.putpixel((x, y), c)
 # The porthole 14 px lower: the game's horizon is 58 px over her floor, and over it the glass showed only sky.
 hole = im.crop((109, 42, 136, 67))
 wall = im.crop((109, 12, 136, 37))

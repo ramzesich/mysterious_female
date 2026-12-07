@@ -286,6 +286,10 @@ ITEMS = {
     # rack's top); its pictures since that day its close-up's: assets/source/closeups/.)
     "item_socks": (11, 89.19, "verb:socks", None, 8, "thing:grip-socks"),
     # Left at the old lady's sunbed when the horn sends her off: her parasol, leaning on it, and her book.
+    # The Medical Center's strip of tablets (deck 3, plan-the-rest §7j), standing on its counter from the start (the user, 2026-12-07:
+    # "it is better to be able pick up the pills from the start"; the plan had it there once the stage manager had asked),
+    # until he has his pills (from here or from his shelf): a pocket thing, so that it goes up the ladder, shown on the HUD.
+    "item_strip": ("medical", 36, "item:strip", None, 37, "thing:pills-strip", {"until": "flag:pills"}),
     "item_parasol": (12, 129.12, "verb:parasol", "horn", 0, "thing:parasol-closed"),
     # (Book 6, Harry Potter and the Philosopher's Stone, since 2026-11-23: her husband gives her book 1, Atomic Habits,
     # at his table, the user's swap. In the shore excursions' brochure stand at 134 m, in the bottom row's middle pocket,

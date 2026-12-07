@@ -8475,3 +8475,17 @@ method (`bump`) a line can have its own of. `fallGag` takes `wordless`. `docs/pa
   to its stop at the bottom right at 30. She steps off short of the door, or E again would take her out. Approved. 3
   generations. **Step 2 is done; step 3 is the strip of tablets and the stage manager's bubble.**
 
+## 2026-12-07: the Medical Center, step 3: the strip of tablets (plan-the-rest §7j, branch `refine`)
+
+- `item_strip`: on the Medical Center's counter **from the start** (the user: "it is better to be able pick up the pills from the start";
+  the plan had it there once the stage manager had asked), gone once he has his pills; a pocket thing. Its close-up the
+  user's A of two (`assets/source/closeups/tries/strip/`, 5); in the world Z1 of three at half of a first one ("it is huge"),
+  10 x 7 px, standing on the counter, whose small tray is out; both small ones with the close-up's popped tablet
+  (`assets/source/things/tries/pills-strip/popped.py`).
+- **On the HUD** while it is in her pocket ("it has to be shown somehow, that we're carrying it"): at the top right, left of her
+  utilities (`POCKET` in src/hud.js), so that nothing moves when it goes.
+- At the stage manager (`pills()`): the bottle in her hands as before, or the strip out of her pocket, held out in the clip she
+  hands a tangerine over with; the other one goes too. His bubble shows two loose pills, the user's orange of three, 2 px up
+  and 1 px left (`ICON_SHIFT` in src/popup.js); the pictogram once drawn in code is out (nothing showed it).
+- For testing: `?items=strip`, `?at=manager6`. `region3.strip`. 45 generations. Approved. **Step 4, the other documents, is left.**
+

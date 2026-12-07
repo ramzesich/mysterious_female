@@ -35,7 +35,7 @@ LIFT = 3
 
 # The user's picks (2026-11-20), by candidate index in each sheet (the sheets number them from 1).
 FRAMES = {"speech": 8, "thought": 9, "shout": 1, "plate": 0}
-ICONS = {"padlock": 1, "ladder": 3, "hand": 7, "drop": 10, "snow": 13, "tray": 16, "pills": 19, "book": 22,
+ICONS = {"padlock": 1, "ladder": 3, "hand": 7, "drop": 10, "snow": 13, "tray": 16, "pills": "pills/2.png", "book": 22,
          "cart": 26, "softserve": 28, "camera": 31, "canister": 33, "door": 37, "cocktail": 40, "coffee": 43,
          "horn": 46, "cake": 50, "key": 52, "pad-a": 55, "pad-stick": 58}
 CARDS = ["deck", "ent", "hk", "off"]
@@ -219,7 +219,7 @@ def main():
     pieces += [("thought", cloud)] + [(f"thought-dot{i}", c) for i, c in enumerate(circles)]
     pieces += [("shout", shout), ("plate", plate)]
     for name, i in ICONS.items():
-        pieces.append((f"icon-{name}", crop(np.array(Image.open(TRIES / "icons" / f"{i}.png").convert("RGBA")))))
+        pieces.append((f"icon-{name}", crop(np.array(Image.open(TRIES / (i if isinstance(i, str) else f"icons/{i}.png")).convert("RGBA")))))
     for c in CARDS:
         pieces.append((f"icon-card-{c}", card(c)))
     # (Not generated: the game's own tangerine, a wish's icon, 2026-11-20.)
