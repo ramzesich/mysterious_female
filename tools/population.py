@@ -104,7 +104,12 @@ ROOMS = [
 # is really under them (m from the bow, a name for the tests); the last one gives way under her.
 # px in the linen room's picture: the mouth's ends, the slope's top and foot (from the room's left edge, forward of it
 # negative); `height` the shaft's inside, `drop` how far the slope takes her down; `end` the dead end past the way out.
-SHAFT = dict(deck=9, drop_deck=8, m_out=66.1667, mouth=(4, 13), slope=(-6, -62), height=36, drop=48, end=64,
+# (`end` was 64: a metre longer since 2026-12-07, for the fan at its forward end, the user. `spiders`: the four on their threads (the user),
+# each a px x 38 px aft of a joint, so that no joint's flange is drawn over her gag wherever it has her: by the tangerine in the first
+# dark stretch, in the second, between the forward lift hall's grille and the stairs', and just before the way out:
+# src/world/shaftwind.js.)
+SHAFT = dict(deck=9, drop_deck=8, m_out=66.1667, mouth=(4, 13), slope=(-6, -62), height=36, drop=48, end=112,
+             spiders=[5276, 4700, 4220, 3740],
              # (Each straight over a thing that says where on deck 8 she is: a sign, a staircase, a door; the user,
              # 2026-11-23: over bare wall the looks "show nothing, only empty corridors". One to a place, well apart:
              # two close together "look weird" (the user; the atrium had two, the forward lift hall two, the forward

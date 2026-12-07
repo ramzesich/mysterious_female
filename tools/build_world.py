@@ -103,7 +103,9 @@ def shaft_geometry():
                 upper=upper, lower=upper + SHAFT["drop"], floor=upper + SHAFT["drop"], height=SHAFT["height"],
                 slopeTop=x0r + SHAFT["slope"][0], slopeFoot=x0r + SHAFT["slope"][1],
                 exitX=exit_x, dropX=exit_x, dropY=B.floor_y(SHAFT["drop_deck"]), deck=SHAFT["deck"], dropDeck=SHAFT["drop_deck"],
-                grilles=[dict(x=round(B.exact_x(m)), what=what) for m, what in SHAFT["grilles"]])
+                grilles=[dict(x=round(B.exact_x(m)), what=what) for m, what in SHAFT["grilles"]],
+                # (Its joints, a flange every 2 m from just forward of the way out: tools/build_shaft.py draws them there.)
+                joints=list(range(exit_x - 50, x0r + SHAFT["slope"][1] - 30, 96)), spiders=SHAFT["spiders"])
 
 
 def nearest_balcony(deck, x):

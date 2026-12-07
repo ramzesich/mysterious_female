@@ -48,6 +48,12 @@ JOINT = 96                # a flanged joint every 2 m; a length of duct is its f
 FLANGE = 4
 GRILLE = 30               # a floor grille's slot
 PAD = 10                  # a piece's rows above and below the duct's inside
+# The fan at the forward end (the user, 2026-12-07): its picture's left edge in the world, the fan's box in it; her clips there:
+# (clip, its folder in assets/source/her/shaft-wind/, its frames; the braced clip's first three are the way into it).
+VENT, VENT_X, FAN_BOX = SOURCE / "vent", 3536, (6, 8, 34, 48)
+WIND = ROOT / "assets" / "source" / "her" / "shaft-wind"
+HER_WIND = [("brace", "brace", [2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16]), ("start", "back", [1, 2, 3, 4, 5]),
+            ("tangle", "tangle", [0, 2, 4, 6, 7, 11, 12, 13, 9, 14, 15, 16, 17, 18, 19, 20, 21])]
 RUN_PIECES = ("run-a", "run-b", "run-c")     # plain lengths: each picture holds two
 WARM, COOL = (0xff, 0xf1, 0xc9), (0xdf, 0xe8, 0xe2)
 
@@ -216,7 +222,7 @@ def piece_boxes(g):
     run = lambda j: (j - 32 - g["ox"], top, j - 32 - g["ox"] + 256, top + g["height"] + 2 * PAD)
     plain = [j for j in g["joints"][2:-3] if not any(j <= gr["x"] < j + 2 * JOINT for gr in g["grilles"])]
     boxes = {"run": run(plain[len(plain) // 2])}
-    boxes["end"] = (g["x0"] - 6 - g["ox"], top, g["joints"][1] - g["ox"], top + g["height"] + 2 * PAD)
+    boxes["end"] = (g["first"] - 20 - g["ox"], top, g["joints"][1] - g["ox"], top + g["height"] + 2 * PAD)
     w = g["w"] - (g["entry"] - g["ox"])
     boxes["entry"] = (g["entry"] - g["ox"], 0, g["entry"] - g["ox"] + w, g["h"])
     for k, (a, b, c, e) in boxes.items():
@@ -311,6 +317,9 @@ def compose(g):
                 d = [round((t - m) * 0.8) for t, m in zip(target, tone(part))]
                 im = Image.merge("RGB", [ch.point(lambda v, k=k: max(0, min(255, v + k))) for ch, k in zip(im.split(), d)])
             out.paste(im, boxes[name][:2])
+    # (Past the old dead end, the fan's metre: assets/source/shaft/vent/, the generated picture, its left edge at VENT_X.)
+    fan = Image.open(VENT / "tries" / "turned-3.png").convert("RGB")
+    vent = fan.crop((0, 0, g["first"] - VENT_X, fan.height))
     whole, inner = inside_mask(g)
     strip = out.convert("RGBA")
     strip.putalpha(whole)
@@ -349,6 +358,9 @@ def compose(g):
         for y in range(up - H, up):
             r, gr_, b, a = px[x - g["ox"], y]
             px[x - g["ox"], y] = (round(r + (COOL[0] - r) * k), round(gr_ + (COOL[1] - gr_) * k), round(b + (COOL[2] - b) * k), a)
+    strip.paste(vent, (VENT_X - g["ox"], top))
+    strip.putalpha(whole)
+    px = strip.load()
     # The way out's grille, lit as the others are, cut out of the strip as a piece of its own (`exit-grille.png`, its top
     # left `EXIT_AT` px from the strip's): it gives way under her and falls with her (`shaftDrop` in src/world/world.js).
     # Under it the shaft's floor is open, and once it has fallen deck 8's ceiling shows the slot (`exit-hole.png`).
@@ -536,6 +548,48 @@ def build_slide():
     return dict(x=place["x"] + x0, y=place["y"] + y0, n=len(frames), fps=SLIDE_FPS, endsOn=SLIDE_ENDS_ON)
 
 
+def wind_pieces(g):
+    """The gusts' pictures (the user, 2026-12-07; src/world/shaftwind.js): the fan's frames (`fan.png`: assets/source/shaft/vent/
+    fan.py's, eight a quarter turn slow and four fast, cut to the fan), the spider (`spider.png`: hanging, and its legs at work) and
+    her (`her-shaft.png`, her sheets' cells: braced in the gust, her start, the spider in her hair: assets/source/her/shaft-wind/).
+    Returns what shaft.json keeps of them."""
+    x0, y0, x1, y1 = FAN_BOX
+    names = [f"fan-slow-{n}" for n in range(8)] + [f"fan-fast-{n}" for n in range(4)]
+    sheet = Image.new("RGBA", ((x1 - x0) * len(names), y1 - y0), (0, 0, 0, 0))
+    for i, n in enumerate(names):
+        sheet.paste(Image.open(VENT / f"{n}.png").convert("RGB").crop(FAN_BOX), (i * (x1 - x0), 0))
+    sheet.save(GAME / "fan.png")
+    sp = Image.open(SOURCE / "spider" / "small.png").convert("RGBA")
+    w, h = sp.size
+    legs = Image.new("RGBA", (w, h + 1), (0, 0, 0, 0))
+    legs.paste(sp, (0, 0))
+    for c in (0, 1, 2, w - 3, w - 2, w - 1):            # (its legs a px lower)
+        col = sp.crop((c, 0, c + 1, h))
+        legs.paste(Image.new("RGBA", (1, h + 1), (0, 0, 0, 0)), (c, 0))
+        legs.paste(col, (c, 1))
+    two = Image.new("RGBA", (2 * w, h + 1), (0, 0, 0, 0))
+    two.paste(sp, (0, 0))
+    two.paste(legs, (w, 0))
+    two.save(GAME / "spider.png")
+    cell, anims, cells, heads, on = 84, {}, [], [], []
+    for clip, folder, frames in HER_WIND:
+        anims[clip] = list(range(len(cells), len(cells) + len(frames)))
+        for n in frames:
+            im = Image.open(WIND / folder / f"{n}.png").convert("RGBA")
+            fr = im.crop((6, 76 - cell, 6 + cell, 76))          # (row 75 of the set is the floor's: the cell's lowest)
+            bb = fr.getbbox()
+            cells.append(fr)
+            heads.append([bb[2] - 9, bb[1] + 9, bb[1]])
+            if clip == "start":                                 # (her hair's top, where the spider lands: its left, its top)
+                xs = [x for x in range(cell) if any(fr.getpixel((x, y))[3] for y in range(bb[1], bb[1] + 4))]
+                on.append([round(sum(xs) / len(xs)) - w // 2, max(cell - 36, bb[1] - 4)])
+    sheet = Image.new("RGBA", (cell * len(cells), cell), (0, 0, 0, 0))
+    for i, fr in enumerate(cells):
+        sheet.paste(fr, (i * cell, 0))
+    sheet.save(GAME / "her-shaft.png")
+    return dict(fan=[VENT_X + x0, g["lower"] - g["height"] - PAD + y0], anims=anims, heads=heads, on=on)
+
+
 def rough_mouth(g):
     """Flat stand-ins for the room's pieces, until the generated ones are cut: the mouth's near side, its cover on its
     end, the cover leaning by the wall."""
@@ -636,6 +690,7 @@ def main():
                       coverDown=[g["wallX"] + 1, B.floor_y(g["deck"])])
     if (SLIDE / "green-raw-0.png").exists():
         layout["slide"] = build_slide()
+    layout["wind"] = wind_pieces(g)
     (GAME / "shaft.json").write_text(json.dumps(layout, indent=1), encoding="utf-8")
     print("wrote", (GAME / "strip.png").relative_to(ROOT), strip.size)
     if "--preview" in sys.argv:

@@ -27,7 +27,7 @@ const EMOJI = { '🔒': 'padlock', '🪜': 'ladder', '✋': 'hand', '💧': 'dro
 const DROPPED = new Set(['🚧']);
 // An icon moved in its bubble, px [right, down]: the stage manager's two pills (the user, 2026-12-07: "2px up and 1px left").
 const ICON_SHIFT = { pills: [-1, -2] };
-const HER_SHEETS = ['her', 'her-towel', 'her-cat', 'her-mishaps', 'gags', 'towels', 'reading', 'drill', 'coffee-burn'];
+const HER_SHEETS = ['her', 'her-towel', 'her-cat', 'her-mishaps', 'gags', 'towels', 'reading', 'drill', 'coffee-burn', 'her-shaft'];
 
 export class Popups {
     constructor(scene) {
@@ -39,6 +39,7 @@ export class Popups {
         // And her gag under the drill's boat (tools/build_drill.py), by frame.
         this.heads.drill = scene.cache.json.get('drill-meta')?.heads ?? {};
         // And her burnt gag at the coffee station (tools/build_coffee_burn.py), by frame.
+        this.heads['her-shaft'] = Object.fromEntries((scene.cache.json.get('shaft')?.wind?.heads ?? []).map((h, i) => [i, h]));
         this.heads['coffee-burn'] = Object.fromEntries((scene.cache.json.get('coffee-burn')?.heads ?? []).map((h, i) => [i, h]));
         this.list = [];
         this.pixels = {};

@@ -1045,6 +1045,11 @@ Positions are in metres from the bow and approximate; the build sets them exactl
     directory (103.7 m), the atrium's glass lift and curving staircase (92.7 m), the forward lift hall's plaque and
     lift (80.7 m), the forward stairs' exit sign (75.7 m), the party's door with its balloons (71.6 m). **Only the
     grille she is over opens its view**; every other one is its lit slats in the shaft's floor.
+  - **The fan, its gusts and four spiders (Decided 2026-12-07):** a fan upright at the forward end behind its grille, slow in the
+    calm, fast in a gust. Every 6 s dust stirs, then 1.2 s of wind down the whole shaft: it slides her back about 2 m, unless she
+    has stopped at one of the shaft's joints and holds on. Four spiders hang on their threads in her way, up from the dust's
+    stirring until 1.5 s after the gust: she slips under as the wind drops. Crawled into, or down on her where she lingers, one is
+    tangled in her hair, she tears at it, and it is her checkpoint. About 45 s of crawl played carefully.
   - **Nothing of Bumbot in the shaft** (the user: "Bumbot is long gone when we're crawling in the shaft").
   - **The last grille gives way under her**: a creak, and she drops out feet first where the shaft ends, into deck 8's
     forward corridor, past its lobby door, which then opens from inside for good (region 5). It hangs open after.

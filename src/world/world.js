@@ -34,6 +34,7 @@ import { Tarp } from './tarp.js';
 import { Dolly } from './dolly.js';
 import { Perfume } from './perfume.js';
 import { Hammock } from './hammock.js';
+import { ShaftWind } from './shaftwind.js';
 import { Rounds } from './outside.js';
 import { Fog } from './bow.js';
 import { PillowSiege } from './splash.js';
@@ -943,6 +944,9 @@ export class World {
         this.things.push({ id: 'vent_cover', x: L.cover[0], y: d.upper, route: 'linen', items: [cover], until: 'flag:bb4' });
         this.things.push({ id: 'vent_cover_down', x: L.coverDown[0], y: L.coverDown[1], route: 'linen', items: [down], after: 'flag:bb4' });
         this.shaft = { dark, strip, front, mouth, cover, down, fall: L.fall, exit, hole, hang, hinge: [hingeX, hingeY], shown: 0, look: 0, mouthDepth: mouth.depth };
+        // Its fan, its gusts and its spiders.
+        this.shaftWind = new ShaftWind(this, base + 0.0025);
+        this.movers.push(this.shaftWind);
         // Her slide down the slope: one clip of her made on the shaft's own picture (tools/build_shaft.py `--slide`,
         // assets/source/her/shaft-slide/), played where it was made: from her crawl at the slope's lip to her crawl at
         // its foot.
@@ -988,6 +992,13 @@ export class World {
 
     updateDuct(input, time, dt) {
         const s = this.scene, p = s.player, d = this.data.duct, P = this.progress, sh = this.shaft;
+        // In: on hands and knees on the laundry cart's rim at the mouth, on forward into it. The room's wall is the shaft's now;
+        // nothing is cut, she just crawls on. (First of all here, so that the shaft's dark is up in the very frame the room's dim
+        // goes: a frame with neither showed the ship at its full brightness, "a white screen flash", the user, 2026-12-07.)
+        if (s.mode === 'play' && s.route === 'linen' && s.crawling && P.has('bb4') && input.left && p.x <= d.mouthX + SHAFT.reach && this.onLinenCart()) {
+            s.route = 'duct';
+            p.setFlipX(true);
+        }
         const inDuct = s.route === 'duct';
         if (inDuct !== this.wasInDuct) {
             this.wasInDuct = inDuct;
@@ -1046,17 +1057,8 @@ export class World {
         // (The party's beat comes up through its grille: src/world/story.js `party`.)
         if (inDuct) this.story.party?.(time, true);
         if (s.mode !== 'play') return;
-        const cart = this.onLinenCart();
-        if (s.route === 'linen') {
-            // In: on hands and knees on the laundry cart's rim at the mouth, on forward into it. The room's wall is
-            // the shaft's now; nothing is cut, she just crawls on.
-            if (cart && s.crawling && P.has('bb4') && input.left && p.x <= d.mouthX + SHAFT.reach) {
-                s.route = 'duct';
-                p.setFlipX(true);
-            }
-            return;
-        }
         if (!inDuct) return;
+        const cart = this.onLinenCart();
         if (p.y <= d.upper + 2 && p.x > d.mouthX + SHAFT.reach + 8 && cart) {
             // Out again, back onto the cart, the way she came.
             s.route = 'linen';
@@ -1095,6 +1097,7 @@ export class World {
         sh.strip.setVisible(on);
         sh.front.setVisible(on);
         if (!sh.exitFalling) sh.exit.setVisible(on && !this.progress.has('duct'));
+        this.shaftWind.show(on ? sh.shown : 0);
     }
 
     // Behind the linen room's wall the shaft slopes down into the slab between the decks: over its lip she slides

@@ -3417,11 +3417,15 @@ export class ShipScene extends Phaser.Scene {
         if (rim) dir = 0;
         // (The shaft, back at its slope's foot: `SHAFT.back`.)
         if (dir > 0 && this.world.shaftEnd()) dir = body.velocity.x = 0;
+        // (Its gusts slide her back, or she holds on at a joint: src/world/shaftwind.js.)
+        const wind = this.world.shaftWind.hold(dir);
+        if (wind) dir = 0;
         // On wet tiles without the grip socks (src/world/hazards.js) she slides on the way she came.
         const slipping = onFloor && !!this.slipDir;
         if (slipping) dir = this.slipDir;
         const accel = (onFloor ? (dir ? PLAYER.groundAccel : PLAYER.groundDecel) : PLAYER.airAccel) * (lunging ? 2 : 1);
         body.velocity.x = approach(body.velocity.x, dir * speed, accel * dt);
+        if (wind) body.velocity.x = this.world.shaftWind.speed(dt);
         if (dir) p.setFlipX(dir < 0);
 
         if (input.jumpPressed) this.jumpBufferedAt = time;
@@ -3467,6 +3471,7 @@ export class ShipScene extends Phaser.Scene {
             }
         }
 
+        if (crawling && this.world.shaftWind.pose(dt)) return;
         if (crawling) this.poseCrawl(body.velocity.x);
         else if (aside) this.pose('back');
         else if (gliding) this.pose(this.anims.exists('her-glide') ? 'glide' : 'apex');
@@ -4294,9 +4299,10 @@ export class ShipScene extends Phaser.Scene {
         const roomDeck = roomIn ? this.deckOfY(p.y) : null;
         // (Nor the paint over the wall at a deck's end, as the wall itself, `endCoverGfx`: the ship's red over the Medical
         // Center, which reaches past deck 3's corridor. 2026-12-07.)
-        const falling = this.world?.shaftFalling?.();
+        // (Nor any balcony in the shaft: over its dark they lit up as she went in, the user, 2026-12-07.)
+        const inShaft = this.route === 'duct' || this.world?.shaftFalling?.();
         for (const { deck, gfx, always, balcony, end } of this.shellSlopes) {
-            gfx.setAlpha((balcony && (deck === roomDeck || falling)) || (end && roomIn) ? 0
+            gfx.setAlpha((balcony && (deck === roomDeck || inShaft)) || (end && roomIn) ? 0
                 : always ? 1 : Array.isArray(deck) ? Math.min(...deck.map(shown)) : shown(deck));
         }
         // (The deck she stands on, or last stood on while she is in the air or falling from a scare: gliding

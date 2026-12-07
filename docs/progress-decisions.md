@@ -8593,3 +8593,17 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Left as they were: a few thin dark lines on deck 8's wall in the dark's quarter second of fading (its pieces' overlap).
 - Tests: the new `region4.crawl`, `region5.balloons` with the shaft; boot, linen, region4 to 7, region9, golden, highlight, mishaps
   pass; `check_overlaps` and `check_layers` (decks 8 and 9) list nothing.
+
+## 2026-12-07: the shaft's fan, gusts and spiders (branch `refine`)
+
+- The user: "the shaft itself is very empty, except for one tangerine. Let's come up with ideas". Of seven, "2" (a blowing vent)
+  and "4. The spider gets down on its thread when there is no gust"; the fan "in the shaft, vertical, covered by its grille", the
+  shaft a metre longer for it. `src/world/shaftwind.js`; 46 generations (`assets/source/shaft/vent/`, `spider/`, `her/shaft-wind/`).
+- "The gust should slide her back, as you originally suggested": held only at a joint, with no way held. "It gets tangled in her
+  hair, she is furiously trying to get it out, respawn" (42), in place of a fright and a scramble back.
+- Three spiders, then four; they come down on her too (they had waited while she was under them: she could stop there safe); no
+  thread left hanging once one is in her hair. Each hangs 38 px aft of a joint, so that no flange is drawn over the gag.
+- "The moment we enter the shaft, there's a white screen flash": a frame in which the linen room's dim was gone and the shaft's dark
+  not yet up (her way in is now decided first in `updateDuct`); and the balconies, drawn over the dark, hidden all through the shaft.
+- A preview GIF lit the spider up as she moved: a GIF chooses its colours anew for every frame. Saved with one set of colours.
+- Tests: the new `region4.wind`, `region4.crawl` with the way in frame by frame; a test crawls the shaft as a player does (`shaft_crawl`).

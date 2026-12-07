@@ -2363,15 +2363,37 @@ def into_the_shaft(b, jump=True):
     return ok
 
 
-def through_the_shaft(b, limit=45):
+def through_the_shaft(b, limit=90):
     """Forward along the shaft to its end and out through its last grille: her state once she stands on deck 8."""
-    b.key("left", True)
-    end = now() + limit
-    while now() < end and not (route(b) == "inside" and b.state()["mode"] == "play" and b.state()["y"] == D8):
-        wait(0.25)
-    b.key("left", False)
+    shaft_crawl(b, lambda q: q["route"] == "inside" and q["mode"] == "play" and q["y"] == D8, limit)
     wait(0.3)
     return b.state()
+
+
+def shaft_crawl(b, done, limit=90):
+    """Forward along the shaft as a player goes past its gusts and its spiders (src/world/shaftwind.js): stopped at a joint while it
+    blows, stopped short of a spider that hangs, under it as the wind drops; until `done(q)`. Whether she got there."""
+    W, left, end = "window.__ship.world.shaftWind", False, now() + limit
+    ask = (f"(() => {{ const w = {W}, s = window.__ship, [p, t] = w.phase(); return {{ p, t, x: s.player.x, y: s.player.y, mode: s.mode,"
+           f" route: s.route, joint: w.joint(), sp: w.spiders.map(k => [k.x, k.down]) }}; }})()")
+    ok = False
+    while now() < end:
+        q = b.eval(ask)
+        if done(q):
+            ok = True
+            break
+        go = q["p"] == "calm" or (q["p"] == "tell" and q["joint"] is None)
+        ahead = [s for s in q["sp"] if s[0] < q["x"] + 12]
+        if ahead and q["p"] == "calm" and q["x"] - max(ahead)[0] <= 112:
+            sx, down = max(ahead)
+            free = 1.78 - q["t"] if down == 0 else 0
+            go = (q["x"] - sx + 14) / 88 + 0.1 < free
+        if go != left:
+            b.key("left", go)
+            left = go
+        wait(1 / 30)
+    b.key("left", False)
+    return ok
 
 
 def scenario_golden(b):
@@ -5303,6 +5325,7 @@ def scenario_region4(b):
     b.shot("region4-slide")
     ok &= check(wait_js(b, "window.__ship.mode === 'play'", 3) and b.state()["y"] == duct["lower"] and b.state()["x"] < duct["slopeFoot"],
                 "down it, on her hands and knees at its foot", b.state())
+    b.key("left", False)
     ok &= check(js(b, "window.__ship.player.visible && window.__ship.player.anims.currentAnim.key") == "her-crawl", "crawling has its own clip")
     ok &= check(js(b, "window.__ship.shellAlpha[8]") == 0 and js(b, "window.__ship.viewDeck") == 9, "deck 8 open under the shaft")
     wait(0.4)
@@ -5315,12 +5338,13 @@ def scenario_region4(b):
     ok &= check(min(b_ - a_ for a_, b_ in zip(xs, xs[1:])) >= 180, "the grilles one to a place, well apart", xs)
     for what, below in (("hall", "the midship lift hall"), ("atrium", "the atrium"), ("party", "the party's door")):
         g = next(g for g in duct["grilles"] if g["what"] == what)
-        s = hold_until(b, "left", lambda s: s["x"] < g["x"] + 4, 16)
-        wait(0.6)
+        for _ in range(3):              # (a gust may take her off it)
+            shaft_crawl(b, lambda q: q["x"] < g["x"] + 4)
+            wait(0.6)
+            if lit(what) > 0.9:
+                break
         ok &= check(lit(what) > 0.9, f"over the grille at {round((g['x'] - 480) / 48)} m: {below} shows", lit(what))
         b.shot(f"region4-over-{what}")
-        b.key("left", True)
-    b.key("left", False)
     ok &= check(tangerines() == n + 1, "a tangerine lost in the shaft", tangerines())
     party = js(b, f"{W}.things.find(t => t.id === 'amb_party').x")
     ok &= check(abs(next(g["x"] for g in duct["grilles"] if g["what"] == "party") - party) < 60, "that grille is over the door with the balloons", party)
@@ -5421,6 +5445,76 @@ def enter_region8(b):
     b.eval("window.__ship.lockedUntil = 0; window.__ship.alert.setVisible(false)")
 
 
+def scenario_region4__wind(b):
+    """The shaft's fan, its gusts and its four spiders (the user, 2026-12-07; src/world/shaftwind.js): the fan slow in the calm and
+    fast in the gust; in the gust she is slid back, unless she had stopped at a joint and holds no way; the spiders up from the tell
+    until a moment after it, hanging in the calm; crawled into, or down on her where she stopped under it, one is in her hair (42),
+    and her checkpoint, the spider back on its thread; none of it in the outside view."""
+    S, W = "window.__ship", "window.__ship.world.shaftWind"
+    fresh = lambda: (b.open("?reset&play&at=linen&did=bb4,cart_linen"), wait(0.6))
+    fresh()
+    d = js(b, f"{S}.world.data.duct")
+    q = lambda: b.eval(f"(() => {{ const w = {W}, s = {S}; return {{ p: w.phase()[0], held: w.held, x: s.player.x, pic: s.player.texture.key,"
+                       f" fan: +w.fan.frame.name, down: w.spiders.map(k => k.down) }}; }})()")
+
+    def at(x, t, flip="true"):
+        """Her there on hands and knees, `t` s into the round (the spiders as they are then)."""
+        b.eval(f"(w => {{ w.was = true; w.t = 0.1; w.gusted = true; w.spiders.forEach(k => {{ k.down = 0; }}); }})({W});"
+               f" {S}.spawnAt({{ x: {x}, y: {d['lower']}, route: 'duct' }})"); wait(0.4)
+        b.eval(f"(w => {{ w.held = null; w.t = {t}; w.gusted = true; w.spiders.forEach(k => {{ k.down = {0 if t < 1.5 or t > 4.2 else 1}; }});"
+               f" {S}.player.body.reset({x}, {d['lower']}); {S}.player.setFlipX({flip}); }})({W})")
+        wait(0.05)
+
+    joint = d["joints"][8]           # (well clear of the spiders)
+    at(joint + 60, 2.5)
+    s = q()
+    ok = check(len(d["spiders"]) == 4 and s["down"] == [1] * 4 and s["fan"] < 8, "in the calm: four spiders hanging, the fan slow", s)
+    at(joint + 60, 3.95); wait(0.5)
+    s = q()
+    ok &= check(s["p"] == "tell" and max(s["down"]) == 0, "the tell: they are up out of the way", s)
+    # Crawling as it blows; stopped between two joints.
+    for key, what in (("left", "crawling"), (None, "stopped between two joints")):
+        at(joint + 60 if not key else joint + 30, 4.75)
+        if key:
+            b.key(key, True)
+        wait(0.2)
+        x, s = q()["x"], q()
+        ok &= check(s["held"] == "slide" and s["pic"] == "her-shaft" and s["fan"] >= 8, f"{what} in the gust: it has her, the fan fast", s)
+        wait(1.0)
+        if key:
+            b.key(key, False)
+        ok &= check(70 < q()["x"] - x < 150, "slid back about two metres", (x, q()["x"]))
+    # Stopped at a joint she holds; with a way held she does not.
+    at(joint + 24, 4.7); wait(1.1)
+    s = q()
+    ok &= check(s["held"] == "grip" and abs(s["x"] - joint - 18) <= 2 and s["pic"] == "her-shaft", "stopped at a joint she holds on to it", s)
+    at(joint + 24, 4.7); wait(0.4)
+    b.hold(["left"], 0.5)
+    ok &= check(q()["held"] == "slide" and q()["x"] > joint + 40, "a way held, and it slides her", q())
+    # After it: up a moment, then down again.
+    at(joint + 60, 0.5); wait(0.8)
+    ups = q()["down"]
+    wait(1.6)
+    ok &= check(max(ups) == 0 and min(q()["down"]) == 1, "up until a moment after the gust, then down", (ups, q()["down"]))
+    # One in her hair: crawled into, from either side; down on her head, on her back; her legs under it, nothing.
+    sp = d["spiders"][3]
+
+    def crawl_into():
+        at(sp + 90, 2.0)
+        b.key("left", True); wait_js(b, f"!!{W}.gag", 2); b.key("left", False)
+
+    ok &= both(b, "crawled into a spider", crawl_into, "42", None, fresh=fresh)
+    ok &= check(js(b, f"!{W}.gag && {W}.spiders.every(k => !k.taken) && !{W}.spiders.some(k => k.img.visible)"), "after it the spider is its thread's again")
+    for dx, what in ((28, "over her head"), (4, "over her back")):
+        ok &= mishap_hit(b, f"stopped with one {what}, it comes down", 0, lambda: at(sp + dx, 1.2), "42", None, fresh=fresh)
+    fresh()
+    at(sp - 20, 1.2); wait(2.0)
+    ok &= check(b.state()["mode"] == "play" and q()["down"][3] == 1, "only her legs under it: nothing", (b.state(), q()))
+    b.tap("o"); wait(1.5)
+    ok &= check(js(b, f"!{W}.fan.visible && !{W}.spiders.some(k => k.img.visible)"), "none of it in the outside view")
+    return ok
+
+
 def scenario_region4__crawl(b):
     """Her crawl (made again, the user, 2026-12-07): its planted hands, knees and shoes on one floor line in every frame;
     stopped, she brings the step to its end and rests on all fours; back down the shaft she stops short of the slope's
@@ -5447,8 +5541,18 @@ def scenario_region4__crawl(b):
     d = js(b, f"{S}.world.data.duct")
     b.hold(["left"], 1.0); b.hold(["right"], 0.25); wait(0.2)
     b.key("left", True); wait(0.05); b.key("space", True); wait(0.5); b.key("space", False); b.key("left", False); wait(0.6)
-    ok &= check(into_the_shaft(b, jump=False), "into the shaft", b.state())
+    # In, frame by frame: the ship round her is dark throughout (the room's dim, then the shaft's dark: a frame with neither was
+    # "a white screen flash", the user, 2026-12-07), and no balcony lights up over it.
+    b.key("down", True); wait(0.2)
     b.key("left", True)
+    seen = []
+    while len(seen) < 60 and not (seen and seen[-1][3] == "scripted"):
+        wait(1 / 60)
+        seen.append(js(b, f"(s => {{ const w = s.world, r = s.rooms.find(q => q.route === 'linen'); return [s.route, r.dim.visible || (w.shaft.dark.visible"
+                          f" && w.shaft.dark.alpha >= 0.88), Math.max(...s.shellSlopes.filter(e => e.balcony).map(e => e.gfx.alpha)), s.mode]; }})({S})"))
+    b.key("down", False)
+    ok &= check(any(q[0] == "duct" for q in seen) and all(q[1] for q in seen), "into the shaft, never a frame with the ship lit round her", seen)
+    ok &= check(all(q[2] == 0 for q in seen if q[0] == "duct"), "and no balcony lit over its dark", seen)
     wait_js(b, f"{S}.mode === 'scripted'", 3)
     b.key("left", False)
     wait_js(b, f"{S}.mode === 'play'", 4)
@@ -5461,7 +5565,7 @@ def scenario_region4__crawl(b):
     ok &= check(d["slopeFoot"] - 37 <= s["x"] <= d["slopeFoot"] - 33 and not b.eval(f"{S}.player.flipX"), "back to it she stops short of the flange",
                 (s["x"], d["slopeFoot"]))
     # The drop.
-    b.eval(f"{S}.spawnAt({{ x: {d['exitX'] + 60}, y: {d['lower']}, route: 'duct' }})"); wait(0.8)
+    b.eval(f"{S}.spawnAt({{ x: {d['exitX'] + 40}, y: {d['lower']}, route: 'duct' }}); {S}.world.shaftWind.t = 0"); wait(0.8)      # (clear of the last spider)
     b.key("left", True)
     wait_js(b, f"{S}.mode === 'scripted'", 3)
     b.key("left", False)

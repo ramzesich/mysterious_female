@@ -302,6 +302,7 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | The florist's back | 7 | 39b | the bounce alone | `thump` | `mishaps.florist` |
 | The bulge under the atrium walk's carpet (`haz_fitter_7`, the play-test's 4, 2026-12-07), popping up under her standing | 7 | 40 | bumped up and over onto her bottom (the jogger's 9b frames) | `bounce`, `thump` | `mishaps.fitter` |
 | The bulge, popping up under her running, or run into | 7 | 40b | over it, forward, flat on her belly, dazed | `bounce`, `bellyFlop` | `mishaps.fitter` |
+| The shaft's four spiders (`SHAFT["spiders"]`, 2026-12-07), crawled into or down on her | 9 | 42 | it jumps into her hair, she tears at it with both hands (`src/world/shaftwind.js`) | `scare`, `cloth` | `region4.wind` |
 | Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 
 ## 3. The decks, bow to stern
@@ -1028,7 +1029,8 @@ Input locked unless said; each sets its save flag.
    six grilles, one to a place, each straight over a landmark of deck 8, shown in a cone of light only while she is
    over that grille (the midship lift hall's DECK 8 plaque, 108.7; the midship stairs' exit sign, 103.7; the atrium's
    glass lift and staircase, 92.7; the forward lift hall's plaque, 80.7; the forward stairs' exit sign, 75.7; the
-   party's door, 71.6); nothing of Bumbot in it; the last grille (66) gives way under her and she drops into deck 8 where the shaft
+   party's door, 71.6); a fan at its forward end whose gusts slide her back, four spiders on their threads (2026-12-07);
+   nothing of Bumbot in it; the last grille (66) gives way under her and she drops into deck 8 where the shaft
    ends. **`scn_chute`:** E at the hatch
    with the green card: ~~a whoosh in the dark, and she lands in the laundry's cart of towels with a
    towel on her head (a gag frame), on deck 4.~~ **As built 2026-11-24 (the user's):** her back to us, she pushes the

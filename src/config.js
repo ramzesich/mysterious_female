@@ -506,6 +506,13 @@ export const SHAFT = {
     // px under the ceiling, then upright, her picture's middle kept (her feet `dropShift` px lower; her head then no
     // higher than the shaft's top, 36 px over its floor).
     dropCrawlH: 10, dropShift: 13,
+    // Its fan, its gusts and its spiders (src/world/shaftwind.js; the user, 2026-12-07). The round, s: `calm`, `tell`, `blow`; the
+    // fan's frames a second, `slow`, and `quick` in the tell. In the gust she is slid back at `slide` px/s, unless her hands (`hand`
+    // px ahead of her middle) are within `grip` px of a joint. The spiders: up until `up` s after the gust, at `upRate` and
+    // `downRate` a second, hanging `hang` px down, onto her too: it has her from `face` px ahead of her middle to `back` px
+    // behind it (`under`: where `?stay` brings her back, the one there stays up until she is so far from it). Her gag: her start's frames (`start`), then `tangle` s of her hands in her hair at `tangleFps`.
+    wind: { calm: 4, tell: 0.8, blow: 1.2, slow: 6, quick: 21, slide: 115, hand: 16, grip: 16, up: 1.5, upRate: 3.2, downRate: 1.4,
+        hang: 13, under: 46, face: 33, back: 12, start: [0, 0, 0, 1, 1, 1, 2, 3, 4], tangle: 2.1, tangleFps: 14 },
 };
 
 // The laundry chute from the linen room down to the laundry (src/world/story.js `chute`; the user, 2026-11-24): the
@@ -804,6 +811,7 @@ export const MISHAPS = {
     floristBack: {},        // her back
     bulge: {},              // the atrium walk's bulge under the carpet, popping up under her (deck 7; the play-test's 4)
     bulgeRun: {},           // the same as she runs, or run into
+    spider: {},             // a spider on its thread in the linen room's shaft (src/world/shaftwind.js)
 };
 
 // The scenarios of a hit, numbered as in the plan's tables (§1.6). `word`: what she cries
@@ -921,6 +929,8 @@ export const MISHAP_SCENES = {
     // bumped up and falls on her bottom; running, or run into, she flies forward and lies flat.
     '40': { word: 'bumped', react: 'reel', down: 'sit', gag: 'bulge' },
     '40b': { word: 'tripped', react: 'stumble', down: 'belly', gag: 'bulgeRun' },
+    // A spider in the shaft (src/world/shaftwind.js; the user, 2026-12-07): in her hair, she tears at it.
+    '42': { word: 'vacuum', react: 'hit', gag: 'spider' },
     // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
     // head. (Its vending machine's cans are the slip, 1.)
     '38': { word: 'bonked', react: 'reel', down: 'sit', gag: 'drone' },
@@ -1050,6 +1060,8 @@ export const GAGS = {
     // Her burnt gag at the coffee station (34; tools/build_coffee_burn.py): played by the station itself (`thingGag`), its
     // last frame held `holdMs` before her checkpoint.
     coffeeBurn: { holdMs: 500 },
+    // A spider in her hair (42; src/world/shaftwind.js, `SHAFT.wind`).
+    spider: { holdMs: 0 },
     towels: { holdMs: 1400, sounds: { 'towels-bury': { 6: 'towelFlump' }, ...onClips(['towels-run0', 'towels-run2', 'towels-run4', 'towels-run6'], { 7: 'towelFlump' }) } },
     // Step 4a's first gags, each the thing's own clip with her (`gags` sheet, tools/build_gags.py),
     // played by the thing (`thingGag`). The door (13a): slammed flat on the wall, she slides down. The
