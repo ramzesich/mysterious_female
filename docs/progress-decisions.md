@@ -8454,3 +8454,15 @@ method (`bump`) a line can have its own of. `fallGag` takes `wordless`. `docs/pa
 - The user: the bell in Paint (`desk-bell-by-hand.png`, theirs); "What is this grey smear?" (the handrail's bracket behind it,
   out); "Move the bell 4px to the left" (room px 282). "Approved". 13 generations.
 
+## 2026-12-07: the Medical Center, step 2: the eye chart (plan-the-rest §7j, branch `refine`)
+
+- The chart: `tools/draw_eye_chart.py`, from a list of rows (`ROWS`; "Plain chart for now, maybe I'll update it"), hung with its
+  foot 53 px up, so that its letters show over her head (the plan's 40). The plan's moment, covering one eye and then the
+  other, did not read from behind (her hand at her ear, over her hair); the user: "Make her look at the wall, her hand behind
+  her head ... She stays like that for a moment, then turns to face the screen and shrugs" (`quirk_chart`, `eyeChart` in
+  src/world/medical.js, her clip `head-scratch`). Approved. 6 generations.
+- **Her ground level** (the user: "a minor issue of her changing her ground level a few times"): her `back` picture stood 1 px over
+  the floor wherever she turned her back; on the floor now ("Yes, but carefully. Only where it really differs"), her place in
+  the laundry chute's hatch and the lifeboat's roof kept as it was. Then the same four others (the user's yes): `carry-front`,
+  `carry-back`, and her front and back with Bumbot in her arms. In the game her shoes are on one row in all.
+

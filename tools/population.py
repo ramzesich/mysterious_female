@@ -948,6 +948,8 @@ QUIRKS = {
     # bell: she rings it, waits, looks round; nobody comes; she shrugs. (`frame`: its picture,
     # its foot `up` px over the floor, on the desk's top; E anywhere along the desk.)
     "quirk_bell": ("medical", 282, "E", None, 0, dict(reach=22, gag="bell", frame="thing:desk-bell", up=33)),
+    # Its eye chart (tools/draw_eye_chart.py): she looks at it, her back to us, scratches her head, turns to us and shrugs.
+    "quirk_chart": ("medical", 330, "E", None, 0, dict(reach=12, gag="chart", frame="thing:eye-chart", up=53)),
 }
 # Trays to take: id: (deck or room, m or x, what, after, [(texture, dy)] shown there, when hers to take, until, options).
 # `lift`: it is one tray, gone from its place while she carries it (back as a fresh one if she spills it).

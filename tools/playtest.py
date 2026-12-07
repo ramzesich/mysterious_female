@@ -497,6 +497,15 @@ def scenario_deck3(b):
     wait(1.2)
     b.hold("left", 0.15)
     ok &= check(b.state()["mode"] == "play", "a key after the ring cuts it short", b.state())
+    # Its eye chart: her back to us, her hand at the back of her head, then her shrug.
+    chart = b.eval(f"(t => t.x)({S}.world.things.find(t => t.id === 'quirk_chart'))")
+    hold_until(b, "right", lambda s: s["x"] >= chart - 10, 6)
+    wait(0.3)
+    b.tap("e")
+    scratch = "s.cache.json.get('her-meta').anims['head-scratch'].includes(Number(s.player.frame.name))"
+    ok &= check(wait_js(b, f"(s => s.mode === 'scripted' && s.player.texture.key === 'her' && {scratch})({S})", 3), "E at its eye chart: she looks at it, her hand at the back of her head", (chart, b.state(), b.eval(f"[{S}.player.texture.key, {S}.player.frame.name]")))
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && {S}.player.anims.currentAnim?.key === 'her-shrug'", 5), "then turns to us and shrugs, free")
+    wait(1.2)
     medical = b.eval(f"{S}.world.rooms.medical.door")
     hold_until(b, "left", lambda s: s["x"] <= medical + 3, 6)
     b.tap("e")

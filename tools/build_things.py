@@ -188,7 +188,7 @@ OWN_COLOURS |= {"towel-basket", "returned-books", "library-stool", "binoculars-s
 # (The gift shop's dress rack cut in two, frame and dresses, from the map's piece washed 20% as it stood: the user's D8,
 # 2026-12-02, assets/source/things/tries/deck6/shop_rack_cut.py.)
 OWN_COLOURS |= {"shop-rack", "shop-rack-clothes"}
-OWN_COLOURS |= {"desk-bell", "desk-bell-down"}     # (the Medical Center's desk bell, up and struck, 2026-12-07)
+OWN_COLOURS |= {"desk-bell", "desk-bell-down", "eye-chart"}     # (the Medical Center's desk bell, up and struck, and its eye chart, tools/draw_eye_chart.py, 2026-12-07)
 OWN_COLOURS |= {"auction-cart"}     # (the way home's block 3, deck 8's evening art auction, the user's choice of three, 2026-12-03)
 # Pictures kept on their whole canvas, not trimmed to what is drawn: the half of a thing drawn behind her that must stand
 # where its front half stands (the fort's tunnel openings' dark, `pillow-fort-back`, and the fort itself, cut to one box: 2026-11-27).

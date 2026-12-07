@@ -95,7 +95,8 @@
   "sit-bed": 621,
   "court-shot": 634,
   "scope-look": 651,
-  "bell-tap": 660
+  "bell-tap": 660,
+  "head-scratch": 668
  },
  "anims": {
   "stand": [
@@ -955,6 +956,16 @@
    665,
    666,
    667
+  ],
+  "head-scratch": [
+   668,
+   669,
+   670,
+   671,
+   672,
+   673,
+   674,
+   675
   ]
  },
  "cols": 48

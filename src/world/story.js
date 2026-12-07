@@ -752,7 +752,10 @@ export class Story {
                 await w.tween({ targets: her, x, duration: Math.abs(her.x - x) / 70 * 1000 });
             }
             s.pose('back');
+            // (A px up, where the clip's first frame has her: its hatch is the room's own.)
+            her.y -= 1;
             await w.wait(120);
+            her.y += 1;
             const clip = s.add.sprite(lin.room.x + C.in.at[0], lin.room.y + C.in.at[1] + 1, 'chute-in', 0).setOrigin(0)
                 .setDepth(s.DEPTH.player + 0.01);
             w.add([clip]);

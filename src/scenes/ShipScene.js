@@ -95,7 +95,7 @@ const TANK_WALL = { 11: 16, 12: 8 };
 // (`backDown`: her back frame a little lower, stepping toward the opening: the user, "shift her down a little on frame 9".)
 // (`reach`: how far from the hatch's middle E takes her in, and it glows: about the hatch's width, the user, 2026-11-21:
 // "Widen the area behind the boat where we can enter the hatch".)
-const ROOF = { reach: 26, far: 94, lip: 83, frameMs: 120, frontMs: 300, turnMs: 140, backMs: 200, backDown: 3, inOpening: 22,
+const ROOF = { reach: 26, far: 94, lip: 83, frameMs: 120, frontMs: 300, turnMs: 140, backMs: 200, backDown: 2, inOpening: 21,     // (both a px less since her back's picture is on its cell's floor, 2026-12-07: she is where she was)
                sink: [[2, 56, 0], [1, 44, 0], [0, 44, 10]] };   // her picture's px higher on the boat walkway (the user, 2026-11-21: "shift her two pixels up")
 // The bridge's back wall (deck 10): its thickness; how far she goes from its door before it shuts.
 const BULKHEAD = { width: 12, shutAway: 70 };

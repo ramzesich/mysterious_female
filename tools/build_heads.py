@@ -36,7 +36,7 @@ SPRITES = ROOT / "assets" / "sprites"
 ESTIMATES = ROOT / "assets" / "source" / "popups" / "heads" / "estimates.json"
 HER = {"her": 84, "her-towel": 84, "her-cat": 84, "her-mishaps": 112, "gags": 128, "towels": 128}
 HEAD_POINTS = ("LEFT EYE", "RIGHT EYE", "LEFT EAR", "RIGHT EAR")
-BUMBOT_BY_HAND = {("front", 0): (46.5, 43, 39), ("back", 0): (53, 44, 40)}       # facing us, and from behind
+BUMBOT_BY_HAND = {("front", 0): (46.5, 44, 40), ("back", 0): (53, 45, 41)}       # facing us, and from behind
 # Frames whose estimate is off, set by hand (checked on contact sheets): her hold on the funnel
 # stairway's rail in a gust (`cling-up`), her head bowed under her blown hair, the estimate swinging
 # 7 px frame to frame (a tail would flicker): held where its frames 3 and 4 have it.

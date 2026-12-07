@@ -179,6 +179,8 @@ export const COFFEE = { ms: 2600, none: 0.05, full: 0.8, over: 0.92, taps: [-6, 
 // frames [its frame, ms], her palm on it at `hit`; she waits `wait` ms, looks round.
 export const MEDICAL = {
     bell: { stand: 16, frames: [[0, 90], [1, 90], [2, 140], [3, 180], [5, 100], [6, 100], [7, 100]], hit: 3, wait: 900 },
+    // The eye chart: her back to us `look` ms, her hand at the back of her head by her clip's frames [its frame, ms], `after`.
+    chart: { look: 450, frames: [[0, 100], [1, 100], [2, 150], [3, 150], [2, 150], [3, 150], [2, 900], [3, 150], [2, 150], [1, 100], [0, 100]], after: 350 },
 };
 
 // Every hint of a new mechanic (`world.hint`; the user, 2026-12-06, "Hint popup refactor": "I want it to be blocking.
