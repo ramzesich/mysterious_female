@@ -95,7 +95,7 @@ const TANK_WALL = { 11: 16, 12: 8 };
 // (`backDown`: her back frame a little lower, stepping toward the opening: the user, "shift her down a little on frame 9".)
 // (`reach`: how far from the hatch's middle E takes her in, and it glows: about the hatch's width, the user, 2026-11-21:
 // "Widen the area behind the boat where we can enter the hatch".)
-const ROOF = { reach: 26, far: 94, lip: 83, frameMs: 120, frontMs: 300, turnMs: 140, backMs: 200, backDown: 3, inOpening: 22,
+const ROOF = { reach: 26, far: 94, lip: 83, frameMs: 120, frontMs: 300, turnMs: 140, backMs: 200, backDown: 2, inOpening: 21,     // (both a px less since her back's picture is on its cell's floor, 2026-12-07: she is where she was)
                sink: [[2, 56, 0], [1, 44, 0], [0, 44, 10]] };   // her picture's px higher on the boat walkway (the user, 2026-11-21: "shift her two pixels up")
 // The bridge's back wall (deck 10): its thickness; how far she goes from its door before it shuts.
 const BULKHEAD = { width: 12, shutAway: 70 };
@@ -769,7 +769,7 @@ export class ShipScene extends Phaser.Scene {
                             const top = this.add.image(img.x, img.y, 'livery', frame).setOrigin(0)
                                 .setCrop(cx - img.x, cy - img.y, cw, ch).setDepth(DEPTH.player + 0.051);
                             this.worldLayer.add(top);
-                            this.shellSlopes.push({ deck, gfx: top });
+                            this.shellSlopes.push({ deck, gfx: top, end: true });
                         }
                     }
                     break;
@@ -3495,6 +3495,10 @@ export class ShipScene extends Phaser.Scene {
         p.body.setVelocityX(0);
         p.setFlipX(true);                  // (the mirror is forward of her: to her left)
         this.idle = 'hair';
+        // (At its own pace, not her run's leftover one, given back as it ends: her shrug's rule.)
+        const pace = p.anims.timeScale;
+        p.anims.timeScale = 1;
+        p.off('animationcomplete-her-hair').once('animationcomplete-her-hair', () => { p.anims.timeScale = pace; });
         p.anims.play('her-hair');
         this.stillSince = this.time.now;
         return true;
@@ -4280,8 +4284,10 @@ export class ShipScene extends Phaser.Scene {
         // them anyway.)
         const roomIn = this.rooms.find(r => r.route === this.route && r.room?.visible);
         const roomDeck = roomIn ? this.deckOfY(p.y) : null;
-        for (const { deck, gfx, always, balcony } of this.shellSlopes) {
-            gfx.setAlpha(balcony && deck === roomDeck ? 0
+        // (Nor the paint over the wall at a deck's end, as the wall itself, `endCoverGfx`: the ship's red over the Medical
+        // Center, which reaches past deck 3's corridor. 2026-12-07.)
+        for (const { deck, gfx, always, balcony, end } of this.shellSlopes) {
+            gfx.setAlpha((balcony && deck === roomDeck) || (end && roomIn) ? 0
                 : always ? 1 : Array.isArray(deck) ? Math.min(...deck.map(shown)) : shown(deck));
         }
         // (The deck she stands on, or last stood on while she is in the air or falling from a scare: gliding

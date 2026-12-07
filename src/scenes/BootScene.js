@@ -436,7 +436,7 @@ export class BootScene extends Phaser.Scene {
         if (meta.anims.keys) this.anims.create({ key: 'her-keys', frames: frames('keys'), frameRate: 9 });
         if (meta.anims.knock) this.anims.create({ key: 'her-knock', frames: frames('knock'), frameRate: 9 });
         // At her cabin's mirror: a hand over her hair (the intro plays her `badge` clip frame by frame).
-        if (meta.anims.hair) this.anims.create({ key: 'her-hair', frames: frames('hair'), frameRate: 8 });
+        if (meta.anims.hair) this.anims.create({ key: 'her-hair', frames: frames('hair'), frameRate: 11 });
         // Facing us, a shrug: a way she cannot go, a near-catch missed (SHRUG).
         if (meta.anims.shrug) this.anims.create({ key: 'her-shrug', frames: frames('shrug'), frameRate: SHRUG.fps });
         // Her toe to a pool's water without the winter swimmers' badge (the ship scene's `coldProbe`).

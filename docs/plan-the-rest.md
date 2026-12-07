@@ -63,7 +63,7 @@ findings that decide something were checked again by hand (the list in §11).
 | 12 (§7g) | "Washie, washie, happy, happy!": the crewman with the sanitizer at the Garden Café's door by the aft lifts (deck 11), the user's and his wife's own joke: a first meeting that cannot be missed, their duet, foamy paw prints past him, a tangerine washed and tossed back, the song stuck in her head (added 2026-11-21) | The user's word | Medium | About 25 to 30 (the design session's guess) |
 | 13 (§7h) | **Built 2026-11-25, in the balconies' remake (`docs/balconies-remake-log.md`).** The balconies' doors: the five ajar balcony doors (decks 8 to 10, region 7) do not look like doors at all; made to read as doors (added 2026-11-23) | The user's word | Small to medium | A few (a picture of a balcony door) |
 | 14 (§7i) | What is still drawn in code, generated: first the last three rooms (the lifeboat's inside generated without its portholes, they pasted back; **built 2026-11-25**), then the small placeholder props, the bubbles' pictograms, the venues' furniture and fittings, the decks' walls and carpets, and last the architecture (added 2026-11-25) | The user's word; the building session's survey of the code | Large | About 3,100 with fixes (the building session's estimate from its history), the architecture's 450 of it last and the least certain |
-| 15 (§7j) | The Medical Center on deck 3, a room she can enter: three plain moments by E (a desk bell, an eye chart, a scale), and, once the stage manager has asked, a strip of tablets on its counter, a pocket thing: a second answer to his wish beside his shelf's bottle; his bubble shows loose pills, not a bottle (added 2026-12-07; planned and approved, not built) | The user's word; the Design session's options | Medium | About 50 to 80, a guess |
+| 15 (§7j) | **Built 2026-12-07 by the Refinement session** (about 190 generations): not to be built again. The Medical Center on deck 3, a room she can enter: three plain moments by E (a desk bell, an eye chart, a scale), and a strip of tablets on its counter, a pocket thing, there from the start: a second answer to the stage manager's wish beside his shelf's bottle; his bubble shows loose pills, not a bottle (added 2026-12-07) | The user's word; the Design session's options | Medium | About 50 to 80, a guess |
 | (§8) | Optional things | The log, the spec | Small each | A few each |
 
 The order is the three-uses plan's own, and the one the building session had named ("21 ...
@@ -2080,8 +2080,24 @@ beside it; the progress log.
 
 ## 7j. Part 15: the Medical Center, a room she can enter (medium; about 50 to 80 generations, a guess; added 2026-12-07)
 
-**Planned by the Design session and approved by the user, 2026-12-07 ("Yes, approved"). Nothing of it is built,
-nothing generated; the Implementation session builds it.**
+**Planned by the Design session and approved by the user, 2026-12-07 ("Yes, approved"). Built the same day by the
+Refinement session (branch `refine`), each step approved: about 190 generations (the room 123, the bell 13, the chart 6,
+the scale 3, the strip and the bubble 45). Not to be built again.** The log: `docs/progress-decisions.md`, its entries of
+2026-12-07; the art: `assets/source/ship/redeco/medical/README.md`. The plan below is as it was written; **what was built
+differently:**
+
+- **Where the room is:** the plan's place lay over 3.5 m of her crew cabin (the user asked). It is further forward, 80.8 to
+  88.8 m, its door at px 227 and not 59, the pieces in another order: the counter, the couch, the scale, the door, the
+  desk, the chart. It has a porthole with the live sea.
+- **Its look:** "Modern cruise ship medical bay. Not a clinic" (the user), not the corridor's working look.
+- **The eye chart:** covering one eye did not read from behind. She scratches the back of her head, then turns and shrugs
+  (the user's).
+- **The scale's needle** starts at the bottom left (the user), not at the top; the tangerines' idea kept.
+- **The strip is there from the start of the game** (the user: "it is better to be able pick up the pills from the start"),
+  not once he has asked; and the HUD shows it while it is in her pocket. It stands on the counter, 10 x 7 px; there is
+  no tray.
+- **Besides the plan:** her pictures from behind and with her hands full stood 1 px over the floor, lowered; her hair at
+  the mirrors made again (6 generations more).
 
 The user, 2026-12-07: "On the deck 3, there's a door to Medical Center. I want to make it enterable. Let's think
 thoroughly, what would make sense placing there? I would go for the stage manager's pills, but that move would make his

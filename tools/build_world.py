@@ -236,6 +236,7 @@ def build_world():
                          # (`hang`: its picture reaches that many px under what it lies on: the feather toy's cord over its shelf's end.)
                          **({"hang": opts["hang"]} if "hang" in opts else {}),
                          **({"glint": opts["glint"]} if "glint" in opts else {}),
+                         **({"until": opts["until"]} if "until" in opts else {}),
                          cover=dict(frame=cover[0], x=B.exact_x(cover[1]), rows=cover[2]) if cover else None))
 
     for pid, d in PEOPLE.items():

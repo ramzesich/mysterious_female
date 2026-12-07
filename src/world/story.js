@@ -4,7 +4,7 @@
 // region, in the order of docs/build-plan.md.
 
 import { sfx } from '../sfx.js';
-import { PLAYER, CHUTE, BUMBOT, OFFICER_LUNCH, VIEW } from '../config.js';
+import { PLAYER, HAND_OVER, CHUTE, BUMBOT, OFFICER_LUNCH, VIEW } from '../config.js';
 import { rumble } from '../rumble.js';
 import { lido } from './lido.js';
 import { outside } from './outside.js';
@@ -19,6 +19,7 @@ import { bridge } from './bridge.js';
 import { horn } from './horn.js';
 import { linen } from './linen.js';
 import { coffee } from './coffee.js';
+import { medical } from './medical.js';
 
 // (The flash's look, of three drawn in the running game: C, the lamps' burst and the place lit from them; the user,
 // 2026-12-02.)
@@ -103,6 +104,7 @@ export class Story {
         this.updateStage();
         this.updateLido(dt, time, input);
         this.updateCoffee(dt, time, input);
+        this.updateScale(dt);
         this.updateOutside(dt, time, input);
         this.updateTopdeck(dt, time, input);
         this.updateBow(dt, time, input);
@@ -515,12 +517,14 @@ export class Story {
     }
 
     // E at him after the beat: his pills from his cabin on deck 4, carried up in her hands (`item_pills`, a load since
-    // 2026-11-26), then his card (`scn_card_ent`).
+    // 2026-11-26), or the strip of tablets from the Medical Center, out of her pocket (`item_strip`, 2026-12-07), then his
+    // card (`scn_card_ent`). Whichever she did not bring is gone from its place, and from her pocket.
     pills() {
         const m = this.near('npc_stagemanager', 44);
         if (!m || !this.P.has('bb3') || this.P.save.cards.includes('ent')) return false;
         const w = this.world, s = this.scene;
-        if (w.carry?.kind !== 'pills') {
+        const bottled = w.carry?.kind === 'pills', items = this.P.save.items;
+        if (!bottled && (w.carry || !items.includes('strip'))) {
             w.nudge(m);
             return true;
         }
@@ -530,14 +534,37 @@ export class Story {
             m.dir = her.x < m.x ? -1 : 1;
             this.people.place(m);
             await w.wait(250);
-            // The bottle crosses from her hands to his (from where she holds it).
-            const held = w.carryBox.items[0];
-            const bottle = s.add.image(held.x, held.y, 'things', 'pills-bottle').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.05);
-            w.carryBox.give();
-            w.add([bottle]);
+            // The bottle crosses from her hands to his (from where she holds it), or the strip from hers as she holds it out
+            // (the clip she hands a tangerine over with: behind her hands from the frame they are out).
+            let thing;
+            if (bottled) {
+                const held = w.carryBox.items[0];
+                thing = s.add.image(held.x, held.y, 'things', 'pills-bottle').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.05);
+                w.carryBox.give();
+                w.add([thing]);
+            } else {
+                const face = her.flipX ? -1 : 1;
+                thing = s.add.image(her.x + face * HAND_OVER.dx, her.y - HAND_OVER.dy + 3, 'things', 'pills-strip').setOrigin(0.5, 1)
+                    .setDepth(her.depth - 0.01).setVisible(false);
+                w.add([thing]);
+                const show = () => thing.setVisible((her.anims.currentFrame?.index ?? 1) - 1 >= HAND_OVER.frame);
+                her.on('animationupdate', show);
+                s.herClip('her-apology');
+                await w.wait(HAND_OVER.giveMs);
+                her.off('animationupdate', show);
+                thing.setVisible(true).setDepth(s.DEPTH.player + 0.05);
+            }
+            // (Off the HUD as it leaves her hands; a strip still in her pocket as she gives him the bottle goes too.)
+            this.P.save.items = items.filter(i => i !== 'strip');
+            s.hud?.refresh();
             sfx.give();
-            await w.tween({ targets: bottle, x: m.x + m.dir * 10, y: m.y - 30, duration: 380, ease: 'Sine.easeInOut' });
-            bottle.destroy();
+            await w.tween({ targets: thing, x: m.x + m.dir * 10, y: m.y - 30, duration: 380, ease: 'Sine.easeInOut' });
+            thing.destroy();
+            // (Her hands empty, she straightens up again.)
+            if (!bottled) {
+                her.anims.playReverse('her-apology');
+                her.once('animationcomplete', () => s.pose('stand'));
+            }
             // One more sneeze, the last; then his card: she is running his errands now.
             sfx.at(m.x, m.y).sneeze();
             await this.people.play(m, 'sneeze');
@@ -751,7 +778,10 @@ export class Story {
                 await w.tween({ targets: her, x, duration: Math.abs(her.x - x) / 70 * 1000 });
             }
             s.pose('back');
+            // (A px up, where the clip's first frame has her: its hatch is the room's own.)
+            her.y -= 1;
             await w.wait(120);
+            her.y += 1;
             const clip = s.add.sprite(lin.room.x + C.in.at[0], lin.room.y + C.in.at[1] + 1, 'chute-in', 0).setOrigin(0)
                 .setDepth(s.DEPTH.player + 0.01);
             w.add([clip]);
@@ -1053,3 +1083,4 @@ Object.assign(Story.prototype, bridge);
 Object.assign(Story.prototype, horn);
 Object.assign(Story.prototype, linen);
 Object.assign(Story.prototype, coffee);
+Object.assign(Story.prototype, medical);

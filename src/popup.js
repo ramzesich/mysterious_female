@@ -25,6 +25,8 @@ const INK = { speech: '#2e222f', thought: '#2e222f', shout: '#ae2334', plate: '#
 // What a popup's text says in pictures (the old emoji), and what is no picture at all.
 const EMOJI = { '🔒': 'padlock', '🪜': 'ladder', '✋': 'hand', '💧': 'drop', '❄': 'snow' };
 const DROPPED = new Set(['🚧']);
+// An icon moved in its bubble, px [right, down]: the stage manager's two pills (the user, 2026-12-07: "2px up and 1px left").
+const ICON_SHIFT = { pills: [-1, -2] };
 const HER_SHEETS = ['her', 'her-towel', 'her-cat', 'her-mishaps', 'gags', 'towels', 'reading', 'drill', 'coffee-burn'];
 
 export class Popups {
@@ -157,8 +159,8 @@ export class Popups {
         const mid = Math.floor((body.h - ch) / 2) + Math.floor(ch / 2) - (kind === 'shout' ? 0 : 1);
         for (const q of parts) {
             if (q.icon) {
-                const f = s.textures.getFrame('popups', `icon-${q.icon}`);
-                ctx.drawImage(f.source.image, f.cutX, f.cutY, f.cutWidth, f.cutHeight, x, mid - Math.floor(q.h / 2), q.w, q.h);
+                const f = s.textures.getFrame('popups', `icon-${q.icon}`), [dx, dy] = ICON_SHIFT[q.icon] ?? [0, 0];
+                ctx.drawImage(f.source.image, f.cutX, f.cutY, f.cutWidth, f.cutHeight, x + dx, mid - Math.floor(q.h / 2) + dy, q.w, q.h);
             } else {
                 this.letters(ctx, q.text, x, mid - Math.floor(glyphH / 2) - F.top, q.bold, INK[kind]);
             }

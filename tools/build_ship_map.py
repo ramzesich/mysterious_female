@@ -1049,6 +1049,7 @@ def build_objects():
 
     # Named places to start at, for testing: ?at=<name> (README).
     add(point("crew", "place", exact_x(CREW_DECK["cabin"]), floor_y(crew)))
+    add(point("medical", "place", exact_x(CREW_DECK["medical"]), floor_y(crew)))
     for name, deck, m in [("gangway", 4, 67), ("deck4", 4, 49), ("deck4-aft", 4, 112), ("deck5", 5, 50), ("pool", 11, 116), ("deck12", 12, 113), ("atrium", 7, 80), ("atrium-floor", 5, 82.7),
                           ("library", 6, 160), ("bar", 6, 112), ("theatre", 6, 215), ("bridge", 10, 37), ("officers10", 10, 72), ("deck9-end", 9, 240),
                           ("buffet", 11, 170), ("diner", 11, 220), ("spa", 11, 34), ("gym", 11, 88), ("bow", 7, 12), ("stern", 9, 247), ("housekeeping", 9, 117), ("deck9-aft", 9, 134), ("steward", 9, 183.4),
@@ -1144,6 +1145,7 @@ def build_objects():
     add(point("quiet", "place", exact_x(185), floor_y(6)))
     # (Near-catch 3, the stage: by the stage door, 1.5 m short of the stage's forward curtain, where she is taken.)
     add(point("stage", "place", exact_x(242.5), floor_y(6)))
+    add(point("manager6", "place", exact_x(248.5 - 34 / 48), floor_y(6)))     # (by the stage manager, past the lamp and the trap door)
     # Region 8's: the aft terrace she climbs to, the sun deck by the old lady, the technical ladder's
     # foot, the funnel's top.
     for name, m in (("terrace", 217), ("sundeck", 123), ("technical", 164.6), ("teppanyaki", 183)):
@@ -1398,8 +1400,8 @@ def build_objects():
     put(4, 70.1, "extinguisher-bg", 14)
     # Deck 3's crew corridor (the user, 2026-11-14), plainer than the guests' decks: painted panels
     # over a green dado, pipes and a cable tray under the deck above, tube lights, a steel handrail
-    # (the game draws these: `crewdeck`); the Medical Center's door (NCL's plan), a seat to wait on by
-    # it; the fire point; the crew's notice board, a clock and the water cooler by her cabin's door;
+    # (the game draws these: `crewdeck`); the Medical Center's plaque (NCL's plan; its door is the plan's room's,
+    # `medical` in tools/population.py), a seat to wait on by it; the fire point; the crew's notice board, a clock and the water cooler by her cabin's door;
     # the way out shown toward the ladder's door. Her cabin's door and its sign are the plan's room's
     # (tools/population.py, `crewcabin`), the ladder's door the trunk's.
     a, b = CREW_DECK["span"]
@@ -1407,7 +1409,6 @@ def build_objects():
              [prop("kind", "crewdeck")]))
     put(crew, 83.3, "hose-cabinet-bg", 20)
     put(crew, 84.1, "extinguisher-bg", 14)
-    put(crew, CREW_DECK["medical"], "door-crew-bg")
     add(point("sign-medical", "sign", exact_x(CREW_DECK["medical"]), floor_y(crew) - 84,
               [prop("text", "Medical Center"), prop("style", "plaque")]))
     put(crew, 86.45, "first-aid-bg", 46)

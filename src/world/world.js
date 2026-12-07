@@ -138,6 +138,10 @@ export class World {
         for (const n of (new URLSearchParams(location.search).get('regions') ?? '').split(',').map(Number)) {
             if (n && !this.save.regions.includes(n)) this.save.regions.push(n);
         }
+        // ?items=strip: those in her pocket from the start (README; for testing the stage manager's tablets).
+        for (const i of (new URLSearchParams(location.search).get('items') ?? '').split(',')) {
+            if (i && !this.save.items.includes(i)) this.save.items.push(i);
+        }
         // ?books=3,8,11 (or `all`): she starts carrying those books, in that order (README; for testing reading).
         const books = new URLSearchParams(location.search).get('books');
         const list = books === 'all' ? Array.from({ length: BOOKS }, (_, i) => i + 1) : (books ?? '').split(',').map(Number);
@@ -1774,6 +1778,11 @@ export class World {
             case 'quirk': {
                 // A moment of hers with no reward (§6.1.11): E on the thing, or standing still by it.
                 const thing = { reach: 20, ...e, items: [], quirk: true };
+                // (A small thing of its own, `frame`: the Medical Center's bell, its eye chart, its scale.)
+                if (e.frame) {
+                    thing.items = [this.image(e.x, e.y - (e.up ?? 0), e.frame).setOrigin(0.5, 1).setDepth(depth)];
+                    this.add(thing.items);
+                }
                 if (e.trigger === 'E') thing.interact = () => this.quirk(thing);
                 // (The Photo Gallery's cat photo: its picture and its round, src/world/catphoto.js.)
                 if (e.gag === 'catphoto') {
@@ -1792,7 +1801,8 @@ export class World {
                     padding: { left: 2, right: 2, top: 1, bottom: 1 }, resolution: 4, wordWrap: e.wrap ? { width: e.wrap } : undefined,
                 });
                 // (`front`: a card hung on a rope that stands among the props, in front of its posts as a flight's is.)
-                text.setOrigin(0.5).setDepth(e.route === OUTSIDE ? D.exterior + 0.09 : e.front ? D.props + 0.01 : D.decor + 0.25);
+                // (In a room, over its picture: the Medical Center's.)
+                text.setOrigin(0.5).setDepth(e.route === OUTSIDE ? D.exterior + 0.09 : e.front ? D.props + 0.01 : e.route === 'inside' ? D.decor + 0.25 : depth - 0.005);
                 this.add([text]);
                 this.things.push({ ...e, items: [text] });
                 break;
@@ -1894,8 +1904,10 @@ export class World {
             this.sparkle(thing.x, thing.pick.y - 4, 0xf9c22b);
             this.closeup(thing.what.split(':')[2], () => s.hud?.release(kind));
         } else {
+            // (A thing in her pocket shows on the HUD as its close-up closes.)
+            s.hud?.expect(name);
             this.save.items.push(name);
-            this.closeup(name);
+            this.closeup(name, () => s.hud?.release(name));
         }
         thing.done = true;
         thing.pick.destroy();
@@ -2309,12 +2321,6 @@ export class World {
                 g.fillStyle(0xffffff, 1).fillRect(4, 5, 2, 2);
                 g.fillStyle(0xffffff, 1).fillRect(0, 13, 16, 3);
             },
-            pills: () => {
-                g.fillStyle(ink, 1).fillRect(3, 3, 10, 12).fillRect(4, 0, 8, 4);
-                g.fillStyle(0xf9c22b, 1).fillRect(4, 4, 8, 10);
-                g.fillStyle(0xffffff, 1).fillRect(5, 1, 6, 2).fillRect(5, 7, 6, 4);
-                g.fillStyle(0xe83b3b, 1).fillRect(7, 7, 2, 4).fillRect(6, 8, 4, 2);
-            },
             book: () => {
                 g.fillStyle(ink, 1).fillRect(2, 1, 12, 14);
                 g.fillStyle(0xae2334, 1).fillRect(3, 2, 10, 12);
@@ -2682,6 +2688,9 @@ export class World {
         const s = this.scene, p = s.player;
         if (thing.gag === 'bed') return this.peekBed(thing);
         if (thing.gag === 'stall') return this.stallKnock(thing);
+        if (thing.gag === 'bell') return this.story.deskBell(thing);
+        if (thing.gag === 'chart') return this.story.eyeChart(thing);
+        if (thing.gag === 'scale') return this.story.weighIn(thing);
         if (thing.gag === 'catphoto') return this.catPhoto?.look() ?? false;
         if (this.carry || !s.anims.exists(`her-${thing.clip}`)) return false;
         if (thing.clip === 'dance' && this.progress.has('table') && s.textures.exists('couple-dance')) return this.coupleDance(thing);

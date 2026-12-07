@@ -479,6 +479,57 @@ def scenario_deck3(b):
     wait(1.0)
     s = b.state()
     ok &= check(route(b) == "inside" and s["y"] == D3 and s["mode"] == "play", "and E at its door again: back in the corridor", s)
+    # The Medical Center (plan-the-rest §7j): in with E; its desk's bell; out with E.
+    b.teleport(exact_x(CREW_DECK["medical"]), D3)
+    b.tap("e")
+    wait(1.0)
+    ok &= check(route(b) == "medical" and b.eval(f"(a => a[0] <= a[1])([{S}.world.rooms.medical.room.x + {S}.world.rooms.medical.room.width, {S}.world.rooms.crewcabin.room.x])"),
+                "E at the Medical Center's door: the room, which ends where her cabin begins", route(b))
+    bell = b.eval(f"(t => t.items[0].x)({S}.world.things.find(t => t.id === 'quirk_bell'))")
+    hold_until(b, "right", lambda s: s["x"] >= bell - 14, 6)
+    wait(0.3)
+    b.tap("e")
+    rung = wait_js(b, f"{S}.world.things.find(t => t.id === 'quirk_bell').items[0].frame.name === 'desk-bell-down'", 2)
+    ok &= check(rung and b.state()["mode"] == "scripted", "E at its desk: her hand down on the bell")
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && {S}.player.anims.currentAnim?.key === 'her-shrug'", 5), "nobody comes: she looks round and shrugs, free")
+    wait(1.2)
+    b.tap("e")
+    wait(1.2)
+    b.hold("left", 0.15)
+    ok &= check(b.state()["mode"] == "play", "a key after the ring cuts it short", b.state())
+    # Its eye chart: her back to us, her hand at the back of her head, then her shrug.
+    chart = b.eval(f"(t => t.x)({S}.world.things.find(t => t.id === 'quirk_chart'))")
+    hold_until(b, "right", lambda s: s["x"] >= chart - 10, 6)
+    wait(0.3)
+    b.tap("e")
+    scratch = "s.cache.json.get('her-meta').anims['head-scratch'].includes(Number(s.player.frame.name))"
+    ok &= check(wait_js(b, f"(s => s.mode === 'scripted' && s.player.texture.key === 'her' && {scratch})({S})", 3), "E at its eye chart: she looks at it, her hand at the back of her head", (chart, b.state(), b.eval(f"[{S}.player.texture.key, {S}.player.frame.name]")))
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && {S}.player.anims.currentAnim?.key === 'her-shrug'", 5), "then turns to us and shrugs, free")
+    wait(1.2)
+    # Its scale: up onto it, the needle round from its rest (further with more tangerines), her lean in, down again.
+    scale = b.eval(f"(t => t.x)({S}.world.things.find(t => t.id === 'quirk_scale'))")
+    needle = f"{S}.world.story.swing.at"
+    hold_until(b, "left", lambda s: s["x"] <= scale + 14, 8)
+    wait(0.5)
+    held = b.state()["tangerines"]
+    rest, marks = b.eval(needle), []
+    for n in (0, 20):
+        b.eval(f"{S}.save.tangerines = {n}")
+        b.tap("e")
+        on = wait_js(b, f"{S}.world.story.onScale", 4)
+        read = wait_js(b, f"{S}.cache.json.get('her-meta').anims['lean-read'].includes(Number({S}.player.frame.name)) && Math.abs({S}.world.story.swing.v) < 12", 4)
+        marks.append((on and read, b.state()["y"] - D3, b.eval(needle)))
+        wait_js(b, f"{S}.mode === 'play'", 5)
+        wait(1.5)
+    b.eval(f"{S}.save.tangerines = {held}")
+    ok &= check(all(m[0] and m[1] == -4 for m in marks) and abs(rest + 135) < 1 and abs(b.eval(needle) + 135) < 3 and rest < marks[0][2] < marks[1][2],
+                "E at its scale: up onto it, the needle round, further with more tangerines, and back as she steps down", (rest, marks))
+    ok &= check(b.state()["y"] == D3 and route(b) == "medical", "and she is on the floor again, clear of the door", b.state())
+    medical = b.eval(f"{S}.world.rooms.medical.door")
+    hold_until(b, "right", lambda s: s["x"] >= medical - 6, 6)
+    b.tap("e")
+    wait(1.0)
+    ok &= check(route(b) == "inside" and b.state()["y"] == D3, "and E at its door again: back in the corridor", b.state())
     # A bulkhead at each end; no stairs and no lift come down here.
     b.hold("left", 5.0)
     s = b.state()
@@ -3429,7 +3480,56 @@ def pills_for_the_stage_manager(b):
         wait(0.2)
     wait(0.8)
     ok &= check(carrying(b) is None, "the bottle out of her hands", carrying(b))
+    strip = f"{S}.world.things.find(t => t.id === 'item_strip')"
+    ok &= check(not b.eval(f"!!({strip} && {strip}.items.some(i => i.visible)) || {S}.world.cond({strip}?.until ?? 'flag:pills') === false"),
+                "and the Medical Center's strip is gone too")
     return ok and "ent" in save_list(b, "cards") and b.state()["mode"] == "play"
+
+
+def scenario_region3__strip(b):
+    """The Medical Center's strip of tablets (deck 3; plan-the-rest §7j), the other answer to the stage manager's wish: on its
+    counter from the start, into her pocket (her hands free, shown on the HUD), up the ladder with her; nothing from him
+    before he has asked; then E gives it to him for the Entertainment card, and his shelf's bottle is gone."""
+    S = "window.__ship"
+    b.open("?play&reset&at=medical")
+    wait(0.8)
+    b.tap("e")
+    wait(1.0)
+    x0 = b.eval(f"{S}.world.rooms.medical.def.x0")
+    strip = f"{S}.world.things.find(t => t.id === 'item_strip')"
+    ok = check(b.eval(f"{strip}.items.some(i => i.visible)"), "the strip on the Medical Center's counter from the start")
+    hold_until(b, "left", lambda s: s["x"] <= x0 + 52, 8)
+    wait(0.4)
+    b.tap("e")
+    wait(0.6)
+    ok &= check(save_list(b, "items") == ["strip"] and carrying(b) is None and b.eval(f"{S}.hud.state().pocket.join()") == "strip",
+                "E takes it into her pocket, her hands free, and it shows on the HUD", (save_list(b, "items"), b.eval(f"{S}.hud.state().pocket.join()")))
+    b.teleport(x_of(CREW_DECK["ladder"]), D3)
+    b.tap("e")
+    wait(0.4)
+    hold_until(b, "up", lambda s: s["y"] <= D4, 6)
+    b.hold("left", 0.5)
+    wait(0.9)
+    ok &= check(b.state()["y"] == D4 and b.state()["mode"] == "play" and save_list(b, "items") == ["strip"], "up the service ladder with it", b.state())
+    m = b.eval(f"(p => [p.x, p.y])({S}.world.people.byId.npc_stagemanager)")
+    b.eval(f"{S}.scareContact = () => false")
+    for asked in (False, True):
+        b.open("?play&reset&at=manager6&items=strip" + ("&did=bb1,lunch,bb_lift,bb2,riv_prom,glimpse1,bb3" if asked else ""))
+        wait(0.6)
+        if not asked:
+            b.eval(f"{S}.mode = 'play'")
+            got = b.eval(f"{S}.world.story.pills()")
+            ok &= check(got is False and save_list(b, "items") == ["strip"], "before he has asked, he takes nothing", got)
+            continue
+        b.tap("e")
+        end = now() + 12
+        while now() < end and "ent" not in save_list(b, "cards"):
+            wait(0.2)
+        wait(1.0)
+        ok &= check("ent" in save_list(b, "cards") and save_list(b, "items") == [] and b.eval(f"{S}.hud.state().pocket.length") == 0,
+                    "E gives it to him: the Entertainment card, the strip off the HUD", (save_list(b, "cards"), save_list(b, "items")))
+        ok &= check(b.eval(f"!{S}.world.shown({S}.world.things.find(t => t.id === 'item_pills'))"), "and the bottle is gone from his shelf")
+    return ok
 
 
 def scenario_region3__pills_spill(b):
@@ -9848,10 +9948,11 @@ def scenario_highlight(b):
     at(door + 200, D4, settle=0.8)
     ok &= check(abs(b.eval(f"(o => {H}.rest.get(o).over.alpha)({H}.find(o => o.frame.name === 'door-crew' && Math.abs(o.x - {door}) < 20 && Math.abs(o.y - {D4}) < 4)[0])") - 0.35) < 1e-6,
                 "away from it: washed again")
-    # Her crew cabin's door: washed like the crew door beside it (the Medical Center's, 35%).
+    # Her crew cabin's door: washed like the props round it (20%; 35%, like the Medical Center's, until that was one she
+    # can use, 2026-12-07).
     st = at(SPAWN_X - 6, D3)
-    ok &= check(bool(st) and st[0]["key"].startswith("door:") and st[0]["parts"][0]["mode"] == "rest" and abs(st[0]["parts"][0]["k"] - 0.35) < 1e-6,
-                "her crew cabin's door: washed 35% at rest, up to full colour", st)
+    ok &= check(bool(st) and st[0]["key"].startswith("door:") and st[0]["parts"][0]["mode"] == "rest" and abs(st[0]["parts"][0]["k"] - 0.2) < 1e-6,
+                "her crew cabin's door: washed 20% at rest, up to full colour", st)
     # Her mirror, drawn into the room's picture: only its own pixels pulse (the wall round it taken out).
     mirror = b.eval(f"{S}.world.rooms.crewcabin.mirror")
     st = at(mirror + 2, D3, route="crewcabin")

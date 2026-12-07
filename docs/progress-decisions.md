@@ -8457,3 +8457,76 @@ The florist whose vases close the stairs up carries one huge bouquet between two
 in. Walking she is in the way and too tall to hop; at an urn she is passable and washed with the bouquet. Run into, the bouquet
 lands on Bumbusik's head (39); at her back the bounce alone (39b). `src/world/florist.js`, `tools/build_florist.py`; 37 generations;
 approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) was turned down. Item 3 is done. Next: 4.
+
+## 2026-12-07: the Medical Center, step 1: the room (plan-the-rest §7j, branch `refine`)
+
+- The room (`medical`, deck 3, 384 px) behind the corridor's door, nothing to do in it yet; a start place `?at=medical`.
+  The user's look: "Modern cruise ship medical bay. Not a clinic" (D, the fourth); "Fix the stethoscope"; "The room is
+  approved". `assets/source/ship/redeco/medical/README.md`; 123 generations.
+- **Changed from the plan:** the plan's room lay over 3.5 m of her crew cabin (the user asked); moved forward, its door at
+  227, so it runs 80.8 to 88.8 m, 1.2 m past the corridor's forward bulkhead. The pieces, px from its left edge: the
+  counter with its tray at 41 (its top 37 up), the couch 80 to 156, the scale's platform 171 to 201 with its dial on its
+  forward side (middle at 175, 54 up), the door, the desk 258 to 306 (the bell at 281), the eye chart 320 to 339, the coat.
+- Its porthole shows the live sea (`windows`), hung at the game's horizon. The ship's red paint over a deck's end wall
+  (`endCovers`) showed over the room: put away while she is in a room.
+- The Medical Center's door inside is washed toward her crew cabin's wall, so that the two doors are one tone (the user;
+  `ROOM_DOOR_WALL`). In the corridor both rest at 20%, as the props round them (35% while the background door was there).
+- boot, deck3, intro, highlight pass; `check_overlaps` lists nothing.
+
+## 2026-12-07: the Medical Center, step 2: the bell (plan-the-rest §7j, branch `refine`)
+
+- `quirk_bell` (`deskBell` in the new src/world/medical.js, mixed into the Story; `MEDICAL` in the config): E anywhere along
+  the desk; she steps to the nearer side of the bell, rings it (her `bell-tap`), waits 0.9 s, looks round, shrugs, free; any
+  key after the ring ends it. A new sound, `deskBell`. The plan's notice "RING FOR NURSE" kept, over her head
+  (`sign_nurse`; a sign in a room is now drawn over its picture).
+- The user: the bell in Paint (`desk-bell-by-hand.png`, theirs); "What is this grey smear?" (the handrail's bracket behind it,
+  out); "Move the bell 4px to the left" (room px 282). "Approved". 13 generations.
+
+## 2026-12-07: the Medical Center, step 2: the eye chart (plan-the-rest §7j, branch `refine`)
+
+- The chart: `tools/draw_eye_chart.py`, from a list of rows (`ROWS`; "Plain chart for now, maybe I'll update it"), hung with its
+  foot 53 px up, so that its letters show over her head (the plan's 40). The plan's moment, covering one eye and then the
+  other, did not read from behind (her hand at her ear, over her hair); the user: "Make her look at the wall, her hand behind
+  her head ... She stays like that for a moment, then turns to face the screen and shrugs" (`quirk_chart`, `eyeChart` in
+  src/world/medical.js, her clip `head-scratch`). Approved. 6 generations.
+- **Her ground level** (the user: "a minor issue of her changing her ground level a few times"): her `back` picture stood 1 px over
+  the floor wherever she turned her back; on the floor now ("Yes, but carefully. Only where it really differs"), her place in
+  the laundry chute's hatch and the lifeboat's roof kept as it was. Then the same four others (the user's yes): `carry-front`,
+  `carry-back`, and her front and back with Bumbot in her arms. In the game her shoes are on one row in all.
+
+## 2026-12-07: the Medical Center, step 2: the scale (plan-the-rest §7j, branch `refine`)
+
+- `quirk_scale` (`weighIn`, `walkScale`, `updateScale` in src/world/medical.js; `MEDICAL.scale`): she walks onto the platform facing
+  its dial (her intro's walk), 4 px up, leans in to read it (her clip `lean-read`), steps down backwards; a key cuts it
+  short. The needle is drawn by rule, a spring stopped at both ends: the user, "It should also start from the left bottom, not
+  the top middle"; the plan's idea kept ("let the needle work accordingly"): -45 degrees with no tangerines, 6 more for each,
+  to its stop at the bottom right at 30. She steps off short of the door, or E again would take her out. Approved. 3
+  generations. **Step 2 is done; step 3 is the strip of tablets and the stage manager's bubble.**
+
+## 2026-12-07: the Medical Center, step 3: the strip of tablets (plan-the-rest §7j, branch `refine`)
+
+- `item_strip`: on the Medical Center's counter **from the start** (the user: "it is better to be able pick up the pills from the start";
+  the plan had it there once the stage manager had asked), gone once he has his pills; a pocket thing. Its close-up the
+  user's A of two (`assets/source/closeups/tries/strip/`, 5); in the world Z1 of three at half of a first one ("it is huge"),
+  10 x 7 px, standing on the counter, whose small tray is out; both small ones with the close-up's popped tablet
+  (`assets/source/things/tries/pills-strip/popped.py`).
+- **On the HUD** while it is in her pocket ("it has to be shown somehow, that we're carrying it"): at the top right, left of her
+  utilities (`POCKET` in src/hud.js), so that nothing moves when it goes.
+- At the stage manager (`pills()`): the bottle in her hands as before, or the strip out of her pocket, held out in the clip she
+  hands a tangerine over with; the other one goes too. His bubble shows two loose pills, the user's orange of three, 2 px up
+  and 1 px left (`ICON_SHIFT` in src/popup.js); the pictogram once drawn in code is out (nothing showed it).
+- For testing: `?items=strip`, `?at=manager6`. `region3.strip`. 45 generations. Approved. **Step 4, the other documents, is left.**
+
+## 2026-12-07: her hair at the mirrors made again (branch `refine`)
+
+- The user: "let's update the mirror-looking animation. We have a new one from the tarp gag on deck 7"; its frames at her mirror were
+  "her removing the tarp, not fixing her hair", so: "let's just regenerate a smooth hair-fixing animation". `assets/source/her/hair-fix/`
+  (PixMiniMax from and to her stand, take a of three, the long one; 6 generations): her `hair` clip at both mirrors, at its
+  own pace (`tryMirror`). Approved.
+
+## 2026-12-07: the Medical Center, step 4: the documents (plan-the-rest §7j)
+
+- Brought up to what was built: `GAME_DESIGN.md`, `docs/population.md`, `docs/progression.md`, `CLAUDE.md`; plan-the-rest §7j
+  marked built, with what differs from the plan. **The Medical Center is done**; merged to main on the user's word.
+- Open, not from this work (it fails the same on main before it): `balcony`'s "she hops the balcony railing and lands on the
+  stage" expects her free, and landing there starts near-catch 3's scene.

@@ -23,6 +23,11 @@ ROOMS = [
     # she fixes her hair, once a press (the ship scene's `tryMirror`; the user, 2026-11-23).
     dict(id="crewcabin", deck=3, m=90, width=240, look="crewcabin", door="crew", plate="CREW", plate_up=True,
          checkpoint="cp_crew", mirror=36),
+    # The Medical Center on deck 3 (plan-the-rest §7j, the user, 2026-12-07), behind the door its plaque is over (no plate of
+    # its own). Its door 227 px in, so that the room ends where her crew cabin begins (the user: "It doesn't overlap her
+    # own crew cabin, right?"): 80.8 to 88.8 m. Its porthole shows the live sea (`windows`: the glass's bounds; the picture
+    # is clear only where the glass is).
+    dict(id="medical", deck=3, m=85.5, width=384, door_x=227, look="crewcabin", door="crew", windows=[(114, 60, 18, 17)]),
     dict(id="laundry", deck=4, m=112, slot=True, width=336, look="laundry", door="crew", plate="LAUNDRY",
          lock=("card", "hk", 0), checkpoint="cp_laundry"),
     dict(id="store", deck=4, m=165, slot=True, width=240, look="store", door="crew", plate="DRY STORE",
@@ -281,6 +286,10 @@ ITEMS = {
     # rack's top); its pictures since that day its close-up's: assets/source/closeups/.)
     "item_socks": (11, 89.19, "verb:socks", None, 8, "thing:grip-socks"),
     # Left at the old lady's sunbed when the horn sends her off: her parasol, leaning on it, and her book.
+    # The Medical Center's strip of tablets (deck 3, plan-the-rest §7j), standing on its counter from the start (the user, 2026-12-07:
+    # "it is better to be able pick up the pills from the start"; the plan had it there once the stage manager had asked),
+    # until he has his pills (from here or from his shelf): a pocket thing, so that it goes up the ladder, shown on the HUD.
+    "item_strip": ("medical", 36, "item:strip", None, 37, "thing:pills-strip", {"until": "flag:pills"}),
     "item_parasol": (12, 129.12, "verb:parasol", "horn", 0, "thing:parasol-closed"),
     # (Book 6, Harry Potter and the Philosopher's Stone, since 2026-11-23: her husband gives her book 1, Atomic Habits,
     # at his table, the user's swap. In the shore excursions' brochure stand at 134 m, in the bottom row's middle pocket,
@@ -939,6 +948,15 @@ QUIRKS = {
     # "Occupied!" from over its top (`top` px up); her embarrassed gag (23) and her checkpoint (the user, 2026-11-25).
     # Not a secret.
     "quirk_stall": ("restroom", 104, "E", None, 0, dict(reach=12, gag="stall", top=74)),
+    # The Medical Center's three plain moments (plan-the-rest §7j, deck 3; not secrets; src/world/medical.js). The desk's
+    # bell: she rings it, waits, looks round; nobody comes; she shrugs. (`frame`: its picture,
+    # its foot `up` px over the floor, on the desk's top; E anywhere along the desk.)
+    "quirk_bell": ("medical", 282, "E", None, 0, dict(reach=22, gag="bell", frame="thing:desk-bell", up=33)),
+    # Its eye chart (tools/draw_eye_chart.py): she looks at it, her back to us, scratches her head, turns to us and shrugs.
+    "quirk_chart": ("medical", 330, "E", None, 0, dict(reach=12, gag="chart", frame="thing:eye-chart", up=53)),
+    # Its scale: she steps onto it, its needle swings round (further the more tangerines she carries: `MEDICAL.scale` in the
+    # config), she leans in to read it and steps down. (Its picture is cut from the room's, over itself, for the pulse.)
+    "quirk_scale": ("medical", 184, "E", None, 0, dict(reach=27, gag="scale", frame="thing:med-scale")),
 }
 # Trays to take: id: (deck or room, m or x, what, after, [(texture, dy)] shown there, when hers to take, until, options).
 # `lift`: it is one tray, gone from its place while she carries it (back as a fresh one if she spills it).
@@ -1020,6 +1038,8 @@ SIGNS = {
     # Region 9: the captain's cabin, the first door of deck 9's officers' corridor. (The name on
     # its plate is the user's to give: GAME_DESIGN.md §6.4.)
     "sign_captain": (9, 28.604 + 0.68, "CAPTAIN", "plate", 52, {}),
+    # The Medical Center, over its desk and its bell, above her head (plan-the-rest §7j, 2026-12-07).
+    "sign_nurse": ("medical", 281, "RING FOR\nNURSE", "bulletin", 76, {}),
 }
 
 # --- Region 2's own things (docs/population.md, deck 6) ---------------------------------------------

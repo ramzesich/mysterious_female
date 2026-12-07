@@ -188,6 +188,7 @@ OWN_COLOURS |= {"towel-basket", "returned-books", "library-stool", "binoculars-s
 # (The gift shop's dress rack cut in two, frame and dresses, from the map's piece washed 20% as it stood: the user's D8,
 # 2026-12-02, assets/source/things/tries/deck6/shop_rack_cut.py.)
 OWN_COLOURS |= {"shop-rack", "shop-rack-clothes"}
+OWN_COLOURS |= {"desk-bell", "desk-bell-down", "eye-chart", "med-scale", "pills-strip"}     # (the Medical Center's desk bell, up and struck, its eye chart, tools/draw_eye_chart.py, its scale, its strip of tablets, 2026-12-07)
 OWN_COLOURS |= {"auction-cart"}     # (the way home's block 3, deck 8's evening art auction, the user's choice of three, 2026-12-03)
 # Pictures kept on their whole canvas, not trimmed to what is drawn: the half of a thing drawn behind her that must stand
 # where its front half stands (the fort's tunnel openings' dark, `pillow-fort-back`, and the fort itself, cut to one box: 2026-11-27).
@@ -211,8 +212,9 @@ WASH = {"lifejacket-box": (0.20, (0xc9, 0xce, 0xd3)),
 # The coffee's cup on its saucer (`coffee-saucer`, what she carries from the Great Outdoors' station): the user's own Paint
 # edit of the approved try (`tries/coffee-cup/`, try 6 without its grey tray), 2026-12-06, in its own colours.
 BY_HAND = {"handheld": "handheld-by-hand", "snack-tube": "snack-tube-by-hand", "flag-ua": "flag-ua-by-hand",
-           "bookmark-book": "bookmark-book-by-hand", "coffee-saucer": "coffee-cup-by-hand"}
-MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand", "coffee-cup-by-hand"}
+           "bookmark-book": "bookmark-book-by-hand", "coffee-saucer": "coffee-cup-by-hand",
+           "desk-bell": "desk-bell-by-hand"}
+MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand", "coffee-cup-by-hand", "desk-bell-by-hand"}
 
 
 def by_hand(path):

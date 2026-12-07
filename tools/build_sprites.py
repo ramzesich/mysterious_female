@@ -89,7 +89,8 @@ HER = {
         # swim's first to the pixel: set by the row her swim's frames are set by (65, the lowest her kick reaches),
         # not by its own lowest, which is 2 px higher.
         "swim-reach": [(f"swim-reach/{i}.png", 65) for i in range(9)],
-        "back": [("rotations/north.png", "keep")],
+        # (On the floor, as she stands: it was 1 px over it, the user, 2026-12-07, "her changing her ground level".)
+        "back": [("rotations/north.png", "feet")],
         # Bending down with her arms out to pick Bumbot up (a near-catch, GAME_DESIGN.md §4). Her
         # back foot stays planted, so each frame's lowest pixel goes on the floor.
         "reach": [(f"reach/{i}.png", "feet") for i in range(5)],
@@ -137,8 +138,8 @@ HER = {
         "carry-fall": [("carry-jump/raw3/2.png", "feet")],
         # Turned to us or away with a load (the user, 2026-11-23: "adjust her hands accordingly"): her front and back views
         # with her forearms raised to the tray at her middle (`carry-turn/`, its README), framed as `rotations/`.
-        "carry-front": [("carry-turn/front.png", "keep")],
-        "carry-back": [("carry-turn/back.png", "keep")],
+        "carry-front": [("carry-turn/front.png", "feet")],
+        "carry-back": [("carry-turn/back.png", "feet")],
         # Down to pick a pillow up with the stack on her forearms (delivery 3; the user, 2026-11-23): her carry-stand
         # squatting, back straight, forearms level (`carry-crouch/`, its README); played down and back up.
         "carry-crouch": [(f"carry-crouch/raw/{i}.png", "feet") for i in range(3)],
@@ -206,9 +207,10 @@ HER = {
         "knock": [(f"knock/{i}.png", "feet") for i in range(8)],
         # The intro's end and her crew cabin (the user, 2026-11-14; skeleton-v3, custom poses): come
         # out of her door, she straightens her name badge with both hands, facing us (south); at
-        # her cabin's mirror she runs a hand over her hair.
+        # a mirror she fixes her hair (made again 2026-12-07, the user: "a smooth hair-fixing animation": `hair-fix/`; `hair/` until
+        # then, a hand by her cheek).
         "badge": [(f"badge/{i}.png", "feet") for i in range(8)],
-        "hair": [(f"hair/{i}.png", "feet") for i in range(8)],
+        "hair": [(f"hair-fix/{i}.png", "feet") for i in range(19)],
         # A way she cannot go, and a near-catch missed: she turns to us and shrugs (the user, 2026-11-24; `shrug/`, its
         # README: skeleton-v3, custom poses).
         "shrug": [(f"shrug/{i}.png", "feet") for i in range(8)],
@@ -254,6 +256,12 @@ HER = {
         "court-shot": [(f"court-shot/east/{i:02d}.png", 83) for i in range(17)],
         # Her bend to the telescope's eyepiece on the funnel's top (its secret; assets/source/her/scope-look/).
         "scope-look": [(f"scope-look/east/{i:02d}.png", 83) for i in range(9)],
+        # Her hand down on the Medical Center's desk bell (assets/source/her/bell-tap/README.md; src/world/medical.js).
+        "bell-tap": [(f"bell-tap/{i}.png", "feet") for i in range(8)],
+        # Her hand at the back of her head, at its eye chart (assets/source/her/head-scratch/README.md).
+        "head-scratch": [(f"head-scratch/{i}.png", "feet") for i in range(8)],
+        # Her lean in to read its scale's dial (assets/source/her/lean-read/README.md).
+        "lean-read": [(f"lean-read/{i}.png", "feet") for i in range(8)],
     },
     # The standing baseline: this frame's lowest pixel row is where the feet are in "keep" frames
     # of the same canvas size. Frames on another canvas use their own animation's lowest row.
@@ -317,8 +325,9 @@ HER_CAT = {
         "rise": [("walk/1.png", "feet")],
         "apex": [("walk/1.png", "feet")],
         "fall": [("walk/4.png", "feet")],
-        "front": [("rotations/south.png", "keep")],
-        "back": [("rotations/north.png", "keep")],
+        # (On the floor, as she stands: they were 1 px over it, 2026-12-07, as her own `back` and `carry-front`, `carry-back`.)
+        "front": [("rotations/south.png", "feet")],
+        "back": [("rotations/north.png", "feet")],
     },
     "baseline": "rotations/east.png",
 }

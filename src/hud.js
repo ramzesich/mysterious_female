@@ -7,7 +7,8 @@
 //   largest count, so nothing moves once placed.
 // - Under it the four key cards, each in its own place: a faint outline until it is hers.
 // - At the top right, on the row's line, her two utilities once hers, the grip socks and the parasol (the user,
-//   2026-11-26): from the right edge in the order she gets them, each as its close-up closes.
+//   2026-11-26): from the right edge in the order she gets them, each as its close-up closes. Then, to their left, what is in
+//   her pocket for someone, until she gives it: the stage manager's tablets (the user, 2026-12-07).
 // - The first tangerine flies from where it was to its slot, and the count shows as it lands; a
 //   card flies out from behind its close-up as that closes; a kind's count shows as its close-up
 //   closes, a little bigger, settling to its size. A count going up bumps its picture.
@@ -30,6 +31,7 @@ const TOOLS = ['socks', 'parasol', 'badge'];     // her verbs shown as a picture
 // (and the Gdańsk winter swimmers' badge, from her first look through deck 6's binoculars, the flag `morsow`: the user,
 // 2026-12-02, "constantly shown in small in the top right corner of the screen, where the parasol and the socks are")
 const OWNED = (save, t) => t === 'badge' ? save.flags.includes('morsow') : save.verbs.includes(t);
+const POCKET = ['strip'];               // things in her pocket (`save.items`), after the utilities, gone once given
 const RIGHT = 11;                       // their rims' right edge from the screen's, as the tangerine's rim on the left
 const TOOL_GAP = 6;                     // between two utilities
 const NAVY = '#1d2b53';
@@ -59,7 +61,7 @@ export class Hud {
         // The kinds: their places are given in the order they are found.
         for (const k of KINDS) this.items[k] = this.counter(k, k === 'book' ? `${BOOKS}/${BOOKS}` : '8/8', 0);
         // Her utilities.
-        this.tools = Object.fromEntries(TOOLS.map(t => [t, this.tool(t)]));
+        this.tools = Object.fromEntries([...TOOLS, ...POCKET].map(t => [t, this.tool(t)]));
         // The cards.
         this.cards = CARD_ORDER.map((card, i) => {
             const x = (LEFT + i * CARD_STEP) * S, y = CARDS_Y * S;
@@ -198,7 +200,13 @@ export class Hud {
             if (OWNED(s.save, t) && !H.tools.includes(t) && !this.pending.has(t)) H.tools.push(t);
         }
         let right = s.scale.gameSize.width / S - RIGHT;
-        for (const t of H.tools) {
+        const pocket = POCKET.filter(t => save.items.includes(t) && !this.pending.has(t));
+        for (const t of POCKET) {
+            if (pocket.includes(t)) continue;
+            this.tools[t].shown = false;
+            this.tools[t].icon.setVisible(false);
+        }
+        for (const t of [...H.tools, ...pocket]) {
             const c = this.tools[t];
             // (Its rimmed picture's lowest row on the row's line, as the counts' pictures.)
             c.icon.setPosition((right - c.w / 2) * S, (ROW + 1 - c.h / 2) * S);
@@ -291,6 +299,7 @@ export class Hud {
         const out = {};
         for (const [k, c] of Object.entries(this.items)) out[k] = c.shown ? c.value : '';
         out.tools = (this.s.save.hud.tools ?? []).filter(t => this.tools[t].shown);
+        out.pocket = POCKET.filter(t => this.tools[t].shown);
         out.cards = this.cards.filter(c => c.img.visible).map(c => c.card);
         out.order = [...this.s.save.hud.order];
         return out;
