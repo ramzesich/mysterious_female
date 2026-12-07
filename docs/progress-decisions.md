@@ -8429,3 +8429,19 @@ Built and approved in the game: three sitters facing us in Magnum's new club cha
 tables, passable while he serves (washed 14%), else a bounce of his own (35): head on, his tray onto her head and the
 glasses smashed on the floor; from behind, the tray on the floor too; he scratches his head. The Queue's bounce is now a
 method (`bump`) a line can have its own of. `fallGag` takes `wordless`. `docs/part-11-round-3-log.md`, "32 made over".
+
+## 2026-12-07: the Medical Center, step 1: the room (plan-the-rest §7j, branch `refine`)
+
+- The room (`medical`, deck 3, 384 px) behind the corridor's door, nothing to do in it yet; a start place `?at=medical`.
+  The user's look: "Modern cruise ship medical bay. Not a clinic" (D, the fourth); "Fix the stethoscope"; "The room is
+  approved". `assets/source/ship/redeco/medical/README.md`; 123 generations.
+- **Changed from the plan:** the plan's room lay over 3.5 m of her crew cabin (the user asked); moved forward, its door at
+  227, so it runs 80.8 to 88.8 m, 1.2 m past the corridor's forward bulkhead. The pieces, px from its left edge: the
+  counter with its tray at 41 (its top 37 up), the couch 80 to 156, the scale's platform 171 to 201 with its dial on its
+  forward side (middle at 175, 54 up), the door, the desk 258 to 306 (the bell at 281), the eye chart 320 to 339, the coat.
+- Its porthole shows the live sea (`windows`), hung at the game's horizon. The ship's red paint over a deck's end wall
+  (`endCovers`) showed over the room: put away while she is in a room.
+- The Medical Center's door inside is washed toward her crew cabin's wall, so that the two doors are one tone (the user;
+  `ROOM_DOOR_WALL`). In the corridor both rest at 20%, as the props round them (35% while the background door was there).
+- boot, deck3, intro, highlight pass; `check_overlaps` lists nothing.
+

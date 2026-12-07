@@ -23,6 +23,11 @@ ROOMS = [
     # she fixes her hair, once a press (the ship scene's `tryMirror`; the user, 2026-11-23).
     dict(id="crewcabin", deck=3, m=90, width=240, look="crewcabin", door="crew", plate="CREW", plate_up=True,
          checkpoint="cp_crew", mirror=36),
+    # The Medical Center on deck 3 (plan-the-rest §7j, the user, 2026-12-07), behind the door its plaque is over (no plate of
+    # its own). Its door 227 px in, so that the room ends where her crew cabin begins (the user: "It doesn't overlap her
+    # own crew cabin, right?"): 80.8 to 88.8 m. Its porthole shows the live sea (`windows`: the glass's bounds; the picture
+    # is clear only where the glass is).
+    dict(id="medical", deck=3, m=85.5, width=384, door_x=227, look="crewcabin", door="crew", windows=[(114, 60, 18, 17)]),
     dict(id="laundry", deck=4, m=112, slot=True, width=336, look="laundry", door="crew", plate="LAUNDRY",
          lock=("card", "hk", 0), checkpoint="cp_laundry"),
     dict(id="store", deck=4, m=165, slot=True, width=240, look="store", door="crew", plate="DRY STORE",

@@ -34,6 +34,7 @@ new one added there should be added here too.
 | Place | Link |
 |---|---|
 | `crew`: the crew corridor, at her cabin's door | <http://localhost:8000/?play&at=crew&cards=all> |
+| `medical`: the crew corridor, at the Medical Center's door (E: the room) | <http://localhost:8000/?play&at=medical> |
 
 ## Deck 4
 

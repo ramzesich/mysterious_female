@@ -9526,10 +9526,11 @@ def scenario_highlight(b):
     at(door + 200, D4, settle=0.8)
     ok &= check(abs(b.eval(f"(o => {H}.rest.get(o).over.alpha)({H}.find(o => o.frame.name === 'door-crew' && Math.abs(o.x - {door}) < 20 && Math.abs(o.y - {D4}) < 4)[0])") - 0.35) < 1e-6,
                 "away from it: washed again")
-    # Her crew cabin's door: washed like the crew door beside it (the Medical Center's, 35%).
+    # Her crew cabin's door: washed like the props round it (20%; 35%, like the Medical Center's, until that was one she
+    # can use, 2026-12-07).
     st = at(SPAWN_X - 6, D3)
-    ok &= check(bool(st) and st[0]["key"].startswith("door:") and st[0]["parts"][0]["mode"] == "rest" and abs(st[0]["parts"][0]["k"] - 0.35) < 1e-6,
-                "her crew cabin's door: washed 35% at rest, up to full colour", st)
+    ok &= check(bool(st) and st[0]["key"].startswith("door:") and st[0]["parts"][0]["mode"] == "rest" and abs(st[0]["parts"][0]["k"] - 0.2) < 1e-6,
+                "her crew cabin's door: washed 20% at rest, up to full colour", st)
     # Her mirror, drawn into the room's picture: only its own pixels pulse (the wall round it taken out).
     mirror = b.eval(f"{S}.world.rooms.crewcabin.mirror")
     st = at(mirror + 2, D3, route="crewcabin")

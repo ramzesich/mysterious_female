@@ -31,6 +31,9 @@ const ROOM_WASH = 0.3;      // a room's wash toward its own wall (tools/draw_roo
 // A room's door back out washed less than that, by its route (the linen room's: "a bit more full color, also
 // proportionally affecting its pulse range", the user, 2026-11-23; its pulse from there to full colour).
 const ROOM_DOOR_WASH = { linen: 0.2 };
+// A room's door washed toward another room's wall, by its route: the Medical Center's toward her crew cabin's, so that
+// the two doors are one tone (the user, 2026-12-07).
+const ROOM_DOOR_WALL = { medical: 'room-crewcabin' };
 const SUFFIX = { '-bg': 0.35, '-w20': 0.20, '-lt': 0.12, '-w8': 0.08, '-w6': 0.06 };      // (`-w6`: the theatre's own pieces, 2026-11-24; `-w8`: Magnum's, 2026-12-05)
 // (Her crew cabin's door pulsed down to 40% once, "only for this door here"; muted at rest since, it pulses up.)
 // The books lying in the world rest a little washed toward the wall where they lie (the corridor's, or their room's), and
@@ -294,7 +297,7 @@ export class Highlight {
             const box = this.doorBox(obj, x, y), key = `${obj.texture.key}:${box.join(',')}`;
             if (this.restBox.has(key)) return;
             const k = ROOM_DOOR_WASH[route] ?? ROOM_WASH;
-            const over = this.boxPicture(obj, { box }, 'full', k, this.wallOf(obj.texture.key));
+            const over = this.boxPicture(obj, { box }, 'full', k, this.wallOf(ROOM_DOOR_WALL[route] ?? obj.texture.key));
             this.restBox.set(key, { over, k, o: obj });
         };
         for (const r of s.rooms) {

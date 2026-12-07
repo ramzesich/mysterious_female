@@ -1553,7 +1553,29 @@ def fort():
     return im
 
 
-DRAW = {"crewcabin": crewcabin, "laundry": laundry, "store": store, "smcabin": smcabin, "pantry": pantry, "galley": galley,
+def medical(width):
+    """The Medical Center, deck 3 (plan-the-rest §7j; the user, 2026-12-07: "Modern cruise ship medical bay", approved). Not
+    drawn here: assets/source/ship/redeco/medical/ (its README) has the rough, its redraws and how they were put together
+    into D.png; its door the atlas's own, its porthole's glass cleared for the live sea."""
+    im = Image.open(ROOT / "assets" / "source" / "ship" / "redeco" / "medical" / "D.png").convert("RGBA")
+    stand(im, "door-crew", 227)
+    # The glass: out from the porthole's middle to its dark inner rim, row by row (the rim's grey too, but for the two rows
+    # of haze on the drawn horizon).
+    px, mid = im.load(), 122
+    for y in range(60, 77):
+        for way in (-1, 1):
+            x = mid if way > 0 else mid - 1
+            while True:
+                r, g, b, _ = px[x, y]
+                if r + g + b < 330 and b < 130 or (b - r < 45 and y not in (66, 67)) or abs(x - mid) > 10:
+                    break
+                px[x, y] = (0, 0, 0, 0)
+                x += way
+    im.save(OUT / "medical.png")
+    return im
+
+
+DRAW = {"crewcabin": crewcabin, "medical": medical, "laundry": laundry, "store": store, "smcabin": smcabin, "pantry": pantry, "galley": galley,
         "maid6": maid6, "lifeboat": lifeboat, "dressing": dressing, "lighting": lighting,
         "cleanup": cleanup, "makeup10": makeup10, "balcabin9": balcabin9, "adjoin": adjoin, "coldroom": coldroom, "restroom": restroom,
         "balcabin8m": balcabin8m, "balcabin8a": balcabin8a, "balcabin9a": balcabin9a, "balcabin10a": balcabin10a,

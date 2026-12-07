@@ -769,7 +769,7 @@ export class ShipScene extends Phaser.Scene {
                             const top = this.add.image(img.x, img.y, 'livery', frame).setOrigin(0)
                                 .setCrop(cx - img.x, cy - img.y, cw, ch).setDepth(DEPTH.player + 0.051);
                             this.worldLayer.add(top);
-                            this.shellSlopes.push({ deck, gfx: top });
+                            this.shellSlopes.push({ deck, gfx: top, end: true });
                         }
                     }
                     break;
@@ -4280,8 +4280,10 @@ export class ShipScene extends Phaser.Scene {
         // them anyway.)
         const roomIn = this.rooms.find(r => r.route === this.route && r.room?.visible);
         const roomDeck = roomIn ? this.deckOfY(p.y) : null;
-        for (const { deck, gfx, always, balcony } of this.shellSlopes) {
-            gfx.setAlpha(balcony && deck === roomDeck ? 0
+        // (Nor the paint over the wall at a deck's end, as the wall itself, `endCoverGfx`: the ship's red over the Medical
+        // Center, which reaches past deck 3's corridor. 2026-12-07.)
+        for (const { deck, gfx, always, balcony, end } of this.shellSlopes) {
+            gfx.setAlpha((balcony && deck === roomDeck) || (end && roomIn) ? 0
                 : always ? 1 : Array.isArray(deck) ? Math.min(...deck.map(shown)) : shown(deck));
         }
         // (The deck she stands on, or last stood on while she is in the air or falling from a scare: gliding
