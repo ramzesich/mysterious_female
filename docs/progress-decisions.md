@@ -8451,6 +8451,12 @@ From the toy car's table aft: a racing drone on a route of its own, flown throug
 (the slip, lying ones too). `src/world/entourage.js`, `tools/build_entourage.py`; 54 generations; approved in the game.
 `docs/part-11-round-3-log.md`, "Deck 7 play-tested by the user", 3. Next: the forward lobby (74 to 82 m), then 4.
 
+## 2026-12-07: the play-test's item 4, the carpet fitter (part 11, deck 7)
+
+- He has something to fix: a bulge under the carpet he jumps on, which pops up elsewhere (40 on her bottom, 40b flat);
+  only his landing moves it. A mover of his own on a `QUEUES` line. All of it in `docs/part-11-round-3-log.md`, "Deck 7 play-tested by
+  the user", 4. Plan-the-rest's row 72 (a carpet roll on deck 8 with a fitter of its own) was not touched.
+
 ## 2026-12-07: the play-test's item 3, the forward lobby's florist (part 11, deck 7)
 
 The florist whose vases close the stairs up carries one huge bouquet between two marble urns and cannot decide which it belongs

@@ -907,8 +907,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   lying in its doorway: the way into region 3. The librarian starts and looks at the door; she shrugs; held 2.6 s.
 - **Blocks:** the Library's aft door (the rope, until Bumbot); deck 7's midship lobby door into
   Magnum's (a "CLOSED" rope, until region 3); deck 7's forward lobby door into Entourage (gold); the forward core's 7-8
-  door (green); the atrium's staircase 7-8 (the carpet being relaid: a roll of carpet across the flight,
-  the fitter's tools).
+  door (green); the atrium's staircase 7-8 (the carpet being relaid: the sign "CARPET WORKS"; its fitter
+  chases a bulge under the atrium walk's carpet, 2026-12-07).
 - **Hazards:** gentle. **The delivery robot** in deck 6's forward cabins (a tall tray-carrying robot
   that trundles the corridor, stops and beeps when she is in its way, and carries her along if she
   hops onto its top: a slow platform, never a scare); **the jogger** on the promenade, running laps

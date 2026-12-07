@@ -2783,6 +2783,21 @@ fixes").
    the DELIVERY rope as they were. **Item 3 is done. Next: 4.**
 4. The carpet fitter at the atrium's flight (about 88 m; the block `carpet` of the 7-8 flight until region 4, `tools/ship_layout.py`): "this dude with a carpet makes zero sense. We will have to put something
    actionable here. He will fix the carpet, and be an obstacle."
+   **DONE, approved in the game (2026-12-07): GT, the bulge that won't stay down** (GU, a runaway roll, GV, the roll on his
+   shoulder, not picked). He jumps on a bulge under the carpet with both boots; it runs along under it as a low ripple, trembles
+   0.4 s and pops up elsewhere; he scratches his head and goes after it. The user's: "The bulge pops in random places. If it pops
+   under the player, the player is bumped up and falls on their bottom (the gag). If the player is running at that moment, they
+   fall forward and lay flat (the gag)" (40, 40b; run into while it is up, 40b). Mine, in the approved rough: the ripple and its
+   trembling as the tell; half the pops aimed at her; never under the CARPET WORKS sign; he bounces her as any walker, eats a
+   tangerine, turns his back to a load. **Corrections:** the bulge "too big" (19 x 58 px, then 11 x 38); its spots "much less
+   even" cut down (drawn by rule in rows along the curve: the user's choice was the first of two); his jump "too much comical ...
+   His legs should stop at a lower point": **GX**, a second clip with his legs hanging (GW, the first without its high knees, not
+   picked); **"she shifts back on the ground"** (the lying picture was 20 px behind the dive's: a fall of two sheets is measured by
+   her front edge, frame by frame); a tangerine as he gathers glued to him (he now lets the jump be and eats it; none in the air);
+   **"only his landing on the bulge should trigger the bulge move"** (I had it go by itself after 7 s). He keeps his own colours
+   (the palette's olive boots, purple cap) and stays until the catch; the sign, as it was, until region 4. The red roll is out.
+   `src/world/fitter.js` (`Fitter`, `FITTER`, `haz_fitter_7`), `tools/build_fitter.py`, `assets/source/people/fitter-raw/` (22
+   generations), the start `carpet7`, `mishaps.fitter`; `docs/part-11-round-3/deck7/pt4_*`. **Next: 5.**
 5. The easel (by the art auction's crates, `prop_auction_3` 104.6 m until region 4; the Art Gallery's are `easel-painting-bg`,
    `tools/build_ship_map.py` by line 1768): "hanging in the air with its back leg. There are three such paintings on deck 7.
    Let's fix and make three different versions."

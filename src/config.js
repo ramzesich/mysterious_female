@@ -789,6 +789,8 @@ export const MISHAPS = {
     can: {},                // its vending machine's cans, on the move
     florist: {},            // the forward lobby's florist's bouquet run into (deck 7; the play-test's 3)
     floristBack: {},        // her back
+    bulge: {},              // the atrium walk's bulge under the carpet, popping up under her (deck 7; the play-test's 4)
+    bulgeRun: {},           // the same as she runs, or run into
 };
 
 // The scenarios of a hit, numbered as in the plan's tables (§1.6). `word`: what she cries
@@ -902,6 +904,10 @@ export const MISHAP_SCENES = {
     // back the bounce alone.
     '39': { word: 'bumped', react: 'reel', down: 'sit', gag: 'florist' },
     '39b': { word: 'bumped', react: 'reel', down: 'sit', gag: 'floristBack' },
+    // The atrium walk's bulge under the carpet (deck 7's play-test, 4; src/world/fitter.js): it pops up under her standing, she is
+    // bumped up and falls on her bottom; running, or run into, she flies forward and lies flat.
+    '40': { word: 'bumped', react: 'reel', down: 'sit', gag: 'bulge' },
+    '40b': { word: 'tripped', react: 'stumble', down: 'belly', gag: 'bulgeRun' },
     // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
     // head. (Its vending machine's cans are the slip, 1.)
     '38': { word: 'bonked', react: 'reel', down: 'sit', gag: 'drone' },
@@ -1020,6 +1026,10 @@ export const GAGS = {
     // knocks a jump back.
     florist: { fall: 'gag-cart-bounce', her: 18, knock: 70, wordless: true, holdMs: 1800, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
     floristBack: { fall: 'gag-cart-bounce', her: 18, knock: 70, holdMs: 1200, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
+    // The bulge under the atrium walk's carpet (40, 40b; src/world/fitter.js, `thingGag`): `airS` in the air, `up` px; sat `sitS`,
+    // her seat `sitPx` lower (the floor's level); flat `lieS`, `way` px on from where it caught her.
+    bulge: { holdMs: 200, airS: 0.62, up: 40, sitPx: 5, sitS: 1.7 },
+    bulgeRun: { holdMs: 200, airS: 0.45, up: 26, lieS: 2, way: 90 },
     cocktails: { fall: 'gag-cart-bounce', her: 18, wordless: true, holdMs: 1800, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
     // The towel stack (18): its own clips with her in them, played by the stack (`TowelStack.ride` in
     // src/world/movers.js, the ship scene's `thingGag`): buried, then her head up in a towel turban, a
@@ -1335,6 +1345,16 @@ export const CARDS = {
 export const FLORIST = {
     rim: 71, handMs: 250, fussMs: 2600, shake: [14, 22], clear: 50, stands: 50, meet: { front: 44, back: 22 }, press: { front: 36, back: 18 }, over: 90,
     arms: [17, 44], head: [21, 27], landS: 0.75, top: 88, sits: 26, gaspFps: 10, gaspFrom: 4, petals: [0xe882aa, 0xfaf0e1, 0xf07828],
+};
+
+// The atrium walk's carpet fitter and his bulge (deck 7's play-test, 4; src/world/fitter.js). His jump: `beside` px from it he
+// gathers, then `airMs` up `up` px; never with Bumbusik within `clear` px of it. The bulge `high` px, `half` px to each side; its
+// ripple `ripple` px high at `run` px/s, then `trembleMs` before it pops; `atHer` how often it makes for her, else `near` px or
+// more from where it was; rising `popMs`, under her within `under` px, run into within `meet`.
+export const FITTER = {
+    cell: [64, 32], line: 28, frames: { 'fitter-bulge': 14, 'fitter-ripple': 5 },
+    beside: 30, gatherMs: 417, airMs: 460, up: 18, clear: 44, scratchFps: 8,
+    high: 11, half: 19, ripple: 3, run: 260, trembleMs: 400, atHer: 0.5, near: 80, popMs: 220, under: 18, meet: 14,
 };
 
 // Entourage's racing drone and vending machine (deck 7's play-test, 3; src/world/entourage.js). The drone: `near` px it flies

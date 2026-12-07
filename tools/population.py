@@ -572,8 +572,7 @@ PEOPLE = {
     # boat at 190 m, `riv_prom`, who ran off as she came, was taken out: the user, 2026-12-05, "Not needed".)
     "haz_jogger": dict(at=("prom", 150), who="jogger", face=1, walk=(116.5, 210.6, 2.2, "run"), end_ms=400,
                        touch=("scare", 14, 40, "jogger")),
-    # Deck 7's lobbies and atrium walk: the carpet fitter on the 7-8 flight's foot, a couple at the plaques.
-    "blk_fitter": dict(at=(7, 87.9), who="fitter", face=1, idle="work", until="region:4"),
+    # (Deck 7's carpet fitter, by the 7-8 flight's foot, is in QUEUES since the play-test: `haz_fitter_7`.)
     # (The couple at the plaques, `amb_couple_7_her` and `_him`, are `haz_plaques_7a` in QUEUES since row 89, 2026-12-05:
     # both walk the aft plaque wall since row 90, each a half of it.)
     # Region 3, the theatre (deck 6). The stage manager at the curtain; two dancers rehearsing on
@@ -785,7 +784,6 @@ PROPS = {
     # doorway is the last frame of the stand's own fall, src/world/quiet.js.)
     # What stands in the way on deck 7's flights up: the carpet's roll, the florist's flowers for
     # the wedding, the auction's crates and a canvas.
-    "prop_carpet": (7, 88.75, "carpet-end", 0, dict(until="region:4")),
     "prop_florist_1": (7, 78.4, "flower-vase", 0, dict(until="region:5")),
     "prop_florist_2": (7, 77.95, "rose-vase", 0, dict(until="region:5")),
     "prop_florist_3": (7, 77.45, "flower-vase", 0, dict(until="region:5", flip=True)),
@@ -1550,6 +1548,12 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_florist_7": (7, 75.5 + 26 / 48, 80.95 - 26 / 48, 1.125, ["florist"],
                             {"browse": [[0, (80.95 - 75.5) * 48 - 52, 1.125, [0, (80.95 - 75.5) * 48 - 52]]], "look": 2600, "bounce": True,
                              "slide": 5.4, "dy": -1, "fed": "turn", "stop": 26, "florist": True, "until": "flag:catch"}),
+          # Deck 7's play-test, 4 (the user, 2026-12-07: GT): the carpet fitter after the bulge under his carpet, along the atrium
+          # walk, 1.5 m/s by his planted foot, 6.5 px a frame at 11 a second; a mover of his own (src/world/fitter.js). `clear`:
+          # metres the bulge never comes up at, the CARPET WORKS sign's.
+          "haz_fitter_7": (7, 86.6, 95.6, 1.5, ["fitter"],
+                           {"browse": [[0, 432, 1.5, [0, 432]]], "bounce": True, "slide": 6.5, "dy": -1, "fitter": True,
+                            "clear": [88.6, 90.85], "until": "flag:catch"}),
           "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "pass": True, "face": -1,
                                                                      "idle": "play", "fed": "turn", "dy": -2}),
           # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,
