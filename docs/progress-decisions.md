@@ -6889,7 +6889,7 @@ approved together.
 ## Part 11's third round, step 1: the tools (2026-11-29)
 
 The user: "Let's start implementing the fill, applying the fill method." Built on branch `fill` (worktree
-`../mysterious_female-fill`); the round's state is kept in `docs/part-11-round-3-log.md`. Nothing in the game changed.
+`../mysterious_female-design`); the round's state is kept in `docs/part-11-round-3-log.md`. Nothing in the game changed.
 
 - **`tools/check_corridors.py` made the measure** (§7f's test 1): the walks' table, each thing's span by its kind. As
   first written it had four faults (`pair`, `ride`, `read`, `near`) and found 62 on the ship as built, kept in

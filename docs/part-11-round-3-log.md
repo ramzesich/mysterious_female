@@ -127,7 +127,7 @@ build, the play.
   a turning thing moved, not redrawn (22, the Library's step stool rolls); a start place by a new walker's beat.
 - **Offered and not taken up:** the host walking a beat (39 as first proposed); `placeLevel`'s mix-up at deck 8 to
   10's atrium (a thing she can use there may pulse down to the balconies' 20%).
-- The worktree's game is served by `python tools/serve.py 8002` in `../mysterious_female-fill` (a background task of
+- The worktree's game is served by `python tools/serve.py 8002` in `../mysterious_female-design` (a background task of
   two hours at the most: say so when it stops).
 
 ## The user's corrections
@@ -288,7 +288,7 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 
 ## Set-up (step 0)
 
-- Branch `fill`, worktree `../mysterious_female-fill`, from `main` `e1655975` (fetched 2026-11-29: unchanged).
+- Branch `fill`, worktree `../mysterious_female-design`, from `main` `e1655975` (fetched 2026-11-29: unchanged).
 - Tests run with `TMP` and `TEMP` set to `%LOCALAPPDATA%\Temp\bumbusik-fill\tmp` (the pictures land in
   `bumbusik-playtest/` under it); every tool takes a free port of its own (`Browser`).
 - The pictures shown to the user are copied into `docs/part-11-round-3/`.
@@ -1220,7 +1220,7 @@ for the last three were refused at no cost: a style picture must fit inside the 
 - **L1, L2:** deck 5's lamp is `"cp_5_trunk": (5, 125, "inside", False, "trunk:midships")`; whether one trunk can
   carry a lamp on two decks is not looked at.
 - **The loads:** the forward and midship ways gain 49; the aft way 46, 45, 44, 43; the pills 48 and 47. None walked.
-- The worktree `../mysterious_female-fill` (branch `fill`) is merged to `main` with this hand-over; its test server
+- The worktree `../mysterious_female-design` (branch `fill`) is merged to `main` with this hand-over; its test server
   (port 8002) is the user's to start.
 
 ### Deck 4's fill: the build begun, the preview (2026-11-30, the Implementation session)
@@ -1442,7 +1442,7 @@ ways.
 
 ### The analysis of decks 4 and 5, and the fill for the whole ship (2026-11-30, the Design session; nothing built)
 
-**The user's order** is the first of today's words above. Worktree `../mysterious_female-fill`, branch `fill`,
+**The user's order** is the first of today's words above. Worktree `../mysterious_female-design`, branch `fill`,
 fast-forwarded to `main` `f997fa84` (the Implementation session's sixteen commits). **Nothing in the game was changed:**
 "We are working on the plan. Any change is part of the plan, you don't implement anything now" (correction 45). Spent:
 no generations (7,348 left by `get_balance`).
@@ -1604,7 +1604,7 @@ hidden and untouchable, screen by screen (`tools/walk.py strip` shoots only insi
 
 ### Deck 6 forward of the trunk: how it was missed, the plan for it, the routes checked (2026-12-02, the Design session; nothing built)
 
-**The ask** is the first of today's words to the Design session above. Worktree `../mysterious_female-fill`, branch
+**The ask** is the first of today's words to the Design session above. Worktree `../mysterious_female-design`, branch
 `fill`, fast-forwarded to `main` `a045d669`. **Nothing in the game was changed.** No generations spent (6,727.1 left by
 `get_balance`). Everything of it: `docs/part-11-round-3/deck6-forward/` (the scripts run from the repo; their pictures
 are beside them).
