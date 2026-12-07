@@ -400,6 +400,10 @@ CAST = {
     # assets/source/people/seller-raw/README.md): his walk (a full cycle) and his stop, the popsicle held out to
     # the guest, by hand as the usher's.
     "seller": ("", {"walk": 10, "hand": 3.3}, {}),
+    # Row 32, Magnum's cocktail waiter (2026-12-06: PixelLab a6a87604-ffda-48dd-aba5-22de97dd9e23, assets/source/people/
+    # magnums-raw/waiter/cut.py), by hand, in his own colours: his walk, his serve at a table, his head scratched as his
+    # tray flies off (set from one clock by src/world/cocktails.js, so that speed is only the sheet's).
+    "cocktailwaiter": ("", {"walk": 8, "serve": 8, "scratch": 10}, {"own_colours": True}),
     "walkher": ("", {"walk": 10, "bite": 6}, {}),
     "walkhim": ("", {"walk": 10, "bite": 6}, {}),
     "duster": ("", {"dust": 8, "shake": 6}, {}),

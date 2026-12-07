@@ -231,6 +231,11 @@ for i, name in enumerate(PROPS_5):
 # (Splash Academy's toy box seen from the side, the user's choice of four, 2026-11-27: a red painted chest, lid open,
 # `create_map_object` e1926736, 1 generation; the four in `toy-box-side/` of `tries/`. The sheet's was at three-quarters.)
 PIECES["toy-box"] = ("toy-box-chest", 0, None, {})
+# (Magnum's club armchair and marble cocktail table, made again bigger for sitters facing us, row 32, the user, 2026-12-06: B of
+# two, in their own colours; `magnums-group/README.md`. The old `marble-table` is deck 12's still.)
+PIECES["club-armchair"] = ("club-armchair", 0, None, {})
+PIECES["cocktail-table"] = ("cocktail-table", 0, None, {})
+OWN |= {"club-armchair", "cocktail-table"}
 TALL_2 = [
     "slot-side", "slot-pair", None, None, "arcade-cabinet", "claw-machine", "pinball", "foosball",
     "air-hockey", "atm", "easel-painting", "tv-console", "play-kitchen", "dancer-statue",
@@ -568,7 +573,7 @@ THEATRE = {"theatre-seat-side", "speaker-stack"} | {f"audience-{k}" for k in ran
 # "Let's make the props 8%"; the pianist is washed 20%, `WASH` in tools/build_pianist.py).
 MUTE_W8 = 0.08
 MAGNUMS = {"back-bar", "bar-counter", "chrome-stool", "marble-table", "leather-club-chair", "deco-lamp", "painting-sea",
-           "painting-flowers", "brass-ceiling-lamp"}
+           "painting-flowers", "brass-ceiling-lamp", "club-armchair", "cocktail-table"}
 
 
 def twins(pieces, name):

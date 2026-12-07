@@ -1750,8 +1750,13 @@ def build_objects():
     for m in (112.6, 113.6, 114.6):
         put(7, m, "chrome-stool-bg")
     for m, painting in ((121.2, "painting-sea-bg"), (125.6, "painting-flowers-bg")):
-        around(7, m, "marble-table-bg", "leather-club-chair-bg", "deco-lamp-bg")
-        put(7, m, painting, 52)
+        # (Made again for the sitters facing us, row 32, the user, 2026-12-06: a bigger chair and table; the three seats
+        # taken are the sitters' own pictures, each with its chair (`MAGNUMS_SITTERS` in tools/population.py), so only the
+        # forward table's aft chair is put; the lamp "in the middle of the table's surface", 5 px under the top's back
+        # edge; the paintings 8 px higher, clear of its shade.)
+        around(7, m, "cocktail-table-bg", "club-armchair-bg", sides=(False, m == 121.2))
+        put(7, m, "deco-lamp-bg", height("cocktail-table-bg") - 5)
+        put(7, m, painting, 60)
         put(7, m, "brass-ceiling-lamp-bg", DECK_PITCH - TILE - height("brass-ceiling-lamp-bg"))
     # (The decanter that stood on the floor at 128.6 m taken out, the user, 2026-12-05: "remove this huge bottle from the floor".)
     # The Art Gallery: white, paintings on the walls and on easels, benches, a dancer in marble,

@@ -8320,3 +8320,9 @@ the sitters inpainted into the chair (try A) with sip loops; the waiter a pro ch
 views; his walk and serve tried. Stopped by the user at two open questions (his tray over the sitters' heads; the
 glasses he carries): `docs/part-11-round-3-log.md`, "32 made over". Nothing placed yet; 104 generations.
 
+## 2026-12-07: row 32 built, Magnum's sitters and cocktail waiter (part 11, deck 7)
+
+Built and approved in the game: three sitters facing us in Magnum's new club chairs, and a cocktail waiter between the two
+tables, passable while he serves (washed 14%), else a bounce of his own (34): head on, his tray onto her head and the
+glasses smashed on the floor; from behind, the tray on the floor too; he scratches his head. The Queue's bounce is now a
+method (`bump`) a line can have its own of. `fallGag` takes `wordless`. `docs/part-11-round-3-log.md`, "32 made over".

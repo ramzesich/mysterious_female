@@ -4,7 +4,7 @@
 // tangerines, pickups, Bumbot's beats, switches, carts to push. The ship scene asks it what is at
 // her feet (E, ladders, the posts she climbs) and tells it what has happened (flags).
 
-import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES } from '../config.js';
+import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES, COCKTAILS } from '../config.js';
 import { parseLock } from '../progression.js';
 import { writeSave } from '../save.js';
 import { sfx } from '../sfx.js';
@@ -20,6 +20,7 @@ import { CrateBreak } from './crate.js';
 import { CatPhoto } from './catphoto.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
+import { Cocktails } from './cocktails.js';
 import { TechRound } from './tech.js';
 import { Sleeper } from './sleeper.js';
 import { DoorJet } from './doorjet.js';
@@ -1316,6 +1317,20 @@ export class World {
                 s.events.on('update', time => img.active && img.setFrame(Math.floor(time * M.fps / 1000) % M.n));
                 break;
             }
+            case 'sitters': {
+                // Magnum's three in the club chairs, facing us (row 32, tools/build_magnums.py): each one picture with their
+                // chair, behind the table beside it, sipping now and then on a clock of their own (`seats`: x, the sheet's
+                // row, the first sip's second, then every so many).
+                const sp = e.seats.map(([x, row]) => s.add.sprite(x, e.y, 'magnums-sitters', row * 8).setOrigin(0.5, 1).setDepth(D.decor + 0.099));
+                this.add(sp);
+                this.things.push({ ...e, items: sp });
+                s.events.on('update', time => e.seats.forEach(([, row, first, every], i) => {
+                    if (!sp[i].active) return;
+                    const t = time / 1000 - first, k = t < 0 ? 0 : Math.floor((t % every) * COCKTAILS.sipFps);
+                    sp[i].setFrame(row * 8 + (k < 8 ? k : 0));
+                }));
+                break;
+            }
             case 'solid': {
                 // Something standing in the way that she hops (a room-service cart).
                 const img = this.image(e.x, e.y, e.frame).setOrigin(0.5, 1).setDepth(depth - 0.01).setFlipX(!!e.flip);
@@ -1464,7 +1479,8 @@ export class World {
             }
             case 'queue':
                 // (`viking`: the Photo Studio's Viking, his own walker: src/world/viking.js.)
-                this.movers.push(e.viking ? new VikingRound(this, e) : new Queue(this, e));
+                // (`cocktails`: Magnum's waiter, his tray and its glasses: src/world/cocktails.js.)
+                this.movers.push(e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : new Queue(this, e));
                 break;
             case 'trays':
                 this.movers.push(new Trays(this, e));

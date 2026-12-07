@@ -294,6 +294,7 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | The crossing gulls | the finale | 22 | the parasol inside out, she drops; with one, it takes it | `gull`, `parasolShut` | `finale`, `mishaps.gulls` |
 | "Do Not Disturb" doors (`haz_dnd_*`) | 8 to 10 | 23 | hands over her eyes, she tiptoes off | `knock`, `door`, `oh`, `tiptoe` | `region4`, `pocket` |
 | The occupied balconies (`haz_sunbather`, `haz_breakfast`), seen from the rail since 2026-11-25: she goes back and the gag is hers on her own balcony | 8, 10 | 24 | as 23, to the partition | `hey`, `tiptoe` | `region7`, `mishaps.balcony` |
+| Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 34 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 
 ## 3. The decks, bow to stern
 
@@ -524,7 +525,9 @@ between two plaques of its half, their backs to us at each; walking, they bounce
 
 **Magnum's 110-130 (region 3).** `blk_magnums` at 110 (a "CLOSED" rope until region 3); `rdr_trunk_bliss` at
 118 (the trunk's deck 7 door); `amb_barman_mag`; `amb_pianist_mag`, the pianist and his grand piano one picture at 115.35 m (made again 2026-12-05,
-`PIANIST`, `tools/build_pianist.py`), his music within 12 m.
+`PIANIST`, `tools/build_pianist.py`), his music within 12 m. `amb_magnums_sitters`, a gentleman at the forward table (121.2) and a couple at the aft one
+(125.6), facing us; **`haz_cocktails_7`, the cocktail waiter** between them (row 32, 2026-12-07): serving, his back to us, passable; walking, a bounce (34),
+his tray onto her head (from behind, onto the floor) and the glasses smashed.
 
 **The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: a painting of a black cat on an
 easel, which she looks at twice if she stands still (a 1 s double-take, `quirk_cat_look`; no reward, no secret). `haz_painting` (part 11's item 10,

@@ -271,6 +271,11 @@ export class BootScene extends Phaser.Scene {
         // Magnum's pianist at his grand piano, his playing loop (tools/build_pianist.py).
         this.load.spritesheet('pianist', 'assets/ship/pianist.png', { frameWidth: 96, frameHeight: 64 });
         this.load.json('pianist-meta', 'assets/ship/pianist.json');
+        // Magnum's three sitters, and the waiter's tray and glasses in his gag (tools/build_magnums.py).
+        this.load.spritesheet('magnums-sitters', 'assets/ship/magnums/sitters.png', { frameWidth: 64, frameHeight: 64 });
+        this.load.spritesheet('magnums-smash', 'assets/ship/magnums/smash.png', { frameWidth: 48, frameHeight: 32 });
+        this.load.spritesheet('magnums-bits', 'assets/ship/magnums/bits.png', { frameWidth: 20, frameHeight: 20 });
+        this.load.json('magnums-meta', 'assets/ship/magnums/magnums.json');
         // The Art Gallery's painting and its two handlers (tools/build_painting.py).
         this.load.image('painting', 'assets/ship/painting.png');
         this.load.spritesheet('handlers', 'assets/ship/handlers.png', { frameWidth: 128, frameHeight: 80 });

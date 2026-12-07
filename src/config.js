@@ -748,6 +748,7 @@ export const MISHAPS = {
     dust: {},               // the Library's cleaner's dust (deck 6's fill, 60)
     hose: {},               // the deckhand's water on the promenade's planks (deck 6's fill, 75)
     cork: {},               // Magnum's champagne cork in the air (deck 7's fill, 88)
+    cocktails: {},          // Magnum's cocktail waiter run into (deck 7, row 32)
 };
 
 // The scenarios of a hit, numbered as in the plan's tables (§1.6). `word`: what she cries
@@ -847,6 +848,8 @@ export const MISHAP_SCENES = {
     '28': { word: 'bumped', react: 'reel', down: 'sit' },
     // Magnum's champagne cork on her (deck 7's fill, 88): "Bonk!", the built dizzy sit.
     '33': { word: 'bonk', react: 'reel', down: 'sit' },
+    // Magnum's cocktail waiter (row 32): the bounce, his tray and glasses off his hand (src/world/cocktails.js).
+    '34': { word: 'bumped', react: 'reel', down: 'sit', gag: 'cocktails' },
 };
 
 // Her gags with a thing (§1.6): whichever side it hit her on, she rides it off (the user,
@@ -944,6 +947,8 @@ export const GAGS = {
     trolleyTrip: { fall: 'gag-trolley-trip', at: -20, holdMs: 900, sounds: { 'gag-trolley-trip': { 1: 'trolleyRattle', 7: 'bellyFlop' } } },
     trolleyPush: { fall: 'gag-cart-push', her: 18, holdMs: 1000, sits: { 'gag-cart-push': [6, 2] }, sounds: { 'gag-cart-push': { 1: 'trolleyRattle', 7: 'thump' } } },
     trolleyBounce: { fall: 'gag-cart-bounce', her: 18, holdMs: 1200, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 1: 'trolleyRattle', 5: 'thump' } } },
+    // Magnum's cocktail waiter (34): the same bounce, held longer: the tray comes down on her head 0.78 s in.
+    cocktails: { fall: 'gag-cart-bounce', her: 18, wordless: true, holdMs: 1800, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
     // The towel stack (18): its own clips with her in them, played by the stack (`TowelStack.ride` in
     // src/world/movers.js, the ship scene's `thingGag`): buried, then her head up in a towel turban, a
     // towel swan on it; `holdMs` after, her checkpoint.
@@ -1212,6 +1217,21 @@ export const PERFUME = {
     fps: 8, periodMs: 2800, nearPx: 150, coverPx: 32, resumeMs: 1200, thick: [0.12, 0.75],
     clip: 'spray-jet', press: [3, 5], nozzle: [54, 19], face: [40, 14], at: [31, 22], radius: 28, streamMs: 180, lifeMs: 1500,
     tints: [0xfbd9e4, 0xf2b6c9, 0xffffff],
+};
+
+// Magnum's sitters and cocktail waiter (deck 7, row 32 made over; the user, 2026-12-06 and 07; src/world/cocktails.js, the
+// pictures tools/build_magnums.py). `sipFps`: a sip's eight frames. `washBy`: his wash while she can pass him, this many times his place's 8%. His gag, px and seconds as in the approved rough
+// (docs/part-11-round-3/deck7/r32_gag_rough.py, r32_gag_behind.py): `palm` [ahead of his middle, over the floor] the tray
+// leaves from; `head` [behind her middle, over her feet] where it lands on her, `landS` in, up to `trayTop` px over the
+// floor on the way; from behind, ahead of him on the floor (`ahead`, px from his middle), `aheadS` in, up to `aheadTop`, a
+// hop of `hopS`; the glasses down at `smashS`, a quarter turn each `quarterS`: head on, one `by.her` px behind her head
+// (30 in the rough: its pieces touched her hand) and one `by.him` px behind him (22: its pieces lay on his shoes); `tops`: how high, the red and the green.
+// `meet`: px from his middle to hers as she runs into him, at his tray (`front`) or his back, as the rough has them (a hop
+// over him keeps the line's own narrower reach). He scratches his head at `scratchFps`, from frame `scratchFrom` round and round.
+export const COCKTAILS = {
+    sipFps: 6, washBy: 1.75, meet: { front: 27, back: 22 }, palm: [13, 42], head: [20, 34], landS: 0.78, trayTop: 92, aheadS: 0.62, aheadTop: 76, hopS: 0.22,
+    smashS: 0.55, smashFps: 12, quarterS: 0.11, by: { her: 38, him: 34, tops: [74, 84] }, ahead: { tray: 56, red: 34, green: 80, tops: [70, 78] },
+    scratchFps: 10, scratchFrom: 4,
 };
 export const TARP = { fps: 10, flutters: 2, out: [5, 24], gagFps: 12, front: 17, hit: 3, lands: 9, stack: [102, 250, 44], lull: 0.3, full: 7, near: 900 };
 

@@ -1239,6 +1239,10 @@ DOORJETS = {"haz_doorjet_6": dict(deck=6, door=40.9, land=44.2)}
 # one generated picture of the two, his bench's first column at `m`, his playing loop; the old pianist and the piano
 # prop gone.
 PIANIST = dict(deck=7, m=115.35)
+# Magnum's three sitters in the club chairs, facing us (row 32; the user, 2026-12-06: "Two people on the right one, one
+# person of the left one"; tools/build_magnums.py): the table's m, which chair (-1 forward of it, 1 aft), the sheet's row,
+# and their sips: the first, then every so many seconds.
+MAGNUMS_SITTERS = dict(deck=7, seats=[(121.2, -1, 0, 0.5, 5.5), (125.6, -1, 1, 2.6, 4.2), (125.6, 1, 2, 4.4, 6.0)], off=29)
 CORKS = {"haz_cork_7": dict(deck=7, barman="amb_barman_mag", fore=111.2, aft=115.0, after="region:3")}
 # The Stardust balcony's stage tech on his ladder (row 93; the user, 2026-12-06: "an electrician on a ladder, fixing a
 # lamp above? Sparks flying down, and an electricity discharge from above shocks us. The discharge has to look a bit
@@ -1507,6 +1511,14 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_plaques_7a": (7, 97.75, 99.79, 0.3, ["plaqueman", "plaquewoman"],
                              {"browse": [[65.28, 97.92, 0.3, [65.28, 97.92]], [0, 32.64, 0.3, [0, 32.64]]], "look": 3000,
                               "bounce": True, "dy": -1, "startAt": [80, None]}),
+          # Row 32 made over (the user, 2026-12-06 and 07): Magnum's cocktail waiter, between the two round tables, at each
+          # his back to us setting a glass down (`serve`), 5 px aft of the table's middle (his tray clear of the sitters'
+          # heads: "he should be in front of them always"), out of her way; walking (0.85 m/s by his planted foot, 5.1 px a
+          # frame at 8 a second) he bounces her with a gag of his own (34, src/world/cocktails.js). A tangerine rolls past
+          # him: no `fed`, no eating clip.
+          "haz_cocktails_7": (7, 121.2 + 5 / 48, 125.6 + 5 / 48, 0.85, ["cocktailwaiter"],
+                              {"browse": [[0, 211.2, 0.85, [0, 211.2]]], "look": 2600, "lookClip": "serve", "bounce": True,
+                               "slide": 5.1, "dy": -1, "cocktails": True}),
           "haz_guitar_6": (6, 144.1458, 144.3458, 0, ["guitarist"], {"stand": True, "gaps": [0], "pass": True, "face": -1,
                                                                      "idle": "play", "fed": "turn", "dy": -2}),
           # (Deck 4's lady in her bathrobe, 130 m, on the lunch's way down the aft stairs: as deck 5's standing people,

@@ -15,4 +15,4 @@ the style image, 5 generations each:
 Approved with (the user): the old brass lamp kept, "Move it to stand in the middle of the table's surface" (its foot's
 lowest row on the table top's row 4 of 1 to 5; its top 58 px over the floor), and the two paintings over the tables hung
 8 px higher (60 px) so the shades clear them. Laid as `around()` lays them (a chair each side, the second mirrored).
-Not in the atlas or the map yet. Previews: `docs/part-11-round-3/deck7/r32_tries.py`, `r32_lamp.py`.
+In the atlas as `club-armchair` and `cocktail-table` (2026-12-07), in their own colours. Previews: `docs/part-11-round-3/deck7/r32_tries.py`, `r32_lamp.py`.

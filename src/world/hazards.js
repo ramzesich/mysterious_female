@@ -972,6 +972,12 @@ export class Queue {
         return slide ? (p.v * M / slide) / fps : 1;
     }
 
+    // She runs into one who bounces her: the passenger's bounce (10f). (A line of its own has its own: Magnum's waiter,
+    // src/world/cocktails.js.)
+    bump(p) {
+        return this.scene.scareContact(p.x, 'passenger', { vx: p.moving ?? 0, dir: p.dir });
+    }
+
     // In her way: she is held at their side (over their heads she is clear).
     hold(p, time) {
         const s = this.scene, her = s.player, d = this.def;
@@ -988,7 +994,7 @@ export class Queue {
                 if (d.bounce && time > (this.graceUntil ?? 0) && her.body.velocity.x * -dx > 0 && Math.abs(her.body.velocity.x) > 20
                     && time > (this.bouncedAt ?? 0)) {
                     this.bouncedAt = time + 1500;
-                    if (s.scareContact(p.x, 'passenger', { vx: p.moving ?? 0, dir: p.dir })) {
+                    if (this.bump(p)) {
                         this.showsMap(p);
                         return;
                     }

@@ -5694,7 +5694,8 @@ export class ShipScene extends Phaser.Scene {
         this.scareFrom = { x: p.x, y: p.y };
         sfx.scare();
         rumble('bump');
-        this.alert.setText(fright(g.word ?? sc.word)).setVisible(true);
+        // (`wordless`: no word over her, it would hide what comes down on her: Magnum's waiter's tray, 34.)
+        if (!g.wordless) this.alert.setText(fright(g.word ?? sc.word)).setVisible(true);
         this.script = null;
         ride?.hide?.();
         // (Set down by the thing in the clip's own facing: turned, the other way.)

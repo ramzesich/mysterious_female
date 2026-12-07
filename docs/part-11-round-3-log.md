@@ -2646,7 +2646,7 @@ the cloud behind Bumbusik as the dust's (a pink burst on gag 17 and its 1 px sit
 `region3.carton` (the tester held still in it: the carton's case), `region3`, `boot` pass; `check_sound` all within
 bounds; the measure counts her cloud (deck 7 forward: 7 hazards, the longest walk with nothing 17 m). "Yes, approved".
 
-### 32 made over: Magnum's sitters and waiter (2026-12-06, deck 7; IN PROGRESS)
+### 32 made over: Magnum's sitters and waiter (2026-12-06 and 07, deck 7)
 
 The footstool was never made. The user, explained the row: "No, we'll do something else: 1. Add people sitting (in
 portrait) on those chairs by the round tables. 2. Two people on the right one, one person of the left one. 3. A waiter
@@ -2674,3 +2674,28 @@ over the open floor; or **FU** each stop at the table's middle with the tray dra
 walk always shows two glasses, though after the forward table he should carry one and after the aft table none, and he
 never goes back to the bar. Nothing is in the game yet. 104 generations (4893 left). The next free letter is FV.
 
+**Taken up again and built (2026-12-07).** FT and FU mocked up (`deck7/r32_stops.py`): "FU looks more right to me. But the
+tray position has to be fixed, he should be in front of them always": each stop 5 px aft of the table's middle, all of
+him in front, his tray 2 px clear of both heads in every frame of their sips. "When he takes a glass off his tray, the
+glass's leg is still left on the tray": the two frames with the glass gone take the bare tray try B drew at the same place
+(`waiter/serve.py`). "Approved". The glasses he carries: "Just leave it as it is, looks good enough for me" (always two).
+
+The gag's rough (`deck7/r32_gag_rough.py`): "his sprite looks a little broken. Open it to me in Paint, 1x": **the user's own
+picture of him with his hand empty, `waiter/side-empty-by-hand.png`** (magenta empty). "Actually, let's generate him
+scratching his head, when the tray flies off his hand": two PixMiniMax tries from it (A the wrong arm, B), "Approved". "When
+we bounce him from behind, similar gag, just without a tray on her head. The tray just continues its trajectory and end on
+the floor, like the glasses" (`r32_gag_behind.py`): "Great! Approved". The glasses whole, with their legs, and a generated
+smash (`magnums-raw/smash/`, try A of two, its outlines off, red and green): "Approved".
+
+Built: `src/world/cocktails.js` (`Cocktails`, a Queue with its own `bump`; `COCKTAILS`, `GAGS.cocktails`, scenario **34**),
+`tools/build_magnums.py`, the waiter in the people sheet (`cocktailwaiter`, `magnums-raw/waiter/cut.py`), the pieces
+`club-armchair` and `cocktail-table` (the old `marble-table` is deck 12's still), the sitters (`MAGNUMS_SITTERS`), his round
+(`haz_cocktails_7`); all in their own colours (on the palette the gentleman went into his chair), the furniture and the
+sitters washed Magnum's 8%. Mine in the build, said to the user: no word over her in this gag (`wordless`: "Oops!" hid the
+tray and his head), she meets him 27 px from his middle at his tray and 22 at his back as in the roughs, the glasses a
+little farther out (off her hand, off his shoes), a new sound (`trayClang`). In the game: "Add a little wash to him when
+he's serving the tables and is passable": 14% of 8, 14, 20 and 26 shown (`r32_wash.py`), "Right"; "Approved".
+
+`region3.cocktails` (new), `region3`, `region2`, `mishaps`, `highlight`, `lang`, `boot`, `sound` pass; `check_sound` all within
+bounds; `check_overlaps` nothing (the lamps on their tables listed as meant); the measure: deck 7 forward 8 hazards, the
+longest walk with nothing 15 m (was 7, 17 m). 110 generations in all. The next free letter is FY.

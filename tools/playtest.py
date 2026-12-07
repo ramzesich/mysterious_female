@@ -3687,6 +3687,99 @@ def scenario_region3__painting(b):
     return ok
 
 
+def scenario_region3__cocktails(b):
+    """Magnum's sitters and cocktail waiter (row 32 made over, 2026-12-06 and 07): the three in their chairs, sipping; the
+    waiter walks in his colours in her way, serves with his back to us washed 14% and passable both ways; run into head
+    on, her bounce (34) with no word, both glasses smashed, the tray on her head, he scratching it; from behind, the tray on
+    the floor ahead of him; all put away at her checkpoint; a hop clears him; a tangerine goes by."""
+    S = "window.__ship"
+    b.open("?reset&play&at=cork7&tangerines=infinite", start=None)
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_cocktails_7')"
+    P = f"{Q}.people[0]"
+    st = lambda: json.loads(b.eval(f"JSON.stringify({Q}.state())"))  # noqa: E731
+    sit = f"{S}.world.things.find(t => t.id === 'amb_magnums_sitters').items"
+    b.teleport(exact_x(123.2), D7)
+    seen = set()
+    for _ in range(80):
+        wait(0.1)
+        seen |= {(i, f % 8 > 0) for i, f in enumerate(b.eval(f"{sit}.map(o => +o.frame.name)"))}
+    ok = check(all((i, v) in seen for i in range(3) for v in (True, False)), "the three sitters sip now and then", sorted(seen))
+
+    def held(at=123.4, d=1):
+        """He stands at `at`, facing `d` (aft 1), between his stops."""
+        b.eval(f"(p => {{ p.x = {exact_x(at)}; p.lookUntil = 0; p.waitUntil = 1e12; p.dir = {d}; }})({P})")
+
+    def ready():
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; {Q}.graceUntil = 0; {Q}.bouncedAt = 0")
+
+    # Serving: his back to us, out of her way, washed; she walks by, both ways.
+    for start, key, past in ((119.4, "right", "> %f" % exact_x(122.2)), (123.4, "left", "< %f" % exact_x(120.4))):
+        b.teleport(exact_x(start), D7)
+        wait(1.2)
+        got = wait_js(b, f"{P}.x < {exact_x(122)} && {P}.lookUntil > {S}.time.now + 1600 && {P}.lookUntil < {S}.time.now + 2200", 30)
+        clip = b.eval(f"{P}.sprite.anims.currentAnim?.key ?? ''")
+        ready()
+        b.key(key, True)
+        by = wait_js(b, f"{S}.player.x {past} || !!{S}.lastMishap", 3)
+        b.key(key, False)
+        ok &= check(got and clip.endswith("-serve") and by and b.eval(f"!{S}.lastMishap"), f"serving, she passes him ({key})", (got, clip, b.eval(f"{S}.lastMishap")))
+    wait_js(b, f"{P}.lookUntil > {S}.time.now && {P}.lookUntil < {S}.time.now + 1500", 30)
+    k = b.eval(f"{P}.washK")
+    ok &= check(abs(k - 0.14) < 0.002 and not st()["blocking"], "serving he is washed 14%", k)
+
+    # Run into, head on and from behind.
+    for d, front in ((1, False), (-1, True)):
+        held(123.4, d)
+        b.teleport(exact_x(121.6), D7)
+        wait(1.4)
+        ok &= check(st()["blocking"] and b.eval(f"({P}.washK ?? 0) < 0.001"), "between his stops he is in her way, in his colours", st())
+        ready()
+        b.key("right", True)
+        hit = wait_js(b, f"!!{Q}.gag", 3)
+        b.key("right", False)
+        word = b.eval(f"!!{S}.alert?.visible")
+        wait(1.3)
+        g = st()
+        h = b.eval(f"(h => h && [h.x, h.top])({S}.popups.herHead())")
+        name = "head on" if front else "from behind"
+        ok &= check(hit and g["gag"] and g["gag"]["front"] == front and g["gag"]["smashed"] == 2 and g["gag"]["landed"]
+                    and b.eval(f"{S}.lastMishap.id") == "34" and not word, f"run into {name}: 34, no word, both glasses smashed, the tray down", (hit, g, word))
+        t = g["gag"]["tray"] if g["gag"] else [0, 0]
+        on_head = bool(h) and abs(t[0] - h[0]) < 6 and abs(t[1] - h[1]) < 5
+        on_floor = abs(t[1] - D7) < 4 and (t[0] - g["x"]) * d > 40
+        ok &= check(on_head if front else on_floor, "the tray on her head" if front else "the tray on the floor ahead of him", (t, h, g["x"]))
+        fr = b.eval(f"{P}.meta.anims.scratch.includes(+{P}.sprite.frame.name)")
+        ok &= check(fr, "he scratches his head", st()["frame"])
+        back = wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom && !{Q}.gag", 8)
+        ok &= check(back, "at her checkpoint all of it is put away", st())
+
+    # A hop over him; a tangerine past him.
+    held(123.4, 1)
+    b.teleport(exact_x(121.0), D7)
+    wait(1.4)
+    ready()
+    b.key("right", True)
+    wait_js(b, f"{S}.player.x >= {exact_x(123.4) - 60}", 3)
+    b.key("space", True)
+    wait_js(b, f"{S}.player.x > {exact_x(124.4)} || !!{S}.lastMishap", 3)
+    b.key("space", False)
+    b.key("right", False)
+    ok &= check(b.eval(f"!{S}.lastMishap && {S}.player.x > {exact_x(124.4)}"), "a hop clears him", b.eval(f"{S}.lastMishap"))
+    held(122.6, 1)
+    b.teleport(exact_x(120.9), D7)
+    wait(0.8)
+    b.key("right", True)
+    wait(0.08)
+    b.key("right", False)
+    wait(0.3)
+    b.key("f", True)
+    wait(0.1)
+    b.key("f", False)
+    by = wait_js(b, f"{S}.loose.all.some(t => (t.img ?? t).x > {exact_x(124.5)})", 5)
+    ok &= check(by and b.eval(f"!{P}.eating && !({P}.turnedUntil > 0)"), "a tangerine goes past him")
+    return ok
+
+
 def scenario_region3__perfume(b):
     """Tradewinds' perfume tester (row 23, as the user settled it, 2026-12-06): out of her reach she sprays now and then,
     no hit; the spray comes back at her and its cloud covers her: standing beside her on either side, the dust's coughing fit (32); the carton

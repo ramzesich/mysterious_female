@@ -482,6 +482,8 @@ const ship = {
     crash: () => { noise(0.14, { hp: 1800, vol: 0.2 }); for (let i = 0; i < 6; i++) bell(r(1700, 3600), 0.12, 0.035, r(0, 0.26), [1, 2.3]); thud(170, 0.1, 0.1); },
     // Something soft going over: a cake, an ice cream cone.
     splat: () => { noise(0.16, { lo: [1500, 320], vol: 0.3, attack: 0.01 }); thud(120, 0.1, 0.14); bloop(r(240, 320), 0.05, 0.05); },
+    // A thin metal tray coming down flat (Magnum's waiter's, on her head or on the floor): a bright ring, wobbling out.
+    trayClang: () => { clank(760, 0.42, 0.12); [0.07, 0.13, 0.18].forEach((t, i) => clank(820 + i * 40, 0.08, 0.05 - i * 0.012, t)); },
     // A load on her tray swaying near to going over: two anxious little notes.
     wobble: () => { tone(520, 0.07, { type: 'sine', to: 470, vol: 0.06 }); tone(560, 0.08, { type: 'sine', to: 500, vol: 0.06, t: 0.1 }); },
     // A lever thrown.

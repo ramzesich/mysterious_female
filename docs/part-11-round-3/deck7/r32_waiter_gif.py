@@ -13,8 +13,9 @@ import r32_sip_gif as sg
 
 W = r.ROOT / "assets/source/people/magnums-raw/waiter/clips"
 WALK = [Image.open(W / "walk-a" / f"{i}.png").convert("RGBA") for i in range(1, 9)]
-SERVE = [Image.open(W / "serve-d" / f"{i}.png").convert("RGBA") for i in range(9)]
+SERVE = [Image.open(W.parent / "serve" / f"{i}.png").convert("RGBA") for i in range(6)]     # (waiter/serve.py: try D mended)
 V, FPS = 0.85, 8
+ASIDE = 5                          # px aft of each table's middle: his tray clear of the sitters' heads (FU, the user, 2026-12-07)
 T_WALK = (125.6 - 121.2) / V
 SERVE_S = 5 / FPS + 0.6 + 1.4
 LOOP = 2 * (SERVE_S + T_WALK)
@@ -23,7 +24,7 @@ LOOP = 2 * (SERVE_S + T_WALK)
 def serve(t):
     if t < 5 / FPS:
         return SERVE[int(t * FPS)]
-    return SERVE[4] if t < 5 / FPS + 0.6 else SERVE[8]
+    return SERVE[4] if t < 5 / FPS + 0.6 else SERVE[5]
 
 
 def waiter(t):
@@ -62,7 +63,7 @@ def main():
             f.alpha_composite(lamp, (r.x(m) - lamp.width // 2, r.FLOOR - table.height + 4 - lamp.height + 1))
         m, im, _ = waiter(t)
         bb = im.getbbox()
-        f.alpha_composite(im, (r.x(m) - 32, r.FLOOR - bb[3] + 1))     # (walkers 1 px lower than their sheet)
+        f.alpha_composite(im, (r.x(m) - 32 + ASIDE, r.FLOOR - bb[3] + 1))     # (walkers 1 px lower than their sheet)
         c = f.crop((r.x(119.0), 30, r.x(128.0), r.FLOOR + 6)).convert("RGB")
         frames.append(c.resize((c.width * 2, c.height * 2), Image.NEAREST))
     frames[0].save(r.HERE / "r32-waiter.gif", save_all=True, append_images=frames[1:], duration=100, loop=0)
