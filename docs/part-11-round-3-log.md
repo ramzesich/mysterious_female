@@ -63,7 +63,7 @@ with a screenshot, in their words; **one at a time, each shown and approved befo
 
 **The next step is 4, the tools and the mend, and the Implementation session builds it** (the user, 2026-11-30: "Implementation session is the one to build")**.** It starts from `docs/plan-the-rest.md` §7f ("The fill for the whole ship"), `docs/fill-method.md` and the last section of this file. **Nothing of the fill for the whole ship is in the game.**
 
-**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `fill`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). 83, the cafe's technician, BUILT and APPROVED; main's grip socks round merged in and 83 MERGED to `main` and pushed, `8ce44cb5`. 84, the jammed printer and his thump, BUILT and APPROVED. 85 and 86, the sleepwalker in his duvet and his cabin's alarm clock, BUILT and APPROVED (this file's last sections); 84, 85 and 86 MERGED to `main` and pushed, `ed740e1f`; 87, the robots and deck 6 done MERGED to `main` and pushed, `6f91223d` (2026-12-05) (2026-12-05, the user's word). Next: 87, the robot.**
+**Where step 5 stands (2026-12-02, night): D10 is planned and approved** (the Design session; the user: "Add the two faults to the plan as well. Approved."): `docs/plan-the-rest.md` §7f, "Deck 6 forward of the trunk, and the floors the walks missed", and this file's last section. **Deck 6's step is not closed: its forward part is to build**, two mends first (M1: deck 7's tag kids hit her through the floor on deck 6 at 41 to 45 m; M2: `loads.pills` does not wait for the cup and fails one run in four), then 80 to 87, the checkpoint L10 and the robot (its lane to 46 m, coming to her, bouncing her). Each new person by `docs/people-rules.md`, first as a rough moving; every new thing tried with a jump on the deck below. Documents only so far; committed on `design`. **Since then (the Implementation session, `fill-ship` fast-forwarded to `main` `254a60b4`): M1 BUILT and APPROVED in the game, merged; its kind found once more, deck 5's paper rounds through deck 4's ceiling, mended on the user's word and APPROVED, merged: this file's last section. M2 (the pills' test waits for the cup, and for the popcorn guests' next tip) DONE, committed on `fill-ship` only (the user: "No, record and commit only"). Then Bliss (80 out, her dance, the couple's dance), 81, the Photo Studio's Viking, and 82, the couple at the rail (made again, deck 5's standing people levelled with her), and L10, the checkpoint at the Internet Cafe (the white crew door, 72.86 m), BUILT and APPROVED (this file's last sections). 83, the cafe's technician, BUILT and APPROVED; main's grip socks round merged in and 83 MERGED to `main` and pushed, `8ce44cb5`. 84, the jammed printer and his thump, BUILT and APPROVED. 85 and 86, the sleepwalker in his duvet and his cabin's alarm clock, BUILT and APPROVED (this file's last sections); 84, 85 and 86 MERGED to `main` and pushed, `ed740e1f`; 87, the robots and deck 6 done MERGED to `main` and pushed, `6f91223d` (2026-12-05) (2026-12-05, the user's word). Next: 87, the robot.**
 
 **Where step 5 stands (2026-12-02, evening):** **deck 6 BUILT, merged; the user's twelve issues from their play being
 worked one at a time** (the section "Step 5: the user's issues from their play of deck 6", D1 to D12, each row's state
@@ -288,8 +288,8 @@ Each in their words, the thing it was made on, whether they said it holds elsewh
 
 ## Set-up (step 0)
 
-- Branch `fill`, worktree `../mysterious_female-design`, from `main` `e1655975` (fetched 2026-11-29: unchanged).
-- Tests run with `TMP` and `TEMP` set to `%LOCALAPPDATA%\Temp\bumbusik-fill\tmp` (the pictures land in
+- Branch `design`, worktree `../mysterious_female-design`, from `main` `e1655975` (fetched 2026-11-29: unchanged).
+- Tests run with `TMP` and `TEMP` set to `%LOCALAPPDATA%\Temp\bumbusik-design\tmp` (the pictures land in
   `bumbusik-playtest/` under it); every tool takes a free port of its own (`Browser`).
 - The pictures shown to the user are copied into `docs/part-11-round-3/`.
 
@@ -1220,7 +1220,7 @@ for the last three were refused at no cost: a style picture must fit inside the 
 - **L1, L2:** deck 5's lamp is `"cp_5_trunk": (5, 125, "inside", False, "trunk:midships")`; whether one trunk can
   carry a lamp on two decks is not looked at.
 - **The loads:** the forward and midship ways gain 49; the aft way 46, 45, 44, 43; the pills 48 and 47. None walked.
-- The worktree `../mysterious_female-design` (branch `fill`) is merged to `main` with this hand-over; its test server
+- The worktree `../mysterious_female-design` (branch `design`) is merged to `main` with this hand-over; its test server
   (port 8002) is the user's to start.
 
 ### Deck 4's fill: the build begun, the preview (2026-11-30, the Implementation session)
@@ -1442,7 +1442,7 @@ ways.
 
 ### The analysis of decks 4 and 5, and the fill for the whole ship (2026-11-30, the Design session; nothing built)
 
-**The user's order** is the first of today's words above. Worktree `../mysterious_female-design`, branch `fill`,
+**The user's order** is the first of today's words above. Worktree `../mysterious_female-design`, branch `design`,
 fast-forwarded to `main` `f997fa84` (the Implementation session's sixteen commits). **Nothing in the game was changed:**
 "We are working on the plan. Any change is part of the plan, you don't implement anything now" (correction 45). Spent:
 no generations (7,348 left by `get_balance`).
@@ -1523,7 +1523,7 @@ its steps, its three additions in parts 3, 5 and 7, its table's rows 27 to 40. E
 the outside routes (the promenade, the boat walkway, the balconies): the strips shoot only inside and the measure counts
 only inside; Champs and the atriums of decks 8 to 10 are in none of the measure's walks. Step 4 adds them.
 
-**The two branches.** This work is on `fill`, cut from `main` `f997fa84`. The Implementation session's `deck4` carries the layering check (seven commits, to `22f4732e`), not on `main` when this was written; I learned of it only after the plan was written. Both branches change this file, the plan and the method: whichever is merged second takes the other in. On `deck4` too the housekeeper is built twice. **Merged 2026-11-30 on the user's word ("Yes, bring the main up to date with everything"): `deck4` taken into `fill`, the three documents' conflicts resolved by keeping both sides, `main` fast-forwarded and pushed.**
+**The two branches.** This work is on `design`, cut from `main` `f997fa84`. The Implementation session's `deck4` carries the layering check (seven commits, to `22f4732e`), not on `main` when this was written; I learned of it only after the plan was written. Both branches change this file, the plan and the method: whichever is merged second takes the other in. On `deck4` too the housekeeper is built twice. **Merged 2026-11-30 on the user's word ("Yes, bring the main up to date with everything"): `deck4` taken into `design`, the three documents' conflicts resolved by keeping both sides, `main` fast-forwarded and pushed.**
 
 ### Step 4, the tools and the mend (2026-11-30)
 
@@ -1542,7 +1542,7 @@ only inside; Champs and the atriums of decks 8 to 10 are in none of the measure'
 ### The measure's new walks looked at, and the plan's update (2026-11-30, the Design session; nothing built)
 
 **The ask:** "The implementation session took the measurements. They are on the latest main. Inspect them and see if
-our latest plan needs any updating." `fill` fast-forwarded to `main` `b716daae`; the measure run again as built and
+our latest plan needs any updating." `design` fast-forwarded to `main` `b716daae`; the measure run again as built and
 with the plan; each of the five places then looked at in the game (the pictures below), since the numbers alone
 misled in three places.
 
@@ -1605,7 +1605,7 @@ hidden and untouchable, screen by screen (`tools/walk.py strip` shoots only insi
 ### Deck 6 forward of the trunk: how it was missed, the plan for it, the routes checked (2026-12-02, the Design session; nothing built)
 
 **The ask** is the first of today's words to the Design session above. Worktree `../mysterious_female-design`, branch
-`fill`, fast-forwarded to `main` `a045d669`. **Nothing in the game was changed.** No generations spent (6,727.1 left by
+`design`, fast-forwarded to `main` `a045d669`. **Nothing in the game was changed.** No generations spent (6,727.1 left by
 `get_balance`). Everything of it: `docs/part-11-round-3/deck6-forward/` (the scripts run from the repo; their pictures
 are beside them).
 

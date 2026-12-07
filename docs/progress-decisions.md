@@ -6888,7 +6888,7 @@ approved together.
 
 ## Part 11's third round, step 1: the tools (2026-11-29)
 
-The user: "Let's start implementing the fill, applying the fill method." Built on branch `fill` (worktree
+The user: "Let's start implementing the fill, applying the fill method." Built on branch `design` (worktree
 `../mysterious_female-design`); the round's state is kept in `docs/part-11-round-3-log.md`. Nothing in the game changed.
 
 - **`tools/check_corridors.py` made the measure** (§7f's test 1): the walks' table, each thing's span by its kind. As
@@ -6916,7 +6916,7 @@ The user: "Let's start implementing the fill, applying the fill method." Built o
 - **Tests:** `loads` (its three cases; seeds 1, 2, 7) passes; `tools/check_corridors.py` ends "NEW: 0". No other
   scenario was run: no game file changed. No generations.
 
-## The galley's floor, and the interact hint on the controller (2026-11-29, branch `fill`)
+## The galley's floor, and the interact hint on the controller (2026-11-29, branch `design`)
 
 Two faults outside part 11's round, found and mended while its tools were being built.
 
@@ -6941,7 +6941,7 @@ Two faults outside part 11's round, found and mended while its tools were being 
 - **Tests:** `rooms`, `intro`, `lang`, `gamepad`, `deck3`, `boot`, `region1` (and `.pass`), `region3` (its cases, the
   trap door's landing among them), `loads`, `finale` pass. No generations.
 
-## Part 11's third round, step 2: deck 5 filled (2026-11-29, branch `fill`; the user's "Approved" after three looks)
+## Part 11's third round, step 2: deck 5 filled (2026-11-29, branch `design`; the user's "Approved" after three looks)
 
 The state and every number are in `docs/part-11-round-3-log.md`; the user's ten corrections in its table, in their
 words. What was built: a guest's cabin bag between the cafe's tables (84.6 m; a hop), the photographer's flash at the atrium stairs' foot (88.4 to 90.2 m: a light grows at his camera's flash, she strikes her pose; nothing with a load; until region 3), deck 6's couple strolling on the atrium floor (93 to 97.5 m; until the lunch is delivered, then at their rail), the cleaner's wet floor (103.7 to 105.3 m: she turns round and mops it, it shines, it dries; run onto wet, a slip; until region 3), four passengers along Shore excursions' posters (111.8 to 123 m: at a picture their backs to us and out of her way, walking they bounce her; the man who stood at the desk among them), the lamp over the midships trunk's door (125.2 m, a checkpoint), a boy's remote-control car (127.6 to 132 m; a trip; her cry stands it 3 s), a wine delivery on a dolly by La Cucina's door (148.2 m; a hop), and pasta flamed in the waiter's pan at his cheese trolley (157.6 m, every 4 s; singed). The barrel moved to La Cucina's portico; the start place `atrium-floor`
