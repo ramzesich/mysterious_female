@@ -2801,6 +2801,11 @@ fixes").
 5. The easel (by the art auction's crates, `prop_auction_3` 104.6 m until region 4; the Art Gallery's are `easel-painting-bg`,
    `tools/build_ship_map.py` by line 1768): "hanging in the air with its back leg. There are three such paintings on deck 7.
    Let's fix and make three different versions."
+   **DONE, approved (2026-12-07):** a whale's tail under the moon (by the crates), a sea captain (the gallery, 132.4 m), the old sunset
+   in gold (147.4 m), every leg on the floor; the captain and the whale swapped by the user from my first places. **"Give these
+   props a bit of a background wash"** (the whale's easel and the crates): GY, 12%, of 12 and 20. `easel-whale`,
+   `easel-captain`, `easel-sunset` in `tools/build_ship_art.py`; `assets/source/things/tries/easels/` (20 generations). The fourth, the
+   old easel behind the cat, 140 m, is item 6's. **Next: 6.**
 6. The cat painting on its easel in the Art Gallery (`prop_cat_painting`, 140 m, drawn in code: `easel-cat` in
    `src/world/world.js`; another easel of the map's shows behind it): "this cat image has to be worked on".
 7. (The Arcade, 186 to 194 m: two arcade cabinets 187.4 and 193.8, the lamp's door 189.15, the claw machine 190.9, the pinball

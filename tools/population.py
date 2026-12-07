@@ -791,7 +791,8 @@ PROPS = {
     # and placed there"; try 1, its stencils drawn again by pixels and its glasses touched up by the user in Paint:
     # assets/source/things/tries/auction-crates/. Where the two code-drawn ones stood, 105.55 and 106.25 m.)
     "prop_auction_1": (7, 105.9, "@auction-crates", 0, dict(until="region:4")),
-    "prop_auction_3": (7, 104.6, "easel-painting", 0, dict(until="region:4")),
+    # (The easel and the crates washed 12%, the user, 2026-12-07: "Give these props a bit of a background wash", GY of 12 and 20.)
+    "prop_auction_3": (7, 104.6, "easel-whale-lt", 0, dict(until="region:4")),
     # The way home's block 3 (the user, 2026-12-03): deck 8's forward lobby aft of the stairs, in front of the lift and the
     # aft door: the evening's art auction being set up, a rope with its card, the gallery cart of paintings aft of the lift
     # (the user's choice of three generated looks, `assets/source/things/tries/auction/`; the code-drawn crates' orange

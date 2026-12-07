@@ -34,9 +34,10 @@ print(im.size, INK)
 OUT = HERE.parents[3] / "ship" / "auction-crates.png"
 hand = HERE / "crates-by-hand.png"
 if hand.exists():
-    h = Image.open(hand).convert("RGBA")
-    h.putdata([(0, 0, 0, 0) if p[:3] == (255, 0, 255) else p for p in h.getdata()])
-    h.save(OUT)
+    im = Image.open(hand).convert("RGBA")
+    im.putdata([(0, 0, 0, 0) if p[:3] == (255, 0, 255) else p for p in im.getdata()])
     print("from the user's crates-by-hand.png")
-else:
-    im.save(OUT)
+# (Washed 12% toward the corridor's wall, as `muted` in tools/build_ship_art.py does: the user, 2026-12-07.)
+WASH, WALL = 0.12, (0xE9, 0xDF, 0xCC)
+im.putdata([(*(round(c + (w - c) * WASH) for c, w in zip(p, WALL)), p[3]) if p[3] else p for p in im.getdata()])
+im.save(OUT)

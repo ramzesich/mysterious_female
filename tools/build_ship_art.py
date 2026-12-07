@@ -244,6 +244,12 @@ TALL_2 = [
 for i, name in enumerate(TALL_2):
     if name:
         PIECES[name] = ("tall-2", i, None, {})
+# (Deck 7's three easels, the user, 2026-12-07: the sheet's "is hanging in the air with its back leg ... make three different
+# versions": a whale's tail, a sea captain, the old sunset, every leg on the floor, in their own colours; edits of the sheet's
+# easel, `assets/source/things/tries/easels/`. The sheet's is still behind the gallery's cat, 140 m.)
+for _n in ("easel-whale", "easel-captain", "easel-sunset"):
+    PIECES[_n] = (_n, 0, None, {})
+    OWN.add(_n)
 PIECES["roulette"] = ("casino-drawn", 0, None, {})
 PIECES["blackjack"] = ("casino-drawn", 1, None, {})
 PIECES["balcony-front"] = ("casino-drawn", 2, None, {})

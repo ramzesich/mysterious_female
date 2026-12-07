@@ -1765,8 +1765,8 @@ def build_objects():
     # The Art Gallery: white, paintings on the walls and on easels, benches, a dancer in marble,
     # spotlights on a track.
     decor("gallery-doorway", "doorway", exact_x(130), exact_x(130), deck=7, text="Art Gallery")
-    for m in (132.4, 140.0, 147.4):
-        put(7, m, "easel-painting-bg")
+    for m, easel in ((132.4, "easel-captain-bg"), (140.0, "easel-painting-bg"), (147.4, "easel-sunset-bg")):
+        put(7, m, easel)
     for i, m in enumerate((134.2, 135.9, 137.6, 142.0, 143.7, 145.4)):
         put(7, m, ("painting-abstract-bg", "painting-blue-bg", "painting-harbour-bg", "painting-sea-bg",
                    "painting-flowers-bg", "painting-ship-bg")[i], 50)

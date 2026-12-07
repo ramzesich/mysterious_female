@@ -8536,3 +8536,10 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   marked built, with what differs from the plan. **The Medical Center is done**; merged to main on the user's word.
 - Open, not from this work (it fails the same on main before it): `balcony`'s "she hops the balcony railing and lands on the
   stage" expects her free, and landing there starts near-catch 3's scene.
+
+## 2026-12-07: deck 7's play-test, 5: the three easels (branch `fill-ship`)
+
+- The user: the easel "is hanging in the air with its back leg ... make three different versions". Three edits of the sheet's easel
+  with its middle post run to the floor: a whale's tail (104.6 m), a sea captain (132.4 m), the old sunset (147.4 m), in their own colours.
+- The auction's easel and crates washed 12% ("a bit of a background wash", GY of 12 and 20): `easel-whale-lt`, and the crates in
+  `assets/source/things/tries/auction-crates/mend.py` (the user's Paint file only read). 20 generations. `docs/part-11-round-3-log.md`.
