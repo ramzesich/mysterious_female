@@ -44,6 +44,9 @@ export class BootScene extends Phaser.Scene {
         this.load.spritesheet('cone-fall', 'assets/ship/cone-fall.png', { frameWidth: 26, frameHeight: 33 });
         this.load.json('cone-fall', 'assets/ship/cone-fall.json');
         this.load.image('load-wafer', 'assets/ship/cone-wafer.png');
+        // The holders of the bars of what melts, cools or sways in her hands (tools/build_bars.py).
+        for (const n of ['icecream', 'coffee', 'tea', 'cake']) this.load.image(`bar-${n}`, `assets/ship/bars/${n}.png`);
+        this.load.json('bars', 'assets/ship/bars/bars.json');
         this.load.image('auction-crates', 'assets/ship/auction-crates.png');   // (deck 7's auction crates: assets/source/things/tries/auction-crates/mend.py)   // (the galley's crate: assets/source/things/tries/crate-galley/make.py)
         // The funnel's top: the horn on its post, its cord, the engineer's toolbox (tools/build_funnel_top.py).
         for (const n of ['horn', 'cord-rope', 'cord-handle', 'toolbox', 'telescope']) this.load.image(`funnel-${n}`, `assets/ship/funnel-top/${n}.png`);

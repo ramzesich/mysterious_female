@@ -173,6 +173,10 @@ export const SHRUG = { fps: 14, againMs: 2500, flashMs: 600, glow: 0.55, signRea
 // let go in the red, or the bar full to the top): px of each section from the bottom up; the green starts at `good` of the bar, the red at `bad`.
 export const METER = { grey: 28, green: 6, red: 6, good: 28 / 40, bad: 34 / 40 };
 
+// The bars of what melts, cools or sways in her hands (src/loadbar.js): the middle of each one's height on the screen; what
+// fills a hot or a cold thing's, from cold to hot; the cake's, from about to fall to steady.
+export const BARS = { y: 452, heat: [0x4d9be6, 0x8fd3ff, 0xdff3ee, 0xfbe8a0, 0xf9c22b, 0xf79617, 0xe83b3b], cake: [0xe83b3b, 0xf79617, 0xf9c22b, 0x91db69, 0x1ebc73] };
+
 // The Great Outdoors' coffee station (src/world/coffee.js; the user, 2026-12-06): a full meter in `ms` of E held; under
 // `none` no cup, under `full` a cup not full (the grey), to `over` a full one (the green), past it (let go in the red, or the bar
 // full) the overflow. `taps`: px of the station's two urns' taps from its middle (its picture's columns 18.5 and 32.5 of 49);

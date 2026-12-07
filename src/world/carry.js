@@ -2,10 +2,10 @@
 // ladders, trunks, wall jumps, crawling, swimming or the dash: the scene and the verbs ask
 // `world.carry`), a low hop instead of a jump, and a bump from a hazard or a person spills it with a
 // clatter, never a scare: she fetches another where she got it, which always has more. Some loads
-// melt or cool (a meter on the HUD). E hands the thing over to whoever wants it.
+// melt or cool (a bar under her, src/loadbar.js). E hands the thing over to whoever wants it.
 // A fragile load (the wedding cake, region 9) has no clock: it sways. Every start, stop, turn and
 // landing sets it swaying more, standing or walking steadily lets it settle, and swayed too far it
-// goes over: the meter on the HUD is how steady it stands.
+// goes over: its bar is how steady it stands.
 
 import { sfx } from '../sfx.js';
 import { rumble } from '../rumble.js';
@@ -33,7 +33,7 @@ export const LOADS = {
     // narrower tray (`tray`, px; the user, 2026-11-23), the bouquet before her face, and round the screen the flowers
     // she sees the hallway through (`view`, the user's frame: `assets/source/things/delivery/`).
     vase: { thing: 'delivery-vase', tray: 18, view: 'flower-frame' },
-    // 2, the pot of tea (deck 10 midships): it cools as the coffee does, the HUD's meter orange to blue, steam from its
+    // 2, the pot of tea (deck 10 midships): it cools as the coffee does, steam from its
     // spout; a tray 22 px long and 3 tall (the user, 2026-11-23: "a bit thinner"); the pot drawn by hand
     // (`assets/source/things/delivery/draw_teapot.py`), its spout the way she faces.
     tea: { thing: 'delivery-teapot', tray: 22, ms: 45000, hot: true, spout: [9, 7] },

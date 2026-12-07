@@ -239,7 +239,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 ### 2.8 The HUD and the save
 
 The HUD: four card slots (lit when held); the tangerine count; the dash's countdown; the books'
-count; the carried thing with its meter (a melting cone, a cooling cup). (No key glyph: every hint
+count; the carried thing with its bar under her (a melting cone, a cooling cup or pot, the cake's balance). (No key glyph: every hint
 was taken out on 2026-11-14.) The save keeps: the cards, the verbs, the regions opened, each block lifted, each
 one-way door opened, each book (found, returned, read), each tangerine taken, each secret and quirk
 seen, each errand's state, each Bumbot beat done, the machine refilled, the kid's ally state, the old

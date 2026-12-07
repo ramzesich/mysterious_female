@@ -8,6 +8,7 @@ import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, HINT, BOOKS, DESK_THINGS, BE
 import { parseLock } from '../progression.js';
 import { writeSave } from '../save.js';
 import { sfx } from '../sfx.js';
+import { LoadBar } from '../loadbar.js';
 import { rumble, rumbleNow } from '../rumble.js';
 import { People } from './people.js';
 import { Carry, LOADS } from './carry.js';
@@ -3685,24 +3686,13 @@ export class World {
         }
     }
 
-    // What she carries, on the HUD, with how much of it is left (a melting cone, a cooling cup).
+    // How much is left of what she carries, where it runs out: a bar under her (src/loadbar.js).
     updateHud() {
-        if (!this.hudCarry) return;
-        const left = this.carryBox.left();
-        this.hudCarry.back.setVisible(left !== null);
-        this.hudCarry.bar.setVisible(left !== null);
-        // (A cone melts: blue, red when nearly gone. A cup or a pot of tea cools: orange while hot, blue when nearly cold.)
-        const hot = !!this.carry?.hot;
-        if (left !== null) this.hudCarry.bar.setSize(100 * left, 6).setFillStyle(hot ? (left > 0.35 ? 0xf79617 : 0x4d9be6) : left > 0.35 ? 0x8fd3ff : 0xe83b3b);
+        this.loadBar?.update(this.carry?.kind, this.carryBox.left());
     }
 
-    // What she carries and how much of it is left, a bar under the cards (the counts: src/hud.js).
     buildHud(layer) {
-        const s = this.scene;
-        const back = s.add.rectangle(24, 146, 104, 10, 0x1d2b53).setOrigin(0).setVisible(false);
-        const bar = s.add.rectangle(26, 148, 100, 6, 0x8fd3ff).setOrigin(0).setVisible(false);
-        this.hudCarry = { back, bar };
-        layer.add([back, bar]);
+        this.loadBar = new LoadBar(this.scene, layer);
         this.refresh();
     }
 }

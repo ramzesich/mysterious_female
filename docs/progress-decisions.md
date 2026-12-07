@@ -8547,3 +8547,12 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - **The ice cream shrank as she let go:** what she fills is drawn now as what she carries (`coneTexture` in src/world/carry.js).
 - Tests: the new `region6.meters`; boot, region6, region8, golden, deliveries, loads, eaters, highlight, lang, mishaps.gulls pass;
   `check_overlaps` lists nothing.
+
+## 2026-12-07: the bars of what she carries (branch `refine`)
+
+- The user: "I like neither their placement nor their look. Let's place those under the player (so that it usually be on the dim area
+  below). Let's enlarge them. Let's decorate them contextually". src/loadbar.js in place of the flat strip under the cards: the
+  user's A of three looks (`assets/source/hud/bars/README.md`, 108 generations), about two and a half times as wide.
+- The colours (the user): "Go hot to cold, when cooling down. Go cold to hot, when melting down"; the cake's, its balance, green to
+  red. "Their holders have to be mirrored": each runs out toward its frozen, melted or crumbling end. Approved.
+- Tests: the new `deliveries.bars`; those named in the commit pass.

@@ -5944,6 +5944,41 @@ def scenario_region6__meters(b):
     return ok
 
 
+def scenario_deliveries__bars(b):
+    """The bars of what melts, cools or sways in her hands (src/loadbar.js; the user, 2026-12-07): under her, each in its own
+    holder; a drink's colour from hot to cold, an ice cream's from cold to hot, the cake's from green to red; none for a load
+    that does not run out, nor for none."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    bar = f"{W}.loadBar"
+    ok = True
+    # (Red over blue: how warm a colour is. Green over red: how safe.)
+    warm = f"(t => (t >> 16) - (t & 255))({bar}.shown.tone)"
+    safe = f"(t => ((t >> 8) & 255) - (t >> 16))({bar}.shown.tone)"
+    for kind, name, ms, measure, way, what in (("cone", "icecream", 45000, warm, 1, "from cold to hot"), ("coffee", "coffee", 50000, warm, -1, "from hot to cold"),
+                                               ("tea", "tea", 45000, warm, -1, "from hot to cold"), ("cake", "cake", None, safe, -1, "from green to red")):
+        b.open(f"?reset&play&at=buffet&carry={kind}")
+        wait(0.5)
+        got = js(b, f"[{bar}.shown?.name, {bar}.holder.visible, {bar}.holder.x + {bar}.holder.displayWidth / 2, {bar}.holder.y, {bar}.holder.y + {bar}.holder.displayHeight]")
+        ok &= check(got[0] == name and got[1] and abs(got[2] - 480) <= 2 and got[3] > 360 and got[4] < 540, f"{kind}: its bar under her, in the dark of the deck below", got)
+        seen = []
+        for left in (0.98, 0.5, 0.06):
+            b.eval(f"{W}.carryBox.wobble = {1 - left}" if ms is None else f"{W}.carryBox.until = {S}.time.now + {left * ms}")
+            wait(0.03)
+            seen.append(js(b, measure))
+        ok &= check(way * seen[0] < way * seen[1] < way * seen[2], f"{kind}: its colour {what}", seen)
+    b.open("?reset&play&at=buffet&carry=lunch")
+    wait(0.5)
+    ok &= check(not js(b, f"{bar}.holder.visible") and not js(b, f"{bar}.fill.visible"), "a load that does not run out: no bar")
+    b.eval(f"{W}.carryBox.drop(); {W}.carryBox.take('cone')")
+    wait(0.1)
+    ok &= check(js(b, f"{bar}.holder.visible"), "a cone in her hands: its bar")
+    b.eval(f"{W}.carryBox.give()")
+    wait(0.1)
+    ok &= check(not js(b, f"{bar}.holder.visible"), "handed over: gone")
+    return ok
+
+
 def scenario_deliveries(b):
     """The deliveries (plan-the-rest §5 3.2). 1, the vase (deck 8 midships, the user, 2026-11-23): on its table by the aft
     lobby door from the start; E, in her hands on its narrow tray, the flower frame round the screen; gone at once in the

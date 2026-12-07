@@ -716,8 +716,13 @@ bottle alone in her hands) follow tray rules:
 hop instead of a jump**, and **a hit from a hazard or a person is a spill**: its things are set down on the floor
 by their height, and only a floor tray plays its gag as well (the user, 2026-11-19, 2026-11-23). She fetches
 another from the same place, which always has more. Some trays **melt or cool** (a
-meter on the HUD) so her fastest known route is the test. E hands the thing over. Her hands full show
+bar under her) so her fastest known route is the test. E hands the thing over. Her hands full show
 in her sprite.
+
+**The bar of what runs out (Decided, the user, 2026-12-07):** the ice cream's, the coffee's, the tea's and the wedding cake's
+(how steady it stands) is under her, in the dark of the deck below, in a holder made of the thing itself, whole at the right
+end, melted, frozen or crumbling at the left, where it runs out to. A drink's colour goes from hot to cold, the ice
+cream's from cold to hot, the cake's from green through yellow to red.
 
 **The HUD's utilities (Decided, the user, 2026-11-26):** the grip socks and the parasol show at the HUD's top right
 once hers, from the right in the order she gets them, each popping in as its close-up closes; their pictures are the
