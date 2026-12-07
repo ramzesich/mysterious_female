@@ -563,7 +563,7 @@ she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build
 
 **Tradewinds 172-186.** `tan_7_tradewinds` at 182.7 in a gift basket; `amb_shopper` at 173.8, between the jewellery counter (173.0) and the perfume display (174.6) at the shop's forward end, **`haz_perfume_7`, the perfume tester** (row 23, 2026-12-06): about every 3.7 s the bottle at arm's length, the spray back at her and a cloud over her 28 px each way; caught in it, the dust's coughing fit (32); while the carton rolls by she holds it and faces us tapping her foot, stopped in front of her it blocks her; **`haz_carton_7`**, the duty-free carton on its wheeled cart at 180.5 (row 31, 2026-12-06): every hop onto it rolls it 2.5 m the way of the hop, she held standing on it until it almost stops; the glass doors at 172 and 186 its only limits, where from its top E opens the door (laid out again for it: the counter 173.0, the perfume 174.6, the liquor 175.9, the shelves 177.3, the till 179.0, the sunglasses 181.6, the basket 182.7, the handbags 183.8, the chocolates 185.0).
 
-**The Arcade 186-194.** Decor (the claw machine); `amb_teen`; `cp_7_aft` at 189.15 (since 2026-11-26).
+**The Arcade 186-194.** Made over 2026-12-07 (`tools/build_arcade.py`): two cabinets (187.0, 187.95), the claw machine (190.9), a sunset on the wall; `amb_teen` at the first cabinet; `cp_7_aft` at 189.15 (since 2026-11-26).
 
 **The aft lobby 194-202.**
 

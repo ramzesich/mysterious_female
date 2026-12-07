@@ -16,4 +16,4 @@
 | `clips/oops-a` | her goggles up, turned to us | `b5e0b1bc-cc41-40dc-9d25-84786386b0aa` |
 | `clips/oops-b` | **used**: her goggles up, staring ahead | `c536c74d-ffc3-473d-b0fc-fc660cc0e107` |
 
-The cans, the neon tubes and the racing band are drawn by the build. 54 generations. `fetch1.py` downloads single pictures.
+The cans and the racing band are drawn by the build. 54 generations. `fetch1.py` downloads single pictures.

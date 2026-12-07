@@ -1097,7 +1097,7 @@ def build_objects():
     # (`auction7`: deck 7's midship lobby by the lift, the auction's crates and easel just forward of her, at the foot of
     # the flight up they block until region 4: the secrets' refinement 19, 2026-12-06. On foot she comes through Magnum's.)
     for name, deck, m in [("chips7", 7, 148.5), ("jet11", 11, 140.8), ("light6", 6, 241.5), ("popcorn6", 6, 228.7), ("popcorn7", 7, 200.0), ("lamp7", 7, 224.0), ("towels9", 9, 144.5),
-                          ("guitar6", 6, 138.9), ("auction7", 7, 109.0), ("entourage7", 7, 73.4), ("lobby7", 7, 74.6), ("carpet7", 7, 85.2)]:
+                          ("guitar6", 6, 138.9), ("auction7", 7, 109.0), ("entourage7", 7, 73.4), ("lobby7", 7, 74.6), ("carpet7", 7, 85.2), ("arcade7", 7, 190.1)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))
     # (Deck 6's fill, its play (2026-12-02): `fill6` at the midships trunk's door and its lamp (L3), walk aft through the
     # shop, the studio, the Windjammer, the gallery and the Library; `aisle6` in the theatre's foyer, walk aft down the
@@ -1803,14 +1803,16 @@ def build_objects():
     put(7, 182.7, "shop-basket-bg")
     put(7, 183.8, "handbag-shelf-bg")
     put(7, 185.0, "chocolates-bg")
-    # The Arcade: night blue, cabinets, a claw machine, pinball.
+    # The Arcade: night blue. Made over, 2026-12-07 (the user: "it looks awful and holds nothing of interest"; tools/build_arcade.py):
+    # two bright cabinets, `amb_teen` at the first, a claw machine, an eighties sunset on the wall; its old cabinets (one of them
+    # through the glass door) and the pinball out.
     decor("arcade-doorway", "doorway", exact_x(186), exact_x(186), deck=7, text="Arcade")
     # (The aft checkpoint's door stands at 189.15 m, a clear metre each side: its second cabinet out, the claw
     # machine and the rest a metre aft; plan-the-rest §7e.)
-    put(7, 187.4, "arcade-cabinet-bg")
-    put(7, 190.9, "claw-machine-bg")
-    put(7, 192.3, "pinball-bg")
-    put(7, 193.8, "arcade-cabinet-bg")
+    put(7, 191.65, "arcade-sunset", 68)
+    put(7, 187.0, "arcade-space")
+    put(7, 187.95, "arcade-race")
+    put(7, 190.9, "arcade-claw")
     # The Stardust Lounge's balcony: rows of red seats down to the railing over the stage.
     decor("balcony-doorway", "doorway", exact_x(202), exact_x(202), deck=7, text="Stardust Lounge Balcony")
     # (2026-12-05, the user: the lighting booth's door from the balcony's forward end (206.1 m, where no seat stood, k 2) to

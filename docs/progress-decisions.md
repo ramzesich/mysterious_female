@@ -8575,3 +8575,9 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - The colours (the user): "Go hot to cold, when cooling down. Go cold to hot, when melting down"; the cake's, its balance, green to
   red. "Their holders have to be mirrored": each runs out toward its frozen, melted or crumbling end. Approved.
 - Tests: the new `deliveries.bars`; those named in the commit pass.
+
+## 2026-12-07: deck 7's play-test, 7, the Arcade's makeover (branch `fill-ship`)
+
+- Two bright cabinets, the claw machine in pink, an eighties sunset on the wall (the user's HJ, made smaller), washed toward the room's
+  own wall (HN); the cabinet through the glass door, the other old one and the pinball out (`tools/build_arcade.py`, 34
+  generations). Entourage's two neon tubes out (the user). The VR kid and the claw machine are still to come.

@@ -662,7 +662,7 @@ PEOPLE = {
     "amb_player_lady": dict(at=(7, 157.29), who="roulettelady", face=1, layer="back"),
     "amb_player_cowboy": dict(at=(7, 162.4), who="cowboy", pose="back", layer="back"),
     "amb_shopper": dict(hear="♥", at=(7, 173.8), who="shopper", face=1, idle="idle", layer="back"),
-    "amb_teen": dict(at=(7, 187.39), who="teen", pose="back", layer="back"),
+    "amb_teen": dict(at=(7, 187.0), who="teen", pose="back", layer="back"),
     "amb_balcony_1": dict(at=(7, 219.4), who="aud_girl", face=1, layer="back"),
     "amb_balcony_2": dict(hear="♥", at=(7, 231.76), who="aud_granny", face=1, layer="back"),
     # Region 7 (Outside). The guest locked out on his own balcony, deck 10 aft (in his cabin once
