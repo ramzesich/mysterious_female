@@ -170,7 +170,9 @@ CAST = {
     "dancer_her": ("9baa6f8b-6aa3-40a8-907d-4d3daf0c6313", {"dance": 9, "idle": 4, "startle": 12}, {}),
     "dancer_him": ("319870d1-ce90-41d9-b074-5c8039a85f04", {"dance": 9, "idle": 4, "startle": 12}, {}),
     "croupier": ("935328d2-d98f-44de-889a-bf04e9e86b6d", {}, {}),
-    "cowboy": ("a381231b-4fde-43e6-b9fd-f90f6a6b51f0", {}, {}),
+    # (The angry poker player since 2026-12-07, row 50: his clips PixMiniMax from his own stills, assets/source/people/cowboy-raw/;
+    # in his own colours, the user: on the palette his hat went mint. Set from one clock by src/world/cards.js.)
+    "cowboy": ("a381231b-4fde-43e6-b9fd-f90f6a6b51f0", {"boil": 12, "slam": 14, "turn": 14, "low": 12, "high": 12, "sigh": 8}, {"own_colours": True}),
     # (Magnum's barman's champagne, row 88, the user, 2026-12-05: his cork's four clips, PixMiniMax from his own idle frame and
     # an edit of it with the bottle, cleaned by assets/source/people/barman-raw/cork/clean.py; set from one clock by
     # src/world/cork.js, so these speeds are only the sheet's.)

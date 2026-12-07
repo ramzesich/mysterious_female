@@ -3796,6 +3796,115 @@ def scenario_region3__cocktails(b):
     return ok
 
 
+def scenario_region3__cards(b):
+    """The casino's angry poker player (row 50 made over, 2026-12-07): as she comes he shakes, slams the table, his cards up
+    and down round him; out of their reach no hit; then a high card over her head standing, a low one onto her shins: thrown
+    down (37a), no word, the card on her legs, dropping off straight down, her own sit as deep as the others'; a hop clears a
+    low one; beside his outburst, 37a; lying cards are nothing; on her face, the groping (36); from behind, on her belly
+    (37b), the card dropping off too; all put away at her checkpoint."""
+    S = "window.__ship"
+    b.open("?reset&play&at=chips7", start=None)
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_cards_7')"
+    X0 = exact_x(162.4)
+    st = lambda: json.loads(b.eval(f"JSON.stringify({Q}.state())"))  # noqa: E731
+    hit = lambda: b.eval(f"{S}.lastMishap?.id ?? null")  # noqa: E731
+
+    def stand(x, hold=True):
+        """There, facing aft, between his rounds (`hold`: no round of his own)."""
+        wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom", 8)
+        b.teleport(x, D7)
+        b.eval(f"(m => {{ m.respawned(); m.coolUntil = {'1e12' if hold else '0'}; m.hitAt = -1e9; }})({Q}); {S}.lastMishap = null; {S}.safeUntil = 0; {S}.player.setFlipX(false)")
+        wait(0.6)
+
+    def begin(kind=None):
+        b.eval(f"(m => {{ m.start({S}.time.now); const c = m.choose; m.choose = t => {{ delete m.choose; c.call(m, t); if (m.r) m.r.kind = {json.dumps(kind)} ?? m.r.kind; }}; }})({Q})")
+
+    def card(dx, up, dir):
+        """A thrown card of his `dx` px from her, `up` px over the floor."""
+        b.eval(f"(m => {{ const p = {S}.player, c = m.card('throw', p.x + {dx}, p.y - {up}, {{ dir: {dir}, lane: {up}, x0: p.x + {dx}, y0: p.y - {up}, rate: 22, k0: 0 }}); }})({Q})")
+
+    # As she comes: the tell, the outburst, out of its reach.
+    stand(X0 - 290, hold=False)
+    b.key("right", True)
+    on = wait_js(b, f"{Q}.state().stage === 'boil'", 4)
+    gap = b.eval(f"{X0} - {S}.player.x")
+    wait(0.3)
+    b.key("right", False)
+    air = 0
+    for _ in range(40):
+        wait(0.05)
+        air = max(air, sum(c[0] == "spray" for c in st()["air"]))
+        if st()["n"]:
+            break
+    q = st()
+    ok = check(on and 150 < gap <= 200 and air == 13 and hit() is None, "as she comes he shakes, then 13 cards fly; stopped in time, none touches her", (gap, air, hit()))
+    ok &= check(q["stage"] == "turn" and q["dir"] == -1, "then he turns to her", q)
+    kinds = []
+    for _ in range(120):
+        wait(0.05)
+        q = st()
+        if q["kind"] and len(kinds) < q["n"]:
+            kinds.append(q["kind"])
+        if len(kinds) == 2 or q["stage"] is None:
+            break
+    ok &= check(sorted(kinds) == ["high", "low"], "the first two he throws are never the same", kinds)
+
+    # A high one over her head, standing; the low one after it on her shins.
+    stand(X0 - 170)
+    begin("high")
+    over = wait_js(b, f"{Q}.cards.some(c => c.kind === 'throw' && c.x < {S}.player.x - 12)", 6)
+    ok &= check(over and hit() is None, "standing, the high card passes over her head", (over, hit()))
+    got = wait_js(b, f"{S}.lastMishap?.id === '37a'", 4)
+    face = b.eval(f"(f => f && [f.part, f.seen])({Q}.face)")
+    ok &= check(got and face == ["legs", False] and not b.eval(f"!!{S}.alert?.visible"), "the low one on her shins: thrown down (37a), the card on her legs, no word", (hit(), face))
+    sat = wait_js(b, f"{Q}.state().pic?.[2] === 'her-dazed-sit-plain'", 3)
+    ok &= check(sat and st()["pic"][1] == D7 + 3, "she ends in her own sit, as deep as the others", st()["pic"])
+    wait(0.5)
+    x = st()["face"][0]
+    drop = wait_js(b, f"{Q}.state().face?.[2]", 2)
+    xs = []
+    for _ in range(9):
+        wait(0.06)
+        xs.append(st()["face"][:2])
+    ok &= check(drop and all(abs(q[0] - x) <= 1 for q in xs) and xs[-1][1] == D7 + 2, "the card falls straight down off her to the floor", (x, xs))
+    back = wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom && !{Q}.face && !{Q}.pic && !{Q}.cards.length", 8)
+    ok &= check(back, "at her checkpoint all of it is put away", st())
+
+    # A hop clears a low one.
+    stand(X0 - 170)
+    begin("low")
+    wait_js(b, f"{Q}.cards.some(c => c.kind === 'throw' && c.x < {S}.player.x + 45)", 6)
+    b.key("space", True)
+    by = wait_js(b, f"{Q}.cards.some(c => c.kind === 'throw' && c.x < {S}.player.x - 15)", 2)
+    b.key("space", False)
+    ok &= check(by and hit() is None, "a hop clears the low card", hit())
+
+    # Beside his outburst; then the cards lying about are nothing.
+    stand(X0 - 50)
+    begin()
+    got = wait_js(b, f"!!{S}.lastMishap", 3)
+    ok &= check(got and hit() == "37a", "beside his outburst she is thrown down", hit())
+    stand(X0 - 170)
+    b.eval(f"{Q}.burst({S}.time.now)")
+    lay = wait_js(b, f"{Q}.state().lying >= 12 && {Q}.state().air.length === 0", 4)
+    b.key("right", True)
+    past = wait_js(b, f"{S}.player.x > {X0 + 60} || !!{S}.lastMishap", 4)
+    b.key("right", False)
+    ok &= check(lay and past and hit() is None, "lying cards are nothing: she runs over them", hit())
+
+    # On her face: the groping. From behind: on her belly, and the card drops off her too.
+    stand(X0 - 170)
+    card(24, 49, -1)
+    got = wait_js(b, f"{S}.lastMishap?.id === '36' && {Q}.state().pic?.[2] === 'gag-card-grope'", 2)
+    ok &= check(got, "a card on her face: she gropes about (36)", (hit(), st()["pic"]))
+    stand(X0 - 170)
+    card(-24, 14, 1)
+    got = wait_js(b, f"{S}.lastMishap?.id === '37b' && {Q}.state().pic?.[2] === 'her-dazed-lie'", 3)
+    drop = wait_js(b, f"{Q}.state().face?.[2]", 3)
+    ok &= check(got and drop, "from behind: flat on her belly (37b), the card dropping off her", (hit(), st()["face"]))
+    return ok
+
+
 def scenario_region3__perfume(b):
     """Tradewinds' perfume tester (row 23, as the user settled it, 2026-12-06): out of her reach she sprays now and then,
     no hit; the spray comes back at her and its cloud covers her: standing beside her on either side, the dust's coughing fit (32); the carton

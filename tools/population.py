@@ -1245,6 +1245,9 @@ PIANIST = dict(deck=7, m=115.35)
 # person of the left one"; tools/build_magnums.py): the table's m, which chair (-1 forward of it, 1 aft), the sheet's row,
 # and their sips: the first, then every so many seconds.
 MAGNUMS_SITTERS = dict(deck=7, seats=[(121.2, -1, 0, 0.5, 5.5), (125.6, -1, 1, 2.6, 4.2), (125.6, 1, 2, 4.4, 6.0)], off=29)
+# The casino's angry poker player (row 50 made over, src/world/cards.js `CardSharp`, `CARDS` in src/config.js; the user,
+# 2026-12-07): who, and where his thrown cards come down forward and aft of him (aft, short of the chip machine's), m.
+CARDSHARPS = {"haz_cards_7": dict(deck=7, who="amb_player_cowboy", fore=157.0, aft=165.6)}
 CORKS = {"haz_cork_7": dict(deck=7, barman="amb_barman_mag", fore=111.2, aft=115.0, after="region:3")}
 # The Stardust balcony's stage tech on his ladder (row 93; the user, 2026-12-06: "an electrician on a ladder, fixing a
 # lamp above? Sparks flying down, and an electricity discharge from above shocks us. The discharge has to look a bit

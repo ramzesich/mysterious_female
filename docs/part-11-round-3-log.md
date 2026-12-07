@@ -2699,3 +2699,32 @@ he's serving the tables and is passable": 14% of 8, 14, 20 and 26 shown (`r32_wa
 `region3.cocktails` (new), `region3`, `region2`, `mishaps`, `highlight`, `lang`, `boot`, `sound` pass; `check_sound` all within
 bounds; `check_overlaps` nothing (the lamps on their tables listed as meant); the measure: deck 7 forward 8 hazards, the
 longest walk with nothing 15 m (was 7, 17 m). 110 generations in all. The next free letter is FY.
+
+### 50 made over: the angry poker player (2026-12-07, deck 7)
+
+Explained with its spot (`deck7/r50_spot.py`) and my doubt: the pit boss was the waiter's move again, the third walker in a
+row who bounces her. The user: "let's think what can go there instead of a walking pit boss. Maybe an angry poker player
+spraying his cards in all directions". Three offered (FY the poker player, throwing his cards low and high; FZ a money
+booth; GA the roulette's ball): "Let's try FY".
+
+A moving rough, no generations (`deck7/r50_rough.py`): "No, all of the flying cards are harmful" (the outburst's too, which I
+had harmless; it got its warning, 0.8 s of shaking and steam), "Approved". The art, 12 generations
+(`assets/source/people/cowboy-raw/`, `assets/source/her-mishaps/card-face/`; `deck7/r50_preview.py`), the cowboy in his own colours:
+"The only thing: when she is hit by his card explosion, she should be thrown to the floor right away": the built falls (the
+jogger's throw facing him, her trip and fall from behind). "Yes. But, once again, when she is sitting on her bottom, her
+ground level should match that in other cases": measured in the game beside the other sits (`deck7/r50_sits.py`), the throw
+handing over to her own dazed sit, 3 px down.
+
+In the game: "Make the card stick where it hit her, not always go to her face": her head, chest, skirt and legs found in
+every frame by rule (`tools/build_cards.py` `parts`); the groping (36) only with a thrown card on her face, else thrown down
+(mine, said to the user: groping with a card on her shin made no sense; so the groping is rare). "make the stuck card fall
+off from where it was stuck. Not go forward and then fall". "When she's struck from the back, the card doesn't fall off":
+it does now. "Approved".
+
+Mine in the build, said to the user: his round starts at 200 px, well in her picture (in the rough he burst out of it), so
+she must stop as he shakes; the first two cards are never the same kind; 4.5 s to get by him after. Nobody brings a load
+here; a tangerine is nothing to him (his back is turned, as before). Sounds: existing ones.
+
+`region3.cards` (new), `region3`, `mishaps`, `highlight`, `lang`, `boot`, `keeps`, `throw`, `sound` pass; `check_overlaps` nothing.
+The next free letter is GB. **Deck 7's step is done** (78, H, 88 to 93, 31, 23, 32, 50); P is the bow's, BY skipped, CK not
+built. Next: step 4, rows 51 and 52.

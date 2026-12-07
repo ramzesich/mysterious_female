@@ -432,6 +432,10 @@ HER_MISHAPS = {
         # it (PixMiniMax from her stand, `assets/source/people/tries-deck6/clips-clean/sneeze/`, its standing frames 0 to 13
         # only: the user, "Maybe she shouldn't sit after coughing ... just violently coughing and then respawning").
         "cough": [(f"cough/clip/{i}.png", "feet") for i in range(14)],
+        # The casino's poker player's card on her face (36, row 50, 2026-12-07): she gropes about blindly and sits down
+        # (PixMiniMax from her stand to her plain dazed sit, the card a magenta panel, taken out by card-face/cut.py: the
+        # game draws its own). On row 90 of its 96 px frames.
+        "card-grope": [(f"card-face/done-b/{i}.png", 90) for i in range(1, 21)],
     },
     "props": {"vacuum-": "robot-vacuum", "suitcase-": "suitcase-rolling"},
     # Moved sideways as another clip is, which it carries on from.
@@ -441,7 +445,7 @@ HER_MISHAPS = {
     # picture) on the cell's middle.
     # The cart's: its middle (8a, 8c), or 18 px behind hers (8b, 8d: her middle is column 86, room
     # kept for her falling back).
-    "middle": {"blast": 43, "cough": 42, "shock": 42, "shock-dazed": 42, "paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
+    "middle": {"card-grope": 48, "blast": 43, "cough": 42, "shock": 42, "shock-dazed": 42, "paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
                "cart-push": 68, "cart-bounce": 68,
                "tray-sit": 108, "trolley-trip": 96,
                # (Her middle is column 48, as in her dazed clip; the dog reaches to 105: the cell's

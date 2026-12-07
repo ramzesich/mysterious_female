@@ -279,6 +279,9 @@ export class BootScene extends Phaser.Scene {
         this.load.spritesheet('magnums-smash', 'assets/ship/magnums/smash.png', { frameWidth: 48, frameHeight: 32 });
         this.load.spritesheet('magnums-bits', 'assets/ship/magnums/bits.png', { frameWidth: 20, frameHeight: 20 });
         this.load.json('magnums-meta', 'assets/ship/magnums/magnums.json');
+        // The casino's poker player's cards (tools/build_cards.py).
+        this.load.spritesheet('cards', 'assets/ship/cards.png', { frameWidth: 9, frameHeight: 11 });
+        this.load.json('cards-meta', 'assets/ship/cards.json');
         // The Art Gallery's painting and its two handlers (tools/build_painting.py).
         this.load.image('painting', 'assets/ship/painting.png');
         this.load.spritesheet('handlers', 'assets/ship/handlers.png', { frameWidth: 128, frameHeight: 80 });
@@ -518,7 +521,7 @@ export class BootScene extends Phaser.Scene {
                                            ['cart-land-drape', 10, 0], ['cart-kick', 4, -1], ['cart-land-sit', 10, 0], ['cart-push', 10, 0], ['cart-bounce', 10, 0],
                                            ['tray-sit', 10, 0], ['trolley-trip', 10, 0],
                                            ['dog-lick', 8, 1], ['pillow-sit', 10, 0],
-                                           ['shock', 12, 0], ['shock-dazed', 8, -1], ['blast', 10, 0], ['cough', 9, 0]]) {
+                                           ['shock', 12, 0], ['shock-dazed', 8, -1], ['blast', 10, 0], ['cough', 9, 0], ['card-grope', 11, 0]]) {
             if (!gag.anims[name]) continue;
             // (The papers' first three frames quicker: the paper's push carried into the fall.)
             const fast = name.startsWith('paper-') ? 3 : 0;

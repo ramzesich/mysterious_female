@@ -8429,3 +8429,11 @@ Built and approved in the game: three sitters facing us in Magnum's new club cha
 tables, passable while he serves (washed 14%), else a bounce of his own (35): head on, his tray onto her head and the
 glasses smashed on the floor; from behind, the tray on the floor too; he scratches his head. The Queue's bounce is now a
 method (`bump`) a line can have its own of. `fallGag` takes `wordless`. `docs/part-11-round-3-log.md`, "32 made over".
+
+## 2026-12-07: row 50 made over, the casino's angry poker player (part 11, deck 7)
+
+Instead of the pit boss (a third walker in a row who bounces her), the cowboy at the card table loses his temper: he
+slams the table, his cards flying both ways, then throws up to three at her, low ones to hop and high ones to stay under.
+Every card in the air is a hit; it sticks where it hit her and drops off as she is down: on her face she gropes (36),
+anywhere else she is thrown to the floor (37a, 37b from behind). `src/world/cards.js`; 12 generations; approved.
+`docs/part-11-round-3-log.md`, "50 made over". Deck 7's step is done.

@@ -79,6 +79,9 @@ const PICK = {
     cork: () => '33',            // Magnum's champagne cork (deck 7's fill, 88)
     coffee: () => '34',          // the coffee station's overflow (deck 11, the user, 2026-12-06)
     cocktails: () => '35',       // Magnum's cocktail waiter (row 32)
+    // The casino's poker player (row 50): his thrown card, his outburst's.
+    card: f => f.front ? '36' : '37b',
+    cards: f => f.front ? '37a' : '37b',
     hose: () => '1',
     // Deck 4's housekeeper running (47), the jogger's rule without his apology: head on the spin, at her back the shove,
     // she into the housekeeper's back the bounce.

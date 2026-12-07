@@ -768,6 +768,8 @@ export const MISHAPS = {
     cork: {},               // Magnum's champagne cork in the air (deck 7's fill, 88)
     coffee: {},             // the Great Outdoors' coffee overflowing her cup (deck 11; the user, 2026-12-06)
     cocktails: {},          // Magnum's cocktail waiter run into (deck 7, row 32)
+    card: {},               // the casino's poker player's thrown card (deck 7, row 50)
+    cards: {},              // a card of his outburst's
 };
 
 // The scenarios of a hit, numbered as in the plan's tables (§1.6). `word`: what she cries
@@ -872,6 +874,11 @@ export const MISHAP_SCENES = {
     '34': { word: 'bonked', react: 'hit', gag: 'coffeeBurn' },
     // Magnum's cocktail waiter (row 32): the bounce, his tray and glasses off his hand (src/world/cocktails.js).
     '35': { word: 'bumped', react: 'reel', down: 'sit', gag: 'cocktails' },
+    // The casino's angry poker player (row 50; src/world/cards.js): a thrown card on her face, she gropes about and sits; a
+    // card of his outburst, facing him, thrown to the floor at once; either from behind her, flat on her belly.
+    '36': { word: 'bonked', react: 'reel', down: 'sit', gag: 'cardFace' },
+    '37a': { word: 'bonked', react: 'reel', down: 'sit', gag: 'cardsThrown' },
+    '37b': { word: 'bonked', react: 'stumble', down: 'belly', gag: 'cardsFlat' },
 };
 
 // Her gags with a thing (§1.6): whichever side it hit her on, she rides it off (the user,
@@ -970,6 +977,15 @@ export const GAGS = {
     trolleyPush: { fall: 'gag-cart-push', her: 18, holdMs: 1000, sits: { 'gag-cart-push': [6, 2] }, sounds: { 'gag-cart-push': { 1: 'trolleyRattle', 7: 'thump' } } },
     trolleyBounce: { fall: 'gag-cart-bounce', her: 18, holdMs: 1200, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 1: 'trolleyRattle', 5: 'thump' } } },
     // Magnum's cocktail waiter (35): the same bounce, held longer: the tray comes down on her head 0.78 s in.
+    // The casino's poker player (36, 37a, 37b; played by src/world/cards.js): her groping, then `sitMs` sat with the card on
+    // her face, it drops off, `dazedMs`; the jogger's throw, the same; her built fall. No word over her. **Every sit at the
+    // ground level of the others** (the user, 2026-12-07: "when she is sitting on her bottom, her ground level should match
+    // that in other cases"): her seat's row (the lowest 10 px wide) the first under the floor line, as the built sit's:
+    // the groping's on row 108 of 112 and the plain dazed sit's 81 of 84, 3 px; the throw (its skirt's
+    // last row a px over theirs, 5 px) then hands over to that same sit, `back` px behind where she stood.
+    cardFace: { holdMs: 200, sitMs: 900, dazedMs: 1300, wordless: true, sits: { 'gag-card-grope': [18, 3], 'her-dazed-sit-plain': [0, 3] }, sounds: { 'gag-card-grope': { 19: 'thump' } } },
+    cardsThrown: { holdMs: 200, sitMs: 900, dazedMs: 1300, back: 22, wordless: true, sits: { 'gags-jog-bowled': [5, 5], 'her-dazed-sit-plain': [0, 3] }, sounds: { 'gags-jog-bowled': { 4: 'thump' } } },
+    cardsFlat: { holdMs: 200, sitMs: 900, dazedMs: 2000, wordless: true, sounds: { 'her-tripfall': { 4: 'bellyFlop' } } },
     cocktails: { fall: 'gag-cart-bounce', her: 18, wordless: true, holdMs: 1800, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
     // The towel stack (18): its own clips with her in them, played by the stack (`TowelStack.ride` in
     // src/world/movers.js, the ship scene's `thingGag`): buried, then her head up in a towel turban, a
@@ -1258,6 +1274,23 @@ export const COCKTAILS = {
     scratchFps: 10, scratchFrom: 4,
 };
 export const TARP = { fps: 10, flutters: 2, out: [5, 24], gagFps: 12, front: 17, hit: 3, lands: 9, stack: [102, 250, 44], lull: 0.3, full: 7, near: 900 };
+
+// The casino's angry poker player (row 50; src/world/cards.js `CardSharp`). He loses as she comes within `near` px (not
+// nearer than `notNear`), or every `periodMs` with her standing about, `coolMs` after the last: `boilS` of shaking, the
+// slam at `slamFps` (the cards up at its frame `outFrame`), then up to `most` thrown cards, each wound up `windS` and
+// followed through `followS`, at `v` px/s, none at her nearer than `tooNear`. `throws`: the winding frames he holds, the
+// frame it goes at, his fist in the winding frames and where the card leaves (px in front of his middle, px over the floor:
+// the skin's, measured), the card's grip off his fist, its lane's height. `stick`: how far off the middle of her head, chest, skirt
+// or legs a card may stick (px along, px up and down). `spray`: how many, their spread (px/s apart), up.
+export const CARDS = {
+    near: 200, notNear: 90, tooNear: 50, coolMs: 3500, periodMs: 6000,
+    boilS: 0.8, slamFps: 14, outFrame: 3, turnFps: 14, windS: 0.67, followS: 0.53, most: 3, v: 130, lieS: 4.2, stick: [6, 7],
+    throws: {
+        low: { hold: [2, 3], last: 4, go: 5, fist: [[-9, 22], [-16, 24], [-20, 26], [-20, 27], [9, 14]], out: [19, 19], grip: [-3, 3], lane: 13 },
+        high: { hold: [1, 2], go: 4, fist: [[2, 40], [-22, 62], [-26, 59], [-29, 57]], out: [28, 50], grip: [-2, -4], lane: 76 },
+    },
+    spray: { n: 13, gap: 17, vy: [100, 250], up: 34, g: 420 },
+};
 
 export const CORK = {
     clips: [['cork-fetch', 12], ['cork-shake', 10], ['cork-pop', 12], ['cork-away', 10]],
