@@ -54,3 +54,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import epaulettes                      # (her navy epaulettes: tools/epaulettes.py)
+    epaulettes.scenes("assets/ship/coffee-burn.png")

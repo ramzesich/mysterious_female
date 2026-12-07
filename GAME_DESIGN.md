@@ -75,8 +75,8 @@ Reference photos never enter the repo.
   personnel and doing QA, which is a good source of in-jokes and quirks.
 - **Appearance:** Ukrainian, white skin. Dark straight hair, curled up at the ends, a little below
   shoulder length. Small earrings. No glasses.
-- **Outfit:** the women's uniform of cruise ship personnel: white short-sleeved blouse with shoulder
-  epaulettes, navy knee-length skirt, a small neck scarf, a name badge, dark flat shoes.
+- **Outfit:** the women's uniform of cruise ship personnel: white short-sleeved blouse with navy
+  epaulettes (navy on every sprite: Decided, the user, 2026-12-07), navy knee-length skirt, a small neck scarf, a name badge, dark flat shoes.
 - **Personality / quirks:** they feed idle animations, reactions, the scare moments, and jokes on
   board.
 

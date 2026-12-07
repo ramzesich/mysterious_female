@@ -109,6 +109,7 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
 | `docs/progress-decisions.md` | **The build's log**: every change or addition to the plan, with its reason |
 | `docs/build-plan.md`, `docs/plan-three-uses.md`, `docs/audit-2026-11-15.md`, `docs/plan-visual-fixes.md`, `docs/plan-fast-tests.md` | Older plans, all built: the step plan, the three uses of a tangerine (§1.6 the mishaps' table, §1.8 doors stop movers), the user's audit, the visual fixes, the stepped clock |
 | `tools/draw_regions.py` | The progression plan (§6.1) drawn on the ship; needs `tools/render_ship.py`'s picture |
+| `tools/epaulettes.py`, `assets/source/her/epaulettes/` | **Her navy epaulettes and the pink specks' cleanup** on every sheet of hers (the user, 2026-12-07): pixel edits by clip and frame, applied by each builder as it saves. A clip of hers made again or new needs its own (the README there): the build names those not found |
 | `tools/palettize.py` | Resurrect 64 (`assets/palette/`); `blouse_grey`, `water_blue` |
 | `tools/population.py` | **The plan's world as data** (rooms, checkpoints, tangerines on their `SEATS`, never bare furniture, pickups (`from`, `cover`), ledges `PLATFORMS`, beats, pushables, people and their `cycle`); `tools/build_world.py` turns it into `maps/world.json` (written by `build_ship_map.py`) |
 | `src/world/world.js`, `verbs.js` | The world in the game: builds `maps/world.json`, answers E and ladders; her verbs (crawl, glide, push; the socks' climbs are `balcony.js`) |

@@ -85,6 +85,7 @@ python tools/build_gags.py"""
 import json
 from pathlib import Path
 from PIL import Image
+import epaulettes
 from palettize import palettize, blouse_grey, water_blue
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -174,3 +175,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    epaulettes.apply("gags")                  # (her navy epaulettes, and the stray pink pixels gone)

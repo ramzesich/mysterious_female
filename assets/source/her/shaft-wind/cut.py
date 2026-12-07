@@ -21,6 +21,25 @@ TAKES = {"brace": ("brace-a", list(range(17)), 0), "back": ("back-a", list(range
 SP = np.array(Image.open(HERE.parents[1] / "shaft" / "spider" / "small.png").convert("RGBA"))
 SPIDER = np.unique(SP[SP[..., 3] > 0][:, :3], axis=0).astype(int)
 
+
+def strays(out, clip):
+    """A pink pixel or two by themselves, no skin beside them (the user, 2026-12-07: "there's a pink pixel in her hair"): in her hair
+    its shine, by her blouse its shade, on the spider its purple."""
+    is_ = lambda *hs: np.any([(out[..., :3] == rgb(h)).all(-1) for h in hs], axis=0) & (out[..., 3] > 0)
+    lab, k = ndimage.label(is_("f68181", "fca790", "fdcbb0"), np.ones((3, 3)))
+    pink, blouse = is_("f68181"), is_("7f708a", "9babb2", "ffffff")
+    purple = (out[..., 3] > 0) & (np.minimum(out[..., 0], out[..., 2]).astype(int) - out[..., 1] > 30)
+    for i in range(1, k + 1):
+        ys, xs = np.where(lab == i)
+        if len(ys) > 2 or ys.max() > 60 or not pink[ys, xs].all():
+            continue
+        y0, y1, x0, x1 = ys.min() - 1, ys.max() + 2, xs.min() - 1, xs.max() + 2
+        if purple[y0:y1, x0:x1].any():
+            out[ys, xs, :3] = rgb("98599d")
+        elif clip != "tangle":                  # (there, its others are her face's)
+            out[ys, xs, :3] = rgb("7f708a" if blouse[y0:y1, x0:x1].any() else "625565")
+
+
 if __name__ == "__main__":
     for clip, (take, order, ceiling) in TAKES.items():
         (HERE / clip).mkdir(exist_ok=True)
@@ -57,6 +76,7 @@ if __name__ == "__main__":
                         t = low - 2
                         out[t + gap:low + gap + 1, x] = out[t:low + 1, x].copy()
                         out[t:t + gap, x] = out[t, x]
+            strays(out, clip)
             Image.fromarray(out).save(HERE / clip / f"{n}.png")
             ys = np.where(her.any(1))[0]
             print(clip, n, "rows", ys.min(), ys.max(), "floor px", int(her[75].sum()))

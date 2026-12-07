@@ -39,72 +39,122 @@ POST_SET = (64, 120)           # the post's column and the floor's row in the po
 ROW = 16                       # cells in a row of the sheet
 
 # --- The grip socks on her feet, by rule ------------------------------------------------------------------------------
-NAVY = {(0x32, 0x33, 0x53), (0x62, 0x55, 0x65)}
-SHOE = (0x32, 0x33, 0x53)
+NAVY, LIT, GREY = (0x32, 0x33, 0x53), (0x48, 0x4a, 0x77), (0x62, 0x55, 0x65)      # a shoe's colours
 DARK = (0x2e, 0x22, 0x2f)
+DARKS = {(0x45, 0x29, 0x3f), (0x3e, 0x35, 0x46), (0x6b, 0x3e, 0x75), (0x6e, 0x27, 0x27), (0x7a, 0x30, 0x45)}
+WHITES = {(0xff, 0xff, 0xff), (0x9b, 0xab, 0xb2), (0xc7, 0xdc, 0xd0), (0x7f, 0x70, 0x8a)}
 SKIN = {(0xfd, 0xcb, 0xb0), (0xfc, 0xa7, 0x90), (0xf6, 0x81, 0x81), (0xe8, 0x3b, 0x3b)}
 PINK, SHADE, RIM, CUFF, DOT = (0xed, 0x80, 0x99), (0xcf, 0x65, 0x7f), (0xa2, 0x4b, 0x6f), (0xf9, 0xb4, 0xc4), (0xf4, 0xf4, 0xf4)
+FOUR = ((1, 0), (-1, 0), (0, 1), (0, -1))
+EIGHT = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
 
 
-def socked(cell):
-    """One picture of her in her shoes, in the grip socks instead. Her shoes are the small navy pieces at a leg's end:
-    with the shoe's own navy in them (the specks in her hair and by her eye are only its lighter grey), skin within 3 px,
-    and no more than 30 px (her skirt is one big navy piece). Pink, their dark outline a deeper pink, the outline under
-    them dotted white (the nubs), the ankle over them a lighter cuff."""
-    px = cell.load()
-    w, h = cell.size
-    seen, shoes = set(), []
-    for y in range(h):
-        for x in range(w):
-            if (x, y) in seen or px[x, y][3] == 0 or px[x, y][:3] not in NAVY:
+def blocks(pts, k):
+    """Of these px, those in some k x k square of them: what is at least that thick."""
+    out = set()
+    for x, y in pts:
+        sq = [(x + a, y + b) for a in range(k) for b in range(k)]
+        if all(p in pts for p in sq):
+            out.update(sq)
+    return out
+
+
+def lumps(pts):
+    """These px in their joined pieces."""
+    left, out = set(pts), []
+    while left:
+        s = left.pop()
+        comp, q = {s}, deque([s])
+        while q:
+            x, y = q.popleft()
+            for a, b in EIGHT:
+                p = (x + a, y + b)
+                if p in left:
+                    left.remove(p)
+                    comp.add(p)
+                    q.append(p)
+        out.append(comp)
+    return out
+
+
+def shoes(P, run=False, joined=False):
+    """Her shoes in one picture (`P`: each px's colour), each a set of px: the small navy pieces by a leg's end, her lowest
+    rows only (higher for a foot kicked up in her run). `joined`: a frame whose kicked foot is drawn touching her skirt."""
+    xs, ys = [x for x, _ in P], [y for _, y in P]
+    bot, tall, wide = max(ys), max(ys) - min(ys), max(xs) - min(xs)
+    up, lying = tall >= 44, wide > tall * 1.25
+    top = bot - 28 if run else min(ys) if lying else bot - (14 if up else 9)       # no shoe starts over this row
+    # (Her epaulettes are the shoes' lit navy: that one counts in her lowest rows only.)
+    navy = {p for p, c in P.items() if c in (NAVY, GREY) or (c == LIT and p[1] >= bot - 8)}
+    skirt = blocks(navy, 6)
+    found = []
+    for c in lumps(navy):
+        if len(c) > 40:
+            if not joined:
                 continue
-            comp, q = [], deque([(x, y)])
-            seen.add((x, y))
-            while q:
-                a, b = q.popleft()
-                comp.append((a, b))
-                for da in (-1, 0, 1):
-                    for db in (-1, 0, 1):
-                        c = (a + da, b + db)
-                        if 0 <= c[0] < w and 0 <= c[1] < h and c not in seen and px[c][3] and px[c][:3] in NAVY:
-                            seen.add(c)
-                            q.append(c)
-            if len(comp) <= 30:
-                shoes.append(comp)
+            away = {p: min(abs(p[0] - a) + abs(p[1] - b) for a, b in skirt) for p in c}
+            far = {p for p in c if all(abs(p[0] - a) > 1 or abs(p[1] - b) > 1 for a, b in skirt)}
+            found += [q for q in lumps(far) if 6 <= len(q) <= 30 and min(away[p] for p in q) >= 2 and max(away[p] for p in q) >= 7]
+            continue
+        if min(y for _, y in c) < top or len(c) > (40 if up else 30):
+            continue
+        cols = {P[p] for p in c}
+        if cols == {GREY} or (not up and NAVY not in cols):
+            continue
+        if any(P.get((x + a, y + b)) in SKIN for x, y in c for a in range(-3, 4) for b in range(-3, 4)):
+            found.append(c)
+    # The shoe's own dark parts: a dark piece two px thick that joins it, in her lowest rows.
+    thick = blocks(navy - skirt | {p for p, c in P.items() if (c == DARK and p not in skirt) or (c in DARKS and p[1] >= bot - 5)}, 2)
+    out = []
+    for c in found:
+        S, first = set(c), min(y for _, y in c)
+        for _ in range(4 if tall >= 36 else 0):
+            S |= {p for x, y in S for p in ((x + a, y + b) for a, b in EIGHT)
+                  if p in thick and (P[p] == DARK or P[p] in DARKS) and p[1] >= max(first - 1, bot - 6)}
+        first = min(y for _, y in S)
+        S |= {p for x, y in S for p in ((x + a, y + b) for a, b in EIGHT)
+              if p in P and (P[p] == DARK or (P[p] in DARKS | WHITES and p[1] >= first))}      # its outline, its glints
+        out.append(S)
+    return out
+
+
+def socked(cell, run=False, joined=False):
+    """One picture of her in her shoes, in the grip socks instead (made again 2026-12-07, the user: "Her socks are damaged":
+    bits of shoe were left, her skirt was tinted, and the soles' white dots, set in the outline, left it ragged). The sock
+    pink, its whole outline a deeper pink, the white nubs inside it along the sole, the ankle over it a lighter cuff."""
+    px = cell.load()
+    P = {(x, y): px[x, y][:3] for y in range(cell.height) for x in range(cell.width) if px[x, y][3]}
     out = cell.copy()
     o = out.load()
+    S = set().union(*shoes(P, run, joined)) if P else set()
 
-    def has(p, cols, r):
-        return any(0 <= p[0] + da < w and 0 <= p[1] + db < h and px[p[0] + da, p[1] + db][3] and px[p[0] + da, p[1] + db][:3] in cols
-                   for da in range(-r, r + 1) for db in range(-r, r + 1))
+    def edge(p):
+        return any((p[0] + a, p[1] + b) not in P for a, b in FOUR)
 
-    for comp in shoes:
-        S = set(comp)
-        if not any(px[p][:3] == SHOE for p in comp) or not any(has(p, SKIN, 3) for p in comp):
+    solid = blocks({p for p in S if P[p] == DARK}, 2)
+    col = {}
+    for p in S:
+        line = P[p] == DARK and (p not in solid or any((p[0] + a, p[1] + b) not in S for a, b in FOUR))
+        col[p] = RIM if edge(p) or line else SHADE if P[p] in DARKS or P[p] in (DARK, NAVY) else PINK
+    for x, y in [p for p in S if p[0] % 2 == 0 and col[p] != RIM]:
+        if col.get((x, y + 1)) == RIM and (x, y + 2) not in P:
+            col[x, y] = DOT
+    for p, c in col.items():
+        o[p] = c + (255,)
+    for x, y in S:
+        if P[x, y] == DARK and edge((x, y)):
             continue
-        for (a, b) in comp:
-            o[a, b] = (PINK if px[a, b][:3] != SHOE else SHADE) + (255,)
-        rim = set()
-        for (a, b) in comp:
-            for da in (-1, 0, 1):
-                for db in (-1, 0, 1):
-                    c = (a + da, b + db)
-                    if 0 <= c[0] < w and 0 <= c[1] < h and c not in S and px[c][3] and px[c][:3] == DARK:
-                        rim.add(c)
-        for (a, b) in rim:
-            o[a, b] = ((DOT if a % 2 == 0 else RIM) if (a, b - 1) in S else RIM) + (255,)
-        for (a, b) in comp:
-            for da in range(-2, 3):
-                for db in range(-2, 3):
-                    c = (a + da, b + db)
-                    if 0 <= c[0] < w and 0 <= c[1] < h and px[c][3] and px[c][:3] in SKIN and abs(da) + abs(db) <= 2:
-                        o[c] = CUFF + (255,)
+        for a, b in ((0, -1), (0, -2), (1, -1), (-1, -1), (1, 0), (-1, 0)):
+            p = (x + a, y + b)
+            if p in P and p not in S and P[p] in SKIN:
+                o[p] = CUFF + (255,)
     return out
 
 
 def feet_band(im, rows=6):
     """A generated frame whose socks came out dark (the crossing's clip): her feet are the lowest `rows` rows of her;
-    what is not skin there is the sock, pink by its lightness, its lowest pixels dotted white."""
+    what is not skin there is the sock, pink by its lightness, its lowest pixels dotted white. And a foot raised higher,
+    which came plum and black (2026-12-07): the small dark pieces in the rows over those."""
     bb = im.getbbox()
     if not bb:
         return im
@@ -118,22 +168,30 @@ def feet_band(im, rows=6):
             lum = (r * 3 + g * 6 + b) // 10
             under = y + 1 >= im.height or px[x, y + 1][3] == 0
             o[x, y] = ((DOT if x % 2 == 0 else RIM) if under else SHADE if lum < 70 else PINK) + (255,)
+    PLUM = {(0x83, 0x1c, 0x5d): SHADE, RIM: PINK, (0x75, 0x3c, 0x54): RIM, (0x7a, 0x30, 0x45): RIM, (0x45, 0x29, 0x3f): RIM,
+            (0x31, 0x36, 0x38): RIM, DARK: RIM, NAVY: RIM}
+    for c in lumps({(x, y) for y in range(bb[3] - 14, bb[3]) for x in range(bb[0], bb[2]) if px[x, y][3] and px[x, y][:3] in PLUM}):
+        cols = {px[p][:3] for p in c}
+        if len(c) <= 25 and cols & {(0x83, 0x1c, 0x5d), (0x7a, 0x30, 0x45), RIM} and min(y for _, y in c) >= bb[3] - 12:
+            for p in c:
+                if p[1] < bb[3] - rows:
+                    o[p] = PLUM[px[p][:3]] + (255,)
     return out
 
 
 def her_socks():
     cell = 84
     sh = Image.open(ROOT / "assets/sprites/her.png").convert("RGBA")
+    run = json.loads((ROOT / "assets/sprites/her.json").read_text(encoding="utf8"))["frames"]["run"]
     out = sh.copy()
     n = 0
-    for cy in range(0, sh.height, cell):
-        for cx in range(0, sh.width, cell):
-            c = sh.crop((cx, cy, cx + cell, cy + cell))
-            if c.getbbox():
-                s = socked(c)
-                if s.tobytes() != c.tobytes():
-                    n += 1
-                out.paste(s, (cx, cy))
+    for i in range((sh.width // cell) * (sh.height // cell)):
+        cx, cy = i % (sh.width // cell) * cell, i // (sh.width // cell) * cell
+        c = sh.crop((cx, cy, cx + cell, cy + cell))
+        if c.getbbox():
+            s = socked(c, run=run <= i < run + 8, joined=i == run + 3)
+            n += s.tobytes() != c.tobytes()
+            out.paste(s, (cx, cy))
     out.save(ROOT / "assets/sprites/her-socks.png")
     return n
 
@@ -193,3 +251,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import epaulettes                      # (her navy epaulettes: tools/epaulettes.py)
+    epaulettes.scenes("assets/ship/balconies/moves.png")

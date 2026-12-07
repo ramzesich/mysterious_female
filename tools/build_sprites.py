@@ -13,6 +13,7 @@ from pathlib import Path
 
 from PIL import Image
 
+import epaulettes
 from palettize import palettize, paper_greys, hex_rgb, blouse_grey, water_blue
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -634,6 +635,7 @@ def build(spec):
     sheet.save(out / f"{spec['name']}.png")
     (out / f"{spec['name']}.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     print(f"wrote assets/sprites/{spec['name']}.png  ({len(cells)} frames of {cell}x{cell})")
+    epaulettes.apply(spec["name"])            # (her navy epaulettes, and the stray pink pixels gone)
 
 
 if __name__ == "__main__":

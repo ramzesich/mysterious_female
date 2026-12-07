@@ -30,6 +30,21 @@ rgb = lambda h: np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)])
 FROM = np.array([rgb(h) for v in TO.values() for h in v.split()])
 OUT = np.array([rgb(k) for k, v in TO.items() for _ in v.split()])
 
+
+def strays(out):
+    """A pink pixel or two by themselves, no skin beside them (the user, 2026-12-07: "there's a pink pixel in her hair"): in her hair
+    its shine, by her blouse its shade."""
+    is_ = lambda *hs: np.any([(out[..., :3] == rgb(h)).all(-1) for h in hs], axis=0) & (out[..., 3] > 0)
+    lab, k = ndimage.label(is_("f68181", "fca790", "fdcbb0"), np.ones((3, 3)))
+    pink, blouse = is_("f68181"), is_("7f708a", "9babb2", "ffffff")
+    for i in range(1, k + 1):
+        ys, xs = np.where(lab == i)
+        if len(ys) > 2 or ys.max() > 60 or not pink[ys, xs].all():
+            continue
+        y0, y1, x0, x1 = ys.min() - 1, ys.max() + 2, xs.min() - 1, xs.max() + 2
+        out[ys, xs, :3] = rgb("7f708a" if blouse[y0:y1, x0:x1].any() else "625565")
+
+
 # Her knees and shins came a row or two over the floor her hands and toes are on: brought down to it, these columns of each
 # frame (from, to), where they are within 2 px of it (a leg that is lifted stays up).
 SHINS = [(26, 49), (20, 54), (18, 54), (36, 51), (34, 48), (23, 55), (20, 56), (30, 52)]
@@ -60,4 +75,5 @@ for n, i in enumerate(ORDER):
             t = low - 2                 # (the outline and the row over it go down; the row above them fills in)
             out[t + gap:low + gap + 1, x] = out[t:low + 1, x].copy()
             out[t:t + gap, x] = out[t, x] if out[t, x, 3] else out[low, x]
+    strays(out)
     Image.fromarray(out).save(HERE / f"{n}.png")
