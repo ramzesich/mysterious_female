@@ -20,6 +20,9 @@ made.
   and its blue by 18), drops loose specks, puts her on the palette (her blouse's shade as in her sheets) and writes
   `assets/ship/shaft/slide.png` and `slide.json`.
 
+**Since 2026-12-07 the first and last pictures are her new crawl's first frame** (`../crawl-level/`), put in by
+`tools/build_shaft.py` as the game shows it at the lip and at the foot.
+
 Checked frame by frame, enlarged: she is whole in every frame, no green fringe, her size as in her sheet; she stays
 inside the slope's own lines; frame 0 is her crawl frame as the game shows it at the lip, frame 8 her crawl frame 4
 at the foot, where the game sets her down in that frame.

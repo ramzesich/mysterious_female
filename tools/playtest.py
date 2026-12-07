@@ -5421,6 +5421,65 @@ def enter_region8(b):
     b.eval("window.__ship.lockedUntil = 0; window.__ship.alert.setVisible(false)")
 
 
+def scenario_region4__crawl(b):
+    """Her crawl (made again, the user, 2026-12-07): its planted hands, knees and shoes on one floor line in every frame;
+    stopped, she brings the step to its end and rests on all fours; back down the shaft she stops short of the slope's
+    flange, and where the slide set her down she does not turn round; in the drop out of it the decks round her are dimmed
+    from the first moment, under her until she is through the ceiling, deck 9's balconies not drawn over her."""
+    import numpy as np
+    from PIL import Image
+    S = "window.__ship"
+    root = Path(__file__).resolve().parent.parent / "assets" / "sprites"
+    meta = json.loads((root / "her.json").read_text(encoding="utf-8"))
+    sheet, cell, cols = np.array(Image.open(root / "her.png").convert("RGBA"))[..., 3] > 0, meta["cell"], meta["cols"]
+    frames = [sheet[i // cols * cell:(i // cols + 1) * cell, i % cols * cell:(i % cols + 1) * cell] for i in meta["anims"]["crawl"]]
+    floor, tops = [int(f[-1].sum()) for f in frames], [int(np.nonzero(f.any(axis=1))[0].min()) for f in frames]
+    ok = check(min(floor) >= 25 and max(tops) - min(tops) <= 1, "hands, knees and shoes on the floor's line in every frame, her head level",
+               (floor, tops))
+    b.open("?reset&play&at=linen&did=bb4,cart_linen"); wait(0.8)
+    b.key("down", True); wait(0.3)
+    rests = []
+    for t, way in ((0.13, "left"), (0.18, "right"), (0.24, "left"), (0.3, "right"), (0.36, "left")):
+        b.key(way, True); wait(t); b.key(way, False); wait(0.35)
+        rests.append(b.eval(f"[{S}.player.anims.currentFrame.index, {S}.player.anims.isPlaying]"))
+    b.key("down", False)
+    ok &= check(all(r == [1, False] for r in rests), "stopped anywhere in her step, she rests on all fours", rests)
+    d = js(b, f"{S}.world.data.duct")
+    b.hold(["left"], 1.0); b.hold(["right"], 0.25); wait(0.2)
+    b.key("left", True); wait(0.05); b.key("space", True); wait(0.5); b.key("space", False); b.key("left", False); wait(0.6)
+    ok &= check(into_the_shaft(b, jump=False), "into the shaft", b.state())
+    b.key("left", True)
+    wait_js(b, f"{S}.mode === 'scripted'", 3)
+    b.key("left", False)
+    wait_js(b, f"{S}.mode === 'play'", 4)
+    x = b.state()["x"]
+    b.hold(["right"], 0.5)
+    ok &= check(b.state()["x"] == x and b.eval(f"{S}.player.flipX"), "at the slope's foot, →: she stays as she is, facing forward", (x, b.state()))
+    b.hold(["left"], 1.0)
+    b.hold(["right"], 2.0)
+    s = b.state()
+    ok &= check(d["slopeFoot"] - 37 <= s["x"] <= d["slopeFoot"] - 33 and not b.eval(f"{S}.player.flipX"), "back to it she stops short of the flange",
+                (s["x"], d["slopeFoot"]))
+    # The drop.
+    b.eval(f"{S}.spawnAt({{ x: {d['exitX'] + 60}, y: {d['lower']}, route: 'duct' }})"); wait(0.8)
+    b.key("left", True)
+    wait_js(b, f"{S}.mode === 'scripted'", 3)
+    b.key("left", False)
+    seen = []
+    while b.eval(f"{S}.mode") == "scripted" and len(seen) < 90:
+        seen.append(js(b, f"[{S}.player.y, {S}.deckDim.shown, {S}.deckDim.outer.depth < {S}.player.depth, "
+                          f"Math.max(...{S}.shellSlopes.filter(e => e.balcony && e.deck === 9).map(e => e.gfx.alpha))]"))
+        wait(1 / 60)
+    through = d["lower"] + 61
+    seen = seen[1:]
+    ok &= check(len(seen) > 15 and all(q[1] == 1 for q in seen), "dropping out, the decks round her dimmed all the way", seen[:2])
+    ok &= check(all(q[2] and q[3] == 0 for q in seen if q[0] < through - 20), "under her, and no balcony over her, until she is through the ceiling",
+                [q for q in seen if q[0] < through - 20 and not (q[2] and q[3] == 0)][:3])
+    wait(0.3)
+    ok &= check(js(b, f"[{S}.deckDim.outer.depth > {S}.player.depth, !!{S}.dimHeld, {S}.mode]") == [True, False, "play"], "and then as anywhere on the decks", b.state())
+    return ok
+
+
 def scenario_region5__balloons(b):
     """The party's balloons drifted across deck 8's corridor by its door (part 11's item 14): among them she wades at half
     her speed, the one beside her rolls aside, a hop onto them pops one and nothing happens to her; with every one popped
@@ -5462,6 +5521,13 @@ def scenario_region5__balloons(b):
     wait_js(b, f"{S}.mode === 'play' && !{S}.respawning", 6); wait(0.3)
     back = b.eval(f"{M}.balloons.filter(q => !q.popped && q.img.visible && q.img.x === q.x).length")
     ok &= check(back == n, "after a respawn every popped one lies where it lay at first", back)
+    # In the shaft over them, those in front of her are under its dark (the user, 2026-12-07); on deck 8 in front of her again.
+    d = js(b, f"{S}.world.data.duct")
+    deep = f"{M}.balloons.filter(q => q.front).map(q => Math.sign(q.img.depth - {S}.world.shaft.dark.depth))"
+    b.eval(f"{S}.spawnAt({{ x: {d['exitX'] + 330}, y: {d['lower']}, route: 'duct' }})"); wait(0.8)
+    ok &= check(set(js(b, deep)) == {-1}, "seen from the shaft, none over its dark", js(b, deep))
+    b.teleport(exact_x(69.0), D8, "inside"); wait(0.8)
+    ok &= check(js(b, f"{M}.balloons.filter(q => q.front).every(q => q.img.depth > {S}.player.depth)"), "on deck 8 in front of her again", js(b, deep))
     # After the catch: gone, and the walk home is not slowed.
     b.open("?reset&play&at=party8&did=catch")
     wait(0.5)

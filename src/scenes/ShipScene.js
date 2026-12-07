@@ -511,6 +511,12 @@ export class ShipScene extends Phaser.Scene {
         // (`dimOverride`: the intro brings the dark on with the opening of deck 3's side.)
         d.shown = this.dimOverride != null ? this.dimOverride : smooth ? approach(d.shown, on, dt * 6) : on;
         d.outer.setVisible(d.shown > 0).setAlpha(d.shown);
+        // (Dropping out of the shaft, under her until all of her is on deck 8: `world.shaftFalling`.)
+        const low = !!this.world?.shaftFalling?.();
+        if (low !== !!d.low) {
+            d.low = low;
+            for (const g of [d.outer, ...d.pieces.map(c => c.gfx)]) g.setDepth(low ? DEPTH.exterior + 0.111 : DEPTH.deckDim);
+        }
         for (const c of d.pieces) {
             // (Her head counts in the deck above only past its floor, not in the ceiling under it:
             // jumping on deck 4's climb shelf, her head touched the ceiling and deck 5's dim lifted
@@ -3409,6 +3415,8 @@ export class ShipScene extends Phaser.Scene {
         const rim = this.coldRim(dir, onFloor);
         if (rim === 'probe') return;
         if (rim) dir = 0;
+        // (The shaft, back at its slope's foot: `SHAFT.back`.)
+        if (dir > 0 && this.world.shaftEnd()) dir = body.velocity.x = 0;
         // On wet tiles without the grip socks (src/world/hazards.js) she slides on the way she came.
         const slipping = onFloor && !!this.slipDir;
         if (slipping) dir = this.slipDir;
@@ -4286,8 +4294,9 @@ export class ShipScene extends Phaser.Scene {
         const roomDeck = roomIn ? this.deckOfY(p.y) : null;
         // (Nor the paint over the wall at a deck's end, as the wall itself, `endCoverGfx`: the ship's red over the Medical
         // Center, which reaches past deck 3's corridor. 2026-12-07.)
+        const falling = this.world?.shaftFalling?.();
         for (const { deck, gfx, always, balcony, end } of this.shellSlopes) {
-            gfx.setAlpha((balcony && deck === roomDeck) || (end && roomIn) ? 0
+            gfx.setAlpha((balcony && (deck === roomDeck || falling)) || (end && roomIn) ? 0
                 : always ? 1 : Array.isArray(deck) ? Math.min(...deck.map(shown)) : shown(deck));
         }
         // (The deck she stands on, or last stood on while she is in the air or falling from a scare: gliding

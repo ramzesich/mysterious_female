@@ -1037,6 +1037,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
     shaft should obscure us, to give us a feeling that we are getting inside of it").
   - **The shaft is at its true place and length:** behind the wall a slope down into the slab between decks 9 and 8
     (her slide, one way), then forward for 2,200 px (about 25 s) to a grille at 66.2 m over deck 8's forward corridor.
+    Back at the slope's foot she stops inside the shaft, short of its flange. **Her crawl** (made again, Decided 2026-12-07)
+    has her hands, knees and shoes on one floor line; stopped, she ends her step and rests on all fours.
   - **The looks down are the ship itself, each one a landmark:** everything round the shaft is black; a cone of light
     under each grille shows deck 8 as it is there, each grille straight over a thing that says where she is, one to a
     place and well apart: the midship lift hall's DECK 8 plaque and lift (108.7 m), the midship stairs' exit sign and
@@ -1046,6 +1048,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   - **Nothing of Bumbot in the shaft** (the user: "Bumbot is long gone when we're crawling in the shaft").
   - **The last grille gives way under her**: a creak, and she drops out feet first where the shaft ends, into deck 8's
     forward corridor, past its lobby door, which then opens from inside for good (region 5). It hangs open after.
+    The shaft's dark gives way straight to the decks' dim (2026-12-07).
 - **Also here:** **the laundry chute** (a hatch in the linen room's wall, green): a slide down to the
   **laundry** on deck 4 (a crew room at 112 m: machines, carts, steam; its door opens onto deck 4's corridor).
   One-way, down. E at the hatch: she turns her back to us, crouches, pushes the flap in and slides in head first;

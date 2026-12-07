@@ -80,8 +80,24 @@ export const verbs = {
             // last set to stayed, a fraction of it if she had been slowing down: the crawl then played "very slow",
             // the user, 2026-11-24, after the shaft's slide and not every time.)
             p.anims.timeScale = 1;
-            if (Math.abs(vx) > 5) p.anims.play('her-crawl', true);
-            else { p.anims.play('her-crawl', true); p.anims.pause(); }
+            const A = p.anims, fr = this.anims.get('her-crawl').frames, on = A.currentAnim?.key === 'her-crawl';
+            let at = on ? Math.max(0, fr.indexOf(A.currentFrame)) : 0;
+            if (Math.abs(vx) > 5) {
+                this.crawlStepAt = null;
+                if (!on || !A.isPlaying) A.play({ key: 'her-crawl', startFrame: at });
+                return;
+            }
+            // (Stopped, she brings the step she is in to its end, the shorter way, and rests on all fours, its first frame:
+            // the user, 2026-12-07.)
+            const now = this.time.now, each = 1000 / VERBS.crawlFps;
+            if (!at) this.crawlStepAt = null;
+            else if (this.crawlStepAt == null) this.crawlStepAt = now + each;
+            else if (now >= this.crawlStepAt) {
+                at = at <= fr.length / 2 ? at - 1 : (at + 1) % fr.length;
+                this.crawlStepAt = now + each;
+            }
+            if (!on || A.isPlaying) A.play({ key: 'her-crawl', startFrame: at });
+            A.pause(fr[at]);
             return;
         }
         // Until her crawl is drawn: bent right down, as when she reaches for Bumbot.

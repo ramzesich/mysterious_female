@@ -974,6 +974,18 @@ export class World {
         return onFloor && Math.abs(p.x - cart.x) < 18 && Math.abs(p.y - (cart.y - cart.rim)) < 4 ? cart : null;
     }
 
+    // Whether she is dropping out of the shaft and not all of her is through deck 8's ceiling yet: the decks' dim is then under
+    // her, and the balconies over it are not drawn (they lit up over the dark, and over her head: the user, 2026-12-07).
+    shaftFalling() {
+        return !!this.shaft?.dropping && this.scene.player.y < this.data.duct.lower + PLAYER.height + 2;
+    }
+
+    // Whether she is as far back down the shaft's run as she goes (`SHAFT.back`).
+    shaftEnd() {
+        const s = this.scene, p = s.player, d = this.data.duct;
+        return s.route === 'duct' && p.y >= d.lower - 2 && p.x >= d.slopeFoot - SHAFT.back;
+    }
+
     updateDuct(input, time, dt) {
         const s = this.scene, p = s.player, d = this.data.duct, P = this.progress, sh = this.shaft;
         const inDuct = s.route === 'duct';
@@ -1154,6 +1166,11 @@ export class World {
         // open from the first moment and held so until she lands: by her height alone the cut-away would keep deck 9.)
         s.route = 'inside';
         s.viewDeck = s.viewOverride = d.dropDeck;
+        // (From the shaft's dark straight to the decks' dim, on at once under it: without, the decks round her shone until
+        // she landed. The user, 2026-12-07.)
+        s.dimHeld = true;
+        s.deckDim.shown = 1;
+        sh.dropping = true;
         const ceiling = d.lower + 2, crawlH = SHAFT.dropCrawlH, shift = SHAFT.dropShift;
         let upright = false;
         const t = { v: 0 };
@@ -1172,6 +1189,7 @@ export class World {
                 p.setPosition(x, y0 + dy + (upright ? shift : 0));
             } }).then(() => {
             s.viewOverride = null;
+            s.dimHeld = sh.dropping = false;
             if (!upright) { s.setCrawl(false); s.crawling = false; }
             p.body.enable = true;
             p.body.reset(x, d.dropY);

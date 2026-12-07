@@ -8575,3 +8575,21 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - The colours (the user): "Go hot to cold, when cooling down. Go cold to hot, when melting down"; the cake's, its balance, green to
   red. "Their holders have to be mirrored": each runs out toward its frozen, melted or crumbling end. Approved.
 - Tests: the new `deliveries.bars`; those named in the commit pass.
+
+## 2026-12-07: her crawl made again, and the shaft's faults (branch `refine`)
+
+- The user: "Let's generate a better crawling animation. Right now it is not leveled well". A new loop of 8
+  (`assets/source/her/crawl-level/README.md`, 16 generations): hands, knees and shoes on one floor line, 20 frames a second
+  for 11, the same speed along the floor. Stopped, she ends her step, the shorter way, and rests on all fours; the shaft's slide
+  begins and ends in its pose.
+- "Make her stop earlier, so that she wouldn't pop through the shaft": back at the slope's foot she stops 35 px short of it
+  (`SHAFT.back`); nearer, where the slide sets her down, she does not turn round.
+- "Fix this, but carefully. Check the overlays in all cases" (deck 8's balloons bright in the shaft's black): the dark is drawn
+  under her, so what a deck draws over her layer lay over it. The front balloons go under it while it is up (`Balloons`). The whole
+  shaft swept by pixels, every 30 px: nothing else was over it; the balloons checked from every deck, outside, in the outside view.
+- Found by that check, fixed on the user's word: in the drop out of the shaft deck 9's balconies lit up over the dark and her head,
+  and the decks shone until she landed. The decks' dim is on from the first moment (`dimHeld`), under her until she is through the
+  ceiling, the balconies not drawn till then (`shaftFalling`).
+- Left as they were: a few thin dark lines on deck 8's wall in the dark's quarter second of fading (its pieces' overlap).
+- Tests: the new `region4.crawl`, `region5.balloons` with the shaft; boot, linen, region4 to 7, region9, golden, highlight, mishaps
+  pass; `check_overlaps` and `check_layers` (decks 8 and 9) list nothing.

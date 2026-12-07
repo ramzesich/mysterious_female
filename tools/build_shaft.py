@@ -464,7 +464,7 @@ MOUTH_CUTS = {"mouth": ("open", (3, 22, 32, 69)), "cover": ("shut", (23, 24, 33,
 
 SLIDE = ROOT / "assets" / "source" / "her" / "shaft-slide"
 SLIDE_FPS = 12
-SLIDE_ENDS_ON = 4          # the frame of her crawl the clip's last picture was made from (its `end.png`)
+SLIDE_ENDS_ON = 0          # the frame of her crawl the clip begins and ends on
 
 
 def slide_frames():
@@ -503,6 +503,17 @@ def slide_frames():
         for x, y in her:
             op[x, y] = a[x, y] + (255,)
         frames.append(blouse_grey(palettize(out)))
+    # Its two ends are her crawl as the game shows it at the lip and at the foot (made again 2026-12-07; the clip's own
+    # were the old crawl's), her picture 2 px under her foot there (`PLAYER.sink` and `VERBS.crawlDrop`).
+    g = geometry()
+    her = Image.open(ROOT / "assets" / "sprites" / "her.png").convert("RGBA")
+    meta = json.loads((ROOT / "assets" / "sprites" / "her.json").read_text(encoding="utf-8"))
+    cell, i = meta["cell"], meta["anims"]["crawl"][SLIDE_ENDS_ON]
+    at = ((i % meta["cols"]) * cell, (i // meta["cols"]) * cell)
+    pose = her.crop((*at, at[0] + cell, at[1] + cell)).transpose(Image.FLIP_LEFT_RIGHT)
+    for k, x, y in ((0, g["slopeTop"] + 22, g["upper"]), (8, g["slopeFoot"] - 18, g["lower"])):
+        frames[k] = Image.new("RGBA", frames[k].size, (0, 0, 0, 0))
+        frames[k].alpha_composite(pose.crop((0, 40, cell, cell)), (x - cell // 2 - place["x"], y + 2 - cell + 40 - place["y"]))
     return frames, place
 
 

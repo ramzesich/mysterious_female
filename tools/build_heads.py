@@ -62,6 +62,8 @@ BY_HAND["her"].update({
     **{("call-loop", k): (50.0, 57.2, 47) for k in range(8)},
     **{("call-up", k): h for k, h in enumerate([(50.0, 57.2, 47), (49.2, 56.7, 47), (50.2, 55.8, 46), (50.2, 50.8, 41), (48.9, 43.6, 33), (47.7, 38.6, 28), (46.2, 35.0, 25), (46.1, 35.1, 25), (46.1, 35.1, 25)])},
 })
+# (Her crawl, made again 2026-12-07: by her hair's top and her fringe's edge, as the old one's estimates lay to them.)
+BY_HAND["her"].update({("crawl", k): (x - 7.7, y + 10.2, y) for k, (x, y) in enumerate([(71, 52), (70, 52), (70, 52), (70, 53), (70, 52), (71, 52), (72, 53), (72, 53)])})
 # The people estimated: those with a wish (a popup over them) whose top rows are not their head.
 PEOPLE_ESTIMATED = {"steward"}
 # Her upright frames (standing to her full height, 54 px or more: standing, running, in the air) by

@@ -180,7 +180,8 @@ HER = {
         "bow": [(f"bow/{i}.png", "feet") for i in range(8)],
         # On hands and knees (the duct, under a laundry line); pushing a cart, her walk with both
         # hands out; a camera raised to her eye, held (the game draws the camera): skeleton-v3.
-        "crawl": [(f"crawl/{i}.png", "feet") for i in range(8)],
+        # (Made again, the user, 2026-12-07, "not leveled well": hands, knees and shoes on one floor line; `crawl-level/README.md`.)
+        "crawl": [(f"crawl-level/{i}.png", 75) for i in range(8)],
         # (The push remade 2026-11-18, the user: "her legs do not move properly": PixMiniMax from her
         # push frame against the steward's trolley, the trolley taken out, two even steps whose planted
         # foot slides back about 3.6 px a frame (`push2/`, its README); her first, `push/`, kept.)

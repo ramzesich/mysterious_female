@@ -499,6 +499,9 @@ export const SWIM = {
 export const SHAFT = {
     dim: 1, roomDim: 0.88, cone: { top: 56, foot: 170, soft: 14 }, over: 40, fadeMs: 260, look: 42,
     reach: 22, lip: 22, land: 18, slideMs: 520, trap: 6, out: 22,
+    // Crawling back to the slope's foot she stops `back` px short of it, her reaching hand at its flange (the user, 2026-12-07:
+    // she "pop[ped] through the shaft"); nearer it, where the slide sets her down, she does not turn round.
+    back: 35,
     // The drop out of its far end (the user, 2026-11-24): she falls on hands and knees until her feet are `dropCrawlH`
     // px under the ceiling, then upright, her picture's middle kept (her feet `dropShift` px lower; her head then no
     // higher than the shaft's top, 36 px over its floor).
@@ -672,6 +675,7 @@ export const BALCONY = { reach: 22, stand: 11, drop: 5, front: 0.36, mountMs: 45
 
 export const VERBS = {
     crawlSpeed: 88,
+    crawlFps: 20,
     crawlHeight: 26,
     crawlDrop: 1,         // px her picture is drawn under her body on hands and knees (the user, 2026-11-26), `setCrawl`
     glideFall: 55,

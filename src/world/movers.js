@@ -3145,6 +3145,13 @@ export class Balloons {
             return;
         }
         for (const b of this.balloons) b.img.setVisible(!b.popped);
+        // (Those in front of her go under the shaft's dark while it is up: it is drawn under her, so they lay over it, bright
+        // in the black under the shaft, the user, 2026-12-07. Its party grille's cone shows them with the rest.)
+        const dark = this.world.shaft?.dark, under = !!dark?.visible;
+        if (under !== !!this.under) {
+            this.under = under;
+            for (const b of this.balloons) if (b.front) b.img.setDepth(under ? dark.depth - 0.001 : s.DEPTH.player + 0.04);
+        }
         const near = s.route === 'inside' && s.mode === 'play' && Math.abs(p.y - d.y) < 40;
         // (Wading only where one still lies: by a popped one she walks as anywhere, the user, 2026-11-28.)
         const inside = near && Math.abs(p.y - d.y) < 4
