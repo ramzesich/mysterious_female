@@ -96,7 +96,8 @@
   "court-shot": 634,
   "scope-look": 651,
   "bell-tap": 660,
-  "head-scratch": 668
+  "head-scratch": 668,
+  "lean-read": 676
  },
  "anims": {
   "stand": [
@@ -966,6 +967,16 @@
    673,
    674,
    675
+  ],
+  "lean-read": [
+   676,
+   677,
+   678,
+   679,
+   680,
+   681,
+   682,
+   683
   ]
  },
  "cols": 48

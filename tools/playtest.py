@@ -506,8 +506,27 @@ def scenario_deck3(b):
     ok &= check(wait_js(b, f"(s => s.mode === 'scripted' && s.player.texture.key === 'her' && {scratch})({S})", 3), "E at its eye chart: she looks at it, her hand at the back of her head", (chart, b.state(), b.eval(f"[{S}.player.texture.key, {S}.player.frame.name]")))
     ok &= check(wait_js(b, f"{S}.mode === 'play' && {S}.player.anims.currentAnim?.key === 'her-shrug'", 5), "then turns to us and shrugs, free")
     wait(1.2)
+    # Its scale: up onto it, the needle round from its rest (further with more tangerines), her lean in, down again.
+    scale = b.eval(f"(t => t.x)({S}.world.things.find(t => t.id === 'quirk_scale'))")
+    needle = f"{S}.world.story.swing.at"
+    hold_until(b, "left", lambda s: s["x"] <= scale + 14, 8)
+    wait(0.5)
+    held = b.state()["tangerines"]
+    rest, marks = b.eval(needle), []
+    for n in (0, 20):
+        b.eval(f"{S}.save.tangerines = {n}")
+        b.tap("e")
+        on = wait_js(b, f"{S}.world.story.onScale", 4)
+        read = wait_js(b, f"{S}.cache.json.get('her-meta').anims['lean-read'].includes(Number({S}.player.frame.name)) && Math.abs({S}.world.story.swing.v) < 12", 4)
+        marks.append((on and read, b.state()["y"] - D3, b.eval(needle)))
+        wait_js(b, f"{S}.mode === 'play'", 5)
+        wait(1.5)
+    b.eval(f"{S}.save.tangerines = {held}")
+    ok &= check(all(m[0] and m[1] == -4 for m in marks) and abs(rest + 135) < 1 and abs(b.eval(needle) + 135) < 3 and rest < marks[0][2] < marks[1][2],
+                "E at its scale: up onto it, the needle round, further with more tangerines, and back as she steps down", (rest, marks))
+    ok &= check(b.state()["y"] == D3 and route(b) == "medical", "and she is on the floor again, clear of the door", b.state())
     medical = b.eval(f"{S}.world.rooms.medical.door")
-    hold_until(b, "left", lambda s: s["x"] <= medical + 3, 6)
+    hold_until(b, "right", lambda s: s["x"] >= medical - 6, 6)
     b.tap("e")
     wait(1.0)
     ok &= check(route(b) == "inside" and b.state()["y"] == D3, "and E at its door again: back in the corridor", b.state())

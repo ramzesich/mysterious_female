@@ -950,6 +950,9 @@ QUIRKS = {
     "quirk_bell": ("medical", 282, "E", None, 0, dict(reach=22, gag="bell", frame="thing:desk-bell", up=33)),
     # Its eye chart (tools/draw_eye_chart.py): she looks at it, her back to us, scratches her head, turns to us and shrugs.
     "quirk_chart": ("medical", 330, "E", None, 0, dict(reach=12, gag="chart", frame="thing:eye-chart", up=53)),
+    # Its scale: she steps onto it, its needle swings round (further the more tangerines she carries: `MEDICAL.scale` in the
+    # config), she leans in to read it and steps down. (Its picture is cut from the room's, over itself, for the pulse.)
+    "quirk_scale": ("medical", 184, "E", None, 0, dict(reach=27, gag="scale", frame="thing:med-scale")),
 }
 # Trays to take: id: (deck or room, m or x, what, after, [(texture, dy)] shown there, when hers to take, until, options).
 # `lift`: it is one tray, gone from its place while she carries it (back as a fresh one if she spills it).

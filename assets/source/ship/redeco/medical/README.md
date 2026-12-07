@@ -33,3 +33,8 @@ used; s13 `b7ccd6ea`), cut out by `cut.py`; **the game's bell is the user's own 
 `assets/source/things/desk-bell-by-hand.png` (magenta empty), never written by a tool**; struck, its button a row down. Her
 hand on it: `assets/source/her/bell-tap/`. The handrail's bracket behind it taken out of the room (`steth/draw.py`; the user).
 
+## The eye chart and the scale (step 2; approved 2026-12-07)
+
+The chart is `tools/draw_eye_chart.py`'s (a list of rows). The scale's ragged edges are mended in the room (`steth/draw.py`) and it is
+cut out of it as a piece of its own (`scale/cut.py`: `assets/source/things/med-scale.png`), laid back over itself for the pulse.
+

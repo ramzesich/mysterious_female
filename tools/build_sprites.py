@@ -259,6 +259,8 @@ HER = {
         "bell-tap": [(f"bell-tap/{i}.png", "feet") for i in range(8)],
         # Her hand at the back of her head, at its eye chart (assets/source/her/head-scratch/README.md).
         "head-scratch": [(f"head-scratch/{i}.png", "feet") for i in range(8)],
+        # Her lean in to read its scale's dial (assets/source/her/lean-read/README.md).
+        "lean-read": [(f"lean-read/{i}.png", "feet") for i in range(8)],
     },
     # The standing baseline: this frame's lowest pixel row is where the feet are in "keep" frames
     # of the same canvas size. Frames on another canvas use their own animation's lowest row.

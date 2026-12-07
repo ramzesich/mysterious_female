@@ -54,5 +54,14 @@ hole = im.crop((109, 42, 136, 67))
 wall = im.crop((109, 12, 136, 37))
 im.paste(wall, (109, 42))
 im.paste(hole, (109, 42 + 14))
+# The scale's edges mended: its platform's forward end as its aft one, the old teak at its column's foot, a speck by its dial.
+for y, c in ((124, (106, 112, 122)), (125, (95, 99, 120)), (126, (102, 92, 110)), (127, (95, 99, 120))):
+    im.putpixel((171, y), c)
+im.putpixel((172, 126), (188, 210, 220))
+for x in (173, 177):
+    im.putpixel((x, 120), (65, 76, 96))
+for x, y in ((180, 82), (181, 82), (179, 82), (180, 81)):
+    if im.getpixel((x, y))[1] < 200:
+        im.putpixel((x, y), (233, 231, 228))
 im.save(H.parent / "D.png")
 im.crop((300, 30, 384, 144)).resize((840, 1140), 0).save(H / "zoom.png")

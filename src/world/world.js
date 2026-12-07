@@ -1764,7 +1764,7 @@ export class World {
             case 'quirk': {
                 // A moment of hers with no reward (§6.1.11): E on the thing, or standing still by it.
                 const thing = { reach: 20, ...e, items: [], quirk: true };
-                // (A small thing of its own, `frame`: the Medical Center's bell, its eye chart.)
+                // (A small thing of its own, `frame`: the Medical Center's bell, its eye chart, its scale.)
                 if (e.frame) {
                     thing.items = [this.image(e.x, e.y - (e.up ?? 0), e.frame).setOrigin(0.5, 1).setDepth(depth)];
                     this.add(thing.items);
@@ -2680,6 +2680,7 @@ export class World {
         if (thing.gag === 'stall') return this.stallKnock(thing);
         if (thing.gag === 'bell') return this.story.deskBell(thing);
         if (thing.gag === 'chart') return this.story.eyeChart(thing);
+        if (thing.gag === 'scale') return this.story.weighIn(thing);
         if (thing.gag === 'catphoto') return this.catPhoto?.look() ?? false;
         if (this.carry || !s.anims.exists(`her-${thing.clip}`)) return false;
         if (thing.clip === 'dance' && this.progress.has('table') && s.textures.exists('couple-dance')) return this.coupleDance(thing);

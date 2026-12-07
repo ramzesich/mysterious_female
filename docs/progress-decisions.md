@@ -8466,3 +8466,12 @@ method (`bump`) a line can have its own of. `fallGag` takes `wordless`. `docs/pa
   the laundry chute's hatch and the lifeboat's roof kept as it was. Then the same four others (the user's yes): `carry-front`,
   `carry-back`, and her front and back with Bumbot in her arms. In the game her shoes are on one row in all.
 
+## 2026-12-07: the Medical Center, step 2: the scale (plan-the-rest §7j, branch `refine`)
+
+- `quirk_scale` (`weighIn`, `walkScale`, `updateScale` in src/world/medical.js; `MEDICAL.scale`): she walks onto the platform facing
+  its dial (her intro's walk), 4 px up, leans in to read it (her clip `lean-read`), steps down backwards; a key cuts it
+  short. The needle is drawn by rule, a spring stopped at both ends: the user, "It should also start from the left bottom, not
+  the top middle"; the plan's idea kept ("let the needle work accordingly"): -45 degrees with no tangerines, 6 more for each,
+  to its stop at the bottom right at 30. She steps off short of the door, or E again would take her out. Approved. 3
+  generations. **Step 2 is done; step 3 is the strip of tablets and the stage manager's bubble.**
+
