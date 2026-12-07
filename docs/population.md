@@ -294,7 +294,8 @@ passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
 | The crossing gulls | the finale | 22 | the parasol inside out, she drops; with one, it takes it | `gull`, `parasolShut` | `finale`, `mishaps.gulls` |
 | "Do Not Disturb" doors (`haz_dnd_*`) | 8 to 10 | 23 | hands over her eyes, she tiptoes off | `knock`, `door`, `oh`, `tiptoe` | `region4`, `pocket` |
 | The occupied balconies (`haz_sunbather`, `haz_breakfast`), seen from the rail since 2026-11-25: she goes back and the gag is hers on her own balcony | 8, 10 | 24 | as 23, to the partition | `hey`, `tiptoe` | `region7`, `mishaps.balcony` |
-| Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 34 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
+| The Great Outdoors' coffee station (`src_coffee`, `MISHAPS.coffee`, 2026-12-06): E held past the meter's orange, it overflows; the cup falls and breaks | 11 | 34 | her burnt gag, the station's own (`thingGag`; tools/build_coffee_burn.py): the coffee over the rim, she jerks back, the cup falls and breaks, she shakes her hand and blows on her fingers, a little smoke off her hand ("Ouch!") | `pour`, `crash` | `docs/coffee/pour_check.py`, `docs/coffee/burn_record.py` |
+| Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 
 ## 3. The decks, bow to stern
 
@@ -526,7 +527,7 @@ between two plaques of its half, their backs to us at each; walking, they bounce
 **Magnum's 110-130 (region 3).** `blk_magnums` at 110 (a "CLOSED" rope until region 3); `rdr_trunk_bliss` at
 118 (the trunk's deck 7 door); `amb_barman_mag`; `amb_pianist_mag`, the pianist and his grand piano one picture at 115.35 m (made again 2026-12-05,
 `PIANIST`, `tools/build_pianist.py`), his music within 12 m. `amb_magnums_sitters`, a gentleman at the forward table (121.2) and a couple at the aft one
-(125.6), facing us; **`haz_cocktails_7`, the cocktail waiter** between them (row 32, 2026-12-07): serving, his back to us, passable; walking, a bounce (34),
+(125.6), facing us; **`haz_cocktails_7`, the cocktail waiter** between them (row 32, 2026-12-07): serving, his back to us, passable; walking, a bounce (35),
 his tray onto her head (from behind, onto the floor) and the glasses smashed.
 
 **The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: a painting of a black cat on an
@@ -591,7 +592,7 @@ In: a drop from deck 8's stern terrace. Out: a wall jump up the stern plating (t
 | 41.4 | cabin 8206 | Her cabin (built): `tan_8_8206` on the desk, `book_5` on the bed, the shower (§8); `desk`: E at the desk shows it close, her four things and his four as found; `bb_home` (the day after): E by Bumbot on the bed, from the floor, he purrs and the bed shows close with his eight as found (2026-11-22) | `cp_8206` | Built |
 | 56 | `amb_peek_sea` + `sec_peek_sea` | An open cabin door, the sea in its window, nobody in; its inside washed 30% toward the wall (2026-11-18). **Moved to deck 10 midships, 139.6 m (2026-12-03, the user's), in the corridors' own cabin door frame; its door here is a shut one** | E (X): she steps in and bounces on its made-up bed, seen through the door (cut to its opening, her head under the lintel at each bounce, washed as the room is), then out, straightening her badge; one of her finds (the user, 2026-11-18: standing still there had played only her look-around) | Her own clips |
 | 66 | `door_duct_exit` | The shaft's last grille in the ceiling: the cover of its mouth again, shut; hanging open once it has given way | She drops out of it (`scn_duct`) | `tools/build_shaft.py` |
-| 70-73 | `amb_balloons` | The party's balloons drifted across the corridor, eleven on the floor (part 11's item 14, 2026-11-28) | Wading at half speed within 4 px of one lying; they roll aside; a hop onto them pops one; no fright; `until flag:catch` | Generated balloons (`tools/build_balloons.py`) |
+| 70-73 | `amb_balloons` | The party's balloons drifted across the corridor, eleven on the floor (part 11's item 14, 2026-11-28) | Wading at half speed within 4 px of one lying; they roll aside; a hop onto them pops one; no fright; the popped ones back at her next respawn or a reload (2026-12-06, the user's "22. Respawn"); `until flag:catch` | Generated balloons (`tools/build_balloons.py`) |
 | 72 | `amb_party` | A cabin's door with balloons spilling out (its bunch tied to the handle, two against the ceiling: the generated balloons since 2026-11-28), music, the birthday girl (`amb_birthday`); **over from the catch** (the user, 2026-12-05): the girl gone, the door shut (`amb_party_shut`, a corridor cabin door), no balloons, no music | Decor; a grille of the shaft over it shows it from above, its beat coming up | Balloons |
 | 74 | `door_8_fwd_lobby` | The lobby door | `oneway(the corridor)` | |
 
@@ -656,7 +657,7 @@ the corridor at 118, not here.
 | 134 | `npc_honeymooners` | The honeymoon couple at their door, a camera held out | `static`; bubble (a camera) within 3 m; E: she takes their picture (a clip, the flash, they kiss), `book_4`; then they go in | Two characters |
 | 140 | `room_cleanup` | The cabin mid-cleanup, its door open: the bed stripped, a cart inside | `room` (nothing to find; the hazards are at its door) | The inside cabin, drawn by hand |
 | 140 | `haz_vacuum_9` | The vacuum inside the cabin | `reactive(2, 0.3)`: it darts 2 m out of the doorway and back; contact "Іііі!" | Built |
-| 141.6 | `haz_towels_9` | (The cabin doors beside it 8 px nearer to it and its heap drawn over them, the vacuum's open cabin with them: 2026-11-26, §7f.) The towel stack by the doorway (once fallen it stays fallen, kept with what she broke, so that the way back from the steward crosses its heap: 2026-11-18), midway between two cabin doors (2026-11-18: its heap reaches 90 px the way it falls; the doors' frames are 159 px apart) | Coming at it (100 px, middle to middle) it wobbles hard; the moment she is past it, it falls on her as she runs on: "Buried", her head up in a towel turban with a towel swan; she gets past by stopping as it wobbles and waiting (at most 1.1 s) while it falls in front of her, then crossing the heap, which is behind her (the user, 2026-11-17 and 18; `TOWELS` in movers.js); a jump landed beside it or the dash brings it down too. The corridor's picture that it hid hangs in the nearest empty gap | Built, generated |
+| 141.6 | `haz_towels_9` | (The cabin doors beside it 8 px nearer to it and its heap drawn over them, the vacuum's open cabin with them: 2026-11-26, §7f.) The towel stack by the doorway (once fallen it stays fallen until her next respawn, when it stands again, nothing saved (2026-12-06, the user's "19. Respawn"; deck 4's the same); kept with what she broke till then, so that the way back from the steward crossed its heap: 2026-11-18), midway between two cabin doors (2026-11-18: its heap reaches 90 px the way it falls; the doors' frames are 159 px apart) | Coming at it (100 px, middle to middle) it wobbles hard; the moment she is past it, it falls on her as she runs on: "Buried", her head up in a towel turban with a towel swan; she gets past by stopping as it wobbles and waiting (at most 1.1 s) while it falls in front of her, then crossing the heap, which is behind her (the user, 2026-11-17 and 18; `TOWELS` in movers.js); a jump landed beside it or the dash brings it down too. The corridor's picture that it hid hangs in the nearest empty gap | Built, generated |
 | 146 | `sign_wet_9` + `haz_sprinkler_9` | The wet-floor sign and the sprinkler at 148 | `timed(5, 2, 147-149)`; "Drenched"; whatever she carries, 16: soaked, a sneeze, back the way she came | |
 | 150 | `rdr_balcabin` + `room_balcabin_9` | The balcony cabin (green, the card's first use): the generic balcony cabin; `tan_9_balcabin` in its basket; its balcony door out onto the balcony (a dead end until the socks: the partitions); its checkpoint on the balcony side only, `cp_balc_9` | `room` | Drawn by hand |
 | 158 | `haz_swing_9` | A cabin door that swings open | `reactive(3, 0.6)`; "Bonked" | |
@@ -672,7 +673,7 @@ the corridor at 118, not here.
 
 **The corridor is the way (the user, 2026-11-18; built the same day)** (GAME_DESIGN.md, region 4): the steward at
 its aft end, so that the card is earned past everything and brought back; the way back is the
-corridor changed (the towel stack fallen, the luggage broken if she broke it).
+corridor changed (the towel stack fallen, till her next respawn since 2026-12-06; the luggage broken if she broke it).
 
 **The aft hallway 202-249.5 (region 7), "the sprinkler test".** 205.2 `src_pillows`, delivery 3: three pillows on the laundry
 cart emptied of its sheets, its tag 9245 (2026-11-23); 243.6 `dlv_pillows`, cabin 9245, the last door: E with the whole
@@ -1034,7 +1035,8 @@ Input locked unless said; each sets its save flag.
    `assets/source/her/sit-cone/`); he hands her `book_1` (*Atomic Habits*) from his fist; she gets up.
    Their photo hangs on La Cucina's wall (`pic_cucina`, deck 5) from the start since 2026-12-02 (from this scene on
    till then; till 2026-11-23 a frame that came on the table at the same moment as the book).
-8. **`scn_engineer`:** E at the technical door with the hot coffee: he drinks, hands her `book_9`, waves
+8. **`scn_engineer`:** E at the technical door with the hot coffee (filled full at the Great Outdoors' station since
+   2026-12-06, `src/world/coffee.js`: a cup not full, `coffee-short`, he refuses and it is gone): he drinks, hands her `book_9`, waves
    her up, unhooks the ladder's chain and goes back to his door. **`scn_horn`** (remade 2026-11-27,
    `docs/horn-remake-log.md`; `src/world/horn.js`, `HORN` in the config): E at the cord, nobody else on the top: the
    pull, a blast of 1.5 s (the shake, the smoke, her hands over her ears), Bumbot off the horn's bar in a fright and

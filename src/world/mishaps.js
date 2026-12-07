@@ -77,7 +77,8 @@ const PICK = {
     cup: f => f.front ? '25a' : '25b',
     dust: () => '32',
     cork: () => '33',            // Magnum's champagne cork (deck 7's fill, 88)
-    cocktails: () => '34',       // Magnum's cocktail waiter (row 32)
+    coffee: () => '34',          // the coffee station's overflow (deck 11, the user, 2026-12-06)
+    cocktails: () => '35',       // Magnum's cocktail waiter (row 32)
     hose: () => '1',
     // Deck 4's housekeeper running (47), the jogger's rule without his apology: head on the spin, at her back the shove,
     // she into the housekeeper's back the bounce.

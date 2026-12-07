@@ -4,7 +4,7 @@
 // tangerines, pickups, Bumbot's beats, switches, carts to push. The ship scene asks it what is at
 // her feet (E, ladders, the posts she climbs) and tells it what has happened (flags).
 
-import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES, COCKTAILS } from '../config.js';
+import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, HINT, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES, COCKTAILS } from '../config.js';
 import { parseLock } from '../progression.js';
 import { writeSave } from '../save.js';
 import { sfx } from '../sfx.js';
@@ -13,7 +13,7 @@ import { People } from './people.js';
 import { Carry, LOADS } from './carry.js';
 import { Story } from './story.js';
 import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
-import { Robot, Gull, BellGull, SwingLight, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, LampSparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
+import { Robot, Gull, OwlGull, SwingLight, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, LampSparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
 import { Jackpot } from './jackpot.js';
 import { ChipMachine } from './chips.js';
 import { CrateBreak } from './crate.js';
@@ -130,6 +130,11 @@ export class World {
             }
         };
         for (const f of (did ?? '').split(',')) setDid(f);
+        // ?regions=8: those regions as if she had been in them (README; for testing what waits for one, the Great
+        // Outdoors' coffee for region 8: the user, 2026-12-06).
+        for (const n of (new URLSearchParams(location.search).get('regions') ?? '').split(',').map(Number)) {
+            if (n && !this.save.regions.includes(n)) this.save.regions.push(n);
+        }
         // ?books=3,8,11 (or `all`): she starts carrying those books, in that order (README; for testing reading).
         const books = new URLSearchParams(location.search).get('books');
         const list = books === 'all' ? Array.from({ length: BOOKS }, (_, i) => i + 1) : (books ?? '').split(',').map(Number);
@@ -1440,12 +1445,16 @@ export class World {
                 const lifted = e.until?.startsWith('flag:dlv_')
                     ? items.filter(i => i.texture.key.startsWith('tray') || [LOADS[e.gives]?.thing, ...(LOADS[e.gives]?.stack ?? [])].includes(i.frame?.name))
                     : e.lift ? items.slice() : null;
-                this.things.push({ ...e, items, lifted, reach: 22, interact: () => {
+                // (`pour`: a station she fills the load at, its middle, E anywhere along it (`reach`): the coffee's,
+                // src/world/coffee.js.)
+                const source = { ...e, items, lifted, x: e.pour ?? e.x, reach: e.reach ?? 22, interact: () => {
+                    if (e.pour) return this.story.coffeeStation(source);
                     // (`when`: there to see, but hers to take only then.)
                     if (this.carry || (e.when && !this.cond(e.when))) return false;
                     this.carryBox.take(e.gives);
                     return true;
-                } });
+                } };
+                this.things.push(source);
                 break;
             }
             case 'platform': {
@@ -1500,8 +1509,8 @@ export class World {
             case 'gull':
                 this.movers.push(new Gull(this, e));
                 break;
-            case 'bellgull':
-                this.movers.push(new BellGull(this, e));
+            case 'owlgull':
+                this.movers.push(new OwlGull(this, e));
                 break;
             case 'light':
                 this.movers.push(new SwingLight(this, e));
@@ -2395,7 +2404,7 @@ export class World {
     // time. Not the things handed to her or made for her, nor the tangerines. It goes with the picture:
     // hidden with it, gone once it is taken.
     // (`at()`: where it shows, if not the picture's top right corner; `when()`: only while it is true;
-    // `small`: a size smaller, its arms one px: the bell's collar in the gull's beak, the user, 2026-11-20.)
+    // `small`: a size smaller, its arms one px: the owl in the gull's beak, the user, 2026-11-20.)
     glint(img, { at = null, when = null, small = false, dark = false } = {}) {
         const s = this.scene;
         const spark = s.add.image(0, 0, dark ? 'spark-dark' : 'spark', 0).setDepth(img.depth + 0.005).setVisible(false);
@@ -2430,6 +2439,89 @@ export class World {
         s.alert.setText(text, opts).setVisible(true);
         sfx.bubble();
         s.time.delayedCall(ms, () => { if (s.alert.text === text) s.alert.setVisible(false); });
+    }
+
+    // The hint of a new mechanic (`key` in src/lang.js, or several, a line each; its `.pad` words while the controller
+    // is in use; the user,
+    // 2026-12-06, "Hint popup refactor"): on the hints' plate in the middle of the screen over a dim, she held as in a
+    // close-up, until Esc or B (`HINT` in the config). Queued: it waits until she is hers and on her feet, no scene, no
+    // close-up, no flight to the HUD under way, then `HINT.beat` more ("make sure, it doesn't show too early"); several,
+    // one after the other. The playtests skip the plate (`window.__skipHints`, read as it would show) but where it is
+    // what they check: each still waits for its moment, and goes into `hintLog` instead.
+    hint(key) {
+        const s = this.scene;
+        (this.hintQueue ??= []).push(key);
+        if (this.hintPoll) return;
+        let since = null;
+        this.hintPoll = () => {
+            if (!this.hintQueue.length) {
+                s.events.off('postupdate', this.hintPoll);
+                this.hintPoll = null;
+                return;
+            }
+            if (!this.hintReady()) { since = null; return; }
+            since ??= s.time.now;
+            if (s.time.now - since < HINT.beat) return;
+            since = null;
+            const next = this.hintQueue.shift();
+            if (window.__skipHints) (this.hintLog ??= []).push(this.hintWords(next).text);
+            else this.cut(() => this.showHint(next));
+        };
+        s.events.on('postupdate', this.hintPoll);
+    }
+
+    // Whether a hint may show now: she is hers (play, no scene of the world's, no close-up, not the outside view, the
+    // camera on her), on her feet, and no tangerine is still flying to the HUD's count.
+    hintReady() {
+        const s = this.scene, b = s.player.body;
+        return s.mode === 'play' && !this.cuts && !s.viewing && !s.intro && !s.overview && s.viewOverride == null
+            && !(s.flying > 0) && !!(b?.blocked.down || b?.touching.down);
+    }
+
+    // A hint's words in what she plays with now: its lines (`text`, them joined by a line's end), and the small line.
+    hintWords(key) {
+        const pad = this.scene.controls.device === 'pad' ? '.pad' : '';
+        const lines = [key].flat().map(k => t(k + pad));
+        return { lines, text: lines.join('\n'), sub: t(`hint.continue${pad}`) };
+    }
+
+    // The plate itself, until Esc or B (a promise; run in a `cut`). Its words follow the device while it shows.
+    showHint(key) {
+        const s = this.scene, k = HINT.scale, cx = VIEW.width / 2, cy = VIEW.height / 2;
+        return new Promise(resolve => {
+            s.viewing = true;
+            sfx.bubble();
+            const dim = s.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0d1422, HINT.dim).setOrigin(0);
+            const plate = s.add.image(0, 0, '__DEFAULT').setOrigin(0).setScale(k);
+            const line = s.add.image(0, 0, '__DEFAULT').setOrigin(0).setScale(HINT.subScale);
+            const all = [dim, plate, line];
+            let device = null;
+            const draw = () => {
+                device = s.controls.device;
+                const { lines, text, sub } = this.hintWords(key);
+                const P = s.popups.hintPlate(lines, sub, { ...HINT, maxW: Math.floor((VIEW.width - 2 * HINT.margin) / k) });
+                plate.setTexture(P.key).setPosition(Math.round(cx - P.w * k / 2), Math.round(cy - P.h * k / 2));
+                line.setTexture(P.sub).setPosition(Math.round(cx - P.subW * HINT.subScale / 2),
+                    Math.round(plate.y + P.subY * k - P.subTop * HINT.subScale));
+                this.hintShown = text;
+            };
+            draw();
+            s.uiLayer.add(all);
+            s.tweens.add({ targets: all, alpha: { from: 0, to: 1 }, duration: HINT.fadeIn });
+            const from = s.time.now;
+            const poll = () => {
+                if (s.controls.device !== device) draw();
+                if (s.time.now - from < HINT.closeAfter || !s.controls.state.escapePressed) return;
+                s.events.off('postupdate', poll);
+                this.hintShown = null;
+                s.tweens.add({ targets: all, alpha: 0, duration: HINT.fadeOut, onComplete: () => {
+                    all.forEach(o => o.destroy());
+                    s.viewing = false;
+                    resolve();
+                } });
+            };
+            s.events.on('postupdate', poll);
+        });
     }
 
     // Someone who wants something shows it again: their bubble hops.

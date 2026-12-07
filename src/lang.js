@@ -24,9 +24,9 @@ const TEXTS = {
         'title': 'Bumbusik',
         'menu.play': 'PLAY',
         'menu.language': 'LANGUAGE',
-        // The two hints (the user asked for each): how to move and jump, over her once as the intro
-        // hands her over (2026-11-20; with the controller in use, its own buttons); what E is for,
-        // the first time she walks past her door (2026-11-14). Directions are arrows for the keyboard and the
+        // The first hint (the user asked for each line): how to move and jump, once as the intro hands her over
+        // (2026-11-20; with the controller in use, its own buttons), and under it what E is for (2026-11-14; at her door
+        // on its own until 2026-12-06). Directions are arrows for the keyboard and the
         // controller alike (the user, 2026-11-28: "concise and clear"; its D-pad and left stick both give them).
         'hint.move': '← and → to move, Space to jump',
         'hint.move.pad': '← and → to move, A to jump',
@@ -52,6 +52,9 @@ const TEXTS = {
         // Giving books back at the Library's trolley with more than one on her (the first time the row shows there).
         'hint.return': '← and → to choose, E to give it back, Esc to keep the rest',
         'hint.return.pad': '← and → to choose, X to give it back, B to keep the rest',
+        // Under every hint on its plate in the middle of the screen: how to go on (the user, 2026-12-06).
+        'hint.continue': 'Esc to continue',
+        'hint.continue.pad': 'B to continue',
         // Stamped beside a given-back book's title in the row (the menu's plate lettering: capitals).
         'book.returned': 'RETURNED',
         // The win screen (§6.4).
@@ -103,6 +106,8 @@ const TEXTS = {
         'hint.read.pad': '← і → — вибрати, ↓ — обкладинка, X — читати, B — встати',
         'hint.return': '← і → — вибрати, E — повернути, Esc — залишити решту',
         'hint.return.pad': '← і → — вибрати, X — повернути, B — залишити решту',
+        'hint.continue': 'Esc — продовжити',
+        'hint.continue.pad': 'B — продовжити',
         'book.returned': 'ПОВЕРНЕНО',
         'win.tangerines': 'Мандаринок знайдено',
         'win.cat': 'Речей Бумбота знайдено',

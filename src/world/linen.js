@@ -13,7 +13,6 @@
 // when she first stands on the cart after it.
 
 import { sfx } from '../sfx.js';
-import { t } from '../lang.js';
 import { rumble } from '../rumble.js';
 import { PILLOWS } from '../config.js';
 
@@ -89,7 +88,7 @@ export const linen = {
         if (!on) return;
         q.hinted = true;
         P.setFlag('hint_crawl');
-        this.world.say(t(s.controls.device === 'pad' ? 'hint.crawl.pad' : 'hint.crawl'), PILLOWS.hintMs, { kind: 'plate' });
+        this.world.hint('hint.crawl');
     },
 
     linenGoes(time) {

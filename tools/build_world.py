@@ -14,7 +14,7 @@ from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOW
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
-from population import BELL_GULL, BOW, FINALE, PROM_AFT
+from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
                         POSTS, GULLS, ITEMS, JACKPOTS, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
@@ -289,8 +289,12 @@ def build_world():
     for sid, (where, at, gives, after, show, *rest) in SOURCES.items():
         x, y, route = spot(where, at)
         # (`when`: it is there to see, but hers to take only then; `until`: gone after.)
+        opts = dict(rest[2]) if len(rest) > 2 else {}
+        # (`pour`: a station's middle, given in metres.)
+        if "pour" in opts:
+            opts["pour"] = B.exact_x(opts["pour"])
         ents.append(dict(kind="source", id=sid, x=x, y=y, route=route, gives=gives, after=after or "", show=show,
-                         when=rest[0] if rest else "", until=rest[1] if len(rest) > 1 else "", **(rest[2] if len(rest) > 2 else {})))
+                         when=rest[0] if rest else "", until=rest[1] if len(rest) > 1 else "", **opts))
     for did, (deck, m, load, flag, book, number, up, *opts) in DELIVERIES.items():
         # (At the cabin door's own middle: the corridor's doors stand every 192 px.)
         x, y, route = slot_x(deck, m), B.floor_y(deck), "inside"
@@ -310,9 +314,9 @@ def build_world():
     for rid, (deck, a, b, v, *opts) in ROBOTS.items():
         ents.append(dict(kind="robot", id=rid, x=B.exact_x(a), y=B.floor_y(deck), route="inside", x0=B.exact_x(a),
                          x1=B.exact_x(b), v=v, **(opts[0] if opts else {})))
-    x, y, route = spot(*BELL_GULL["at"])
-    ents.append(dict(kind="bellgull", id="gull_bell", x=x, y=y - BELL_GULL["up"], floor=y, route=route,
-                     item=BELL_GULL["item"], flag=BELL_GULL["flag"]))
+    x, y, route = spot(*OWL_GULL["at"])
+    ents.append(dict(kind="owlgull", id="gull_owl", x=x, y=y - OWL_GULL["up"], floor=y, route=route,
+                     item=OWL_GULL["item"], flag=OWL_GULL["flag"]))
     for gid, (where, at, up) in GULLS.items():
         x, y, route = spot(where, at)
         ents.append(dict(kind="gull", id=gid, x=x, y=y - up, route=route))

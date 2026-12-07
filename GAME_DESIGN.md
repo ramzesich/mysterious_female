@@ -978,7 +978,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   - **The luggage stack**, full height, has its two answers (the lunge, or the way through the adjoining cabins):
     the one puzzle on this deck's way.
   - **The way back is the corridor changed, not the corridor again:** the towel stack stays
-    fallen and the luggage stays broken if she broke it; the door, the vacuum and the sprinkler
+    fallen until her next respawn (then, or on a reload, it stands again: the user, 2026-12-06: "19. Respawn", "22. Respawn"; "a respawn has to also include a reload case in itself, logically") and the luggage
+    stays broken if she broke it; the door, the vacuum and the sprinkler
     reach her from the other side (other scenarios of docs/plan-three-uses.md §1.6); the balcony
     cabin at 150 m opens to the card now: its tangerine, Bumbot's glimpse.
   - **The glass door at 194 m is shut from the aft lobby's side** until she opens it from the
@@ -1050,8 +1051,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **The way in:** the shaft's last grille, which gives way under her. Then the lobby door from inside, the forward
   core's 7-8 door (free from above) and the atrium walk on 8 all connect.
 - **Calm:** no one in her way. Only the party behind its door at 71.6 m, the birthday girl dancing there until the
-  catch, and its balloons drifting on the floor by it (she wades past one still lying, a hop pops one; gone after the
-  catch: `BALLOON_DRIFT`). The cabin is the surprise, as agreed: nothing gives it away before.
+  catch, and its balloons drifting on the floor by it (she wades past one still lying, a hop pops one, back on the floor at her next respawn or a reload; gone after
+  the catch: `BALLOON_DRIFT`). The cabin is the surprise, as agreed: nothing gives it away before.
 - **The book:** **her own, on the bed in cabin 8206**, the one she was reading on the cruise (the title
   is the user's). E on the bed sits her up against its pillows to read (§6.1.2).
 - **Bumbot:** a glimpse at the lobby, his tail up the forward stairs 8-9 (planned; not built).
@@ -1341,7 +1342,7 @@ or a thing are below; everyone else, where they are and what they do: `docs/popu
 | **Her husband (the user)** | The Great Outdoors' entrance, by the ice cream machine; cabin 8206 at the end | The machine's keeper; the quiet moment | The mix's canister; a perfect cone | The machine never empty; a book |
 | The kid with the water pistol | The pool deck | Hazard, then ally | A perfect cone (melting tray) | Gulls squirted off the pool deck |
 | The old lady | The sun deck, deck 12 | A block; leaves as Bumbot leaps her sunbed (the horn's scene) | A cocktail (optional, tray) | Two tangerines; her parasol and a book after the horn |
-| The engineer | Deck 12's technical door (he stays there) | Errand: the way up the funnel | His coffee from the machines by the ice cream (hot tray) | His book, the ladder's chain unhooked |
+| The engineer | Deck 12's technical door (he stays there) | Errand: the way up the funnel | His coffee from the station by the ice cream (hot; filled full there, 2026-12-06: E anywhere at the station, she crouches with a cup under an urn's tap and holds E, the meter grey then a small orange section; let go in the orange, a full cup; in the grey, a cup he refuses and is gone; past the orange it overflows: her burnt gag, the cup broken, a little smoke off her hand, then her checkpoint) | His book, the ladder's chain unhooked |
 | The balcony guest | Deck 10 aft, on his balcony | Errand | His door opened from inside | His balcony door; a book |
 | The wedding planner | Deck 12's forward lobby | Errand | The cake from Cagney's (tray) | The lobby clears |
 | **The rival security officer** | Regions 1 (at his search rope), 3, 6, 7, 8, 9 | The comic rival: his blunders open the ship | | His card, at the horn |
@@ -1553,8 +1554,14 @@ furniture, balanced on a thing, in the air or behind someone (`SEATS` in `tools/
   `src/intro.js`), play, and the win screen (§6.4).
 - **Hints** (Decided, the user, 2026-11-14, revised 2026-11-20): no progression hints, never a text or a sign
   saying where to go or what to do next; but every new mechanic is explained once, the first time it is hers, by
-  a popup over her giving its keys or the controller's buttons, whichever she plays with (`hint.*` in
-  `src/lang.js`). Labels, the ship's signs and plates and the people's pictogram bubbles are not hints.
+  a hint giving its keys or the controller's buttons, whichever she plays with (`hint.*` in `src/lang.js`). Labels,
+  the ship's signs and plates and the people's pictogram bubbles are not hints. **A hint holds the game** (Decided,
+  the user, 2026-12-06, "Hint popup refactor"): the screen is dimmed, the hint on the hints' brass plate in the middle
+  of the screen, a smaller line at its bottom saying how to go on ("Esc to continue", "B to continue"), and only Esc
+  or the controller's B closes it; she is held as in a close-up. It never comes in the middle of something: after a
+  scene (near-catch 1's dash), a close-up or her first tangerine's flight to the HUD, a beat (0.6 s) later. The first
+  plate, as the intro hands her over, has two lines: how to move and jump, and what E is for (no hint of its own at
+  her door since then). The reading rows' two hints (choosing, giving back) stay over her as they were.
 - **Two languages** (Decided, the user, 2026-11-14): English (the default) and Ukrainian; every word the game says
   is in `src/lang.js` in both; the ship's own signs and plates and her «Кісюнічка!!!» stay as they are. The welcome
   screen's LANGUAGE button switches it; `?lang=ua` for a session.

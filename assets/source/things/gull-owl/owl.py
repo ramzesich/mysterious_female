@@ -1,17 +1,17 @@
-"""Run from the repo: python assets/source/things/gull-bell/owl.py
+"""Run from the repo: python assets/source/things/gull-owl/owl.py
 
 The gull with Bumbot's owl toy (bumbot_3, in the collar bell's place since 2026-12-02): the game's own gull frames at
 their built size (`plain-*.png`, cut from the things atlas) with the owl's close-up shrunk by majority to 10 px tall
 (the user's size of three) hanging by its left ear from the beak where the collar's ring hung (`old-bell-*.png`), drawn
-over the bird, the beak's own pixels over the ear. Writes `../gull-bell-<frame>.png` and prints, for
-`src/world/movers.js`, the owl's middle (BELL_AT) and its glint's place, at its bottom, 2 px right (COLLAR_AT)."""
+over the bird, the beak's own pixels over the ear. Writes `../gull-owl-<frame>.png` and prints, for
+`src/world/movers.js`, the owl's middle (OWL_AT) and its glint's place, at its bottom, 2 px right (GLINT_AT)."""
 import sys
 from pathlib import Path
 from PIL import Image
 sys.path.insert(0, "tools")
 from build_things import majority_shrink
 HERE = Path(__file__).parent
-owl = Image.open("assets/source/closeups/bell.png").convert("RGBA")
+owl = Image.open("assets/source/closeups/owl.png").convert("RGBA")
 H = 10
 small = majority_shrink(owl, round(owl.width * H / owl.height), H)
 ear = next(x for x in range(small.width) if small.getpixel((x, 0))[3])
@@ -28,5 +28,5 @@ for k, (tx, ty) in TIP.items():
         for x in range(g.width):
             if BEAK(g.getpixel((x, y))) and abs(x - tx) <= 3 and abs(y - ty) <= 1:
                 out.putpixel((x, y), g.getpixel((x, y)))
-    out.save(HERE.parent / f"gull-bell-{k}.png")
-    print(k, out.size, "BELL_AT", [ox + small.width / 2, oy + H / 2], "COLLAR_AT", [ox + small.width + 2 - 1, oy + H - 1])
+    out.save(HERE.parent / f"gull-owl-{k}.png")
+    print(k, out.size, "OWL_AT", [ox + small.width / 2, oy + H / 2], "GLINT_AT", [ox + small.width + 2 - 1, oy + H - 1])

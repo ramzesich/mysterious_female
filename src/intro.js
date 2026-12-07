@@ -61,8 +61,6 @@ const MENU = { title: 118, first: 276, step: 90,
                sunny: TITLE_BANDS, gold: ['#fbff86', '#f9c22b', '#f79617'],
                cream: ['#ffffff', '#ffffff', '#fdcbb0'] };
 const BLUR = 2.0;                 // ...and how far out of focus it is
-const HINT_MS = 3000;             // how long a hint stays over her (6 s first, then 4; "even a bit earlier": the user, 2026-11-20)
-const HINT_AT = -14;              // "E to interact" as she reaches her door going right: her middle at its near edge
                                   // (16 px past its middle first: she was past the door by then, the user)
 // Out of her door, walking straight to the left, a few steps (the user, 2026-11-20: "walk, not
 // run"; no stop facing us in the doorway): how far (56 px, "a bit earlier" than the 72 where the
@@ -469,50 +467,12 @@ export class Intro {
             s.cameras.remove(this.menuCam);
             s.intro = null;
         } });
-        // The game's two hints, each once in a new game. How to move and jump (the user, 2026-11-20:
-        // "When we get the controls after she faces left, place a one time popup"), over her as she
-        // is handed over, in the words of what she plays with (the controller's buttons while it is
-        // the one in use, and switched over if she takes up the other while it shows). What E is
-        // for (the user, 2026-11-14: "Add a hint popup, saying 'E to interact'"), the first time
-        // she walks past her cabin's door in the corridor (the user, 2026-11-20; she is handed over
-        // a few steps to the left of it); it takes the bubble over if the first is still up.
-        if (this.full) {
-            const past = this.door().x + HINT_AT;
-            const moveText = () => t(s.controls.device === 'pad' ? 'hint.move.pad' : 'hint.move');
-            // (The second in the controller's button too, X: the user, 2026-11-29, "I think the interaction hint still
-            // says 'E to interact' instead of 'X to interact'". It had one text for both.)
-            const doorText = () => t(s.controls.device === 'pad' ? 'hint.interact.pad' : 'hint.interact');
-            let move = null, moveUntil = 0, doorDone = false, door = null, doorUntil = 0;
-            s.time.delayedCall(through ? 700 : 250, () => {
-                move = moveText();
-                moveUntil = s.time.now + HINT_MS;
-                s.world.say(move, HINT_MS, { kind: 'plate' });
-            });
-            const watch = () => {
-                const showing = move && s.alert.visible && s.alert.text === move;
-                if (showing && moveText() !== move) {
-                    const now = moveText();
-                    s.alert.setText(now, { kind: 'plate' });
-                    s.time.delayedCall(Math.max(0, moveUntil - s.time.now), () => { if (s.alert.text === now) s.alert.setVisible(false); });
-                    move = now;
-                }
-                if (!doorDone && s.mode === 'play' && s.route === 'inside' && p.x >= past) {
-                    doorDone = true;
-                    door = doorText();
-                    doorUntil = s.time.now + HINT_MS;
-                    s.world.say(door, HINT_MS, { kind: 'plate' });
-                }
-                // (As the first: in the words of whichever she plays with, also when that changes while it is up.)
-                if (door && s.alert.visible && s.alert.text === door && doorText() !== door) {
-                    const now = doorText();
-                    s.alert.setText(now, { kind: 'plate' });
-                    s.time.delayedCall(Math.max(0, doorUntil - s.time.now), () => { if (s.alert.text === now) s.alert.setVisible(false); });
-                    door = now;
-                }
-                if (doorDone && move && s.time.now >= Math.max(moveUntil, doorUntil)) s.events.off('update', watch);
-            };
-            s.events.on('update', watch);
-        }
+        // The game's first hint, once in a new game, as she is handed over: how to move and jump (the user, 2026-11-20:
+        // "When we get the controls after she faces left, place a one time popup"), and under it what E is for (the user,
+        // 2026-11-14: "Add a hint popup, saying 'E to interact'"; a hint of its own at her door until 2026-12-06: "Drop the
+        // separate 'E to interact' hint. Let's add this as a line to the first hint"). On the hints' plate in the middle of
+        // the screen, in the words of what she plays with, until Esc or B (`world.hint`).
+        if (this.full) s.world.hint(['hint.move', 'hint.interact']);
         if (!s.save.intro) {
             s.save.intro = true;
             writeSave(s.save);

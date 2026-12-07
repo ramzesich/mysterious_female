@@ -25,7 +25,7 @@ const INK = { speech: '#2e222f', thought: '#2e222f', shout: '#ae2334', plate: '#
 // What a popup's text says in pictures (the old emoji), and what is no picture at all.
 const EMOJI = { '🔒': 'padlock', '🪜': 'ladder', '✋': 'hand', '💧': 'drop', '❄': 'snow' };
 const DROPPED = new Set(['🚧']);
-const HER_SHEETS = ['her', 'her-towel', 'her-cat', 'her-mishaps', 'gags', 'towels', 'reading', 'drill'];
+const HER_SHEETS = ['her', 'her-towel', 'her-cat', 'her-mishaps', 'gags', 'towels', 'reading', 'drill', 'coffee-burn'];
 
 export class Popups {
     constructor(scene) {
@@ -36,6 +36,8 @@ export class Popups {
         this.heads.reading = scene.cache.json.get('reading-meta')?.heads ?? {};
         // And her gag under the drill's boat (tools/build_drill.py), by frame.
         this.heads.drill = scene.cache.json.get('drill-meta')?.heads ?? {};
+        // And her burnt gag at the coffee station (tools/build_coffee_burn.py), by frame.
+        this.heads['coffee-burn'] = Object.fromEntries((scene.cache.json.get('coffee-burn')?.heads ?? []).map((h, i) => [i, h]));
         this.list = [];
         this.pixels = {};
         scene.events.on('postupdate', this.update, this);
@@ -188,6 +190,38 @@ export class Popups {
         g.fillStyle = colour;
         g.fillRect(0, 0, c.width, c.height);
         ctx.drawImage(c, x, y);
+    }
+
+    // A hint on its plate in the middle of the screen (`world.showHint`, `HINT` in the config: `H`, with `maxW`, the
+    // plate's widest in its own px): the plate's texture with the hint's lines in it (`lines`, each centred, `H.lineGap`
+    // px apart), and the small line's own texture, shown smaller. Returns { key, sub, w, h, subW, subY, subTop }: the two keys, the plate's size, the small line's
+    // width and its top in the plate's px, and the lettering's top row (its texture is drawn from the font's top).
+    hintPlate(lines, sub, H) {
+        const s = this.s, F = this.L.font, glyphH = F.base - F.top + 1;
+        const width = q => { let w = 0; for (const ch of q) w += F.adv[ch.codePointAt(0)] ?? F.adv[32]; return w; };
+        const mw = Math.max(...lines.map(width)), sw = width(sub), r = H.subScale / H.scale;
+        const textH = lines.length * glyphH + (lines.length - 1) * H.lineGap;
+        const subH = Math.ceil((glyphH + 2) * r), subW = Math.ceil(sw * r);
+        const [px, py] = PAD.plate, B = this.L.bands.plate, frame = this.framePixels(FRAME.plate);
+        // (The plate as it fits the two lines with `sizeGap` between, grown by its bands, no wider than `maxW`.)
+        const fit = sizeTo(sizeTo(frame, Math.max(mw, subW) + 2 * px, 1, B.x), textH + H.sizeGap + subH + 2 * py, 0, B.y);
+        let W = Math.round(fit.w * H.grow);
+        while (W > 1 && sizeTo(frame, W, 1, B.x).w > H.maxW) W -= 1;
+        const body = sizeTo(sizeTo(frame, W, 1, B.x), Math.round(fit.h * H.grow), 0, B.y);
+        const top = Math.floor((body.h - (textH + H.space + subH)) / 2);
+        const key = `hint:${H.maxW}:${lines.join('/')}|${sub}`, subKey = `hint-line:${sub}`;
+        if (!s.textures.exists(key)) {
+            const c = s.textures.createCanvas(key, body.w, body.h), ctx = c.getContext();
+            ctx.putImageData(new ImageData(new Uint8ClampedArray(body.data), body.w, body.h), 0, 0);
+            lines.forEach((q, i) => this.letters(ctx, q, Math.floor((body.w - width(q)) / 2), top + i * (glyphH + H.lineGap) - F.top, false, H.ink));
+            c.refresh();
+        }
+        if (!s.textures.exists(subKey)) {
+            const c = s.textures.createCanvas(subKey, sw + 8, F.height);
+            this.letters(c.getContext(), sub, 0, 0, false, H.subInk);
+            c.refresh();
+        }
+        return { key, sub: subKey, w: body.w, h: body.h, subW: sw, subY: top + textH + H.space, subTop: F.top };
     }
 
     update() {

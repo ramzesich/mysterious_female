@@ -121,7 +121,7 @@ SEED = [1]      # the random draws' seed (`--seed N`)
 class Browser:
     current = None      # the one browser of this process, for `wait()` and `now()`
 
-    def __init__(self, stepped=False, closeups=False):
+    def __init__(self, stepped=False, closeups=False, hints=False):
         # (Stepped: each page, once loaded, is taken over, `takeover()`. `closeups`: a thing she gets is
         # shown close and waits for a key, `world.closeup`; off unless that is what is checked.)
         self.stepped = stepped
@@ -168,6 +168,10 @@ class Browser:
                 return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }}; }})();""")
         if not closeups:
             self.send("Page.addScriptToEvaluateOnNewDocument", source="window.__skipCloseups = true;")
+        # (A hint's plate, which holds her until Esc or B, `world.hint`: skipped, each hint still waiting for its moment and
+        # written to `world.hintLog` then, `hints_shown()`; the `intro` scenario turns the plate on and checks it.)
+        if not hints:
+            self.send("Page.addScriptToEvaluateOnNewDocument", source="window.__skipHints = true;")
         # (Her 2 s of blinking after a respawn, off in the tests, which meet one hazard after another: `checkpoints` turns
         # it on and checks it, 2026-11-30.)
         self.send("Page.addScriptToEvaluateOnNewDocument", source="window.__noRespawnGrace = true;")
@@ -511,6 +515,7 @@ def scenario_intro(b):
     S, I = "window.__ship", "window.__ship.intro"
     menu = f"[{I}.titleText, ...{I}.buttons.map(q => q.text)]"
     b.open("?reset", start=None)
+    b.eval("window.__skipHints = false")        # (this once: the hints' plate, `world.hint`)
     ok = check(b.eval(f"{I}.stage") == "welcome" and b.eval(f"{I}.full"), "a new game opens on the welcome screen", b.eval(f"{I}.stage"))
     ok &= check(b.eval(menu) == ["BUMBUSIK", "PLAY", "LANGUAGE"], "the game's name and two buttons, PLAY and LANGUAGE", b.eval(menu))
     drawn = b.eval(f"[{I}.title, ...{I}.buttons.map(q => q.label)].map(o => o.texture.key + ':' + (o.width > 20))")
@@ -602,45 +607,43 @@ def scenario_intro(b):
                 "the camera has not moved since it stopped: no close-up")
     b.eval(f"{I}.seek('turn', 0.5, false)")
     b.wait_for(f"!{I}", timeout=6)
-    wait(0.9)
+    wait(0.3)
     s = b.state()
-    ok &= check(b.eval(f"{S}.mode") == "play" and b.eval(f"{S}.cameras.main.zoom") == 2 and b.eval(f"{S}.uiCam.visible && {S}.uiCam.alpha === 1"),
-                "the HUD comes up and the controls are hers", b.eval(f"{S}.mode"))
+    ok &= check(b.eval(f"{S}.mode") == "play" and b.eval(f"{S}.cameras.main.zoom") == 2, "the controls are hers", b.eval(f"{S}.mode"))
     ok &= check(b.eval(f"{S}.route") == "inside" and abs(s["x"] - (SPAWN_X - 56)) < 2 and s["y"] == D3
                 and b.eval(f"{S}.player.visible && {S}.player.alpha === 1 && {S}.player.flipX"),
                 "she stands in the corridor a few steps left of her door, turned to go on to the left", s)
-    ok &= check(alert(b) == "← and → to move, Space to jump", "a word over her says how to move and jump", alert(b))
+    ok &= check(not hint_up(b), "no hint at the very hand-over (the user: not too early)", hint_up(b))
+    KEYS_HINT, PAD_HINT = "← and → to move, Space to jump\nE to interact", "← and → to move, A to jump\nX to interact"
+    ok &= check(wait_js(b, f"{S}.world.hintShown === {KEYS_HINT!r}", 2) and b.eval(f"{S}.mode") == "scripted"
+                and b.eval(f"{S}.viewing"), "then on the plate in the middle of the screen, she held: how to move and jump, and E's line under it",
+                hint_up(b))
+    ok &= check(not alert(b), "nothing over her head", alert(b))
     ok &= check(b.eval(f"{S}.cameras.cameras.length") == 3 and b.eval(f"{S}.save.intro") is True, "nothing of the intro is left; it is saved as seen",
                 b.eval(f"{S}.cameras.cameras.length"))
+    wait(0.5)
+    ok &= check(b.eval(f"{S}.uiCam.visible && {S}.uiCam.alpha === 1"), "the HUD has come up", b.eval(f"{S}.uiCam.alpha"))
     b.shot("intro-play")
+    b.hold("right", 0.4)
+    ok &= check(hint_up(b) and abs(b.state()["x"] - (SPAWN_X - 56)) < 2, "a direction does not close it, nor move her", b.state())
+    # (In the controller's buttons when that is what she plays with: the user, 2026-11-29, X for E.)
     b.eval(f"{S}.controls.device = 'pad'")
     wait(0.1)
-    ok &= check(alert(b) == "← and → to move, A to jump", "with the controller in use, in its buttons", alert(b))
+    ok &= check(hint_up(b) == PAD_HINT, "with the controller in use, in its buttons", hint_up(b))
     b.shot("intro-play-pad")
-    b.eval(f"{S}.controls.device = 'keys'")
-    wait(0.1)
-    ok &= check(alert(b) == "← and → to move, Space to jump", "and back in the keys'", alert(b))
-    wait(5.4)
-    ok &= check(not alert(b), "it goes after a few seconds", alert(b))
-    hold_until(b, "right", lambda q: q["x"] >= SPAWN_X - 30, timeout=3)
-    ok &= check(not alert(b), "nothing short of her door", alert(b))
-    hold_until(b, "right", lambda q: q["x"] >= SPAWN_X - 12, timeout=3)
-    ok &= check(alert(b) == "E to interact" and b.state()["x"] < SPAWN_X, "at her door, a word over her says what E is for", (alert(b), b.state()["x"]))
-    b.shot("intro-hint")
-    # (In the controller's button when that is what she plays with: the user, 2026-11-29. It said E for both.)
-    b.eval(f"{S}.controls.device = 'pad'")
-    wait(0.1)
-    ok &= check(alert(b) == "X to interact", "with the controller in use: X", alert(b))
-    b.shot("intro-hint-pad")
-    b.eval(f"{S}.controls.device = 'keys'")
-    wait(0.1)
-    ok &= check(alert(b) == "E to interact", "and back in the keys'", alert(b))
-    wait(6.2)
-    ok &= check(not alert(b), "the hint goes after a few seconds")
-    hold_until(b, "left", lambda q: q["x"] <= SPAWN_X - 40, timeout=3)
+    b.tap("e")
+    wait(0.4)
+    # (A key of the keyboard makes it the one in use: the words its own again.)
+    ok &= check(hint_up(b) == KEYS_HINT and b.eval(f"{S}.route") == "inside", "E does not close it, nor open anything; in the keys' words again",
+                hint_up(b))
+    b.tap("escape")
+    wait(0.4)
+    ok &= check(not hint_up(b) and b.eval(f"{S}.mode") == "play" and not b.eval(f"{S}.viewing"), "Esc closes it: she is hers", hint_up(b))
     hold_until(b, "right", lambda q: q["x"] >= SPAWN_X + 40, timeout=3)
-    wait(0.1)
-    ok &= check(not alert(b), "and only the first time", alert(b))
+    hold_until(b, "left", lambda q: q["x"] <= SPAWN_X - 40, timeout=3)
+    wait(1)
+    ok &= check(not alert(b) and not hint_up(b) and not b.eval(f"{S}.world.hintQueue.length"), "past her door and back: no hint of its own there",
+                hint_up(b))
 
     # Her cabin: she stops in front of her mirror; E there turns her to it and she fixes her hair, once a press.
     b.eval(f"{S}.spawnAt({{ x: {SPAWN_X}, y: {D3} }})")
@@ -733,7 +736,8 @@ def scenario_lang(b):
     ok &= check(said["ua"][:3] == ("🔒 Палубна картка", "Ой!", "Ой, вибачте!"), "and in Ukrainian", said["ua"])
     ok &= check("1 of 2" in said["en"][3] and "1 з 2" in said["ua"][3], "the win screen's counts take their numbers in both", (said["en"][3], said["ua"][3]))
     ok &= check(b.eval(f"{S}.bubble.text") == "Кісюнічка!!!", "her shout is hers in both")
-    ok &= check(b.eval(f"typeof {S}.world.hint + typeof {S}.world.glyph") == "undefinedundefined", "no hint and no key's cap is left in the game")
+    # (The old in-world hints with a key's cap; `world.hint` is the hints' plate since 2026-12-06.)
+    ok &= check(b.eval(f"typeof {S}.world.glyph") == "undefined", "no key's cap is left in the game")
     b.open("?reset")
     ok &= check(b.eval(f"{L}.language()") == "en", "a language set by the link is not kept")
     return ok
@@ -1584,22 +1588,22 @@ def scenario_throw(b):
     hold_until(b, "right", lambda st: b.eval(f"{cat}.gone"), timeout=6)
     ok &= check(b.eval(f"{cat}.gone"), "walking up to him, the near-catch goes as it always did")
 
-    # The gull with Bumbot's collar bell on the promenade's wall light (§4 2.1, thing 4): it keeps its place
-    # as she walks under it; her cry sends it up with the bell; a throw in a jump, or a lob from about 2 m, is
-    # caught, the bell drops to the deck under its beak, and E takes it (the thing to find).
-    G = f"{S}.world.movers.find(m => m.def?.id === 'gull_bell')"
-    bell = f"{S}.world.things.find(t => t.id === 'keep_bell')"
+    # The gull with Bumbot's owl toy on the promenade's wall light (§4 2.1, thing 4): it keeps its place
+    # as she walks under it; her cry sends it up with the owl; a throw in a jump, or a lob from about 2 m, is
+    # caught, the owl drops to the deck under its beak, and E takes it (the thing to find).
+    G = f"{S}.world.movers.find(m => m.def?.id === 'gull_owl')"
+    owl = f"{S}.world.things.find(t => t.id === 'keep_owl')"
     gx = b.eval(f"{G}.def.x")
     b.wait_for(f"{S}.mode === 'play'", timeout=12)        # (the near-catch above played out)
     b.teleport(gx - 120, D6, "promenade")
     wait(0.4)
-    ok &= check(not b.eval(f"{bell}.pick.visible"), "the bell gull: the bell in its beak, none on the deck")
+    ok &= check(not b.eval(f"{owl}.pick.visible"), "the owl gull: the owl in its beak, none on the deck")
     hold_until(b, "right", lambda st: st["x"] > gx + 20, timeout=4)
     ok &= check(b.eval(f"{G}.rise") == 0, "it keeps its light as she walks under it", b.eval(f"{G}.rise"))
     b.eval(f"{S}.save.tangerines = 3; {S}.refreshHud()")
     b.tap("d")
     wait(0.4)
-    ok &= check(b.eval(f"{G}.rise") > 0 and not b.eval(f"{G}.gone"), "her cry sends it up, the bell kept", b.eval(f"{G}.rise"))
+    ok &= check(b.eval(f"{G}.rise") > 0 and not b.eval(f"{G}.gone"), "her cry sends it up, the owl kept", b.eval(f"{G}.rise"))
     b.wait_for(f"{G}.rise === 0", timeout=8)
     # A throw in a jump (the user, 2026-11-20): 1.5 m short, F as she rises; a second F in the same jump
     # throws nothing; she flies on; the gull catches it.
@@ -1616,12 +1620,12 @@ def scenario_throw(b):
     b.wait_for(f"{G}.gone", timeout=3)
     ok &= check(b.state()["tangerines"] == 2, "one throw a jump: a second F threw nothing", b.state())
     b.wait_for(f"!{G}.fall && !{G}.away", timeout=4)
-    b.shot("throw-bell")
-    ok &= check(b.eval(f"{S}.save.flags.includes('bell_dropped')") and b.eval(f"{bell}.pick.visible")
-                and abs(b.eval(f"{bell}.pick.y") - D6) < 1, "the gull catches it: the bell drops to the deck",
-                b.eval(f"[{bell}.pick.x, {bell}.pick.y, {bell}.pick.visible]"))
+    b.shot("throw-owl")
+    ok &= check(b.eval(f"{S}.save.flags.includes('owl_dropped')") and b.eval(f"{owl}.pick.visible")
+                and abs(b.eval(f"{owl}.pick.y") - D6) < 1, "the gull catches it: the owl drops to the deck",
+                b.eval(f"[{owl}.pick.x, {owl}.pick.y, {owl}.pick.visible]"))
     # (Again, by a lob from the deck about 2 m off: the gull put back as it was.)
-    b.eval(f"(g => {{ g.gone = false; g.away = null; g.fall = null; g.rise = 0; {S}.save.flags = {S}.save.flags.filter(f => f !== 'bell_dropped');"
+    b.eval(f"(g => {{ g.gone = false; g.away = null; g.fall = null; g.rise = 0; {S}.save.flags = {S}.save.flags.filter(f => f !== 'owl_dropped');"
            f" g.sprite.setVisible(true).setAlpha(1); g.pose('gull-perched'); g.sprite.setPosition(g.def.x, g.def.y); g.thing.pick.setVisible(false); }})({G})")
     b.wait_for(f"{S}.mode === 'play' && {S}.player.body.blocked.down", timeout=3)
     b.teleport(gx - 117, D6, "promenade")
@@ -1632,13 +1636,13 @@ def scenario_throw(b):
     b.key("up", False)
     b.wait_for(f"{G}.gone", timeout=3)
     b.wait_for(f"!{G}.fall && !{G}.away", timeout=4)
-    ok &= check(b.eval(f"{S}.save.flags.includes('bell_dropped')") and abs(b.eval(f"{bell}.pick.y") - D6) < 1,
-                "or a lob from the deck: caught, the bell drops", b.eval(f"[{bell}.pick.x, {bell}.pick.y, {bell}.pick.visible]"))
-    b.teleport(b.eval(f"{bell}.x") - 6, D6, "promenade")
+    ok &= check(b.eval(f"{S}.save.flags.includes('owl_dropped')") and abs(b.eval(f"{owl}.pick.y") - D6) < 1,
+                "or a lob from the deck: caught, the owl drops", b.eval(f"[{owl}.pick.x, {owl}.pick.y, {owl}.pick.visible]"))
+    b.teleport(b.eval(f"{owl}.x") - 6, D6, "promenade")
     wait(0.3)
     b.tap("e")
     wait(0.4)
-    ok &= check("keep:cat:bell" in b.eval(f"{S}.save.keeps"), "and E takes it", b.eval(f"{S}.save.keeps"))
+    ok &= check("keep:cat:owl" in b.eval(f"{S}.save.keeps"), "and E takes it", b.eval(f"{S}.save.keeps"))
     return ok
 
 
@@ -2078,6 +2082,16 @@ def go(b, deck, m, route="inside"):
 
 def alert(b):
     return b.eval("window.__ship.alert.visible && window.__ship.alert.text") or ""
+
+
+def hints_shown(b):
+    """The hints that came, in order, while the plate is skipped (`window.__skipHints`)."""
+    return b.eval("window.__ship.world.hintLog || []")
+
+
+def hint_up(b):
+    """The hint on the plate now, or None."""
+    return b.eval("window.__ship.world.hintShown || null")
 
 
 # A way roped or chained off says nothing over her: she shrugs and its sign lights up (the user, 2026-11-24). What
@@ -2720,12 +2734,14 @@ def scenario_region1__pass(b):
     ok &= check(b.eval(f"{S}.tangerines.filter(t => t.id.startsWith('tan_5_bowl') && t.sprite.visible).length") == 3, "three tangerines out of it")
     ok &= check(abs(b.state()["x"] - (cx - 6)) < 2, "she is where he was", b.state()["x"] - cx)
     b.wait_for(f"{S}.mode === 'play'", timeout=6)
+    early = hints_shown(b)
     held = (b.eval(f"{S}.time.now") - t0) / 1000
     ok &= check(held < 3.3, "she is held under 3.3 s (it was 8.3)", round(held, 2))
     b.shot("pass-after")
     ok &= check(b.eval(f"{cat}.away && !{cat}.sprite.visible"), "he is away, off the screen")
     ok &= check("bb1" in flags(b) and "dash" in save_list(b, "verbs"), "the beat is set, the dash is hers", flags(b))
-    ok &= check(alert(b) == "D to dash", "one plate over her: D to dash", alert(b))
+    ok &= check("D to dash" not in early and wait_js(b, f"({S}.world.hintLog || []).includes('D to dash')", 2),
+                "once the scene has ended, a beat later, its hint: D to dash", (early, hints_shown(b)))
     st = b.state()
     ok &= check(abs(st["y"] - cf) < 1 and b.eval(f"{S}.player.body.enable"), "she stands on the floor, hers again", st["y"] - cf)
     rest = b.eval(f"{S}.tangerines.filter(t => t.id.startsWith('tan_5_bowl')).map(t => [Math.round(t.sprite.x - {q}.x0), Math.round(t.sprite.y - {cf})])")
@@ -3690,7 +3706,7 @@ def scenario_region3__painting(b):
 def scenario_region3__cocktails(b):
     """Magnum's sitters and cocktail waiter (row 32 made over, 2026-12-06 and 07): the three in their chairs, sipping; the
     waiter walks in his colours in her way, serves with his back to us washed 14% and passable both ways; run into head
-    on, her bounce (34) with no word, both glasses smashed, the tray on her head, he scratching it; from behind, the tray on
+    on, her bounce (35) with no word, both glasses smashed, the tray on her head, he scratching it; from behind, the tray on
     the floor ahead of him; all put away at her checkpoint; a hop clears him; a tangerine goes by."""
     S = "window.__ship"
     b.open("?reset&play&at=cork7&tangerines=infinite", start=None)
@@ -3743,7 +3759,7 @@ def scenario_region3__cocktails(b):
         h = b.eval(f"(h => h && [h.x, h.top])({S}.popups.herHead())")
         name = "head on" if front else "from behind"
         ok &= check(hit and g["gag"] and g["gag"]["front"] == front and g["gag"]["smashed"] == 2 and g["gag"]["landed"]
-                    and b.eval(f"{S}.lastMishap.id") == "34" and not word, f"run into {name}: 34, no word, both glasses smashed, the tray down", (hit, g, word))
+                    and b.eval(f"{S}.lastMishap.id") == "35" and not word, f"run into {name}: 35, no word, both glasses smashed, the tray down", (hit, g, word))
         t = g["gag"]["tray"] if g["gag"] else [0, 0]
         on_head = bool(h) and abs(t[0] - h[0]) < 6 and abs(t[1] - h[1]) < 5
         on_floor = abs(t[1] - D7) < 4 and (t[0] - g["x"]) * d > 40
@@ -4405,9 +4421,7 @@ def scenario_region4__pillows(b):
     st = b.state()
     ok &= check(st["y"] == duct["upper"], "she jumps onto it, level with the shaft's floor", st)
     # (The user, 2026-11-24: "The tooltip has to show (after the Bumbot's escape) only when we jump on top of the cart".)
-    wait(0.2)
-    words = alert(b)
-    ok &= check("crawl" in words, "up on the cart: the hint over her, how to crawl", words)
+    ok &= check(wait_js(b, f"({S}.world.hintLog || []).includes('↓ to crawl')", 2), "up on the cart: the hint how to crawl", hints_shown(b))
     b.shot("region4-pillows-on-cart")
     # Ten seconds standing there: nothing touches her; down and up again, the hint is not said twice.
     wait(10)
@@ -4417,7 +4431,8 @@ def scenario_region4__pillows(b):
     ok &= check(b.state()["y"] == floor, "down off it", b.state())
     b.hold(["left", "space"], 0.4)
     wait(0.6)
-    ok &= check(b.state()["y"] == duct["upper"] and alert(b) == "", "and up on it again: no hint a second time", (b.state(), alert(b)))
+    ok &= check(b.state()["y"] == duct["upper"] and hints_shown(b).count("↓ to crawl") == 1, "and up on it again: no hint a second time",
+                (b.state(), hints_shown(b)))
     # A game loaded with the beat done: no stack, the pillows lying, the cover down, the cart its rim's height.
     b.open("?reset&play&at=linen&did=bb4")
     ok &= check(not shown(f"{q}.ride") and shown(f"{q}.near") and shown(f"{q}.far") and not shown(f"{q}.free"), "loaded after the beat: the pillows lie on the floor, none in the cart")
@@ -4570,11 +4585,11 @@ def scenario_region4(b):
     b.shot("region4-buried")
     ok &= check(hit, "running past the towel stack: it falls on her, buried", alert(b))
     wait_js(b, "window.__ship.mode === 'play'", 8)
-    # (Fallen for good, its heap crossed on the way back from the steward: 2026-11-18.)
+    # (Back at her checkpoint it stands again: a respawn puts it back, not saved; the user, 2026-12-06, "19. Respawn".)
     b.teleport(sx - 700, D9)
     wait(0.6)
-    ok &= check(js(b, f"{stk}.state") == "down" and "haz_towels_9" in save_list(b, "broken"),
-                "it stays fallen once she has gone (kept with what she broke)", js(b, f"{stk}.state"))
+    ok &= check(js(b, f"{stk}.state") == "up" and js(b, f"{stk}.stack.visible") and "haz_towels_9" not in save_list(b, "broken"),
+                "after her respawn it stands again on its stool (not kept in the save)", js(b, f"{stk}.state"))
     # (Stood up again by hand for the other way past it.)
     restack(b, stk)
     b.teleport(sx - 160, D9)
@@ -4925,6 +4940,11 @@ def scenario_region5__balloons(b):
     b.eval(f"{M}.balloons.forEach(q => q.popped || {M}.pop(q))"); wait(0.3)
     steps, wading, _ = walk()
     ok &= check(wading == 0, "with every one popped she is not slowed there", (steps, wading))
+    # A respawn: they lie on the floor again where they lay at first (the user, 2026-12-06: "22. Respawn").
+    b.eval(f"{S}.respawn()")
+    wait_js(b, f"{S}.mode === 'play' && !{S}.respawning", 6); wait(0.3)
+    back = b.eval(f"{M}.balloons.filter(q => !q.popped && q.img.visible && q.img.x === q.x).length")
+    ok &= check(back == n, "after a respawn every popped one lies where it lay at first", back)
     # After the catch: gone, and the walk home is not slowed.
     b.open("?reset&play&at=party8&did=catch")
     wait(0.5)
@@ -5949,6 +5969,21 @@ def scenario_region7(b):
     return ok
 
 
+def pour_coffee(b, to="full"):
+    """At the Great Outdoors' coffee station (she overlaps it): E held into the meter's orange and let go (`to="full"`), or
+    let go in the grey (`"short"`), or held past the orange (`"over"`); True once she carries what that gives."""
+    b.eval("import('./src/config.js').then(m => { window.__COFFEE = m.COFFEE; })")
+    wait(0.05)
+    k = {"full": "(window.__COFFEE.full + window.__COFFEE.over) / 2", "short": "window.__COFFEE.full / 2", "over": "9"}[to]
+    P = "window.__ship.world.story.pour"
+    b.key("e", True)
+    ready = wait_js(b, f"!!({P} && {P}.ready)", 4)
+    wait_js(b, f"!{P} || !{P}.ready || {P}.k >= {k}", 6)
+    b.key("e", False)
+    want = json.dumps({"full": "coffee", "short": "coffee-short", "over": None}[to])
+    return ready and wait_js(b, f"!{P} && (window.__ship.world.carry ? window.__ship.world.carry.kind : null) === {want}", 3)
+
+
 def coffee_for_the_engineer(b):
     """Region 8's errand, start to end (the golden path's): a hot cup from the Great Outdoors' coffee
     station, up the aft stairs, through Teppanyaki between its flares, to the engineer at the
@@ -5956,9 +5991,7 @@ def coffee_for_the_engineer(b):
     src = b.eval("window.__ship.world.things.find(t => t.id === 'src_coffee').x")
     b.teleport(src - 6, D11)
     wait(0.3)
-    b.tap("e")
-    wait(0.3)
-    if carrying(b) != "coffee":
+    if not pour_coffee(b):
         return False
     (x0, y0), (x1, y1) = flight_feet("stairs-aft-11-12")
     b.teleport(x0, y0)
@@ -6004,7 +6037,8 @@ def scenario_region7__link(b):
     s = b.state()
     ok &= check(s["y"] == D8 and s["mode"] == "play" and not through, "↓ and Space in the balcony's middle: to its partition and down its fin, not through the floor", (s, through))
     # The hints, under `cards=all` as in play: the first at a partition; the second there after a crossing.
-    ok &= check(wait_js(b, f"{S}.alert.visible && {S}.alert.text === 'Space at a partition to climb round it'", 2), "at a partition: the hint how to go round it", alert(b))
+    ok &= check(wait_js(b, f"({S}.world.hintLog || []).includes('Space at a partition to climb round it')", 2), "at a partition: the hint how to go round it",
+                hints_shown(b))
     wait(4.2)
     side = js(b, f"{S}.partitionAt().side")
     key = "right" if side < 0 else "left"
@@ -6013,7 +6047,8 @@ def scenario_region7__link(b):
     hold_until(b, [], lambda s: s["mode"] == "play", 3)
     hold_until(b, [], lambda s: js(b, f"!!{S}.partitionAt()"), 4)
     b.key(key, False)
-    ok &= check(wait_js(b, f"{S}.alert.visible && {S}.alert.text.includes('with Space to climb up or down')", 2), "after a crossing, at a partition: the hint how to climb up and down", alert(b))
+    ok &= check(wait_js(b, f"({S}.world.hintLog || []).some(h => h.includes('with Space to climb up or down'))", 2),
+                "after a crossing, at a partition: the hint how to climb up and down", hints_shown(b))
     # ↑ and Space from a balcony's middle.
     b.hold("left" if key == "right" else "right", 0.35)
     wait(0.2)
@@ -6541,6 +6576,10 @@ def scenario_region8(b):
     # The court: a ball off the rim; her own shot.
     bl = b.eval(f"{T}.balls[0]")
     # (14a, whatever she carries: facing the hoop the ball comes off, stiff as a skittle onto her back, and lying so.)
+    # (Stood there as the ball drops through the net (its round's clock past the throw): the throw itself hits her too, from
+    # behind, 14b; met that way, which the round's phase at this moment decided, the check caught the wrong one, 2026-12-06.)
+    BL = f"window.__ship.world.movers.find(m => m.constructor.name === 'Balls' && m.def.x === {bl['x']})"
+    wait_js(b, f"(m => {{ const k = m.clock(window.__ship.time.now) - m.tR; return k > 0.62 && k < 0.7; }})({BL})", 12)
     b.teleport(bl["x"] + 80, D12)
     b.eval("window.__ship.player.setFlipX(true)")
     got = scared(b, "Ouch", 9.0)
@@ -9640,7 +9679,7 @@ def scenario_keeps(b):
                " if (own[k][i] > 0 && !keys.some(j => j !== k && own[j][i] > 0) && differs(i - 3)) { d = true; break; } out[k] = d; }"
                " return out; })")
     desk = ["flag", "plant", "bookmark", "pad", "tshirt", "sleepmask", "handheld", "pick"]
-    bed = ["massage", "car", "bell", "feather", "snack", "ball", "wool", "sardines"]
+    bed = ["massage", "car", "owl", "feather", "snack", "ball", "wool", "sardines"]
     own = b.eval(f"(r => [r.door, r.floor])({S}.rooms.find(r => r.route === 'cabin'))")
     def seen(scene, things, found):
         if scene == "desk":

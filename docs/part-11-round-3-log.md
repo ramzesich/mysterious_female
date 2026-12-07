@@ -2687,7 +2687,7 @@ we bounce him from behind, similar gag, just without a tray on her head. The tra
 the floor, like the glasses" (`r32_gag_behind.py`): "Great! Approved". The glasses whole, with their legs, and a generated
 smash (`magnums-raw/smash/`, try A of two, its outlines off, red and green): "Approved".
 
-Built: `src/world/cocktails.js` (`Cocktails`, a Queue with its own `bump`; `COCKTAILS`, `GAGS.cocktails`, scenario **34**),
+Built: `src/world/cocktails.js` (`Cocktails`, a Queue with its own `bump`; `COCKTAILS`, `GAGS.cocktails`, scenario **35**: 34 is the coffee's, met at the merge of 2026-12-07),
 `tools/build_magnums.py`, the waiter in the people sheet (`cocktailwaiter`, `magnums-raw/waiter/cut.py`), the pieces
 `club-armchair` and `cocktail-table` (the old `marble-table` is deck 12's still), the sitters (`MAGNUMS_SITTERS`), his round
 (`haz_cocktails_7`); all in their own colours (on the palette the gentleman went into his chair), the furniture and the

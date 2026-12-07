@@ -18,7 +18,12 @@ export const LOADS = {
     lunch: { draw: 'cloche' },
     cone: { draw: 'cone', ms: 45000, bare: true },
     stub: { draw: 'stub', ms: 45000, bare: true },
-    coffee: { frame: 'coffee-cup', ms: 50000, hot: true },
+    // The coffee (the Great Outdoors' station, src/world/coffee.js): the user's cup on its saucer, no tray (their own Paint
+    // edit, `coffee-saucer`); full, or not full (`coffee-short`, the same picture: the engineer refuses it); `coffee-pour`
+    // the cup under the tap while it fills. Its steam from the coffee's middle (`spout`).
+    coffee: { thing: 'coffee-saucer', bare: true, ms: 50000, hot: true, spout: [0, 8] },
+    'coffee-short': { thing: 'coffee-saucer', bare: true, ms: 50000, hot: true, spout: [0, 8] },
+    'coffee-pour': { thing: 'coffee-saucer', bare: true },
     cocktail: { frame: 'umbrella-cocktail' },
     cake: { thing: 'wedding-cake', fragile: true },
     canister: { thing: 'canister', heavy: true, bare: true },
@@ -46,8 +51,8 @@ export const SLIDE = { runS: 0.3, fast: 100, still: 5, ahead: 14 };
 
 // Her crouch with a load (`carry-crouch`'s three frames): where the load stands in each, as `HOP_HOLDS` (her fists measured:
 // 4, 8 and 13 px lower than standing), and each frame's time going down (back up the same, reversed).
-const CROUCH_HOLDS = [[14, 27], [14, 23], [14, 18]];
-const CROUCH_MS = 90;
+export const CROUCH_HOLDS = [[14, 27], [14, 23], [14, 18]];
+export const CROUCH_MS = 90;
 
 // Her hop with a load (`carry-rise`, `carry-apex`, `carry-fall` in her sheet): where the load stands in each, [px ahead of
 // her middle, px up from her feet], by her fists (the user, 2026-11-23: it hung in the air before her as she jumped).

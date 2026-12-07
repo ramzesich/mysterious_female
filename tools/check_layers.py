@@ -58,7 +58,7 @@ DUMP = r"""JSON.stringify((() => {
     for (const p of W.people.list) { tag(p.sprite, p.route); (p.items || []).forEach(i => tag(i, p.route)); }
     for (const m of W.movers) { const route = m.route ?? m.def?.route ?? 'inside';
         for (const x of Object.values(m)) if (x !== W && x !== s && x !== m.def) deep(x, route); }
-    // (A pickup's glint is its pickup's: the bell gull's collar, the walkway's lifejacket box.)
+    // (A pickup's glint is its pickup's: the owl gull's owl, the walkway's lifejacket box.)
     for (const g of W.glints || []) if (own.has(g.img)) tag(g.spark, own.get(g.img));
     // (A popup is its speaker's: the figure whose picture holds the head it hangs from; a "!" set over a head by hand,
     // the walkway rival's, likewise, by the figure just under it. The user, 2026-11-30: the rival's "!" was listed while

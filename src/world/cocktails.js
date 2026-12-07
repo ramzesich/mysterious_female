@@ -2,7 +2,7 @@
 // serve cocktails between these two tables. The waiter is a bouncer, tangerine rolls past him. When he is serving (his
 // back to the screen), he is passable"). A `QUEUES` line of one (tools/population.py `haz_cocktails_7`, `cocktails`):
 // his round, his stops, the hold at his side and the grace after a door are the Queue's (src/world/hazards.js). Run into,
-// her built bounce (34: `GAGS.cocktails`) and what is his: **"he bounces her and his tray flies off on top of her head, the
+// her built bounce (35: `GAGS.cocktails`) and what is his: **"he bounces her and his tray flies off on top of her head, the
 // glasses shatter on the floor"**, one behind her and one behind him, the tray on her head until her checkpoint; **from
 // behind, "similar gag, just without a tray on her head. The tray just continues its trajectory and end on the floor,
 // like the glasses"**. Meanwhile he scratches his head (the user: "let's generate him scratching his head, when the tray

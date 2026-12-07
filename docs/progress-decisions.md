@@ -8244,6 +8244,39 @@ The user: "We're moving forward with the plan that the Design session added/exte
   `check_corridors.py` the same before and after, a picture seen counted 1 of 6; `boot`, `region2`, `region3`, `region6`,
   `region7`, `region9`, `highlight`, `finale` (30 scenarios) pass. The whole suite not run.
 
+### 2026-12-06: the gull's bell renamed the owl (the Refinement session, `refine`)
+
+- Going over `docs/after-states.md`, the user, of row 30: "The gull isn't holding a bell anymore, but a toy owl. Let's
+  update all relevant places in the code and in the documents." The owl took the collar bell's place on 2026-12-02 (the
+  collectibles' second round) in its pictures only; every name had stayed "bell".
+- Renamed: `keep_bell` `keep_owl` (its keep `keep:cat:owl`, the bed's `owl` in `BED_THINGS`), the flag `bell_dropped`
+  `owl_dropped`, the gull `gull_bell` `gull_owl` (kind `owlgull`, class `OwlGull`, `OWL_GULL`, `OWL_*`; its glint's place
+  `GLINT_AT`), the pictures `collar-bell` `owl-toy` and `gull-bell-*` `gull-owl-*`, the close-up's and the bed's `bell`
+  `owl` (their files), the folder `assets/source/things/gull-bell/` `gull-owl/` (its old tries keep their names). The
+  user's bed arrangement (`assets/ship/bed/arrangement.json`): its key only, on their word ("1. Ok"), the place as they
+  set it. The collar bell's jingle (`sfx.jingle`), unplayed since the owl, removed (their "Remove").
+- The builds were run first on the tree as it was and gave back what is committed; after, every frame of the close-ups'
+  and the things' atlases is the same pixels under its new name, and the bed's layouts differ by the key alone.
+- The current documents say the owl (CLAUDE.md, README's `?keeps=`, after-states row 30, the plans' current rows, the
+  art's READMEs); the logs and the old tries keep "bell" as written.
+- Checked: `boot`, `throw` (the gull), `keeps` (the bed), `region3`, `highlight`, `sound`. The whole suite not run.
+
+### 2026-12-06: after-states, rows 19 and 22 (the Refinement session, `refine`)
+
+- Going over `docs/after-states.md`, the user: "a respawn has to also include a reload case in itself, logically. These
+  are the items we're going to change, all the others are good as they are. 19. Respawn 22. Respawn"; the document's
+  rule now.
+- 19, the towel stacks: down, a heap stays until her next respawn (her own under it too), when it stands again on its
+  stool (`TowelStack.respawned`); not saved now (`broken`, `heaps` no longer written for it). The table had listed only
+  deck 9's; deck 4's (§7f) is the same thing, and I first changed deck 9's alone (a correction stays local); the user:
+  "Both stacks should behave the same. I assumed, the same code handles them". GAME_DESIGN.md's "the way back is the
+  corridor changed" says so now.
+- 22, the party's balloons: the popped ones lie on the floor again at her next respawn, where they lay at first
+  (`Balloons.respawned`); after the catch they stay gone.
+- Checked: `region4` (its check of deck 9's stack: standing again after her respawn), `region5.balloons` (a respawn
+  brings back every popped one), `loads` (deck 4's stack with the lunch), `mishaps`, `boot`; deck 4's stack falls and
+  stands again after a respawn in the game. The whole suite not run.
+
 ## 91 begun: the Stardust balcony rearranged (2026-12-05, branch `fill-ship`)
 
 - The user: the lighting booth's catwalk must be over the stage. Its door from the balcony's forward end (206.1 m) to its
@@ -8301,6 +8334,76 @@ The user: "We're moving forward with the plan that the Design session added/exte
   from its top E opens the door. The shop laid out again: the shopper's group to the forward end (row 23 to be set with
   the user). Drawn over the basket's tangerine. One line in `src/highlight.js` on the user's word. 30 generations. Approved.
 
+## 2026-12-06: the hints hold the game (the user's "Hint popup refactor", branch `refine`)
+
+- The user: "I want it to be blocking. The screen is dimmed, the hint appears in the center of the screen on some
+  plaque (can be same style as the current popup), and in order to continue, Esc, or B (controller) has to be
+  pressed." Answers: the reading rows' two hints stay as they are; "a smaller line on the bottom of the plaque,
+  centered"; held "like a close-up"; mock-ups first.
+- The mock-ups over near-catch 1's end (`docs/hint-popups/`: `mock.py`, `mock2.py`, `mock3.py`): B of two sizes (the
+  lettering 3 screen px to the plate's px, the small line at 2); the plate "at least 1.5x each side"; for the longest
+  (the Ukrainian throw, 1161 px at 1.5x) L1, the plate capped at the screen's width, not two lines; the small line 12
+  plate px under the hint (of 12 and 17).
+- The user: "make sure, it doesn't show too early" after a sequence. A hint is queued and waits until she is hers, on her
+  feet, no scene, close-up or tangerine's flight to the HUD under way, then 0.6 s (`HINT.beat`): the dash's plate 0.6 s
+  after near-catch 1 frees her, the throw's 0.6 s after her first tangerine lands in its count (`record.py`,
+  `record.gif`, `record-sheet.png`).
+- Built: `world.hint(key)` (several keys, a line each), `hintReady`, `showHint` (the close-up's dim, she held, `viewing`;
+  only Esc or B closes it, a press that is swallowed: it neither dashes nor opens a door; the words follow the device
+  while it shows), `Popups.hintPlate`; `HINT` in the config; `hint.continue` in both languages. The seven calls moved to
+  it; the old seconds over her (`hintMs`, the intro's `HINT_MS`) gone. The playtests skip the plate as they do the
+  close-ups (`window.__skipHints`), each hint still waiting for its moment and logged (`world.hintLog`); the `intro`
+  scenario checks the plate itself. `lang`'s old check that no in-world hint is left now asks only for the key's cap
+  (`world.glyph`): `world.hint` is the plate's.
+- Then the user: "Drop the separate 'E to interact' hint. Let's add this as a line to the first hint": one plate as
+  the intro hands her over, the move hint and E's line under it ("X to interact" with the controller). Approved.
+- `docs/intro.md` (the user's own document) updated on their word ("Update the docs/intro as well"): the two popups'
+  lines became the one plate's.
+
+## 2026-12-06: the coffee station's treatment, as the ice cream machine's (branch `refine`)
+
+- The user: "give it a similar treatment as the ice cream machine has. But at first, please put me there". No link could:
+  the coffee is there only once region 8 has been reached, and every load is a new game; three walks from deck 12 failed
+  (Los Lobos' host, Teppanyaki's flares, the sun cover's post). On the user's "Yes": `?regions=8` (README), as `did=`.
+- The user's three: "It has to work when I stand anywhere, covering the coffee machine"; "the same meter, with two
+  sections: not full, full. The coffee cup has to be full in order for whoever asked for it, to accept it"; "a proper
+  coffee cup on a proper cup carrier, with the steam animation". Then: she steps beside the nearer urn as at the swirl
+  ("Yes"); past full, an overflow: "she drops the cup, it shatters, she is burnt gag, respawn"; a cup not full "disappears
+  when he refuses"; an open cup on a saucer, "the meter as we agreed, not inside the cup"; the meter "Grey and Orange. It
+  has to be orange. Make it a small section. If she's past it, the overflow happens"; her word "Ouch!".
+- The cup: eight tries at its size (`assets/source/things/tries/coffee-cup/`, 40 generations), the user's "Try 6, but why
+  two trays? Let's remove the grey one" (`no_tray.py`), approved; then the user's own Paint edit
+  (`assets/source/things/coffee-cup-by-hand.png`, never written by a tool; `coffee-saucer` in the things atlas, `BY_HAND`).
+- The station's taps face us and the counter is 4 px under them: no cup fits under one on the counter. The user: "Keep
+  the station as it is. Since she is holding the cup in her hand, while it's being filled, the cup's level can be lower":
+  her `carry-crouch`'s lowest frame, the cup at her fists 18 px up, its rim just under the tap (`docs/coffee/at_tap.py`;
+  the user: "Yes").
+- Built: `src/world/coffee.js` (the station's E, the crouch, the meter, the three ends, the overflow), `COFFEE` in the
+  config, `coffee`/`coffee-short`/`coffee-pour` loads, the source's `pour` and `reach` (`tools/population.py`,
+  `tools/build_world.py`), the engineer's refusal, `MISHAPS.coffee` and scenario 34 (her start and off until the burnt
+  gag). The meter ends where the orange does (past it is the overflow). Played with real keys (`docs/coffee/pour_check.py`):
+  the grey, the orange, past it, and the engineer refusing a cup not full. The user: "Looks good to me".
+- The tests: `pour_coffee()` in the playtests (the engineer's errand holds E into the orange). region8's basketball check
+  (14a) failed six at a time: the throw hits her too, from behind (14b), and it stood her there at whatever moment the
+  round was in, which the longer pour had moved; it now waits for the ball dropping through the net. boot, region8,
+  mishaps, deliveries, loads, region6 pass six at a time; sound alone.
+- Next: the burnt gag (one clip of her with the cup: the coffee over the rim onto her hand, she jerks back, the cup falls
+  and breaks, she shakes her hand and blows on her fingers), shown first.
+
+## 2026-12-06: the coffee's burnt gag (branch `refine`)
+
+- Made as agreed (`assets/source/her/coffee-burn/`, its README; 4 generations): PixMiniMax from the game's own frame of her
+  crouched with the cup, on a green copy of the spot. Of two tries s11 (s27's spill was red and read as blood). Fixed
+  before it was shown: the teal ground out by colour, the coffee orange to brown, her 63 px standing cut to her 59 from
+  her skirt's plain rows, her shoes on the floor row, the puddle carried on. The user: "Yes".
+- In the game (`tools/build_coffee_burn.py`, `coffeeOver` in src/world/coffee.js, `GAGS.coffeeBurn`, scenario 34's `gag`):
+  played as a thing's gag (`thingGag`), turned the way she faces; its first frame her exact frame in the game (the
+  generator's first had its colours redrawn); the mirrored side was 1 px off her own mirrored sprite, mended; "Ouch!"
+  over her head in every frame (`coffee-burn` in `HER_SHEETS`, its heads by frame).
+- The user: "Almost good. Add a little bit of smoke when she burns herself": puffs off her hand, its place per frame by
+  her skin's colours, drawn by rule; pale grey was lost on the sky and her blouse, a darker grey core shows. "Approved".
+- boot, mishaps, region8, lang, loads pass; sound alone.
+
 ## 2026-12-06: the perfume tester (part 11, row 23, deck 7)
 
 - Tradewinds' shopper (173.8 m, the counter and the perfume display swapped round her) tries a perfume: the bottle at
@@ -8323,6 +8426,6 @@ glasses he carries): `docs/part-11-round-3-log.md`, "32 made over". Nothing plac
 ## 2026-12-07: row 32 built, Magnum's sitters and cocktail waiter (part 11, deck 7)
 
 Built and approved in the game: three sitters facing us in Magnum's new club chairs, and a cocktail waiter between the two
-tables, passable while he serves (washed 14%), else a bounce of his own (34): head on, his tray onto her head and the
+tables, passable while he serves (washed 14%), else a bounce of his own (35): head on, his tray onto her head and the
 glasses smashed on the floor; from behind, the tray on the floor too; he scratches his head. The Queue's bounce is now a
 method (`bump`) a line can have its own of. `fallGag` takes `wordless`. `docs/part-11-round-3-log.md`, "32 made over".

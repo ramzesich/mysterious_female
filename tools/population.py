@@ -321,9 +321,9 @@ ITEMS = {
     # on the Stardust balcony's last seat, by the railing over the stage.
     "keep_bookmark": ("cleanup", 197, "keep:her:bookmark", None, 24, "thing:bookmark-book"),
     "keep_plant": ("maid6", 203, "keep:her:plant", None, 56, "thing:plant-pot", {"from": 20}),
-    # Bumbot's collar bell, in the beak of the gull on the promenade's wall light (`BELL_GULL`): on the deck
+    # Bumbot's owl toy, in the beak of the gull on the promenade's wall light (`OWL_GULL`): on the deck
     # under its beak once a lob has made it drop it (the game sets it there, 9 px aft of the gull).
-    "keep_bell": ("prom", 140.6, "keep:cat:bell", "flag:bell_dropped", 0, "thing:collar-bell"),
+    "keep_owl": ("prom", 140.6, "keep:cat:owl", "flag:owl_dropped", 0, "thing:owl-toy"),
     # (Her massage pad in the diary's place, the user's, 2026-11-28: lying on the seat's near arm (its top outline 21 px
     # up, columns 9 to 31 of the seat's picture), along its middle, nothing over it.)
     # (On the balcony's last seat: 242.25 m till the lighting booth's door came to the balcony's aft end, 2026-12-05.)
@@ -950,7 +950,9 @@ SOURCES = {
     "src_lunch": (5, 249.3542, "lunch", None, [("tray", 32), ("load-cloche", 35)], "flag:bb1", "flag:lunch", {"lift": True}),
     # Region 8's two errands: the engineer's coffee from the Great Outdoors' coffee station (hot for
     # 50 s), the old lady's mojito from Topsiders' bar.
-    "src_coffee": (11, 212.42, "coffee", "region:8", [("coffee-cup", 22)], None, "flag:engineer"),
+    # (Filled at the station since 2026-12-06, the user: "It has to work when I stand anywhere, covering the coffee
+    # machine": `pour`, the station's middle in metres, E anywhere she overlaps it, `reach` px; src/world/coffee.js.)
+    "src_coffee": (11, 212.42, "coffee", "region:8", [("coffee-cup", 22)], None, "flag:engineer", {"pour": 212.8, "reach": 31}),
     "src_cocktail": (11, 155.38, "cocktail", "region:8", [("umbrella-cocktail", 30)], None, "flag:lady"),
     # The ice cream mix, on the cold room's shelf: taken once the machine has run empty. (One canister: off the shelf
     # while she carries it, as the lunch's tray, 2026-11-24.)
@@ -1035,12 +1037,12 @@ ROBOTS = {"haz_robot": (6, 24.6, 46, 0.8, {"seek": True}),
           # Part 11 (plan-the-rest §7f, 15): the officers' coffee, deck 9's officers' corridor from the captain's door's
           # end; the officer walks aft of it since (the user, 2026-11-26: 54 to 70 m).
           "haz_robot_9": (9, 30.5, 50, 0.8)}
-# The gull with Bumbot's collar bell (§4 2.1, thing 4; the user, 2026-11-20): on the round wall light at
+# The gull with Bumbot's owl toy (§4 2.1, thing 4; the user, 2026-11-20): on the round wall light at
 # 140.6 m (`prop_lamp_prom_3`), between door 138 and the column; where it stands (m), its feet px up (the
 # light's hood), the thing it holds (ITEMS) and the flag of its drop. It keeps its place when she comes; her
-# cry sends it up flapping, the bell kept; a lob that reaches it is caught, the bell drops to the deck and
+# cry sends it up flapping, the owl kept; a lob that reaches it is caught, the owl drops to the deck and
 # the gull is off with the fruit for good.
-BELL_GULL = dict(at=("prom", 140.6), up=90, item="keep_bell", flag="bell_dropped")
+OWL_GULL = dict(at=("prom", 140.6), up=90, item="keep_owl", flag="owl_dropped")
 # Gulls perched on a rail (`gull_prom`): id: (where, m, px up to the rail's top). (The first moved from the deckhand's
 # water, 150.5 m, to 135.0 m, between the life ring and crew door 138: the user's D7, 2026-12-02, "Place the sitting gull,
 # that's currently at the puddle, here, where I stand".)
@@ -1514,7 +1516,7 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # Row 32 made over (the user, 2026-12-06 and 07): Magnum's cocktail waiter, between the two round tables, at each
           # his back to us setting a glass down (`serve`), 5 px aft of the table's middle (his tray clear of the sitters'
           # heads: "he should be in front of them always"), out of her way; walking (0.85 m/s by his planted foot, 5.1 px a
-          # frame at 8 a second) he bounces her with a gag of his own (34, src/world/cocktails.js). A tangerine rolls past
+          # frame at 8 a second) he bounces her with a gag of his own (35, src/world/cocktails.js). A tangerine rolls past
           # him: no `fed`, no eating clip.
           "haz_cocktails_7": (7, 121.2 + 5 / 48, 125.6 + 5 / 48, 0.85, ["cocktailwaiter"],
                               {"browse": [[0, 211.2, 0.85, [0, 211.2]]], "look": 2600, "lookClip": "serve", "bounce": True,

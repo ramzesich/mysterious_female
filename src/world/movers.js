@@ -194,26 +194,26 @@ export class Gull {
     }
 }
 
-// The gull with Bumbot's collar bell (§4 2.1, thing 4; the user, 2026-11-20; population: `BELL_GULL`): on a
-// wall light on the promenade, the bell's collar in its beak. Unlike the shy gulls it keeps its place when
-// she comes (it flaps up only from her jump at it, or her cry, the bell kept, and settles again). A throw that
-// reaches it (a lob from the deck, any throw in a jump) is caught: the bell drops to the deck under its beak (the thing to find `keep_bell`, hers by E,
+// The gull with Bumbot's owl toy (§4 2.1, thing 4; the user, 2026-11-20; population: `OWL_GULL`): on a
+// wall light on the promenade, the owl in its beak. Unlike the shy gulls it keeps its place when
+// she comes (it flaps up only from her jump at it, or her cry, the owl kept, and settles again). A throw that
+// reaches it (a lob from the deck, any throw in a jump) is caught: the owl drops to the deck under its beak (the thing to find `keep_owl`, hers by E,
 // its glint and close-up as any other) and the gull is off with the fruit, for good (`flag`). Its pictures
-// with the bell are its own frames with the collar drawn in (`gull-bell-*`), so it is the same bird after.
-const BELL_FRAMES = { 'gull-perched': 'gull-bell-perched', 'gull-up': 'gull-bell-up', 'gull-down': 'gull-bell-down' };
-const BELL_DROP = 10;           // px aft of its middle: where the owl hangs, and lands
-// Just under the bell, at its right, in each frame (its glint's place: at the bell's bottom, then 2 px right, the user, 2026-11-20).
-const COLLAR_AT = { 'gull-bell-perched': [25, 11], 'gull-bell-up': [34, 26], 'gull-bell-down': [33, 15] };
-const BELL_AT = { 'gull-bell-perched': [20, 7], 'gull-bell-up': [29, 22], 'gull-bell-down': [28, 11] };   // the owl's middle in each frame (printed by `gull-bell/owl.py`)
-const BELL_HELD = 10 / 14;      // the owl in the beak (10 px tall) to the owl lying on the deck (14)
-export class BellGull {
+// with the owl are its own frames with the owl drawn in (`gull-owl-*`), so it is the same bird after.
+const OWL_FRAMES = { 'gull-perched': 'gull-owl-perched', 'gull-up': 'gull-owl-up', 'gull-down': 'gull-owl-down' };
+const OWL_DROP = 10;           // px aft of its middle: where the owl hangs, and lands
+// Just under the owl, at its right, in each frame (its glint's place: at the owl's bottom, then 2 px right, the user, 2026-11-20).
+const GLINT_AT = { 'gull-owl-perched': [25, 11], 'gull-owl-up': [34, 26], 'gull-owl-down': [33, 15] };
+const OWL_AT = { 'gull-owl-perched': [20, 7], 'gull-owl-up': [29, 22], 'gull-owl-down': [28, 11] };   // the owl's middle in each frame (printed by `gull-owl/owl.py`)
+const OWL_HELD = 10 / 14;      // the owl in the beak (10 px tall) to the owl lying on the deck (14)
+export class OwlGull {
     constructor(world, def) {
         const s = world.scene;
         this.world = world;
         this.scene = s;
         this.def = def;             // { x, y (its feet), floor, route, item, flag }
         this.rise = 0;
-        this.sprite = s.add.image(def.x, def.y, 'things', 'gull-bell-perched').setDepth(world.depthFor(def.route) - 0.015);
+        this.sprite = s.add.image(def.x, def.y, 'things', 'gull-owl-perched').setDepth(world.depthFor(def.route) - 0.015);
         world.add([this.sprite]);
         this.items = [this.sprite];
         this.gone = world.progress.has(def.flag);
@@ -221,36 +221,36 @@ export class BellGull {
         this.sprite.setVisible(!this.gone);
         // The collar in its beak twinkles as any thing to find does, a size smaller (the user, 2026-11-20).
         world.glint(this.sprite, { small: true, when: () => !this.gone, at: () => {
-            const sp = this.sprite, c = COLLAR_AT[sp.frame.name] ?? COLLAR_AT['gull-bell-perched'];
+            const sp = this.sprite, c = GLINT_AT[sp.frame.name] ?? GLINT_AT['gull-owl-perched'];
             return { x: sp.x - sp.originX * sp.width + c[0], y: sp.y - sp.originY * sp.height + c[1] };
         } });
-        // (The bell lies where it lands, under its beak: there from the start, hidden while the gull has it.)
+        // (The owl lies where it lands, under its beak: there from the start, hidden while the gull has it.)
         this.thing = world.things.find(t => t.id === def.item);
         if (this.thing) {
-            this.thing.x = def.x + BELL_DROP;
-            this.thing.pick.setX(def.x + BELL_DROP).setVisible(this.gone);
+            this.thing.x = def.x + OWL_DROP;
+            this.thing.pick.setX(def.x + OWL_DROP).setVisible(this.gone);
         }
     }
 
-    // A frame of the gull, with the bell while it has it, set so that the bird stands where its own
-    // frame would (its origin its foot's middle; the bell's frames are wider and taller, to the right and down).
+    // A frame of the gull, with the owl while it has it, set so that the bird stands where its own
+    // frame would (its origin its foot's middle; the owl's frames are wider and taller, to the right and down).
     pose(plain) {
         const s = this.scene, sp = this.sprite, f = s.textures.getFrame('things', plain);
-        sp.setFrame(this.gone ? plain : BELL_FRAMES[plain]);
+        sp.setFrame(this.gone ? plain : OWL_FRAMES[plain]);
         sp.setOrigin(f.width * 0.5 / sp.frame.width, f.height / sp.frame.height);
     }
 
-    // Her cry: up and away a while, the bell kept.
+    // Her cry: up and away a while, the owl kept.
     heard() {
         const d = this.def;
         if (!this.gone && this.world.hears(d.x, d.floor - 40, d.route)) this.scaredUntil = this.scene.time.now + 4000;
     }
 
-    // A lob that reaches it in the air: caught, the bell let go.
+    // A lob that reaches it in the air: caught, the owl let go.
     offered(t) {
         const d = this.def, sp = this.sprite;
         if (this.gone || !t.thrown || t.route !== d.route || t.img.y > d.floor - 30) return false;
-        // (Its body: the plain bird's box, the bell's frame being wider.)
+        // (Its body: the plain bird's box, the owl's frame being wider.)
         const cx = sp.x, cy = sp.y - 10;
         if (Math.abs(t.img.x - cx) > 14 || Math.abs(t.img.y - cy) > 14) return false;
         this.catchFruit(t);
@@ -260,18 +260,18 @@ export class BellGull {
     catchFruit(t) {
         const s = this.scene, w = this.world, d = this.def, sp = this.sprite;
         const fruit = s.loose.claim(t).setDepth(sp.depth + 0.001);
-        // (Where the bell hangs this moment: under the beak, in the frame shown.)
-        const at = BELL_AT[sp.frame.name] ?? BELL_AT['gull-bell-perched'];
+        // (Where the owl hangs this moment: under the beak, in the frame shown.)
+        const at = OWL_AT[sp.frame.name] ?? OWL_AT['gull-owl-perched'];
         const bellX = sp.x - sp.originX * sp.width + at[0], bellY = sp.y - sp.originY * sp.height + at[1];
         this.gone = true;
         w.progress.setFlag(d.flag);
         sfx.at(d.x, d.y).gull();
         this.pose(this.rise > 0 ? 'gull-up' : 'gull-perched');
-        // The bell falls to the deck, growing from its size in the beak to its own (a little bigger than life).
+        // The owl falls to the deck, growing from its size in the beak to its own (a little bigger than life).
         const pick = this.thing?.pick;
         if (pick) {
-            pick.setVisible(true).setPosition(bellX, bellY + 5).setScale(BELL_HELD);
-            this.fall = { pick, t0: s.time.now, x0: bellX, y0: bellY + 5, x1: d.x + BELL_DROP, y1: this.thing.level, landed: false };
+            pick.setVisible(true).setPosition(bellX, bellY + 5).setScale(OWL_HELD);
+            this.fall = { pick, t0: s.time.now, x0: bellX, y0: bellY + 5, x1: d.x + OWL_DROP, y1: this.thing.level, landed: false };
         }
         // The gull: the fruit in its beak, up and off with it.
         this.away = { t0: s.time.now, x0: sp.x, y0: sp.y, fruit };
@@ -303,10 +303,10 @@ export class BellGull {
         sp.setPosition(d.x + 10 * ease, d.y - 46 * ease + Math.sin(time / 240) * 2 * ease + (flap ? 2 : 0));
     }
 
-    // The owl's fall: down to the deck in 0.45 s, a small hop where it lands, a soft thump (the user, 2026-12-02: the bell's jingle until then).
+    // The owl's fall: down to the deck in 0.45 s, a small hop where it lands, a soft thump (the user, 2026-12-02: the collar bell's jingle until then).
     updateFall(time) {
         const f = this.fall, k = Math.min(1, (time - f.t0) / 450);
-        f.pick.setPosition(f.x0 + (f.x1 - f.x0) * k, f.y0 + (f.y1 - f.y0) * k * k).setScale(BELL_HELD + (1 - BELL_HELD) * k);
+        f.pick.setPosition(f.x0 + (f.x1 - f.x0) * k, f.y0 + (f.y1 - f.y0) * k * k).setScale(OWL_HELD + (1 - OWL_HELD) * k);
         if (k < 1) return;
         if (!f.landed) {
             f.landed = true;
@@ -752,7 +752,9 @@ export class Darter {
 // ("Buried"); she gets past by stopping short of it and waiting while it falls, then crossing the
 // heap (the user, 2026-11-17: "What if it falls on top of her the moment she passes it? And the
 // getting past will be having to stop at the stack and wait while it falls"). A jump landed beside
-// it, or the dash, brings it down on that side. It is stacked again once she has gone.
+// it, or the dash, brings it down on that side. Down, it stays a heap until her next respawn (a reload too: nothing of it is
+// saved), when it stands again on its stool (`respawned`; the user, 2026-12-06: "19. Respawn", "a respawn has to also
+// include a reload case in itself, logically"; deck 4's the same: "Both stacks should behave the same").
 // Its pictures are its own clips (the user, 2026-11-18: "The animations have to be generated";
 // `towels` sheet, tools/build_towels.py): the stack and its stool apart while it stands (it sways on
 // the stool's top), its fall and scatter alone, and with her under it the fall on her, then her
@@ -787,22 +789,18 @@ export class TowelStack {
         world.add([this.stool, this.stack, this.pic]);
         this.state = 'up';
         this.wasOnFloor = true;
-        // (Once fallen it stays fallen, its heap crossed on the way back: the corridor is the way to the
-        // steward, 2026-11-18. Kept with what she has broken, the way it fell with it.)
-        if (world.save.broken.includes(def.id)) {
-            this.dir = world.save.heaps?.[def.id] ?? 1;
-            this.show(this.dir, D.props + TOWELS.heapDepth);
-            this.pic.setFrame(m.anims.fall[m.anims.fall.length - 1]);
-            this.state = 'down';
-        }
     }
 
-    // (Down for good: kept in the save.)
-    fallen() {
-        const save = this.world.save, id = this.def.id;
-        if (!id || save.broken.includes(id)) return;
-        save.broken.push(id);
-        (save.heaps ??= {})[id] = this.dir;
+    // Back at her checkpoint after a scare (hers under it too): it stands again on its stool, still.
+    respawned() {
+        if (this.state === 'up') return;
+        this.pic.anims.stop();
+        this.pic.setVisible(false);
+        this.stack.setVisible(true).setAngle(0);
+        this.stool.setVisible(true);
+        this.state = 'up';
+        this.tried = this.landed = false;
+        this.caught = null;
     }
 
     update(dt, time) {
@@ -873,7 +871,6 @@ export class TowelStack {
         this.dir = dir;
         this.tried = this.landed = false;
         this.show(dir, s.DEPTH.props + TOWELS.heapDepth);
-        this.fallen();
         this.pic.play('towels-fall');
         this.pic.once('animationcomplete-towels-fall', () => {
             // The heap: behind her as she crosses it (the user, 2026-11-18).
@@ -3125,6 +3122,17 @@ export class Balloons {
     }
 
     get gone() { return this.world.progress.has(BALLOONS.until); }
+
+    // Back at her checkpoint after a scare: those she popped lie on the floor again, where they lay at first (a reload
+    // too: their popping is not saved). After the catch they stay gone (the user, 2026-12-06: "22. Respawn").
+    respawned() {
+        if (this.gone) return;
+        for (const b of this.balloons) {
+            b.popped = b.pushed = false;
+            b.off = 0;
+            b.img.x = b.x;
+        }
+    }
 
     update(dt, time) {
         const s = this.scene, d = this.def, p = s.player;
