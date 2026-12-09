@@ -8788,3 +8788,31 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   whole height. Drawn by `src/world/world.js`; the game's fifteen pictures checked against the approved ones px for px.
   The shelf's spines and the reading row's small covers are as they were.
 - Tests: boot, region2, keeps, highlight with their cases pass. The rest not run.
+
+## 2026-12-09: the pulse evened out, a glint for what she picks up, the spark gone (the Refinement session)
+
+- **Asked:** "I'm not sure about the looks": the pulse "nearly indistinguishable" in some cases, "almost too much" in
+  others, and sometimes "a wider area pulsing, than the object itself".
+- **Measured in the running game** (267 things that pulse, each one's colours at the pulse's two ends, and the px that
+  change on the screen): the pulse's depth was the place's wash (6% to 40%) times how far the thing's own colours stand
+  from the cream wall, so a steel door moved by nothing, a glass door by 13 of 255, a white crew door by 18, a cabin door
+  by 49. The wider area is in rooms only: things drawn into a room's picture are cut by flooding the wall's flat colour
+  away, and the rooms have been redrawn with textured walls since (her crew cabin's mirror takes a slab of wallpaper).
+- **Three looks mocked up in the running game** on seven things beside today's (a player page of the filmed frames at the
+  game's px, and GIFs): the same pulse evened out; full colour, then a white rim; full colour, then a glint. The user:
+  "The books and collectibles: full color, then a glint. Remove the spark, I was never fully satisfied with it anyway. All
+  the rest: evened-out pulse. Tangerines stay as they are now". The rim was not taken.
+- **Built** (`src/highlight.js`): `even`, `spread`, `pixels` (every thing's colours move by one amount, `EVEN`; toward a
+  shade of the wall for a thing too pale; a door drawn in code read by its commands drawn again); `glintMake`, `glintDraw`
+  for whatever has a `pick` and for a key card lying out; one clock for both (`in`, `t`). **Removed:** `world.glint`,
+  `updateGlints`, the `spark` pictures, its callers (the pickups, the cards, the owl in the gull's beak: nothing marks
+  that owl now), the feather toy's `glint` in `tools/population.py` (`maps/world.json` rebuilt: that one key). The
+  tangerines' own glint (the ship scene's) and `sparkle` are untouched.
+- **Not in this step, shown to the user next:** the cut of things drawn into rooms (the wider area), and the things at
+  which nothing pulses at all (cabin 8206's and the Chapel's doors from the corridor, the restroom stall, the claw
+  machine; the balcony doors from outside and the lifeboat's hatch from the walkway).
+- **Found, not touched:** a teleport (`spawnAt`) from above a sun cover's height to a place under one stands her on the
+  cover: the ship scene's `feetWas` is not reset there (met by the `highlight` playtest going from deck 12's sushi bar to
+  deck 4's stern; its two new door checks stand before that step).
+- Tests: boot, highlight (its checks brought to the new depths, the glint and the spark's absence), keeps, region2, throw,
+  deck3, region1.pass, region3.carton, region6 and region8.horn with their cases pass. The rest not run.

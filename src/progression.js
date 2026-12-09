@@ -58,10 +58,9 @@ export class Progression {
                 // user, 2026-11-27): the card's own middle over its spot (6 px of the picture's 20).
                 const lie = (y) => s.add.image(o.x, y, 'things', `key-card-${card}-lying`).setOrigin(0.3, 1).setDepth(3.1);
                 if (prop(o, 'floor', false)) {
-                    // Dropped on the deck (the Officer's card, at the horn): lying there, a glint on it.
+                    // Dropped on the deck (the Officer's card, at the horn): lying there.
                     const img = lie(o.y);
                     s.worldLayer.add([img]);
-                    // (Its twinkle, as every pickup's: `world.glint`, once the world is built.)
                     this.cards.push({ card, x: o.x, y: o.y, needs: prop(o, 'needs', ''), items: [img] });
                     break;
                 }

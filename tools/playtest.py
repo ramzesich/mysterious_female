@@ -10551,8 +10551,10 @@ def scenario_highlight__people(b):
 # check goes in as a case of its own; `region4` runs the old scenario and every case of it.
 def scenario_highlight(b):
     """What she can use pulses where E would act on it (src/highlight.js; the user, 2026-11-23): a thing in full colour
-    down to the wash of the props round it and back, a muted map piece up to its full twin and back, settling back
-    when she leaves; people never; the casino's slot machines at 12%."""
+    down toward the wall's colour and back, a muted map piece up to its full twin and back, settling back when she
+    leaves; people never; the casino's slot machines at 12%. **The pulse's depth is the thing's own** (the user,
+    2026-12-09: "evened-out pulse"): a white crew door deeper than a cabin door, a steel door toward a shade; **what
+    she picks up does not pulse**: full colour, then a glint; the pickups' spark gone."""
     S = "window.__ship"
     b.open("?reset&play", start=None)
     wait(0.5)
@@ -10565,37 +10567,42 @@ def scenario_highlight(b):
         return b.eval(f"{H}.state()")
     ok = True
     # Doors are secrets too: at rest washed like the background doors beside them; at the laundry's (between guest
-    # cabin doors, 35%) the wash pulses off it, up to full colour, and back.
+    # cabin doors, 35%) its wash comes off as she arrives, and it pulses between its full colours and its own depth (a
+    # white door's, about 32%: `rest` is the wash it rests at, `k` the pulse's depth).
     ok &= check(b.eval(f"{H}.rest.size") >= 60 and b.eval(f"{H}.restBox.size") >= 15 and b.eval(f"{H}.skipped.length") == 0,
                 "every door she can use is washed at rest, none without a tone", (b.eval(f"{H}.rest.size"), b.eval(f"{H}.restBox.size"), b.eval(f"{H}.skipped")))
     door = b.eval(f"{S}.rooms.find(r => r.route === 'laundry').door")
     st = at(door + 4, D4)
     ok &= check(len(st) == 1 and st[0]["key"].startswith("door:") and st[0]["parts"][0]["mode"] == "rest"
-                and abs(st[0]["parts"][0]["k"] - 0.35) < 1e-6 and st[0]["parts"][0]["frame"] == "door-crew",
-                "at the laundry's door: washed 35% like the cabin doors beside it, the wash pulsing off", st)
+                and abs(st[0]["parts"][0]["rest"] - 0.35) < 1e-6 and st[0]["parts"][0]["frame"] == "door-crew"
+                and 0.28 < st[0]["parts"][0]["k"] < 0.36 and not st[0]["parts"][0]["shade"],
+                "at the laundry's door: washed 35% at rest like the cabin doors beside it, its pulse of its own depth", st)
+    crew_k = st[0]["parts"][0]["k"]
     seen = set()
     for _ in range(20):
         wait(0.08)
         seen.add(round(b.eval(f"{H}.state()[0].parts[0].alpha"), 2))
-    ok &= check(max(seen) > 0.3 and min(seen) < 0.05, "and back, again and again while she stands there", sorted(seen))
+    ok &= check(max(seen) > crew_k - 0.04 and min(seen) < 0.03, "between its full colours and that depth, again and again while she stands there", sorted(seen))
     at(door + 200, D4, settle=0.8)
     ok &= check(abs(b.eval(f"(o => {H}.rest.get(o).over.alpha)({H}.find(o => o.frame.name === 'door-crew' && Math.abs(o.x - {door}) < 20 && Math.abs(o.y - {D4}) < 4)[0])") - 0.35) < 1e-6,
                 "away from it: washed again")
     # Her crew cabin's door: washed like the props round it (20%; 35%, like the Medical Center's, until that was one she
     # can use, 2026-12-07).
     st = at(SPAWN_X - 6, D3)
-    ok &= check(bool(st) and st[0]["key"].startswith("door:") and st[0]["parts"][0]["mode"] == "rest" and abs(st[0]["parts"][0]["k"] - 0.2) < 1e-6,
-                "her crew cabin's door: washed 20% at rest, up to full colour", st)
+    ok &= check(bool(st) and st[0]["key"].startswith("door:") and st[0]["parts"][0]["mode"] == "rest" and abs(st[0]["parts"][0]["rest"] - 0.2) < 1e-6
+                and abs(st[0]["parts"][0]["k"] - crew_k) < 1e-6,
+                "her crew cabin's door: washed 20% at rest, its pulse as deep as the laundry's (the same door, whatever its place)", st)
     # Her mirror, drawn into the room's picture: only its own pixels pulse (the wall round it taken out).
     mirror = b.eval(f"{S}.world.rooms.crewcabin.mirror")
     st = at(mirror + 2, D3, route="crewcabin")
-    ok &= check(bool(st) and st[0]["key"] == "mirror" and abs(st[0]["parts"][0]["k"] - 0.4) < 1e-6 and b.eval(f"(c => c.width < 30)({H}.on.get('mirror').parts[0].over)"),
-                "her mirror pulses on its own, to 40%", st)
+    ok &= check(bool(st) and st[0]["key"] == "mirror" and 0.2 < st[0]["parts"][0]["k"] < 0.4 and st[0]["parts"][0]["rest"] == 0
+                and b.eval(f"(c => c.width < 30)({H}.on.get('mirror').parts[0].over)"),
+                "her mirror pulses on its own, to its own depth (about 30%)", st)
     # From inside, the way out is the door drawn in the room's picture: it pulses there (the user: "the doors are not
     # pulsing" inside her crew cabin and cabin 8206).
     st = at(SPAWN_X + 6, D3, route="crewcabin")
     ok &= check(bool(st) and st[0]["key"].startswith("door:") and b.eval(f"{H}.on.get('{st[0]['key']}').parts[0].o.texture.key") == "room-crewcabin"
-                and st[0]["parts"][0]["mode"] == "rest" and abs(st[0]["parts"][0]["k"] - 0.3) < 1e-6,
+                and st[0]["parts"][0]["mode"] == "rest" and abs(st[0]["parts"][0]["rest"] - 0.3) < 1e-6,
                 "inside her crew cabin: its door, in the room's picture, washed 30% like the room, pulses up", st)
     # The picture over her bed (`pic_crewcabin`, 2026-12-09): drawn into the room's picture, it pulses there on its own.
     px = b.eval(f"{S}.world.things.find(t => t.id === 'pic_crewcabin').x")
@@ -10627,24 +10634,52 @@ def scenario_highlight(b):
     ok &= check(b.eval(f"{H}.find(o => o.frame.name === 'slot-pair-w20').length") == 0 and b.eval(f"{H}.find(o => o.frame.name === 'slot-pair-lt').length") >= 6,
                 "the casino's slot machines at 12%")
     st = at(x - 8, y)
-    ok &= check(bool(st) and st[0]["key"] == "thing:sec_jackpot" and len(st[0]["parts"]) == 1 and abs(st[0]["parts"][0]["k"] - 0.12) < 1e-6,
+    ok &= check(bool(st) and st[0]["key"] == "thing:sec_jackpot" and len(st[0]["parts"]) == 1 and abs(st[0]["parts"][0]["rest"] - 0.12) < 1e-6,
                 "the jackpot pair pulses, its sign does not", st)
     # A trunk's door: the door only, never the arrows over it.
     tx, ty = b.eval(f"(t => [t.x, t.doors[0].y])({S}.trunks.find(t => t.doors.length === 2))")
     st = at(tx - 4, ty)
     ok &= check(bool(st) and st[0]["key"].startswith("trunk:") and [q["frame"] for q in st[0]["parts"]] == ["door-crew"],
                 "a trunk's door pulses, its arrows do not", st)
+    # The depth is the thing's own (2026-12-09): a cabin door, dark wood, takes about half a white crew door's; a steel
+    # door, too pale for a wash toward the wall to show, pulses toward a shade of it.
+    door = b.eval(f"{S}.rooms.find(r => r.route === 'smcabin').door")
+    st = at(door + 4, D4)
+    ok &= check(bool(st) and st[0]["parts"][0]["frame"] == "door-cabin" and abs(st[0]["parts"][0]["rest"] - 0.35) < 1e-6
+                and 0.1 < st[0]["parts"][0]["k"] < 0.22 and st[0]["parts"][0]["k"] < crew_k - 0.08,
+                "a cabin door: washed 35% at rest, its pulse shallower than a white door's", st)
+    sx, sy = b.eval(f"(k => [k.x, k.floor])({S}.bulkheads.find(k => k.id === 'spa-door'))")
+    st = at(sx - 14, sy)
+    ok &= check(bool(st) and st[0]["key"] == "bulkhead:spa-door" and st[0]["parts"][0]["shade"] and 0.15 < st[0]["parts"][0]["k"] <= 0.6,
+                "the spa's steel door: toward a shade of the wall", st)
     # People never change: by the sushi chef, nothing.
     cx, cy = b.eval(f"(p => [p.sprite.x, {D12}])({S}.world.people.byId.amb_sushi_chef)")
     at(cx - 30, cy, settle=0.8)
     ok &= check(b.eval(f"{H}.state()") == [], "by the sushi chef: nothing changes", b.eval(f"{H}.state()"))
-    # A pickup: the pickup itself, its glint as it was. A book rests a little washed (the user, 2026-11-28) and pulses
-    # from that wash up to its full colours, as a door does.
+    # What she picks up does not pulse: it comes into its full colours and stays, and a band of light crosses it every two
+    # seconds. A book rests a little washed (the user, 2026-11-28): that wash eases off while she is there.
     # (Book 6 in the shore excursions' brochure stand since 2026-11-23: book 1 comes from her husband's hand.)
+    def band(limit=2.6):
+        end = now() + limit
+        while now() < end:
+            if b.eval(f"{H}.state().some(e => e.band)"):
+                return True
+            wait(0.05)
+        return False
     x, y = thing("book_6")
     st = at(x - 12, y)
-    ok &= check(bool(st) and st[0]["key"] == "thing:book_6" and st[0]["parts"][0]["mode"] == "rest" and st[0]["parts"][0]["k"] == 0.15,
-                "by book 6: the book pulses, from its wash at rest", st)
+    ok &= check(bool(st) and st[0]["key"] == "thing:book_6" and st[0]["glint"] and st[0]["parts"][0]["mode"] == "rest" and st[0]["parts"][0]["rest"] == 0.15
+                and st[0]["parts"][0]["k"] == 0 and st[0]["parts"][0]["alpha"] < 0.01,
+                "by book 6: no pulse; its wash at rest eased off, in its full colours", st)
+    ok &= check(band(), "and a band of light crosses it")
+    at(x - 160, y, settle=0.8)
+    ok &= check(abs(b.eval(f"(t => {H}.rest.get(t.pick).over.alpha)({S}.world.things.find(t => t.id === 'book_6'))") - 0.15) < 1e-6 and b.eval(f"{H}.state()") == [],
+                "away from it: washed 15% again, nothing left over", b.eval(f"{H}.state()"))
+    x, y = thing("item_socks")
+    st = at(x - 12, y)
+    ok &= check(bool(st) and st[0]["key"] == "thing:item_socks" and st[0]["glint"] and st[0]["parts"][0]["mode"] == "still" and band(),
+                "by the grip socks (in full colour at rest): no pulse, the band of light", st)
+    ok &= check(b.eval(f"!{S}.textures.exists('spark') && {S}.world.glint === undefined"), "the pickups' spark is gone")
     ok &= check(b.errors == [], "no errors", b.errors)
     return ok
 

@@ -320,7 +320,7 @@ ITEMS = {
     # replace the toy car (10). Mirror the feather and place it so that it makes sense"): its handle along the table's top left of the
     # post, its tip 4 px past the forward edge, the cord and feathers hanging off that end (`hang`); `flip` mirrors its picture. It had
     # been on deck 4's climb's shelf since 2026-12-02. The car goes into the claw machine.)
-    "keep_feather": (7, 57.85 - 8 / 48, "keep:cat:feather", None, 26, "thing:feather-toy", {"hang": 21, "flip": True, "glint": {"at": [0, 19]}}),
+    "keep_feather": (7, 57.85 - 8 / 48, "keep:cat:feather", None, 26, "thing:feather-toy", {"hang": 21, "flip": True}),
     "keep_wool": (5, 24.2, "keep:cat:wool", None, 7, "thing:wool"),                    # in the knitter's basket
     "keep_flag": (5, 140.7, "keep:her:flag", None, 34, "thing:flag-ua"),               # the desk's far end
     # §4 2.1 (2026-11-19), each with its close-up (assets/source/closeups/), placed for the user to judge in

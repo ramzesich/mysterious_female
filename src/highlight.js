@@ -1,9 +1,21 @@
 // What she can use, shown where she can use it (the user, 2026-11-23, plan-the-rest §7c, from GIF mock-ups of
 // every kind): while she stands where E would act on a thing, the thing's colours pulse between its own state and
-// the other one, and settle back when she leaves. A thing drawn in full colour (a door, a pickup, a lift) pulses
-// down to the wash of the props round it and back; a thing drawn muted like the props (the pool bar, the jackpot
-// slots, the captain's door) pulses up to its full colours and back. People never change; a pickup's glint stays
-// as it is (it is for spotting a thing from afar).
+// the other one, and settle back when she leaves. A thing drawn in full colour (a lift, a cart, a room's fitting)
+// pulses down toward the wall's colour and back; a thing drawn muted like the props (the pool bar, the jackpot
+// slots, the captain's door) pulses up to its full colours and back. People never change. (Until 2026-12-09 the
+// pulse went as deep as the place's props are washed, and a pickup pulsed as any thing, with a spark at its corner.)
+//
+// **Since 2026-12-09** (the user, of three looks mocked up in the running game on seven things: "The books and
+// collectibles: full color, then a glint. Remove the spark ... All the rest: evened-out pulse"):
+// - **The pulse is as deep as the thing needs, not as its place is washed** (`even`, `EVEN`): measured, a pulse to the
+//   place's wash moved a white crew door's colours by a third of what it moved a cabin door's, and a steel door's by
+//   nothing. Now every thing's colours move by one amount (a mean CIE Lab distance of 11.5 for a small thing down to
+//   9 for a door's size: a large surface reads louder), the depth worked out from its own pixels; a thing too pale to
+//   show a wash toward the wall (it would take more than 45%) pulses toward a shade of the wall instead. A thing
+//   washed at rest comes up from its wash as she arrives (`EASE`) and pulses between its full colours and that depth.
+// - **What she picks up (a book, a thing to find, the socks, the parasol, a key card lying out) does not pulse:** it
+//   comes into its full colours and stays, and a narrow band of light crosses it every two seconds (`GLINT`,
+//   `glintMake`, `glintDraw`). The pickups' spark (`world.glint`, a star at their corner now and then) is gone with it.
 //
 // The wash is the one the ship's props have (tools/build_ship_art.py's `muted`: each colour toward the corridor
 // wall, by the place's level from tools/wash_levels.py, the map's `washLevels`), or a room's (30% toward its own
@@ -26,6 +38,15 @@ import { MASSAGE, PLAYER, SHOWER } from './config.js';
 
 const PERIOD = 1600;        // ms, full colour to the wash and back
 const SETTLE = 270;         // ms, from the deepest pulse back to its own state once she has gone
+const EASE = 250;           // ms, a thing's look coming on as she arrives (its wash at rest eased into the pulse)
+// The pulse's depth, the same for the eye whatever the thing: its colours' mean CIE Lab distance between the pulse's two
+// ends, `small` for a thing of `from` px or fewer down to `big` for one of `to` px or more; never deeper than `most`;
+// past `pale` toward the wall, toward the wall's colour times `shade` instead.
+const EVEN = { small: 11.5, big: 9, from: 300, to: 1500, most: 0.6, pale: 0.45, shade: 0.5 };
+// The glint over what she picks up: a band leaning like "/" that crosses the thing left to right in `sweep` ms, once
+// every `every`, the first `first` ms after she arrives: three px of light, a px fainter either side, a px of shade
+// behind it (so that it shows on a white thing too).
+const GLINT = { every: 2000, sweep: 480, first: 260, light: [255, 250, 232], shadow: [58, 48, 62] };
 const WALL = 0xe9dfcc;      // the corridor wall the props are washed toward (tools/build_ship_art.py's WALL)
 const ROOM_WASH = 0.3;      // a room's wash toward its own wall (tools/draw_rooms.py, draw_cabin.py, draw_linen.py)
 // A room's door back out washed less than that, by its route (the linen room's: "a bit more full color, also
@@ -109,6 +130,17 @@ const IN_ROOM = {
         keep: [[172, 46, 223, 73], [197, 43, 198, 45]] },
 };
 
+const rgbOf = v => [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+const shadeOf = v => rgbOf(v).reduce((a, c) => (a << 8) | Math.round(c * EVEN.shade), 0);
+const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+const f3 = t => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+function lab(r, g, b) {
+    const R = lin(r), G = lin(g), B = lin(b);
+    const fx = f3((0.4124 * R + 0.3576 * G + 0.1805 * B) / 0.95047), fy = f3(0.2126 * R + 0.7152 * G + 0.0722 * B);
+    const fz = f3((0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.08883);
+    return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+}
+
 // A copy cut as its picture is (a door's leaf drawn in front of her as she steps out of it is the door's picture
 // cut to the leaf: copied whole, the doorway's part of the copy lay over her).
 function sameCut(o, c) {
@@ -132,6 +164,8 @@ export class Highlight {
         this.restOff = false;       // (for pictures of before and after: the doors' wash at rest not drawn)
         this.last = null;           // what pulsed in the frame before
         this.used = null;           // what E has just acted on: no pulse until she is free and at something else
+        this.spreads = {};          // a picture's colours against a wash, measured once: `spread`
+        this.serial = 0;
         scene.events.on('postupdate', (time, delta) => this.update(time, delta));
     }
 
@@ -527,15 +561,18 @@ export class Highlight {
     // --- The pulse --------------------------------------------------------------------------------------------
     start(tg, time) {
         const s = this.s, parts = [];
+        // What she picks up: no pulse, a glint (its wash at rest, a book's, eased off while she is there).
+        const glint = !!tg.thing?.pick || tg.key.startsWith('card:');
         for (const pic of this.parts(tg)) {
             const o = pic.obj;
             const rest = pic.box ? this.restBox.get(`${o.texture.key}:${pic.box.join(',')}`) : this.rest.get(o);
             if (rest) {
-                // A door washed at rest: its own wash pulses off it.
+                // Washed at rest (a door, a book): its own wash is what pulses.
                 rest.pulsing = true;
-                parts.push({ o, over: rest.over, mode: 'rest', k: rest.k, rest, box: pic.box });
+                parts.push({ o, over: rest.over, mode: 'rest', k: rest.k, kRest: rest.k, rest, box: pic.box, pic, wash: rest.over.tintTopLeft });
                 continue;
             }
+            if (glint) { parts.push({ o, over: null, mode: 'still', k: 0, kRest: 0, box: null, pic }); continue; }
             const suffix = Object.keys(SUFFIX).find(x => String(o.frame.name).endsWith(x));
             const inRoom = s.route !== 'inside' && s.route !== 'promenade';
             let mode, k, wash, frame = null;
@@ -549,14 +586,146 @@ export class Highlight {
             } else {
                 mode = 'full'; wash = pic.box || inRoom ? this.wallOf(pic.room ?? this.roomKey()) : WALL;
                 k = pic.depth ?? (pic.box || inRoom ? ROOM_WASH : this.placeLevel(o.x, s.player.y));
-                // (A place in its props' own colours, wash 0, would leave nothing to pulse to: La Cucina's photo and
-                // Cagney's wedding cake pulse to their deck's own level instead; the user, 2026-12-02, "Both of them".)
+                // (A place in its props' own colours, wash 0: its deck's own level. Only where a thing's pixels cannot
+                // be read, since 2026-12-09: the depth is the thing's own, `even`.)
                 if (!k) k = this.deckLevel(s.player.y);
             }
             const over = pic.box ? this.boxPicture(o, pic, mode, k, wash) : this.copy(o, wash);
-            parts.push({ o, over, mode, k, frame, box: pic.box });
+            parts.push({ o, over, mode, k, kRest: mode === 'muted' ? k : 0, frame, box: pic.box, pic, wash });
         }
-        return { parts, p: 0, since: time };
+        const e = { parts, p: 0, in: 0, t: 0, since: time };
+        if (glint) e.glint = this.glintMake(parts);
+        else this.even(parts);
+        return e;
+    }
+
+    // --- The pulse's depth: the thing's own -----------------------------------------------------------------------
+    // A picture's pixels (a box of it, for a thing drawn into a room's picture), read through a canvas; a door drawn in
+    // code (`shutPicture`) by its commands drawn again into one. Null where they cannot be read.
+    pixels(o, box) {
+        try {
+            const f = o.frame;
+            let img = f.source.image, x = f.cutX, y = f.cutY, w = f.cutWidth, h = f.cutHeight;
+            if (o.hlOver?.type === 'Graphics') {
+                const key = `hl-px:${o.texture.key}`;
+                if (!this.s.textures.exists(key)) {
+                    const g = this.s.make.graphics({ add: false });
+                    g.translateCanvas(-o.x, -o.y);
+                    for (const c of o.hlOver.commandBuffer) g.commandBuffer.push(c);
+                    g.generateTexture(key, o.width, o.height);
+                    g.destroy();
+                }
+                img = this.s.textures.get(key).getSourceImage(); x = y = 0;
+            }
+            if (box) { x += box[0]; y += box[1]; w = box[2]; h = box[3]; }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(img, x, y, w, h, 0, 0, w, h);
+            return { d: ctx.getImageData(0, 0, w, h).data, w, h };
+        } catch (err) {
+            return null;
+        }
+    }
+
+    // How far a part's colours stand from its wash's colour (`dw`) and from that colour's shade (`ds`), as a mean CIE
+    // Lab distance over its `n` px; for a thing washed into a room's picture, `dw` from its washed colours to its
+    // own. Measured once for a picture.
+    spread(part) {
+        const { o, box, mode, wash } = part;
+        const key = `${o.texture.key}|${o.frame.name}|${box ? box.join(',') : ''}|${mode}|${wash}`;
+        if (this.spreads[key] !== undefined) return this.spreads[key];
+        const base = this.pixels(o, box), cut = box ? this.pixels(part.over, null) : null;
+        let out = null;
+        if (base && (!box || cut)) {
+            const W = lab(...rgbOf(wash)), S = lab(...rgbOf(shadeOf(wash))), d = base.d, m = (cut ?? base).d;
+            const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+            let n = 0, dw = 0, ds = 0;
+            for (let i = 0; i < d.length; i += 4) {
+                if (m[i + 3] < 128) continue;
+                const p = lab(d[i], d[i + 1], d[i + 2]);
+                if (mode === 'unwash') dw += far(p, lab(m[i], m[i + 1], m[i + 2]));
+                else { dw += far(p, W); ds += far(p, S); }
+                n++;
+            }
+            if (n) out = { n, dw: dw / n, ds: ds / n };
+        }
+        return (this.spreads[key] = out);
+    }
+
+    // Each part's depth (`kp`): the same move of colour for every thing, `EVEN`. Where a picture cannot be read, the
+    // place's level as it was.
+    even(parts) {
+        const sp = parts.map(part => this.spread(part));
+        if (!parts.length || sp.some(v => !v)) { for (const part of parts) part.kp = part.k; return; }
+        const n = sp.reduce((a, v) => a + v.n, 0), dw = sp.reduce((a, v) => a + v.dw * v.n, 0) / n, ds = sp.reduce((a, v) => a + v.ds * v.n, 0) / n;
+        const size = Math.max(0, Math.min(1, (Math.log(n) - Math.log(EVEN.from)) / (Math.log(EVEN.to) - Math.log(EVEN.from))));
+        const T = EVEN.small - (EVEN.small - EVEN.big) * size;
+        if (parts[0].mode === 'unwash') { for (const part of parts) part.kp = Math.min(1, T / Math.max(dw, 0.01)); return; }
+        let kp = T / Math.max(dw, 0.01), shade = false;
+        if (kp > EVEN.pale) { kp = Math.min(EVEN.most, T / Math.max(ds, 0.01)); shade = true; }
+        for (const part of parts) {
+            part.kp = kp;
+            if (!shade) continue;
+            // Too pale for a wash toward the wall to show: toward the wall's shade. A full-colour thing's own copy is
+            // filled with it; a thing that rests washed keeps its wash for its rest (`restOver`) and gets a copy more.
+            const col = shadeOf(part.wash);
+            part.shade = true;
+            if (part.mode === 'full') part.over.setTint(col).setTintMode(Phaser.TintModes.FILL);
+            else {
+                part.restOver = part.over;
+                part.over = part.box ? this.boxPicture(part.o, part.pic, 'full', kp, col) : this.copy(part.o, col);
+            }
+        }
+    }
+
+    // --- The glint over what she picks up -------------------------------------------------------------------------
+    // The thing's own pixels, all its pictures as one, and a picture of that size over it for the band (drawn again
+    // each frame the band is on it: `glintDraw`). Null where its pixels cannot be read.
+    glintMake(parts) {
+        const s = this.s, cells = [];
+        for (const part of parts) {
+            const o = part.o, f = o.frame, px = this.pixels(o, null);
+            if (!px || o.scaleX !== 1 || o.scaleY !== 1) return null;
+            const tl = o.getTopLeft();
+            cells.push({ x: Math.round(tl.x + (o.flipX ? f.realWidth - f.x - px.w : f.x)), y: Math.round(tl.y + f.y), w: px.w, h: px.h, d: px.d, flip: o.flipX });
+        }
+        if (!cells.length) return null;
+        const x0 = Math.min(...cells.map(c => c.x)), y0 = Math.min(...cells.map(c => c.y));
+        const w = Math.max(...cells.map(c => c.x + c.w)) - x0, h = Math.max(...cells.map(c => c.y + c.h)) - y0, mask = new Uint8Array(w * h);
+        for (const c of cells) for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) {
+            if (c.d[(y * c.w + x) * 4 + 3] > 127) mask[(y + c.y - y0) * w + (c.flip ? c.w - 1 - x : x) + c.x - x0] = 1;
+        }
+        const o = parts[0].o, tl = o.getTopLeft(), key = `hl-glint:${++this.serial}`, tex = s.textures.createCanvas(key, w, h), ctx = tex.getContext();
+        const im = s.add.image(x0, y0, key).setOrigin(0).setAlpha(0);
+        im.hlCopy = true;
+        this.place(o, im);
+        im.setDepth(Math.max(...parts.map(part => part.o.depth)) + 0.0007);
+        return { im, tex, ctx, key, img: ctx.createImageData(w, h), w, h, mask, dx: x0 - Math.round(tl.x), dy: y0 - Math.round(tl.y), on: false };
+    }
+
+    glintDraw(e) {
+        const g = e.glint, o = e.parts[0].o;
+        if (!g || !o.scene || !g.im.scene) return;
+        const tl = o.getTopLeft(), into = (e.t - GLINT.first) % GLINT.every, on = e.t >= GLINT.first && into < GLINT.sweep;
+        g.im.setPosition(Math.round(tl.x) + g.dx, Math.round(tl.y) + g.dy).setVisible(o.visible).setAlpha(e.in * o.alpha);
+        if (!on && !g.on) return;
+        const d = g.img.data, { w, h, mask } = g;
+        d.fill(0);
+        if (on) {
+            // (The band's place along the thing's foot, from before its left end to past its right one.)
+            const c = -h * 0.5 - 4 + (w + h * 0.5 + 8) * (into / GLINT.sweep);
+            for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+                const m = y * w + x;
+                if (!mask[m]) continue;
+                const q = x - (h - 1 - y) * 0.5 - c, a = Math.abs(q);
+                const [col, al] = a < 1.5 ? [GLINT.light, 0.82] : a < 2.5 ? [GLINT.light, 0.4] : q < 0 && a < 3.5 ? [GLINT.shadow, 0.22] : [null, 0];
+                if (col) { d[m * 4] = col[0]; d[m * 4 + 1] = col[1]; d[m * 4 + 2] = col[2]; d[m * 4 + 3] = Math.round(al * 255); }
+            }
+        }
+        g.ctx.putImageData(g.img, 0, 0);
+        g.tex.refresh();
+        g.on = on;
     }
 
     // A copy of a picture filled with `wash`, laid just over it (in its layer, if it has one).
@@ -631,10 +800,11 @@ export class Highlight {
 
     end(e) {
         for (const part of e.parts) {
-            if (part.rest) { part.rest.pulsing = false; continue; }    // (its wash at rest stays)
+            if (part.rest) part.rest.pulsing = false;                  // (its wash at rest stays, as `restSync` keeps it)
             if (part.frame && part.o.scene) part.o.setFrame(part.frame);
-            part.over.destroy();
+            for (const c of [part.over, part.restOver]) if (c && c !== part.rest?.over) c.destroy();
         }
+        if (e.glint) { e.glint.im.destroy(); this.s.textures.remove(e.glint.key); }
     }
 
     update(time, delta) {
@@ -658,32 +828,47 @@ export class Highlight {
         this.last = key;
         if (key && !this.on.has(key)) this.on.set(key, this.start(tg, time));
         for (const [k, e] of this.on) {
+            // Its look comes on as she arrives (`in`, 0 to 1) and goes as she leaves; back in reach while it goes, it
+            // comes on again from where it is. The pulse's clock (`t`) runs only while she is there.
             if (k === key) {
-                // (Back in reach while it settles: on from where it is.)
-                if (e.leaving) { e.since = time - (Math.acos(1 - 2 * Math.min(e.p, 1)) / (2 * Math.PI)) * PERIOD; e.leaving = false; }
-                e.p = (1 - Math.cos(2 * Math.PI * (time - e.since) / PERIOD)) / 2;
+                e.leaving = false;
+                e.in = Math.min(1, e.in + delta / EASE);
+                e.t += delta;
             } else {
                 e.leaving = true;
-                e.p = Math.max(0, e.p - delta / SETTLE);
-                if (e.p === 0) { this.end(e); this.on.delete(k); continue; }
+                e.in = Math.max(0, e.in - delta / SETTLE);
+                if (e.in === 0) { this.end(e); this.on.delete(k); continue; }
             }
+            e.p = (1 - Math.cos(2 * Math.PI * e.t / PERIOD)) / 2;
             for (const part of e.parts) {
-                const o = part.o, c = part.over;
-                if (!o.scene || !c.scene) continue;          // (taken away meanwhile: a pickup picked up)
-                const a = part.mode === 'muted' || part.mode === 'rest' ? part.k * (1 - e.p) : part.mode === 'full' ? part.k * e.p : e.p;
-                if (!part.box) {
-                    c.setTexture(o.texture.key, o.frame.name).setPosition(o.x, o.y).setOrigin(o.originX, o.originY)
-                        .setFlip(o.flipX, o.flipY).setScale(o.scaleX, o.scaleY);
-                    sameCut(o, c);
+                const o = part.o;
+                if (!o.scene) continue;                      // (taken away meanwhile: a pickup picked up)
+                // A thing that rests washed starts from its wash (the pulse's far end) and comes up to its full
+                // colours; a full-colour one starts as it is. What rests washed and does not pulse (a book) only
+                // comes up. `held`: its wash at rest, easing off; `pulse`: the pulse's own.
+                const far = part.mode === 'rest' || part.mode === 'muted' ? 1 - e.p : e.p;
+                const pulse = e.glint || !part.over ? 0 : (part.kp ?? 0) * far * e.in, held = part.kRest * (1 - e.in);
+                const vis = o.hlOver ? o.hlOver.visible : o.visible, al = o.hlOver ? 1 : o.alpha;
+                for (const c of [part.over, part.restOver]) {
+                    if (!c?.scene) continue;
+                    if (!part.box) {
+                        c.setTexture(o.texture.key, o.frame.name).setPosition(o.x, o.y).setOrigin(o.originX, o.originY)
+                            .setFlip(o.flipX, o.flipY).setScale(o.scaleX, o.scaleY);
+                        sameCut(o, c);
+                    }
+                    c.setVisible(vis).setAlpha((c === part.restOver ? held : part.restOver ? pulse : held + pulse) * al);
                 }
-                c.setVisible(o.hlOver ? o.hlOver.visible : o.visible).setAlpha(a * (o.hlOver ? 1 : o.alpha));
             }
+            if (e.glint) this.glintDraw(e);
         }
     }
 
     // For the tests: what pulses now.
     state() {
-        return [...this.on].map(([key, e]) => ({ key, p: e.p, leaving: !!e.leaving,
-            parts: e.parts.map(x => ({ mode: x.mode, k: x.k, frame: x.o.frame.name, alpha: x.over.alpha })) }));
+        // (`k`: the pulse's depth; `rest`: the wash it rests at; `shade`: toward the wall's shade; `band`: the glint's
+        // band is on the thing now.)
+        return [...this.on].map(([key, e]) => ({ key, p: e.p, in: e.in, leaving: !!e.leaving, glint: !!e.glint, band: !!e.glint?.on,
+            parts: e.parts.map(x => ({ mode: x.mode, k: x.kp ?? 0, rest: x.kRest, shade: !!x.shade, frame: x.o.frame.name,
+                alpha: x.over?.alpha ?? 0, restAlpha: x.restOver?.alpha ?? null })) }));
     }
 }

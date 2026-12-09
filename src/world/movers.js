@@ -198,12 +198,10 @@ export class Gull {
 // wall light on the promenade, the owl in its beak. Unlike the shy gulls it keeps its place when
 // she comes (it flaps up only from her jump at it, or her cry, the owl kept, and settles again). A throw that
 // reaches it (a lob from the deck, any throw in a jump) is caught: the owl drops to the deck under its beak (the thing to find `keep_owl`, hers by E,
-// its glint and close-up as any other) and the gull is off with the fruit, for good (`flag`). Its pictures
+// its close-up as any other) and the gull is off with the fruit, for good (`flag`). Its pictures
 // with the owl are its own frames with the owl drawn in (`gull-owl-*`), so it is the same bird after.
 const OWL_FRAMES = { 'gull-perched': 'gull-owl-perched', 'gull-up': 'gull-owl-up', 'gull-down': 'gull-owl-down' };
 const OWL_DROP = 10;           // px aft of its middle: where the owl hangs, and lands
-// Just under the owl, at its right, in each frame (its glint's place: at the owl's bottom, then 2 px right, the user, 2026-11-20).
-const GLINT_AT = { 'gull-owl-perched': [25, 11], 'gull-owl-up': [34, 26], 'gull-owl-down': [33, 15] };
 const OWL_AT = { 'gull-owl-perched': [20, 7], 'gull-owl-up': [29, 22], 'gull-owl-down': [28, 11] };   // the owl's middle in each frame (printed by `gull-owl/owl.py`)
 const OWL_HELD = 10 / 14;      // the owl in the beak (10 px tall) to the owl lying on the deck (14)
 export class OwlGull {
@@ -219,11 +217,6 @@ export class OwlGull {
         this.gone = world.progress.has(def.flag);
         this.pose('gull-perched');
         this.sprite.setVisible(!this.gone);
-        // The collar in its beak twinkles as any thing to find does, a size smaller (the user, 2026-11-20).
-        world.glint(this.sprite, { small: true, when: () => !this.gone, at: () => {
-            const sp = this.sprite, c = GLINT_AT[sp.frame.name] ?? GLINT_AT['gull-owl-perched'];
-            return { x: sp.x - sp.originX * sp.width + c[0], y: sp.y - sp.originY * sp.height + c[1] };
-        } });
         // (The owl lies where it lands, under its beak: there from the start, hidden while the gull has it.)
         this.thing = world.things.find(t => t.id === def.item);
         if (this.thing) {
