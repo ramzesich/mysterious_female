@@ -2899,3 +2899,7 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   a yellow dress with a ribbon, a small boy in dungarees; green, orange, blue paper hats). Generated (30 generations,
   `assets/source/people/conga-raw/README.md`), shown raw and in place beside her (0.70, 0.66, 0.60: 43, 41, 37 px with
   hats); on the palette the boy's face mottled: **"Kept in their own colors, yes".**
+- The staging offered: the conga step (three steps and a kick), 0.6 m/s to and fro; swept in at the tail from either side;
+  carried to the far end, let go, a dizzy shake; the tangerine shared, backs turned. The turn at the ends: JU (they let go,
+  each turns, the little one leads back; one picture of the three) or JV (the snake: the leader turns and walks back past
+  the others on our side, each following round). **The user: "JV".**
