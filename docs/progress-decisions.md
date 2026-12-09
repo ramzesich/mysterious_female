@@ -8631,5 +8631,5 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   left, the soles ragged: the white dots were in the outline). The rule made again (`shoes`, `socked` in `tools/build_balconies.py`):
   her feet only, the outline whole, the dots inside it. In the crossing's clip the raised foot, plum and black, is pink (`feet_band`).
 - Left as it was: the top of her jump (`apex`) has her head's top cut flat.
-- Next, the user's: her original colours tried, without the palette.
+- Next, the user's: her original colours tried, without the palette. Dropped (the user, 2026-12-09: "We will not do original colors"): she stays on the palette.
 - Tests: boot, region1, 4, 5, 7, 8, mishaps, highlight pass.
