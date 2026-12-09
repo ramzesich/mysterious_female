@@ -2903,3 +2903,7 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   carried to the far end, let go, a dizzy shake; the tangerine shared, backs turned. The turn at the ends: JU (they let go,
   each turns, the little one leads back; one picture of the three) or JV (the snake: the leader turns and walks back past
   the others on our side, each following round). **The user: "JV".**
+- Head-on, settled by the user (my wording had her "dragged back the way she came", which made no sense): **the line meets
+  her, snakes round in front of her as at an end, and walks away the way she was going; she grabs the last kid and is
+  carried on in her own direction to the stretch's end, where the line turns again and lets her go.** From behind the same:
+  she takes the tail and is carried to the end. Either way she is let go at the stretch's end, going her way.
