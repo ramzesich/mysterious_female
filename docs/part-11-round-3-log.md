@@ -2866,3 +2866,20 @@ fixes").
    at the corridor pictures' height); the climb's shelf out of `CLIMB`. 4 generations.
    **DECK 7 APPROVED AND CLOSED (2026-12-09):** the user played all of it again: "Deck 7 is approved and closed." Next: step 4
    (row 51, deck 9's room-service round; row 52, deck 8 forward's conga line of kids).
+
+### Decks 3 to 7 closed; deck 8 next (2026-12-09)
+
+The user asked whether the closed decks had items still missing. Every §7f row on decks 4 to 7 was checked against the
+code: each is built, or was dropped, moved or made over on their word. What is left was set aside, never owed: 57 the
+roller skater (not picked in Entourage; the plan asks again at the bow's step), GG the tricycle (not picked), CK the
+tarp's flap from aft (CL chosen), deck 6's "JOGGING TRACK" sign cut by an opening (offered, left), the dancing couple's
+rows 3 on ("keep it as it is"). A "dot at 119.5 m" in my notes was looked for: at 119.5 m is the disco ball, nothing
+stray; a 2 x 1 px dark mark under deck 6's floor at about 112 m was shown: "Leave that." **The user: "Ok, good, so the
+decks 3-7 are closed."**
+
+**The order from here (the user):** "Let's do these, one by one. I want to proceed deck by deck, and close each deck as I
+play-test and verify them." Deck 8 first, its four rows in the order she walks it: 52 (the conga line, 56.8 to 64.5 m),
+79's deck 8 part (a washing line on a balcony, 95 m), 72 (the carpet fitter's roll on the atrium's gallery, 96 to 101 m),
+62 (the man with the inflatable flamingo, 152 to 157.3 m); the lady with the bags (the atrium, 84.2 to 90.4 m) through the
+six checks with them. Their shots: `docs/part-11-round-3/deck8/deck8-sheet.png`. Row 52's first question (who the three
+kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) asked, not yet answered. Next free letter: JJ.
