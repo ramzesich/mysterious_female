@@ -1386,6 +1386,18 @@ export const COCKTAILS = {
 // looped at `gain`, faded in over `fadeIn` s; any key of play and she is hers again, the singing gone in 0.08 s.
 export const CHOIR = { near: 330, every: 900, reach: 24, spot: 24, fps: 10, gain: 0.9, fadeIn: 0.25,
                        src: 'assets/sound/choir.mp3' };
+// Deck 8's lady with the bags (`fed: 'bag'` on her line in tools/population.py; src/world/hazards.js `bagging`; the user,
+// 2026-12-09: "the tangerine bounces from her into her bag. She puts the bags down and looks into them. While she's doing
+// that, she's passable"): the tangerine off her into the red bag's top (`bag`: its px on her standing picture's 64 px
+// canvas, feet on row 62) in `fly` ms, `rise` px over the line; a `beat` ms; then `plan`, each [clip, its frames, frames a
+// second]: the bags down, a look, her hand in the red bag (twice deeper), a look, the bags up (`bagsdown` backwards).
+export const BAGS = { fly: 450, rise: 14, bag: [35.5, 41], beat: 250, plan: [
+    ['bagsdown', [0, 1, 2, 3, 4, 5, 6, 7, 8], 10],
+    ['bagslook', [0, 1, 2, 3, 0, 1, 2, 3], 6],
+    ['bagssearch', [0, 1, 2, 3, 4, 3, 2, 3, 4, 3, 5, 6, 7], 8],
+    ['bagslook', [0, 1, 2, 3, 0, 1, 2, 3], 6],
+    ['bagsdown', [8, 7, 6, 5, 4, 3, 2, 1, 0], 10],
+] };
 
 export const CONGA = { speed: 29, gap: 18, herGap: 20, rad: 8, fps: 8, herFps: 11, shakeFps: 10, short: 40, over: 44, reach: 8,
                        grace: 4000, share: 3000 };

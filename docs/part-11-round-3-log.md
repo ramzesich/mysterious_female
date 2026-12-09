@@ -2961,3 +2961,32 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
 
 - People-rules 30 asked of the conga line: **"We just pass them."** In her dash: no turn for her, not held, not taken in.
   `region5.conga` has the case; it passes.
+
+### The lady with the bags (2026-12-09, deck 8's atrium, 84.2 to 90.4 m)
+
+- **The six checks** (`docs/part-11-round-3/deck8_bags_checks.py`: she replaced in the page by a walking line of one that
+  bounces her): a hop over her standing clears from 32 px short going aft (12 of 17), 52 going forward (7 of 17), 44 to 52
+  at other spots; walking at her, 2 and 3 of 8; run into, 10f; nothing timed near; the glass door at 82 m (one-way, E going
+  aft) 2.2 m forward of her walk, 2.5 m of run-up from it; the atrium's lift 1.8 m aft (a walker turns short of her
+  standing); no lamp near (8206's at 43.3 m, the conga line on the way); the pills pass both ways, her back turned; a back
+  view; her bags under the 42 px a hop clears. The link given before (`?at=party8`, aft through the glass door) had not been
+  walked; walked then, it works.
+- **KB:** a walker in her lane (`haz_bagslady_8`, `pair` of one, `hold` 1800, `bounce`; `amb_bagslady` gone from `PEOPLE`).
+- **The tangerine** (asked KE turn her back, KF eat it, KG look; KF was chosen, then the user's own: "Let's make an animation
+  when the tangerine bounces from her into her bag. She puts the bags down and looks into them. While she's doing that,
+  she's passable. A dash passes her in a regular way"): `fed: 'bag'`, `bagging` in `src/world/hazards.js`, `BAGS` in the
+  config.
+- **Her art** (`assets/source/people/bagslady-raw/look/`, its README; 23 generations): end pose 2 of three, "but clean the
+  bags' colors", "fix her glasses" (the lens a frame round pale glass in three ways was turned down: "Let's go with this",
+  the stand's own lens, and a speck the user circled taken out); the bags down (try b of two); the look: four generated tries
+  all lifted her head and showed "an old lady wearing looking glasses" where her stand is "a young lady wearing sunglasses"
+  (KH: her sunglasses face), so the end pose's own head nods 1 px by rule; "She should also reach with her hand inside her
+  bag and search there": the search (try a of two). Her stand's chest mended ("fix her grey pixel on her chest").
+- **"Make her passable not the moment tangerine first hits her, but from the moment it enters the bag"**: in its flight she
+  is in her way and bounces her (`deck8_bags_pass.py`: run into at 0.0 and 0.2 s 10f, at 0.5 and 0.8 s through her).
+- **"Let her fade to 20%"** (out of her way she had the atrium's 35%): `wash` on her line, `figureLevel` in
+  `src/highlight.js` reads a person's own level first (the Refinement session's file; the user's word). "Approved".
+- Tests: `region5.bags` (new); the highlight test's line for her (in her way, full colour, her own 20%); boot, region5,
+  highlight, sound pass. The rest not run. Recorded: `deck8/bags-play.gif` (`deck8_bags_play.py`).
+- Next on deck 8: 79's washing line (95 m), 72 (the carpet roll, 96 to 101 m), 62 (the flamingo man, 152 to 157.3 m).
+

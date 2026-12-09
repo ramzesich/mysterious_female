@@ -622,6 +622,10 @@ In: a drop from deck 8's stern terrace. Out: a wall jump up the stern plating (t
 
 **The atrium walk 82-102, the midship lobby 102-110 (region 4).** Built; `blk_florist`, `blk_auction` at the flights' feet on deck 7.
 
+| m | Id | What | Behaviour | Needs |
+|---|---|---|---|---|
+| 84.2-90.4 | `haz_bagslady_8` | **The lady with the bags** (plan-the-rest §7f, the six checks; the user, 2026-12-09, KB): an older lady, silver hair, dark glasses, coral blouse, two shopping bags, along the gallery's glass railing | To and fro at 0.7 m/s, 1.8 s at each end; in her lane in full colour, run into she bounces her (10f); a hop clears her from about 44 to 76 px short (32 going aft). A tangerine reaching her bounces into her red bag (0.45 s, still in her way meanwhile); from the moment it is in the bag she is passable and washed 20% (her own level, `wash`): she sets the bags down, looks, searches the red one, looks, picks them up (6.8 s, `BAGS`) and walks on. A load: she turns her back. Her dash: the lines' own | Her `bagsdown`, `bagslook`, `bagssearch` (`assets/source/people/bagslady-raw/look/`); `region5.bags` |
+
 **The midships hallway 110-194 (region 7), "the hotel at full swing".** Entered from its balcony
 cabin at 150 or from the lobbies once opened.
 

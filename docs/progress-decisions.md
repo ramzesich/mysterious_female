@@ -8751,6 +8751,20 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   48.4 s breath again, where B faded out. Take C, 23.0 to 46.3 s (23.3 s), ends at the phrase's end with a 1.0 s fade:
   the game's now (`assets/source/sound/choir/README.md`). Approved.
 
+## 2026-12-09: deck 8, the lady with the bags (branch `fill-ship`)
+
+- The six checks in the running game first (`docs/part-11-round-3/deck8_bags_checks.py`; numbers in
+  `docs/part-11-round-3-log.md`); the user: KB, a walker in her lane who bounces her.
+- **A tangerine bounces off her into her red bag** (the user's own design over the options asked): in its flight (0.45 s)
+  she is still in her way; once it is in the bag she is passable and washed 20% while she sets the bags down, looks,
+  searches the red bag, looks and picks them up (6.8 s), then walks on. Her dash: the lines' own.
+- **Her art** (23 generations): an edited end pose, its bags' colours and glasses mended, a speck taken out; the bags down
+  and the search by PixMiniMax pinned to it; the look by rule (the generated looks all gave her another, older face with
+  reading glasses); her stand's chest mended. Every frame set by her back heel (the end pose stood 5 px back).
+- **A person's own wash** (`wash` on a line, read first by `figureLevel` in `src/highlight.js`): hers 20%, the atrium's
+  35% "too much" by the user's word. Nobody else has one.
+- Tests: `region5.bags` new; highlight's line for her changed; boot, region5, highlight, sound pass.
+
 ## 2026-12-09: the dash and everything placed (the Refinement session)
 
 - The user's task: "thoroughly analyzing all the currently placed NPC's and obstacles, and how dash affects/interacts with

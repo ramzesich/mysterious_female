@@ -3,7 +3,7 @@
 // the gulls that dive at food carried in the open, the buffet queue, the room-service trays left on
 // a hallway's floor. Like src/world/movers.js, each takes its place from maps/world.json.
 
-import { PLAYER, CRY, GAGS } from '../config.js';
+import { PLAYER, CRY, GAGS, BAGS } from '../config.js';
 import { sfx } from '../sfx.js';
 import { t } from '../lang.js';
 
@@ -444,6 +444,8 @@ export class Queue {
             const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.x0, y: def.y, route: def.route ?? 'inside', face: def.faces?.[i] ?? def.face ?? 1, owned: true, dy: def.dy ?? 0, inWay: true,
                                          ...(def.after ? { after: def.after } : {}) });
             if (p) p.depth0 = p.sprite.depth;
+            // (`wash`: their own level when out of her way, not their place's: deck 8's lady with the bags, 0.2.)
+            if (p && def.wash !== undefined) p.washK = def.wash;
             if (p) p.along = (this.len * 0.2 + offsets[i % offsets.length] + Math.floor(i / offsets.length) * 520) % this.len;
             // (`stand`: a standing line, each at their own place, px along: the three at Shore excursions' desk.)
             if (p && def.stand) p.x = def.x0 + offsets[i % offsets.length];
@@ -530,8 +532,14 @@ export class Queue {
         const s = this.scene, d = this.def, P = this.world.people, time = s.time.now;
         if (this.gone || !nearby(s, d) || t.route !== (d.route ?? 'inside')) return false;
         for (const p of this.people) {
-            if (!p.on || p.eating || p.showing || time < (p.turnedUntil ?? 0)) continue;
+            if (!p.on || p.eating || p.showing || p.bag || time < (p.turnedUntil ?? 0)) continue;
             if (!s.loose.near(t, p.x, d.y - (p.dy ?? 0) - 29, 11, 31, d.route ?? 'inside')) continue;
+            // (`fed: 'bag'`: deck 8's lady with the bags, the fruit off her into her bag, `bagging`.)
+            if (d.fed === 'bag') {
+                const img = s.loose.claim(t);
+                p.bag = { t0: time, img, x0: img.x, y0: img.y };
+                return true;
+            }
             if (d.fed === 'turn') {
                 const img = s.loose.claim(t);
                 s.tweens.add({ targets: img, alpha: 0, duration: 200, onComplete: () => img.destroy() });
@@ -551,6 +559,7 @@ export class Queue {
 
     // Held still while they eat or stand with their back turned (`offered`): out of her way. True if so.
     busy(p, time) {
+        if (p.bag) return this.bagging(p, time);
         if (!p.eating && time >= (p.turnedUntil ?? 0)) return false;
         if (!p.eating) {
             p.sprite.anims.stop();
@@ -559,6 +568,55 @@ export class Queue {
         p.moving = 0;
         this.world.people.place(p);
         p.blocking = false;
+        return true;
+    }
+
+    // Deck 8's lady with the bags and a tangerine (`fed: 'bag'`; the user, 2026-12-09: "the tangerine bounces from her
+    // into her bag. She puts the bags down and looks into them. While she's doing that, she's passable"): one clock from
+    // the moment it reached her, each frame set from it (`BAGS`): the fruit off her in an arc into the red bag's top
+    // (where her standing picture has it, turned as she faces) and gone, a beat, then her clips by `BAGS.plan`; out of
+    // her way the whole time, and on her walk after. True while it lasts.
+    bagging(p, time) {
+        const s = this.scene, P = this.world.people, b = p.bag, k = time - b.t0, d = this.def;
+        if (b.img) {
+            const [c, r] = BAGS.bag, u = Math.min(1, k / BAGS.fly);
+            const tx = p.x + (p.dir < 0 ? 31 - c : c - 32), ty = p.sprite.y + r - 63;
+            b.img.setPosition(b.x0 + (tx - b.x0) * u, b.y0 + (ty - b.y0) * u - BAGS.rise * 4 * u * (1 - u));
+            if (u >= 1) {
+                b.img.destroy();
+                b.img = null;
+                sfx.at(p.x, d.y).plop();
+            }
+        }
+        let at = k - BAGS.fly - BAGS.beat, frame = p.meta.stand;
+        if (at >= 0) {
+            frame = null;
+            for (const [clip, frames, fps] of BAGS.plan) {
+                const len = frames.length * 1000 / fps;
+                if (at < len) {
+                    frame = p.meta.anims[clip][frames[Math.floor(at * fps / 1000)]];
+                    // (Her hand in the bag: its rustle, once.)
+                    if (clip === 'bagssearch' && !b.rustled) {
+                        b.rustled = true;
+                        sfx.at(p.x, d.y).popcornRustle();
+                    }
+                    break;
+                }
+                at -= len;
+            }
+            if (frame === null) {
+                p.bag = null;
+                return false;
+            }
+        }
+        p.sprite.anims.stop();
+        p.sprite.setFrame(frame);
+        p.moving = 0;
+        P.place(p);
+        // (Passable from the moment the fruit is in the bag, not from its hit: the user, 2026-12-09. In its flight she
+        // stands in her way as before, and bounces her.)
+        p.blocking = !!b.img;
+        if (b.img) this.hold(p, time);
         return true;
     }
 
@@ -780,7 +838,7 @@ export class Queue {
             }
         }
         for (const p of ps) {
-            if (p.eating || time < (p.turnedUntil ?? 0)) continue;
+            if (p.eating || p.bag || time < (p.turnedUntil ?? 0)) continue;
             p.aside = yields;
             p.dir = this.dir;
             if (yields || !(walking && P.anim(p, 'walk', { speed: this.pace(p) }))) {

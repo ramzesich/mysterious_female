@@ -5886,6 +5886,67 @@ def scenario_region5__choir(b):
     return ok
 
 
+def scenario_region5__bags(b):
+    """Deck 8's lady with the bags in the atrium (the user, 2026-12-09; `fed: 'bag'`, `BAGS`, src/world/hazards.js
+    `bagging`): a walker in her lane over 84.2 to 90.4 m who bounces her (10f); a tangerine thrown at her bounces into
+    her red bag: in her way until it is in the bag, then passable and washed 20% (her own level, `wash`) while she sets
+    the bags down, looks, searches the red one, looks and picks them up; then on her walk, in her way again."""
+    S, W = "window.__ship", "window.__ship.world"
+    L, Q = f"{W}.people.byId['haz_bagslady_8_1']", f"{W}.movers.find(m => m.def && m.def.id === 'haz_bagslady_8')"
+    y = D8
+    b.open("?reset&play&at=party8&tangerines=infinite")
+    ok = check(js(b, f"(q => !!q && q.def.fed === 'bag' && q.def.x0 === {round(exact_x(84.2))} && q.def.x1 === {round(exact_x(90.4))})({Q})"),
+               "her line over 84.2 to 90.4 m, a tangerine into her bag", js(b, f"(q => q && [q.def.x0, q.def.x1, q.def.fed])({Q})"))
+    # She waits at 86 m facing aft; a tangerine thrown from 85 px forward of her.
+    x = round(exact_x(86.0))
+    b.eval(f"(q => {{ const p = q.people[0]; p.x = {x}; q.dir = 1; q.waitUntil = {S}.time.now + 1e9; }})({Q})")
+    b.eval(f"{S}.spawnAt({{x: {x - 85}, y: {y}, route: 'inside'}})")
+    wait(0.4)
+    b.key("right", True); b.advance(2 / 60); b.key("right", False)
+    wait(0.2)
+    ok &= check(js(b, f"{L}.blocking") is True, "walking or waiting she is in her way")
+    b.tap("f")
+    ok &= check(wait_js(b, f"!!{L}.bag", 3), "the tangerine reaches her: she takes it into her bag")
+    ok &= check(js(b, f"!!{L}.bag?.img && {L}.blocking") is True, "while it flies into the bag she is still in her way")
+    ok &= check(wait_js(b, f"!!{L}.bag && !{L}.bag.img", 2), "it is in the bag (and gone)")
+    ok &= check(js(b, f"{L}.blocking") is False, "from then she is passable")
+    ok &= check(js(b, f"{S}.highlight.figureLevel({L}).k") == 0.2, "out of her way she is washed 20%, her own level",
+                js(b, f"{S}.highlight.figureLevel({L}).k"))
+    seen = set()
+    meta = f"{L}.meta.anims"
+    clips = {c: js(b, f"{meta}['{c}']") for c in ("bagsdown", "bagslook", "bagssearch")}
+    ok &= check(all(clips.values()), "her three clips are in the people's sheet", {c: bool(v) for c, v in clips.items()})
+    t0 = now()
+    while js(b, f"!!{L}.bag") and now() - t0 < 10:
+        f = js(b, f"{L}.sprite.frame.name")
+        seen |= {c for c, fr in clips.items() if fr and f in fr}
+        wait(0.1)
+    ok &= check(seen == set(clips), "the bags down, the look and her hand in the bag are all played", sorted(seen))
+    ok &= check(not js(b, f"!!{L}.bag") and js(b, f"{L}.blocking") is True and js(b, f"{L}.sprite.frame.name") == js(b, f"{L}.meta.stand"),
+                "then the bags up, in her hands, and in her way again", js(b, f"[{L}.blocking, {L}.sprite.frame.name]"))
+    # Run into while the fruit is still in the air: 10f; a moment later through her.
+    def run_in(after):
+        # (Back by her, her last sequence run out: a line holds still while she is far away, her checkpoint after a hit.)
+        b.wait_for(f"{S}.mode === 'play'", timeout=15)
+        b.eval(f"{S}.spawnAt({{x: {x - 35}, y: {y}, route: 'inside'}})")
+        b.wait_for(f"!{L}.bag", timeout=10)
+        wait(1.5)
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+        b.eval(f"(q => {{ const p = q.people[0], img = {S}.add.image(p.x - 6, {y} - 30, 'tangerine'); "
+               f"p.bag = {{ t0: {S}.time.now, img, x0: img.x, y0: img.y }}; }})({Q})")
+        wait(after)
+        b.key("right", True)
+        t1, hit = now(), None
+        while now() - t1 < 2.5 and not hit and js(b, f"{S}.player.x") < x + 40:
+            wait(1 / 60)
+            hit = js(b, f"{S}.lastMishap?.id ?? null")
+        b.key("right", False)
+        return hit
+    ok &= check(run_in(0.0) == "10f", "run into her as the fruit flies: she bounces her (10f)")
+    ok &= check(run_in(0.5) is None, "once it is in her bag: through her")
+    return ok
+
+
 def scenario_region5(b):
     """Region 5 (docs/build-plan.md, step 5): deck 8 forward, a breather: out of the duct's grille,
     the party's door, the cabin with the sea in its window, her own cabin (a checkpoint, the fifth
@@ -10598,8 +10659,9 @@ def scenario_highlight__people(b):
     ok &= check(boy[0] is False and boy[2] == boy[1] > 0, "the boy with the remote: not in her way, washed as his place", boy)
     ok &= check(porter[0] is True and porter[2] == 0 and officer[0] is True and officer[2] == 0,
                 "the porter (her body meets him) and the officer (she has business with him): in full colour", (porter, officer))
-    lady, flame = of("amb_bagslady"), of("amb_cucina_waiter")
-    ok &= check(lady[1] == 0.35 and lady[2] == 0.35, "deck 8's atrium: washed 35%, as its props", lady)
+    lady, flame = of("haz_bagslady_8_1"), of("amb_cucina_waiter")
+    # (Deck 8's lady with the bags walks in her lane since 2026-12-09: in full colour; out of her way her own 20%.)
+    ok &= check(lady[0] is True and lady[1] == 0.2 and lady[2] == 0, "deck 8's lady with the bags: in her way, in full colour", lady)
     ok &= check(flame[0] is False and flame[1] == 0 and flame[2] == 0, "La Cucina keeps its props' own colours: nobody washed there", flame)
     return ok
 
