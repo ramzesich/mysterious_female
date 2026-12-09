@@ -10,7 +10,7 @@ import { pixelText } from '../pixeltext.js';
 import { writeSave } from '../save.js';
 import { sfx } from '../sfx.js';
 
-// Each book's colours, its small picture's and its spine's, from its cover (tools/build_covers.py, plan-the-rest §2.3):
+// Each book's colours, its spine's on the shelf (its small picture's until 2026-12-09: now `BOOK_STOPS`), from its cover (tools/build_covers.py, plan-the-rest §2.3):
 // the cover's ground (its commonest colour but the outlines') and its title's colour, for the label.
 export const BOOK_COLOURS = [0xf7f5ef, 0x009e3a, 0x004ca3, 0xe6edd2, 0x363b1e, 0x000815, 0xede9d0, 0x0a0c14, 0x878787,
     0xf6e7b6, 0x7cefff, 0xc72c02, 0x020207, 0x4ebefb,
@@ -18,6 +18,16 @@ export const BOOK_COLOURS = [0xf7f5ef, 0x009e3a, 0x004ca3, 0xe6edd2, 0x363b1e, 0
 export const BOOK_ACCENTS = [0xb09256, 0xe2f4e2, 0xfebe04, 0xb21c28, 0xf0f0e8, 0x60dead, 0xc41c24, 0x96c4de, 0xfafafa,
     0x1e1814, 0x7a1e22, 0x96d6ee, 0xd6a85c, 0xc92a0f,
     0xf0c040];
+// The small book's cover, top to bottom (the world's `book-<n>`, drawn in src/world/world.js; the user's A, 2026-12-09):
+// the commonest colour of its big cover's top, middle and bottom third (ten colours, median cut), a near-black one
+// lifted to a luminance of 40 so that it reads.
+export const BOOK_STOPS = [
+    [0xf7f5ef, 0xf7f5ef, 0xf7f5ef], [0x009e3a, 0x009e3a, 0x009e3a], [0x004ba2, 0x004ca3, 0x004ca3],
+    [0xe9efd3, 0xe9efd3, 0xe9efd3], [0x36381b, 0x2d371d, 0x212a2c], [0x212937, 0x212937, 0x212937],
+    [0xefebd1, 0x282829, 0x282829], [0x282828, 0x56a8be, 0x282828], [0xc1c1c1, 0x565656, 0x919191],
+    [0x89b2c8, 0x89b2c8, 0x2b2823], [0x33cfff, 0x7defff, 0x19275a], [0x5f2401, 0xc82c02, 0x949c91],
+    [0xfb8a0e, 0xfafaf8, 0x26282e], [0x4ebefb, 0xcd290f, 0xcd290f], [0xa11907, 0xa11907, 0x9e1806],
+];
 // The stamp on a given-back book's small cover in the row: a green disc 11 px across with a white check mark in it
 // (the user, 2026-11-22), at the cover's column 4 and row 10.
 const STAMP = [

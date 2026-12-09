@@ -8769,3 +8769,22 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Tests: the new `sound.walls` (real time), boot, sound (alone; under six browsers its footstep count fails the same
   without the change), deck3, linen, region4 with its cases, region5, promenade, cabin, region7.link, region2.quiet,
   region8.horn, rooms pass. The rest not run.
+
+## 2026-12-09: the small books redrawn (the Refinement session)
+
+- **Asked:** the books lying in the world (`book-<n>`, 10 x 13, also those handed to her) were "a simple rectangle": "basic
+  color gradients that match the book art", a form that "look[s] more like a book".
+- **Tried and turned down:** a generated blank book (`create_image_pro_flash`, six tries, 30 generations; the user chose
+  try C, 18 x 23), its perspective made one way (seen from the left: the spine and the top), then three rounds of the
+  user's own Paint edits, filled with each cover's colours and cut to three sizes; shown at all nine places in the game
+  at the small size, then dropped ("I don't like the mini version. Let's revert to the one that we have"). Nothing of it
+  went into the game. Kept: `assets/source/things/book/` (the try, the user's two Paint files, never written by a tool).
+- **Built on the user's word** ("give these mini versions a redraw, while keeping the same base form and canvas ... some
+  kind of a book-like gradient, while also representing the colors on their large covers"; A of two, then the page strip
+  1 px longer each way): the same form and canvas, each cover the commonest colour of its big cover's top, middle and
+  bottom third top to bottom (`BOOK_STOPS` in `src/world/library.js`, near-black ones lifted to read), a book's light on it
+  (the spine's edge darker, a lit crease, the cover darker toward the pages, the top lighter, the foot darker), the
+  outline that colour darker instead of one dark for every book ("borders too contrasting"), the page strip the cover's
+  whole height. Drawn by `src/world/world.js`; the game's fifteen pictures checked against the approved ones px for px.
+  The shelf's spines and the reading row's small covers are as they were.
+- Tests: boot, region2, keeps, highlight with their cases pass. The rest not run.

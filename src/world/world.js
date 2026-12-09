@@ -13,7 +13,7 @@ import { rumble, rumbleNow } from '../rumble.js';
 import { People } from './people.js';
 import { Carry, LOADS } from './carry.js';
 import { Story } from './story.js';
-import { Library, BOOK_COLOURS, BOOK_ACCENTS } from './library.js';
+import { Library, BOOK_ACCENTS, BOOK_STOPS } from './library.js';
 import { Robot, Gull, OwlGull, SwingLight, Mop, Popcorn, Balloons, GalleryPainting, Darter, TowelStack, Sprinkler, GarmentRail, Sparker, LampSparker, Blaster, Hurry, SwingDoor, DndDoor, Roller, Fetcher, Skimmer, Breakfast, Lookout, Duster, Hose, Reader } from './movers.js';
 import { Jackpot } from './jackpot.js';
 import { ChipMachine } from './chips.js';
@@ -247,10 +247,25 @@ export class World {
             g.fillStyle(0x4d9be6, 1).fillRect(1, 2, 12, 1).fillRect(4, 4, 3, 5);
             g.fillStyle(0x2e222f, 1).fillRect(3, 0, 8, 1).fillRect(2, 1, 1, 1).fillRect(11, 1, 1, 1);
         });
-        BOOK_COLOURS.forEach((c, i) => make(`book-${i + 1}`, 10, 13, g => {
-            g.fillStyle(0x2e222f, 1).fillRect(0, 0, 10, 13);
-            g.fillStyle(c, 1).fillRect(1, 1, 8, 11);
-            g.fillStyle(0xf3ecdd, 1).fillRect(8, 2, 1, 9);
+        // A book lying in the world (and handed to her), 10 x 13 (the user's A, 2026-12-09): its big cover's colours top to
+        // bottom (`BOOK_STOPS`), a book's light on it (the spine's edge darker, a lit crease by it, the cover darker toward
+        // the pages, the top row lighter, the foot darker), the outline that colour darker (leaning a little to the game's
+        // outline) instead of one dark for every book; the pages' strip the cover's whole height, its ends in shade; the
+        // title's line.
+        const ch = (c, k) => [16, 8, 0].map(sh => Math.max(0, Math.min(255, Math.round(((c >> sh) & 255) * k))));
+        const mix = (a, b, t) => a.map((v, j) => Math.round(v + (b[j] - v) * t));
+        const hex = a => (a[0] << 16) | (a[1] << 8) | a[2];
+        const COLK = [0, 0.74, 1.06, 1, 1, 0.98, 0.96, 0.9];
+        BOOK_STOPS.forEach(([s0, s1, s2], i) => make(`book-${i + 1}`, 10, 13, g => {
+            const row = r => r <= 5 ? mix(ch(s0, 1), ch(s1, 1), r / 5) : mix(ch(s1, 1), ch(s2, 1), (r - 5) / 5);   // r: 0..10
+            for (let y = 0; y < 13; y++) for (let x = 0; x < 10; x++) {
+                const c = row(Math.min(10, Math.max(0, y - 1)));
+                let v;
+                if (x === 0 || x === 9 || y === 0 || y === 12) v = mix(c.map(u => Math.round(u * 0.42)), [0x2e, 0x22, 0x2f], 0.35);
+                else if (x === 8) v = y === 1 || y === 11 ? [0xe2, 0xd8, 0xc4] : [0xf3, 0xec, 0xdd];
+                else v = ch(hex(c), COLK[x] * (y === 1 ? 1.1 : y === 11 ? 0.86 : 1));
+                g.fillStyle(hex(v), 1).fillRect(x, y, 1, 1);
+            }
             g.fillStyle(BOOK_ACCENTS[i], 1).fillRect(3, 3, 4, 1);
         }));
         // (The grip socks and the stage manager's pills were drawn here until 2026-11-20: now their
