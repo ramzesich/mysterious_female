@@ -8714,3 +8714,8 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   taken back.
 - Tests: boot, dash, pocket, deck4, region1, region1.fill, region4, region6, region8, throw, finale, gamepad, golden,
   overboard, eaters, mishaps.stewards, mishaps.stretches, loads pass (41 with their cases, stepped). The rest not run.
+- **Settled the same day (the user), after every listener of the cry was listed (27 kinds, read from the code and
+  checked in the running game):** "«Кісюнічка!!!» was something that she cries while she dashes. So it is fine that
+  there are reactions to that sound ... She cries and dashes. That's one action"; "When she carries a load, D makes her
+  cry out loud 'Excuse me!', so that's just a different action". Every reaction to the sound stays: "let's keep it as
+  it is now". Nothing changed in the game.
