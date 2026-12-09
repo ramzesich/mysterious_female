@@ -8686,3 +8686,11 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   more tries had none; drawn back by pixels, the user's C of two (`whiskers.py`). The unblurred tries are not kept.
   28 generations. `assets/source/photos/crewcabin/README.md`.
 - Tests: boot, deck3, region3.portrait, highlight pass (the portrait's chime once; the cabin's picture pulses, opens, is recorded).
+
+## 2026-12-09: the theatre's scenery flats generated (branch `fill-ship`)
+
+- Deck 7's play-test, 8 (the user: "these two paintings have to be generated and look good"): two tries each of a palm on a beach
+  and a sunset over the sea, framed painted canvases; the user's pick (palm 1, sunset 2), washed 20% as the props round them,
+  in the old ones' places by the aft flight (`thing:flat-palm`, `thing:flat-sun`); the generator had cut the palms' white sky
+  out as background: every hole inside the frame filled with the clouds' white (`mend.py`). The drawings in code are gone.
+- Deck 7's play-test list is done. Tests: boot, region3, claw pass; overlaps 0.

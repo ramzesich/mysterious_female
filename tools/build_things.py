@@ -175,6 +175,7 @@ OWN_COLOURS |= WHEEL
 OWN_COLOURS |= {"cabin-bag", "wine-crates", "toy-buggy"}
 # (Deck 7's duty-free carton on its cart, part 11's row 31, the user's try E, 2026-12-06: `tries/duty-carton/`.)
 OWN_COLOURS |= {"duty-carton"}
+OWN_COLOURS |= {"flat-palm", "flat-sun"}     # (the theatre's scenery flats by deck 7's aft flight, generated, washed 20%: deck 7's play-test, 8, 2026-12-09)
 OWN_COLOURS |= {"feather-toy", "rc-car", "tennis-ball", "owl-toy", "sardine-case", "gull-owl-perched", "gull-owl-up", "gull-owl-down"}     # (Bumbot's own, from his photos (his robot car 18 px high, the user's choice of three; his rattle ball, `tennis-ball` by name; his owl toy, `owl-toy` by name, and in the gull's beak: the gull's own pixels are on the palette already): white feathers go green on the palette, 2026-12-02)
 OWN_COLOURS |= {"guitar-amp", "guitar-cable"}     # (deck 6's Windjammer, the guitarist's, 2026-12-01)
 OWN_COLOURS |= {"garment-rail", "garment-rail-clothes", "skateboard", "pj-pillow", "power-board"}     # (deck 4's fill, 43 and 48, 2026-11-30)     # (`rc-car` is Bumbot's own toy car, a thing to find)

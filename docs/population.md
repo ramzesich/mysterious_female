@@ -195,7 +195,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `haz_photo_5` (was `blk_photographer`) | The atrium's stairs, 5-6, on deck 5 at 87.9 | The photographer, a backdrop across the stairs; **in her way since 2026-11-29**, as the lady he photographs (`haz_posed_5`, 90.4 m; the gentleman is gone) | Region 3 opens |
 | `blk_florist` | Forward core, flight 7-8 | The florist's buckets of flowers for the wedding, "DELIVERY" | Region 5 opens |
 | `blk_auction` | Midship core, flight 7-8 | The Art Gallery's auction crates (generated, 2026-12-06: `assets/source/things/tries/auction-crates/`), "ART AUCTION" | Region 4 opens |
-| `blk_scenery` | Aft core, flight 7-8 | The theatre's scenery flats, "SCENERY MOVE" | Region 4 opens |
+| `blk_scenery` | Aft core, flight 7-8 | The theatre's scenery flats, "SCENERY MOVE" (generated since 2026-12-09: a palm on a beach, 198.15 m, and a sunset over the sea, 197.3 m, `thing:flat-palm`, `thing:flat-sun`, washed 20%) | Region 4 opens |
 | `blk_carpet` | The atrium's stairs, 7-8, on deck 7 at 88 | The sign "CARPET WORKS" (the fitter kneeling by a red roll until 2026-12-07; he is `haz_fitter_7` now) | Region 4 opens |
 | `rdr_fwd_9_lobby`, `rdr_fwd_10_lobby` | The forward lobbies of decks 9 and 10: their doors at 74 and 82 | Gold | The Officer's card; the flights pass through untouched |
 | `blk_towels` | Midship core, flight 10-11 | A table of towel animals across the landing, "PLEASE DO NOT TOUCH" | Region 6 opens |

@@ -813,8 +813,10 @@ PROPS = {
     # cat on an easel (`prop_cat_painting`, Bumbot as a nobleman since 2026-12-07); the theatre's scenery flats across the aft flight up.
     "prop_cable": (6, 245.75, "@cable", 0, {}),
     "prop_cat_painting": (7, 140.0, "easel-cat-w20", 0, dict(back=True)),
-    "prop_flat_1": (7, 198.15, "@flat-palm", 0, dict(until="region:4")),
-    "prop_flat_2": (7, 197.3, "@flat-sun", 0, dict(until="region:4")),
+    # (The flats generated since 2026-12-09, deck 7's play-test, 8: "these two paintings have to be generated and look good";
+    # the user's pick of two tries each, assets/source/things/tries/flats/, washed 20% as the props round them.)
+    "prop_flat_1": (7, 198.15, "thing:flat-palm", 0, dict(until="region:4")),
+    "prop_flat_2": (7, 197.3, "thing:flat-sun", 0, dict(until="region:4")),
     # Region 4. The wet-floor sign under the sprinkler; the "Do Not Disturb" card; the towel animals
     # on their table across the midship flight up from deck 10 (`blk_towels`).
     "prop_wet_9": (9, 146.2, "wet-floor-sign", 0, {}),
