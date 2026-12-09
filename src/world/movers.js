@@ -1231,13 +1231,8 @@ export class DndDoor {
         world.things.push({ ...def, items: [], reach: 16, interact: () => this.knock() });
     }
 
-    // Her cry within three metres of it brings them to the door, and that is a fright even in a
-    // lunge (it is no contact); with a tray, a spill.
-    heard() {
-        const d = this.def;
-        if (!this.world.hears(d.x, d.y, 'inside', 3 * M)) return;
-        this.scene.time.delayedCall(300, () => this.knock(true, true));
-    }
+    // (Her D does not bring them to the door, the cry nor "Excuse me!!!": only a knock does; the user, 2026-12-09, "Let's
+    // remove their reaction to a dash. Just a knock".)
 
     // (`heard`: a clatter outside, or her cry, brought them to the door: a fright only if she is by
     // it; `cried`: her own cry did, and nothing forgives it; `look`: a tangerine in the trays did,
@@ -1377,11 +1372,14 @@ export class Roller {
                     const x = from + (to - from) * tw.getValue();
                     this.sprite.setX(x).setFrame(this.B.frame(d.look, x - d.x0));
                 } });
+                this.resume(to, 1400);
                 return;
             }
             sfx.at(this.x, d.y).creak();
-            s.tweens.add({ targets: this.sprite, x: s.stopShort(this.x, away > 0 ? d.x1 + 3 * M : d.x0 - 3 * M, d.y, this.halfW), angle: away * 12, duration: 1400, ease: 'Quad.easeOut',
+            const to = s.stopShort(this.x, away > 0 ? d.x1 + 3 * M : d.x0 - 3 * M, d.y, this.halfW);
+            s.tweens.add({ targets: this.sprite, x: to, angle: away * 12, duration: 1400, ease: 'Quad.easeOut',
                 onComplete: () => this.sprite.setAngle(0) });
+            this.resume(to, 1400);
         } else if (this.world.carry) {
             this.world.carryBox.spill(this.x, false, this.ball || this.stool ? this.kind : 'suitcase', { vx: Math.sin(this.phase) * 50 });
         } else if (this.ball || this.stool) {
@@ -1427,13 +1425,41 @@ Roller.prototype.drive = function (dt, time) {
         this.parked = true;
         const away = p.body.velocity.x < 0 ? -1 : 1;
         s.smash(this.x, d.y - 6, false);
-        s.tweens.add({ targets: this.sprite, x: s.stopShort(this.x, away > 0 ? d.x1 + 3 * M : d.x0 - 3 * M, d.y, C.half), duration: 900, ease: 'Quad.easeOut' });
+        const to = s.stopShort(this.x, away > 0 ? d.x1 + 3 * M : d.x0 - 3 * M, d.y, C.half);
+        s.tweens.add({ targets: this.sprite, x: to, duration: 900, ease: 'Quad.easeOut' });
+        this.resume(to, 900);
     } else if (time > (this.hitAt ?? 0)) {
         // (One thing at a time: a load spilled is not a trip in the next frame as well.)
         this.hitAt = time + 1500;
         if (this.world.carry) this.world.carryBox.spill(this.x, false, 'car', { vx });
         else s.scareContact(this.x, 'car', { vx });
     }
+};
+// Sent off by her dash to `x` (in `ms`), it rests there `Roller.REST` ms, then goes back to the nearer end of its own run at
+// its own speed and on with its round from there (the user, 2026-12-09: "they all resume their regular paths after that").
+Roller.REST = 2000;
+Roller.prototype.resume = function (x, ms) {
+    const s = this.scene, d = this.def, end = Math.abs(x - d.x0) < Math.abs(x - d.x1) ? d.x0 : d.x1;
+    s.time.delayedCall(ms + Roller.REST, () => {
+        if (!this.parked) return;
+        const way = Math.sign(end - x) || 1;
+        if (this.car) this.sprite.setFlipX(way > 0);
+        s.tweens.addCounter({ from: x, to: end, duration: Math.max(300, Math.abs(end - x) / (d.v * M) * 1000), ease: 'Sine.easeInOut',
+            onUpdate: tw => {
+                const at = tw.getValue();
+                this.sprite.setX(this.car ? Math.round(at) : at);
+                if (this.ball) this.sprite.setFrame(this.B.frame(d.look, at - d.x0));
+            },
+            onComplete: () => {
+                this.x = end;
+                if (this.car) {
+                    this.way = end === d.x0 ? 1 : -1;
+                    this.haltUntil = s.time.now + Roller.CAR.pause;
+                } else this.phase = end === d.x0 ? 0 : Math.PI;
+                this.sprite.setAngle(0);
+                this.parked = false;
+            } });
+    });
 };
 // Her feet over this, she clears it: its body (the handle is a thin rail she passes).
 Roller.HOP = 30;
@@ -1937,6 +1963,8 @@ export class Skimmer {
         const s = this.scene, d = this.def;
         if (!this.p || !this.world.hears(this.x, d.y)) return;
         this.until = Math.max(this.until, s.time.now + CRY.startleMs);
+        // (Turned to the wall, out of her way, as a line's people at her cry: the user, 2026-12-09.)
+        this.criedUntil = this.until;
         this.world.pop(this.x, d.y - PLAYER.height - 6, 'alert', 1200);
         sfx.at(this.x, d.y).oh();
     }
@@ -1960,7 +1988,7 @@ export class Skimmer {
         // turned, and is out of its way; and never walks into her standing in the way: a wait there.)
         const on = s.route === 'inside' && s.mode === 'play' && Math.abs(her.y - d.y) < 60;
         if (!on || s.viewing) this.graceUntil = time + 1000;
-        this.aside = on && !!this.world.carry && Math.abs(her.x - this.x) < 62;
+        this.aside = on && ((!!this.world.carry && Math.abs(her.x - this.x) < 62) || time < (this.criedUntil ?? 0));
         const ahead = (her.x - this.x) * this.dir;
         if (this.aside || (on && ahead > 0 && ahead < 40 && Math.abs(her.body.velocity.x) < 20 && her.y > d.y - Skimmer.OVER))
             this.until = Math.max(this.until, time + 250);
@@ -1998,6 +2026,13 @@ export class Skimmer {
         if (!p.blocking || s.route !== 'inside' || s.mode !== 'play') return;
         const dx = her.x - this.x, reach = PLAYER.bodyWidth / 2 + Skimmer.REACH_BODY;
         if (Math.abs(dx) >= reach || her.y <= d.y - Skimmer.OVER || Math.abs(her.y - d.y) >= 60) return;
+        // (In her dash she is through: he turns to the wall a while, as at her cry; the user, 2026-12-09.)
+        if (s.lungeSafe()) {
+            if (time >= (this.criedUntil ?? 0)) sfx.at(this.x, d.y).oh();
+            this.criedUntil = Math.max(this.criedUntil ?? 0, time + CRY.startleMs);
+            this.until = Math.max(this.until, this.criedUntil);
+            return;
+        }
         if (time > (this.graceUntil ?? 0) && her.body.velocity.x * -dx > 0 && Math.abs(her.body.velocity.x) > 20 && time > (this.bouncedAt ?? 0)) {
             this.bouncedAt = time + 1500;
             if (s.scareContact(this.x, 'carrier', { vx: walking ? this.dir * d.v * M : 0, dir: this.dir })) return;

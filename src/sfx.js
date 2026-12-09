@@ -10,7 +10,10 @@
 //   sfx.listen(x, y, deckOf, route)  where her ears are (the ship scene, each frame), a place's deck by its y, and her
 //                              route: a sound out on the promenade's route is not heard inside the deck beside it, nor
 //                              one from inside out there (the user's D11, 2026-12-02); `sfx.at(x, y, route)` names a
-//                              sound's route, else it is the route of whoever is updated as it plays (`sfx.speaker`)
+//                              sound's route, else it is the route of whoever is updated as it plays (`sfx.speaker`);
+//                              `between(pos)`: what stands between a placed sound and her, the world's to say
+//                              (src/world/soundscape.js): one shut door or wall, and it is muffled (`SOUND.muffle`: lower
+//                              and dull); more, and it is not heard (the user, 2026-12-09)
 //   sfx.ambience({ sea, ... }) how loud each layer of the ambience should be now (0 to 1)
 //   sfx.toggle()               mute on and off (M in the game), remembered in the browser
 //
@@ -30,7 +33,7 @@ let live = null;        // the page's context and its chain
 let off = null;         // an offline one, while a tool renders
 let cur = null;         // the effect being built: its context, where it goes, when it starts
 let nextPos = null;
-const ear = { x: 0, y: 0, set: false, deck: null, deckOf: null, route: null };
+const ear = { x: 0, y: 0, set: false, deck: null, deckOf: null, route: null, between: null };
 // (Whose route the sounds asked for now are from: the world sets it round each person's and each mover's update.)
 let speaking = null;
 // (The outside route, world.js's `OUTSIDE`: the promenade, the boat walkway, the balconies. Every other is inside.)
@@ -40,6 +43,7 @@ const log = [], counts = {};
 // (What was played, not only asked for: out of earshot or on another deck it is asked and not played; for the tests.)
 const played = [];
 let playedN = 0;        // (how many were played since the page opened: `played` keeps only the last 300)
+let muffledN = 0;       // (how many of them muffled, from behind a shut door or a wall)
 const GAP = 0.03;       // the same effect twice within this many seconds is one
 
 // Effects -> fx \
@@ -99,12 +103,18 @@ function play(name, args, held = false) {
     let dest = a.fx;
     if (!a.offline) {
         // (Out of earshot first: a far one must not take the turn of a near one in the same moment.)
-        let level = 1, dx = 0;
+        let level = 1, dx = 0, muffled = false;
         if (pos && ear.set) {
+            // (What stands between it and her: `walls`, the shut doors across the deck and the walls of a room, one
+            // muffling it and two silencing it; `across`: heard from another deck all the same, the shaft's grilles
+            // over deck 8. `free`: a sound nothing stands before, a gull somewhere off the ship.)
+            const way = ear.between && !pos.free ? ear.between(pos) : null;
+            if (way && way.walls >= 2) return held ? NONE : undefined;
+            muffled = !!way && way.walls === 1;
             // (Only from the deck her ears are on: the people and things of the decks over and under her are not heard
             // through the floor, the user, 2026-11-28. A place of no deck, the funnel's top, by distance alone.)
             const deck = ear.deck !== null ? ear.deckOf(pos.y) : null;
-            if (deck !== null && deck !== ear.deck) return held ? NONE : undefined;
+            if (deck !== null && deck !== ear.deck && !way?.across) return held ? NONE : undefined;
             // (Nor through the ship's side: the promenade and the deck inside it share their floor; the user's D11, 2026-12-02,
             // "When on the promenade, I hear the sounds from the inside of the deck 6. This cannot happen. Vice versa as well.")
             if (pos.route && ear.route && outdoors(pos.route) !== outdoors(ear.route)) return held ? NONE : undefined;
@@ -118,14 +128,24 @@ function play(name, args, held = false) {
         played.push(name);
         playedN++;
         if (played.length > 300) played.shift();
+        if (muffled) muffledN++;
         if (pos && ear.set) {
             const g = a.ctx.createGain();
-            g.gain.value = level * level;
+            g.gain.value = level * level * (muffled ? SOUND.muffle.level : 1);
+            // (Muffled: through a low-pass, flat up to its corner. Web Audio's Q of a low-pass is its peak in dB.)
+            let out = g;
+            if (muffled) {
+                out = a.ctx.createBiquadFilter();
+                out.type = 'lowpass';
+                out.frequency.value = SOUND.muffle.cutoff;
+                out.Q.value = -3;
+                g.connect(out);
+            }
             if (a.ctx.createStereoPanner) {
                 const pan = a.ctx.createStereoPanner();
                 pan.pan.value = Math.max(-0.7, Math.min(0.7, dx / 420));
-                g.connect(pan).connect(a.fx);
-            } else g.connect(a.fx);
+                out.connect(pan).connect(a.fx);
+            } else out.connect(a.fx);
             dest = g;
         }
     }
@@ -936,20 +956,21 @@ export const sfx = {
     unlock: () => audio(),
     // (Only for an effect whose first argument is its length in seconds.)
     hold: (name, ...args) => play(name, args, true),
-    at(x, y, route = speaking) {
-        nextPos = { x, y, route };
+    at(x, y, route = speaking, free = false) {
+        nextPos = { x, y, route, free };
         return sfx;
     },
     speaker(route) {
         speaking = route ?? null;
     },
-    listen(x, y, deckOf = null, route = null) {
+    listen(x, y, deckOf = null, route = null, between = null) {
         ear.x = x;
         ear.y = y;
         ear.set = true;
         ear.deckOf = deckOf;
         ear.deck = deckOf ? deckOf(y) ?? null : null;
         ear.route = route;
+        ear.between = between;
     },
     ambience,
     get muted() {
@@ -973,6 +994,9 @@ export const sfx = {
     played,
     get playedCount() {
         return playedN;
+    },
+    get muffledCount() {
+        return muffledN;
     },
     // For the tools: the effects by group, and one of them (or the ambience at some levels)
     // rendered to samples.

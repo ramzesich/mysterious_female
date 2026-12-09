@@ -8737,6 +8737,87 @@ def scenario_sound(b):
     return ok
 
 
+def scenario_sound__walls(b):
+    """What stands between a sound and her (the user, 2026-12-09: "let's implement the door/wall muffling"; the lifeboat
+    "is its own area"; "The shaft is also its own area ... add muffled sounds from deck 8 when we're passing the look-out
+    grills"). She is put at a place, her ears set as the game sets them, and one sound asked from another: whether the
+    sound module played it, and muffled (`sfx.playedCount`, `sfx.muffledCount`)."""
+    S, X = "window.__ship", "window.__sfx"
+    b.open("?reset&play")
+    wait(0.5)
+    if b.eval(f"{X}.muted"):
+        b.eval(f"{X}.toggle()")
+    b.tap("right")
+    # (The audio context starts on a key, on the browser's own clock.)
+    end = time.time() + 5
+    while not b.eval(f"{X}.running") and time.time() < end:
+        time.sleep(0.1)
+    ok = check(b.eval(f"{X}.running"), "the audio runs")
+    b.eval(f"{S}.scareContact = () => false")
+    names = iter(["door", "knock", "oh", "flap", "tick", "beep", "plop", "giggle", "shush", "howl", "clink", "thump", "creak", "rattle",
+                  "page", "take", "give", "done", "card", "bubble", "doorShut", "clang", "book", "pour", "scrape", "sparkle"] * 4)
+
+    def how(ear, sound, before=""):
+        """`ear`, `sound`: (x, y, route). `before`: done once she is there, before the sound."""
+        (ex, ey, er), (qx, qy, qr) = ear, sound
+        time.sleep(0.04)        # (the same effect twice within 30 ms is one: the module's own rule)
+        got = b.eval(f"""(() => {{ const s = {S}, x = {X};
+            s.spawnAt({{ x: {ex}, y: {ey}, route: {json.dumps(er)} }}); {before}
+            s.cameras.main.preRender(); s.soundscape.ears();
+            const k = x.playedCount, m = x.muffledCount;
+            x.at({qx}, {qy}, {json.dumps(qr)}).{next(names)}();
+            return [x.playedCount - k, x.muffledCount - m]; }})()""")
+        return "silent" if not got[0] else "muffled" if got[1] else "clear"
+
+    shut = f"for (const d of {S}.bulkheads) {S}.setBulkheadOpen(d, false);"
+    # A door across a deck: deck 7's two by the Arcade (186 and 194 m).
+    a, c = x_of(186), x_of(194)
+    v = (how((a - 96, D7, "inside"), (a + 96, D7, "inside"), shut), how((a + 96, D7, "inside"), (a - 96, D7, None), shut))
+    ok &= check(v == ("muffled", "muffled"), "a shut door across the deck muffles a sound, either way", v)
+    v = how((a - 96, D7, "inside"), (a + 96, D7, "inside"), f"{shut} {S}.setBulkheadOpen({S}.bulkheads.find(d => d.id === 'part-door-7-186'), true);")
+    ok &= check(v == "clear", "the same door open: heard as it is", v)
+    v = how((a - 96, D7, "inside"), (c + 96, D7, "inside"), shut)
+    ok &= check(v == "silent", "two shut doors: not heard", v)
+    v = (how((a - 96, D7, "inside"), (a - 200, D7, "inside"), shut), how((a - 96, D7, "inside"), (a + 96, D6, "inside"), shut))
+    ok &= check(v == ("clear", "silent"), "no door between: clear; the deck below: not heard", v)
+    # A room behind a door: the laundry (deck 4).
+    r = b.eval(f"(d => [d.x0, d.floor, d.width])({S}.world.rooms.laundry.def)")
+    rx, ry = r[0] + 60, r[1]
+    v = (how((rx, ry, "laundry"), (rx + 60, ry, "inside")), how((rx + 60, ry, "inside"), (rx, ry, "laundry")),
+         how((rx, ry, "laundry"), (rx + 30, ry, "laundry")), how((rx, ry, "laundry"), (rx + 30, ry, None)),
+         how((rx, ry, "laundry"), (r[0] + r[2] + 200, ry, None)), how((rx, ry, "laundry"), (rx + 60, ry, "store")))
+    ok &= check(v == ("muffled", "muffled", "clear", "clear", "muffled", "silent"),
+                "a room: the corridor muffled in it and it in the corridor; its own clear; another room's not heard", v)
+    # The lifeboat: its own area.
+    lb = b.eval(f"(d => [d.x0, d.floor])({S}.world.rooms.lifeboat.def)")
+    lx, ly = lb[0] + 60, lb[1]
+    v = (how((lx, ly, "lifeboat"), (lx + 150, ly, "inside")), how((lx, ly, "lifeboat"), (lx + 150, ly, "promenade")),
+         how((lx, ly, "lifeboat"), (lx + 20, ly, None)), how((lx + 150, ly, "inside"), (lx, ly, "lifeboat")),
+         how((lx + 150, ly, "promenade"), (lx, ly, "lifeboat")), how((lx, ly, "lifeboat"), (lx + 20, ly, "lifeboat")))
+    ok &= check(v == ("silent",) * 5 + ("clear",), "the lifeboat: nothing in, nothing out, its own clear", v)
+    # The shaft: its own area; over a grille, deck 8 below it comes up muffled.
+    d = b.eval(f"{S}.world.data.duct")
+    xs = sorted([g["x"] for g in d["grilles"]] + [d["exitX"]])
+    gx = xs[len(xs) // 2]
+    # (Between two grilles, as far from both as the shaft allows.)
+    lo, hi = max(zip(xs, xs[1:]), key=lambda t: t[1] - t[0])
+    off = (lo + hi) // 2
+    v = (how((off, d["lower"], "duct"), (off, D9, "inside")), how((off, d["lower"], "duct"), (off, D8, "inside")),
+         how((off, D9, "inside"), (off, d["lower"], "duct")), how((off, d["lower"], "duct"), (off + 40, d["lower"], "duct")))
+    ok &= check(v == ("silent", "silent", "silent", "clear"), "the shaft between its grilles: nothing in, nothing out, its own clear", v)
+    v = (how((gx, d["lower"], "duct"), (gx + 60, D8, "inside")), how((gx, d["lower"], "duct"), (gx + 60, D8, None)),
+         how((gx, d["lower"], "duct"), (gx + 60, D9, "inside")), how((gx, d["lower"], "duct"), (gx + 60, D8, "promenade")))
+    ok &= check(v == ("muffled", "muffled", "silent", "silent"), "over a grille: deck 8 below comes up muffled, nothing else", v)
+    # The ship's side, as it was.
+    px = b.eval(f"{S}.world.data.outside.platforms.find(p => p.id === 'promenade').x0") + 600
+    v = (how((px, D6, "promenade"), (px + 60, D6, "inside")), how((px, D6, "inside"), (px + 60, D6, "promenade")),
+         how((px, D6, "promenade"), (px + 60, D6, "promenade")))
+    ok &= check(v == ("silent", "silent", "clear"), "the ship's side: the promenade and the deck inside it do not hear each other", v)
+    b.eval(shut)
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    return ok
+
+
 def scenario_gamepad(b):
     # The Xbox controller (§3.1), a fake one: everything the keyboard does in play, the welcome
     # menu, the intro's skip and the whole-ship view.
@@ -10990,7 +11071,7 @@ def expand(names):
 
 # Run in real time whatever the flag (docs/plan-fast-tests.md §3.3): the sound keeps the audio
 # context's own clock, and `boot` is the proof that the game's own loop still runs.
-REAL_TIME = {"sound", "boot"}
+REAL_TIME = {"sound", "sound.walls", "boot"}
 LAST = OUT / "last.json"       # the last run: what failed, and every scenario's time
 
 

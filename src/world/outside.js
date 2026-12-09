@@ -744,6 +744,8 @@ export class Rounds {
         const a = Math.min(this.x - this.dir * 15, this.x + this.dir * 39), b = Math.max(this.x - this.dir * 15, this.x + this.dir * 39);
         const half = PLAYER.bodyWidth / 2;
         if (her.x <= a - half || her.x >= b + half) return;
+        // (In her dash she is through him and his cart: the user, 2026-12-09, "the NPC's should be passable on dash".)
+        if (s.lungeSafe()) return;
         const side = her.x < (a + b) / 2 ? -1 : 1;
         const to = side < 0 ? a - half : b + half;
         her.body.x += to - her.x;

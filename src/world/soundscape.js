@@ -3,11 +3,15 @@
 // steady sounds of a few places; and her own going, footstep by footstep, on whatever is under her.
 // Each layer's loudness is set here from where she is; the layers themselves are in src/sfx.js.
 
-import { SOUND } from '../config.js';
+import { SOUND, SHAFT } from '../config.js';
 import { sfx, STALL_TUNES, STALL_BEAT, PIANO_TUNES, PIANO_BEAT } from '../sfx.js';
 import { OUTSIDE } from './world.js';
 
 const M = 48;
+// Her own closed places (the user, 2026-12-09: the lifeboat "is its own area"; "The shaft is also its own area, so no
+// sounds from the outside"): nothing of the ship is heard in them, nor they from the ship. Only over one of the
+// shaft's grilles the deck it looks down on comes up through it, muffled.
+const OWN = new Set(['lifeboat', 'duct']);
 // Places with a sound of their own, heard only near them: where (px), within what reach, what, and
 // how often (seconds, from..to).
 
@@ -66,16 +70,7 @@ export class Soundscape {
     update(dt) {
         const s = this.scene, p = s.player;
         this.clock += dt;
-        // Her ears are where she is; while a scene shows somewhere else (the horn's cascade, a look
-        // through the telescope), where the camera is.
-        const view = s.cameras.main.worldView;
-        const away = Math.abs(view.centerX - p.x) > 300 || Math.abs(view.centerY - p.y) > 220;
-        // (A sound placed in the world is heard only from the deck her ears are on: `deckOfY` of each.)
-        const deckOf = this.deckOf ??= (y => s.deckOfY(y));
-        // (Her route too, so that a sound from the other side of the ship's side is not heard: the user's D11. Not while
-        // the camera is away, which may show either.)
-        if (away && !s.overview) sfx.listen(view.centerX, view.centerY + 40, deckOf);
-        else sfx.listen(p.x, p.y - 30, deckOf, s.route);
+        this.ears();
         if (this.clock >= this.levelsAt) {
             this.levelsAt = this.clock + 0.15;
             sfx.ambience(this.levels());
@@ -87,8 +82,79 @@ export class Soundscape {
         this.gullAt -= dt;
         if (this.gullAt <= 0) {
             this.gullAt = 9 + Math.random() * 14;
-            if (this.open()) sfx.at(p.x + (Math.random() < 0.5 ? -1 : 1) * (380 + Math.random() * 260), p.y - 120).gull();
+            // (Off the ship: no door of the deck stands before it, `free`.)
+            if (this.open()) sfx.at(p.x + (Math.random() < 0.5 ? -1 : 1) * (380 + Math.random() * 260), p.y - 120, undefined, true).gull();
         }
+    }
+
+    // Her ears are where she is; while a scene shows somewhere else (the horn's cascade, a look
+    // through the telescope), where the camera is.
+    ears() {
+        const s = this.scene, p = s.player;
+        const view = s.cameras.main.worldView;
+        const away = Math.abs(view.centerX - p.x) > 300 || Math.abs(view.centerY - p.y) > 220;
+        // (A sound placed in the world is heard only from the deck her ears are on: `deckOfY` of each.)
+        const deckOf = this.deckOf ??= (y => s.deckOfY(y));
+        // (Her route too, so that a sound from the other side of the ship's side is not heard: the user's D11; and what
+        // stands between a sound and her, `between`. Not while the camera is away, which may show either.)
+        if (away && !s.overview) sfx.listen(view.centerX, view.centerY + 40, deckOf);
+        else sfx.listen(p.x, p.y - 30, deckOf, s.route, this.walls ??= (pos => this.between(pos)));
+    }
+
+    // What stands between a sound placed in the world and her (the user, 2026-12-09: "let's implement the door/wall
+    // muffling"): `walls`, how many shut doors across the deck and walls of a room; one, and src/sfx.js muffles it,
+    // two or more, and it is not heard. Nothing (null): heard as it is. A door that stands open is no wall.
+    //   - a room behind a door (her cabin, the laundry, a balcony cabin): its wall is one, both ways; from one room
+    //     to another, two;
+    //   - her own closed places, the lifeboat and the shaft (`OWN`): nothing in, nothing out; but in the shaft, over a
+    //     grille (as its view opens, `SHAFT.over`), the deck under it is heard through it, muffled (`across`: from
+    //     another deck than her ears', the shaft being drawn in deck 9's height);
+    //   - the ship's side is src/sfx.js's own rule (the outside route against every other).
+    // A sound that names no route (`pos.route` null: a scene's, a timer's) is taken as the deck's own, the corridor's;
+    // in a room, as the room's when it is within the room's ends.
+    // (A room lies behind the corridor's wall all along its length, and a door across the corridor may stand before
+    // its middle: the doors counted are those between the corridor's end of the way and the room's nearest end, not
+    // where in the room she, or the sound, happens to be. The pantry, the Chapel's restrooms.)
+    between(pos) {
+        const s = this.scene, w = s.world, p = s.player, E = s.route, Q = pos.route ?? null;
+        if (OWN.has(E) || OWN.has(Q)) {
+            if (Q === E) return null;
+            const d = w.data.duct;
+            const grille = E === 'duct' && Q !== OUTSIDE && !OWN.has(Q) && s.deckOfY(pos.y) === d.dropDeck
+                && (w.cones ?? []).some(c => Math.abs(p.x - c.x) < SHAFT.over);
+            return grille ? { walls: 1, across: true } : { walls: 2 };
+        }
+        if (E === OUTSIDE || Q === OUTSIDE) return null;
+        // (`a`, `b`: the two ends of the way along the corridor.)
+        let walls = 0, a = pos.x, b = p.x;
+        if (E !== 'inside') {
+            if (Q === E || (Q === null && this.nearest(E, pos.x) === pos.x)) return null;
+            walls = Q === null || Q === 'inside' ? 1 : 2;
+            b = this.nearest(E, pos.x);
+        } else if (Q !== null && Q !== 'inside') {
+            walls = 1;
+            a = this.nearest(Q, p.x);
+        }
+        if (walls < 2) {
+            const deck = s.deckOfY(pos.y);
+            this.doorDecks ??= new Map(s.bulkheads.map(d => [d, s.deckOfY(d.floor)]));
+            for (const d of s.bulkheads) {
+                if (!d.open && this.doorDecks.get(d) === deck && (d.x - a) * (d.x - b) < 0) walls++;
+            }
+        }
+        return walls ? { walls } : null;
+    }
+
+    // The place in a room nearest to x along the deck: x itself within the room's two ends (the walls that stop her in
+    // it: the ship scene's `routeWalls`), else the nearer end.
+    nearest(route, x) {
+        this.spans ??= {};
+        if (!(route in this.spans)) {
+            const xs = (this.scene.routeWalls || []).filter(z => z.route === route).map(z => z.x);
+            this.spans[route] = xs.length > 1 ? [Math.min(...xs) - 16, Math.max(...xs) + 16] : null;
+        }
+        const span = this.spans[route];
+        return span ? Math.max(span[0], Math.min(span[1], x)) : x;
     }
 
     // How loud each layer is where she stands (0 to 1).
@@ -123,8 +189,9 @@ export class Soundscape {
         const was = this.last ?? { x: p.x, y: p.y, mode: s.mode };
         const dx = Math.abs(p.x - was.x), dy = Math.abs(p.y - was.y);
         this.last = { x: p.x, y: p.y, mode: s.mode };
-        // (Put somewhere else by a door, a scene or a fright: not walked.)
-        if (dx + dy > 40 || was.mode !== s.mode || !p.visible || p.alpha < 0.5) {
+        // (Put somewhere else by a door, a scene or a fright: not walked. Nor slid back or held by the shaft's gust,
+        // braced on all fours: src/world/shaftwind.js; the user, 2026-12-09: it "plays her crawl sounds rapidly".)
+        if (dx + dy > 40 || was.mode !== s.mode || !p.visible || p.alpha < 0.5 || s.world?.shaftWind?.held) {
             this.walked = 0;
             return;
         }

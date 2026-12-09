@@ -5306,10 +5306,11 @@ export class ShipScene extends Phaser.Scene {
     // at all, no tangerine spent). Then every D costs one tangerine: her hands free, the cry
     // "Кісюнічка!!!" with the dash; with a load in her hands, no dash, and "Excuse me!" in its place
     // (`cry.excuse`: a cry with no dash "doesn't make much sense"), which startles the same. Not
-    // crawling, nor with Bumbot in her arms (ladders, stairs, the pool are modes of their own: no D there).
+    // crawling, nor with Bumbot in her arms (ladders, stairs, the pool are modes of their own: no D there). Nor under the
+    // open parasol, no tangerine spent (the user, 2026-12-09: "D should never work when she's gliding with a parasol").
     tryCry(time) {
         if (!this.progress.knows('dash')) return;
-        if (this.crawling || this.holding || time < this.cryGapUntil || this.isLunging()) return;
+        if (this.crawling || this.holding || this.gliding || time < this.cryGapUntil || this.isLunging()) return;
         if (this.save.tangerines <= 0 && !this.infiniteTangerines()) {
             this.blinkCount();
             return;

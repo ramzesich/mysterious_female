@@ -1105,7 +1105,7 @@ export class World {
             p.setVisible(false);
             sl.setVisible(true).play('shaft-slide');
         } else p.anims.pause();
-        sfx.at(p.x, p.y).slide();
+        sfx.at(p.x, p.y, 'duct').slide();
         const to = { x: d.slopeFoot - SHAFT.land, y: d.lower };
         const from = { x: p.x, y: p.y }, k = { v: 0 };
         s.tweens.add({ targets: k, v: 1, duration: ms, ease: 'Sine.easeInOut',
@@ -1127,7 +1127,7 @@ export class World {
                     p.anims.play('her-crawl', true);
                     p.anims.pause(p.anims.currentAnim.frames[L?.endsOn ?? 0]);
                 }
-                sfx.at(to.x, to.y).land('duct');
+                sfx.at(to.x, to.y, 'duct').land('duct');
                 s.mode = 'play';
             } });
     }

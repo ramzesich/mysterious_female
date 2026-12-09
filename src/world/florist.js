@@ -138,6 +138,8 @@ export class Florist extends Queue {
         if (!p.blocking || s.mode !== 'play' || s.route !== 'inside' || up > C.over || up < -40) return;
         const dx = her.x - p.x, side = dx === 0 ? -p.dir : Math.sign(dx), front = side === p.dir, v = her.body.velocity.x;
         if (Math.abs(dx) >= (front ? C.meet.front : C.meet.back)) return;
+        // (In her dash she is through: the line's own way of making way.)
+        if (s.lungeSafe()) return this.dashed(p, time);
         if (v * -side > 20 && time > (this.graceUntil ?? 0) && time > (this.bouncedAt ?? 0)) {
             this.bouncedAt = time + 1500;
             if (this.bump(p, front)) return;

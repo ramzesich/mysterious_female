@@ -574,29 +574,24 @@ export class People {
         });
     }
 
-    // In a lunge she went through someone (`touch`): the porter's cart knocked rolling, he after
-    // it; the jogger spun round like a top. True if it was one of them.
+    // In a lunge she went through someone (`touch`): she is past (the user, 2026-12-09: "the NPC's should be passable on
+    // dash"), each in their own manner: the waiter steadies his tray, as when bumped; the porter stops a moment, his cart
+    // with him (his cart knocked rolling the way she went had him run into her at a shut door: "Let's just pass him");
+    // the jogger spun round like a top. True if it was one of them.
     lunged(kind, fromX) {
-        const s = this.scene, her = s.player;
+        const s = this.scene;
         const p = this.list.find(q => q.touch && q.on && Math.abs(q.x - fromX) < 1);
         if (!p) return false;
-        const away = her.x < p.x ? 1 : -1;
+        if (p.touch.fright === 'waiter' && p.walk) {
+            this.steady(p);
+            sfx.at(p.x, p.y).oh();
+            return true;
+        }
         if (p.attached.length && p.walk) {
-            // The cart goes rolling two metres the way she was going; he runs after it.
-            // (Short of a door: a cart left to itself does not open one.)
-            const lead = away === p.dir ? this.ends(p).front : this.ends(p).back;
-            const roll = s.stopShort(p.x, Phaser.Math.Clamp(p.x + away * 2 * M, p.walk.a, p.walk.b), p.y, lead) - p.x;
-            p.busy = true;
-            p.state = 'acting';
+            p.pausedUntil = Math.max(p.pausedUntil, s.time.now + 1000);
+            this.idle(p);
             sfx.at(p.x, p.y).oh();
             this.world.pop(p.x, p.y - (p.dy ?? 0) - PLAYER.height - 6, 'alert', 1000);
-            for (const a of p.attached) s.tweens.add({ targets: a.img, x: a.img.x + roll, duration: 650, ease: 'Quad.easeOut' });
-            s.time.delayedCall(350, () => {
-                this.anim(p, p.walk.clip ?? 'walk', { speed: 1.8 });
-                s.tweens.add({ targets: p, x: p.x + roll, duration: 700, ease: 'Sine.easeInOut',
-                    onUpdate: () => { p.sprite.x = p.x; },
-                    onComplete: () => { p.busy = false; this.place(p); this.idle(p); } });
-            });
             return true;
         }
         if (p.walk) {

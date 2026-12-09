@@ -8715,3 +8715,57 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   three new party guests (JM, JR), one height (the user: so that she would not bend); the snake at each end (JV); head-on
   the line turns short of her and walks away her way (the user's own correction of my wording). Her step made again after
   "awful": her lean over her character's walk. Approved; `region5.conga`; `boot`, `region5` pass; overlaps 0.
+
+## 2026-12-09: the dash and everything placed (the Refinement session)
+
+- The user's task: "thoroughly analyzing all the currently placed NPC's and obstacles, and how dash affects/interacts with
+  all of them". The running game's inventory (165 movers, 207 people, 61 in her way), every hit and `heard`/`lunged`
+  read, the 61 dashed at from both sides from 2.5 m and 4.9 m (inside and outside the cry's 4.5 m), the doubtful ones
+  again one at a time. Eleven findings, GIFs of 4, 7, 9 and 11 shown.
+- **Every person in her way is passable in her dash** (the user: "the NPC's should be passable on dash"; 33 of the
+  dashes had been held at someone's side): `Queue.dashed` (the line makes way a while, as at her cry; the Viking his
+  shield, mid-walk), the florist's own hold, the paper rounds' stewards (her D also turns them to the wall now), the
+  sleepwalker, the steward on his rounds. The waiter steadies his tray (his tray had slid on ahead of him); the porter
+  stops a moment with his cart (it had been knocked the way she went, and he ran into her at a shut door: "Let's just
+  pass him"). The promenade's walking couple hear her D out there (it asked inside only).
+- **No D under the open parasol** ("That's nonsense"): nothing, no tangerine spent.
+- **A roller sent off by her dash comes back** (`Roller.resume`, `Roller.REST` 2 s): to the nearer end of its run at its
+  own speed, and on ("they all resume their regular paths after that. Otherwise, I like this behaviour").
+- **A "Do Not Disturb" door answers only a knock** ("Let's remove their reaction to a dash. Just a knock"); the trays'
+  clatter still opens it, as before ("Let's leave the current mechanic"), so dashing aft over them can still startle her.
+- Kept as they are: the painting dropped in her dash ("I like the way it is now"), the walkway's tarp wrapping her in
+  one ("Stays as it is").
+- **A rule, the user's:** every NPC we work on, the user is asked whether they react to the dash and how
+  (`docs/people-rules.md` §H, 29 and 30).
+- **Postponed (the user):** "There's no 'cry'. There's the dash. When she carries a load ... she also cannot dash.
+  That's when her dash can be referenced to as a 'cry'": what her D with free hands still does to those who hear it
+  (gulls, Bumbot, the librarian, the dog, the chefs, the boy's car) is left as it is for now; a change made at once was
+  taken back.
+- Tests: boot, dash, pocket, deck4, region1, region1.fill, region4, region6, region8, throw, finale, gamepad, golden,
+  overboard, eaters, mishaps.stewards, mishaps.stretches, loads pass (41 with their cases, stepped). The rest not run.
+- **Settled the same day (the user), after every listener of the cry was listed (27 kinds, read from the code and
+  checked in the running game):** "«Кісюнічка!!!» was something that she cries while she dashes. So it is fine that
+  there are reactions to that sound ... She cries and dashes. That's one action"; "When she carries a load, D makes her
+  cry out loud 'Excuse me!', so that's just a different action". Every reaction to the sound stays: "let's keep it as
+  it is now". Nothing changed in the game.
+
+## 2026-12-09: sound through doors and walls (the Refinement session)
+
+- **Checked first (the user: "Do a thorough check"):** 425 places on every deck, the outside route, 26 rooms, the shaft and
+  the funnel's top, 40 s of the game at each, every sound logged; and the sound module probed across every door, room,
+  outside row and deck pair. The decks' rule and the ship's side held; no door or wall stopped anything: 83 of 83 doors and
+  26 of 26 rooms let sound through whole; the lifeboat heard the casino and the shaft deck 9's corridor.
+- **Built on the user's word** ("The lifeboat should be fixed. It is its own area. The shaft is also its own area ... add
+  muffled sounds from deck 8 when we're passing the look-out grills ... let's implement the door/wall muffling"): one shut
+  door across the deck or a room's wall between a sound and her muffles it (`SOUND.muffle`: half its loudness, through a
+  low-pass at 450 Hz; the user's to tune by ear), two or more silence it, an open door nothing (`between` in
+  `src/world/soundscape.js`, asked by `src/sfx.js`). The lifeboat and the shaft hear nothing of the ship and are not
+  heard; over a shaft grille deck 8 comes up muffled (the party's beat again). A sound with no route counts as the
+  corridor's, or the room's within its ends; a gull off the ship as nothing stands before it (`free`). Measured: low sounds
+  6 to 8 dB down, bright ones 25 to 50.
+- **Fixed on the user's word:** the shaft's gust sliding her back played her crawl's steps rapidly; no steps while it holds her.
+- Left as they are (not asked): the roof over deck 12 heard from deck 12, the drill's raised boat heard on deck 8's
+  balconies, the pools' lapping in the enclosed parts beside them.
+- Tests: the new `sound.walls` (real time), boot, sound (alone; under six browsers its footstep count fails the same
+  without the change), deck3, linen, region4 with its cases, region5, promenade, cabin, region7.link, region2.quiet,
+  region8.horn, rooms pass. The rest not run.
