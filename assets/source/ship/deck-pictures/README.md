@@ -49,3 +49,13 @@ posters.
 | `tries/d4-hardhat.png` | `6df9a4a8-ab95-4a23-a786-4b5553c97064` | not chosen |
 | `tries/d4-firstaid.png` | `abe68231-5d53-462b-aeab-7b25d3ae6ff8` | **chosen** |
 | `tries/d4-blueprint.png` | `7e41f82d-e0e5-457e-a11f-0017d5e09056` | not chosen |
+
+Deck 4's climb shelf replaced (the user, 2026-12-09: "a nice picture"), four map objects, 1 generation each, in `tries/`; the
+user's JF, `d4-ship-gold`, washed 35% by `tries/wash_d4_ship.py` into `assets/source/things/picture-d4-ship.png` (`prop_pic_4`):
+
+| try | id | |
+|---|---|---|
+| `tries/d4-ship-gold.png` | `ae76682e-e2bc-40a6-8976-457db4a501c0` | **chosen** |
+| `tries/d4-lighthouse.png` | `46175805-0f6e-40c3-8932-d69a0ca154af` | |
+| `tries/d4-liner-poster.png` | `110d4470-b8f4-40a0-9d0c-9214bee82e97` | |
+| `tries/d4-sailboat.png` | `238026fa-04dc-4820-8c6a-ce3eee5f0bb5` | |

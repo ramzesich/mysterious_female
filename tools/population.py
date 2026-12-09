@@ -787,6 +787,9 @@ PROPS = {
     "prop_bowl_cafe": (5, 83.6, "fruit-bowl-2", 23, {}),
     "prop_bowl_7s": (5, 247.1875, "fruit-bowl", 33, {}),      # (on the pass's counter's forward end, 33 px up)
     "prop_board": (4, 190.6, "notice-board", 40, dict(back=True)),
+    # (A framed painting of a cruise ship at golden hour where the climb's shelf was, at the corridor's pictures' height: the
+    # user's JF of four, 2026-12-09; assets/source/ship/deck-pictures/tries/.)
+    "prop_pic_4": (4, 146.37, "thing:picture-d4-ship", 36, dict(back=True)),
     # Region 2. The fire-hose cabinet high on the wall (a tangerine on its top), the rope stand Bumbot knocked over. (The
     # Photo Gallery's cat photo, `sec_cat_photo`, is a quirk since the secrets' refinement 21: QUIRKS.)
     "prop_hose": (6, 26.94, "hose-cabinet", 91, dict(back=True)),
@@ -813,8 +816,10 @@ PROPS = {
     # cat on an easel (`prop_cat_painting`, Bumbot as a nobleman since 2026-12-07); the theatre's scenery flats across the aft flight up.
     "prop_cable": (6, 245.75, "@cable", 0, {}),
     "prop_cat_painting": (7, 140.0, "easel-cat-w20", 0, dict(back=True)),
-    "prop_flat_1": (7, 198.15, "@flat-palm", 0, dict(until="region:4")),
-    "prop_flat_2": (7, 197.3, "@flat-sun", 0, dict(until="region:4")),
+    # (The flats generated since 2026-12-09, deck 7's play-test, 8: "these two paintings have to be generated and look good";
+    # the user's pick of two tries each, assets/source/things/tries/flats/, washed 20% as the props round them.)
+    "prop_flat_1": (7, 198.15, "thing:flat-palm", 0, dict(until="region:4")),
+    "prop_flat_2": (7, 197.3, "thing:flat-sun", 0, dict(until="region:4")),
     # Region 4. The wet-floor sign under the sprinkler; the "Do Not Disturb" card; the towel animals
     # on their table across the midship flight up from deck 10 (`blk_towels`).
     "prop_wet_9": (9, 146.2, "wet-floor-sign", 0, {}),
@@ -1779,7 +1784,9 @@ BREAKFASTS = {"haz_breakfast_5": (5, [44.9, 48.9, 52.9], "roomservice", {"dy": -
 # (lower is better: her jump off them is cut by the ceiling, and from a 14 px body only 9 of 17 reach it). 0.1 m aft of
 # the cart's place. The shelf holds her only from above (`onto` in src/world/world.js): it had been reached from the
 # floor aft of it.)
-CLIMB = dict(deck=4, steps=[(145.0, "thing:pillow-pair"), (146.37, "shelf")], shelf=66)
+# (The shelf out since 2026-12-09, a picture in its place, `prop_pic_4` (the user: "let's replace the shelf on deck 4 with a nice
+# picture. The pillows can stay there"): the feather it held went to Entourage's air hockey table.)
+CLIMB = dict(deck=4, steps=[(145.0, "thing:pillow-pair")], shelf=66)
 # The knitting lady on deck 5 (§4.2): on her own armchair in the corridor, a little forward of her
 # cabin's door (the user, 2026-11-16), her basket beside her with the wool.
 # (`chair`: its back's edge, against the deck's forward end wall, which runs to 23.33 m; the basket

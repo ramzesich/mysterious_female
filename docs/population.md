@@ -195,7 +195,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `haz_photo_5` (was `blk_photographer`) | The atrium's stairs, 5-6, on deck 5 at 87.9 | The photographer, a backdrop across the stairs; **in her way since 2026-11-29**, as the lady he photographs (`haz_posed_5`, 90.4 m; the gentleman is gone) | Region 3 opens |
 | `blk_florist` | Forward core, flight 7-8 | The florist's buckets of flowers for the wedding, "DELIVERY" | Region 5 opens |
 | `blk_auction` | Midship core, flight 7-8 | The Art Gallery's auction crates (generated, 2026-12-06: `assets/source/things/tries/auction-crates/`), "ART AUCTION" | Region 4 opens |
-| `blk_scenery` | Aft core, flight 7-8 | The theatre's scenery flats, "SCENERY MOVE" | Region 4 opens |
+| `blk_scenery` | Aft core, flight 7-8 | The theatre's scenery flats, "SCENERY MOVE" (generated since 2026-12-09: a palm on a beach, 198.15 m, and a sunset over the sea, 197.3 m, `thing:flat-palm`, `thing:flat-sun`, washed 20%) | Region 4 opens |
 | `blk_carpet` | The atrium's stairs, 7-8, on deck 7 at 88 | The sign "CARPET WORKS" (the fitter kneeling by a red roll until 2026-12-07; he is `haz_fitter_7` now) | Region 4 opens |
 | `rdr_fwd_9_lobby`, `rdr_fwd_10_lobby` | The forward lobbies of decks 9 and 10: their doors at 74 and 82 | Gold | The Officer's card; the flights pass through untouched |
 | `blk_towels` | Midship core, flight 10-11 | A table of towel animals across the landing, "PLEASE DO NOT TOUCH" | Region 6 opens |
@@ -1158,7 +1158,7 @@ Built on the user's "all" and approved ("All approved"); the log is `docs/part-1
 midship stairs (`loads.midship`: the dog's lead, the cart, the water, the bags, the porter) it passes; **by the aft
 stairs it ended at deck 4's laundry cart** (144.9 m, 44 px: no take-off cleared it with a load; left so on the user's
 D1). **After their play (F8, 2026-11-29) two pillows stand in the cart's place** (`pillow-pair`, 145.0 m, 31 x 13 px:
-the lunch hops onto them and off; from them a jump reaches the shelf (empty since 2026-12-09: the feather went to deck 7's air hockey table, the user; what the climb leads to is still open), which now holds her only from above:
+the lunch hops onto them and off; from them a jump reached the shelf (the shelf out since 2026-12-09, a framed painting of a cruise ship in its place, `prop_pic_4`, the user's: the feather went to deck 7's air hockey table; the pillows stay, a low hop), which now holds her only from above:
 it had been reached from the floor), `loads.pillows`. **And the lady in her bathrobe at 130 m turns her back to a load**
 (`haz_robe_4`, a standing line of one; she had spilled it every time): **the aft way passes too**, `loads.aft` (the
 trolley, the towel stack, the pillows, a wait for the vacuum to come at her and a hop, the lady's back, then as the

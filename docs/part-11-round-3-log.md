@@ -2857,3 +2857,12 @@ fixes").
    close-up straight after her lean (her `reach`). `src/world/claw.js`, `tools/build_claw.py`, `assets/source/arcade/claw/`
    (141 generations), `claw`. **Next: 8, the two scenery paintings.**
 8. The two paintings leaning by the aft lobby's flight (the theatre's scenery flats, drawn in code: the sunset, the palm): "have to be generated and look good".
+   **DONE, approved (2026-12-09):** two tries each, shown in place washed 20%; the user's pick, palm 1 and sunset 2 ("These look fine
+   to me"); the palms' white sky had been cut out by the generator (the wall showed through): filled. `thing:flat-palm`,
+   `thing:flat-sun` (`assets/source/things/tries/flats/`, 20 generations); the old drawings out of src/world/world.js.
+   **DECK 7's PLAY-TEST LIST DONE (1 to 8).**
+   **Deck 4's shelf (2026-12-09):** "let's replace the shelf on deck 4 with a nice picture. The pillows can stay there": four tries
+   (map objects), shown in place washed 35%; JF, a cruise ship at golden hour in a gold frame (`prop_pic_4`, `thing:picture-d4-ship`,
+   at the corridor pictures' height); the climb's shelf out of `CLIMB`. 4 generations.
+   **DECK 7 APPROVED AND CLOSED (2026-12-09):** the user played all of it again: "Deck 7 is approved and closed." Next: step 4
+   (row 51, deck 9's room-service round; row 52, deck 8 forward's conga line of kids).

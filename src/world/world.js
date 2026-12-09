@@ -267,23 +267,8 @@ export class World {
             g.fillStyle(0x2e222f, 1).fillRect(0, 3, 24, 2).fillRect(8, 1, 9, 2).fillRect(6, 2, 2, 2).fillRect(17, 2, 2, 2);
             g.fillStyle(0x625565, 1).fillRect(9, 2, 7, 1);
         });
-        // The theatre's scenery flats, leaning by the aft flight (`blk_scenery`): a palm, a setting sun.
-        make('flat-palm', 30, 62, g => {
-            g.fillStyle(0x2e222f, 1).fillRect(0, 0, 30, 62);
-            g.fillStyle(0x8fd3ff, 1).fillRect(1, 1, 28, 60);
-            g.fillStyle(0xf9c22b, 1).fillRect(1, 48, 28, 13);
-            g.fillStyle(0x7a4528, 1).fillRect(13, 20, 4, 30);
-            g.fillStyle(0x1ebc73, 1).fillEllipse(8, 18, 14, 6).fillEllipse(22, 18, 14, 6).fillEllipse(15, 13, 8, 12).fillEllipse(6, 24, 8, 5).fillEllipse(24, 24, 8, 5);
-            g.fillStyle(0xab947a, 1).fillRect(1, 30, 28, 1).fillRect(14, 1, 1, 60);
-        });
-        make('flat-sun', 36, 46, g => {
-            g.fillStyle(0x2e222f, 1).fillRect(0, 0, 36, 46);
-            g.fillStyle(0xf68181, 1).fillRect(1, 1, 34, 44);
-            g.fillStyle(0xf9c22b, 1).fillCircle(18, 26, 10);
-            g.fillStyle(0x4d65b4, 1).fillRect(1, 27, 34, 18);
-            g.fillStyle(0xf9c22b, 1).fillRect(12, 30, 12, 1).fillRect(14, 34, 8, 1).fillRect(16, 38, 4, 1);
-            g.fillStyle(0xab947a, 1).fillRect(1, 22, 34, 1).fillRect(17, 1, 1, 44);
-        });
+        // (The theatre's scenery flats by the aft flight, drawn here until 2026-12-09, are generated now: `thing:flat-palm`,
+        // `thing:flat-sun`, assets/source/things/tries/flats/.)
         make('crate-big', 30, 26, g => {
             g.fillStyle(0x2e222f, 1).fillRect(0, 0, 30, 26);
             g.fillStyle(0xab947a, 1).fillRect(1, 1, 28, 24);
