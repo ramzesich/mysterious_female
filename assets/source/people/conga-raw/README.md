@@ -23,3 +23,8 @@ style (`style_character_id` 46e5e7a8, `splash_runner`), 64 px, side view, 10 gen
 
 Her stoop, to the little one's shoulders (18 px): `assets/source/her/conga/stoop-1.png`, job
 `dee608f1-0ee4-4b36-90bc-5d669c858a44`, from her built stand (`stand-84.png`, her sheet's frame 0), 5 generations.
+
+**One height for the three, 0.74** (the user, 2026-12-09: 47 px with hats, shoulders about 25 px). Her pose then made
+again, nearly upright with a slight lean, hands forward and down at about 28 px: `assets/source/her/conga/lean-1.png`,
+job `5078aa6e-8096-4811-a540-6e30fe0e0c03`, 5 generations (`stoop-1.png` unused). The line at 18 px apart, she 24 px
+behind the tail.
