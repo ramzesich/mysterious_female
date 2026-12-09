@@ -1158,7 +1158,7 @@ Built on the user's "all" and approved ("All approved"); the log is `docs/part-1
 midship stairs (`loads.midship`: the dog's lead, the cart, the water, the bags, the porter) it passes; **by the aft
 stairs it ended at deck 4's laundry cart** (144.9 m, 44 px: no take-off cleared it with a load; left so on the user's
 D1). **After their play (F8, 2026-11-29) two pillows stand in the cart's place** (`pillow-pair`, 145.0 m, 31 x 13 px:
-the lunch hops onto them and off; from them a jump reaches the shelf (empty since 2026-12-09: the feather went to deck 7's air hockey table, the user; what the climb leads to is still open), which now holds her only from above:
+the lunch hops onto them and off; from them a jump reached the shelf (the shelf out since 2026-12-09, a framed painting of a cruise ship in its place, `prop_pic_4`, the user's: the feather went to deck 7's air hockey table; the pillows stay, a low hop), which now holds her only from above:
 it had been reached from the floor), `loads.pillows`. **And the lady in her bathrobe at 130 m turns her back to a load**
 (`haz_robe_4`, a standing line of one; she had spilled it every time): **the aft way passes too**, `loads.aft` (the
 trolley, the towel stack, the pillows, a wait for the vacuum to come at her and a hop, the lady's back, then as the

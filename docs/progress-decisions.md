@@ -8694,3 +8694,10 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   in the old ones' places by the aft flight (`thing:flat-palm`, `thing:flat-sun`); the generator had cut the palms' white sky
   out as background: every hole inside the frame filled with the clouds' white (`mend.py`). The drawings in code are gone.
 - Deck 7's play-test list is done. Tests: boot, region3, claw pass; overlaps 0.
+
+## 2026-12-09: deck 4's climb shelf replaced by a picture (branch `fill-ship`)
+
+- The user: "let's replace the shelf on deck 4 with a nice picture. The pillows can stay there". Four framed pictures generated as
+  the corridors' are (map objects), shown in place washed 35%; the user's JF, a white cruise ship at golden hour in a gold frame,
+  hangs where the shelf was at the corridor pictures' height (`prop_pic_4`). The shelf is out of `CLIMB`; the two pillows stay, a
+  low hop. The deck 4 test's climb check is now the pillows' hop. Tests: deck4 pass; overlaps 0.

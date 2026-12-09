@@ -1822,7 +1822,7 @@ def scenario_throw__tip(b):
 def scenario_deck4(b):
     """Region 1's decks filled (docs/plan-three-uses.md §4.2; step 4): deck 4's suitcase (a bump),
     the dog's lead (held back, never a fright; hopped), its three fetches and the tennis ball, the
-    climb by jumps (its shelf empty since the feather went to deck 7's air hockey table, 2026-12-09; taken there with E);
+    the two pillows (the climb's shelf gone, a picture in its place, 2026-12-09; the feather taken on deck 7's air hockey table with E);
     deck 5's wool in the knitter's basket, her flag at the desk, a sliding paper (a slip); the
     HUD's counts, each from its first find."""
     S, W = "window.__ship", "window.__ship.world"
@@ -1955,44 +1955,20 @@ def scenario_deck4(b):
     wait(0.3)
     ok &= check("keep:cat:feather" in keeps(), "the feather taken with E", keeps())
 
-    # The climb itself: two steps up by jumps (a new game, the feather back on its shelf).
+    # The climb's shelf gone, a picture in its place (the user, 2026-12-09); the two pillows stay, a hop onto them.
     b.open("?reset&play&cards=all")
-    steps = b.eval(f"['climb_0', 'climb_1'].map(id => {W}.solids.find(t => t.id === id).x)")
-    # (Not from the floor: a jump at the shelf from aft of it peaks 1 px short of its top, and the physics had lifted
-    # her onto it from 15 of 24 take-offs, no climb needed; found measuring F8, 2026-11-29. The shelf holds her only
-    # from above.)
-    reached = []
-    for off in (40, 52, 64, 76):
-        b.teleport(steps[1] + off + 110, D4)
-        wait(0.3)
-        b.key("left", True)
-        end = now() + 2.5
-        while b.state()["x"] > steps[1] + off and now() < end:
-            wait(1 / 60)
-        b.key("space", True)
-        wait(1.1)
-        b.key("left", False)
-        b.key("space", False)
-        wait(0.3)
-        reached.append(round(D4 - b.state()["y"]))
-    ok &= check(66 not in reached, "a jump from the floor does not reach the shelf", reached)
-    b.teleport(steps[0] - 40, D4)
+    ok &= check(b.eval(f"!{W}.solids.some(t => t.id === 'climb_1') && {W}.solids.some(t => t.id === 'climb_0')"), "no shelf; the pillows stay")
+    ok &= check(b.eval(f"!!{W}.things.find(t => t.id === 'prop_pic_4')?.items?.[0]?.visible"), "the picture hangs in the shelf's place")
+    px = b.eval(f"{W}.solids.find(t => t.id === 'climb_0').x")
+    b.teleport(px - 40, D4)
     wait(0.3)
-    heights = []
-    for i, sx in enumerate(steps):
-        # (To the shelf from the pillows' aft half: the two pillows in the cart's place, F8, 2026-11-29.)
-        if i:
-            b.key("right", True)
-            end = now() + 1.5
-            while b.state()["x"] < steps[0] + 4 and now() < end:
-                wait(0.01)
-        b.key("space", True)
-        hold_until(b, "right", lambda st: st["x"] >= sx - 2, timeout=1.5)
-        wait(0.25)
-        b.key("space", False)
-        wait(0.5)
-        heights.append(round(D4 - b.state()["y"]))
-    ok &= check(heights == [10, 66], "up the climb by jumps: the two pillows, the shelf", heights)
+    b.key("space", True)
+    hold_until(b, "right", lambda st: st["x"] >= px - 2, timeout=1.5)
+    wait(0.25)
+    b.key("space", False)
+    wait(0.5)
+    heights = [round(D4 - b.state()["y"])]
+    ok &= check(heights == [10], "a hop onto the two pillows", heights)
     b.eval(f"{W}.take({W}.things.find(t => t.id === 'keep_feather'))")      # (the feather, deck 7's now, for the HUD's counts below)
     wait(0.3)
     b.shot("deck4-climb")

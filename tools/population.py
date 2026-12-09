@@ -787,6 +787,9 @@ PROPS = {
     "prop_bowl_cafe": (5, 83.6, "fruit-bowl-2", 23, {}),
     "prop_bowl_7s": (5, 247.1875, "fruit-bowl", 33, {}),      # (on the pass's counter's forward end, 33 px up)
     "prop_board": (4, 190.6, "notice-board", 40, dict(back=True)),
+    # (A framed painting of a cruise ship at golden hour where the climb's shelf was, at the corridor's pictures' height: the
+    # user's JF of four, 2026-12-09; assets/source/ship/deck-pictures/tries/.)
+    "prop_pic_4": (4, 146.37, "thing:picture-d4-ship", 36, dict(back=True)),
     # Region 2. The fire-hose cabinet high on the wall (a tangerine on its top), the rope stand Bumbot knocked over. (The
     # Photo Gallery's cat photo, `sec_cat_photo`, is a quirk since the secrets' refinement 21: QUIRKS.)
     "prop_hose": (6, 26.94, "hose-cabinet", 91, dict(back=True)),
@@ -1781,7 +1784,9 @@ BREAKFASTS = {"haz_breakfast_5": (5, [44.9, 48.9, 52.9], "roomservice", {"dy": -
 # (lower is better: her jump off them is cut by the ceiling, and from a 14 px body only 9 of 17 reach it). 0.1 m aft of
 # the cart's place. The shelf holds her only from above (`onto` in src/world/world.js): it had been reached from the
 # floor aft of it.)
-CLIMB = dict(deck=4, steps=[(145.0, "thing:pillow-pair"), (146.37, "shelf")], shelf=66)
+# (The shelf out since 2026-12-09, a picture in its place, `prop_pic_4` (the user: "let's replace the shelf on deck 4 with a nice
+# picture. The pillows can stay there"): the feather it held went to Entourage's air hockey table.)
+CLIMB = dict(deck=4, steps=[(145.0, "thing:pillow-pair")], shelf=66)
 # The knitting lady on deck 5 (§4.2): on her own armchair in the corridor, a little forward of her
 # cabin's door (the user, 2026-11-16), her basket beside her with the wool.
 # (`chair`: its back's edge, against the deck's forward end wall, which runs to 23.33 m; the basket
