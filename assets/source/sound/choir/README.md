@@ -13,6 +13,7 @@ Cut with ffmpeg (the binary of the `imageio-ffmpeg` package: `python -c "import 
 | Take | From, length | |
 |---|---|---|
 | `choir-a.mp3` | 23.0 s, 15.5 s | the strongest part only |
-| `choir-b.mp3` | 23.0 s, 26.5 s | the second half, as the user asked: **the game's**, copied to `assets/sound/choir.mp3` |
+| `choir-b.mp3` | 23.0 s, 26.5 s | the second half, as the user asked; its end has the user's chuckle (46.5 s on: a breathy burst, a thump at 47.2 s, breath again from 48.4 s) |
+| `choir-c.mp3` | 23.0 s, 23.3 s | B cut at the choir's phrase end (46.3 s), faded out over 1.0 s (`afade=t=out:st=22.3:d=1.0`), the chuckle left out (the user, 2026-12-09): **the game's**, copied to `assets/sound/choir.mp3` |
 
 Played by `src/world/choir.js` through `sfx.loop` (looped, faded in over 0.25 s, out in 0.08 s; `CHOIR.gain` 0.9).

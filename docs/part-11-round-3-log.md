@@ -2948,7 +2948,7 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   movement works as usual, she just moves and the singing just stops playing."
 - The audio: the video (52 s) is quiet throughout (about -40 dB) and its last second a loud bump; by the voice's band the
   strongest part is 23 to 38.5 s. Two takes (`assets/source/sound/choir/`, its README): A 23 to 38.5 s, B 23 to 49.5 s;
-  the game plays B.
+  the game played B; its end had the user's chuckle (46.5 s on), so the game plays C, 23 to 46.3 s (approved).
 - The pose: JX (side-on, leaning in, of JW back to us, JX, JY three-quarter). The tries and what was wrong with each are in
   `docs/progress-decisions.md`; the clip is `assets/source/her/listen/` (its README), the held frame the user's own Paint
   edit. JZ/KA (the glass moved to her ear or kept) were dismissed; the glass was mine, and taken out.

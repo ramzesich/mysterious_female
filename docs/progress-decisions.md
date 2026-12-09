@@ -8744,6 +8744,13 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Tests: `region5.conga` gained the case (head-on, her dash comes out past the tail, no turn for her, not held, not in
   the line); it passes. The rest not run.
 
+## 2026-12-09: the choir without the chuckle (branch `fill-ship`)
+
+- The user: at take B's end they could hear themselves chuckling as they filmed. By its spectrum (I cannot hear): the
+  choir's held note ends at about 46.0 s of the video; at 46.5 to 47.0 s a breathy burst, at 47.2 s a low thump, from
+  48.4 s breath again, where B faded out. Take C, 23.0 to 46.3 s (23.3 s), ends at the phrase's end with a 1.0 s fade:
+  the game's now (`assets/source/sound/choir/README.md`). Approved.
+
 ## 2026-12-09: the dash and everything placed (the Refinement session)
 
 - The user's task: "thoroughly analyzing all the currently placed NPC's and obstacles, and how dash affects/interacts with
