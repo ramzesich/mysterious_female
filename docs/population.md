@@ -11,7 +11,7 @@ Each entity has an **id** for the layout file (`tools/ship_layout.py`) and the m
 `npc_` a person, `amb_` scenery people (no collision, no bubble), `haz_` a hazard or obstacle, `blk_`
 a block on a flight, `rdr_` a card reader on a door or flight, `door_` a one-way or scripted door,
 `tan_` a tangerine, `book_` a library book, `item_` another pickup, `src_` a tray source, `cp_` a
-checkpoint, `sec_` a secret (the eighteen of GAME_DESIGN.md §6.1.11, the user, 2026-12-05), `quirk_` a quirk that is
+checkpoint, `sec_` a secret (the nineteen of GAME_DESIGN.md §6.1.11, the user, 2026-12-05; the chute's `sec_chute` 2026-12-09), `quirk_` a quirk that is
 none, `prop_` a thing only to look at, `slot_` a photo slot, `room_` an enterable room, `bb_` a Bumbot
 beat, `riv_` a rival appearance, `scn_` a scripted scene, `sign_` a sign, `gull_` and `gust_` the
 weather.
@@ -1039,7 +1039,8 @@ Input locked unless said; each sets its save flag.
    flap in and slides in head first; the hull and a 2 s drop down it, nothing of her shown; head first out of the
    laundry's ceiling outlet into the cart of towels and gone in it; up again with a towel on her head, out over the
    side; the towel off the moment she moves, falling like cloth to lie flat (`chute`, `chuteDrop`, `outOfTheChute`,
-   `hatOff` in `src/world/story.js`; `CHUTE` in `src/config.js`; `tools/build_laundry_chute.py`).
+   `hatOff` in `src/world/story.js`; `CHUTE` in `src/config.js`; `tools/build_laundry_chute.py`). **A secret since
+   2026-12-09** (the user's, `sec_chute`): the chime as she pops up in the towels, the first time only.
 6. **`scn_card_hk`:** the cart pushed to 130; the steward walks to her, thanks, the card.
    **`scn_photo`:** E at the honeymooners: she raises their camera, the flash, they kiss, the book.
 7. **`bb_5` near-catch 5 (the pool, 131; remade 2026-11-24, `docs/pool-remake-log.md`):** he fishes on the rim, a paw down at the water (his `fish` clip, 2026-11-24). From the water (since 2026-11-25, the user) the scene starts when he and the hot tub behind him are both in the picture, about 81 px short of the rim: she stops, comes upright with her head out of the water, calls with a hand by her mouth (`swim-peek`, `swim-cry`, `swim-tread`), and watches from there, never moved; he fishes on until he hears her, and, squirted, comes down in the water in front of her. (~~She glides to the rim under him, looks up and reaches for him~~: her `swim-reach` is now only after her dive.) From

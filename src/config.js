@@ -717,9 +717,10 @@ export const WIN = { dim: 0.86, titleY: 86, tableY: 176, step: 42, half: 190 };
 
 // The secrets (the user's list, 2026-12-05: docs/plan-secrets.md): each one, completed, chimes the first time and is
 // recorded (`world.secretFound(id)`, `save.seen`); the win screen counts them. Nothing else in the game is a secret.
+// (The linen room's chute is the nineteenth, the user, 2026-12-09: the chime as she pops up in the towels.)
 export const SECRETS = ['sec_dance', 'sec_spotlight', 'sec_peek_sea', 'sec_court', 'sec_telescope', 'sec_piano',
     'sec_slide', 'sec_captain', 'sec_chess', 'sec_hottub', 'sec_jackpot', 'sec_pinata', 'sec_oddbook', 'sec_crate_galley',
-    'sec_cat_photo', 'sec_engraving', 'sec_shower', 'sec_ceremony'];
+    'sec_cat_photo', 'sec_engraving', 'sec_shower', 'sec_ceremony', 'sec_chute'];
 
 // The pictures (the user's photos and paintings in frames, §6.4): E opens one full screen, the same every time, no chime;
 // recorded as seen and counted on the win screen ("Pictures found") by this list, as the secrets are by theirs (the

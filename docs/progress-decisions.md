@@ -8633,3 +8633,14 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Left as it was: the top of her jump (`apex`) has her head's top cut flat.
 - Next, the user's: her original colours tried, without the palette. Dropped (the user, 2026-12-09: "We will not do original colors"): she stays on the palette.
 - Tests: boot, region1, 4, 5, 7, 8, mishaps, highlight pass.
+
+## 2026-12-09: the laundry chute a secret, the nineteenth (branch `refine`)
+
+- The user: "Let's turn the linen room chute into a secret. After the descent, when she pops up with a towel on her head, the
+  chime plays (only first time). Update all the relevant numbers, references, documentation". `sec_chute` in `SECRETS`
+  (src/config.js), found by `world.secretFound` in `outOfTheChute` (src/world/story.js) as she rises in the cart of towels; the
+  win screen counts nineteen. GAME_DESIGN.md §6.1.11 (row 27, "nineteen"), deck 9's region line, the chute's lines there, the win
+  screen's line; `docs/plan-secrets.md`, `docs/secrets-review.md`, `docs/population.md`, `CLAUDE.md`, plan-the-rest's row 94
+  ("one of the nineteen").
+- A link to try it needs `did=bb4,cart_linen`: until near-catch 4 the cart stands in front of the hatch.
+- Tests: `region4` checks it (not found before, one chime and recorded after the ride); boot, region4 pass. Approved.

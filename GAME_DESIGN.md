@@ -1059,7 +1059,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   One-way, down. E at the hatch: she turns her back to us, crouches, pushes the flap in and slides in head first;
   the room fades into the ship's closed side and the view drops with her down the hull for 2 s, nothing of her shown;
   the laundry fades in, she falls head first out of the chute's outlet in its ceiling into the cart heaped with towels
-  and is gone in it; she stands up in it with a towel on her head and climbs out over its side; the towel slides off
+  and is gone in it; she stands up in it with a towel on her head (the first time, the secret's chime as she pops
+  up: `sec_chute`, §6.1.11, the user, 2026-12-09) and climbs out over its side; the towel slides off
   the moment she moves or jumps and falls like cloth to lie flat, then fades. **The pantry** (deck 5, a green crew
   door by the restaurants): a small room with two doors and a tangerine.
 - **Blocks:** the lobbies' doors into the corridors of decks 8 and 10, and deck 9's aft one (shut from the lobby
@@ -1070,7 +1071,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   as she runs past the mid-cleanup cabin); **the sprinkler** (hidden, in a doorway, its wet-floor sign
   in the muted background); the vacuum in the mid-cleanup cabin, its second and last place.
 - **The book:** the honeymooners' (above).
-- **Secrets:** none (the shaft's looks down are no secret). Tangerines: deck 5's pantry (1), the balcony cabin's
+- **Secrets:** the laundry chute (the chime as she pops up in the towels; 27, the user, 2026-12-09); the shaft's looks
+  down are no secret. Tangerines: deck 5's pantry (1), the balcony cabin's
   basket (1).
 
 **Region 5: Deck 8 forward.**
@@ -1470,7 +1472,8 @@ top (about 640 px over the floor; the camera shows about 135 px over her): the c
 
 #### 6.1.11 Secrets, pictures and quirks
 
-**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): eighteen, and nothing else is one.** A secret
+**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): nineteen, and nothing else is one** (eighteen
+until 2026-12-09, when the user made the laundry chute the nineteenth, 27). A secret
 chimes when it is completed (the first time only), is recorded, and is counted on the win screen ("Secrets found");
 every one goes through the same code (`world.secretFound(id)`, the list `SECRETS` in `src/config.js`, their ids `sec_`).
 Their refinements, each the user's note, are in `docs/plan-secrets.md`: **all twelve done 2026-12-06** (the Chapel's
@@ -1497,6 +1500,7 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 | 22 | The engraving | Deck 7, the lighting catwalk | E opens its close-up |
 | 24 | Cabin 8206's shower | Deck 8 | Her shower is over |
 | 26 | The Chapel's ceremony | Deck 12 (after the cake) | It has been seen |
+| 27 | The laundry chute | Deck 9, the linen room's hatch, to the laundry on deck 4 | She pops up in the cart of towels with a towel on her head (the user, 2026-12-09: "After the descent, when she pops up with a towel on her head, the chime plays (only first time)") |
 
 **The pictures** (the hidden extras of §6.4, the user's photos): six slots, a framed picture E opens full screen, the
 same every time, no chime (the user, 2026-12-05); counted on the win screen ("Pictures found"): the lifeboat, La
@@ -1566,7 +1570,7 @@ furniture, balanced on a thing, in the air or behind someone (`SEATS` in `tools/
   tangerines, Bumbot's items, Bumbusik's items, her husband's items, pictures, the books given back at the Library
   ("Books returned", of 15), secrets (`WIN` in `src/config.js`, `winScreen` in `src/world/finale.js`); in Ukrainian
   each name the count's word first ("Мандаринок знайдено", "Речей Бумбусіка знайдено", "Книжок повернуто"); under it "Press E: the ship is still yours to explore" (X with the
-  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the eighteen of §6.1.11
+  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the nineteen of §6.1.11
   (`SECRETS` in `src/config.js`). **The win screen is done** (the user, 2026-12-05).
 
 ---

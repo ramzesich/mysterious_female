@@ -5449,12 +5449,17 @@ def scenario_region4(b):
     # The chute.
     b.teleport(js(b, f"{W}.data.linen.chuteX"), D9, "linen")
     wait(0.4)
+    chimes = b.eval("window.__sfx.counts.secret || 0")
+    ok &= check("sec_chute" not in save_list(b, "seen"), "the chute not yet found", save_list(b, "seen"))
     b.tap("e")
     ok &= check(wait_js(b, "window.__ship.route === 'chute'", 4), "E at the chute's hatch: she goes in, and the view drops down the hull")
     b.shot("region4-chute")
     ok &= check(wait_js(b, "window.__ship.route === 'laundry'", 4), "the laundry fades in round the outlet")
     ok &= check(wait_flag(b, "chute", 8) and route(b) == "laundry", "out of it into the cart of towels and out over its side: on deck 4", route(b))
     ok &= check(js(b, f"!!{W}.story.hat"), "a towel on her head")
+    ok &= check("sec_chute" in save_list(b, "seen") and b.eval("window.__sfx.counts.secret || 0") == chimes + 1,
+                "the chute is a secret: the chime as she pops up in the towels, recorded",
+                (save_list(b, "seen"), b.eval("window.__sfx.counts.secret || 0") - chimes))
     wait(0.5)
     ok &= check(js(b, f"!!{W}.story.hat"), "and it stays there while she stands")
     ok &= check(person(b, "riv_laundry")["on"], "the security officer in a towel, his uniform in the wash")
