@@ -2907,3 +2907,9 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   her, snakes round in front of her as at an end, and walks away the way she was going; she grabs the last kid and is
   carried on in her own direction to the stretch's end, where the line turns again and lets her go.** From behind the same:
   she takes the tail and is carried to the end. Either way she is let go at the stretch's end, going her way.
+- **The animatic approved ("Yes")**: `deck8/conga-anim-behind.gif`, `conga-anim-headon.gif` (the kids' stills slid on the
+  corridor shot without her, `assets/source/people/conga-raw/animatic/`): 0.6 m/s (29 px/s), 20 px apart, the leader's
+  trail followed by each (a turn a half circle of 8 px, its far side on our side: the kids coming back pass in front);
+  head-on the leader turns 40 px short of her, she is held standing while the three turn, steps up to the tail (60 px/s)
+  and takes hold 24 px behind it; she lets go as the tail begins the far end's turn, a dizzy shake, and goes on.
+  Next: the clips (the kids' conga step and turn, her conga step stooped to the little one's shoulders, her shake).
