@@ -2882,4 +2882,4 @@ play-test and verify them." Deck 8 first, its four rows in the order she walks i
 79's deck 8 part (a washing line on a balcony, 95 m), 72 (the carpet fitter's roll on the atrium's gallery, 96 to 101 m),
 62 (the man with the inflatable flamingo, 152 to 157.3 m); the lady with the bags (the atrium, 84.2 to 90.4 m) through the
 six checks with them. Their shots: `docs/part-11-round-3/deck8/deck8-sheet.png`. Row 52's first question (who the three
-kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) asked, not yet answered. Next free letter: JJ.
+kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) asked, not yet answered. Next free letter: JM.
