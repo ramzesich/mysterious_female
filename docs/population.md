@@ -11,7 +11,7 @@ Each entity has an **id** for the layout file (`tools/ship_layout.py`) and the m
 `npc_` a person, `amb_` scenery people (no collision, no bubble), `haz_` a hazard or obstacle, `blk_`
 a block on a flight, `rdr_` a card reader on a door or flight, `door_` a one-way or scripted door,
 `tan_` a tangerine, `book_` a library book, `item_` another pickup, `src_` a tray source, `cp_` a
-checkpoint, `sec_` a secret (the nineteen of GAME_DESIGN.md §6.1.11, the user, 2026-12-05; the chute's `sec_chute` 2026-12-09), `quirk_` a quirk that is
+checkpoint, `sec_` a secret (the twenty of GAME_DESIGN.md §6.1.11, the user, 2026-12-05; the chute's `sec_chute` and the cat portrait's `sec_cat_look` 2026-12-09), `quirk_` a quirk that is
 none, `prop_` a thing only to look at, `slot_` a photo slot, `room_` an enterable room, `bb_` a Bumbot
 beat, `riv_` a rival appearance, `scn_` a scripted scene, `sign_` a sign, `gull_` and `gust_` the
 weather.
@@ -129,7 +129,7 @@ three in her crew cabin's bowl, 56. Every press of D costs one: GAME_DESIGN.md �
 | The funnel | 186 | `tan_funnel` | The engineer's lunch box | 1 |
 | | | | **Total** | **41** |
 
-### 2.4 The photo slots (7: six pictures and the engraving)
+### 2.4 The photo slots (8: seven pictures and the engraving)
 
 A framed picture; E opens it full screen; the picture is the user's (§6.4).
 
@@ -143,6 +143,7 @@ A framed picture; E opens it full screen; the picture is the user's (§6.4).
 | `pic_nook` | The reading nook's wall, over its table | All fourteen books, the odd book (her armchair at home, the user's photo) |
 | `pic_plaque` | Deck 7's forward plaque wall, 84.03 m: the lower piece of the second column, at her chest, the map's own piece, pulsing (plan-the-rest row 90, the user, 2026-12-05: "It should behave as a picture frame"); since 2026-12-06 the user's watercolour small in a gold frame in the certificate's place (`plaque-reader`, at the wall's 20%) | Nothing; E opens the user's watercolour of a reader |
 | `pic_cucina` | La Cucina's wall, deck 5, 154.25 m, between its entrance and its first window | A perfect cone for him: the photo of the two of them at La Cucina's window table (the user's), on its wall from the start (since 2026-12-02, the user: "The picture always hangs there"; till then up once the table scene was done; it stood on his table till 2026-11-23: "I would leave only the book") |
+| `pic_crewcabin` | Her crew cabin (deck 3), over her bed: the small picture of Bumbot by the fruit bowl drawn into the room (`inroom`, pulsing by its frame) | From the start (the user, 2026-12-09): E opens the user's photo of him by the bowl, blurred round him and the bowl, redrawn (`assets/source/photos/crewcabin/`) |
 
 ### 2.5 The checkpoints (21 places, 25 as the game counts them)
 
@@ -549,7 +550,7 @@ between two plaques of its half, their backs to us at each; walking, they bounce
 his tray onto her head (from behind, onto the floor) and the glasses smashed.
 
 **The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: Bumbot painted as a Renaissance nobleman, on an
-easel; a second still in front of it, or ↑ (`quirk_cat_look`; no reward, no secret): she looks at it, her back to us, scratches her head,
+easel; a second still in front of it, or ↑ (`sec_cat_look`; a secret since 2026-12-09, the user: its chime the first time, as she shrugs): she looks at it, her back to us, scratches her head,
 turns to us and shrugs, as at the Medical Center's eye chart (`eyeChart` in `src/world/medical.js`; until 2026-12-07 a double-take). `haz_painting` (part 11's item 10,
 2026-11-28): two art handlers carry a lighthouse painting to and fro, 134.2 to 145.5 m, setting it down against the wall
 at each end (the way free); her cry or dash sets it down; bumped into or landed on while they carry it, they drop it and
@@ -904,7 +905,7 @@ asked (and on its table only from then: 2026-12-02; its delivery is made over in
 | 165 | `npc_engineer` | The engineer at the technical door | `static`; bubble (a steaming cup) within 4 m; E with the hot coffee: he drinks, hands her `book_9`, waves her up, unhooks the ladder's chain and goes back to his door (`scn_engineer`); he stays there (`npc_engineer_break`; since 2026-11-27, the user: "Remove the engineer from there") | Idle, drink, wave, walk |
 
 **The Sushi Bar 174-182.** `amb_sushi_chef` behind the counter; two diners; at 180.04 m on the wall right of the counter one
-of the six pictures, `pic_sushi` (Bumbot and the crab sticks, 2026-12-06). (No sign secret: dropped.) His cloud shows a tangerine once she is near: Bumbot's tin of sardines (7) is his for one, by E or a throw that reaches him (then on his case, `keep_sardines`; 2026-11-20). The nigiri stand behind him, by the sake set.
+of the pictures, `pic_sushi` (Bumbot and the crab sticks, 2026-12-06). (No sign secret: dropped.) His cloud shows a tangerine once she is near: Bumbot's tin of sardines (7) is his for one, by E or a throw that reaches him (then on his case, `keep_sardines`; 2026-11-20). The nigiri stand behind him, by the sake set.
 
 **Teppanyaki 182-194.** 186-190 `haz_flare`: the chef (`amb_teppan_chef`) flares the grill
 `timed(6, 1, 186-190)`: "Singed"; the flourish is the tell. **The chef answers her coming**

@@ -418,7 +418,7 @@ venue's position along the ship. Use it whenever a position or proportion needs 
   Center's door** with its plaque, a first-aid cabinet and a seat to wait on, the crew's notice
   board, **the door marked CREW** (her cabin, a room she can go into: patterned wallpaper, a desk
   under a mirror, a porthole, her bed, for one, and over it a picture of Bumbot lying by a bowl of
-  fruit, made from the user's own photo of him; its door is the first checkpoint, lit from the
+  fruit, made from the user's own photo of him (one of the pictures since 2026-12-09, `pic_crewcabin`: E opens the photo, §6.1.11); its door is the first checkpoint, lit from the
   start), a clock and the water cooler, the way out's sign, **the service ladder's door** (an
   escape trunk, decks 3 and 4) and the deck's plaque. It is a working corridor, plainer than the
   guests' decks: painted panels over a green dado, a steel handrail, a pipe, the fire main and a
@@ -971,7 +971,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   machine is the jackpot instead, §6.1.11).
 - **The book:** **in the dancers' dressing room** backstage, on the make-up table (the stage door at
   the stage's stern end, red).
-- **Secrets:** **the casino jackpot** (one slot machine with a glint; E: lights, a ding, tangerines pour out; 16); **the
+- **Secrets:** **the Art Gallery's cat portrait** (Bumbot as a nobleman: a second still, or ↑, she looks, scratches her
+  head and shrugs; 4, the user, 2026-12-09); **the casino jackpot** (one slot machine with a glint; E: lights, a ding, tangerines pour out; 16); **the
   lighting bridge**'s engraving (the balcony's lighting booth is a red crew door: a catwalk over the stage, the words
   scratched into its handrail; 22); the spotlight (standing in it on the stage after near-catch 3, she bows; 3). Tangerines: the jackpot (3),
   Tradewinds (1).
@@ -1472,8 +1473,9 @@ top (about 640 px over the floor; the camera shows about 135 px over her): the c
 
 #### 6.1.11 Secrets, pictures and quirks
 
-**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): nineteen, and nothing else is one** (eighteen
-until 2026-12-09, when the user made the laundry chute the nineteenth, 27). A secret
+**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): twenty, and nothing else is one** (eighteen
+until 2026-12-09, when the user made the laundry chute the nineteenth, 27, and the Art Gallery's cat portrait the
+twentieth, 4). A secret
 chimes when it is completed (the first time only), is recorded, and is counted on the win screen ("Secrets found");
 every one goes through the same code (`world.secretFound(id)`, the list `SECRETS` in `src/config.js`, their ids `sec_`).
 Their refinements, each the user's note, are in `docs/plan-secrets.md`: **all twelve done 2026-12-06** (the Chapel's
@@ -1484,6 +1486,7 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 |---|---|---|---|
 | 2 | Bliss's dance floor | Deck 6 | She has danced (standing still 1 s; with her husband once he is free) |
 | 3 | The spotlight | Deck 6, on the stage aft of the trap door, in the spotlight (after near-catch 3) | She has bowed (standing still 1 s) |
+| 4 | The cat's portrait | Deck 7, the Art Gallery, 140 m (Bumbot as a nobleman, on an easel) | She has looked at it (a second still in front of it, or ↑): her back to us, she scratches her head, then turns to us and shrugs (the user, 2026-12-09) |
 | 5 | The sea cabin | Deck 10, 139.6 m | She has bounced on its bed |
 | 8 | The sports court | Deck 12 | Her shot goes in |
 | 9 | The telescope | The funnel's top | Her first look |
@@ -1502,15 +1505,18 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 | 26 | The Chapel's ceremony | Deck 12 (after the cake) | It has been seen |
 | 27 | The laundry chute | Deck 9, the linen room's hatch, to the laundry on deck 4 | She pops up in the cart of towels with a towel on her head (the user, 2026-12-09: "After the descent, when she pops up with a towel on her head, the chime plays (only first time)") |
 
-**The pictures** (the hidden extras of §6.4, the user's photos): six slots, a framed picture E opens full screen, the
+**The pictures** (the hidden extras of §6.4, the user's photos): seven (six until 2026-12-09), a framed picture E opens full screen, the
 same every time, no chime (the user, 2026-12-05); counted on the win screen ("Pictures found"): the lifeboat, La
 Cucina's wall, deck 8's first balcony (the easel), the reading nook, the Sushi Bar's wall (`pic_sushi`, 2026-12-06: the user's photo of
 Bumbot eyeing crab sticks; it was the Chapel's, which the user took out: secret 26), and deck 7's forward plaque wall (`pic_plaque`, plan-the-rest row 90, 2026-12-05: the piece on the wall is the
-frame; since 2026-12-06 the user's watercolour of a reader, small in a gold frame in the certificate's place). The lighting catwalk's engraving is no picture: secret 22.
+frame; since 2026-12-06 the user's watercolour of a reader, small in a gold frame in the certificate's place), and her crew cabin's
+picture over her bed (`pic_crewcabin`, the user, 2026-12-09: "This we're turning into a picture as well. Not a secret": the
+small picture of Bumbot by the fruit bowl drawn into the room, pulsing by its frame; E opens the photo it came from,
+blurred round him and the bowl and redrawn, his lost whiskers drawn back; `assets/source/photos/crewcabin/`). The lighting catwalk's engraving is no picture: secret 22.
 
 **Not secrets** (the user, 2026-12-05): no chime, no record, never called secrets. They stay as moments of hers:
 the Medical Center's bell, eye chart and scale (deck 3),
-her look at the cat portrait and her shrug (deck 7, standing still 1 s, or ↑; Bumbot as a nobleman), the occupied stall's knock (deck 12's restrooms), the ice
+the occupied stall's knock (deck 12's restrooms), the ice
 cream for herself (deck 11), the reading chairs and the reading nook's armchair (only the odd book's opening of the nook
 is a secret), the shaft's grilles' looks down (the linen room to deck 8), the arms-wide pose at the bow's tip before he
 comes. **The Four Seasons' ice swan** (deck 5) is a background piece only. **The restrooms' hand dryer** is not
@@ -1570,7 +1576,7 @@ furniture, balanced on a thing, in the air or behind someone (`SEATS` in `tools/
   tangerines, Bumbot's items, Bumbusik's items, her husband's items, pictures, the books given back at the Library
   ("Books returned", of 15), secrets (`WIN` in `src/config.js`, `winScreen` in `src/world/finale.js`); in Ukrainian
   each name the count's word first ("Мандаринок знайдено", "Речей Бумбусіка знайдено", "Книжок повернуто"); under it "Press E: the ship is still yours to explore" (X with the
-  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the nineteen of §6.1.11
+  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the twenty of §6.1.11
   (`SECRETS` in `src/config.js`). **The win screen is done** (the user, 2026-12-05).
 
 ---

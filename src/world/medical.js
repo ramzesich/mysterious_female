@@ -66,6 +66,9 @@ export const medical = {
             if (key) return;
             s.mode = 'play';
             s.shrug();
+            // (The cat portrait is a secret, `sec_cat_look`, the user, 2026-12-09: its chime the first time, as she shrugs. The
+            // eye chart is none: `secretFound` does nothing for it.)
+            w.secretFound(thing.id);
         });
         return true;
     },

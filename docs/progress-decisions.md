@@ -8644,3 +8644,21 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   ("one of the nineteen").
 - A link to try it needs `did=bb4,cart_linen`: until near-catch 4 the cart stands in front of the hatch.
 - Tests: `region4` checks it (not found before, one chime and recorded after the ride); boot, region4 pass. Approved.
+
+## 2026-12-09: the cat's portrait a secret, the twentieth; her crew cabin's picture a picture, the seventh (branch `refine`)
+
+- The user, of the pictures of Bumbot: "1. This turns into a secret. With the first-time chime, all the numbers, references,
+  documents, the usual stuff. 2. This stays a picture. Not a secret. 3. This we're turning into a picture as well. Not a secret."
+- 1, the Art Gallery's portrait (deck 7, 140 m): `quirk_cat_look` is `sec_cat_look` again, in `SECRETS`; its chime as she
+  shrugs (`eyeChart` in src/world/medical.js; the eye chart is none). GAME_DESIGN.md §6.1.11 row 4, "twenty", region 3's
+  line, off the not-secrets; plan-secrets, secrets-review, population, CLAUDE.md, plan-the-rest row 94. A link to it waits in
+  the doorway for the handlers to pass the easel (else they bump her back).
+- 2, the Sushi Bar's photo, stays a picture.
+- 3, her crew cabin's picture over her bed: `pic_crewcabin`, `inroom` (the room's own small picture, pulsing by its frame and
+  nail only: by the box the wallpaper's dots lit up), E opens the user's photo of him by the fruit bowl. "We should blur
+  everything but him and the bowl": too strong; "milder, and also even milder around the edges"; "It should start right at
+  the edges of them and slowly increase": C1 (2 px at the edges to 7 at 180 px, the background inpainted under them first).
+  C1 and the unblurred photo sent (the user's word); of six, "6" (Pro Flash from C1), "He lost half of his whiskers": two
+  more tries had none; drawn back by pixels, the user's C of two (`whiskers.py`). The unblurred tries are not kept.
+  28 generations. `assets/source/photos/crewcabin/README.md`.
+- Tests: boot, deck3, region3.portrait, highlight pass (the portrait's chime once; the cabin's picture pulses, opens, is recorded).
