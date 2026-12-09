@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC, OUT = ROOT / "assets/source/arcade", ROOT / "assets/source/ship"
 WALL = np.array((0x1d, 0x1f, 0x3a))
 PIECES = {"arcade-space": ("tries/cab-pink-7", 0.24), "arcade-race": ("tries/cab-race-11", 0.24),
-          "arcade-claw": ("tries/claw-7", 0.24), "arcade-sunset": ("mural-sun", 0.32)}
+          "arcade-sunset": ("mural-sun", 0.32)}
+# (The claw machine went to tools/build_claw.py on 2026-12-09: its own picture, a small copy of its close-up's machine.)
 
 
 def wash(im, k):

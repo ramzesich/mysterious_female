@@ -187,6 +187,12 @@ export class BootScene extends Phaser.Scene {
         this.load.image('desk-bare', 'assets/ship/desk/bare.png');
         this.load.json('desk-arrangement', 'assets/ship/desk/arrangement.json');
         this.load.image('bed-bare', 'assets/ship/bed/bare.png');
+        // The Arcade's claw machine (tools/build_claw.py; src/world/claw.js).
+        this.load.json('claw', 'assets/ship/claw/claw.json');
+        for (const n of ['cabinet', 'pane', 'joystick', 'button', 'trolley', 'claw-open', 'claw-shut', 'car', 'world', 'world-full',
+            'plush-bear', 'plush-dolphin', 'plush-duck', 'plush-bunny', 'plush-frog', 'plush-octopus']) {
+            this.load.image(n.startsWith('claw-') ? n : `claw-${n}`, `assets/ship/claw/${n}.png`);
+        }
         this.load.json('bed-arrangement', 'assets/ship/bed/arrangement.json');
         // The photo slots' pictures (§6.1.11; E at a slot's frame opens its picture over the screen: world.js's `slot`):
         // the reading nook's, her armchair at home (the user's photo, cut out, redrawn by PixelLab, recoloured to her greys).

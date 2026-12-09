@@ -1218,6 +1218,10 @@ BALLOON_DRIFT = dict(deck=8, items=[
 # The jackpot machine (`sec_jackpot`, the pair of slot machines under the MONEY JACKPOT sign; src/world/jackpot.js): id:
 # (deck, m, flag it sets). (Its glint taken off, the user, 2026-12-06: its pulse shows it, as every secret's.)
 JACKPOTS = {"sec_jackpot": (7, 153.1, "jackpot")}
+# The Arcade's claw machine (deck 7; the user's play-test, 7, 2026-12-09; src/world/claw.js, tools/build_claw.py): id: (deck, m).
+# Its own picture in place of the map's old `arcade-claw` (the user's JC: a small copy of the close-up's machine, 0.05 m aft of
+# where that one stood); E plays it, its toy car the prize (Bumbot's, `keep:cat:car`).
+CLAW_MACHINES = {"arc_claw": (7, 188.0)}
 
 # --- Region 4's own things (docs/population.md, deck 9: "housekeeping hour") ------------------------
 # The robot vacuum that darts out of the cabin being cleaned (`haz_vacuum_9`): id: (deck, m of the

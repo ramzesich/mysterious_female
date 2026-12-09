@@ -2841,4 +2841,19 @@ fixes").
    tip, no longer amber (the teal wall). The car is off the table until the claw machine. **Open:** deck 4's climb (the pillows, the shelf)
    now leads to an empty shelf: keep it so, take it out, or something on the shelf (asked, not answered). Tests: deck4, keeps, highlight;
    overlaps 0. **Next: the claw machine with the car in it.**
+   **THE CLAW MACHINE DONE, approved in the game (2026-12-09).** "I want this to be a mini game": IG (a close-up screen), IJ (← →
+   steer, E drops), IO (aim plus the claw's luck), IP (free goes), IS (the machine's whole front), IV (the car's close-up after).
+   The look: the rough ("looks exactly like your rough") gave way to IZ, a real-looking machine generated afresh, widened by
+   inpainting (its glass 56 px was too narrow), "The claw should be smaller, the drop box narrower, and the toys should not look
+   cut off"; "it should rock left and right a little bit, according to physics"; "This makes no sense" (the claw through the
+   floor: it stops on what is under it, drawn only inside the glass); "it stops too high"; "the toy has to go inside the box";
+   "Contracted claw is too deformed, open it in Paint for me" (**claw-shut-by-hand.png, the user's**); the box's bottom band
+   widened; the GIF's own palette had turned the car's wheel blue; "all of the plushes shall be drawn separately, in complete"
+   (six apart, two rows; "Fix the bear's eye"). The world's machine: JC (a small copy; the shrink "looks horrible", so
+   generated: the user's pick of three, its claw mirrored and the chosen door). Then in play: "I don't want it to go to the drop
+   box automatically. I want the player to have to move the claw to the drop box. The toy car can fall on way sometimes";
+   "remove the hint. The controls are quite intuitive"; "the delivery tray opens somewhat, and part of car is visible there.
+   Then, in the game world, she leans to it, and then the popup shows". Mine: E plays it from 30 px either side; the car's
+   close-up straight after her lean (her `reach`). `src/world/claw.js`, `tools/build_claw.py`, `assets/source/arcade/claw/`
+   (141 generations), `claw`. **Next: 8, the two scenery paintings.**
 8. The two paintings leaning by the aft lobby's flight (the theatre's scenery flats, drawn in code: the sunset, the palm): "have to be generated and look good".

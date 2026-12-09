@@ -235,6 +235,23 @@ export const HOT_TUB = {
 // the jackpot's lights, a frame each `lightsMs` for `lightsFor`; the tangerines out of the tray one each `pourEvery`
 // from `pourAfter` after the last reel: out over the lip to the floor (`out` ms, up `hop` px), a bounce (`bounce` ms,
 // `up` px), and a roll to where it lies (`roll` ms). `tray`: where they come out on the pair's picture.
+// The Arcade's claw machine (deck 7; the user's play-test, 7, 2026-12-09; src/world/claw.js): E within `reach` px of its middle
+// plays it on its close-up (`scale` 4 in the screen's own px, 960 x 540: 2 of the game's px to one of its own, as approved
+// in the previews; the world dimmed `dim` behind). The trolley `speed` px/s, `acc` px/s²; the cable `drop`,
+// `lift` px/s, at `rest` px under the trolley; the claw a pendulum (`g`, `damp`, never past `swing` rad); a catch within `aim`
+// px of the car's middle, a grip that slips within `near` (out after `carSlip` s up); the weak claw lets go of an aimed catch at
+// `luck` (after a part of the way to the box, at least `letGoMin` px), at most `maxSlips` running; a plush lifted `plushLift` s and back; the prongs `carInto`/`plushInto` px into a top;
+// toys fall at `fall` px/s²; the prize door swings open in `doorOpen` s to `doorShown` of its flap's height, the car's top
+// in the dark under it; the screen closes `closeAfter` ms after the car has gone down the chute; then in the world she
+// stands `leanFrom` px aft of the machine's prize door facing it, leans to it (her `reach`, its hands that far ahead of her),
+// `leanHold` ms, and the car's close-up; Esc and a drop only
+// `escapeAfter` ms after it opens (the plate's Esc). In the world its pulse as the highlight's (`pulse` ms, `settle` s).
+export const CLAW = {
+    reach: 30, scale: 4, dim: 0.82, speed: 40, acc: 220, drop: 34, lift: 34, rest: 1, g: 900, damp: 1.6, swing: 0.3,
+    aim: 3, near: 7, carSlip: 0.4, luck: 0.45, maxSlips: 2, grip: 0.3, plushLift: 0.45, carInto: 10, plushInto: 6, fall: 600,
+    letGoMin: 6, closeAfter: 1600, leanFrom: 17, leanHold: 350, doorOpen: 0.3, doorShown: 0.55, doorDark: '#0d0e11', doorShadow: '#060608', escapeAfter: 350, pulse: 1600, settle: 0.3, cable: ['#14141c', '#3c3f4c'],
+};
+
 export const JACKPOT = {
     stand: 39, walk: 9, pullFps: 10, grip: [0, 2, 2, 4, 8, 12, 14, 14, 14, 5, 0, 0], release: 9, springMs: 120,
     reelMs: 60, spinMs: 900, stopMs: 400, lightsMs: 150, lightsFor: 2600, pourAfter: 300, pourEvery: 350,

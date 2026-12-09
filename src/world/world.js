@@ -25,6 +25,7 @@ import { Cocktails } from './cocktails.js';
 import { Fitter } from './fitter.js';
 import { Florist } from './florist.js';
 import { VrGirl } from './vrgirl.js';
+import { ClawMachine } from './claw.js';
 import { TechRound } from './tech.js';
 import { Sleeper } from './sleeper.js';
 import { DoorJet } from './doorjet.js';
@@ -1737,6 +1738,12 @@ export class World {
                 const thing = { ...e, items, zone };
                 this.lows.push(thing);
                 this.things.push(thing);
+                break;
+            }
+            case 'claw': {
+                // The Arcade's claw machine (population: `CLAW_MACHINES`; the user's play-test, 7, 2026-12-09): its own
+                // picture, E plays it on its close-up, its toy car the prize (src/world/claw.js).
+                this.movers.push(new ClawMachine(this, e));
                 break;
             }
             case 'jackpot': {

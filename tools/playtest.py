@@ -4113,6 +4113,76 @@ def scenario_mishaps__fitter(b):
     return ok
 
 
+def scenario_claw(b):
+    """The Arcade's claw machine (deck 7's play-test, 7, 2026-12-09; src/world/claw.js): it pulses where E plays it; E opens its
+    screen (no plate), she is held; ← steers the trolley and the claw rocks; a drop a little off the car grips it
+    and it slips back to the floor; a plush is lifted and falls back onto its spot; a catch squarely over the car comes back
+    up in the claw, and she steers it herself: the weak claw lets it go on the way (its luck forced), onto the floor; caught
+    again, the luck spent (two slips running), steered over the drop box, E opens the claw: down its chute, the screen closes,
+    the car is hers; again, the machine plays with no car, Esc leaves it."""
+    S = "window.__ship"
+    M = f"{S}.world.movers.find(m => m.def?.id === 'arc_claw')"
+    st = lambda: json.loads(b.eval(f"JSON.stringify({M}.state())"))  # noqa: E731
+    b.open("?reset&play&at=arcade7", start=None)
+    b.eval(f"(q => q && (q.hitAt = 1e12))({S}.world.movers.find(m => m.def?.id === 'haz_vrgirl_7'))")
+    x = b.eval(f"{M}.def.x")
+    b.teleport(x - 6, D7, "inside"); wait(0.3)
+    ok = check(wait_js(b, f"{M}.p > 0.3", 2), "it pulses where E would play it", st())
+    b.tap("e")
+    ok &= check(wait_js(b, f"{M}.state().open", 2) and b.eval(f"{S}.viewing"), "E opens its screen; she is held", st())
+    ok &= check(not any("claw" in h for h in b.eval(f"{S}.world.hintLog ?? []")), "no plate (the user: the controls are intuitive)", b.eval(f"{S}.world.hintLog"))
+    wait(0.5)
+    x0 = st()["x"]
+    b.key("left", True); wait(0.6); b.key("left", False)
+    s1 = st()
+    ok &= check(s1["x"] < x0 - 10 and abs(s1["th"]) > 0.01, "← steers the trolley, the claw rocks", s1)
+    wait_js(b, f"Math.abs({M}.screen.v) < 0.5", 3)
+    L = json.loads(b.eval("JSON.stringify(window.__ship.cache.json.get('claw'))"))
+    car_mid = b.eval(f"{M}.screen.car.x + {M}.screen.car.w / 2")
+    def over(px):
+        b.eval(f"(S => {{ S.x = {px}; S.v = 0; S.th = 0; S.w = 0; }})({M}.screen)")
+    # a little off the car: gripped, and it slips out on the way up, back to the floor
+    over(car_mid + 5)
+    b.tap("e")
+    ok &= check(wait_js(b, f"{M}.state().grab === 'car'", 4), "a drop 5 px off the car grips it", st())
+    ok &= check(wait_js(b, f"{M}.state().phase === 'idle'", 6), "it slips out on the way up", st())
+    s2 = st()
+    ok &= check(s2["car"] and s2["car"]["vy"] == 0 and abs(s2["car"]["y"] + b.eval(f"{M}.screen.car.h") - 1 - L["floor"]) < 0.5 and not s2["won"],
+                "the car back on the floor, not won", s2)
+    # a plush: lifted, and back onto its own spot
+    over(70 + 9)
+    b.tap("e")
+    ok &= check(wait_js(b, f"{M}.state().plush?.held === true", 4), "a drop on the octopus lifts it", st())
+    ok &= check(wait_js(b, f"{M}.state().phase === 'idle' && !{M}.state().plush", 6), "it slips back onto its spot", st())
+    # squarely over the car: caught, back up in the claw; steered, the weak claw lets it go on the way (its luck forced)
+    def catch():
+        cm = b.eval(f"{M}.screen.car.x + {M}.screen.car.w / 2")
+        over(cm)
+        b.tap("e")
+        return wait_js(b, f"{M}.state().phase === 'idle' && {M}.state().grab === 'car'", 6)
+    b.eval(f"{M}.slips = 0; window.__clawLuck = 1")
+    ok &= check(catch(), "squarely over the car: caught, back up in the claw, hers to steer", st())
+    b.key("right", True)
+    ok &= check(wait_js(b, f"{M}.state().grab === null", 4), "steered, the weak claw lets it go on the way", st())
+    b.key("right", False)
+    ok &= check(wait_js(b, f"{M}.state().phase === 'idle' && {M}.state().car?.vy === 0", 4) and not st()["won"], "onto the floor", st())
+    # caught again, the luck spent (two slips running): steered over the box, E opens the claw
+    b.eval(f"{M}.slips = 2")
+    ok &= check(catch(), "caught again", st())
+    over(L["chute"])
+    b.tap("e")
+    ok &= check(wait_js(b, f"{M}.state().done === 'won'", 4), "over the box, E opens the claw: down the chute", st())
+    ok &= check(wait_js(b, f"!{M}.state().open && {S}.save.keeps.includes('keep:cat:car')", 4), "the screen closes, the car is hers", st())
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && !{S}.viewing", 6), "and she is free", b.state())
+    b.eval("window.__clawLuck = undefined")
+    wait(0.5)
+    b.tap("e")
+    ok &= check(wait_js(b, f"{M}.state().open", 2) and st()["car"] is None, "again: the machine plays, no car in it", st())
+    wait(0.6)
+    b.tap("escape")
+    return ok & check(wait_js(b, f"!{M}.state().open && {S}.mode === 'play' && !{S}.viewing", 3), "Esc leaves it", st())
+
+
 def scenario_mishaps__vrgirl(b):
     """The Arcade's girl boxing in a VR headset (deck 7's play-test, 7, 2026-12-07): her round, always within her stretch, her planted
     foot still; passable only in her breather; a punch at her front, 41, on her bottom at the floor's level; bumped into at her back,

@@ -8643,3 +8643,18 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   cream wall). Taken with E from the floor. The car is off the table until the claw machine.
 - Deck 4's climb now leads to an empty shelf: what it becomes is the user's to say.
 - Tests: deck4 (the feather's checks moved to deck 7), keeps, highlight pass; overlaps 0.
+
+## 2026-12-09: the Arcade's claw machine, a mini game (branch `fill-ship`)
+
+- The user: "the toy car should be fished out of the claw machine ... I want this to be a mini game". Settled one question at a
+  time: a close-up screen of the machine's whole front (IG, IS), ← → steer and E drops (IJ), aim plus the claw's luck (IO), free
+  goes (IP), the car's close-up after (IV). Built: `src/world/claw.js` (`ClawMachine`, a mover with its own thing), `CLAW` in the
+  config, `tools/build_claw.py` into `assets/ship/claw/`, `CLAW_MACHINES` in tools/population.py (the map's old `arcade-claw`
+  piece out).
+- Changed in play, the user's: the caught car is hers to steer to the drop box and drop with E, the weak claw letting it go on the
+  way now and then (never more than twice running); no plate; the prize door opens with the car's top in it, then she leans to
+  the machine's door in the world and the close-up shows.
+- Mine: the machine pulses by its own full twin where E plays it, read from `highlight.last`, so src/highlight.js (the
+  Refinement session's) is untouched; E plays it from 30 px either side of its middle (from its door too).
+- Art: 141 generations in all (the README in assets/source/arcade/claw/); `claw-shut-by-hand.png` is the user's Paint edit.
+- Tests: claw (new), boot, mishaps.vrgirl, highlight, lang, keeps, deck4 pass; overlaps 0.

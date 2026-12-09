@@ -19,4 +19,6 @@ can reach the drop box; a plush always slips back (the user: "all of the plushes
 | **The claw shut: `claw-shut-by-hand.png`, the user's own Paint edit (magenta #FF00FF empty): never written by a tool** | the user | | |
 | The car: `car-small.png`, its close-up shrunk by majority colour to 17 x 16 (`car-shrunk.png`, 24 x 22, was too big) | no generation | | 0 |
 
-111 generations in all.
+| The world's machine: `world.png` by `small.py` from **`small-3`** (the user's pick: its claw's right prong mirrored from the left, `small-1`'s prize door under its drop box); `small-1`, `small-2` not picked; the shrink of the close-up (`at-rest.png`) "looks horrible" | `edit_image_pro_flash` x2 of the shrink, `create_image_pro_flash` 56 x 64 styled on `style-corner.png` | `e965fd6c`, `5e16d90b`, `6bfaf23b` (**used**) | 15 |
+
+141 generations in all. Built by `tools/build_claw.py` into `assets/ship/claw/`.

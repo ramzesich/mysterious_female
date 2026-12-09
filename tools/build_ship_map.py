@@ -1811,7 +1811,7 @@ def build_objects():
     # machine and the rest a metre aft; plan-the-rest §7e.)
     put(7, 191.65, "arcade-sunset", 72)
     put(7, 187.0, "arcade-space")
-    put(7, 187.95, "arcade-claw")
+    # (The claw machine is its own picture since 2026-12-09: `CLAW_MACHINES` in tools/population.py, src/world/claw.js.)
     put(7, 190.9, "arcade-race")
     # The Stardust Lounge's balcony: rows of red seats down to the railing over the stage.
     decor("balcony-doorway", "doorway", exact_x(202), exact_x(202), deck=7, text="Stardust Lounge Balcony")

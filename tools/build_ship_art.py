@@ -252,7 +252,7 @@ for _n in ("easel-whale", "easel-captain", "easel-sunset", "easel-cat"):
     PIECES[_n] = (_n, 0, None, {})
     OWN.add(_n)
 # (The Arcade's, made over, the user, 2026-12-07: already washed, toward its own wall: tools/build_arcade.py.)
-for _n in ("arcade-space", "arcade-race", "arcade-claw", "arcade-sunset"):
+for _n in ("arcade-space", "arcade-race", "arcade-sunset"):
     PIECES[_n] = (_n, 0, None, {})
     OWN.add(_n)
 PIECES["roulette"] = ("casino-drawn", 0, None, {})

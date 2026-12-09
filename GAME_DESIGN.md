@@ -1518,8 +1518,8 @@ four kinds** (Bumbot's eight, four more books, four of hers, four of her husband
 from its first find. Region 1's first four: Bumbot's ball (his rattle ball; deck 4: three fetches for the dog on
 a lead, and its owner hands it over), his ball of wool (deck 5, the knitting lady's basket), his
 feather on a stick (his own toy from the user's photo; since 2026-12-09 on Entourage's air hockey table on deck 7, mirrored, its handle
-along the top and its cord and feathers hanging off the forward end, in his car's place: the user's; the car goes into the Arcade's
-claw machine; it had been on deck 4's shelf at the top of a climb, taken from up there), and
+along the top and its cord and feathers hanging off the forward end, in his car's place: the user's; the car is the prize of the Arcade's
+claw machine, a mini game on its close-up, src/world/claw.js; it had been on deck 4's shelf at the top of a climb, taken from up there), and
 her little flag of Ukraine (deck 5, among the port flags on the Shore excursions desk). Someone thrown
 a tangerine eats it from the hand, bite by bite (`people.eat()`). Data: `KEEPS`, `ROLLERS`,
 `DOGS`, `SKIMMERS`, `BREAKFASTS`, `CLIMB`, `KNITTER`, `DESK_FLAGS` and the `keep_*` lines of
