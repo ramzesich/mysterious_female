@@ -5821,6 +5821,25 @@ def scenario_region5__conga(b):
     backs = js(b, f"{C}.kids.every((k, i) => k.frame.name === {C}.meta['conga_' + ['bowtie', 'yellow', 'dungarees'][i]].back)")
     ok &= check(backs, "their backs turned while they share")
     ok &= check(wait_js(b, f"{C}.state === 'dance'", 5), "then they dance on")
+    # In her dash she passes through them (people-rules 29; the user, 2026-12-09: "We just pass them"): head-on, the
+    # leader does not turn for her, she is neither held nor taken into the line, and comes out past the tail.
+    b.open("?reset&play&at=party8&cards=all&tangerines=infinite")
+    b.eval(f"{S}.scareContact = () => false")
+    b.teleport(exact_x(53.5), D8, "inside"); wait(0.3)
+    ok &= check(line_until(f"s.dir < 0 && !s.turn && s.x > {exact_x(58.5)} && s.x < {exact_x(60)}"), "the line heads forward, at her")
+    b.key("right", True); wait(0.1)
+    b.tap("d")
+    met = False
+    t0 = now()
+    while now() - t0 < 1.4:
+        st = js(b, f"{C}.state_()")
+        met |= bool(js(b, f"{C}.she")) or (st["turn"] and st["dir"] < 0 and abs(b.state()["x"] - st["x"]) < 60)
+        wait(0.02)
+    b.key("right", False)
+    st = js(b, f"{C}.state_()")
+    ok &= check(not met and b.state()["x"] > js(b, f"{C}.at(36)[0]") + 10 and js(b, f"{S}.mode") == "play",
+                "her dash passes straight through them: no turn for her, not held, not in the line",
+                (b.state()["x"], js(b, f"{C}.at(36)[0]"), st))
     # After the catch: gone.
     b.open("?reset&play&at=party8&did=catch")
     wait(0.5)

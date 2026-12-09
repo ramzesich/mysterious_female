@@ -8737,6 +8737,13 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Tests: the new `region5.choir`; boot, region5, highlight, sound pass (the sound check's list of calls that are not
   effects gained `loop`, `preload`, `looping`). The rest not run.
 
+## 2026-12-09: the conga line and her dash (branch `fill-ship`)
+
+- People-rules 30 asked of the conga line (built before the rule): "We just pass them". In her dash the leader does not
+  turn short of her, she is neither held at a kid's side nor taken into the tail (`s.lungeSafe()` in `src/world/conga.js`).
+- Tests: `region5.conga` gained the case (head-on, her dash comes out past the tail, no turn for her, not held, not in
+  the line); it passes. The rest not run.
+
 ## 2026-12-09: the dash and everything placed (the Refinement session)
 
 - The user's task: "thoroughly analyzing all the currently placed NPC's and obstacles, and how dash affects/interacts with

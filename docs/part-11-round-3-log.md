@@ -2956,3 +2956,8 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   sunset picture, where she stood facing it in the screenshot.
 - **"Approved"** (2026-12-09). `region5.choir`; boot, region5, highlight, sound pass. Next on deck 8 as before: the lady
   with the bags, 79's washing line, 72, 62.
+
+### 52's dash (2026-12-09)
+
+- People-rules 30 asked of the conga line: **"We just pass them."** In her dash: no turn for her, not held, not taken in.
+  `region5.conga` has the case; it passes.
