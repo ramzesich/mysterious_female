@@ -8706,3 +8706,12 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 
 - The user played deck 7 through again after its eight fixes, the claw machine, the flats and deck 4's picture: "Deck 7 is approved
   and closed." Next: step 4, rows 51 and 52.
+
+## 2026-12-09: deck 8, row 52, the conga line (branch `fill-ship`)
+
+- Decks 3 to 7 closed (the user); deck by deck from here, each closed as the user plays it. Deck 8: 52, 79's washing line,
+  72, 62, and the lady with the bags through the six checks.
+- 52 made over from a moving wall that only held her: she is swept into the line (JQ), a nuisance with no checkpoint;
+  three new party guests (JM, JR), one height (the user: so that she would not bend); the snake at each end (JV); head-on
+  the line turns short of her and walks away her way (the user's own correction of my wording). Her step made again after
+  "awful": her lean over her character's walk. Approved; `region5.conga`; `boot`, `region5` pass; overlaps 0.

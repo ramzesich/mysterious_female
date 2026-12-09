@@ -2936,3 +2936,7 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   engine's walk from the waist down (`assets/source/her/conga/compose_walk.py`); paced by her planted foot (11 frames a
   second at 29 px/s); her place behind the tail widened to 20 px (at 14 she covered the little one's back). Recorded in
   the game: `deck8/conga-her-game.gif`.
+- **"Approved"** (2026-12-09). The case `region5.conga` (from behind, head-on: the turn begins 30 px or more short of her,
+  the tangerine shared with their backs turned, gone after the catch); `boot` and `region5` pass; `tools/check_overlaps.py`:
+  0. **52 done.** Next on deck 8, in the order she walks it: 79's washing line (a balcony at 95 m), then the lady with the
+  bags (the atrium, 84.2 to 90.4 m, the six checks), 72 (the carpet fitter's roll, 96 to 101 m), 62 (the flamingo man).

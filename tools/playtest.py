@@ -5765,6 +5765,69 @@ def scenario_region5__balloons(b):
     return ok
 
 
+def scenario_region5__conga(b):
+    """Deck 8 forward's conga line (row 52, the user, 2026-12-09): three kids dance to and fro along 56.8 to 64.5 m. Walking
+    into the last kid from behind she takes its shoulders and goes with the line (held, scripted) to the stretch's end, lets
+    go with a dizzy shake and is hers again. Head-on the leader snakes round short of her and the line walks away her way;
+    she takes the tail and is carried on. A tangerine at the leader: the three share it, their backs turned. Gone with the
+    catch."""
+    S = "window.__ship"
+    C = f"{S}.world.movers.find(m => m.constructor.name === 'Conga')"
+    b.open("?reset&play&at=party8")
+    b.eval(f"{S}.scareContact = () => false")
+    ok = check(js(b, f"{C}.kids.length") == 3 and js(b, f"{C}.kids.every(k => k.visible)"), "three kids dance in the corridor")
+
+    def line_until(cond, limit=30):
+        t0 = now()
+        while now() - t0 < limit:
+            if js(b, f"(c => {{ const s = c.state_(); return {cond}; }})({C})"):
+                return True
+            wait(0.1)
+        return False
+
+    def ride(label):
+        r = wait_js(b, f"{C}.she === 'on' && {S}.mode === 'scripted'", 6)
+        r = check(r, f"{label}: she takes the last kid's shoulders and goes with the line", js(b, f"{C}.state_()"))
+        r &= check(wait_js(b, f"{C}.she === 'shake'", 12), f"{label}: at the stretch's end she lets go, a dizzy shake")
+        r &= check(wait_js(b, f"{C}.she === null && {S}.mode === 'play'", 4), f"{label}: then she is hers again")
+        return r
+    # From behind: the line heading forward, she walks into its tail.
+    b.teleport(exact_x(67.0), D8, "inside"); wait(0.3)
+    ok &= check(line_until(f"s.dir < 0 && !s.turn && s.x > {exact_x(62)} && s.x < {exact_x(63.5)}"), "the line heads forward")
+    b.key("left", True)
+    ok &= ride("from behind")
+    b.key("left", False)
+    # Head-on: the line coming aft at her.
+    b.teleport(exact_x(67.0), D8, "inside"); wait(0.3)
+    ok &= check(line_until(f"s.dir > 0 && !s.turn && s.x < {exact_x(58.5)}"), "the line heads aft")
+    b.key("left", True)
+    # (Where the leader begins his turn: she runs on into the turning kids and is held at their side, as designed.)
+    began = None
+    t0 = now()
+    while now() - t0 < 8 and not js(b, f"{C}.she"):
+        st = js(b, f"{C}.state_()")
+        if st["turn"] and st["dir"] > 0 and began is None:
+            began = b.state()["x"] - st["x"]
+        wait(0.02)
+    ok &= check(began is not None and began >= 30, "head-on the leader begins his turn short of her", began)
+    ok &= ride("head-on")
+    b.key("left", False)
+    # A tangerine at the leader's feet: the line stops and the three share it, backs to us.
+    wait(4.5)
+    ok &= check(line_until("s.state === 'dance' && !s.turn && !s.she"), "dancing again")
+    lx = js(b, f"{C}.x")
+    b.eval(f"{S}.loose.throw({lx}, {D8} - 30, 0, 0, false)")
+    ok &= check(wait_js(b, f"{C}.state === 'share'", 3), "the leader catches a tangerine: they stop and share it")
+    backs = js(b, f"{C}.kids.every((k, i) => k.frame.name === {C}.meta['conga_' + ['bowtie', 'yellow', 'dungarees'][i]].back)")
+    ok &= check(backs, "their backs turned while they share")
+    ok &= check(wait_js(b, f"{C}.state === 'dance'", 5), "then they dance on")
+    # After the catch: gone.
+    b.open("?reset&play&at=party8&did=catch")
+    wait(0.5)
+    ok &= check(not js(b, f"{C}.kids.some(k => k.visible)"), "after the catch the conga line is gone")
+    return ok
+
+
 def scenario_region5(b):
     """Region 5 (docs/build-plan.md, step 5): deck 8 forward, a breather: out of the duct's grille,
     the party's door, the cabin with the sea in its window, her own cabin (a checkpoint, the fifth
