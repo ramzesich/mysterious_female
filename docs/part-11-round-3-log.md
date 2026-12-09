@@ -2883,3 +2883,15 @@ play-test and verify them." Deck 8 first, its four rows in the order she walks i
 62 (the man with the inflatable flamingo, 152 to 157.3 m); the lady with the bags (the atrium, 84.2 to 90.4 m) through the
 six checks with them. Their shots: `docs/part-11-round-3/deck8/deck8-sheet.png`. Row 52's first question (who the three
 kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) asked, not yet answered. Next free letter: JM.
+
+### 52: the conga line (2026-12-09)
+
+- The place shown (`deck8/conga-location.png`; link `?play&at=party8`, walked: 67.5 m, forward 3 m to the stretch).
+- Who the kids are, as a rough on the corridor (`deck8/conga-options.png`): JM three new guests, JN the birthday girl
+  leading two new kids, JO the Splash runners and one new kid. **Not answered yet.**
+- The user asked what the kids do, the mechanic and the gag. The plan's row was only a moving wall that holds her (a
+  60 px line against her hop's 61 px at 42 px up; walkers stop 40 px short of her and turn: the line would stall at her).
+  Offered JP (the wall made fair: a stamp at each end, her window to hop) and JQ (she is swept in as the fourth dancer,
+  hands on the last kid's shoulders, carried to the line's far end and let go past it with a dizzy shake; a nuisance as the
+  tarp, no checkpoint, no word; a hop at the turn avoids it; the tangerine: the leader catches it, the line stops, the three
+  share it backs turned). **The user: "Let's try JQ".**
