@@ -11,3 +11,15 @@ style (`style_character_id` 46e5e7a8, `splash_runner`), 64 px, side view, 10 gen
 | `dungarees` | `b6d21f67-1d03-4d82-b1e5-58e54aa3dd75` | boy, 5, denim dungarees, red t-shirt, blue-striped hat | 0.60 (37 px) |
 
 `<name>/Idle/rotations/` as downloaded. Clips: to come.
+
+## The conga poses (`pose/`, edit_image_pro_flash of each east view, 5 generations each)
+
+| File | Job | What |
+|---|---|---|
+| `bowtie-1.png` | `3af7412c-7047-4531-98eb-9ac58595fd4f` | the leader: both arms raised, cheering |
+| `yellow-1.png` | `98565a46-26b7-4b8f-b07e-dc1ef62b35e7` | arms straight forward at shoulder height (her hand 22 px up in the game: the leader's shoulders) |
+| `dungarees-1.png` | `b1c65350-5412-474a-9383-dd8d5265881c` | unused: "as if on the shoulders of a child" drew a child in front of him |
+| `dungarees-2.png` | `fb4e2aad-6fda-44d7-b2ef-c7aa8ff0e647` | arm forward and a little up, alone (hand 20 px up: the girl's shoulders at 21) |
+
+Her stoop, to the little one's shoulders (18 px): `assets/source/her/conga/stoop-1.png`, job
+`dee608f1-0ee4-4b36-90bc-5d669c858a44`, from her built stand (`stand-84.png`, her sheet's frame 0), 5 generations.
