@@ -102,6 +102,11 @@ const IN_ROOM = {
     // user, 2026-12-02): its last stretch of handrail and its end post, by their shapes.
     sec_engraving: { key: 'room-lighting', box: [446, 90, 34, 37], full: false,
         keep: [[446, 92, 472, 96], [472, 90, 478, 126]] },
+    // The picture over her bed in her crew cabin (`pic_crewcabin`, the user, 2026-12-09), its frame and its nail
+    // (tools/draw_rooms.py's `bumbot_picture`, placed at 172, 46), washed with the room; by their shapes, so that the
+    // wallpaper's dots round it stay as they are.
+    pic_crewcabin: { key: 'room-crewcabin', box: [171, 42, 54, 33], full: false,
+        keep: [[172, 46, 223, 73], [197, 43, 198, 45]] },
 };
 
 // A copy cut as its picture is (a door's leaf drawn in front of her as she steps out of it is the door's picture

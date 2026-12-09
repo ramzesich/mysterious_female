@@ -943,7 +943,7 @@ QUIRKS = {
     # The cat's portrait (not a secret): a second standing in front of it, or ↑ there: she looks at it, her back to us, scratches
     # her head, turns to us and shrugs, as at the Medical Center's eye chart (the user, 2026-12-07; it was a double-take). `here`:
     # where she stands; `moved`, `cool`: again as soon as she has moved.
-    "quirk_cat_look": (7, 140.0, "still:1", None, 0, dict(reach=26, gag="chart", up=True, here=True, moved=True, cool=0)),
+    "sec_cat_look": (7, 140.0, "still:1", None, 0, dict(reach=26, gag="chart", up=True, here=True, moved=True, cool=0)),
     # The Photo Gallery's cat photo (the secrets' refinement 21, the user, 2026-12-06): Bumbot sitting on a deck, in the
     # upper row of its last column, 158.8 m (`dy` px up, its foot; the user moved it there from 157.4 m, out of the browsers'
     # reach: `haz_gallery`). Standing under it a second (within a photo's width, `reach`), or ↑
@@ -1122,7 +1122,12 @@ PICTURES = {"pic_lifeboat": ("lifeboat", 336, 32),
             # (`photo-pic_plaque`, assets/ship/photos/pic_plaque.png). Since 2026-12-06 the picture is the user's watercolour
             # of a reader ("It is not a certificate, as I planned"; BO, assets/source/photos/plaque/), and the wall's piece in
             # the certificate's place is it small in a gold frame (`plaque-reader`, BT, at the wall's 20%).
-            "pic_plaque": (7, 84.03, 44, {"piece": True})}
+            "pic_plaque": (7, 84.03, 44, {"piece": True}),
+            # Her crew cabin, over her bed (the user, 2026-12-09: "This we're turning into a picture as well. Not a secret"):
+            # its small picture of Bumbot by the fruit bowl is the room's own (tools/draw_rooms.py's `bumbot_picture`,
+            # `inroom`: pulsed by `IN_ROOM.pic_crewcabin` in src/highlight.js); E opens the photo it came from, blurred
+            # round him and the bowl and redrawn (assets/source/photos/crewcabin/). x: the frame's middle, 198.
+            "pic_crewcabin": ("crewcabin", 198, 68, {"inroom": True})}
 # The lighting catwalk's engraving (secret 22, above): as a picture is, E opens its close-up, but it is no picture (its own
 # kind, `engraving`, built and played by the pictures' code).
 ENGRAVING = {"sec_engraving": ("lighting", 459, 0, {"view": "engraving-fsb", "inroom": True})}

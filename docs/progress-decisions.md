@@ -8631,7 +8631,7 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   left, the soles ragged: the white dots were in the outline). The rule made again (`shoes`, `socked` in `tools/build_balconies.py`):
   her feet only, the outline whole, the dots inside it. In the crossing's clip the raised foot, plum and black, is pink (`feet_band`).
 - Left as it was: the top of her jump (`apex`) has her head's top cut flat.
-- Next, the user's: her original colours tried, without the palette.
+- Next, the user's: her original colours tried, without the palette. Dropped (the user, 2026-12-09: "We will not do original colors"): she stays on the palette.
 - Tests: boot, region1, 4, 5, 7, 8, mishaps, highlight pass.
 
 ## 2026-12-09: Bumbot's feather toy moved to Entourage's air hockey table (branch `fill-ship`)
@@ -8658,3 +8658,31 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   Refinement session's) is untouched; E plays it from 30 px either side of its middle (from its door too).
 - Art: 141 generations in all (the README in assets/source/arcade/claw/); `claw-shut-by-hand.png` is the user's Paint edit.
 - Tests: claw (new), boot, mishaps.vrgirl, highlight, lang, keeps, deck4 pass; overlaps 0.
+## 2026-12-09: the laundry chute a secret, the nineteenth (branch `refine`)
+
+- The user: "Let's turn the linen room chute into a secret. After the descent, when she pops up with a towel on her head, the
+  chime plays (only first time). Update all the relevant numbers, references, documentation". `sec_chute` in `SECRETS`
+  (src/config.js), found by `world.secretFound` in `outOfTheChute` (src/world/story.js) as she rises in the cart of towels; the
+  win screen counts nineteen. GAME_DESIGN.md §6.1.11 (row 27, "nineteen"), deck 9's region line, the chute's lines there, the win
+  screen's line; `docs/plan-secrets.md`, `docs/secrets-review.md`, `docs/population.md`, `CLAUDE.md`, plan-the-rest's row 94
+  ("one of the nineteen").
+- A link to try it needs `did=bb4,cart_linen`: until near-catch 4 the cart stands in front of the hatch.
+- Tests: `region4` checks it (not found before, one chime and recorded after the ride); boot, region4 pass. Approved.
+
+## 2026-12-09: the cat's portrait a secret, the twentieth; her crew cabin's picture a picture, the seventh (branch `refine`)
+
+- The user, of the pictures of Bumbot: "1. This turns into a secret. With the first-time chime, all the numbers, references,
+  documents, the usual stuff. 2. This stays a picture. Not a secret. 3. This we're turning into a picture as well. Not a secret."
+- 1, the Art Gallery's portrait (deck 7, 140 m): `quirk_cat_look` is `sec_cat_look` again, in `SECRETS`; its chime as she
+  shrugs (`eyeChart` in src/world/medical.js; the eye chart is none). GAME_DESIGN.md §6.1.11 row 4, "twenty", region 3's
+  line, off the not-secrets; plan-secrets, secrets-review, population, CLAUDE.md, plan-the-rest row 94. A link to it waits in
+  the doorway for the handlers to pass the easel (else they bump her back).
+- 2, the Sushi Bar's photo, stays a picture.
+- 3, her crew cabin's picture over her bed: `pic_crewcabin`, `inroom` (the room's own small picture, pulsing by its frame and
+  nail only: by the box the wallpaper's dots lit up), E opens the user's photo of him by the fruit bowl. "We should blur
+  everything but him and the bowl": too strong; "milder, and also even milder around the edges"; "It should start right at
+  the edges of them and slowly increase": C1 (2 px at the edges to 7 at 180 px, the background inpainted under them first).
+  C1 and the unblurred photo sent (the user's word); of six, "6" (Pro Flash from C1), "He lost half of his whiskers": two
+  more tries had none; drawn back by pixels, the user's C of two (`whiskers.py`). The unblurred tries are not kept.
+  28 generations. `assets/source/photos/crewcabin/README.md`.
+- Tests: boot, deck3, region3.portrait, highlight pass (the portrait's chime once; the cabin's picture pulses, opens, is recorded).

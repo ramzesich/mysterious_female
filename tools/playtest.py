@@ -3754,17 +3754,24 @@ def scenario_region3__portrait(b):
     M = f"{S}.world.movers.find(m => m.def?.id === 'haz_painting')"
     scratch = f"(s => s.mode === 'scripted' && s.player.texture.key === 'her' && s.cache.json.get('her-meta').anims['head-scratch'].includes(Number(s.player.frame.name)))({S})"
     b.open("?reset&play&at=gallery7")
-    x = b.eval(f"{S}.world.things.find(t => t.id === 'quirk_cat_look').x")
+    x = b.eval(f"{S}.world.things.find(t => t.id === 'sec_cat_look').x")
+    chimes = lambda: b.eval("window.__sfx.counts.secret || 0")
+    c0 = chimes()
     # (The handlers held at their forward end.)
     b.eval(f"(m => {{ m.x = m.def.x0; m.state = 'held'; }})({M})")
     b.teleport(x - 70, D7, "inside"); wait(0.2)
     hold_until(b, "right", lambda s: s["x"] >= x - 24, 3)
     ok = check(b.state()["mode"] == "play" and wait_js(b, scratch, 3), "a second still at the cat's portrait: her back to us, her hand at the back of her head", b.state())
     ok &= check(wait_js(b, f"{S}.mode === 'play' && {S}.player.anims.currentAnim?.key === 'her-shrug'", 5), "then turns to us and shrugs, free")
+    ok &= check("sec_cat_look" in save_list(b, "seen") and chimes() == c0 + 1, "a secret: the chime as she shrugs, recorded",
+                (save_list(b, "seen"), chimes() - c0))
     wait(4)
     ok &= check(b.state()["mode"] == "play", "standing on, not again", b.state())
     b.tap("up")
     ok &= check(wait_js(b, scratch, 2), "up: again", b.state())
+    ok &= check(wait_js(b, f"{S}.mode === 'play'", 6) and chimes() == c0 + 1, "the second look: no chime", chimes() - c0)
+    b.tap("up")
+    ok &= check(wait_js(b, scratch, 2), "up: once more", b.state())
     b.tap("left", 0.05)
     ok &= check(wait_js(b, f"{S}.mode === 'play'", 0.5), "a key ends it", b.state())
     # The handlers come up to her as she looks: it ends, and they are into her.
@@ -5507,12 +5514,17 @@ def scenario_region4(b):
     # The chute.
     b.teleport(js(b, f"{W}.data.linen.chuteX"), D9, "linen")
     wait(0.4)
+    chimes = b.eval("window.__sfx.counts.secret || 0")
+    ok &= check("sec_chute" not in save_list(b, "seen"), "the chute not yet found", save_list(b, "seen"))
     b.tap("e")
     ok &= check(wait_js(b, "window.__ship.route === 'chute'", 4), "E at the chute's hatch: she goes in, and the view drops down the hull")
     b.shot("region4-chute")
     ok &= check(wait_js(b, "window.__ship.route === 'laundry'", 4), "the laundry fades in round the outlet")
     ok &= check(wait_flag(b, "chute", 8) and route(b) == "laundry", "out of it into the cart of towels and out over its side: on deck 4", route(b))
     ok &= check(js(b, f"!!{W}.story.hat"), "a towel on her head")
+    ok &= check("sec_chute" in save_list(b, "seen") and b.eval("window.__sfx.counts.secret || 0") == chimes + 1,
+                "the chute is a secret: the chime as she pops up in the towels, recorded",
+                (save_list(b, "seen"), b.eval("window.__sfx.counts.secret || 0") - chimes))
     wait(0.5)
     ok &= check(js(b, f"!!{W}.story.hat"), "and it stays there while she stands")
     ok &= check(person(b, "riv_laundry")["on"], "the security officer in a towel, his uniform in the wash")
@@ -10465,6 +10477,16 @@ def scenario_highlight(b):
     ok &= check(bool(st) and st[0]["key"].startswith("door:") and b.eval(f"{H}.on.get('{st[0]['key']}').parts[0].o.texture.key") == "room-crewcabin"
                 and st[0]["parts"][0]["mode"] == "rest" and abs(st[0]["parts"][0]["k"] - 0.3) < 1e-6,
                 "inside her crew cabin: its door, in the room's picture, washed 30% like the room, pulses up", st)
+    # The picture over her bed (`pic_crewcabin`, 2026-12-09): drawn into the room's picture, it pulses there on its own.
+    px = b.eval(f"{S}.world.things.find(t => t.id === 'pic_crewcabin').x")
+    st = at(px, D3, route="crewcabin")
+    ok &= check(bool(st) and st[0]["key"] == "thing:pic_crewcabin",
+                "the picture over her bed in her crew cabin pulses", st)
+    ok &= check(b.eval(f"(c => c.width < 60)({H}.on.get('thing:pic_crewcabin').parts[0].over)"), "on its own: the frame, not the room")
+    b.tap("e"); wait(0.9)
+    ok &= check(b.eval(f"{S}.uiLayer.list.some(o => o.texture && o.texture.key.includes('pic_crewcabin'))"), "E: its photo in its gold frame over the screen")
+    b.tap("e"); wait(0.6)
+    ok &= check(b.state()["mode"] == "play" and "pic_crewcabin" in save_list(b, "seen"), "and closes on a key, recorded", b.state())
     # A muted piece (the Spinnaker's grand piano): its full twin while she is there, its muted one again once she has gone.
     x, y = thing("sec_piano")
     st = at(x - 10, y)

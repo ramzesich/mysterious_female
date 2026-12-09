@@ -901,6 +901,9 @@ export class Story {
         this.hatArmed = false;
         this.placeHat();
         await w.wait(CHUTE.lieMs);
+        // The chute is a secret (`sec_chute`; the user, 2026-12-09: "After the descent, when she pops up with a towel on
+        // her head, the chime plays (only first time)"): the chime as she pops up.
+        w.secretFound('sec_chute');
         await w.tween({ targets: her, y: floor - CHUTE.sink, duration: CHUTE.riseMs, ease: 'Back.easeOut' });
         // (Over the heap now: in front of the cart again, as she climbs out.)
         this.hat.setDepth(s.DEPTH.player + 0.06);
