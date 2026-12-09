@@ -1,0 +1,36 @@
+{
+  "group_id": "4a33b970-3e9f-4fb1-951a-8aa6b4f41fe2",
+  "states": [
+    {
+      "character": {
+        "id": "4f9470ef-843b-4501-bd4d-7f7ad99b3717",
+        "name": "Idle",
+        "prompt": "a girl about 7 years old at a birthday party, light brown hair in a bob with a yellow ribbon bow, a sunny yellow party dress with a white collar, white tights, yellow shoes, an orange-and-white striped paper cone party hat on her head, seen from the side",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-09T12:38:01.543083+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-09T12:40:01.958458"
+}

@@ -2895,3 +2895,7 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   hands on the last kid's shoulders, carried to the line's far end and let go past it with a dizzy shake; a nuisance as the
   tarp, no checkpoint, no word; a hop at the turn avoids it; the tangerine: the leader catches it, the line stops, the three
   share it backs turned). **The user: "Let's try JQ".**
+- Who: **JM** (three new party guests). Their look: **JR** (party best: a boy in a white shirt and red bow tie, a girl in
+  a yellow dress with a ribbon, a small boy in dungarees; green, orange, blue paper hats). Generated (30 generations,
+  `assets/source/people/conga-raw/README.md`), shown raw and in place beside her (0.70, 0.66, 0.60: 43, 41, 37 px with
+  hats); on the palette the boy's face mottled: **"Kept in their own colors, yes".**

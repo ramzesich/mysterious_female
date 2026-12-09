@@ -1,0 +1,36 @@
+{
+  "group_id": "36bf3d21-9f5d-4d3b-8ae1-30e954b6ea02",
+  "states": [
+    {
+      "character": {
+        "id": "766ed527-bd6b-4e11-a557-ddbae75ed06d",
+        "name": "Idle",
+        "prompt": "a boy about 8 years old at a birthday party, short neat brown hair, white short-sleeved shirt with a red bow tie, dark navy shorts, white socks, black shoes, a green-and-white striped paper cone party hat on his head, seen from the side",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-09T12:38:01.211149+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-09T12:40:01.190155"
+}

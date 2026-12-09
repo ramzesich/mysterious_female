@@ -1,0 +1,36 @@
+{
+  "group_id": "7de7332a-8707-4f4c-a16d-f01723718280",
+  "states": [
+    {
+      "character": {
+        "id": "b6d21f67-1d03-4d82-b1e5-58e54aa3dd75",
+        "name": "Idle",
+        "prompt": "a small boy about 5 years old at a birthday party, messy blond hair, light blue denim dungarees over a red t-shirt, red sneakers, a blue-and-white striped paper cone party hat on his head, seen from the side",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-09T12:38:01.806981+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-09T12:40:03.103425"
+}
