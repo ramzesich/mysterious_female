@@ -1315,6 +1315,10 @@ TARPS = {"haz_tarp_7": dict(at=138.6, rest=2.0)}
 # Deck 8 forward's conga line (row 52, the user, 2026-12-09: JQ, JM, JR, JV; src/world/conga.js): the stretch it dances
 # along (m), between the shut cabin door at 55.3 m and the shaft's drop at 66.2 m; gone with the catch.
 CONGAS = {"haz_conga_8": dict(deck=8, fore=56.8, aft=64.5)}
+# Deck 8 forward's choir door (the user, 2026-12-09; src/world/choir.js): the plain cabin door at 35.3 m, the first aft of
+# the sunset picture (the sticker door 4 m aft of it was taken first: "This is the wrong door"); notes come out of it, E
+# and she leans in to listen, a Chinese choir sings until she moves.
+CHOIRS = {"ear_choir": dict(deck=8, m=35.27)}
 # The crew's hammock at the boat walkway's forward end (row H; the user, 2026-12-06: CY, CW, DC, DE, DG): placed from the
 # recess's forward edge (`PROMENADE["span"][0]`), src/world/hammock.js, tools/build_hammock.py.
 HAMMOCKS = {"src_hammock_7": dict(edge=100)}

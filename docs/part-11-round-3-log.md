@@ -2940,3 +2940,19 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   the tangerine shared with their backs turned, gone after the catch); `boot` and `region5` pass; `tools/check_overlaps.py`:
   0. **52 done.** Next on deck 8, by the metre: the lady with the bags (the atrium, 84.2 to 90.4 m, the six checks), 79's
   washing line (a balcony at 95 m, outside), 72 (the carpet fitter's roll, 96 to 101 m), 62 (the flamingo man, 152 m).
+
+### The choir door (2026-12-09, deck 8 forward; the user's own addition)
+
+- The user, from a screenshot by a door on deck 8: "Notes coming from this door. If we stand by it and press E: she presses
+  her ear to the door; Chinese singing in chorus play" (their video, the stronger part, about the second half); "Any
+  movement works as usual, she just moves and the singing just stops playing."
+- The audio: the video (52 s) is quiet throughout (about -40 dB) and its last second a loud bump; by the voice's band the
+  strongest part is 23 to 38.5 s. Two takes (`assets/source/sound/choir/`, its README): A 23 to 38.5 s, B 23 to 49.5 s;
+  the game plays B.
+- The pose: JX (side-on, leaning in, of JW back to us, JX, JY three-quarter). The tries and what was wrong with each are in
+  `docs/progress-decisions.md`; the clip is `assets/source/her/listen/` (its README), the held frame the user's own Paint
+  edit. JZ/KA (the glass moved to her ear or kept) were dismissed; the glass was mine, and taken out.
+- The door: first the sticker door at 39.3 m, "This is the wrong door"; the plain one at 35.3 m, the first aft of the
+  sunset picture, where she stood facing it in the screenshot.
+- **"Approved"** (2026-12-09). `region5.choir`; boot, region5, highlight, sound pass. Next on deck 8 as before: the lady
+  with the bags, 79's washing line, 72, 62.

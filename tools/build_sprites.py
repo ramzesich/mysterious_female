@@ -128,6 +128,9 @@ HER = {
         # its lowest pixel.)
         "conga": [(f"conga/walk/{i}.png", "feet") for i in range(8)],
         "conga-shake": [(f"conga/shake-1/{i:02d}.png", "feet") for i in range(1, 17)],
+        # Her ear at the choir's door (deck 8, 39.3 m; the user, 2026-12-09): she leans in, hands cupped at her face; the
+        # last frame the user's own (listen/cut.py), held while she listens.
+        "listen": [(f"listen/clip/{i}.png", "feet") for i in range(4)],
         # Climbing out of a hatch, from behind: hands on the rim at head, shoulder, then waist
         # height, a knee coming up. The game picks the frame by how far she has risen.
         "climb-out": [(f"climb-out/{i}.png", "keep") for i in range(3)],

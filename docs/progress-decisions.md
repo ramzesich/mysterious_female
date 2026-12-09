@@ -8716,6 +8716,27 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   the line turns short of her and walks away her way (the user's own correction of my wording). Her step made again after
   "awful": her lean over her character's walk. Approved; `region5.conga`; `boot`, `region5` pass; overlaps 0.
 
+## 2026-12-09: deck 8, the choir door (branch `fill-ship`)
+
+- The user's own addition, from a screenshot by a door on deck 8 forward: notes out of the door; E and she presses her ear
+  to it and Chinese choral singing plays (the user's video, `reference/videos/chinese_singers.mov`, the stronger second
+  half); any movement and she moves as usual, the singing stopped.
+- **The door:** I took the sticker door at 39.3 m first, the nearest with something on it; the user: "This is the wrong
+  door". In the screenshot she stood 44 px from the plain door at 35.3 m and faced it: that one. Lesson: the door she
+  stands at and faces, not the one that stands out.
+- **Her pose** (JX: side-on, leaning in): eight tries before the right one (53 generations): PixMiniMax toward an edited
+  end ("very bad"), her character by poses four times (a hand behind her head, at her jaw, hidden, at her ear: "she's
+  just holding her neck", kept as a fallback in `assets/source/her/listen-ear-4/`), four end poses as stills; the user
+  took 4, which I had made with a drinking glass to her ear: "What glass. I didn't ask for any glass. Remove the glass
+  and keep the rest". The glass taken out by an edit; the user touched the pose up in Paint (9 px; their file,
+  `poses2/4-noglass-by-hand.png`); PixMiniMax from her stand into it, its three moving frames and the user's pose held.
+- **The sound:** the game's first recording (every other sound is made in `src/sfx.js`): `sfx.loop`, `sfx.preload`,
+  through the master so that M mutes it; take B (23 to 49.5 s, the second half, as the user first asked; take A, 23 to
+  38.5 s, kept beside it). Its level (0.9) is the user's to judge.
+- Not asked, not added: no secret counted, no hint. She listens from either side of the door, facing it.
+- Tests: the new `region5.choir`; boot, region5, highlight, sound pass (the sound check's list of calls that are not
+  effects gained `loop`, `preload`, `looping`). The rest not run.
+
 ## 2026-12-09: the dash and everything placed (the Refinement session)
 
 - The user's task: "thoroughly analyzing all the currently placed NPC's and obstacles, and how dash affects/interacts with

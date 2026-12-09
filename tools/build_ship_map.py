@@ -1125,6 +1125,8 @@ def build_objects():
     add(point("promaft", "place", exact_x(205.7), floor_y(6), [prop("route", "promenade")]))
     # Deck 8 forward, 2.5 m forward of the party's balloons on the floor (part 11's item 14).
     add(point("party8", "place", exact_x(67.5), floor_y(8), [prop("route", "inside")]))
+    # (Deck 8 forward's choir door at 35.3 m, src/world/choir.js: 2.5 m forward of it, the door on the screen ahead.)
+    add(point("choir8", "place", exact_x(32.8), floor_y(8), [prop("route", "inside")]))
     # Deck 7, the Art Gallery's doorway: the painting carried to and fro aft of it (part 11's item 10).
     add(point("gallery7", "place", exact_x(131.0), floor_y(7), [prop("route", "inside")]))
     # (§4 2.1, 2026-11-19: a start by each thing to find that had none near it, for the user to judge

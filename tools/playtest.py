@@ -5828,6 +5828,45 @@ def scenario_region5__conga(b):
     return ok
 
 
+def scenario_region5__choir(b):
+    """Deck 8 forward's choir door (the user, 2026-12-09; src/world/choir.js): the plain cabin door at 35.3 m. Notes come out
+    of it while she is near; E and she leans in at its edge on her side, facing it (her `listen`, its last frame held), the
+    choir looped; any key of play and she is hers again, the key acting, the singing stopped."""
+    S = "window.__ship"
+    C = f"{S}.world.choirs[0]"
+    door = round(exact_x(35.27))
+    b.open("?reset&play&at=choir8")
+    b.eval(f"{S}.scareContact = () => false")
+    ok = check(js(b, f"{C}.doorX") == door, "the choir is the corridor's own cabin door at 35.3 m", js(b, f"{C}.doorX"))
+    n0 = js(b, f"{C}.n")
+    wait(2.0)
+    ok &= check(js(b, f"{C}.n") > n0, "notes come out of the door while she is near")
+    last = js(b, f"{S}.cache.json.get('her-meta').anims.listen.slice(-1)[0]")
+
+    def listens(side, label):
+        b.teleport(door + side * 12, D8, "inside"); wait(0.4)
+        b.tap("e")
+        r = check(wait_js(b, f"{C}.listening && {S}.player.frame.name === {last}", 3),
+                  f"{label}: E, she leans in and holds her listening pose", js(b, f"[{C}.listening, {S}.player.frame.name]"))
+        r &= check(js(b, f"Math.round({S}.player.x)") == door + side * 24 and js(b, f"{S}.player.flipX") == (side > 0),
+                   f"{label}: at the door's edge on her side, facing it", js(b, f"[{S}.player.x, {S}.player.flipX]"))
+        if js(b, "window.__sfx.running"):
+            r &= check(wait_js(b, "window.__sfx.looping.includes('assets/sound/choir.mp3')", 3), f"{label}: the choir sings")
+        wait(1.0)
+        r &= check(js(b, f"{C}.listening && {S}.mode === 'scripted'"), f"{label}: she listens on until a key")
+        return r
+    ok &= listens(-1, "from forward")
+    x0 = js(b, f"{S}.player.x")
+    b.key("left", True); wait(0.4); b.key("left", False)
+    ok &= check(not js(b, f"{C}.listening") and js(b, f"{S}.mode") == "play" and js(b, f"{S}.player.x") < x0 - 20,
+                "a move key: she walks off at once", js(b, f"[{S}.player.x, {S}.mode]"))
+    ok &= check(js(b, "window.__sfx.looping.length") == 0, "the singing stops with it")
+    ok &= listens(1, "from aft")
+    b.tap("space"); wait(0.1)
+    ok &= check(not js(b, f"{C}.listening") and js(b, f"{S}.player.body.velocity.y") < 0, "Space: she jumps, the listening over")
+    return ok
+
+
 def scenario_region5(b):
     """Region 5 (docs/build-plan.md, step 5): deck 8 forward, a breather: out of the duct's grille,
     the party's door, the cabin with the sea in its window, her own cabin (a checkpoint, the fifth
@@ -8651,7 +8690,7 @@ def scenario_sound(b):
     # Every effect the code names is one that exists.
     names = set(sum(b.eval(f"Object.values({S}.groups)"), []))
     api = {"at", "listen", "speaker", "ambience", "toggle", "unlock", "render", "counts", "log", "groups", "layers", "demos", "muted",
-           "enabled", "running", "hold"}
+           "enabled", "running", "hold", "loop", "preload", "looping"}   # (loop, preload: the recordings, src/world/choir.js)
     used = {}
     for path in (ROOT / "src").rglob("*.js"):
         if path.name == "sfx.js":

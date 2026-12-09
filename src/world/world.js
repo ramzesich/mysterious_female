@@ -34,6 +34,7 @@ import { CardSharp } from './cards.js';
 import { Entourage } from './entourage.js';
 import { Tarp } from './tarp.js';
 import { Conga } from './conga.js';
+import { Choir } from './choir.js';
 import { Dolly } from './dolly.js';
 import { Perfume } from './perfume.js';
 import { Hammock } from './hammock.js';
@@ -1658,6 +1659,14 @@ export class World {
             case 'conga':
                 this.movers.push(new Conga(this, e));
                 break;
+            case 'choir': {
+                // (Deck 8 forward's choir door, the user, 2026-12-09: src/world/choir.js.)
+                const c = new Choir(this, e);
+                this.movers.push(c);
+                this.choirs = [...(this.choirs ?? []), c];
+                this.things.push(c.thing);
+                break;
+            }
             case 'dolly':
                 this.movers.push(new Dolly(this, e));
                 break;
@@ -3353,6 +3362,8 @@ export class World {
             m.update(dt, time);
         }
         sfx.speaker(null);
+        // (Listening at the choir's door: any key of play gives her back, src/world/choir.js.)
+        for (const c of this.choirs ?? []) c.held(input);
         this.carryBox.update();
         this.story.update(dt, time, input);
         this.updateQuirks(time, input);
