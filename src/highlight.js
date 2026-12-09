@@ -94,6 +94,7 @@ const PIECES = {
     sec_jackpot: ['jackpot-pair', 'jackpot-reels', 'jackpot-lever'], sec_hottub: ['hot-tub-water', 'hot-tub'], sec_slide: 'kids-slide', sec_piano: 'grand-piano',
     sec_captain: 'door-cabin', sec_chess: 'chess-pawn', sec_peek_sea: 'peek-sea',
     sec_oddbook: 'bookcase', chair: 'reading-chair', hatch_pool: ['pool-hatch-shut', 'pool-hatch-back'],
+    ear_choir: 'door-cabin',   // (deck 8 forward's choir door, the user, 2026-12-09: the corridor's own cabin door)
     pic_plaque: 'plaque-reader',   // (deck 7's forward plaque wall, row 90: the line allowed by the user, 2026-12-05; the watercolour, 2026-12-06)
 };
 // Things drawn into a room's picture: the room's picture, a box [x, y, w, h] in it a px wider than the thing all
@@ -410,6 +411,9 @@ export class Highlight {
     figureLevel(p) {
         const c = p.washAt;
         if (c && Math.abs(c.x - p.x) < 48) return c;
+        // (A level of their own, `wash` on their line: deck 8's lady with the bags at 20%, the atrium's 35% too much on her,
+        // the user, 2026-12-09.)
+        if (p.washK !== undefined) return (p.washAt = { x: p.x, k: p.washK, wall: WALL });
         const s = this.s, L = this.levels;
         let k, wall = WALL;
         if (p.route !== 'inside' && p.route !== 'promenade') {

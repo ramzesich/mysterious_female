@@ -88,6 +88,20 @@ function audio() {
 }
 for (const e of ['keydown', 'pointerdown']) window.addEventListener(e, () => audio(), { passive: true });
 
+// Recorded sounds (the first: the choir behind deck 8's door, src/world/choir.js; every other sound is made here): each
+// fetched and decoded once, the first time it is asked for with the sound running.
+const recordings = {};
+const looping = new Set();
+function recording(url) {
+    const r = (recordings[url] ??= { buf: null, wait: null });
+    const a = audio();
+    if (a && !a.offline && !r.buf && !r.wait) {
+        r.wait = fetch(url).then(x => x.arrayBuffer()).then(b => a.ctx.decodeAudioData(b))
+            .then(buf => (r.buf = buf), () => { r.wait = null; return null; });
+    }
+    return r;
+}
+
 // (`held`: its voices are made `HOLD` s long and kept, for `stop()` to fade out and end: a handle is returned.)
 const HOLD = 30;
 const NONE = { stop() {} };
@@ -988,6 +1002,46 @@ export const sfx = {
         if (live) live.master.gain.setTargetAtTime(muted ? 0 : SOUND.volume, live.ctx.currentTime, 0.03);
         if (!muted) sfx.soundOn();
         return muted;
+    },
+    // A recording looped at her ear (through the master: M mutes it) until `stop()`, faded in over `fadeIn` s and out in
+    // 0.08 s. Not loaded yet, it starts once it is, unless stopped by then.
+    loop(url, gain = 1, fadeIn = 0.2) {
+        const r = recording(url);
+        let src = null, g = null, stopped = false;
+        const start = buf => {
+            const a = audio();
+            if (stopped || !buf || !a || a.offline) return;
+            const t = a.ctx.currentTime;
+            src = a.ctx.createBufferSource();
+            src.buffer = buf;
+            src.loop = true;
+            g = a.ctx.createGain();
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(gain, t + fadeIn);
+            src.connect(g).connect(a.master);
+            src.start(t);
+            looping.add(url);
+        };
+        if (r.buf) start(r.buf); else r.wait?.then(start);
+        return {
+            stop() {
+                stopped = true;
+                looping.delete(url);
+                if (!src) return;
+                const t = g.context.currentTime;
+                g.gain.cancelScheduledValues(t);
+                g.gain.setValueAtTime(g.gain.value, t);
+                g.gain.linearRampToValueAtTime(0, t + 0.08);
+                src.stop(t + 0.1);
+                src = null;
+            },
+        };
+    },
+    // (Fetched ahead, so that it is ready when asked for: as she nears the thing that plays it.)
+    preload: url => { recording(url); },
+    // (What recordings are playing now, for the tests.)
+    get looping() {
+        return [...looping];
     },
     counts,
     log,

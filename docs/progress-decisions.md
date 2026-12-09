@@ -8716,6 +8716,55 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   the line turns short of her and walks away her way (the user's own correction of my wording). Her step made again after
   "awful": her lean over her character's walk. Approved; `region5.conga`; `boot`, `region5` pass; overlaps 0.
 
+## 2026-12-09: deck 8, the choir door (branch `fill-ship`)
+
+- The user's own addition, from a screenshot by a door on deck 8 forward: notes out of the door; E and she presses her ear
+  to it and Chinese choral singing plays (the user's video, `reference/videos/chinese_singers.mov`, the stronger second
+  half); any movement and she moves as usual, the singing stopped.
+- **The door:** I took the sticker door at 39.3 m first, the nearest with something on it; the user: "This is the wrong
+  door". In the screenshot she stood 44 px from the plain door at 35.3 m and faced it: that one. Lesson: the door she
+  stands at and faces, not the one that stands out.
+- **Her pose** (JX: side-on, leaning in): eight tries before the right one (53 generations): PixMiniMax toward an edited
+  end ("very bad"), her character by poses four times (a hand behind her head, at her jaw, hidden, at her ear: "she's
+  just holding her neck", kept as a fallback in `assets/source/her/listen-ear-4/`), four end poses as stills; the user
+  took 4, which I had made with a drinking glass to her ear: "What glass. I didn't ask for any glass. Remove the glass
+  and keep the rest". The glass taken out by an edit; the user touched the pose up in Paint (9 px; their file,
+  `poses2/4-noglass-by-hand.png`); PixMiniMax from her stand into it, its three moving frames and the user's pose held.
+- **The sound:** the game's first recording (every other sound is made in `src/sfx.js`): `sfx.loop`, `sfx.preload`,
+  through the master so that M mutes it; take B (23 to 49.5 s, the second half, as the user first asked; take A, 23 to
+  38.5 s, kept beside it). Its level (0.9) is the user's to judge.
+- Not asked, not added: no secret counted, no hint. She listens from either side of the door, facing it.
+- Tests: the new `region5.choir`; boot, region5, highlight, sound pass (the sound check's list of calls that are not
+  effects gained `loop`, `preload`, `looping`). The rest not run.
+
+## 2026-12-09: the conga line and her dash (branch `fill-ship`)
+
+- People-rules 30 asked of the conga line (built before the rule): "We just pass them". In her dash the leader does not
+  turn short of her, she is neither held at a kid's side nor taken into the tail (`s.lungeSafe()` in `src/world/conga.js`).
+- Tests: `region5.conga` gained the case (head-on, her dash comes out past the tail, no turn for her, not held, not in
+  the line); it passes. The rest not run.
+
+## 2026-12-09: the choir without the chuckle (branch `fill-ship`)
+
+- The user: at take B's end they could hear themselves chuckling as they filmed. By its spectrum (I cannot hear): the
+  choir's held note ends at about 46.0 s of the video; at 46.5 to 47.0 s a breathy burst, at 47.2 s a low thump, from
+  48.4 s breath again, where B faded out. Take C, 23.0 to 46.3 s (23.3 s), ends at the phrase's end with a 1.0 s fade:
+  the game's now (`assets/source/sound/choir/README.md`). Approved.
+
+## 2026-12-09: deck 8, the lady with the bags (branch `fill-ship`)
+
+- The six checks in the running game first (`docs/part-11-round-3/deck8_bags_checks.py`; numbers in
+  `docs/part-11-round-3-log.md`); the user: KB, a walker in her lane who bounces her.
+- **A tangerine bounces off her into her red bag** (the user's own design over the options asked): in its flight (0.45 s)
+  she is still in her way; once it is in the bag she is passable and washed 20% while she sets the bags down, looks,
+  searches the red bag, looks and picks them up (6.8 s), then walks on. Her dash: the lines' own.
+- **Her art** (23 generations): an edited end pose, its bags' colours and glasses mended, a speck taken out; the bags down
+  and the search by PixMiniMax pinned to it; the look by rule (the generated looks all gave her another, older face with
+  reading glasses); her stand's chest mended. Every frame set by her back heel (the end pose stood 5 px back).
+- **A person's own wash** (`wash` on a line, read first by `figureLevel` in `src/highlight.js`): hers 20%, the atrium's
+  35% "too much" by the user's word. Nobody else has one.
+- Tests: `region5.bags` new; highlight's line for her changed; boot, region5, highlight, sound pass.
+
 ## 2026-12-09: the dash and everything placed (the Refinement session)
 
 - The user's task: "thoroughly analyzing all the currently placed NPC's and obstacles, and how dash affects/interacts with

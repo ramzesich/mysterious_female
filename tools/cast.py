@@ -213,7 +213,8 @@ CAST = {
             {"scale": 0.76, "canvas": True}),
     "bedmaker": ("76a0ee8f-2daf-428c-8a0f-c83445dfbd73", {"make": 4}, {}),     # (8 read frantic: the user, 2026-11-20)
     "domeman": ("7a956cd3-6357-4fa6-a319-020144870524", {"idle": 4}, {}),
-    "bagslady": ("1528b5cf-4225-4d4b-85f8-e6f67ed664df", {"walk": 8}, {}),
+    # (Her bags set down, a look, her hand in the red bag: assets/source/people/bagslady-raw/look/clips.py, 2026-12-09.)
+    "bagslady": ("1528b5cf-4225-4d4b-85f8-e6f67ed664df", {"walk": 8, "bagsdown": 10, "bagslook": 6, "bagssearch": 8}, {}),
     "planman": ("3bccf530-3e86-4a11-b6de-c7a049b9572c", {}, {}),
     # The security officer waiting for his uniform in the laundry (after the stage's flour).
     "rival_towel": ("1f2d9528-cb0b-4cd0-9fdd-ae8665ef179e", {}, {"scale": 0.8}),

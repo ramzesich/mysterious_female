@@ -618,7 +618,6 @@ PEOPLE = {
     "npc_groom": dict(at=(9, 135.75), who="groom", face=-1, idle="idle", until="flag:photo"),
     "amb_bedmaker": dict(at=("makeup10", 166), who="bedmaker", face=1, idle="make"),
     "amb_planman": dict(at=(9, 104.7), who="planman", face=-1, layer="back"),
-    "amb_bagslady": dict(at=(8, 86), who="bagslady", face=1, walk=(84.2, 90.4, 0.7), end_ms=1800, layer="back"),
     "amb_domeman": dict(at=(10, 86.6), who="domeman", face=1, idle="idle", layer="back"),
     "riv_laundry": dict(at=("laundry", 124), who="rival_towel", face=1, after="region:4", until="region:6"),
     # Region 5 (deck 8 forward, "calm, hers"): the birthday girl at the door with the balloons.
@@ -1315,6 +1314,10 @@ TARPS = {"haz_tarp_7": dict(at=138.6, rest=2.0)}
 # Deck 8 forward's conga line (row 52, the user, 2026-12-09: JQ, JM, JR, JV; src/world/conga.js): the stretch it dances
 # along (m), between the shut cabin door at 55.3 m and the shaft's drop at 66.2 m; gone with the catch.
 CONGAS = {"haz_conga_8": dict(deck=8, fore=56.8, aft=64.5)}
+# Deck 8 forward's choir door (the user, 2026-12-09; src/world/choir.js): the plain cabin door at 35.3 m, the first aft of
+# the sunset picture (the sticker door 4 m aft of it was taken first: "This is the wrong door"); notes come out of it, E
+# and she leans in to listen, a Chinese choir sings until she moves.
+CHOIRS = {"ear_choir": dict(deck=8, m=35.27)}
 # The crew's hammock at the boat walkway's forward end (row H; the user, 2026-12-06: CY, CW, DC, DE, DG): placed from the
 # recess's forward edge (`PROMENADE["span"][0]`), src/world/hammock.js, tools/build_hammock.py.
 HAMMOCKS = {"src_hammock_7": dict(edge=100)}
@@ -1554,6 +1557,15 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # (`over`, `reach`: the two one hop, as Restaurant Reservations' pair: the user, "24 px apart, one hop".)
           "haz_walkers_6": (6, 194.5, 203.5, 0.9, ["walkher", "walkhim"], {"pair": 24, "hold": 800, "bounce": True, "dy": -1,
                                                                            "route": "promenade", "over": 30, "reach": 4}),
+          # Deck 8's lady with the bags in the atrium's gallery (plan-the-rest §7f, the six checks: docs/part-11-round-3/
+          # deck8_bags_checks.py; the user, 2026-12-09, KB: "a walker in her lane"): to and fro over 84.2 to 90.4 m at 0.7 m/s,
+          # 1.8 s at each end, as she walked in the background before; she bounces her (10f). A tangerine bounces off her into
+          # her red bag: she sets the bags down, looks into them, searches the red one, picks them up and walks on, passable
+          # meanwhile (`fed: 'bag'`, `BAGS` in src/config.js; her clips: assets/source/people/bagslady-raw/look/). Her dash: the
+          # lines' own (the user: "A dash passes her in a regular way"). Out of her way she is washed 20%, not the atrium's 35%
+          # (`wash`; the user: "Let her fade to 20%").
+          "haz_bagslady_8": (8, 84.2, 90.4, 0.7, ["bagslady"], {"pair": 24, "hold": 1800, "bounce": True, "dy": -1, "fed": "bag",
+                                                               "wash": 0.2}),
           # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the couple who stood at the forward plaque wall walk the aft
           # one (tools/build_ship_map.py: its plaque columns at 97.75 + 0.68 n), each a half of it, he the aft two columns,
           # she the forward two, at 0.3 m/s, standing 3 s at each plaque with their back to us, out of her way; walking,

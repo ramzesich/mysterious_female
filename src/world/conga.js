@@ -114,7 +114,8 @@ export class Conga {
         }
         // Standing or walking in his way on the floor, ahead of the leader: he turns 40 px short of her.
         const onFloor = this.here() && Math.abs(p.body.bottom - d.y) < 3;
-        const ahead = !this.she && onFloor && !this.turn && this.dir * (p.x - this.x) > 0 && Math.abs(p.x - this.x) < C.short;
+        // (In her dash she passes through them, people-rules 29; the user, 2026-12-09: "We just pass them". No turn for her.)
+        const ahead = !this.she && onFloor && !this.turn && !s.lungeSafe?.() && this.dir * (p.x - this.x) > 0 && Math.abs(p.x - this.x) < C.short;
         this.t += dt;
         this.carry += C.speed * dt;
         while (this.carry >= 1) {
@@ -150,6 +151,8 @@ export class Conga {
         }
         if (s.mode !== 'play' || !this.here() || time < this.freeUntil) return;
         if (p.body.bottom < d.y - C.over) return;          // (over their heads)
+        // (In her dash she passes through them: neither taken into the line nor held; the user, 2026-12-09: "We just pass them".)
+        if (s.lungeSafe?.()) return;
         const tail = this.at(2 * C.gap), [tx, tdir, , tth] = tail;
         const gap = (tx - p.x) * tdir, vx = p.body.velocity.x;
         // Walking into the last kid from behind, on her feet, with nothing in her hands: she takes its shoulders.
