@@ -1371,11 +1371,12 @@ export const COCKTAILS = {
     scratchFps: 10, scratchFrom: 4,
 };
 // Deck 8 forward's conga line (row 52, 2026-12-09; src/world/conga.js): px a second along the floor (0.6 m/s), px apart on
-// the leader's trail, her place behind the tail (her hands 8 px ahead of her middle, the little one's back 6 px behind his),
-// a turn's half circle (px), the kids' step (8 frames a bar), her step (12 frames, two bars) and shake (frames a second);
+// the leader's trail, her place behind the tail (her hands 14 px ahead of her middle, the little one's back 6 px behind his),
+// a turn's half circle (px), the kids' step (8 frames a bar), her step (8 frames, two steps: her planted foot slides 2.5 px
+// a frame, so 11 a second keeps it on the floor at 29 px/s) and shake (frames a second);
 // the leader turns `short` px short of her; over `over` px her feet are over their heads; held `reach` px from a kid's
 // middle past half her body; `grace` ms after she lets go with no hold; a tangerine shared `share` ms.
-export const CONGA = { speed: 29, gap: 18, herGap: 14, rad: 8, fps: 8, herFps: 6, shakeFps: 10, short: 40, over: 44, reach: 8,
+export const CONGA = { speed: 29, gap: 18, herGap: 20, rad: 8, fps: 8, herFps: 11, shakeFps: 10, short: 40, over: 44, reach: 8,
                        grace: 4000, share: 3000 };
 export const TARP = { fps: 10, flutters: 2, out: [5, 24], gagFps: 12, front: 17, hit: 3, lands: 9, stack: [102, 250, 44], lull: 0.3, full: 7, near: 900 };
 

@@ -121,12 +121,12 @@ HER = {
         "call": [(f"call/call/{i}.png", "feet") for i in range(9)],
         "call-loop": [(f"call/call-loop/{i}.png", "feet") for i in range(8)],
         "call-up": [(f"call/call-up/{i}.png", "feet") for i in range(9)],
-        # (Deck 8 forward's conga line, row 52, 2026-12-09: her conga step, two bars, right left right and a kick with the
-        # left, left right left and a kick with the right (skeleton-v3 by poses, `conga-step2`, assets/source/her/conga/README.md;
-        # the user: "Remake her steps from the beginning. They should work seamlessly"); her dizzy shake as the line lets her
+        # (Deck 8 forward's conga line, row 52, 2026-12-09: her conga step, her approved lean from the waist up over her
+        # character's own walk (skeleton-v3's `walk` move, the legs alternating), assets/source/her/conga/compose_walk.py
+        # (the user, of the clips before it: "Her steps look awful. Regenerate from scratch"); her dizzy shake as the line lets her
         # go (PixMiniMax from her conga lean to her stand, `conga/shake-1`, its first frame the lean left out). Each frame on
         # its lowest pixel.)
-        "conga": [(f"conga-step2/{i}.png", "feet") for i in range(12)],
+        "conga": [(f"conga/walk/{i}.png", "feet") for i in range(8)],
         "conga-shake": [(f"conga/shake-1/{i:02d}.png", "feet") for i in range(1, 17)],
         # Climbing out of a hatch, from behind: hands on the rim at head, shoulder, then waist
         # height, a knee coming up. The game picks the frame by how far she has risen.

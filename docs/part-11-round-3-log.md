@@ -2928,3 +2928,11 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   `conga_*`, her `conga` and `conga-shake`; `tools/build_people.py`'s `own_colours` now shrinks too, its palette left out):
   recorded headless from `?play&at=party8` both ways (`deck8/conga-game1-sel.png` from behind, `conga-game2-sel.png`
   head-on). Found and mended in the recording: both lanes behind her, as the animatic had her in front of the fold.
+- Played: **"Her steps look awful. Regenerate from scratch. Please do that carefully, learning from mistakes."** What had gone
+  wrong: PixMiniMax strides and kicks with the near leg only, whatever the wording (three more tries measured: the near
+  leg's lit side forward in every stride); a colour swap to fake the other leg was worse; poses written by hand came out
+  stiff and small with bent arms. The engine's laid-out `walk` move alternates the legs but bends her arms at 90 degrees
+  (hands 36 px up, at the kids' ears). Made of the two parts that were right: the approved lean from the waist up, the
+  engine's walk from the waist down (`assets/source/her/conga/compose_walk.py`); paced by her planted foot (11 frames a
+  second at 29 px/s); her place behind the tail widened to 20 px (at 14 she covered the little one's back). Recorded in
+  the game: `deck8/conga-her-game.gif`.
