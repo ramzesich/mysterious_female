@@ -2913,3 +2913,8 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   head-on the leader turns 40 px short of her, she is held standing while the three turn, steps up to the tail (60 px/s)
   and takes hold 24 px behind it; she lets go as the tail begins the far end's turn, a dizzy shake, and goes on.
   Next: the clips (the kids' conga step and turn, her conga step stooped to the little one's shoulders, her shake).
+- The poses (`assets/source/people/conga-raw/README.md`): the leader cheering, the others' arms forward; her stoop to the
+  little one's 18 px shoulders. **The user: "No, let's make the kids a bit taller, so that she wouldn't have to bend like
+  this. Or, we could just make all three of them the same height."** Drawn raw the three are the same height; shown at one
+  scale, 0.74 (47 px with hats, shoulders about 25 px, heads about hers) and 0.80 (51 px, heads bigger than hers): **0.74,
+  "Yes".** Her pose made again: nearly upright, a slight lean, hands forward and down at the tail's shoulders.
