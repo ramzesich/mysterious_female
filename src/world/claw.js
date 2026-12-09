@@ -11,8 +11,10 @@
 // "Only the toy car could be dropped in the drop box"). The car falls behind the box's front pane and down through its
 // bottom band; the screen closes and the car's own close-up shows, as any find (IV). The machine stays playable, the car gone.
 // The screen is one canvas drawn each frame (tools/build_claw.py's pieces, `claw` json), at 2 of the game's px to one of its own.
-// In the world the machine is its own picture, washed as the Arcade's machines, pulsing by its full twin where E would play
-// it (the highlight's own target, `thing:<id>`; src/highlight.js itself is not touched).
+// In the world the machine is its own picture in its full colours; the highlight washes it at rest as the Arcade's
+// machines are (`CLAW.wash`, tools/build_claw.py's wash: 24% toward the room's night blue) and pulses it where E would
+// play it, as deep as its own colours need (src/highlight.js `restBooks`, `even`; the user, 2026-12-09: "it comes under
+// the evened rule too". Until then it pulsed by itself, its washed picture to its full one).
 import { CLAW, VIEW } from '../config.js';
 import { sfx } from '../sfx.js';
 
@@ -26,35 +28,21 @@ export class ClawMachine {
         this.scene = s;
         this.def = def;
         this.L = s.cache.json.get('claw');
-        this.ok = !!this.L && s.textures.exists('claw-world') && s.textures.exists('claw-cabinet');
+        this.ok = !!this.L && s.textures.exists('claw-world-full') && s.textures.exists('claw-cabinet');
         if (!this.ok) return;
         const d = s.DEPTH.decor + 0.1;
-        this.pic = s.add.image(def.x, def.y, 'claw-world').setOrigin(0.5, 1).setDepth(d);
-        this.full = s.add.image(def.x, def.y, 'claw-world-full').setOrigin(0.5, 1).setDepth(d + 0.001).setAlpha(0);
-        world.add([this.pic, this.full]);
-        this.thing = { id: def.id, x: def.x, y: def.y, route: 'inside', reach: CLAW.reach, items: [], interact: () => this.open() };
+        this.pic = s.add.image(def.x, def.y, 'claw-world-full').setOrigin(0.5, 1).setDepth(d);
+        world.add([this.pic]);
+        this.thing = { id: def.id, x: def.x, y: def.y, route: 'inside', reach: CLAW.reach, items: [this.pic], rest: CLAW.wash, interact: () => this.open() };
         world.things.push(this.thing);
-        this.p = 0;
-        this.since = 0;
         this.screen = null;
         this.slips = 0;                 // aimed catches the claw let go of, running
     }
 
     get won() { return this.world.save.keeps.includes(KEEP); }
 
-    // --- In the world: its pulse where E would play it --------------------------------------------------------------
-    update(dt, time) {
-        if (!this.ok) return;
-        const s = this.scene, at = !this.screen && s.highlight?.last === `thing:${this.def.id}`;
-        if (at) {
-            if (!this.pulsing) { this.pulsing = true; this.since = time - (Math.acos(1 - 2 * Math.min(this.p, 1)) / (2 * Math.PI)) * CLAW.pulse; }
-            this.p = (1 - Math.cos(2 * Math.PI * (time - this.since) / CLAW.pulse)) / 2;
-        } else {
-            this.pulsing = false;
-            this.p = this.screen ? 0 : Math.max(0, this.p - dt / CLAW.settle);
-        }
-        this.full.setAlpha(this.p).setVisible(this.pic.visible);
-    }
+    // (In the world its wash at rest and its pulse are the highlight's: nothing to do here each frame.)
+    update() {}
 
     // --- The screen --------------------------------------------------------------------------------------------------
     open() {
@@ -462,7 +450,7 @@ export class ClawMachine {
     // For the tests.
     state() {
         const S = this.screen;
-        return { open: !!S, won: this.won, pulse: this.p, slips: this.slips, x: S?.x, len: S?.len, th: S?.th, phase: S?.phase,
+        return { open: !!S, won: this.won, slips: this.slips, x: S?.x, len: S?.len, th: S?.th, phase: S?.phase,
             grab: S?.grab ?? null, car: S?.car ? { x: S.car.x, y: S.car.y, held: S.car.held, vy: S.car.vy } : null,
             plush: S?.plush ? { name: S.plush.name, held: S.plush.held } : null, done: S?.done ?? null };
     }

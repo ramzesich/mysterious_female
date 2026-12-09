@@ -13,6 +13,12 @@
 //   9 for a door's size: a large surface reads louder), the depth worked out from its own pixels; a thing too pale to
 //   show a wash toward the wall (it would take more than 45%) pulses toward a shade of the wall instead. A thing
 //   washed at rest comes up from its wash as she arrives (`EASE`) and pulses between its full colours and that depth.
+// - **A thing drawn into a room's picture is cut by its true shape** (the user, the same day: "a wider area pulsing,
+//   than the object itself"; "carefully fix the others"): the box round it used to be cut by flooding the wall's flat
+//   colour away, and the rooms have textured walls since (her mirror took a slab of wallpaper with it, a balcony door
+//   pulsed as stray lines). Its shape comes from `assets/ship/rooms/use-shapes.json` (tools/build_use_shapes.py,
+//   `shape`); the flood is only for what has no shape there (the shower, the chute). A balcony's glass door pulses as
+//   a door: its see-through panes are filled in the copy (`boxPicture`).
 // - **What she picks up (a book, a thing to find, the socks, the parasol, a key card lying out) does not pulse:** it
 //   comes into its full colours and stays, and a narrow band of light crosses it every two seconds (`GLINT`,
 //   `glintMake`, `glintDraw`). The pickups' spark (`world.glint`, a star at their corner now and then) is gone with it.
@@ -46,6 +52,9 @@ const EVEN = { small: 11.5, big: 9, from: 300, to: 1500, most: 0.6, pale: 0.45, 
 // The glint over what she picks up: a band leaning like "/" that crosses the thing left to right in `sweep` ms, once
 // every `every`, the first `first` ms after she arrives: three px of light, a px fainter either side, a px of shade
 // behind it (so that it shows on a white thing too).
+// What a pane of glass stands for when a thing's colours are measured (a balcony door seen from inside: its panes are
+// see-through in the room's picture, the sea and the sky behind them): a mid sea blue.
+const GLASS = [150, 200, 238];
 const GLINT = { every: 2000, sweep: 480, first: 260, light: [255, 250, 232], shadow: [58, 48, 62] };
 const WALL = 0xe9dfcc;      // the corridor wall the props are washed toward (tools/build_ship_art.py's WALL)
 const ROOM_WASH = 0.3;      // a room's wash toward its own wall (tools/draw_rooms.py, draw_cabin.py, draw_linen.py)
@@ -111,11 +120,11 @@ const IN_ROOM = {
     // the programme on its top left out (above its top's row).
     desk: { key: 'cabin-8206', box: [92, 88, 37, 36], full: false,
         keep: [[92, 88, 128, 92], [94, 93, 126, 123]], cut: [[105, 104, 119, 123]] },
-    // Her bed (ShipScene's CABIN.bed) by its shapes, tools/draw_cabin.py's: the mattress and its sheets, the two pillows
-    // (the top left corner of the front one, rounded, is the sofa's). The sofa behind it pulsed with it once the room was
-    // redecorated (the user, 2026-11-25: "the sofa is pulsing, where only the bed has to").
-    bed: { key: 'cabin-8206', box: [137, 57, 101, 71], full: false,
-        keep: [[138, 96, 236, 127], [212, 86, 236, 99], [200, 90, 222, 100]], cut: [[200, 90, 201, 91]] },
+    // Her bed (ShipScene's CABIN.bed): its shape is its own front, `cabin-8206-bed.png` (the shapes file's; the sofa behind
+    // it pulsed with it once the room was redecorated, the user, 2026-11-25: "the sofa is pulsing, where only the bed has
+    // to"). In the room's own colours (`full`) since 2026-12-09: worked back out of a wash the redrawn room does not
+    // have, its runner went near black and its sheets blue.
+    bed: { key: 'cabin-8206', box: [137, 57, 101, 71], full: true },
     chute: { key: 'linen-room', box: [112, 82, 35, 37], full: true },           // tools/draw_linen.py: the chute's hatch (kept)
     // The restrooms by the Chapel (tools/draw_rooms.py's `restroom`, the user, 2026-11-24): its mirror, as her crew
     // cabin's. (Its hand dryer pulsed too until 2026-12-05: no longer interactable, the user.)
@@ -240,14 +249,10 @@ export class Highlight {
         const s = this.s;
         const pics = [];
         const add = (obj, extra = {}) => { if (obj && obj.texture && !FIGURES.test(obj.texture.key)) pics.push({ obj, ...extra }); };
-        if (tg.room) {
-            const R = IN_ROOM[tg.room];
+        if (tg.room || (tg.thing && IN_ROOM[tg.thing.id])) {
+            const R = IN_ROOM[tg.room ?? tg.thing.id];
             const obj = this.find(o => o.texture?.key === R.key)[0];
-            if (obj) add(obj, { box: R.box, full: R.full, room: R.key, keep: R.keep, cut: R.cut, depth: R.depth });
-        } else if (tg.thing && IN_ROOM[tg.thing.id]) {
-            const R = IN_ROOM[tg.thing.id];
-            const obj = this.find(o => o.texture?.key === R.key)[0];
-            if (obj) add(obj, { box: R.box, full: R.full, room: R.key, keep: R.keep, cut: R.cut, depth: R.depth });
+            if (obj) add(obj, { full: R.full, room: R.key, cut: R.cut, depth: R.depth, ...(R.keep ? { box: R.box, keep: R.keep } : this.shape(R.key, R.box)) });
         } else if (tg.piece) {
             const o = this.piece(tg.piece.name, tg.piece.x, tg.piece.y, 40);
             if (o) add(o);
@@ -269,14 +274,16 @@ export class Highlight {
             // Inside a room, its way out is drawn in the room's own picture (in full colour, `Room.full`): the door's
             // box there, the wall round it taken out (the corridor's door picture is behind the room's, unseen).
             const obj = this.find(o => o.visible && o.texture.key === this.roomKey())[0];
-            if (obj) add(obj, { box: this.doorBox(obj, tg.door.x, tg.door.y), full: true, room: this.roomKey() });
+            if (obj) add(obj, { ...this.shape(obj.texture.key, this.doorBox(obj, tg.door.x, tg.door.y)), full: true, room: this.roomKey() });
         } else if (tg.door) {
             const { x, y } = tg.door;
-            const o = this.find(o => (o.type === 'Image' || o.type === 'Sprite') && o.visible
+            const near = this.find(o => (o.type === 'Image' || o.type === 'Sprite') && o.visible
                 && (/^door/.test(o.texture.key) || /^door/.test(String(o.frame.name)))
                 && Math.abs(o.getBounds().centerX - x) < 20 && Math.abs(o.getBounds().bottom - y) < 8)
-                .sort((a, b) => Math.abs(a.getBounds().centerX - x) - Math.abs(b.getBounds().centerX - x))[0];
-            if (o) add(o);
+                .sort((a, b) => Math.abs(a.getBounds().centerX - x) - Math.abs(b.getBounds().centerX - x));
+            // (A door between the promenade and a deck is two pictures at one spot, the deck's own and the one drawn on
+            // the ship's side: whichever she sees pulses. The user, 2026-12-09: out there nothing showed.)
+            for (const o of near) if (o === near[0] || (Math.abs(o.x - near[0].x) < 1 && o.frame.name === near[0].frame.name)) add(o);
         } else if (tg.lift) {
             const { x, y } = tg.lift;
             for (const o of this.find(o => ['lift-leaf', 'lift-frame'].includes(o.texture?.key) && o.visible
@@ -285,6 +292,17 @@ export class Highlight {
             add(this.shutPicture(tg.bulkhead));
         }
         return pics;
+    }
+
+    // The true shape of a thing drawn into a room's picture, for the box the game would take for it: the shapes file's
+    // (tools/build_use_shapes.py) whose box overlaps it most, as `{ box, keep }` (its rows as boxes of one row); with
+    // none there, the box alone, cut by the wall's colour as it always was (`boxPicture`).
+    shape(key, box) {
+        this.shapes ??= this.s.cache.json.get('use-shapes') ?? {};
+        const over = q => Math.max(0, Math.min(q.box[0] + q.box[2], box[0] + box[2]) - Math.max(q.box[0], box[0]))
+            * Math.max(0, Math.min(q.box[1] + q.box[3], box[1] + box[3]) - Math.max(q.box[1], box[1]));
+        const best = (this.shapes[key] ?? []).filter(q => over(q) > 0).sort((a, b) => over(b) - over(a))[0];
+        return best ? { box: best.box, keep: best.rows.map(([y, x0, x1]) => [x0, y, x1, y]) } : { box };
     }
 
     // A room door's box in its room's picture: 17 px either side of its middle, 84 up from the floor.
@@ -334,10 +352,10 @@ export class Highlight {
         const inside = (route, x, y) => {
             const obj = roomPic(route);
             if (!obj) return;
-            const box = this.doorBox(obj, x, y), key = `${obj.texture.key}:${box.join(',')}`;
+            const pic = this.shape(obj.texture.key, this.doorBox(obj, x, y)), box = pic.box, key = `${obj.texture.key}:${box.join(',')}`;
             if (this.restBox.has(key)) return;
             const k = ROOM_DOOR_WASH[route] ?? ROOM_WASH;
-            const over = this.boxPicture(obj, { box }, 'full', k, this.wallOf(ROOM_DOOR_WALL[route] ?? obj.texture.key));
+            const over = this.boxPicture(obj, pic, 'full', k, this.wallOf(ROOM_DOOR_WALL[route] ?? obj.texture.key));
             this.restBox.set(key, { over, k, o: obj });
         };
         for (const r of s.rooms) {
@@ -376,9 +394,11 @@ export class Highlight {
                 : `room-${t.route}`;
             this.rest.set(o, { over: this.copy(o, s.textures.exists(key) ? this.wallOf(key) : WALL), k: BOOK_REST });
         }
+        // (And a thing that says how it rests itself, `rest: { k, wall }`: the Arcade's claw machine, washed toward its
+        // room's night blue, 2026-12-09.)
         for (const t of s.world.things) {
-            const o = PICTURE_REST[t.id] != null && t.items?.[0];
-            if (o?.scene && !this.rest.has(o)) this.rest.set(o, { over: this.copy(o, WALL), k: PICTURE_REST[t.id] });
+            const r = PICTURE_REST[t.id] != null ? { k: PICTURE_REST[t.id], wall: WALL } : t.rest, o = r && t.items?.[0];
+            if (o?.scene && !this.rest.has(o)) this.rest.set(o, { over: this.copy(o, r.wall), k: r.k });
         }
     }
 
@@ -647,10 +667,11 @@ export class Highlight {
             let n = 0, dw = 0, ds = 0;
             for (let i = 0; i < d.length; i += 4) {
                 if (m[i + 3] < 128) continue;
-                const p = lab(d[i], d[i + 1], d[i + 2]);
+                n++;
+                // (A glass door's see-through panes stand for the sea and sky seen through them, `GLASS`.)
+                const p = d[i + 3] < 128 ? lab(...GLASS) : lab(d[i], d[i + 1], d[i + 2]);
                 if (mode === 'unwash') dw += far(p, lab(m[i], m[i + 1], m[i + 2]));
                 else { dw += far(p, W); ds += far(p, S); }
-                n++;
             }
             if (n) out = { n, dw: dw / n, ds: ds / n };
         }
@@ -777,6 +798,9 @@ export class Highlight {
             for (let n = 0; n < bw * bh; n++) {
                 const i = n * 4;
                 if (out[n]) { d[i + 3] = 0; continue; }
+                // (A shape's see-through px, a balcony door's glass: filled, so that the door pulses whole. Its colour is
+                // the wash's, `setTint`; `spread` leaves them out of the thing's own colours.)
+                if (pic.keep && !d[i + 3] && mode !== 'unwash') { d[i] = d[i + 1] = d[i + 2] = d[i + 3] = 255; continue; }
                 if (mode === 'unwash' && d[i + 3]) {
                     for (let j = 0; j < 3; j++) d[i + j] = Math.max(0, Math.min(255, Math.round((d[i + j] - k * W[j]) / (1 - k))));
                 }

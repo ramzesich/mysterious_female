@@ -4110,7 +4110,10 @@ def scenario_claw(b):
     b.eval(f"(q => q && (q.hitAt = 1e12))({S}.world.movers.find(m => m.def?.id === 'haz_vrgirl_7'))")
     x = b.eval(f"{M}.def.x")
     b.teleport(x - 6, D7, "inside"); wait(0.3)
-    ok = check(wait_js(b, f"{M}.p > 0.3", 2), "it pulses where E would play it", st())
+    # (Its pulse is the highlight's own since 2026-12-09: washed 24% at rest as the Arcade's machines, as deep as its colours need.)
+    hl = b.eval(f"{S}.highlight.state().filter(e => e.key === 'thing:arc_claw')")
+    ok = check(len(hl) == 1 and hl[0]["parts"][0]["mode"] == "rest" and abs(hl[0]["parts"][0]["rest"] - 0.24) < 1e-6 and 0.05 < hl[0]["parts"][0]["k"] < 0.3,
+               "it pulses where E would play it: the highlight's pulse, from its wash at rest", hl)
     b.tap("e")
     ok &= check(wait_js(b, f"{M}.state().open", 2) and b.eval(f"{S}.viewing"), "E opens its screen; she is held", st())
     ok &= check(not any("claw" in h for h in b.eval(f"{S}.world.hintLog ?? []")), "no plate (the user: the controls are intuitive)", b.eval(f"{S}.world.hintLog"))
@@ -10718,6 +10721,13 @@ def scenario_highlight(b):
     ok &= check(bool(st) and st[0]["key"] == "mirror" and 0.2 < st[0]["parts"][0]["k"] < 0.4 and st[0]["parts"][0]["rest"] == 0
                 and b.eval(f"(c => c.width < 30)({H}.on.get('mirror').parts[0].over)"),
                 "her mirror pulses on its own, to its own depth (about 30%)", st)
+    # Things drawn into a room's picture are cut by their true shapes (assets/ship/rooms/use-shapes.json, 2026-12-09): her
+    # mirror without the wallpaper round it (1,291 px pulsed with the wall's slab; the mirror and its stand are 1,059).
+    drawn = lambda expr: b.eval(f"(c => {{ const im = c.texture.getSourceImage(), k = document.createElement('canvas'); k.width = im.width; k.height = im.height;"
+                                f" const x = k.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, im.width, im.height).data; let n = 0;"
+                                f" for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }})({expr})")
+    ok &= check(b.eval(f"Object.keys({S}.cache.json.get('use-shapes') ?? {{}}).length") >= 26 and 950 < drawn(f"{H}.on.get('mirror').parts[0].over") < 1150,
+                "by its true shape: the mirror and its stand, none of the wall", drawn(f"{H}.on.get('mirror').parts[0].over"))
     # From inside, the way out is the door drawn in the room's picture: it pulses there (the user: "the doors are not
     # pulsing" inside her crew cabin and cabin 8206).
     st = at(SPAWN_X + 6, D3, route="crewcabin")
@@ -10772,6 +10782,17 @@ def scenario_highlight(b):
     st = at(sx - 14, sy)
     ok &= check(bool(st) and st[0]["key"] == "bulkhead:spa-door" and st[0]["parts"][0]["shade"] and 0.15 < st[0]["parts"][0]["k"] <= 0.6,
                 "the spa's steel door: toward a shade of the wall", st)
+    # A balcony's glass door from inside pulses as a door, its see-through panes filled (it pulsed as a few stray lines);
+    # a door between the promenade and a deck is two pictures at one spot, and both pulse (out there nothing showed).
+    bx, by = b.eval(f"(r => [r.doors[1].x, r.floor])({S}.rooms.find(r => r.route === 'guest10'))")
+    st = at(bx, by, route="guest10")
+    key = st[0]["key"] if st else ""
+    ok &= check(bool(st) and st[0]["parts"][0]["mode"] == "full" and 0.15 < st[0]["parts"][0]["k"] < 0.35 and drawn(f"{H}.on.get('{key}').parts[0].over") > 3000,
+                "a balcony door from inside: the whole door, glass and all", (st, key and drawn(f"{H}.on.get('{key}').parts[0].over")))
+    px, py = b.eval(f"[{S}.promenade.doors[1], {S}.promenade.floor]")
+    st = at(px - 6, py, route="promenade")
+    ok &= check(bool(st) and [q["mode"] for q in st[0]["parts"]] == ["rest", "rest"] and len({q["k"] for q in st[0]["parts"]}) == 1,
+                "a promenade door from outside: both its pictures pulse, the one on the ship's side too", st)
     # People never change: by the sushi chef, nothing.
     cx, cy = b.eval(f"(p => [p.sprite.x, {D12}])({S}.world.people.byId.amb_sushi_chef)")
     at(cx - 30, cy, settle=0.8)

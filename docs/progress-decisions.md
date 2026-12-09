@@ -8865,3 +8865,32 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   deck 4's stern; its two new door checks stand before that step).
 - Tests: boot, highlight (its checks brought to the new depths, the glint and the spark's absence), keeps, region2, throw,
   deck3, region1.pass, region3.carton, region6 and region8.horn with their cases pass. The rest not run.
+
+## 2026-12-09: things in rooms cut by their true shapes; the promenade doors; the claw machine under the pulse (the Refinement session)
+
+- **Asked**, of what the pulse's step had left out, each shown from the game: "The linen room's chute is as designed. Can you
+  carefully fix the others, rechecking yourself that everything makes sense visually?"; the restroom stall, cabin 8206's
+  and the Chapel's open doors from the corridor and the lifeboat's hatch from the walkway "as designed"; the balcony
+  doors from outside left out (the user's own, later); the promenade doors "Fix those"; the claw machine "should pulse",
+  then "it comes under the evened rule too".
+- **Main merged in first** (`6fe738f6`: the choir door, the lady with the bags; `maps/world.json` rebuilt from the merged
+  data, it differs from main's by the spark's one key).
+- **Built:** `tools/build_use_shapes.py` and `assets/ship/rooms/use-shapes.json` (37 shapes in 26 rooms): a door stood from
+  the atlas by its piece's outline (matched pixel for pixel, the galley's mirrored and a px off); a cabin door's inside face
+  by its edges; the Chapel's door by its frame's box; the sleepwalker's door ajar, its leaf and lit gap; the six balcony
+  doors whole, glass and all, less the curtain blown in; the lifeboat's ladder and hatch by their tones; her mirror and
+  the restroom's; cabin 8206's bed by its own front. `src/highlight.js`: `shape`, the see-through px of a shape filled
+  (`boxPicture`), glass counted as a mid sea blue in a thing's colours (`GLASS`), the bed in the room's own colours (it
+  was worked back out of a wash the redrawn room does not have), both pictures of a promenade door (the one on the
+  ship's side was neither washed-and-pulsed nor seen to be), a thing's own rest (`rest: { k, wall }`).
+  `src/world/claw.js`: one picture in full colour, washed and pulsed by the highlight (`CLAW.wash`); its own pulse and its
+  washed twin in the game gone (`assets/ship/claw/world.png` is still built, unused).
+- **Looked at:** all 42 things drawn into rooms, the pulse's two ends and the px that change, before and after; the
+  promenade doors from both sides; the claw machine.
+- **Found, not touched:** (1) on main since `2690dcf7`, `figureLevel` reads `p.washK` as a person's own level while
+  `restPeople` keeps each figure's running wash under the same name: someone once in her way is never washed again, a
+  waiter's serving wash runs down (`region3.cocktails` fails on main the same); (2) `balcony`'s one check is stale
+  (near-catch 3 takes her as she lands on the stage: by design; it fails on main the same); (3) `spawnAt` does not reset
+  `feetWas` (a teleport from above a sun cover to under one stands her on it).
+- Tests: boot, highlight (new checks for the shapes), keeps, deck3, promenade, cabin, linen, region7, region9, rooms, claw,
+  region2, region5 with their cases pass; region3 passes but for (1); balcony fails as in (2). The rest not run.

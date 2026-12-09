@@ -11,6 +11,8 @@ export class BootScene extends Phaser.Scene {
         this.load.tilemapTiledJSON('ship', 'maps/ship.json');
         // The plan's world (tools/population.py through the map builder): rooms, people, things.
         this.load.json('world', 'maps/world.json');
+        // (The shapes of what she can use inside a room, for its pulse and its wash at rest: tools/build_use_shapes.py.)
+        this.load.json('use-shapes', 'assets/ship/rooms/use-shapes.json');
         // Its rooms that are drawn (tools/draw_rooms.py); the others the game draws bare.
         this.load.once('filecomplete-json-world', (_key, _type, world) => {
             for (const r of world.rooms) if (r.art) this.load.image(`room-${r.id}`, `assets/ship/rooms/${r.id}.png`);
@@ -189,7 +191,7 @@ export class BootScene extends Phaser.Scene {
         this.load.image('bed-bare', 'assets/ship/bed/bare.png');
         // The Arcade's claw machine (tools/build_claw.py; src/world/claw.js).
         this.load.json('claw', 'assets/ship/claw/claw.json');
-        for (const n of ['cabinet', 'pane', 'joystick', 'button', 'trolley', 'claw-open', 'claw-shut', 'car', 'world', 'world-full',
+        for (const n of ['cabinet', 'pane', 'joystick', 'button', 'trolley', 'claw-open', 'claw-shut', 'car', 'world-full',
             'plush-bear', 'plush-dolphin', 'plush-duck', 'plush-bunny', 'plush-frog', 'plush-octopus']) {
             this.load.image(n.startsWith('claw-') ? n : `claw-${n}`, `assets/ship/claw/${n}.png`);
         }

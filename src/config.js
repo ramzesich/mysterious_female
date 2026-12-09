@@ -245,11 +245,12 @@ export const HOT_TUB = {
 // in the dark under it; the screen closes `closeAfter` ms after the car has gone down the chute; then in the world she
 // stands `leanFrom` px aft of the machine's prize door facing it, leans to it (her `reach`, its hands that far ahead of her),
 // `leanHold` ms, and the car's close-up; Esc and a drop only
-// `escapeAfter` ms after it opens (the plate's Esc). In the world its pulse as the highlight's (`pulse` ms, `settle` s).
+// `escapeAfter` ms after it opens (the plate's Esc). In the world it rests washed `wash.k` toward `wash.wall` (the Arcade's
+// night blue, as tools/build_claw.py washed its old twin), and pulses as every thing does (src/highlight.js).
 export const CLAW = {
     reach: 30, scale: 4, dim: 0.82, speed: 40, acc: 220, drop: 34, lift: 34, rest: 1, g: 900, damp: 1.6, swing: 0.3,
     aim: 3, near: 7, carSlip: 0.4, luck: 0.45, maxSlips: 2, grip: 0.3, plushLift: 0.45, carInto: 10, plushInto: 6, fall: 600,
-    letGoMin: 6, closeAfter: 1600, leanFrom: 17, leanHold: 350, doorOpen: 0.3, doorShown: 0.55, doorDark: '#0d0e11', doorShadow: '#060608', escapeAfter: 350, pulse: 1600, settle: 0.3, cable: ['#14141c', '#3c3f4c'],
+    letGoMin: 6, closeAfter: 1600, leanFrom: 17, leanHold: 350, doorOpen: 0.3, doorShown: 0.55, doorDark: '#0d0e11', doorShadow: '#060608', escapeAfter: 350, wash: { k: 0.24, wall: 0x1d1f3a }, cable: ['#14141c', '#3c3f4c'],
 };
 
 export const JACKPOT = {
