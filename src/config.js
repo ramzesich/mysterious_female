@@ -412,6 +412,10 @@ export const SOUND = {
     near: 260,
     far: 980,
     deckWeight: 2.2,
+    // A sound from behind one shut door across the deck, or through a room's wall (the user, 2026-12-09: "let's implement
+    // the door/wall muffling"): `level` of its loudness, and dull, little of it above `cutoff` Hz. Behind two, not heard.
+    // The user's to tune by ear. (What stands between a sound and her: src/world/soundscape.js `between`.)
+    muffle: { level: 0.5, cutoff: 450 },
     stride: 30,        // px of floor to one footstep
     // Her run's frames with a foot coming down (her-run, 8 frames): its footsteps sound on them, in
     // step with her feet at any speed (the user, 2026-11-17: a step each 30 px ran a third faster

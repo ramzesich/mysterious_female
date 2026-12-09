@@ -8719,3 +8719,24 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   there are reactions to that sound ... She cries and dashes. That's one action"; "When she carries a load, D makes her
   cry out loud 'Excuse me!', so that's just a different action". Every reaction to the sound stays: "let's keep it as
   it is now". Nothing changed in the game.
+
+## 2026-12-09: sound through doors and walls (the Refinement session)
+
+- **Checked first (the user: "Do a thorough check"):** 425 places on every deck, the outside route, 26 rooms, the shaft and
+  the funnel's top, 40 s of the game at each, every sound logged; and the sound module probed across every door, room,
+  outside row and deck pair. The decks' rule and the ship's side held; no door or wall stopped anything: 83 of 83 doors and
+  26 of 26 rooms let sound through whole; the lifeboat heard the casino and the shaft deck 9's corridor.
+- **Built on the user's word** ("The lifeboat should be fixed. It is its own area. The shaft is also its own area ... add
+  muffled sounds from deck 8 when we're passing the look-out grills ... let's implement the door/wall muffling"): one shut
+  door across the deck or a room's wall between a sound and her muffles it (`SOUND.muffle`: half its loudness, through a
+  low-pass at 450 Hz; the user's to tune by ear), two or more silence it, an open door nothing (`between` in
+  `src/world/soundscape.js`, asked by `src/sfx.js`). The lifeboat and the shaft hear nothing of the ship and are not
+  heard; over a shaft grille deck 8 comes up muffled (the party's beat again). A sound with no route counts as the
+  corridor's, or the room's within its ends; a gull off the ship as nothing stands before it (`free`). Measured: low sounds
+  6 to 8 dB down, bright ones 25 to 50.
+- **Fixed on the user's word:** the shaft's gust sliding her back played her crawl's steps rapidly; no steps while it holds her.
+- Left as they are (not asked): the roof over deck 12 heard from deck 12, the drill's raised boat heard on deck 8's
+  balconies, the pools' lapping in the enclosed parts beside them.
+- Tests: the new `sound.walls` (real time), boot, sound (alone; under six browsers its footstep count fails the same
+  without the change), deck3, linen, region4 with its cases, region5, promenade, cabin, region7.link, region2.quiet,
+  region8.horn, rooms pass. The rest not run.
