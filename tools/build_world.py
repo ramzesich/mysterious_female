@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
+from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -425,6 +425,10 @@ def build_world():
     for tid, tp in TARPS.items():
         ents.append(dict(kind="tarp", id=tid, x=round(B.exact_x(tp["at"])), y=B.floor_y(7), route=OUTSIDE,
                          left=round(B.exact_x(tp["at"])) - 100, rest=tp["rest"]))
+    # (Deck 8 forward's conga line, row 52, src/world/conga.js `Conga`: `x0`, `x1` its stretch.)
+    for cid, cp in CONGAS.items():
+        x0, x1 = round(B.exact_x(cp["fore"])), round(B.exact_x(cp["aft"]))
+        ents.append(dict(kind="conga", id=cid, x=(x0 + x1) // 2, y=B.floor_y(cp["deck"]), route="inside", x0=x0, x1=x1))
     # (The boat walkway's hammock, row H, src/world/hammock.js: `x` the recess's forward edge, `ceiling` its ceiling, the
     # underside of deck 8 where the boats' davits hang, 16 px under deck 8's floor.)
     for hid, hp in HAMMOCKS.items():

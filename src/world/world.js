@@ -33,6 +33,7 @@ import { Cork } from './cork.js';
 import { CardSharp } from './cards.js';
 import { Entourage } from './entourage.js';
 import { Tarp } from './tarp.js';
+import { Conga } from './conga.js';
 import { Dolly } from './dolly.js';
 import { Perfume } from './perfume.js';
 import { Hammock } from './hammock.js';
@@ -1653,6 +1654,9 @@ export class World {
                 break;
             case 'tarp':
                 this.movers.push(new Tarp(this, e));
+                break;
+            case 'conga':
+                this.movers.push(new Conga(this, e));
                 break;
             case 'dolly':
                 this.movers.push(new Dolly(this, e));

@@ -2918,3 +2918,13 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   this. Or, we could just make all three of them the same height."** Drawn raw the three are the same height; shown at one
   scale, 0.74 (47 px with hats, shoulders about 25 px, heads about hers) and 0.80 (51 px, heads bigger than hers): **0.74,
   "Yes".** Her pose made again: nearly upright, a slight lean, hands forward and down at the tail's shoulders.
+- The clips (`assets/source/people/conga-raw/README.md`, `assets/source/her/conga/README.md`): the kids' step and kick
+  (PixMiniMax from each pose, pinned, 1 each), her shake (PixMiniMax, 1). Her step: "Her step is incomplete. She moves the
+  same leg forward"; a second bar (PixMiniMax, the same leg again, its legs' tones swapped), cut short on the user's word
+  ("Remove these last two frames"): "No, it is worse. Remake her steps from the beginning. They should work seamlessly":
+  made again by her character's skeleton-v3 by poses (two bars, legs alternating, the loop closed; 6 generations with a
+  first try discarded): "Not sure. I will see it in the game and decide."
+- **Built for the play** (`src/world/conga.js`, `CONGA` in the config, `CONGAS` in the population, the people's
+  `conga_*`, her `conga` and `conga-shake`; `tools/build_people.py`'s `own_colours` now shrinks too, its palette left out):
+  recorded headless from `?play&at=party8` both ways (`deck8/conga-game1-sel.png` from behind, `conga-game2-sel.png`
+  head-on). Found and mended in the recording: both lanes behind her, as the animatic had her in front of the fold.

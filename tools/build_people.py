@@ -45,7 +45,7 @@ def lowest_row(img):
     return (box[3] - 1) if box else img.height - 1
 
 
-def shrunk(img, scale, canvas=False):
+def shrunk(img, scale, canvas=False, palette=True):
     """A figure drawn too big next to the others, smaller: box-resampled, hard-edged, on the palette again.
     `canvas`: the whole canvas shrunk about its middle column and its bottom row, so that every frame of a clip on it
     moves the same (by its outline's middle, a thing beside the figure (a pillow at its toes) moved the figure)."""
@@ -63,7 +63,7 @@ def shrunk(img, scale, canvas=False):
             px[x, y] = (r, g, b, 255 if a >= 128 else 0)
     out = Image.new("RGBA", img.size, (0, 0, 0, 0))
     # Its feet stay on the row they stood on, its middle where it was.
-    out.alpha_composite(palettize(small), ((box[0] + box[2] - small.width) // 2, box[3] - small.height))
+    out.alpha_composite(palettize(small) if palette else small, ((box[0] + box[2] - small.width) // 2, box[3] - small.height))
     return out
 
 
@@ -235,6 +235,9 @@ def build():
             # (All of a figure kept in its own colours: her husband, whose hair went olive, skin pink and eye red on
             # the palette, 2026-11-22.)
             load = lambda path: Image.open(path).convert("RGBA")
+            if scale:
+                # (Shrunk in its own colours too: deck 8's conga kids, 2026-12-09.)
+                load = lambda path: shrunk(Image.open(path).convert("RGBA"), scale, whole, palette=False)
         if opts.get("wash"):
             # (Washed toward the corridor wall as the ship's background pieces are, `wash` of the way: the
             # theatre's audience, as lightly as the theatre's own pieces, `-lt`.)

@@ -421,6 +421,12 @@ CAST = {
     "deckhand": ("", {"hose": 8, "hosing": 3}, {"cut": {"hosing": ("hose", [1, 0, 7, 0])}}),
     "reader6": ("", {"flutter": 8}, {}),
     "splash_runner": ("46e5e7a8-ce29-4f92-823b-ff7bfb953977", {"run": 12, "freeze": 8}, {"scale": 0.72, "canvas": True}),
+    # Deck 8 forward's conga line (row 52, the user, 2026-12-09: JM, JR, one height 0.74, in their own colours): three party
+    # guests by hand from their characters and edits (assets/source/people/conga-raw/README.md; export.py writes their
+    # folders); `conga` each one's step and kick (PixMiniMax, pinned), set from one clock by src/world/conga.js.
+    "conga_bowtie": ("", {"conga": 8}, {"scale": 0.74, "canvas": True, "own_colours": True}),
+    "conga_yellow": ("", {"conga": 8}, {"scale": 0.74, "canvas": True, "own_colours": True}),
+    "conga_dungarees": ("", {"conga": 8}, {"scale": 0.74, "canvas": True, "own_colours": True}),
     # 81, the Photo Studio's Viking (deck 6's forward part, 2026-12-02; approved): by hand from his character
     # 3fe3b534-8798-47fc-b715-781c1343469e and its edits and PixMiniMax clips (assets/source/people/viking-raw/, its
     # README; export.py writes his folder). His own colours (on the palette his skin went pink, his cape mauve). Each way

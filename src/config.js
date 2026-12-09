@@ -1370,6 +1370,13 @@ export const COCKTAILS = {
     smashS: 0.55, smashFps: 12, quarterS: 0.11, by: { her: 38, him: 34, tops: [74, 84] }, ahead: { tray: 56, red: 34, green: 80, tops: [70, 78] },
     scratchFps: 10, scratchFrom: 4,
 };
+// Deck 8 forward's conga line (row 52, 2026-12-09; src/world/conga.js): px a second along the floor (0.6 m/s), px apart on
+// the leader's trail, her place behind the tail (her hands 8 px ahead of her middle, the little one's back 6 px behind his),
+// a turn's half circle (px), the kids' step (8 frames a bar), her step (12 frames, two bars) and shake (frames a second);
+// the leader turns `short` px short of her; over `over` px her feet are over their heads; held `reach` px from a kid's
+// middle past half her body; `grace` ms after she lets go with no hold; a tangerine shared `share` ms.
+export const CONGA = { speed: 29, gap: 18, herGap: 14, rad: 8, fps: 8, herFps: 6, shakeFps: 10, short: 40, over: 44, reach: 8,
+                       grace: 4000, share: 3000 };
 export const TARP = { fps: 10, flutters: 2, out: [5, 24], gagFps: 12, front: 17, hit: 3, lands: 9, stack: [102, 250, 44], lull: 0.3, full: 7, near: 900 };
 
 // The casino's angry poker player (row 50; src/world/cards.js `CardSharp`). He loses as she comes within `near` px (not
