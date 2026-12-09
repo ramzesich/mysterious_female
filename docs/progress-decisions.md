@@ -8633,3 +8633,13 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Left as it was: the top of her jump (`apex`) has her head's top cut flat.
 - Next, the user's: her original colours tried, without the palette.
 - Tests: boot, region1, 4, 5, 7, 8, mishaps, highlight pass.
+
+## 2026-12-09: Bumbot's feather toy moved to Entourage's air hockey table (branch `fill-ship`)
+
+- The user, shown every collectible lying in the world: "The feather (1) will replace the toy car (10). Mirror the feather and
+  place it so that it makes sense. The toy car will go into the claw machine". The feather lies mirrored on the table (57.7 m, deck 7),
+  its handle along the top left of the post, its cord and feathers off the forward end (`flip` on an item, `ITEMS` in
+  `tools/population.py`, `setFlipX` in `src/world/world.js`); its glint at the feathers' tip in the usual colour (amber was for the
+  cream wall). Taken with E from the floor. The car is off the table until the claw machine.
+- Deck 4's climb now leads to an empty shelf: what it becomes is the user's to say.
+- Tests: deck4 (the feather's checks moved to deck 7), keeps, highlight pass; overlaps 0.

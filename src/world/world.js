@@ -1270,7 +1270,7 @@ export class World {
                 }
                 // (`hang`: the picture reaches that many px under what it lies on, the feather toy's cord and feathers over
                 // its shelf's end; where it lies, `level`, is still the shelf's top.)
-                const img = (e.frame ? this.image(e.x, y + (e.hang ?? 0), e.frame) : s.add.image(e.x, y + (e.hang ?? 0), key)).setOrigin(0.5, 1).setDepth(depth + 0.01);
+                const img = (e.frame ? this.image(e.x, y + (e.hang ?? 0), e.frame) : s.add.image(e.x, y + (e.hang ?? 0), key)).setOrigin(0.5, 1).setDepth(depth + 0.01).setFlipX(!!e.flip);
                 // (`glint`: where its glint shows, px from the picture's top left, when its top right corner is air, and
                 // `dark` against a light wall: the feather toy's at its feathers' tip, the user, 2026-12-02.)
                 this.glint(img, e.glint ? { dark: !!e.glint.dark, at: () => { const b = img.getBounds(); return { x: b.x + e.glint.at[0], y: b.y + e.glint.at[1] }; } } : {});

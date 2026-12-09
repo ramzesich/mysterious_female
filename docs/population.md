@@ -531,6 +531,7 @@ respawn or a reload (src/world/catphoto.js). The browsers (`haz_gallery`) keep o
 | 32.6 | `prop_pillow_pile` | After the catch: the castle taken down, the king and the knight asleep on it under its quilt (one picture, 65%, washed 20%; 2026-11-27) | | Generated, `assets/source/things/tries/pillow-pile-2/` |
 | 41.3-44.6 | `haz_tag` | Two kids playing tag: laps, the tagged one counting and chasing back | Into her: 27, on her bottom (no butterflies); a hop clears them; her cry or dash: they freeze 3 s | `splash_chaser`, `splash_runner` |
 | 60 (Entourage) | `haz_ballpit` | The ball pit, 50-58, across Entourage | She sinks to the waist and wades at half speed; no scare; a jump gets her out at its ends | Drawn |
+| 57.7 | `keep_feather` | Bumbot's feather toy on the air hockey table (since 2026-12-09, the user: in his car's place, mirrored; it had been on deck 4's climb's shelf): its handle along the top left of the post, its tip past the forward edge, the cord and feathers hanging off that end | E from the floor; the car goes into the Arcade's claw machine | `flip` in `ITEMS` |
 | 58.9-63.1 | `haz_entourage` | The jammed vending machine at 61.0 (2026-12-07): it shudders 0.6 s, then spits a can either way, 2.1 m at most | A can, rolling or lying, trips her (1); a hop clears it; until the catch | Generated |
 | 65.0-71.5 | `haz_entourage` | The racing drone, flown through two rings (66.5, 70.3) by a girl in a beanbag (72.3), its route random | It meets her standing or in a jump (38); never lower than her crawl; until the catch | Generated |
 | 54.6, 63.2-64.6, 68.4 | decor | Foosball; a snack table and two stools; the drone's camera on the TV, a beanbag | | |
@@ -1155,7 +1156,7 @@ Built on the user's "all" and approved ("All approved"); the log is `docs/part-1
 midship stairs (`loads.midship`: the dog's lead, the cart, the water, the bags, the porter) it passes; **by the aft
 stairs it ended at deck 4's laundry cart** (144.9 m, 44 px: no take-off cleared it with a load; left so on the user's
 D1). **After their play (F8, 2026-11-29) two pillows stand in the cart's place** (`pillow-pair`, 145.0 m, 31 x 13 px:
-the lunch hops onto them and off; from them a jump reaches the feather's shelf, which now holds her only from above:
+the lunch hops onto them and off; from them a jump reaches the shelf (empty since 2026-12-09: the feather went to deck 7's air hockey table, the user; what the climb leads to is still open), which now holds her only from above:
 it had been reached from the floor), `loads.pillows`. **And the lady in her bathrobe at 130 m turns her back to a load**
 (`haz_robe_4`, a standing line of one; she had spilled it every time): **the aft way passes too**, `loads.aft` (the
 trolley, the towel stack, the pillows, a wait for the vacuum to come at her and a hop, the lady's back, then as the

@@ -316,7 +316,11 @@ ITEMS = {
     "book_15": (7, 24.0, "book:15", None, 57, "", {"holding": True}),
     # The things to find (docs/plan-three-uses.md §4.1): `what` is "keep:<whose>:<name>", whose
     # being cat (Bumbot's), her or him. The tennis ball is the dog's owner's to give (DOGS).
-    "keep_feather": (4, 146.37 + 7 / 48, "keep:cat:feather", None, 66, "thing:feather-toy", {"hang": 21, "glint": {"at": [35, 19], "dark": True}}),   # on the climb's shelf: its handle along it, the cord and feathers hanging off its aft end (`hang`: the picture's px under the shelf's top; `glint` at the feathers' tip, in amber against the cream wall; 7 px aft so the handle lies on the shelf, the user, 2026-12-02)
+    # (The feather toy on Entourage's air hockey table since 2026-12-09, in the car's place, mirrored (the user: "The feather (1) will
+    # replace the toy car (10). Mirror the feather and place it so that it makes sense"): its handle along the table's top left of the
+    # post, its tip 4 px past the forward edge, the cord and feathers hanging off that end (`hang`); `flip` mirrors its picture. It had
+    # been on deck 4's climb's shelf since 2026-12-02. The car goes into the claw machine.)
+    "keep_feather": (7, 57.85 - 8 / 48, "keep:cat:feather", None, 26, "thing:feather-toy", {"hang": 21, "flip": True, "glint": {"at": [0, 19]}}),
     "keep_wool": (5, 24.2, "keep:cat:wool", None, 7, "thing:wool"),                    # in the knitter's basket
     "keep_flag": (5, 140.7, "keep:her:flag", None, 34, "thing:flag-ua"),               # the desk's far end
     # §4 2.1 (2026-11-19), each with its close-up (assets/source/closeups/), placed for the user to judge in
@@ -327,7 +331,8 @@ ITEMS = {
     "keep_snack": ("store", 173, "keep:cat:snack", None, 40, "thing:snack-tube"),
     # (His massage gun was here, on the gym's rowing machine; since 2026-11-22 the spa's masseur gives it to her after her
     # massage, the user's: `amb_masseur`, src/world/spa.js.)
-    "keep_car": (7, 57.85 - 2 / 48, "keep:cat:car", None, 26, "thing:rc-car"),   # (2 px forward since 2026-12-02: his robot car's feathers clear of the post)
+    # (His car stood on Entourage's air hockey table, left of its post; since 2026-12-09 the feather toy is there, and the car goes into
+    # the Arcade's claw machine, the user's.)
     # Hers: the bookmark in its book on the stripped bed of the cabin being cleaned (deck 9), and her plant
     # on the maid's cabin's windowsill (deck 6): swapped from the plan's places, the cabin on deck 9 being
     # an inside one with no window (the user); the sill is reached with E from the bed, not the floor (`from`:

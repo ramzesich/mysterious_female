@@ -1517,8 +1517,9 @@ secrets; "the pantries' crates" were never built (deck 5's pantry has one tanger
 four kinds** (Bumbot's eight, four more books, four of hers, four of her husband's). The HUD counts each kind found
 from its first find. Region 1's first four: Bumbot's ball (his rattle ball; deck 4: three fetches for the dog on
 a lead, and its owner hands it over), his ball of wool (deck 5, the knitting lady's basket), his
-feather on a stick (deck 4, the shelf at the top of a climb, taken from up there: she jumps to the shelf; his own toy
-from the user's photo, its handle along the shelf and its cord and feathers hanging off its end, an amber glint), and
+feather on a stick (his own toy from the user's photo; since 2026-12-09 on Entourage's air hockey table on deck 7, mirrored, its handle
+along the top and its cord and feathers hanging off the forward end, in his car's place: the user's; the car goes into the Arcade's
+claw machine; it had been on deck 4's shelf at the top of a climb, taken from up there), and
 her little flag of Ukraine (deck 5, among the port flags on the Shore excursions desk). Someone thrown
 a tangerine eats it from the hand, bite by bite (`people.eat()`). Data: `KEEPS`, `ROLLERS`,
 `DOGS`, `SKIMMERS`, `BREAKFASTS`, `CLIMB`, `KNITTER`, `DESK_FLAGS` and the `keep_*` lines of

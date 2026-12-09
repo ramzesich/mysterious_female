@@ -237,6 +237,8 @@ def build_world():
                          **({"holding": True} if opts.get("holding") else {}),
                          # (`hang`: its picture reaches that many px under what it lies on: the feather toy's cord over its shelf's end.)
                          **({"hang": opts["hang"]} if "hang" in opts else {}),
+                         # (`flip`: its picture mirrored: the feather toy on the air hockey table, its cord off the forward end.)
+                         **({"flip": True} if opts.get("flip") else {}),
                          **({"glint": opts["glint"]} if "glint" in opts else {}),
                          **({"until": opts["until"]} if "until" in opts else {}),
                          cover=dict(frame=cover[0], x=B.exact_x(cover[1]), rows=cover[2]) if cover else None))

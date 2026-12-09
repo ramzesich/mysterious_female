@@ -2834,4 +2834,11 @@ fixes").
    dizzy slump. 41 at her front, 41b at her back. Mine: bumped into while her fists are up, a punch; her cry, a breather at once; a
    tangerine punched back. `src/world/vrgirl.js`, `tools/build_vrgirl.py` (32 generations), `mishaps.vrgirl`; `docs/part-11-round-3/deck7/pt7_*`.
    **Next: the claw machine (HE: E slides the claw, E drops it; what it wins not settled).**
+   **The prize settled (2026-12-09): the toy car.** Shown every collectible lying in the world (23, numbered), the user: "The feather (1) will
+   replace the toy car (10). Mirror the feather and place it so that it makes sense. The toy car will go into the claw machine (let's approve
+   the feather first)". **THE FEATHER MOVED, approved in the game:** on Entourage's air hockey table (57.7 m), mirrored (`flip`), its handle
+   along the top left of the post, its tip 4 px past the forward edge, the cord and feathers hanging off that end; its glint at the feathers'
+   tip, no longer amber (the teal wall). The car is off the table until the claw machine. **Open:** deck 4's climb (the pillows, the shelf)
+   now leads to an empty shelf: keep it so, take it out, or something on the shelf (asked, not answered). Tests: deck4, keeps, highlight;
+   overlaps 0. **Next: the claw machine with the car in it.**
 8. The two paintings leaning by the aft lobby's flight (the theatre's scenery flats, drawn in code: the sunset, the palm): "have to be generated and look good".

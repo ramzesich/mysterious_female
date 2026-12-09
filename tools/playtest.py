@@ -1822,7 +1822,7 @@ def scenario_throw__tip(b):
 def scenario_deck4(b):
     """Region 1's decks filled (docs/plan-three-uses.md §4.2; step 4): deck 4's suitcase (a bump),
     the dog's lead (held back, never a fright; hopped), its three fetches and the tennis ball, the
-    climb by jumps and the feather (not from the floor; a lob leaves it there; taken up there);
+    climb by jumps (its shelf empty since the feather went to deck 7's air hockey table, 2026-12-09; taken there with E);
     deck 5's wool in the knitter's basket, her flag at the desk, a sliding paper (a slip); the
     HUD's counts, each from its first find."""
     S, W = "window.__ship", "window.__ship.world"
@@ -1945,26 +1945,15 @@ def scenario_deck4(b):
     b.wait_for(f"{S}.save.keeps.includes('keep:cat:ball')", timeout=5)
     ok &= check("keep:cat:ball" in keeps(), "three fetches, and the owner tosses her the tennis ball", keeps())
 
-    # The feather on the climb's shelf: not from the floor, and a lob leaves it there (it knocked it down until
-    # 2026-12-02; the user: "No need for that, she has to jump to the shelf").
+    # The feather toy on Entourage's air hockey table on deck 7 (since 2026-12-09, the user: it had been on this climb's shelf),
+    # mirrored, its cord off the table's forward end: taken with E from the floor.
     K = f"{W}.things.find(t => t.id === 'keep_feather')"
-    kx = b.eval(f"{K}.x")
-    b.teleport(kx, D4)
+    ok &= check(b.eval(f"{K}.pick.flipX && !{K}.high"), "the feather lies mirrored on the air hockey table, to be had from the floor")
+    b.teleport(b.eval(f"{K}.x") - 10, D7)
     wait(0.3)
     b.tap("e")
     wait(0.3)
-    ok &= check("keep:cat:feather" not in keeps(), "the feather is not to be had from the floor")
-    # (A lob from about four metres back comes down onto the shelf, over the pillows.)
-    py = b.eval(f"{K}.pick.y")
-    b.teleport(kx - 184, D4)
-    wait(0.3)
-    b.eval(f"{S}.save.tangerines = 3; {S}.player.setFlipX(false)")
-    b.key("up", True)
-    b.tap("f")
-    b.key("up", False)
-    wait(2.0)
-    ok &= check(b.eval(f"{K}.high && {K}.pick.y === {py}"), "a lob leaves it on its shelf", b.eval(f"{K}.pick.y - {py}"))
-    b.eval(f"{S}.loose.all.slice().forEach(t => {S}.loose.remove(t))")
+    ok &= check("keep:cat:feather" in keeps(), "the feather taken with E", keeps())
 
     # The climb itself: two steps up by jumps (a new game, the feather back on its shelf).
     b.open("?reset&play&cards=all")
@@ -2004,9 +1993,8 @@ def scenario_deck4(b):
         wait(0.5)
         heights.append(round(D4 - b.state()["y"]))
     ok &= check(heights == [10, 66], "up the climb by jumps: the two pillows, the shelf", heights)
-    b.tap("e")
+    b.eval(f"{W}.take({W}.things.find(t => t.id === 'keep_feather'))")      # (the feather, deck 7's now, for the HUD's counts below)
     wait(0.3)
-    ok &= check("keep:cat:feather" in keeps(), "the feather taken up there", keeps())
     b.shot("deck4-climb")
 
     # Deck 5: the wool, her flag; the HUD's counts.
@@ -10490,8 +10478,8 @@ def scenario_keeps(b):
         got = hud()
         ok &= check(got[kind] == count and got["order"] == order, f"  and its count comes on: {count}", got)
     x, _, _ = thing("keep_feather")
-    b.teleport(x, D4)
-    b.eval(f"{W}.take({W}.things.find(t => t.id === 'keep_feather'))")      # (from the climb's shelf: taken as E would)
+    b.teleport(x, D7)
+    b.eval(f"{W}.take({W}.things.find(t => t.id === 'keep_feather'))")      # (from the air hockey table: taken as E would)
     wait_js(b, f"{S}.viewing", 2)
     ok &= check(hud()["cat"] == "1/8", "a second find: the count as it was while it shows", hud())
     wait(0.5)
