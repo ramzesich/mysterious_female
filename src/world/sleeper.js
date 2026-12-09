@@ -312,6 +312,8 @@ export class Sleeper {
         const dx = her.x - this.b, side = dx === 0 ? (her.flipX ? 1 : -1) : Math.sign(dx);
         const reach = PLAYER.bodyWidth / 2 + S.half + (side === this.dir ? S.ahead : 0);
         if (Math.abs(dx) >= reach) return;
+        // (In her dash she is through him: the user, 2026-12-09, "the NPC's should be passable on dash".)
+        if (s.lungeSafe()) return;
         const onFloor = her.y > d.y - 6;
         // (Met in the air: knocked back as the walkers knock her, 70 px a second away from him, and she comes down in front
         // of him; her landing is not a run into him.)

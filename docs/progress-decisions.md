@@ -8686,3 +8686,31 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   more tries had none; drawn back by pixels, the user's C of two (`whiskers.py`). The unblurred tries are not kept.
   28 generations. `assets/source/photos/crewcabin/README.md`.
 - Tests: boot, deck3, region3.portrait, highlight pass (the portrait's chime once; the cabin's picture pulses, opens, is recorded).
+
+## 2026-12-09: the dash and everything placed (the Refinement session)
+
+- The user's task: "thoroughly analyzing all the currently placed NPC's and obstacles, and how dash affects/interacts with
+  all of them". The running game's inventory (165 movers, 207 people, 61 in her way), every hit and `heard`/`lunged`
+  read, the 61 dashed at from both sides from 2.5 m and 4.9 m (inside and outside the cry's 4.5 m), the doubtful ones
+  again one at a time. Eleven findings, GIFs of 4, 7, 9 and 11 shown.
+- **Every person in her way is passable in her dash** (the user: "the NPC's should be passable on dash"; 33 of the
+  dashes had been held at someone's side): `Queue.dashed` (the line makes way a while, as at her cry; the Viking his
+  shield, mid-walk), the florist's own hold, the paper rounds' stewards (her D also turns them to the wall now), the
+  sleepwalker, the steward on his rounds. The waiter steadies his tray (his tray had slid on ahead of him); the porter
+  stops a moment with his cart (it had been knocked the way she went, and he ran into her at a shut door: "Let's just
+  pass him"). The promenade's walking couple hear her D out there (it asked inside only).
+- **No D under the open parasol** ("That's nonsense"): nothing, no tangerine spent.
+- **A roller sent off by her dash comes back** (`Roller.resume`, `Roller.REST` 2 s): to the nearer end of its run at its
+  own speed, and on ("they all resume their regular paths after that. Otherwise, I like this behaviour").
+- **A "Do Not Disturb" door answers only a knock** ("Let's remove their reaction to a dash. Just a knock"); the trays'
+  clatter still opens it, as before ("Let's leave the current mechanic"), so dashing aft over them can still startle her.
+- Kept as they are: the painting dropped in her dash ("I like the way it is now"), the walkway's tarp wrapping her in
+  one ("Stays as it is").
+- **A rule, the user's:** every NPC we work on, the user is asked whether they react to the dash and how
+  (`docs/people-rules.md` §H, 29 and 30).
+- **Postponed (the user):** "There's no 'cry'. There's the dash. When she carries a load ... she also cannot dash.
+  That's when her dash can be referenced to as a 'cry'": what her D with free hands still does to those who hear it
+  (gulls, Bumbot, the librarian, the dog, the chefs, the boy's car) is left as it is for now; a change made at once was
+  taken back.
+- Tests: boot, dash, pocket, deck4, region1, region1.fill, region4, region6, region8, throw, finale, gamepad, golden,
+  overboard, eaters, mishaps.stewards, mishaps.stretches, loads pass (41 with their cases, stepped). The rest not run.

@@ -104,3 +104,14 @@ clip.** A rule changes only on the user's word; a correction made on one person 
 28. **Before anyone is made an obstacle:** the hop swept (the third guard); whoever already stands in her lane through
     the six checks of `docs/plan-the-rest.md` §7f ("Those who stand in her way"); walkers 1 px lower than their sheet;
     the walk paced by its planted foot (`slide`); every stop with its reason in the picture.
+
+## H. Her dash
+
+29. **Everyone in her way is passable in her dash** (the user, 2026-12-09: "the NPC's should be passable on dash"):
+    while she dashes and for its 0.3 s after, no one holds her at their side and no one bounces her, whether her cry
+    reached them or not. (Built for every person of a line, `Queue.dashed` and its own ways, the paper rounds' stewards,
+    the sleepwalker, the steward on his rounds, the porter, the waiter, the jogger.)
+30. **How each one reacts to the dash is asked of the user, for every person we work on** (the user, 2026-12-09: "It's
+    ok that some of them look back or have small reactions on a dash, and some don't. Let's just write a rule that I
+    will be asked on every NPC we're working on, whether they should react to the dash and how"): whether they react,
+    and how (a look back, a start, nothing), before it is built.

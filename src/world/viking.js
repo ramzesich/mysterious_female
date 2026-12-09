@@ -98,6 +98,12 @@ export class VikingRound extends Queue {
         if (['walk', 'start', 'stop'].includes(p.state)) this.guard(p, time, CRY.startleMs, false);
     }
 
+    // Dashed through (the user, 2026-12-09: "The player should pass him on a dash"): his shield up, startled, where his walk
+    // allows it; turning, he only lets her by.
+    dashed(p, time) {
+        if (['walk', 'start', 'stop'].includes(p.state)) this.guard(p, time, CRY.startleMs, false);
+    }
+
     // Run into from his front: the shield up as she bounces (the Queue's hold calls this once her gag is on).
     showsMap(p) {
         const her = this.scene.player;

@@ -388,6 +388,8 @@ by everything that moves, so that a later step only has to call them:
 `·` = nothing. Built today: the breakables, both vacuums' spin, the towels, the kid's flight, the
 librarian's shush. The rest is new.
 
+**(2026-12-09, the user: every person in her way is passable in her dash, the solid people of the lunge column included; the porter only stops a moment, his cart with him; the waiter steadies his tray; no D under the parasol; a roller sent off comes back to its run; a "Do Not Disturb" door answers no D, only a knock. docs/people-rules.md §H, docs/progress-decisions.md of that day.)**
+
 **(2026-11-19, §1.3's note: the last column is void but for the gulls' two rows, "the gull takes
 it". No other hit is forgiven, no tray is saved by a tangerine, the vacuum eats only what she
 throws. The gulls that dive at food take the food whatever is in her pocket, as built: "her cone

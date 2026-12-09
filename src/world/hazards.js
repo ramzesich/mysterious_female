@@ -581,7 +581,15 @@ export class Queue {
     // Her cry: they turn aside against the tables, as for a tray, a while.
     heard() {
         const time = this.scene.time.now;
-        if (this.people.some(p => this.world.hears(p.x, this.def.y))) this.criedUntil = time + CRY.startleMs;
+        if (this.people.some(p => this.world.hears(p.x, this.def.y, this.def.route ?? 'inside'))) this.criedUntil = time + CRY.startleMs;
+    }
+
+    // In her dash she is through them (the user, 2026-12-09: "the NPC's should be passable on dash"): they make way a while,
+    // as for a load or her cry. (A line of its own may answer otherwise: the Viking's shield.)
+    dashed(p, time) {
+        if (time < (this.criedUntil ?? 0)) return;
+        this.criedUntil = time + CRY.startleMs;
+        sfx.at(p.x, this.def.y).oh();
     }
 
     update(dt, time) {
@@ -991,6 +999,7 @@ export class Queue {
             // are over 42 px for 61 px of a jump, over 30 px for 75.)
             const dx = her.x - p.x, reach = PLAYER.bodyWidth / 2 + (d.reach ?? 8);
             if (Math.abs(dx) < reach && her.y > d.y - (d.over ?? 42) && Math.abs(her.y - d.y) < 60) {
+                if (s.lungeSafe()) return this.dashed(p, time);
                 // (`bounce`: a passenger run into is her gag and her checkpoint, the user, 2026-11-28: "all of the
                 // passengers bounce her, except for the queue on deck 11". Only when she comes at them, and not in
                 // her first second out of a door; else she is held at their side as before.)
