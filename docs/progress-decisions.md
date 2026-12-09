@@ -8701,3 +8701,8 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   the corridors' are (map objects), shown in place washed 35%; the user's JF, a white cruise ship at golden hour in a gold frame,
   hangs where the shelf was at the corridor pictures' height (`prop_pic_4`). The shelf is out of `CLIMB`; the two pillows stay, a
   low hop. The deck 4 test's climb check is now the pillows' hop. Tests: deck4 pass; overlaps 0.
+
+## 2026-12-09: deck 7 approved and closed (branch `fill-ship`)
+
+- The user played deck 7 through again after its eight fixes, the claw machine, the flats and deck 4's picture: "Deck 7 is approved
+  and closed." Next: step 4, rows 51 and 52.
