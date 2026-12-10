@@ -433,7 +433,7 @@ export class Highlight {
         if (c && Math.abs(c.x - p.x) < 48) return c;
         // (A level of their own, `wash` on their line: deck 8's lady with the bags at 20%, the atrium's 35% too much on her,
         // the user, 2026-12-09.)
-        if (p.washK !== undefined) return (p.washAt = { x: p.x, k: p.washK, wall: WALL });
+        if (p.washOwn !== undefined) return (p.washAt = { x: p.x, k: p.washOwn, wall: WALL });
         const s = this.s, L = this.levels;
         let k, wall = WALL;
         if (p.route !== 'inside' && p.route !== 'promenade') {
