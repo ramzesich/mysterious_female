@@ -309,13 +309,20 @@ there; they only remind her he's on board.
   else: five layers set by where she stands (`src/world/soundscape.js`): the sea's wash (out on deck,
   most on the low open decks), the engines' throb (most low in the ship), the wind (the open decks,
   more the higher), the ventilation's hush indoors, water lapping by a full pool.
-- **The sea, drawn in code** (`src/sea.js`): six rows of waves
-  from the waterline down, the far ones small and slow, the near ones bigger and faster, each row
-  gently rising and falling, sun glints on the crests, the deep water darkening under them; white
-  foam along the waterline from the stem to the stern, **running on past the stern and breaking
-  up into the wake**; a bow wave heaped against the stem, with
-  spray; the wake streaming aft from the stern, widening and fading. All of it streams toward the
-  stern, also in the outside view (O). **Decided**
+- **The sea, drawn in code** (`src/sea.js`; its surface remade by the user, 2026-12-10, chosen on the test page
+  `tools/sea_lab.html`): its surface is drawn by rule each frame onto the screen at the game's own pixel size, from the
+  waterline down. The water is the blues of an approved generated still by depth (light at the horizon, deep blue
+  below), laid in **short streaks of the next blue** (not bands, "stripes that contrast too much"); over it **small
+  crests** each grow from their middle, lift a pixel at their fullest, shrink away and drift slowly aft, smaller and
+  slower toward the horizon. Close up (overboard) one of its pixels is a world pixel, and the far sea's band between the
+  horizon and the waterline is streaked the same way; from afar (the intro, the outside view O, a look-out) it is the
+  same sea a third of the size, the horizon 6 blues darker; between the two it follows the zoom smoothly (the intro's
+  dive). Under the intro's sun its **path of light** is the sea's own: the crests under the sun lit pale and white, and
+  glints coming and going along it. At sunset every blue has its evening twin. A still picture of the sea moved as a
+  whole (in bands, as one piece, swaying, by colour cycling or as a generated loop) "looks awful": the sea is never
+  that. White foam along the waterline from the stem to the stern, **running on past the stern and breaking up into the
+  wake**; a bow wave heaped against the stem, with spray; the wake streaming aft from the stern, widening and fading.
+  **Decided**
 - **The background, drawn in code** (`src/background.js`): a
   **Baltic archipelago** in two layers far away in the haze, the far one smaller and paler: low
   smooth granite skerries, most under a dense dark pine forest, now and then a red cottage with

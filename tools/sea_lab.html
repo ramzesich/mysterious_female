@@ -1,0 +1,347 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Sea lab</title>
+<!-- The moving sea, several ways side by side at the game's size (each game px 2 screen px), in the overboard view:
+     the user picks by eye (2026-12-10). Data from the approved close-up (assets/ship/sea/near.png): tools/sea_lab/. -->
+<style>
+    body { background: #222; color: #eee; font: 15px Verdana, sans-serif; margin: 16px; }
+    .grid { display: flex; flex-wrap: wrap; gap: 18px; }
+    .cell h2 { font-size: 17px; margin: 0 0 6px; }
+    .cell p { margin: 0 0 6px; color: #bbb; font-size: 13px; max-width: 960px; }
+    canvas { image-rendering: pixelated; width: 960px; height: 420px; display: block; }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script type="module">
+const VIEW_TOP = 60, WY = 120, SEA_H = 150, VW = 480;   // the crop of the overboard view shown, the waterline in it
+const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = src; });
+const [data, view, her, wideView, wideFront, sunView] = await Promise.all([
+    fetch('sea_lab/data.json').then(r => r.json()), load('sea_lab/view.png'), load('sea_lab/her.png'),
+    load('sea_lab/intro-ship-view.png'), load('sea_lab/intro-ship-front.png'), load('sea_lab/intro-sea-view.png')]);
+const { W, H, ramp, idx, calm, waves } = data;
+const PAL = ramp.map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)));
+const rgb32 = k => { const [r, g, b] = PAL[Math.max(0, Math.min(PAL.length - 1, k))]; return (255 << 24) | (b << 16) | (g << 8) | r; };
+const frac = v => v - Math.floor(v);
+const mod = (a, n) => ((a % n) + n) % n;
+// A fixed random sequence per thing, so every load is the same.
+const rand = seed => { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
+
+// The sea's tile as indices, drawn into an ImageData of W x SEA_H, then laid across the view.
+function tileCanvas() {
+    const c = document.createElement('canvas'); c.width = W; c.height = SEA_H;
+    const ctx = c.getContext('2d'); const img = ctx.createImageData(W, SEA_H);
+    return { c, ctx, img, buf: new Uint32Array(img.data.buffer) };
+}
+function fill(t, grid) {
+    for (let y = 0; y < SEA_H; y++) for (let x = 0; x < W; x++) t.buf[y * W + x] = rgb32(grid[y][x]);
+}
+function put(t, x, y, k) { if (y >= 0 && y < SEA_H) t.buf[y * W + mod(x, W)] = rgb32(k); }
+
+function variant(n, title, text, draw, band = null) {
+    const cell = document.createElement('div'); cell.className = 'cell';
+    cell.innerHTML = `<h2>${n}. ${title}</h2><p>${text}</p>`;
+    const cv = document.createElement('canvas'); cv.width = VW; cv.height = 270 - VIEW_TOP;
+    cell.appendChild(cv); document.getElementById('grid').appendChild(cell);
+    const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
+    const tile = tileCanvas();
+    return { draw: t => {
+        ctx.drawImage(view, 0, VIEW_TOP, VW, 270 - VIEW_TOP, 0, 0, VW, 270 - VIEW_TOP);
+        if (band) for (let x = 0; x < VW; x += band.width) ctx.drawImage(band, x, HZ - VIEW_TOP);
+        const src = draw(t, tile);
+        for (let x = 0; x < VW; x += src.width) ctx.drawImage(src, x, WY - VIEW_TOP);
+        ctx.drawImage(her, 0, VIEW_TOP, VW, 270 - VIEW_TOP, 0, 0, VW, 270 - VIEW_TOP);
+    } };
+}
+
+// 1. Still.
+const still = tileCanvas(); fill(still, idx); still.ctx.putImageData(still.img, 0, 0);
+
+// 2. The old sea, as the game drew it before 2026-12-10 (src/sea.js then): rows of arcs, scrolling, bobbing.
+const OLD = [[6, '#c7f0ff', '#5aa8e6', '#4d93d6', 14, 24, 0], [12, '#a9dcf7', '#4d9be6', '#428bd4', 18, 32, 0.5],
+    [20, '#8fd3ff', '#4489d6', '#3a79c2', 24, 48, 1], [30, '#8fd3ff', '#3a7cc8', '#336db4', 32, 72, 1.5],
+    [44, '#7cc3ee', '#336fb8', '#2c61a6', 42, 104, 2], [64, '#6fb6e6', '#2c63a8', '#265597', 54, 150, 2]];
+const oldBands = OLD.map(([h, crest, water, trough, , len], i) => {
+    const w = len * Math.max(4, Math.round(256 / len)), c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'), r = rand(11 + i);
+    g.fillStyle = water; g.fillRect(0, 0, w, h);
+    for (const [row, phase] of [[Math.round(h * 0.2), 0], [Math.round(h * 0.65), 0.5]]) {
+        for (let x0 = 0; x0 < w; x0 += len) {
+            const start = x0 + Math.round((phase + r() * 0.3) * len) % len, l = Math.round(len * (0.35 + r() * 0.3)), lift = Math.max(1, Math.round(h * 0.12));
+            for (let i = 0; i < l; i++) {
+                const y = row - Math.round(Math.sin(i / (l - 1) * Math.PI) * lift), x = (start + i) % w;
+                g.fillStyle = trough; g.fillRect(x, y + 1, 1, Math.max(1, Math.round(h * 0.1)));
+                g.fillStyle = crest; g.fillRect(x, y, 1, 1);
+            }
+            if (r() < 0.5) { g.fillStyle = '#fff'; g.fillRect((start + Math.round(l * (0.3 + r() * 0.4))) % w, row - Math.max(1, Math.round(h * 0.12)), Math.max(1, Math.round(len / 16)), 1); }
+        }
+    }
+    return c;
+});
+const oldCanvas = document.createElement('canvas'); oldCanvas.width = VW; oldCanvas.height = SEA_H;
+
+// The wave objects' timing: each its own period and phase.
+const R = rand(7);
+const life = waves.map(px => {
+    const ys = px.map(p => p[1]), y = ys.reduce((a, b) => a + b, 0) / ys.length;
+    return { P: 3 + 4 * R(), ph: R(), y, v: 3 + 12 * (y / H) };
+});
+// in: 0 to 1 over 15% of its round, held, out over 20%, gone for the rest
+const envelope = u => u < 0.15 ? u / 0.15 : u < 0.55 ? 1 : u < 0.75 ? 1 - (u - 0.55) / 0.2 : 0;
+function drawWaves(t, tile, drift) {
+    fill(tile, calm);
+    waves.forEach((px, i) => {
+        const L = life[i], a = envelope(frac(t / L.P + L.ph));
+        if (a <= 0) return;
+        const dx = drift ? Math.round(t * L.v) : 0, up = a > 0.95 && L.y > 60 ? 1 : 0;
+        for (const [x, y, own, base] of px) put(tile, x + dx, y - up, Math.round(base + (own - base) * a));
+    });
+    tile.ctx.putImageData(tile.img, 0, 0); return tile.c;
+}
+
+// 3. Glints: the still picture, its lightest crest px flashing white now and then, each on its own clock.
+const glints = [];
+{ const r = rand(3);
+  for (let y = 0; y < SEA_H; y++) for (let x = 0; x < W; x++) if (idx[y][x] <= 3 && r() < 0.35) glints.push({ x, y, P: 2 + 5 * r(), ph: r() }); }
+
+// 6. Drawn for motion: short crests on the calm water, each growing from its middle, lifting a px at its fullest and
+// shrinking away, drifting slowly aft, smaller and slower toward the horizon.
+const crests = [];
+{ const r = rand(19);
+  for (let i = 0; i < 320; i++) {
+      const y = Math.round(3 + Math.pow(r(), 0.8) * (SEA_H - 6)), d = y / SEA_H;
+      crests.push({ x: r() * W, y, L: Math.max(2, Math.round((2 + 12 * d) * (0.6 + 0.8 * r()))), P: 2 + 2.5 * r(), ph: r(), v: 2 + 10 * d,
+                    lift: 2 + Math.round(6 * d) });
+  } }
+
+// 6a to 6c: the same crests over smoother water. The water's blue by depth (`depthIdx`: each row's mean index, smoothed
+// over 21 rows) laid between its two neighbouring blues by a rule: a fine regular dither (a), short streaks (b), wavy
+// borders (c). Every rule repeats across the tile (whole periods over W).
+const { depthIdx } = data;
+const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+const sr = rand(23), rowPh = Array.from({ length: SEA_H }, () => [sr(), sr(), sr()]);
+const smoothWater = rule => {
+    const g = [];
+    for (let y = 0; y < SEA_H; y++) {
+        const row = [], f = depthIdx[y], lo = Math.floor(f), fr = f - lo;
+        for (let x = 0; x < W; x++) {
+            let up;
+            if (rule === 'a') up = fr > (BAYER[y % 4][x % 4] + 0.5) / 16;
+            else if (rule === 'b') {
+                const [p1, p2, p3] = rowPh[y];
+                const n = 0.5 + 0.3 * Math.sin(2 * Math.PI * (7 * x / W + p1)) + 0.2 * Math.sin(2 * Math.PI * (19 * x / W + p2)) + 0.12 * Math.sin(2 * Math.PI * (37 * x / W + p3));
+                up = fr > Math.min(1, Math.max(0, n));
+            } else {
+                const w = 1.6 * Math.sin(2 * Math.PI * (3 * x / W) + y * 0.21) + 0.9 * Math.sin(2 * Math.PI * (8 * x / W) - y * 0.13);
+                const ff = depthIdx[Math.max(0, Math.min(SEA_H - 1, Math.round(y + w)))];
+                row.push(Math.round(ff)); continue;
+            }
+            row.push(lo + (up ? 1 : 0));
+        }
+        g.push(row);
+    }
+    return g;
+};
+const waters = { a: smoothWater('a'), b: smoothWater('b'), c: smoothWater('c') };
+// 6e: the water's top starting at the far sea's pale blue (between the ramp's 2 and 3) and reaching 6b's own by row 24.
+const HZ = 111;                         // the far sea's first row clear of the islands in this view, down to the waterline
+const depthSoft = depthIdx.map((f, y) => y < 24 ? 2.5 + (depthIdx[24] - 2.5) * (y / 24) : f);
+const streak = (f, x, y) => {
+    const lo = Math.floor(f), fr = f - lo, [p1, p2, p3] = rowPh[mod(y, SEA_H)];
+    const n = 0.5 + 0.3 * Math.sin(2 * Math.PI * (7 * x / W + p1)) + 0.2 * Math.sin(2 * Math.PI * (19 * x / W + p2)) + 0.12 * Math.sin(2 * Math.PI * (37 * x / W + p3));
+    return lo + (fr > Math.min(1, Math.max(0, n)) ? 1 : 0);
+};
+const waterE = Array.from({ length: SEA_H }, (_, y) => Array.from({ length: W }, (_, x) => streak(depthSoft[y], x, y)));
+// 6d: the far sea's band over the waterline streaked too, its blue from the ramp's 2.4 at the horizon to the water's top.
+const bandRows = WY - HZ;
+const band = (top) => {
+    const c = document.createElement('canvas'); c.width = W; c.height = bandRows;
+    const g = c.getContext('2d'), img = g.createImageData(W, bandRows), b = new Uint32Array(img.data.buffer);
+    for (let y = 0; y < bandRows; y++) for (let x = 0; x < W; x++) b[y * W + x] = rgb32(streak(2.4 + (top - 2.4) * (y / bandRows), x, y + 97));
+    g.putImageData(img, 0, 0); return c;
+};
+const bandD = band(depthIdx[0]), bandF = band(2.5);
+
+function drawCrests(t, tile, water) {
+    fill(tile, water);
+    for (const c of crests) {
+        const u = frac(t / c.P + c.ph), grow = u < 0.35 ? u / 0.35 : u < 0.65 ? 1 : u < 1 ? 1 - (u - 0.65) / 0.35 : 0;
+        const n = Math.round(c.L * grow); if (n < 1) continue;
+        const cx = c.x + t * c.v, x0 = Math.round(cx - n / 2), up = grow > 0.9 && c.L >= 6 ? 1 : 0;
+        const b = Math.round(depthIdx[c.y]), light = Math.max(1, b - c.lift);
+        for (let i = 0; i < n; i++) {
+            const hump = up && i > n / 3 && i < 2 * n / 3 ? 1 : 0;
+            put(tile, x0 + i, c.y - hump, light);
+            if (c.y > 40) put(tile, x0 + i, c.y + 1 - hump, Math.min(19, b + 2));
+        }
+    }
+    tile.ctx.putImageData(tile.img, 0, 0); return tile.c;
+}
+
+const V = [
+    variant(1, 'Still', 'The approved picture, not moving at all (a baseline).', (t, tile) => still.c),
+    variant(2, 'The old sea', 'As the game was this morning: rows of arcs scrolling aft, each row bobbing.', t => {
+        const g = oldCanvas.getContext('2d'); let top = 0;
+        g.fillStyle = '#265597'; g.fillRect(0, 0, VW, SEA_H);
+        OLD.forEach(([h, , , , speed, , bob], i) => {
+            const b = oldBands[i], off = mod(Math.round(t * speed), b.width), yy = Math.round(top + Math.sin(t * 1.4 + i * 1.3) * bob);
+            for (let x = off - b.width; x < VW; x += b.width) g.drawImage(b, x, yy);
+            top += h;
+        });
+        return oldCanvas;
+    }),
+    variant(3, 'Glints only', 'The picture stands still; small sun glints flash white on its lightest crests, here and there.', (t, tile) => {
+        fill(tile, idx);
+        for (const g of glints) {
+            const u = frac(t / g.P + g.ph);
+            if (u < 0.06) { put(tile, g.x, g.y, 0); if (u > 0.015 && u < 0.045) { put(tile, g.x - 1, g.y, 1); put(tile, g.x + 1, g.y, 1); } }
+        }
+        tile.ctx.putImageData(tile.img, 0, 0); return tile.c;
+    }),
+    variant(4, 'Waves appear and fade', 'Calm water; each wave line of the picture fades in at its own place, lifts a px at its fullest, fades out, on its own clock.', (t, tile) => drawWaves(t, tile, false)),
+    variant(5, 'Waves appear, fade and drift', 'As 4, and each wave drifts slowly aft on its own, faster nearer to us.', (t, tile) => drawWaves(t, tile, true)),
+    variant(6, 'Drawn for motion', 'Calm water with small crests drawn by rule: each grows from its middle, lifts at its fullest, shrinks away, drifting aft.', (t, tile) => {
+        fill(tile, calm);
+        for (const c of crests) {
+            const u = frac(t / c.P + c.ph), grow = u < 0.35 ? u / 0.35 : u < 0.65 ? 1 : u < 1 ? 1 - (u - 0.65) / 0.35 : 0;
+            const n = Math.round(c.L * grow); if (n < 1) continue;
+            const cx = c.x + t * c.v, x0 = Math.round(cx - n / 2), up = grow > 0.9 && c.L >= 6 ? 1 : 0;
+            const b = calm[c.y][mod(Math.round(cx), W)], light = Math.max(1, b - c.lift);
+            for (let i = 0; i < n; i++) {
+                const hump = up && i > n / 3 && i < 2 * n / 3 ? 1 : 0;
+                put(tile, x0 + i, c.y - hump, light);
+                if (c.y > 40) put(tile, x0 + i, c.y + 1 - hump, Math.min(19, b + 2));
+            }
+        }
+        tile.ctx.putImageData(tile.img, 0, 0); return tile.c;
+    }),
+    variant('6a', 'Drawn for motion, water dithered', 'The crests of 6; the water under them goes from blue to blue by a fine regular dither instead of bands.', (t, tile) => drawCrests(t, tile, waters.a)),
+    variant('6b', 'Drawn for motion, water streaked', 'The crests of 6; the water goes from blue to blue by short horizontal streaks of the next blue.', (t, tile) => drawCrests(t, tile, waters.b)),
+    variant('6d', '6b, the band over the waterline streaked', 'As 6b; the far sea’s pale band between the horizon and the waterline gets the same streaks, its blue running on into the water’s.', (t, tile) => drawCrests(t, tile, waters.b), bandD),
+    variant('6e', '6b, the water’s top as pale as the band', 'As 6b; the band stays as it is, and the water starts at its pale blue, darkening more slowly over its first rows.', (t, tile) => drawCrests(t, tile, waterE)),
+    variant('6f', '6d and 6e together', 'The band streaked, and the water starting at its pale blue.', (t, tile) => drawCrests(t, tile, waterE), bandF),
+    variant('6c', 'Drawn for motion, wavy borders', 'The crests of 6; the water keeps its bands of blue, their borders gently wavy and uneven.', (t, tile) => drawCrests(t, tile, waters.c)),
+];
+// --- The wide views (the intro's shot of the ship sailing past, at its zoom): the sea from the waterline (row 205) to the
+// screen's foot, 65 rows, in tiles of 100 px (the close-up's 296 shrunk by its 192 rows to 65).
+const WZ = 0.0765, WWY = 205, WH = 65, WT = 100, K = H / WH;
+const head = document.createElement('h1'); head.textContent = 'Wide views'; head.style.cssText = 'font-size:20px;margin:28px 0 10px';
+document.body.appendChild(head);
+const grid2 = document.createElement('div'); grid2.className = 'grid'; document.body.appendChild(grid2);
+function wideVariant(n, title, text, draw) {
+    const cell = document.createElement('div'); cell.className = 'cell';
+    cell.innerHTML = `<h2>${n}. ${title}</h2><p>${text}</p>`;
+    const cv = document.createElement('canvas'); cv.width = VW; cv.height = 270; cv.style.height = '540px';
+    cell.appendChild(cv); grid2.appendChild(cell);
+    const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
+    const c = document.createElement('canvas'); c.width = WT; c.height = WH;
+    const g = c.getContext('2d'), img = g.createImageData(WT, WH), buf = new Uint32Array(img.data.buffer);
+    const tile = { c, g, img, buf };
+    return { draw: t => {
+        ctx.drawImage(wideView, 0, 0);
+        const src = draw(t, tile);
+        for (let x = 0; x < VW; x += src.width) ctx.drawImage(src, x, WWY);
+        ctx.drawImage(wideFront, 0, 0);
+    } };
+}
+// The water: the close-up's blue by depth shrunk to 65 rows, its horizon 6 blues darker fading out by row 32 (as approved
+// for the wide views), laid in streaks along tiles of WT.
+const wideDepth = Array.from({ length: WH }, (_, y) => Math.min(19, depthIdx[Math.min(H - 1, Math.round(y * K))] + 6 * Math.max(0, 1 - y / 32)));
+const wideWater = Array.from({ length: WH }, (_, y) => Array.from({ length: WT }, (_, x) => {
+    const f = wideDepth[y], lo = Math.floor(f), fr = f - lo, [p1, p2, p3] = rowPh[(y * 2) % SEA_H];
+    const n = 0.5 + 0.3 * Math.sin(2 * Math.PI * (7 * x / WT + p1)) + 0.2 * Math.sin(2 * Math.PI * (19 * x / WT + p2)) + 0.12 * Math.sin(2 * Math.PI * (37 * x / WT + p3));
+    return lo + (fr > Math.min(1, Math.max(0, n)) ? 1 : 0);
+}));
+const wput = (tile, x, y, k) => { if (y >= 0 && y < WH) tile.buf[y * WT + mod(x, WT)] = rgb32(k); };
+const wfill = tile => { for (let y = 0; y < WH; y++) for (let x = 0; x < WT; x++) tile.buf[y * WT + x] = rgb32(wideWater[y][x]); };
+// The close-up's crests shrunk by K: their place, length and (in world px a second) speed, seen at the wide zoom.
+const wideCrests = crests.map(c => ({ ...c, x: c.x / K, wy: Math.round(c.y / K),
+    L: Math.max(1, Math.round(c.L / K)), v: c.v * WZ / 2 }));
+function wideCrestsDraw(t, tile, every) {
+    wfill(tile);
+    wideCrests.forEach((c, i) => {
+        if (i % every) return;
+        const u = frac(t / c.P + c.ph), grow = u < 0.35 ? u / 0.35 : u < 0.65 ? 1 : 1 - (u - 0.65) / 0.35;
+        const n = Math.round(c.L * grow); if (n < 1) return;
+        const x0 = Math.round(c.x + t * c.v - n / 2), b = Math.round(wideDepth[c.wy]), light = Math.max(1, b - c.lift);
+        for (let i2 = 0; i2 < n; i2++) { wput(tile, x0 + i2, c.wy, light); if (c.y > 40) wput(tile, x0 + i2, c.wy + 1, Math.min(19, b + 2)); }
+    });
+    tile.g.putImageData(tile.img, 0, 0); return tile.c;
+}
+const wideGlints = []; { const r = rand(31); for (let i = 0; i < 160; i++) wideGlints.push({ x: Math.floor(r() * WT), y: Math.floor(Math.pow(r(), 0.8) * WH), P: 2 + 4 * r(), ph: r() }); }
+const WV = [
+    wideVariant('W1', '6d from afar', 'The close-up’s streaked water and all its crests, a third of their size, at the speed they would have from this far.', (t, tile) => wideCrestsDraw(t, tile, 1)),
+    wideVariant('W2', '6d from afar, half the crests', 'As W1 with every other crest left out.', (t, tile) => wideCrestsDraw(t, tile, 2)),
+    wideVariant('W3', 'Streaked water and glints', 'The streaked water of W1 with no crests; small glints flash here and there.', (t, tile) => {
+        wfill(tile);
+        for (const g of wideGlints) { const u = frac(t / g.P + g.ph); if (u < 0.08) wput(tile, g.x, g.y, Math.max(0, Math.round(wideDepth[g.y]) - 6)); }
+        tile.g.putImageData(tile.img, 0, 0); return tile.c;
+    }),
+];
+V.push(...WV);
+
+// --- The sun's path on the water (the intro's shot of the sea under the sun; the sun over x 240): the wide sea of W1 laid
+// across the whole width, and the path under the sun by a weight `w` (1 under the sun, fading out to the sides; narrow at
+// the horizon, wider nearer).
+const head3 = document.createElement('h1'); head3.textContent = 'The sun’s path (intro)'; head3.style.cssText = 'font-size:20px;margin:28px 0 10px';
+document.body.appendChild(head3);
+const grid3 = document.createElement('div'); grid3.className = 'grid'; document.body.appendChild(grid3);
+const SUNX = 240;
+const pathW = (x, r) => { const hw = 10 + 0.9 * r; const d = (x - SUNX) / hw; return Math.exp(-d * d); };
+const sunExtra = []; { const r = rand(43); for (let i = 0; i < 150; i++) { const y = Math.max(1, Math.round(Math.pow(r(), 1.3) * (WH - 2))), hw = 10 + 0.9 * y;
+    const g = (r() + r() + r() - 1.5) * 1.4; sunExtra.push({ x: SUNX + g * hw, y, L: 1 + Math.round(2 * r() * (0.4 + y / WH)), P: 0.8 + 0.9 * r(), ph: r(), out: i === 66 }); } }
+// (Glint 66, at the bottom far right, taken out: the user, 2026-12-10.)
+function sunVariant(n, title, text, o) {
+    const cell = document.createElement('div'); cell.className = 'cell';
+    cell.innerHTML = `<h2>${n}. ${title}</h2><p>${text}</p>`;
+    const cv = document.createElement('canvas'); cv.width = VW; cv.height = 270; cv.style.height = '540px';
+    cell.appendChild(cv); grid3.appendChild(cell);
+    const ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
+    const c = document.createElement('canvas'); c.width = VW; c.height = WH;
+    const g = c.getContext('2d'), img = g.createImageData(VW, WH), buf = new Uint32Array(img.data.buffer);
+    const grid = Array.from({ length: WH }, () => new Int16Array(VW));
+    return { draw: t => {
+        ctx.drawImage(sunView, 0, 0);
+        for (let y = 0; y < WH; y++) for (let x = 0; x < VW; x++) {
+            let k = wideWater[y][x % WT];
+            if (o.water) k -= Math.round(o.water * pathW(x, y));
+            grid[y][x] = k;
+        }
+        const set = (x, y, k) => { if (x >= 0 && x < VW && y >= 0 && y < WH) grid[y][x] = k; };
+        for (const cr of wideCrests) {
+            const u = frac(t / cr.P + cr.ph), grow = u < 0.35 ? u / 0.35 : u < 0.65 ? 1 : 1 - (u - 0.65) / 0.35;
+            const nn = Math.round(cr.L * grow); if (nn < 1) continue;
+            const b = Math.round(wideDepth[cr.wy]), light = Math.max(1, b - cr.lift);
+            for (let m = -WT; m < VW + WT; m += WT) {
+                const x0 = Math.round(cr.x + t * cr.v + m - nn / 2);
+                for (let i = 0; i < nn; i++) {
+                    const x = x0 + i, w = o.lit ? pathW(x, cr.wy) : 0;
+                    set(x, cr.wy, Math.round(light - w * light * o.lit));
+                    if (cr.y > 40 && w < 0.5) set(x, cr.wy + 1, Math.min(19, b + 2));
+                }
+            }
+        }
+        if (o.extra) for (const e of sunExtra) {
+            const u = frac(t / e.P + e.ph); if (u > 0.55 || e.out) continue;
+            const grow = u < 0.2 ? u / 0.2 : u < 0.35 ? 1 : 1 - (u - 0.35) / 0.2, nn = Math.max(1, Math.round(e.L * grow));
+            const w = pathW(e.x, e.y), k = w > 0.6 ? 0 : w > 0.3 ? 1 : 2;
+            for (let i = 0; i < nn; i++) set(Math.round(e.x - nn / 2) + i, e.y, k);
+        }
+        for (let y = 0; y < WH; y++) for (let x = 0; x < VW; x++) buf[y * VW + x] = rgb32(grid[y][x]);
+        g.putImageData(img, 0, 0);
+        ctx.drawImage(c, 0, WWY);
+    } };
+}
+V.push(
+    sunVariant('S1', 'Lit crests', 'The crests under the sun turn pale and white, the more the nearer the sun’s line; nothing else changes.', { lit: 1 }),
+    sunVariant('S2', 'Lit crests and glints', 'As S1, and small glints of white come and go quickly along the path, thick under the sun, thinning to the sides.', { lit: 1, extra: true }),
+    sunVariant('S3', 'Lit water, crests and glints', 'As S2, and the water itself a little lighter along the path (two blues at its middle).', { lit: 1, extra: true, water: 2 }),
+);
+const t0 = performance.now();
+const frame = () => { const t = (performance.now() - t0) / 1000; for (const v of V) v.draw(t); requestAnimationFrame(frame); };
+frame();
+</script>
+</body>
+</html>

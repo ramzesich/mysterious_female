@@ -26,8 +26,9 @@
 // How it is made: one clock (`T`, seconds since PLAY) and everything a function of it (the
 // camera, what is open, what is shown), so any moment can be shown by itself and Esc is only the
 // clock set to its end. The wide views use the outside view's sky (laid out in the world:
-// src/background.js) with the islands at the game's own pixel size; the sun, its clouds, the gulls
-// and the glitter are the intro's own, at that size too, and fade away as the camera goes in.
+// src/background.js) with the islands at the game's own pixel size; the sun, its clouds and the gulls
+// are the intro's own, at that size too, and fade away as the camera goes in (the sun's path on the water with them:
+// the sea's own, src/sea.js).
 // Nothing far off drifts in these views (in play the islands and clouds drift aft, the ship being
 // under way; this camera stands still): only the gulls fly and the water glitters.
 
@@ -36,7 +37,6 @@ import { sfx } from './sfx.js';
 import { t, nextLanguage } from './lang.js';
 import { writeSave } from './save.js';
 import { pixelText } from './pixeltext.js';
-import { pathGlints, drawGlints } from './background.js';
 
 const HALF = PLAYER.height / 2;
 // The parts, in order, and the seconds each takes: a new game's, and a game's under way.
@@ -89,23 +89,14 @@ function rng(seed) {
     return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
 
-// The sun's path on the water (a path of light under the sun only, the user): glints on the far sea's
-// rows, each flickering on a clock of its own, swaying with the ripples (`pathGlints`, `drawGlints` in
-// src/background.js, the sunset's too). Texels two screen px each.
-const PATH = { w: 300, h: 120 };
-const PATH_COLOURS = ['#fffffa', '#fff4d0', '#c8ecff'];
-
 // The intro's own pictures: the sun, its bloom, its god rays and the clouds round it are built art
-// (tools/build_sky.py: `skyart`, `sky-glow`, `sky-rays`, `sky-layout`); the path of light is drawn here,
-// each frame.
-function makeTextures(scene) {
-    if (!scene.textures.exists('intro-glitter')) scene.textures.createCanvas('intro-glitter', PATH.w, PATH.h);
-}
+// (tools/build_sky.py: `skyart`, `sky-glow`, `sky-rays`, `sky-layout`). The sun's path of light on the water is the
+// sea's own (src/sea.js, `Surface`: its crests lit under the sun, and glints; the user's S2 of the sea lab, 2026-12-10):
+// the intro tells the sea where its sun stands each frame (`seaView.sun`).
 
 export class Intro {
     constructor(scene) {
         const s = this.s = scene, cam = s.cameras.main, params = new URLSearchParams(location.search);
-        makeTextures(s);
         // A new game (nothing saved past its start) gets all of it; a game under way the short one.
         const start = !s.save.lastCheckpoint || s.save.lastCheckpoint === 'cp_crew';
         this.full = start && !s.save.intro && !params.has('at') && !!s.world.rooms.crewcabin;
@@ -157,23 +148,14 @@ export class Intro {
         this.rays = add(s.add.image(...at(L.rays.x, L.rays.y), 'sky-rays').setOrigin(0).setScale(u).setDepth(D.sky + 0.009));
         this.clouds = L.clouds.map(c => add(s.add.image(...at(c.x, c.y), 'skyart', c.frame).setScale(2 * u).setDepth(D.sky + 0.012)));
         this.flare = add(s.add.image(this.sunX, this.sunY, 'sky-glow').setScale(0.6 * u).setDepth(D.sky + 0.013));
-        // On the water, over the sea's own rows and under the hull's foam: the far sea's ripples
-        // at the game's pixel size, and the sun's glitter.
-        const left = this.sunX - VIEW.width * u, right = this.shipX + VIEW.width * u;
-        this.ripples = add(s.add.tileSprite(left, s.waterY, (right - left) / (2 * u), 160, 'bg-ripples').setOrigin(0)
-            .setScale(2 * u).setDepth(D.exterior + 0.26).setAlpha(0.6));
-        this.glitter = add(s.add.image(this.sunX, s.waterY, 'intro-glitter').setOrigin(0.5, 0).setScale(2 * u).setDepth(D.exterior + 0.27));
-        this.glints = pathGlints(PATH.w, PATH.h, 301);
+        // (The far sea's ripples laid on the water at the game's pixel size, and the sun's glitter drawn over it, went
+        // 2026-12-10: the sea is drawn by rule now, its path of light its own, src/sea.js; the ripples were "a static
+        // pattern ... out of place" on it, and the glitter "doesn't look fitting", the user.)
         this.gulls = GULLS.map(([dx, up, speed, size], i) => {
             const img = add(s.add.sprite(0, s.waterY - up * u, 'bg-gull', 0).setOrigin(0.5, 1).setScale(size * u).setDepth(D.fx)
                 .setTint(size === 3 ? 0x8f8aa0 : 0xc8c6d4).setFlipX(speed < 0));
             return { img, x0: dx, y: s.waterY - up * u, speed, phase: i * 1.7, rate: 5 + (i % 3) };
         });
-    }
-
-    // The path of light as it is at `now`, moved `dx` texels with the ripples.
-    drawPath(now, dx) {
-        drawGlints(this.s.textures.get('intro-glitter'), this.glints, PATH_COLOURS, now, dx);
     }
 
     // --- The welcome screen -----------------------------------------------------------------------
@@ -349,13 +331,10 @@ export class Intro {
             this.glow.setAlpha(far * breath);
             this.flare.setAlpha(far * 0.35 * breath);
             this.rays.setAlpha(far * (0.85 + 0.15 * Math.sin(now * 0.6)));
-            // (Nothing here drifts: the sun stands still, and whatever slid past it looked wrong.
-            // The water only sways a little in place; the gulls and the glitter are the life in it.)
+            // (Nothing here drifts: the sun stands still, and whatever slid past it looked wrong.)
             for (const c of this.clouds) c.setAlpha(far);
-            const sway = Math.round(Math.sin(now * 0.9) * 2);
-            this.ripples.setAlpha(0.6 * far).tilePositionX = sway;
-            this.glitter.setAlpha(far);
-            this.drawPath(now, -sway);
+            // The sun's path on the water, drawn by the sea as it lays itself out this frame (src/sea.js).
+            if (this.s.seaView) this.s.seaView.sun = { x: this.sunX, a: far };
             const span = 1500;
             for (const g of this.gulls) {
                 const x = ((g.x0 + g.speed * now + span / 2) % span + span) % span - span / 2;

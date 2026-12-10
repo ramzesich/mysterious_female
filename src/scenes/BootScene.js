@@ -24,6 +24,8 @@ export class BootScene extends Phaser.Scene {
         this.load.image('tiles', 'assets/tiles/placeholder.png');
         this.load.atlas('shipart', 'assets/ship/ship.png', 'assets/ship/ship.json');
         this.load.atlas('livery', 'assets/ship/livery.png', 'assets/ship/livery.json');
+        // The sea's blue by depth, from which src/sea.js draws its surface (tools/build_sea.py).
+        this.load.json('sea-meta', 'assets/ship/sea/sea.json');
         // A one-way glass door's open leaf, its push bar across it (assets/source/ship/pushbar/).
         this.load.image('door-glass-pushbar', 'assets/ship/door-glass-pushbar.png');
         this.load.image('door-glass-oneway-edge', 'assets/ship/door-glass-oneway-edge.png');
