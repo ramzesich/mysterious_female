@@ -3080,3 +3080,8 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   over the left walk's legs mirrored ("Approved"); 1 px lower in the game. The fumble at his door (the ring slides down, he
   pats his trunks, hauls it up), hug 91 and glance 93 for her dash, the ring's bob 111. Her bounce: a cushion drawn where I
   named "something soft" (lesson kept: describe only her body); 104 for a jump into him, 103 for a walk or run; 2 px lower.
+- **Built and played:** `src/world/flamingo.js`; the fumble from behind "unclear that he is fumbling for keys": the half-turned pocket
+  fumble ("Key fumble approved"); the bounce: "a weird delay", "the flight is too fast", "when caught in mid-jump, she slides down, and then
+  bounces back", "Let the bounce start from when she is a bit closer": thrown from where she is, a jump at once in the air (`ride.now`), the hit
+  closer (`reach` 12); an eased glide "looks like she's hovering. It looks horrible": back to the clip's frames, only the throw's first two
+  longer (130, 115 ms). **"Ok, approved."** Tests: boot, region4, region5, region7, mishaps pass. Next free letter MQ.

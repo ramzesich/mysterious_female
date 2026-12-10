@@ -5547,7 +5547,9 @@ export class ShipScene extends Phaser.Scene {
     // built fall on its side stands in (`down`), or she runs off.
     mishap(sc, fromX, ride = null) {
         const p = this.player;
-        if (this.mode === 'play' && !this.grounded) {
+        // (`ride.now`: a gag that plays from where she is in the air, at once: thrown back off the flamingo dad's ring in a
+        // jump; held for her landing she "slides down, and then bounces back", the user, 2026-12-10.)
+        if (this.mode === 'play' && !this.grounded && !ride?.now) {
             // (A jump that meets the porter's bags ends on them, at once, whichever of his four it is: facing him draped
             // over them, her back to him sat on them; the user, 2026-11-29: "only the jumps will end on top".)
             // (Facing him and meeting the man himself she has come over his bags and not past him: draped over them too.)

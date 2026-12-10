@@ -555,6 +555,9 @@ def build_world():
         o = dict(opts[0]) if opts else {}
         if "clear" in o:
             o["clear"] = [B.exact_x(m) for m in o["clear"]]
+        # (`doorAt`: one door of his own, the flamingo dad's, in metres.)
+        if "doorAt" in o:
+            o["doorAt"] = B.exact_x(o["doorAt"])
         ents.append(dict(kind="queue", id=qid, x=B.exact_x(a), x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck), v=v,
                          who=who, route=o.pop("route", "inside"), **o))
     for tid, (deck, a, b, door, flag, *rest) in TRAYS.items():

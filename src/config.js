@@ -819,6 +819,7 @@ export const MISHAPS = {
     gymball: {},            // the gym's balls rolling with the ship (deck 11)
     carrier: {},            // a paper round's steward run into (deck 5; the user's play, 2026-11-29)
     robot: {},              // a delivery robot run into (decks 6 and 9; the user, 2026-12-02: it bounces her)
+    flamingo: {},           // deck 8's flamingo dad's ring run or jumped into: thrown back about 1 m (10g, row 62)
     passenger: {},          // a passenger run into: the two strolling and the three at the desk (deck 5), the gallery's (part 11's third round)
     mop: {},                // the cleaner's wet floor (deck 5)
     car: {},                // the boy's remote-control car (deck 5)
@@ -897,6 +898,7 @@ export const MISHAP_SCENES = {
     '10d': { word: 'bumped', react: 'reel', down: 'sit', gag: 'trolleyPush' },        // bumped back off it
     '10e': { word: 'tripped', react: 'stumble', down: 'belly', downMs: 1200 },          // at her back
     '10f': { word: 'bumped', react: 'reel', down: 'sit', gag: 'trolleyBounce' },      // into the stewardess's back
+    '10g': { word: 'bumped', react: 'reel', down: 'sit', gag: 'flamingo' },           // off the flamingo dad's ring, about 1 m back (row 62)
     '11a': { word: 'splashed', react: 'splutter', down: 'sit', gag: 'sprinkler' },  // the jet in her face: the wet gag, 16's (the user, 2026-11-19: `soakRide`)
     '11b': { word: 'splashed', react: 'arch', gag: 'sprinkler' },   // in her back; the same
     '12a': { word: 'bonked', react: 'reel', down: 'sit', gag: 'lightSpin' },  // the stage's light: 9a's spin, she sits dizzy (the user, 2026-11-19: reuse)
@@ -1066,6 +1068,10 @@ export const GAGS = {
     // alone, `her` px behind her middle, as 8b's and 8d's.
     trolleyTrip: { fall: 'gag-trolley-trip', at: -20, holdMs: 900, sounds: { 'gag-trolley-trip': { 1: 'trolleyRattle', 7: 'bellyFlop' } } },
     trolleyPush: { fall: 'gag-cart-push', her: 18, holdMs: 1000, sits: { 'gag-cart-push': [6, 2] }, sounds: { 'gag-cart-push': { 1: 'trolleyRattle', 7: 'thump' } } },
+    // The flamingo dad's ring (10g, row 62; the user, 2026-12-10: "He bounces her further back than a normal bounce (the
+    // inflated flamingo is the cause)"): thrown about 1 m back onto her bottom, his ring bobbing; played by his own mover
+    // (src/world/flamingo.js, `ride`), `walk` or `jump` by how she met it.
+    flamingo: { holdMs: 1200 },
     trolleyBounce: { fall: 'gag-cart-bounce', her: 18, holdMs: 1200, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 1: 'trolleyRattle', 5: 'thump' } } },
     // Magnum's cocktail waiter (35): the same bounce, held longer: the tray comes down on her head 0.78 s in.
     // The casino's poker player (36, 37a, 37b; played by src/world/cards.js): her groping, then `sitMs` sat with the card on
@@ -1410,6 +1416,16 @@ export const BAGS = { fly: 450, rise: 14, bag: [35.5, 41], beat: 250, plan: [
 // `step` px a round at `shuffleFps`; a stop each `every` shuffles where his cloth (`cloth` px ahead of his middle) is on the
 // rail, never on a door (`doorPad` px round its picture); at her dash or her cry his `start` at `startFps`; `over` px his height
 // on his knees (a hop clears him with her feet over it); `near` px: he turns back short of her standing in his way.
+// Deck 8's flamingo dad (row 62, the user, 2026-12-10; src/world/flamingo.js): his walk paced by his planted foot (`step` px a
+// frame at `walkFps`), at his door half turned to it his fumble in his side pocket `fumbleFps`, his half turn `turnMs` either
+// side of it; her dash through him his hug (she came from behind) or his glance back (from ahead)
+// `reactFps`, the ring's squeak; her bounce off his ring `bounceFps`, his ring's bob `ringFps` from the frame she is thrown;
+// with a load within `load` px, or her cry, his back to her a while (`backMs`), out of her way.
+// Her bounce off his ring: its frames `bounceMs` each, her contact frame `contactMs`, the throw's first frames a little longer
+// (`throwMs`: the user, 2026-12-10, "slow down (a little bit) the initial speed up"; her fall and landing at the clip's own pace:
+// eased to the end "it looks like she's hovering").
+export const FLAMINGO = { walkFps: 8, step: 4.3, fumbleFps: 8, turnMs: 160, reactFps: 10, bounceMs: 91, contactMs: 60, throwMs: [130, 115], ringFps: 12, load: 62, backMs: 1600, endMs: [600, 1400] };
+
 export const POLISHER = { polishFps: 8, loops: [2, 4], shuffleFps: 8, step: 10, every: 3, cloth: 14, doorPad: 6, startFps: 12,
                           over: 50, near: 40 };
 // Deck 8's older gent filming the atrium from the gallery's railing (the user, 2026-12-10: KO, KZ, LC, LE, LI, B; src/world/filmer.js):

@@ -1575,6 +1575,13 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # door at 101.6), src/world/filmer.js. Both bounce her; `over`: the steward on his knees is 50 px.
           "haz_polisher_8": (8, 140.45, 142.75, 0, ["polisher"], {"browse": [[0, 110, 1, 0]], "bounce": True, "dy": -1, "polisher": True,
                                                                 "over": 50}),
+          # Row 62, the flamingo dad (the user, 2026-12-10): a pool dad with a pink pool flamingo round his waist walks the cabin
+          # corridor between the towel cart (152 m) and 157.3 m (MN), at his door (155.6 m) his back to us, fumbling for his
+          # card as the ring slips (MF); her dash: the ring squeaks, he hugs it, glances after her (MI); a tangerine rolls by;
+          # run or jumped into, the ring throws her about 1 m back (LW, 10g). No hop over him (`over`: the ring is too big); she
+          # is thrown once she is pressed into the ring (`reach`: "Let the bounce start from when she is a bit closer to him"). src/world/flamingo.js.
+          "haz_flamingo_8": (8, 153.2, 157.3, 0, ["flamingo"], {"browse": [[0, 197, 1, 0]], "bounce": True, "flamingo": True,
+                                                                 "doorAt": 155.6, "over": 70, "reach": 12, "dy": -1}),
           "haz_filmer_8": (8, 97.6, 100.4, 0, ["filmer"], {"browse": [[0, 134, 1, 0]], "bounce": True, "dy": -1, "filmer": True}),
           # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the couple who stood at the forward plaque wall walk the aft
           # one (tools/build_ship_map.py: its plaque columns at 97.75 + 0.68 n), each a half of it, he the aft two columns,

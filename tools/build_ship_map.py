@@ -1164,6 +1164,8 @@ def build_objects():
     # (Deck 8 midships' door that bursts open at 135.6 m, 4.6 m forward of it: walking aft at it, it bursts as she comes and
     # never hits her from that side; aft of the room-service tray and the "Do Not Disturb" door.)
     add(point("swing8", "place", exact_x(131.0), floor_y(8), [prop("route", "inside")]))
+    # (Row 62's flamingo dad, 153.2 to 157.3 m, his door 155.6 m: 2.8 m forward of his stretch, clear of the sprinkler at 148 m.)
+    add(point("flamingo8", "place", exact_x(150.4), floor_y(8), [prop("route", "inside")]))
     # Deck 7, the Art Gallery's doorway: the painting carried to and fro aft of it (part 11's item 10).
     add(point("gallery7", "place", exact_x(131.0), floor_y(7), [prop("route", "inside")]))
     # (§4 2.1, 2026-11-19: a start by each thing to find that had none near it, for the user to judge

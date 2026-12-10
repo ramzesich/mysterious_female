@@ -458,4 +458,9 @@ CAST = {
     # (assets/source/people/filmer-raw/README.md). Facing us, never turned; in his own colours (his face and hair went
     # grey-blue on the palette); his frames set by src/world/filmer.js.
     "filmer": ("", {"film": 6, "step-r": 8, "step-l": 8, "look-r": 8, "look-l": 8}, {"own_colours": True}),
+    # Deck 8's flamingo dad (row 62, the user, 2026-12-10; assets/source/people/flamingo-raw/README.md, setup.py): his towel on
+    # his right shoulder in every view, so every side clip is made for each way and never mirrored (`-l`: facing left; his
+    # `stand-l`, `turn`, `turn-l` one-frame stills). In his own colours (the flamingo's pinks). Set from one clock by
+    # src/world/flamingo.js.
+    "flamingo": ("", {"walk": 8, "walk-l": 8, "pocket": 8, "pocket-l": 8, "hug": 10, "hug-l": 10, "glance": 10, "glance-l": 10, "ring": 12, "ring-l": 12}, {"own_colours": True}),
 }

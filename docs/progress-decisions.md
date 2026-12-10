@@ -9001,3 +9001,23 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   lower from her landing. Her epaulettes' edits for those frames written anew.
 - **Why no remake:** the remake was turned down the same day; only the face was wrong, so only the face changed.
 - Tests: boot, region4, region7, mishaps pass. The rest not run.
+
+## 2026-12-10: deck 8, row 62, the flamingo dad (branch `fill-ship`)
+
+- **The user's design, one question at a time:** LW her bounce about 1 m (the user changed the plan's bounce: "He bounces her further back
+  than a normal bounce (the inflated flamingo is the cause)"), LZ a pink pool flamingo, MC a pool dad, MF a fumble at his door, MI her dash a
+  squeak and a hug, a tangerine rolls by, MN his walk past the towel cart.
+- **His art, approved picture by picture** (about 110 generations; `assets/source/people/flamingo-raw/README.md`): "a east" (the flamingo a
+  ring round his waist), his back and half-turned views made to turn with the ring, the user's own Paint edit of east and west. **His west
+  is its own picture**: a man facing right shows his right side, so his towel (right shoulder) would jump shoulders if east were mirrored (I
+  first had it backwards; the user was right). Walks that alternate the legs (from a stride pinned to itself; right-facing made of east over
+  the left walk's legs), the pocket fumble half turned to his door, the hug and the glance for her dash, the ring's bob.
+- **Built:** `src/world/flamingo.js` (`Flamingo`, a `Queue` of one; never mirrored, `-l` clips), `FLAMINGO`, mishap `flamingo` / 10g / gag
+  `flamingo` in the config, `mishaps.js`; the ship scene's `mishap` plays a gag at once in the air when its ride says `now`; her bounce in
+  the gags sheet (`flamingo-walk`, `flamingo-jump`, their frames' middles and lowest rows in `gags.json`), her epaulettes and heads for it;
+  `haz_flamingo_8` (`doorAt` in metres, `tools/build_world.py`); `?at=flamingo8`.
+- **Play rounds:** the fumble from behind did not read (the half-turned pocket fumble); the bounce had a pause before the throw, a slide
+  down before a jump's bounce, and too fast a throw: thrown from where she is, at once in the air, the throw's first frames a little longer
+  (an eased glide "looks like she's hovering": taken back). **"Approved."**
+- Tests: boot, region4, region5, region7, mishaps pass (35 scenarios); the rest not run. `tools/check_corridors.py`: his stretch ends 2 m from
+  the balcony cabin's door and checkpoint at 159.6 m (closeness, kept). The people sheet is 7,600 px of 8,192.

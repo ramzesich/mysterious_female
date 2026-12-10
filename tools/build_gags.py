@@ -8,6 +8,7 @@ Every frame: the floor under row 120 (the world's `y` is the canvas row 121).
   door-squash   13a: the same with her standing 30 px past it, slammed flat against the wall under
                 the leaf, then left flat on the wall facing us; the door's middle at x 40
   door-slide    13a's end: she slides down the wall and sits (her alone; the world's shut door)
+  flamingo-*    10g: off the flamingo dad's ring about 1 m back onto her bottom, walked or jumped into (../flamingo-bounce/)
   tray-ride     3: from her run frame 7 she hops onto the tray and rides it, arms wheeling; her
                 middle at x 52 in frame 0. Under her the breakfast stewardess tray's own base
                 (`starts/retray.py`), none in frames 0 and 1 (the world's tray lies where it is until
@@ -91,7 +92,7 @@ from palettize import palettize, blouse_grey, water_blue
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets" / "source" / "her-mishaps" / "batch-4a"
 CELL, COLS = 128, 17          # (17: a clip of 17 frames, 9c; one longer than a row ran off the sheet)
-CLIPS = [("door-burst", 13), ("door-squash", 13), ("door-slide", 9), ("tray-ride", 9), ("tray-ride3", 9), ("tray-ride1", 9), ("tray-ride5", 9),
+CLIPS = [("door-burst", 13), ("door-squash", 13), ("door-slide", 9), ("flamingo-walk", 8), ("flamingo-jump", 9), ("tray-ride", 9), ("tray-ride3", 9), ("tray-ride1", 9), ("tray-ride5", 9),
          ("chair-collapse", 9), ("chair-sledge", 13), ("gull-flail", 9), ("gull-run", 9), ("door-burst-full", 13),
          ("sprinkler-stand", 9), ("sprinkler-run1", 9), ("sprinkler-run3", 9), ("sprinkler-run5", 9), ("sprinkler-run7", 9),
          ("sprinkler-sneeze", 9), ("sprinkler-walk", 9), ("steam-fan", 9), ("steam-swoon", 9),
@@ -109,7 +110,9 @@ PATH = {"stairs-sit": "stairs-bump/sit", "stairs-bump": "stairs-bump/bump", "sta
         "door-burst": "door-burst-mended",
         # (13a's end with her own face, its closing frames steadied, her sit 2 px lower: the user, 2026-12-10, "The only issue I
         # have with the squash frames is her face"; batch-4a/mend_13a.py.)
-        "door-squash": "door-squash-own", "door-slide": "door-slide-own"}
+        "door-squash": "door-squash-own", "door-slide": "door-slide-own",
+        # (10g: her bounce off the flamingo dad's ring, about 1 m back; walked into, or a jump into him: ../flamingo-bounce/.)
+        "flamingo-walk": "../flamingo-bounce/walk", "flamingo-jump": "../flamingo-bounce/jump"}
 DOOR = {"door-burst", "door-squash", "door-burst-full"}
 # (19's soot: its greys fall on the palette's two cool, greenish greys, and her face read as green; they
 # go on the charcoal greys of her hair's own family instead. No other colour of hers falls there.)
@@ -158,6 +161,18 @@ def main():
             anims[clip].append(r * COLS + i)
     out = ROOT / "assets" / "sprites" / "gags.png"
     sheet.save(out)
+    # (10g's frames' middles, her pixels' mean, [x, y] in each cell: the game slides her picture between them, so that her
+    # flight off his ring is continuous on the screen, not a jump each frame: the user, 2026-12-10, "the flight is too fast.
+    # The change of pace is too contrasting".)
+    def middles(clip):
+        pts = []
+        for i in anims[clip]:
+            cell = sheet.crop((i % COLS * CELL, i // COLS * CELL, i % COLS * CELL + CELL, i // COLS * CELL + CELL))
+            px = cell.load()
+            xs = [(x, y) for y in range(CELL) for x in range(CELL) if px[x, y][3]]
+            # (and her lowest row: a jump into him meets her own feet's height in the air.)
+            pts.append([round(sum(x for x, _ in xs) / len(xs), 1), round(sum(y for _, y in xs) / len(xs), 1), max(y for _, y in xs)])
+        return pts
     meta = {"cell": CELL, "floor": 121, "anims": anims,
             "door": {"x": 40, "her": 30, "zone": [22, 38]},
             "tray": {"x": 52, "clips": {"7": {"key": "tray-ride", "toe": 8, "trayAt": [62, 62, 64, 60, 57, 55, 53, 51, 49]},
@@ -173,6 +188,10 @@ def main():
             "stairs": {"corner": [48, 64], "foot": [50, 100]},
             "parasol": {"feet": [56, 112]},
             "dnd": {"x": 64},
+            # (10g: his middle in her bounce's frames, so she meets his ring's front; the frame she is thrown at, when his
+            # ring bobs.)
+            "flamingo": {"walk": {"his": 131, "thrown": 1, "mid": middles("flamingo-walk")},
+                         "jump": {"his": 132, "thrown": 0, "mid": middles("flamingo-jump")}},
             "jog": {"x": 84, "spin": [72, 64], "shove": [36, 86]},
             "ball": {"back": [92, 92], "front": [36, 36], "dx": {"back": {"-stand": 0, "1": 1, "3": 5, "5": 13, "7": 7}, "front": {"-stand": 0, "1": 8, "3": 12, "5": 20, "7": 14}}}}
     (ROOT / "assets" / "sprites" / "gags.json").write_text(json.dumps(meta))
