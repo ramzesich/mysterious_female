@@ -1,75 +1,54 @@
-// The sea round the ship (§5.2, the user, 2026-11-07): drawn in code. Rows of waves from the
-// waterline down, the far ones small and slow, the near ones bigger and faster, each row gently
-// rising and falling, sun glints on them; white foam along the waterline, a bow wave at the stem,
-// the wake streaming from the stern. The ship is under way bow first, the bow on the left, so the
-// water streams past toward the stern, to the right.
+// The sea round the ship (§5.2, the user, 2026-11-07): white foam along the waterline, a bow wave at the stem, the wake
+// streaming from the stern, drawn in code. Its surface (the user, 2026-12-10, the sea lab's 6d and W1, tools/sea_lab.html)
+// is drawn by rule each frame onto the screen at the game's own px size, from the waterline to the screen's foot
+// (`Surface`): the water's blue by depth (`assets/ship/sea/sea.json`, from the approved picture `near.png`,
+// tools/build_sea.py) laid in short streaks of the next blue, and small crests over it, each growing from its middle,
+// lifting a px at its fullest, shrinking away and drifting aft, smaller and slower toward the horizon. Close up (play's
+// zoom) one of its px is a world px; zoomed out (the intro's wide shots, the outside view, a look-out's frame) it is the
+// same sea seen from afar, a third of the size, the horizon 6 blues darker (the user: "too bright there"); between the
+// two its size and its horizon follow the zoom smoothly ("the zoom-in motion looks clunky": two pictures faded one into
+// the other, the close-up as speckle). The far sea's band between the horizon and the waterline is streaked the same way
+// while the waterline is on the screen close up (overboard). (A generated still moved as a whole, by any rule, "looks
+// awful".) Under a sun (the intro's, `seaView.sun`) its path of light is the sea's own (the sea lab's S2): the crests in
+// it lit pale and white, the more the nearer the sun's line, and small glints coming and going along it.
 
 import { dusk } from './background.js';
+import { VIEW } from './config.js';
 
-// From the waterline down: [height, crest colour, water colour, trough colour, speed px/s, wave
-// length px, bob px]. The last row runs on to the bottom.
-const BANDS = [
-    [6, '#c7f0ff', '#5aa8e6', '#4d93d6', 14, 24, 0],
-    [12, '#a9dcf7', '#4d9be6', '#428bd4', 18, 32, 0.5],
-    [20, '#8fd3ff', '#4489d6', '#3a79c2', 24, 48, 1],
-    [30, '#8fd3ff', '#3a7cc8', '#336db4', 32, 72, 1.5],
-    [44, '#7cc3ee', '#336fb8', '#2c61a6', 42, 104, 2],
-    [64, '#6fb6e6', '#2c63a8', '#265597', 54, 150, 2],
-];
-const DEEP = ['#265597', '#1f4a87', '#1b4178'];   // the rest, darkening down
-// At sunset (§6.1.9; background.js has the sky's side of it): each row's crest, water and trough,
-// and the deep water; laid over the day's rows and faded in by `setDusk(k)`. Written as they should
-// look, and drawn divided by the evening light (`dusk()`).
-const DUSK_BANDS = [
-    ['#fdcbb0', '#7a6699', '#6e5c90'],
-    ['#fca790', '#735f95', '#67558a'],
-    ['#fca790', '#6b5890', '#5f4d84'],
-    ['#f68181', '#62508a', '#57467e'],
-    ['#ed8099', '#594882', '#4e3f76'],
-    ['#cf657f', '#50407a', '#45376d'],
-];
-const DUSK_DEEP = ['#45376d', '#3a2f60', '#322853'];
+const DEEP = ['#1b4178', '#1b4178'];       // under the picture: its own last row's blue
+// The close-up drawn by rule (the sea lab's 6 and 6b, numbers as there): the crests, over the first `rows` rows; the
+// streaks' three waves along a row (whole periods over the tile), each row's phases its own; the band over the waterline
+// from `band.from` of the blues at the horizon to the water's top, `band.below` px under the horizon's line, at most `max` rows.
+const LIVE = { rows: 150, crests: 320, seed: 19, streakSeed: 23, streaks: [[7, 0.3], [19, 0.2], [37, 0.12]],
+               band: { from: 2.4, below: 3, max: 40, rowShift: 97 } };
+// The sea from afar: the zoom it is seen at in the intro's wide shots, where a third of the close-up's px (its 192 rows
+// in `rows`) is one of the game's; its horizon's blues darker and over how many of those rows they fade out; and the
+// share of play's zoom at and under which it is seen from afar, and at and over which close up (`Surface.near`).
+const WIDE = { zoom: 0.0765, rows: 65, darker: 6, fadeRows: 32, near: [0.085, 1] };
+// At sunset (§6.1.9; background.js has the sky's side of it): each of the picture's colours (the old rows' own blues,
+// listed dark to light) to its evening twin, written as it should look and drawn divided by the evening light
+// (`dusk()`): the blues to the old rows' sunset waters, the pale tops toward the far sea's evening haze, the crests'
+// light colours to the old crests' warm ones.
+const DUSK_OF = {
+    '#1b4178': '#322853', '#1f4a87': '#3a2f60', '#265597': '#45376d', '#2c61a6': '#4e3f76', '#2c63a8': '#50407a',
+    '#336db4': '#57467e', '#336fb8': '#594882', '#3a79c2': '#5f4d84', '#3a7cc8': '#62508a', '#428bd4': '#67558a',
+    '#4489d6': '#6b5890', '#4d93d6': '#6e5c90', '#4d9be6': '#735f95', '#5aa8e6': '#7a6699', '#6fb6e6': '#8a7099',
+    '#7cc3ee': '#9a789c', '#8fd3ff': '#ad809e', '#a9dcf7': '#fca790', '#c7f0ff': '#fdcbb0', '#ffffff': '#fff6cf',
+};
+const DUSK_DEEP = ['#322853', '#322853'];
+// The blues from light to dark: every colour of the pictures is one of them (tools/build_sea.py's RAMP).
+const RAMP_HEX = ['ffffff', 'c7f0ff', 'a9dcf7', '8fd3ff', '7cc3ee', '6fb6e6', '5aa8e6', '4d9be6', '4d93d6', '4489d6', '428bd4',
+    '3a7cc8', '3a79c2', '336fb8', '336db4', '2c63a8', '2c61a6', '265597', '1f4a87', '1b4178'];
 const DUSK_FOAM = [0xff, 0xd9, 0xc8];
+// The sun's path on the water (the sea lab's S2, numbers in the px of the sea from afar): half its width `hw[0]` at the
+// horizon and `hw[1]` more a row down; its glints (`glints` of them, from `seed`; the ones in `out` taken out, the user:
+// "remove the far right glint", at the bottom).
+const SUN = { hw: [10, 0.9], seed: 43, glints: 150, out: [66] };
 
 // A small fixed random sequence, so the sea looks the same every time.
 function rng(seed) {
     let s = seed >>> 0;
     return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
-}
-
-// One row's texture: water with crests along its top, a trough under each, glints; it tiles
-// across (whole wave lengths over its width).
-function bandTexture(scene, key, h, [crest, water, trough], waveLen, seed, glint = '#ffffff') {
-    const w = waveLen * Math.max(4, Math.round(256 / waveLen));
-    const tex = scene.textures.createCanvas(key, w, h);
-    const ctx = tex.getContext();
-    const rand = rng(seed);
-    ctx.fillStyle = water;
-    ctx.fillRect(0, 0, w, h);
-    // Two lines of waves per row, offset; each wave a crest arc with its dark side under it.
-    for (const [row, phase] of [[Math.round(h * 0.2), 0], [Math.round(h * 0.65), 0.5]]) {
-        for (let x0 = 0; x0 < w; x0 += waveLen) {
-            const start = x0 + Math.round((phase + rand() * 0.3) * waveLen) % waveLen;
-            const len = Math.round(waveLen * (0.35 + rand() * 0.3));
-            const lift = Math.max(1, Math.round(h * 0.12));
-            for (let i = 0; i < len; i++) {
-                const t = i / (len - 1);
-                const y = row - Math.round(Math.sin(t * Math.PI) * lift);
-                const x = (start + i) % w;
-                ctx.fillStyle = trough;
-                ctx.fillRect(x, y + 1, 1, Math.max(1, Math.round(h * 0.1)));
-                ctx.fillStyle = crest;
-                ctx.fillRect(x, y, 1, 1);
-            }
-            // A glint now and then on the crest.
-            if (rand() < 0.5) {
-                ctx.fillStyle = glint;
-                const gx = (start + Math.round(len * (0.3 + rand() * 0.4))) % w;
-                ctx.fillRect(gx, row - Math.max(1, Math.round(h * 0.12)), Math.max(1, Math.round(waveLen / 16)), 1);
-            }
-        }
-    }
-    tex.refresh();
 }
 
 // The foam along the waterline: white blobs and a broken white line, tiling across.
@@ -231,10 +210,7 @@ class FoamTail {
 }
 
 export function makeSeaTextures(scene) {
-    if (scene.textures.exists('sea-band-0')) return;
-    BANDS.forEach(([h, crest, water, trough, , len], i) => bandTexture(scene, `sea-band-${i}`, h, [crest, water, trough], len, 11 + i));
-    // (The same waves in the sunset's colours: the same seed, so each crest keeps its place.)
-    BANDS.forEach(([h, , , , , len], i) => bandTexture(scene, `sea-dusk-${i}`, h, DUSK_BANDS[i].map(dusk), len, 11 + i, dusk('#fff6cf')));
+    if (scene.textures.exists('sea-deep')) return;
     for (const [key, colours] of [['sea-deep', DEEP], ['sea-deep-dusk', DUSK_DEEP.map(dusk)]]) {
         const deep = scene.textures.createCanvas(key, 4, 256);
         const ctx = deep.getContext();
@@ -248,26 +224,186 @@ export function makeSeaTextures(scene) {
     bowWaveTextures(scene);
 }
 
-// The sea in the world: rows from the waterline `y` over [x0, x1], the deep water under them to
-// `bottom`; the foam along the hull from `bowX` to `sternX`, the bow wave at `bowX`, the wake from
-// `sternX`. `depth` is the sea's own depth, in front of the hull (its foot is under water); `front`
-// the depth of the foam over the waterline.
+// The sea's surface (see the top of this file), drawn each frame for the camera as it stands onto a canvas texture by
+// day and one at sunset, `MAX` px at the most each way, shown fixed to the screen. Its own px ("sea px") are the
+// close-up's: `depth` a row's blue (a float along RAMP_HEX), `W` the tile across, `crests` in them; `farPx` world px to
+// one of them seen from afar.
+class Surface {
+    static MAX = [1100, 640];
+
+    constructor(scene, W, depth, farPx) {
+        Object.assign(this, { W, depth, farPx });
+        const pal = RAMP_HEX.map(h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)));
+        const eve = RAMP_HEX.map(h => dusk(DUSK_OF['#' + h]).match(/\d+/g).map(Number));
+        const word = ([r, g, b]) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+        this.day = pal.map(word);
+        this.eve = eve.map(word);
+        const r = rng(LIVE.streakSeed);
+        this.rowPh = Array.from({ length: LIVE.rows }, () => [r(), r(), r()]);
+        const c = rng(LIVE.seed);
+        this.crests = Array.from({ length: LIVE.crests }, () => {
+            const y = Math.round(3 + Math.pow(c(), 0.8) * (LIVE.rows - 6)), d = y / LIVE.rows;
+            return { x: c() * W, y, L: Math.max(2, Math.round((2 + 12 * d) * (0.6 + 0.8 * c()))), P: 2 + 2.5 * c(), ph: c(),
+                     v: 2 + 10 * d, lift: 2 + Math.round(6 * d), shadow: y > 40 };
+        });
+        const s = rng(SUN.seed);
+        this.glints = Array.from({ length: SUN.glints }, (_, i) => {
+            const y = Math.max(1, Math.round(Math.pow(s(), 1.3) * (WIDE.rows - 2))), hw = SUN.hw[0] + SUN.hw[1] * y;
+            const g = (s() + s() + s() - 1.5) * 1.4;
+            return { dx: g * hw, y, L: 1 + Math.round(2 * s() * (0.4 + y / WIDE.rows)), P: 0.8 + 0.9 * s(), ph: s(), out: SUN.out.includes(i) };
+        }).filter(g => !g.out);
+        this.tex = ['sea-surface', 'sea-surface-dusk'].map(k => scene.textures.createCanvas(k, ...Surface.MAX));
+        this.img = this.tex.map(tx => tx.getContext().createImageData(...Surface.MAX));
+        this.buf = this.img.map(im => new Uint32Array(im.data.buffer));
+        this.idx = new Uint8Array(Surface.MAX[0] * Surface.MAX[1]);
+        this.size = [0, 0];
+        this.drift = 0;          // sea px a crest of speed 1 has gone, at the sizes it has had
+        this.scale = null;       // world px to a sea px, last frame
+    }
+
+    // How far from afar the camera is: 0 at `WIDE.near[0]` of play's zoom and under, 1 at `WIDE.near[1]` and over,
+    // smooth between (on its log).
+    static near(zoom, viewZoom) {
+        const [a, b] = WIDE.near, u = Math.min(1, Math.max(0, Math.log(zoom / viewZoom / a) / Math.log(b / a)));
+        return u * u * (3 - 2 * u);
+    }
+
+    // A blue between two of the ramp's, by a row's streaks (6b): `f` the blue, `x` along the tile, `row` its phases' row.
+    streak(f, x, row) {
+        const lo = Math.floor(f), fr = f - lo, ph = this.rowPh[((row % LIVE.rows) + LIVE.rows) % LIVE.rows];
+        let n = 0.5;
+        LIVE.streaks.forEach(([k, a], i) => { n += a * Math.sin(2 * Math.PI * (k * x / this.W + ph[i])); });
+        return lo + (fr > Math.min(1, Math.max(0, n)) ? 1 : 0);
+    }
+
+    // For the camera as it stands (`cam`; play's zoom `viewZoom`) at the sea's time `t`, `dt` since the last: the px from the
+    // screen's left edge and from the waterline `waterY` (its row, `top`, in game px) to the screen's foot. False when the
+    // waterline is under the screen. The sea's size is set by the zoom; while the zoom changes it grows or shrinks about
+    // the screen's middle, and at a still zoom it keeps to the world.
+    draw(t, dt, cam, viewZoom, waterY, evening, sun = null) {
+        const z = cam.zoom, g = z / viewZoom, cx = cam.width / 2, cy = cam.height / 2;
+        const near = Surface.near(z, viewZoom), scale = Math.pow(this.farPx, 1 - near), p = scale * g;   // game px to a sea px
+        const mid = cam.scrollX + cx;                                        // the world x at the screen's middle
+        // sea x = (world x - this.at) / scale + this.base: continuous from frame to frame
+        if (this.scale === null) { this.at = mid; this.base = 0; }
+        else { this.base += (mid - this.at) / this.scale; this.at = mid; }
+        this.scale = scale;
+        this.drift += dt / scale;
+        const left = cam.scrollX + cx * (1 - 1 / z);
+        const top = Math.round(((waterY - cam.scrollY - cy) * z + cy) / viewZoom);
+        const cw = Math.min(Surface.MAX[0], Math.ceil(cam.width / viewZoom) + 2);
+        const rows = Math.min(Surface.MAX[1], Math.ceil(cam.height / viewZoom) + 2 - top);
+        if (rows <= 0) return false;
+        const MW = Surface.MAX[0], { W, depth, idx } = this, last = depth.length - 1;
+        const seaX = wx => (wx - this.at) / scale + this.base;
+        const K = depth.length / WIDE.rows, dark = WIDE.darker * (1 - near);
+        const blue = nr => Math.min(last, depth[Math.min(last, Math.floor(nr))] + dark * Math.max(0, 1 - nr / (K * WIDE.fadeRows)));
+        const sinA = [], cosA = [];
+        LIVE.streaks.forEach(([k], i) => {
+            sinA[i] = new Float32Array(cw); cosA[i] = new Float32Array(cw);
+            for (let c = 0; c < cw; c++) { const a = 2 * Math.PI * k * seaX(left + (c + 0.5) / g) / W; sinA[i][c] = Math.sin(a); cosA[i][c] = Math.cos(a); }
+        });
+        for (let r = 0; r < rows; r++) {
+            const nr = (r + 0.5) / p, f = blue(nr), lo = Math.floor(f), fr = f - lo;
+            const ph = this.rowPh[Math.floor(nr) % LIVE.rows];
+            const sp = ph.map(v => Math.sin(2 * Math.PI * v)), cp = ph.map(v => Math.cos(2 * Math.PI * v));
+            for (let c = 0; c < cw; c++) {
+                let n = 0.5;
+                LIVE.streaks.forEach(([, a], i) => { n += a * (sinA[i][c] * cp[i] + cosA[i][c] * sp[i]); });
+                idx[r * MW + c] = lo + (fr > Math.min(1, Math.max(0, n)) ? 1 : 0);
+            }
+        }
+        const put = (c, r, k) => { if (c >= 0 && c < cw && r >= 0 && r < rows) idx[r * MW + c] = k; };
+        // The sun's path: its weight at a screen px (1 under the sun, fading to the sides; narrow at the horizon, wider
+        // nearer), in the px of the sea from afar (`u` game px each).
+        const u = p * K, sunC = sun && sun.a > 0 ? (sun.x - left) * g : null;
+        const path = (c, r) => {
+            if (sunC === null) return 0;
+            const d = ((c - sunC) / u) / (SUN.hw[0] + SUN.hw[1] * (r / u));
+            return Math.exp(-d * d) * sun.a;
+        };
+        const x0 = seaX(left), span = W * p;                               // the screen's left edge in sea px; a tile in game px
+        for (const cr of this.crests) {
+            const u = ((t / cr.P + cr.ph) % 1 + 1) % 1, grow = u < 0.35 ? u / 0.35 : u < 0.65 ? 1 : 1 - (u - 0.65) / 0.35;
+            const n = Math.round(cr.L * grow);
+            if (n < 1) continue;
+            const len = Math.max(1, Math.round(n * p)), r = Math.floor(cr.y * p);
+            const b = Math.round(blue(cr.y)), light = Math.max(1, b - cr.lift), shade = Math.min(last, b + 2);
+            const hump = p > 0.75 && grow > 0.9 && cr.L >= 6;
+            // its middle on the screen, in the first tile at or left of the screen's edge, then a tile at a time
+            const at = cr.x + cr.v * this.drift, first = ((at - x0) % W + W) % W - W;
+            for (let m = first * p; m < cw + len; m += span) {
+                const c0 = Math.round(m - len / 2);
+                for (let i = 0; i < len; i++) {
+                    const up = hump && i > len / 3 && i < 2 * len / 3 ? 1 : 0, w = path(c0 + i, r);
+                    put(c0 + i, r - up, Math.round(light - w * light));
+                    if (cr.shadow && w < 0.5) put(c0 + i, r + 1 - up, shade);
+                }
+            }
+        }
+        // The sun's glints: each a few px of white or pale coming and going quickly, along the path.
+        if (sunC !== null && sun.a > 0.5) {
+            for (const gl of this.glints) {
+                const v = ((t / gl.P + gl.ph) % 1 + 1) % 1;
+                if (v > 0.55) continue;
+                const grow = v < 0.2 ? v / 0.2 : v < 0.35 ? 1 : 1 - (v - 0.35) / 0.2, n = Math.max(1, Math.round(gl.L * grow));
+                const d = gl.dx / (SUN.hw[0] + SUN.hw[1] * gl.y), w = Math.exp(-d * d), k = w > 0.6 ? 0 : w > 0.3 ? 1 : 2;
+                const len = Math.max(1, Math.round(n * u)), c0 = Math.round(sunC + gl.dx * u - len / 2), r = Math.round(gl.y * u);
+                for (let i = 0; i < len; i++) put(c0 + i, r, k);
+            }
+        }
+        for (const k of evening ? [0, 1] : [0]) {
+            const pal = k ? this.eve : this.day, buf = this.buf[k];
+            for (let r = 0; r < rows; r++) for (let c = 0; c < cw; c++) buf[r * MW + c] = pal[idx[r * MW + c]];
+            this.tex[k].getContext().putImageData(this.img[k], 0, 0, 0, 0, cw, rows);
+            this.tex[k].refresh();
+        }
+        this.size = [cw, rows];
+        this.top = top;
+        return true;
+    }
+
+    // The far sea's band over the waterline, `rows` tall (its top under the horizon), by day and at sunset.
+    band(scene, rows) {
+        const { W } = this;
+        for (const [k, key] of [[0, 'sea-band'], [1, 'sea-band-dusk']]) {
+            const tex = scene.textures.exists(key) ? scene.textures.get(key) : scene.textures.createCanvas(key, W, LIVE.band.max);
+            const ctx = tex.getContext(), img = ctx.createImageData(W, LIVE.band.max), buf = new Uint32Array(img.data.buffer);
+            const pal = k ? this.eve : this.day, { from, rowShift } = LIVE.band;
+            for (let y = 0; y < rows; y++) {
+                const f = from + (this.depth[0] - from) * (y / rows);
+                for (let x = 0; x < W; x++) buf[y * W + x] = pal[this.streak(f, x, y + rowShift)];
+            }
+            ctx.putImageData(img, 0, 0);
+            tex.refresh();
+        }
+    }
+}
+
+// The sea in the world: its surface from the waterline `y` (drawn onto the screen, `Surface`), the deep water under it to
+// `bottom` over [x0, x1]; the foam along the hull from `bowX` to `sternX`, the bow wave at `bowX`, the wake from `sternX`.
+// `depth` is the sea's own depth, in front of the hull (its foot is under water); `front` the depth of the foam over the
+// waterline; `bandDepth` the far sea's band's, behind the ship.
 export class Sea {
-    constructor(scene, { x0, x1, y, bottom, bowX, sternX, depth, front }) {
+    constructor(scene, { x0, x1, y, bottom, bowX, sternX, depth, front, bandDepth }) {
         makeSeaTextures(scene);
         this.scene = scene;
-        this.rows = [];
-        let top = y;
+        this.y = y;
         const w = x1 - x0;
-        BANDS.forEach(([h, , , , speed, , bob], i) => {
-            // Each row reaches a little under the next, so its rising and falling leaves no gap.
-            const s = scene.add.tileSprite(x0, top, w, h + 3, `sea-band-${i}`).setOrigin(0).setDepth(depth + i * 0.001);
-            const d = scene.add.tileSprite(x0, top, w, h + 3, `sea-dusk-${i}`).setOrigin(0).setDepth(depth + i * 0.001 + 0.0005);
-            this.rows.push({ s, d, top, speed, bob, phase: i * 1.3 });
-            top += h;
-        });
-        this.deep = scene.add.image(x0, top, 'sea-deep').setOrigin(0).setDisplaySize(w, Math.max(1, bottom - top)).setDepth(depth - 0.001);
-        this.deepDusk = scene.add.image(x0, top, 'sea-deep-dusk').setOrigin(0).setDisplaySize(w, Math.max(1, bottom - top)).setDepth(depth - 0.0005);
+        this.w = w;
+        const meta = scene.cache.json.get('sea-meta');
+        this.surface = new Surface(scene, meta.width, meta.depth, VIEW.zoom / WIDE.zoom / (meta.depth.length / WIDE.rows));
+        const fixed = o => o.setOrigin(0).setScrollFactor(0).setVisible(false);
+        this.sea = fixed(scene.add.image(0, 0, 'sea-surface')).setDepth(depth);
+        this.seaDusk = fixed(scene.add.image(0, 0, 'sea-surface-dusk')).setDepth(depth + 0.0005);
+        // The far sea's band over the waterline, behind the ship (`bandDepth`: over the far sea, under its islands).
+        this.surface.band(scene, 1);
+        this.bandRows = 0;
+        this.band = scene.add.tileSprite(x0, y, w, 1, 'sea-band').setOrigin(0, 1).setDepth(bandDepth).setVisible(false);
+        this.bandDusk = scene.add.tileSprite(x0, y, w, 1, 'sea-band-dusk').setOrigin(0, 1).setDepth(bandDepth + 0.0001).setVisible(false);
+        // (Under the surface, wherever it does not reach.)
+        this.deep = scene.add.image(x0, y, 'sea-deep').setOrigin(0).setDisplaySize(w, Math.max(1, bottom - y)).setDepth(depth - 0.001);
+        this.deepDusk = scene.add.image(x0, y, 'sea-deep-dusk').setOrigin(0).setDisplaySize(w, Math.max(1, bottom - y)).setDepth(depth - 0.0005);
         // Foam along the waterline, from the stem to the stern.
         this.foam = scene.add.tileSprite(bowX, y - 2, sternX - bowX, 10, 'sea-foam').setOrigin(0).setDepth(front);
         // The bow wave against the stem.
@@ -279,29 +415,56 @@ export class Sea {
         // cut off square at the stern).
         this.tail = new FoamTail(scene, this.foam, sternX, y - 2, front);
         this.time = 0;
-        this.objects = [...this.rows.flatMap(r => [r.s, r.d]), this.deep, this.deepDusk, this.foam, this.bow, this.wake.img, this.tail.img];
+        this.dt = 0;
+        this.shown = false;
+        this.sun = null;
+        this.objects = [this.sea, this.seaDusk, this.band, this.bandDusk, this.deep, this.deepDusk, this.foam, this.bow, this.wake.img, this.tail.img];
         this.setDusk(0);
     }
 
-    // The sunset coming on (0 the day, 1 the full sunset): its rows over the day's, the foam warmer.
+    // The sunset coming on (0 the day, 1 the full sunset): its pictures over the day's, the foam warmer.
     setDusk(k) {
         this.dusk = k;
-        for (const r of this.rows) r.d.setAlpha(k).setVisible(k > 0);
+        this.seaDusk.setAlpha(k).setVisible(this.shown && k > 0);
         this.deepDusk.setAlpha(k).setVisible(k > 0);
         const [r, g, b] = DUSK_FOAM.map(v => Math.round(255 + (v - 255) * k));
         for (const o of [this.foam, this.bow, this.wake.img, this.tail.img]) o.setTint((r << 16) | (g << 8) | b);
     }
 
+    // The surface drawn for the camera as it stands (play's zoom `viewZoom`) and laid on the screen, a px of it `viewZoom`
+    // of the screen's; nothing while the waterline is under the screen.
+    layFar(cam, viewZoom) {
+        // (`sun`: set by the intro each frame its sun is up, `{ x, a }`, the world x and how much it shows; used once.)
+        this.shown = this.surface.draw(this.time, this.dt, cam, viewZoom, this.y, this.dusk > 0, this.sun);
+        this.sun = null;
+        this.sea.setVisible(this.shown);
+        this.seaDusk.setVisible(this.shown && this.dusk > 0);
+        if (!this.shown) return;
+        const z = cam.zoom, cx = cam.width / 2, cy = cam.height / 2, [cw, rows] = this.surface.size, s = viewZoom / z;
+        for (const o of [this.sea, this.seaDusk]) {
+            o.setCrop(0, 0, cw, rows).setScale(s).setPosition(cx - cx / z, cy + (this.surface.top * viewZoom - cy) / z);
+        }
+    }
+
+    // The far sea's band from under the horizon (`horizonOnScreen`, screen px) to the waterline, streaked, while the
+    // waterline is on the screen and the band no taller than `LIVE.band.max` (overboard); else none.
+    layBand(cam, horizonOnScreen) {
+        const z = cam.zoom, worldY = s => cam.scrollY + (cam.height / 2) * (1 - 1 / z) + s / z;
+        const rows = horizonOnScreen === undefined ? 0 : Math.round(this.y - (Math.round(worldY(horizonOnScreen)) + LIVE.band.below));
+        const show = rows >= 1 && rows <= LIVE.band.max && worldY(cam.height) > this.y;
+        if (show && rows !== this.bandRows) {
+            this.bandRows = rows;
+            this.surface.band(this.scene, rows);
+            this.band.setSize(this.w, rows);
+            this.bandDusk.setSize(this.w, rows);
+        }
+        this.band.setVisible(show);
+        this.bandDusk.setVisible(show && this.dusk > 0).setAlpha(this.dusk);
+    }
+
     update(dt) {
         this.time += dt;
-        for (const r of this.rows) {
-            r.s.tilePositionX -= r.speed * dt;
-            r.s.y = Math.round(r.top + Math.sin(this.time * 1.4 + r.phase) * r.bob);
-            if (this.dusk > 0) {
-                r.d.tilePositionX = r.s.tilePositionX;
-                r.d.y = r.s.y;
-            }
-        }
+        this.dt = dt;
         this.foam.tilePositionX -= 70 * dt;
         this.tail.update();
         this.wake.update(dt);

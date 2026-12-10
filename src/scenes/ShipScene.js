@@ -428,6 +428,7 @@ export class ShipScene extends Phaser.Scene {
             x0: -OUT, x1: W + OUT, y: this.waterY, bottom: H + OUT,
             bowX: Math.min(...hullCols) * 16, sternX: (Math.max(...hullCols) + 1) * 16,
             depth: DEPTH.exterior + 0.25, front: DEPTH.exterior + 0.3,     // the hull's foot under water
+            bandDepth: DEPTH.sky + 0.0255,      // the far sea's band over the waterline: over its ripples, under its sun path and islands
         });
         this.worldLayer.add([...this.backdrop.objects, ...this.seaView.objects, back, this.solidLayer, this.ladderLayer, ...railings, this.exteriorLayer,
             ...Object.values(this.cutShadows), ...this.shellSlopes.map(s => s.gfx), endCover, ...Object.values(this.poolTanks)]);
@@ -2499,6 +2500,9 @@ export class ShipScene extends Phaser.Scene {
             : this.horizonOnScreen;
         const keep = far > 0 && !outside ? VIEW.zoom / cam.zoom : 1;
         this.backdrop.update(flow, outside, horizon, this.fromAfar ? this.intro?.look : null, keep);
+        // (Zoomed out, the sea fades into the wide views' picture: src/sea.js's `layFar`.)
+        this.seaView.layFar(cam, VIEW.zoom);
+        this.seaView.layBand(cam, outside ? undefined : horizon);
     }
 
     // --- The outside view (the user, 2026-11-07) ------------------------------------------------

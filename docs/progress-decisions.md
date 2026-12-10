@@ -8989,3 +8989,22 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Tests: `pause` (new, 20 checks, stepped and real time), boot, lang, gamepad, finale, intro, keeps, claw, region2, region5,
   region7, region9 with their cases pass. The rest not run.
 - Left for the user's word: `GAME_DESIGN.md`'s "No pause and no map, at least for now" (a shared document).
+
+## 2026-12-10: the sea's surface (the Refinement session)
+
+- **Asked:** "a visual overhaul of the sea", every way it appears shown first (20 views, enumerated); then "Let's start
+  with 7, 8, 9 [overboard]. I dislike this the most ... a good-looking sea surface here, with mild small waves". Views 8
+  and 9 were my staging (she cannot fall in at the bow): overboard she meets the open sea forward and the wake aft.
+- **The still:** eight PixelLab stills (80 generations), the second four in the old sea's own 19 blues; try 5 chosen, its
+  blotched top cleaned and made to tile (`tools/build_sea.py`); approved.
+- **Its motion, turned down every time:** scrolled in bands (torn), as one piece ("slide by slide looks terrible"), rows
+  swayed, colour cycling, PixelLab loops (15 more generations). The user: "It is just a feeling. I take one look at it and
+  I instantly see that it looks awful". So **a test page** (`tools/sea_lab.html`): versions live side by side at the
+  game's size, the user naming the closest. Chosen: 6 (crests drawn by rule), 6b (the water in streaks, no stripes), 6d
+  (the band over the waterline streaked), W1 (the same from afar), S2 (the intro's sun path, one glint out).
+- **Built:** `src/sea.js`'s `Surface` replaces the rows of arcs everywhere: drawn on the screen at the game's px size,
+  its size following the zoom smoothly ("the zoom-in motion looks clunky": two pictures had faded into each other, the
+  close-up as speckle); the intro's ripples and glitter gone. All approved ("Outside view approved", "All approved").
+- Tests: boot, intro, overboard, finale, region6.lookout pass. The rest not run.
+- Left for the user's word: `GAME_DESIGN.md` §5.2 still describes the sea's rows of waves (a shared document).
+
