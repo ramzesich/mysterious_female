@@ -3058,3 +3058,25 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   work visually"; removed. **"I approve the previous version, the one without the butterflies."**
 - Epaulette edits written anew for the changed frames. Tests: boot, region4, region7, mishaps pass; the rest not run.
   Next free letter LW.
+
+### Row 62, the man with the inflatable flamingo (2026-12-10)
+
+- Explained (the plan's row, the stretch shot at 152 to 157.3 m). The user: "Ok, only let's change the bounce part. He bounces
+  her further back than a normal bounce (the inflated flamingo is the cause)". The usual bounce (10f, `cart-bounce`) carries
+  her 8 to 14 px; this one a clip of its own.
+- Settled one at a time: LW the bounce about 1 m (50 px) back, a short low arc onto her bottom; LZ a classic glossy pink
+  pool flamingo about his height; MC a pool dad (trunks, tank top, flip-flops, sunglasses up, a towel over a shoulder); MF at
+  his door he pats his trunks for the card, the flamingo slips from under his arm, he hugs it back up, walks on; MI her dash:
+  the flamingo bobs and squeaks, he hugs it tighter and glances after her; a tangerine: "It just rolls by, no effect"; MN his
+  walk 153.2 to 157.3 m, past the corridor's towel cart at 152 m. Next free letter MQ.
+- **His art, approved picture by picture** (about 80 generations; `assets/source/people/flamingo-raw/README.md`): "a east" of
+  two tries (the flamingo a ring round his waist; "This is all messed up. He only wears flamingo in 'a east'"); his back view
+  ("None of the rotations work in terms of the flamingo head placement": the neck hidden behind him), north-east and
+  north-west turned with the ring ("the flamingo ring just stays in profile. We need to rotate both of them together"), the
+  ring's left part north-east's mirrored, a stray hole pink. **The towel**: I had the sides backwards (a man facing right shows
+  his right side); the user was right that east mirrored is off: his west is its own, and the user finished east and west in
+  Paint (`east-west-by-hand.png`, theirs). His walk: "He moves the same leg forward. The legs should alternate" (measured: the
+  far leg led every frame); from a stride pinned to itself the legs alternate: seed 5 facing left; facing right made of east
+  over the left walk's legs mirrored ("Approved"); 1 px lower in the game. The fumble at his door (the ring slides down, he
+  pats his trunks, hauls it up), hug 91 and glance 93 for her dash, the ring's bob 111. Her bounce: a cushion drawn where I
+  named "something soft" (lesson kept: describe only her body); 104 for a jump into him, 103 for a walk or run; 2 px lower.
