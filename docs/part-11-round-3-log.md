@@ -3006,3 +3006,22 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   Shown at the spot layer by layer and all six lines wide, and from deck 9 above. "Approved".
 - Links walked: `?play&at=occupied8&cards=all` aft to 215 m (16 s), `?play&at=easel8&cards=all` aft to 94.2 m (10.5 s).
 - Next on deck 8: 72 (the carpet roll, 96 to 101 m), 62 (the flamingo man, 152 to 157.3 m).
+
+### Two more for deck 8 (2026-12-10): the corridor at 136 to 146 m, and the gallery instead of row 72
+
+- Shown deck 8 inside 100 to 150 m (`deck8/mid-strip.png`): the tray (125.4 to 126.8), the "Do Not Disturb" door
+  (127.6), the bursting door (135.6) and the delivery door 8215 (115.6) are there but read as nothing in a wide shot.
+  The user circled 139 to 149 m: **"Let's put something here as well."**
+- Row 72: **"No, I don't want two carpet fitters in the game. Let's put something else there."** (Deck 7's fitter, GT,
+  already chases his bulge one deck down; the plan's CARPET WORKS sign is the atrium block, gone once region 4 opens.)
+- Offered KJ to KL for the corridor (a dad with a sleeping toddler, a man backing along with a selfie stick, a steward
+  polishing the handrail) and KM to KO for the gallery (a party garland from a step stool, an upright vacuum and its cord,
+  a guest filming at the railing); left out as built or planned: deck 9's scooter (73), deck 5's remote car, the luggage,
+  the dancers, the photographers. **Spot 1: KL. Spot 2: KO.**
+- **KL, the steward polishing the handrail** (deck 8, 136 to 146 m): KP he shuffles along the rail on his knees, about 137
+  to 145 m, turning at each end; KR a tangerine: he eats it (an eating clip by the rules); KU her dash: a start; KX the
+  cabin stewards' uniform, a new face.
+- **KO, the guest filming the atrium** (the gallery, 96 to 101 m): KZ facing us, leaning on the railing, the tablet out
+  over it, filming down, stepping along the rail; LC a tangerine: he films it a moment (a look with the tablet); LE her
+  dash: he films her going; LI an older gent, grey hair, a cardigan and slacks, reading glasses pushed up on his head.
+- Next free letter: LK. Next: each spot looked at in the running game, the two roughed at their size and shown moving.
