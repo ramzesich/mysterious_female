@@ -8936,3 +8936,22 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Checked with real keys (`docs/part-11-round-3/deck8_two_checks.py`): run into, 10f both ways, both; a hop clears the steward
   from 44 px short and the gent from 36; her dash through each, passable, his start or his filming her; a tangerine eaten,
   filmed. Tests: boot, region5, highlight pass. The rest not run.
+
+## 2026-12-10: deck 8's door opener at 135.6 m, its swing mended (branch `fill-ship`)
+
+- **"Carefully inspect the frames of the opening and closing door. I saw a few layering issues there, and the door changing
+  pixel colors between frames."** Recorded frame by frame in the game: the generator's frames 1 to 11 carry 13 to 21 colours
+  over the shut door's 9 (specks and shades changing frame to frame) and holes in the leaf, through which the man in the
+  doorway showed; at the last frame he stayed behind the shut door and showed through its inset lines.
+- **Mended by rule** (`assets/source/her-mishaps/batch-4a/mend_door.py` to `door-burst-mended/`, which tools/build_gags.py
+  reads for `door-burst`): every pixel onto the shut door's colours or the wall's, holes inside the leaf filled from their
+  neighbours (six of eight, else the handle edge-on became a blob), lone specks taken; frames 0 and 12 the world's door,
+  exactly. The swing is every swinging door's (decks 8 to 10). And the man goes in on its last frame with the doorway's dark
+  (`shutting` in src/world/movers.js). The "Do Not Disturb" doors' full-colour swing and gag 13a's squash are their own
+  frames, not mended.
+- `?at=swing8`, 4.6 m forward of it. Tests: boot, region4, region7 pass.
+- **Gag 13a (her slammed flat by it, sliding down the wall): "fix her gag animation, especially the last frames. They look
+  terrible."** Remade from her own front view (LO; flat B, LR; sit B, LT; the slide between them; the squash composed from the
+  mended swing with her under the leaf; about 22 generations); in the user's play: appendages through the door, then cut when
+  it closed; fixed, then **"Ok, no, I don't like this animation. Let's commit our work so far until the door squash gag fix
+  attempt."** The attempt is not in the game nor the repo (its art and script kept outside it); 13a is as it was.

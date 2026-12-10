@@ -103,7 +103,10 @@ CLIPS += [("ball-back-lie", 5), ("ball-front-lie", 5)]
 # (Gags 7a's and 21's to 23's frames are cut from the generator's in a folder of their own.)
 PATH = {"stairs-sit": "stairs-bump/sit", "stairs-bump": "stairs-bump/bump", "stairs-foot": "stairs-bump/foot", "stairs-dazed": "stairs-bump/dazed",
         "parasol-flip": "parasol-flip/flip", "dnd-cover": "dnd-sorry/cover", "dnd-tiptoe": "dnd-sorry/tiptoe",
-        "door-burst-full": "door-burst-dnd"}
+        "door-burst-full": "door-burst-dnd",
+        # (The swinging door's own frames mended, its leaf onto the shut door's colours and its holes filled: the user,
+        # 2026-12-10, "the door changing pixel colors between frames"; batch-4a/mend_door.py.)
+        "door-burst": "door-burst-mended"}
 DOOR = {"door-burst", "door-squash", "door-burst-full"}
 # (19's soot: its greys fall on the palette's two cool, greenish greys, and her face read as green; they
 # go on the charcoal greys of her hair's own family instead. No other colour of hers falls there.)

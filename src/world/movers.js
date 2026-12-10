@@ -1147,9 +1147,15 @@ export class SwingDoor {
     }
 
     // (Its last frame is the world's shut door, holes and all: the doorway's dark goes as it shuts,
-    // or the wall seen through them would be dark.)
+    // or the wall seen through them would be dark; and whoever looked out goes in with it, or they show through its
+    // inset lines: the user, 2026-12-10, "a few layering issues there".)
     shutting(anim, frame) {
-        if (frame.index === anim.frames.length) this.dark.setVisible(false);
+        if (frame.index !== anim.frames.length) return;
+        this.dark.setVisible(false);
+        if (this.who && !this.who.gone) {
+            this.who.gone = true;
+            this.world.people.refresh();
+        }
     }
 
     // 13a, the ship scene's `thingGag`: her own picture until the leaf covers her (its second frame),

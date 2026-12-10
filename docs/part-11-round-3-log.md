@@ -3031,3 +3031,13 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   look decided as the thrown fruit first came near): he films where it is going. **"Approved"** (2026-12-10).
 - Next: the door opener at 135.6 m (`haz_swing_8m`): the user, "Carefully inspect the frames of the opening and closing door. I
   saw a few layering issues there, and the door changing pixel colors between frames."
+
+### The door opener at 135.6 m (2026-12-10)
+
+- Frames inspected in the game; the swing mended by rule (`batch-4a/mend_door.py`): its colours the shut door's, its holes
+  filled, the man in on the last frame. `?at=swing8`.
+- Gag 13a remade from her own front view (flat B, sit B, a PixMiniMax slide `8a0fd204-bee3-458e-a3ca-7fd6e129c457`; her poses
+  `ac5eeec1-e7d3-45e9-99bd-4da03cfff6a5`, `16f5c0d6-aed9-49cd-b76c-9a1c51b8aa9f`; the unused `db1dfd84-...`, `87bb90a5-...`,
+  `a3821ba7-...`): "I can see appendages sticking out through the door" (her through the leaf's gaps; the leaf wobbling when
+  pinned), "when the door closes, the appendages are cut, when they should show"; mended both; then **"Ok, no, I don't like
+  this animation"**: set aside, not committed. Next free letter LU.
