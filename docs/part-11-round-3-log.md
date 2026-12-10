@@ -2990,3 +2990,19 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   highlight, sound pass. The rest not run. Recorded: `deck8/bags-play.gif` (`deck8_bags_play.py`).
 - Next on deck 8: 79's washing line (95 m), 72 (the carpet roll, 96 to 101 m), 62 (the flamingo man, 152 to 157.3 m).
 
+### 79: the washing line (2026-12-10, deck 8's balconies, 95 m)
+
+- Asked to describe it: one more line of the kind deck 8 has at 135 and 215 m, to break the forward 43.5 m of its row.
+- **"First of all, the current washing line is broken. It cannot let me pass, and I can walk on top of it ... Let's give
+  it the same mechanics the dry rack has"**: deck 4's garment rail (`GarmentRail`): the wade at half speed, in front of her,
+  the sway, the cloth sound. Recorded through the 135 m line (`deck8/wade.gif`): 70 px/s in it, 140 out. "Good."
+- **"Let's at least make each line having different laundry"**: six inpaints under the line (36 generations), the poles
+  the generator thickened cleaned by rule; **"All of them, except 6"**. Handed out in order: the new line 1 (towels,
+  socks), 135 m the old laundry, 215 m 2, deck 9 3, deck 10's 4 and 5.
+- The new line on the partition at 94.2 m (the nearest to 95; the user did not choose between it and 96.8).
+- **"Fix visual artifacts caused by the change, like the ones I circled. Do it carefully. It has to look like normal
+  balcony windows"**: the partition and fin left out of the ship's side, the gap filled with the recess picture's own wall
+  (its cleanest column; the edge column first, whose dots made blocks, was looked at enlarged and changed before showing).
+  Shown at the spot layer by layer and all six lines wide, and from deck 9 above. "Approved".
+- Links walked: `?play&at=occupied8&cards=all` aft to 215 m (16 s), `?play&at=easel8&cards=all` aft to 94.2 m (10.5 s).
+- Next on deck 8: 72 (the carpet roll, 96 to 101 m), 62 (the flamingo man, 152 to 157.3 m).

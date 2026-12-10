@@ -6852,17 +6852,26 @@ def scenario_region7(b):
     ok &= check(got, "standing where its shadow is: swooped", (b.state(), alert(b)))
     hold_until(b, [], lambda s: s["mode"] == "play", 6)
     b.eval(f"window.__ship.save.tangerines = {pocket}; window.__ship.refreshHud()")
-    # A laundry line across a folded partition: under it on hands and knees.
+    # A laundry line across a folded partition: not solid, she wades through its washing at half her speed, the clothes in
+    # front of her, as deck 4's garment rail (the user, 2026-12-10).
     lx = js(b, f"{W}.data.balcony.lines.find(l => l.id === 'haz_line_10b').x")
     b.teleport(lx - 80, D10, "promenade")
-    b.hold("right", 1.0)
-    ok &= check(b.state()["x"] < lx - 15, "the washing on its line stops her walking", (b.state()["x"], lx))
-    b.shot("region7-line")
+    wait(0.3)
     b.key("right", True)
-    b.key("space", True); wait(0.3); b.key("space", False)
-    wait(0.9)
+    t0 = now()
+    while not js(b, "window.__ship.wading") and now() - t0 < 3:
+        wait(0.05)
+    wait(0.2)
+    v = js(b, f"[window.__ship.player.body.velocity.x, window.__ship.player.y, (m => [m.clothes.depth, window.__ship.player.depth, m.items[1].depth])({W}.movers.find(m => m.def && m.def.id === 'haz_line_10b'))]")
+    b.shot("region7-line")
+    ok &= check(40 < v[0] < 100 and abs(v[1] - D10) < 2 and v[2][1] < v[2][0] < 9.3,           # (her run 140 px/s, wading 70)
+                "in the washing on its line she wades on the floor at half her speed, the washing in front of her", v)
+    t0 = now()
+    while b.state()["x"] <= lx + 60 and now() - t0 < 4:
+        wait(0.05)
+    v = js(b, "[window.__ship.player.body.velocity.x, window.__ship.wading]")
     b.key("right", False)
-    ok &= check(b.state()["x"] > lx + 20, "she hops it", (b.state()["x"], lx))
+    ok &= check(b.state()["x"] > lx + 60 and v[0] > 120 and not v[1], "and out the other side at her own pace", (b.state()["x"], lx, v))
     # The guest locked out on his balcony: he waves, his bubble a door; his door is shut from outside.
     gr = room(b, "guest10")
     gx = gr["doors"][1]["outX"]

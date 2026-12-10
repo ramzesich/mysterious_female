@@ -8894,3 +8894,26 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   `feetWas` (a teleport from above a sun cover to under one stands her on it).
 - Tests: boot, highlight (new checks for the shapes), keeps, deck3, promenade, cabin, linen, region7, region9, rooms, claw,
   region2, region5 with their cases pass; region3 passes but for (1); balcony fails as in (2). The rest not run.
+
+## 2026-12-10: deck 8, row 79's washing line; every washing line made a wade (branch `fill-ship`)
+
+- **The washing lines were broken** (the user: "It cannot let me pass, and I can walk on top of it. It doesn't make sense.
+  Let's give it the same mechanics the dry rack has"): a line was a solid zone 24 px high she stopped at and stood on. Now
+  as deck 4's garment rail: not solid, she wades through at half her speed (`wading`), the washing drawn in front of her
+  and under the balcony's glass front, its clothes cut from the frame by rule and swaying a px as she pushes through, the
+  rail's cloth sound; a tangerine goes through it. All five lines (they are one kind). `region7`'s check made the wade's.
+- **Each line its own laundry** ("All of them, except 6"): five inpaints of the approved picture under its line
+  (`assets/source/balconies/tries/README-washing.md`, 36 generations with the unused sixth), the generator's thickened
+  poles cleared by rule (`clean_washing.py`), built by `tools/build_balconies.py` into `washing-2` to `-6`; `LINES` names
+  each line's.
+- **Row 79's deck 8 part:** `haz_line_8` at 95 m, on the partition at 94.2 m (the nearest; the forward 43.5 m of deck 8's
+  row held nothing). Its two balconies lost their furniture and towel as at every line.
+- **"Fix visual artifacts caused by the change ... It has to look like normal balcony windows"** (circled: a stub at the
+  recess's ceiling and the folded panel drawn as a white bar and post): the ship's side drew the partition and its fin
+  wherever a line stood, and the line painted a flat wall over it in code. Now the map builder takes the partition and fin
+  out there and runs the glass front across (`line_units()`, read by the world builder too, so the two cannot disagree),
+  and the game fills the 6 px gap between the recesses' pictures with the picture's cleanest wall column (the edge column,
+  repeated, made blocks of its darker dots), over each picture's edge shaded against the panel too. "Approved".
+- Tests: boot, region6, region7 pass; `balcony` fails on its stale check (near-catch 3 takes her as she lands on the stage,
+  by design: found by the Refinement session, on main the same). check_corridors: the balcony rows 6 in her way (5), a
+  thing every 30 m (32). The rest not run.

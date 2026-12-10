@@ -169,6 +169,7 @@ export class BootScene extends Phaser.Scene {
         this.load.image('balcony-unit', 'assets/ship/balconies/unit.png');
         this.load.image('balcony-unit-ajar', 'assets/ship/balconies/unit-ajar.png');
         this.load.image('balcony-washing', 'assets/ship/balconies/washing.png');
+        for (let n = 2; n <= 6; n++) this.load.image(`balcony-washing-${n}`, `assets/ship/balconies/washing-${n}.png`);    // (each line its own laundry)
         this.load.image('balcony-moves', 'assets/ship/balconies/moves.png');
         this.load.json('her-meta', 'assets/sprites/her.json');
         this.load.spritesheet('her-towel', 'assets/sprites/her-towel.png', { frameWidth: PLAYER.cell, frameHeight: PLAYER.cell });

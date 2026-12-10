@@ -1693,10 +1693,15 @@ PERCH = {"gull_8_1": (8, 120), "gull_8_2": (8, 166), "gull_8_3": (8, 200), "gull
 # dives at where her speed puts her (`eager`, `PerchGull`).
 WALKWAY_PERCH = {"gull_walk_1": 165.4, "gull_walk_2": 181.0}
 WALKWAY_RAIL = 30           # px, the walkway rail's top over its floor (measured)
-# Laundry lines (`haz_line`): id: (deck, m): the partition nearest is folded open (a family's two
-# balconies made one) and a line of washing hangs across the gap: no vault there, she crawls under.
-LINES = {"haz_line_8a": (8, 135), "haz_line_8b": (8, 215), "haz_line_9": (9, 195.7), "haz_line_10a": (10, 125.4),
-         "haz_line_10b": (10, 224.4)}
+# Laundry lines (`haz_line`): id: (deck, m, its laundry): the partition nearest is folded open (a family's two
+# balconies made one) and a line of washing stands across the gap on two poles; she wades through it at half her speed, as
+# deck 4's garment rail (the user, 2026-12-10). Each line its own laundry (the user, 2026-12-10), its picture
+# `assets/ship/balconies/washing[-n].png`: 1 a striped towel, a white tee, a blue swimsuit, a pink top; 2 two white bath
+# towels and grey socks; 3 a child's yellow tee, red shorts, a striped beach towel; 4 a navy swimsuit, a white blouse, a
+# green beach towel; 5 an orange beach towel and two pillowcases; 6 jeans and a pink dress. Deck 8's at 95 m is part 11's
+# row 79 (the forward 43.5 m of deck 8's row held nothing; its partition at 94.2 m, the nearest).
+LINES = {"haz_line_8": (8, 95, 2), "haz_line_8a": (8, 135, 1), "haz_line_8b": (8, 215, 3), "haz_line_9": (9, 195.7, 4),
+         "haz_line_10a": (10, 125.4, 5), "haz_line_10b": (10, 224.4, 6)}
 # Balconies with someone on them behind a "Do Not Disturb" sign (`haz_sunbather`): id: (deck, m,
 # the picture). Landing on one: "Startled". The way past is by another deck.
 # Balconies furnished by hand, not by the builder's rule (deck, m on the balcony): what stands there (atlas piece,

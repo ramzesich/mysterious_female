@@ -515,6 +515,30 @@ export class World {
             s.shellSlopes.push({ deck: u.deck, gfx: img });
             this.balconyUnits[`${u.x}:${u.y}`] = img;
         }
+        // Two balconies made one for a washing line (the user, 2026-12-10: "It has to look like normal balcony windows"):
+        // no partition between them (tools/build_ship_map.py), and the gap the panel stood in, between the two recesses'
+        // pictures, is plain wall: the picture's cleanest wall column (`GAP_COL`, three stray px in its height) repeated
+        // over the gap and over each picture's edge where it is shaded against the panel that is not there (its first
+        // column, or its last two: every other recess is mirrored, so which edge meets the gap goes by the mirroring).
+        const GAP_COL = 2;
+        for (const l of this.data.balcony?.lines ?? []) {
+            const ux = l.x - 3, unit = (x) => out.units.find(u => u.x === x && u.y === l.y);
+            const fore = unit(ux - out.unit), aft = unit(ux);
+            if (!fore || !aft) continue;
+            const src = s.textures.get('balcony-unit').getSourceImage(), h = src.height;
+            const flip = (u) => (u.x / out.unit + u.deck) % 2 === 1;
+            const ef = flip(fore) ? 1 : 2, ea = flip(aft) ? 2 : 1, w = 6 + ef + ea;
+            const key = `balcony-gap-${w}`;
+            if (!s.textures.exists(key)) {
+                const t = s.textures.createCanvas(key, w, h), ctx = t.getContext();
+                ctx.imageSmoothingEnabled = false;
+                for (let i = 0; i < w; i++) ctx.drawImage(src, GAP_COL, 0, 1, h, i, 0, 1, h);
+                t.refresh();
+            }
+            const img = s.add.image(ux - ef, l.y - out.partition, key).setOrigin(0, 0).setDepth(D.exterior + 0.051);
+            this.add([img]);
+            s.shellSlopes.push({ deck: aft.deck, gfx: img });
+        }
         // The ship's side drawn again over her where her picture reaches past her body (the user, 2026-11-21: it
         // showed through a partition and through the hull past a row's end): each partition's panel (its colours as
         // the map builder draws it; its foot, under the glass's sill, the side's own painted tiles). At the fronts'

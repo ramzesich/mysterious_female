@@ -662,7 +662,7 @@ cabin at 150 or from the lobbies once opened.
 | all | `gust_balc` | Gusts along the ship's side | Every 7 s, 1.5 s, a push aft of 1 m while airborne; the towels on the rails flap 0.7 s before, then a line of spray | Code, a towel sprite |
 | 100, 245 | `tan_8_balc_fwd`, `tan_8_balc_aft` | Balcony tables | | |
 | 120, 160, 200, 240 | `gull_8` | Perched gulls | A swoop when she lingers more than 2 s within 3 m; it hangs over her 1 s before (no shadow since 2026-11-19, the user); contact "Swooped" (with a tangerine on her it takes one and flies off with it, out of sight); a cone held up takes it away | Gulls |
-| 135, 215 | `haz_line_8` | Laundry lines on two poles across two balconies made one | Hop them (crawled under until 2026-11-25) | Generated |
+| 94.2, 135, 215 | `haz_line_8`, `haz_line_8a`, `haz_line_8b` | Laundry lines on two poles across two balconies made one, each its own laundry (the one at 94.2 m part 11's row 79, 2026-12-10) | Wade through at half her speed, the washing in front of her, as deck 4's garment rail (the user, 2026-12-10; hopped until then, crawled under until 2026-11-25) | Generated |
 | 150, 230 | balcony doors | The ajar doors of `room_balcabin_8m`, `room_balcabin_8a` | In | |
 | 180 | `haz_sunbather` | A sunbather behind a "Do Not Disturb" sign on his balcony | Entering it: "Startled" (she backs out) | A character |
 

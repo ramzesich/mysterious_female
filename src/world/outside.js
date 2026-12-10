@@ -348,45 +348,60 @@ export class PerchGull {
 
 // A laundry line (population: `haz_line`): two balconies made one, the partition between them
 // folded back against the wall, and a line of washing on two poles standing across the gap.
-// Nothing to climb round there: she hops it.
+// Not solid (the user, 2026-12-10: "It cannot let me pass, and I can walk on top of it. It doesn't make sense. Let's give it
+// the same mechanics the dry rack has"): as deck 4's garment rail, she wades through the washing at half her speed
+// (`wading`), drawn in front of her and behind the balcony's glass front, the clothes swaying a px as she goes and a moment
+// after; a tangerine goes through it.
+const WASH_COLS = [3, 89], WASH_ROW = 3;        // the clothes in its picture: between the poles, under the line and its pegs
 export class Laundry {
     constructor(world, def, gusts) {
         const s = world.scene, D = s.DEPTH, x = def.x, y = def.y;
         const deck = deckOf(world.data.balcony, y);
         this.def = def;
-        // Over the partition the ship's side has drawn there: the recess's wall and the glass
-        // front run on; the panel, folded flat against the wall.
-        const g = s.add.graphics().setDepth(D.exterior + 0.06);
-        g.fillStyle(0x5d6f86, 1).fillRect(x - 3, y - 105, 6, 105 - world.data.outside.rail);
-        const R = world.data.outside.rail;
-        g.fillStyle(0xa3c4d4, 1).fillRect(x - 3, y - R + 2, 6, R - 10);
-        g.fillStyle(0xc7e4ef, 1).fillRect(x - 3, y - R + 10, 6, 1);
-        g.fillStyle(0xf4f4f4, 1).fillRect(x - 3, y - R, 6, 3);
-        g.fillStyle(0xf4f4f4, 1).fillRect(x + 3, y - 106, 9, 2).fillRect(x + 10, y - 104, 2, 57);
-        g.fillStyle(0xc7dcd0, 1).fillRect(x + 12, y - 104, 1, 57);
-        // The washing: a line between two poles that stand on the floor (generated, tools/build_balconies.py; it was
-        // flat bars of colour hung from the ceiling's edge). A hurdle across the two balconies made one: she hops it.
-        const img = s.add.image(x, y, 'balcony-washing').setOrigin(0.5, 1).setDepth(D.exterior + 0.1);
-        const items = [g, img];
+        // (No partition where it stands: the ship's side leaves it out and the recess runs on across the gap,
+        // `buildOutside` in src/world/world.js. The panel drawn folded against the wall here read as a pipe and its
+        // flat wall as a band: the user, 2026-12-10.)
+        // The washing: a line between two poles that stand on the floor (generated, tools/build_balconies.py), cut by rule
+        // into its frame (the line, its pegs, the poles) and its clothes, which sway; both over her, under the fronts.
+        // (Each line its own laundry, `look`: the user, 2026-12-10.)
+        const key = def.look > 1 ? `balcony-washing-${def.look}` : 'balcony-washing';
+        const at = (k) => s.add.image(x, y, key).setOrigin(0.5, 1).setDepth(D.player + k);
+        const frame = at(0.041), W = frame.width, H = frame.height;
+        const [c0, c1] = WASH_COLS;
+        frame.setCrop(0, 0, W, WASH_ROW);
+        const poles = [at(0.041).setCrop(0, WASH_ROW, c0, H - WASH_ROW), at(0.041).setCrop(c1 - 1, WASH_ROW, W - c1 + 1, H - WASH_ROW)];
+        this.clothes = at(0.04).setCrop(c0, WASH_ROW, c1 - 1 - c0, H - WASH_ROW);
+        const items = [frame, ...poles, this.clothes];
         world.add(items);
         items.forEach(i => s.shellSlopes.push({ deck, gfx: i }));
         this.items = items;
         this.deck = deck;
         this.scene = s;
-        const zone = s.add.zone(x, y, img.width - 36, 24).setOrigin(0.5, 1);
-        s.physics.add.existing(zone, true);
-        world.lows.push({ id: def.id, route: OUT, zone, items: [] });
+        this.half = W / 2 - 4;      // she is in the washing while her middle is between its poles
+        this.inside = false;
+        this.amp = 0;
     }
 
-    // Not shown while she is inside on the deck over it (the user, 2026-11-24: from deck 11's pool the washing of the
-    // balcony under it hung across the tank's floor).
-    update() {
-        // (By her height: the open decks have no deck "in view". Held by `viewOverride` while she goes down the pool's hatch.)
-        const s = this.scene, top = this.def.y - 144, y = s.player.y;
+    update(dt, time) {
+        // Not shown while she is inside on the deck over it (the user, 2026-11-24: from deck 11's pool the washing of the
+        // balcony under it hung across the tank's floor). (By her height: the open decks have no deck "in view". Held by
+        // `viewOverride` while she goes down the pool's hatch.)
+        const s = this.scene, d = this.def, p = s.player, top = d.y - 144, y = p.y;
         const over = s.route === 'inside' && (s.viewOverride === this.deck + 1 || (y > top - 140 && y <= top + 40));
-        if (over === this.over) return;
-        this.over = over;
-        this.items.forEach(i => i.setVisible(!over));
+        if (over !== this.over) {
+            this.over = over;
+            this.items.forEach(i => i.setVisible(!over));
+        }
+        const inside = s.route === OUT && s.mode === 'play' && Math.abs(p.y - d.y) < 4 && Math.abs(p.x - d.x) < this.half;
+        if (inside !== this.inside) {
+            this.inside = inside;
+            s.wading = inside;
+            if (inside) sfx.at(d.x, d.y).cloth();
+        }
+        // (The sway: a px either way while she pushes through, dying away after; the rack's.)
+        if (inside && Math.abs(p.body.velocity.x) > 10) this.amp = 1;
+        else this.amp = Math.max(0, this.amp - (dt ?? 0) * 0.9);
+        this.clothes.x = d.x + (this.amp > 0.15 ? Math.round(Math.sin((time ?? 0) / 110) * this.amp * 1.4) : 0);
     }
 }
 

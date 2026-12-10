@@ -12,7 +12,7 @@ from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
 from population import (BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
-from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, LINES, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
+from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
 from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
@@ -614,10 +614,7 @@ def build_world():
             d, sx = int(where[1:]), B.exact_x(at)
             stopped |= {(d, u) for dd, u in units if dd == d and u <= sx < u + UNIT}
     # A laundry line: the partition nearest to it is folded open (no panel, no pole).
-    lines = {}
-    for lid, (deck, m) in LINES.items():
-        ux = min((u for d, u in units if d == deck and (deck, u - UNIT) in units), key=lambda u: abs(u + 3 - B.exact_x(m)))
-        lines[(deck, ux)] = lid
+    lines = B.line_units(units, UNIT)
     for deck, ux in units:
         y = B.floor_y(deck)
         platforms.append(dict(x0=ux, x1=ux + UNIT, y=y, solid=False, drop=True, id=f"balcony-{deck}-{ux}"))
@@ -712,7 +709,7 @@ def build_world():
             for frame, dx, flip in sets[(h // 100 + deck) % len(sets)]:
                 furniture.append(dict(x=ux + min(max(dx, CLEAR[0]), CLEAR[1]), y=y, frame=frame, flip=flip))
     balcony = dict(gust=GUSTS, towels=towels, furniture=furniture, perch=perch, occupied=occupied,
-                   lines=[dict(id=lid, x=ux + 3, y=B.floor_y(deck)) for (deck, ux), lid in lines.items()],
+                   lines=[dict(id=lid, x=ux + 3, y=B.floor_y(deck), look=look) for (deck, ux), (lid, look) in lines.items()],
                    top=B.floor_y(10) - 144, bottom=B.floor_y(8), x0=min(u for _, u in units), x1=max(u for _, u in units) + UNIT)
     drill = dict(x=B.exact_x(DRILL["m"]), y=B.floor_y(7), top=B.floor_y(8), period=DRILL["period"], down=DRILL["down"],
                  tell=DRILL["tell"], winch=B.exact_x(DRILL["winch"]))

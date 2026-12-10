@@ -692,6 +692,19 @@ def shell_owner(deck, c):
 # partitions (tools/build_world.py). The partitions' height over the balcony's floor.
 BALCONY_UNITS = []
 PARTITION_H = 116          # to the recess's ceiling
+
+
+def line_units(units, unit=125):
+    """The balconies whose forward partition is folded open for a washing line (population `LINES`): (deck, x) -> the
+    line's id and laundry. The partition nearest the line's metre that has a balcony forward of it (the world builder's
+    rule, tools/build_world.py, reads this)."""
+    from population import LINES
+    units = set(units)
+    out = {}
+    for lid, (deck, m, look) in LINES.items():
+        ux = min((u for d, u in units if d == deck and (deck, u - unit) in units), key=lambda u: abs(u + 3 - exact_x(m)))
+        out[(deck, ux)] = (lid, look)
+    return out
 BALCONY_RAIL_H = 32        # the front's rail over the balcony's floor
 
 
@@ -714,7 +727,11 @@ def shell_details(ext, solid):
         return "fixed" if t else None
 
     def rect(owner, x, y, w, h, colour, alpha=None):
-        put(owner, ["r", round(x), round(y), round(w), round(h), colour] + ([alpha] if alpha is not None else []))
+        shape = ["r", round(x), round(y), round(w), round(h), colour] + ([alpha] if alpha is not None else [])
+        put(owner, shape)
+        return owner, shape
+
+    partition_shapes = {}       # (deck, x): a balcony's partition and its fin, as drawn (taken out again for a line)
 
     def span_owner(x0, x1, r, deck):
         """Whose wall a detail from x0 to x1 is on, or None if it would straddle the edge of the cut
@@ -924,8 +941,9 @@ def shell_details(ext, solid):
                     # The partition: a panel seen edge on, from the floor to the ceiling (it stopped at 88 px, a
                     # post with open air over it that did not read as a wall); the way past it is outside the
                     # rail, round its outer edge. The game's outside route reads the units.
-                    rect(own, x, floor - PARTITION_H, 6, PARTITION_H - 8, "#f4f4f4")
-                    rect(own, x + 5, floor - PARTITION_H + 6, 1, PARTITION_H - 14, "#c7dcd0")
+                    mine = partition_shapes[(deck, x)] = []
+                    mine.append(rect(own, x, floor - PARTITION_H, 6, PARTITION_H - 8, "#f4f4f4"))
+                    mine.append(rect(own, x + 5, floor - PARTITION_H + 6, 1, PARTITION_H - 14, "#c7dcd0"))
                     # Its fin runs on up the slab's face to the balcony over it (where there is one): one white post
                     # deck over deck, the hold for her climb between the decks.
                     # **Each part of it is its own deck's:** the deck above is cut open down to 16 px under its floor,
@@ -936,9 +954,9 @@ def shell_details(ext, solid):
                         top, split = floor - PARTITION_H - 36, floor - 144 + 16
                         up = owner_at(c, mid_row - 144 // TILE, deck + 1) or own
                         for o, y0, y1 in ((up, top, split), (own, split, floor - PARTITION_H)):
-                            rect(o, x, y0, 6, y1 - y0, "#f4f4f4")
-                            rect(o, x + 5, y0, 1, y1 - y0, "#c7dcd0")
-                            rect(o, x - 1, max(y0, top + 8), 1, y1 - max(y0, top + 8), "#dfe3e6")
+                            mine.append(rect(o, x, y0, 6, y1 - y0, "#f4f4f4"))
+                            mine.append(rect(o, x + 5, y0, 1, y1 - y0, "#c7dcd0"))
+                            mine.append(rect(o, x - 1, max(y0, top + 8), 1, y1 - max(y0, top + 8), "#dfe3e6"))
                     BALCONY_UNITS.append((deck, x))
         # The open decks up top: a white bulwark with a glass windscreen above it, all along (deck
         # 12, and deck 11's Great Outdoors; its pool deck has tall glass walls, built by the game:
@@ -996,6 +1014,18 @@ def shell_details(ext, solid):
         rect("fixed", x_of(m) - 4, roof - 26, 8, 26, "#c7dcd0")
         put("fixed", ["c", x_of(m), roof - 40, 18, "#e8eaec"])
         put("fixed", ["c", x_of(m) + 5, roof - 45, 6, "#ffffff"])
+    # Two balconies made one for a washing line (the user, 2026-12-10: "It has to look like normal balcony windows"): their
+    # partition and its fin taken out again, so the recess's own rows (its wall, its ceiling's edge and shade, drawn the
+    # balcony's whole width) run on across the gap, and the front's glass and rail run on over it too.
+    for (deck, x) in line_units(BALCONY_UNITS):
+        floor = FLOOR_ROW[deck] * TILE
+        own = None
+        for owner, shape in partition_shapes.pop((deck, x)):
+            out[str(owner)].remove(shape)
+            own = own or owner
+        rect(own, x, floor - BALCONY_RAIL_H + 2, 6, BALCONY_RAIL_H - 10, "#a3c4d4")
+        rect(own, x, floor - BALCONY_RAIL_H + 10, 6, 1, "#c7e4ef")
+        rect(own, x, floor - BALCONY_RAIL_H, 6, 3, "#f4f4f4")
     return out
 
 
