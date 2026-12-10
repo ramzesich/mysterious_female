@@ -21,6 +21,7 @@ import { Popups } from '../popup.js';
 import { Hud } from '../hud.js';
 import { sign } from '../signs.js';
 import { Highlight } from '../highlight.js';
+import { installClock, holdClock } from '../pause.js';
 
 // Tile ids from the tileset (see tools/build_slice_map.py).
 const LADDER_TOP = 3;
@@ -143,6 +144,7 @@ export class ShipScene extends Phaser.Scene {
         this.progress = new Progression(this);
         this.controls = new Controls(this);
         rumbleWith(this.controls);
+        installClock(this.game);       // (the game's time held while paused: src/pause.js)
         this.worldLayer = this.add.layer();
         this.uiLayer = this.add.layer();
         // The placement editor, only with `?edit` in the link (src/editor.js; the user, 2026-12-01): nothing of it runs
@@ -1585,16 +1587,25 @@ export class ShipScene extends Phaser.Scene {
     // A checkpoint (§5.5): a door with its lamp, on a deck or on a balcony. `door`: its picture, the white crew door
     // or a place's own (the theatre's padded ones, the panelled rooms' wood ones: plan-the-rest §7e), lit as its
     // `-ajar` twin; `door: null`: at a door that is drawn already (a room's, cabin 8206's, a trunk's): the lamp only.
-    addCheckpoint(id, x, y, { route = 'inside', door = 'door-crew', rise = LAMP_RISE } = {}) {
+    // `lamp`: its picture (`lamp-ceiling` on a balcony, hung from the recess's ceiling), lit as its `-on` twin.
+    addCheckpoint(id, x, y, { route = 'inside', door = 'door-crew', rise = LAMP_RISE, lamp: lampKey = 'lamp' } = {}) {
         const depth = route === 'inside' ? DEPTH.props : DEPTH.exterior + 0.1;
         const items = [];
         const sprite = door ? this.add.image(x, y, 'shipart', door).setOrigin(0.5, 1).setDepth(depth) : null;
         if (sprite) items.push(sprite);
         const glow = this.add.image(x, y - rise, 'glow').setDepth(depth).setVisible(false);
-        const lamp = this.add.image(x, y - rise, 'lamp').setDepth(depth);
+        const lamp = this.add.image(x, y - rise, lampKey).setDepth(depth);
+        // (A lamp on a balcony's ceiling lights only under the ceiling: its glow cut at the ceiling's edge, the lamp's top,
+        // and the lamp hung by its top, so that its pop at the lighting grows downward; on the hull over it no light can
+        // be: the user, 2026-12-10.)
+        const ceiling = lampKey === 'lamp-ceiling';
+        if (ceiling) {
+            lamp.setOrigin(0.5, 0).setY(y - rise - lamp.height / 2);
+            glow.setCrop(0, glow.height / 2 - lamp.height / 2, glow.width, glow.height);
+        }
         items.push(glow, lamp);
         this.worldLayer.add(items);
-        const cp = { id, x, y, route, door: sprite, frame: door, rise, lamp, glow, active: false, items };
+        const cp = { id, x, y, route, door: sprite, frame: door, rise, lamp, lampKey, ceiling, glow, active: false, items };
         this.checkpoints.push(cp);
         if (this.save.lastCheckpoint === id) this.lightCheckpoint(cp, false);
         return cp;
@@ -3236,6 +3247,16 @@ export class ShipScene extends Phaser.Scene {
         if (this.intro) {
             this.updateCutaway(dt);
             return;
+        }
+        // The pause screen (Esc, the controller's Menu: docs/plan-pause.md), unless Esc is something else's now.
+        if (input.pausePressed && this.canPause()) {
+            this.openPause();
+            return;
+        }
+        // "Load from last checkpoint", chosen in the pause screen: as a fright brings her back, once no scene holds her.
+        if (this.pendingLoad && this.mode !== 'scripted' && !(this.world?.cuts > 0) && !this.respawning) {
+            this.pendingLoad = false;
+            this.respawn();
         }
         // The outside view (O): the whole ship from outside, every deck closed, the game paused.
         // (Opened from a porthole by E: any movement key brings her back too, the user, 2026-11-23.)
@@ -5034,7 +5055,7 @@ export class ShipScene extends Phaser.Scene {
     darkCheckpoint(c) {
         c.active = false;
         if (c.door) this.setDoorArt(c.door, c.frame);
-        c.lamp.setTexture('lamp');
+        c.lamp.setTexture(c.lampKey);
         this.tweens.killTweensOf(c.glow);
         c.glow.setVisible(false).setScale(1);
     }
@@ -5052,14 +5073,15 @@ export class ShipScene extends Phaser.Scene {
     lightCheckpoint(c, celebrate) {
         c.active = true;
         if (c.door) this.setDoorArt(c.door, `${c.frame}-ajar`);
-        c.lamp.setTexture('lamp-on');
+        c.lamp.setTexture(`${c.lampKey}-on`);
         c.glow.setVisible(true).setAlpha(0.55);
         this.tweens.add({ targets: c.glow, alpha: 0.25, scale: 0.8, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
         if (!celebrate) return;
         sfx.checkpoint();
         this.tweens.add({ targets: c.lamp, scale: 1.8, duration: 160, yoyo: true, ease: 'Quad.easeOut' });
         for (let i = 0; i < 14; i++) {
-            const angle = (Math.PI * 2 * i) / 14;
+            // (Under a ceiling, a fan downward only.)
+            const angle = c.ceiling ? (Math.PI * i) / 13 : (Math.PI * 2 * i) / 14;
             const spark = this.add.image(c.x, c.y - c.rise, 'dot').setTint(0x7dffa0).setDepth(DEPTH.fx);
             this.worldLayer.add(spark);
             this.tweens.add({
@@ -6344,6 +6366,34 @@ export class ShipScene extends Phaser.Scene {
         const down = px + PLAYER.sink;
         p.setDisplayOrigin(p.width / 2, p.height - down);
         p.body.setOffset((PLAYER.cell - p.body.width) / 2, PLAYER.cell - p.body.height - down);
+    }
+
+    // --- The pause screen (src/pause.js, docs/plan-pause.md) ----------------------------------------------------------------
+
+    // Esc pauses only when it is not something else's: a close-up, a hint, a panel, the binoculars, the claw machine (all
+    // `viewing`), the outside view, the books' row, the win screen, a fright's way back.
+    canPause() {
+        const w = this.world;
+        return !this.viewing && !this.overview && !this.respawning && !w?.library?.choosing && !(w?.library?.panels > 0)
+            && !w?.story?.winItems;
+    }
+
+    openPause() {
+        holdClock(true);
+        sfx.freeze(true);
+        this.scene.pause();
+        this.scene.launch('pause', { ship: this });
+    }
+
+    // Back from the pause screen (`then`: 'load', her last checkpoint once no scene holds her).
+    leavePause(then = null) {
+        holdClock(false);
+        sfx.freeze(false);
+        // (Keys let go while paused were never seen by this scene: none is left held.)
+        this.input.keyboard.resetKeys();
+        this.scene.stop('pause');
+        this.scene.resume();
+        if (then === 'load') this.pendingLoad = true;
     }
 
     respawn(cleanup) {

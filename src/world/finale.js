@@ -527,27 +527,34 @@ export const finale = {
         return true;
     },
 
+    // What she has found, as the win screen counts it: [its words' key, how many, of how many], in its order (the pause
+    // screen shows the same rows: src/pause.js).
+    foundRows() {
+        const save = this.world.save, T = this.F.totals;
+        const keeps = kind => save.keeps.filter(k => k.startsWith(`keep:${kind}:`)).length;
+        return [
+            ['win.tangerines', save.collected.filter(id => id.startsWith('tan_') && !save.spilled.includes(id)).length, T.tangerines],
+            ['win.cat', keeps('cat'), T.keeps.cat],
+            ['win.her', keeps('her'), T.keeps.her],
+            ['win.him', keeps('him'), T.keeps.him],
+            ['win.photos', save.seen.filter(id => PICTURES.includes(id)).length, PICTURES.length],
+            // (The books she gave back at the Library's return trolley: the user, 2026-12-05, "We forgot about the books".)
+            ['win.books', Object.values(save.books ?? {}).filter(b => b === 'returned').length, BOOKS],
+            ['win.secrets', SECRETS.filter(id => save.seen.includes(id)).length, SECRETS.length],
+        ];
+    },
+
     // The win screen (§6.1.9, §6.4): over the three of them in the cabin, the whole screen dimmed. The
     // game's name as the welcome screen has it (the menu's lettering, its sun colours), and a table of
     // what she found, each "n of N", in the popups' lettering (the user's mock-up, 2026-12-05: `WIN` in
     // src/config.js); no message (the user, 2026-12-05). Any key, after a moment, and the game goes on.
     winScreen() {
-        const s = this.scene, w = this.world, save = w.save, T = this.F.totals;
+        const s = this.scene;
         return new Promise(resolve => {
             const cx = VIEW.width / 2;
             const dim = s.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0d0b14, WIN.dim).setOrigin(0);
             const title = s.add.image(cx, WIN.titleY, pixelText(s, 'win-title', 'T', t('title').toUpperCase(), { bands: TITLE_BANDS, thick: 2 })).setScale(2);
-            const keeps = kind => save.keeps.filter(k => k.startsWith(`keep:${kind}:`)).length;
-            const rows = [
-                ['win.tangerines', save.collected.filter(id => id.startsWith('tan_') && !save.spilled.includes(id)).length, T.tangerines],
-                ['win.cat', keeps('cat'), T.keeps.cat],
-                ['win.her', keeps('her'), T.keeps.her],
-                ['win.him', keeps('him'), T.keeps.him],
-                ['win.photos', save.seen.filter(id => PICTURES.includes(id)).length, PICTURES.length],
-                // (The books she gave back at the Library's return trolley: the user, 2026-12-05, "We forgot about the books".)
-                ['win.books', Object.values(save.books ?? {}).filter(b => b === 'returned').length, BOOKS],
-                ['win.secrets', SECRETS.filter(id => save.seen.includes(id)).length, SECRETS.length],
-            ];
+            const rows = this.foundRows();
             const table = rows.flatMap(([key, n, of], i) => {
                 const y = WIN.tableY + i * WIN.step;
                 const name = this.winWords(`win-${key}`, t(key), '#fdcbb0');

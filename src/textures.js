@@ -160,6 +160,9 @@ const glassLeafRows = () => grid(GLASS_LEAF, 74, (x, y) => (y === 0 ? 'm' : x ==
 const LAMP = {
     off: ['.dddddd.', 'dmmmmmmd', 'dmmmmmmd', '.dddddd.'],
     on: ['.dddddd.', 'dGyyyyGd', 'dyyyyyyd', '.dddddd.'],
+    // On a balcony's ceiling (the user, 2026-12-10): flat against the ceiling, its dome hanging under it by the back wall.
+    ceilingOff: ['dddddddd', 'dmmmmmmd', '.dmmmmd.', '..dddd..'],
+    ceilingOn: ['dddddddd', 'dGyyyyGd', '.dyyyyd.', '..dddd..'],
 };
 
 // The tangerine (docs/plan-three-uses.md §1.7): PixelLab's (pixen, job bd5fec36), chosen by the
@@ -253,6 +256,8 @@ export function makeTextures(scene) {
     makeSingle(scene, 'door-on', doorRows(true));
     makeSingle(scene, 'lamp', LAMP.off);
     makeSingle(scene, 'lamp-on', LAMP.on);
+    makeSingle(scene, 'lamp-ceiling', LAMP.ceilingOff);
+    makeSingle(scene, 'lamp-ceiling-on', LAMP.ceilingOn);
     makeSingle(scene, 'trunk-open', trunkOpenRows());
     for (const up of [true, false]) {
         makeSingle(scene, `arrow-${up ? 'up' : 'down'}`, arrowRows(up, false));

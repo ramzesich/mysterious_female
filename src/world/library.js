@@ -520,6 +520,7 @@ export class Library {
     // A picture over the whole screen (a book's page, a photo, cabin 8206's desk at `scale` 2), until she presses a key.
     panel(key, { scale = 0 } = {}) {
         const s = this.scene;
+        this.panels = (this.panels ?? 0) + 1;       // (open: Esc is the panel's, not the pause's)
         return new Promise(resolve => {
             const dim = s.add.rectangle(0, 0, VIEW.width, VIEW.height, 0x0d0b14, 0.82).setOrigin(0);
             const exists = s.textures.exists(key);
@@ -532,7 +533,7 @@ export class Library {
             s.tweens.add({ targets: [dim, pic], alpha: { from: 0, to: 1 }, duration: 220 });
             sfx.page();
             const close = () => {
-                s.tweens.add({ targets: [dim, pic], alpha: 0, duration: 180, onComplete: () => { dim.destroy(); pic.destroy(); resolve(); } });
+                s.tweens.add({ targets: [dim, pic], alpha: 0, duration: 180, onComplete: () => { dim.destroy(); pic.destroy(); this.panels--; resolve(); } });
             };
             // Any key, after a moment (so the key that opened it does not close it).
             s.time.delayedCall(450, () => {

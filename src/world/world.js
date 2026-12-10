@@ -1244,7 +1244,10 @@ export class World {
             case 'checkpoint': {
                 // (`bare`: on a balcony, at an ajar balcony door: only the lamp, over the door. `trunk`: over a crew
                 // trunk's own door, above its arrows (deck 9's arrival). `door`: a place's own door, not the crew's.)
-                const cp = e.bare ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null, rise: 112 })
+                // (On a balcony the lamp hangs from the recess's ceiling, its top on the back wall's first row under the
+                // ceiling's white edge, 110 px over the floor, by the wall, over the door's frame; it sat on the hull's edge:
+                // the user, 2026-12-10.)
+                const cp = e.bare ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null, rise: 108, lamp: 'lamp-ceiling' })
                     : e.trunk ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null, rise: TRUNK_LAMP_RISE })
                     : e.over ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null })
                     : s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: e.door || 'door-crew' });

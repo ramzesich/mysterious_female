@@ -8955,3 +8955,37 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   mended swing with her under the leaf; about 22 generations); in the user's play: appendages through the door, then cut when
   it closed; fixed, then **"Ok, no, I don't like this animation. Let's commit our work so far until the door squash gag fix
   attempt."** The attempt is not in the game nor the repo (its art and script kept outside it); 13a is as it was.
+
+## 2026-12-10: the open balcony doors to the floor; their lamps on the ceiling (the Refinement session)
+
+- **The user's word:** the five balcony doors she can go through (8m, 8a, 9, 9a, 10a; the guest's on deck 10 left out)
+  were "cut where the balcony railing starts. Nothing shows through the balcony side glass. The door has to reach the
+  floor"; the checkpoint lamp "has to be mounted on the balcony's ceiling (not visible in the game) that's next to the
+  balcony's wall, not on the hull"; then "Remove the green glow on the side of the hull, it cannot be there".
+- **Main brought in first** (`2854b4be`, the fill-ship session's `washOwn`, a fast-forward).
+- **The door:** the generated door (`assets/source/balconies/tries/unit-ajar-1.png`) was always drawn down to its threshold;
+  the build cut it at the rail, and under it the ship's side's solid pale blue showed. `tools/build_balconies.py` keeps it
+  to the sill's top (`AJAR_H`, 108 rows of the recess's 116), and the game's own glass, posts, rail and sill lie over it.
+  No new art. The shut doors still end at the rail (offered, not asked: the open doors' balconies now differ below it).
+- **The lamp:** `lamp-ceiling` (`src/textures.js`, drawn as the old lamp is): flat on the ceiling, its dome hanging, its top
+  on the back wall's first row under the ceiling's white edge (110 px over the floor), over the door's frame; hung by its
+  top (`addCheckpoint`'s `lamp`), its glow cut at that row (`setCrop`), its pop growing downward and its sparks a fan
+  downward. The lamps over doors inside are as they were.
+- Looked at: the five doors unlit and lit, the lamp at its lighting and at both ends of its glow's breath.
+- Tests: boot, region7 (with its cases), highlight (with its cases), checkpoints pass. The rest not run.
+
+## 2026-12-10: the pause screen (the Refinement session)
+
+- **The user's three items** (the counts after the finish screen, a pause menu, game profiles), brainstormed; the user:
+  "We will not add profiles meanwhile. We will add a pause screen", with what it holds, then five rounds of mock-ups drawn
+  in the running game: plates, then smaller plates, then no plates (the options as lines in the rows' lettering, left
+  with the table), separators as wide as the table, the second only over a row, the table widened to the Ukrainian first
+  option (B), nothing chosen at first, both options asking, no answer plates (Enter/A, Esc/B), the save kept as a backup on
+  restart, and the language as a third option. Approved ("I approve. Don't build it yet", then "Build it"), the build
+  approved ("Yes"). The design and the build's own choices: `docs/plan-pause.md`.
+- **Built:** `src/pause.js` (the clock held, the restart, `PauseScene`), the ship scene's `canPause`, `openPause`,
+  `leavePause`, `pendingLoad`; `pause`, `ok` in `src/controls.js`; `sfx.freeze`; `library.panels`; `foundRows` (the win
+  screen's rows, one list for both); `PAUSE` in the config; the texts in both languages.
+- Tests: `pause` (new, 20 checks, stepped and real time), boot, lang, gamepad, finale, intro, keeps, claw, region2, region5,
+  region7, region9 with their cases pass. The rest not run.
+- Left for the user's word: `GAME_DESIGN.md`'s "No pause and no map, at least for now" (a shared document).

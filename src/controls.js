@@ -68,6 +68,10 @@ export class Controls {
             // too), and its zoom (+/-, or the bumpers, RB in and LB out: the user, 2026-11-28, freeing the triggers). Esc, Menu or B skip the intro.
             outside: k.outside.isDown || button('RS'),
             escape: k.escape.isDown || button('MENU') || button('B'),
+            // The pause screen (docs/plan-pause.md): opened by Esc or Menu, never B (the dash); an option acted on and a
+            // question answered by Enter or A.
+            pause: k.escape.isDown || button('MENU'),
+            ok: k.start.isDown || button('A'),
             mute: k.mute.isDown,        // the sound, off and on: the keyboard only (the user, 2026-11-15)
             zoomIn: k.zoomIn.isDown || k.zoomInPad.isDown || button('RB'),
             zoomOut: k.zoomOut.isDown || k.zoomOutPad.isDown || button('LB'),

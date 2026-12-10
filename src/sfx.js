@@ -70,6 +70,8 @@ function chain(ctx, offline = false) {
     return { ctx, master, fx, amb, noise, layers: null, offline };
 }
 
+// (Held still while the game is paused: `sfx.freeze`; a key pressed in the pause screen does not wake it.)
+let frozen = false;
 function audio() {
     if (off) return off;
     if (!enabled) return null;
@@ -81,7 +83,7 @@ function audio() {
     // Not started yet (no key pressed), or put to sleep by the browser: nothing is queued up to
     // burst out later.
     if (live.ctx.state !== 'running') {
-        live.ctx.resume?.().catch(() => {});
+        if (!frozen) live.ctx.resume?.().catch(() => {});
         return null;
     }
     return live;
@@ -968,6 +970,13 @@ function ambience(levels) {
 
 export const sfx = {
     unlock: () => audio(),
+    // The whole sound held where it is while the game is paused (src/pause.js), and let go.
+    freeze(on) {
+        frozen = on;
+        if (!live) return;
+        if (on) live.ctx.suspend?.().catch(() => {});
+        else live.ctx.resume?.().catch(() => {});
+    },
     // (Only for an effect whose first argument is its length in seconds.)
     hold: (name, ...args) => play(name, args, true),
     at(x, y, route = speaking, free = false) {

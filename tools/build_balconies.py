@@ -2,7 +2,8 @@
 assets/source/balconies/ and assets/sprites/her.png into assets/ship/balconies/ and assets/sprites/:
 
   assets/ship/balconies/unit.png       a balcony's recess over its rail: the back wall, the cabin's sliding glass door shut
-  assets/ship/balconies/unit-ajar.png  the same with the door slid open on the lit cabin, a sheer curtain in the doorway
+  assets/ship/balconies/unit-ajar.png  the same with the door slid open on the lit cabin, a sheer curtain in the doorway,
+                                       down to its threshold (seen through the rail's glass)
   assets/ship/balconies/washing.png    a clothes line between two poles that stand on the floor (and washing-2 to -6, other laundry)
   assets/ship/balconies/moves.png      her three moves' frames (the mount onto the rail, the swing onto the partition's
                                        fin, the climb from perch to perch, the crossing round a partition), one cell each;
@@ -27,6 +28,10 @@ SRC = ROOT / "assets/source/balconies"
 OUT = ROOT / "assets/ship/balconies"
 RAIL = 32                      # the rail's top over a balcony's floor (BALCONY_RAIL_H in tools/build_ship_map.py)
 UNIT_X, UNIT_W, UNIT_H = 6, 119, 116 - RAIL      # the recess beside its partition, from the ceiling's edge to the rail
+# (The ajar door down to its threshold, the sill's top 8 px over the floor, so that it shows through the rail's glass the
+# game draws in front of it (the user, 2026-12-10: "the door has to reach the floor"); cut at the rail it stood on the
+# ship's side's solid pale blue. The shut door is still cut at the rail.)
+AJAR_H = 116 - 8
 # The clips, in the order they are packed: (name, the try's folder, its frames).
 CLIPS = [("mount", "mount-2m", range(0, 9)), ("swing", "swing-1", range(1, 5)), ("climb", "climb-1", range(0, 25)),
          ("along", "along-4", range(0, 13)),
@@ -203,9 +208,9 @@ def crisp(im, n):
 
 def pieces():
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, src, n in (("unit", "unit-2", 20), ("unit-ajar", "unit-ajar-1", 28)):
+    for name, src, n, h in (("unit", "unit-2", 20, UNIT_H), ("unit-ajar", "unit-ajar-1", 28, AJAR_H)):
         im = crisp(Image.open(SRC / "tries" / f"{src}.png"), n)
-        im.crop((UNIT_X, 0, UNIT_X + UNIT_W, UNIT_H)).save(OUT / f"{name}.png")
+        im.crop((UNIT_X, 0, UNIT_X + UNIT_W, h)).save(OUT / f"{name}.png")
     w = Image.open(SRC / "tries/washing-1.png").convert("RGBA")
     bb = w.getbbox()
     w.crop(bb).save(OUT / "washing.png")

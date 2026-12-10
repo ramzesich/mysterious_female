@@ -736,6 +736,12 @@ export const TITLE_BANDS = ['#fbff86', '#f9c22b', '#f9c22b', '#f79617', '#fb6b1d
 // menu's lettering at the top (`titleY`), and a table of what she found in the popups' lettering
 // (`tableY`, a row every `step`, from `half` left of the middle to `half` right of it; screen px).
 export const WIN = { dim: 0.86, titleY: 86, tableY: 176, step: 42, half: 190 };
+// The pause screen (docs/plan-pause.md; the user's, 2026-12-10, five rounds of mock-ups): the title's middle, the two
+// separators' tops (the second only over a table with a row in it), the options' middles and step, the table's top and
+// step and half its width (as wide as the widest option of both languages, the Ukrainian first: 398 px), a
+// confirmation's two lines, the separators' colour.
+export const PAUSE = { titleY: 62, rules: [100, 226], rule: 0x7f708a, optionY: 132, optionStep: 32, tableY: 244, step: 34,
+                       half: 200, askY: 254, askStep: 38 };
 
 // The secrets (the user's list, 2026-12-05: docs/plan-secrets.md): each one, completed, chimes the first time and is
 // recorded (`world.secretFound(id)`, `save.seen`); the win screen counts them. Nothing else in the game is a secret.

@@ -758,6 +758,89 @@ def scenario_intro(b):
     return ok
 
 
+def scenario_pause(b):
+    """The pause screen (docs/plan-pause.md; the user's design, 2026-12-10): Esc pauses, the game and its clock held (her
+    place, the scene's time); only rows above nothing, a count alone; nothing chosen until an arrow; Enter on the first
+    asks; Esc takes the question back; Enter again loads her last checkpoint, keeping what she found; the language switches
+    at once; after the finale "n of N"; Esc is a close-up's while one is open; restart keeps the save as a backup and goes
+    to the welcome screen."""
+    S = "window.__ship"
+    P = "window.__game.scene.getScene('pause')"
+    st = lambda: json.loads(b.eval(f"JSON.stringify({P}.state())"))  # noqa: E731
+    paused = lambda: b.eval("window.__game.scene.isActive('pause') && window.__game.scene.isPaused('ship')")  # noqa: E731
+    b.open("?reset&play")
+    cp = b.eval(f"(c => [c.x, c.y])({S}.checkpoint())")
+    b.teleport(cp[0] + 300, cp[1] - 2, "inside"); wait(0.5)
+    b.eval(f"{S}.save.collected.push('tan_test_a', 'tan_test_b'); {S}.save.keeps.push('keep:cat:test')")
+    b.tap("escape"); wait(0.3)
+    ok = check(paused(), "Esc pauses: the pause screen over the ship, the ship paused")
+    s1 = st()
+    ok &= check(s1["sel"] is None and s1["asking"] is None, "nothing chosen at first", s1)
+    ok &= check(s1["rows"] == [["win.tangerines", "2"], ["win.cat", "1"]] and s1["rules"] == 2,
+                "only the rows above nothing, a count alone (no \"of\"), both separators", s1)
+    ok &= check(s1["go"] == "Press Esc to resume", "its line", s1["go"])
+    t0, x0 = b.eval(f"{S}.time.now"), b.eval(f"{S}.player.x")
+    wait(1.5)
+    ok &= check(b.eval(f"{S}.time.now") == t0 and b.eval(f"{S}.player.x") == x0, "held: the scene's time and her place do not move",
+                (t0, b.eval(f"{S}.time.now")))
+    b.tap("down"); wait(0.1)
+    sel = [st()["sel"]]
+    b.tap("down"); wait(0.1); sel.append(st()["sel"])
+    b.tap("up"); wait(0.1); sel.append(st()["sel"])
+    ok &= check(sel == [0, 1, 0], "↓ chooses the first, then the next; ↑ back", sel)
+    b.tap("enter"); wait(0.1)
+    s2 = st()
+    ok &= check(s2["asking"] == "pause.load" and s2["go"] == "Press Enter to confirm, Esc to cancel", "Enter asks first", s2)
+    b.tap("escape"); wait(0.1)
+    ok &= check(st()["asking"] is None and paused(), "Esc takes the question back, still paused", st())
+    b.tap("enter"); wait(0.1); b.tap("enter"); wait(0.2)
+    ok &= check(not paused(), "Enter on the question: back to the game")
+    t1 = b.eval(f"{S}.time.now")
+    ok &= check(0 < t1 - t0 < 400, "its clock goes on from where it was held, no jump", t1 - t0)
+    ok &= check(wait_js(b, f"Math.abs({S}.player.x - {cp[0]}) < 20 && !{S}.respawning", 3), "loaded at her last checkpoint",
+                b.eval(f"{S}.player.x"))
+    ok &= check(b.eval(f"{S}.save.collected.includes('tan_test_b') && {S}.save.keeps.includes('keep:cat:test')"),
+                "what she found is kept")
+    # The language, at once; back again.
+    wait(0.5)
+    b.tap("escape"); wait(0.3)
+    for _ in range(3):
+        b.tap("down"); wait(0.1)
+    b.tap("enter"); wait(0.1)
+    ok &= check(b.eval("window.__lang.language()") == "ua" and st()["go"] == "Натисни Esc, щоб продовжити" and st()["asking"] is None,
+                "the language: switched at once, no question", st())
+    b.tap("enter"); wait(0.1)
+    ok &= check(b.eval("window.__lang.language()") == "en", "and back")
+    # After the finale: "n of N".
+    b.tap("escape"); wait(0.3)
+    b.eval(f"{S}.save.flags.push('home')")
+    b.tap("escape"); wait(0.3)
+    rows = st()["rows"]
+    ok &= check(paused() and rows[0][1].startswith("2 of "), "after the finale: \"n of N\"", rows)
+    b.tap("escape"); wait(0.3)
+    # Esc is a close-up's while one is open: no pause.
+    b.eval(f"{S}.viewing = true")
+    b.tap("escape"); wait(0.3)
+    ok &= check(not paused(), "not while something Esc closes is open")
+    b.eval(f"{S}.viewing = false"); wait(0.2)
+    # Restart: the save kept as a backup, the welcome screen.
+    b.eval("localStorage.setItem('bumbusik-save-v3', '{\"test\":1}'); Object.keys(localStorage).filter(k => k.includes('-backup-')).forEach(k => localStorage.removeItem(k))")
+    b.tap("escape"); wait(0.3)
+    b.tap("down"); wait(0.1); b.tap("down"); wait(0.1)
+    b.tap("enter"); wait(0.1)
+    ok &= check(st()["asking"] == "pause.restart", "restart asks first", st())
+    b.key("enter", True)
+    b.eval(f"{P}.act(1)")
+    time.sleep(3)
+    back = b.eval("""(() => ({ search: location.search, kept: Object.keys(localStorage).filter(k => k.includes('-backup-'))
+        .map(k => localStorage.getItem(k)), save: localStorage.getItem('bumbusik-save-v3'),
+        stage: window.__ship?.intro?.stage ?? null }))()""")
+    ok &= check(back["kept"] == ['{"test":1}'] and back["save"] is None, "the save kept as a backup, a new one begun", back)
+    ok &= check("play" not in back["search"] and back["stage"] == "welcome", "to the welcome screen", back)
+    ok &= check(not b.errors, "no errors", b.errors[-3:])
+    return ok
+
+
 def scenario_lang(b):
     """The two languages (the user, 2026-11-14): every text the game says has an English and a
     Ukrainian version; `?lang=` sets one for a session. And no hint is left to translate."""
