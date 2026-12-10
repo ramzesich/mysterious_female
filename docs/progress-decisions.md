@@ -9006,5 +9006,5 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   its size following the zoom smoothly ("the zoom-in motion looks clunky": two pictures had faded into each other, the
   close-up as speckle); the intro's ripples and glitter gone. All approved ("Outside view approved", "All approved").
 - Tests: boot, intro, overboard, finale, region6.lookout pass. The rest not run.
-- Left for the user's word: `GAME_DESIGN.md` §5.2 still describes the sea's rows of waves (a shared document).
+- `GAME_DESIGN.md` §5.2's sea rewritten for the new surface (the user's word: "Yes").
 
