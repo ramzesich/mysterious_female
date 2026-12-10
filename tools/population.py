@@ -1566,6 +1566,16 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # (`wash`; the user: "Let her fade to 20%").
           "haz_bagslady_8": (8, 84.2, 90.4, 0.7, ["bagslady"], {"pair": 24, "hold": 1800, "bounce": True, "dy": -1, "fed": "bag",
                                                                "wash": 0.2}),
+          # Deck 8's two more (the user, 2026-12-10: "Let's put something here as well", of 139 to 149 m; and of row 72, "I don't
+          # want two carpet fitters in the game. Let's put something else there"): KL, the steward polishing the corridor's
+          # handrail on his knees, his way along the stretch of rail between two cabin doors (139.6 and 143.6 m), turning back at
+          # each, his body clear of both whichever way he faces (the user, LM: crossing a doorway his raised cloth read as "cleaning
+          # the middle of the door"), src/world/polisher.js; KO, the older gent filming the atrium from
+          # the gallery's railing, facing us, stepping along it from 97.6 m (clear of the gallery's pillar) to 100.4 m (the aft
+          # door at 101.6), src/world/filmer.js. Both bounce her; `over`: the steward on his knees is 50 px.
+          "haz_polisher_8": (8, 140.45, 142.75, 0, ["polisher"], {"browse": [[0, 110, 1, 0]], "bounce": True, "dy": -1, "polisher": True,
+                                                                "over": 50}),
+          "haz_filmer_8": (8, 97.6, 100.4, 0, ["filmer"], {"browse": [[0, 134, 1, 0]], "bounce": True, "dy": -1, "filmer": True}),
           # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the couple who stood at the forward plaque wall walk the aft
           # one (tools/build_ship_map.py: its plaque columns at 97.75 + 0.68 n), each a half of it, he the aft two columns,
           # she the forward two, at 0.3 m/s, standing 3 s at each plaque with their back to us, out of her way; walking,

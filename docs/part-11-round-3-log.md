@@ -3025,3 +3025,9 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   over it, filming down, stepping along the rail; LC a tangerine: he films it a moment (a look with the tablet); LE her
   dash: he films her going; LI an older gent, grey hair, a cardigan and slacks, reading glasses pushed up on his head.
 - Next free letter: LK. Next: each spot looked at in the running game, the two roughed at their size and shown moving.
+- **Built** (art 56 generations, the two READMEs): LL face B; kneel A (his hand at the rail; B under it); tablet B; clips
+  shown in place and approved ("Yes"); in play: "Why is cleaning the middle of the door?" (crossing a doorway with the cloth
+  raised): LM, only the rail between the doors at 139.6 and 143.6 m, 140.45 to 142.75; "He turns the wrong way" (the gent's
+  look decided as the thrown fruit first came near): he films where it is going. **"Approved"** (2026-12-10).
+- Next: the door opener at 135.6 m (`haz_swing_8m`): the user, "Carefully inspect the frames of the opening and closing door. I
+  saw a few layering issues there, and the door changing pixel colors between frames."

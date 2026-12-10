@@ -448,4 +448,14 @@ CAST = {
     # assets/source/people/vrgirl-raw/README.md; at 0.68 as the other kids, in her own colours. Her frames are set from one clock by
     # src/world/vrgirl.js.
     "vrgirl": ("", {"bite": 6}, {"own_colours": True}),
+    # Deck 8's steward polishing the corridor's handrail on his knees (the user, 2026-12-10: KL, LL): the cabin steward's own
+    # picture with a new face, his kneel and holding pose edits of it, his clips PixMiniMax from them
+    # (assets/source/people/polisher-raw/README.md, setup.py). In his own colours (on the palette his hair went olive). His frames are set from one clock by
+    # src/world/polisher.js.
+    "polisher": ("", {"polish": 8, "shuffle": 8, "start": 12, "bite": 6}, {"own_colours": True}),
+    # Deck 8's older gent filming the atrium from the gallery's railing (the user, 2026-12-10: KO, LI, B): a pro character in the
+    # men's style (21298837), his tablet pose an edit of his front, his clips PixMiniMax from it
+    # (assets/source/people/filmer-raw/README.md). Facing us, never turned; in his own colours (his face and hair went
+    # grey-blue on the palette); his frames set by src/world/filmer.js.
+    "filmer": ("", {"film": 6, "step-r": 8, "step-l": 8, "look-r": 8, "look-l": 8}, {"own_colours": True}),
 }

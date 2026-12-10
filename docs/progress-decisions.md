@@ -8917,3 +8917,22 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Tests: boot, region6, region7 pass; `balcony` fails on its stale check (near-catch 3 takes her as she lands on the stage,
   by design: found by the Refinement session, on main the same). check_corridors: the balcony rows 6 in her way (5), a
   thing every 30 m (32). The rest not run.
+
+## 2026-12-10: deck 8, the steward polishing the handrail and the gent filming the atrium (branch `fill-ship`)
+
+- **Asked for** (the user, of deck 8 inside 139 to 149 m: "Let's put something here as well"; of row 72: "I don't want two
+  carpet fitters in the game. Let's put something else there"): KL the steward polishing the handrail, KO a guest filming
+  the atrium at the gallery's railing; then one question at a time (KP to LI, LL), the rough shapes moving first.
+- **Their art** (56 generations; `assets/source/people/polisher-raw/README.md`, `filmer-raw/README.md`): the steward the cabin
+  steward's own picture with a new face (LL), his kneel and holding pose edits, his clips PixMiniMax pinned to them; the
+  gent a pro character in the men's style, his tablet pose an edit (B), his clips the same way. Both in their own colours
+  (on the palette the steward's hair went olive, the gent's face grey-blue).
+- **Built:** `src/world/polisher.js`, `src/world/filmer.js` (`Queue` lines of one, frames from one clock); `POLISHER`,
+  `FILMER`; the steward's `FISTS` (traced, two frames set on the skin map); `?at=polish8`, `?at=gallery8`. The people's sheet
+  36 frames a row (it passed 8,192 px tall at 32: `boot`).
+- **Corrections in play:** "Why is cleaning the middle of the door?" (crossing a doorway the shuffle's raised cloth hung in
+  front of it): LM, only the rail between two doors, 140.45 to 142.75 m. "He turns the wrong way" (the gent looked to where a
+  thrown tangerine first came near him, then it rolled past him): he films where it is going. "Approved."
+- Checked with real keys (`docs/part-11-round-3/deck8_two_checks.py`): run into, 10f both ways, both; a hop clears the steward
+  from 44 px short and the gent from 36; her dash through each, passable, his start or his filming her; a tangerine eaten,
+  filmed. Tests: boot, region5, highlight pass. The rest not run.

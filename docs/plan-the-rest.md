@@ -1766,7 +1766,7 @@ thing to find) at most every ten balconies (26 m, 13 seconds), since the move it
 | # | Where | What | Its kind (the code reused) | With a load | A hit |
 |---|---|---|---|---|---|
 | **The atriums** (the hallways' step) | | | | | |
-| 72 | Deck 8's atrium, 96 to 101 m | **The carpet fitter's roll:** he kicks a roll of stair carpet out along the gallery and rolls it back up; a hop clears it. The "CARPET WORKS" sign already stands at the staircase's foot (94.8 m) | `ROLLERS`, the wheel's kind, the fitter its cause | None comes here | 25a, 25b |
+| 72 | Deck 8's atrium, 96 to 101 m (**REPLACED 2026-12-10**, the user: "I don't want two carpet fitters in the game. Let's put something else there": KO, the older gent filming the atrium from the railing, `haz_filmer_8`, built and approved on `fill-ship`; with him KL, the steward polishing the handrail at 140.45 to 142.75 m, `haz_polisher_8`; the log's section "Two more for deck 8") | **The carpet fitter's roll:** he kicks a roll of stair carpet out along the gallery and rolls it back up; a hop clears it. The "CARPET WORKS" sign already stands at the staircase's foot (94.8 m) | `ROLLERS`, the wheel's kind, the fitter its cause | None comes here | 25a, 25b |
 | 73 | Deck 9's atrium, 83 to 91 m | **A lady on a mobility scooter** laps the gallery forward of the lift and turns at each end; she bounces her | `QUEUES` `roam`; she eats a tangerine | None | The bounce |
 | 74 | Deck 10's atrium, 97 to 101.5 m | **A kid at hide-and-seek** darts from one of the gallery's columns to the next as she comes; a hop clears him | `DARTERS`' kind; he runs, so his hit is the running kids' | None | The kids' tag (27) |
 | **The promenade** (deck 6's step; each a thing the jogger can run past) | | | | | |

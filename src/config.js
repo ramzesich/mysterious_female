@@ -1399,6 +1399,18 @@ export const BAGS = { fly: 450, rise: 14, bag: [35.5, 41], beat: 250, plan: [
     ['bagslook', [0, 1, 2, 3, 0, 1, 2, 3], 6],
     ['bagsdown', [8, 7, 6, 5, 4, 3, 2, 1, 0], 10],
 ] };
+// Deck 8's steward polishing the corridor's handrail on his knees (the user, 2026-12-10: KL, KP, KR, KU, KX, LL;
+// src/world/polisher.js): his `polish` at `polishFps`, `loops` rounds of it at a stop (from, to); his `shuffle` on his knees,
+// `step` px a round at `shuffleFps`; a stop each `every` shuffles where his cloth (`cloth` px ahead of his middle) is on the
+// rail, never on a door (`doorPad` px round its picture); at her dash or her cry his `start` at `startFps`; `over` px his height
+// on his knees (a hop clears him with her feet over it); `near` px: he turns back short of her standing in his way.
+export const POLISHER = { polishFps: 8, loops: [2, 4], shuffleFps: 8, step: 10, every: 3, cloth: 14, doorPad: 6, startFps: 12,
+                          over: 50, near: 40 };
+// Deck 8's older gent filming the atrium from the gallery's railing (the user, 2026-12-10: KO, KZ, LC, LE, LI, B; src/world/filmer.js):
+// facing us, never turned; his `film` at `filmFps` for `filmMs` (from, to), then a side step (`step-r`, `step-l`) of `step` px at
+// `stepFps`, turning back at his stretch's ends; a tangerine within `reach` px of his middle: he turns his tablet to it
+// (`look-l`, `look-r` at `lookFps`), once; her dash or her cry: he films her going the way she runs, out of her way meanwhile.
+export const FILMER = { filmFps: 6, filmMs: [2500, 4500], stepFps: 8, step: 12, lookFps: 8, reach: 72, near: 40 };
 
 export const CONGA = { speed: 29, gap: 18, herGap: 20, rad: 8, fps: 8, herFps: 11, shakeFps: 10, short: 40, over: 44, reach: 8,
                        grace: 4000, share: 3000 };
