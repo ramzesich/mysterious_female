@@ -21,6 +21,7 @@ import { Popups } from '../popup.js';
 import { Hud } from '../hud.js';
 import { sign } from '../signs.js';
 import { Highlight } from '../highlight.js';
+import { installClock, holdClock } from '../pause.js';
 
 // Tile ids from the tileset (see tools/build_slice_map.py).
 const LADDER_TOP = 3;
@@ -143,6 +144,7 @@ export class ShipScene extends Phaser.Scene {
         this.progress = new Progression(this);
         this.controls = new Controls(this);
         rumbleWith(this.controls);
+        installClock(this.game);       // (the game's time held while paused: src/pause.js)
         this.worldLayer = this.add.layer();
         this.uiLayer = this.add.layer();
         // The placement editor, only with `?edit` in the link (src/editor.js; the user, 2026-12-01): nothing of it runs
@@ -3245,6 +3247,16 @@ export class ShipScene extends Phaser.Scene {
         if (this.intro) {
             this.updateCutaway(dt);
             return;
+        }
+        // The pause screen (Esc, the controller's Menu: docs/plan-pause.md), unless Esc is something else's now.
+        if (input.pausePressed && this.canPause()) {
+            this.openPause();
+            return;
+        }
+        // "Load from last checkpoint", chosen in the pause screen: as a fright brings her back, once no scene holds her.
+        if (this.pendingLoad && this.mode !== 'scripted' && !(this.world?.cuts > 0) && !this.respawning) {
+            this.pendingLoad = false;
+            this.respawn();
         }
         // The outside view (O): the whole ship from outside, every deck closed, the game paused.
         // (Opened from a porthole by E: any movement key brings her back too, the user, 2026-11-23.)
@@ -6354,6 +6366,34 @@ export class ShipScene extends Phaser.Scene {
         const down = px + PLAYER.sink;
         p.setDisplayOrigin(p.width / 2, p.height - down);
         p.body.setOffset((PLAYER.cell - p.body.width) / 2, PLAYER.cell - p.body.height - down);
+    }
+
+    // --- The pause screen (src/pause.js, docs/plan-pause.md) ----------------------------------------------------------------
+
+    // Esc pauses only when it is not something else's: a close-up, a hint, a panel, the binoculars, the claw machine (all
+    // `viewing`), the outside view, the books' row, the win screen, a fright's way back.
+    canPause() {
+        const w = this.world;
+        return !this.viewing && !this.overview && !this.respawning && !w?.library?.choosing && !(w?.library?.panels > 0)
+            && !w?.story?.winItems;
+    }
+
+    openPause() {
+        holdClock(true);
+        sfx.freeze(true);
+        this.scene.pause();
+        this.scene.launch('pause', { ship: this });
+    }
+
+    // Back from the pause screen (`then`: 'load', her last checkpoint once no scene holds her).
+    leavePause(then = null) {
+        holdClock(false);
+        sfx.freeze(false);
+        // (Keys let go while paused were never seen by this scene: none is left held.)
+        this.input.keyboard.resetKeys();
+        this.scene.stop('pause');
+        this.scene.resume();
+        if (then === 'load') this.pendingLoad = true;
     }
 
     respawn(cleanup) {

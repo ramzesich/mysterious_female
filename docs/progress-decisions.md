@@ -8912,3 +8912,19 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   downward. The lamps over doors inside are as they were.
 - Looked at: the five doors unlit and lit, the lamp at its lighting and at both ends of its glow's breath.
 - Tests: boot, region7 (with its cases), highlight (with its cases), checkpoints pass. The rest not run.
+
+## 2026-12-10: the pause screen (the Refinement session)
+
+- **The user's three items** (the counts after the finish screen, a pause menu, game profiles), brainstormed; the user:
+  "We will not add profiles meanwhile. We will add a pause screen", with what it holds, then five rounds of mock-ups drawn
+  in the running game: plates, then smaller plates, then no plates (the options as lines in the rows' lettering, left
+  with the table), separators as wide as the table, the second only over a row, the table widened to the Ukrainian first
+  option (B), nothing chosen at first, both options asking, no answer plates (Enter/A, Esc/B), the save kept as a backup on
+  restart, and the language as a third option. Approved ("I approve. Don't build it yet", then "Build it"), the build
+  approved ("Yes"). The design and the build's own choices: `docs/plan-pause.md`.
+- **Built:** `src/pause.js` (the clock held, the restart, `PauseScene`), the ship scene's `canPause`, `openPause`,
+  `leavePause`, `pendingLoad`; `pause`, `ok` in `src/controls.js`; `sfx.freeze`; `library.panels`; `foundRows` (the win
+  screen's rows, one list for both); `PAUSE` in the config; the texts in both languages.
+- Tests: `pause` (new, 20 checks, stepped and real time), boot, lang, gamepad, finale, intro, keeps, claw, region2, region5,
+  region7, region9 with their cases pass. The rest not run.
+- Left for the user's word: `GAME_DESIGN.md`'s "No pause and no map, at least for now" (a shared document).

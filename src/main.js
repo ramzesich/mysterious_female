@@ -1,6 +1,7 @@
 import { VIEW, PLAYER } from './config.js';
 import { BootScene } from './scenes/BootScene.js';
 import { ShipScene } from './scenes/ShipScene.js';
+import { PauseScene } from './pause.js';
 import * as lang from './lang.js';
 import * as pixeltext from './pixeltext.js';
 
@@ -22,5 +23,5 @@ window.__game = new Phaser.Game({
         default: 'arcade',
         arcade: { gravity: { y: PLAYER.gravity }, debug: params.has('debug') },
     },
-    scene: [BootScene, ShipScene],
+    scene: [BootScene, ShipScene, PauseScene],
 });
