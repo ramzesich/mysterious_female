@@ -8894,3 +8894,21 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   `feetWas` (a teleport from above a sun cover to under one stands her on it).
 - Tests: boot, highlight (new checks for the shapes), keeps, deck3, promenade, cabin, linen, region7, region9, rooms, claw,
   region2, region5 with their cases pass; region3 passes but for (1); balcony fails as in (2). The rest not run.
+
+## 2026-12-10: the open balcony doors to the floor; their lamps on the ceiling (the Refinement session)
+
+- **The user's word:** the five balcony doors she can go through (8m, 8a, 9, 9a, 10a; the guest's on deck 10 left out)
+  were "cut where the balcony railing starts. Nothing shows through the balcony side glass. The door has to reach the
+  floor"; the checkpoint lamp "has to be mounted on the balcony's ceiling (not visible in the game) that's next to the
+  balcony's wall, not on the hull"; then "Remove the green glow on the side of the hull, it cannot be there".
+- **Main brought in first** (`2854b4be`, the fill-ship session's `washOwn`, a fast-forward).
+- **The door:** the generated door (`assets/source/balconies/tries/unit-ajar-1.png`) was always drawn down to its threshold;
+  the build cut it at the rail, and under it the ship's side's solid pale blue showed. `tools/build_balconies.py` keeps it
+  to the sill's top (`AJAR_H`, 108 rows of the recess's 116), and the game's own glass, posts, rail and sill lie over it.
+  No new art. The shut doors still end at the rail (offered, not asked: the open doors' balconies now differ below it).
+- **The lamp:** `lamp-ceiling` (`src/textures.js`, drawn as the old lamp is): flat on the ceiling, its dome hanging, its top
+  on the back wall's first row under the ceiling's white edge (110 px over the floor), over the door's frame; hung by its
+  top (`addCheckpoint`'s `lamp`), its glow cut at that row (`setCrop`), its pop growing downward and its sparks a fan
+  downward. The lamps over doors inside are as they were.
+- Looked at: the five doors unlit and lit, the lamp at its lighting and at both ends of its glow's breath.
+- Tests: boot, region7 (with its cases), highlight (with its cases), checkpoints pass. The rest not run.
