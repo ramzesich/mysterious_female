@@ -3041,3 +3041,20 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   `a3821ba7-...`): "I can see appendages sticking out through the door" (her through the leaf's gaps; the leaf wobbling when
   pinned), "when the door closes, the appendages are cut, when they should show"; mended both; then **"Ok, no, I don't like
   this animation"**: set aside, not committed. Next free letter LU.
+
+### Gag 13a's end mended (2026-12-10)
+
+- The user: "Let's fix the door squash gag. Let's try to just fix the final frames of what we have today"; then "The only
+  issue I have with the squash frames is her face. Proportions, size, etc. look fine to me".
+- `batch-4a/mend_13a.py` (no generation): her own face (her front view, `rotations/south.png`) over the flattened picture's
+  head in the squash's last frame and every frame of the slide, set by the crown's row and the head's middle; its last three
+  rows only at the chin, her shoulders' epaulettes kept. The squash's closing frames 9 to 11 steadied: she is frame 12's own
+  pixels under the leaf (the generator had redrawn her each frame in other shades), the leaf put back on the shut door's
+  colours (`mend_door.mend`), the generator's dark and the specks in the doorway out.
+- Played both faces in the game, her own (LU) and the same with eyes squeezed shut (LV, flat B's): the user, "Give me both
+  versions to see in the game", then "Let's take this one and shift it two px down" (her own): the slide sinks 2 px by its
+  landing (`SINK`: 0, 1, 1, 2, ...; its first frame stays the squash's last exactly).
+- Butterflies over her sit (her dazed sit's, copied as 14a's lying beat): "Ok, let's remove the butterflies. They don't
+  work visually"; removed. **"I approve the previous version, the one without the butterflies."**
+- Epaulette edits written anew for the changed frames. Tests: boot, region4, region7, mishaps pass; the rest not run.
+  Next free letter LW.

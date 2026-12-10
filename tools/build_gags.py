@@ -106,7 +106,10 @@ PATH = {"stairs-sit": "stairs-bump/sit", "stairs-bump": "stairs-bump/bump", "sta
         "door-burst-full": "door-burst-dnd",
         # (The swinging door's own frames mended, its leaf onto the shut door's colours and its holes filled: the user,
         # 2026-12-10, "the door changing pixel colors between frames"; batch-4a/mend_door.py.)
-        "door-burst": "door-burst-mended"}
+        "door-burst": "door-burst-mended",
+        # (13a's end with her own face, its closing frames steadied, her sit 2 px lower: the user, 2026-12-10, "The only issue I
+        # have with the squash frames is her face"; batch-4a/mend_13a.py.)
+        "door-squash": "door-squash-own", "door-slide": "door-slide-own"}
 DOOR = {"door-burst", "door-squash", "door-burst-full"}
 # (19's soot: its greys fall on the palette's two cool, greenish greys, and her face read as green; they
 # go on the charcoal greys of her hair's own family instead. No other colour of hers falls there.)
@@ -120,7 +123,7 @@ def frame(clip, i):
         c = Image.new("RGBA", (CELL, CELL))
         c.alpha_composite(im, (33, 40))
         im = c
-    if clip == "door-squash" and i == 1:
+    if clip.startswith("door-squash") and i == 1:
         # (Her own sprite is shown until the leaf covers her, frame 2: she is taken out of frame 1, the
         # leaf ending at column 56 and she starting at 59.)
         px = im.load()

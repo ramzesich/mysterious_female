@@ -8989,3 +8989,15 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Tests: `pause` (new, 20 checks, stepped and real time), boot, lang, gamepad, finale, intro, keeps, claw, region2, region5,
   region7, region9 with their cases pass. The rest not run.
 - Left for the user's word: `GAME_DESIGN.md`'s "No pause and no map, at least for now" (a shared document).
+
+## 2026-12-10: gag 13a's end mended, her own face (branch `fill-ship`)
+
+- **The user:** "Let's try to just fix the final frames of what we have today"; "The only issue I have with the squash frames
+  is her face"; of two faces played in the game, her own, "shift it two px down"; butterflies tried and removed ("They don't
+  work visually"); approved without them.
+- **Built:** `assets/source/her-mishaps/batch-4a/mend_13a.py` writes `door-squash-own/` and `door-slide-own/`, which
+  `tools/build_gags.py` reads: her front view's face over the flattened picture's head (bodies as drawn), the squash's
+  closing frames steadied (her the last frame's pixels under the leaf, the leaf on the shut door's colours), the slide 2 px
+  lower from her landing. Her epaulettes' edits for those frames written anew.
+- **Why no remake:** the remake was turned down the same day; only the face was wrong, so only the face changed.
+- Tests: boot, region4, region7, mishaps pass. The rest not run.
