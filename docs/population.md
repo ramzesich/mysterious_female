@@ -714,7 +714,10 @@ cart emptied of its sheets, its tag 9245 (2026-11-23); 243.6 `dlv_pillows`, cabi
 stack, a hand takes it, "Thank you!" from the crack (`DELIVERIES`). 206 `haz_swing_9a`; 214 and 222
 `haz_sprinkler_9a`, `haz_sprinkler_9b`, two sprinklers 8 m apart out of phase (`timed(5, 2)` each,
 offset 2.5 s): a rhythm to run; 225 `room_balcabin_9a` (the ajar door, the way in); 230
-`haz_cart_9_230`; 240 the terrace wall's doorway; the aft terrace (built).
+`haz_cart_9_230`; 233.5-241.5 `haz_capekid_9`, the kid in a towel cape on patrol (part 11, §7f row 63, built 2026-12-11):
+between the doors at 235.6 and 239.6 m, his ear to each with his back to us 4 s (out of her way), walking 0.45 m/s; run into
+he only holds her (no fright), a hop clears him, the pillows: he turns to his door; a tangerine he eats; her dash: through him,
+his spin into a hero pose (`src/world/capekid.js`); 240 the terrace wall's doorway; the aft terrace (built).
 
 **Deck 9's balconies (outside).** As deck 8's: `gust_balc`; `gull_9` at 130, 170, 210; `haz_line_9`
 at 195; `tan_9_balc` at 240; the ajar door at 225; the balcony cabin's own balcony at 150 (region 4's

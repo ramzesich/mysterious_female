@@ -3125,3 +3125,8 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
 - **(1) Row 51 BUILT and APPROVED** ("Ok, let's do it"; "Approved"): `haz_breakfast_9`, deck 5's round as it is, no new art,
   no dash question (the user: a reused NPC keeps her reactions). The round's measures and the tests: `docs/progress-decisions.md`,
   2026-12-11. Probes: `r51_probe.py`, `r51_play.py`, `r51_pass.py` in `docs/part-11-round-3/deck9/`. Next: (2), row 63.
+- **(2) Row 63 BUILT and APPROVED** ("Approved"): `haz_capekid_9`, a new kid in the ship's towel as his cape, the user's
+  look, age, dash ("Spins, hero pose") and tangerine ("Eats it"); 53 generations (`assets/source/people/capekid-raw/`).
+  The measures and the tests: `docs/progress-decisions.md`, 2026-12-11. Preview and probes: `r63-*.png`, `r63-*.gif`,
+  `r63_tries.py`, `r63_preview.py`, `r63_probe.py`, `r63_hop.py`, `r63_play.py` in `docs/part-11-round-3/deck9/`. Next: (3),
+  T, the tangerine on the first balcony.

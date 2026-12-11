@@ -469,4 +469,10 @@ CAST = {
     # `stand-l`, `turn`, `turn-l` one-frame stills). In his own colours (the flamingo's pinks). Set from one clock by
     # src/world/flamingo.js.
     "flamingo": ("", {"walk": 8, "walk-l": 8, "pocket": 8, "pocket-l": 8, "hug": 10, "hug-l": 10, "glance": 10, "glance-l": 10, "ring": 12, "ring-l": 12}, {"own_colours": True}),
+    # Row 63, the kid in a towel cape on patrol in deck 9's aft hallway (the user, 2026-12-11: the ship's towel cape, about 7,
+    # his dash a spin into a hero pose, a tangerine eaten): character `954c80c5-fdb6-476e-a948-1f7ae66cd35a`, pro in the
+    # Splash king's style; his edits and PixMiniMax clips by hand (assets/source/people/capekid-raw/, jobs.txt; export.py
+    # writes his folder), every one on one 96 x 80 canvas, shrunk by it. `listen` his stop at a door, his back to us; `spin`
+    # his answer to her dash, its last frame held (src/world/capekid.js).
+    "capekid": ("", {"walk": 8, "listen": 4, "bite": 6, "spin": 12}, {"scale": 0.68, "canvas": True}),
 }

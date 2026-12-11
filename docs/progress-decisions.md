@@ -9189,3 +9189,26 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - **"Approved."** Tests: `region4.service` (new: the doors, a tray served, a fright and back at the lamp, the dash through in three
   states); `region4`'s towel check holds the round still (it set the stack up from 127 m, now inside the round), `region4` and
   `boot` pass. The rest not run.
+
+## 2026-12-11: row 63, the kid in a towel cape on patrol (deck 9 aft; part 11, the third round)
+
+- **Settled with the user, one at a time:** his look, the ship's white bath towel knotted at his neck as a cape, goggles pushed
+  up, navy T-shirt, orange shorts ("Ship towel cape"); about 7, the Splash Academy kids' size; her dash: "Spins, hero pose";
+  a tangerine (people-rules A.1, not in the plan's row): "Eats it". Of two tries (pro, 64 px, side, the Splash king's style)
+  the user took A (`954c80c5-fdb6-476e-a948-1f7ae66cd35a`).
+- **His art** (`assets/source/people/capekid-raw/`, its README; 53 generations): every picture and clip on one 96 x 80 canvas;
+  his listening pose (an edit of his back view, a hand cupped behind his ear; the first try, both hands up, read as waving),
+  his hero pose and his holding pose (edits), the walk, the listening loop, the bite and the spin (PixMiniMax, pinned); the
+  spin's motion arcs taken out (by their colours and length; his ankles mended from the rows above). Approved as shown on his
+  spot (`r63-clips.png`). Built at 0.68, the Splash king's scale (shown at 0.72: his head measured 21 px against the king's).
+- **Built:** `haz_capekid_9` (`QUEUES`, `browse`, no `bounce`: a kid not running only holds her, people-rules D.16), 233.5 to
+  241.5 m, 0.45 m/s (his walk's planted foot 2 px a frame), his ear 4 s at the doors at 235.6 and 239.6 m (`lookClip`
+  `listen`, the doors shut: he only listens). `src/world/capekid.js` (`CapeKid`): her cry turns him only with a load (the cry
+  and the dash one action); her dash plays his `spin` from one clock (12 a second, his hero pose held 0.9 s; a whoosh, a
+  giggle as he faces us; `CAPEKID` in `src/config.js`). His fist in each bite frame set on a grid (`FISTS`), the fruit over his
+  hand. Start place `capekid9` (230.5 m).
+- **Measured:** the hops (`r63_hop.py`): every take-off 16 to 76 px short clears him both ways, 12 px short held at his side.
+  `check_corridors`: the hallways gain him (4 things to 5), their gaps as they were; `check_layers` 8 to 10 nothing seen
+  through; `check_overlaps` only the two older balcony-washing overlaps.
+- **"Approved."** Tests: `region4.capekid` (new: his doors, held, the hop, the dash and his spin, the tangerine, the pillows),
+  `region4`, `deliveries`, `boot` pass. The rest not run.

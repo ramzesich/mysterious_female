@@ -1428,6 +1428,11 @@ export const BAGS = { fly: 450, rise: 14, bag: [35.5, 41], beat: 250, plan: [
 // eased to the end "it looks like she's hovering").
 export const FLAMINGO = { walkFps: 8, step: 4.3, fumbleFps: 8, turnMs: 160, reactFps: 10, bounceMs: 91, contactMs: 60, throwMs: [130, 115], ringFps: 12, load: 62, backMs: 1600, endMs: [600, 1400] };
 
+// Deck 9 aft's kid in a towel cape (row 63, the user, 2026-12-11; src/world/capekid.js): his spin at her dash, its frames a
+// second and how long his hero pose (its last frame) is held, ms; the frame of it he giggles at (facing us); not again for
+// this long after.
+export const CAPEKID = { spinFps: 12, holdMs: 900, giggleAt: 9, againMs: 1500 };
+
 // A thing at a cabin door taken in by a hand that pulls it (the user's NH, 2026-12-11; src/world/world.js `handPulls`):
 // where she stands to give a delivery (px aft of the door's middle), the frame's inner edge and the leaf's edge (px forward
 // of it: hidden past them), how far the fingertips come out of the gap, and the steps' times (ms).

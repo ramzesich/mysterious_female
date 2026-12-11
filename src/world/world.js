@@ -28,6 +28,7 @@ import { VrGirl } from './vrgirl.js';
 import { Polisher } from './polisher.js';
 import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
+import { CapeKid } from './capekid.js';
 import { ClawMachine } from './claw.js';
 import { TechRound } from './tech.js';
 import { Sleeper } from './sleeper.js';
@@ -1513,8 +1514,9 @@ export class World {
                 // (`florist`: deck 7's forward lobby's, her urns and her bouquet: src/world/florist.js.)
                 // (`vrgirl`: the Arcade's, boxing in a VR headset: src/world/vrgirl.js.)
                 // (`polisher`, `filmer`: deck 8's steward polishing the handrail and the gent filming the atrium:
-                // src/world/polisher.js, src/world/filmer.js; `flamingo`, its flamingo dad: src/world/flamingo.js.)
-                this.movers.push(e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.flamingo ? new Flamingo(this, e) : new Queue(this, e));
+                // src/world/polisher.js, src/world/filmer.js; `flamingo`, its flamingo dad: src/world/flamingo.js; `capekid`, deck 9's
+                // kid in a towel cape: src/world/capekid.js.)
+                this.movers.push(e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.flamingo ? new Flamingo(this, e) : e.capekid ? new CapeKid(this, e) : new Queue(this, e));
                 break;
             case 'trays':
                 this.movers.push(new Trays(this, e));

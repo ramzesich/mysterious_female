@@ -5718,6 +5718,126 @@ def scenario_region4__service(b):
     return ok
 
 
+def scenario_region4__capekid(b):
+    """Deck 9 aft's kid in a towel cape (part 11, §7f row 63, the user, 2026-12-11): on patrol between the doors at 235.6 and
+    239.6 m, his ear to each with his back to us (out of her way); walking, run into he only holds her (no fright), and a hop
+    clears him; her dash: through him, and he spins into his hero pose; a tangerine he eats; with the pillows he turns to his
+    door and she goes by."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    K = f"{W}.movers.find(m => m.def?.id === 'haz_capekid_9')"
+    D9 = floor_y(9)
+    st = lambda: b.eval(f"{K}.state()")
+    m_of = lambda x: round((x - exact_x(0)) / 48, 2)
+    b.open("?reset&play&at=capekid9")
+    wait(0.6)
+    b.eval(f"{S}.reachCheckpoint('cp_9_arrive')")
+    # His patrol: his ear to each door, out of her way there.
+    at = []
+    for _ in range(2):
+        b.wait_for(f"{K}.state().listening", timeout=30)
+        k = st()
+        at.append((m_of(k["x"]), k["blocking"]))
+        b.wait_for(f"!{K}.state().listening", timeout=10)
+    ok = check(sorted(a for a, _ in at) == [235.6, 239.6] and not any(bl for _, bl in at),
+               "on patrol: his ear to each of his two doors, out of her way there", at)
+    # Walked into, as he walks: held at his side, no fright.
+    b.wait_for(f"!{K}.state().listening && {K}.state().blocking", timeout=10)
+    k = st()
+    b.teleport(k["x"] - k["dir"] * 60, D9)
+    wait(0.2)
+    b.eval(f"{S}.lastMishap = null")
+    key = "right" if k["dir"] > 0 else "left"
+    b.key(key, True)
+    held, end = 0, now() + 1.6
+    while now() < end:
+        wait(1 / 30)
+        k = st()
+        if k["blocking"] and abs(her(b)["x"] - k["x"]) < 20:
+            held += 1
+    b.key(key, False)
+    s = her(b)
+    ok &= check(held > 5 and s["mode"] == "play" and not b.eval(f"{S}.lastMishap"), "run into as he walks: he only holds her",
+                (held, s["mode"], b.eval(f"{S}.lastMishap?.id")))
+    # A hop over him.
+    b.wait_for(f"!{K}.state().listening && {K}.state().blocking", timeout=10)
+    b.eval(f"{K}.people[0].waitUntil = {S}.time.now + 60000")
+    x = st()["x"]
+    b.teleport(x - 75, D9)
+    wait(0.3)
+    b.key("right", True)
+    hold_until(b, "right", lambda q: q["x"] > x - 50, timeout=2)
+    b.key("right", True)
+    b.key("space", True)
+    wait(0.3)
+    b.key("space", False)
+    wait(0.9)
+    b.key("right", False)
+    s = her(b)
+    ok &= check(s["x"] > x + 10 and s["mode"] == "play" and not b.eval(f"{S}.lastMishap"), "a hop clears him", (s["x"] - x, s["mode"]))
+    b.eval(f"{K}.people[0].waitUntil = 0")
+    # Her dash: through him; he spins and lands in his hero pose.
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 5; {S}.lastMishap = null")
+    b.wait_for(f"!{K}.state().listening && {K}.state().blocking", timeout=10)
+    x = st()["x"]
+    b.teleport(x - 110, D9)
+    wait(0.3)
+    b.key("right", True)
+    spun, end = False, now() + 3
+    tapped = False
+    while now() < end:
+        wait(1 / 30)
+        s = her(b)
+        if not tapped and st()["x"] - s["x"] < 70:
+            b.tap("d")
+            tapped = True
+        spun = spun or st()["spinning"]
+        if s["x"] > st()["x"] + 30:
+            break
+    b.key("right", False)
+    s = her(b)
+    ok &= check(tapped and spun and s["x"] > st()["x"] and not b.eval(f"{S}.lastMishap"), "her dash: through him, and he spins",
+                (tapped, spun, s["x"] - st()["x"]))
+    b.wait_for(f"!{K}.state().spinning", timeout=4)
+    ok &= check(True, "his hero pose held, then on with his patrol")
+    # A tangerine: he eats it.
+    b.wait_for(f"!{K}.state().listening && {K}.state().blocking", timeout=10)
+    b.eval(f"{K}.people[0].waitUntil = {S}.time.now + 60000")
+    x = st()["x"]
+    b.teleport(x - 45, D9)
+    wait(0.4)
+    b.eval(f"{S}.save.tangerines = 3; {S}.player.setFlipX(false)")
+    b.tap("f")
+    ok &= check(wait_js(b, f"{K}.state().eating", 5), "a tangerine thrown to him: he eats it", st())
+    b.wait_for(f"!{K}.state().eating", timeout=10)
+    b.eval(f"{K}.people[0].waitUntil = 0")
+    # The pillows: he turns to his door and she goes by.
+    src = f"{W}.things.find(t => t.id === 'src_pillows')"
+    b.teleport(b.eval(f"{src}.x") - 14, D9)
+    wait(0.3)
+    b.tap("e")
+    wait(0.4)
+    ok &= check(b.eval(f"{W}.carry?.kind") == "pillows", "the pillows in her hands")
+    b.wait_for(f"!{K}.state().listening && {K}.state().blocking", timeout=15)
+    b.eval(f"{K}.people[0].waitUntil = {S}.time.now + 60000")
+    x = st()["x"]
+    b.teleport(x - 70, D9)
+    wait(0.3)
+    b.key("right", True)
+    aside, end = False, now() + 3
+    while now() < end:
+        wait(1 / 30)
+        aside = aside or st()["aside"]
+        if her(b)["x"] > x + 30:
+            break
+    b.key("right", False)
+    s = her(b)
+    ok &= check(aside and s["x"] > x + 20 and b.eval(f"{W}.carry?.kind") == "pillows", "the pillows: he turns to his door, she goes by",
+                (aside, s["x"] - x, b.eval(f"{W}.carry?.kind")))
+    b.eval(f"{K}.people[0].waitUntil = 0")
+    return ok
+
+
 def scenario_region4__wind(b):
     """The shaft's fan, its gusts and its four spiders (the user, 2026-12-07; src/world/shaftwind.js): the fan slow in the calm and
     fast in the gust; in the gust she is slid back, unless she had stopped at a joint and holds no way; the spiders up from the tell

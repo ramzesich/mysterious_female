@@ -1591,6 +1591,13 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # is thrown once she is pressed into the ring (`reach`: "Let the bounce start from when she is a bit closer to him"). src/world/flamingo.js.
           "haz_flamingo_8": (8, 153.2, 157.3, 0, ["flamingo"], {"browse": [[0, 197, 1, 0]], "bounce": True, "flamingo": True,
                                                                  "doorAt": 155.6, "over": 70, "reach": 12, "dy": -1}),
+          # Row 63, deck 9 aft (the user, 2026-12-11): the kid in a towel cape "on patrol" between the doors at 235.6 and 239.6 m,
+          # his ear to each (`listen`, his back to us, 4 s; the doors stay shut: he only listens); walking at 0.45 m/s, his
+          # walk's planted foot 2 px a frame at 0.68; in her way he only holds her (no `bounce`: a kid not running,
+          # people-rules D.16), a hop clears him; a load: he turns to his door; a tangerine he eats; her dash: his spin into a
+          # hero pose. src/world/capekid.js.
+          "haz_capekid_9": (9, 233.5, 241.5, 0.45, ["capekid"], {"browse": [[0, 384, 0.45, [100.8, 292.8]]], "look": 4000,
+                                                                 "lookClip": "listen", "slide": 2.0, "dy": -1, "capekid": True}),
           "haz_filmer_8": (8, 97.6, 100.4, 0, ["filmer"], {"browse": [[0, 134, 1, 0]], "bounce": True, "dy": -1, "filmer": True}),
           # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the couple who stood at the forward plaque wall walk the aft
           # one (tools/build_ship_map.py: its plaque columns at 97.75 + 0.68 n), each a half of it, he the aft two columns,
