@@ -9090,3 +9090,29 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Tests: boot, trunk, ladder, highlight, deck4, pocket, region2 pass. `ladder`'s "walks off the ladder top" failed once
   under six browsers: its 0.4 s walk ended at the funnel stairway's foot (14 px on) and a frame or two more took her up
   its steps. It walks until she is 10 px past the ladder now; it passed three times after. The rest not run.
+
+## 2026-12-11: the stairs' overhaul begun, the atrium's staircase and its lifts (the Refinement session)
+
+The user: "I want to do a visual overhaul of the stairs in the game (not the ladders). Let's start with the round
+stairways in the atrium." Settled and approved so far; **nothing is built into the game yet**.
+
+- **The layout is the ship's** (the user's photos; "I just want it to look more like on the ship"): "two glass lifts, one
+  next to the other. Both working and usable", "the stairs go around them", "only decks 5-6, as on the ship". One foot in
+  front of the lifts (two base steps between two brass newels), two arms across the tubes' fronts and away round their
+  sides to deck 6, the inner rail unbroken from arm to arm. The lifts serve decks 6 to 10: no deck 5 landing ("We won't
+  have to try and solve the deck 5 issue of entering the lifts").
+- **What goes with it:** the atrium's flights 6-7, 7-8, 8-9 and the CARPET WORKS block on deck 7; nothing becomes
+  unreachable (the stair cores carry the same locks, the lifts open each landing with its region). The PHOTO SESSION
+  block moves to the new foot and keeps lifting at region 3 (the user's "A"): today the glass lift runs round it during
+  region 2, which the user caught as a contradiction; with no deck 5 landing it is a real block.
+- **Kept as it is** (the user's answers): the fade between the decks in mid-climb; everything else in the atrium.
+- **The handrail at her waist** ("As in my photos"; 30 px, the walks' glass rail is 22).
+- **The art** (`assets/source/atrium-stairs/`, its README has the jobs and what the build must do): flat roughs by rule
+  from a plan of the staircase, redrawn by PixelLab on green in two layers (behind her, in front of her), the left half
+  the mirror; the pier of burl wood with two black channels; a glass car. The user chose balustrade A and corrected the
+  picture three times: the inner rail's ends behind the tubes, the top tread run to the pier's edge, the top tread's
+  strip on deck 6 halved. Approved.
+- **Her climb** (`assets/source/her/stairs/`, its README): four clips of her own character by poses, up and down, side on
+  and from behind or in front; her back to us on the base steps and the upper half (the user's "Ok"). Approved.
+- 62 generations. To come: the clips with a load in her hands (and with Bumbot, if the way home can meet the staircase),
+  then the build: the map's flights and lifts, the drawing, her modes on the arms, the tests.
