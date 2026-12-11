@@ -9194,3 +9194,34 @@ stairways in the atrium." Settled and approved so far; **nothing is built into t
   and from behind or in front; her back to us on the base steps and the upper half (the user's "Ok"). Approved.
 - 62 generations. To come: the clips with a load in her hands (and with Bumbot, if the way home can meet the staircase),
   then the build: the map's flights and lifts, the drawing, her modes on the arms, the tests.
+
+## 2026-12-12: the atrium's staircase and its two lifts built (the Refinement session)
+
+The user's go ("Yes") after the picture and the clips were approved; played by the user: "Look good".
+
+- **The map:** `ATRIUM` in `tools/ship_layout.py` (`stairs` 5 to 6, `lift` 6 to 10, `lifts` 38 px either side of the
+  middle); one flight object `stairs-atrium-5-6` with `horseshoe` and `pierTop`; two glass lifts, `lift-atrium` and
+  `lift-atrium-aft`; the atrium's own 7-8 flight out of `FLIGHT_LOCKS` (its CARPET WORKS rope gone, the fitter stays).
+- **The art:** `tools/build_atrium.py` into `assets/ship/atrium/`: the built halves equal the approved picture's layers
+  pixel for pixel (checked).
+- **The game:** `src/world/horseshoe.js` (her three places on it, her clips' frame by the step), the lifts' generated
+  car with its sill in front of the rider (`carFront`, `GLASS_SILL`), the pier and deck 5's tubes; a block's rope at
+  every end of a flight (`ends`).
+- **Her sheet:** the four clips added at its end, by their canvas's floor row (77, 77, 78, 77) and middle; the 723
+  frames before them unchanged, their numbers kept; the socks sheet and the heads rebuilt.
+- **Not moved after all:** the photo session's people. They already stand just forward of the new foot; only the rope
+  with its PHOTO SESSION sign is at the foot and at each arm's top. Nothing of the fill session's was touched.
+- **No clips with Bumbot in her arms:** holding him she is walled into the forward lobbies of decks 7 and 8.
+- **With a load** she goes by her tray walk and her back and front stills until the load's own clips are in (made, 24
+  generations, shown, awaiting the user's word).
+- **Tests:** `atrium` and `lift` rewritten (the arms both ways, the frames by the step, the step finished when let go,
+  two lifts each with its own car, none on deck 5), `sweep` (the block from each arm's top; the glass lifts light no
+  deck at the start), `region2` (the glimpse from 4 m aft of the forward lift; deck 7's CARPET check out). Passing with
+  boot, region8, highlight, deliveries; the rest not run. **Found:** `atrium`'s run across deck 7 had failed since the
+  carpet fitter was put on that walk (he bounces her, 10f): moved to deck 9. `tools/check_overlaps.py` lists three,
+  none in the atrium (decks 8 and 10), left alone.
+- A new start place, `atrium-stairs` (deck 5, 92.3 m), its link in `docs/start-links.md`.
+- Still as it was, the user's word: the fade between the decks in mid-climb. Seen while recording Bumbot's glimpse in
+  the lift: the car's doors are shut while it waits (the lifts shut doors she is not near) and jump open as the glimpse
+  starts; so before this work too. Left alone.
+- 86 generations in all.

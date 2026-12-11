@@ -38,6 +38,8 @@ export class BootScene extends Phaser.Scene {
         this.load.image('lifeboat', 'assets/ship/lifeboat.png');
         this.load.image('lifeboat-round', 'assets/ship/lifeboat-round.png');   // (the one she goes into, round windows)
         this.load.image('tender', 'assets/ship/tender.png');
+        // (The atrium's double staircase and its two glass lifts, tools/build_atrium.py, in their own colours.)
+        for (const k of ['stairs-back', 'stairs-front', 'pier', 'tubes', 'car', 'car-front', 'leaf']) this.load.image(`atrium-${k}`, `assets/ship/atrium/${k}.png`);
         this.load.image('rescue-boat', 'assets/ship/rescue-boat.png');
         this.load.image('crate-galley', 'assets/ship/crate-galley.png');
         // (The Photo Gallery's cat photo, whole framed photos a frame: tools/build_cat_photo.py.)

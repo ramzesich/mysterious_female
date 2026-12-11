@@ -87,7 +87,8 @@ export class Progression {
             if (!f.lockSpec) continue;
             if (f.lockSpec.kind === 'block') {
                 // A rope across each end, its sign hung on it.
-                for (const end of [f.bottom, f.top]) this.ropeAt(end.x, end.y, f.lockSpec.id);
+                // (The atrium's double staircase has three: its foot and each arm's top, `ends`.)
+                for (const end of f.ends ?? [f.bottom, f.top]) this.ropeAt(end.x, end.y, f.lockSpec.id);
             }
         }
         for (const b of s.bulkheads) {

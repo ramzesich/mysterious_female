@@ -363,6 +363,18 @@ export const SHOWER = {
     reach: 14,           // how far past the door's sides she can be to use it
 };
 
+// The atrium's double staircase (src/world/horseshoe.js; the user's stairs overhaul, 2026-12-11). Its plan, the same
+// numbers as its pictures' (tools/build_atrium.py): an arm is an arc round a point `c` px from the atrium's middle, its
+// walking line `rMid` px out, `sweep` degrees in `steps` steps of `rise` px, from a landing `base` steps over deck 5.
+export const HORSESHOE = {
+    c: 30, rMid: 73, sweep: 120, steps: 16, rise: 8, base: 2,
+    entry: 30,          // px either side of the middle that ↑ takes her onto the base steps from (between the newels)
+    baseHalf: 22,       // how far off the middle she can stand on the base steps
+    turn: 8,            // the step where an arm turns away from us: her back to us from there up
+    stepsPerS: 5,       // her pace on the treads, steps a second
+    walk: 60,           // and across the landing, px/s
+};
+
 // Elevators (§5.1): the car's speed between decks and how long the doors take to slide.
 export const LIFT = {
     speed: 200,         // px/s, about 1.4 decks a second

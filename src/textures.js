@@ -149,7 +149,9 @@ const liftLeafRows = () => grid(18, 74, (x, y) => (y === 0 || y === 73 ? 'C' : x
 // The glass car, 64x80, about a 2 m cylinder at her scale (the user's photos): a slim steel frame,
 // a roof, and glass all round, its curve caught in two highlights. Its floor is the bottom 3 rows,
 // sitting just under the deck's floor line. Its doors are two 30px glass leaves.
-export const GLASS_LEAF = 30;
+// (Since 2026-12-11 the atrium's two glass cars are generated, tools/build_atrium.py: `atrium-car`, its doors two 26 px
+// leaves, `atrium-leaf`. The car and the leaf drawn here are no longer used.)
+export const GLASS_LEAF = 26;
 const glassCarRows = () => grid(64, 80, (x, y) => {
     if (y <= 2 || y >= 77) return 'd';
     if (x <= 1 || x >= 62) return 'm';

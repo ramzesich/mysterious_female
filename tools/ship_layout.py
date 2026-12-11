@@ -58,9 +58,12 @@ CORES = {"forward": (74, 82), "midship": (102, 110), "aft": (194, 202)}
 # cores, crossed by side walks (§5.3). The profile draws it about 10 m long; the game makes it 20 m,
 # two screens wide, the user's choice (2026-11-02): at 10 m it looked narrow next to its height.
 # Deck 10 is open over it as on the real ship (the user, 2026-11-06; it had cabins over a dome under
-# deck 10). The glass elevator's column runs up to deck 10 with it (the user); the curving staircase
-# still runs from deck 5 to deck 9.
-ATRIUM = {"span": (82, 102), "decks": (5, 10), "lift": (5, 10), "stairs": (5, 9)}
+# deck 10). **The staircase and the lifts are the ship's own since 2026-12-11** (the user's stairs overhaul: "I just want
+# it to look more like on the ship"): a double staircase, decks 5 to 6 only, one foot in front of two glass lifts and
+# an arm round each side of them; the two lifts side by side, `lifts` m either side of the atrium's middle, serving
+# decks 6 to 10 (no deck 5 landing: the staircase's foot stands before their doors there, the user: "We won't have
+# to try and solve the deck 5 issue of entering the lifts"). The game's own flights 6-7, 7-8 and 8-9 are gone.
+ATRIUM = {"span": (82, 102), "decks": (5, 10), "lift": (6, 10), "stairs": (5, 6), "lifts": 38 / 48}
 
 # Deck 6's promenade (§5.3, decided 2026-11-03): outside the rooms, along the ship's side, two
 # decks tall with the lifeboats hanging high over it. Its fore and aft ends are enclosed by a wall
@@ -264,7 +267,9 @@ FLIGHT_LOCKS = {
     ("midship", 11): ("block", "towels"), ("midship", 12): ("block", "paint"),
     ("aft", 6): ("block", "rehearsal"), ("aft", 8): ("block", "scenery"),
     ("aft", 11): ("block", "fans"), ("aft", 12): ("block", "fans"),
-    ("atrium", 6): ("block", "photographer"), ("atrium", 8): ("block", "carpet"),
+    # (The atrium's 7-8 flight and its CARPET WORKS rope went with the game's own flights there, 2026-12-11; the fitter
+    # himself stays on deck 7's walk.)
+    ("atrium", 6): ("block", "photographer"),
 }
 
 # The blocks (population §2.6): what stands there, its sign, and what lifts it for good: ("region", n)

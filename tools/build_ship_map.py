@@ -28,6 +28,8 @@ from ship_layout import (ATRIUM, BOW, CORES, DECKS, EXTENT, FRONT_WALL, FUNNEL, 
 ROOT = Path(__file__).resolve().parent.parent
 TILE = 16
 PER_M = 3                                  # tiles per metre: 48px, so the ship is real length (§5.4)
+# From the atrium staircase's foot to an arm's top, px along: 30 + 73 sin 120° (`HORSESHOE` in src/config.js).
+HORSESHOE_TOP = 93
 SEA = 30                                   # columns of open sea beyond the bow and the stern
 COLS = SEA + LENGTH * PER_M + SEA
 
@@ -1084,7 +1086,9 @@ def build_objects():
                           ("library", 6, 160), ("bar", 6, 112), ("theatre", 6, 215), ("bridge", 10, 37), ("officers10", 10, 72), ("deck9-end", 9, 240),
                           ("buffet", 11, 170), ("diner", 11, 220), ("spa", 11, 34), ("gym", 11, 88), ("bow", 7, 12), ("stern", 9, 247), ("housekeeping", 9, 117), ("deck9-aft", 9, 134), ("steward", 9, 183.4),
                           ("spinnaker", 12, 52), ("champs", 12, 92), ("court", 12, 150), ("sushi", 12, 178),
-                          ("bistro", 12, 205), ("wake4", 4, 246.5), ("hall8", 8, 188), ("hall10", 10, 116), ("hall9a", 9, 204)]:
+                          ("bistro", 12, 205), ("wake4", 4, 246.5), ("hall8", 8, 188), ("hall10", 10, 116), ("hall9a", 9, 204),
+                          # (`atrium-stairs`: at the foot of the atrium's double staircase, between its newels, facing aft: ↑.)
+                          ("atrium-stairs", 5, 92.3)]:
         add(point(name, "place", x_of(m), floor_y(deck)))
     add(point("promenade", "place", x_of(160), floor_y(6), [prop("route", "promenade")]))
     # Region 7's: the balcony of deck 9's balcony cabin, the boat walkway by its station locker.
@@ -1265,18 +1269,18 @@ def build_objects():
         add(area(f"pool-{a}", "pool", col(a) * TILE, floor_y(deck) + 4, (col(b) - col(a)) * TILE, POOL_DEPTH - 4,
                  [prop("deck", deck, "int")]))
     walks = [{"deck": str(d), "y": walk_y(d)} for d in range(lo + 1, hi + 1)]
-    levels = [("5", floor_y(lo))] + [(w["deck"], w["y"]) for w in walks if int(w["deck"]) <= ATRIUM["stairs"][1]]
-    # The curving staircase winds round the glass elevator (the user's photos): each flight sweeps
-    # from one side of it to the other, alternately behind it and in front of it, decks 5 to 9.
+    # The atrium's double staircase, decks 5 to 6 (the ship's own, the user's stairs overhaul, 2026-12-11): one foot in
+    # the atrium's middle, in front of the two glass lifts, and an arm round each side of them up to deck 6. One object:
+    # its line runs from the foot to the aft arm's top, the forward arm the mirror (`horseshoe`; its geometry is
+    # `HORSESHOE` in src/config.js, its pictures tools/build_atrium.py's).
     lift_x = x_of(sum(ATRIUM["span"]) / 2)
-    left, right = lift_x - 8 * TILE, lift_x + 8 * TILE
-    for i, ((a, y0), (b, y1)) in enumerate(zip(levels, levels[1:])):
-        x0, x1 = (left, right) if i % 2 == 0 else (right, left)
-        add({"id": 0, "name": f"stairs-atrium-{a}-{b}", "type": "stairs", "x": x0, "y": y0,
-             "width": 0, "height": 0, "rotation": 0, "visible": True,
-             "polyline": [{"x": 0, "y": 0}, {"x": x1 - x0, "y": y1 - y0}],
-             "properties": [prop("lock", lock_text(FLIGHT_LOCKS.get(("atrium", int(b))))),
-                            prop("curve", True, "bool"), prop("front", i % 2 == 1, "bool")]})
+    a, b = ATRIUM["stairs"]
+    add({"id": 0, "name": f"stairs-atrium-{a}-{b}", "type": "stairs", "x": lift_x, "y": floor_y(a),
+         "width": 0, "height": 0, "rotation": 0, "visible": True,
+         "polyline": [{"x": 0, "y": 0}, {"x": HORSESHOE_TOP, "y": walk_y(b) - floor_y(a)}],
+         "properties": [prop("lock", lock_text(FLIGHT_LOCKS.get(("atrium", b)))), prop("horseshoe", True, "bool"),
+                        # (How high the lifts' pier behind it rises: to the atrium's top.)
+                        prop("pierTop", floor_y(hi + 1) + TILE, "int")]})
 
     # Elevators (§5.1): one in each core, aft of the stairs, decks 4-12, and the atrium's glass one,
     # decks 5-10, opening onto the side walks. Floors are listed top to bottom with each deck's
@@ -1295,7 +1299,9 @@ def build_objects():
 
     for core, (a, b) in CORES.items():
         lift(core, col(a) * TILE + 18 * TILE, PLAYABLE)
-    lift("atrium", x_of(sum(ATRIUM["span"]) / 2), range(ATRIUM["lift"][0], ATRIUM["lift"][1] + 1), glass=True)
+    # (Two glass lifts side by side, both working, decks 6 to 10: the user, 2026-12-11.)
+    for name, side in (("atrium", -1), ("atrium-aft", 1)):
+        lift(name, lift_x + side * round(ATRIUM["lifts"] * 48), range(ATRIUM["lift"][0], ATRIUM["lift"][1] + 1), glass=True)
 
     # Venue signs; cabin doors along the corridors (background, muted), numbered from the bow. The
     # corridor's back wall is the starboard side's cabins (the game looks from port), numbered as on

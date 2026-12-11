@@ -1049,7 +1049,8 @@ def scenario_trunk(b):
 
 
 LIFT_X = col(CORES["forward"][0]) * TILE + 18 * TILE     # the forward core's elevator
-GLASS_X = x_of(sum(ATRIUM["span"]) / 2)             # the atrium's glass elevator
+ATRIUM_MID = x_of(sum(ATRIUM["span"]) / 2)          # the atrium's middle: its double staircase's foot
+GLASS_X = ATRIUM_MID - round(ATRIUM["lifts"] * 48)   # the atrium's forward glass elevator (the other one as far aft of the middle)
 
 
 def lift_cursor(b):
@@ -1099,8 +1100,15 @@ def scenario_lift(b):
     wait(0.1)
     ok &= check(b.state()["mode"] == "play" and not b.eval("window.__ship.liftPanel"), "←/→ backs out of the panel")
 
-    # The glass elevator: on deck 5 to start with, it comes up to fetch her on deck 7.
+    # The glass elevator: on deck 6 to start with (its lowest landing since 2026-12-11), it comes up to fetch her on deck 7.
     b.open("?reset&play&cards=all")
+    glass = b.eval("window.__ship.lifts.filter(l => l.glass).map(l => [l.x, l.floors.map(f => f.deck)])")
+    ok &= check(len(glass) == 2 and all(g[1] == [10, 9, 8, 7, 6] for g in glass) and glass[0][0] == GLASS_X and glass[1][0] == 2 * ATRIUM_MID - GLASS_X,
+                "two glass lifts side by side in the atrium, decks 6 to 10, none on deck 5", glass)
+    b.teleport(GLASS_X, floor_y(5))
+    b.tap("e")
+    wait(0.3)
+    ok &= check(b.state()["mode"] == "play", "on deck 5, under them, E calls nothing")
     b.teleport(GLASS_X, walk_y(7))
     b.tap("e")
     wait(0.6)
@@ -1118,6 +1126,14 @@ def scenario_lift(b):
     wait(1.8)
     s = b.state()
     ok &= check(s["mode"] == "play" and s["y"] == walk_y(9), "and rides it to deck 9", s)
+    # The other glass lift, beside it, works by itself: its own car, the first one's left where it is.
+    b.teleport(2 * ATRIUM_MID - GLASS_X, walk_y(8))
+    b.tap("e")
+    b.wait_for("window.__ship.liftRun && window.__ship.liftRun.choosing", timeout=5)
+    cars = b.eval("window.__ship.lifts.filter(l => l.glass).map(l => l.carY)")
+    ok &= check(cars == [walk_y(9), walk_y(8)], "the aft glass lift comes to her on deck 8, the forward one stays on deck 9", cars)
+    b.tap("left")
+    wait(0.1)
     return ok
 
 
@@ -1129,7 +1145,9 @@ def scenario_atrium(b):
     b.open("?reset&play&cards=all")
     # The side walks are floor: she runs straight across the atrium, through the doors at its ends
     # (E opens each: a wall with a door between every two parts of the ship, 2026-11-07).
-    b.teleport(ATRIUM_X0 - 20, D7)
+    # (On deck 9: deck 7's walk has the carpet fitter at work since 2026-12-07, who bounces her, 10f; this run met him and
+    # had failed since.)
+    b.teleport(ATRIUM_X0 - 20, walk_y(9))
     b.tap("e")
     wait(0.3)
     b.hold("right", 7.4)
@@ -1137,22 +1155,81 @@ def scenario_atrium(b):
     wait(0.3)
     b.hold("right", 0.8)
     s = b.state()
-    ok = check(s["y"] == D7 and s["x"] > ATRIUM_X1, "she runs straight across the atrium on deck 7", s)
+    ok = check(s["y"] == walk_y(9) and s["x"] > ATRIUM_X1, "she runs straight across the atrium on deck 9", s)
 
-    # The curving staircase, from the atrium floor up to deck 6 and back down.
-    flight = b.eval("window.__ship.flights.find(f => f.name === 'stairs-atrium-5-6').bottom")
-    b.teleport(flight["x"], floor_y(5))
-    b.eval("""(() => { const s = window.__ship, leave = s.leaveLadderOrStairs.bind(s); window.__landed = null;
-        s.leaveLadderOrStairs = () => { leave(); window.__landed = window.__landed || { y: s.player.y }; };
-    })()""")
-    b.hold("up", 3.2)
-    landed = b.eval("window.__landed")
-    ok &= check(landed and landed["y"] == D6, "the curving staircase climbs to deck 6", landed)
-    top = b.eval("window.__ship.flights.find(f => f.name === 'stairs-atrium-5-6').top")
-    b.teleport(top["x"], D6)
-    b.hold("down", 3.2)
+    # The double staircase, decks 5 to 6 (the user's stairs overhaul, 2026-12-11; src/world/horseshoe.js): one foot in the
+    # atrium's middle, an arm round each side of the two glass lifts. ↑ held from the foot, facing aft: the two base steps
+    # her back to us, across the landing, up the aft arm side on, her back to us from where it turns away, onto deck 6.
+    shoe = "window.__ship.shoe"
+    names = b.eval("window.__ship.flights.filter(f => f.name.startsWith('stairs-atrium')).map(f => f.name)")
+    ok &= check(names == ["stairs-atrium-5-6"], "the atrium has one staircase, decks 5 to 6", names)
+    tops = b.eval(f"[{shoe}.tops[-1], {shoe}.tops[1]]")
+    anims = b.eval("(a => ({ up: a['stairs-up'], away: a['stairs-up-away'], down: a['stairs-down'], to: a['stairs-down-to'] }))(window.__ship.herAnims)")
+    frame = lambda: int(b.eval("window.__ship.player.frame.name"))
+    b.teleport(ATRIUM_MID - 40, floor_y(5))
+    hold_until(b, "right", lambda s: s["x"] >= ATRIUM_MID - 4, timeout=3)
+    seen = []
+    b.key("up", True)
+    t0 = now()
+    while now() - t0 < 8 and b.state()["mode"] != "play" or not seen:
+        b.advance(0.05)
+        st = b.eval(f"{shoe}.state()")
+        if st:
+            seen.append((st["seg"], st["d"], round(st["u"], 2), frame(), b.eval("window.__ship.player.flipX")))
+    b.key("up", False)
     s = b.state()
-    ok &= check(s["mode"] == "play" and s["y"] == floor_y(5), "and back down to the atrium floor", s)
+    ok &= check(s["mode"] == "play" and s["y"] == D6 and s["x"] == tops[1]["x"], "↑ from the foot, facing aft: up the aft arm onto deck 6 at its top", (s, tops))
+    segs = [q[0] for q in seen]
+    ok &= check(segs.index("base") < segs.index("land") < segs.index("arm") and all(q[1] == 1 for q in seen if q[0] == "arm"),
+                "by the base steps, the landing and the aft arm", sorted(set(segs)))
+    ok &= check(all(q[3] in anims["away"] for q in seen if q[0] == "base"), "the base steps with her back to us", [q[3] for q in seen if q[0] == "base"][:4])
+    low, high = [q for q in seen if q[0] == "arm" and q[2] < 8], [q for q in seen if q[0] == "arm" and q[2] >= 8]
+    ok &= check(low and all(q[3] in anims["up"] and not q[4] for q in low), "the sweep side on, facing up it", [q[3] for q in low][:4])
+    ok &= check(high and all(q[3] in anims["away"] for q in high), "and from where the arm turns away, her back to us", [q[3] for q in high][:4])
+    # (A frame by how far along a step she is: a foot lands at every whole step, eight frames to two steps.)
+    ok &= check(all(q[3] == anims["up"][int((q[2] % 2) * 4 + 1e-6) % 8] for q in low), "each frame of her climb by where she is on the step", low[:3])
+    # ↓ at the top: back down, facing us, then side on facing down the arm, to the floor at the foot.
+    seen = []
+    b.key("down", True)
+    t0 = now()
+    while now() - t0 < 8 and b.state()["mode"] != "play" or not seen:
+        b.advance(0.05)
+        st = b.eval(f"{shoe}.state()")
+        if st:
+            seen.append((st["seg"], st["d"], round(st["u"], 2), frame(), b.eval("window.__ship.player.flipX")))
+    b.key("down", False)
+    s = b.state()
+    ok &= check(s["mode"] == "play" and s["y"] == floor_y(5) and abs(s["x"] - ATRIUM_MID) <= 22, "↓ at its top: back down to the atrium's floor at the foot", s)
+    high, low = [q for q in seen if q[0] == "arm" and q[2] >= 8], [q for q in seen if q[0] == "arm" and q[2] < 8]
+    ok &= check(high and all(q[3] in anims["to"] for q in high) and low and all(q[3] in anims["down"] and q[4] for q in low),
+                "facing us on the upper half, side on and facing down it on the sweep", ([q[3] for q in high][:3], [q[3:] for q in low][:3]))
+    # Facing forward at the foot, ↑ takes the forward arm; let go between two steps, she finishes the step and stands.
+    b.teleport(ATRIUM_MID + 40, floor_y(5))
+    hold_until(b, "left", lambda s: s["x"] <= ATRIUM_MID + 4, timeout=3)
+    b.key("up", True)
+    b.wait_for(f"{shoe}.state() && {shoe}.state().seg === 'arm' && {shoe}.state().u > 2.3", timeout=6)
+    b.key("up", False)
+    wait(0.5)
+    st = b.eval(f"{shoe}.state()")
+    ok &= check(st["d"] == -1 and st["u"] == 3, "facing forward: the forward arm; let go between two steps she finishes the step", st)
+    wait(0.4)
+    ok &= check(b.eval(f"{shoe}.state().u") == 3 and b.state()["mode"] == "stairs", "and stands there, a foot on each tread", b.eval(f"{shoe}.state()"))
+    # → on an arm that rises forward is down it: back to the landing, across it, and on up the aft arm.
+    b.key("right", True)
+    b.wait_for(f"{shoe}.state() && {shoe}.state().seg === 'arm' && {shoe}.state().d === 1 && {shoe}.state().u > 1", timeout=8)
+    b.key("right", False)
+    ok &= check(True, "→ down the forward arm, across the landing and up the aft one")
+    hold_until(b, "up", lambda s: s["mode"] == "play", timeout=6)
+    s = b.state()
+    ok &= check(s["y"] == D6 and s["x"] == tops[1]["x"], "and so onto deck 6", s)
+    # ↓ at the forward arm's top too.
+    b.teleport(tops[0]["x"], D6)
+    b.key("down", True)
+    wait(0.3)
+    st = b.eval(f"{shoe}.state()")
+    b.key("down", False)
+    ok &= check(st and st["seg"] == "arm" and st["d"] == -1, "↓ at the forward arm's top: onto it", st)
+    b.shot("atrium-staircase")
     return ok
 
 
@@ -3207,7 +3284,8 @@ def scenario_region2(b):
     # The glass elevator: Bumbot rides up in it as she comes near, and it comes back empty.
     busy = "window.__ship.lifts.find(l => l.glass).busy"
     ok &= check(js(b, busy) is True, "the glass elevator waits at deck 6, taken")
-    b.teleport(exact_x(97), D6)
+    # (The forward one of the two glass lifts, 38 px forward of the atrium's middle since 2026-12-11: from 4 m aft of it.)
+    b.teleport(GLASS_X + 4 * 48 + 20, D6)
     b.hold("left", 0.6)
     ok &= check(wait_flag(b, "bb_lift", 10) and js(b, busy) is False, "he rides up in it as she comes near; it comes back hers", flags(b))
     # The delivery robot: it waits while she is in its way, and carries her on its top.
@@ -3480,7 +3558,8 @@ def scenario_region2(b):
     b.hold("right", 1.6)
     ok &= check(3 in save_list(b, "regions"), "through it: region 3", b.state())
     # Deck 7's lobbies: the ways up are busy, each with its own thing.
-    for core, sign in (("forward", "DELIVERY"), ("atrium", "CARPET"), ("midship", "ART AUCTION")):
+    # (The atrium's own flight up from deck 7 and its CARPET WORKS rope went with the game's flights there, 2026-12-11.)
+    for core, sign in (("forward", "DELIVERY"), ("midship", "ART AUCTION")):
         f = js(b, f"(f => [f.bottom.x, f.bottom.y])(window.__ship.flights.find(g => g.name === 'stairs-{core}-7-8'))")
         b.teleport(f[0], f[1])
         b.hold("up", 0.5)
@@ -4935,6 +5014,11 @@ def scenario_sweep(b):
         b.hold("up", 0.5)
         s = b.state()
         ok &= check(s["mode"] == "play", f"the atrium's stairs {deck - 1}-{deck} blocked ({lock[1]})", alert(b))
+        # (And from each arm's top, coming down: a block stops her both ways.)
+        for top in b.eval("(t => [t[-1], t[1]])(window.__ship.shoe.tops)"):
+            b.teleport(top["x"], top["y"])
+            b.hold("down", 0.5)
+            ok &= check(b.state()["mode"] == "play", f"and from its top at {top['x']} coming down", b.state())
     b.eval("(st => (st.flashOf ?? []).forEach(q => { q.at = null; }))(window.__ship.world.story)")
     # Every locked door, from its locked side; a card door opens from its free side.
     for (deck, m), lock in DOOR_LOCKS.items():
@@ -5027,7 +5111,8 @@ def scenario_sweep(b):
     ok &= check(route(b) == "inside", "the trap door holds before the beat", route(b))
     # The elevators light only region 1's landings at the start.
     lit = b.eval("window.__ship.lifts.map(l => l.floors.filter(f => window.__ship.progress.regionOpen(f.region)).map(f => f.deck))")
-    ok &= check(all(sorted(x) in ([4, 5], [5]) for x in lit), "the elevators light only decks 4-5 at the start", lit)
+    # (The atrium's two glass lifts start at deck 6 since 2026-12-11: none of their landings is lit yet.)
+    ok &= check(sorted(map(sorted, lit)) == [[], [], [4, 5], [4, 5], [4, 5]], "the elevators light only decks 4-5 at the start, the two glass ones none", lit)
     return ok
 
 

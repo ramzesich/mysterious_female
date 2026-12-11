@@ -274,7 +274,17 @@ HER = {
         "head-scratch": [(f"head-scratch/{i}.png", "feet") for i in range(8)],
         # Her lean in to read its scale's dial (assets/source/her/lean-read/README.md).
         "lean-read": [(f"lean-read/{i}.png", "feet") for i in range(8)],
+        # Her climb on the atrium's double staircase (the user's stairs overhaul, 2026-12-11; assets/source/her/stairs/
+        # README.md, src/world/horseshoe.js): up and down, side on, and with her back or her front to us. Her own
+        # character's, by poses: eight frames are two steps, her feet lifting in turn. **Set by the floor row of the clip's
+        # canvas, never by a frame's lowest pixel** (the row her lower foot stands on when both are down), each by its own
+        # middle column (`middle`): the game puts that row on the line through the treads' nosings.
+        "stairs-up": [(f"stairs/up-east/{i}.png", 77) for i in range(8)],
+        "stairs-up-away": [(f"stairs/up-north/{i}.png", 77) for i in range(8)],
+        "stairs-down": [(f"stairs/down-east/{i}.png", 78) for i in range(8)],
+        "stairs-down-to": [(f"stairs/down-south/{i}.png", 77) for i in range(8)],
     },
+    "middle": {"stairs-up": 49, "stairs-up-away": 47, "stairs-down": 47, "stairs-down-to": 48},
     # The standing baseline: this frame's lowest pixel row is where the feet are in "keep" frames
     # of the same canvas size. Frames on another canvas use their own animation's lowest row.
     "baseline": "idle/0.png",

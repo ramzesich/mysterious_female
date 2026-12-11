@@ -7,6 +7,7 @@ import { t, has } from '../lang.js';
 import { loadSave, writeSave } from '../save.js';
 import { Progression, CARD_COLOURS } from '../progression.js';
 import { rumble, rumbleWith } from '../rumble.js';
+import { Horseshoe } from '../world/horseshoe.js';
 import { GLASS_LEAF, TRUNK_INSIDE } from '../textures.js';
 import { Sea } from '../sea.js';
 import { Backdrop, FarGulls, HORIZON_ABOVE, HORIZON_SETTLE, DUSK_LIGHT } from '../background.js';
@@ -56,6 +57,7 @@ const DECK_PICTURES = {
 };
 const DOOR = { width: 28, height: 74 };
 const LEAF = 18; // each of an elevator's two sliding door leaves
+const GLASS_SILL = 7; // px over its floor a glass car's sill stands: its leaves' foot
 // Cabin 8206's drawing (tools/draw_cabin.py): its width, where its door is, the ceiling's height
 // over the floor, how close to its side walls she can go, and the bed she can jump onto: its ends
 // and its top over the floor (the user, 2026-11-06).
@@ -640,6 +642,14 @@ export class ShipScene extends Phaser.Scene {
                         name: o.name, bottom, top, lock: prop(o, 'lock', ''),
                         curve: prop(o, 'curve', false), front: prop(o, 'front', false), look: prop(o, 'look', ''),
                     };
+                    // The atrium's double staircase (src/world/horseshoe.js): its own pictures, her own way on it.
+                    if (prop(o, 'horseshoe', false)) {
+                        flight.horseshoe = true;
+                        flight.pierTop = prop(o, 'pierTop', top.y);
+                        this.flights.push(flight);
+                        this.shoe = new Horseshoe(this, flight);
+                        break;
+                    }
                     flight.length = this.flightLength(flight);
                     this.flights.push(flight);
                     // The funnel's stairway is outside, on the funnel: over the ship's side, she in front of it.
@@ -2936,18 +2946,13 @@ export class ShipScene extends Phaser.Scene {
             at: ys.length - 1, carY: ys[ys.length - 1],
         };
         if (glass) {
-            // Rails up the atrium wall, from the lowest floor to under the top deck's ceiling.
-            const top = ys[0] - this.deckPitch + 16;
-            const rails = this.add.graphics().setDepth(DEPTH.decor);
-            rails.fillStyle(0x9aa3ad, 1);
-            for (const dx of [-39, 37]) rails.fillRect(o.x + dx, top, 2, lift.carY - top);
-            // The glass elevator's dark column, as in the user's photos: the curving staircase
-            // passes behind it, and it hides her there.
-            rails.fillStyle(0x313638, 1).setDepth(DEPTH.glassShaft).fillRect(o.x - 36, top, 72, lift.carY - top);
-            rails.fillStyle(0x625565, 1).fillRect(o.x - 26, top, 2, lift.carY - top).fillRect(o.x + 22, top, 1, lift.carY - top);
-            lift.car = this.add.image(o.x, 0, 'glass-car').setOrigin(0.5, 1).setDepth(DEPTH.glassCar);
-            this.worldLayer.add([rails, lift.car]);
-            lift.leaves = this.makeLeaves(o.x, 'glass-leaf', DEPTH.glassDoors, GLASS_LEAF);
+            // One of the atrium's two glass lifts (the user, 2026-12-11: "two glass lifts, one next to the other. Both working
+            // and usable"): its generated car in its channel of the pier, which the staircase draws (src/world/horseshoe.js);
+            // the car's sill and corner posts in front of whoever rides; its doors two glass leaves over its sill.
+            lift.car = this.add.image(o.x, 0, 'atrium-car').setOrigin(0.5, 1).setDepth(DEPTH.glassCar);
+            lift.carFront = this.add.image(o.x, 0, 'atrium-car-front').setOrigin(0.5, 1).setDepth(DEPTH.inGlassCar + 0.02);
+            this.worldLayer.add([lift.car, lift.carFront]);
+            lift.leaves = this.makeLeaves(o.x, 'atrium-leaf', DEPTH.glassDoors, GLASS_LEAF, GLASS_SILL);
             this.placeCar(lift);
         } else {
             for (const f of lift.floors) {
@@ -2971,11 +2976,12 @@ export class ShipScene extends Phaser.Scene {
         this.lifts.push(lift);
     }
 
-    makeLeaves(x, texture, depth, width = LEAF) {
+    // (`up`: px over the floor the leaves' foot is, a glass car's sill.)
+    makeLeaves(x, texture, depth, width = LEAF, up = 0) {
         const left = this.add.image(x - width, 0, texture).setOrigin(0, 1).setDepth(depth);
         const right = this.add.image(x, 0, texture).setOrigin(0, 1).setDepth(depth);
         this.worldLayer.add([left, right]);
-        return { left, right, width, open: 0 };
+        return { left, right, width, up, open: 0 };
     }
 
     // Leaves slide apart into the wall: each shows only the part still in the doorway.
@@ -2983,20 +2989,22 @@ export class ShipScene extends Phaser.Scene {
         leaves.open = open;
         const w = leaves.width * (1 - open);
         for (const [leaf, cropX] of [[leaves.left, 0], [leaves.right, leaves.width - w]]) {
-            leaf.y = y;
+            leaf.y = y - (leaves.up ?? 0);
             leaf.setVisible(w >= 1);
             if (w >= 1) leaf.setCrop(cropX, 0, w, DOOR.height);
         }
     }
 
     placeCar(lift) {
-        lift.car.y = lift.carY + 3; // its floor sits just under the deck's floor line
+        // (The car's picture is 96 rows, the floor she stands on its row 88.)
+        lift.car.y = lift.carFront.y = lift.carY + 8;
         this.setLeaves(lift.leaves, lift.carY, lift.leaves.open);
     }
 
     buildPlayer() {
         const meta = this.cache.json.get('her-meta');
         this.herFrames = meta.frames;
+        this.herAnims = meta.anims;
         this.towelFrames = this.cache.json.get('her-towel-meta').frames;
         // With Bumbot in her arms (§6.1.9, src/world/finale.js): her own sheet of it.
         this.catFrames = this.cache.json.get('her-cat-meta').frames;
@@ -4771,6 +4779,12 @@ export class ShipScene extends Phaser.Scene {
         const p = this.player;
         const reach = PLAYER.stairsBoardReach;
         for (const f of this.flights) {
+            // (The atrium's double staircase has its own ways on: src/world/horseshoe.js.)
+            if (f.horseshoe) {
+                const res = this.shoe.tryEnter(input);
+                if (res !== null) return res;
+                continue;
+            }
             // The funnel's stairway is what is in front of her, out on the funnel: walked into, she is
             // on it (the user, 2026-11-18: walking left off its top she dropped past it). Inside, a flight
             // is behind the floor she walks along, and only ↑ or ↓ takes her onto it.
@@ -4919,6 +4933,7 @@ export class ShipScene extends Phaser.Scene {
     }
 
     placeOnStairs() {
+        if (this.flight?.horseshoe) return this.shoe.place();
         const q = this.stairPoint(this.flight, this.stairT);
         this.player.x = q.x;
         this.player.y = q.y;
@@ -4927,6 +4942,7 @@ export class ShipScene extends Phaser.Scene {
     updateStairs(input, dt, time) {
         const p = this.player;
         const f = this.flight;
+        if (f.horseshoe) return this.shoe.update(input, dt, time);
         const upward = Math.sign(f.top.x - f.bottom.x); // which horizontal direction climbs
         // A gust on the funnel's stairway (src/world/topdeck.js): she crouches and holds on to the rail
         // while it blows, facing the way she faced, and stands back up when it drops; meanwhile she does
