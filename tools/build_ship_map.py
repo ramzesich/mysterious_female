@@ -1173,6 +1173,11 @@ def build_objects():
     # (The steward on his rounds, made again 2026-12-11: his doors 167.6, 171.6, 175.6 m, his first park at 166.4 m; 3.4 m
     # forward of him, clear of the flamingo dad's stretch, which ends at 157.3 m.)
     add(point("rounds8", "place", exact_x(163.0), floor_y(8), [prop("route", "inside")]))
+    # (Deck 9's room-service round, row 51, 2026-12-11: her doors 123.6 and 127.6 m; 2.4 m forward of where it begins, aft
+    # of the trunk's door she arrives by at 118 m.)
+    add(point("service9", "place", exact_x(119.5), floor_y(9), [prop("route", "inside")]))
+    # (`capekid9`: deck 9 aft, forward of the kid in a towel cape on his patrol, 233.5 to 241.5 m (row 63).)
+    add(point("capekid9", "place", exact_x(230.5), floor_y(9), [prop("route", "inside")]))
     # (Deck 8's two ends, for playing the deck through: inside, by the forward terrace's wall at 21.4 m and by the aft
     # hallway, 7 m forward of the aft terrace (at 249.5 m she stood behind the stern plating).)
     add(point("fwd8", "place", exact_x(23.0), floor_y(8), [prop("route", "inside")]))

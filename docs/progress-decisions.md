@@ -9169,6 +9169,50 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   under six browsers: its 0.4 s walk ended at the funnel stairway's foot (14 px on) and a frame or two more took her up
   its steps. It walks until she is 10 px past the ladder now; it passed three times after. The rest not run.
 
+## 2026-12-11: deck 9's fill begun; row 51, the room-service round (part 11, the third round)
+
+- **Deck 9's items gathered** (the user: "Let's gather all items to fill on deck 9 and start doing them, one by one"), from
+  `docs/plan-the-rest.md` §7f: 51 the room-service round, 63 the kid in a cape, T the balcony tangerine, 79 the gull and the
+  occupied balcony, 73 the lady on the scooter, the man with the deck plan, the officer on his round, P the officers' corridor.
+  Shown on screenshots and one strip (`docs/part-11-round-3/deck9/deck9-items.png`, `spot.py`, `strip.py`). The atrium's two
+  (73, the deck-plan man) stand where the Refinement session's atrium staircase remake (two glass lifts, the stairs above deck 6
+  gone; nothing built yet) will change the place: to be checked against it first.
+- **Row 51 built as planned:** deck 5's stewardess and trolley placed again on deck 9's corridor, as she is (`haz_breakfast_9`,
+  doors 123.6 and 127.6 m; two, not three, clear of the darting vacuum). No new art. Her answers to the cry, the dash and a tangerine
+  are deck 5's: no question asked of a reused NPC (the user: "If the assumption is that we're taking the same NPC as they are
+  and placing it on the deck 9, then how did the dash question come up?"). Start place `service9` (119.5 m).
+- Measured: the round 122.1 to 127.2 m (the trolley 122.65 to 126.65); both doors served, the hand at each; a hit sends her to the
+  trunk's lamp at 118.2 m; the dash through her six times in six (as on deck 5); a hop is a matter of timing, as on deck 5. The
+  corridor's first gap 25.8 m to 13.1. `check_corridors` nothing new, `check_layers` 8 to 10 nothing seen through.
+- `check_overlaps`: deck 8's housekeeping cart under its towel stack allowed (the stack lies on its top shelf; the user: "Yes").
+  The two balcony-washing overlaps (deck 8 135.2 m, deck 10 223.5 m) still listed, older, not fixed.
+- **"Approved."** Tests: `region4.service` (new: the doors, a tray served, a fright and back at the lamp, the dash through in three
+  states); `region4`'s towel check holds the round still (it set the stack up from 127 m, now inside the round), `region4` and
+  `boot` pass. The rest not run.
+
+## 2026-12-11: row 63, the kid in a towel cape on patrol (deck 9 aft; part 11, the third round)
+
+- **Settled with the user, one at a time:** his look, the ship's white bath towel knotted at his neck as a cape, goggles pushed
+  up, navy T-shirt, orange shorts ("Ship towel cape"); about 7, the Splash Academy kids' size; her dash: "Spins, hero pose";
+  a tangerine (people-rules A.1, not in the plan's row): "Eats it". Of two tries (pro, 64 px, side, the Splash king's style)
+  the user took A (`954c80c5-fdb6-476e-a948-1f7ae66cd35a`).
+- **His art** (`assets/source/people/capekid-raw/`, its README; 53 generations): every picture and clip on one 96 x 80 canvas;
+  his listening pose (an edit of his back view, a hand cupped behind his ear; the first try, both hands up, read as waving),
+  his hero pose and his holding pose (edits), the walk, the listening loop, the bite and the spin (PixMiniMax, pinned); the
+  spin's motion arcs taken out (by their colours and length; his ankles mended from the rows above). Approved as shown on his
+  spot (`r63-clips.png`). Built at 0.68, the Splash king's scale (shown at 0.72: his head measured 21 px against the king's).
+- **Built:** `haz_capekid_9` (`QUEUES`, `browse`, no `bounce`: a kid not running only holds her, people-rules D.16), 233.5 to
+  241.5 m, 0.45 m/s (his walk's planted foot 2 px a frame), his ear 4 s at the doors at 235.6 and 239.6 m (`lookClip`
+  `listen`, the doors shut: he only listens). `src/world/capekid.js` (`CapeKid`): her cry turns him only with a load (the cry
+  and the dash one action); her dash plays his `spin` from one clock (12 a second, his hero pose held 0.9 s; a whoosh, a
+  giggle as he faces us; `CAPEKID` in `src/config.js`). His fist in each bite frame set on a grid (`FISTS`), the fruit over his
+  hand. Start place `capekid9` (230.5 m).
+- **Measured:** the hops (`r63_hop.py`): every take-off 16 to 76 px short clears him both ways, 12 px short held at his side.
+  `check_corridors`: the hallways gain him (4 things to 5), their gaps as they were; `check_layers` 8 to 10 nothing seen
+  through; `check_overlaps` only the two older balcony-washing overlaps.
+- **"Approved."** Tests: `region4.capekid` (new: his doors, held, the hop, the dash and his spin, the tangerine, the pillows),
+  `region4`, `deliveries`, `boot` pass. The rest not run.
+
 ## 2026-12-11: the stairs' overhaul begun, the atrium's staircase and its lifts (the Refinement session)
 
 The user: "I want to do a visual overhaul of the stairs in the game (not the ladders). Let's start with the round

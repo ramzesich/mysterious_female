@@ -689,6 +689,7 @@ the corridor at 118, not here.
 |---|---|---|---|---|
 | 115.4 | the linen room (mirrored 2026-11-23: its door at its aft end, the room forward of it) | Built (§8): `bb_4` asleep on the wide rack's bottle shelf (36 px up, 63 px in); the laundry cart (the generated one, solid in her way, pushed forward from in front of the chute's hatch to the shaft's mouth); the shaft's mouth on the forward wall (its cover until he knocks it off; crawl, `scn_duct`); the chute hatch, straight over the laundry's cart on deck 4 (`rdr_chute`, `scn_chute`) | `scene` §9.5 | The vent's inside |
 | 118 | `rdr_trunk_bliss` | The trunk's deck 9 door, red, where she arrives | | |
+| 122-128 | `haz_breakfast_9` | The room-service round (part 11, §7f row 51, built 2026-12-11): deck 5's stewardess and trolley placed again, as she is | `BREAKFASTS`, the breakfast round (`Breakfast` in `src/world/movers.js`): door to door, 123.6 and 127.6 m (two, not three: at 131.6 m she would be in the darting vacuum's ride), the trolley between 122.65 and 126.65 m, the hand pulls each tray in (`handPulls`). Her trolley hopped; run into, 10c to 10e; run into her, 10f, with a tray 10a, 10b; her cry stops her a while; her dash is through her and the trolley, she spins round; a tangerine thrown to her goes in with the next tray. Back at the trunk's lamp (118 m) after a hit | Built (no new art) |
 | 134 | `npc_honeymooners` | The honeymoon couple at their door, a camera held out | `static`; bubble (a camera) within 3 m; E: she takes their picture (a clip, the flash, they kiss), `book_4`; then they go in | Two characters |
 | 140 | `room_cleanup` | The cabin mid-cleanup, its door open: the bed stripped, a cart inside | `room` (nothing to find; the hazards are at its door) | The inside cabin, drawn by hand |
 | 140 | `haz_vacuum_9` | The vacuum inside the cabin | `reactive(2, 0.3)`: it darts 2 m out of the doorway and back; contact "Іііі!" | Built |
@@ -715,7 +716,10 @@ cart emptied of its sheets, its tag 9245 (2026-11-23); 243.6 `dlv_pillows`, cabi
 stack, a hand takes it, "Thank you!" from the crack (`DELIVERIES`). 206 `haz_swing_9a`; 214 and 222
 `haz_sprinkler_9a`, `haz_sprinkler_9b`, two sprinklers 8 m apart out of phase (`timed(5, 2)` each,
 offset 2.5 s): a rhythm to run; 225 `room_balcabin_9a` (the ajar door, the way in); 230
-`haz_cart_9_230`; 240 the terrace wall's doorway; the aft terrace (built).
+`haz_cart_9_230`; 233.5-241.5 `haz_capekid_9`, the kid in a towel cape on patrol (part 11, §7f row 63, built 2026-12-11):
+between the doors at 235.6 and 239.6 m, his ear to each with his back to us 4 s (out of her way), walking 0.45 m/s; run into
+he only holds her (no fright), a hop clears him, the pillows: he turns to his door; a tangerine he eats; her dash: through him,
+his spin into a hero pose (`src/world/capekid.js`); 240 the terrace wall's doorway; the aft terrace (built).
 
 **Deck 9's balconies (outside).** As deck 8's: `gust_balc`; `gull_9` at 130, 170, 210; `haz_line_9`
 at 195; `tan_9_balc` at 240; the ajar door at 225; the balcony cabin's own balcony at 150 (region 4's

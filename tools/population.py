@@ -1591,6 +1591,13 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # is thrown once she is pressed into the ring (`reach`: "Let the bounce start from when she is a bit closer to him"). src/world/flamingo.js.
           "haz_flamingo_8": (8, 153.2, 157.3, 0, ["flamingo"], {"browse": [[0, 197, 1, 0]], "bounce": True, "flamingo": True,
                                                                  "doorAt": 155.6, "over": 70, "reach": 12, "dy": -1}),
+          # Row 63, deck 9 aft (the user, 2026-12-11): the kid in a towel cape "on patrol" between the doors at 235.6 and 239.6 m,
+          # his ear to each (`listen`, his back to us, 4 s; the doors stay shut: he only listens); walking at 0.45 m/s, his
+          # walk's planted foot 2 px a frame at 0.68; in her way he only holds her (no `bounce`: a kid not running,
+          # people-rules D.16), a hop clears him; a load: he turns to his door; a tangerine he eats; her dash: his spin into a
+          # hero pose. src/world/capekid.js.
+          "haz_capekid_9": (9, 233.5, 241.5, 0.45, ["capekid"], {"browse": [[0, 384, 0.45, [100.8, 292.8]]], "look": 4000,
+                                                                 "lookClip": "listen", "slide": 2.0, "dy": -1, "capekid": True}),
           "haz_filmer_8": (8, 97.6, 100.4, 0, ["filmer"], {"browse": [[0, 134, 1, 0]], "bounce": True, "dy": -1, "filmer": True}),
           # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the couple who stood at the forward plaque wall walk the aft
           # one (tools/build_ship_map.py: its plaque columns at 97.75 + 0.68 n), each a half of it, he the aft two columns,
@@ -1817,7 +1824,10 @@ SKIMMERS = {"haz_papers_5": (5, 26.0, 42.0, 0.7, "paperboy", {"dy": -1}),       
 # door with a tray from her room-service trolley: id: (deck, the doors' m, who).
 # (Doors where none is drawn, beside a lift's or a crew door, are passed over in the game.)
 # (An optional dict of options last: `dy`, 1 px down since 2026-12-03 as deck 5's standing people.)
-BREAKFASTS = {"haz_breakfast_5": (5, [44.9, 48.9, 52.9], "roomservice", {"dy": -1})}      # (48.9: a lift's door, passed over)
+BREAKFASTS = {"haz_breakfast_5": (5, [44.9, 48.9, 52.9], "roomservice", {"dy": -1}),      # (48.9: a lift's door, passed over)
+              # (Part 11, §7f row 51: deck 5's round placed again on deck 9's corridor, as she is (the user, 2026-12-11: "Ok,
+              # let's do it"). Two doors, not three: at 131.6 m she would be within the darting vacuum's ride (135.8 m).)
+              "haz_breakfast_9": (9, [123.6, 127.6], "roomservice")}
 # The climb on deck 4 (the feather on its shelf: ITEMS `keep_feather`): a laundry cart, a shelf
 # on the wall under the ceiling. Each: (m, atlas piece or "shelf", px up its top).
 # (The laundry cart is its own generated picture: the linen room's, drawn in code, had stood in for

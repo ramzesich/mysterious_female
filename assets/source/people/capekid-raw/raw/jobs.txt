@@ -1,0 +1,15 @@
+capekid (row 63) PixelLab jobs, 2026-12-11. Character A 954c80c5-fdb6-476e-a948-1f7ae66cd35a (chosen), B ba269104-c47c-4392-a1c6-71488c5ff852 (not chosen); pro, 64 px, side, style splash_king bca491aa.
+listen-pose.png 81506b93-480d-4bbc-9463-9d7e3f84b89c (hands up, did not read)
+listen-pose2.png 601f006d-f890-4b02-8430-0ea27b75ae7c
+listen-pose3.png dddda442-8771-459a-9f12-dda2d2021892
+hero-pose.png b80bf01e-df18-44ec-8b95-b7b30d1e5329
+hold-pose.png 86a8c87a-9133-40c1-9c65-434d5dbe844d
+walk1 5ddd0441-b0fb-4dce-b0b6-6f5ba16a6c65
+walk2 057c8a1b-0fe2-4b52-8975-ca6b9a69e4cc
+bite1 04585b48-86bf-4eb5-8f62-642c05d8906b
+bite2 5789b293-a716-4df4-bb84-6f47a2ade8ef
+spin1 d37f91cd-dcea-4d6e-89ec-6b93bdb1d3a5
+spin2 995577f0-79de-456b-8f26-dfbfdd9d0cfd
+spin2-clean: spin2 with its motion arcs taken out (clean_spin3.py, then ankles.py, then the largest connected part)
+0fcd81e4-299f-4bc3-a4b9-01dea510e3a0 listen1
+05a3873b-07d4-4b64-867a-68b7ac38b72b listen2
