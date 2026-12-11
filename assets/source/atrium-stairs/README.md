@@ -39,7 +39,10 @@ The left half is the mirror of the right. `roughs_stairs.py` and `roughs_lifts.p
 - **The inner rail past the tube's side is behind the tubes** (the user: "should not be visible. They are behind the
   tubes"): what the steps layer has over the pier's width (canvas x 0 to 79) above world y 1279 is taken out; the top
   tread runs to the pier's edge (the user: "Fill the circled gap. On both sides").
+- **On deck 6 the top tread's face is 2 px, not 4** (the user: "the green strip should be shorter (in height) at least two
+  times"): its lit top row and one row of its carpet, over the walk's floor line.
 - The car: a notch of green inside its outline mended, its panes (not its corner posts) see-through.
 - The glass tubes on deck 5 are a tint and chrome rings drawn by rule.
 
-47 generations in all.
+47 generations for the picture; her four climbing clips are in `assets/source/her/stairs/` (15 more), played over this
+picture by `preview/anim.py` (`preview/climb-in-place.gif`). Picture and clips approved by the user, 2026-12-11.

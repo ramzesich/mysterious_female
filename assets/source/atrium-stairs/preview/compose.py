@@ -40,6 +40,12 @@ def steps_layer(name):
     # (Only what is behind the pier itself, to its edge at 79: cut to 81, two px of wall showed between the top tread and the
     # pier, the user: "Fill the circled gap. On both sides".)
     d.rectangle([0, 0, 79, 1279 - (Y5 - 192)], fill=(0, 255, 0))
+    # (The user, 2026-12-11: on deck 6 "the green strip should be shorter (in height) at least two times": the top tread's
+    # face over the walk's floor line, 4 px, is 2: its lit top row and one row of its carpet.)
+    t = 1276 - (Y5 - 192)
+    lit, body = im.crop((80, t, 144, t + 1)), im.crop((80, t + 3, 144, t + 4))
+    d.rectangle([80, t, 143, t + 3], fill=(0, 255, 0))
+    im.paste(lit, (80, t + 2)); im.paste(body, (80, t + 3))
     return key(im)
 
 def car_layer():
@@ -114,11 +120,10 @@ def build(front_name, back_name, out, her_on=True):
     return im
 
 if __name__ == "__main__":
-    im = build("front-t11", "back-t21", "placed7-A")
-    im.crop((100, 20, 380, 320)).resize((840, 900), Image.NEAREST).save("art/placed7-A-crop-3x.png")
+    im = build("front-t11", "back-t21", "placed8-A")
+    im.crop((100, 20, 380, 320)).resize((840, 900), Image.NEAREST).save("art/placed8-A-crop-3x.png")
+    old = Image.open("art/placed7-A.png")
+    S = Image.new("RGB", (150 * 6 * 2 + 12, 50 * 6), (40, 40, 40))
+    for i, p in enumerate((old, im)): S.paste(p.crop((240 + 60, 130, 240 + 210, 180)).resize((900, 300), Image.NEAREST), (i * 912, 0))
+    S.save("art/placed8-strip-before-after-6x.png")
     print("ok")
-    S = Image.new("RGB", (70 * 8 * 2 + 12, 60 * 8), (40, 40, 40))
-    for i, x0 in enumerate((240 - 116, 240 + 46)):
-        S.paste(im.crop((x0, 120, x0 + 70, 180)).resize((560, 480), Image.NEAREST), (i * 572, 0))
-    S.save("art/placed7-gap-8x.png")
-    im.crop((240 - 74, 95, 240 + 0, 180)).resize((74 * 8, 85 * 8), Image.NEAREST).save("art/placed7-car-8x.png")
