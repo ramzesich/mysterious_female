@@ -3085,3 +3085,29 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   bounces back", "Let the bounce start from when she is a bit closer": thrown from where she is, a jump at once in the air (`ride.now`), the hit
   closer (`reach` 12); an eased glide "looks like she's hovering. It looks horrible": back to the clip's frames, only the throw's first two
   longer (130, 115 ms). **"Ok, approved."** Tests: boot, region4, region5, region7, mishaps pass. Next free letter MQ.
+
+## Deck 8 play-tested (2026-12-11)
+
+- The user played deck 8 through from `fwd8` and `aft8` (new start places) and sent twelve findings; each closed on the user's word
+  (`docs/progress-decisions.md`, 2026-12-11): the terrace's bowl moved and in front of its table; the swan cart washed; the pause
+  screen's books as they are; her towel on the shower handle generated; the one-way doors fine without `cards=all`; every room number
+  8206's brass one; the floor trays' dishes no longer climb at a tangerine; the steward on his rounds unstuck, **his remake next** ("he's
+  utterly broken"); the vase's tray generated, the vase in its middle; the cleaner's start at a load; the hand at a cabin door that
+  pulls a thing in past the frame, for every hand-over (NH); a spill as it is (NJ); `?stay` back on the floor she last stood on. Letters
+  used: MQ to NL; next free NM.
+
+## The steward on his rounds made again (2026-12-11)
+
+- Item 8 of deck 8's play-test, "utterly broken": made again from scratch on the breakfast round's pattern, the user's design
+  question by question (housekeeping steward NM, cart NZ, towel stack with the approved swan shrunk OG), his clips cut from PixMiniMax
+  loops made with the game's own cart and stack. The round's code shared, each round with its kit (`Breakfast`, `Rounds`). From the
+  user's play: a tangerine never left in the air (on a dropped stack it rolls free, pickable), the dropped towels behind him, bumped
+  from behind he (and the breakfast stewardess) turns round standing. "He is approved"; the stewardess's fix "Approved". Next free
+  letter OH. Deck 8's twelve findings all closed.
+
+## After the remake: a load past him, the wet-floor signs (2026-12-11)
+
+- With the vase she could not pass the steward on his rounds (his cart higher than her hop with a load, no dash with one): he stands
+  aside for a load within 62 px and at her "Excuse me!", washed, he and his cart passable ("Both"). Every wet-floor sign put in the
+  background, washed and behind her ("as it is freely passable"). "All approved".
+- **Deck 8 approved and closed** (the user, 2026-12-11: "Deck 8 is approved and closed").

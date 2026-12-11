@@ -80,6 +80,9 @@ export function coneTexture(scene, h, lean = 0) {
 
 // Her hop with a load (`carry-rise`, `carry-apex`, `carry-fall` in her sheet): where the load stands in each, [px ahead of
 // her middle, px up from her feet], by her fists (the user, 2026-11-23: it hung in the air before her as she jumped).
+// (A tray whose top surface is a row under its handles' tips: what stands on it stands on that row. The vase's, the
+// user's A of 2026-12-11.)
+const TRAY_LIP = { 'tray-18': 1 };
 const HOP_HOLDS = [['carry-rise', [7, 28]], ['carry-apex', [10, 19]], ['carry-fall', [11, 18]]];
 
 // A fragile load's sway: what each start or stop, turn on the move and landing adds (1: it goes
@@ -109,12 +112,7 @@ export class Carry {
             g.fillStyle(0xc7dcd0, 1).fillRect(2, 1, 22, 2);
             g.fillStyle(0xffffff, 1).fillRect(3, 1, 8, 1);
         });
-        // (A narrower one, the same drawing: the vase's.)
-        make('tray-18', 18, 4, g => {
-            g.fillStyle(0x2e222f, 1).fillRect(1, 0, 16, 4);
-            g.fillStyle(0xc7dcd0, 1).fillRect(2, 1, 14, 2);
-            g.fillStyle(0xffffff, 1).fillRect(3, 1, 6, 1);
-        });
+        // (The vase's, `tray-18`, is a generated picture since 2026-12-11: assets/ship/tray-18.png, src/scenes/BootScene.js.)
         // (The teapot's: as long as the pot and its cup, a row thinner.)
         make('tray-22', 22, 3, g => {
             g.fillStyle(0x2e222f, 1).fillRect(1, 0, 20, 3);
@@ -289,7 +287,7 @@ export class Carry {
             // (Turned the way she faces: the teapot's spout ahead of her.)
             img.setPosition(x, top).setFlipX(p.flipX).setVisible(p.visible);
             // (What is on a tray stands on its top row; a stack's top on the rest.)
-            top -= img.texture.key.startsWith('tray') ? img.height - 1 : LOADS[this.kind].stack ? img.height : 0;
+            top -= img.texture.key.startsWith('tray') ? img.height - 1 - (TRAY_LIP[img.texture.key] ?? 0) : LOADS[this.kind].stack ? img.height : 0;
         }
         this.slides();
         if (LOADS[this.kind].fragile && this.sway(x)) return;

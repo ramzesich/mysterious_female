@@ -77,7 +77,8 @@ clip.** A rule changes only on the user's word; a correction made on one person 
 20. **No bump for 1 s** after she steps out of a door or a trunk, a checkpoint or a close-up (`graceUntil`); none for
     1.5 s after a bump (`bouncedAt`).
 21. **Out of her way, no bump:** at a stop with their back to us (a door opening a little, "has to slightly open and
-    close"; a poster; a photo), eating, turned from a load within 62 px, turned at her cry (`CRY.startleMs`). **In her
+    close"; a poster; a photo), eating, turned from a load within 62 px, turned at her cry (`CRY.startleMs`) (the steward on his rounds too, his cart with him, and at
+    her "Excuse me!" only: 2026-12-11). **In her
     way they are in full colour, out of it washed like the place's props** (step 2b): that is how she tells who is
     passable (correction 4, closed by the user, 2026-11-30).
 

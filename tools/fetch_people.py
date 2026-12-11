@@ -58,6 +58,8 @@ BY_HAND = {"flamingo", "polisher", "filmer", "conga_bowtie", "conga_yellow", "co
            # (The diners, the surfer and the sushi bar's two, new people with no chair of their own, 2026-11-26.)
            "cucina_lilac", "cucina_mustard", "seas_navy", "seas_white", "seas_green", "seas_burgundy", "surfer_braids", "cagneys_pearl", "cagneys_tweed",
            "sushi_teal", "sushi_green",
+           # (The steward on his rounds, his push and carry cut from PixMiniMax loops, 2026-12-11: rounds-raw/cut.py.)
+           "steward_rounds",
            # (The massage scene's two, 2026-11-22: frames cleaned by hand, `masseur-raw/`, `massage_guest-raw/`.)
            "masseur", "massage_guest",
            # (Her husband, 2026-11-22: one face, one pair of legs, his far leg apart, `husband-raw/make.py`.)

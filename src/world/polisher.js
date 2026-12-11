@@ -5,7 +5,7 @@
 // shuffles where his cloth is on the rail (`onRail` keeps it off any door still), a few rounds of his `polish`, then on by
 // `shuffle`s on his knees; at his stretch's ends, and short of her standing in his way, he turns back. His frames are set from one
 // clock, as the Arcade's girl's. In her way he bounces her (10f, the base's `hold`); a hop with her feet over his 50 px clears
-// him. Her dash or her cry: his `start`, out of her way meanwhile (rules 29, 30). A tangerine: eaten where he kneels (the base's
+// him. Her dash or her cry, or a load in her hands within `load` px: his `start`, out of her way meanwhile (rules 21, 29, 30). A tangerine: eaten where he kneels (the base's
 // `offered`, his `bite`). A `QUEUES` line of one (tools/population.py `haz_polisher_8`, `polisher`); his pictures:
 // assets/source/people/polisher-raw/ (setup.py, README.md).
 
@@ -69,6 +69,13 @@ export class Polisher extends Queue {
         if (this.ate) {
             this.ate = false;
             this.go('polish', time);
+        }
+        // (A load in her hands coming near him: his start, and out of her way while it is near and `loadMs` after (rule 21;
+        // the user, 2026-12-11, ND with his own start: she could not get past him with the vase, her hop with a load too low).)
+        const s = this.scene, her = s.player;
+        if (this.world.carry && s.route === 'inside' && Math.abs(her.y - d.y) < 60 && Math.abs(her.x - p.x) < C.load) {
+            if (time >= (this.criedUntil ?? 0)) sfx.at(p.x, d.y).oh();
+            this.criedUntil = Math.max(this.criedUntil ?? 0, time + C.loadMs);
         }
         // (Her cry, or her dash through him: his start, once, out of her way.)
         const cried = time < (this.criedUntil ?? 0);

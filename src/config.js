@@ -1428,8 +1428,12 @@ export const BAGS = { fly: 450, rise: 14, bag: [35.5, 41], beat: 250, plan: [
 // eased to the end "it looks like she's hovering").
 export const FLAMINGO = { walkFps: 8, step: 4.3, fumbleFps: 8, turnMs: 160, reactFps: 10, bounceMs: 91, contactMs: 60, throwMs: [130, 115], ringFps: 12, load: 62, backMs: 1600, endMs: [600, 1400] };
 
+// A thing at a cabin door taken in by a hand that pulls it (the user's NH, 2026-12-11; src/world/world.js `handPulls`):
+// where she stands to give a delivery (px aft of the door's middle), the frame's inner edge and the leaf's edge (px forward
+// of it: hidden past them), how far the fingertips come out of the gap, and the steps' times (ms).
+export const HANDOVER = { stand: 13, frame: 12, leaf: 10, reach: 10, openMs: 200, reachMs: 260, gripMs: 150, pullMs: 350, shutMs: 200 };
 export const POLISHER = { polishFps: 8, loops: [2, 4], shuffleFps: 8, step: 10, every: 3, cloth: 14, doorPad: 6, startFps: 12,
-                          over: 50, near: 40 };
+                          over: 50, near: 40, load: 62, loadMs: 600 };   // (`load`: a load this near, his start; `loadMs` after it)
 // Deck 8's older gent filming the atrium from the gallery's railing (the user, 2026-12-10: KO, KZ, LC, LE, LI, B; src/world/filmer.js):
 // facing us, never turned; his `film` at `filmFps` for `filmMs` (from, to), then a side step (`step-r`, `step-l`) of `step` px at
 // `stepFps`, turning back at his stretch's ends; a tangerine within `reach` px of his middle: he turns his tablet to it

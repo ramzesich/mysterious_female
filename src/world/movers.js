@@ -4,7 +4,7 @@
 // towel stack, the sprinkler, the door that flies open, the "Do Not Disturb" door. Pictures:
 // assets/sprites/things (tools/build_things.py).
 
-import { PLAYER, CRY, GAGS, VIEW, POPCORN, BALLOONS, PAINTING, MOP } from '../config.js';
+import { PLAYER, CRY, GAGS, VIEW, POPCORN, BALLOONS, PAINTING, MOP, HANDOVER } from '../config.js';
 import { sfx } from '../sfx.js';
 
 const M = 48;
@@ -2121,11 +2121,11 @@ export class Skimmer {
         };
     }
 
-    // A paper at its door taken in (`world.handTakes`).
+    // A paper at its door taken in (`world.handPulls`: a hand pulls it in under the door, the user's NH, 2026-12-11).
     takeIn(q) {
         const s = this.scene, d = this.def;
         if (q.gone) return;
-        this.world.handTakes(q.door, d.y, [q.img], d.y - 2, null, { ajar: true });
+        this.world.handPulls(q.door, d.y, [q.img]);
         q.taking = true;
         s.time.delayedCall(560, () => { this.papers = this.papers.filter(o => o !== q); });
     }
@@ -2142,29 +2142,42 @@ export class Skimmer {
 // stands aside a while. A tangerine thrown to her: she catches it and puts it on the next tray, in
 // with the breakfast (spent). In a lunge she is spun round.
 export class Breakfast {
+    // What is the round's own (the steward on his rounds is the same round with his own, `Rounds` below): the cart's
+    // picture; the load carried to a door; where the hands hold the load in each frame of the `carry` walk (TRAY_HANDS);
+    // the walker's middle from the cart's (HANDLE); the trolley's park a step short of a door; the pace; what of the
+    // cart is solid, as its picture is (`TROLLEY`), each box { w, h, dx: px of its middle toward the cart's front,
+    // up: px of its foot over the floor }.
+    static KIT = {
+        cart: 'service-cart', load: 'thing:breakfast-tray', hands: TRAY_HANDS, handle: HANDLE, park: 46,
+        speed: 0.8 * M,
+        solids: [{ w: TROLLEY.w, h: TROLLEY.h, dx: 0, up: 0 }, { w: TROLLEY.dome[0], h: TROLLEY.dome[1], dx: TROLLEY.dome[2], up: TROLLEY.h }],
+    };
+
     constructor(world, def) {
-        const s = world.scene, D = s.DEPTH;
+        const s = world.scene, D = s.DEPTH, K = this.kit = this.constructor.KIT;
         this.world = world;
         this.scene = s;
         this.def = def;             // { doors: [x], y, who }
         this.i = 0;                 // the door she is at, or going to
         this.dir = 1;
         this.p = world.people.add({ id: def.id, who: def.who, x: def.doors[0] - 80, y: def.y, route: 'inside', face: 1, owned: true, inWay: true, dy: def.dy ?? 0 });
-        this.cartX = def.doors[0] - 46;
-        this.x = this.cartX - HANDLE;
+        this.cartX = def.doors[0] - K.park;
+        this.x = this.cartX - K.handle;
         // (Under her, a hair below her depth: her hands are on its handle.)
-        this.cart = s.add.image(this.cartX, def.y, 'shipart', 'service-cart').setOrigin(0.5, 1).setDepth(D.props + 0.04);
-        this.tray = world.image(0, 0, 'thing:breakfast-tray').setOrigin(0.5, 1).setVisible(false);
+        this.cartDepth = D.props + 0.04;
+        this.cart = world.image(this.cartX, def.y, K.cart).setOrigin(0.5, 1).setDepth(this.cartDepth);
+        this.tray = world.image(0, 0, K.load).setOrigin(0.5, 1).setVisible(false);
         world.add([this.cart, this.tray]);
         // (A low thing to hop: solid, as the other carts on the decks are, by its shape: `TROLLEY`.)
-        const [dw, dh] = TROLLEY.dome;
-        this.zone = s.add.zone(this.cartX, def.y, TROLLEY.w, TROLLEY.h).setOrigin(0.5, 1);
-        this.dome = s.add.zone(this.cartX, def.y - TROLLEY.h, dw, dh).setOrigin(0.5, 1);
-        s.physics.add.existing(this.zone, true);
-        s.physics.add.existing(this.dome, true);
-        // (In a lunge she is past it, as past her: the user, 2026-11-16.)
-        world.solids.push({ id: `${def.id}_cart`, route: 'inside', zone: this.zone, items: [this.cart], through: true },
-                          { id: `${def.id}_cloche`, route: 'inside', zone: this.dome, items: [], through: true });
+        // (In a lunge she is past it, as past her: the user, 2026-11-16. Stood aside for a load, `aside`, she is past it
+        // too: the steward on his rounds.)
+        this.boxes = K.solids.map((b, k) => {
+            const zone = s.add.zone(this.cartX + b.dx, def.y - b.up, b.w, b.h).setOrigin(0.5, 1);
+            s.physics.add.existing(zone, true);
+            world.solids.push({ id: `${def.id}_cart${k || ''}`, route: 'inside', zone, items: k ? [] : [this.cart], through: true,
+                open: () => !!this.aside });
+            return { ...b, zone };
+        });
         this.state = 'push';
         this.until = 0;
         this.holding = false;
@@ -2180,7 +2193,7 @@ export class Breakfast {
 
     // Where the trolley stands for a door: a step short of it on the side she comes from.
     park() {
-        return this.doors()[this.i] - this.dir * 46;
+        return this.doors()[this.i] - this.dir * this.kit.park;
     }
 
     heard() {
@@ -2210,14 +2223,14 @@ export class Breakfast {
         const s = this.scene, her = s.player, d = this.def, P = this.world.people, p = this.p;
         const doors = this.doors();
         if (!p || !doors.length || !nearby(s, this.d)) return;
-        const door = doors[this.i], speed = 0.8 * M;
+        const door = doors[this.i], speed = this.kit.speed, K = this.kit;
         let moving = 0;
         if (time >= this.until) {
             if (this.state === 'push') {
                 // Wheeling the trolley on to the next door, she behind it.
                 const to = this.park(), step = Math.sign(to - this.cartX) * Math.min(Math.abs(to - this.cartX), speed * dt);
                 this.cartX += step;
-                this.x = this.cartX - this.dir * HANDLE;
+                this.x = this.cartX - this.dir * K.handle;
                 moving = step;
                 if (!step) {
                     // A tray from the trolley.
@@ -2226,10 +2239,15 @@ export class Breakfast {
                     sfx.at(this.cartX, d.y).take();
                 }
             } else if (this.state === 'carry') {
-                moving = this.walkTo(door - this.dir * 14, speed, dt);
+                // (Where her tray's end comes to the door's gap, the hand pulling it away from her: coming from aft, the tray's
+                // forward end at the frame's inner edge; from forward, all of it short of the gap. `world.handPulls`, the
+                // user's NH, 2026-12-11; she had stood 14 px short of the door either way, and from forward the tray was
+                // pulled back toward her.)
+                const reach = K.hands[0][0] + this.tray.width / 2, gap = door - HANDOVER.frame;
+                moving = this.walkTo(this.dir < 0 ? gap + reach : gap - 1 - reach, speed, dt);
                 if (!moving) this.serve(door);
             } else if (this.state === 'return') {
-                moving = this.walkTo(this.cartX - this.dir * HANDLE, speed, dt);
+                moving = this.walkTo(this.cartX - this.dir * K.handle, speed, dt);
                 if (!moving) {
                     // On to the next door; past the last, back the other way.
                     if (this.i + this.dir < 0 || this.i + this.dir >= doors.length) this.dir = -this.dir;
@@ -2249,12 +2267,18 @@ export class Breakfast {
             p.sprite.anims.stop();
             p.sprite.setFrame(p.meta.anims[clip][0]);
         } else if (p.state !== 'acting') P.idle(p);
+        // (Turned round to her, she stands, her hands down: in the push's first frame her arms were out at nothing, the
+        // user, 2026-12-11, of the steward on his rounds: "That looks wrong"; "apply the same fix to the breakfast lady".)
+        if (time < (this.turnUntil ?? 0) && !moving) {
+            p.sprite.anims.stop();
+            p.sprite.setFrame(p.meta.stand);
+        }
         P.place(p);
         this.cart.setX(this.cartX).setFlipX(this.dir < 0);
-        this.zone.x = this.cartX;
-        this.zone.body.updateFromGameObject();
-        this.dome.x = this.cartX + (this.dir < 0 ? -1 : 1) * TROLLEY.dome[2];
-        this.dome.body.updateFromGameObject();
+        for (const b of this.boxes) {
+            b.zone.x = this.cartX + (this.dir < 0 ? -1 : 1) * b.dx;
+            b.zone.body.updateFromGameObject();
+        }
         this.holdTray(p);
         this.bump(her, time);
         this.trolleyHit(her, time, this.state === 'push' ? moving : 0, dt);
@@ -2265,11 +2289,13 @@ export class Breakfast {
     // nothing). The stewardess stops a while; the trip is drawn under the world's own trolley
     // (`ride.hide()` raises it over her), set down by its middle.
     trolleyHit(her, time, step, dt) {
-        const s = this.scene, d = this.def, D = s.DEPTH;
+        const s = this.scene, d = this.def;
         if (!here(s, d) || time < (this.bumpedAt ?? 0) + 2500) return;
         if (her.y < d.y - 6 || her.y - PLAYER.bodyHeight >= d.y) return;
         const dx = her.x - this.cartX, side = Math.sign(dx) || 1;
-        if (Math.abs(dx) > (this.cart.width - 6) / 2 + PLAYER.bodyWidth / 2 + 2) return;
+        // (Against its solid's side: the cart's first box, its half width and its offset toward the front.)
+        const box = this.kit.solids[0];
+        if (Math.abs(dx) > box.w / 2 + Math.abs(box.dx) + PLAYER.bodyWidth / 2 + 2) return;
         const b = her.body, pressing = side < 0 ? b.touching.right || b.blocked.right : b.touching.left || b.blocked.left;
         const herInto = pressing || b.velocity.x * -side > 20, cartInto = step && Math.sign(step) === side;
         if (!herInto && !cartInto) return;
@@ -2278,9 +2304,8 @@ export class Breakfast {
         // (Someone just past it, where a trip over it would land: the stewardess behind it as she
         // wheels it, or at the door it is parked by.)
         const crowded = (this.x - this.cartX) * -side > 0 && Math.abs(this.x - this.cartX) < 90;
-        const cart = this.cart;
         s.scareContact(this.cartX, 'trolley', { vx: cartInto ? step / dt : 0, dir: this.dir, crowded, ride: {
-            x: this.cartX, y: d.y, hide: () => cart.setDepth(s.player.depth + 0.02), show: () => cart.setDepth(D.props + 0.04) } });
+            x: this.cartX, y: d.y, hide: () => this.cartOver(true), show: () => this.cartOver(false) } });
     }
 
     // The tray in her hands, at their height in each frame of her carry (TRAY_HANDS), in front of
@@ -2293,7 +2318,7 @@ export class Breakfast {
             return;
         }
         const i = p.sprite.anims.isPlaying ? (p.sprite.anims.currentFrame?.index ?? 1) - 1 : 0;
-        const [hx, hy] = TRAY_HANDS[i] ?? TRAY_HANDS[0];
+        const H = this.kit.hands, [hx, hy] = H[i] ?? H[0];
         this.tray.setPosition(p.x + p.dir * hx, p.y - (p.dy ?? 0) - hy).setFlipX(p.dir < 0).setDepth(p.sprite.depth + 0.01);
         this.fruit?.setPosition(this.tray.x + p.dir * 9, this.tray.y - 3).setDepth(this.tray.depth + 0.01);
     }
@@ -2307,21 +2332,22 @@ export class Breakfast {
         s.time.delayedCall(550, () => {
             // (Knocked out of her hands while she knocked: nothing to hand over.)
             if (this.state !== 'serving' || !this.holding) return;
-            // (The tray handed over: a copy, taken from her hands where they hold it (`shrink`: slid
-            // to the door it crossed her), her hands held out until it is gone, `giving`.)
-            const given = this.world.image(this.tray.x, this.tray.y, 'thing:breakfast-tray').setOrigin(0.5, 1)
+            // (The tray handed over: a copy, taken from her hands where they hold it, her hands held out until it is gone,
+            // `giving`.)
+            const given = this.world.image(this.tray.x, this.tray.y, this.kit.load).setOrigin(0.5, 1)
                 .setFlipX(this.tray.flipX).setDepth(this.tray.depth);
             this.world.add([given]);
             const fruit = this.fruit;
             this.fruit = null;
             this.giving = true;
-            this.world.handTakes(door, d.y, [given, fruit].filter(Boolean), this.tray.y - 1, () => {
+            // (A hand pulls it in by its end, past the door frame: `world.handPulls`, the user's NH, 2026-12-11.)
+            this.world.handPulls(door, d.y, [given, fruit].filter(Boolean), () => {
                 this.state = 'return';
                 this.until = s.time.now + 300;
-            }, { shrink: true, ajar: true, took: () => {
+            }, () => {
                 this.holding = false;
                 this.giving = false;
-            } });
+            });
         });
     }
 
@@ -2333,7 +2359,7 @@ export class Breakfast {
         // (A tray in her hands meets her first: on its side, from its front edge, TRAY_HANDS' reach
         // and half the tray, 34 px ahead of her middle; else her body's edge, 13 px.)
         const ahead = (her.x - this.x) * (this.p?.dir ?? 1) > 0, carrying = this.holding && !this.giving;
-        const reach = carrying && ahead ? PLAYER.bodyWidth / 2 + 34 : PLAYER.bodyWidth / 2 + 13;
+        const reach = carrying && ahead ? PLAYER.bodyWidth / 2 + this.kit.hands[0][0] + this.tray.width / 2 + 6 : PLAYER.bodyWidth / 2 + 13;
         if (Math.abs(her.x - this.x) > reach || her.y <= d.y - 40 || her.y - PLAYER.bodyHeight >= d.y) return;
         this.bumpedAt = time;
         if (s.isLunging()) {
@@ -2345,14 +2371,7 @@ export class Breakfast {
         // (With a tray in her hands, her gag with it: 10a, 10b, `GAGS` trayFront, trayBack.)
         const tray = this.holding && !this.giving;
         if (tray) {
-            // (Down it goes, and she goes back for another.)
-            sfx.at(this.x, d.y).crash();
-            const dropped = this.world.image(this.tray.x, this.tray.y, 'thing:breakfast-tray').setOrigin(0.5, 1).setDepth(this.tray.depth);
-            this.world.add([dropped]);
-            // (Flat onto the carpet: turned on the way down, level as it lands, never into the floor.)
-            s.tweens.add({ targets: dropped, angle: { from: 0, to: this.p.dir * 25 }, duration: 130, yoyo: true });
-            s.tweens.add({ targets: dropped, y: d.y, duration: 260, ease: 'Quad.easeIn',
-                onComplete: () => s.tweens.add({ targets: dropped, alpha: 0, delay: 1500, duration: 400, onComplete: () => dropped.destroy() }) });
+            this.dropLoad();
             this.holding = false;
             this.state = 'return';
         }
@@ -2362,8 +2381,192 @@ export class Breakfast {
             this.turnTo = Math.sign(her.x - this.x);
             this.turnUntil = time + 1500;
         }
-        if (this.world.carry) this.world.carryBox.spill(this.x, false, tray ? 'breakfast' : 'stewardess', { dir: this.p?.dir ?? 0 });
-        else s.scareContact(this.x, tray ? 'breakfast' : 'stewardess', { dir: this.p?.dir ?? 0, ride: { tray, y: d.y } });
+        const name = this.hitName(tray);
+        if (this.world.carry) this.world.carryBox.spill(this.x, false, name, { dir: this.p?.dir ?? 0 });
+        else s.scareContact(this.x, name, { dir: this.p?.dir ?? 0, ride: { tray, y: d.y } });
+    }
+
+    // Which hit she takes from her (`MISHAPS`): with a tray in her hands, the tray's (10a, 10b); else herself (10f).
+    hitName(tray) {
+        return tray ? 'breakfast' : 'stewardess';
+    }
+
+    // Down the tray goes with a crash, and she goes back for another.
+    dropLoad() {
+        const s = this.scene, d = this.def;
+        sfx.at(this.x, d.y).crash();
+        const dropped = this.world.image(this.tray.x, this.tray.y, this.kit.load).setOrigin(0.5, 1).setDepth(this.tray.depth).setFlipX(this.tray.flipX);
+        this.world.add([dropped]);
+        // (Flat onto the carpet: turned on the way down, level as it lands, never into the floor.)
+        s.tweens.add({ targets: dropped, angle: { from: 0, to: this.p.dir * 25 }, duration: 130, yoyo: true });
+        s.tweens.add({ targets: dropped, y: d.y, duration: 260, ease: 'Quad.easeIn',
+            onComplete: () => s.tweens.add({ targets: dropped, alpha: 0, delay: 1500, duration: 400, onComplete: () => dropped.destroy() }) });
+        return dropped;
+    }
+
+    // The cart over her while her trip under it plays (`ride.hide()`), and back.
+    cartOver(over) {
+        this.cart.setDepth(over ? this.scene.player.depth + 0.02 : this.cartDepth);
+    }
+}
+
+// The steward on his rounds (population: `ROUNDS`, `haz_steward_rounds`; made again, the user, 2026-12-11: "generate the
+// steward and their cart from scratch. The mechanic should be similar" to the breakfast round): a housekeeping cabin
+// steward wheels his cart door to door along deck 8's midships hallway, takes the towel stack (a towel swan on it) off
+// its top shelf and carries it to the door in both hands, where the hand pulls it in (`world.handPulls`); back to his
+// cart, a fresh stack on its top, on to the next, at the last back again. His cart is low and hopped as the trolley is
+// (its trips, 10c to 10e); run into, the towels flop to the carpet and she bounces off him (10f, `carrier`), with them
+// or without, and he goes back for a fresh stack. Her cry: he stops a while. In her dash she is through him and his
+// cart; a lunge spins him round. A tangerine thrown to him: onto the next stack, in with the towels (spent).
+// (His picture: assets/source/people/rounds-raw/README.md; it was a code-drawn dark doorway and a block across the
+// hallway until then, the user's play: "I think he's utterly broken".)
+// Where his hands hold the stack in each frame of his `carry`: its middle px ahead of his, its foot px over his feet,
+// found by the stack's own picture in each frame (rounds-raw/cut.py); his carry drawn `SINK` px lower than its lowest
+// row (the user: "Move his carry ground level 1px down"), the stack with it.
+const ROUNDS_SINK = 1;
+const STACK_HANDS = [30, 29, 29, 29, 28, 29, 30, 30].map(up => [16.5, up - ROUNDS_SINK]);
+// The stack on the cart's top shelf: its middle px toward the cart's front from the cart's, its foot px over the floor.
+const STACK_ON_CART = [4, 28];
+// Where a tangerine lies on a stack: on the top towel by the swan's tail, px toward the front from the stack's middle,
+// px over its foot (its picture hangs at 0.6 of its 10 px: its bottom row on the top towel).
+const STACK_FRUIT = [7, 14];
+// How fast a tangerine on a dropped stack rolls free, px/s forward (it falls with the stack, then rolls a little way).
+const ROUNDS_ROLL = 70;
+export class Rounds extends Breakfast {
+    static KIT = {
+        cart: 'thing:housekeeping-cart', load: 'thing:towel-stack-swan', hands: STACK_HANDS,
+        // (His middle 29.5 px behind the cart's, his hands on its handle's top in every frame of `push`: the clip was
+        // made with the cart there.)
+        handle: 29.5, park: 56, speed: 0.83 * M,
+        // (The cart's shelves, 30 x 28, its handle's post left out; on its top, the stack's towels and the swan.)
+        solids: [{ w: 30, h: 28, dx: 1.5, up: 0 }, { w: 23, h: 10, dx: 4, up: 28, stack: true }, { w: 15, h: 13, dx: 2.5, up: 38, stack: true }],
+    };
+
+    constructor(world, def) {
+        super(world, def);
+        this.onCart = world.image(0, 0, this.kit.load).setOrigin(0.5, 1).setDepth(this.cartDepth + 0.005);
+        world.add([this.onCart]);
+    }
+
+    // Her "Excuse me!" (her cry with a load): he stands aside for its while, as for a load near (`aside`); her cry with
+    // her hands free stops him, as the breakfast round's.
+    heard() {
+        super.heard();
+        if (this.p && this.world.carry && this.world.hears(this.x, this.def.y)) this.criedUntil = this.until;
+    }
+
+    update(dt, time) {
+        const p = this.p, d = this.def, K = this.kit, s = this.scene, her = s.player;
+        if (!p) return;
+        // (A load in her hands within 62 px of him or his cart, or her "Excuse me!": he stops and stands aside, his back
+        // to us while his hands are free (with the stack he holds it, still), washed as the place's props, and he and his
+        // cart are passable; on again once she is past. His cart is higher than her hop with a load, and her dash is not
+        // hers with one: the user, 2026-12-11, "I cannot pass the steward ... when I carry the flowers"; "Both", as the
+        // paper rounds' stewards, docs/people-rules.md 21.)
+        const on = s.route === 'inside' && s.mode === 'play' && Math.abs(her.y - d.y) < 60;
+        const near = !!this.world.carry && Math.min(Math.abs(her.x - this.x), Math.abs(her.x - this.cartX)) < 62;
+        this.aside = on && (near || time < (this.criedUntil ?? 0));
+        if (this.aside) this.until = Math.max(this.until, time + 250);
+        // (Turned back at the last door, he walks round his cart's front to its other end, `turn`, before he wheels it the
+        // other way: the breakfast round has him there at once, 41 px in a frame.)
+        let step = 0;
+        if (this.state === 'turn' && time >= this.until && nearby(this.scene, this.d)) {
+            step = this.walkTo(this.cartX - this.dir * K.handle, K.speed, dt);
+            if (!step) this.state = 'push';
+        }
+        const was = this.state, dir = this.dir;
+        super.update(dt, time);
+        if (was === 'return' && this.state === 'push' && this.dir !== dir) this.state = 'turn';
+        if (this.state === 'turn' && step) {
+            p.dir = Math.sign(step);
+            this.world.people.anim(p, 'walk');
+            this.world.people.place(p);
+        }
+        // (A stack on the top shelf while he wheels it; taken off at the door's park, a fresh one when he is back.)
+        const stacked = this.state === 'push';
+        const f = this.dir < 0 ? -1 : 1;
+        this.onCart.setVisible(stacked && this.cart.visible).setPosition(this.cartX + f * STACK_ON_CART[0], d.y - STACK_ON_CART[1]).setFlipX(f < 0);
+        for (const b of this.boxes) if (b.stack) b.zone.body.enable = stacked;
+        // (Stood aside: turned to the wall, his hands free; not while he hands a stack over at a door.)
+        if (this.aside && !this.holding && this.state !== 'serving') {
+            p.sprite.anims.stop();
+            p.sprite.setFrame(p.meta.back ?? p.meta.stand);
+            this.world.people.place(p);
+        }
+        p.blocking = !this.aside;
+        // (His carry 1 px lower.)
+        p.sprite.y = d.y - (p.dy ?? 0) + (this.holding ? ROUNDS_SINK : 0);
+        // (One on the bare shelf onto the fresh stack as it comes, unless a caught one is there already: it stays on the
+        // shelf, under it, until the next.)
+        if (this.shelfFruit && stacked && !this.fruit) {
+            this.fruit = this.shelfFruit;
+            this.shelfFruit = null;
+        }
+        this.shelfFruit?.setPosition(this.cartX + f * STACK_ON_CART[0], d.y - STACK_ON_CART[1] - 4).setDepth(this.cart.depth + 0.001)
+            .setVisible(!stacked);
+        if (this.fruit && !this.giving) {
+            const on = this.holding ? this.tray : this.onCart;
+            this.fruit.setPosition(on.x + f * STACK_FRUIT[0], on.y - STACK_FRUIT[1]).setDepth(on.depth + 0.001);
+        }
+    }
+
+    hitName() {
+        return 'carrier';
+    }
+
+    // (Stood aside for her load, neither he nor his cart is met.)
+    bump(her, time) {
+        if (!this.aside) super.bump(her, time);
+    }
+
+    trolleyHit(her, time, step, dt) {
+        if (!this.aside) super.trolleyHit(her, time, step, dt);
+    }
+
+    // A tangerine thrown to him goes onto a stack, so only while there is one to lay it on: in his hands (not yet in the
+    // door's hand) or on his cart's top shelf. Without one (walking back, turning round, the stack in the door) it rolls
+    // on by, hers to pick up. (It had been caught with no stack and hung in the air over the empty shelf: the user's
+    // play, 2026-12-11.)
+    offered(t) {
+        // (One come down on the bare top shelf rides there, `shelfFruit`, until the fresh stack is on: its own, it would
+        // have hung in the air as the cart was wheeled on.)
+        const s = this.scene, top = this.def.y - STACK_ON_CART[1];
+        if (t.resting && !this.onCart.visible && !this.shelfFruit && Math.abs(t.img.x - this.cartX) < 15 && Math.abs(t.img.y + 4 - top) < 3) {
+            this.shelfFruit = s.loose.claim(t);
+            return true;
+        }
+        const stack = this.holding ? !this.giving : this.state === 'push' && this.onCart.visible;
+        return stack ? super.offered(t) : false;
+    }
+
+    // The towels flop to the carpet, soft, no crash; a tangerine on them falls with them and rolls free a little forward,
+    // loose, hers to pick up (the user, 2026-12-11: "when the towel stack falls, the tangerine should fall with it and roll
+    // free a little bit forward, becoming pickable"). On the carpet they are behind him and her as they cross them (a heap
+    // that lands on the floor is behind whoever crosses it): drawn at the tray's depth, over him, they covered him as he
+    // walked back to his cart (the user: "When he's moving around his cart, he should obscure the cart").
+    dropLoad() {
+        const s = this.scene, d = this.def;
+        const dropped = this.world.image(this.tray.x, this.tray.y, this.kit.load).setOrigin(0.5, 1).setDepth(this.tray.depth).setFlipX(this.tray.flipX);
+        this.world.add([dropped]);
+        s.time.delayedCall(280, () => dropped.active && dropped.setDepth(this.cartDepth + 0.006));
+        if (this.fruit) {
+            const { x, y } = this.fruit;
+            this.fruit.destroy();
+            this.fruit = null;
+            const t = s.loose.throw(x, y, this.p.dir * ROUNDS_ROLL, 0, false);
+            t.thrown = false;       // (his own no more: not caught again by him or anyone answering a throw)
+        }
+        s.tweens.add({ targets: dropped, angle: { from: 0, to: this.p.dir * 12 }, duration: 140, yoyo: true });
+        s.tweens.add({ targets: dropped, y: d.y, duration: 280, ease: 'Quad.easeIn', onComplete: () => {
+            sfx.at(dropped.x, d.y).towelFlump();
+            s.tweens.add({ targets: dropped, alpha: 0, delay: 1500, duration: 400, onComplete: () => dropped.destroy() });
+        } });
+        return dropped;
+    }
+
+    cartOver(over) {
+        super.cartOver(over);
+        this.onCart.setDepth(this.cart.depth + 0.005);
     }
 }
 

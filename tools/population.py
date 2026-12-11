@@ -252,7 +252,8 @@ TANGERINES = {
 # bowl, never on bare furniture, balanced on a thing, in the air or behind someone). `SEAT_SPOTS`: where in each piece's
 # picture a tangerine lies, (px from the piece's middle, px over its foot), one per tangerine of the spot, measured on the
 # approved mock-ups (`assets/source/things/tangerine-seats/`). `SEATS`: id: (piece, m, px along from that metre, px up the
-# piece stands, whether the world puts the piece there). A tangerine's own `on` and metre are then the seat's.
+# piece stands, whether the world puts the piece there, and options: `over`, the piece drawn in front of the prop it
+# stands on). A tangerine's own `on` and metre are then the seat's.
 SEAT_SPOTS = {
     "roomtray-dome": [(8, 19)],            # (at the tray's free end, 2 px into its top: the user)
     "roomtray-cup": [(8, 18)],
@@ -266,7 +267,8 @@ SEATS = {
     # (`tan_4_30`, `tan_8_aft`: 14 px aft, clear of the corridor's extinguisher.)
     "tan_4_30": ("roomtray-dome", 31.2, 14, 0, True),
     # (P5, §7f: from the corridor at 49.3 m to the forward terrace, in a green bowl on a patio table by its door.)
-    "tan_8_fwd": ("fruit-bowl-green", 23.4, 2, 24, True),
+    # (2 px forward and 1 down, the bowl drawn in front of its table: the user, 2026-12-11.)
+    "tan_8_fwd": ("fruit-bowl-green", 23.4, 0, 23, True, dict(over=True)),
     "tan_8_aft": ("roomtray-dome", 246, 14, 0, True),
     "tan_9_luggage": ("roomtray-cup", 181.5, 0, 0, True),
     "tan_10_mid": ("roomtray-dome", 182, 0, 0, True),
@@ -782,7 +784,7 @@ PROPS = {
     # (P5, §7f: the forward terrace's patio table, by its door, clear of its stairs; tan_8_fwd's bowl on it.)
     "prop_table_terrace8": (8, 23.4, "patio-table", 0, {}),
     "prop_backdrop": (5, 90.9, "photo-backdrop", 0, dict(until="region:3")),
-    "prop_wetfloor": (5, 109.2, "wet-floor-sign", 0, dict(until="region:3")),
+    "prop_wetfloor": (5, 109.2, "wet-floor-sign-bg", 0, dict(until="region:3", back=True)),
     "prop_coffee_cafe": (5, 85.72, "coffee-cup", 23, {}),
     "prop_bowl_cafe": (5, 83.6, "fruit-bowl-2", 23, {}),
     "prop_bowl_7s": (5, 247.1875, "fruit-bowl", 33, {}),      # (on the pass's counter's forward end, 33 px up)
@@ -822,15 +824,17 @@ PROPS = {
     "prop_flat_2": (7, 197.3, "thing:flat-sun", 0, dict(until="region:4")),
     # Region 4. The wet-floor sign under the sprinkler; the "Do Not Disturb" card; the towel animals
     # on their table across the midship flight up from deck 10 (`blk_towels`).
-    "prop_wet_9": (9, 146.2, "wet-floor-sign", 0, {}),
+    "prop_wet_9": (9, 146.2, "wet-floor-sign-bg", 0, dict(back=True)),
     "prop_towels_table": (10, 104.85, "towel-table", 0, dict(until="region:6")),
     "prop_towels_swan": (10, 104.85, "towel-swan", 25, dict(until="region:6")),
     "prop_towels_elephant": (10, 106.3, "thing:towel-elephant", 0, dict(until="region:6")),
     "prop_towels_monkey": (10, 105.6, "thing:towel-monkey", 0, dict(until="region:6")),
     # Region 5. A steward's cart with a towel swan on it. (The shaft's way out is the shaft's own; Bumbot's dusty paw
     # prints from under it to the lobby's door were dropped, 2026-11-24, the user: "Let's drop the prints entirely".)
-    "prop_swan_cart": (8, 29.3, "towel-trolley", 0, {}),
-    "prop_swan_cart_swan": (8, 29.3, "towel-swan", 28, {}),
+    # (In the background, washed as the corridor's props, behind her: it serves nothing and she passes it; the user,
+    # 2026-12-11.)
+    "prop_swan_cart": (8, 29.3, "towel-trolley-bg", 0, dict(back=True)),
+    "prop_swan_cart_swan": (8, 29.3, "towel-swan-bg", 28, dict(back=True)),
     # (The shaft's own pictures since its remake, 2026-11-23: the cover of its mouth again, tools/build_shaft.py; shut it
     # lies in the ceiling over the way out, open it hangs from its hinge beside the opening.)
     # (The shaft's way out, the hatch in deck 8's ceiling shut and then hanging open, is the shaft's own since 2026-11-24:
@@ -847,11 +851,14 @@ PROPS = {
     "prop_pool_hut": (11, 140.8125, "@pool-hut", 0, dict(back=True)),
     "sign_wet_11": (11, 150.55, "wet-floor-sign-bg", 0, dict(back=True)),
     "prop_paint_bucket": (11, 107.45, "@paint-bucket", 0, dict(until="region:8")),
-    "sign_wet_10m": (10, 154.2, "wet-floor-sign", 0, {}),
+    "sign_wet_10m": (10, 154.2, "wet-floor-sign-bg", 0, dict(back=True)),
     # Region 7's hallways: the wet-floor signs under the sprinklers. (Deck 8's ice bucket and glasses on their tray are a
     # trap since 2026-11-23: `haz_trays_8ice`.)
-    "sign_wet_8m": (8, 146.2, "wet-floor-sign", 0, {}),
-    "sign_wet_9a": (9, 216.5, "wet-floor-sign", 0, {}),
+    # (Every wet-floor sign in the background, washed and behind her, as deck 11's: it is passed freely, and in full colour
+    # in front of her it read as something in her way; the user, 2026-12-11, of deck 8's: "Put this sign in the
+    # background, as it is freely passable"; of the rest, "Yes".)
+    "sign_wet_8m": (8, 146.2, "wet-floor-sign-bg", 0, dict(back=True)),
+    "sign_wet_9a": (9, 216.5, "wet-floor-sign-bg", 0, dict(back=True)),
     # The drill's rope across the walkway's inboard side and its sign.
     # (No `back` outside: that depth is behind the ship's side, and the rope was never seen.)
     "prop_drill_rope": ("walkway", 183.2, "rope-barrier", 0, {}),
@@ -1026,7 +1033,8 @@ SOURCES = {
                      ("sign:card:9245", 24)], None, "flag:dlv_pillows"),
 }
 # The deliveries' cabins (plan-the-rest §5 3.2): id: (deck, m of its door, what she brings, the flag once delivered, the
-# book it pays or None, its number, px up to the number's plate on the door). The number is the corridor's own count
+# book it pays or None, its number, px up to the number's plate on the door: unused since 2026-12-11, the number is cabin
+# 8206's brass one at its place, `cabinNumber` in the ship scene). The number is the corridor's own count
 # (`cabins-8-360`: 8214 at its first door, 111.6 m).
 DELIVERIES = {"dlv_vase": (8, 115.6, "vase", "dlv_vase", 12, "8215", 48),
               # (`cabins-10-360`: 10211 at its first door, 111.2 m.)
@@ -1746,8 +1754,10 @@ DRILL = dict(m=186.0, period=10.0, down=3.0, tell=1.0,
              # The winch and its crewman, one generated picture of the two (the user, 2026-11-21: "a single generated
              # animation of a worker turning the valve"; tools/build_drill.py): his middle's metre, where he stood.
              winch=184.6)
-# The steward on his rounds (`haz_steward_rounds`): id: (deck, from m, to m, m/s, the doors he
-# pulls his cart into (m), for s, who). Across the hallway he is a body that holds her back.
+# The steward on his rounds (`haz_steward_rounds`; made again 2026-12-11, the user's design on the breakfast round's
+# pattern, `Rounds` in src/world/movers.js): a housekeeping steward wheels his cart door to door and hands in a towel stack
+# with a towel swan: id: (deck, the doors' m, who). (Until then (deck, 162, 182 m, 0.9 m/s, two doors he pulled his cart
+# into for 3 s, who), a block across the hallway.)
 # The DJ's fog machine at Bliss (`haz_fog`; plan-the-rest §7f, 5, the user's choice of three tries and of three places,
 # 2026-11-26: "at the DJ booth", a few px aft): on the floor, its nozzle forward. Every `every` s, after a tell of `tell` s
 # (its light blinks red, wisps, a hiss), a low puff rolls `reach` m forward along the floor for `on` s: caught in it, gag
@@ -1833,7 +1843,7 @@ KNITTER = dict(deck=5, door=24.9, chair=23.35, who="knitter", basket=24.2)
 # The little desk flags of the Baltic's ports at Shore excursions' desk, hers among them (§4.1).
 DESK_FLAGS = dict(deck=5, m=140.25, on=34, flags=["se", "fi", "ee", "dk"])
 
-ROUNDS = {"haz_steward_rounds": (8, 162.0, 182.0, 0.9, [167.6, 175.6], 3.0, "steward_rounds")}
+ROUNDS = {"haz_steward_rounds": (8, [167.6, 171.6, 175.6], "steward_rounds")}      # (the user: the three middle doors)
 
 # --- Region 8's own things (docs/population.md: deck 12 from Champs aft, the roof, the funnel;
 # src/world/topdeck.js) ------------------------------------------------------------------------------

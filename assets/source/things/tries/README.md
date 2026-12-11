@@ -123,3 +123,14 @@ generations each. **Used: 3** (`assets/source/things/canister.png`, its own colo
 | canister/canister-1 | a slim steel canister, a patterned pink band | c8298995-af5e-4b56-9ecd-699d3f6dffab |
 | canister/canister-2 | the same, darker, a plain pink band | c5eca56a-6af9-4c99-9050-3716e51769fb |
 | 3 | **Used**: a steel churn with side grips, a pink label with a cone on it | 123d6d8c-f619-4b15-a22f-5b1c247913c0 |
+
+## The hand at a cabin door, open and gripping (2026-12-11)
+
+The user's NH ("the hand that collects the items at the door"): two edits of `door-hand.png` with `edit_image_pro_flash`
+(5 generations each, seed 1), used as `door-hand-open.png` and `door-hand-grip.png` (built 6 px tall by majority,
+`tools/build_things.py`; by box they were blobs), played by `world.handPulls` in `src/world/world.js`:
+
+| File | Job | |
+|---|---|---|
+| `../door-hand-open.png` | 649d4bf8-da4b-4b07-b09f-ce4a93d397cc | the hand open flat, fingers together, reaching |
+| `../door-hand-grip.png` | 0cd56010-e797-4376-b408-1010cb008291 | the fingers curled down over an edge; the generator's grey edge out of the fist taken out (`door-hand-take/grip-raw.png` as it came) |

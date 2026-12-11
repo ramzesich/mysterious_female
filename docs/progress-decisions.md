@@ -9040,6 +9040,84 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Tests: boot, region4, region5, region7, mishaps pass (35 scenarios); the rest not run. `tools/check_corridors.py`: his stretch ends 2 m from
   the balcony cabin's door and checkpoint at 159.6 m (closeness, kept). The people sheet is 7,600 px of 8,192.
 
+## 2026-12-11: deck 8 play-tested, its twelve findings (branch `fill-ship`)
+
+- **The user played deck 8 from end to end** (two new start places, `fwd8` on the forward terrace and `aft8` in the aft
+  hallway, `tools/build_ship_map.py`, `docs/start-links.md`; at 249.5 m she stood behind the stern's plating, so 244 m) and
+  sent twelve screenshots, closed one by one:
+  1. **The forward terrace's bowl** 2 px forward and 1 down, drawn in front of its table (`SEATS` option `over`; the
+     world's prop depth by `over`). Only this bowl: deck 11's green bowl on its patio table is placed the same way, offered.
+  2. **The towel-swan cart** at 29.3 m in the background (`-bg`, behind her): it serves nothing and she passes it.
+  3. **The pause screen's books:** its row counts books returned (the win screen's); no change ("it only shows when the
+     player actually returns a book").
+  4. **Her towel on the shower door's handle** generated (inpainted into the game's picture of the door, try 1 of 3, 15
+     generations; `assets/source/ship/cabin/towel-gen/`), 13 x 26, in the room's light (not washed again).
+  5. **The one-way doors** work as designed without `cards=all` (tested door by door, all five of deck 8); `cards=all` opens
+     every lock and so never props them. No change.
+  6. **Every room number as cabin 8206's:** the three delivery cabins' steel plates are 8206's brass number at its place
+     (`cabinNumber` in the ship scene).
+  7. **A tangerine at a floor tray** made its dishes climb into the air: offered every frame and armed again from 3 m off, it
+     rattled on and on, each rattle from where the last had left them. A tangerine sets a tray off once, a rattle starts from
+     where the dishes lie (`Trays`, all sixteen checked).
+  8. **The steward on his rounds** stood at his first door for good (the door he left stopped him again at once): fixed. The
+     user: "he's utterly broken. His color tone, his animations, door animations, everything" — **to be fixed properly next**.
+  9. **The vase's tray** generated (A, silver with upturned handles, of 6 tries, 30 generations; `assets/source/things/tray-vase/`):
+     21 px with 3 empty columns so the vase's glass stands in its middle; the vase on its top surface (`TRAY_LIP`).
+  10. **The cleaner (the steward polishing the rail)** with a load in her hands within 62 px: his start and out of her way (rule
+      21, ND with his own startle); she could not pass him with the vase. **And the hand-over at a cabin door** made again (NH,
+      then "Yes, all of them"): a generated hand open and gripping (`door-hand-open`, `door-hand-grip`, 6 px by majority, 10
+      generations) comes out of the door's gap, closes on the thing's end and pulls it in, everything cut out of sight column
+      by column at the far edge of the gap (the frame's inner edge from the gap's side, the leaf's edge from the frame's:
+      `handPulls`, `HANDOVER`); she steps to the gap's side first; the breakfast round's stewardess stops where her tray's end
+      comes to the gap. The deliveries, the breakfast round and the papers; the old hand-over (things shrunk and faded) is gone.
+  11. **A spill with a load** sends her nowhere and the load is fresh on its stand: as designed (NJ, kept).
+  12. **`?stay` off the stern** put her back in the air past the ship, again and again: it brings her back to the floor she last
+      stood on (`stoodAt`).
+- Tests: boot, deliveries, loads, mishaps, region5, region7 pass (the pillows' thank-you check waits for it now); the rest not run.
+
+## The steward on his rounds made again (2026-12-11, deck 8's play-test, item 8)
+
+- The user: "Carefully analyze the approved NPC's doing rounds between rooms (breakfast rounds) ... let's generate the steward and
+  their cart from scratch. The mechanic should be similar." Settled one question at a time: housekeeping (towels with a towel swan),
+  a burgundy waistcoat, a low cart she hops, run into with his towels they drop and she bounces (10f), a tangerine onto the stack and
+  in with it, cry as the stewardess (he stops), dash as the stewardess (spun), the three middle doors 167.6, 171.6, 175.6 m.
+- **Art** (`assets/source/people/rounds-raw/`, its README has every job): the steward NM (pro, the drill officer's style); the cart
+  NQ chosen "but the top shelf should be empty", then "bigger": NQ redrawn at 33 x 33 by `create_image_pro_flash` with itself as the
+  style (NZ); the towel stack inpainted on its top shelf, its swan "makes no sense" (an orange beak, black eyes) and replaced by the
+  game's approved `towel-swan` shrunk (outline drawn again) and lightened (OD, OG). His clips the stewardess's way: his stand beside
+  the game's own cart and stack edited into the grip, a PixMiniMax loop each, the generated cart and stack cut out (`cut.py`); his
+  walk his character's skeleton-v3 walk; push and carry at 9 a second (4.4 px a frame, 0.83 m/s); his carry 1 px lower ("Move his
+  carry ground level 1px down", in the game: a cell has no row under the floor's). 106 generations.
+- **Code:** the breakfast round's class takes a kit (`Breakfast.KIT`: cart, load, hands, handle, park, pace, its solid boxes) and the
+  steward is the same round with his own (`Rounds` in `src/world/movers.js`; the old `Rounds` in `src/world/outside.js` and its block
+  across the hallway gone; `ROUNDS` in `tools/population.py` the breakfast's form). His own: the stack on the cart's top while he
+  wheels it; at the last door he walks round the cart (the round had him jump 41 px); the towels flop softly; the cart's trip measured
+  by its own box (the trolley's width had held her at his cart's side with no trip).
+- **The user's play:** a tangerine "stays in the air" with the stack in his hands or dropped: one on a dropped stack falls with it and
+  rolls free, pickable (the user's way); none is caught with no stack to lay it on; one come down on the bare top shelf rides the cart
+  onto the fresh stack. "He should obscure the cart" (seen once, not again): the dropped stack lay over him as he walked back; behind
+  him once it lands. Bumped from behind he turned round in his push pose, arms out at nothing: he stands; "Is the breakfast lady behaving
+  in the same way?" yes: the same fix for her ("Approved").
+- `?at=rounds8` (`docs/start-links.md`). Tests: region7 (his six checks and the dropped tangerine), deck4, mishaps.breakfast, boot pass;
+  the rest not run. Letters used: NM to OG; next free OH.
+
+## The steward on his rounds with a load; the wet-floor signs in the background (2026-12-11)
+
+- **"I cannot pass the steward that we worked on, when I carry the flowers":** with a load her hop peaks at about 24 px, his cart's
+  shelves are 28 px (51 with the stack), and her dash is not hers with a load; walked into, he spills it. The user's answer, "Both",
+  as the paper rounds' stewards (`docs/people-rules.md` 21): a load within 62 px of him or his cart, or her "Excuse me!" (from further,
+  for the cry's startle), and he stops and stands aside: his back to us with his hands free, still with a stack in them; washed
+  (`blocking` false); he and his cart passable (`open` on the round's solids, asked by the world's collider), no bump, no trip; on
+  again once she is past. Her cry with her hands free still only stops him. The breakfast stewardess is unchanged. Walked from
+  `hall8` with real keys as a player: out and back through the lobby door (the vase shows only then), the vase, hops over the cart at
+  186 m and the ice bucket's trays at 178 m (both clear with a load), past him at 168 m with the vase.
+- `region7` gained the checks (past him wheeling, past him carrying, the "Excuse me!" at 130 px). They moved the clock, and the drill's
+  check met the walkway's eager gull (20): its second run starts 36 px from it, and whether it had dived just before was luck. The
+  drill's check sends the two walkway gulls away meanwhile.
+- **"Put this sign in the background, as it is freely passable"** (deck 8's wet-floor sign at 146.2 m), then "Yes" to the rest: every
+  wet-floor sign is `wet-floor-sign-bg` and `back`, as deck 11's by the showers was (decks 5, 8, 9 twice, 10). "All approved".
+- **Deck 8 approved and closed** (the user: "Deck 8 is approved and closed"). Not merged; next, deck 9 or a merge on the user's word.
+
 ## 2026-12-11: the sea's surface a frame behind the camera (the Refinement session)
 
 - **Asked:** "When I jump overboard, before the splash into the water, there's a glitch with the water layering. Also,

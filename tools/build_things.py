@@ -71,6 +71,9 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
          # out; the heart her cry shows. (`icon-mute`, the quiet place's sign, is kept at its size.)
          "flag-se": 13, "flag-fi": 13, "flag-ee": 13, "flag-dk": 13,
          "wall-shelf": 5, "knit-basket": 9, "door-hand": 4, "icon-heart": 14,
+         # (The vase's hand-over: the same hand open and gripping, edits of it, shrunk by majority to 6: the user's NH,
+         # 2026-12-11, `tries/README.md`; by box they were blobs.)
+         "door-hand-open": 6, "door-hand-grip": 6,
          # (The laundry cart is kept at its size: its rows cut, not shrunk, and its rim mended. The
          # feather toy was its close-up shrunk from 2026-11-19, the purple-handled one before it
          # `tries/feather-toy-purple.png`; since 2026-12-02 his own, laid on its shelf by
@@ -138,7 +141,8 @@ CROP = {}
 # averaged with its dark outline came out dull (the Ukrainian flag had too, in the game since
 # step 4): the four other desk flags and hers (the art rule looked back over, 2026-11-17).
 BY_MAJORITY = {"flag-se", "flag-fi", "flag-ee", "flag-dk", "wool",
-               "massage-gun", "plant-pot", "rc-car", "massage-pad", "tennis-ball", "grip-socks", "pills-bottle", "owl-toy", "lamp-round", "lamp-oval"}
+               "massage-gun", "plant-pot", "rc-car", "massage-pad", "tennis-ball", "grip-socks", "pills-bottle", "owl-toy", "lamp-round", "lamp-oval",
+               "door-hand-open", "door-hand-grip"}
 # Shrunk keeping a thin white line that reads it, then outlined: the tennis ball's seam (by majority
 # it was lost, a plain yellow dot; the user: "has to look like a tennis ball", and chose an olive
 # outline, 2026-11-17). name -> the outline's colour.
@@ -190,6 +194,7 @@ OWN_COLOURS |= {"towel-basket", "returned-books", "library-stool", "binoculars-s
 # 2026-12-02, assets/source/things/tries/deck6/shop_rack_cut.py.)
 OWN_COLOURS |= {"shop-rack", "shop-rack-clothes"}
 OWN_COLOURS |= {"desk-bell", "desk-bell-down", "eye-chart", "med-scale", "pills-strip"}     # (the Medical Center's desk bell, up and struck, its eye chart, tools/draw_eye_chart.py, its scale, its strip of tablets, 2026-12-07)
+OWN_COLOURS |= {"housekeeping-cart", "towel-stack-swan"}     # (the steward on his rounds made again, his cart NZ and its towel stack OG, the user, 2026-12-11: assets/source/people/rounds-raw/)
 OWN_COLOURS |= {"auction-cart"}     # (the way home's block 3, deck 8's evening art auction, the user's choice of three, 2026-12-03)
 # Pictures kept on their whole canvas, not trimmed to what is drawn: the half of a thing drawn behind her that must stand
 # where its front half stands (the fort's tunnel openings' dark, `pillow-fort-back`, and the fort itself, cut to one box: 2026-11-27).

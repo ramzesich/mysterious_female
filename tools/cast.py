@@ -273,7 +273,13 @@ CAST = {
     "swing_sunhat": ("6c095fb3-7011-47af-81b7-6264d43e6a12", {"idle": 4}, {}),
     "swing_ring": ("659ad453-9baa-4b17-9fd1-6e9fbbfad3f8", {"idle": 4}, {"scale": 0.8}),
     "swing_suit": ("c7651c6c-5c1d-46ed-9efa-74678b21a45b", {"idle": 4}, {}),
-    "steward_rounds": ("a36e1cc2-cfb0-4200-abee-a448648fd052", {"push": 8}, {}),
+    # The steward on his rounds, made again (the user, 2026-12-11: "generate the steward and their cart from scratch",
+    # NM; his old character a36e1cc2-cfb0-4200-abee-a448648fd052): his `push` and `carry` cut out of PixMiniMax loops
+    # made with the game's own cart and towel stack in their start pictures (assets/source/people/rounds-raw/cut.py),
+    # his `walk` his character's skeleton-v3 walk. At 9 a second the planted foot of `push` and `carry` (4.4 px a frame)
+    # keeps pace with his 0.83 m/s. (His carry is drawn 1 px lower by the game, `Rounds` in src/world/movers.js: the user,
+    # "Move his carry ground level 1px down"; a cell has no row under the floor's for it.)
+    "steward_rounds": ("4d7b9542-ec1f-41ba-8bb5-445bb71f885e", {"push": 9, "carry": 9, "walk": 8}, {}),
     "balcony_guest": ("6771ef05-487c-4392-bafa-95fa964dc005", {"idle": 4, "wave": 8, "walk": 8, "thanks": 7}, {}),
     "drill_winch": ("a9ac5ab7-cc28-4b90-94c8-a922be66a20d", {"crank": 8}, {}),
     "drill_officer": ("3ed991ae-cf74-4ce1-a636-8549344290a6", {"idle": 4}, {}),
