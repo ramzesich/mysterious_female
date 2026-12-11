@@ -2728,10 +2728,15 @@ def scenario_region1(b):
     b.teleport(person(b, "haz_waiter")["x"] + 50, D5)
     b.hold("left", 0.9)
     ok &= check(carrying(b) == "lunch", "and she passes him with the tray")
-    # The glimpse at the forward stairs; the rival shakes his head at his rope.
+    # The glimpse at the forward stairs; the rival shakes his head at his rope. From aft not through the lobby's door:
+    # once she is through it (the user's A, 2026-12-11).
     go(b, 5, 84)
-    b.hold("left", 0.6)
-    ok &= check("glimpse1" in flags(b), "a glimpse: his tail up the forward stairs", flags(b))
+    hold_until(b, "left", lambda s: s["x"] <= 4432, timeout=3)
+    ok &= check("glimpse1" not in flags(b), "from aft, not through the lobby's shut door", (b.state()["x"], flags(b)))
+    b.tap("e")
+    wait(0.6)
+    hold_until(b, "left", lambda s: "glimpse1" in flags(b) or s["x"] < 4380, timeout=3)
+    ok &= check("glimpse1" in flags(b), "a glimpse: his tail up the forward stairs, once she is through the door", flags(b))
     s = climb(b, "stairs-forward-5-6", 0.5)
     ok &= check(s["y"] == D5 and person(b, "riv_rope")["state"] == "acting", "the security officer shakes his head at his rope",
                 person(b, "riv_rope"))

@@ -9058,3 +9058,18 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   changed.
 - Tests: boot, intro, overboard, finale, region6.lookout pass; the other views compared with the approved shots of
   2026-12-10 (the same but the outside view's sea 1 px higher, on the waterline). The rest not run.
+
+## 2026-12-11: Bumbot's glimpses looked at, the stairs' seen from aft (the Refinement session)
+
+- **Asked:** "Show me all glimpses of Bumbot (not the near-catches) on the screenshots and gifs." Recorded in the
+  running game: his tail up the forward stairs (deck 5 to 6), the glass lift (deck 6), the balcony cabin's balcony
+  (deck 9). The horn is a scene of its own now; the porthole's was taken out (D9, 2026-12-02).
+- **Found:** from aft the stairs' glimpse was never seen. It fired 5.5 m from the flight's foot, where she stood behind
+  the lobby's shut door (`part-door-5-82`, 3 m aft of the foot); the foot was at the screen's left edge and he ran up
+  the flight off it. From forward he runs up toward her, into her view.
+- **Built (the user's A of two mock-ups):** from the foot's side, not through a wall's door: he waits until she is
+  through it (about 0.3 m past it; he is seen on the flight's lower half). The other side as it was (5.5 m). B, once
+  the whole flight is in her view (past the officer, at the foot), was not taken. **"Commit, merge to main, and
+  push."**
+- Tests: region1 (its walk now opens the door: with the tray she is slower and is walked to it) passes, with its
+  cases; the rest not run. The start link: `?play&at=atrium-floor&did=bb1`, walk forward, E at the door.
