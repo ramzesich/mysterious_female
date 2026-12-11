@@ -9168,3 +9168,24 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - Tests: boot, trunk, ladder, highlight, deck4, pocket, region2 pass. `ladder`'s "walks off the ladder top" failed once
   under six browsers: its 0.4 s walk ended at the funnel stairway's foot (14 px on) and a frame or two more took her up
   its steps. It walks until she is 10 px past the ladder now; it passed three times after. The rest not run.
+
+## 2026-12-11: deck 9's fill begun; row 51, the room-service round (part 11, the third round)
+
+- **Deck 9's items gathered** (the user: "Let's gather all items to fill on deck 9 and start doing them, one by one"), from
+  `docs/plan-the-rest.md` §7f: 51 the room-service round, 63 the kid in a cape, T the balcony tangerine, 79 the gull and the
+  occupied balcony, 73 the lady on the scooter, the man with the deck plan, the officer on his round, P the officers' corridor.
+  Shown on screenshots and one strip (`docs/part-11-round-3/deck9/deck9-items.png`, `spot.py`, `strip.py`). The atrium's two
+  (73, the deck-plan man) stand where the Refinement session's atrium staircase remake (two glass lifts, the stairs above deck 6
+  gone; nothing built yet) will change the place: to be checked against it first.
+- **Row 51 built as planned:** deck 5's stewardess and trolley placed again on deck 9's corridor, as she is (`haz_breakfast_9`,
+  doors 123.6 and 127.6 m; two, not three, clear of the darting vacuum). No new art. Her answers to the cry, the dash and a tangerine
+  are deck 5's: no question asked of a reused NPC (the user: "If the assumption is that we're taking the same NPC as they are
+  and placing it on the deck 9, then how did the dash question come up?"). Start place `service9` (119.5 m).
+- Measured: the round 122.1 to 127.2 m (the trolley 122.65 to 126.65); both doors served, the hand at each; a hit sends her to the
+  trunk's lamp at 118.2 m; the dash through her six times in six (as on deck 5); a hop is a matter of timing, as on deck 5. The
+  corridor's first gap 25.8 m to 13.1. `check_corridors` nothing new, `check_layers` 8 to 10 nothing seen through.
+- `check_overlaps`: deck 8's housekeeping cart under its towel stack allowed (the stack lies on its top shelf; the user: "Yes").
+  The two balcony-washing overlaps (deck 8 135.2 m, deck 10 223.5 m) still listed, older, not fixed.
+- **"Approved."** Tests: `region4.service` (new: the doors, a tray served, a fright and back at the lamp, the dash through in three
+  states); `region4`'s towel check holds the round still (it set the stack up from 127 m, now inside the round), `region4` and
+  `boot` pass. The rest not run.

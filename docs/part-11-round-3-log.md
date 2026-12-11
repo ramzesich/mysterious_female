@@ -3111,3 +3111,17 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   aside for a load within 62 px and at her "Excuse me!", washed, he and his cart passable ("Both"). Every wet-floor sign put in the
   background, washed and behind her ("as it is freely passable"). "All approved".
 - **Deck 8 approved and closed** (the user, 2026-12-11: "Deck 8 is approved and closed").
+
+## Deck 9 (2026-12-11)
+
+- **The items, gathered** (the user: "Let's gather all items to fill on deck 9 and start doing them, one by one"), in the order
+  she meets them: (1) 51 the room-service round, 121.9-128.6 m; (2) 63 the kid in a cape, 233.5-241.5 m; (3) T the tangerine on the
+  first balcony, 65.5-68.1 m; (4) 79 a gull on the rail (86 m) and an occupied balcony (107 m), each to be set against the
+  partitions; (5) 73 the lady on the scooter, 83-91 m; (6) the man with the deck plan, 104.7 m (background now); (7) the officer on
+  his round, 54-70 m (background now); (8) P, 30-54 m, the user's to fill. Left as they are by the plan: 105-121 m, 189-208 m and
+  the forward end. Their places: `docs/part-11-round-3/deck9/` (`s51-*`, `s63-*`, `sT-1`, `s79-*`, `satr-*`, `sbow-*`, and the
+  one strip the user asked for, `deck9-items.png`). (5) and (6) stand where the atrium staircase remake (the Refinement session,
+  not built) changes the place: check against it first.
+- **(1) Row 51 BUILT and APPROVED** ("Ok, let's do it"; "Approved"): `haz_breakfast_9`, deck 5's round as it is, no new art,
+  no dash question (the user: a reused NPC keeps her reactions). The round's measures and the tests: `docs/progress-decisions.md`,
+  2026-12-11. Probes: `r51_probe.py`, `r51_play.py`, `r51_pass.py` in `docs/part-11-round-3/deck9/`. Next: (2), row 63.

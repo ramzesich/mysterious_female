@@ -5327,6 +5327,9 @@ def scenario_region4(b):
     # (The vacuum is kept in its doorway for this: beside the stack she is within its reach.)
     wait_js(b, f"{vac}.state === 'in'", 6)
     js(b, f"{vac}.update = () => {{}}")
+    # (And the room-service round held where it is, row 51 since 2026-12-11: the stack is set up again from 127 m, inside
+    # its stretch.)
+    js(b, f"{mover('haz_breakfast_9')}.update = () => {{}}")
     b.teleport(sx - 700, D9)
     restack(b, stk)
     b.teleport(sx - 160, D9)
@@ -5661,6 +5664,58 @@ def enter_region8(b):
     b.teleport(exact_x(216.6), floor_y(12))
     wait(0.4)
     b.eval("window.__ship.lockedUntil = 0; window.__ship.alert.setVisible(false)")
+
+
+def scenario_region4__service(b):
+    """Deck 9's room-service round (part 11, §7f row 51, the user, 2026-12-11: deck 5's stewardess and trolley placed again,
+    her doors 123.6 and 127.6 m): a tray taken in at a door and on to the other; walked into, a fright, and back at the
+    trunk's lamp she arrives by; in her dash she is through the stewardess and the trolley."""
+    S = "window.__ship"
+    B = f"{S}.world.movers.find(m => m.def?.id === 'haz_breakfast_9')"
+    D9 = floor_y(9)
+    b.open("?reset&play&at=service9")
+    wait(0.6)
+    # (In play she passes the trunk's lamp as she arrives, 118 m.)
+    b.eval(f"{S}.reachCheckpoint('cp_9_arrive')")
+    doors = b.eval(f"{B}.doors().map(x => Math.round((x - {exact_x(0)}) / 4.8) / 10)")
+    ok = check(doors == [123.6, 127.6], "deck 9's round: her two doors", doors)
+    b.wait_for(f"{B}.state === 'serving'", timeout=30)
+    served = b.eval(f"{B}.i")
+    b.wait_for(f"{B}.state === 'push' && {B}.i !== {served}", timeout=30)
+    ok &= check(True, "a tray taken in at a door, the trolley wheeled on to the other")
+    # Walked into from forward, the round held: a fright, and back by the trunk.
+    b.eval(f"{B}.until = {S}.time.now + 60000")
+    b.teleport(b.eval(f"Math.min({B}.x, {B}.cartX)") - 60, D9)
+    wait(0.3)
+    s = hold_until(b, "right", lambda st: st["mode"] != "play", timeout=3)
+    ok &= check(s["mode"] == "scripted" and b.eval(f"{S}.lastMishap?.id") in ("10a", "10b", "10c", "10d", "10e", "10f"),
+                "walked into: a fright", (s["mode"], b.eval(f"{S}.lastMishap?.id")))
+    b.wait_for(f"{S}.mode === 'play'", timeout=10)
+    wait(2.5)
+    m = her(b)["m"]
+    ok &= check(117 <= m <= 120, "back at the trunk's lamp, 118 m", m)
+    b.eval(f"{B}.until = 0")
+    # Her dash: through her and her trolley, whatever the round is doing.
+    b.eval(f"{S}.save.verbs.push('dash')")
+    for k in range(3):
+        b.eval(f"{S}.save.tangerines = 5; {S}.lastMishap = null")
+        b.teleport(exact_x(119.5), D9)
+        wait(0.4 + 1.1 * k)
+        b.key("right", True)
+        dashed, end = False, now() + 6
+        while now() < end:
+            wait(1 / 30)
+            s = her(b)
+            if not dashed and 0 < b.eval(f"Math.min({B}.x, {B}.cartX)") - s["x"] < 70:
+                b.tap("d")
+                dashed = True
+            if s["hit"] or s["m"] > 130:
+                break
+        b.key("right", False)
+        ok &= check(dashed and not s["hit"] and s["m"] > 130, f"her dash through the round ({b.eval(f'{B}.state')})",
+                    (dashed, s["hit"], s["m"]))
+        b.wait_for(f"{S}.mode === 'play'", timeout=10)
+    return ok
 
 
 def scenario_region4__wind(b):

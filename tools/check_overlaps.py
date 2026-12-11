@@ -35,6 +35,7 @@ ALLOWED = [
     ("pool-hut", "door-crew"),              # the pool attendant's hut: the door is the hut's own
     ("deco-lamp", "cocktail-table"), ("deco-lamp", "magnums-sitters"),   # Magnum's lamps stand on their tables (row 32, the user's place), by the sitters' canvases
     ("stage-back", "stage-lamp"),           # near-catch 3's lantern hangs over the stage's picture (the user, 2026-12-06: "Yes, add")
+    ("housekeeping-cart", "towel-stack"),   # deck 8's steward on his rounds: his towel stack lies on his cart's top shelf (the user, 2026-12-11: "Yes")
     # Housekeeping's carts and delivered luggage stand at cabin doors: what they are for.
     ("service-cart", "door-cabin"), ("towel-trolley", "door-cabin"), ("suitcases", "door-cabin"),
     # Deck 11's midship lobby has the 10-11 flight's sign and the 11-12 flight's: the first is gone

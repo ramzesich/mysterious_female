@@ -1817,7 +1817,10 @@ SKIMMERS = {"haz_papers_5": (5, 26.0, 42.0, 0.7, "paperboy", {"dy": -1}),       
 # door with a tray from her room-service trolley: id: (deck, the doors' m, who).
 # (Doors where none is drawn, beside a lift's or a crew door, are passed over in the game.)
 # (An optional dict of options last: `dy`, 1 px down since 2026-12-03 as deck 5's standing people.)
-BREAKFASTS = {"haz_breakfast_5": (5, [44.9, 48.9, 52.9], "roomservice", {"dy": -1})}      # (48.9: a lift's door, passed over)
+BREAKFASTS = {"haz_breakfast_5": (5, [44.9, 48.9, 52.9], "roomservice", {"dy": -1}),      # (48.9: a lift's door, passed over)
+              # (Part 11, §7f row 51: deck 5's round placed again on deck 9's corridor, as she is (the user, 2026-12-11: "Ok,
+              # let's do it"). Two doors, not three: at 131.6 m she would be within the darting vacuum's ride (135.8 m).)
+              "haz_breakfast_9": (9, [123.6, 127.6], "roomservice")}
 # The climb on deck 4 (the feather on its shelf: ITEMS `keep_feather`): a laundry cart, a shelf
 # on the wall under the ceiling. Each: (m, atlas piece or "shelf", px up its top).
 # (The laundry cart is its own generated picture: the linen room's, drawn in code, had stood in for
