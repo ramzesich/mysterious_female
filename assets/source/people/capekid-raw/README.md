@@ -15,5 +15,5 @@ generations each) the user took **A**, `954c80c5-fdb6-476e-a948-1f7ae66cd35a` (`
 | `raw/bite1/` | the bite, from the holding pose back to it (people-rules B; `bite2` not taken) |
 | `raw/spin2/`, `raw/spin2-clean/` | her dash: spun round, his towel flaring, into the hero pose (pinned to it; `spin1` drew blue rings); its motion arcs taken out by `clean_spin3.py` (their colours and length, his ankles from the rows above, `ankles.py`), then the largest connected part |
 
-Every job's id: `jobs.txt`. `export.py` writes `assets/source/people/capekid/` (`stand` his side view, `front`, `back` the
+Every job's id: `raw/jobs.txt` (the spin's cleaning scripts beside it). `export.py` writes `assets/source/people/capekid/` (`stand` his side view, `front`, `back` the
 listening pose; `walk`, `listen`, `bite`, `spin`). 53 generations in all.
