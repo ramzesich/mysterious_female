@@ -4,7 +4,7 @@
 // towel stack, the sprinkler, the door that flies open, the "Do Not Disturb" door. Pictures:
 // assets/sprites/things (tools/build_things.py).
 
-import { PLAYER, CRY, GAGS, VIEW, POPCORN, BALLOONS, PAINTING, MOP } from '../config.js';
+import { PLAYER, CRY, GAGS, VIEW, POPCORN, BALLOONS, PAINTING, MOP, HANDOVER } from '../config.js';
 import { sfx } from '../sfx.js';
 
 const M = 48;
@@ -2121,11 +2121,11 @@ export class Skimmer {
         };
     }
 
-    // A paper at its door taken in (`world.handTakes`).
+    // A paper at its door taken in (`world.handPulls`: a hand pulls it in under the door, the user's NH, 2026-12-11).
     takeIn(q) {
         const s = this.scene, d = this.def;
         if (q.gone) return;
-        this.world.handTakes(q.door, d.y, [q.img], d.y - 2, null, { ajar: true });
+        this.world.handPulls(q.door, d.y, [q.img]);
         q.taking = true;
         s.time.delayedCall(560, () => { this.papers = this.papers.filter(o => o !== q); });
     }
@@ -2226,7 +2226,12 @@ export class Breakfast {
                     sfx.at(this.cartX, d.y).take();
                 }
             } else if (this.state === 'carry') {
-                moving = this.walkTo(door - this.dir * 14, speed, dt);
+                // (Where her tray's end comes to the door's gap, the hand pulling it away from her: coming from aft, the tray's
+                // forward end at the frame's inner edge; from forward, all of it short of the gap. `world.handPulls`, the
+                // user's NH, 2026-12-11; she had stood 14 px short of the door either way, and from forward the tray was
+                // pulled back toward her.)
+                const reach = TRAY_HANDS[0][0] + this.tray.width / 2, gap = door - HANDOVER.frame;
+                moving = this.walkTo(this.dir < 0 ? gap + reach : gap - 1 - reach, speed, dt);
                 if (!moving) this.serve(door);
             } else if (this.state === 'return') {
                 moving = this.walkTo(this.cartX - this.dir * HANDLE, speed, dt);
@@ -2307,21 +2312,22 @@ export class Breakfast {
         s.time.delayedCall(550, () => {
             // (Knocked out of her hands while she knocked: nothing to hand over.)
             if (this.state !== 'serving' || !this.holding) return;
-            // (The tray handed over: a copy, taken from her hands where they hold it (`shrink`: slid
-            // to the door it crossed her), her hands held out until it is gone, `giving`.)
+            // (The tray handed over: a copy, taken from her hands where they hold it, her hands held out until it is gone,
+            // `giving`.)
             const given = this.world.image(this.tray.x, this.tray.y, 'thing:breakfast-tray').setOrigin(0.5, 1)
                 .setFlipX(this.tray.flipX).setDepth(this.tray.depth);
             this.world.add([given]);
             const fruit = this.fruit;
             this.fruit = null;
             this.giving = true;
-            this.world.handTakes(door, d.y, [given, fruit].filter(Boolean), this.tray.y - 1, () => {
+            // (A hand pulls it in by its end, past the door frame: `world.handPulls`, the user's NH, 2026-12-11.)
+            this.world.handPulls(door, d.y, [given, fruit].filter(Boolean), () => {
                 this.state = 'return';
                 this.until = s.time.now + 300;
-            }, { shrink: true, ajar: true, took: () => {
+            }, () => {
                 this.holding = false;
                 this.giving = false;
-            } });
+            });
         });
     }
 

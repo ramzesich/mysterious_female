@@ -1166,6 +1166,10 @@ def build_objects():
     add(point("swing8", "place", exact_x(131.0), floor_y(8), [prop("route", "inside")]))
     # (Row 62's flamingo dad, 153.2 to 157.3 m, his door 155.6 m: 2.8 m forward of his stretch, clear of the sprinkler at 148 m.)
     add(point("flamingo8", "place", exact_x(150.4), floor_y(8), [prop("route", "inside")]))
+    # (Deck 8's two ends, for playing the deck through: inside, by the forward terrace's wall at 21.4 m and by the aft
+    # hallway, 7 m forward of the aft terrace (at 249.5 m she stood behind the stern plating).)
+    add(point("fwd8", "place", exact_x(23.0), floor_y(8), [prop("route", "inside")]))
+    add(point("aft8", "place", exact_x(244.0), floor_y(8), [prop("route", "inside")]))
     # Deck 7, the Art Gallery's doorway: the painting carried to and fro aft of it (part 11's item 10).
     add(point("gallery7", "place", exact_x(131.0), floor_y(7), [prop("route", "inside")]))
     # (§4 2.1, 2026-11-19: a start by each thing to find that had none near it, for the user to judge

@@ -77,7 +77,7 @@ SHOWER = (6, 44, 40, FLOOR - 5)
 BAND = 33
 FROST, FROST_TOP = 232, 115
 HANDLE = (26, 34)        # the handle bar's top, in the door's piece; the towel hangs over it
-TOWEL = (22, 35)
+TOWEL = (19, 33)         # (the generated towel's top-left, 2026-12-11; the drawn one's was (22, 35))
 
 
 def shower_size():
@@ -131,31 +131,19 @@ def shower_glass(alpha=255, slide=0, clear=None):
 
 
 def towel():
-    """Her towel hung over the door's handle (the user, 2026-11-08): white, folded over the bar,
-    its two ends hanging, the back one a little longer, its folds shaded. Its top-left corner goes
-    at TOWEL in the door's piece."""
-    im = Image.new("RGBA", (9, 19), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rectangle([1, 2, 7, 17], fill=WHITE)                         # the front end
-    d.rectangle([2, 0, 6, 1], fill=WHITE)                          # the fold over the bar
-    d.rectangle([1, 1, 7, 1], fill=WHITE)
-    d.rectangle([7, 3, 8, 18], fill="#e3eeea")                     # the back end, longer, in shade
-    for x in (3, 5):                                               # folds
-        d.line([(x, 4), (x, 16)], fill=PALE)
-    d.line([(1, 17), (7, 17)], fill=PALE)                          # its hem
-    d.line([(1, 2), (1, 17)], fill=GREY)
-    d.line([(8, 3), (8, 18)], fill=GREY)
-    d.line([(2, 0), (6, 0)], fill=GREY)
-    return im
+    """Her towel hung over the door's handle (the user, 2026-11-08): generated in the game's own picture of the door
+    (the user's try 1, 2026-12-11: `assets/source/ship/cabin/towel-gen/`, its README), white, folded over the bar, its
+    back end in shade, a pale blue stripe by its hem; in the room's light already. Its top-left goes at TOWEL in the
+    door's piece."""
+    return Image.open(SOURCE / "towel-gen" / "towel.png").convert("RGBA")
 
 
 def shower_pieces():
     """The scene's pieces: the stall's inside and the towel washed like the room, the door itself
     (its glass, slid open or seen through) in its full colours, as in the room."""
     inside = shower_inside()
-    hung = towel()
-    for piece in (inside, hung):
-        wash(piece, 0, piece.height)
+    hung = towel()                          # (generated in the room's light: not washed again)
+    wash(inside, 0, inside.height)
     opened = inside.copy()
     opened.alpha_composite(shower_glass(slide=18))
     glass = shower_glass(FROST, clear=FROST_TOP)

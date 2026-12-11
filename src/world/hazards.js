@@ -1142,6 +1142,10 @@ export class Trays {
     offered(t) {
         const s = this.scene, d = this.def;
         if (this.gone || !this.armed || this.scattered || t.route !== 'inside' || t.img.x < d.x0 || t.img.x > d.x1 || Math.abs(t.img.y + 3 - d.y) > 10) return false;
+        // (Once for each tangerine: one lying in it is offered every frame, and from 3 m off it is armed again each frame,
+        // so it rattled on and on and its dishes climbed into the air, the user's play, 2026-12-11.)
+        if ((this.heard ??= new WeakSet()).has(t)) return false;
+        this.heard.add(t);
         this.armed = false;
         sfx.at(t.img.x, d.y).crash();
         this.rattle();
@@ -1180,9 +1184,14 @@ export class Trays {
         s.loose.throw(x, y - 4, -dir * 70, -110, true, t.id);
     }
 
-    // (The dishes jump on it.)
+    // (The dishes jump on it, each from where it lies on the tray: a rattle begun over another's bounce never lifts them.)
     rattle() {
-        this.trays.forEach(t => t.dishes.forEach((img, i) => this.scene.tweens.add({ targets: img, y: img.y - 2 - i, duration: 80, yoyo: true, repeat: 2 })));
+        this.trays.forEach(t => t.dishes.forEach((img, i) => {
+            if (this.scattered) return;
+            this.scene.tweens.killTweensOf(img);
+            img.y = img.getData('y');
+            this.scene.tweens.add({ targets: img, y: img.y - 2 - i, duration: 80, yoyo: true, repeat: 2 });
+        }));
     }
 
     // Everything back where it lay (once she has gone).

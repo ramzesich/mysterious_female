@@ -252,7 +252,8 @@ TANGERINES = {
 # bowl, never on bare furniture, balanced on a thing, in the air or behind someone). `SEAT_SPOTS`: where in each piece's
 # picture a tangerine lies, (px from the piece's middle, px over its foot), one per tangerine of the spot, measured on the
 # approved mock-ups (`assets/source/things/tangerine-seats/`). `SEATS`: id: (piece, m, px along from that metre, px up the
-# piece stands, whether the world puts the piece there). A tangerine's own `on` and metre are then the seat's.
+# piece stands, whether the world puts the piece there, and options: `over`, the piece drawn in front of the prop it
+# stands on). A tangerine's own `on` and metre are then the seat's.
 SEAT_SPOTS = {
     "roomtray-dome": [(8, 19)],            # (at the tray's free end, 2 px into its top: the user)
     "roomtray-cup": [(8, 18)],
@@ -266,7 +267,8 @@ SEATS = {
     # (`tan_4_30`, `tan_8_aft`: 14 px aft, clear of the corridor's extinguisher.)
     "tan_4_30": ("roomtray-dome", 31.2, 14, 0, True),
     # (P5, §7f: from the corridor at 49.3 m to the forward terrace, in a green bowl on a patio table by its door.)
-    "tan_8_fwd": ("fruit-bowl-green", 23.4, 2, 24, True),
+    # (2 px forward and 1 down, the bowl drawn in front of its table: the user, 2026-12-11.)
+    "tan_8_fwd": ("fruit-bowl-green", 23.4, 0, 23, True, dict(over=True)),
     "tan_8_aft": ("roomtray-dome", 246, 14, 0, True),
     "tan_9_luggage": ("roomtray-cup", 181.5, 0, 0, True),
     "tan_10_mid": ("roomtray-dome", 182, 0, 0, True),
@@ -828,8 +830,10 @@ PROPS = {
     "prop_towels_monkey": (10, 105.6, "thing:towel-monkey", 0, dict(until="region:6")),
     # Region 5. A steward's cart with a towel swan on it. (The shaft's way out is the shaft's own; Bumbot's dusty paw
     # prints from under it to the lobby's door were dropped, 2026-11-24, the user: "Let's drop the prints entirely".)
-    "prop_swan_cart": (8, 29.3, "towel-trolley", 0, {}),
-    "prop_swan_cart_swan": (8, 29.3, "towel-swan", 28, {}),
+    # (In the background, washed as the corridor's props, behind her: it serves nothing and she passes it; the user,
+    # 2026-12-11.)
+    "prop_swan_cart": (8, 29.3, "towel-trolley-bg", 0, dict(back=True)),
+    "prop_swan_cart_swan": (8, 29.3, "towel-swan-bg", 28, dict(back=True)),
     # (The shaft's own pictures since its remake, 2026-11-23: the cover of its mouth again, tools/build_shaft.py; shut it
     # lies in the ceiling over the way out, open it hangs from its hinge beside the opening.)
     # (The shaft's way out, the hatch in deck 8's ceiling shut and then hanging open, is the shaft's own since 2026-11-24:
@@ -1025,7 +1029,8 @@ SOURCES = {
                      ("sign:card:9245", 24)], None, "flag:dlv_pillows"),
 }
 # The deliveries' cabins (plan-the-rest §5 3.2): id: (deck, m of its door, what she brings, the flag once delivered, the
-# book it pays or None, its number, px up to the number's plate on the door). The number is the corridor's own count
+# book it pays or None, its number, px up to the number's plate on the door: unused since 2026-12-11, the number is cabin
+# 8206's brass one at its place, `cabinNumber` in the ship scene). The number is the corridor's own count
 # (`cabins-8-360`: 8214 at its first door, 111.6 m).
 DELIVERIES = {"dlv_vase": (8, 115.6, "vase", "dlv_vase", 12, "8215", 48),
               # (`cabins-10-360`: 10211 at its first door, 111.2 m.)

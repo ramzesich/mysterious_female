@@ -9039,3 +9039,38 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   (an eased glide "looks like she's hovering": taken back). **"Approved."**
 - Tests: boot, region4, region5, region7, mishaps pass (35 scenarios); the rest not run. `tools/check_corridors.py`: his stretch ends 2 m from
   the balcony cabin's door and checkpoint at 159.6 m (closeness, kept). The people sheet is 7,600 px of 8,192.
+
+## 2026-12-11: deck 8 play-tested, its twelve findings (branch `fill-ship`)
+
+- **The user played deck 8 from end to end** (two new start places, `fwd8` on the forward terrace and `aft8` in the aft
+  hallway, `tools/build_ship_map.py`, `docs/start-links.md`; at 249.5 m she stood behind the stern's plating, so 244 m) and
+  sent twelve screenshots, closed one by one:
+  1. **The forward terrace's bowl** 2 px forward and 1 down, drawn in front of its table (`SEATS` option `over`; the
+     world's prop depth by `over`). Only this bowl: deck 11's green bowl on its patio table is placed the same way, offered.
+  2. **The towel-swan cart** at 29.3 m in the background (`-bg`, behind her): it serves nothing and she passes it.
+  3. **The pause screen's books:** its row counts books returned (the win screen's); no change ("it only shows when the
+     player actually returns a book").
+  4. **Her towel on the shower door's handle** generated (inpainted into the game's picture of the door, try 1 of 3, 15
+     generations; `assets/source/ship/cabin/towel-gen/`), 13 x 26, in the room's light (not washed again).
+  5. **The one-way doors** work as designed without `cards=all` (tested door by door, all five of deck 8); `cards=all` opens
+     every lock and so never props them. No change.
+  6. **Every room number as cabin 8206's:** the three delivery cabins' steel plates are 8206's brass number at its place
+     (`cabinNumber` in the ship scene).
+  7. **A tangerine at a floor tray** made its dishes climb into the air: offered every frame and armed again from 3 m off, it
+     rattled on and on, each rattle from where the last had left them. A tangerine sets a tray off once, a rattle starts from
+     where the dishes lie (`Trays`, all sixteen checked).
+  8. **The steward on his rounds** stood at his first door for good (the door he left stopped him again at once): fixed. The
+     user: "he's utterly broken. His color tone, his animations, door animations, everything" — **to be fixed properly next**.
+  9. **The vase's tray** generated (A, silver with upturned handles, of 6 tries, 30 generations; `assets/source/things/tray-vase/`):
+     21 px with 3 empty columns so the vase's glass stands in its middle; the vase on its top surface (`TRAY_LIP`).
+  10. **The cleaner (the steward polishing the rail)** with a load in her hands within 62 px: his start and out of her way (rule
+      21, ND with his own startle); she could not pass him with the vase. **And the hand-over at a cabin door** made again (NH,
+      then "Yes, all of them"): a generated hand open and gripping (`door-hand-open`, `door-hand-grip`, 6 px by majority, 10
+      generations) comes out of the door's gap, closes on the thing's end and pulls it in, everything cut out of sight column
+      by column at the far edge of the gap (the frame's inner edge from the gap's side, the leaf's edge from the frame's:
+      `handPulls`, `HANDOVER`); she steps to the gap's side first; the breakfast round's stewardess stops where her tray's end
+      comes to the gap. The deliveries, the breakfast round and the papers; the old hand-over (things shrunk and faded) is gone.
+  11. **A spill with a load** sends her nowhere and the load is fresh on its stand: as designed (NJ, kept).
+  12. **`?stay` off the stern** put her back in the air past the ship, again and again: it brings her back to the floor she last
+      stood on (`stoodAt`).
+- Tests: boot, deliveries, loads, mishaps, region5, region7 pass (the pillows' thank-you check waits for it now); the rest not run.

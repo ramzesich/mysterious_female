@@ -206,12 +206,13 @@ def build_world():
         if tid in SEATS:
             # On its seat (`SEATS`): the piece, put there by the world or already the map's, and each tangerine where the
             # piece's picture has room for it.
-            piece, m, dx, up, own = SEATS[tid]
+            piece, m, dx, up, own, *opts = SEATS[tid]
             px = B.exact_x(m) + dx
             spots = SEAT_SPOTS[piece]
             assert len(spots) >= count, tid
             if own:
-                ents.append(dict(kind="prop", id=f"seat_{tid}", x=px, y=y, route=route, frame=f"{piece}-bg", dy=up))
+                ents.append(dict(kind="prop", id=f"seat_{tid}", x=px, y=y, route=route, frame=f"{piece}-bg", dy=up,
+                                 **(opts[0] if opts else {})))
             for k in range(count):
                 sx, sy = spots[k]
                 ents.append(dict(kind="tangerine", id=tid if count == 1 else f"{tid}#{k}", x=px + sx, y=y, route=route,

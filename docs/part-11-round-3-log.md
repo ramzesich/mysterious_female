@@ -3085,3 +3085,13 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   bounces back", "Let the bounce start from when she is a bit closer": thrown from where she is, a jump at once in the air (`ride.now`), the hit
   closer (`reach` 12); an eased glide "looks like she's hovering. It looks horrible": back to the clip's frames, only the throw's first two
   longer (130, 115 ms). **"Ok, approved."** Tests: boot, region4, region5, region7, mishaps pass. Next free letter MQ.
+
+## Deck 8 play-tested (2026-12-11)
+
+- The user played deck 8 through from `fwd8` and `aft8` (new start places) and sent twelve findings; each closed on the user's word
+  (`docs/progress-decisions.md`, 2026-12-11): the terrace's bowl moved and in front of its table; the swan cart washed; the pause
+  screen's books as they are; her towel on the shower handle generated; the one-way doors fine without `cards=all`; every room number
+  8206's brass one; the floor trays' dishes no longer climb at a tangerine; the steward on his rounds unstuck, **his remake next** ("he's
+  utterly broken"); the vase's tray generated, the vase in its middle; the cleaner's start at a load; the hand at a cabin door that
+  pulls a thing in past the frame, for every hand-over (NH); a spill as it is (NJ); `?stay` back on the floor she last stood on. Letters
+  used: MQ to NL; next free NM.

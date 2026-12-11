@@ -131,6 +131,8 @@ new one added there should be added here too.
 | Place | Link |
 |---|---|
 | `cabin`: inside cabin 8206 | <http://localhost:8000/?play&at=cabin&cards=all> |
+| `fwd8`: deck 8's forward end, on the forward terrace by its table, for playing the deck through aft (every lock open, tangerines without end) | <http://localhost:8000/?play&at=fwd8&cards=all&tangerines=infinite> |
+| `aft8`: deck 8's aft end, in the aft hallway by the tray with a tangerine, for playing the deck through forward (the swinging door at 238 m is just ahead: from aft it slams her, 13a) | <http://localhost:8000/?play&at=aft8&cards=all&tangerines=infinite> |
 | `hall8`: deck 8's midships hallway near its aft lobby door (delivery 1: the vase on its table by that door) | <http://localhost:8000/?play&at=hall8> |
 | `hall10`: deck 10's midships hallway near its forward lobby door (delivery 2: the pot of tea on its table there) | <http://localhost:8000/?play&at=hall10> |
 | `hall9a`: deck 9's aft hallway near its forward lobby door (delivery 3: the pillows on the laundry cart there) | <http://localhost:8000/?play&at=hall9a> |

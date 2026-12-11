@@ -4,7 +4,7 @@
 // tangerines, pickups, Bumbot's beats, switches, carts to push. The ship scene asks it what is at
 // her feet (E, ladders, the posts she climbs) and tells it what has happened (flags).
 
-import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, HINT, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES, COCKTAILS } from '../config.js';
+import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, HINT, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES, COCKTAILS, HANDOVER } from '../config.js';
 import { parseLock } from '../progression.js';
 import { writeSave } from '../save.js';
 import { sfx } from '../sfx.js';
@@ -1324,7 +1324,8 @@ export class World {
             case 'prop': {
                 // A piece of the ship's atlas that the plan adds, in full colour: on the floor, `dy` up
                 // on something, in front of her or behind.
-                const d = e.front ? D.player + 0.04 : e.back ? D.decor + 0.11 : depth - 0.02;
+                // (`over`: a piece standing on another prop, drawn in front of it: the forward terrace's bowl on its table.)
+                const d = e.front ? D.player + 0.04 : e.back ? D.decor + 0.11 : depth - (e.over ? 0.019 : 0.02);
                 const img = this.image(e.x, e.y - (e.dy ?? 0), e.frame).setOrigin(0.5, 1).setDepth(d).setFlipX(!!e.flip).setAngle(e.angle ?? 0);
                 if (e.front && !e.dy) s.withFoot(img);
                 this.add([img]);
@@ -1551,7 +1552,9 @@ export class World {
                 // crack and a hand takes it in, a heart; then what it pays (`book`). Its number on a plate on the door.
                 // (On the wall beside the door, past its frame on the side away from its handle, as a ship's cabin
                 // numbers are: on the door it covered the door's own small plate.)
-                const plate = sign(s, e.x + 17, e.y - e.plateUp, e.number, 'steel').setOrigin(0, 0.5).setDepth(D.decor + 0.25);
+                // (Cabin 8206's brass number, at its place by the door: every room number looks the same, the user,
+                // 2026-12-11; it was a steel plate, `plateUp` px up.)
+                const plate = s.cabinNumber(e.x, e.y, e.number).setDepth(D.decor + 0.25);
                 this.add([plate]);
                 const thing = { ...e, items: [plate], reach: 18, interact: () => {
                     // (The pillows only whole: a slid-off one is picked up first.)
@@ -1563,27 +1566,29 @@ export class World {
                     s.mode = 'scripted';
                     s.script = null;
                     p.body.setVelocity(0, 0);
-                    s.pose('stand');
-                    this.carryBox.update();
-                    const held = this.carryBox.items.map(i => this.image(i.x, i.y, i.texture.key === 'things' ? `thing:${i.frame.name}`
-                        : `@${i.texture.key}`).setOrigin(0.5, 1).setDepth(i.depth).setFlipX(i.flipX));
-                    this.add(held);
-                    this.carryBox.give();
-                    sfx.at(e.x, e.y).knock();
-                    s.time.delayedCall(450, () => this.handTakes(e.x, e.y, held, held[0].y - 1, () => {
-                        // (The pillows' thank-you is instead of the heart: the user, 2026-11-23.)
-                        if (!e.thanks) this.story.heart?.(e.x, e.y - 80);
-                        this.progress.setFlag(e.flag);
-                        this.delivering = false;
-                        if (e.book) s.time.delayedCall(700, () => this.giveBook(e.book));
-                        this.refresh();
-                    // (A thank-you from the crack in the door as the hand takes them in: the speaker is behind it.)
-                    // (Its door opens a little, as the breakfasts' and the papers' do: the user, 2026-11-30.)
-                    }, { shrink: true, ajar: true, took: () => {
-                        // (Taken: her hands down, hers again; the pillows' thanks from the crack.)
-                        if (s.mode === 'scripted') { s.mode = 'play'; s.pose('stand'); }
-                        if (e.thanks) this.thanks(e.x - 11, e.y);
-                    } }));
+                    // (A step from the door on its gap's side first, facing it; a hand takes the load by its end and pulls it in
+                    // past the door frame: the user's NH, 2026-12-11, the vase's first, then every delivery's.)
+                    this.story.stepTo(e.x + HANDOVER.stand, true).then(() => {
+                        s.pose('stand');
+                        this.carryBox.update();
+                        const held = this.carryBox.items.map(i => this.image(i.x, i.y, i.texture.key === 'things' ? `thing:${i.frame.name}`
+                            : `@${i.texture.key}`).setOrigin(0.5, 1).setDepth(i.depth).setFlipX(i.flipX));
+                        this.add(held);
+                        this.carryBox.give();
+                        sfx.at(e.x, e.y).knock();
+                        s.time.delayedCall(450, () => this.handPulls(e.x, e.y, held, () => {
+                            // (The pillows' thank-you is instead of the heart: the user, 2026-11-23.)
+                            if (!e.thanks) this.story.heart?.(e.x, e.y - 80);
+                            this.progress.setFlag(e.flag);
+                            this.delivering = false;
+                            if (e.book) s.time.delayedCall(700, () => this.giveBook(e.book));
+                            this.refresh();
+                        }, () => {
+                            // (Taken: her hands down, hers again; the pillows' thanks from the gap.)
+                            if (s.mode === 'scripted') { s.mode = 'play'; s.pose('stand'); }
+                            if (e.thanks) this.thanks(e.x - 11, e.y);
+                        }));
+                    });
                     return true;
                 } };
                 this.things.push(thing);
@@ -3141,29 +3146,75 @@ export class World {
         return true;
     }
 
-    handTakes(door, y, things, handY, done, { took, shrink = false, ajar = false } = {}) {
-        const s = this.scene, D = s.DEPTH, x = door - 11;
-        const crack = s.add.rectangle(x, y - 2, 4, 68, 0x2e222f).setOrigin(0.5, 1).setDepth(D.decor + 0.15).setScale(0, 1);
-        const drawn = ajar ? (s.cabinDoorsDrawn ?? []).find(c => c.y === y && Math.abs(c.x - door) < 6) : null;
+    // A picture of a thing turned about its middle, as a texture of its own (Phaser 4 crops a picture turned by `flipX` wrong).
+    mirrored(img) {
+        const s = this.scene, f = img.frame, key = `${img.texture.key}#${f.name}:m`;
+        if (!s.textures.exists(key)) {
+            const tex = s.textures.createCanvas(key, f.cutWidth, f.cutHeight), ctx = tex.getContext();
+            ctx.translate(f.cutWidth, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(f.source.image, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight);
+            tex.refresh();
+        }
+        return key;
+    }
+
+    // A thing at a cabin door taken in by a hand that pulls it (the user's NH, 2026-12-11: the deliveries, the breakfast round's
+    // trays, the papers): the door a little open, the hand (`things`' `door-hand-open`, generated) out of its gap to the
+    // thing's end, closed on it (`door-hand-grip`), and in with it, hand and things going out of sight column by column
+    // behind the far edge of the gap: the frame's inner edge for what is on the gap's side of it (`HANDOVER.frame` px forward
+    // of the door's middle), the leaf's edge for what is on the frame's side (`HANDOVER.leaf`). The hand's foot on the first
+    // thing's. (It was a hand slid out and the things shrunk and faded where they were: "the animation has to look better".)
+    handPulls(door, y, things, done, took) {
+        const s = this.scene, H = HANDOVER;
+        const side = things[0].x > door - H.frame ? 1 : -1;
+        const cut = side > 0 ? door - H.frame : door - H.leaf;     // (hidden past it: left of it, or right of it)
+        const drawn = (s.cabinDoorsDrawn ?? []).find(c => c.y === y && Math.abs(c.x - door) < 6);
         const open = drawn?.img && s.textures.get('shipart').has(drawn.frame.replace(/-bg$/, '-ajar-bg')) ? drawn : null;
-        if (open) crack.setVisible(false);
-        // (The hand in its shirt cuff is generated, `things`' `door-hand`, reaching to the right; it had
-        // been a 4 x 2 rectangle: the art rule looked back over, the user, 2026-11-17.)
-        const near = things[0];
-        const hand = s.add.image(x, handY, 'things', 'door-hand').setOrigin(0.5, 1).setDepth(D.props + 0.03).setVisible(false)
-            .setFlipX(near.x < x);
-        this.add([crack, hand]);
+        for (const t of things) if (t.flipX) t.setTexture(this.mirrored(t)).setFlipX(false);
+        const first = things[0], depth = Math.max(...things.map(t => t.depth)) + 0.001;
+        const hand = s.add.image(cut, first.y, 'things', 'door-hand-open').setOrigin(0.5, 1).setDepth(depth);
+        // (Its fingers toward the things: drawn reaching right; the other way a picture of its own, the grip's made now too.)
+        const grip = s.add.image(0, 0, 'things', 'door-hand-grip').setVisible(false);
+        const pics = side > 0 ? ['things', 'door-hand-grip'] : [this.mirrored(grip)];
+        grip.destroy();
+        if (side < 0) hand.setTexture(this.mirrored(hand));
+        this.add([hand]);
+        const from = things.map(t => t.x);
+        // (Each shown only on the corridor's side of the cut: cropped by its own columns, at the px it is drawn on.)
+        const clip = () => {
+            for (const img of [...things, hand]) {
+                const left = Math.round(img.x - img.width * img.originX);
+                if (side > 0) {
+                    const cx = Math.max(0, Math.min(img.width, cut - left));
+                    img.setVisible(cx < img.width).setCrop(cx, 0, img.width - cx, img.height);
+                } else {
+                    const cw = Math.max(0, Math.min(img.width, cut + 1 - left));
+                    img.setVisible(cw > 0).setCrop(0, 0, cw, img.height);
+                }
+            }
+        };
+        const tip = { f: cut, dx: 0 };
+        const place = () => {
+            hand.x = tip.f - side * hand.width / 2 + tip.dx;
+            things.forEach((t, i) => { t.x = from[i] + tip.dx; });
+            clip();
+        };
+        place();
+        // (Gone past the cut: the far end of the farthest thing, and then some.)
+        const far = side > 0 ? Math.max(...things.map(t => t.x + t.width / 2)) - cut + 2 : cut - Math.min(...things.map(t => t.x - t.width / 2)) + 2;
         sfx.at(door, y).door();
+        open?.img.setFrame(open.frame.replace(/-bg$/, '-ajar-bg'));
         s.tweens.chain({ tweens: [
-            { targets: crack, scaleX: 1, duration: 200, onStart: () => open?.img.setFrame(open.frame.replace(/-bg$/, '-ajar-bg')) },
-            { targets: hand, x: near.x - Math.sign(near.x - x) * 3, duration: 260, onStart: () => hand.setVisible(true) },
-            ...(shrink ? [
-                { targets: things, scale: 0.75, duration: 220, ease: 'Sine.easeIn' },
-                { targets: [hand, ...things], alpha: 0, duration: 110, onComplete: () => { hand.destroy(); things.forEach(t => t.destroy()); took?.(); } },
-            ] : [
-                { targets: [hand, ...things], x, duration: 300, ease: 'Sine.easeIn', onComplete: () => { hand.destroy(); things.forEach(t => t.destroy()); took?.(); } },
-            ]),
-            { targets: crack, scaleX: 0, duration: 200, onComplete: () => { crack.destroy(); open?.img.setFrame(open.frame); sfx.at(door, y).doorShut(); done?.(); } },
+            { targets: tip, f: cut, duration: H.openMs },
+            { targets: tip, f: cut + side * H.reach, duration: H.reachMs, ease: 'Sine.easeOut', onUpdate: place },
+            { targets: tip, f: cut + side * H.reach, duration: H.gripMs, onStart: () => { hand.setTexture(...pics); place(); } },
+            { targets: tip, dx: -side * far, duration: H.pullMs, ease: 'Sine.easeIn', onUpdate: place, onComplete: () => {
+                hand.destroy();
+                things.forEach(t => t.destroy());
+                took?.();
+            } },
+            { targets: tip, dx: -side * far, duration: H.shutMs, onComplete: () => { open?.img.setFrame(open.frame); sfx.at(door, y).doorShut(); done?.(); } },
         ] });
     }
 

@@ -63,7 +63,7 @@ const CABIN = { width: 240, doorX: 59, height: 128, stop: 20, bed: [138, 236], b
                 window: [143, 37, 35, 37],   // its glass: x, y, w, h
                 doorWindow: [14, 17, 16, 19],     // the glass seen through its open door, in the door's image
                 shower: [6, 44, 40, 123],         // the shower room's door, x0, y0, x1, y1 (tools/draw_cabin.py's SHOWER)
-                towel: [28, 79], slide: 18 };     // her towel hung on its handle; how far the door slides open
+                towel: [25, 77], slide: 18 };     // her towel hung on its handle; how far the door slides open
 // The linen room's drawing (tools/draw_linen.py), the same way; and the heap of towels (its middle
 // and its top over the floor, from the room's left edge), and the vent (its opening's ends).
 const LINEN = { width: 240, doorX: 180, height: 128, stop: 20, mouth: 26 };    // (`mouth`: the shaft's mouth's end, tools/population.py's SHAFT)
@@ -1203,6 +1203,15 @@ export class ShipScene extends Phaser.Scene {
     // where the corridor was, the deck still cut open, everything round it dimmed almost to black
     // (the user, 2026-11-06: as the linen room; it was first cut into the ship's side).
 
+    // A cabin's brass number on the wall beside its door, as cabin 8206's (`door`: the door's middle, `floor` its foot); a
+    // delivery's cabin has the same (the user, 2026-12-11: "the same, and at the same place, as near cabin 8206").
+    cabinNumber(door, floor, number) {
+        return this.add.text(door + 21, floor - 50, String(number), {
+            fontFamily: 'Verdana, sans-serif', fontSize: '6px', fontStyle: 'bold', color: '#45293f',
+            backgroundColor: '#d9a43b', padding: { left: 2, right: 2, top: 1, bottom: 1 }, resolution: 4,
+        }).setOrigin(0, 0.5).setDepth(DEPTH.props);
+    }
+
     buildCabin(o, prop) {
         const x0 = o.x - CABIN.doorX;
         const c = this.cabin = { door: o.x, floor: o.y, number: prop(o, 'number', 0) };
@@ -1210,10 +1219,7 @@ export class ShipScene extends Phaser.Scene {
         // Through the open door, the window at the far wall shows the live sea too (the user).
         const [dx, dy, dw, dh] = CABIN.doorWindow;
         this.windowView.mask.fillRect(o.x - door.width / 2 + dx, o.y - door.height + dy, dw, dh);
-        const plate = this.add.text(o.x + 21, o.y - 50, String(c.number), {
-            fontFamily: 'Verdana, sans-serif', fontSize: '6px', fontStyle: 'bold', color: '#45293f',
-            backgroundColor: '#d9a43b', padding: { left: 2, right: 2, top: 1, bottom: 1 }, resolution: 4,
-        }).setOrigin(0, 0.5).setDepth(DEPTH.props);
+        const plate = this.cabinNumber(o.x, o.y, c.number);
         const cart = this.add.image(o.x - 36, o.y, 'shipart', 'towel-trolley-bg').setOrigin(0.5, 1).setDepth(DEPTH.decor + 0.115);
         c.room = this.add.image(x0, o.y - CABIN.height, 'cabin-8206').setOrigin(0).setDepth(DEPTH.exterior + 0.12).setVisible(false);
         const dim = this.roomDim(c.room);
@@ -2723,7 +2729,7 @@ export class ShipScene extends Phaser.Scene {
             // Most doors are plain; about one in six has stickers, each its own.
             const frame = (n * 7) % 6 === 0 ? `door-cabin-stickers-${1 + (n % 3)}-bg` : 'door-cabin-bg';
             // (Kept: the doors there are, for those who go door to door: the paper rounds, breakfast. Its picture too, not
-            // enumerable, so that a door can open a little where a hand takes something in: `world.handTakes`.)
+            // enumerable, so that a door can open a little where a hand takes something in: `world.handPulls`.)
             const door = this.add.image(x, o.y, 'shipart', frame).setOrigin(0, 1).setDepth(DEPTH.decor + 0.1);
             (this.cabinDoorsDrawn ??= []).push(Object.defineProperty({ x: x + 17, y: o.y, frame }, 'img', { value: door }));
             parts.push(door);
@@ -3353,6 +3359,7 @@ export class ShipScene extends Phaser.Scene {
             this.airThrowUntil = 0;
             this.lastGroundedAt = time;
             this.takeoffY = p.y;
+            this.stoodAt = { x: p.x, y: p.y, route: this.route };   // (`?stay`'s way back: `respawn`)
         } else {
             this.grounded = false;
         }
@@ -6409,8 +6416,10 @@ export class ShipScene extends Phaser.Scene {
         this.down = null;
         const from = this.scareFrom || { x: this.player.x, y: this.player.y };
         // (Over the bow she comes back where the glide starts: src/world/finale.js.)
-        // (`?stay`, for play-testing a deck: back where she was hit, not at her lamp.)
-        const stay = Math.abs(from.y - this.takeoffY) < 60 && new URLSearchParams(location.search).has('stay') ? { x: from.x, y: from.y, route: this.route } : null;
+        // (`?stay`, for play-testing a deck: back on the floor she last stood on, where she was hit, not at her lamp. It was the
+        // spot of the hit itself, and off the stern that is in the air past the ship: she fell, and was put back there, and
+        // fell again, the user's play, 2026-12-11.)
+        const stay = new URLSearchParams(location.search).has('stay') ? this.stoodAt ?? null : null;
         const target = this.world.story.respawnFor?.(from) || stay || this.checkpoint();
         this.tweens.add({
             targets: this.fade, alpha: 1, duration: 220,

@@ -717,7 +717,9 @@ export class Rounds {
             for (const stop of d.stops) {
                 // (His cart's nose at the door.)
                 const nose = stop - this.dir * 26;
-                if ((before - nose) * (this.x - nose) <= 0 && before !== this.x && time >= this.until) {
+                // (Reached, not left: from the nose he had stopped at, the same door stopped him again every 3 s, for good:
+                // he stood at it with his back to us and never moved, the user's play, 2026-12-11.)
+                if ((before - nose) * (this.x - nose) <= 0 && before !== nose && time >= this.until) {
                     this.x = nose;
                     this.until = time + d.wait * 1000;
                     this.aside = true;
