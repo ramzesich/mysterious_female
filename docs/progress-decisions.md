@@ -9074,3 +9074,29 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   12. **`?stay` off the stern** put her back in the air past the ship, again and again: it brings her back to the floor she last
       stood on (`stoodAt`).
 - Tests: boot, deliveries, loads, mishaps, region5, region7 pass (the pillows' thank-you check waits for it now); the rest not run.
+
+## The steward on his rounds made again (2026-12-11, deck 8's play-test, item 8)
+
+- The user: "Carefully analyze the approved NPC's doing rounds between rooms (breakfast rounds) ... let's generate the steward and
+  their cart from scratch. The mechanic should be similar." Settled one question at a time: housekeeping (towels with a towel swan),
+  a burgundy waistcoat, a low cart she hops, run into with his towels they drop and she bounces (10f), a tangerine onto the stack and
+  in with it, cry as the stewardess (he stops), dash as the stewardess (spun), the three middle doors 167.6, 171.6, 175.6 m.
+- **Art** (`assets/source/people/rounds-raw/`, its README has every job): the steward NM (pro, the drill officer's style); the cart
+  NQ chosen "but the top shelf should be empty", then "bigger": NQ redrawn at 33 x 33 by `create_image_pro_flash` with itself as the
+  style (NZ); the towel stack inpainted on its top shelf, its swan "makes no sense" (an orange beak, black eyes) and replaced by the
+  game's approved `towel-swan` shrunk (outline drawn again) and lightened (OD, OG). His clips the stewardess's way: his stand beside
+  the game's own cart and stack edited into the grip, a PixMiniMax loop each, the generated cart and stack cut out (`cut.py`); his
+  walk his character's skeleton-v3 walk; push and carry at 9 a second (4.4 px a frame, 0.83 m/s); his carry 1 px lower ("Move his
+  carry ground level 1px down", in the game: a cell has no row under the floor's). 106 generations.
+- **Code:** the breakfast round's class takes a kit (`Breakfast.KIT`: cart, load, hands, handle, park, pace, its solid boxes) and the
+  steward is the same round with his own (`Rounds` in `src/world/movers.js`; the old `Rounds` in `src/world/outside.js` and its block
+  across the hallway gone; `ROUNDS` in `tools/population.py` the breakfast's form). His own: the stack on the cart's top while he
+  wheels it; at the last door he walks round the cart (the round had him jump 41 px); the towels flop softly; the cart's trip measured
+  by its own box (the trolley's width had held her at his cart's side with no trip).
+- **The user's play:** a tangerine "stays in the air" with the stack in his hands or dropped: one on a dropped stack falls with it and
+  rolls free, pickable (the user's way); none is caught with no stack to lay it on; one come down on the bare top shelf rides the cart
+  onto the fresh stack. "He should obscure the cart" (seen once, not again): the dropped stack lay over him as he walked back; behind
+  him once it lands. Bumped from behind he turned round in his push pose, arms out at nothing: he stands; "Is the breakfast lady behaving
+  in the same way?" yes: the same fix for her ("Approved").
+- `?at=rounds8` (`docs/start-links.md`). Tests: region7 (his six checks and the dropped tangerine), deck4, mishaps.breakfast, boot pass;
+  the rest not run. Letters used: NM to OG; next free OH.

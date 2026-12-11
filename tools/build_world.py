@@ -574,9 +574,10 @@ def build_world():
                      top=B.floor_y(FOG["deck"]) - 122, period=FOG["every"], on=FOG["on"], tell=FOG["tell"], half=0,
                      **({"stop": B.exact_x(FOG["stop"]) + 18} if "stop" in FOG else {})))
     # Region 7's (src/world/outside.js).
-    for rid, (deck, a, b, v, stops, wait, who) in ROUNDS.items():
-        ents.append(dict(kind="rounds", id=rid, x=B.exact_x(a), x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck), v=v,
-                         stops=[slot_x(deck, m) for m in stops], wait=wait, who=who, route="inside"))
+    # (The steward on his rounds, made again on the breakfast round's pattern, 2026-12-11: his doors, as hers.)
+    for rid, (deck, doors, who, *opts) in ROUNDS.items():
+        xs = [slot_x(deck, m) for m in doors]
+        ents.append(dict(kind="rounds", id=rid, x=xs[0], y=B.floor_y(deck), doors=xs, who=who, route="inside", **(opts[0] if opts else {})))
 
     for bid, (where, at, activity, escape, gone, needs) in BEATS.items():
         x, y, route = spot(where, at)

@@ -3095,3 +3095,12 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   utterly broken"); the vase's tray generated, the vase in its middle; the cleaner's start at a load; the hand at a cabin door that
   pulls a thing in past the frame, for every hand-over (NH); a spill as it is (NJ); `?stay` back on the floor she last stood on. Letters
   used: MQ to NL; next free NM.
+
+## The steward on his rounds made again (2026-12-11)
+
+- Item 8 of deck 8's play-test, "utterly broken": made again from scratch on the breakfast round's pattern, the user's design
+  question by question (housekeeping steward NM, cart NZ, towel stack with the approved swan shrunk OG), his clips cut from PixMiniMax
+  loops made with the game's own cart and stack. The round's code shared, each round with its kit (`Breakfast`, `Rounds`). From the
+  user's play: a tangerine never left in the air (on a dropped stack it rolls free, pickable), the dropped towels behind him, bumped
+  from behind he (and the breakfast stewardess) turns round standing. "He is approved"; the stewardess's fix "Approved". Next free
+  letter OH. Deck 8's twelve findings all closed.

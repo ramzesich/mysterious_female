@@ -1750,8 +1750,10 @@ DRILL = dict(m=186.0, period=10.0, down=3.0, tell=1.0,
              # The winch and its crewman, one generated picture of the two (the user, 2026-11-21: "a single generated
              # animation of a worker turning the valve"; tools/build_drill.py): his middle's metre, where he stood.
              winch=184.6)
-# The steward on his rounds (`haz_steward_rounds`): id: (deck, from m, to m, m/s, the doors he
-# pulls his cart into (m), for s, who). Across the hallway he is a body that holds her back.
+# The steward on his rounds (`haz_steward_rounds`; made again 2026-12-11, the user's design on the breakfast round's
+# pattern, `Rounds` in src/world/movers.js): a housekeeping steward wheels his cart door to door and hands in a towel stack
+# with a towel swan: id: (deck, the doors' m, who). (Until then (deck, 162, 182 m, 0.9 m/s, two doors he pulled his cart
+# into for 3 s, who), a block across the hallway.)
 # The DJ's fog machine at Bliss (`haz_fog`; plan-the-rest §7f, 5, the user's choice of three tries and of three places,
 # 2026-11-26: "at the DJ booth", a few px aft): on the floor, its nozzle forward. Every `every` s, after a tell of `tell` s
 # (its light blinks red, wisps, a hiss), a low puff rolls `reach` m forward along the floor for `on` s: caught in it, gag
@@ -1837,7 +1839,7 @@ KNITTER = dict(deck=5, door=24.9, chair=23.35, who="knitter", basket=24.2)
 # The little desk flags of the Baltic's ports at Shore excursions' desk, hers among them (§4.1).
 DESK_FLAGS = dict(deck=5, m=140.25, on=34, flags=["se", "fi", "ee", "dk"])
 
-ROUNDS = {"haz_steward_rounds": (8, 162.0, 182.0, 0.9, [167.6, 175.6], 3.0, "steward_rounds")}
+ROUNDS = {"haz_steward_rounds": (8, [167.6, 171.6, 175.6], "steward_rounds")}      # (the user: the three middle doors)
 
 # --- Region 8's own things (docs/population.md: deck 12 from Champs aft, the roof, the funnel;
 # src/world/topdeck.js) ------------------------------------------------------------------------------
