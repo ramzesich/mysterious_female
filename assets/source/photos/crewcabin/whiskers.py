@@ -22,5 +22,7 @@ for a, b in LINES:
     for p in pts(a, b):
         r, g, bl = src.getpixel(p)
         out.putpixel(p, FUR if (0.3 * r + 0.59 * g + 0.11 * bl) / 255 < 0.35 else WALL)
+# A stray cherry-red pixel over the bowl, on the wall's grey (the user, 2026-12-11): the grey beside it.
+out.putpixel((29, 48), src.getpixel((30, 48)))
 out.save(HERE.parents[2] / "ship" / "photos" / "pic_crewcabin.png")
 print("wrote assets/ship/photos/pic_crewcabin.png", out.size)

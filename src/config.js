@@ -1004,7 +1004,9 @@ export const GAGS = {
     // without the butterflies (`sit`), the pillow on her head (`hat`), as a kid's hit leaves her.
     pillow: { fall: 'gag-pillow-sit', holdMs: 1800, sink: 3, sit: 'her-dazed-sit-plain', hat: 'splash-pillow' },
     vacuum: { word: 'ride', her: 18, sit: 'gag-vacuum-sit', ride: 'gag-vacuum-ride', speed: 230, accel: 240 },
-    paperFront: { fall: 'gag-paper-front', paper: 8, holdMs: 2000 },
+    // (2 px lower: on her belly she lay over the carpet; 1 px, then "1 more px down"; not on the promenade, where her
+    // lowest row is left off; the user, 2026-12-11.)
+    paperFront: { fall: 'gag-paper-front', paper: 8, holdMs: 2000, sink: 2, promenadeSink: 0 },
     paperBehind: { fall: 'gag-paper-behind', paper: -6, holdMs: 2000, sits: { 'gag-paper-behind': [5, 2] } },
     suitcase: { her: 20, sits: { 'gag-suitcase-tip': [5, 1], 'gag-suitcase-dazed': [0, 1] }, sit: 'gag-suitcase-sit', ride: 'gag-suitcase-ride', tip: 'gag-suitcase-tip', dazed: 'gag-suitcase-dazed', top: 80, slow: 1.4, least: 16, pace: 1.1, rideS: 3.3, holdMs: 1180 },
     // (The red one, deck 5's: the same clips recoloured, tools/recolour_suitcase.py; the user, 2026-11-26.)

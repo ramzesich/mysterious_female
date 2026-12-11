@@ -33,7 +33,7 @@ const DEPTH = {
     sky: 0, sea: 1, back: 2, decor: 3, stairs: 4, playerBehind: 5, balustrade: 5.1,
     glassShaft: 5.15, glassCar: 5.2, inGlassCar: 5.25, glassDoors: 5.3,
     frontStairs: 5.4, onFrontStairs: 5.45, frontBalustrade: 5.5, walkFloor: 5.6,
-    solid: 6, ladders: 7, liftCar: 7.4, inLift: 7.6, props: 8, exterior: 8.6,
+    solid: 6, ladders: 7, liftCar: 7.4, inLift: 7.6, trunkDoor: 7.98, inTrunk: 7.99, props: 8, exterior: 8.6,
     poolTank: 8.66, swimmer: 8.67, poolWater: 8.68, player: 9, deckDim: 9.7, fx: 10,
 };
 
@@ -430,6 +430,9 @@ export class ShipScene extends Phaser.Scene {
             depth: DEPTH.exterior + 0.25, front: DEPTH.exterior + 0.3,     // the hull's foot under water
             bandDepth: DEPTH.sky + 0.0255,      // the far sea's band over the waterline: over its ripples, under its sun path and islands
         });
+        const laySea = () => this.laySea();
+        this.events.on('postupdate', laySea);
+        this.events.once('shutdown', () => this.events.off('postupdate', laySea));
         this.worldLayer.add([...this.backdrop.objects, ...this.seaView.objects, back, this.solidLayer, this.ladderLayer, ...railings, this.exteriorLayer,
             ...Object.values(this.cutShadows), ...this.shellSlopes.map(s => s.gfx), endCover, ...Object.values(this.poolTanks)]);
         this.buildDeckDim(coverW);
@@ -2506,9 +2509,23 @@ export class ShipScene extends Phaser.Scene {
             : this.horizonOnScreen;
         const keep = far > 0 && !outside ? VIEW.zoom / cam.zoom : 1;
         this.backdrop.update(flow, outside, horizon, this.fromAfar ? this.intro?.look : null, keep);
-        // (Zoomed out, the sea fades into the wide views' picture: src/sea.js's `layFar`.)
-        this.seaView.layFar(cam, VIEW.zoom);
-        this.seaView.layBand(cam, outside ? undefined : horizon);
+        // (The sea's surface is laid for it after the update, `laySea`: the horizon it was laid with, and how many times
+        // this frame, a look-out's second among them: the sea's drift counted each.)
+        this.seaLaid = { horizon: outside ? undefined : horizon, lays: (this.seaLaid?.lays ?? 0) + 1 };
+    }
+
+    // The sea's surface and the far sea's band over the waterline laid for the camera, once everything that moves it in
+    // the update has (her start to follow at a fright overboard, a scene's cut, a look-out's zoom): laid before, with the
+    // sky, the surface stood where the camera had been (the user, 2026-12-11: a strip of the deep's flat blue along the
+    // waterline in her fall overboard, a block of it as she surfaced). (src/sea.js's `layFar`: in the world, so the
+    // camera's own last step after this, its follow, moves it with the ship.)
+    laySea() {
+        const laid = this.seaLaid;
+        if (!laid) return;
+        const cam = this.cameras.main;
+        this.seaView.layFar(cam, VIEW.zoom, laid.lays);
+        this.seaView.layBand(cam, laid.horizon);
+        laid.lays = 0;
     }
 
     // --- The outside view (the user, 2026-11-07) ------------------------------------------------
@@ -2777,7 +2794,9 @@ export class ShipScene extends Phaser.Scene {
         for (const y of ys) {
             const door = {
                 trunk, y, open: false,
-                sprite: this.add.image(o.x, y, 'shipart', 'door-crew').setOrigin(0.5, 1).setDepth(DEPTH.props),
+                // (A step under the props: on its ladder she is drawn over the door and under whatever stands in the
+                // corridor, people and things; the user, 2026-12-11.)
+                sprite: this.add.image(o.x, y, 'shipart', 'door-crew').setOrigin(0.5, 1).setDepth(DEPTH.trunkDoor),
                 up: this.add.image(o.x - 5, y - LAMP_RISE, 'arrow-up').setDepth(DEPTH.props),
                 down: this.add.image(o.x + 5, y - LAMP_RISE, 'arrow-down').setDepth(DEPTH.props),
             };
@@ -4476,7 +4495,7 @@ export class ShipScene extends Phaser.Scene {
         p.body.enable = false;
         p.x = t.x;
         p.y = door.y;
-        p.setFlipX(false).setDepth(DEPTH.props + 0.5);
+        p.setFlipX(false).setDepth(DEPTH.inTrunk);
         this.pose('climb');
         this.showInDoorways();
         return true;
@@ -5759,8 +5778,10 @@ export class ShipScene extends Phaser.Scene {
         const face = (p.flipX ? -1 : 1) * (g.turn ? -1 : 1), at = g.at ?? g.paper;
         const x = ride?.x !== undefined && at !== undefined ? ride.x - face * at : p.x - face * (g.her ?? 0);
         // (`turn`: hit from behind, she turns round to face it, the clip drawn to her other side.)
-        // (`sink`: drawn that much under her foot, as the built sit is: her 1 px and its 2.)
-        const s = this.add.sprite(x, (ride?.y ?? p.y) + (g.sink ?? 0), 'her-mishaps').setOrigin(0.5, 1)
+        // (`sink`: drawn that much under her foot, as the built sit is: her 1 px and its 2. `promenadeSink`: on the
+        // promenade instead, where her lowest row is left off.)
+        const sink = this.route === 'promenade' && g.promenadeSink !== undefined ? g.promenadeSink : g.sink ?? 0;
+        const s = this.add.sprite(x, (ride?.y ?? p.y) + sink, 'her-mishaps').setOrigin(0.5, 1)
             .setFlipX(g.turn ? !p.flipX : p.flipX).setDepth(p.depth);
         this.worldLayer.add(s);
         p.setVisible(false);

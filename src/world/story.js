@@ -208,6 +208,12 @@ export class Story {
         const f = s.flights.find(g => g.name === 'stairs-forward-5-6');
         const her = s.player;
         if (!f || Math.abs(her.y - f.bottom.y) > 4 || Math.abs(her.x - f.bottom.x) > 5.5 * M) return;
+        // (Not through a wall's door: from aft, at 5.5 m, she stood behind the door 3 m from the flight's foot, the
+        // flight was off the screen and he was never seen. He waits until she is through it; the user's A, 2026-12-11.
+        // Only on the foot's side: on the top's side he runs up toward her, into her view, through a door's glass too,
+        // and that side stays as it was.)
+        const footSide = (her.x - f.bottom.x) * (f.top.x - f.bottom.x) < 0;
+        if (footSide && s.bulkheads.some(b => Math.abs(b.floor - f.bottom.y) < 2 && (b.x - her.x) * (b.x - f.bottom.x) < 0)) return;
         P.setFlag('glimpse1');
         const cat = s.add.sprite(f.bottom.x, f.bottom.y, 'bumbot').setOrigin(0.5, 1).setDepth(s.DEPTH.playerBehind);
         cat.play('bumbot-run').setFlipX(f.top.x < f.bottom.x);

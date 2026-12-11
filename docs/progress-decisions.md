@@ -9117,3 +9117,54 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
 - **"Put this sign in the background, as it is freely passable"** (deck 8's wet-floor sign at 146.2 m), then "Yes" to the rest: every
   wet-floor sign is `wet-floor-sign-bg` and `back`, as deck 11's by the showers was (decks 5, 8, 9 twice, 10). "All approved".
 - **Deck 8 approved and closed** (the user: "Deck 8 is approved and closed"). Not merged; next, deck 9 or a merge on the user's word.
+
+## 2026-12-11: the sea's surface a frame behind the camera (the Refinement session)
+
+- **Asked:** "When I jump overboard, before the splash into the water, there's a glitch with the water layering. Also,
+  when she's in her life ring, there's a similar glitch. Carefully check that frame by frame, and fix."
+- **Found** (a jump off deck 6's stern recorded frame by frame, 144 frames): the surface was fixed to the screen and
+  laid with the sky at the top of the update, before play moves her and before the camera follows her (Phaser's
+  `preRender`); so it stood where the camera had been. In the fall the deep's flat blue showed as a band 7 px tall
+  along the waterline; at the splash, the frame `startFollow` snaps the camera, as a block 83 px tall; in the ring as
+  a line half a px thin that came and went with her bob (the surface on whole game px, the world on screen px). 36 of
+  the 144 frames had flat rows at the waterline. The outside view (O) had the thin line under the hull too.
+- **Built:** the surface's two images are world objects on the waterline (`Surface.x`, a whole world px: close up its
+  px are the world's own), drawn `Surface.MARGIN` (16) px wider than the screen each way and lower; laid by the ship
+  scene's `laySea` on `postupdate`, the band over the waterline with it. After: none of the 144 frames. **"Approved."**
+- **Kept as it was:** in a look-out's view the backdrop is laid twice a frame and the sea's drift was counted twice
+  (its crests go aft twice as fast there); `laySea` counts the lays, so that speed is the same. Told to the user, not
+  changed.
+- Tests: boot, intro, overboard, finale, region6.lookout pass; the other views compared with the approved shots of
+  2026-12-10 (the same but the outside view's sea 1 px higher, on the waterline). The rest not run.
+
+## 2026-12-11: Bumbot's glimpses looked at, the stairs' seen from aft (the Refinement session)
+
+- **Asked:** "Show me all glimpses of Bumbot (not the near-catches) on the screenshots and gifs." Recorded in the
+  running game: his tail up the forward stairs (deck 5 to 6), the glass lift (deck 6), the balcony cabin's balcony
+  (deck 9). The horn is a scene of its own now; the porthole's was taken out (D9, 2026-12-02).
+- **Found:** from aft the stairs' glimpse was never seen. It fired 5.5 m from the flight's foot, where she stood behind
+  the lobby's shut door (`part-door-5-82`, 3 m aft of the foot); the foot was at the screen's left edge and he ran up
+  the flight off it. From forward he runs up toward her, into her view.
+- **Built (the user's A of two mock-ups):** from the foot's side, not through a wall's door: he waits until she is
+  through it (about 0.3 m past it; he is seen on the flight's lower half). The other side as it was (5.5 m). B, once
+  the whole flight is in her view (past the officer, at the foot), was not taken. **"Commit, merge to main, and
+  push."**
+- Tests: region1 (its walk now opens the door: with the tray she is slower and is walked to it) passes, with its
+  cases; the rest not run. The start link: `?play&at=atrium-floor&did=bb1`, walk forward, E at the door.
+
+## 2026-12-11: four small fixes from the user's screenshots (the Refinement session)
+
+- **Her crew cabin's picture** (`pic_crewcabin`): the stray cherry-red pixel over the bowl, on the wall's grey at (29, 48),
+  made the grey beside it, in its build (`assets/source/photos/crewcabin/whiskers.py`); nothing else in it changed.
+- **The officer by the gangway** (`npc_officer`, deck 4): 1 px lower (`dy=-1`), his wish's cloud with him.
+- **On a trunk's ladder she is behind the corridor** ("as far as she is on the ladder, she should be drawn behind the
+  things/NPC's that are in the corridor"): the trunks' doors a step under the props (`DEPTH.trunkDoor`, 7.98, was 8) and
+  she just over them (`DEPTH.inTrunk`, 7.99, was 8.5); the corridor's props and people (8 to 8.15) in front of her, the
+  hull and the decks' dim as they were.
+- **The paper at her front (4a)**: the whole clip `gag-paper-front` 2 px lower (1 px, then the user's "1 more px down"),
+  not on the promenade (the reader's sheet), where her lowest row is left off (`sink: 2, promenadeSink: 0`; `fallGag`).
+  The other falls onto her belly as they were.
+- **"All approved."**
+- Tests: boot, trunk, ladder, highlight, deck4, pocket, region2 pass. `ladder`'s "walks off the ladder top" failed once
+  under six browsers: its 0.4 s walk ended at the funnel stairway's foot (14 px on) and a frame or two more took her up
+  its steps. It walks until she is 10 px past the ladder now; it passed three times after. The rest not run.

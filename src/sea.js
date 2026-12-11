@@ -225,11 +225,15 @@ export function makeSeaTextures(scene) {
 }
 
 // The sea's surface (see the top of this file), drawn each frame for the camera as it stands onto a canvas texture by
-// day and one at sunset, `MAX` px at the most each way, shown fixed to the screen. Its own px ("sea px") are the
-// close-up's: `depth` a row's blue (a float along RAMP_HEX), `W` the tile across, `crests` in them; `farPx` world px to
-// one of them seen from afar.
+// day and one at sunset, `MAX` px at the most each way, laid in the world from the waterline down where it was drawn
+// for, `MARGIN` px wider than the screen each way and lower (the camera follows her after the game's update, so it
+// moves on a little before the frame is drawn; fixed to the screen instead, the surface stood a frame behind the
+// world: a strip of the deep's flat blue along the waterline as she fell overboard, the user, 2026-12-11). Its own px
+// ("sea px") are the close-up's: `depth` a row's blue (a float along RAMP_HEX), `W` the tile across, `crests` in them;
+// `farPx` world px to one of them seen from afar.
 class Surface {
     static MAX = [1100, 640];
+    static MARGIN = 16;
 
     constructor(scene, W, depth, farPx) {
         Object.assign(this, { W, depth, farPx });
@@ -276,12 +280,13 @@ class Surface {
         return lo + (fr > Math.min(1, Math.max(0, n)) ? 1 : 0);
     }
 
-    // For the camera as it stands (`cam`; play's zoom `viewZoom`) at the sea's time `t`, `dt` since the last: the px from the
-    // screen's left edge and from the waterline `waterY` (its row, `top`, in game px) to the screen's foot. False when the
-    // waterline is under the screen. The sea's size is set by the zoom; while the zoom changes it grows or shrinks about
-    // the screen's middle, and at a still zoom it keeps to the world.
+    // For the camera as it stands (`cam`; play's zoom `viewZoom`) at the sea's time `t`, `dt` since the last: the px from
+    // the world x `this.x` (a margin left of the screen's edge, on a whole world px: close up its px are the world's own)
+    // and from the waterline `waterY` to a margin under the screen's foot. False when the waterline is further under the
+    // screen than that. The sea's size is set by the zoom; while the zoom changes it grows or shrinks about the screen's
+    // middle, and at a still zoom it keeps to the world.
     draw(t, dt, cam, viewZoom, waterY, evening, sun = null) {
-        const z = cam.zoom, g = z / viewZoom, cx = cam.width / 2, cy = cam.height / 2;
+        const z = cam.zoom, g = z / viewZoom, cx = cam.width / 2, cy = cam.height / 2, M = Surface.MARGIN;
         const near = Surface.near(z, viewZoom), scale = Math.pow(this.farPx, 1 - near), p = scale * g;   // game px to a sea px
         const mid = cam.scrollX + cx;                                        // the world x at the screen's middle
         // sea x = (world x - this.at) / scale + this.base: continuous from frame to frame
@@ -289,10 +294,9 @@ class Surface {
         else { this.base += (mid - this.at) / this.scale; this.at = mid; }
         this.scale = scale;
         this.drift += dt / scale;
-        const left = cam.scrollX + cx * (1 - 1 / z);
-        const top = Math.round(((waterY - cam.scrollY - cy) * z + cy) / viewZoom);
-        const cw = Math.min(Surface.MAX[0], Math.ceil(cam.width / viewZoom) + 2);
-        const rows = Math.min(Surface.MAX[1], Math.ceil(cam.height / viewZoom) + 2 - top);
+        const left = Math.floor(cam.scrollX + cx * (1 - 1 / z) - M / g);
+        const cw = Math.min(Surface.MAX[0], Math.ceil(cam.width / viewZoom) + 2 * M + 1);
+        const rows = Math.min(Surface.MAX[1], Math.ceil((cam.scrollY + cy + cy / z - waterY) * g) + M);
         if (rows <= 0) return false;
         const MW = Surface.MAX[0], { W, depth, idx } = this, last = depth.length - 1;
         const seaX = wx => (wx - this.at) / scale + this.base;
@@ -359,7 +363,7 @@ class Surface {
             this.tex[k].refresh();
         }
         this.size = [cw, rows];
-        this.top = top;
+        this.x = left;
         return true;
     }
 
@@ -393,9 +397,9 @@ export class Sea {
         this.w = w;
         const meta = scene.cache.json.get('sea-meta');
         this.surface = new Surface(scene, meta.width, meta.depth, VIEW.zoom / WIDE.zoom / (meta.depth.length / WIDE.rows));
-        const fixed = o => o.setOrigin(0).setScrollFactor(0).setVisible(false);
-        this.sea = fixed(scene.add.image(0, 0, 'sea-surface')).setDepth(depth);
-        this.seaDusk = fixed(scene.add.image(0, 0, 'sea-surface-dusk')).setDepth(depth + 0.0005);
+        const laid = o => o.setOrigin(0).setVisible(false);
+        this.sea = laid(scene.add.image(0, y, 'sea-surface')).setDepth(depth);
+        this.seaDusk = laid(scene.add.image(0, y, 'sea-surface-dusk')).setDepth(depth + 0.0005);
         // The far sea's band over the waterline, behind the ship (`bandDepth`: over the far sea, under its islands).
         this.surface.band(scene, 1);
         this.bandRows = 0;
@@ -431,19 +435,18 @@ export class Sea {
         for (const o of [this.foam, this.bow, this.wake.img, this.tail.img]) o.setTint((r << 16) | (g << 8) | b);
     }
 
-    // The surface drawn for the camera as it stands (play's zoom `viewZoom`) and laid on the screen, a px of it `viewZoom`
-    // of the screen's; nothing while the waterline is under the screen.
-    layFar(cam, viewZoom) {
+    // The surface drawn for the camera as it stands (play's zoom `viewZoom`) and laid in the world on the waterline where
+    // it was drawn for, a px of it `viewZoom` of the screen's; nothing while the waterline is under the screen. Called once
+    // the camera has been moved for the frame (the ship scene's `laySea`). `lays`: how many frames' drift to count.
+    layFar(cam, viewZoom, lays = 1) {
         // (`sun`: set by the intro each frame its sun is up, `{ x, a }`, the world x and how much it shows; used once.)
-        this.shown = this.surface.draw(this.time, this.dt, cam, viewZoom, this.y, this.dusk > 0, this.sun);
+        this.shown = this.surface.draw(this.time, this.dt * lays, cam, viewZoom, this.y, this.dusk > 0, this.sun);
         this.sun = null;
         this.sea.setVisible(this.shown);
         this.seaDusk.setVisible(this.shown && this.dusk > 0);
         if (!this.shown) return;
-        const z = cam.zoom, cx = cam.width / 2, cy = cam.height / 2, [cw, rows] = this.surface.size, s = viewZoom / z;
-        for (const o of [this.sea, this.seaDusk]) {
-            o.setCrop(0, 0, cw, rows).setScale(s).setPosition(cx - cx / z, cy + (this.surface.top * viewZoom - cy) / z);
-        }
+        const [cw, rows] = this.surface.size;
+        for (const o of [this.sea, this.seaDusk]) o.setCrop(0, 0, cw, rows).setScale(viewZoom / cam.zoom).setPosition(this.surface.x, this.y);
     }
 
     // The far sea's band from under the horizon (`horizonOnScreen`, screen px) to the waterline, streaked, while the
