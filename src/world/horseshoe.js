@@ -14,8 +14,7 @@
 // steps up it). **Her climb is her own clips** (assets/source/her/stairs/, its README): eight frames are two steps, her
 // floor row rides the line through the treads' nosings and a new foot lands at every whole step, so the frame is set
 // from how far along a step she is, never by a clock; let go between two steps she finishes the step and stands with a
-// foot on each tread. With a load in her hands she goes as on every staircase until its clips are in (her tray walk;
-// her back or her front to us on the upper half).
+// foot on each tread. With a load in her hands, the same four with her forearms level at her waist (`carry-stairs-...`).
 import { HORSESHOE as H, PLAYER, IDLE } from '../config.js';
 
 const rad = d => (d * Math.PI) / 180;
@@ -177,16 +176,17 @@ export class Horseshoe {
         }
         const up = a.way > 0, n = a.seg === 'base' ? a.b : a.u;
         const side = a.seg === 'arm' && a.u < H.turn;
-        // (With a load: her tray walk along the sweep, her back or her front to us with it on the rest, as on every
-        // staircase, until its own clips are in.)
-        if (s.world?.carry || !s.herAnims?.['stairs-up']) {
+        // (With a load in her hands, the same four climbs with her forearms level at her waist: `carry-stairs-...`; the load
+        // at her fists, src/world/carry.js. A sheet without the clips: as on every staircase.)
+        const pre = s.world?.carry ? 'carry-' : '';
+        if (!s.herAnims?.[`${pre}stairs-up`]) {
             if (side) {
                 p.setFlipX(up ? a.d < 0 : a.d > 0);
                 if (moving) s.pose('run', 0.8); else s.pose('stand');
             } else s.pose(up ? 'back' : 'front');
             return;
         }
-        const clip = side ? (up ? 'stairs-up' : 'stairs-down') : up ? 'stairs-up-away' : 'stairs-down-to';
+        const clip = pre + (side ? (up ? 'stairs-up' : 'stairs-down') : up ? 'stairs-up-away' : 'stairs-down-to');
         const along = up ? n : -n;
         const k = Math.floor((((along % 2) + 2) % 2) * 4 + 1e-6) % 8;
         s.idle = null;

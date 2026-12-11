@@ -9225,3 +9225,8 @@ The user's go ("Yes") after the picture and the clips were approved; played by t
   the lift: the car's doors are shut while it waits (the lifts shut doors she is not near) and jump open as the glimpse
   starts; so before this work too. Left alone.
 - 86 generations in all.
+- **2026-12-12, later: "Yes, all approved."** Her climbs with a load are in (`carry-stairs-...` in her sheet, the tray at
+  her fists on the sweep, at her middle while her back or her front is to us: `STAIR_HOLDS` in `src/world/carry.js`; the
+  `atrium` playtest climbs with the lunch). `GAME_DESIGN.md` and `docs/population.md` say what the atrium has now (the
+  flights' table, the glass elevators' panels, the blocks). Bumbot's glimpse in the forward glass lift recorded with the
+  new cars: as it was. 86 generations in all.

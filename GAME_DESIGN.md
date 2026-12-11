@@ -289,9 +289,11 @@ there; they only remind her he's on board.
   close once she steps away. She steps in and turns to face us; the car travels out of sight (the
   walls and decks hide it, as in an escape trunk) with the camera following; a ding, and the doors
   open. While the glass car comes to fetch her, the panel's display counts its decks.
-- **The glass elevator (Decided):** the atrium's one glass elevator works like the others, but its
-  car is **seen**: it runs up and down rails on the atrium wall (decks 5–10), she rides visible
-  inside it, and if it's on another deck when she presses E, it comes down or up to fetch her first.
+- **The glass elevators (Decided; two since 2026-12-11, the user: "two glass lifts, one next to the other. Both
+  working and usable"):** the atrium's two glass elevators, side by side on one burl-wood pier, work like the others,
+  each with its own car, but the cars are **seen**: each runs up and down its channel of the pier (**decks 6–10**: no
+  deck 5 landing, the staircase's foot stands before them there), she rides visible inside it, and if it's on another
+  deck when she presses E, it comes down or up to fetch her first.
 
 ### 5.2 At sea
 
@@ -373,7 +375,7 @@ venue's position along the ship. Use it whenever a position or proportion needs 
 
 - **The bow is on the left**, the stern on the right.
 - Three stair-and-elevator cores: **forward** (~79 m from the bow), **midship** (~96 m) and **aft**
-  (~198 m). The **atrium** spans decks 5–10 (its glass elevator 5–10, its staircase 5–9) between
+  (~198 m). The **atrium** spans decks 5–10 (its two glass elevators 6–10, its double staircase 5–6) between
   the forward and midship cores. The funnel stands over the aft half.
 - **The gangway is on deck 4, forward**, beside the forward stairs.
 - **Floors and open spaces (Decided):** corridors and rooms have solid floors. Two places open up
@@ -381,8 +383,8 @@ venue's position along the ship. Use it whenever a position or proportion needs 
   - **The atrium** is a real open space, its floor on deck 5 (Guest Services, the Atrium Café;
     the Atlantic Deck), open up through the decks above to a
     domed skylight: oval balconies with cream fronts and glass-and-brass railings, burl-wood
-    pillars with brass rings, the glass elevator in the middle (§5.1), the curving
-    staircase, which climbs level by level beside the glass elevator from deck 5 to deck 9.
+    pillars with brass rings, the two glass elevators in the middle (§5.1), the double
+    staircase round them from deck 5 to deck 6 (below).
   - **Deck 12 over deck 11's open area** is a side walk along the ship's side, its floor
     continuous, with deck 11's pools below and behind it.
   - **The atrium is 20 m long, two screens**: NCL's profile draws it about 10 m, which looked
@@ -392,9 +394,15 @@ venue's position along the ship. Use it whenever a position or proportion needs 
     **Deck 12's walk over the pools keeps the drop: ↓ there lets her down
     through it** into a pool (the fun part). Nowhere else does ↓ drop her; in the atrium it only
     ever takes the stairs.
-  - **The curving staircase winds round the glass elevator**: each flight sweeps from
-    one side of it to the other, alternately behind it and in front of it, and the elevator's
-    dark column hides her while she is behind it.
+  - **The double staircase goes round the two glass elevators, decks 5 to 6 only, as on the ship** (the user's stairs
+    overhaul, 2026-12-11, from their photos: "I just want it to look more like on the ship"; before, four flights of the
+    game's own zigzagged past one elevator from deck 5 to deck 9): one foot in the atrium's middle, two base steps
+    between two brass newels up to a landing; from it an arm to either side, across its glass tube's front and away
+    round the tube's side to deck 6 beside the tubes; the inner rail unbroken from arm to arm. Cream bands, deep teal
+    carpet, a brass balustrade of nested rings, a cherry handrail at her waist. **She climbs it by her own clips**: her
+    back to us on the base steps, side on up the sweep, her back to us again from where the arm turns away; coming
+    down, the reverse, facing us (`src/world/horseshoe.js`, `tools/build_atrium.py`). Above deck 6 the atrium has no
+    stairs: the stair cores and the glass elevators.
   - **Drops keep the fall rule** (§5.6): one deck down is fine; longer, the camera lets her go,
     she falls out of the frame and comes back at her checkpoint. (It is not a fright;
     overboard stays as it is.)
@@ -819,8 +827,8 @@ luggage, a jammed trolley, stacked deck chairs, crates, a piñata) hide shortcut
 the way on. **56 tangerines** on the ship, each where food plausibly is (§6.3), two of them a person's thanks.
 Scarce enough that each one counts.
 
-**The glass elevator's panel is the progress meter:** it lights the decks she can reach (5 in region 1;
-5-7 in region 2; 5-10 from region 4). The cores' elevators do the same (4-5, then 4-7, 4-10, 4-11,
+**The glass elevators' panels are the progress meter:** each lights the decks she can reach (none in region 1, since
+2026-12-11: they start at deck 6; 6-7 in region 2; 6-10 from region 4). The cores' elevators do the same (4-5, then 4-7, 4-10, 4-11,
 4-12). An elevator never opens onto a place she can't reach yet (§5.1).
 
 **Hidden pictures** (§6.4's hidden extras, the user's photos) get **slots**: six, a framed picture in a hidden
@@ -888,8 +896,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   sign means something; if she tries the flight he shakes his head. Once region 2 opens he has moved
   on. The way on is the midships crew trunk, blue); the midship core's 5-6 flight (a
   cleaner mopping, a cone); the aft core's 5-6 flight (a rope, "REHEARSAL IN PROGRESS"); the atrium's
-  staircase 5-6 (the photographer's session, a backdrop across the stairs). The glass elevator's panel
-  lights deck 5 only.
+  staircase 5-6 (the photographer's session beside its foot, the rope with its sign at the foot and at each arm's top;
+  with no glass elevator down to deck 5 since 2026-12-11, nothing in the atrium goes round it until region 3).
 - **Hazards:** the robot vacuum on deck 4's long corridor (110-194); the porter's luggage cart rolling
   back and forth in the gangway lobby; the waiter serving two diners at the Seven Seas' forward tables (deck 5,
   170-192 m): at a table he is busy and she passes in front, at his loop's ends he stands, bumped into she sits and
@@ -903,7 +911,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Covers:** deck 6 from the bow to the Library (cabins, the Internet Café, the forward lobby, the
   atrium walk, the midship lobby, Bliss, the shops, the Windjammer, the Photo Gallery, the Library,
   20-194 m); the promenade (100-231 m) through its four doors; deck 7's forward and midship lobbies
-  and its atrium walk (74-110 m); the glass elevator to deck 7; **the boat walkway's gate** on the
+  and its atrium walk (74-110 m); the glass elevators between decks 6 and 7; **the boat walkway's gate** on the
   promenade (a lifeboat station's ladder at 125 m, blue), a dead-end foothold up at deck 7's height
   under the boats, with the lifeboat secret, until the socks.
 - **The way in:** the Deck card on the midships crew trunk (4-5-6, 125 m), up into Bliss.
@@ -921,8 +929,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   lying in its doorway: the way into region 3. The librarian starts and looks at the door; she shrugs; held 2.6 s.
 - **Blocks:** the Library's aft door (the rope, until Bumbot); deck 7's midship lobby door into
   Magnum's (a "CLOSED" rope, until region 3); deck 7's forward lobby door into Entourage (gold); the forward core's 7-8
-  door (green); the atrium's staircase 7-8 (the carpet being relaid: the sign "CARPET WORKS"; its fitter
-  chases a bulge under the atrium walk's carpet, 2026-12-07).
+  door (green). (The atrium's own flight 7-8 and its "CARPET WORKS" rope went with the game's flights above deck 6,
+  2026-12-11; the carpet fitter still chases a bulge under the atrium walk's carpet, 2026-12-07.)
 - **Hazards:** gentle. **The delivery robot** in deck 6's forward cabins (a tall tray-carrying robot
   that trundles the corridor, stops and beeps when she is in its way, and carries her along if she
   hops onto its top: a slow platform, never a scare); **the jogger** on the promenade, running laps
@@ -1050,7 +1058,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   - **The looks down are the ship itself, each one a landmark:** everything round the shaft is black; a cone of light
     under each grille shows deck 8 as it is there, each grille straight over a thing that says where she is, one to a
     place and well apart: the midship lift hall's DECK 8 plaque and lift (108.7 m), the midship stairs' exit sign and
-    directory (103.7 m), the atrium's glass lift and curving staircase (92.7 m), the forward lift hall's plaque and
+    directory (103.7 m), the atrium's two glass lifts (92.7 m; its staircase too until 2026-12-11), the forward lift hall's plaque and
     lift (80.7 m), the forward stairs' exit sign (75.7 m), the party's door with its balloons (71.6 m). **Only the
     grille she is over opens its view**; every other one is its lit slats in the shaft's floor.
   - **The fan, its gusts and four spiders (Decided 2026-12-07):** a fan upright at the forward end behind its grille, slow in the
@@ -1074,7 +1082,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Blocks:** the lobbies' doors into the corridors of decks 8 and 10, and deck 9's aft one (shut from the lobby
   side); the midship core's 10-11 flight (a table of towel animals across the landing, "PLEASE DO NOT TOUCH");
   the forward lobbies of decks 9 and 10 (gold, the officers' area).
-- **Blocks lifted now:** the atrium staircase's carpet (7-8): the atrium's stairs run 5-9 for good.
+- **Blocks lifted now:** the midship and aft cores' 7-8 flights (the atrium's own 7-8 flight is gone since 2026-12-11).
 - **Hazards:** standing carts to hop; the swinging door; **the towel stack** (hidden: it falls on her
   as she runs past the mid-cleanup cabin); **the sprinkler** (hidden, in a doorway, its wet-floor sign
   in the muted background); the vacuum in the mid-cleanup cabin, its second and last place.
@@ -1331,11 +1339,11 @@ No flight is card-locked (the user, 2026-11-11). Routine blocks lift on the even
 | Flight | Forward core (74-82 m) | Midship core (102-110 m) | Aft core (194-202 m) | Atrium staircase (82-102 m) |
 |---|---|---|---|---|
 | 4-5 | Open | Open | Open | (floor on 5) |
-| 5-6 | "SEARCH IN PROGRESS" rope, lifts at region 2 | The cleaner, lifts at region 3 | "REHEARSAL" rope, lifts at region 3 | The photographer, lifts at region 3 |
-| 6-7 | Open | Open | Open | Open |
-| 7-8 | The florist's buckets of flowers for the wedding, lift at region 5 | The Art Gallery's auction crates, lift at region 4 | The theatre's scenery flats, lift at region 4 | The carpet being relaid, lifts at region 4 |
-| 8-9 | Open (lobby doors gold) | Open | Open | Open |
-| 9-10 | Open (lobby doors gold) | Open | Open | (top at 9; the glass elevator to 10) |
+| 5-6 | "SEARCH IN PROGRESS" rope, lifts at region 2 | The cleaner, lifts at region 3 | "REHEARSAL" rope, lifts at region 3 | The photographer, lifts at region 3 (the double staircase, its only flight since 2026-12-11) |
+| 6-7 | Open | Open | Open | (none: the two glass elevators, 6 to 10) |
+| 7-8 | The florist's buckets of flowers for the wedding, lift at region 5 | The Art Gallery's auction crates, lift at region 4 | The theatre's scenery flats, lift at region 4 | (none) |
+| 8-9 | Open (lobby doors gold) | Open | Open | (none) |
+| 9-10 | Open (lobby doors gold) | Open | Open | (none) |
 | 10-11 | Open | The towel animals, lift at region 6 | The Sports Bar's crowd, lifts at region 8 | |
 | 11-12 | The wedding party, lifts at region 9 | Wet paint, lifts at region 8 | The Sports Bar's crowd, lifts at region 8 | |
 

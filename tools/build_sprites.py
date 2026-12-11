@@ -283,8 +283,15 @@ HER = {
         "stairs-up-away": [(f"stairs/up-north/{i}.png", 77) for i in range(8)],
         "stairs-down": [(f"stairs/down-east/{i}.png", 78) for i in range(8)],
         "stairs-down-to": [(f"stairs/down-south/{i}.png", 77) for i in range(8)],
+        # The same four with a load in her hands: her forearms level at her waist, empty (the game puts the tray and its
+        # load at her fists, `STAIR_HOLDS` in src/world/carry.js). The same poses with her hands set (poses-carry.json).
+        "carry-stairs-up": [(f"stairs/up-east-carry/{i}.png", 78) for i in range(8)],
+        "carry-stairs-up-away": [(f"stairs/up-north-carry/{i}.png", 77) for i in range(8)],
+        "carry-stairs-down": [(f"stairs/down-east-carry/{i}.png", 77) for i in range(8)],
+        "carry-stairs-down-to": [(f"stairs/down-south-carry/{i}.png", 77) for i in range(8)],
     },
-    "middle": {"stairs-up": 49, "stairs-up-away": 47, "stairs-down": 47, "stairs-down-to": 48},
+    "middle": {"stairs-up": 49, "stairs-up-away": 47, "stairs-down": 47, "stairs-down-to": 48,
+               "carry-stairs-up": 49, "carry-stairs-up-away": 47, "carry-stairs-down": 47, "carry-stairs-down-to": 48},
     # The standing baseline: this frame's lowest pixel row is where the feet are in "keep" frames
     # of the same canvas size. Frames on another canvas use their own animation's lowest row.
     "baseline": "idle/0.png",

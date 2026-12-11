@@ -192,11 +192,11 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `rdr_midships_trunk` | Decks 4 and 5, 125, the midships crew trunk's doors | Blue | The Deck card: region 1's way up into Bliss |
 | `haz_cleaner_5` (was `blk_cleaner`) | Midship core, flight 5-6 | The cleaner mopping, a cone, "WET FLOOR"; **in her way since 2026-11-29** (a standing line of one: a hop over her, 10f, her back to a load) | Region 3 opens |
 | `blk_rehearsal` | Aft core, flight 5-6 | A rope, "REHEARSAL IN PROGRESS" | Region 3 opens |
-| `haz_photo_5` (was `blk_photographer`) | The atrium's stairs, 5-6, on deck 5 at 87.9 | The photographer, a backdrop across the stairs; **in her way since 2026-11-29**, as the lady he photographs (`haz_posed_5`, 90.4 m; the gentleman is gone) | Region 3 opens |
+| `haz_photo_5` (was `blk_photographer`) | The atrium's stairs, 5-6, on deck 5 at 87.9 (since 2026-12-11 the double staircase's foot is at 92 m: he and the lady stand just forward of it, where they stood; the rope with its sign is at the foot and at each arm's top on deck 6) | The photographer, a backdrop across the stairs; **in her way since 2026-11-29**, as the lady he photographs (`haz_posed_5`, 90.4 m; the gentleman is gone) | Region 3 opens |
 | `blk_florist` | Forward core, flight 7-8 | The florist's buckets of flowers for the wedding, "DELIVERY" | Region 5 opens |
 | `blk_auction` | Midship core, flight 7-8 | The Art Gallery's auction crates (generated, 2026-12-06: `assets/source/things/tries/auction-crates/`), "ART AUCTION" | Region 4 opens |
 | `blk_scenery` | Aft core, flight 7-8 | The theatre's scenery flats, "SCENERY MOVE" (generated since 2026-12-09: a palm on a beach, 198.15 m, and a sunset over the sea, 197.3 m, `thing:flat-palm`, `thing:flat-sun`, washed 20%) | Region 4 opens |
-| `blk_carpet` | The atrium's stairs, 7-8, on deck 7 at 88 | The sign "CARPET WORKS" (the fitter kneeling by a red roll until 2026-12-07; he is `haz_fitter_7` now) | Region 4 opens |
+| `blk_carpet` | (Gone 2026-12-11 with the atrium's own flights above deck 6: it stood on the 7-8 flight, on deck 7 at 88) | The sign "CARPET WORKS" (the fitter kneeling by a red roll until 2026-12-07; he is `haz_fitter_7` now, and stays) | |
 | `rdr_fwd_9_lobby`, `rdr_fwd_10_lobby` | The forward lobbies of decks 9 and 10: their doors at 74 and 82 | Gold | The Officer's card; the flights pass through untouched |
 | `blk_towels` | Midship core, flight 10-11 | A table of towel animals across the landing, "PLEASE DO NOT TOUCH" | Region 6 opens |
 | `blk_fans` | Aft core, flights 10-11 and 11-12 | Three fans with drinks, a rope, "BIG GAME" | Region 8 opens |
@@ -227,15 +227,17 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `door_hatch_bridge` | Deck 10, 27, the ceiling | Shut until the alarm (`scn_alarm`) | The ladder drops |
 | `door_hatch_pool` | Deck 11, 128.5, the pool's floor | There from the start, washed out under the water; used once the pool is drained (`scn_drain`) | Down its ladder, out of deck 10's ceiling panel |
 
-### 2.7 The glass elevator's panel and the cores' panels
+### 2.7 The glass elevators' panels and the cores' panels
 
-| After | The glass elevator lights | The cores' elevators light |
+(Two glass elevators side by side since 2026-12-11, decks 6 to 10, no deck 5 landing: the user's stairs overhaul.)
+
+| After | Each glass elevator lights | The cores' elevators light |
 |---|---|---|
-| The start | 5 | 4, 5 |
-| Region 2 | 5, 6, 7 | 4-7 |
-| Region 4 | 5-10 | 4-10 (8 and 10 at their midship lobbies) |
-| Region 6 | 5-10 | 4-11 |
-| Region 8 | 5-10 | 4-12 |
+| The start | none | 4, 5 |
+| Region 2 | 6, 7 | 4-7 |
+| Region 4 | 6-10 | 4-10 (8 and 10 at their midship lobbies) |
+| Region 6 | 6-10 | 4-11 |
+| Region 8 | 6-10 | 4-12 |
 
 ### 2.8 The HUD and the save
 
@@ -396,7 +398,7 @@ character, built in step 1 (the user, 2026-11-13).
 | 87.9, 90.4 | `haz_photo_5`, `haz_posed_5` | The photographer and the lady he photographs at the curving stairs' foot, his flash between them (the user, 2026-11-29: both in her way, "one of the people, whom he photographs, should go") | `block(region 3)`; two hops in a row; her pose in the flash between them | Two characters |
 | 88-100 | `amb_trio` | A string trio on the atrium floor (optional) | `static`, a play loop | Three characters |
 | 90 | `tan_5_cafe` | The café's fruit bowl | | |
-| 92 | `sec_lift_glimpse` | The glass elevator at deck 5: the car's panel lights 5 only | | Built |
+| 92 | `sec_lift_glimpse` | (Until 2026-12-11: the glass elevator at deck 5, the car's panel lighting 5 only. The two glass elevators start at deck 6 now; here stands the double staircase's foot, its two glass tubes behind it) | | Gone |
 
 **Part 11's third round on deck 5 (built 2026-11-29; `docs/part-11-round-3-log.md`):** `haz_bag_5` (84.6 m, a cabin
 bag, a solid), the photographer's flash (`FLASHES`, 88.4 to 90.2 m, a light at his camera its tell), `haz_stroll_5`
@@ -449,8 +451,8 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 
 **The Internet Café 64-74.** `amb_surfer` at a terminal.
 
-**The atrium walk 82-102.** `amb_couple_6` at the balcony rail; the glass elevator's car (`bb_lift`,
-§9.2); the stairs up to 7 open.
+**The atrium walk 82-102.** `amb_couple_6` at the balcony rail; the forward glass elevator's car (`bb_lift`,
+§9.2); the double staircase's two arms come up either side of the two elevators (no stairs up to 7 here since 2026-12-11).
 
 **Bliss 110-124.**
 
@@ -541,8 +543,8 @@ respawn or a reload (src/world/catphoto.js). The browsers (`haz_gallery`) keep o
 | 74 | `rdr_entourage` | The door to the forward lobby | Gold | |
 | 75.5-80.95 | `haz_florist_7` | The florist, carrying one huge bouquet to and fro between two marble urns, unable to decide (2026-12-07) | In her way walking, too tall to hop (39, 39b); at an urn, her back to us, washed and passable; until the catch, the bouquet then in the forward urn | Generated |
 
-**The forward lobby 74-82, the atrium walk 82-102 (region 2).** `blk_carpet` at 88 on the 7-8
-flight; `haz_fitter_7`, 86.6 to 95.6 m, the carpet fitter jumping on a bulge under the carpet that pops up elsewhere (40, 40b; he
+**The forward lobby 74-82, the atrium walk 82-102 (region 2).** (`blk_carpet` at 88 on the 7-8
+flight until 2026-12-11, gone with the flight.) `haz_fitter_7`, 86.6 to 95.6 m, the carpet fitter jumping on a bulge under the carpet that pops up elsewhere (40, 40b; he
 himself the bounce), until the catch; the couple reading the ports' plaques, both on the aft plaque wall since row 90 (`haz_plaques_7a`, each walking
 between two plaques of its half, their backs to us at each; walking, they bounce her; each eats a tangerine).
 
@@ -1005,7 +1007,7 @@ Input locked unless said; each sets its save flag.
    after him, turns to us, shrugs; play resumes after 2.4 s with one plate, "D to dash"; `src_lunch` is hers to take. Once, later, as she reaches
    the midships crew trunk with the card: `bb_glimpse_stairs`, a tail up the forward stairs right
    past `riv_rope`, who doesn't notice.
-2. **`bb_lift` the glass elevator (deck 6's atrium walk):** the first time she stands within 10 m of
+2. **`bb_lift` the glass elevator (deck 6's atrium walk; the forward one of the two since 2026-12-11):** the first time she stands within 10 m of
    the glass elevator, the car waits at deck 6 with Bumbot sitting in it, doors open; when she is
    within 4 m the doors close and the car rises to deck 9, seen through the glass, and comes back
    empty. Input stays free.

@@ -1230,6 +1230,30 @@ def scenario_atrium(b):
     b.key("down", False)
     ok &= check(st and st["seg"] == "arm" and st["d"] == -1, "↓ at the forward arm's top: onto it", st)
     b.shot("atrium-staircase")
+    # With a load in her hands: the same climbs with her forearms level (`carry-stairs-...`), the tray at her fists on
+    # the sweep, at her middle while her back is to us.
+    b.teleport(ATRIUM_MID + 40, floor_y(5))
+    b.eval("window.__ship.world.carryBox.take('lunch')")
+    hold_until(b, "left", lambda s: s["x"] <= ATRIUM_MID + 4, timeout=3)      # (facing forward: the forward arm)
+    carry = b.eval("(a => ({ up: a['carry-stairs-up'], away: a['carry-stairs-up-away'] }))(window.__ship.herAnims)")
+    # (`|| 0`: a rounded -0 comes back from the browser as nothing.)
+    tray = "(s => Math.round(s.world.carryBox.items[0].x - s.player.x) || 0)(window.__ship)"
+    seen = []
+    b.key("up", True)
+    t0 = now()
+    while now() - t0 < 8 and b.state()["mode"] != "play" or not seen:
+        b.advance(0.05)
+        st = b.eval(f"{shoe}.state()")
+        if st and st["seg"] == "arm":
+            seen.append((round(st["u"], 2), frame(), b.eval(tray)))
+    b.key("up", False)
+    low, high = [q for q in seen if q[0] < 7.9], [q for q in seen if q[0] > 8.1]
+    ok &= check(low and all(q[1] in carry["up"] and -11 <= q[2] <= -9 for q in low), "with the lunch: up the sweep by her load's own clip, the tray at her fists (10 px ahead of her)", low[:3])
+    # (To a px: the tray stands on whole px, she between them.)
+    ok &= check(high and all(q[1] in carry["away"] and q[2] in (-1, 0, 1) for q in high), "her back to us from the turn, the tray at her middle",
+                [q for q in high if q[2] not in (-1, 0, 1)][:3] or high[:3])
+    ok &= check(b.state()["y"] == D6 and b.eval("window.__ship.world.carry?.kind") == "lunch", "and onto deck 6 with it", b.state())
+    b.eval("window.__ship.world.carryBox.drop()")
     return ok
 
 

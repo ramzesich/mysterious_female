@@ -84,6 +84,11 @@ export function coneTexture(scene, h, lean = 0) {
 // user's A of 2026-12-11.)
 const TRAY_LIP = { 'tray-18': 1 };
 const HOP_HOLDS = [['carry-rise', [7, 28]], ['carry-apex', [10, 19]], ['carry-fall', [11, 18]]];
+// On the atrium's double staircase (src/world/horseshoe.js; her clips `carry-stairs-up`, `carry-stairs-down`): the same, by
+// her fists there, her forearms level at her waist, 3 and 1 px nearer her than in her walk (measured in her sheet: 9 px
+// ahead and 31 to 33 up going up, 11 and 29 to 32 coming down; her walk's are 13 and 29 to 31 for [14, 31]). Her back
+// or her front to us (`carry-stairs-up-away`, `carry-stairs-down-to`), the load is at her middle as in a lift.
+const STAIR_HOLDS = { up: [10, 33], down: [12, 32] };
 
 // A fragile load's sway: what each start or stop, turn on the move and landing adds (1: it goes
 // over), and how much settles in a second.
@@ -271,8 +276,11 @@ export class Carry {
         // middle behind her; in profile again, at her hands. The user, 2026-11-23.)
         const fr = p.texture.key === 'her' ? Number(p.frame.name) : NaN;
         const F = s.herFrames ?? {};
-        const facing = fr === F['carry-front'] || fr === F.front ? 1 : fr === F['carry-back'] || fr === F.back ? -1 : 0;
-        const [dx, up] = facing ? [0, 31] : this.crouchHold ?? (hold ? hold[1] : [14, 31]);
+        const on = clip => s.herAnims?.[clip]?.includes(fr);
+        const facing = fr === F['carry-front'] || fr === F.front || on('carry-stairs-down-to') ? 1
+            : fr === F['carry-back'] || fr === F.back || on('carry-stairs-up-away') ? -1 : 0;
+        const stair = on('carry-stairs-up') ? STAIR_HOLDS.up : on('carry-stairs-down') ? STAIR_HOLDS.down : null;
+        const [dx, up] = facing ? [0, 31] : this.crouchHold ?? stair ?? (hold ? hold[1] : [14, 31]);
         const x = Math.round(p.x + front * dx), y = Math.round(p.y - up + (s.grounded ? 0 : -1));
         let top = y;
         // (Drawn as she is, one step nearer us, the tray under its load: her depth wherever she is, behind a flight's wall or a

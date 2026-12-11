@@ -104,7 +104,11 @@
   "stairs-up": 723,
   "stairs-up-away": 731,
   "stairs-down": 739,
-  "stairs-down-to": 747
+  "stairs-down-to": 747,
+  "carry-stairs-up": 755,
+  "carry-stairs-up-away": 763,
+  "carry-stairs-down": 771,
+  "carry-stairs-down-to": 779
  },
  "anims": {
   "stand": [
@@ -1069,6 +1073,46 @@
    752,
    753,
    754
+  ],
+  "carry-stairs-up": [
+   755,
+   756,
+   757,
+   758,
+   759,
+   760,
+   761,
+   762
+  ],
+  "carry-stairs-up-away": [
+   763,
+   764,
+   765,
+   766,
+   767,
+   768,
+   769,
+   770
+  ],
+  "carry-stairs-down": [
+   771,
+   772,
+   773,
+   774,
+   775,
+   776,
+   777,
+   778
+  ],
+  "carry-stairs-down-to": [
+   779,
+   780,
+   781,
+   782,
+   783,
+   784,
+   785,
+   786
   ]
  },
  "cols": 48
