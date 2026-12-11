@@ -33,7 +33,7 @@ const DEPTH = {
     sky: 0, sea: 1, back: 2, decor: 3, stairs: 4, playerBehind: 5, balustrade: 5.1,
     glassShaft: 5.15, glassCar: 5.2, inGlassCar: 5.25, glassDoors: 5.3,
     frontStairs: 5.4, onFrontStairs: 5.45, frontBalustrade: 5.5, walkFloor: 5.6,
-    solid: 6, ladders: 7, liftCar: 7.4, inLift: 7.6, props: 8, exterior: 8.6,
+    solid: 6, ladders: 7, liftCar: 7.4, inLift: 7.6, trunkDoor: 7.98, inTrunk: 7.99, props: 8, exterior: 8.6,
     poolTank: 8.66, swimmer: 8.67, poolWater: 8.68, player: 9, deckDim: 9.7, fx: 10,
 };
 
@@ -2788,7 +2788,9 @@ export class ShipScene extends Phaser.Scene {
         for (const y of ys) {
             const door = {
                 trunk, y, open: false,
-                sprite: this.add.image(o.x, y, 'shipart', 'door-crew').setOrigin(0.5, 1).setDepth(DEPTH.props),
+                // (A step under the props: on its ladder she is drawn over the door and under whatever stands in the
+                // corridor, people and things; the user, 2026-12-11.)
+                sprite: this.add.image(o.x, y, 'shipart', 'door-crew').setOrigin(0.5, 1).setDepth(DEPTH.trunkDoor),
                 up: this.add.image(o.x - 5, y - LAMP_RISE, 'arrow-up').setDepth(DEPTH.props),
                 down: this.add.image(o.x + 5, y - LAMP_RISE, 'arrow-down').setDepth(DEPTH.props),
             };
@@ -4486,7 +4488,7 @@ export class ShipScene extends Phaser.Scene {
         p.body.enable = false;
         p.x = t.x;
         p.y = door.y;
-        p.setFlipX(false).setDepth(DEPTH.props + 0.5);
+        p.setFlipX(false).setDepth(DEPTH.inTrunk);
         this.pose('climb');
         this.showInDoorways();
         return true;
@@ -5769,8 +5771,10 @@ export class ShipScene extends Phaser.Scene {
         const face = (p.flipX ? -1 : 1) * (g.turn ? -1 : 1), at = g.at ?? g.paper;
         const x = ride?.x !== undefined && at !== undefined ? ride.x - face * at : p.x - face * (g.her ?? 0);
         // (`turn`: hit from behind, she turns round to face it, the clip drawn to her other side.)
-        // (`sink`: drawn that much under her foot, as the built sit is: her 1 px and its 2.)
-        const s = this.add.sprite(x, (ride?.y ?? p.y) + (g.sink ?? 0), 'her-mishaps').setOrigin(0.5, 1)
+        // (`sink`: drawn that much under her foot, as the built sit is: her 1 px and its 2. `promenadeSink`: on the
+        // promenade instead, where her lowest row is left off.)
+        const sink = this.route === 'promenade' && g.promenadeSink !== undefined ? g.promenadeSink : g.sink ?? 0;
+        const s = this.add.sprite(x, (ride?.y ?? p.y) + sink, 'her-mishaps').setOrigin(0.5, 1)
             .setFlipX(g.turn ? !p.flipX : p.flipX).setDepth(p.depth);
         this.worldLayer.add(s);
         p.setVisible(false);

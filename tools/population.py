@@ -494,7 +494,8 @@ PEOPLE = {
                        # down and then up". The same take-offs clear as before: 8 of 17 at him walking at her.)
                        touch_parts=[(-4, 4, 44), (15, 34, 36, 54)],
                        carry=[("luggage-trolley", 24, 0, False), ("suitcases", 24, 29, False)]),
-    "npc_officer": dict(at=(4, 65.6), who="officer", face=1, idle="idle",
+    # (1 px lower: he stood a px over the floor, the user, 2026-12-11.)
+    "npc_officer": dict(at=(4, 65.6), who="officer", face=1, idle="idle", dy=-1,
                         bubble=("tray", "!card:deck", None, 4)),
     # (The lady in her bathrobe at 130 m is a standing line of one since 2026-11-29, `QUEUES` `haz_robe_4`: as she was
     # she spilled every load, making way for nothing.)

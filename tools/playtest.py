@@ -941,8 +941,11 @@ def scenario_ladder(b):
     b.hold("down", 2.2)
     s = b.state()
     ok &= check(s["y"] == D12, "climbs back down to deck 12", s)
+    # (Walked until she is past the ladder's hole, not for a time: the funnel stairway's foot is 14 px on, and a 0.4 s
+    # walk under load took her a frame or two up its steps; 2026-12-11.)
     b.teleport(LADDER_X, ROOF_Y)
-    b.hold("right", 0.4)
+    hold_until(b, "right", lambda s: s["x"] >= LADDER_X + 10, timeout=2)
+    wait(0.2)
     s = b.state()
     ok &= check(s["y"] == ROOF_Y, "walks off the ladder top without falling through", s)
     return ok

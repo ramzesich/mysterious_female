@@ -9073,3 +9073,20 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   push."**
 - Tests: region1 (its walk now opens the door: with the tray she is slower and is walked to it) passes, with its
   cases; the rest not run. The start link: `?play&at=atrium-floor&did=bb1`, walk forward, E at the door.
+
+## 2026-12-11: four small fixes from the user's screenshots (the Refinement session)
+
+- **Her crew cabin's picture** (`pic_crewcabin`): the stray cherry-red pixel over the bowl, on the wall's grey at (29, 48),
+  made the grey beside it, in its build (`assets/source/photos/crewcabin/whiskers.py`); nothing else in it changed.
+- **The officer by the gangway** (`npc_officer`, deck 4): 1 px lower (`dy=-1`), his wish's cloud with him.
+- **On a trunk's ladder she is behind the corridor** ("as far as she is on the ladder, she should be drawn behind the
+  things/NPC's that are in the corridor"): the trunks' doors a step under the props (`DEPTH.trunkDoor`, 7.98, was 8) and
+  she just over them (`DEPTH.inTrunk`, 7.99, was 8.5); the corridor's props and people (8 to 8.15) in front of her, the
+  hull and the decks' dim as they were.
+- **The paper at her front (4a)**: the whole clip `gag-paper-front` 2 px lower (1 px, then the user's "1 more px down"),
+  not on the promenade (the reader's sheet), where her lowest row is left off (`sink: 2, promenadeSink: 0`; `fallGag`).
+  The other falls onto her belly as they were.
+- **"All approved."**
+- Tests: boot, trunk, ladder, highlight, deck4, pocket, region2 pass. `ladder`'s "walks off the ladder top" failed once
+  under six browsers: its 0.4 s walk ended at the funnel stairway's foot (14 px on) and a frame or two more took her up
+  its steps. It walks until she is 10 px past the ladder now; it passed three times after. The rest not run.
