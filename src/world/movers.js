@@ -2169,11 +2169,13 @@ export class Breakfast {
         this.tray = world.image(0, 0, K.load).setOrigin(0.5, 1).setVisible(false);
         world.add([this.cart, this.tray]);
         // (A low thing to hop: solid, as the other carts on the decks are, by its shape: `TROLLEY`.)
-        // (In a lunge she is past it, as past her: the user, 2026-11-16.)
+        // (In a lunge she is past it, as past her: the user, 2026-11-16. Stood aside for a load, `aside`, she is past it
+        // too: the steward on his rounds.)
         this.boxes = K.solids.map((b, k) => {
             const zone = s.add.zone(this.cartX + b.dx, def.y - b.up, b.w, b.h).setOrigin(0.5, 1);
             s.physics.add.existing(zone, true);
-            world.solids.push({ id: `${def.id}_cart${k || ''}`, route: 'inside', zone, items: k ? [] : [this.cart], through: true });
+            world.solids.push({ id: `${def.id}_cart${k || ''}`, route: 'inside', zone, items: k ? [] : [this.cart], through: true,
+                open: () => !!this.aside });
             return { ...b, zone };
         });
         this.state = 'push';
@@ -2446,9 +2448,25 @@ export class Rounds extends Breakfast {
         world.add([this.onCart]);
     }
 
+    // Her "Excuse me!" (her cry with a load): he stands aside for its while, as for a load near (`aside`); her cry with
+    // her hands free stops him, as the breakfast round's.
+    heard() {
+        super.heard();
+        if (this.p && this.world.carry && this.world.hears(this.x, this.def.y)) this.criedUntil = this.until;
+    }
+
     update(dt, time) {
-        const p = this.p, d = this.def, K = this.kit;
+        const p = this.p, d = this.def, K = this.kit, s = this.scene, her = s.player;
         if (!p) return;
+        // (A load in her hands within 62 px of him or his cart, or her "Excuse me!": he stops and stands aside, his back
+        // to us while his hands are free (with the stack he holds it, still), washed as the place's props, and he and his
+        // cart are passable; on again once she is past. His cart is higher than her hop with a load, and her dash is not
+        // hers with one: the user, 2026-12-11, "I cannot pass the steward ... when I carry the flowers"; "Both", as the
+        // paper rounds' stewards, docs/people-rules.md 21.)
+        const on = s.route === 'inside' && s.mode === 'play' && Math.abs(her.y - d.y) < 60;
+        const near = !!this.world.carry && Math.min(Math.abs(her.x - this.x), Math.abs(her.x - this.cartX)) < 62;
+        this.aside = on && (near || time < (this.criedUntil ?? 0));
+        if (this.aside) this.until = Math.max(this.until, time + 250);
         // (Turned back at the last door, he walks round his cart's front to its other end, `turn`, before he wheels it the
         // other way: the breakfast round has him there at once, 41 px in a frame.)
         let step = 0;
@@ -2469,6 +2487,13 @@ export class Rounds extends Breakfast {
         const f = this.dir < 0 ? -1 : 1;
         this.onCart.setVisible(stacked && this.cart.visible).setPosition(this.cartX + f * STACK_ON_CART[0], d.y - STACK_ON_CART[1]).setFlipX(f < 0);
         for (const b of this.boxes) if (b.stack) b.zone.body.enable = stacked;
+        // (Stood aside: turned to the wall, his hands free; not while he hands a stack over at a door.)
+        if (this.aside && !this.holding && this.state !== 'serving') {
+            p.sprite.anims.stop();
+            p.sprite.setFrame(p.meta.back ?? p.meta.stand);
+            this.world.people.place(p);
+        }
+        p.blocking = !this.aside;
         // (His carry 1 px lower.)
         p.sprite.y = d.y - (p.dy ?? 0) + (this.holding ? ROUNDS_SINK : 0);
         // (One on the bare shelf onto the fresh stack as it comes, unless a caught one is there already: it stays on the
@@ -2487,6 +2512,15 @@ export class Rounds extends Breakfast {
 
     hitName() {
         return 'carrier';
+    }
+
+    // (Stood aside for her load, neither he nor his cart is met.)
+    bump(her, time) {
+        if (!this.aside) super.bump(her, time);
+    }
+
+    trolleyHit(her, time, step, dt) {
+        if (!this.aside) super.trolleyHit(her, time, step, dt);
     }
 
     // A tangerine thrown to him goes onto a stack, so only while there is one to lay it on: in his hands (not yet in the

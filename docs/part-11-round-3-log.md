@@ -3104,3 +3104,10 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   user's play: a tangerine never left in the air (on a dropped stack it rolls free, pickable), the dropped towels behind him, bumped
   from behind he (and the breakfast stewardess) turns round standing. "He is approved"; the stewardess's fix "Approved". Next free
   letter OH. Deck 8's twelve findings all closed.
+
+## After the remake: a load past him, the wet-floor signs (2026-12-11)
+
+- With the vase she could not pass the steward on his rounds (his cart higher than her hop with a load, no dash with one): he stands
+  aside for a load within 62 px and at her "Excuse me!", washed, he and his cart passable ("Both"). Every wet-floor sign put in the
+  background, washed and behind her ("as it is freely passable"). "All approved".
+- **Deck 8 approved and closed** (the user, 2026-12-11: "Deck 8 is approved and closed").

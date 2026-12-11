@@ -7083,6 +7083,34 @@ def scenario_region7(b):
                 "walked into, his cart trips her as the breakfast trolley does", (s, js(b, "window.__ship.lastMishap?.id")))
     b.wait_for("window.__ship.mode === 'play'", timeout=8)
     js(b, f"{rd}.until = 0")
+    # (With a load in her hands she is past him: within 62 px he stands aside, he and his cart passable, as the paper
+    # rounds' stewards; her "Excuse me!" does it from further off. The user, 2026-12-11: "I cannot pass the steward ...
+    # when I carry the flowers"; "Both".)
+    for what, cond in (("wheeling his cart", f"{rd}.state === 'push'"), ("carrying a stack", f"{rd}.state === 'carry' && {rd}.holding")):
+        ok &= check(wait_js(b, f"{cond} && {rd}.bumpedAt < window.__ship.time.now - 2600", 40), f"he is {what}", js(b, f"{rd}.state"))
+        side = js(b, f"{rd}.dir")
+        front = max(js(b, f"{rd}.cartX"), js(b, f"{rd}.x")) if side > 0 else min(js(b, f"{rd}.cartX"), js(b, f"{rd}.x"))
+        back = min(js(b, f"{rd}.cartX"), js(b, f"{rd}.x")) if side > 0 else max(js(b, f"{rd}.cartX"), js(b, f"{rd}.x"))
+        b.teleport(front + side * 120, D8)
+        b.eval(f"{S}.world.carryBox.take('lunch'); {S}.lastMishap = null")
+        wait(0.2)
+        why = walk_to(b, 8, (back - side * 90 - 480) / 48, limit=8)
+        got = b.eval(f"[{S}.world.carry?.kind ?? null, {S}.lastMishap?.id ?? null]")
+        ok &= check(why == "" and got == ["lunch", None], f"with a load she walks past him {what}, he stood aside", (why, got))
+        b.eval(f"{S}.world.carryBox.give(); {S}.world.refresh()")
+        wait(0.3)
+    ok &= check(wait_js(b, f"{rd}.state === 'push' && !{rd}.aside", 30), "he wheels on", js(b, f"[{rd}.state, {rd}.aside]"))
+    side = js(b, f"{rd}.dir")
+    b.teleport(js(b, f"{rd}.cartX") + side * 130, D8)
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 1; {S}.refreshHud(); {S}.world.carryBox.take('lunch'); "
+           f"{S}.player.setFlipX({'true' if side > 0 else 'false'})")
+    wait(0.2)
+    b.tap("d")
+    ok &= check(wait_js(b, f"{rd}.aside && !{rd}.p.blocking", 1), "her \"Excuse me!\" 130 px off: he stands aside",
+                js(b, f"[{rd}.aside, {rd}.criedUntil]"))
+    b.eval(f"{S}.world.carryBox.give(); {S}.world.refresh(); {S}.save.tangerines = 0; {S}.refreshHud(); "
+           f"{S}.save.verbs = {S}.save.verbs.filter(v => v !== 'dash')")
+    wait(0.3)
     n = len(save_list(b, "collected"))
     t = js(b, "window.__ship.tangerines.find(t => t.id === 'tan_8_mid').sprite.x")
     b.teleport(t - 24, D8)
@@ -7127,6 +7155,9 @@ def scenario_region7(b):
     # (She came down to the walkway by the balconies, out of deck 8's balcony cabin's balcony door, its lamp hers: her
     # one checkpoint, 2026-11-30.)
     b.eval("window.__ship.reachCheckpoint('cp_balc_8m')")
+    # (The walkway's two eager gulls away meanwhile: the second run starts 36 px from one, and whether it had dived just
+    # before was the clock's luck; the steward's checks with a load, 2026-12-11, moved the clock and it came down on her, 20.)
+    js(b, f"{W}.movers.filter(m => m.def?.eager).forEach(g => {{ g.awayUntil = window.__ship.time.now + 30000; }})")
     b.teleport(d["x"] - 50, D7, "promenade")
     wait_js(b, f"(a => a.idle && a.t < 7.2)({DR}.at(window.__ship.time.now))", 12)
     b.hold("right", 2.6)

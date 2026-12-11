@@ -3671,7 +3671,7 @@ export class World {
             b.velocity.x = 0;
             return false;
         };
-        for (const t of this.solids) s.physics.add.collider(p, t.zone, null, () => t.route === s.route && !(t.through && s.isLunging()) && onto(t));
+        for (const t of this.solids) s.physics.add.collider(p, t.zone, null, () => t.route === s.route && !(t.through && s.isLunging()) && !t.open?.() && onto(t));
         for (const r of this.robots ?? []) r.addCollider(p);
         // The lunge goes through a breakable, and it is gone for good.
         for (const t of this.breakables) {

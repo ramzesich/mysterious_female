@@ -783,7 +783,7 @@ PROPS = {
     # (P5, §7f: the forward terrace's patio table, by its door, clear of its stairs; tan_8_fwd's bowl on it.)
     "prop_table_terrace8": (8, 23.4, "patio-table", 0, {}),
     "prop_backdrop": (5, 90.9, "photo-backdrop", 0, dict(until="region:3")),
-    "prop_wetfloor": (5, 109.2, "wet-floor-sign", 0, dict(until="region:3")),
+    "prop_wetfloor": (5, 109.2, "wet-floor-sign-bg", 0, dict(until="region:3", back=True)),
     "prop_coffee_cafe": (5, 85.72, "coffee-cup", 23, {}),
     "prop_bowl_cafe": (5, 83.6, "fruit-bowl-2", 23, {}),
     "prop_bowl_7s": (5, 247.1875, "fruit-bowl", 33, {}),      # (on the pass's counter's forward end, 33 px up)
@@ -823,7 +823,7 @@ PROPS = {
     "prop_flat_2": (7, 197.3, "thing:flat-sun", 0, dict(until="region:4")),
     # Region 4. The wet-floor sign under the sprinkler; the "Do Not Disturb" card; the towel animals
     # on their table across the midship flight up from deck 10 (`blk_towels`).
-    "prop_wet_9": (9, 146.2, "wet-floor-sign", 0, {}),
+    "prop_wet_9": (9, 146.2, "wet-floor-sign-bg", 0, dict(back=True)),
     "prop_towels_table": (10, 104.85, "towel-table", 0, dict(until="region:6")),
     "prop_towels_swan": (10, 104.85, "towel-swan", 25, dict(until="region:6")),
     "prop_towels_elephant": (10, 106.3, "thing:towel-elephant", 0, dict(until="region:6")),
@@ -850,11 +850,14 @@ PROPS = {
     "prop_pool_hut": (11, 140.8125, "@pool-hut", 0, dict(back=True)),
     "sign_wet_11": (11, 150.55, "wet-floor-sign-bg", 0, dict(back=True)),
     "prop_paint_bucket": (11, 107.45, "@paint-bucket", 0, dict(until="region:8")),
-    "sign_wet_10m": (10, 154.2, "wet-floor-sign", 0, {}),
+    "sign_wet_10m": (10, 154.2, "wet-floor-sign-bg", 0, dict(back=True)),
     # Region 7's hallways: the wet-floor signs under the sprinklers. (Deck 8's ice bucket and glasses on their tray are a
     # trap since 2026-11-23: `haz_trays_8ice`.)
-    "sign_wet_8m": (8, 146.2, "wet-floor-sign", 0, {}),
-    "sign_wet_9a": (9, 216.5, "wet-floor-sign", 0, {}),
+    # (Every wet-floor sign in the background, washed and behind her, as deck 11's: it is passed freely, and in full colour
+    # in front of her it read as something in her way; the user, 2026-12-11, of deck 8's: "Put this sign in the
+    # background, as it is freely passable"; of the rest, "Yes".)
+    "sign_wet_8m": (8, 146.2, "wet-floor-sign-bg", 0, dict(back=True)),
+    "sign_wet_9a": (9, 216.5, "wet-floor-sign-bg", 0, dict(back=True)),
     # The drill's rope across the walkway's inboard side and its sign.
     # (No `back` outside: that depth is behind the ship's side, and the rope was never seen.)
     "prop_drill_rope": ("walkway", 183.2, "rope-barrier", 0, {}),

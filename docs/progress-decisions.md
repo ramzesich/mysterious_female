@@ -9100,3 +9100,20 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   in the same way?" yes: the same fix for her ("Approved").
 - `?at=rounds8` (`docs/start-links.md`). Tests: region7 (his six checks and the dropped tangerine), deck4, mishaps.breakfast, boot pass;
   the rest not run. Letters used: NM to OG; next free OH.
+
+## The steward on his rounds with a load; the wet-floor signs in the background (2026-12-11)
+
+- **"I cannot pass the steward that we worked on, when I carry the flowers":** with a load her hop peaks at about 24 px, his cart's
+  shelves are 28 px (51 with the stack), and her dash is not hers with a load; walked into, he spills it. The user's answer, "Both",
+  as the paper rounds' stewards (`docs/people-rules.md` 21): a load within 62 px of him or his cart, or her "Excuse me!" (from further,
+  for the cry's startle), and he stops and stands aside: his back to us with his hands free, still with a stack in them; washed
+  (`blocking` false); he and his cart passable (`open` on the round's solids, asked by the world's collider), no bump, no trip; on
+  again once she is past. Her cry with her hands free still only stops him. The breakfast stewardess is unchanged. Walked from
+  `hall8` with real keys as a player: out and back through the lobby door (the vase shows only then), the vase, hops over the cart at
+  186 m and the ice bucket's trays at 178 m (both clear with a load), past him at 168 m with the vase.
+- `region7` gained the checks (past him wheeling, past him carrying, the "Excuse me!" at 130 px). They moved the clock, and the drill's
+  check met the walkway's eager gull (20): its second run starts 36 px from it, and whether it had dived just before was luck. The
+  drill's check sends the two walkway gulls away meanwhile.
+- **"Put this sign in the background, as it is freely passable"** (deck 8's wet-floor sign at 146.2 m), then "Yes" to the rest: every
+  wet-floor sign is `wet-floor-sign-bg` and `back`, as deck 11's by the showers was (decks 5, 8, 9 twice, 10). "All approved".
+- **Deck 8 approved and closed** (the user: "Deck 8 is approved and closed"). Not merged; next, deck 9 or a merge on the user's word.
