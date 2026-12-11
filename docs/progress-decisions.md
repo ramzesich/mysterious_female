@@ -9039,3 +9039,22 @@ approved in the game. A bridesmaid catching a bouquet thrown from upstairs (GP) 
   (an eased glide "looks like she's hovering": taken back). **"Approved."**
 - Tests: boot, region4, region5, region7, mishaps pass (35 scenarios); the rest not run. `tools/check_corridors.py`: his stretch ends 2 m from
   the balcony cabin's door and checkpoint at 159.6 m (closeness, kept). The people sheet is 7,600 px of 8,192.
+
+## 2026-12-11: the sea's surface a frame behind the camera (the Refinement session)
+
+- **Asked:** "When I jump overboard, before the splash into the water, there's a glitch with the water layering. Also,
+  when she's in her life ring, there's a similar glitch. Carefully check that frame by frame, and fix."
+- **Found** (a jump off deck 6's stern recorded frame by frame, 144 frames): the surface was fixed to the screen and
+  laid with the sky at the top of the update, before play moves her and before the camera follows her (Phaser's
+  `preRender`); so it stood where the camera had been. In the fall the deep's flat blue showed as a band 7 px tall
+  along the waterline; at the splash, the frame `startFollow` snaps the camera, as a block 83 px tall; in the ring as
+  a line half a px thin that came and went with her bob (the surface on whole game px, the world on screen px). 36 of
+  the 144 frames had flat rows at the waterline. The outside view (O) had the thin line under the hull too.
+- **Built:** the surface's two images are world objects on the waterline (`Surface.x`, a whole world px: close up its
+  px are the world's own), drawn `Surface.MARGIN` (16) px wider than the screen each way and lower; laid by the ship
+  scene's `laySea` on `postupdate`, the band over the waterline with it. After: none of the 144 frames. **"Approved."**
+- **Kept as it was:** in a look-out's view the backdrop is laid twice a frame and the sea's drift was counted twice
+  (its crests go aft twice as fast there); `laySea` counts the lays, so that speed is the same. Told to the user, not
+  changed.
+- Tests: boot, intro, overboard, finale, region6.lookout pass; the other views compared with the approved shots of
+  2026-12-10 (the same but the outside view's sea 1 px higher, on the waterline). The rest not run.
