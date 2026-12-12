@@ -6067,6 +6067,140 @@ def scenario_region4__scooter(b):
     b.eval(f"{K}.waitUntil = 0")
     return ok
 
+def scenario_region4__guest(b):
+    """Deck 10's guest of 10230 (row 65, the Refinement session, 2026-12-12; src/world/guest.js): he paces 173.5 to 180.5 m
+    in his dressing gown, his watch at each end; he never walks into her standing; run into he bounces her (10f); her dash
+    past his front: through him, and he looks back after her; from behind: out of her way, no turn; a tangerine he eats; once the tea is hers (out of his sight)
+    he waits at his open door (187.6 m), turned to her; if it goes cold he paces again, the door shut; E at his door with the
+    tea: he takes it from her hands on the side she is on, hands her book 13, the door shut on him, the delivery done, and
+    he is gone."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    K = mover("haz_guest_10")
+    D10 = floor_y(10)
+    X0, X1, DOOR = exact_x(173.5), exact_x(180.5), exact_x(187.6)
+    st = lambda: b.eval(f"{K}.state()")
+    b.open("?reset&play&at=guest10&cards=all")
+    wait(0.6)
+    b.eval(f"{S}.reachCheckpoint('cp_hall_10a')")
+    ok = check(st() is not None and st()["stage"] == "walk" and st()["blocking"], "the guest pacing his stretch, in her way", st())
+    # His watch at an end of his stretch, then back the other way.
+    ok &= check(wait_js(b, f"{K}.state().stage === 'watch'", 25), "at an end, his watch", st())
+    k = st()
+    ok &= check(abs(k["x"] - X0) < 2 or abs(k["x"] - X1) < 2, "the watch at an end of his stretch", round((k["x"] - exact_x(0)) / 48, 2))
+    d0 = k["dir"]
+    ok &= check(wait_js(b, f"{K}.state().stage === 'walk'", 4) and st()["dir"] == -d0, "then back the other way", st())
+
+    def facing_him(gap):
+        """She is `gap` px ahead of him on his way, he walking at her."""
+        b.wait_for(f"{K}.state().stage === 'walk'", timeout=20)
+        k = st()
+        mid = (X0 + X1) / 2
+        if (k["x"] - mid) * k["dir"] > 0:          # (near the end he walks to: wait for his turn)
+            b.wait_for(f"{K}.state().dir === {-k['dir']} && {K}.state().stage === 'walk'", timeout=20)
+            k = st()
+        b.teleport(round(k["x"] + k["dir"] * gap), D10)
+        b.eval(f"{S}.player.setFlipX({str(k['dir'] > 0).lower()}); {S}.lastMishap = null; {S}.safeUntil = 0")
+        return k
+
+    # He never walks into her standing: 40 px short he turns back.
+    k = facing_him(90)
+    turned = wait_js(b, f"{K}.state().dir === {-k['dir']}", 6)
+    gap = abs(her(b)["x"] - st()["x"])
+    ok &= check(turned and gap >= 38 and not b.eval(f"{S}.lastMishap"), "he never walks into her standing: he turns back short of her", gap)
+    # Run into: he bounces her (10f).
+    k = facing_him(80)
+    key = "left" if k["dir"] > 0 else "right"
+    b.key(key, True)
+    hit = wait_js(b, f"!!{S}.lastMishap", 3)
+    b.key(key, False)
+    ok &= check(hit and b.eval(f"{S}.lastMishap?.id") == "10f", "run into: he bounces her (10f)", b.eval(f"{S}.lastMishap?.id"))
+    b.wait_for(f"{S}.mode === 'play'", timeout=12)
+    # Her dash past his front: through him, and he looks back after her. (D takes a tangerine.)
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 5")
+    k = facing_him(110)
+    key = "left" if k["dir"] > 0 else "right"
+    b.key(key, True)
+    tapped, glanced, end = False, False, now() + 3
+    while now() < end:
+        wait(1 / 30)
+        if not tapped and abs(st()["x"] - her(b)["x"]) < 70:
+            b.tap("d")
+            tapped = True
+        glanced = glanced or st()["stage"] == "glance"
+        if (her(b)["x"] - st()["x"]) * k["dir"] < -30:
+            break
+    b.key(key, False)
+    ok &= check(tapped and glanced and not b.eval(f"{S}.lastMishap"), "her dash past his front: through him, his look back", (tapped, glanced))
+    # Her dash past him from behind: out of her way, washed, no turn (the user, 2026-12-12).
+    b.eval(f"{S}.save.tangerines = 5; {S}.lastMishap = null")
+    b.wait_for(f"{K}.state().stage === 'walk'", timeout=10)
+    k = st()
+    b.teleport(round(k["x"] - k["dir"] * 110), D10)
+    b.eval(f"{S}.player.setFlipX({str(k['dir'] < 0).lower()})")
+    key = "right" if k["dir"] > 0 else "left"
+    b.key(key, True)
+    tapped, glanced, passable, end = False, False, False, now() + 3
+    while now() < end:
+        wait(1 / 30)
+        if not tapped and abs(st()["x"] - her(b)["x"]) < 70:
+            b.tap("d")
+            tapped = True
+        glanced = glanced or st()["stage"] == "glance"
+        passable = passable or (tapped and st()["stage"] == "walk" and not st()["blocking"])
+        if (her(b)["x"] - st()["x"]) * k["dir"] > 30:
+            break
+    b.key(key, False)
+    ok &= check(tapped and passable and not glanced and not b.eval(f"{S}.lastMishap"),
+                "her dash past him from behind: out of her way, walking on, no turn", (tapped, passable, glanced))
+    # A tangerine: he eats it. (Her dash over first: it carries her on.)
+    b.wait_for(f"!{S}.lungeSafe() && {S}.mode === 'play' && {K}.state().stage === 'walk' && {K}.state().blocking", timeout=10)
+    b.eval(f"(g => {{ g.waitMs = 60000; g.go('wait', {S}.time.now); }})({K})")
+    k = st()
+    b.teleport(round(k["x"] - 45), D10)
+    wait(0.4)
+    b.eval(f"{S}.save.tangerines = 3; {S}.player.setFlipX(false)")
+    b.tap("f")
+    ok &= check(wait_js(b, f"{K}.state().eating", 5), "a tangerine thrown to him: he eats it", st())
+    b.wait_for(f"!{K}.state().eating", timeout=10)
+    b.eval(f"(g => {{ g.waitMs = null; }})({K})")
+    # The tea, hers out of his sight: he waits at his open door.
+    b.teleport(round(exact_x(150)), D10)
+    wait(0.3)
+    b.eval(f"{W}.carryBox.start('tea')")
+    wait(0.3)
+    k = st()
+    ok &= check(k["stage"] == "atdoor" and abs(k["x"] - DOOR) < 2 and not k["blocking"], "the tea hers, out of his sight: he waits at his door", k)
+    b.teleport(round(DOOR - 300), D10)
+    wait(0.3)
+    ok &= check(st()["dir"] == -1, "waiting, turned to her as she comes (forward of him)", st()["dir"])
+    # Gone cold: back to his pacing, the door shut.
+    b.teleport(round(DOOR - 120), D10)
+    wait(0.3)
+    b.eval(f"{W}.carryBox.drop()")
+    ok &= check(wait_js(b, f"{K}.state().stage === 'walk'", 3), "the tea gone: back to his pacing", st())
+    # The tea again, and E at his door: he takes it.
+    b.teleport(round(exact_x(150)), D10)
+    wait(0.3)
+    b.eval(f"{W}.carryBox.start('tea')")
+    wait(0.3)
+    # (E from where she hands it over, a pace from him: the user, 2026-12-12.)
+    b.teleport(round(DOOR - 36), D10)
+    b.eval(f"{S}.player.setFlipX(false)")
+    wait(0.4)
+    b.tap("e")
+    took = wait_js(b, f"{K}.state().stage === 'take' && {K}.state().dir === -1 && !{W}.carryBox.kind", 5)
+    ok &= check(took and not b.eval(f"{W}.carryBox.kind"), "E at his door: he takes the tea from her hands", st())
+    booked = wait_js(b, f"!!{S}.save.books?.['13']", 6)
+    ok &= check(booked and st()["stage"] == "take" and st()["visible"], "he hands her book 13 first, still at his door", st())
+    ok &= check(wait_js(b, f"{K}.state().stage === 'in'", 5) and not st()["visible"], "then the door shut on him", st())
+    ok &= check(b.wait_for(f"{S}.mode === 'play'", timeout=4) is not False and b.eval(f"{S}.save.flags.includes('dlv_tea')"),
+                "the delivery done, she is free", b.eval(f"{S}.mode"))
+    ok &= check(abs(her(b)["x"] - (DOOR - 34)) < 3, "from her side (forward of him, as she came): a pace from his door, half a pace back as he took it",
+                her(b)["x"] - DOOR)
+    return ok
+
+
 def scenario_region4__sheet(b):
     """Deck 10's bedmaker shaking out a sheet in her doorway (10F, the Refinement session, 2026-12-12; src/world/bedsheet.js):
     the cabin behind her gone, its door open; under the sheet as it starts to fall she is caught (43): the drape, the ghost
@@ -7240,7 +7374,9 @@ def scenario_deliveries(b):
     b.teleport(door + 6, D10)
     wait(0.3)
     b.tap("e")
-    wait(3.0)
+    # (Taken in by the guest of 10230, waiting at his door, since 2026-12-12: his take, the book handed, the door shut.)
+    wait_js(b, f"{S}.save.flags.includes('dlv_tea') && {S}.mode === 'play'", 8)
+    wait(0.3)
     v = b.eval(f"[{S}.save.flags.includes('dlv_tea'), {S}.save.books?.['13'], {W}.carry, {W}.shown({src})]")
     ok &= check(v[0] and v[1] == "held" and v[2] is None and not v[3], "E at 10230: taken in, book 13 hers, the table gone", v)
     # 3, the pillows (deck 9 aft, the user, 2026-11-23): three on the laundry cart by the forward lobby door; the low hop;

@@ -1633,6 +1633,13 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # is thrown once she is pressed into the ring (`reach`: "Let the bounce start from when she is a bit closer to him"). src/world/flamingo.js.
           "haz_flamingo_8": (8, 153.2, 157.3, 0, ["flamingo"], {"browse": [[0, 197, 1, 0]], "bounce": True, "flamingo": True,
                                                                  "doorAt": 155.6, "over": 70, "reach": 12, "dy": -1}),
+          # Row 65, deck 10 midships (the Refinement session, the user, 2026-12-12: 10L to 10O): the guest of 10230 in his
+          # dressing gown paces 173.5 to 180.5 m waiting for his tea, a look at his watch at each end; walked into he bounces her
+          # (10f), her dash past his front his look back, a tangerine eaten. With the tea near he walks ahead to his door
+          # (187.6 m, `doorAt`) and takes it from her there (`tea`: the delivery he takes), the heart, book 13; the door shuts on
+          # him, and he is not seen again. src/world/guest.js.
+          "haz_guest_10": (10, 173.5, 180.5, 0, ["guest10230"], {"browse": [[0, 336, 1, 0]], "bounce": True, "guest": True,
+                                                                "doorAt": 187.6, "tea": "dlv_tea", "until": "flag:dlv_tea", "dy": -1}),
           # Row 63, deck 9 aft (the user, 2026-12-11): the kid in a towel cape "on patrol" between the doors at 235.6 and 239.6 m,
           # his ear to each (`listen`, his back to us, 4 s; the doors stay shut: he only listens); walking at 0.45 m/s, his
           # walk's planted foot 2 px a frame at 0.68; in her way he only holds her (no `bounce`: a kid not running,

@@ -3244,7 +3244,35 @@ tea, a tangerine). The `highlight` scenario's count of rooms with shapes is 25 n
 `loads`, `mishaps`, `highlight`, `rooms` pass; `check_overlaps` its two old lines only; `check_layers 9 10 11` nothing. 51
 generations (the README in `assets/source/people/bedmaker-raw/sheet/` has every job). Labels used: 10A to 10K; **next 10L**.
 
-**Next on deck 10** (the order offered): 9 the guest of 10230 pacing (173.5 to 180.5 m), 10 the kid in swim goggles
-(227.6 to 231.6 m), 11 the end's secret (the towel animal, about 240 m), 3 the man photographing the dome, 4 the
-hide-and-seek kid, 5 and 6 the balcony row's gull and washing line, 1 the officer (after deck 9's), 2 the lamp (its door to
-confirm).
+### Row 65, the guest of 10230: BUILT and APPROVED (2026-12-12)
+
+**Settled one question at a time:** 10L why he paces: "Waiting, and he takes it", and of how: "At his door"; 10M his look:
+"Dressing gown + slippers"; 10N her dash: "A look back"; 10O a tangerine: "Eats it". Then, he too slow to reach his door
+before her: "Already waiting" (once the tea is hers, out of his sight, he is at his open door).
+
+**The user's corrections, in their words:**
+
+| # | On | In their words | What was done |
+|---|---|---|---|
+| 10-7 | the watch glance (left) | "What is that?" (a hook over his wrist, frames 9 to 12); "Fix the watch here" (frame 4) | the hook laid back from frame 8; frame 4's forearm frame 5's a row lower (`tries/mend_tap.py`) |
+| 10-8 | the rough of the handover | "The tea is cut by the door"; "And move the guest 1px down" | the door under her tray in the rough; he 1 px lower |
+| 10-9 | the bite | "when there's a bottom half of the tangerine left, it should be shifted up 1px"; "Move the half tangerine one more px up" | `BITE_OFF.guest10230` 2 px up, his alone |
+| 10-10 | her dash from behind | "he doesn't react at all ... give him the same dash when I pass from behind"; then "I didn't ask to make him turn. He turns in a wrong direction" | from behind: out of her way, washed, walking on; his look back only past his front |
+| 10-11 | waiting with the tea | "make him look in my direction, while he waits" | turned to her at his door |
+| 10-12 | the handover's side | "why is she going around him to pass the tea? That makes no sense. She is coming from the left" | from the side she stands; his `take-l` made (6 generations: his watch would vanish mirrored) |
+| 10-13 | E at his door | "it only works when I'm too close to him" | its reach 40 px while he waits there (`reachFor`) |
+| 10-14 | the tray, the book | "generate a normally-looking tray for the tea"; "let him give her the book first, and then go inside. No need for the heart"; of the book crossing from him: "I don't like the way the book appears on top of the teapot. Let's revert to how it was" | tray A of two (inpainted on its table); book 13 by its cover first, then the door; no heart |
+
+**As built:** `src/world/guest.js` (`Guest`, a `QUEUES` line of one, `guest`), `GUEST` in `src/config.js`, `haz_guest_10` in
+`tools/population.py`; the delivery's door asks its movers (`takes`, `take`, `reachFor`; `src/world/world.js`); his eating
+(`FISTS`, `BITE_AT`, `FRUIT_OVER`, `BITE_OFF` in `src/world/people.js`); his sheet (`tools/cast.py` `guest10230`;
+`assets/source/people/guest10230-raw/setup.py`); the tea's tray (`assets/ship/tray-tea.png` as `tray-22`, `TRAY_LIP` 2).
+`?at=guest10` (`docs/start-links.md`), `region4.guest` (his watch at an end, he never walks into her standing, 10f, her dash
+both ways, a tangerine, waiting at his door once the tea is hers, gone cold back to pacing, the handover from her side, the
+book first, the door, the flag). `deliveries` waits for the delivery itself now (it waited 3 s). Tests: `boot`, `region4`,
+`deliveries`, `loads`, `mishaps`, `highlight` pass; `check_overlaps` its two old lines; his head on the ruler. 54 generations
+(his 39, the tray's 15; the READMEs have every job). Labels used: 10L to 10O; **next 10P**.
+
+**Next on deck 10** (the order offered): 10 the kid in swim goggles (227.6 to 231.6 m), 11 the end's secret (the towel
+animal, about 240 m), 3 the man photographing the dome, 4 the hide-and-seek kid, 5 and 6 the balcony row's gull and washing
+line, 1 the officer (after deck 9's), 2 the lamp (its door to confirm).

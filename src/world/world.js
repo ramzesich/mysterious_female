@@ -29,6 +29,7 @@ import { Polisher } from './polisher.js';
 import { Bedsheet } from './bedsheet.js';
 import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
+import { Guest } from './guest.js';
 import { CapeKid } from './capekid.js';
 import { Scooter } from './scooter.js';
 import { ClawMachine } from './claw.js';
@@ -1518,7 +1519,7 @@ export class World {
                 // (`polisher`, `filmer`: deck 8's steward polishing the handrail and the gent filming the atrium:
                 // src/world/polisher.js, src/world/filmer.js; `flamingo`, its flamingo dad: src/world/flamingo.js; `capekid`, deck 9's
                 // kid in a towel cape: src/world/capekid.js; `scooter`, deck 9's holiday granny on her scooter: src/world/scooter.js.)
-                this.movers.push(e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.flamingo ? new Flamingo(this, e) : e.capekid ? new CapeKid(this, e) : e.scooter ? new Scooter(this, e) : new Queue(this, e));
+                this.movers.push(e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.flamingo ? new Flamingo(this, e) : e.guest ? new Guest(this, e) : e.capekid ? new CapeKid(this, e) : e.scooter ? new Scooter(this, e) : new Queue(this, e));
                 break;
             case 'trays':
                 this.movers.push(new Trays(this, e));
@@ -1559,10 +1560,20 @@ export class World {
                 // 2026-12-11; it was a steel plate, `plateUp` px up.)
                 const plate = s.cabinNumber(e.x, e.y, e.number).setDepth(D.decor + 0.25);
                 this.add([plate]);
-                const thing = { ...e, items: [plate], reach: 18, interact: () => {
+                // (Its reach wider while someone waits at it to take the load from her hands: deck 10's guest of 10230, E from
+                // where she hands it over, a pace from him; the user, 2026-12-12: "it only works when I'm too close to him".)
+                const world = this;
+                const thing = { ...e, items: [plate], get reach() { return world.movers.reduce((r, m) => m.reachFor?.(e) ?? r, 18); }, interact: () => {
                     // (The pillows only whole: a slid-off one is picked up first.)
                     if (this.carry?.kind !== e.load || this.delivering || this.carryBox.fallen) return false;
                     this.delivering = true;
+                    // (A delivery someone takes from her hands, waiting at the door for it: deck 10's guest of 10230 and his tea,
+                    // src/world/guest.js; the user, 2026-12-12.)
+                    const taker = this.movers.find(m => m.takes?.(e));
+                    if (taker) {
+                        taker.take(e);
+                        return true;
+                    }
                     // (She stands still holding it out, her hands up, until the hand at the door has it: the user,
                     // 2026-11-23, they had dropped as the load left her carrying.)
                     const p = s.player;

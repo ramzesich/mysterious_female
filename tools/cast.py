@@ -469,6 +469,13 @@ CAST = {
     # `stand-l`, `turn`, `turn-l` one-frame stills). In his own colours (the flamingo's pinks). Set from one clock by
     # src/world/flamingo.js.
     "flamingo": ("", {"walk": 8, "walk-l": 8, "pocket": 8, "pocket-l": 8, "hug": 10, "hug-l": 10, "glance": 10, "glance-l": 10, "ring": 12, "ring-l": 12}, {"own_colours": True}),
+    # Deck 10's guest of 10230 (row 65, the Refinement session; the user, 2026-12-12, every picture and clip approved one by
+    # one: 10L to 10O): in the ship's white dressing gown, pacing with his watch while he waits for his tea, and at his door
+    # he takes it from her. Character `58ee353e-24ae-42b3-b95e-8fabc98d4654`, pro in the men's style; his clips by hand
+    # (assets/source/people/guest10230-raw/README.md, setup.py writes his folder). His watch is on his left wrist, so his side
+    # clips are made for each way (`-l`) but his bite, which is mirrored. In his own colours, as the other new figures. Set
+    # from one clock by src/world/guest.js.
+    "guest10230": ("", {"walk": 8, "walk-l": 8, "watch": 10, "watch-l": 10, "glance": 10, "glance-l": 10, "bite": 6, "take": 10, "take-l": 10}, {"own_colours": True}),
     # Row 63, the kid in a towel cape on patrol in deck 9's aft hallway (the user, 2026-12-11: the ship's towel cape, about 7,
     # his dash a spin into a hero pose, a tangerine eaten): character `954c80c5-fdb6-476e-a948-1f7ae66cd35a`, pro in the
     # Splash king's style; his edits and PixMiniMax clips by hand (assets/source/people/capekid-raw/, jobs.txt; export.py

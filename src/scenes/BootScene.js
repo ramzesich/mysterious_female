@@ -47,6 +47,9 @@ export class BootScene extends Phaser.Scene {
         this.load.image('door-glass-pushbar', 'assets/ship/door-glass-pushbar.png');
         // (The vase's tray, generated: assets/source/things/tray-vase/, the user's A, 2026-12-11.)
         this.load.image('tray-18', 'assets/ship/tray-18.png');
+        // (The tea's tray, generated: assets/source/things/tray-tea/, the user's A, 2026-12-12; loaded as the texture the tea's
+        // load asks for, `tray-22`.)
+        this.load.image('tray-22', 'assets/ship/tray-tea.png');
         this.load.image('door-glass-oneway-edge', 'assets/ship/door-glass-oneway-edge.png');
         // (A "Do Not Disturb" door shut with its sign on the lever's mount, and the sign alone, on the balconies'
         // partitions: `assets/source/ship/dnd-hanger/`.)

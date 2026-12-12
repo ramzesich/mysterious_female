@@ -1448,6 +1448,16 @@ export const BAGS = { fly: 450, rise: 14, bag: [35.5, 41], beat: 250, plan: [
 // Her bounce off his ring: its frames `bounceMs` each, her contact frame `contactMs`, the throw's first frames a little longer
 // (`throwMs`: the user, 2026-12-10, "slow down (a little bit) the initial speed up"; her fall and landing at the clip's own pace:
 // eased to the end "it looks like she's hovering").
+// Deck 10's guest of 10230 (row 65, the user, 2026-12-12; src/world/guest.js): his walk paced by his planted foot (`step` px a
+// frame at `walkFps`); at each end of his stretch a look at his watch (`watchFps`), a pause (`turnMs`) and back; her dash past
+// his front his look back after her (`glanceFps`); with the tea within `notice` px of him he walks ahead to his door and waits
+// on its threshold; E there, she stands `stand` px aft of the door's middle holding it out, his take (`takeFps`), her hands
+// down at its frame `grip` and half a pace back (`back` px, `backMs`), his hold `holdMs`, the book handed to her, `inMs`
+// after its cover is closed the door shut on him; any other
+// load within `load` px, or her cry with one, his back to her a while (`turnedMs`). Waiting at his door, his watch every
+// `waitEvery` ms; while he waits there, E at his door reaches `reach` px either side of it (from where she hands it over).
+export const GUEST = { walkFps: 8, step: 2.7, watchFps: 10, glanceFps: 10, takeFps: 10, turnMs: 300, notice: 240, stand: 30, grip: 4,
+    back: 4, backMs: 160, holdMs: 600, load: 62, turnedMs: 1600, waitEvery: 3400, reach: 40, inMs: 500 };
 export const FLAMINGO = { walkFps: 8, step: 4.3, fumbleFps: 8, turnMs: 160, reactFps: 10, bounceMs: 91, contactMs: 60, throwMs: [130, 115], ringFps: 12, load: 62, backMs: 1600, endMs: [600, 1400] };
 
 // Deck 9 aft's kid in a towel cape (row 63, the user, 2026-12-11; src/world/capekid.js): his spin at her dash, its frames a

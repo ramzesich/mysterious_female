@@ -82,7 +82,7 @@ export function coneTexture(scene, h, lean = 0) {
 // her middle, px up from her feet], by her fists (the user, 2026-11-23: it hung in the air before her as she jumped).
 // (A tray whose top surface is a row under its handles' tips: what stands on it stands on that row. The vase's, the
 // user's A of 2026-12-11.)
-const TRAY_LIP = { 'tray-18': 1 };
+const TRAY_LIP = { 'tray-18': 1, 'tray-22': 2 };   // (the tea's: rows 0 and 1 its handles, its pot on its rim, row 2)
 const HOP_HOLDS = [['carry-rise', [7, 28]], ['carry-apex', [10, 19]], ['carry-fall', [11, 18]]];
 // On the atrium's double staircase (src/world/horseshoe.js; her clips `carry-stairs-up`, `carry-stairs-down`): the same, by
 // her fists there, her forearms level at her waist, 3 and 1 px nearer her than in her walk (measured in her sheet: 9 px
@@ -118,7 +118,8 @@ export class Carry {
             g.fillStyle(0xffffff, 1).fillRect(3, 1, 8, 1);
         });
         // (The vase's, `tray-18`, is a generated picture since 2026-12-11: assets/ship/tray-18.png, src/scenes/BootScene.js.)
-        // (The teapot's: as long as the pot and its cup, a row thinner.)
+        // (The teapot's: as long as the pot and its cup, a row thinner. A generated picture since 2026-12-12, loaded as `tray-22`:
+        // assets/ship/tray-tea.png, src/scenes/BootScene.js; this stands in only if it did not load.)
         make('tray-22', 22, 3, g => {
             g.fillStyle(0x2e222f, 1).fillRect(1, 0, 20, 3);
             g.fillStyle(0xc7dcd0, 1).fillRect(2, 1, 18, 1);

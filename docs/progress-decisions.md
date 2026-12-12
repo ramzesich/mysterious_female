@@ -9451,3 +9451,20 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   in the startle (the user saw them); a leftover dash mark that would have startled her at the tea (the new test caught it).
 - Tests: `region4` (with `region4.sheet`), `boot`, `deliveries`, `loads`, `mishaps`, `highlight`, `rooms` pass;
   `check_overlaps` two old lines; `check_layers 9 10 11` nothing. The rest not run.
+
+## 2026-12-12: deck 10's row 65, the guest of 10230 (the Refinement session)
+
+- **What:** the guest of 10230 pacing deck 10's corridor (173.5 to 180.5 m) in the ship's white dressing gown, his watch at each
+  end; 10f run into; her dash past his front his look back, from behind only out of her way; a tangerine he eats. The tea is
+  his: once it is hers he waits at his open door, turned to her, and takes it from her hands on the side she stands; book 13,
+  the door shut on him, gone. `src/world/guest.js`, `haz_guest_10`, `?at=guest10`, `region4.guest`. On `refine`, not merged.
+- **Changes to the plan (the user's):** the plan's "The tea: he steps aside, his back turned" became the tea his own delivery
+  (10L, "At his door", "Already waiting"); the hand at 10230 and the heart are gone for this delivery; the tea's tray is
+  generated (A).
+- **Why so:** a passenger waiting for his room-service tea gives the pacing a reason, and the delivery a person.
+- **Mended on the way (mine):** the first watch glance facing right read as a hand on the heart (tried again); a black hand
+  and a block in the look back facing left (mended by their neighbours' px); the bite's hand trace fell on his eye in frame 4
+  (set by hand); the tray in his take offline 1 px off the game's (measured in the game); the delivery's flag ended his line
+  mid-take (set last); `deliveries` waited a fixed 3 s.
+- Tests: `boot`, `region4` (with `region4.guest`), `deliveries`, `loads`, `mishaps`, `highlight` pass; `check_overlaps` its two
+  old lines. The rest not run. 54 generations.

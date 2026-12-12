@@ -274,6 +274,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | Room-service trays (`haz_trays_*`; the Seven Seas' `haz_trays_5a` to `5c` until the lunch, §7f) | 5, 8, 10 | 3 | her ride on a tray | `crash` | `region6`, `region7`, `mishaps.things`, `mishaps.stretches` |
 | The papers (`haz_papers_5`, `5b`) | 5 | 4a, 4b | her leg up behind (belly) / in front (bottom) | `paperSlide` | `deck4`, `pocket` |
 | The paper rounds' stewards themselves (`carrier`; in her way since 2026-11-29, the user's play) | 5 | 10f | she bounces off and sits | `thump` | `mishaps.stewards` (run into, hopped, stood in their way, with the lunch) |
+| The guest of 10230 (`passenger`; `haz_guest_10`, deck 10, 173.5 to 180.5 m; row 65, 2026-12-12), run into as he paces | 10 | 10f | she bounces off and sits | `thump` | `region4.guest` |
 | The flamingo dad's ring (`flamingo`; `haz_flamingo_8`, deck 8, 153.2 to 157.3 m; row 62) | 8 | 10g | thrown about 1 m back off the ring onto her bottom, his ring bobbing; walked or run into (`flamingo-walk`), or in a jump at once from the air (`flamingo-jump`) | `boing`, `thump` | in the game: `deck8/fl-game` recordings (no playtest case yet) |
 | The robot vacuums (`haz_vacuum_4`, `_9`; deck 4's second, `vacuum-2`, 225.5 to 239 m, §7f) | 4, 9 | 5a, 5b | she rides it off | `vacRev`, `vacDart`, `thump` | `vacuum`, `region4`, `mishaps.stretches` |
 | The suitcases (`haz_suitcase_4`; `haz_suitcase_5`, red, deck 5's atrium 93.4 to 97 m once the lunch is delivered, §7f) | 4, 5 | 6a, 6b, 6c | she rides it, tipped off (the red one's own red clips) | `creak` | `deck4`, `mishaps.stretches` |
@@ -766,9 +767,10 @@ view: from it, `bb_glimpse_balcony` on the next balcony's rail aft, beside a gul
 | 145 | `haz_swing_10m` | A swinging door | `reactive(3, 0.6)` | |
 | 154 | `sign_wet_10m` + `haz_sprinkler_10m` | The sign and the sprinkler at 156 | `timed(5, 2)` | |
 | 170 | `haz_dnd_10m2` | A second "Do Not Disturb" door | E only | |
-| 113.2 | `src_tea` | Delivery 2: the pot of tea and its cup on a 22 px tray on the vase's low table by the forward lobby door, its tag 10230; gone from the table while she carries it | `SOURCES` (2026-11-23) | Generated, set by hand |
+| 173.5-180.5 | `haz_guest_10` | **The guest of 10230** (row 65, the Refinement session, 2026-12-12: 10L to 10O) | In the ship's white dressing gown he paces, his watch at each end; run into, 10f; never walks into her standing; her dash past his front, his look back after her, from behind only out of her way; a tangerine he eats; once the tea is hers he waits at his open door (187.6 m) turned to her and takes it from her hands there (`dlv_tea`), then he is gone | `guest` (`src/world/guest.js`) |
+| 113.2 | `src_tea` | Delivery 2: the pot of tea and its cup on its tray on the vase's low table by the forward lobby door, its tag 10230; gone from the table while she carries it. **Its tray generated since 2026-12-12** (the user's A: silver, small looped handles, 28 x 5; `assets/source/things/tray-tea/`, `assets/ship/tray-tea.png` as `tray-22`, the pot on its rim) | `SOURCES` (2026-11-23) | Generated, set by hand |
 | 182 | `tan_10_mid` | A tray | | |
-| 187.6 | `dlv_tea` | Cabin 10230, delivery 2's door: its number on a steel plate beside it; E with the tea (still warm: 45 s), a hand takes it, book 13 | `DELIVERIES` (2026-11-23) | |
+| 187.6 | `dlv_tea` | Cabin 10230, delivery 2's door: its number on a steel plate beside it; E with the tea (still warm: 45 s), book 13. **Since 2026-12-12 its guest takes it** (`haz_guest_10`): waiting at his open door, E within 40 px, he takes it from her hands on the side she stands (his `take`, `take-l`), book 13 hers, the door shut on him; no hand, no heart | `DELIVERIES` (2026-11-23) | |
 
 **The aft hallway 202-247 (region 7), "the balcony guest's".**
 
