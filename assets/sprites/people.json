@@ -1,6 +1,11 @@
 {
  "cell": 80,
  "cols": 36,
+ "rows": 96,
+ "sheets": [
+  "people-0.png",
+  "people-1.png"
+ ],
  "people": {
   "officer": {
    "stand": 0,

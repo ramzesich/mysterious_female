@@ -77,7 +77,8 @@ def sheet_colours(who):
     """Every colour of a person's frames in the built people's sheet."""
     meta = json.loads((ROOT / "assets/sprites/people.json").read_text(encoding="utf8"))
     cell, cols, p = meta["cell"], meta["cols"], meta["people"][who]
-    sheet = Image.open(ROOT / "assets/sprites/people.png").convert("RGBA")
+    from build_people import people_sheet
+    sheet = people_sheet()  # (the built parts as one grid: build_people.py)
     frames = {p["stand"], *[n for a in p["anims"].values() for n in a]}
     out = set()
     for n in frames:

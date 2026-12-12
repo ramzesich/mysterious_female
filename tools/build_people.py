@@ -1,6 +1,9 @@
-"""Packs the ship's people (tools/cast.py) into one sheet, assets/sprites/people.png, a grid of
-equal cells with each figure's feet on its cell's bottom row, and assets/sprites/people.json naming
-each one's standing frame and clips. Sources: assets/source/people/<name>/ (tools/fetch_people.py).
+"""Packs the ship's people (tools/cast.py) into one sheet, a grid of equal cells with each figure's feet on its
+cell's bottom row, and assets/sprites/people.json naming each one's standing frame and clips. **The sheet is written
+in parts** (the user, 2026-12-12: it was 7,760 of 8,192 px tall, the boot test's limit): `people-0.png`,
+`people-1.png`, ..., each at most `ROWS` rows of `COLS` cells, cut from the one grid in order; the json lists them
+(`sheets`). Frame numbers are the whole grid's, as before: the game lays the parts together into one texture
+`people` (`BootScene`), and a tool reads the whole grid with `people_sheet()` below. Sources: assets/source/people/<name>/ (tools/fetch_people.py).
 Every frame is converted to Resurrect 64 (tools/palettize.py).
 
     python tools/build_people.py
@@ -18,6 +21,7 @@ from palettize import palettize
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets" / "source" / "people"
 CELL = 80
+ROWS = 96                   # (a part's rows at the most, 7,680 px; the next frames go to the next part, 2026-12-12)
 COLS = 36                   # (2026-12-02, deck 6's fill: 24 a row passed 8,192 px tall, the boot test's limit; 28 with the Viking; 32 with deck 7's seller, 2026-12-05; 36 with deck 8's steward and gent, 2026-12-10)
 DEFAULT_FPS = 8
 # Clips in which the figure leaves the floor (a jump, a hop, a leap, a run): kept where the
@@ -216,7 +220,7 @@ def lowered(cell, spec):
 
 
 def build():
-    cells, meta = [], {"cell": CELL, "cols": COLS, "people": {}}
+    cells, meta = [], {"cell": CELL, "cols": COLS, "rows": ROWS, "sheets": [], "people": {}}
     for name, (_cid, clips, opts) in CAST.items():
         src = SRC / name
         if not (src / "stand.png").exists():
@@ -278,14 +282,35 @@ def build():
             entry["anims"][new] = [entry["anims"][clip][i] for i in picks]
             entry["fps"][new] = clips.get(new, DEFAULT_FPS)
         meta["people"][name] = entry
-    rows = (len(cells) + COLS - 1) // COLS
-    sheet = Image.new("RGBA", (COLS * CELL, rows * CELL), (0, 0, 0, 0))
-    for i, frame in enumerate(cells):
-        sheet.alpha_composite(frame, ((i % COLS) * CELL, (i // COLS) * CELL))
     out = ROOT / "assets" / "sprites"
-    sheet.save(out / "people.png")
+    per = COLS * ROWS
+    for old in out.glob("people*.png"):
+        old.unlink()                        # (a part left from a bigger build, or the one sheet of before)
+    for n in range((len(cells) + per - 1) // per):
+        part = cells[n * per:(n + 1) * per]
+        rows = (len(part) + COLS - 1) // COLS
+        sheet = Image.new("RGBA", (COLS * CELL, rows * CELL), (0, 0, 0, 0))
+        for i, frame in enumerate(part):
+            sheet.alpha_composite(frame, ((i % COLS) * CELL, (i // COLS) * CELL))
+        sheet.save(out / f"people-{n}.png")
+        meta["sheets"].append(f"people-{n}.png")
     (out / "people.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
-    print(f"wrote assets/sprites/people.png  ({len(cells)} frames of {CELL}x{CELL}, {len(meta['people'])} people)")
+    print(f"wrote assets/sprites/{', '.join(meta['sheets'])}  ({len(cells)} frames of {CELL}x{CELL}, "
+          f"{len(meta['people'])} people; a part holds {per})")
+
+
+def people_sheet():
+    """The whole grid of the built parts as one picture (frame n at row n // cols, column n % cols), for the tools
+    that read people's frames from the built sheet."""
+    out = ROOT / "assets" / "sprites"
+    meta = json.loads((out / "people.json").read_text(encoding="utf-8"))
+    parts = [Image.open(out / f).convert("RGBA") for f in meta["sheets"]]
+    whole = Image.new("RGBA", (meta["cols"] * meta["cell"], sum(p.height for p in parts)), (0, 0, 0, 0))
+    y = 0
+    for part in parts:
+        whole.alpha_composite(part, (0, y))
+        y += part.height
+    return whole
 
 
 if __name__ == "__main__":

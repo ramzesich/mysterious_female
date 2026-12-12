@@ -1,5 +1,5 @@
 """Pictures for checking the people against her (the user, 2026-11-13: everyone to one standard of
-proportions, see tools/cast.py), from the built sheet assets/sprites/people.png. They are written to
+proportions, see tools/cast.py), from the built sheet (assets/sprites/people-<n>.png, its parts). They are written to
 %TEMP%/bumbusik-playtest/.
 
     python tools/check_people.py [name ...]           everyone (or those named) standing next to her, x3
@@ -26,7 +26,8 @@ LINE = (120, 160, 190)
 
 def load():
     meta = json.loads((ROOT / "assets" / "sprites" / "people.json").read_text(encoding="utf-8"))
-    sheet = Image.open(ROOT / "assets" / "sprites" / "people.png").convert("RGBA")
+    from build_people import people_sheet
+    sheet = people_sheet()  # (the built parts as one grid: build_people.py)
     hers = json.loads((ROOT / "assets" / "sprites" / "her.json").read_text(encoding="utf-8"))
     her_sheet = Image.open(ROOT / "assets" / "sprites" / "her.png").convert("RGBA")
     f = hers["frames"]["stand"]

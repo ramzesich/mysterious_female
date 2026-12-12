@@ -424,6 +424,16 @@ def scenario_boot(b):
     big = b.eval("""Object.values(window.__ship.textures.list).flatMap(t => t.source.map(s => [t.key, s.width, s.height]))
         .filter(([k, w, h]) => w > 8192 || h > 8192)""")
     check(not big, "no texture is larger than 8192 px a side", big)
+    # (The people's sheet is laid together from its parts, `peopleSheet` in BootScene: a part given another's size drew
+    # every frame in it as nothing, and every scenario passed with the scooter granny invisible, 2026-12-12. Each part
+    # at its own picture's size, and each person's last frame inside the part it is cut from.)
+    parts = b.eval("""(() => { const t = window.__ship.textures.get('people'), m = window.__ship.cache.json.get('people-meta');
+        const last = Math.max(...Object.values(m.people).flatMap(p => [p.stand, ...Object.values(p.anims).flat()]));
+        const f = t.get(last);
+        return { sizes: t.source.map(s => [s.width, s.height, s.image.width, s.image.height]), parts: m.sheets.length,
+                 last, inside: !!f && f.source === t.source[f.sourceIndex] && f.cutY + f.height <= f.source.height }; })()""")
+    check(parts["parts"] == len(parts["sizes"]) and all(w == iw and h == ih for w, h, iw, ih in parts["sizes"]) and parts["inside"],
+          "the people's sheet: every part at its own size, the last frame drawn from its own part", parts)
     ok = (not big) and check(s["mode"] == "play" and s["y"] == D3 and abs(s["x"] - SPAWN_X) < 4,
                  "spawns standing on deck 3 at her crew cabin's door", s)
     # The side is painted (step 11): its tiles are many different ones, and each of them that is

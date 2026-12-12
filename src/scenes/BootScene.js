@@ -1,6 +1,23 @@
 import { PLAYER, BUMBOT, THROW, GAG_CELL, BOOKS, DESK_THINGS, BED_THINGS, SHRUG, PROBE, QUIET, STAGE, SWIM, VERBS } from '../config.js';
 import { makeTextures } from '../textures.js';
 
+// The people's sheet from its parts (tools/build_people.py, `ROWS`): one texture `people` of several sources, frame n
+// in part n / (cols x rows) at its place there, numbered as one spritesheet's frames were, so that nothing that plays
+// a person's frames knows of the parts. Each part's own texture is let go once its picture is taken.
+function peopleSheet(scene) {
+    const meta = scene.cache.json.get('people-meta'), T = scene.textures, cell = meta.cell, cols = meta.cols;
+    const per = cols * meta.rows;
+    const pics = meta.sheets.map((_file, n) => T.get(`people-part-${n}`).getSourceImage());
+    meta.sheets.forEach((_file, n) => T.remove(`people-part-${n}`));
+    const tex = T.create('people', pics);              // (no size given: each part keeps its own)
+    tex.add('__BASE', 0, 0, 0, pics[0].width, pics[0].height);
+    pics.forEach((pic, n) => {
+        for (let i = 0; i < cols * Math.floor(pic.height / cell); i++) {
+            tex.add(n * per + i, n, (i % cols) * cell, Math.floor(i / cols) * cell, cell, cell);
+        }
+    });
+}
+
 export class BootScene extends Phaser.Scene {
     constructor() {
         super('boot');
@@ -238,11 +255,15 @@ export class BootScene extends Phaser.Scene {
         for (const name of ['inside', 'open', 'glass', 'towel']) this.load.image(`cabin-shower-${name}`, `assets/ship/cabin-shower-${name}.png`);
         this.load.spritesheet('bumbot', 'assets/sprites/bumbot.png', { frameWidth: BUMBOT.cell, frameHeight: BUMBOT.cell });
         this.load.json('bumbot-meta', 'assets/sprites/bumbot.json');
-        // The ship's people (tools/cast.py, tools/build_people.py): one sheet, a grid of equal cells.
+        // The ship's people (tools/cast.py, tools/build_people.py): one grid of equal cells, written in parts of at most
+        // 96 rows (`sheets` in its json; one sheet had reached 7,760 of 8,192 px, 2026-12-12), laid together in
+        // create() into one texture `people`, each frame by its number in the whole grid (`peopleSheet`).
         this.load.json('people-meta', 'assets/sprites/people.json');
+        this.load.once('filecomplete-json-people-meta', (_key, _type, meta) => {
+            meta.sheets.forEach((file, n) => this.load.image(`people-part-${n}`, `assets/sprites/${file}`));
+        });
         // (The Viking's blade, frame by frame, where the tangerine rides on it: assets/source/people/viking-raw/blades.py.)
         this.load.json('viking-blades', 'assets/sprites/viking-blades.json');
-        this.load.spritesheet('people', 'assets/sprites/people.png', { frameWidth: 80, frameHeight: 80 });
         // The plan's own things (the delivery robot, the gulls: tools/build_things.py).
         this.load.atlas('things', 'assets/sprites/things.png', 'assets/sprites/things.json');
         // The flower frame round the screen while she carries delivery 1's vase (tools/build_things.py).
@@ -394,6 +415,7 @@ export class BootScene extends Phaser.Scene {
 
     create() {
         makeTextures(this);
+        peopleSheet(this);
         // Her looping animations; single poses (stand, rise, apex, fall, front, back, climb-out)
         // are set as frames.
         const meta = this.cache.json.get('her-meta');

@@ -121,7 +121,8 @@ def his_colours():
     """The colours of the rival's own frames in the people's sheet (on the palette): his clip is set to them, so that
     it is the same man as his run before it. (The palette's nearest to the generator's shades were darker ones.)"""
     meta = json.loads((ROOT / "assets" / "sprites" / "people.json").read_text(encoding="utf8"))
-    sheet = Image.open(ROOT / "assets" / "sprites" / "people.png").convert("RGBA")
+    from build_people import people_sheet
+    sheet = people_sheet()  # (the built parts as one grid: build_people.py)
     cell, cols, who = meta["cell"], meta["cols"], meta["people"]["rival"]
     found = set()
     for clip in ("charge", "walk", "lunge", "trip"):

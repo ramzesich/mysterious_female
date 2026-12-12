@@ -77,7 +77,11 @@ HAIR_SKIN = {(0x2e, 0x22, 0x2f), (0x45, 0x29, 0x3f), (0xfd, 0xcb, 0xb0), (0xfc, 
 
 def sheet_frames(sheet, cell):
     """{clip: [frame picture, ...]} of a sheet, from its own data (people: `who.clip`)."""
-    a = np.array(Image.open(SPRITES / f"{sheet}.png").convert("RGBA"))
+    if sheet == "people":
+        from build_people import people_sheet
+        a = np.array(people_sheet())  # (the built parts as one grid: build_people.py)
+    else:
+        a = np.array(Image.open(SPRITES / f"{sheet}.png").convert("RGBA"))
     d = json.load(open(SPRITES / f"{sheet}.json"))
     cols = a.shape[1] // cell
     if sheet == "people":

@@ -154,7 +154,8 @@ def his_colours():
     """The colours of the officer's own frames in the people's sheet (on the palette): his clips are set to them, so that
     he is the same man here as everywhere else on the ship (as on the stage: tools/build_stage.py)."""
     m = json.loads((ROOT / "assets" / "sprites" / "people.json").read_text(encoding="utf8"))
-    sheet = Image.open(ROOT / "assets" / "sprites" / "people.png").convert("RGBA")
+    from build_people import people_sheet
+    sheet = people_sheet()  # (the built parts as one grid: build_people.py)
     cell, cols, who = m["cell"], m["cols"], m["people"]["rival"]
     found = set()
     for clip in ("idle", "walk", "charge", "lunge", "trip", "sit", "swing"):

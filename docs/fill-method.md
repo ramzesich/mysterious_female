@@ -144,8 +144,11 @@ stands round it for its wash; every other copy of the same kind of thing in sigh
   passed last; two lamps 13.6 m apart and 125 m with none were both corrected on decks 4 and 5);
 - anything of a new kind of place as a mock-up beside the old kind (a lamp at a door across the deck).
 
-Letters and numbers are never shared between two choices. Before a question is asked, the game is looked at for its
-answer.
+Letters and numbers are never shared between two choices. **Two sessions build the fill since 2026-12-12, the decks in
+turn** (the Implementation session decks 9 and 11, the Refinement session decks 10 and 12: `docs/plan-the-rest.md`
+§7f, "The order"), **and their choices never share a label either:** the Implementation session's go on in two
+letters (OU next), the Refinement session's are the deck's number and a letter (10A, 10B, ... then 10AA), begun again
+with each deck. Before a question is asked, the game is looked at for its answer.
 
 **After the stop, not a step's end:** the user's choices written into the log in their words; the art's sources, tries
 and job ids, the roughs and the strip committed (nothing placed in the game yet); then straight on to the build.

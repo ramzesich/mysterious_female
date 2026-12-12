@@ -29,6 +29,8 @@ build, its play.
 | 11 | The bow's decks (L5 to L9, 57, 58, 70; the two officers; **and since 2026-12-02 deck 9's robot bouncing her and the placeholder P in its corridor, the user's to fill**) | |
 | 12 | The close: the documents, `main` taken in, the merge on the user's word | |
 
+**From deck 9 on, two sessions build the fill, the decks in turn** (the user, 2026-12-12: "I want you to help the implementation session, and to work on the fill plan as well. The implementation session is working on the deck 9 right now. Let's start working on deck 10"; then "document my decision to alternate the decks between the two sessions"): the Implementation session (worktree `../mysterious_female-fill-ship`, branch `fill-ship`) deck 9, the Refinement session (worktree `../mysterious_female-refine`, branch `refine`) deck 10, then deck 11 the Implementation session's and deck 12 the Refinement session's. A deck's step takes everything the plan places on that deck: its corridors and hallways, its atrium, its balcony row, and the bow's items standing on it (its officer, its lamp). Each session builds by `docs/fill-method.md` and `docs/people-rules.md` in its own worktree, writes its deck's section of the round's log, merges to `main` only on the user's word and takes `main` in before it begins its next deck. **Choices are labelled so that the two never share one:** the Implementation session's two-letter series goes on (OU next); the Refinement session's are its deck's number and a letter (10A, 10B, ... 10Z, then 10AA), begun again with each deck. Deck 9 is under way (its section, "Deck 9 begun", the Implementation session's); **deck 10's is the section "Deck 10 (the Refinement session)" at this file's end.** Steps 8 to 11 above stay the plan's list of what is placed; who builds each deck's part of them is this rule.
+
 **Before step 4, the user's order (2026-11-29):** "What I will do now, is play test from the beginning until the second
 encounter with Bumbot, and share my findings. If needed, we will continue working on decks 4 and 5. At the end, when
 decks 4 and 5 are fully approved, you will analyze thoroughly our work, the final state of those decks against the
@@ -3179,3 +3181,37 @@ hand): the first trace had been made on her shrunk canvas, not the people sheet'
 her hand. Set again by eye on a grid of the sheet's own cells (`scooter-raw/hands.py`, `--fists`), the fruit's foot on her
 fingers, every state checked in the game both ways (`r73_eat_frames.py`, `r73-eat-frames-aft.png`, `-fwd.png`).
 **"Approved."** Next free letter OU.
+
+## Deck 10 (the Refinement session)
+
+**Begun 2026-12-12**, by the decks-in-turn rule above (the user: "Let's start working on deck 10. Collect everything that
+needs to be done on the deck 10 from the fill plan, and let's start, one by one"). Its choices are labelled 10A, 10B, ...
+
+**The people's sheet split first** (the user: "Let's start with splitting the people sheet and updating everything
+what's relevant to that change"): it was 7,760 px tall of the 8,192 the boot test allows, about five rows left, with
+deck 9 and deck 10 both still to add people. `tools/build_people.py` now writes the one grid in parts of at most 96 rows
+(`ROWS`, 7,680 px): `assets/sprites/people-0.png`, `people-1.png`, ..., listed in `people.json` (`sheets`, `rows`);
+`people.png` is gone. **Frame numbers are the whole grid's as before:** the game lays the parts together into the one
+texture `people` (`peopleSheet` in `src/scenes/BootScene.js`), so nothing that plays a person knows of the parts; the
+tools read the whole grid with `people_sheet()` from `tools/build_people.py` (`build_heads`, `check_people`,
+`build_bridge`, `build_horn`, `build_stage`). The rebuilt parts are the old sheet to the pixel and `heads.json` came
+out unchanged. **Found on the way:** a part given another part's size (Phaser's `textures.create` with a width and a
+height sizes every source alike) drew every frame in it as nothing, and every scenario passed with the scooter granny,
+the one person then in the second part, invisible; `boot` now checks each part's size and the last frame's part.
+**For the Implementation session:** a person added on `fill-ship` before it takes this in has its frames in its own
+`people.png`; after the merge run `python tools/build_people.py` and `python tools/build_heads.py` again (the merge
+keeps `people.png` deleted).
+
+**Deck 10's items, from the plan** (`docs/plan-the-rest.md` §7f, `docs/part-11-round-3/whole-ship-plan.json`), bow to
+stern: (1) the officer on his round, 54 to 70 m, through the six checks (after deck 9's officer is built and approved,
+so that the two are one kind); (2) L7, the lamp over the door into the bow's side stretch (its door to be confirmed);
+(3) the man photographing the dome, 86.6 m, through the six checks (expected to step back into her lane); (4) 74, a kid
+at hide-and-seek darting from column to column, 97 to 101.5 m (the atrium's columns stand at 97.1 and 101.4 m since
+its walls were remade); (5) 79, a gull on the balcony row's rail, about 84 m; (6) 79, a washing line on the balcony
+row, about 101 m; (7) 25, the bedmaker's darting vacuum, 159.6 to 167.6 m; (8) 64, a rack of fresh linen in its reach,
+164.5 to 166.5 m; (9) 65, the guest of 10230 pacing, 173.5 to 180.5 m; (10) 66, a kid in swim goggles running between
+his family's two cabins, 227.6 to 231.6 m; (11) S, the end's secret, a towel animal folded at the last table, about
+240 m. The order offered: 7 with 8, then 9, 10, 11, 3, 4, 5 with 6, the officer last, the lamp once its door is
+confirmed. Strips of the four stretches as they stand: made by `tools/walk.py strip 10 ...` (kept outside the repo).
+Open: 10A, 10B or 10C for the linen rack (a new generated rack of fresh linen; deck 4's uniform rail; deck 6's dress
+rack).

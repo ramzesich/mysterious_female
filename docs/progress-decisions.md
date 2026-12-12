@@ -9414,3 +9414,23 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - The people sheet is 7,760 px tall of 8,192: about five rows of people left.
 - **"Approved."** Tests: `region4.scooter` (new: her lap both ways, the bounce 10f, the hop, the dash and her whole brake,
   the tangerine eaten, out of the way meanwhile), `boot`, `region4`; the rest not run.
+
+## 2026-12-12: the people's sheet in parts, and the fill's decks in turn (the Refinement session)
+
+- **The user:** "I want you to help the implementation session, and to work on the fill plan as well. The
+  implementation session is working on the deck 9 right now. Let's start working on deck 10." Then: "Let's start with
+  splitting the people sheet and updating everything what's relevant to that change. Also, document my decision to
+  alternate the decks between the two sessions together with your new naming pattern (update all relevant documents).
+  Then, we'll merge into main and push."
+- **The decks in turn:** the Implementation session deck 9, the Refinement session deck 10, then 11 and 12 the same way;
+  a deck's step takes all the plan places on it. Choices: the Implementation session's two letters go on (OU next), the
+  Refinement session's are the deck's number and a letter (10A, 10B, ...). Written into `docs/plan-the-rest.md` §7f
+  ("The order"), `docs/fill-method.md` (the letters), the round's log (its head, and the new section "Deck 10 (the
+  Refinement session)"), `CLAUDE.md`.
+- **The people's sheet in parts:** `tools/build_people.py` writes `people-0.png`, `people-1.png`, ... (at most 96 rows of
+  36 cells each, `ROWS`), `people.json` lists them (`sheets`); the game lays them into the one texture `people`
+  (`peopleSheet` in `BootScene`), frame numbers unchanged; `people_sheet()` gives the tools the whole grid. The parts equal
+  the old sheet to the pixel, `heads.json` unchanged. A first try sized every part as the first (`textures.create` with a
+  size) and drew the second part's frames as nothing, the scooter granny invisible with every scenario green: `boot` now
+  checks each part's size and the last frame's part.
+- Tests: `boot`, `highlight`, `region1`, `region4`, `region5`, `mishaps` pass (40 scenarios); the rest not run.

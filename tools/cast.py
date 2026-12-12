@@ -1,7 +1,7 @@
 """The ship's people (GAME_DESIGN.md §6.1.6, docs/population.md §7): each one's PixelLab character
 and the clips the game uses. `python tools/fetch_people.py` downloads their frames into
 assets/source/people/<name>/ (the standing pose `stand.png`, the figure turned to us `front.png` and away `back.png`, each animation's east frames
-`<animation>/<i>.png`); `python tools/build_people.py` packs them into assets/sprites/people.png.
+`<animation>/<i>.png`); `python tools/build_people.py` packs them into assets/sprites/people-<n>.png (one grid in parts).
 
 All are PixelLab v3 characters at 64 px, side view (two generations each): that came out at her
 height and nearest her look (2026-11-13; a "standard" one was 71 px tall and realistic). Clips are

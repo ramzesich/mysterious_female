@@ -131,7 +131,7 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
 | `tools/walk.py` | A walk looked at before the user sees it (`strip`, `sweep`, `record`; `docs/fill-method.md` step 1) |
 | `src/world/lido.js`, `hazards.js`, `outside.js`, `topdeck.js`, `bow.js`, `spa.js`, `finale.js` | Each region's things and its part of the story, mixed into the Story (6 the pool deck, 7 the outside, 8 deck 12 and the funnel, 9 the bow, the spa's massage, 10 the finale and the way home); her with Bumbot in her arms is the ship scene's `holding` (`HOLDING`) |
 | `tools/unchair.py`, `tools/untable.py` | Take a generated chair or table out of her seated clips |
-| `tools/cast.py`, `fetch_people.py`, `build_people.py` | The people's characters, their frames, `assets/sprites/people.png` (`OFF_THE_FLOOR`, `own`, `BY_HAND`). Every folder in a person's `assets/source/people/<name>/` is built as a clip: tries go in `<name>-raw/`. `tools/fetch_her.py <animation>` for a clip of hers |
+| `tools/cast.py`, `fetch_people.py`, `build_people.py` | The people's characters, their frames, **the sheet in parts** `assets/sprites/people-<n>.png` (at most 96 rows each, `ROWS`; listed in `people.json`'s `sheets`; laid into one texture `people` by `peopleSheet` in `BootScene`, frame numbers the whole grid's; tools read it whole by `people_sheet()`) (`OFF_THE_FLOOR`, `own`, `BY_HAND`). Every folder in a person's `assets/source/people/<name>/` is built as a clip: tries go in `<name>-raw/`. `tools/fetch_her.py <animation>` for a clip of hers |
 | `tools/check_people.py`, `tools/shoot_people.py`, `tools/check_overlaps.py`, `tools/check_layers.py` | The checks of "Looking closely" below |
 | `tools/build_court.py` | The court's two players and their ball (`Balls` in `src/world/topdeck.js`) |
 | `src/loadbar.js`, `tools/build_bars.py`, `assets/source/hud/bars/` | **The bar of what melts, cools or sways in her hands** (the ice cream, the coffee, the tea, the cake), under her: the generated holders, mirrored, their channels cleared so that what fills them is drawn behind; `BARS` in the config (its place, the colours). `?carry=cone`, `coffee`, `tea`, `cake`; `deliveries.bars` |
@@ -552,8 +552,9 @@ The scene-level kinds of correction are in `docs/sequence-remake-plan.md`, the c
   it does not blend); PIL's `getbbox()` of an RGBA difference looks at alpha only.
 - **Builders:** before changing one, run it and see it gives back what is committed; a cut by what differs from a
   picture breaks when that picture is redrawn (keep the picture it was cut against). Drive the game's own modes, not its
-  internals. `render_ship.py` starts at y 0. Sheets are packed in rows, no texture over 8,192 px (the people's 26 a row,
-  `cols`), no clip longer than a row. In `check_overlaps` a kept canvas counts its empty part, and a thing moved to
+  internals. `render_ship.py` starts at y 0. Sheets are packed in rows, no texture over 8,192 px (the people's 36 a row,
+  `cols`, and in parts of 96 rows: a part's texture source must keep its own size, or its frames draw as nothing
+  while every test passes; `boot` checks it), no clip longer than a row. In `check_overlaps` a kept canvas counts its empty part, and a thing moved to
   another depth leaves its band.
 - **Patch scripts:** in a file in %TEMP%, not a heredoc; never named after a standard module; written with
   `encoding="utf8"` and in bytes (`b"\r\n"`: text mode turns every line end); a block replaced by its first and last
@@ -619,6 +620,9 @@ Lessons learned (2026-12-12, the atrium's walls):
   off, so progress lives in the repo (the plan, the logs, this file, commits, pushed to `main` once approved), never
   only in local memory or uncommitted files.
 - Design is settled by numbered question lists; the user answers by number.
+- **Part 11's fill from deck 9 on: two sessions, the decks in turn** (the user, 2026-12-12): the Implementation session
+  decks 9 and 11, the Refinement session decks 10 and 12; each deck's choices labelled apart (the Implementation
+  session's two letters, the Refinement session's `10A`, `10B`, ...). `docs/plan-the-rest.md` §7f, "The order".
 - **Before furnishing a deck, check NCL's plan** (`reference/norwegian-sun-ship-map.pdf`: its
   profile lists each deck's rooms by part of the ship; `pdftotext -layout` or PyMuPDF's words) and
   the user's photos of that deck, then propose the layout and the art cost.
