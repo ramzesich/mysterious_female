@@ -300,7 +300,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | The funnel's gulls | the roof | 21 | on her bottom down the stairway; with one, it takes it | `gullDive`, `land` | `region8`, `mishaps.gulls` |
 | The crossing gulls | the finale | 22 | the parasol inside out, she drops; with one, it takes it | `gull`, `parasolShut` | `finale`, `mishaps.gulls` |
 | "Do Not Disturb" doors (`haz_dnd_*`) | 8 to 10 | 23 | hands over her eyes, she tiptoes off | `knock`, `door`, `oh`, `tiptoe` | `region4`, `pocket` |
-| The occupied balconies (`haz_sunbather`, `haz_breakfast`), seen from the rail since 2026-11-25: she goes back and the gag is hers on her own balcony | 8, 10 | 24 | as 23, to the partition | `hey`, `tiptoe` | `region7`, `mishaps.balcony` |
+| The occupied balconies (`haz_sunbather`, `haz_breakfast`, `haz_cards` since 2026-12-12), seen from the rail since 2026-11-25: she goes back and the gag is hers on her own balcony | 8, 9, 10 | 24 | as 23, to the partition | `hey`, `tiptoe` | `region7`, `mishaps.balcony` |
 | The Great Outdoors' coffee station (`src_coffee`, `MISHAPS.coffee`, 2026-12-06): E let go in the meter's red, or held to the top, it overflows; the cup falls and breaks | 11 | 34 | her burnt gag, the station's own (`thingGag`; tools/build_coffee_burn.py): the coffee over the rim, she jerks back, the cup falls and breaks, she shakes her hand and blows on her fingers, a little smoke off her hand ("Ouch!") | `pour`, `crash` | `docs/coffee/pour_check.py`, `docs/coffee/burn_record.py` |
 | The casino's angry poker player (`haz_cards_7`, row 50), every card of his in the air | 7 | 36, 37a, 37b | a thrown card on her face: she gropes about and sits; any other, thrown back onto her bottom; from behind, flat on her belly; the card stuck where it hit, then dropping off; no word | `page`, `thump`, `bellyFlop` | `region3.cards` |
 | Entourage's racing drone (`haz_entourage`, the play-test's 3, 2026-12-07) | 7 | 38 | the jogger's spin with it on her head, from the hit in a jump too; her sit with it on her head, then it wobbles off; no word | `droneBuzz`, `whirrDown`, `spin`, `thump` | `mishaps.entourage` |
@@ -723,7 +723,11 @@ between the doors at 235.6 and 239.6 m, his ear to each with his back to us 4 s 
 he only holds her (no fright), a hop clears him, the pillows: he turns to his door; a tangerine he eats; her dash: through him,
 his spin into a hero pose (`src/world/capekid.js`); 240 the terrace wall's doorway; the aft terrace (built).
 
-**Deck 9's balconies (outside).** As deck 8's: `gust_balc`; `gull_9` at 130, 170, 210; `haz_line_9`
+**Deck 9's balconies (outside).** As deck 8's: `gust_balc`; `gull_9` at 88.1 (part 11's row 79, 2026-12-12: on the
+balcony 86.3-88.9 m, the one forward of it having a towel where a gull perches), 130, 170, 210; `tan_9_balc_fwd` on the
+first balcony (66.4, its plant kept, part 11's T); 107.1-109.7 `haz_cards`, the occupied balcony of a couple playing cards
+(part 11's row 79, 2026-12-12: their loop played, `loop:balc-cards`, `tools/build_balc_cards.py`; seen from the rail, 24; no
+reaction to her dash or a tangerine, she never reaches them); `haz_line_9`
 at 195; `tan_9_balc` at 240; the ajar door at 225; the balcony cabin's own balcony at 150 (region 4's
 view: from it, `bb_glimpse_balcony` on the next balcony's rail aft, beside a gull: as built since 2026-11-25).
 

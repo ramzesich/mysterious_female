@@ -6,7 +6,7 @@
 // locked out on his balcony, the security officer at the tender. Places come from maps/world.json
 // (`balcony`, `drill`).
 
-import { PLAYER, CRY, GAGS, DRILL } from '../config.js';
+import { PLAYER, CRY, GAGS, DRILL, OCCUPIED_LOOP } from '../config.js';
 import { wire } from '../wire.js';
 import { sfx } from '../sfx.js';
 import { t } from '../lang.js';
@@ -413,7 +413,11 @@ export class Occupied {
         this.world = world;
         this.scene = s;
         this.def = def;             // { x0, x1, y, frame }
-        const img = world.image((def.x0 + def.x1) / 2 + 3, def.y, def.frame).setOrigin(0.5, 1).setDepth(D.exterior + 0.12);
+        // (`loop:<sheet>`: a picture that plays, its frames in turn and its first held (`OCCUPIED_LOOP`): deck 9's card players.)
+        this.loop = def.frame.startsWith('loop:') ? def.frame.slice(5) : null;
+        const img = (this.loop ? s.add.image((def.x0 + def.x1) / 2 + 3, def.y, this.loop, 0)
+            : world.image((def.x0 + def.x1) / 2 + 3, def.y, def.frame)).setOrigin(0.5, 1).setDepth(D.exterior + 0.12);
+        this.img = img;
         const items = [img];
         for (const x of [def.x0 + 3, def.x1 + 3]) {
             // (The doors' own sign, `assets/source/ship/dnd-hanger/`.)
@@ -441,6 +445,11 @@ export class Occupied {
     update() {
         const s = this.scene, p = s.player, d = this.def;
         if (!nearby(s, this.d)) return;
+        if (this.loop) {
+            // (One clock: the first frame held `holdMs`, then each in turn `frameMs`, round again.)
+            const L = OCCUPIED_LOOP, n = this.img.texture.frameTotal - 1, t = s.time.now % (L.holdMs + n * L.frameMs);
+            this.img.setFrame(t < L.holdMs ? 0 : Math.min(n - 1, 1 + Math.floor((t - L.holdMs) / L.frameMs)));
+        }
         const onFloor = p.body.blocked.down || p.body.touching.down;
         const on = s.route === OUT && s.mode === 'play' && onFloor && Math.abs(p.y - d.y) < 2 && p.x > d.x0 + 6 && p.x < d.x1;
         if (!on) {

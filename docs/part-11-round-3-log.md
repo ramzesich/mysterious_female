@@ -3139,3 +3139,19 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   `BALCONY_SET` furniture). The piñata gives two (`tan_12_pinata`; `throw` and `region8` count two; the total stays 56). No
   generations. Tests: throw, region8, region7 pass. Shots: `t-spot.png`, `t-nudge.png`, `t-place.png` (`t_spot.py`,
   `t_nudge.py`, `t_place.py`). Next: (4), row 79, a gull at 86 m and an occupied balcony at 107 m.
+- **(4) Row 79 (deck 9) BUILT and APPROVED** (2026-12-12, "Approved"). Before it, main merged in (the atrium's photo session)
+  and fill-ship merged to main a5b58f9a, pushed (the user's word). The gull ("Ok"): `gull_9_4` on the balcony 86.3-88.9 m, at
+  88.1 m (the one forward of it has a towel exactly where a gull perches), over that balcony's plant. The occupied balcony
+  ("Ok, new couple"; the user asked why she never reaches them: since the balconies' remake she sees them from the rail and
+  plays 24 on her own balcony, then her checkpoint, so no dash or tangerine reaction): "Playing cards", "Holiday casual", the
+  aft of the two balconies at the plan's 107 m (107.1-109.7 m); three edits of the breakfast couple's own picture, B chosen
+  (he in a blue palm-leaf shirt, she blonde in a coral sundress and straw hat, dark-blue cards held up, a bowl of crisps);
+  asked "Do they have some animation of them playing cards?" (no: all three occupied balconies were stills), "Yes": three
+  PixMiniMax loops pinned to B, loop 2 chosen (he plays a card, she plays one on top; chairs, table foot and feet still to the
+  pixel). Said plainly: their cards stand at the rail's white top bar's height, so mostly hidden at the game's size (the still
+  too); what reads is their arms across the table. Built: `assets/source/things/balc-cards-loop/` (its README has the jobs),
+  `tools/build_balc_cards.py` to `assets/ship/balc-cards.png` (a sheet of its own: the things' strip was 6,973 px of 8,192),
+  `Occupied` plays a `loop:` picture (`OCCUPIED_LOOP`, 1.2 s on the first frame, 150 ms each), `haz_cards`, start places
+  `cards9`, `gull9fwd`. 21 generations. Tests: `region7` (with the new `region7.cards`), `boot` pass. Shots and scripts:
+  `r79-*.png`, `r79-*.gif`, `r79_preview.py`, `r79_anim.py`, `r79_play.py` in `docs/part-11-round-3/deck9/`. Next: (5), row
+  73, the lady on the scooter, 83-91 m (check against the built atrium first).

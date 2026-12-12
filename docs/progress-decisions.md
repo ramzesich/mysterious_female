@@ -9324,3 +9324,25 @@ The user: "I want the photo session make more sense now that we changed the stai
   `GAME_DESIGN.md`'s two lines and `docs/population.md`'s table changed with it.
 - Tests: `throw`, `region8`, `region7` pass; the rest not run. `check_corridors`: deck 9's corridor as before (the balconies
   are not its walk). No generations.
+
+## 2026-12-12: row 79 on deck 9, a gull on the rail and the card players' balcony (part 11, the third round)
+
+- **The gull** (`gull_9_4`, `PERCH`): the plan's 86 m. A gull perches 88 px in from its balcony's forward partition; on the
+  balcony 83.7-86.3 m that is where its towel hangs on the rail, so it sits on the next, 86.3-88.9 m, at 88.1 m, over that
+  balcony's plant. Met round the partition forward of it, it dives onto her (20), as deck 9's other three.
+- **The occupied balcony** (`haz_cards`, `OCCUPIED`): a new couple (the user: "Playing cards", "Holiday casual"), on the aft
+  of the two balconies at the plan's 107 m, which is a partition (107.1-109.7 m). Their picture an `edit_image_pro_flash` of
+  the breakfast couple's own (`balc-breakfast.png`), keeping its table, chairs, poses and size; the user's B of three.
+  No reaction to her dash or a tangerine (the user: "If she never reaches them, then no need"): since the balconies'
+  remake (2026-11-25) she sees an occupied balcony from the rail and plays 24 on her own, then her checkpoint.
+- **Their loop** (the user asked whether they move: none of the occupied balconies did; "Yes", "loop 2"): PixMiniMax from B
+  pinned to B, 16 frames, he plays a card and she plays one on top; its chairs, table foot and feet unmoved to the pixel in
+  every frame. A sheet of its own, `tools/build_balc_cards.py` to `assets/ship/balc-cards.png` (every frame cut by their
+  union box, 46 px tall as the breakfast couple, on the palette): the things' strip, one row, was 6,973 px of the 8,192 a
+  texture may have. `Occupied` takes `loop:<sheet>` for its picture and plays it on one clock (`OCCUPIED_LOOP`: the first
+  frame 1.2 s, then 150 ms each, as shown to the user).
+- **Said plainly to the user:** at the game's size their cards stand at the height of the rail's white top bar and are
+  mostly hidden (the still too); what reads is their arms across the table through the glass. Left as it is.
+- Start places `cards9` and `gull9fwd` (`docs/start-links.md`), both walked as given. Tests: `region7` with the new
+  `region7.cards` (the loop plays, she never sets foot on their balcony, "Oh, sorry!", the gull's dive), `boot`; the rest not
+  run. 21 generations (3,232 left).

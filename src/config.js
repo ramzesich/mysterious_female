@@ -707,6 +707,9 @@ export const CHUTE = { fadeMs: 150, dropMs: 2000, leadMs: 60, sink: 30, goneFram
 // balcony's glass, rail and partition; `peek`: the crossing's frame at which she sees who is on the next balcony, held
 // `peekMs` before she goes back; `hintGap`: each move's hint, the second no sooner than this after the first. At a column of the boat walkway (the same climb): `lift`, her picture's px up on the walkway; over it on deck 8
 // she hops onto and off the rail, her feet `hop` px up for `hopMs`.
+// An occupied balcony whose picture plays (deck 9's card players, `loop:` in `OCCUPIED`, tools/build_balc_cards.py): its
+// first frame held, then each in turn, round again (the user's loop 2, shown at these, 2026-12-12).
+export const OCCUPIED_LOOP = { holdMs: 1200, frameMs: 150 };
 export const BALCONY = { reach: 22, stand: 11, drop: 5, front: 0.36, mountMs: 45, swingMs: 35, climbMs: 50, alongMs: 50, peek: 6, peekMs: 600,
     hop: 16, hopMs: 80, lift: 2, hintGap: 3800,
     // Up a lone post (2026-12-03): her grip on it `mountMs` a frame, the climb's frames from the floor (the fin's are

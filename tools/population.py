@@ -1756,6 +1756,9 @@ GUSTS = dict(every=7.0, blow=1.5, tell=0.7, drift=60)
 # metres for two seconds: its shadow, then a swoop: "Swooped".
 PERCH = {"gull_8_1": (8, 120), "gull_8_2": (8, 166), "gull_8_3": (8, 200), "gull_8_4": (8, 240),
          "gull_9_1": (9, 130), "gull_9_2": (9, 170), "gull_9_3": (9, 210),
+         # (Part 11's row 79: on the balcony 86.3 to 88.9 m, at 88.1 m; the one forward of it has a towel where a gull
+         # perches. The user, 2026-12-12.)
+         "gull_9_4": (9, 87.6),
          "gull_10_1": (10, 150), "gull_10_2": (10, 190), "gull_10_3": (10, 231)}
 # Gulls on the boat walkway's rail (plan-the-rest §7f, 6; the user, 2026-11-26, "Yes, those two"; its gusts dropped, "No
 # gusts there"): id: m. In the gaps between the boats, which are drawn in front of her and of the rail (at the plan's 160 m
@@ -1784,7 +1787,10 @@ BALCONY_SET = {(10, 62.9): dict(furniture=[("sunlounger-long-bg", 60, False)], t
                (10, 66.9): dict(towel=(35, 1)),
                # (Deck 9's first balcony keeps the plant the rule gave it, aft of the tangerine's table: the user, 2026-12-12.)
                (9, 66.8): dict(furniture=[("plant-bg", 95, False)], towel=None)}
-OCCUPIED = {"haz_sunbather": (8, 181.4, "thing:balc-sunbather"), "haz_breakfast": (10, 178.8, "thing:balc-breakfast")}
+OCCUPIED = {"haz_sunbather": (8, 181.4, "thing:balc-sunbather"), "haz_breakfast": (10, 178.8, "thing:balc-breakfast"),
+            # (Part 11's row 79: a couple playing cards on deck 9's balcony 107.1 to 109.7 m, their loop played, `loop:`;
+            # tools/build_balc_cards.py. No reaction to her dash or a tangerine: she never reaches them. The user, 2026-12-12.)
+            "haz_cards": (9, 108.4, "loop:balc-cards")}
 # Checkpoints on balconies, each at an ajar balcony door (a lamp over it): id: the room.
 BALCONY_CPS = {"cp_balc_9": "balcabin9", "cp_balc_8m": "balcabin8m", "cp_balc_8a": "balcabin8a",
                "cp_balc_9a": "balcabin9a", "cp_balc_10a": "balcabin10a"}

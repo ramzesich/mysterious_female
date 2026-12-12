@@ -1,0 +1,2 @@
+edits (edit_image_pro_flash from ../../balc-breakfast.png, 6 each): A 3096d2fb-b66e-4af3-a4d8-1c4b2d575e13 seed 11, B 29d7dbaf-defb-4a56-9917-7dbdc69e1eec seed 27 (chosen), C 5e5e33bc-1943-4965-9c42-12ec97f5d746 seed 53
+loops (PixMiniMax from try-b, pinned to it, 1 each): anim1 35a6e837-705b-4b1a-9188-ad8537feba8d (16, seed 7), anim2 57d3fe6a-e077-4a9b-9376-fdf40911cdf9 (16, seed 19), anim3 4a1c2607-6199-44ba-bfa2-c2592abbbf88 (12, seed 31)

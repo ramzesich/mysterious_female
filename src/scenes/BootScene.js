@@ -326,6 +326,8 @@ export class BootScene extends Phaser.Scene {
         this.load.spritesheet('handlers', 'assets/ship/handlers.png', { frameWidth: 128, frameHeight: 80 });
         this.load.json('handlers-meta', 'assets/ship/handlers.json');
         this.load.image('balloon-handle', 'assets/ship/balloon-handle.png');
+        // Deck 9's occupied balcony's card players, their loop (tools/build_balc_cards.py; 67 x 46 a frame).
+        this.load.spritesheet('balc-cards', 'assets/ship/balc-cards.png', { frameWidth: 67, frameHeight: 46 });
         for (const c of ['yellow', 'green']) this.load.image(`balloon-float-${c}`, `assets/ship/balloon-float-${c}.png`);
         this.load.json('drill-meta', 'assets/sprites/drill.json');
         // Her pull-up over the lifeboat's roof hatch, facing us (tools/build_hatch.py).

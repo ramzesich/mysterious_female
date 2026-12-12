@@ -7914,6 +7914,55 @@ def scenario_region7__mask(b):
     return ok
 
 
+def scenario_region7__cards(b):
+    """Deck 9's row 79 (part 11, the user, 2026-12-12): the card players on the balcony 107.1 to 109.7 m, their loop played
+    (`OCCUPIED_LOOP`); round the partition at its forward end she sees them from the rail, never sets foot on it, "Oh,
+    sorry!" (24); and the gull on the rail at 88.1 m, met round the partition forward of it: it dives onto her (20)."""
+    S = "window.__ship"
+    D9 = floor_y(9)
+    CARDS = f"{S}.world.movers.find(m => m.def?.id === 'haz_cards')"
+    GULL = f"{S}.world.movers.find(m => m.def?.id === 'gull_9_4')"
+    b.open("?reset&play&at=cards9&cards=all")
+    wait(0.3)
+    o = js(b, f"{CARDS}.def")
+    ok = check(o and o["x0"] == 5625 and o["y"] == D9, "the card players' balcony on deck 9, 107.1 m to 109.7 m", o)
+    seen = set()
+    for _ in range(40):
+        wait(0.1)
+        seen.add(b.eval(f"{CARDS}.img.frame.name"))
+    ok &= check(len(seen) >= 12, "their loop plays: a frame after another", sorted(seen))
+    b.key("right", True)
+    hold_until(b, [], lambda s: js(b, f"!!{S}.partitionAt()"), 3)
+    b.tap("space")
+    # (Her round is scripted from the tap; she is watched until the fright's word comes.)
+    far, t0, got = 0, now(), False
+    while now() - t0 < 4 and not got:
+        far = max(far, b.state()["x"])
+        got = "sorry" in alert(b)
+        wait(0.05)
+    b.key("right", False)
+    ok &= check(far < o["x0"] + 6, "seen from the rail, she never sets foot on it", (far, o["x0"]))
+    ok &= check(got, "round its partition: \"Oh, sorry!\" (24)", alert(b))
+    b.shot("region7-cards")
+    # The gull, from two balconies forward of it: round the partition and on.
+    b.open("?reset&play&at=gull9fwd&cards=all")
+    wait(0.3)
+    g = js(b, f"{GULL}.def")
+    ok &= check(g and abs((g["x"] - 480) / 48 - 88.1) < 0.2 and g["floor"] == D9, "a gull on deck 9's rail at 88.1 m", g)
+    b.key("right", True)
+    hold_until(b, [], lambda s: js(b, f"!!{S}.partitionAt()"), 3)
+    b.tap("space")
+    states, t0, hit = set(), now(), False
+    while now() - t0 < 6 and not hit:
+        states.add(b.eval(f"{GULL}.state"))
+        hit = b.state()["mode"] == "scripted" and "Shoo" in alert(b)
+        wait(0.05)
+    b.key("right", False)
+    b.shot("region7-gull9")
+    ok &= check(hit and "dive" in states, "round onto its balcony, it dives onto her (20)", (sorted(states), alert(b)))
+    return ok
+
+
 def scenario_region8(b):
     """Region 8 (docs/build-plan.md, step 8): the climb from the Great Outdoors onto deck 12's aft
     terrace, Los Lobos' pinata, Teppanyaki's flares, the old lady on her sunbed and her mojito, the
