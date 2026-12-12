@@ -3287,6 +3287,64 @@ Next: (7), the officer's round, 54 to 70 m.
     `mishaps` (`mishaps.stretches` reads her line now), `highlight`, `boot`; the rest not run. Next free letter RY. Next:
     (8) P, 30 to 54 m, the user's to fill.
 
+- **(8) P, the officers' corridor, 30 to 54 m: the waltz and the paper planes** (2026-12-12; main 2e1c6641 taken in
+  first). Explained: as the plan had it the robot stayed and P was one thing beside it (`haz_robot_9`, 30.5 to 50 m, the
+  ride and the bounce). The user: "Let's think of unique and fun NPC's to put there. I would also love to remove the
+  robot. I think, one robot is enough, and it is quite boring." **The robot goes** (its line in `ROBOTS`, the span check
+  in `region9`, its half of the plan's "The robots" row; deck 6's stays, the only one). Offered RY a long skipping rope,
+  RZ a waltz rehearsal, SA paper planes, SB a trumpeter's fanfare, SC officers sliding in their socks: **"RZ and SA"**.
+  - **SD** the waltz forward (about 31 to 43 m), the planes aft (the doors at about 44 and 52 m) (SE the other way).
+  - **RZ, the waltz:** **SF** an officer in dress whites and his wife in a long evening gown, rehearsing for the captain's
+    gala in long sweeping turns (SG two officers, SH older passengers); too tall to hop while dancing; **SI** at each
+    round's end he kneels and she lies back across his knee, under about 40 px for a second or so, the hop over them
+    (SJ a standing dip, SK the dash only); run into, **SL** they twirl her, the spin 9a, then her checkpoint (SM the
+    bounce); her dash passes, **SN** they miss a step, stop, he glances after her, and start the round again (SO a look
+    back, SP nothing); a tangerine, **SQ** he picks it up and they share it arm in arm bite by bite (one clip of the two),
+    out of her way while eating (SR he pockets it, SS they dance round it).
+  - **SA, the paper planes:** **ST** two off-duty cadets in short-sleeved whites, each leaning out of his own doorway, out
+    of her way, only the planes in it (SU an officer's two kids, SV a cadet against a kid); **SW** they throw in turns,
+    each plane gliding from head height down toward the other's door, a lull after each: she goes in a lull, hops a low
+    one or crawls under a high one (SX each plane its own way, SY only when she is near); a hit, **SZ** stuck nose first
+    in her hair, she crosses her eyes up at it, plucks it out and drops it, then her checkpoint (TA on her nose and a
+    sneeze, TB the bounce); her dash (a plane met in it does not hit), **TC** they duck back into their cabins and peek
+    out after a few seconds, a lull she made (TD a look, TE nothing); a tangerine, **TF** the nearer one looks at it (TG
+    eats it, TH they aim at it).
+  - The art (to come, each shown first): the couple in one picture together, their waltz, the kneeling dip, the missed
+    step, the twirl, the shared tangerine; the two cadets, their throw, the duck back, the look; a paper plane; her gag
+    with the plane in her hair. About 100 to 150 generations. **"Yes"** (record and start on the couple's standing
+    picture). Next free letter TI.
+  - **The art, approved one piece at a time** (2026-12-12; every job id in `assets/source/people/waltz-raw/README.md`,
+    `cadets-raw/README.md`, `assets/source/her-mishaps/plane-hair/README.md`; previews `docs/part-11-round-3/deck9/r8_*.py`):
+    - **The couple** (`waltz-raw/`): a rough of the approved dress-whites officer (`officer_10`) and the bride in a hold,
+      redrawn (`edit_image_pro_flash`): TI burgundy, **TJ royal blue** (taken), TK; 2 plain rows cut (52, 58) to the
+      officer's 63 px. **The waltz** TL (a whole turn, 16 frames, PixMiniMax pinned to the stand; TM, TN), his skin put
+      back in frames 9 to 11; "only she has no feet": the bride's own lower legs and pumps behind the gown, the hem lifted
+      3 px where it lay on the floor (`feet4.py`). **The dip** TO (54 px; TP, TQ 50 px), the clip into it `dip/k1`;
+      "his back leg should be on the ground level": the shin moved down 4 px, the thigh lengthened by its own row
+      (`knee.py`), and the user's own Paint edit of the held dip, `dip/dip-by-hand.png` (magenta empty; one stray px),
+      never written by a tool; held 1.5 s, the same frames back up. **The missed step** TR (TS), also their part in her
+      hit (**TT**; TU a twirl). **The shared tangerine** **TV** in their hold (TW arm in arm), the clip TY (TX): her hand
+      traced (`bite/fists.json`, the top of the hand, his cap's gold kept out), the fruit's middle 3 px under her
+      fingertips; her bite at 4, his at 12, her third the first half again. **"The tangerine flying up from the floor
+      does not look good. If it ends up on the floor, then it stays there, and is pickable. If it hits them waist and up,
+      it goes to their hands"** (this couple only).
+    - **The cadets** (`cadets-raw/`): edits of the approved short-sleeved officer: **UA** (him), **UC** (her) of TZ, UA,
+      UB, UC. Throws **UD** (him; UF) and UG (her; UE): "her plane didn't match the UD, so she needs the same plane"
+      (`same_plane.py`). "Those don't look like paper planes at all": **UI** (UH, UJ) generated at its size, in both hands
+      by rule (`ui_plane.py`), then "shift it 4px towards them, 2px down, and make the plane obscure the hand"; the
+      generator's flying plane out of the release frame (`release.py`). **"The door cannot be mirrored. All of the cabin
+      doors are the same"** (UK, UL offered): she leans out of her own door, her back in the gap, her front over its left
+      jamb; he as deck 6's kid, his back cut at the door's edge. "When either one of them throws the plane, stop their
+      hand at their pocket. Make them take out the plane at the start of their next throw" (frame 10's plane UI too).
+      The plane lands 2 px lower along its own path ("continue its path"); **"Be gone after a second"**.
+    - **Her gag SZ** (`her-mishaps/plane-hair/`): PixMiniMax UM, UN turned down ("her face gets too distorted in both");
+      her own character's clip by poses (`assets/source/her/plane-hair`, skeleton-v3, group
+      `362b752d-dd1c-4ee7-a16c-bd27a95beaae`, 3 generations), the plane by rule (`hold.py`): in her hair to frame 5,
+      pinched by its nose to frame 9, the lock of hair the generator pulled out taken out; "Fix her head here": frames 7
+      to 9 her head from frame 11. **"Now, the plane can only get tangled in Bumbusik's hair when it strikes her at her
+      head level. Anything lower just sit her down"** (the bounce, 10f). **"Yes."** About 98 generations for item 8's art.
+      Next free letter UO.
+
 ## Deck 10 (the Refinement session)
 
 **Begun 2026-12-12**, by the decks-in-turn rule above (the user: "Let's start working on deck 10. Collect everything that
