@@ -3208,6 +3208,84 @@ take it into his hands"**: it drops at his putter's head beside his ball; ball f
 Found by the checks and left as they are: the glass doors at 102 m are shut (E) and 1.4 m forward of him: from them a hop
 clears him only taken 40 to 59 px short, walking on she bounces. **"Approved."** 62 generations. Next free letter PW.
 Next: (7), the officer's round, 54 to 70 m.
+- **The atrium washed (2026-12-12, between items 6 and 7; the user's own request, not the fill's):** its columns, the
+  pilasters between the windows, the lifts' pier and the double staircase washed 12% toward the corridor wall (**PW**; PX
+  20%, PY 35%, PZ/QA the pier's burl only or whole, QB/QC the pilasters or deck 7's plaque panels offered; then the
+  staircase of 8% and 12%: "12"). `tools/build_atrium.py`'s `WASH`; `docs/progress-decisions.md`. Committed 5dd1a9ef.
+- **(7) The officer's round, 54 to 70 m: made a new mechanic** (the user: "If we would use her here, but give her some more
+  unique and interesting mechanic, what would you suggest?"). Of five ideas (labelled PX to QB by my slip, the letters the
+  atrium's question had just used; the user's "PX and PY" meant the ideas): **the tape measure and the whistle, both.**
+  My first round (the tape taut at knee height to hop, lifted to the chest to crawl under) was turned down: "This is
+  overthought and also wouldn't work in a 2D side-scroller ... The officer hooks the tape, and goes back as you described.
+  This is passable, both the officer and the tape are considered to be in the background. But when the tape is released,
+  and its hooked end reels back fast, it is a moving obstacle, and it hits us like a runner would." Then, one at a time:
+  - **QD** the whistle when Bumbusik moves within about 3 m in front of her while she faces Bumbusik (QE the dash only, QF
+    toward her only); "So what about the lights?": no lights, "red light, green light" was a comparison; **QH** once a
+    pass (QG each time, QI sent back); **QM** whenever she faces Bumbusik, walking or measuring ("how can she face us when
+    she reels the tape walking towards us with her back?": with her back to Bumbusik she does not see her and does not
+    whistle; she faces the hook's side while measuring); Bumbusik stops, turns to us, straightens her badge (her intro
+    clip `badge`) and goes on.
+  - **QJ** the flying end's hit is the runner's rule (`runner`: head-on 9a, at her back 9e); a hop clears it (QK the spin
+    always, QL a trip of its own).
+  - **QP** at the dash she starts and lets go: the tape reels in there and then (QQ whistles after, QR salutes, QS nothing).
+  - **QT** a tangerine: she measures it, writes it down and leaves it for Bumbusik (QU nothing, QV pockets it).
+  - **QW** two doors each way: going aft 56.25 and 64.25 m, going forward 68.25 and 60.25 m (QX every door, QY one); the
+    tape hooked on the frame at knee height, 3 m out backward the way she was going, read, written, let go: the snap.
+    Nothing in the stretch is a hazard (the service cart at 65.25 m is background).
+  - The art (to come, each shown first): the tape a line by rule from the hook to the case, the hook a small tab; her
+    standing picture with the tape measure, the hook at the door, the walk backward, reading and writing, the let-go, the
+    whistle and point, a tangerine measured, the start at the dash. Then the checks in the running game (the hop over the
+    flying end both ways, the loads through her stretch, what is within 1.5 m). Next free letter QZ.
+  - **Her standing picture with the tape measure** (edits of her stand, 40 generations): QZ grey case, **RA** yellow at her
+    waist (taken), RB at her chest; "What are these supposed to represent? ... Is she supposed to hold the chart as
+    well?": **RC** no clipboard while measuring (RD hanging, RE none at all); "Where is her board?" (under her far arm it
+    is unseen): **RI** in her far hand, down (RH under her near arm, RJ on the floor); **RK** of two (RL). Clips from RK by
+    PixMiniMax (the take-up, a walk) shown; "she should bend and watch the tape as she moves backwards"; a bent edit had
+    the two things in the wrong hands ("No it isn't. It has items in the wrong hands"); **"Don't animate. Generate her
+    animations, but properly. And recheck more thoroughly."** So: a state of her character, "Tape measure C" (`16285f8d-
+    4fd1-4486-b41d-63347a1a8657`; A `17dd6e22-...`, B `83a90a41-...` the same; 30 generations), its clips on her own
+    skeleton (skeleton-v3 by poses, 3 each). I called the board "over her thigh" in all three by eye; measured, her thigh's
+    outline runs unbroken in front of it ("C looks quite well to me"). The bend (`tape-hook`) lost the case and drew a
+    grey strip; the backward walk (`tape-back`) lost the case. **"Take the bottom row ... Add the tape yourself, but place
+    it correctly in terms of layering":** `assets/source/people/officer_9-raw/tape-held/` (`hold.py`, `hook.py`): a 5 x 5
+    case by rule in the state's case colours in her near fist, her fingers drawn over its back column; the bend's first
+    four frames then the walk's first; the strip and the old case taken out. Preview `r7_measure.py`, `r7-measure.gif`.
+    The user's corrections: the tab on the door frame's face where marked; the tape level ("It should not go up and
+    down": the case at one height, frames 6 and 7's stray heel row taken up); "more like a measuring tape": 2 px, a lit
+    edge over a darker one, a tick every 3 px, a long one every 12, a steel tab 2 x 4; "Move her 1px down"; "Her feet move
+    forward, while she goes backwards": the walk in its own order, each frame moved as far as her planted shoe goes
+    (`STEP` -2 -3 -2 -2 -2 -3 0 -1, 15 px a round, about 0.4 m/s); "The reel back must be faster": 0.15 s for 60 px,
+    about 400 px/s; RP 4 m, RQ 5 m offered: **RR 3 m** as designed. **"Approved"** (the measuring). Next free letter RS.
+  - **Her walk:** a skeleton walk with arm swing 0.3 lost the case and the board; one with her hands pinned kept them but
+    "her walk looks funny. Why can't we generate a normal walk, like any other approved NPC has?": the website's standard
+    walk on the state (`tape-walk-3`, pixminimax, 1 generation), both things kept swinging opposite, the board behind her
+    leg where it swings forward (measured); her steps by her planted shoe (5 5 5 -1 5 4 4 -1, 26 px a round, 70 ms a
+    frame, about 1 m/s); the generator's own case left in it. **"Ok."** (`tape-held/walk3/`.)
+  - **The whistle dropped** (asked how, her hands being full: RS in her lips pointing with the case, RT hand to whistle,
+    RU a raised hand): **"Let's drop the entire whistling scenario"**. QD, QH, QM are void; she is background and only the
+    tape's flying end hits.
+  - **The tangerine and the dash from her approved frames, no new art:** a tangerine within her reach on her round, she
+    stops, bends, draws the tape a short way over it, lets it snap, straightens, walks on, the fruit left (QT); her dash
+    while the tape is out, she lets go at once (QP); while she only walks, **RX** she turns to look the way Bumbusik went
+    for a second (RV nothing, RW a stop offered).
+  - **"Also, the officer bumps the player"**: she is in Bumbusik's way after all, as crew on a round are (people rules
+    D.15): run into, the bounce (10f); a hop clears her; a load near, her back turned (her state's own back view) and her
+    round held; her dash passes through. The taut tape is passed through; only its flying end hits. Next free letter RY.
+  - **Built** (`haz_officer_9` in `QUEUES`, `src/world/officer.js` `Measurer`, `MEASURER` in the config, `tape` in `MISHAPS`
+    and `src/world/mishaps.js`, start place `officer9` at 52.0 m; her frames in `assets/source/people/officer_9/`, the old
+    ones in `officer_9-raw/before-tape/`, its README with every job, about 106 generations). Found and mended in the game
+    before showing: `click` is no effect (`knock`, `swish`, `clink`); the tab on the aft frame 2 px off its face (one rule
+    for both sides now); the test's own hop timing. **In play** (the user): "She walks funny ... between each step she
+    weirdly glitches": she moved in 5 px jumps at each frame change, back 1 px twice a round, and her walk stood 4 to 6 px
+    behind her standing picture; now smooth at her line's speed, her frame by the px walked (3.25), the walk set on her
+    standing picture by her head and shoulders, each frame on its own floor row (its own rows lifted her feet 1 px on one
+    step). "We agreed she would measure the thrown tangerine, letting us pass. She did not react at all": only one lying
+    straight ahead while she walked was hers, and a thrown one flew through her and rolled 5 m on; now one reaching her
+    middle glances off her back the way it came and drops at her feet, any come to rest within 80 px is hers when her hands
+    are free (after a door's measure too), she turns to it, backs a step bent if it is under her case, measures it, and is
+    out of Bumbusik's way from her bend to upright again. **"Approved."** Tests: `region9` (with `region9.officer`, new),
+    `mishaps` (`mishaps.stretches` reads her line now), `highlight`, `boot`; the rest not run. Next free letter RY. Next:
+    (8) P, 30 to 54 m, the user's to fill.
 
 ## Deck 10 (the Refinement session)
 

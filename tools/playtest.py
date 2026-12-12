@@ -9191,6 +9191,139 @@ def scenario_region9__massage(b):
     return ok
 
 
+def scenario_region9__officer(b):
+    """Deck 9's officer measuring the officers' corridor (part 11's deck 9, item 7, the user, 2026-12-12; src/world/officer.js):
+    her round (walk, turn to the door, bend, the tab on the frame, 3 m backed out bent over the tape, read, the end reeled
+    back, straightened, on); the end flying back: at her front the spin (9a), at her back the shove (9e), a hop clears it;
+    run into, she bounces her (10f); her dash with the tape out: she lets go; walking: she turns to look; a load near: out of
+    her way; a tangerine thrown at her: measured, her out of the way meanwhile, and left where it lies; her walk smooth."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    K = f"{W}.movers.find(m => m.def?.id === 'haz_officer_9')"
+    D9 = floor_y(9)
+    st = lambda: b.eval(f"{K}.state()")
+    door = round(exact_x(56.25))
+    # (Held reading at the first door's measure, facing forward, 3 m out from it, `ms` before the let-go: the end then flies
+    # from the tab on the door's aft frame back aft to her case.)
+    def reading(ms=600):
+        b.eval(f"(q => {{ const p = q.people[0]; q.leg = 0; q.stop = 0; q.phase = 'read'; q.k = 1200 - {ms}; q.hook = {door} + 30;"
+               f" q.start = {door} + 48; p.x = {door} + 48 + 150; p.dir = -1; q.lookUntil = 0; q.criedUntil = 0; q.fruit = null; }})({K})")
+    b.open("?reset&play&at=officer9&cards=all")
+    wait(0.6)
+    ok = check(js(b, f"(q => !!q && q.def.x0 === {round(exact_x(54))} && q.def.x1 === {round(exact_x(70))})({K})"),
+               "her line: 54 to 70 m", js(b, f"(q => q && [q.def.x0, q.def.x1])({K})"))
+    # Her round, she standing forward of it.
+    seen, end = [], now() + 16
+    while now() < end:
+        k = st()
+        if not seen or seen[-1] != k["phase"]:
+            seen.append(k["phase"])
+        if "rise" in seen and seen[-1] == "walk":
+            break
+        wait(0.1)
+    want = ["walk", "turn", "bend", "hook", "back", "read", "reel", "rise", "turn", "walk"]
+    ok &= check(seen[:len(want)] == want, "her round: to the door, the bend, the hook, backed out, read, the reel, up and on", seen)
+    k = st()
+    ok &= check(abs(k["x"] - (door + 48 + 150)) <= 6, "3 m backed out from the door's aft frame", k["x"] - (door + 48))
+    # The end flying back: head-on (she faces it, west) the spin; at her back the shove; a hop over it, nothing.
+    for face, want_id in (("left", "9a"), ("right", "9e")):
+        b.wait_for(f"{S}.mode === 'play'", timeout=15)
+        wait(2.5)
+        b.teleport(door + 110, D9)
+        b.tap(face, 0.03)
+        wait(0.3)
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+        reading()
+        hit, end = None, now() + 3
+        while now() < end and not hit:
+            wait(1 / 30)
+            hit = js(b, f"{S}.lastMishap?.id ?? null")
+        ok &= check(hit == want_id, f"its end at her {'front' if face == 'left' else 'back'}: {want_id}", hit)
+    b.wait_for(f"{S}.mode === 'play'", timeout=15)
+    wait(2.5)
+    b.teleport(door + 110, D9)
+    wait(0.3)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+    # (Her jump taken 0.15 s before the let-go: the end is under her 0.2 s after it, her feet then 50 px up.)
+    reading(ms=150)
+    b.key("space", True)
+    wait(0.25)
+    b.key("space", False)
+    b.wait_for(f"{K}.state().phase === 'rise'", timeout=3)
+    wait(0.6)
+    ok &= check(not b.eval(f"{S}.lastMishap"), "a hop clears the end", b.eval(f"{S}.lastMishap?.id"))
+    # Run into her: she bounces her (10f).
+    b.wait_for(f"{S}.mode === 'play'", timeout=15)
+    wait(2.5)
+    b.eval(f"(q => {{ const p = q.people[0]; q.phase = 'turn'; q.k = -1e9; q.turnTo = 1; p.x = {round(exact_x(62))}; p.dir = 1; }})({K})")
+    b.teleport(round(exact_x(62)) + 90, D9)
+    wait(0.4)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+    b.key("left", True)
+    hit, end = None, now() + 3
+    while now() < end and not hit:
+        wait(1 / 30)
+        hit = js(b, f"{S}.lastMishap?.id ?? null")
+    b.key("left", False)
+    ok &= check(hit == "10f", "run into her: she bounces her (10f)", hit)
+    # Her dash with the tape out: she lets go; walking, she turns to look.
+    b.wait_for(f"{S}.mode === 'play'", timeout=15)
+    wait(2.5)
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 5; {S}.lastMishap = null; {S}.safeUntil = 0")
+    reading(ms=100000)
+    b.teleport(door + 48 + 150 + 80, D9)
+    wait(0.3)
+    b.key("left", True)
+    hold_until(b, "left", lambda q: q["x"] < door + 48 + 150 + 45, timeout=2)
+    b.tap("d")
+    phases = set()
+    for _ in range(12):
+        wait(0.05)
+        phases.add(st()["phase"])
+    b.key("left", False)
+    ok &= check("reel" in phases or "rise" in phases, "her dash with the tape out: she lets go", phases)
+    # A load near: out of her way.
+    b.wait_for(f"{S}.mode === 'play'", timeout=15)
+    wait(1.0)
+    b.eval(f"(q => {{ const p = q.people[0]; q.phase = 'turn'; q.k = -1e9; q.turnTo = 1; p.x = {round(exact_x(62))}; p.dir = 1; }})({K})")
+    b.teleport(round(exact_x(62)) + 40, D9)
+    b.eval(f"{W}.carryBox.take('lunch')")
+    wait(0.3)
+    k = st()
+    ok &= check(k["aside"] and not k["blocking"], "a load near: out of her way", (k["aside"], k["blocking"]))
+    b.eval(f"{W}.carryBox.drop()")
+    # Her walk: smooth, never a step back (the user: "between each step she weirdly glitches").
+    b.eval(f"(q => {{ const p = q.people[0]; q.leg = 0; q.stop = 0; q.phase = 'walk'; q.k = 0; q.fruit = null; q.forFruit = false; p.x = {round(exact_x(54.2))}; p.dir = 1; }})({K})")
+    b.teleport(round(exact_x(51)), D9)
+    xs = []
+    for _ in range(40):
+        wait(1 / 60)
+        xs.append(b.eval(f"{K}.people[0].x"))
+    d = [round(xs[i + 1] - xs[i], 2) for i in range(len(xs) - 1)]
+    ok &= check(all(0 < v < 1.5 for v in d), "her walk: forward every frame, smoothly (0.8 px a frame)", sorted(set(d)))
+    # A tangerine thrown at her: she measures it, out of Bumbusik's way meanwhile, and leaves it lying.
+    b.eval(f"(q => {{ const p = q.people[0]; q.leg = 0; q.stop = 1; q.phase = 'walk'; q.k = 0; q.fruit = null; q.forFruit = false; p.x = {round(exact_x(58.5))}; p.dir = 1; }})({K})")
+    b.teleport(round(exact_x(61.5)), D9)
+    b.tap("left", 0.03)
+    wait(0.2)
+    b.eval(f"{S}.save.tangerines = 5")
+    b.tap("f")
+    seen, aside, end = [], False, now() + 10
+    while now() < end:
+        k = st()
+        if not seen or seen[-1] != k["phase"]:
+            seen.append(k["phase"])
+        if k["phase"] == "fRead":
+            aside = aside or (k["aside"] and not k["blocking"])
+        if "fRead" in seen and k["phase"] in ("walk", "turn") and not b.eval(f"{K}.forFruit"):
+            break
+        wait(0.1)
+    left = b.eval(f"{S}.loose.all.some(t => t.measured && t.resting && t.img.active)")
+    ok &= check("fBend" in seen and "fRead" in seen and aside and left,
+                "a tangerine thrown at her: she measures it, out of her way meanwhile, and it lies there after", (seen, aside, left))
+    return ok
+
+
 def scenario_region9__pick(b):
     """His guitar pick (§4 2.1, thing 16; deck 12, the Spinnaker Lounge): not on the amp before the table scene; after it,
     on the amp of the new bandstand corner between the cream armchair and the sofa, resting on its wide edge (the user's),
@@ -10423,9 +10556,10 @@ def scenario_mishaps__stretches(b):
     wait(1.0)
     RB = f"{W}.movers.find(m => m.def?.id === 'haz_robot_9')"
     span = b.eval(f"[{RB}.x0, {RB}.x1]")
-    walk = b.eval(f"{W}.people.byId.amb_officer_9.walk")
-    ok &= check(abs(span[0] - exact_x(30.5)) < 30 and span[1] <= exact_x(50) and walk["a"] >= exact_x(54) - 1,
-                "deck 9's robot (30.5 to 50 m) and the officer's walk aft of it", (span, walk))
+    # (The officer measuring the corridor since part 11's deck 9, item 7: her line, `haz_officer_9`, 54 to 70 m.)
+    walk = b.eval(f"(q => [q.def.x0, q.def.x1])({W}.movers.find(m => m.def?.id === 'haz_officer_9'))")
+    ok &= check(abs(span[0] - exact_x(30.5)) < 30 and span[1] <= exact_x(50) and walk[0] >= exact_x(54) - 1,
+                "deck 9's robot (30.5 to 50 m) and the officer's round aft of it", (span, walk))
     # (A hop clears a ball: held still in its lane's middle, she runs at the blue one and jumps 40 px short of it.)
     b.open("?play&reset&at=gym")
     GB2 = f"{W}.movers.find(m => m.def?.id === 'haz_gymball_2')"

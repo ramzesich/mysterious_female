@@ -1,0 +1,220 @@
+{
+  "group_id": "abe611a6-b358-48be-9fca-23b4356bbbae",
+  "states": [
+    {
+      "character": {
+        "id": "62e25632-167d-4c88-b585-04d3e606dd4e",
+        "name": "Idle",
+        "prompt": "cruise ship deck officer, tall woman with a blond braid, white short-sleeved uniform shirt with gold-striped black epaulettes, white trousers, white peaked cap with a gold badge, holding a clipboard in one hand",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-11-14T05:49:36.423903+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "walk": {
+            "east": [
+              "Idle/animations/walk/east/frame_000.png",
+              "Idle/animations/walk/east/frame_001.png",
+              "Idle/animations/walk/east/frame_002.png",
+              "Idle/animations/walk/east/frame_003.png",
+              "Idle/animations/walk/east/frame_004.png",
+              "Idle/animations/walk/east/frame_005.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "17dd6e22-802c-4006-bcb9-6f86898d4d18",
+        "name": "Tape measure",
+        "prompt": "cruise ship deck officer, tall woman with a blond braid, white short-sleeved uniform shirt with gold-striped black epaulettes, white trousers, white peaked cap with a gold badge, holding a small bright yellow tape measure with a chunky case and black side in one hand and a brown clipboard in the other",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-12T16:13:06.438309+00:00"
+      },
+      "folder": "Tape_measure",
+      "frames": {
+        "rotations": {
+          "south": "Tape_measure/rotations/south.png",
+          "south-east": "Tape_measure/rotations/south-east.png",
+          "east": "Tape_measure/rotations/east.png",
+          "north-east": "Tape_measure/rotations/north-east.png",
+          "north": "Tape_measure/rotations/north.png",
+          "north-west": "Tape_measure/rotations/north-west.png",
+          "west": "Tape_measure/rotations/west.png",
+          "south-west": "Tape_measure/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "83a90a41-cbce-4a95-9325-5967bfbba3c0",
+        "name": "Tape measure B",
+        "prompt": "cruise ship deck officer, tall woman with a blond braid, white short-sleeved uniform shirt with gold-striped black epaulettes, white trousers, white peaked cap with a gold badge, holding a small bright yellow tape measure with a black side in one hand and a brown clipboard in the other",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-12T16:14:46.110380+00:00"
+      },
+      "folder": "Tape_measure_B",
+      "frames": {
+        "rotations": {
+          "south": "Tape_measure_B/rotations/south.png",
+          "south-east": "Tape_measure_B/rotations/south-east.png",
+          "east": "Tape_measure_B/rotations/east.png",
+          "north-east": "Tape_measure_B/rotations/north-east.png",
+          "north": "Tape_measure_B/rotations/north.png",
+          "north-west": "Tape_measure_B/rotations/north-west.png",
+          "west": "Tape_measure_B/rotations/west.png",
+          "south-west": "Tape_measure_B/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    },
+    {
+      "character": {
+        "id": "16285f8d-4fd1-4486-b41d-63347a1a8657",
+        "name": "Tape measure C",
+        "prompt": "cruise ship deck officer, tall woman with a blond braid, white short-sleeved uniform shirt with gold-striped black epaulettes, white trousers, white peaked cap with a gold badge, holding a small bright yellow tape measure (chunky yellow case with a black side) in her right hand and a brown clipboard in her left hand",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-12T16:14:46.312496+00:00"
+      },
+      "folder": "Tape_measure_C",
+      "frames": {
+        "rotations": {
+          "south": "Tape_measure_C/rotations/south.png",
+          "south-east": "Tape_measure_C/rotations/south-east.png",
+          "east": "Tape_measure_C/rotations/east.png",
+          "north-east": "Tape_measure_C/rotations/north-east.png",
+          "north": "Tape_measure_C/rotations/north.png",
+          "north-west": "Tape_measure_C/rotations/north-west.png",
+          "west": "Tape_measure_C/rotations/west.png",
+          "south-west": "Tape_measure_C/rotations/south-west.png"
+        },
+        "animations": {
+          "tape-hook": {
+            "east": [
+              "Tape_measure_C/animations/tape-hook/east/frame_000.png",
+              "Tape_measure_C/animations/tape-hook/east/frame_001.png",
+              "Tape_measure_C/animations/tape-hook/east/frame_002.png",
+              "Tape_measure_C/animations/tape-hook/east/frame_003.png",
+              "Tape_measure_C/animations/tape-hook/east/frame_004.png",
+              "Tape_measure_C/animations/tape-hook/east/frame_005.png",
+              "Tape_measure_C/animations/tape-hook/east/frame_006.png",
+              "Tape_measure_C/animations/tape-hook/east/frame_007.png"
+            ]
+          },
+          "tape-walk-2": {
+            "east": [
+              "Tape_measure_C/animations/tape-walk-2/east/frame_000.png",
+              "Tape_measure_C/animations/tape-walk-2/east/frame_001.png",
+              "Tape_measure_C/animations/tape-walk-2/east/frame_002.png",
+              "Tape_measure_C/animations/tape-walk-2/east/frame_003.png",
+              "Tape_measure_C/animations/tape-walk-2/east/frame_004.png",
+              "Tape_measure_C/animations/tape-walk-2/east/frame_005.png",
+              "Tape_measure_C/animations/tape-walk-2/east/frame_006.png",
+              "Tape_measure_C/animations/tape-walk-2/east/frame_007.png"
+            ]
+          },
+          "tape-walk": {
+            "east": [
+              "Tape_measure_C/animations/tape-walk/east/frame_000.png",
+              "Tape_measure_C/animations/tape-walk/east/frame_001.png",
+              "Tape_measure_C/animations/tape-walk/east/frame_002.png",
+              "Tape_measure_C/animations/tape-walk/east/frame_003.png",
+              "Tape_measure_C/animations/tape-walk/east/frame_004.png",
+              "Tape_measure_C/animations/tape-walk/east/frame_005.png",
+              "Tape_measure_C/animations/tape-walk/east/frame_006.png",
+              "Tape_measure_C/animations/tape-walk/east/frame_007.png"
+            ]
+          },
+          "tape-walk-3": {
+            "east": [
+              "Tape_measure_C/animations/tape-walk-3/east/frame_000.png",
+              "Tape_measure_C/animations/tape-walk-3/east/frame_001.png",
+              "Tape_measure_C/animations/tape-walk-3/east/frame_002.png",
+              "Tape_measure_C/animations/tape-walk-3/east/frame_003.png",
+              "Tape_measure_C/animations/tape-walk-3/east/frame_004.png",
+              "Tape_measure_C/animations/tape-walk-3/east/frame_005.png",
+              "Tape_measure_C/animations/tape-walk-3/east/frame_006.png",
+              "Tape_measure_C/animations/tape-walk-3/east/frame_007.png"
+            ]
+          },
+          "tape-walk-4": {
+            "east": [
+              "Tape_measure_C/animations/tape-walk-4/east/frame_000.png",
+              "Tape_measure_C/animations/tape-walk-4/east/frame_001.png",
+              "Tape_measure_C/animations/tape-walk-4/east/frame_002.png",
+              "Tape_measure_C/animations/tape-walk-4/east/frame_003.png",
+              "Tape_measure_C/animations/tape-walk-4/east/frame_004.png",
+              "Tape_measure_C/animations/tape-walk-4/east/frame_005.png",
+              "Tape_measure_C/animations/tape-walk-4/east/frame_006.png",
+              "Tape_measure_C/animations/tape-walk-4/east/frame_007.png",
+              "Tape_measure_C/animations/tape-walk-4/east/frame_008.png"
+            ]
+          },
+          "tape-back-2": {
+            "east": [
+              "Tape_measure_C/animations/tape-back-2/east/frame_000.png",
+              "Tape_measure_C/animations/tape-back-2/east/frame_001.png",
+              "Tape_measure_C/animations/tape-back-2/east/frame_002.png",
+              "Tape_measure_C/animations/tape-back-2/east/frame_003.png",
+              "Tape_measure_C/animations/tape-back-2/east/frame_004.png",
+              "Tape_measure_C/animations/tape-back-2/east/frame_005.png",
+              "Tape_measure_C/animations/tape-back-2/east/frame_006.png",
+              "Tape_measure_C/animations/tape-back-2/east/frame_007.png"
+            ]
+          },
+          "tape-back": {
+            "east": [
+              "Tape_measure_C/animations/tape-back/east/frame_000.png",
+              "Tape_measure_C/animations/tape-back/east/frame_001.png",
+              "Tape_measure_C/animations/tape-back/east/frame_002.png",
+              "Tape_measure_C/animations/tape-back/east/frame_003.png",
+              "Tape_measure_C/animations/tape-back/east/frame_004.png",
+              "Tape_measure_C/animations/tape-back/east/frame_005.png",
+              "Tape_measure_C/animations/tape-back/east/frame_006.png",
+              "Tape_measure_C/animations/tape-back/east/frame_007.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-12T16:50:46.762766"
+}

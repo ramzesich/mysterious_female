@@ -271,6 +271,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | `haz_chips` (the slots' spills) | 7 | 1 | none: her slide, then the built fall (sit) | `slip` | `region3` |
 | `haz_popcorn` (the man with the tub's spills, 2026-11-27; on the Stardust balcony since 2026-12-05) | 7 | 1 | none: her slide, then the built fall (sit) | `popcornRustle`, `popcornSpill`, `slip` | `mishaps.popcorn` |
 | Deck 9's golfer's ball, or a tangerine he putts, rolling (`haz_golfer_9`, `golfball`, 2026-12-12) | 9 | 1 | none: her slide, then the built fall (sit) | `slip`, `knock`, `plop` | `region4.golfer` |
+| Deck 9's officer's tape measure, its end reeling back (`haz_officer_9`, `tape`, 2026-12-12) | 9 | 9a at her front, 9e at her back (the runner's rule) | the spin; the shove onto her belly | `knock`, `swish`, `clink` | `region9.officer` |
 | The dog's lead (`haz_dog_4`) | 4 | 2 | the built fall, then the dog's lick | `bark` | `deck4` |
 | Room-service trays (`haz_trays_*`; the Seven Seas' `haz_trays_5a` to `5c` until the lunch, §7f) | 5, 8, 10 | 3 | her ride on a tray | `crash` | `region6`, `region7`, `mishaps.things`, `mishaps.stretches` |
 | The papers (`haz_papers_5`, `5b`) | 5 | 4a, 4b | her leg up behind (belly) / in front (bottom) | `paperSlide` | `deck4`, `pocket` |
@@ -680,7 +681,12 @@ cabin at 150 or from the lobbies once opened.
 
 **The forward corridor 23.6-74 (region 9), "officers' country".** Calm. 30 `sign_captain`: the
 captain's cabin door with its name plate (the user's in-joke; E: it is locked, a polite knock; nobody answers, and she turns to us and shrugs, no words: secrets' refinement 12, 2026-12-05); 40-70
-`amb_officer_9` an officer walking with a clipboard (`loop(40, 70, 1.0)`, friendly, she passes him);
+**the officer measuring the corridor, 54 to 70 m** (`haz_officer_9`, part 11's deck 9, item 7, 2026-12-12;
+`src/world/officer.js`): at the doors at 56.25 and 64.25 m going aft, 68.25 and 60.25 m going forward, her tape measure's
+tab hooked on the door's frame, 3 m let out as she backs away bent over it, read, let go: its end flies back to her case
+(the hit, `tape`: the spin at her front, the shove at her back; a hop clears it); run into, she bounces her (10f); a
+load near, out of her way; her dash, she lets go (tape out) or turns to look (walking); a tangerine thrown at her
+glances off and she measures it where it lies, out of her way meanwhile, and leaves it;
 the forward terrace past 23.6.
 
 **The midship lobby and the atrium walk 82-110 (region 4).** Built; the trunk from Bliss comes up in

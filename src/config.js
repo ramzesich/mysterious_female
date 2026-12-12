@@ -828,7 +828,8 @@ export const MISHAPS = {
     techroll: {},           // deck 6's cafe technician rolling in his chair (83)
     railgull: {},           // the gulls on the balcony rails
     funnelgull: {},         // the funnel's gulls, on the stairway
-    golfball: {},           // deck 9's golfer's ball, or a tangerine he putts, rolling
+    golfball: {},
+    tape: {},               // deck 9's officer's tape measure, its hooked end reeling back           // deck 9's golfer's ball, or a tangerine he putts, rolling
     crossgull: {},          // the gulls across her glide to the bow
     dnd: {},                // a "Do Not Disturb" door
     balcony: {},            // the occupied balcony
@@ -1461,6 +1462,21 @@ export const SCOOTER = { brakeFps: 10, againMs: 1500 };
 // (px/s², landing at his putter's head beside his ball); after a juggle, none for a while.
 export const GOLFER = { address: 1600, hit: 3, roll: 1300, watch: 400, ballAt: 24, band: 5, fetch: -10, take: 6, drop: 2, slide: 3,
                         reachX: 14, reachW: 22, fruitRoll: 1100, fruitGoes: 60, fall: 900, againMs: 1500 };
+
+// Deck 9's officer measuring the officers' corridor (part 11's deck 9, item 7; src/world/officer.js). Her walk (px walked a
+// frame: 26 px a round of eight, her planted shoe matched frame to frame; she moves smoothly at her line's speed, the
+// user: "between each step she weirdly glitches" when each frame moved her by its own step), her bend (frames a second), her bent steps back
+// (frames a second; px each moves her, against the way she faces); the tape: let out (px, RR 3 m), its tab on a door's
+// frame (px from the door's forward edge: its forward frame's face, the aft one's), where she stands to hook it (px from the
+// door's edge, facing aft or forward), its start at her case (px from her middle, px over her floor), its read (ms), its
+// reel back (px/s), the hold before her bend and her turn (ms); a tangerine come to rest near her (px either side; px
+// ahead she backs to before measuring it; the tape over it, ms; one thrown at her glances off her back the way it came,
+// px/s);
+// her look after Bumbusik at a dash (RX, ms).
+export const MEASURER = { walkSlide: 3.25, bendFps: 10, backFps: 10,
+                          backStep: [-2, -3, -2, -2, -2, -3, 0, -1], out: 144, tab: [2, 30], standAt: [-14, 48],
+                          exit: [15, 18], read: 1200, reel: 400, hook: 300, turn: 300, fruitReach: 80, fruitMin: 22, fruitRead: 900, glance: 50,
+                          look: 1000 };
 
 // A thing at a cabin door taken in by a hand that pulls it (the user's NH, 2026-12-11; src/world/world.js `handPulls`):
 // where she stands to give a delivery (px aft of the door's middle), the frame's inner edge and the leaf's edge (px forward

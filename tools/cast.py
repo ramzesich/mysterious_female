@@ -363,7 +363,9 @@ CAST = {
     # flat thing, drawn by rule: `stepper_a-raw/board.png`) put back under them, the raw frames in `<name>-raw/board-tries/`.)
     "stepper_a": ("77a7afbd-e6ed-4c77-93e5-61db1b687298", {"board": 8}, {}),
     "stepper_b": ("b5d5016f-e273-4c20-b11f-264ec4534ce1", {"board": 8}, {}),
-    "officer_9": ("62e25632-167d-4c88-b585-04d3e606dd4e", {"walk": 8}, {}),
+    # (Her state "Tape measure C", 16285f8d-4fd1-4486-b41d-63347a1a8657, since part 11's deck 9, item 7: by hand,
+    # assets/source/people/officer_9-raw/; her round sets every frame from its clock.)
+    "officer_9": ("62e25632-167d-4c88-b585-04d3e606dd4e", {"walk": 14, "bend": 10, "tapeback": 10}, {}),
     "officer_10": ("38a6dad3-4a22-46ef-902d-b6acc1a11204", {"walk": 8}, {}),
     "counsellor": ("2a5a0882-b53f-4069-af2a-92b877c3305a", {"cheer": 9}, {"cut": {"cheer": ("clap", [3, 4, 5, 6, 7, 8, 7, 6, 5, 4])}}),
     "poolkid_a": ("7638cecb-28a1-4d16-b1ca-f32388314e3b", {"hop": 9}, {"scale": 0.62, "cut": {"hop": ("jump", [3, 4, 5, 6, 7, 8])}}),

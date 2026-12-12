@@ -9476,3 +9476,28 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   the walls, the glass cars, the tubes, the counter (washed by deck 5's level already), deck 7's plaque panels.
 - Shot in the game after the build, decks 5 to 10, equal to the 12% mocks. **"Approved."** Tests: `boot`, `atrium`, `lift`;
   the rest not run.
+
+## 2026-12-12: deck 9's item 7, the officer measuring the officers' corridor (part 11, the third round)
+
+- **The user:** "If we would use her here, but give her some more unique and interesting mechanic, what would you suggest?"
+  Of five ideas, the tape measure and the whistle; then the tape and the officer background, only the tape's end reeling
+  back a moving obstacle "like a runner would"; the whistle dropped ("Let's drop the entire whistling scenario"); "Also,
+  the officer bumps the player". Settled one at a time (the round's log, (7)): QJ the runner's rule, QP her dash lets go,
+  RX walking she turns to look, QT a tangerine measured and left, QW two doors each way, RR 3 m.
+- **Her art** (`assets/source/people/officer_9-raw/`, its README; about 106 generations): edits of her picture swapped her
+  hands and lost the board ("Don't animate. Generate her animations, but properly. And recheck more thoroughly"); a state of
+  her character with the tape measure and the board, its clips on her own skeleton, the case put in her fist by rule (the
+  generator lost it as her hand moved: "Add the tape yourself, but place it correctly in terms of layering"), the tape
+  drawn by rule. The user's corrections in the preview: the tab where marked on the door's frame, the tape level, "more
+  like a measuring tape", 1 px down, her feet going back with her, a faster reel; her walk the standard one of her state
+  ("Why can't we generate a normal walk, like any other approved NPC has?").
+- **Built:** `haz_officer_9` (`QUEUES`, `stand`, `bounce`, `dy` -1, `measurer`, `doors`; `tools/build_world.py` turns its
+  metres to px), `src/world/officer.js` (`Measurer`: one clock for her round; the tape and its tab drawn by rule; its end's
+  hit, `tape` in `MISHAPS` and `src/world/mishaps.js`, 9a at her front, 9e at her back; her bounce, the line's `hold`; a load
+  near out of her way; her dash; a tangerine glancing off her and measured where it lies, she out of the way meanwhile),
+  `MEASURER` in `src/config.js`; the cast's `officer_9` by hand (`BY_HAND`); start place `officer9` (52.0 m). The old
+  `amb_officer_9` is gone.
+- **In play** (the user): her walk glitched between steps (frame-by-frame moves, a back-step, her walk 4 to 6 px off her
+  stand): smooth now, paced by distance; a thrown tangerine got no reaction: it glances off her now and she measures it.
+  **"Approved."** Tests: `region9` (with `region9.officer`, new), `mishaps`, `highlight`, `boot` (31 scenarios) pass; the
+  rest not run.

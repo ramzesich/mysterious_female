@@ -787,7 +787,7 @@ PEOPLE = {
     "amb_stepper_a": dict(at=(11, 67.7), who="stepper_a", face=1, idle="board", layer="back"),
     "amb_stepper_b": dict(at=(11, 69.3), who="stepper_b", face=1, idle="board", layer="back"),
     "amb_officer_10": dict(at=(10, 60), who="officer_10", face=1, walk=(50, 70, 1.0), end_ms=1500, layer="back"),
-    "amb_officer_9": dict(at=(9, 60), who="officer_9", face=-1, walk=(54, 70, 1.0), end_ms=1500, layer="back"),   # (40 to 70 until the robot, §7f 15)
+    # (Deck 9's officer on her round, 54 to 70 m, is a line of her own since part 11's deck 9, item 7: `haz_officer_9`.)
     # (Splash Academy's counsellor taken out with its toddlers, 2026-11-27, the user.)
     # (On the bridge the security officer is the scene's own, in clips made there: frozen mid-creep behind Bumbot until
     # `bb6`, sat under his own net after it until `catch`: src/world/bridge.js, near-catch 6 as remade 2026-11-25.)
@@ -1650,6 +1650,12 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # tangerine putted after his ball, short of the cup, and left for her. 1 px lower than his sheet ("Move him 1px down");
           # out of her way washed 12%, not the lobby's 35% (PU: "His wash is too strong"). src/world/golfer.js.
           "haz_golfer_9": (9, 103.4, 105.8, 0.62, ["golfer"], {"stand": True, "bounce": True, "dy": -1, "golfer": True, "wash": 0.12}),
+          # Part 11's deck 9, item 7 (the user, 2026-12-12: "give her some more unique and interesting mechanic"): the
+          # officer measuring the officers' corridor, 54 to 70 m, her tape measure hooked on a door's frame and let out
+          # 3 m as she backs away bent over it; its end reeling back is the hit (`tape`); she bounces her; src/world/officer.js.
+          # `doors`: the cabin doors she measures at (their forward edges, m), going aft and going forward (QW).
+          "haz_officer_9": (9, 54, 70, 1.0, ["officer_9"], {"stand": True, "bounce": True, "dy": -1, "measurer": True,
+                                                          "doors": {"aft": [56.25, 64.25], "fwd": [68.25, 60.25]}}),
           # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the couple who stood at the forward plaque wall walk the aft
           # one (tools/build_ship_map.py: its plaque columns at 97.75 + 0.68 n), each a half of it, he the aft two columns,
           # she the forward two, at 0.3 m/s, standing 3 s at each plaque with their back to us, out of her way; walking,
