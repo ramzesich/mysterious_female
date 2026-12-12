@@ -2344,6 +2344,9 @@ export class World {
             // (A secret found: "seen:sec_chess".)
             case 'seen': return save.seen.includes(v);
             case 'block': return this.progress.blockLifted(v) && !this.progress.openAll;
+            // (A block out of her way, by its own lifting or by `?cards=all`: whoever stands on the way it shuts is gone
+            // with it, the photographer and the bride on the atrium's staircase, "lifted:photographer".)
+            case 'lifted': return this.progress.blockLifted(v);
         }
         return false;
     }

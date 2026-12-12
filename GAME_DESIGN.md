@@ -663,7 +663,7 @@ every person, hazard and thing in them is placed in `docs/population.md`.
   out of her way (at a picture, at a table, stood aside) is washed over a fifth of a second
   (`restPeople` in `src/highlight.js`).
   **Those who stand in her way** are standing lines who bounce her (10f), are cleared over the head
-  and turn their backs to a load: on deck 5 the photographer and the lady he photographs, the cleaner,
+  and turn their backs to a load: on deck 5 the photographer and the lady he photographs (by the session's screen, once the atrium's stairs are open), the cleaner,
   the Seven Seas' host, the wife and the clerk at Restaurant Reservations (one hop over the two); on
   deck 4 the lady in her bathrobe; the two paper rounds' stewards on the forward corridor. Left as
   they were: the boy with the remote (his car passes in front of him) and La Cucina's waiter. The
@@ -876,8 +876,12 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   the midship stairs and along deck 4's forward half; deck 4's whole length is cut for a load by the feather's laundry
   cart at 145 m, two pillows there which a load hops): the first carry, under tray rules. **Deck 5 is filled**
   (part 11's third round, `docs/plan-the-rest.md` §7f): a guest's cabin bag between the cafe's tables (84.6 m; a hop),
-  the photographer's flash at the atrium stairs' foot (88.4 to 90.2 m: a light grows at his camera's flash, she strikes
-  her pose; nothing with a load; until region 3), deck 6's couple strolling on the atrium floor (93 to 97.5 m; until
+  the photo session at the atrium's staircase (made over 2026-12-12, the user, with the double staircase: while its
+  stairs are shut the photographer stands on the staircase's forward arm and the wedding's bride on its aft one, his
+  camera's flash going off every 6 s only to be seen, and the session's screen with its two flashes stands idle forward
+  of the staircase, 88.375 m; once they are open nobody is on the staircase, he stands forward of the screen and the old
+  lady aft of it, both in her way, and in front of the screen its two lamps' flash poses her and shows her photo,
+  nothing with a load; until the catch, when both are on deck 8's stairs), deck 6's couple strolling on the atrium floor (93 to 97.5 m; until
   the lunch is delivered, then at their rail), the cleaner's wet floor (103.7 to 105.3 m: she turns round and mops it,
   it shines, it dries; run onto wet, a slip; until region 3), four passengers along Shore excursions' posters (111.8 to
   123 m: at a picture their backs to us and out of her way, walking they bounce her; the man who stood at the desk
@@ -896,7 +900,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   sign means something; if she tries the flight he shakes his head. Once region 2 opens he has moved
   on. The way on is the midships crew trunk, blue); the midship core's 5-6 flight (a
   cleaner mopping, a cone); the aft core's 5-6 flight (a rope, "REHEARSAL IN PROGRESS"); the atrium's
-  staircase 5-6 (the photographer's session beside its foot, the rope with its sign at the foot and at each arm's top;
+  staircase 5-6 (the photographer's session on it since 2026-12-12, he on its forward arm and the wedding's bride on its aft one;
+  the rope with its sign at the foot and at each arm's top;
   with no glass elevator down to deck 5 since 2026-12-11, nothing in the atrium goes round it until region 3).
 - **Hazards:** the robot vacuum on deck 4's long corridor (110-194); the porter's luggage cart rolling
   back and forth in the gangway lobby; the waiter serving two diners at the Seven Seas' forward tables (deck 5,
@@ -937,7 +942,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   on the JOGGING lane without looking (a moving obstacle: hop him, or step onto the WALKING lane
   by the wall as he passes); **the Photo Studio's flash**: she stops and poses for a second, the
   screen whites softly, and one of her nine photos from the ship shows in a gold frame (the user's own, redrawn; a
-  shuffled round of all nine; the same at deck 5's photographer). The flash comes from its lamps: the two softboxes
+  shuffled round of all nine; the same in front of deck 5's photographer's screen, once the atrium's stairs are open). The flash comes from its lamps: the two softboxes
   warm as the tell, then burst and light the place (the user, 2026-12-02).
 - **Shortcuts opened:** the forward stairs 5-6 for good (the search rope lifts as region 2 opens).
 - **The book:** **in the lifeboat** (someone has been reading in there: a book on the bench).
@@ -1464,7 +1469,7 @@ As built (2026-11-14, step 10, and after; the reasons: `docs/progress-decisions.
   3. deck 8, aft of the stairs, in front of the lift and the aft door: the evening's art auction, a rope
      with its card ART AUCTION and a gallery cart of framed paintings;
   4. deck 8, the stairs up: gala-night portraits, the photographer at the flight's foot and the lady he
-     photographs on its steps; she just cannot go up them.
+     photographs on its second step (three lower since 2026-12-12); she just cannot go up them.
   What stops her at 1 and 3 is a wall that holds only while she holds him; the wedding guests are in her way, so
   in full colour, in front of the lift's frame; the photographer and the lady, not in her way, at half their
   place's wash, as the party's birthday girl is all game. And at the tip of the bow, while she holds him (only

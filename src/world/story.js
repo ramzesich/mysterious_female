@@ -406,7 +406,13 @@ export class Story {
     // game's clock. (Its light was a white box over the place.) Caught in it she poses facing us, and the screen whites softly.
     flashLamps(time, f, q) {
         const s = this.scene, her = s.player, mid = (f.x0 + f.x1) / 2;
-        if (Math.abs(her.x - mid) > 700 || Math.abs(her.y - f.y) > 200) return;
+        if (Math.abs(her.x - mid) > 700 || Math.abs(her.y - f.y) > 200) {
+            // (Far from it its light is put out, not left as it was: a hit that sent her to a far checkpoint in the middle
+            // of a flash left its glow lit there until she came back, found by the layering check of 2026-12-12.)
+            q.fx?.forEach(o => { o.fill.setAlpha(0); o.glow.setAlpha(0); o.core.setFillStyle(0xffffff, 0); });
+            q.burst = null;
+            return;
+        }
         const lamps = f.lamps ?? [];
         if (!q.fx) {
             flashTextures(s);
@@ -421,7 +427,8 @@ export class Story {
             });
         }
         // (Only while she is inside on its deck: drawn over her layer, it would show through the ship's side, 2026-11-20.)
-        if (s.route !== 'inside' || Math.abs(her.y - f.y) > 72 || (f.until && this.world.cond(f.until))) {
+        // (`after`: not before it holds, the atrium's screen once its stairs are open; `until`: not once it does.)
+        if (s.route !== 'inside' || Math.abs(her.y - f.y) > 72 || (f.until && this.world.cond(f.until)) || (f.after && !this.world.cond(f.after))) {
             q.fx.forEach(o => { o.fill.setAlpha(0); o.glow.setAlpha(0); o.core.setFillStyle(0xffffff, 0); });
             q.burst = null;
             return;
@@ -435,7 +442,8 @@ export class Story {
             q.burst = time;
             left = q.at - time;
             sfx.at(mid, f.y).shutter();
-            const caught = s.mode === 'play' && s.route === 'inside' && Math.abs(her.y - f.y) < 4 && her.x > f.x0 && her.x < f.x1 && !this.world.carry;
+            const caught = s.mode === 'play' && s.route === 'inside' && Math.abs(her.y - f.y) < 4 && her.x > f.x0 && her.x < f.x1 && !this.world.carry && !f.show;
+            // (`show`: a flash only to be seen, the photographer's camera up on the atrium's staircase: the user, 2026-12-12.)
             if (caught) {
                 // (Softer than the camera's own flash: the user, 2026-12-02, "Get softer".)
                 q.white?.destroy();

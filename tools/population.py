@@ -517,6 +517,16 @@ PEOPLE = {
     # (Deck 5's standing people 1 px down, level with her and the Restaurant Reservations trio, the user, 2026-12-03: "All of the standing NPC's (except for the kid with his toy car) move one pixel down. Both their walking and standing states".)
     "riv_rope": dict(at=(5, 81.05), who="rival", face=-1, idle="idle2", until="region:2", dy=-1),
     "amb_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind", dy=-1),
+    # (The photo session on the atrium's double staircase, the user, 2026-12-12, "make more sense now that we changed the
+    # staircase": "place the photographer and the lady he photographs on the opposite stairways, somewhere just below the
+    # middle of the way up", then "replace the old lady there with the bride from the wedding ceremony". He on the forward
+    # arm, she on the aft one, each on its sixth step of sixteen (82 px from the staircase's middle, 92.1667 m; 64 px up,
+    # 1 px down as deck 5's standing people), behind the near balustrade as she is when she climbs (`layer="stairs"`).
+    # Out of her reach behind the block's rope, so no longer the standing lines `haz_photo_5`, `haz_posed_5`; in full
+    # colour all the same (`in_way`), as they were shown and approved: they are why the stairs are shut. There until the
+    # block is out of her way (`lifted`: region 3, or `?cards=all`, when the stairs are hers to climb).)
+    "amb_photo_5": dict(at=(5, 90.4583), who="photographer", face=1, idle="idle", layer="stairs", dy=63, in_way=True, until="lifted:photographer"),
+    "amb_posed_5": dict(at=(5, 93.875), who="wed_bride", face=-1, idle="idle", layer="stairs", dy=63, in_way=True, until="lifted:photographer"),
     # (The photographer, the lady he photographs and the cleaner stand in her way since 2026-11-29, each a standing line
     # of one: `haz_photo_5`, `haz_posed_5`, `haz_cleaner_5` in `QUEUES`. The gentleman who posed with the lady is gone:
     # the user, "one of the people, whom he photographs, should go".)
@@ -789,7 +799,12 @@ PEOPLE = {
 PROPS = {
     # (P5, §7f: the forward terrace's patio table, by its door, clear of its stairs; tan_8_fwd's bowl on it.)
     "prop_table_terrace8": (8, 23.4, "patio-table", 0, {}),
-    "prop_backdrop": (5, 90.9, "photo-backdrop", 0, dict(until="region:3")),
+    # (The session's screen with its two flashes, forward of the staircase where the user marked it, 2026-12-12; it stood
+    # at 90.9 m, at the old flight's foot. While the stairs are shut it does nothing: "they just stand there". Once they
+    # are open the photographer works at it, `haz_photo_5`, and it is gone with him at the catch: he is on deck 8's
+    # stairs for the way home.)
+    # (1 px down, the user, 2026-12-12: "Move it 1px down (both states, open and closed)"; its lamps' light with it.)
+    "prop_backdrop": (5, 88.375, "photo-backdrop", -1, dict(until="flag:catch")),
     "prop_wetfloor": (5, 109.2, "wet-floor-sign-bg", 0, dict(until="region:3", back=True)),
     "prop_coffee_cafe": (5, 85.72, "coffee-cup", 23, {}),
     "prop_bowl_cafe": (5, 83.6, "fruit-bowl-2", 23, {}),
@@ -1159,8 +1174,17 @@ FLASH = (6, 132.45, 134.75, 6)
 # which has its sources"; of three looks drawn in the game, C, "the place lit". `lamps`: (m, px from the piece's middle,
 # px up, the lit face's w, h): the studio's two softboxes' faces (132.2 m and 135.0 m, the second turned), deck 5's flash
 # unit on the photographer's own camera. Each warms as the tell; src/world/story.js `flashLamps`.)
+# (Deck 5's since 2026-12-12: the photographer is up on the staircase's forward arm with the bride on the aft one, and
+# his camera's flash is only for show, `show`: "What periodically flashes is the flash on the photographer's own
+# camera. This is for the scene to look more live, it doesn't do anything else." No pose, no photo; its lamp 14 px ahead
+# of his middle, 56 px over his feet, as it was on the floor.)
 FLASHES = [(*FLASH, {"lamps": [(132.2, 6, 21, 8, 16), (135.0, -6, 21, 8, 16)]}),
-           (5, 88.4, 90.2, 6, {"until": "region:3", "lamps": [(88.19, 0, 55, 2, 2)]})]
+           (5, 90.46, 90.96, 6, {"until": "lifted:photographer", "show": True, "lamps": [(90.4583, 14, 119, 2, 2)]}),
+           # (Once the stairs are open, the user, 2026-12-12: "Standing in front of the screen triggers the photo sequence,
+           # as it does in case of the female photographer on another deck": in front of the screen, between its two
+           # stands, the light from its two lamps' faces, as the studio's softboxes; until the catch.)
+           (5, 87.7292, 89.0208, 6, {"after": "lifted:photographer", "until": "flag:catch",
+                                     "lamps": [(88.375, -19, 34.5, 2, 9), (88.375, 19, 34.5, 2, 9)]})]
 # Part 11's third round (18): the cleaner's wet floor. id: (deck, from m, to m, the cleaner whose mop is its tell[,
 # {"until"}]): she turns round and mops the strip behind her, it shines wet, it dries (`MOP` in src/config.js).
 # (The cleaner is the standing line `haz_cleaner_5`'s one, in her way: the user, 2026-11-29. `haz_puddle_5`: the Seven
@@ -1518,8 +1542,17 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # Tried in the running game first, docs/part-11-round-3/standing_proto.py: two hops in a row over the
           # photographer and the lady, the flash between them; the cleaner by her wet floor.)
           # (Deck 5's standing people 1 px down, level with her and the Restaurant Reservations trio, the user, 2026-12-03: "All of the standing NPC's (except for the kid with his toy car) move one pixel down. Both their walking and standing states".)
-          "haz_photo_5": (5, 87.9, 88.1, 0, ["photographer"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "until": "region:3", "dy": -1}),
-          "haz_posed_5": (5, 90.4, 90.6, 0, ["lady"], {"stand": True, "gaps": [0], "bounce": True, "face": -1, "until": "region:3", "dy": -1}),
+          # (The photo session, the user, 2026-12-12. While the atrium's stairs are shut the photographer and the wedding's
+          # bride stand on the staircase's arms, `amb_photo_5`, `amb_posed_5`, and nobody on the floor. "When the way is
+          # open ... There's noone on the stairways. The photographer stands just to the left of the screen. To the right
+          # of the screen there's some other person that he is taking photos of": the old lady, as before ("we can put her
+          # there with the photographer in the atrium, when the way opens"). The two standing lines they were, in her way
+          # again, either side of the screen (88.375 m), from the block's lifting until the catch: both are on deck 8's
+          # stairs for the way home, `eve_photo`, `eve_posed`.)
+          "haz_photo_5": (5, 87.25, 87.45, 0, ["photographer"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "dy": -1,
+                                                               "after": "lifted:photographer", "until": "flag:catch"}),
+          "haz_posed_5": (5, 89.4167, 89.6167, 0, ["lady"], {"stand": True, "gaps": [0], "bounce": True, "face": -1, "dy": -1,
+                                                           "after": "lifted:photographer", "until": "flag:catch"}),
           "haz_cleaner_5": (5, 106.1, 106.3, 0, ["cleaner"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "idle": "mop", "dy": -1,
                                                              "until": "region:3"}),
           "haz_host_5": (5, 205.3, 205.5, 0, ["maitre"], {"stand": True, "gaps": [0], "bounce": True, "face": -1, "dy": -1}),
@@ -2008,7 +2041,9 @@ PEOPLE.update({
     "eve_wed_c": dict(at=(7, 81.1), who="wed_guest_c", face=1, layer="ahead", in_way=True, after="flag:catch", until="flag:home"),
     "eve_wed_d": dict(at=(7, 81.65), who="wed_guest_d", face=-1, layer="ahead", in_way=True, after="flag:catch", until="flag:home"),
     "eve_photo": dict(at=(8, 77.7), who="photographer", face=-1, wash_by=0.5, after="flag:catch", until="flag:home"),
-    "eve_posed": dict(at=(8, 76.3), who="lady", face=1, dy=38, wash_by=0.5, after="flag:catch", until="flag:home"),
+    # (The lady three steps lower, on the flight's second step, the user, 2026-12-12: "put her a few stairs down here";
+    # she stood on its fifth, at 76.3 m, 38 px up. Each step is 8 px up and about 10 along; 2 px into its tread as she was.)
+    "eve_posed": dict(at=(8, 75.6458), who="lady", face=1, dy=14, wash_by=0.5, after="flag:catch", until="flag:home"),
     # (The way home had four of those she helped outside her cabin, clapping her in, each away from their own place that
     # evening: taken out, the user, 2026-12-03: "let's remove all of the greeting people from there. They return to their
     # normal placements".)

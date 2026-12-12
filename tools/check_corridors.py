@@ -243,8 +243,10 @@ for l in BALC.get("lines", []):
 for o in BALC.get("occupied", []):
     add(OUT(o["y"]), o["id"], "H", "occupied", "an occupied balcony (she goes back)", (metres(o["x0"]), metres(o["x1"])))
 for n, f in enumerate(w.get("flashes") or [w["flash"]]):      # (every flash: the studio's first)
+    if f.get("show"):
+        continue                                               # (only to be seen: nothing for her on the floor)
     add(deck_of(f["y"]), "flash" if not n else f"flash_{deck_of(f['y'])}", "S", "flash", "a photographer's flash (she poses)",
-        (metres(f["x0"]), metres(f["x1"])), 0.5, e={"until": f.get("until", "")})
+        (metres(f["x0"]), metres(f["x1"])), 0.5, e={"after": f.get("after", ""), "until": f.get("until", "")})
 
 # What is planned and not built yet (`--plan`): measured with the rest.
 if "--plan" in sys.argv:

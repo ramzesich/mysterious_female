@@ -9275,6 +9275,39 @@ The user's go ("Yes") after the picture and the clips were approved; played by t
   flights' table, the glass elevators' panels, the blocks). Bumbot's glimpse in the forward glass lift recorded with the
   new cars: as it was. 86 generations in all.
 
+## The photo session at the atrium, made over for the double staircase (the Refinement session, 2026-12-12)
+
+The user: "I want the photo session make more sense now that we changed the staircase."
+
+- **While the stairs are shut** (the user's words, step by step, each shown as a rough in the running game first): "place
+  the photographer and the lady he photographs on the opposite stairways, somewhere just below the middle of the way up.
+  The ropes stay where they are"; "replace the old lady there with the bride from the wedding ceremony"; the screen with
+  both its flashes where the user marked it (88.375 m), then "Move it 1px down (both states, open and closed)"; "The
+  flash and the screen do not do anything, they just stand there. No flash, no photos. What periodically flashes is the
+  flash on the photographer's own camera. This is for the scene to look more live". Built: `amb_photo_5` and
+  `amb_posed_5` (`wed_bride`) on the arms' sixth steps, a new people's layer `stairs` (between the staircase's steps and
+  its near balustrade, as she is when she climbs), in full colour as approved (`in_way`); `flashes[1]` with `show`.
+- **Once they are open:** "There's noone on the stairways. The photographer stands just to the left of the screen. To the
+  right of the screen there's some other person" (the old lady: "we can put her there with the photographer in the
+  atrium, when the way opens"). "Standing in front of the screen triggers the photo sequence, as it does in case of the
+  female photographer on another deck." Built: the standing lines `haz_photo_5` (87.25 m) and `haz_posed_5` (89.42 m)
+  again, in her way as they were; `flashes[2]`, the screen's two lamps. **Mine, said to the user:** in her way as before;
+  the two and the screen gone at the catch (both are on deck 8's stairs from then); the camera's flash over when the
+  stairs open.
+- **The switch is the block's lifting, not region 3 alone** (`lifted:photographer`, a new condition in `world.cond`): under
+  `?cards=all` the stairs are open, and the two would have stood in her way up the arms.
+- **Deck 8, the way home:** "put her a few stairs down here": the lady on the flight's second step (she stood on its
+  fifth).
+- **The layering check the user asked for** ("previously we had issues with flash being seen from the surrounding decks,
+  and also from the hull view"): each flash fired, and its warm-up, then she moved the next frame to deck 6 either side,
+  deck 4, the outside view, the staircase's steps, two decks away, 20 m along: out everywhere but the last two, where its
+  light stayed as it was (old code, the studio's too; no view could show it). Mended on the user's word: far from a
+  flash its light is put out. The people: nothing shows from decks 4, 6, 7 or the outside view.
+- Tests: `region1.fill` (the floor under the staircase a free walk, the two on the arms, the camera's flash asks nothing),
+  a new case `region1.photo` (the open state, the light out when she is far, the catch). `tools/check_corridors.py`: deck
+  5's first walk has 16 things, 6 in her way (18 and 7), a thing every 9 m, its longest gap 12.7 m as it was.
+- No generations.
+
 ## 2026-12-12: item T, the tangerine on deck 9's first balcony (deck 9; part 11, the third round)
 
 - **Not a tray, the user's way.** The plan had a breakfast tray on a small table. The user set the aft balcony's tangerine

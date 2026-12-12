@@ -10459,6 +10459,85 @@ def scenario_deck4__fill(b):
     return ok
 
 
+def scenario_region1__photo(b):
+    """Deck 5's photo session once the atrium's stairs are open (the user, 2026-12-12): nobody on the staircase; the
+    photographer just forward of the screen and the old lady just aft of it, both in her way as they were; in front of
+    the screen the flash of its two lamps poses her and shows her photo, and asks nothing of her with a load; at the
+    catch the two and the screen are gone (they are on deck 8's stairs for the way home)."""
+    S, W = MS, f"{MS}.world"
+    P = f"{W}.people.byId"
+    b.open("?reset&play&at=atrium-stairs")
+    wait(0.5)
+    q5, q6 = f"{W}.story.flashOf[1]", f"{W}.story.flashOf[2]"
+    b.eval(f"{W}.story.flashOf?.forEach(q => {{ q.at = {S}.time.now + 600000; }})")
+    ok = check(b.eval(f"!!{P}.amb_photo_5?.on && !!{P}.amb_posed_5?.on && !{P}.haz_photo_5_1?.sprite.visible && !{P}.haz_posed_5_1?.sprite.visible"),
+               "the stairs shut: the two on the staircase, nobody by the screen",
+               b.eval(f"[{P}.amb_photo_5?.on, {P}.amb_posed_5?.on, {P}.haz_photo_5_1?.sprite.visible, {P}.haz_posed_5_1?.sprite.visible]"))
+    b.eval(f"{S}.progress.open('regions', 2); {S}.progress.open('regions', 3); {W}.refresh()")
+    b.teleport(exact_x(85.4), D5)
+    wait(0.6)
+    there = b.eval(f"[!!{P}.amb_photo_5?.on, !!{P}.amb_posed_5?.on, {P}.haz_photo_5_1.sprite.visible, {P}.haz_posed_5_1.sprite.visible, "
+                   f"{P}.haz_photo_5_1.sprite.x, {P}.haz_posed_5_1.sprite.x, {P}.haz_photo_5_1.sprite.flipX, {P}.haz_posed_5_1.sprite.flipX]")
+    ok &= check(there == [False, False, True, True, exact_x(87.25), exact_x(89.4167), False, True],
+                "the stairs open: nobody on the staircase; the photographer forward of the screen, the lady aft of it, facing each other", there)
+    b.eval(f"{S}.lastMishap = null")
+    why = walk_to(b, 5, 91.8, hops=[87.25 - 50 / 48, 89.4167 - 50 / 48], limit=12)
+    ok &= check(why == "" and b.eval(f"!{S}.lastMishap"), "a hop over the photographer and a hop over the lady, one after the other: past both", (why, b.eval(f"{S}.lastMishap")))
+
+    def into_photographer():
+        b.teleport(exact_x(85.75), D5)
+        wait(0.3)
+        b.key("right", True)
+        wait(1.2)
+        b.key("right", False)
+    ok &= both(b, "run into the photographer (10f)", into_photographer, "10f", "^gag-cart-bounce")
+    b.teleport(exact_x(91.9), D5)
+    wait(0.3)
+    b.eval(f"{W}.carryBox.take('lunch'); {S}.lastMishap = null")
+    wait(0.3)
+    why = walk_to(b, 5, 85.6, limit=12)
+    backs = b.eval(f"[{P}.haz_posed_5_1.aside, {P}.haz_photo_5_1.aside]")
+    ok &= check(why == "" and carrying(b) == "lunch", "with the lunch: the lady and the photographer turn their backs and she is by", (why, carrying(b), backs))
+    # In front of the screen with the lunch through a flash: nothing asked of her. Then without it: her pose, her photo.
+    b.teleport(exact_x(88.375), D5)
+    wait(0.3)
+    b.eval(f"{q6}.at = {S}.time.now + 500; {q6}.burst = null")
+    fired = wait_js(b, f"{q6}.burst != null", 3)
+    posed, t0 = False, now()
+    while now() - t0 < 1.5:
+        wait(0.1)
+        posed |= b.eval(f"{S}.mode !== 'play' || ({S}.player.anims.isPlaying && {S}.player.anims.currentAnim?.key === 'her-pose')")
+    ok &= check(fired and carrying(b) == "lunch" and not posed, "with the lunch the screen's flash asks nothing of her", (fired, carrying(b), posed))
+    b.eval(f"{W}.carryBox.drop()")
+    wait(0.3)
+    b.eval(f"{q6}.at = {S}.time.now + 500")
+    ok &= check(wait_js(b, f"{S}.player.anims.currentAnim && {S}.player.anims.currentAnim.key === 'her-pose'", 3),
+                "in front of the screen its flash poses her", b.eval(f"{S}.player.anims.currentAnim?.key"))
+    lamps = b.eval(f"(f => f.lamps.map(L => [L.x, f.y - L.up]))({W}.data.flashes[2])")
+    ok &= check(lamps == [[exact_x(88.375) - 19, D5 - 34.5], [exact_x(88.375) + 19, D5 - 34.5]] and b.eval(f"{q5}.burst == null"),
+                "its light is the screen's two lamps'; the camera's flash up on the stairs is over", (lamps, b.eval(f"{q5}.burst")))
+    wait_js(b, f"{S}.mode === 'play'", 6)
+    # Its light goes out when she is far from it in one step (a hit's checkpoint): it stayed lit there.
+    lit_now = f"(q => (q.fx ?? []).reduce((m, o) => Math.max(m, o.fill.visible ? o.fill.alpha : 0, o.glow.visible ? o.glow.alpha : 0, o.core.visible ? o.core.fillAlpha : 0), 0))({q6})"
+    b.teleport(exact_x(86.0), D5)
+    wait(0.3)
+    b.eval(f"{q6}.at = {S}.time.now + 50; {q6}.burst = null")
+    wait_js(b, f"{q6}.burst != null", 3)
+    lit = b.eval(lit_now)
+    b.teleport(exact_x(86.0), floor_y(7))
+    b.advance(2 / 60)
+    far = b.eval(lit_now)
+    b.teleport(exact_x(86.0), D5)
+    wait(0.3)
+    ok &= check(lit > 0.5 and far == 0, "the flash's light is out the moment she is two decks away", (lit, far))
+    # At the catch they pack up.
+    b.eval(f"{S}.progress.setFlag('catch'); {W}.refresh()")
+    wait(1.0)
+    gone = b.eval(f"[{P}.haz_photo_5_1.sprite.visible, {P}.haz_posed_5_1.sprite.visible, {W}.things?.prop_backdrop?.items?.[0]?.visible ?? null, !!{P}.eve_photo?.on, !!{P}.eve_posed?.on]")
+    ok &= check(gone[0] is False and gone[1] is False and gone[3] and gone[4], "at the catch the two are gone from the atrium and stand at deck 8's stairs", gone)
+    return ok
+
+
 def scenario_region1__fill(b):
     """Deck 5's nine new things, each met through its own code: the trunk's lamp; the bag and the wine (solids she
     stands on); the photographer's flash (her pose, nothing with a load, gone at region 3); the two strolling (a
@@ -10591,26 +10670,24 @@ def scenario_region1__fill(b):
     s = hold_until(b, "right", lambda q: q["x"] >= exact_x(105.3), 3)
     ok &= check(b.eval(f"!{S}.lastMishap") and s["x"] >= exact_x(105.3), "run over it dry: nothing", b.eval(f"{S}.lastMishap"))
 
-    # Those who stood there and did nothing stand in her way (the user, 2026-11-29): the photographer, the lady he
-    # photographs (the gentleman is gone), the cleaner. Over their heads she is clear; run into, 10f; a load near and
-    # they turn their backs.
+    # Those who stood there and did nothing stand in her way (the user, 2026-11-29): the cleaner, the Seven Seas' host.
+    # Over their heads she is clear; run into, 10f; a load near and they turn their backs.
+    # (The photographer and the one he photographs are off the floor since 2026-12-12, the user: on the double
+    # staircase's two arms, he on the forward one, the wedding's bride on the aft one, each on its sixth step, behind
+    # the near balustrade; the floor under them is a free walk.)
     P = f"{W}.people.byId"
-    ok &= check(b.eval(f"!{P}.amb_poser_him && !{P}.amb_poser_her && !!{P}.haz_posed_5_1?.on && !!{P}.haz_photo_5_1?.on && !!{P}.haz_cleaner_5_1?.on"),
-                "the photographer, the lady and the cleaner are lines of one; the gentleman is gone")
+    ok &= check(b.eval(f"!{P}.amb_poser_him && !{P}.amb_poser_her && !{P}.haz_posed_5_1.sprite.visible && !{P}.haz_photo_5_1.sprite.visible && !!{P}.haz_cleaner_5_1?.on"),
+                "the cleaner is a line of one; the photographer and the lady are off the floor, the gentleman is gone")
+    on_arms = b.eval(f"""(() => {{ const sh = {S}.shoe, D = {S}.DEPTH; return [['amb_photo_5', -1, 'photographer'], ['amb_posed_5', 1, 'wed_bride']].map(([id, d, who]) => {{
+        const p = {P}[id], q = sh.point({{ seg: 'arm', d, u: 6 }});
+        return !!p?.on && p.who === who && Math.abs(p.sprite.x - q.x) <= 1 && p.sprite.y === q.y + 1 && p.sprite.depth === D.onFrontStairs && p.sprite.flipX === (d > 0); }}); }})()""")
+    ok &= check(on_arms == [True, True], "the photographer on the forward arm's sixth step and the bride on the aft arm's, facing each other, behind the near balustrade", on_arms)
     b.eval(f"{W}.story.flashOf?.forEach(q => {{ q.at = {S}.time.now + 60000; }})")
     b.teleport(exact_x(85.9), D5)
     wait(0.4)
     b.eval(f"{S}.lastMishap = null")
-    why = walk_to(b, 5, 91.8, hops=[87.9 - 50 / 48, 90.4 - 50 / 48], limit=12)
-    ok &= check(why == "" and b.eval(f"!{S}.lastMishap"), "a hop over the photographer and a hop over the lady, one after the other: past both", (why, b.eval(f"{S}.lastMishap")))
-
-    def into_photographer():
-        b.teleport(exact_x(86.4), D5)
-        wait(0.3)
-        b.key("right", True)
-        wait(1.2)
-        b.key("right", False)
-    ok &= both(b, "run into the photographer (10f)", into_photographer, "10f", "^gag-cart-bounce")
+    why = walk_to(b, 5, 91.8, limit=12)
+    ok &= check(why == "" and b.eval(f"!{S}.lastMishap"), "past the screen to the staircase's foot: a free walk", (why, b.eval(f"{S}.lastMishap")))
     b.teleport(exact_x(102.9), D5)
     wait_js(b, f"{mop}.state === 'dry' && {mop}.phase({S}.time.now)[1] < 0.2", 9)
     b.eval(f"{S}.lastMishap = null")
@@ -10621,8 +10698,7 @@ def scenario_region1__fill(b):
     b.eval(f"{W}.carryBox.take('lunch'); {S}.lastMishap = null")
     wait(0.3)
     why = walk_to(b, 5, 86.6, limit=12)
-    backs = b.eval(f"[{P}.haz_posed_5_1.aside, {P}.haz_photo_5_1.aside]")
-    ok &= check(why == "" and carrying(b) == "lunch", "with the lunch: the lady and the photographer turn their backs and she is by", (why, carrying(b), backs))
+    ok &= check(why == "" and carrying(b) == "lunch", "with the lunch: from the staircase's foot past the screen, nothing in her way", (why, carrying(b)))
     b.eval(f"{W}.carryBox.drop()")
     b.eval(f"{W}.story.flashOf?.forEach(q => {{ q.at = {S}.time.now + 1500; }})")
     # The Seven Seas' host, the same (the user: "Yes, the host is an obstacle too").
@@ -10632,6 +10708,14 @@ def scenario_region1__fill(b):
     why = walk_to(b, 5, 207.0, hops=[205.3 - 50 / 48], limit=10)
     ok &= check(why == "" and b.eval(f"!{S}.lastMishap") and b.eval(f"!{P}.amb_host && !!{P}.haz_host_5_1?.on"),
                 "a hop over the Seven Seas' host", (why, b.eval(f"{S}.lastMishap")))
+
+    def into_host():
+        b.teleport(exact_x(203.8), D5)
+        wait(0.3)
+        b.key("right", True)
+        wait(1.2)
+        b.key("right", False)
+    ok &= both(b, "run into the host (10f)", into_host, "10f", "^gag-cart-bounce")
 
     # Restaurant Reservations' two, talking forward of the desk (the user, 2026-11-29: "Make them obstacles, but place
     # them so that I can pass them"): one hop over the two; run into, 10f; a load and they turn their backs.
@@ -10697,19 +10781,20 @@ def scenario_region1__fill(b):
     why = walk_to(b, 5, 178.6, hops=[177.3 - 44 / 48], limit=10)
     ok &= check(why == "" and b.eval(f"!{S}.lastMishap") and b.eval(f"{pud}.state") == "wet", "hopped: nothing; it never dries", (why, b.eval(f"{pud}.state")))
 
-    # 17: the flash.
-    b.teleport(exact_x(89.3), D5)
-    ok &= check(wait_js(b, f"{S}.player.anims.currentAnim && {S}.player.anims.currentAnim.key === 'her-pose'", 9),
-                "caught in the photographer's flash she strikes her pose", b.eval(f"{S}.player.anims.currentAnim?.key"))
-    wait(1.5)
-    b.eval(f"{W}.carryBox.take('lunch')")
-    wait(0.3)
-    posed = False
-    for _ in range(70):
+    # 17: the flash. (Since 2026-12-12 only to be seen, on the photographer's camera up on the staircase, the user:
+    # "This is for the scene to look more live, it doesn't do anything else". In front of the screen, through two of
+    # its flashes: no pose, no photo.)
+    b.teleport(exact_x(88.375), D5)
+    q5 = f"{W}.story.flashOf[1]"
+    b.eval(f"{q5}.at = {S}.time.now + 500; {q5}.burst = null")
+    fired = wait_js(b, f"{q5}.burst != null", 3)
+    posed, t0 = False, now()
+    while now() - t0 < 7.5:
         wait(0.1)
         posed |= b.eval(f"{S}.mode !== 'play' || ({S}.player.anims.isPlaying && {S}.player.anims.currentAnim?.key === 'her-pose')")
-    ok &= check(carrying(b) == "lunch" and not posed, "with the lunch the flash asks nothing of her", (carrying(b), posed))
-    b.eval(f"{W}.carryBox.drop()")
+    lamp = b.eval(f"(f => [f.show, f.lamps[0].x, f.y - f.lamps[0].up])({W}.data.flashes[1])")
+    cam = b.eval(f"(p => [p.sprite.x + 14, p.sprite.y - 56])({P}.amb_photo_5)")
+    ok &= check(fired and not posed and lamp == [True] + cam, "the photographer's flash goes off at his camera on the stairs and asks nothing of her in front of the screen", (fired, posed, lamp, cam))
 
     # 20: the boy's car.
     car = mv("haz_car_5")
