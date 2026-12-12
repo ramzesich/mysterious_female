@@ -1506,10 +1506,11 @@ def build_objects():
         around(5, m, "cafe-table-bg", "cafe-chair-bg")
     put(5, 86.4, "pastry-case-bg")
     put(5, 98.3, "palm-bg")
-    put(5, 99.2, "counter-bg")
-    put(5, 99.85, "desk-screen-bg")
-    add(point("sign-guest-services", "sign", x_of(99.5), floor_y(5) - 62,
-              [prop("text", "Guest Services"), prop("style", "plaque")]))
+    # (Guest Services as in the user's photos, 2026-12-12: its fluted wall and its long counter are the atrium's own
+    # pictures, tools/build_atrium.py; the small counter and the desk with a screen are gone; its sign a lit box under
+    # the ceiling, over the counter's middle.)
+    add(point("sign-guest-services", "sign", exact_x(ATRIUM["span"][0]) + 856, floor_y(5) - 109,
+              [prop("text", "GUEST SERVICES"), prop("style", "lit")]))
     # Shore excursions and reservations: desks, brochures, travel posters (not in the photos).
     put(5, 112.6, "brochure-stand-bg")
     put(5, 114.0, "desk-screen-bg")
@@ -2095,10 +2096,24 @@ def build_objects():
     # A wall with a glass door between every two of the ship's indoor parts (the user, 2026-11-07):
     # all of them open with E for now; some will be locked with key cards later, with the ship's
     # areas (§6). Each swings open away from a stair lobby, into the other part.
+    # (A card reader stands 20 px from its wall. One that would stand on the edge of an atrium column, 28 px wide since the
+    # atrium's overhaul, is on the column's middle instead, the user, 2026-12-12: "Place the card readers where they make
+    # most sense"; the strip of wall between the door and the column is 7 px, a reader 6. Decks 9 and 10, the forward door.)
+    from build_atrium import COLUMNS as ATRIUM_COLUMNS
+    def reader_places(deck, m):
+        out = []
+        for side, name in ((-1, "readerFwd"), (1, "readerAft")):
+            x = exact_x(m) + side * 20
+            for c in ATRIUM_COLUMNS:
+                mid = exact_x(ATRIUM["span"][0]) + c
+                if in_atrium(deck, metres(x // TILE)) and abs(x - mid) <= 14 + 3:
+                    out.append(prop(name, mid - exact_x(m), "int"))
+        return out
     for deck, m, swing in part_doors():
+        lock = DOOR_LOCKS.get((deck, m))
         add(point(f"part-door-{deck}-{m:g}", "bulkhead", exact_x(m), floor_y(deck), [
             prop("leaf", "glass"), prop("frame", "steel"), prop("swing", swing, "int"),
-            prop("lock", lock_text(DOOR_LOCKS.get((deck, m))))]))
+            prop("lock", lock_text(lock))] + (reader_places(deck, m) if lock and lock[0] == "card" else [])))
     # Deck doors in the passages out to the open deck (the user): a wall across the deck, its door
     # seen from the side, E to open it, as the spa's and the sauna's.
     for deck, passages in DOOR_PASSAGES.items():

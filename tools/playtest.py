@@ -4846,6 +4846,11 @@ def scenario_region3(b):
     # floor; offered to the user as a fault): parked at the far end of his round while the chips are checked.)
     js(b, f"(r => {{ if (r) {{ r.x = Math.abs(r.def.x0 - {x}) > Math.abs(r.def.x1 - {x}) ? r.def.x0 : r.def.x1; r.until = window.__ship.time.now + 600000; }} }})"
           f"(window.__ship.world.movers.find(m => m.constructor.name === 'Rounds' && m.def.x0 < {x} && m.def.x1 > {x}))")
+    # (And deck 7's angry poker player, 2 m forward of the chips, row 50 of 2026-12-07: he loses as she comes at him, and
+    # his cards met her at the start of the run-up to the chips, so that "a running jump over them" ended at her
+    # checkpoint; held while the chips are checked, let go after. Found 2026-12-12.)
+    sharp = "window.__ship.world.movers.find(m => m.constructor.name === 'CardSharp')"
+    js(b, f"(m => {{ if (m) {{ m.respawned(); m.coolUntil = window.__ship.time.now + 600000; }} }})({sharp})")
     b.teleport(x - 150, D7)
     js(b, f"(m => {{ m.round = null; m.forceWin = false; m.next = window.__ship.time.now; }})({spill})")
     pours = js(b, f"{spill}.pours")
@@ -4872,6 +4877,7 @@ def scenario_region3(b):
     wait(2.8)
     js(b, f"(m => {{ m.hold = false; m.round = null; m.chips.clear(); m.next = window.__ship.time.now + 600000; }})({spill})")
     js(b, "window.__ship.world.movers.filter(m => m.constructor.name === 'Rounds').forEach(r => { r.until = 0; })")
+    js(b, f"(m => {{ if (m) m.coolUntil = window.__ship.time.now + 1000; }})({sharp})")
     # The jackpot machine pays her (refinement 16, 2026-12-06, its glint gone): she pulls its lever from its side, its reels stop on
     # three tangerines, and they come out of its tray onto the carpet ahead of her, not under her; she walks over them.
     jx = js(b, "window.__ship.world.things.find(t => t.id === 'sec_jackpot').x")

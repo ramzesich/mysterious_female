@@ -9324,3 +9324,46 @@ The user: "I want the photo session make more sense now that we changed the stai
   `GAME_DESIGN.md`'s two lines and `docs/population.md`'s table changed with it.
 - Tests: `throw`, `region8`, `region7` pass; the rest not run. `check_corridors`: deck 9's corridor as before (the balconies
   are not its walk). No generations.
+
+## 2026-12-12: the atrium's visual overhaul, its walls first (the Refinement session)
+
+The user: "thoroughly examine my photos of the atrium. I want us to do a visual overhaul of the atrium. Do not change
+locations, mechanics, or dimensions. Let's start with the background. I want to see your proposed options."
+
+- **Three looks shown in the running game on every deck** (each a flat rough redrawn by PixelLab, tiled, with burl columns
+  28 px wide at the four pillars' places): A burl panels with brass inlay, B tall windows with drapes on decks 5 to 7 and a
+  cream wall above, C the cream wall everywhere. **The user: "I like option B"**; then "What I don't like is window size.
+  Where did you see such big windows? Please show me": the three photos of decks 6 and 7 shown; my windows had wide panes,
+  no crossbar and thin drapes, and deck 5 has no windows in any photo.
+- **"Let's not put windows on deck 5. The rest of the decks as you proposed on your option B. Be very careful how and where
+  you place things, re-check yourself, in terms of how everything is layered and what obscures what... On the deck 5 I want
+  the Guest Services look more like on my photos."** The window bay made again (three narrow panes, a crossbar, full drapes
+  and sheers), Guest Services' fluted wall and counter generated, all laid into the game as a mock with the real depths.
+  Offered and not taken: deck 5 in burl, deck 7's plaque walls as burl panelling. **"I like how it looks here"** (deck 5
+  cream, deck 7's panels as they are), then, of the build: **"Approved"**.
+- **Built** (`tools/build_atrium.py`'s `walls()`, `assets/source/atrium/` with its README and jobs, `buildAtrium`): a wall
+  picture along each deck; the windows of decks 6 and 7 fitted between the columns' edges and the lifts' pier, the live sea
+  in their panes; deck 7's two plaque bays solid; decks 8 to 10 and deck 5 the cream wall (its large raised panels taken
+  out: they cut across the paintings); the columns pictures of their own over the walls, the windows and the plaque
+  panels, behind every prop and person; Guest Services' wall, its counter (in place of the small counter and the desk
+  with a screen, the receptionist where she was), its sign a lit box under the ceiling (a new sign look, `lit`). The
+  built pictures are the mock's, pixel for pixel; the game's picture of the six decks equals the one the user liked but
+  for the skylight (kept as it was), the people and the sea.
+- **Checked in the build:** every deck; half way up the staircase; a ride in a glass lift; the promenade by deck 6, a
+  balcony of deck 8 and the outside view (nothing shows); deck 6's lobby beside it; the shaft's look down at deck 8; the
+  evening light in the windows.
+- **Left as they were:** the skylight, the walks' railings and fronts, the floors, deck 7's plaque panels (they run up
+  over the new cornice), the cove light and downlights the game draws over decks 7 to 10.
+- **Two findings shown to the user, then mended on their word ("Do these two please. Place the card readers where they
+  make most sense"):**
+  - The forward glass door's card reader on decks 9 and 10 (20 px from its wall, as every door's) sat on the edge of the
+    wider forward column. **It is on the column's middle now**: the strip of wall between the door and the column is 7 px
+    and a reader 6, so it would have been wedged there. A rule of the map builder (`reader_places`: a reader that would
+    stand on an atrium column goes to its middle; the door's `readerFwd`/`readerAft`, read by `buildBulkhead` and
+    `src/progression.js`); `tools/check_overlaps.py` allows a reader on an atrium column.
+  - `region3` failed at the casino's chips ("nor is a running jump over them") with and without this change: deck 7's
+    angry poker player (`CardSharp`, row 50) threw his cards at her as the check started her run 2 m aft of him; the test
+    parked only the steward's old round, which is no longer there. The chips check now holds the poker player and lets
+    him go after (a test's change only).
+- Tests: `boot`, `atrium`, `lift`, `sweep`, `region1`, `region2`, `region3`, `region4`, `region5`, `highlight`, `mishaps`,
+  `lang` pass; the rest not run. `tools/check_overlaps.py`: its two old lines only. 48 generations.

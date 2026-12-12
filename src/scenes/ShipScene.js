@@ -728,6 +728,11 @@ export class ShipScene extends Phaser.Scene {
                 }
 
                 case 'sign': {
+                    // A lit box under the ceiling (Guest Services', the user's photos): one of the ship's signs.
+                    if (prop(o, 'style', '') === 'lit') {
+                        this.worldLayer.add(sign(this, o.x, o.y, prop(o, 'text', ''), 'lit').setDepth(DEPTH.decor + 0.03));
+                        break;
+                    }
                     // A brass plaque in the lobbies (the deck number), a paper sign elsewhere.
                     const plaque = prop(o, 'style', '') === 'plaque';
                     const text = this.add.text(o.x, o.y, prop(o, 'text', ''), {
@@ -816,7 +821,8 @@ export class ShipScene extends Phaser.Scene {
                     this.buildBulkhead(o, prop(o, 'x0', o.x - 600), prop(o, 'key', ''), prop(o, 'text', ''),
                         prop(o, 'sub', ''), prop(o, 'leaf', 'door-crew'), prop(o, 'colour', '#ae2334'),
                         { width: prop(o, 'width', BULKHEAD.width), swing: prop(o, 'swing', -1), wall: prop(o, 'wall', ''), frame: prop(o, 'frame', ''),
-                          lock: prop(o, 'lock', ''), signUp: prop(o, 'sign_up', 0) });
+                          lock: prop(o, 'lock', ''), signUp: prop(o, 'sign_up', 0),
+                          readers: [prop(o, 'readerFwd', -20), prop(o, 'readerAft', 20)] });
                     break;
 
                 // Outdoors with no way in (deck 7's stern strip, §5.3; the aft terraces behind decks
@@ -1387,7 +1393,7 @@ export class ShipScene extends Phaser.Scene {
     // deck 11: `key`), from outside it is out of sight and inside it only it is cut open (the user,
     // 2026-11-06). The sauna's two ends are such walls too, cedar, with glass doors.
 
-    buildBulkhead(o, x0, key, text, sub, leaf, colour, { width = BULKHEAD.width, swing = -1, wall = '', frame = '', lock = '', signUp = 0 } = {}) {
+    buildBulkhead(o, x0, key, text, sub, leaf, colour, { width = BULKHEAD.width, swing = -1, wall = '', frame = '', lock = '', signUp = 0, readers = [-20, 20] } = {}) {
         const x = o.x, floor = o.y, w = width;
         const ceiling = floor - this.deckPitch + 16;
         const head = floor - DOOR.height - 2;
@@ -1457,6 +1463,9 @@ export class ShipScene extends Phaser.Scene {
         this.worldLayer.add(parts);
         const deck = key.split(':')[0];
         const b = { id: o.name, x, w, x0, floor, key, deck, lock, open: false, shut, wall: g, openDoor: open, zone };
+        // (Where its card readers stand, px from the wall, forward and aft: 20 px but where the map says otherwise, on an
+        // atrium column's middle.)
+        b.readerAt = readers;
         this.bulkheads.push(b);
         // (A one-way door she has come through from its free side stays propped open for good: its
         // plain side has nothing to open it by; the user, 2026-11-18.)
@@ -2838,8 +2847,23 @@ export class ShipScene extends Phaser.Scene {
     }
 
     // The atrium (§5.3): open from its floor on deck 5 up to a skylight under deck 11, its decks
-    // crossing it on side walks. Behind them, burl-wood pillars with a brass ring at each level.
+    // crossing it on side walks. **Its walls are pictures** (the user's visual overhaul, 2026-12-12; tools/build_atrium.py,
+    // `atrium-walls`): one along each deck, behind everything on it; the ship's tall windows on decks 6 and 7, the live
+    // sea in their panes (`windowView`), their drapes and mullions over it; a burl column at each of the four pillars'
+    // places, over the walls, the windows and deck 7's plaque panels, behind every prop and person; on deck 5 Guest
+    // Services' counter, a prop in front of its receptionist.
     buildAtrium(o, levels) {
+        const L = this.cache.json.get('atrium-walls');
+        const D = DEPTH.decor;
+        [o.y + o.height, ...String(levels).split(',').map(Number)].forEach((floor, i) => {
+            const deck = L.first + i, y = floor - L.height;
+            const pieces = [this.add.image(o.x, y, `atrium-wall-${L.walls[deck]}`).setOrigin(0).setDepth(D - 0.5)];
+            for (const [px, py, w, h] of L.panes[deck] || []) this.windowView.mask.fillRect(o.x + px, y + py, w, h);
+            if (L.panes[deck]) pieces.push(this.add.image(o.x, y, `atrium-glass-${deck}`).setOrigin(0).setDepth(D + 0.007));
+            for (const c of L.columns) pieces.push(this.add.image(o.x + c, y, 'atrium-column').setOrigin(0.5, 0).setDepth(D + 0.02));
+            if (deck === L.first) pieces.push(this.add.image(o.x + L.counter, floor, 'atrium-counter').setOrigin(0.5, 1).setDepth(D + 0.1));
+            this.worldLayer.add(pieces);
+        });
         const x0 = o.x;
         const x1 = o.x + o.width;
         const top = o.y;
@@ -2863,12 +2887,6 @@ export class ShipScene extends Phaser.Scene {
             g.lineBetween(cx, top + ry - 6, bx, top + Math.round(ry * Math.sqrt(Math.max(0, 1 - ((bx - cx) / rx) ** 2))));
         }
         g.lineStyle(1, 0xd9a43b, 1).strokePoints(bowl, false);
-        // Burl-wood pillars, floor to ceiling, clear of the staircase round the glass elevator.
-        for (const px of [x0 + 22, cx - 250, cx + 240, x1 - 32]) {
-            g.fillStyle(0x9e4539, 1).fillRect(px, top, 10, bottom - top);
-            g.fillStyle(0xcd683d, 1).fillRect(px + 2, top, 3, bottom - top);
-            for (const y of String(levels).split(',').map(Number)) g.fillStyle(0xd9a43b, 1).fillRect(px - 2, y + 4, 14, 3);
-        }
     }
 
     // A side walk (§5.3): a walkway level with its deck's floor, across an open space, behind a
