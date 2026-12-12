@@ -3381,3 +3381,41 @@ book first, the door, the flag). `deliveries` waits for the delivery itself now 
 **Next on deck 10** (the order offered): 10 the kid in swim goggles (227.6 to 231.6 m), 11 the end's secret (the towel
 animal, about 240 m), 3 the man photographing the dome, 4 the hide-and-seek kid, 5 and 6 the balcony row's gull and washing
 line, 1 the officer (after deck 9's), 2 the lamp (its door to confirm).
+
+### Row 66, the two kids in swim goggles: BUILT and APPROVED (2026-12-12)
+
+**Settled one question at a time:** 10P his look, of three: the user's own answer, **two kids**, "the armbands one and the
+snorkel one, running one after the other", their round in the user's words (armbands A to B; snorkel out of B, B to A;
+armbands out of B, B to A; then snorkel A to B, armbands A to B starting the next loop: it loops by itself, one out at a
+time); 10Q her dash: "Stops dead, then runs on", and "there's no 2 second wait. The wait is 0.5 seconds"; 10R a tangerine:
+"Grabs it, takes it in"; 10S the hit: "Kids' tag (27)". The figures: armbands B and snorkel D (D in the drill officer's
+proportions: A, B and C in the Splash king's had heads too big for a 10-year-old, 19 to 21 px wide on 50).
+
+**The user's corrections, in their words:**
+
+| # | On | In their words | What was done |
+|---|---|---|---|
+| 10-15 | snorkel D's towel (the generator's, not asked for) | "Take it out" | an edit of his side and back views (10 generations) |
+| 10-16 | the gap between his arm and his body in the back view | (circled); of my mend: "No, you made it worse. Open it in Paint for me, 1x" | my mend undone; **the user's own Paint edit**, `tries/snoD-north-by-hand.png` (8 px) |
+| 10-17 | the startle | "When they startle, move them 1px down" | `GOGGLES.startleDy` 1 |
+| 10-18 | the snorkel kid's scoop (his tube swung in front of his face) | "Open these frames in Paint for me, 1x" | **the user's own Paint edit**, `raw/sno-scoop2-by-hand.png` (a dark px out of frames 3, 4, 5) |
+| 10-19 | the tangerine | "Wait, so do they pick up the tangerine or do they not?" (only one lying on his way was taken; 10R was also one thrown and reaching him) | a thrown one that reaches the running kid starts his scoop, dropping to where his hand comes down for it |
+
+**Mended on the way (mine):** the first runs passed through his standing pose every cycle (a hitch): made again as loops
+pinned to a stride; the snorkel kid's tube swung in front of his face in his run's frames 2 to 6 (his first frame's head, at
+each frame's height, `mend/sno_run_tube.py`); loose specks in the startles (`mend/largest_part.py`, `startle_specks.py`); the
+scoop at first a stop on the spot (made again as a dip on the run, his legs stepping); the run set on the stand's feet in the
+export (the build keeps a run's height); a start place moved aft of the door that flies open (225.0 m).
+
+**As built:** `src/world/goggles.js` (`Shuttle`: one round of four legs, each `open`, `run`, `turn`, `in`; the startle and the
+scoop on the run set from one clock; the fruit at his front fist per frame, `FISTS` there, measured on the built cells and
+checked over each frame at 8x), `GOGGLES` in `src/config.js`, `SHUTTLES` in `tools/population.py` (kind `shuttle` in
+`tools/build_world.py`), the case in `src/world/world.js`; their sheets (`tools/cast.py` `goggles_arm` 0.58, `goggles_sno` 0.8;
+`assets/source/people/goggles-raw/export.py`). `?at=goggles10` (`docs/start-links.md`, walked as given), `region4.goggles`
+(their round, one out at a time, the 0.5 s gap, the doors, 27, the dash's startle 1 px lower, a tangerine lying on his way and
+one thrown at him, each carried in and gone). Tests: `boot`, `region4`, `mishaps`, `highlight` pass; their heads on the ruler.
+86 generations (the README has every job). Labels used: 10P to 10S; **next 10T**.
+
+**Next on deck 10** (the order offered): 11 the end's secret (the towel animal, about 240 m), 3 the man photographing the
+dome, 4 the hide-and-seek kid, 5 and 6 the balcony row's gull and washing line, 1 the officer (after deck 9's), 2 the lamp
+(its door to confirm).

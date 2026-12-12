@@ -1304,6 +1304,16 @@ WADES = {"haz_rail_4": (4, [137.0, 138.2]),
 # second), how long her door is ajar as she comes out (`open`), her back to us at the other (`turn`), inside (`inside`,
 # "two seconds or so"); `over`: her feet that high clear her heap (a well-timed hop); `reach`: px past half her body.
 HURRIES = {"haz_hurry_4": dict(deck=4, who="housekeeper", a=207.6, b=211.6, v=84, open=0.3, turn=0.3, inside=2.0, over=40, reach=8)}
+# Deck 10 aft, row 66: the two brothers in swim goggles shuttling between their family's two cabins (src/world/goggles.js
+# `Shuttle`; the Refinement session, the user, 2026-12-12, 10P to 10S): the corridor's own doors at 227.6 and 231.6 m (the
+# sticker door the aft one); the armbands kid starts in the forward cabin, the snorkel kid in the aft one, and they take turns
+# (A to B, B to A, B to A, A to B). Each kid's run (px/s, by his clip's planted foot: 4 and 6.4 px a frame at 16 and 13 a
+# second), `over` (her feet that high clear him: about two thirds of his 35 and 50 px), `reach` (px past half her body) and `h`
+# (his height, px: a thrown tangerine that reaches him there is his);
+# his door opening before he is out (`open`), his back to us at the other (`turn`), the gap from one in to the next out (`gap`,
+# the user: "The wait is 0.5 seconds", its last `open` s the next one's door opening).
+SHUTTLES = {"haz_goggles_10": dict(deck=10, a=227.6, b=231.6, open=0.3, turn=0.3, gap=0.5,
+                                   kids=[dict(who="goggles_arm", v=64, over=24, reach=5, h=35), dict(who="goggles_sno", v=83, over=34, reach=6, h=50)])}
 # Deck 6's Internet Cafe's technician (83; src/world/tech.js `TechRound`, his clock `TECH` in src/config.js): his chair's
 # middle at his desk (the forward station, the map's chair there is his) and at the printer's desk (the fourth), px from
 # 73 m as tools/build_ship_map.py lays the stations; `offset` s into his round at the game's start.

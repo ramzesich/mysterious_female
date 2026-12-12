@@ -6292,6 +6292,102 @@ def scenario_region4__sheet(b):
     return ok
 
 
+def scenario_region4__goggles(b):
+    """Deck 10 aft's two brothers in swim goggles (row 66, the Refinement session, 2026-12-12; src/world/goggles.js): they take
+    turns between their doors at 227.6 and 231.6 m (armbands A to B, snorkel B to A, armbands B to A, snorkel A to B), one
+    out at a time, each door ajar as one comes out or goes in, the next out 0.5 s after the last is in; run into, the kids'
+    tag (27); her dash: through him, he startles (1 px lower), no hit; a tangerine lying on his way, or thrown and reaching him,
+    he scoops up on the run and takes in, gone."""
+    S = "window.__ship"
+    K = mover("haz_goggles_10")
+    D10 = floor_y(10)
+    A, B = round(exact_x(227.6)), round(exact_x(231.6))
+    st = lambda: b.eval(f"{K}.state()")
+    b.open("?reset&play&at=goggles10")
+    wait(0.6)
+    b.eval(f"{S}.reachCheckpoint('cp_hall_10a')")
+    ok = check(st() is not None, "the two kids are there", st())
+    # Their round, watched from forward of it: whose leg, which way, one out at a time, the gap from one in to the next out.
+    legs, both, inAt, gaps, doors, end = [], False, None, [], set(), now() + 16
+    while now() < end and len(legs) < 6:
+        wait(1 / 30)
+        k = st()
+        both = both or all(k["visible"])
+        if k["stage"] == "in" and inAt is None:
+            inAt = now()
+        if k["stage"] == "run" and (not legs or legs[-1][0] != k["leg"]):
+            legs.append((k["leg"], k["who"], k["from"], k["to"]))
+            if inAt is not None:
+                gaps.append(round(now() - inAt, 2))
+                inAt = None
+        if k["stage"] == "turn":
+            doors.add((k["to"], k["to"] in k["ajar"]))
+    order = [(w, f, t) for _, w, f, t in legs[:4]]
+    first = [i for i in range(4) if order[i:] + order[:i] == [("goggles_arm", A, B), ("goggles_sno", B, A), ("goggles_arm", B, A), ("goggles_sno", A, B)]]
+    ok &= check(len(order) == 4 and len(first) == 1, "their round: armbands A to B, snorkel B to A, armbands B to A, snorkel A to B", order)
+    ok &= check(not both, "one out at a time", both)
+    ok &= check(gaps and all(0.4 <= g <= 0.65 for g in gaps), "the next one out 0.5 s after the last is in", gaps)
+    ok &= check(doors and all(on for _, on in doors), "his door ajar as he goes in", sorted(doors))
+
+    def ahead_of(gap):
+        """She is `gap` px ahead of the one running, on his way."""
+        b.wait_for(f"{K}.state().stage === 'run' && Math.abs({K}.state().x - {K}.state().from) < 20", timeout=10)
+        k = st()
+        b.teleport(round(k["x"] + k["dir"] * gap), D10)
+        b.eval(f"{S}.player.setFlipX({str(k['dir'] > 0).lower()}); {S}.lastMishap = null; {S}.safeUntil = 0")
+        return k
+
+    # Run into her standing: the kids' tag (27).
+    ahead_of(70)
+    hit = wait_js(b, f"!!{S}.lastMishap", 4)
+    ok &= check(hit and b.eval(f"{S}.lastMishap?.id") == "27", "run into: the kids' tag (27)", b.eval(f"{S}.lastMishap?.id"))
+    b.wait_for(f"{S}.mode === 'play'", timeout=12)
+    # Her dash at the one running: through him, he startles (1 px lower), no hit.
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 5")
+    b.teleport(round(exact_x(222.5)), D10)
+    wait(0.5)
+    k = ahead_of(110)
+    key = "left" if k["dir"] > 0 else "right"
+    b.key(key, True)
+    tapped, startled, low, end = False, False, False, now() + 3
+    while now() < end:
+        wait(1 / 30)
+        if not tapped and abs(st()["x"] - her(b)["x"]) < 70:
+            b.tap("d")
+            tapped = True
+        s = st()
+        startled = startled or s["startle"]
+        low = low or (s["startle"] and s["y"] == D10 + 1)
+        if tapped and (her(b)["x"] - s["x"]) * k["dir"] < -30:
+            break
+    b.key(key, False)
+    ok &= check(tapped and startled and low and not b.eval(f"{S}.lastMishap"), "her dash: through him, he startles 1 px lower, no hit",
+                (tapped, startled, low, b.eval(f"{S}.lastMishap?.id")))
+    ok &= check(wait_js(b, f"!{K}.state().startle && {K}.state().stage !== 'open'", 4), "then he runs on", st())
+    # A tangerine lying on his way: scooped up on the run, carried in, gone.
+    b.wait_for(f"!{S}.lungeSafe() && {S}.mode === 'play'", timeout=6)
+    b.teleport(round(exact_x(222.0)), D10)
+    b.wait_for(f"{K}.state().stage === 'open'", timeout=10)
+    k = st()
+    fx = k["from"] + (1 if k["to"] > k["from"] else -1) * 110
+    n0 = b.eval(f"{S}.loose.all.length")
+    b.eval(f"{S}.loose.make({{ x: {fx}, y: {D10 - 4}, route: 'inside' }}, true)")
+    ok &= check(wait_js(b, f"{K}.state().scoop", 6), "a tangerine on his way: he scoops it up on the run", st())
+    ok &= check(wait_js(b, f"{K}.state().carrying && {K}.state().stage === 'run'", 2), "it is in his hand as he runs on", st())
+    ok &= check(wait_js(b, f"{K}.state().stage === 'in'", 6) and not st()["fruit"] and b.eval(f"{S}.loose.all.length") == n0,
+                "carried in: gone", (st(), b.eval(f"{S}.loose.all.length"), n0))
+    # One thrown at him that reaches him (the user, 2026-12-12, 10R): it drops to his hand, scooped up on the run, carried in.
+    b.eval(f"{S}.save.tangerines = 3")
+    k = ahead_of(90)
+    wait(0.1)
+    b.tap("f")
+    ok &= check(wait_js(b, f"{K}.state().scoop", 2), "a tangerine thrown at him: it reaches him, he scoops it up on the run", st())
+    ok &= check(wait_js(b, f"{K}.state().carrying && {K}.state().stage === 'run'", 2), "in his hand as he runs on", st())
+    ok &= check(wait_js(b, f"{K}.state().stage === 'in'", 6) and not st()["fruit"] and b.eval(f"{S}.loose.all.length") == n0,
+                "carried in: gone", (st(), b.eval(f"{S}.loose.all.length"), n0))
+    return ok
+
+
 def scenario_region4__golfer(b):
     """Deck 9's golfer in the midship stairs' lobby (part 11's deck 9, item 6, the user, 2026-12-12; src/world/golfer.js): his
     round (the putt, the ball into the cup at 105.8 m, his walk to it, the ball picked out, back, the ball at his feet again);

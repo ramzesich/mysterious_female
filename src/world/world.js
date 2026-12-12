@@ -30,6 +30,7 @@ import { Bedsheet } from './bedsheet.js';
 import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
 import { Guest } from './guest.js';
+import { Shuttle } from './goggles.js';
 import { CapeKid } from './capekid.js';
 import { Scooter } from './scooter.js';
 import { Golfer } from './golfer.js';
@@ -1671,6 +1672,9 @@ export class World {
                 break;
             case 'hurry':
                 this.movers.push(new Hurry(this, e));
+                break;
+            case 'shuttle':
+                this.movers.push(new Shuttle(this, e));
                 break;
             case 'tech':
                 this.movers.push(new TechRound(this, e));
