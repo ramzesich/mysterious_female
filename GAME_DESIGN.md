@@ -383,8 +383,13 @@ venue's position along the ship. Use it whenever a position or proportion needs 
   - **The atrium** is a real open space, its floor on deck 5 (Guest Services, the Atrium Café;
     the Atlantic Deck), open up through the decks above to a
     domed skylight: oval balconies with cream fronts and glass-and-brass railings, burl-wood
-    pillars with brass rings, the two glass elevators in the middle (§5.1), the double
-    staircase round them from deck 5 to deck 6 (below).
+    columns with a gold foot band, the two glass elevators in the middle (§5.1), the double
+    staircase round them from deck 5 to deck 6 (below). **Its walls are from the user's photos** (the atrium's
+    visual overhaul, 2026-12-12; `tools/build_atrium.py`, `assets/source/atrium/`): the ship's tall windows with
+    drapes on decks 6 and 7, the live sea in them (deck 7's two plaque walls are solid); a cream wall under a white
+    cornice on decks 8 to 10 and on deck 5 ("Let's not put windows on deck 5"); on deck 5 Guest Services as in the
+    photos: a dark fluted wall with a small light under each batten, a long pleated counter with a brass band, a lit
+    sign under the ceiling.
   - **Deck 12 over deck 11's open area** is a side walk along the ship's side, its floor
     continuous, with deck 11's pools below and behind it.
   - **The atrium is 20 m long, two screens**: NCL's profile draws it about 10 m, which looked

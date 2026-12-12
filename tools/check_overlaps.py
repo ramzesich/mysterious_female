@@ -30,6 +30,7 @@ from build_ship_map import PLAYABLE, floor_y
 # Pairs that are meant: (a frame or text's start, another's), in either order.
 ALLOWED = [
     ("rope-barrier", "text:"),              # a block's sign hangs on its rope
+    ("atrium-column", "reader"),            # decks 9 and 10: the forward door's card reader is on the column's middle (the user, 2026-12-12: "where they make most sense")
     ("handlers", "painting-"),              # the Art Gallery's two handlers carry their painting to and fro past the wall's pictures (item 10)
     ("balloons", "door-cabin-ajar"),        # the party's balloons lie across its open door's foot, tumbled out of it (item 14, the user's)
     ("pool-hut", "door-crew"),              # the pool attendant's hut: the door is the hut's own

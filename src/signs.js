@@ -36,6 +36,7 @@ export const SIGN_LOOKS = {
     plaque: { face: '#4d65b4', ink: '#ffffff', rim: '#323353', light: '#8fd3ff' },  // the promenade's plaques
     painted: { ink: '#4d65b4' },                                                    // words on the wall itself
     card: { face: '#fdcbb0', ink: '#45293f', rim: '#cd683d' },                      // a card on a door
+    lit: { face: '#2e222f', ink: '#ffffff', rim: '#625565' },                       // a lit box over a desk (Guest Services)
 };
 
 const glyph = ch => (GLYPHS[ch] ?? GLYPHS[' ']).split('|');

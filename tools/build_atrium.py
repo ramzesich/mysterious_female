@@ -12,7 +12,27 @@ in `assets/source/atrium-stairs/` (its README has the jobs, the geometry and wha
 - `car.png`, `car-front.png` (64 x 96): a glass car, its panes see-through, and the part of it in front of whoever rides
   (its sill and corner posts); row 88 is the floor she stands on.
 - `leaf.png` (26 x 68): one glass door leaf, by rule.
+
+**The atrium's walls** (the user's visual overhaul, 2026-12-12: "Let's start with the background"; option B of three,
+"Let's not put windows on deck 5", Guest Services "more like on my photos"), from `assets/source/atrium/` (its README
+has the jobs), laid by rule along the atrium, 960 x 128 a deck (x from the atrium's forward end, a deck's ceiling at
+row 0, its floor line under row 127), in their own colours:
+
+- `wall-upper.png` (decks 8 to 10): the cream wall, a white cornice with its hidden light, a white panelled band, a
+  plain field (the paintings hang there), a brass dado, low panels, a skirting.
+- `wall-6.png`, `wall-7.png`: the same cornice, band and skirting with the ship's tall windows (84 px: three narrow
+  panes, a crossbar, drapes and sheers) and burl pilasters, fitted between the columns' edges and the lifts' pier; deck
+  7's two outer bays are solid (the plaque walls). `glass-6.png`, `glass-7.png`: what hangs in front of the glass (the
+  drapes, the sheers, the mullions, the crossbar), drawn over the live sea the game shows in the panes.
+- `wall-5.png`: the cream wall, and behind the aft bay Guest Services' dark fluted wall with its small lights and a
+  wall screen.
+- `column.png` (34 x 128, its middle at column 17): a burl column with its gold collar and foot band; the game stands
+  one at each of the four pillars' places on every deck, over the walls, the windows and deck 7's plaque panels.
+- `counter.png`: Guest Services' counter, washed as deck 5's background props are (`tools/wash_levels.py`).
+- `walls.json`: which wall each deck has, the columns' middles, each deck's panes, where the counter stands.
 """
+
+import json
 
 from pathlib import Path
 
@@ -22,6 +42,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets" / "source" / "atrium-stairs"
 OUT = ROOT / "assets" / "ship" / "atrium"
+WALLS = ROOT / "assets" / "source" / "atrium"
 
 # The staircase's geometry, as the roughs drew it (`assets/source/atrium-stairs/roughs_stairs.py`); world px.
 CX, Y5, Y6, RISE = 4904, 1424, 1280, 8
@@ -137,8 +158,108 @@ def leaf():
     return im
 
 
+# The walls' geometry, px from the atrium's forward end: the four columns' middles (the game's old pillars' places, 28 px
+# wide now), the bays between the columns' edges and the lifts' pier (which stands at 408 to 568), the counter's middle
+# (the receptionist at 99.55 m stands behind it between a monitor and the card holder).
+WALL_W, WALL_H = 960, 128
+COLUMNS = [27, 235, 725, 933]
+BAYS = {"A": (41, 221), "B": (249, 408), "C": (568, 711), "D": (739, 919)}
+COUNTER_X = 856
+WINDOW = 84
+DECK_WALLS = {5: "5", 6: "6", 7: "7", 8: "upper", 9: "upper", 10: "upper"}
+
+
+def walls():
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import wash_levels
+    from build_ship_art import WALL as CORRIDOR
+    gc = Image.open(WALLS / "wall-cream.png").convert("RGB")
+    gw = Image.open(WALLS / "windows.png").convert("RGB")
+    gf = Image.open(WALLS / "guest-services-wall.png").convert("RGB")
+    W, H = WALL_W, WALL_H
+
+    # The cream wall: the redraw's 96 px between two of its band's seams, repeated, a repeat's edge on the atrium's
+    # middle; its large raised panels taken out (rows 37 to 96 are one plain column of the redraw): the paintings of
+    # decks 8 to 10 hang there, and a panel's frame cut across them.
+    upper = Image.new("RGB", (W, H))
+    tile = gc.crop((88, 0, 184, H))
+    for x in range(8 - 96, W, 96):
+        upper.paste(tile, (x, 0))
+    plain = gc.crop((186, 37, 187, 97))
+    for x in range(W):
+        upper.paste(plain, (x, 37))
+
+    # The window wall: the cream wall's own cornice, band and skirting (one source, so that they run on unbroken where a
+    # solid bay meets a glazed one); a white sill; windows of 84 from the redraw's own (its columns 32 to 115) and burl
+    # pilasters between them (116 to 127). A bay's windows start at a column's edge; the second of the two bays by the
+    # lifts runs on behind the pier.
+    def window_wall(bays):
+        im, glass, panes = upper.copy(), Image.new("RGBA", (W, H), (0, 0, 0, 0)), []
+        for name in bays:
+            a, b = BAYS[name]
+            wins, pils = ([b - WINDOW, b - 2 * WINDOW - 12], [b - WINDOW - 12]) if name == "C" else ([a, a + WINDOW + 12], [a + WINDOW])
+            im.paste(gw.crop((140, 112, 141, 120)).resize((b - a, 8)), (a, 112))
+            for x0 in wins:
+                im.paste(gw.crop((32, 37, 116, 120)), (x0, 37))
+                # In front of the live view: the drapes with their sheers (2 to 19, 64 to 81 of the window), the two
+                # mullions, the crossbar.
+                for d0, d1 in ((2, 20), (26, 29), (55, 58), (64, 82)):
+                    glass.paste(gw.crop((32 + d0, 39, 32 + d1, 112)).convert("RGBA"), (x0 + d0, 39))
+                glass.paste(gw.crop((34, 55, 114, 57)).convert("RGBA"), (x0 + 2, 55))
+                panes.append([x0 + 2, 39, WINDOW - 4, 73])
+            for p in pils:
+                im.paste(gw.crop((116, 12, 128, 120)), (p, 12))
+        return im, glass, panes
+
+    upper.save(OUT / "wall-upper.png")
+    panes = {}
+    for deck, bays in ((6, "ABCD"), (7, "BC")):
+        im, glass, panes[deck] = window_wall(bays)
+        im.save(OUT / f"wall-{deck}.png")
+        glass.save(OUT / f"glass-{deck}.png")
+
+    # Deck 5: no windows (the user); Guest Services' fluted wall from the middle of one aft column to the middle of the
+    # other, its ends behind them, under the cream wall's cornice.
+    five = upper.copy()
+    five.paste(gf.crop((0, 12, 208, H)), (COLUMNS[2], 12))
+    five.save(OUT / "wall-5.png")
+
+    # The column, cut by its own shape out of the cream wall's redraw (its shaft at 6 to 33, its collar and foot band a
+    # px wider, its base two).
+    col, g = Image.new("RGBA", (34, H), (0, 0, 0, 0)), gc.convert("RGBA")
+    for y in range(12, H):
+        x0, x1 = (4, 35) if y >= 124 else (5, 34) if (12 <= y <= 15 or 98 <= y <= 121) else (6, 33)
+        for x in range(x0, x1 + 1):
+            col.putpixel((x - 3, y), g.getpixel((x, y)))
+    col.save(OUT / "column.png")
+
+    # The counter: green out, cut to its outline, washed toward the corridor wall by deck 5's level.
+    c = Image.open(WALLS / "guest-services-counter.png").convert("RGBA")
+    px = c.load()
+    for y in range(c.height):
+        for x in range(c.width):
+            r, gg, b, _ = px[x, y]
+            if gg > 120 and gg > r * 1.5 and gg > b * 1.5:
+                px[x, y] = (0, 0, 0, 0)
+    c = c.crop(c.getbbox())
+    k = wash_levels.level(5, 99.8) / 100
+    q = c.load()
+    for y in range(c.height):
+        for x in range(c.width):
+            r, gg, b, a = q[x, y]
+            if a:
+                q[x, y] = tuple(round(v + (w - v) * k) for v, w in zip((r, gg, b), CORRIDOR)) + (a,)
+    c.save(OUT / "counter.png")
+
+    (OUT / "walls.json").write_text(json.dumps({
+        "height": H, "first": 5, "walls": {str(d): n for d, n in DECK_WALLS.items()}, "columns": COLUMNS,
+        "panes": {str(d): p for d, p in panes.items()}, "counter": COUNTER_X}, indent=1) + "\n", encoding="utf8")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    walls()
     both(steps()).save(OUT / "stairs-back.png")
     both(key(Image.open(SRC / "front-t11.png"))).save(OUT / "stairs-front.png")
     Image.open(SRC / "pier-upper-32.png").convert("RGBA").save(OUT / "pier.png")

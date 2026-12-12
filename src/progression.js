@@ -96,7 +96,7 @@ export class Progression {
             if (!b.lockSpec) continue;
             if (b.lockSpec.kind === 'card') {
                 for (const side of [-1, 1]) {
-                    if (side !== b.lockSpec.free) this.reader(b.x + side * 20, b.floor, b.lockSpec.card);
+                    if (side !== b.lockSpec.free) this.reader(b.x + (b.readerAt?.[side < 0 ? 0 : 1] ?? side * 20), b.floor, b.lockSpec.card);
                 }
             } else if (b.lockSpec.kind === 'block' || b.lockSpec.kind === 'flag') {
                 // On the side she comes to it from (the Library's rope in its reading room).
