@@ -1638,6 +1638,11 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_capekid_9": (9, 233.5, 241.5, 0.45, ["capekid"], {"browse": [[0, 384, 0.45, [100.8, 292.8]]], "look": 4000,
                                                                  "lookClip": "listen", "slide": 2.0, "dy": -1, "capekid": True}),
           "haz_filmer_8": (8, 97.6, 100.4, 0, ["filmer"], {"browse": [[0, 134, 1, 0]], "bounce": True, "dy": -1, "filmer": True}),
+          # Row 73, deck 9's atrium gallery (the user, 2026-12-12): OH the holiday granny on her red mobility scooter (OS), to
+          # and fro over 83 to 89.5 m at 0.6 m/s (clear of the glass lifts, the forward one's door at 91.2 m), 0.8 s at each
+          # end and flipped round (no turning clip); run into, she bounces her (10f), a hop clears her; OK her dash: a brake
+          # with a jolt, her hat held down; OP a tangerine: she stops and eats it on her scooter. src/world/scooter.js.
+          "haz_scooter_9": (9, 83.0, 89.5, 0.6, ["scooter"], {"pair": 24, "hold": 800, "bounce": True, "dy": -1, "scooter": True}),
           # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the couple who stood at the forward plaque wall walk the aft
           # one (tools/build_ship_map.py: its plaque columns at 97.75 + 0.68 n), each a half of it, he the aft two columns,
           # she the forward two, at 0.3 m/s, standing 3 s at each plaque with their back to us, out of her way; walking,

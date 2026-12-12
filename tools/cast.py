@@ -475,4 +475,11 @@ CAST = {
     # writes his folder), every one on one 96 x 80 canvas, shrunk by it. `listen` his stop at a door, his back to us; `spin`
     # his answer to her dash, its last frame held (src/world/capekid.js).
     "capekid": ("", {"walk": 8, "listen": 4, "bite": 6, "spin": 12}, {"scale": 0.68, "canvas": True}),
+    # Row 73, the holiday granny on her red mobility scooter in deck 9's atrium gallery (the user, 2026-12-12: OS; OK her dash a
+    # brake with a jolt, her hat held down; OP a tangerine eaten): character `1f214333-2752-4ed3-a609-d3cf7d1b6bd2`, pro in the
+    # cabin maid's style; her edit and PixMiniMax clips by hand (assets/source/people/scooter-raw/, tries/jobs.txt; export.py
+    # writes her folder), on one 96 x 80 canvas, shrunk by it to 0.9 (seated on a scooter's seat, with her hat: 54 px).
+    # `walk` her drive (only the wheels move); `brake` her answer to her dash (src/world/scooter.js). Her west is her east
+    # mirrored; at her lap's ends she flips round (no turning clip: the user, "The turn doesn't look good").
+    "scooter": ("", {"walk": 8, "bite": 6, "brake": 10}, {"scale": 0.9, "canvas": True}),
 }

@@ -1448,6 +1448,10 @@ export const FLAMINGO = { walkFps: 8, step: 4.3, fumbleFps: 8, turnMs: 160, reac
 // this long after.
 export const CAPEKID = { spinFps: 12, holdMs: 900, giggleAt: 9, againMs: 1500 };
 
+// Deck 9's holiday granny on her scooter in the atrium's gallery (row 73, the user, 2026-12-12; src/world/scooter.js): her brake
+// at her dash, its frames a second (its last frame her drive's stand); not again for this long after.
+export const SCOOTER = { brakeFps: 10, againMs: 1500 };
+
 // A thing at a cabin door taken in by a hand that pulls it (the user's NH, 2026-12-11; src/world/world.js `handPulls`):
 // where she stands to give a delivery (px aft of the door's middle), the frame's inner edge and the leaf's edge (px forward
 // of it: hidden past them), how far the fingertips come out of the gap, and the steps' times (ms).

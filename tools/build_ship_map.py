@@ -1182,6 +1182,8 @@ def build_objects():
     add(point("service9", "place", exact_x(119.5), floor_y(9), [prop("route", "inside")]))
     # (`capekid9`: deck 9 aft, forward of the kid in a towel cape on his patrol, 233.5 to 241.5 m (row 63).)
     add(point("capekid9", "place", exact_x(230.5), floor_y(9), [prop("route", "inside")]))
+    # (Row 73: deck 9's forward stairs' lobby, 3 m forward of the holiday granny's lap on the atrium's gallery.)
+    add(point("scooter9", "place", exact_x(80.0), floor_y(9), [prop("route", "inside")]))
     # (Deck 8's two ends, for playing the deck through: inside, by the forward terrace's wall at 21.4 m and by the aft
     # hallway, 7 m forward of the aft terrace (at 249.5 m she stood behind the stern plating).)
     add(point("fwd8", "place", exact_x(23.0), floor_y(8), [prop("route", "inside")]))

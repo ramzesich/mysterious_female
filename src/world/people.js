@@ -59,6 +59,11 @@ const FISTS = {
     // (Deck 9's kid in a towel cape, row 63, 2026-12-11: set on a grid of his built frames, the fruit composed on each at 8x;
     // at the mouth 1 px forward and down, off his nose.)
     capekid: [[6, 18], [8, 22], [5, 23], [6, 24], [6, 24], [7, 22], [7, 18], [6, 18]],
+    // (Deck 9's holiday granny on her scooter, row 73, 2026-12-12: set by eye on a grid of the people sheet's own cells, her
+    // hand frame by frame, the fruit's foot on her fingers (assets/source/people/scooter-raw/hands.py, `--fists` lays it
+    // there); then every state checked in the game both ways (docs/part-11-round-3/deck9/r73_eat_frames.py). The user: a
+    // first trace, on her shrunk canvas, had it under her hand.)
+    scooter: [[3, 31], [3, 36], [1, 38], [2, 39], [2, 40], [2, 40], [2, 39], [1, 35]],
 };
 const DECK6_EATERS = ['studio', 'modelguest', 'gallery_a', 'gallery_b', 'gallery_e', 'walkher', 'walkhim'];
 // (Their clip's frames, from 0: the bite at the mouth, and the hand coming down with a piece gone; the porter's and the
@@ -66,7 +71,7 @@ const DECK6_EATERS = ['studio', 'modelguest', 'gallery_a', 'gallery_b', 'gallery
 const BITE_AT = { atriumwoman: [3, 5], railman: [3, 5], res_pacer: [3, 5], line_a: [3, 5], line_b: [3, 5], line_c: [3, 5],
                   cleaner: [3, 5], tourist: [3, 5], maitre: [3, 5], agent: [3, 5],
                   ...Object.fromEntries(DECK6_EATERS.map(w => [w, [3, 5]])), plaquewoman: [3, 6], plaqueman: [3, 6], fitter: [3, 5], vrgirl: [3, 5],
-                  polisher: [3, 6], capekid: [3, 5] };
+                  polisher: [3, 6], capekid: [3, 5], scooter: [3, 6] };
 // (The bitten pictures moved a little on some hands, px forward and down, by bite: the user, 2026-11-30: "Move the not
 // whole tangerine 1 px out (right) and 1 px up"; the man beside her: the half under his hand, lifted onto it.)
 const BITE_OFF = Object.fromEntries(['res_pacer', 'line_a', 'line_c', 'tourist'].map(w => [w, { 1: [1, -1], 2: [1, -1] }]));
@@ -74,7 +79,7 @@ const BITE_OFF = Object.fromEntries(['res_pacer', 'line_a', 'line_c', 'tourist']
 // Whose hand the fruit is drawn over, covering the palm (the user, 2026-11-16: the steward's sat
 // behind his palm); the others' fingers close over it.
 const FRUIT_OVER = new Set(['paperboy', 'paperwoman', 'atriumwoman', 'railman', 'res_pacer', 'line_a', 'line_b', 'line_c', 'cleaner', 'tourist', 'maitre', 'agent',
-                            ...DECK6_EATERS, 'plaquewoman', 'plaqueman', 'fitter', 'vrgirl', 'polisher', 'capekid']);
+                            ...DECK6_EATERS, 'plaquewoman', 'plaqueman', 'fitter', 'vrgirl', 'polisher', 'capekid', 'scooter']);
 const BITES = ['tangerine', 'tangerine-bit1', 'tangerine-bit2'];
 const BUBBLE = { w: 22, h: 20, rise: 8 };
 

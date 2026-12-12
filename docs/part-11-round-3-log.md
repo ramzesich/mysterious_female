@@ -3155,3 +3155,27 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   `cards9`, `gull9fwd`. 21 generations. Tests: `region7` (with the new `region7.cards`), `boot` pass. Shots and scripts:
   `r79-*.png`, `r79-*.gif`, `r79_preview.py`, `r79_anim.py`, `r79_play.py` in `docs/part-11-round-3/deck9/`. Next: (5), row
   73, the lady on the scooter, 83-91 m (check against the built atrium first).
+
+**(5) Row 73, the lady on the scooter (2026-12-12, under way).** Checked against the built atrium (`deck9/s73-1..3.png`):
+deck 9's gallery (82 to 102 m) is empty inside; the two glass lifts stand at about 90.5 to 93.8 m, the forward one's door
+at 91.2 m, so the plan's 91 m end would park her at it. Settled one at a time: **OH**, the holiday granny (silver curls,
+straw sun hat, floral blouse, sunglasses on the hat, a wicker basket on the scooter's front); her lap **83 to 89.5 m**,
+clear of the lifts; her dash **OK**, she brakes with a jolt, rocks forward and back, a hand holding her hat down, and
+drives on; a tangerine **OP**, she stops and eats it sitting on the scooter (out of the way, washed, while she eats). The
+hop over her is the people rules' (G, fair by what is drawn, swept), not asked. Two pro characters (the maid's
+style, 64 px, side view), offered as OS (red scooter, multicoloured floral blouse) and OT (pale blue, turquoise blouse):
+**"OS, ok"**, at 0.9 (54 px on her 59: a seated adult with a hat on a scooter's seat; 0.8 left her head under the cast's
+rule). Her west is her east mirrored to 109 px (nothing one-sided), so clips are made east and flipped. Made from her
+east on a 96 x 80 canvas (`assets/source/people/scooter-raw/`, ids in `tries/jobs.txt`): the drive loop (drive1 of two;
+drive2 smeared), the hold pose (3 of three: 1 and 2 left the hand on the bar), the brake for the dash (brake3 of four: 1,
+2 and 4 turned her toward us mid-clip, "strictly from the side" kept her), the bite (bite1 of two: bite2's hat jumped);
+the turn at each end is her own rotations (east, south-east, south, south-west, west). Previewed over the gallery with
+the railing drawn back over her (it is over people's depth): `deck9/r73-*.png`, `.gif`, `r73_preview.py`. 43 generations.
+**"The turn doesn't look good. Drop it. Make her turn without that animation. Approved"**: she flips round at each end
+after her 0.8 s pause. Built (`haz_scooter_9`, `src/world/scooter.js`, `SCOOTER`), played and recorded in the game
+(`r73_play.py`, `r73-play-*.gif`). **"Carefully examine her eating a tangerine, frame by frame. The tangerine positioning is
+off on some of the frames"**, then "I have issues with the tangerine being placed under her hand" (asked: too low, below the
+hand): the first trace had been made on her shrunk canvas, not the people sheet's cells, and set every fruit a few px under
+her hand. Set again by eye on a grid of the sheet's own cells (`scooter-raw/hands.py`, `--fists`), the fruit's foot on her
+fingers, every state checked in the game both ways (`r73_eat_frames.py`, `r73-eat-frames-aft.png`, `-fwd.png`).
+**"Approved."** Next free letter OU.

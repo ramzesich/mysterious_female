@@ -9346,3 +9346,28 @@ The user: "I want the photo session make more sense now that we changed the stai
 - Start places `cards9` and `gull9fwd` (`docs/start-links.md`), both walked as given. Tests: `region7` with the new
   `region7.cards` (the loop plays, she never sets foot on their balcony, "Oh, sorry!", the gull's dive), `boot`; the rest not
   run. 21 generations (3,232 left).
+
+## 2026-12-12: row 73 on deck 9, the holiday granny on her scooter (part 11, the third round)
+
+- **Checked against the atrium as built since the plan** (the staircase and two glass lifts, decks 6 to 10): deck 9's gallery
+  is empty inside; the forward lift's door is at 91.2 m, so her lap ends at 89.5 m (the plan's 91 would park her at it).
+- **Settled one at a time** (the user): OH the holiday granny; the lap 83 to 89.5 m; OK her dash, a brake with a jolt, her hat
+  held down, then on; OP a tangerine, stopped and eaten on her scooter. The hop by the people rules (G), not asked.
+- **Her art** (`assets/source/people/scooter-raw/`, `tries/jobs.txt`; 43 generations, about 3,141 left): two pro characters in
+  the cabin maid's style, the user's OS (red scooter); built at 0.9 by her 96 x 80 canvas (54 px: seated on a scooter's seat
+  with her hat; her head 15 px on the ruler). Her west is her east mirrored to 109 px, so her clips are made east and flipped.
+  Clips by PixMiniMax pinned to her stand: the drive (only the wheels move), the brake (three of four tries turned her toward
+  us; "strictly from the side" held), the bite from a hold pose (an edit; two of three left her hand on the bar). Her
+  rotations as a turning clip were turned down ("The turn doesn't look good. Drop it"): she flips round after her pause.
+- **The gallery's glass railing is over people's depth** (`buildSidewalk`, `DEPTH.player + 0.5`): she drives behind it; the
+  previews drew it back over her by the game's rule (matched to the px).
+- **Built:** `haz_scooter_9` (`QUEUES`, `pair` with one, `hold` 800, `bounce`, `dy` -1), `src/world/scooter.js` (`Scooter`:
+  the cry stops her only with a load; her dash plays `brake` from one clock, `SCOOTER` in `src/config.js`, the line held
+  meanwhile and her frame set after it); `FISTS`, `BITE_AT` [3, 6], `FRUIT_OVER` in `src/world/people.js`; the cast's
+  `scooter` (scale 0.9, canvas), `BY_HAND` in `tools/fetch_people.py`. Start place `scooter9` (80 m), walked as given.
+- **The fruit in her hand** (the user, frame by frame: "under her hand"): the first trace was made on her shrunk canvas,
+  which the people sheet lays into its 80 px cell otherwise; set again by eye on the sheet's own cells
+  (`scooter-raw/hands.py --fists`) and every state checked in the game, facing both ways.
+- The people sheet is 7,760 px tall of 8,192: about five rows of people left.
+- **"Approved."** Tests: `region4.scooter` (new: her lap both ways, the bounce 10f, the hop, the dash and her whole brake,
+  the tangerine eaten, out of the way meanwhile), `boot`, `region4`; the rest not run.

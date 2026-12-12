@@ -5947,6 +5947,107 @@ def scenario_region4__capekid(b):
     return ok
 
 
+
+def scenario_region4__scooter(b):
+    """Deck 9's holiday granny on her scooter in the atrium's gallery (part 11, §7f row 73, the user, 2026-12-12): to and fro
+    over 83 to 89.5 m, flipped round at each end (no turning clip); run into, she bounces her (10f); a hop clears her; her
+    dash: through her, and she brakes (her `brake` clip played); a tangerine she eats on her scooter."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    K = f"{W}.movers.find(m => m.def?.id === 'haz_scooter_9')"
+    D9 = floor_y(9)
+    st = lambda: b.eval(f"{K}.state()")
+    b.open("?reset&play&at=scooter9")
+    wait(0.6)
+    b.eval(f"{S}.reachCheckpoint('cp_9_arrive')")
+    ok = check(js(b, f"(q => !!q && q.def.x0 === {round(exact_x(83.0))} && q.def.x1 === {round(exact_x(89.5))})({K})"),
+               "her line over 83 to 89.5 m", js(b, f"(q => q && [q.def.x0, q.def.x1])({K})"))
+    # Her lap: both ends reached, facing back the moment she turns, no clip between.
+    b.teleport(round(exact_x(80.0)), D9)
+    xs, dirs, end = [], set(), now() + 30
+    while now() < end and not (min(xs or [1e9]) <= exact_x(83.0) + 1 and max(xs or [0]) >= exact_x(89.5) - 1 and len(dirs) == 2):
+        wait(0.1)
+        k = st()
+        xs.append(k["x"]); dirs.add(k["dir"])
+    ok &= check(min(xs) <= exact_x(83.0) + 1 and max(xs) >= exact_x(89.5) - 1 and len(dirs) == 2,
+                "her lap: 83 to 89.5 m, both ways", (round((min(xs) - exact_x(0)) / 48, 2), round((max(xs) - exact_x(0)) / 48, 2), dirs))
+    # Run into: she bounces her (10f).
+    b.eval(f"(q => {{ q.people[0].x = {round(exact_x(87.0))}; q.dir = -1; q.waitUntil = {S}.time.now + 60000; }})({K})")
+    wait(0.2)
+    x = st()["x"]
+    b.teleport(x - 90, D9)
+    wait(0.4)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+    b.key("right", True)
+    hit, end = None, now() + 3
+    while now() < end and not hit:
+        wait(1 / 30)
+        hit = js(b, f"{S}.lastMishap?.id ?? null")
+    b.key("right", False)
+    ok &= check(hit == "10f", "run into her: she bounces her (10f)", hit)
+    # A hop over her.
+    b.wait_for(f"{S}.mode === 'play'", timeout=15)
+    wait(2.0)
+    b.eval(f"(q => {{ q.people[0].x = {round(exact_x(87.0))}; q.waitUntil = {S}.time.now + 60000; }})({K})")
+    x = st()["x"]
+    b.teleport(x - 75, D9)
+    wait(0.4)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+    b.key("right", True)
+    hold_until(b, "right", lambda q: q["x"] > x - 50, timeout=2)
+    b.key("right", True)
+    b.key("space", True)
+    wait(0.3)
+    b.key("space", False)
+    wait(0.9)
+    b.key("right", False)
+    s = her(b)
+    ok &= check(s["x"] > x + 10 and s["mode"] == "play" and not b.eval(f"{S}.lastMishap"), "a hop clears her", (s["x"] - x, s["mode"]))
+    # Her dash: through her; she brakes.
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 5; {S}.lastMishap = null")
+    b.eval(f"(q => {{ q.people[0].x = {round(exact_x(87.0))}; q.waitUntil = {S}.time.now + 60000; }})({K})")
+    x = st()["x"]
+    b.teleport(x - 110, D9)
+    wait(0.4)
+    b.key("right", True)
+    braked, tapped, frames, end = False, False, set(), now() + 3
+    brake = js(b, f"{K}.people[0].meta.anims.brake")
+    while now() < end:
+        wait(1 / 30)
+        s = her(b)
+        if not tapped and x - s["x"] < 70:
+            b.tap("d")
+            tapped = True
+        k = st()
+        braked = braked or k["braking"]
+        frames.add(k["frame"])
+        if s["x"] > x + 30:
+            break
+    b.key("right", False)
+    s = her(b)
+    ok &= check(tapped and braked and s["x"] > x and not b.eval(f"{S}.lastMishap"), "her dash: through her, and she brakes",
+                (tapped, braked, s["x"] - x))
+    end = now() + 4
+    while st()["braking"] and now() < end:
+        frames.add(st()["frame"])
+        wait(1 / 30)
+    seen = len({int(f) for f in frames} & set(brake))
+    ok &= check(seen >= 10 and not st()["braking"], "her brake played through (its frames seen), then on", (seen, len(brake)))
+    # A tangerine: she eats it.
+    b.eval(f"(q => {{ q.people[0].x = {round(exact_x(87.0))}; q.waitUntil = {S}.time.now + 60000; }})({K})")
+    wait(0.3)
+    x = st()["x"]
+    b.teleport(x - 45, D9)
+    wait(0.4)
+    b.eval(f"{S}.save.tangerines = 3; {S}.player.setFlipX(false)")
+    b.tap("f")
+    ok &= check(wait_js(b, f"{K}.state().eating", 5), "a tangerine thrown to her: she eats it", st())
+    wait(0.1)
+    ok &= check(not st()["blocking"], "eating she is out of her way")
+    b.wait_for(f"!{K}.state().eating", timeout=12)
+    b.eval(f"{K}.waitUntil = 0")
+    return ok
+
 def scenario_region4__wind(b):
     """The shaft's fan, its gusts and its four spiders (the user, 2026-12-07; src/world/shaftwind.js): the fan slow in the calm and
     fast in the gust; in the gust she is slid back, unless she had stopped at a joint and holds no way; the spiders up from the tell

@@ -683,7 +683,10 @@ captain's cabin door with its name plate (the user's in-joke; E: it is locked, a
 the forward terrace past 23.6.
 
 **The midship lobby and the atrium walk 82-110 (region 4).** Built; the trunk from Bliss comes up in
-the corridor at 118, not here.
+the corridor at 118, not here. 83-89.5 `haz_scooter_9`, the holiday granny on her red mobility scooter (part 11, §7f row 73,
+built 2026-12-12): to and fro along the gallery at 0.6 m/s, clear of the glass lifts (the forward one's door at 91.2 m),
+0.8 s at each end and flipped round (no turning clip); run into she bounces her (10f), a hop clears her; her dash: through
+her, she brakes with a jolt and holds her hat down; a tangerine she eats on her scooter (`src/world/scooter.js`).
 
 **The midships corridor 110-194 (region 4), "housekeeping hour": the designed gauntlet.**
 
