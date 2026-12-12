@@ -494,4 +494,15 @@ CAST = {
     # Item 6 on deck 9, the golfer in the midship stairs' lobby (the user, 2026-12-12: OU, PO; assets/source/people/golfer-raw/):
     # his putt, up to carrying the putter (`up`, backwards to address), his walk, his bend for the ball, his dash's juggle.
     "golfer": ("", {"walk": 10, "putt": 10, "up": 8, "pick": 10, "juggle": 10}, {}),
+    # Item 8 on deck 9, P (the user, 2026-12-12): the officer in dress whites and his wife in a royal blue gown waltzing in the
+    # officers' corridor (RZ; TJ, TL, TO, TR, TY), one picture of the two on a 96 x 72 canvas, in their own colours as
+    # approved (assets/source/people/waltz-raw/, its README; export.py writes their folder). `waltz` a whole turn, set by the
+    # px they glide; `dip` into the kneeling dip (back up reversed); `miss` their missed step (her dash, her hit); `bite` the
+    # shared tangerine (her bite at 4, his at 12). src/world/waltz.js.
+    "waltz": ("", {"waltz": 10, "dip": 10, "miss": 10, "bite": 10}, {"own_colours": True}),
+    # And the two cadets throwing paper planes from their doorways (SA; UA and UC, their throws UD and UG, the plane UI):
+    # edits of the short-sleeved officer (assets/source/people/cadets-raw/, its README; export.py). `throw` from the pocket
+    # round to the pocket; their stand is the pocket frame. src/world/planes.js.
+    "cadet_m": ("", {"throw": 10}, {"own_colours": True}),
+    "cadet_f": ("", {"throw": 10}, {"own_colours": True}),
 }

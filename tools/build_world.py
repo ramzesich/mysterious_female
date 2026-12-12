@@ -565,6 +565,9 @@ def build_world():
         # (`doors`: the doors deck 9's measuring officer hooks her tape on, in metres, each way.)
         if "doors" in o:
             o["doors"] = {k: [B.exact_x(m) for m in v] for k, v in o["doors"].items()}
+        # (`planeDoors`: the two cabin doors deck 9's cadets throw from, in metres: near which each stands.)
+        if "planeDoors" in o:
+            o["doors"] = [B.exact_x(m) for m in o.pop("planeDoors")]
         ents.append(dict(kind="queue", id=qid, x=B.exact_x(a), x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck), v=v,
                          who=who, route=o.pop("route", "inside"), **o))
     for tid, (deck, a, b, door, flag, *rest) in TRAYS.items():

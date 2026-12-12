@@ -102,6 +102,11 @@ const PICK = {
     runner: f => !f.front ? '9e' : f.faces ? '9a' : '9d',
     // Deck 9's officer's tape measure, its end reeling back (QJ, the runner's rule): at her front the spin, at her back the shove.
     tape: f => f.front ? '9a' : '9e',
+    // Deck 9's waltzing couple (item 8): run into, they twirl her, the spin (SL).
+    waltz: () => '9a',
+    // The cadets' paper plane: at her head, in her hair (44); lower, she sits down (the bounce, 10f).
+    planeHead: () => '44',
+    plane: () => '10f',
     // Deck 6's cafe technician rolling back first (83; the user: "As the housekeeper"), by his motion, not his facing:
     // he rolls at her, the spin; into her back, the shove; she into him rolling away, the bounce (`dir` his motion's).
     techroll: f => !f.front ? '9e' : f.faces ? '9a' : '9d',

@@ -52,11 +52,15 @@ def hand(a):
     return best
 
 
+MASK = None                          # where the plane is in the frame being made (`own-<i>.png`: her sheet keeps its colours)
+
+
 def paste(a, x, y):
     for j in range(UI.shape[0]):
         for i in range(UI.shape[1]):
             if UI[j, i, 3] and 0 <= x + i < a.shape[1] and 0 <= y + j < a.shape[0]:
                 a[y + j, x + i] = UI[j, i]
+                MASK[y + j, x + i] = 255
 
 
 # Frames 7 to 9 (her look at the plane) drew her face with dark lines over the eyes and a flat profile: her head from
@@ -84,6 +88,7 @@ b0, t0 = head(fr[0])
 HAIR = (47, 20)                      # the nose's tip in frame 0 (as the start picture had it on her sheet's frame)
 for i, a in enumerate(fr):
     a = a.copy()
+    MASK = np.zeros(a.shape[:2], np.uint8)
     if 6 <= i <= 9:                  # the lock of hair out
         k = np.array([[kind(a[y, x]) for x in range(a.shape[1])] for y in range(a.shape[0])])
         for y in range(a.shape[0]):
@@ -113,5 +118,12 @@ for i, a in enumerate(fr):
             m = lab == j
             if m.sum() < 8:
                 a[m] = 0
+    # (her hair drawn back over its nose in frames 0 to 3: those px are hers, not the plane's)
+    MASK[(a[..., 3] == 0)] = 0
+    for y in range(a.shape[0]):
+        for x in range(a.shape[1]):
+            if MASK[y, x] and not (a[y, x, :3] == UI[..., :3][UI[..., 3] > 0]).all(axis=1).any():
+                MASK[y, x] = 0
     Image.fromarray(a).save(OUT / f"{i}.png")
+    Image.fromarray(MASK, "L").save(OUT / f"own-{i}.png")
 print("done")

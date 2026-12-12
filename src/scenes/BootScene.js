@@ -303,6 +303,8 @@ export class BootScene extends Phaser.Scene {
         this.load.json('hammock-meta', 'assets/ship/hammock/hammock.json');
         // The theatre's popcorn lying on the aisle's floor, frame by frame (tools/build_popcorn.py).
         this.load.spritesheet('popcorn', 'assets/ship/popcorn.png', { frameWidth: 80, frameHeight: 8 });
+        // (Deck 9's cadets' paper plane, nose to the right (item 8, UI; assets/source/people/cadets-raw/): src/world/planes.js.)
+        this.load.image('paper-plane', 'assets/ship/paper-plane.png');
         this.load.json('popcorn-meta', 'assets/ship/popcorn.json');
         // (Deck 6's second popcorn guest's, 12: her own popcorn, tools/build_popcorn.py.)
         this.load.spritesheet('popcorn2', 'assets/ship/popcorn2.png', { frameWidth: 80, frameHeight: 8 });
@@ -470,6 +472,9 @@ export class BootScene extends Phaser.Scene {
             this.anims.create({ key: `her-${name}-out`, frames: frames(name, [6, 4, 3, 2, 1, 0]), frameRate: 14 });
         }
         if (meta.anims.stumble) this.anims.create({ key: 'her-stumble', frames: frames('stumble'), frameRate: 9 });
+        // (Her gag when a cadet's paper plane strikes her head, deck 9's item 8, SZ: a beat held at her look up and at her look
+        // at it.)
+        if (meta.anims['plane-hair']) this.anims.create({ key: 'her-plane-hair', frames: frames('plane-hair', [0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10, 11]), frameRate: 10 });
         // Her reactions to a hit with a tangerine on her (docs/plan-three-uses.md §1.6), once each.
         for (const [name, fps] of [['reel', 9], ['rubnose', 9], ['splutter', 9], ['arch', 9], ['yelp', 10], ['duck', 9], ['apology', 7]]) {
             if (meta.anims[name]) this.anims.create({ key: `her-${name}`, frames: frames(name), frameRate: fps });

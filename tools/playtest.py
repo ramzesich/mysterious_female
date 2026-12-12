@@ -9551,6 +9551,212 @@ def scenario_region9__officer(b):
     return ok
 
 
+def scenario_region9__p(b):
+    """Deck 9's officers' corridor, item 8, P (the user, 2026-12-12; src/world/waltz.js, src/world/planes.js): the robot gone;
+    the waltzing couple gliding and turning, their kneeling dip at each end held 1.5 s; standing they are too tall to hop,
+    the dip is hopped (a sweep of take-offs); run into, the spin (9a) and they miss a step; her dash passes, they miss a
+    step; a tangerine thrown at them waist high is shared (three bites, out of her way meanwhile), one on the floor stays;
+    a load near, out of her way. The cadets throwing in turns; a plane at her head tangles in her hair (44), lower she sits
+    (10f); crawling she is under a high one; at her dash they duck in and the throws wait; a tangerine near, a look."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    WZ = f"{W}.movers.find(m => m.def?.id === 'haz_waltz_9')"
+    PL = f"{W}.movers.find(m => m.def?.id === 'haz_planes_9')"
+    D9 = floor_y(9)
+    ws = lambda: b.eval(f"{WZ}.state()")
+    ps = lambda: b.eval(f"{PL}.state()")
+
+    def fresh():
+        b.wait_for(f"{S}.mode === 'play'", timeout=20)
+        wait(2.2)
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; {S}.save.tangerines = 9")
+
+    def couple(phase, x, k=0):
+        b.eval(f"(q => {{ const p = q.people[0]; q.phase = '{phase}'; q.k = {k}; q.walked = 0; q.dir = 1; p.x = {x}; q.criedUntil = 0; q.bouncedAt = 0; q.graceUntil = 0; }})({WZ})")
+
+    def run_to(x):
+        """Running left (the key held: `hold_until` lets go of it) until she is at `x`."""
+        b.key("left", True)
+        end = now() + 4
+        while now() < end and js(b, f"{S}.player.x") > x:
+            wait(1 / 60)
+
+    def hit_within(sec):
+        hit, end = None, now() + sec
+        while now() < end and not hit:
+            wait(1 / 60)
+            hit = js(b, f"{S}.lastMishap?.id ?? null")
+        return hit
+
+    b.open("?reset&play&at=waltz9&cards=all")
+    wait(0.6)
+    ok = check(js(b, f"!{W}.movers.find(m => m.def?.id === 'haz_robot_9')"), "deck 9's robot is gone", "")
+    # Their round: glide, the dip at the aft end (down, held 1.5 s, up), back the other way.
+    couple("glide", round(exact_x(42)))
+    seen, end = [], now() + 12
+    while now() < end:
+        k = ws()
+        if not seen or seen[-1] != k["phase"]:
+            seen.append(k["phase"])
+        if "up" in seen and k["phase"] == "glide":
+            break
+        wait(0.05)
+    ok &= check(seen[:5] == ["glide", "down", "held", "up", "glide"] and ws()["dir"] == -1,
+                "their round: the glide, the dip at the end (down, held, up), and back the other way", (seen, ws()["dir"]))
+    # Run into them gliding: the spin (9a), and they miss a step.
+    mid = round(exact_x(37))
+    couple("glide", mid)
+    b.teleport(mid + 80, D9)
+    wait(0.3)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+    b.key("left", True)
+    hit = hit_within(3)
+    b.key("left", False)
+    ok &= check(hit == "9a", "run into them: the spin (9a)", hit)
+    ok &= check(js(b, f"{WZ}.phase") in ("miss", "glide"), "and they missed a step", js(b, f"{WZ}.phase"))
+    # Standing they are too tall to hop: a jump at them from 60 px meets them.
+    fresh()
+    couple("glide", mid)
+    b.eval(f"{WZ}.def.v = 0")
+    b.teleport(mid + 110, D9)
+    wait(0.3)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+    run_to(mid + 60)
+    b.key("space", True)
+    hit = hit_within(1.2)
+    b.key("space", False)
+    b.key("left", False)
+    ok &= check(hit == "9a", "standing, a hop over them meets them", hit)
+    # The dip hopped: a sweep of take-offs over it, held still in its dip.
+    clear, tried = [], []
+    for d in range(40, 112, 8):
+        fresh()
+        couple("held", mid, k=-1e9)
+        b.teleport(mid + d + 70, D9)
+        wait(0.25)
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+        run_to(mid + d)
+        b.key("space", True)
+        hit = hit_within(1.3)
+        b.key("space", False)
+        b.key("left", False)
+        tried.append(d)
+        if not hit:
+            clear.append(d)
+    ok &= check(2 <= len(clear) < len(tried), "the dip is hopped: take-offs (px from their middle) that clear it, and some that do not", (clear, tried))
+    b.eval(f"{WZ}.def.v = 0.5")
+    # Her dash through them: passed, they miss a step. (A page of its own: what the sweep left is not this case's.)
+    b.open("?reset&play&at=waltz9&cards=all")
+    wait(0.6)
+    b.eval(f"{S}.save.tangerines = 9")
+    couple("glide", mid)
+    b.eval(f"{S}.save.verbs.push('dash')")
+    b.teleport(mid + 90, D9)
+    wait(0.3)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+    run_to(mid + 50)
+    b.key("d", True)
+    wait(1 / 60)
+    b.key("d", False)
+    phases = set()
+    for _ in range(6):
+        wait(0.05)
+        phases.add(ws()["phase"])
+    b.key("left", False)
+    for _ in range(14):
+        wait(0.05)
+        phases.add(ws()["phase"])
+    ok &= check("miss" in phases and not js(b, f"{S}.lastMishap"), "her dash passes them; they miss a step",
+                (phases, js(b, f"{S}.lastMishap"), js(b, f"(s => [Math.round(s.player.x - {mid}), s.mode, s.save.tangerines, s.lungeUntil, Math.round(s.time.now), s.save.verbs.includes('dash')])({S})")))
+    # A tangerine thrown at them waist high: caught and shared, three bites, out of her way meanwhile.
+    fresh()
+    couple("glide", mid)
+    b.eval(f"{WZ}.def.v = 0")
+    b.teleport(mid + 70, D9)
+    b.tap("left", 0.03)
+    wait(0.3)
+    b.tap("f")
+    seen, aside, bites, end = [], False, set(), now() + 8
+    while now() < end:
+        k = ws()
+        if k["phase"] == "eat":
+            aside = aside or (k["aside"] and not k["blocking"])
+            bites.add(k["bite"] if k["fruitVisible"] else "gone")
+        if not seen or seen[-1] != k["phase"]:
+            seen.append(k["phase"])
+        if "eat" in seen and k["phase"] == "glide":
+            break
+        wait(0.05)
+    ok &= check("eat" in seen and aside and {"tangerine", "tangerine-bit1", "tangerine-bit2", "gone"} <= bites,
+                "a tangerine thrown at them waist high: shared, three bites, out of her way meanwhile", (seen, aside, sorted(bites)))
+    # One lying on the floor by them stays (the user: "it stays there, and is pickable").
+    b.eval(f"{S}.loose.make({{ x: {mid + 26}, y: {D9 - 5} }}, true)")
+    wait(1.0)
+    left = js(b, f"{S}.loose.all.some(t => t.resting && t.img.active && Math.abs(t.img.x - {mid + 26}) < 8)")
+    ok &= check(left and ws()["phase"] != "eat", "one lying on the floor by them stays there", (left, ws()["phase"]))
+    b.eval(f"{WZ}.def.v = 0.5")
+    # A load near: out of her way.
+    couple("glide", mid)
+    b.teleport(mid + 40, D9)
+    b.eval(f"{W}.carryBox.take('lunch')")
+    wait(0.3)
+    k = ws()
+    ok &= check(k["aside"] and not k["blocking"], "a load near: out of her way", (k["aside"], k["blocking"]))
+    b.eval(f"{W}.carryBox.drop()")
+    # The cadets: they throw in turns.
+    b.open("?reset&play&at=cadets9&cards=all")
+    wait(0.5)
+    b.eval(f"{S}.safeUntil = 1e12")             # (she stands in their lane: the planes pass her for this check)
+    turns, end = [], now() + 30
+    while now() < end and len(turns) < 3:
+        k = ps()
+        if k["phase"] == "throw" and (not turns or turns[-1] != k["turn"]):
+            turns.append(k["turn"])
+        wait(0.05)
+    ok &= check(turns[:3] in ([0, 1, 0], [1, 0, 1]), "the cadets throw in turns", turns)
+    b.eval(f"{S}.safeUntil = 0")
+    # A plane at her head: tangled in her hair (44); lower: she sits (10f). (Stood in the path of his next plane: near his
+    # door it is at her head, near her door low.)
+    doors = ps()["doors"]
+    for x, want, label in ((doors[0] + 70, "44", "a plane at her head: in her hair (44)"),
+                           (doors[1] - 40, "10f", "a plane lower: she sits (10f)")):
+        b.open("?reset&play&at=cadets9&cards=all")
+        wait(0.6)
+        b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; q.duckUntil = 0; }})({PL})")
+        b.teleport(x, D9)
+        b.tap("left" if x > doors[0] + 100 else "left", 0.03)
+        wait(0.2)
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; (q => {{ q.k = 1e9; }})({PL})")
+        hit = hit_within(5)
+        ok &= check(hit == want, label, hit)
+    # Crawling she is under a high plane.
+    b.open("?reset&play&at=cadets9&cards=all")
+    wait(0.6)
+    b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; q.duckUntil = 0; }})({PL})")
+    b.teleport(doors[0] + 70, D9)
+    b.key("down", True)
+    wait(0.4)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; (q => {{ q.k = 1e9; }})({PL})")
+    hit = hit_within(3.5)
+    b.key("down", False)
+    ok &= check(not hit, "crawling, she is under a high plane", hit)
+    # Her dash by their doors: they duck in, the throws wait.
+    b.open("?reset&play&at=cadets9&cards=all")
+    wait(0.6)
+    b.eval(f"{S}.save.tangerines = 9")
+    b.eval(f"{S}.save.verbs.push('dash')")
+    b.teleport(doors[0] + 120, D9)
+    wait(0.2)
+    b.key("left", True)
+    wait(0.15)
+    b.tap("d")
+    wait(0.3)
+    b.key("left", False)
+    k = ps()
+    ok &= check(k["duck"], "her dash by their doors: they duck in", k["duck"])
+    return ok
+
+
 def scenario_region9__pick(b):
     """His guitar pick (§4 2.1, thing 16; deck 12, the Spinnaker Lounge): not on the amp before the table scene; after it,
     on the amp of the new bandstand corner between the cream armchair and the sofa, resting on its wide edge (the user's),
@@ -10778,15 +10984,17 @@ def scenario_mishaps__stretches(b):
     G = b.eval(f"{W}.people.list.filter(p => p.id.startsWith('haz_gallery')).map(p => [p.who, Math.round(p.x), p.blocking])")
     ok &= check(len(G) == 3 and all(exact_x(150.3) <= x <= exact_x(158.8) for _, x, _ in G) and any(bl for *_, bl in G),
                 "the gallery's three browsers, between its pillars, in her way", G)
-    # Deck 9's second robot runs 30.5 to 50 m, the officer aft of it, 54 to 70.
+    # Deck 9's officers' corridor (item 8, 2026-12-12: the second robot gone, "one robot is enough"): the waltzing couple
+    # 31 to 43 m, the cadets' doors at about 44 and 52 m, the officer's round aft of them, 54 to 70.
     b.teleport(exact_x(40), D9)
     wait(1.0)
-    RB = f"{W}.movers.find(m => m.def?.id === 'haz_robot_9')"
-    span = b.eval(f"[{RB}.x0, {RB}.x1]")
-    # (The officer measuring the corridor since part 11's deck 9, item 7: her line, `haz_officer_9`, 54 to 70 m.)
-    walk = b.eval(f"(q => [q.def.x0, q.def.x1])({W}.movers.find(m => m.def?.id === 'haz_officer_9'))")
-    ok &= check(abs(span[0] - exact_x(30.5)) < 30 and span[1] <= exact_x(50) and walk[0] >= exact_x(54) - 1,
-                "deck 9's robot (30.5 to 50 m) and the officer's round aft of it", (span, walk))
+    lines = b.eval(f"""(m => ({{ robot: !!m.find(q => q.def?.id === 'haz_robot_9'),
+        waltz: (q => q && [q.def.x0, q.def.x1])(m.find(q => q.def?.id === 'haz_waltz_9')),
+        planes: (q => q && q.def.doors)(m.find(q => q.def?.id === 'haz_planes_9')),
+        officer: (q => [q.def.x0, q.def.x1])(m.find(q => q.def?.id === 'haz_officer_9')) }}))({W}.movers)""")
+    ok &= check(not lines["robot"] and lines["waltz"] == [exact_x(31), exact_x(43)] and lines["planes"] == [exact_x(44), exact_x(52)]
+                and lines["officer"][0] >= exact_x(54) - 1,
+                "deck 9's corridor: no robot, the couple (31 to 43 m), the cadets (44, 52 m), the officer aft of them", lines)
     # (A hop clears a ball: held still in its lane's middle, she runs at the blue one and jumps 40 px short of it.)
     b.open("?play&reset&at=gym")
     GB2 = f"{W}.movers.find(m => m.def?.id === 'haz_gymball_2')"

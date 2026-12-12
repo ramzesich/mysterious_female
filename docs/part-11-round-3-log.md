@@ -3344,6 +3344,29 @@ Next: (7), the officer's round, 54 to 70 m.
       to 9 her head from frame 11. **"Now, the plane can only get tangled in Bumbusik's hair when it strikes her at her
       head level. Anything lower just sit her down"** (the bounce, 10f). **"Yes."** About 98 generations for item 8's art.
       Next free letter UO.
+  - **Built (2026-12-12, not approved yet; committed as work in progress)**: the robot out of `ROBOTS` (its lane, 30.5 to
+    50 m, kept clear of the corridor's carts and pictures by `clear` on `haz_planes_9`: without it a towel trolley and two
+    pictures came back, one trolley where her planes land); `haz_waltz_9` (31 to 43 m, 0.5 m/s, `src/world/waltz.js`
+    `Waltz`, `WALTZ`: a whole number of turns a leg, the dip at each end, its heights a profile, her middle against it; the
+    catch box 28 to 62 px up, 22 px either side: her level throw meets them at 30 to 33 px, his belt is at 32);
+    `haz_planes_9` (the cabin doors nearest 44 and 52 m, `src/world/planes.js` `PaperPlanes`, `PLANES`; her gag 44,
+    `planeHead`, a plane lower `plane`, 10f; the plane `assets/ship/paper-plane.png`, drawn only while she is on deck 9);
+    the people's `waltz`, `cadet_m`, `cadet_f` (`own_colours`; `export.py` in each raw folder); her clip `plane-hair` in her
+    sheet, the plane's own colours kept by `OWN_PX` in tools/build_sprites.py (on the palette its white went pale green);
+    start places `waltz9` (29.8 m, by the captain's door: aft of the couple is the planes' lane) and `cadets9` (48 m);
+    test `region9.p` (15 checks, all pass), `mishaps.stretches`' robot check now the couple's and the cadets' lines (not
+    run). Recordings `r8_play.py` (`r8-play-*.gif`).
+  - **The user's play (2026-12-12), two findings, to do next session:**
+    1. **The couple:** "the spinning gag doesn't work visually. I think she has to be pulled in and then spilled. That
+       would work both from a jump and when running in." A new gag of hers with the couple to design (she is pulled into
+       their dance and spun out, "spilled"): its look and art to settle with the user first (questions one at a time),
+       from her own character where she is drawn alone, or one clip of the three together (people with a thing are made
+       together); then the scenario (now `waltz: () => '9a'`).
+    2. **The cadets:** "why is [she] washed and he isn't?" Found: anyone in a doorway (`p.door`, the people's `doorway`
+       cut) is in full colour (src/highlight.js `inHerWay`: "anyone in a doorway (the room's dark's)"); his picture is cut
+       to his doorway, hers is not (she leans out over the jamb), so she is washed as a figure out of her way. To offer:
+       both in full colour (as people in a doorway) or both washed (as out of her way), the user's choice.
+    Next free letter UO.
 
 ## Deck 10 (the Refinement session)
 
