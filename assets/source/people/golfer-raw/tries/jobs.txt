@@ -1,0 +1,26 @@
+# Item 6 on deck 9 (the midship stairs' lobby, 102-110 m): the golfer in place of the deck-plan man (the user, 2026-12-12)
+# OU classic golfer; OY slips on the ball (hit 1); PB in her lane; PD dash: startled, putter juggled;
+# PH a tangerine: he putts it, she can slip on it rolling, it rests for her; PK fetches the one ball. Him 103.4 m facing aft, cup 105.8 m.
+A  e8b579d1-ad54-4f2e-bfdc-39b97db75a43  pro 64 side, style 3ed991ae (the drill officer), pink polo, red-and-yellow checks, tweed cap (10 gen)
+B  00b11dcd-3fcf-4da4-8bd1-02b208f4ca9f  pro 64 side, style 3ed991ae, moustache, yellow polo, green-and-navy tartan, tartan cap (10 gen)
+PO = B chosen (the user, 2026-12-12). pad/: his views on 96 x 80 at (16, 16), feet on row 77; west differs from east mirrored by 402 px (the game flips east)
+putt1 pixminimax 12 pinned to stand e863e887-2490-4867-9277-fb61e7478c1d seed 11 (1); putt2 9d207bd3-b1a8-44de-ad7b-9c15221c4e24 seed 12 (1)
+juggle1 pixminimax 12 pinned to stand 843bdf0e-10e5-4300-ad4e-0e6933760fdd seed 21 (1); juggle2 ccdbdc31-9ba5-4a07-9f76-10321119a25f seed 22 (1)
+carry pose edit_image_pro_flash 8f8de6b0-bac7-4ecf-b986-e1d0a337101a seed 1 (5)
+(putt1/2 turn him toward us in frames 2-4: not used; juggle1/2 both read)
+The user, 2026-12-12: "Move him 1px down on all of his views" (set where he is placed, every view and clip)
+putt3 pixminimax 12 pinned, "strict side profile" cd05ed35-9ff8-433a-9c6f-af1a418c5d56 seed 13 (1); putt4 e51ccd8d-29b5-476a-b91b-d340e0dacdfd seed 14 (1)
+walk1 pixminimax 8 pinned to carry-pose1 7768f5af-c9e9-4855-b516-06972699a241 seed 31 (1); walk2 cf37eea2-f7f7-4b51-920f-c8242dfba1be seed 32 (1)
+pick1 pixminimax 12 pinned to carry-pose1 11b2c344-23e7-4af5-bff2-c5e7ab7ea357 seed 41 (1); pick2 cf8df8ef-eb9f-4569-a8d4-d6a450bc6a6f seed 42 (1)
+(walk1/2 lose the putter in frames 1-3: not used)
+walk3 pixminimax 8 pinned to carry-pose1, putter held every frame ddea6caf-2849-463b-8115-50c73a533c26 seed 33 (1); walk4 268e41f2-cf23-429d-8fb5-6ff1380e57c1 seed 34 (1)
+(walk3/4 too lose the putter in frame 2 (1 and 3 have it upright by the leg): walk3 taken, frame 2 mended by rule, mend_walk.py -> raw/walk3-mend/)
+trans1 pixminimax 4 address -> carry-pose1 271b4e7b-0a5c-4237-9232-88c951ca5633 seed 51 (1); trans2 1659299d-375f-41bc-9a06-9869d23fe533 seed 52 (1)
+cup1 create_image_pro_flash 16x16 f62a57da-12d9-4091-88a7-72ec5af6a2b1 seed 1 (5); cup2 24x24 37ec47c0-9152-4c08-ad18-2ec12aa6d4a9 seed 2 (5)
+(trans1 taken: trans2 loses the putter in frame 1)
+(cup.png, cup2 cut by rows, 'looks terrible and squashed' (the user): dropped)
+cup3 24x24 styled on cup2, 'tiny' 0e2629f7-d8e3-4f5b-a0c9-b22a56c6842f seed 3 (5); cup4 a018845e-9cfe-4d35-bd1f-2ea9c5b4e16d seed 4 (5); cup5 16x16 513211c1-8468-429e-a0a2-bbe17b87a889 seed 5 (5)
+cup4 taken (17 x 13, unsquashed); ball.py: the ball by rule, 6 px; clean_putt.py: putt4's stray blob (frame 6) out -> raw/putt4-clean/; the putt played as 0, 1, 1, 6-12 (frames 2-5 turn him toward us)
+Generations for item 6 so far: 20 characters + 5 carry pose + 12 clips + 25 cups = 62
+ball: PP, 7 px round (the user, over PQ 8 px); the 6 px one 'not round'
+the cup 1 px lower than the floor line (the user, 2026-12-12: 'Move the cup 1px down')

@@ -9,6 +9,8 @@
 const PICK = {
     chips: () => '1',
     popcorn: () => '1',
+    // (Deck 9's golfer's ball, or a tangerine he putts, rolling under her foot: OY, the user, 2026-12-12.)
+    golfball: () => '1',
     lead: () => '2',
     trays: () => '3',
     // A paper (the user, 2026-11-16): at her front, sliding at her or lying where she steps, her

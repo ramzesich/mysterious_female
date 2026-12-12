@@ -9434,3 +9434,31 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   size) and drew the second part's frames as nothing, the scooter granny invisible with every scenario green: `boot` now
   checks each part's size and the last frame's part.
 - Tests: `boot`, `highlight`, `region1`, `region4`, `region5`, `mishaps` pass (40 scenarios); the rest not run.
+
+## 2026-12-12: deck 9's item 6, the golfer in place of the man with the deck plan (part 11, the third round)
+
+- **The user:** "Let's think what we can place there instead of him. Something more unique and interesting." Of five offered,
+  "Your pick": a passenger practising his putt in the midship stairs' lobby (102 to 110 m). Settled one at a time (the
+  round's log, (6)): OU the classic golfer, OY his rolling ball her slip, PB in her lane, PD his juggle at her dash, PH a
+  tangerine he putts (she can slip on it rolling, it stays for her, he stays in her way), him at 103.4 m facing aft and his
+  cup at 105.8 m (the stairs' spot clear), PK his one ball fetched, PO his look; then PP the ball 7 px, PU his wash 12%.
+- **His art** (`assets/source/people/golfer-raw/`, its README; 62 generations): two pro characters in the drill officer's
+  style; PixMiniMax clips pinned to his stand or to an edit carrying the putter. Self-review fixed before showing: the
+  putt's turned frames left out, a stray blob taken out, the walk's lost putter drawn back by rule, the cup generated at
+  its size, the ball drawn round; the user's: 1 px lower, the cup 1 px lower, the ball's entry into the cup (the cup in two
+  layers, its mouth under the ball, its body over it).
+- **Built:** `haz_golfer_9` (`QUEUES`, `stand`, `bounce`, `dy` -1, `wash` 0.12), `src/world/golfer.js` (`Golfer`: one clock
+  for his round; the ball and the tangerine's rolls and her slip on them, `golfball` scenario 1 in `MISHAPS` and
+  `src/world/mishaps.js`; the cry turns him only with a load; his juggle at her dash), `GOLFER` in `src/config.js`; the
+  cast's `golfer` (`BY_HAND`; `("golfer", "juggle")` off the floor); `assets/ship/golf/` (BootScene's `golf-ball`,
+  `golf-cup-mouth`, `golf-cup-body`); start place `golfer9` (107.0 m, him on the screen; walked as given on 8003). The man
+  with the deck plan (`amb_planman`) is out of the data; his three pictures stay in the people's sheet.
+- **In play** (the user): a tangerine thrown at him hung where it reached him in the air: it drops now. "Why is collecting both
+  the ball and the tangerine? Why is tangerine hovering above the ground level?": it lies on his row now, and "He could putt
+  the ball and the tangerine one after the other, no need to bend": it drops at his putter's head beside his ball, the ball
+  putted first, then it. "His wash is too strong": 12% (PU).
+- **The checks:** a hop from aft clears him 44 to 76 px short (the usual); from forward the shut glass doors at 102 m leave 1.4
+  m: a hop clears him only right after them (40 to 59 px short), walking on she bounces; left as it is (said to the user).
+  No load route crosses the lobby; he turns his back to one within 62 px.
+- **"Approved."** Tests: `region4.golfer` (new), `region4`, `boot`, `atrium`; the rest not run. Next free letter PW. Next:
+  (7) the officer's round on deck 9, 54 to 70 m.

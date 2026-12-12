@@ -828,6 +828,7 @@ export const MISHAPS = {
     techroll: {},           // deck 6's cafe technician rolling in his chair (83)
     railgull: {},           // the gulls on the balcony rails
     funnelgull: {},         // the funnel's gulls, on the stairway
+    golfball: {},           // deck 9's golfer's ball, or a tangerine he putts, rolling
     crossgull: {},          // the gulls across her glide to the bow
     dnd: {},                // a "Do Not Disturb" door
     balcony: {},            // the occupied balcony
@@ -1451,6 +1452,15 @@ export const CAPEKID = { spinFps: 12, holdMs: 900, giggleAt: 9, againMs: 1500 };
 // Deck 9's holiday granny on her scooter in the atrium's gallery (row 73, the user, 2026-12-12; src/world/scooter.js): her brake
 // at her dash, its frames a second (its last frame her drive's stand); not again for this long after.
 export const SCOOTER = { brakeFps: 10, againMs: 1500 };
+// Deck 9's golfer (src/world/golfer.js; part 11's deck 9, item 6, the user, 2026-12-12): ms at address before each putt,
+// the clip's frame his putter meets the ball (`hit`), the ball's roll into the cup (ms),
+// a beat watching it in; the ball's left edge at his putter's head (px ahead of him), the cup's band (its mouth's width, px:
+// assets/ship/golf/cup.json), where he stands to pick it out (px from the cup's mouth), the pick's frame his hand has it
+// (`take`), the frame back down that lets it go (`drop`), his walk's planted foot (px a frame); a tangerine's reach at his
+// feet (px ahead of him, half its width), its roll (ms, px: it rolls badly, short of the cup), its drop off him to the floor
+// (px/s², landing at his putter's head beside his ball); after a juggle, none for a while.
+export const GOLFER = { address: 1600, hit: 3, roll: 1300, watch: 400, ballAt: 24, band: 5, fetch: -10, take: 6, drop: 2, slide: 3,
+                        reachX: 14, reachW: 22, fruitRoll: 1100, fruitGoes: 60, fall: 900, againMs: 1500 };
 
 // A thing at a cabin door taken in by a hand that pulls it (the user's NH, 2026-12-11; src/world/world.js `handPulls`):
 // where she stands to give a delivery (px aft of the door's middle), the frame's inner edge and the leaf's edge (px forward

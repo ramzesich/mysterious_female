@@ -35,6 +35,8 @@ OFF_THE_FLOOR = {"run", "jump", "shriek", "bounce", "step", "steps", "lunge", "k
                  ("sleepwalker", "doze"), ("sleepwalker", "home"), ("vrgirl", "win"),
                  "dance", "clap", "cheer", "bolt", "fleeing",
                  ("rival", "swat"), ("rival", "swing"),
+                 # (The golfer's juggle at her dash: his startled hop, its height kept.)
+                 ("golfer", "juggle"),
                  # (The dog's owner with the dog running round her legs: her feet stay where she
                  # stands; the dog's paw a px lower in one frame is not the floor.)
                  ("dogowner", "wind"), ("dogowner", "unwind"),

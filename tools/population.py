@@ -636,7 +636,7 @@ PEOPLE = {
                       bubble=("camera", None, "flag:photo", 3)),
     "npc_groom": dict(at=(9, 135.75), who="groom", face=-1, idle="idle", until="flag:photo"),
     "amb_bedmaker": dict(at=("makeup10", 166), who="bedmaker", face=1, idle="make"),
-    "amb_planman": dict(at=(9, 104.7), who="planman", face=-1, layer="back"),
+    # (The man with the deck plan who stood at 104.7 m is gone: the golfer, `haz_golfer_9`, has the lobby; the user, 2026-12-12.)
     "amb_domeman": dict(at=(10, 86.6), who="domeman", face=1, idle="idle", layer="back"),
     "riv_laundry": dict(at=("laundry", 124), who="rival_towel", face=1, after="region:4", until="region:6"),
     # Region 5 (deck 8 forward, "calm, hers"): the birthday girl at the door with the balloons.
@@ -1643,6 +1643,13 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # end and flipped round (no turning clip); run into, she bounces her (10f), a hop clears her; OK her dash: a brake
           # with a jolt, her hat held down; OP a tangerine: she stops and eats it on her scooter. src/world/scooter.js.
           "haz_scooter_9": (9, 83.0, 89.5, 0.6, ["scooter"], {"pair": 24, "hold": 800, "bounce": True, "dy": -1, "scooter": True}),
+          # Part 11's deck 9, item 6 (the user, 2026-12-12: in place of the deck-plan man, "something more unique and
+          # interesting"; OU, PO): the golfer in the midship stairs' lobby, at 103.4 m facing aft (1.4 m from the glass doors),
+          # putting into a paper cup on its side at 105.8 m (the line's aft end), the stairs' spot (106.7 m) clear; PK his one
+          # ball fetched, his walk 0.62 m/s; PB in her way (10f), OY the ball rolling her slip (1), PD her dash his juggle, PH a
+          # tangerine putted after his ball, short of the cup, and left for her. 1 px lower than his sheet ("Move him 1px down");
+          # out of her way washed 12%, not the lobby's 35% (PU: "His wash is too strong"). src/world/golfer.js.
+          "haz_golfer_9": (9, 103.4, 105.8, 0.62, ["golfer"], {"stand": True, "bounce": True, "dy": -1, "golfer": True, "wash": 0.12}),
           # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the couple who stood at the forward plaque wall walk the aft
           # one (tools/build_ship_map.py: its plaque columns at 97.75 + 0.68 n), each a half of it, he the aft two columns,
           # she the forward two, at 0.3 m/s, standing 3 s at each plaque with their back to us, out of her way; walking,

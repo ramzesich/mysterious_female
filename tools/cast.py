@@ -482,4 +482,7 @@ CAST = {
     # `walk` her drive (only the wheels move); `brake` her answer to her dash (src/world/scooter.js). Her west is her east
     # mirrored; at her lap's ends she flips round (no turning clip: the user, "The turn doesn't look good").
     "scooter": ("", {"walk": 8, "bite": 6, "brake": 10}, {"scale": 0.9, "canvas": True}),
+    # Item 6 on deck 9, the golfer in the midship stairs' lobby (the user, 2026-12-12: OU, PO; assets/source/people/golfer-raw/):
+    # his putt, up to carrying the putter (`up`, backwards to address), his walk, his bend for the ball, his dash's juggle.
+    "golfer": ("", {"walk": 10, "putt": 10, "up": 8, "pick": 10, "juggle": 10}, {}),
 }

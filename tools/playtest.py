@@ -6067,6 +6067,174 @@ def scenario_region4__scooter(b):
     b.eval(f"{K}.waitUntil = 0")
     return ok
 
+def scenario_region4__golfer(b):
+    """Deck 9's golfer in the midship stairs' lobby (part 11's deck 9, item 6, the user, 2026-12-12; src/world/golfer.js): his
+    round (the putt, the ball into the cup at 105.8 m, his walk to it, the ball picked out, back, the ball at his feet again);
+    run into, he bounces her (10f); a hop clears him; the ball rolling under her foot, her slip (1); her dash through him, his
+    juggle; a load near, his back to her and out of her way; a tangerine reaching him at his spot (thrown from either side,
+    in the air too): it drops at his putter's head beside his ball; he putts his ball, then the tangerine, never bending for
+    it (the user: "He could putt the ball and the tangerine one after the other"); it rolls short of the cup and lies
+    there, hers to pick up, he in her way the whole time; then he fetches his ball."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    K = f"{W}.movers.find(m => m.def?.id === 'haz_golfer_9')"
+    D9 = floor_y(9)
+    st = lambda: b.eval(f"{K}.state()")
+    # (Held at address at his spot; the run-ups from his aft side: the glass doors at 102 m are 1.4 m forward of him.)
+    freeze = lambda: b.eval(f"(q => {{ q.phase = 'address'; q.k = -1e9; q.ballState = 'rest'; delete q.jug; q.criedUntil = 0;"
+                            f" const p = q.people[0]; p.x = q.home; p.dir = 1; }})({K})")
+    b.open("?reset&play&at=golfer9")
+    wait(0.6)
+    ok = check(js(b, f"(q => !!q && q.def.x0 === {round(exact_x(103.4))} && q.def.x1 === {round(exact_x(105.8))})({K})"),
+               "his line: at 103.4 m, his cup at 105.8 m", js(b, f"(q => q && [q.def.x0, q.def.x1])({K})"))
+    # His round, she standing aft of the stairs' spot.
+    seen, end = [], now() + 16
+    while now() < end:
+        k = st()
+        if not seen or seen[-1] != (k["phase"], k["ball"]):
+            seen.append((k["phase"], k["ball"]))
+        if len(seen) > 4 and seen[-1] == ("address", "rest"):
+            break
+        wait(0.1)
+    want = [("putt", "rolling"), ("watch", "in"), ("walkOut", "in"), ("pick", "held"), ("walkBack", "held"), ("address", "rest")]
+    ok &= check(all(w in seen for w in want), "his round: putted in, walked to the cup, picked out, back, the ball at his feet", seen)
+    # Run into: he bounces her (10f).
+    freeze()
+    x = st()["x"]
+    b.teleport(x + 90, D9)
+    wait(0.4)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+    b.key("left", True)
+    hit, end = None, now() + 3
+    while now() < end and not hit:
+        wait(1 / 30)
+        hit = js(b, f"{S}.lastMishap?.id ?? null")
+    b.key("left", False)
+    ok &= check(hit == "10f", "run into him: he bounces her (10f)", hit)
+    # A hop over him.
+    b.wait_for(f"{S}.mode === 'play'", timeout=15)
+    wait(2.0)
+    freeze()
+    b.teleport(x - 75, D9)
+    wait(0.4)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+    b.key("right", True)
+    hold_until(b, "right", lambda q: q["x"] > x - 50, timeout=2)
+    b.key("right", True)
+    b.key("space", True)
+    wait(0.3)
+    b.key("space", False)
+    wait(0.5)
+    b.key("right", False)
+    s = her(b)
+    ok &= check(s["x"] > x + 10 and s["mode"] == "play" and not b.eval(f"{S}.lastMishap"), "a hop clears him", (s["x"] - x, s["mode"]))
+    # His ball rolling under her foot: her slip (1).
+    freeze()
+    cup = st()["cupX"]
+    b.teleport(cup + 30, D9)
+    wait(0.4)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; {S}.player.setFlipX(true)")
+    b.eval(f"(q => {{ q.phase = 'putt'; q.k = 0; q.struck = false; }})({K})")
+    ok &= check(wait_js(b, f"{K}.state().ball === 'rolling'", 3), "putted: the ball rolls", st())
+    b.key("left", True)
+    hit, end = None, now() + 3
+    while now() < end and not hit:
+        wait(1 / 30)
+        hit = js(b, f"{S}.lastMishap?.id ?? null")
+    b.key("left", False)
+    ok &= check(hit == "1", "running onto his rolling ball: her slip (1)", hit)
+    b.wait_for(f"{S}.mode === 'play'", timeout=15)
+    wait(2.0)
+    # Her dash: through him, his juggle.
+    freeze()
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 5; {S}.lastMishap = null; {S}.safeUntil = 0")
+    b.teleport(x + 110, D9)
+    wait(0.4)
+    b.key("left", True)
+    juggled, tapped, end = False, False, now() + 3
+    while now() < end:
+        wait(1 / 30)
+        s = her(b)
+        if not tapped and s["x"] - x < 70:
+            b.tap("d")
+            tapped = True
+        juggled = juggled or st()["juggling"]
+        if s["x"] < x - 30:
+            break
+    b.key("left", False)
+    s = her(b)
+    ok &= check(tapped and juggled and s["x"] < x and not b.eval(f"{S}.lastMishap"), "her dash: through him, and he juggles his putter",
+                (tapped, juggled, s["x"] - x))
+    ok &= check(wait_js(b, f"!{K}.state().juggling", 3), "his juggle played through, then on", st())
+    # A load near: his back to her, out of her way.
+    freeze()
+    b.teleport(x + 50, D9)
+    wait(0.3)
+    b.eval(f"{W}.carryBox.take('lunch')")
+    wait(0.3)
+    k = st()
+    ok &= check(k["aside"] and not k["blocking"], "a load within 62 px: his back to her, out of her way", k)
+    b.eval(f"{W}.carryBox.drop()")
+    wait(0.5)
+    # A tangerine thrown to his feet: he bends for it, sets it down, putts it short of the cup; it lies there, hers.
+    freeze()
+    b.teleport(x - 45, D9)
+    wait(0.4)
+    b.eval(f"{S}.save.tangerines = 3; {S}.player.setFlipX(false)")
+    b.tap("f")
+    ok &= check(wait_js(b, f"{K}.state().fruit !== null", 5), "a tangerine thrown to him: his", st())
+    b.eval(f"{K}.k = 0")             # (his round on again from address)
+    states, phases, blocked, order, end = [], set(), True, [], now() + 14
+    while now() < end:
+        k = st()
+        if k["fruit"] and (not states or states[-1] != k["fruit"]):
+            states.append(k["fruit"])
+        if k["fruit"]:
+            phases.add(k["phase"])
+        if k["ball"] == "rolling" and "ball" not in order:
+            order.append("ball")
+        if k["fruit"] == "rolling" and "fruit" not in order:
+            order.append("fruit")
+        blocked &= k["blocking"]
+        if k["fruit"] is None and states:
+            break
+        wait(0.05)
+    lying = js(b, f"{S}.loose.all.filter(t => t.resting && t.route === 'inside' && Math.abs(t.img.y - {D9}) < 12).map(t => Math.round(t.img.x))")
+    ok &= check([q for q in states if q != "falling"][:2] == ["lying", "rolling"] and order == ["ball", "fruit"] and blocked
+                and "pick" not in phases, "it lies at his putter's head; he putts his ball, then it, never bending; in her way throughout",
+                (states, order, sorted(phases), blocked))
+    ok &= check(any(x + 24 < t < st()["cupX"] for t in lying), "it lies short of his cup, loose", (lying, st()["cupX"]))
+    # Thrown from aft, at him in the air (the user's screenshot, 2026-12-12: it hung in the air where it reached him): down
+    # to the floor first.
+    freeze()
+    b.teleport(x + 100, D9)          # (aft of where it will roll to: in its way she would slip on it, as she should)
+    wait(0.4)
+    b.eval(f"{S}.save.tangerines = 3; {S}.player.setFlipX(true)")
+    b.tap("f")
+    ok &= check(wait_js(b, f"{K}.state().fruit !== null", 5), "thrown at him from aft: his", st())
+    b.eval(f"{K}.k = 0")
+    ys, end = [], now() + 8
+    while now() < end and st()["fruit"] in ("falling", "lying"):
+        ys.append(js(b, f"{K}.fruit?.img.y"))
+        wait(1 / 30)
+    ok &= check(bool(ys) and abs(ys[-1] - js(b, f"{K}.fruitY()")) < 1.5 and st()["fruit"] == "rolling",
+                "it dropped to his putter's head before he putted it", (ys[:3], ys[-3:], st()["fruit"]))
+    b.wait_for(f"{K}.state().fruit === null", timeout=12)
+    lying = js(b, f"{S}.loose.all.filter(t => t.resting && t.route === 'inside' && Math.abs(t.img.y - {D9}) < 12).map(t => Math.round(t.img.x))")
+    freeze()                        # (held at his spot while she walks over it: on his way to the cup he would bounce her)
+    n = b.eval(f"{S}.save.tangerines")
+    t = min(t for t in lying if t > x + 24)
+    b.teleport(t + 40, D9)
+    wait(0.3)
+    hold_until(b, "left", lambda q: q["x"] < t - 4, timeout=3)
+    ok &= check(b.eval(f"{S}.save.tangerines") == n + len([q for q in lying if q > t - 4]), "hers again: walked over, picked up",
+                (n, b.eval(f"{S}.save.tangerines"), lying, her(b), js(b, f"{S}.lastMishap?.id ?? null")))
+    b.teleport(x + 200, D9)
+    wait(0.3)
+    b.eval(f"(q => {{ q.phase = 'watch'; q.k = 0; q.ballState = 'in'; }})({K})")
+    ok &= check(wait_js(b, f"{K}.state().phase === 'address' && {K}.state().ball === 'rest'", 15), "then his ball fetched, back at his feet", st())
+    return ok
+
 def scenario_region4__wind(b):
     """The shaft's fan, its gusts and its four spiders (the user, 2026-12-07; src/world/shaftwind.js): the fan slow in the calm and
     fast in the gust; in the gust she is slid back, unless she had stopped at a joint and holds no way; the spiders up from the tell

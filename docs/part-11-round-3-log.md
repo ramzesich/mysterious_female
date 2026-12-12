@@ -3182,6 +3182,33 @@ her hand. Set again by eye on a grid of the sheet's own cells (`scooter-raw/hand
 fingers, every state checked in the game both ways (`r73_eat_frames.py`, `r73-eat-frames-aft.png`, `-fwd.png`).
 **"Approved."** Next free letter OU.
 
+**(6) The man with the deck plan, 104.7 m: replaced by the golfer (2026-12-12, approved).** Explained (he stood in the
+midship stairs' lobby, 102 to 110 m, under the flight to deck 10, in the background; the plan had him through the six
+checks): the user, **"Let's think what we can place there instead of him. Something more unique and interesting."** Five
+offered (a putting passenger, a slinky down the stairs, a tour group out of the lift, a crewman with a floor buffer, keep
+him); **"Your pick"**: the putting passenger. Settled one at a time: **OU** the classic golfer (OV, OW, OX offered); **OY**
+she slips on his rolling ball (hit 1; OZ, PA offered); **PB** in her lane (PC offered); **PD** her dash, startled, his
+putter up, fumbled, caught (PE, PF offered); **PH** a tangerine he putts: "She can slip on the rolling tangerine. The
+tangerine stays there for her to pick up (not when rolling). This doesn't make him passable" (PG, PJ offered); him at
+103.4 m facing aft, his cup at 105.8 m, the stairs' spot (106.7 m) clear ("Yes"); **PK** he fetches his one ball (PL, PM
+offered). Two pro characters in the drill officer's style: **PO**, B (yellow polo, tartan cap and trousers, a white
+moustache; PN offered). **"Move him 1px down on all of his views."** His clips (`assets/source/people/golfer-raw/`,
+`tries/jobs.txt`): the putt (four tries all turned him toward us in the backswing: played without those frames, 0, 1, 1,
+6-12; a stray dark blob taken out of frame 6), up to carrying the putter, the walk (every try dropped the putter in a frame
+or two: frame 2 drawn back by rule, `mend_walk.py`), the bend for the ball, the juggle. The cup: a cut-down try **"looks
+terrible and squashed"**, generated again at its size (cup4, 17 x 13); **"Why is the ball not round?"**: drawn as a stepped
+circle, **PP** 7 px (PQ 8 px offered); **"Move the cup 1px down"**; **"Show me the moment the ball is entering the cup"**:
+it slid behind the cup, so the cup is two layers (its mouth under the ball, its body over it) and the ball keeps speed
+into the mouth. **"Approved"** (the preview). Built (`haz_golfer_9`, `src/world/golfer.js`, `GOLFER`, `golfball` in
+`MISHAPS`, `golfer9` at 107.0 m). In play, a tangerine thrown at him **hung in the air** where it reached him: it drops
+now; then **"Why is collecting both the ball and the tangerine? Why is tangerine hovering above the ground level?"**: the
+tangerine 1 px lower, on his row, and **"He could putt the ball and the tangerine one after the other, no need to bend and
+take it into his hands"**: it drops at his putter's head beside his ball; ball first, then it, then he fetches his ball.
+**"His wash is too strong (when he has one)"**: 12% out of her way (**PU**; PT 20%, PV 6% offered), not the lobby's 35%.
+Found by the checks and left as they are: the glass doors at 102 m are shut (E) and 1.4 m forward of him: from them a hop
+clears him only taken 40 to 59 px short, walking on she bounces. **"Approved."** 62 generations. Next free letter PW.
+Next: (7), the officer's round, 54 to 70 m.
+
 ## Deck 10 (the Refinement session)
 
 **Begun 2026-12-12**, by the decks-in-turn rule above (the user: "Let's start working on deck 10. Collect everything that

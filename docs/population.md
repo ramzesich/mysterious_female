@@ -270,6 +270,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 |---|---|---|---|---|---|
 | `haz_chips` (the slots' spills) | 7 | 1 | none: her slide, then the built fall (sit) | `slip` | `region3` |
 | `haz_popcorn` (the man with the tub's spills, 2026-11-27; on the Stardust balcony since 2026-12-05) | 7 | 1 | none: her slide, then the built fall (sit) | `popcornRustle`, `popcornSpill`, `slip` | `mishaps.popcorn` |
+| Deck 9's golfer's ball, or a tangerine he putts, rolling (`haz_golfer_9`, `golfball`, 2026-12-12) | 9 | 1 | none: her slide, then the built fall (sit) | `slip`, `knock`, `plop` | `region4.golfer` |
 | The dog's lead (`haz_dog_4`) | 4 | 2 | the built fall, then the dog's lick | `bark` | `deck4` |
 | Room-service trays (`haz_trays_*`; the Seven Seas' `haz_trays_5a` to `5c` until the lunch, §7f) | 5, 8, 10 | 3 | her ride on a tray | `crash` | `region6`, `region7`, `mishaps.things`, `mishaps.stretches` |
 | The papers (`haz_papers_5`, `5b`) | 5 | 4a, 4b | her leg up behind (belly) / in front (bottom) | `paperSlide` | `deck4`, `pocket` |
@@ -687,6 +688,14 @@ the corridor at 118, not here. 83-89.5 `haz_scooter_9`, the holiday granny on he
 built 2026-12-12): to and fro along the gallery at 0.6 m/s, clear of the glass lifts (the forward one's door at 91.2 m),
 0.8 s at each end and flipped round (no turning clip); run into she bounces her (10f), a hop clears her; her dash: through
 her, she brakes with a jolt and holds her hat down; a tangerine she eats on her scooter (`src/world/scooter.js`).
+103.4-105.8 `haz_golfer_9`, the golfer in the midship stairs' lobby (part 11's deck 9, item 6, built 2026-12-12, in place of
+the man with the deck plan who stood at 104.7 m): at 103.4 m facing aft, putting into a paper cup on its side at 105.8 m
+(the stairs' spot, 106.7 m, clear); his round: the putt, the ball into the cup, up to carrying the putter, his walk to the
+cup, the ball picked out, back, the ball at his feet again (about 11 s); in her way (10f), a hop clears him; his ball
+rolling is her slip (1, `golfball`); her dash, his putter juggled; a load near or "Excuse me!", his back to her; a
+tangerine reaching him drops at his putter's head beside his ball, he putts the ball, then it, short of the cup, where it
+lies for her (her slip while it rolls); out of her way washed 12% (`src/world/golfer.js`, `?at=golfer9`). The glass doors
+at 102 m are 1.4 m forward of him.
 
 **The midships corridor 110-194 (region 4), "housekeeping hour": the designed gauntlet.**
 
