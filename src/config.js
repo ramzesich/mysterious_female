@@ -819,6 +819,7 @@ export const MISHAPS = {
     sprinkler: { mark: 'wet' },
     steam: { mark: 'steam' },   // the sauna's steam
     towels: {},             // the towel stack
+    bedsheet: {},           // deck 10's bedmaker's sheet, falling on her (src/world/bedsheet.js)
     flare: { mark: 'soot' },    // Teppanyaki's flares
     sparks: {},             // deck 4's electrician's power board, its discharge (46)
     lampsparks: {},         // the Stardust balcony's stage tech's lamp, its discharge (row 93)
@@ -984,6 +985,9 @@ export const MISHAP_SCENES = {
     '41b': { word: 'bumped', react: 'stumble', down: 'belly', gag: 'lightShoved' },
     // A spider in the shaft (src/world/shaftwind.js; the user, 2026-12-07): in her hair, she tears at it.
     '42': { word: 'vacuum', react: 'hit', gag: 'spider' },
+    // Deck 10's bedmaker's sheet (10F, the Refinement session, 2026-12-12): under it as it starts to fall, it drapes over her
+    // and she staggers about as a ghost, dragging it out of the bedmaker's hands, then her checkpoint (`Bedsheet`'s ride).
+    '43': { word: 'buried', react: 'reel', gag: 'bedsheet' },
     // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
     // head. (Its vending machine's cans are the slip, 1.)
     '38': { word: 'bonked', react: 'reel', down: 'sit', gag: 'drone' },
@@ -1124,6 +1128,9 @@ export const GAGS = {
     coffeeBurn: { holdMs: 500 },
     // A spider in her hair (42; src/world/shaftwind.js, `SHAFT.wind`).
     spider: { holdMs: 0 },
+    // (Deck 10's sheet, 43: the ghost's last frame held this long before her checkpoint; the user: "Make her respawn at the end
+    // of the sheet-wearing phase".)
+    bedsheet: { holdMs: 600 },
     towels: { holdMs: 1400, sounds: { 'towels-bury': { 6: 'towelFlump' }, ...onClips(['towels-run0', 'towels-run2', 'towels-run4', 'towels-run6'], { 7: 'towelFlump' }) } },
     // Step 4a's first gags, each the thing's own clip with her (`gags` sheet, tools/build_gags.py),
     // played by the thing (`thingGag`). The door (13a): slammed flat on the wall, she slides down. The
@@ -1451,6 +1458,18 @@ export const CAPEKID = { spinFps: 12, holdMs: 900, giggleAt: 9, againMs: 1500 };
 // Deck 9's holiday granny on her scooter in the atrium's gallery (row 73, the user, 2026-12-12; src/world/scooter.js): her brake
 // at her dash, its frames a second (its last frame her drive's stand); not again for this long after.
 export const SCOOTER = { brakeFps: 10, againMs: 1500 };
+
+// Deck 10's bedmaker shaking out a sheet in her doorway (10F; src/world/bedsheet.js, the art's README in
+// assets/source/people/bedmaker-raw/sheet/): her loop's pace (ms a frame, as approved), the frame of the fling (its sound)
+// and the one the catch is tested on (the sheet starting to fall); where she is caught, px from the doorway's middle (the
+// sheet's tip as it falls, to 1 m short of the doorway) and how high her feet may be; how near a load or her dash makes
+// her gather it in, and at what pace (times the loop's); the bundle let go of that long after; the startle and her toss;
+// her ease to the nearest place, the drape's and the ghost's pace (as approved).
+export const BEDSHEET = { frameMs: 120, flingFrame: 3, catchFrame: 12, catchFrom: -142, catchTo: -48, catchHigh: 70,
+    loadNear: 290, dashNear: 400, gatherPace: 2, dashPace: 4, releaseMs: 600, startleAt: 40, startleMs: 80, tossMs: 1200,
+    easeMs: 120, drapeMs: 90, gagMs: 110,
+    washMs: 220,            // (her wash coming and going as the sheet is folded and let out, as a figure's: PEOPLE_EASE)
+    wash: 0.2 };            // (how far, while passable: 20%, the user's after trying 12, 2026-12-12)
 
 // A thing at a cabin door taken in by a hand that pulls it (the user's NH, 2026-12-11; src/world/world.js `handPulls`):
 // where she stands to give a delivery (px aft of the door's middle), the frame's inner edge and the leaf's edge (px forward

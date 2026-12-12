@@ -259,6 +259,9 @@ export class BootScene extends Phaser.Scene {
         // 96 rows (`sheets` in its json; one sheet had reached 7,760 of 8,192 px, 2026-12-12), laid together in
         // create() into one texture `people`, each frame by its number in the whole grid (`peopleSheet`).
         this.load.json('people-meta', 'assets/sprites/people.json');
+        // (Deck 10's bedmaker shaking out her sheet: one cell of 256 x 112 a frame, tools/build_bedsheet.py.)
+        this.load.spritesheet('bedsheet', 'assets/ship/bedsheet/bedsheet.png', { frameWidth: 256, frameHeight: 112 });
+        this.load.json('bedsheet-meta', 'assets/ship/bedsheet/bedsheet.json');
         this.load.once('filecomplete-json-people-meta', (_key, _type, meta) => {
             meta.sheets.forEach((file, n) => this.load.image(`people-part-${n}`, `assets/sprites/${file}`));
         });

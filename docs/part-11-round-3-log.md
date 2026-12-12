@@ -3215,3 +3215,36 @@ his family's two cabins, 227.6 to 231.6 m; (11) S, the end's secret, a towel ani
 confirmed. Strips of the four stretches as they stand: made by `tools/walk.py strip 10 ...` (kept outside the repo).
 Open: 10A, 10B or 10C for the linen rack (a new generated rack of fresh linen; deck 4's uniform rail; deck 6's dress
 rack).
+
+### 10F, the bedmaker's sheet: BUILT and APPROVED (2026-12-12)
+
+**The first item** (rows 25 and 64, the bedmaker's darting vacuum and a rack of linen) was looked at again: the user,
+"Don't we have the falling towels and the vacuum somewhere?" (deck 9's cabin being cleaned, one deck down: the same
+scene). Three new ideas offered (10F the sheet shaken out, 10G a duvet wrestler, 10H pillows tossed in): **"10F"**. The
+proposal as written: "Agree with as proposed. Place her 1px down"; the cabin behind her: "10K. The cabin serves no purpose
+anyway. Let's remove it".
+
+**The user's corrections, in their words:**
+
+| # | On | In their words | What was done |
+|---|---|---|---|
+| 10-1 | the gag | "The gag looks nice. But why does she sit down after it? Make her respawn at the end of the sheet-wearing phase" | the gag cut at its last ghost frame, held 0.6 s, then her checkpoint |
+| 10-2 | the gag's fourth place (0.8 m from the doorway) | "Yes, except this one ... Look at it carefully" | the sheet still in the bedmaker's hands cut through Bumbusik's head, the layering jumped: the place dropped, the catch ends 1 m from the doorway |
+| 10-3 | the tea and the dash | "the blanket should be folded in her hands" | the sheet gathered into its bundle (the fling backwards, or on through the gathering), a new startle with the bundle |
+| 10-4 | the layering | "At some frames she is behind the sheet, at some frames the sheet is behind ... the sheet should stay behind on all of the frames of them together" | behind her always, also as she is caught, until the drape (one picture) takes over |
+| 10-5 | the bedmaker passable | "When the lady is passable, she should be washed out a little bit"; "The wash is too strong. Let me see 20 and 12"; "12"; "Ok, let's do 20%" | washed 20% while the sheet is folded in her hands, full colour while it is out (`highlight.restPicture`) |
+| 10-6 | the dash | "weird yellow artifacts left. Please carefully inspect all cases" | the startle's loose glove-yellow specks (13 to 24 px) cut; every case recorded frame by frame at the doorway, none left |
+
+**As built:** `src/world/bedsheet.js` (`Bedsheet`), `BEDSHEET` in `src/config.js`, hit 43 (`MISHAPS.bedsheet`, the word
+"buried", `GAGS.bedsheet` held 0.6 s), `tools/build_bedsheet.py` into `assets/ship/bedsheet/`, `BEDSHEETS` and
+`amb_makeup_door` ("open") in `tools/population.py`; the room `makeup10`, its picture, its drawing and redecoration and its
+shapes taken out (`amb_bedmaker` with them; her `make` clip stays in the people's sheet, unplayed). `?at=sheet10`
+(`docs/start-links.md`), `region4.sheet` (the catch, the places where she is never caught, across it flat, the dash, the
+tea, a tangerine). The `highlight` scenario's count of rooms with shapes is 25 now. Tests: `region4`, `boot`, `deliveries`,
+`loads`, `mishaps`, `highlight`, `rooms` pass; `check_overlaps` its two old lines only; `check_layers 9 10 11` nothing. 51
+generations (the README in `assets/source/people/bedmaker-raw/sheet/` has every job). Labels used: 10A to 10K; **next 10L**.
+
+**Next on deck 10** (the order offered): 9 the guest of 10230 pacing (173.5 to 180.5 m), 10 the kid in swim goggles
+(227.6 to 231.6 m), 11 the end's secret (the towel animal, about 240 m), 3 the man photographing the dome, 4 the
+hide-and-seek kid, 5 and 6 the balcony row's gull and washing line, 1 the officer (after deck 9's), 2 the lamp (its door to
+confirm).

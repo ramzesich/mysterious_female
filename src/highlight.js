@@ -456,6 +456,20 @@ export class Highlight {
         return (p.washAt = { x: p.x, k, wall });
     }
 
+    // A mover's own picture washed as a figure out of her way is (deck 10's bedmaker with her sheet folded, 10F, the user,
+    // 2026-12-12: "When the lady is passable, she should be washed out a little bit"): `k` from 0 to 1 of the place's
+    // own level (`figureLevel` where it stands: the props' there), eased by the mover; the copy over it as a figure's.
+    restPicture(o, k, x, y) {
+        let r = this.rest.get(o);
+        if (!r) {
+            if (!k || !o?.scene) return;
+            this.rest.set(o, r = { over: this.copy(o, WALL), k: 0, wall: WALL, figure: true });
+        }
+        const lv = this.figureLevel(o.hlLevel ??= { x, y, route: 'inside' });
+        r.k = k * lv.k;
+        if (r.over.depth !== o.depth + 0.0005) r.over.setDepth(o.depth + 0.0005);
+    }
+
     // Each figure's pictures (themselves, what goes along with them, the waiter's own picture at a table) and their
     // wash, eased to where it should be.
     restPeople(delta) {

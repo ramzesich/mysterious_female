@@ -26,7 +26,7 @@ Placed 2 px under the people's own floor line (the rough's 1 and 1 more: the use
 | Gag at 108 / 164 | `991e4007-c9ca-4194-96eb-ada0d97a3215` / `dd2deddd-8913-48af-baf6-19c463be8d4a` | **yes**, to frames 17 / 15 |
 | Drape and gag at 190 | `edec0695-f75d-4436-933f-84a32ddb280e`, `8837bb91-22d4-4c30-a727-7fa519271441` | **no: place dropped** (the user: "Look at it carefully"; 0.8 m from the doorway the sheet is still in her hands and cut through Bumbusik's head) |
 | Startle holding the flat sheet's end (the dash, first version) | `fed57633-4be3-4a67-9b97-0469af44eebc` (s3), `aa830a56-4d53-4935-a6a7-bb2554a0e322` (s13) | no: the user, "the blanket should be folded in her hands" |
-| **Startle with the bundle** (8 frames pinned to the loop's frame 0) | `fe709364-106a-4bd4-bd0f-837466373e16` (seed 3) | **yes**, specks cleaned: `clips/startle/` |
+| **Startle with the bundle** (8 frames pinned to the loop's frame 0) | `fe709364-106a-4bd4-bd0f-837466373e16` (seed 3) | **yes**, its one large piece kept (`cut.py`'s `startle()`): `clips/startle/` |
 | the same, seed 23 (turned her back to us) | `fa23feb0-5c26-4b54-abdc-784bfc8a8a6d` | no |
 
 **The pieces as approved:**

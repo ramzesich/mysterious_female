@@ -252,7 +252,7 @@ CABINS = {
     "guest10": dict(parts=[("guest10-l", 0), ("guest10-r", 112)], cuts=[181], door=BALCONY_SHUT, pieces=[("table-lamp", 152, 26)]),
     "cleanup": dict(parts=[("cleanup-w", 0)], cuts=[], door=None, pieces=[("towel-trolley", 132, 0)],
                     boxes=[(21, 119, 39, 127)]),                     # the robot vacuum's dock
-    "makeup10": dict(parts=[("makeup10-w", 0)], cuts=[], door=None, pieces=[("towel-trolley", 136, 0)]),
+    # (`makeup10`, deck 10's cabin being made up, is gone, 2026-12-12: its redraw `makeup10-w.png` kept, unused.)
     "adjoin": dict(parts=[("adjoin-p1", 0), ("adjoin-p2", 200), ("adjoin-p3", 244)], cuts=[211, 363], door=None,
                    pieces=[("luggage-rack", 128, 0), ("suitcases", 128, 20)], boxes=[(358, 47, 388, 124)]),   # its 2nd door
     # Three more the same way (the user, 2026-11-24: the stage manager's cabin C, the dressing room A, the cold room A).

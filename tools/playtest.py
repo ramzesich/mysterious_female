@@ -5443,7 +5443,7 @@ def scenario_region4(b):
     ok &= check(b.state()["mode"] == "play", "back in its doorway it leaves her alone", b.state())
     b.tap("e")
     wait(0.9)
-    # (Its stewardess works on deck 10 since 2026-11-20, `makeup10`; her bookmark lies on this bed.)
+    # (Its stewardess works on deck 10 since 2026-11-20, in a doorway there since 2026-12-12 (10F); her bookmark lies on this bed.)
     ok &= check(route(b) == "cleanup" and js(b, f"{W}.things.some(t => t.id === 'keep_bookmark' && t.route === 'cleanup')"),
                 "the cabin being cleaned: the bookmark on its stripped bed", route(b))
     b.shot("region4-cleanup")
@@ -6066,6 +6066,97 @@ def scenario_region4__scooter(b):
     b.wait_for(f"!{K}.state().eating", timeout=12)
     b.eval(f"{K}.waitUntil = 0")
     return ok
+
+def scenario_region4__sheet(b):
+    """Deck 10's bedmaker shaking out a sheet in her doorway (10F, the Refinement session, 2026-12-12; src/world/bedsheet.js):
+    the cabin behind her gone, its door open; under the sheet as it starts to fall she is caught (43): the drape, the ghost
+    dragging it off, the word over her going with it, then her checkpoint; never within 1 m of the doorway, nor forward of
+    the sheet's tip; across it lying flat she passes; in her dash it is gathered into its bundle and she startles; with the
+    tea it is gathered and held, behind her; a tangerine into it is bundled up and tossed into the cabin."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    K = mover("haz_bedsheet_10")
+    D10 = floor_y(10)
+    DOOR = round(exact_x(163.6))
+    st = lambda: b.eval(f"{K}.state_()")
+    b.open("?reset&play&at=sheet10")
+    wait(0.6)
+    ok = check(js(b, f"(q => !!q && q.def.x === {DOOR})({K})") and not js(b, f"!!{W}.rooms.makeup10")
+               and js(b, f"{W}.things.some(t => t.id === 'amb_makeup_door')"),
+               "the bedmaker in her doorway at 163.6 m, its door open, no cabin behind it", js(b, f"{K}?.def"))
+
+    def round_from(f0):
+        """Waits for the loop's frame f0."""
+        return wait_js(b, f"{K}.state_().state === 'loop' && {K}.state_().f === {f0}", 6)
+
+    def stands(m, rounds=1.0):
+        """She stands at m (metres) through `rounds` of the loop: the mishap, if any."""
+        b.wait_for(f"{S}.mode === 'play'", timeout=20)
+        round_from(9)                          # (the arch up: the catch is tested at 12, as it starts to fall)
+        b.teleport(round(exact_x(m)), D10)
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+        end = now() + 2.9 * rounds
+        while now() < end:
+            wait(0.1)
+            if js(b, f"{S}.lastMishap?.id ?? null"):
+                break
+        return js(b, f"{S}.lastMishap?.id ?? null")
+
+    # Under it as it starts to fall: caught, at the middle place, her hidden sprite under the ghost, then back at a lamp.
+    b.eval(f"{S}.reachCheckpoint('cp_hall_10a')")
+    hit = stands(161.8)
+    ok &= check(hit == "43" and st()["place"] == "136", "under the sheet as it falls: caught (43), at the middle place", (hit, st()))
+    x0, xs = her(b)["x"], []
+    end = now() + 4
+    while now() < end and st()["state"] == "catch":
+        xs.append(her(b)["x"]); wait(0.1)
+    ok &= check(bool(xs) and min(xs) < x0 - 20, "the word over her goes with the ghost (her hidden sprite under it)", (x0, min(xs or [0])))
+    ok &= check(b.wait_for(f"{S}.mode === 'play'", timeout=12) is not False and st()["state"] == "loop", "then her checkpoint; the sheet shaken again", st())
+    # Not within 1 m of the doorway, nor forward of the sheet's tip.
+    ok &= check(stands(163.0) is None, "within 1 m of the doorway: never caught (she is in front of the held end)")
+    ok &= check(stands(159.8) is None, "forward of the sheet's tip: never caught")
+    # Across it lying flat: from the frame it lands, a run through.
+    b.teleport(round(exact_x(160.0)), D10)
+    round_from(15)
+    b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+    b.key("right", True)
+    hold_until(b, "right", lambda q: q["x"] > exact_x(165.0), timeout=3)
+    b.key("right", False)
+    ok &= check(not js(b, f"{S}.lastMishap?.id ?? null"), "across it lying flat: through", her(b)["x"])
+    # Her dash: the sheet gathered into its bundle, her startle as Bumbusik passes, no hit.
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 5; {S}.lastMishap = null")
+    b.teleport(round(exact_x(158.6)), D10)
+    round_from(6)
+    b.key("right", True)
+    wait(0.1)
+    b.tap("d")
+    seen, end = set(), now() + 2.5
+    while now() < end:
+        seen.add(st()["state"]); wait(1 / 30)
+    b.key("right", False)
+    ok &= check({"gather", "held", "startle"} <= seen and not js(b, f"{S}.lastMishap?.id ?? null"),
+                "her dash: the sheet into its bundle, her startle, no hit", seen)
+    # With the tea: gathered and held, behind her, no hit.
+    b.wait_for(f"{K}.state_().state === 'loop'", timeout=6)
+    b.eval(f"{W}.carryBox.start('tea'); {S}.lastMishap = null")
+    b.teleport(round(exact_x(157.4)), D10)
+    round_from(8)
+    b.key("right", True)
+    seen, depths, end = set(), set(), now() + 6
+    while now() < end and her(b)["x"] < exact_x(166.0):
+        k = st(); seen.add(k["state"]); depths.add(k["depth"] < js(b, f"{S}.player.depth")); wait(0.1)
+    b.key("right", False)
+    ok &= check("held" in seen and "catch" not in seen and depths == {True} and not js(b, f"{S}.lastMishap?.id ?? null"),
+                "with the tea: the bundle held, behind her, no hit", (seen, depths))
+    b.eval(f"{W}.carryBox.drop()")
+    # A tangerine into the sheet while it is out: bundled up, tossed into the cabin.
+    b.teleport(round(exact_x(160.0)), D10)
+    b.eval(f"{S}.save.tangerines = 3; {S}.player.setFlipX(false)")
+    round_from(5)
+    b.tap("f")
+    ok &= check(wait_js(b, f"{K}.state_().state === 'toss'", 4), "a tangerine into the sheet: bundled up, tossed into the cabin", st())
+    return ok
+
 
 def scenario_region4__wind(b):
     """The shaft's fan, its gusts and its four spiders (the user, 2026-12-07; src/world/shaftwind.js): the fan slow in the calm and
@@ -11422,7 +11513,8 @@ def scenario_highlight(b):
     drawn = lambda expr: b.eval(f"(c => {{ const im = c.texture.getSourceImage(), k = document.createElement('canvas'); k.width = im.width; k.height = im.height;"
                                 f" const x = k.getContext('2d'); x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, im.width, im.height).data; let n = 0;"
                                 f" for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; }})({expr})")
-    ok &= check(b.eval(f"Object.keys({S}.cache.json.get('use-shapes') ?? {{}}).length") >= 26 and 950 < drawn(f"{H}.on.get('mirror').parts[0].over") < 1150,
+    # (25 rooms with shapes since deck 10's cabin being made up went, 2026-12-12: 10F.)
+    ok &= check(b.eval(f"Object.keys({S}.cache.json.get('use-shapes') ?? {{}}).length") >= 25 and 950 < drawn(f"{H}.on.get('mirror').parts[0].over") < 1150,
                 "by its true shape: the mirror and its stand, none of the wall", drawn(f"{H}.on.get('mirror').parts[0].over"))
     # From inside, the way out is the door drawn in the room's picture: it pulses there (the user: "the doors are not
     # pulsing" inside her crew cabin and cabin 8206).

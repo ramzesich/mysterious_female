@@ -63,10 +63,9 @@ ROOMS = [
     # the boat into it (`roof`: tools/build_hatch.py), a ladder there inside; `door_x` is draw_rooms.py's LIFEBOAT_DOOR.)
     dict(id="lifeboat", deck=7, m=155.6 + 112 / 48, route="outside", width=408, door_x=112, look="lifeboat", door="roof"),
     dict(id="cleanup", deck=9, m=140, slot=True, width=240, look="cabin", door="open"),
-    # A guest cabin being made up on deck 10's midships hallway, its door held open, the bedmaker in it
-    # (the user, 2026-11-20: out of the cabin being cleaned, whose bed has her bookmark), between the
-    # sprinkler (156 m) and the "Do Not Disturb" door (171.6 m).
-    dict(id="makeup10", deck=10, m=164, slot=True, width=240, look="cabin", door="open"),
+    # (The guest cabin being made up on deck 10's midships hallway, `makeup10`, is gone: "The cabin serves no purpose anyway.
+    # Let's remove it", the user, 2026-12-12. Its door stands open, its bedmaker in the doorway shaking out a sheet:
+    # `BEDSHEETS`, `amb_makeup_door` in `OPENDOORS`.)
     dict(id="balcabin9", deck=9, m=150, slot=True, width=288, windows=[(243, 45, 18, 82), (263, 45, 18, 82)], look="balcabin", door="cabin",
          lock=("card", "hk", 0),
          doors=[dict(x=262, to="outside", deck=9, door="balcony")]),
@@ -635,7 +634,6 @@ PEOPLE = {
     "npc_bride": dict(at=(9, 135.0), who="bride", face=-1, idle="idle", until="flag:photo",
                       bubble=("camera", None, "flag:photo", 3)),
     "npc_groom": dict(at=(9, 135.75), who="groom", face=-1, idle="idle", until="flag:photo"),
-    "amb_bedmaker": dict(at=("makeup10", 166), who="bedmaker", face=1, idle="make"),
     "amb_planman": dict(at=(9, 104.7), who="planman", face=-1, layer="back"),
     "amb_domeman": dict(at=(10, 86.6), who="domeman", face=1, idle="idle", layer="back"),
     "riv_laundry": dict(at=("laundry", 124), who="rival_towel", face=1, after="region:4", until="region:6"),
@@ -1458,7 +1456,12 @@ LOWS = {"haz_fort_9": ("adjoin", 236, 300, "@fort"),
 # of the hallways (131.6 to 143.6 m): the user, 2026-12-03, "Here it is very close to our own cabin 8206"; their door
 # there is a shut one again, and the rule that shut it while she held Bumbot went with the move.)
 # (A fourth field, a dict: the party's door is open until the catch, shut after it, the user, 2026-12-05.)
-OPENDOORS = {"amb_party": (8, 72, "party", dict(until="flag:catch")), "amb_peek_sea": (10, 139.6, "sea")}
+OPENDOORS = {"amb_party": (8, 72, "party", dict(until="flag:catch")), "amb_peek_sea": (10, 139.6, "sea"),
+             # (The cabin being made up on deck 10, its bedmaker in the doorway: `BEDSHEETS`; nothing behind it, "open".)
+             "amb_makeup_door": (10, 163.6, "open")}
+# Deck 10's bedmaker in her doorway shaking out a fresh sheet along the corridor (part 11's fill, 10F, in place of rows 25
+# and 64; the Refinement session, 2026-12-12; src/world/bedsheet.js, tools/build_bedsheet.py): id: (deck, m of the doorway).
+BEDSHEETS = {"haz_bedsheet_10": (10, 163.6)}
 
 # Where Bumbot shows from the balcony cabin's balcony (`bb_glimpse_balcony`): the deck her balcony
 # is on, the cabin's door (m). He sits on the top of its aft partition, and is gone up to the next deck.

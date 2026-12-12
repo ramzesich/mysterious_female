@@ -9434,3 +9434,20 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   size) and drew the second part's frames as nothing, the scooter granny invisible with every scenario green: `boot` now
   checks each part's size and the last frame's part.
 - Tests: `boot`, `highlight`, `region1`, `region4`, `region5`, `mishaps` pass (40 scenarios); the rest not run.
+
+## 2026-12-12: deck 10's first item, 10F, the bedmaker's sheet (the Refinement session)
+
+- **In place of rows 25 and 64** (the user: "Don't we have the falling towels and the vacuum somewhere?"; of three new
+  ideas, "10F"): the bedmaker stands in her open doorway at 163.6 m and shakes a fresh sheet out along the corridor; the cabin
+  being made up behind her is gone ("The cabin serves no purpose anyway. Let's remove it").
+- **How it plays:** caught only as the sheet starts to fall, under it between its tip and 1 m from the doorway: the drape,
+  the ghost dragging the sheet out of her hands, then her checkpoint (hit 43; "Make her respawn at the end of the
+  sheet-wearing phase"); across it lying flat she passes; with the tea near or in her dash the sheet is folded in her hands
+  ("the blanket should be folded in her hands"), a startle as she dashes past; a tangerine into it is tossed into the cabin;
+  the sheet behind her on every frame; she washed 20% while passable.
+- **Art:** 51 generations, all approved in the chat first (the loop, three places of the gag, the drapes, the startle with
+  the bundle); `assets/source/people/bedmaker-raw/sheet/README.md`.
+- **Mended on the way:** a fourth place 0.8 m from the doorway dropped (the user: "Look at it carefully"); glove-yellow specks
+  in the startle (the user saw them); a leftover dash mark that would have startled her at the tea (the new test caught it).
+- Tests: `region4` (with `region4.sheet`), `boot`, `deliveries`, `loads`, `mishaps`, `highlight`, `rooms` pass;
+  `check_overlaps` two old lines; `check_layers 9 10 11` nothing. The rest not run.

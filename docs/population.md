@@ -311,6 +311,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | The bulge, popping up under her running, or run into | 7 | 40b | over it, forward, flat on her belly, dazed | `bounce`, `bellyFlop` | `mishaps.fitter` |
 | The Arcade's girl boxing in a VR headset (`haz_vrgirl_7`, the play-test's 7, 2026-12-07), a punch or bumped into, facing her | 7 | 41 | thrown back onto her bottom (the jogger's 9b frames), dizzy as at the funnel stairway's foot (21's end); no word; the girl jumps for joy | `headBonk`, `cheer`, `thump` | `mishaps.vrgirl` |
 | The same at her back | 7 | 41b | the jogger's shove (9e) | `headBonk`, `bellyFlop` | `mishaps.vrgirl` |
+| Deck 10's bedmaker's sheet (`haz_bedsheet_10`, 10F, 2026-12-12), under it as it starts to fall (between its tip and 1 m short of her doorway; never with a load, never in her dash) | 10 | 43 | the sheet drapes over her, she staggers about as a ghost dragging it out of the bedmaker's hands, then her checkpoint (`src/world/bedsheet.js`, the ship scene's `thingGag`) | `whoosh`, `cloth` | `region4.sheet` |
 | The shaft's four spiders (`SHAFT["spiders"]`, 2026-12-07), crawled into or down on her | 9 | 42 | it jumps into her hair, she tears at it with both hands (`src/world/shaftwind.js`) | `scare`, `cloth` | `region4.wind` |
 | Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 

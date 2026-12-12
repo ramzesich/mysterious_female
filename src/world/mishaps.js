@@ -41,6 +41,7 @@ const PICK = {
     sprinkler: () => '16',
     steam: () => '17',
     towels: () => '18',
+    bedsheet: () => '43',
     flare: () => '19',
     railgull: () => '20',
     funnelgull: () => '21',

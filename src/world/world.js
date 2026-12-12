@@ -26,6 +26,7 @@ import { Fitter } from './fitter.js';
 import { Florist } from './florist.js';
 import { VrGirl } from './vrgirl.js';
 import { Polisher } from './polisher.js';
+import { Bedsheet } from './bedsheet.js';
 import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
 import { CapeKid } from './capekid.js';
@@ -1705,11 +1706,19 @@ export class World {
             case 'dnd':
                 this.movers.push(new DndDoor(this, e));
                 break;
+            case 'bedsheet':
+                // (Deck 10's bedmaker shaking out a sheet in her doorway: src/world/bedsheet.js.)
+                this.movers.push(new Bedsheet(this, e));
+                break;
             case 'opendoor': {
                 // A cabin door standing open, in a cabin door's place (region 5): a party's, with its
                 // balloons out in the corridor; a made-up cabin's, the sea in its window.
                 const items = [];
-                if (e.what === 'sea') {
+                if (e.what === 'open') {
+                    // (Open and nothing more, as the cabin being made up's door was, its bedmaker in the doorway: deck 10, 10F.
+                    // Washed as the corridor's doors are: she cannot go in.)
+                    items.push(s.add.image(e.x, e.y, 'shipart', 'door-cabin-ajar-bg').setOrigin(0.5, 1).setDepth(D.decor + 0.1));
+                } else if (e.what === 'sea') {
                     items.push(s.add.image(e.x, e.y, 'peek-sea').setOrigin(0.5, 1).setDepth(D.decor + 0.1));
                 } else if (e.what === 'ajar') {
                     // A cabin door a little open and nothing more, washed as the corridor's doors are: the knitting
