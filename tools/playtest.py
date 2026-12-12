@@ -1146,7 +1146,10 @@ def scenario_atrium(b):
     # The side walks are floor: she runs straight across the atrium, through the doors at its ends
     # (E opens each: a wall with a door between every two parts of the ship, 2026-11-07).
     # (On deck 9: deck 7's walk has the carpet fitter at work since 2026-12-07, who bounces her, 10f; this run met him and
-    # had failed since.)
+    # had failed since. Deck 9's gallery has the holiday granny on her scooter since 2026-12-12, row 73, who bounces her too:
+    # her line is stood still and out of the way for this run, which is about the walk as floor; `region4.scooter` has her.)
+    b.eval("(m => { m.update = function () { for (const p of this.people) p.blocking = false; }; })"
+           "(window.__ship.world.movers.find(m => m.def?.id === 'haz_scooter_9'))")
     b.teleport(ATRIUM_X0 - 20, walk_y(9))
     b.tap("e")
     wait(0.3)
