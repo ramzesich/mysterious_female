@@ -192,7 +192,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `rdr_midships_trunk` | Decks 4 and 5, 125, the midships crew trunk's doors | Blue | The Deck card: region 1's way up into Bliss |
 | `haz_cleaner_5` (was `blk_cleaner`) | Midship core, flight 5-6 | The cleaner mopping, a cone, "WET FLOOR"; **in her way since 2026-11-29** (a standing line of one: a hop over her, 10f, her back to a load) | Region 3 opens |
 | `blk_rehearsal` | Aft core, flight 5-6 | A rope, "REHEARSAL IN PROGRESS" | Region 3 opens |
-| `haz_photo_5` (was `blk_photographer`) | The atrium's stairs, 5-6, on deck 5 at 87.9 (since 2026-12-11 the double staircase's foot is at 92 m: he and the lady stand just forward of it, where they stood; the rope with its sign is at the foot and at each arm's top on deck 6) | The photographer, a backdrop across the stairs; **in her way since 2026-11-29**, as the lady he photographs (`haz_posed_5`, 90.4 m; the gentleman is gone) | Region 3 opens |
+| `amb_photo_5`, `amb_posed_5` (were `haz_photo_5`, `haz_posed_5`; `blk_photographer`) | The atrium's stairs, 5-6: **on the double staircase itself since 2026-12-12** (the user): the photographer on the forward arm's sixth step of sixteen, the wedding's bride on the aft arm's, facing each other, behind the near balustrade; the rope with its sign at the foot and at each arm's top on deck 6; the session's screen with its two flashes forward of the staircase at 88.375 m, 1 px down, standing idle | The photographer photographing the bride on the staircase, his camera's flash every 6 s only to be seen (`flashes[1]`, `show`); out of her reach, in full colour; the floor under them a free walk | Region 3 opens (`lifted:photographer`, so under `?cards=all` too): nobody on the staircase; the photographer (87.25 m) and the old lady (89.42 m) either side of the screen, in her way, `haz_photo_5`, `haz_posed_5`; until the catch |
 | `blk_florist` | Forward core, flight 7-8 | The florist's buckets of flowers for the wedding, "DELIVERY" | Region 5 opens |
 | `blk_auction` | Midship core, flight 7-8 | The Art Gallery's auction crates (generated, 2026-12-06: `assets/source/things/tries/auction-crates/`), "ART AUCTION" | Region 4 opens |
 | `blk_scenery` | Aft core, flight 7-8 | The theatre's scenery flats, "SCENERY MOVE" (generated since 2026-12-09: a palm on a beach, 198.15 m, and a sunset over the sea, 197.3 m, `thing:flat-palm`, `thing:flat-sun`, washed 20%) | Region 4 opens |
@@ -262,7 +262,8 @@ strolling `haz_stroll_5`, the four at the posters `haz_line_5`): 10f (`gag-cart-
 with one walking was 9a, the spin: "the spin will be played when only someone runs into her, or something approximately
 her size or bigger, moves relatively fast into her. And the lamp in the theater"); `mop` (`haz_mop_5`): 1, the built slip; `car` (`haz_car_5`): 25a at her front, 25b at her
 back, the built falls; `haz_flare_5`: 19, as Teppanyaki's. A load: spilled by the car, the wet floor and the flame; the
-passengers let it by. The flash (`flashes[1]`) is no hit: her pose.
+passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's screen once its stairs are open; before that
+`flashes[1]`, the photographer's camera up on the staircase, is only to be seen).
 
 | Hazard | Where | Scenarios | Gag | Sounds | Checked in |
 |---|---|---|---|---|---|
@@ -395,13 +396,13 @@ character, built in step 1 (the user, 2026-11-13).
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
 | 84 | `amb_reception` | Guest Services' receptionist | `static` | A character |
-| 87.9, 90.4 | `haz_photo_5`, `haz_posed_5` | The photographer and the lady he photographs at the curving stairs' foot, his flash between them (the user, 2026-11-29: both in her way, "one of the people, whom he photographs, should go") | `block(region 3)`; two hops in a row; her pose in the flash between them | Two characters |
+| 87.25, 89.42 | `haz_photo_5`, `haz_posed_5` | The photographer and the lady he photographs either side of the session's screen (88.375 m), **from the atrium stairs' opening until the catch** (the user, 2026-12-12; while the stairs are shut he and the wedding's bride are on the staircase's arms, `amb_photo_5`, `amb_posed_5`, and the floor is free); both in her way (2026-11-29: "one of the people, whom he photographs, should go") | after `lifted:photographer`, until `flag:catch`; two hops in a row; her pose in the screen's flash between them | Two characters |
 | 88-100 | `amb_trio` | A string trio on the atrium floor (optional) | `static`, a play loop | Three characters |
 | 90 | `tan_5_cafe` | The café's fruit bowl | | |
 | 92 | `sec_lift_glimpse` | (Until 2026-12-11: the glass elevator at deck 5, the car's panel lighting 5 only. The two glass elevators start at deck 6 now; here stands the double staircase's foot, its two glass tubes behind it) | | Gone |
 
 **Part 11's third round on deck 5 (built 2026-11-29; `docs/part-11-round-3-log.md`):** `haz_bag_5` (84.6 m, a cabin
-bag, a solid), the photographer's flash (`FLASHES`, 88.4 to 90.2 m, a light at his camera its tell), `haz_stroll_5`
+bag, a solid), the photographer's flash (`FLASHES`; since 2026-12-12 the screen's two lamps, 87.73 to 89.02 m, once the atrium's stairs are open, and before that his camera's up on the staircase, only to be seen), `haz_stroll_5`
 (93 to 97.5 m: `atriumwoman` and `railman` strolling until the lunch; at their rail on deck 6 after it), `haz_mop_5`
 (103.7 to 105.3 m, the cleaner's wet floor), `haz_line_5` (111.8 to 123 m: `agent`, `line_a`, `line_b`, `line_c`
 browsing the posters), `cp_5_trunk` (125.2 m), `amb_rc_boy` (129.3 m) and his car `haz_car_5` (127.6 to 132 m),

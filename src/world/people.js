@@ -118,7 +118,10 @@ export class People {
         // (`under`: behind a counter the game draws itself, which is the decor's own picture: Restaurant Reservations'
         // clerk, his head and shoulders over his desk.)
         const depth = !inside ? D.exterior + 0.135 : def.layer === 'under' ? D.decor - 0.1 : def.layer === 'behind' ? D.decor + 0.09 : def.layer === 'back' ? D.decor + 0.12
-            : def.layer === 'front' ? D.player + 0.02 : def.layer === 'ahead' ? D.props + 0.15 : D.props + 0.05;
+            : def.layer === 'front' ? D.player + 0.02 : def.layer === 'ahead' ? D.props + 0.15
+            : def.layer === 'stairs' ? D.onFrontStairs : D.props + 0.05;
+        // (`stairs`: on the atrium's double staircase, between its steps and its near balustrade, as she is when she
+        // climbs it: the photographer and the bride of deck 5's photo session, the user, 2026-12-12.)
         // (`ahead`: in front of the props' own fittings, a lift's frame (DEPTH.props + 0.1), still behind her: the wedding
         // guests waiting at deck 7's forward lift on the way home, the user, 2026-12-03, "Fix the layering here".)
         // (`pose`: turned to us at a rail ("front"), or away, reading a wall ("back").)
