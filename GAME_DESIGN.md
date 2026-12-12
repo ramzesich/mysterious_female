@@ -1289,7 +1289,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   gusts on the aft terrace.
 - **The books:** the old lady's, after the horn; the engineer's, from his hand with his thanks for the coffee.
 - **Secrets:** the telescope (9); Los Lobos' piñata (the dash or a lob breaks it: tangerines; 17); the sports court (E
-  at the ball: she picks it up and scores with a two-handed shot; 8). Tangerines: the piñata (3), Cagney's (1), the old lady (2).
+  at the ball: she picks it up and scores with a two-handed shot; 8). Tangerines: the piñata (2; 3 until 2026-12-12, one moved to deck 9's first balcony), Cagney's (1), the old lady (2).
 
 **Region 9: The bow.**
 
@@ -1511,7 +1511,7 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 | 14 | The giant chess set | Deck 11 | She has moved a pawn (it stays moved) |
 | 15 | The hot tub | Deck 11 (after near-catch 5) | She is out of it again |
 | 16 | The casino's jackpot | Deck 7 | It pays out (three tangerines) |
-| 17 | Los Lobos' piñata | Deck 12 | It breaks (the dash or a lob: three tangerines) |
+| 17 | Los Lobos' piñata | Deck 12 | It breaks (the dash or a lob: two tangerines) |
 | 18 | The odd book | Deck 6, the Library | It opens the reading nook (only then) |
 | 19 | The galley's crate | Deck 5, inside the galley | It breaks into splinters (the dash: two tangerines, hers after a moment) |
 | 21 | The cat photo | Deck 6, the Photo Gallery, 158.8 m | She has looked at it (standing under it a second, or ↑ there): Bumbot in it yawns and strolls out of the picture; empty until her next respawn |

@@ -116,7 +116,8 @@ three in her crew cabin's bowl, 56. Every press of D costs one: GAME_DESIGN.md Â
 | 9 | 150 | `tan_9_balcabin` | The balcony cabin's basket | 1 |
 | 9 | 172 | `tan_9_cart` | A standing room-service cart, on its plate | 1 |
 | 9 | 180 | `tan_9_luggage` | On a room-service tray on its stand, behind the luggage stack, breakable | 1 |
-| 9 (out) | 240 | `tan_9_balc` | A balcony table | 1 |
+| 9 (out) | 66.4 | `tan_9_balc_fwd` | A balcony table on the row's first balcony, forward of its plant (part 11's T, 2026-12-12: one of the piÃ±ata's three) | 1 |
+| 9 (out) | 240 | `tan_9_balc` | A balcony table (the tangerine 4 px aft and 3 px down into its top, the user, 2026-12-12) | 1 |
 | 10 | 182 | `tan_10_mid` | A room-service tray on its stand | 1 |
 | 11 | 32 | `tan_11_spa` | The green fruit bowl on the spa reception's desk | 1 |
 | 11 | 145 | `tan_11_topsiders` | The green fruit bowl on Topsiders' counter | 1 |

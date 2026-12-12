@@ -217,6 +217,9 @@ TANGERINES = {
     "tan_9_fort": ("adjoin", 267, 2, 0, None),
     "tan_9_duct": ("duct", 567, 1, 0, None),
     "tan_9_balc": (9, 240, 1, "out", None),
+    # (Part 11's T: one of the piñata's three moved to deck 9's first balcony, 65.5 to 68.1 m, forward of its plant, on
+    # the same round table and in the same spot on it as the aft one, `TANGERINE_NUDGE`: the user, 2026-12-12.)
+    "tan_9_balc_fwd": (9, 66.8, 1, "out", None),
     "tan_10_mid": (10, 182, 1, "table", None),
     # (On the reception's desk: 32 m, the spec's place, is inside the deck's front wall.)
     "tan_11_spa": (11, 35.3, 1, 40, None),
@@ -240,13 +243,16 @@ TANGERINES = {
     # (Cagney's, balanced on its steel trolley's dome (plan-the-rest §7d, 7), moved to the restrooms' counter by the
     # Chapel, right of the tap: the user, 2026-11-24, "Place a tangerine here. Move some other tangerine here".)
     "tan_12_restroom": ("restroom", 44, 1, 33, None),
-    "tan_12_pinata": (12, 210.75, 3, 0, "broken:sec_pinata"),
+    "tan_12_pinata": (12, 210.75, 2, 0, "broken:sec_pinata"),    # (three until 2026-12-12: one went to deck 9's first balcony)
     "tan_funnel": ("funnel", 189.2, 1, 15, None),     # (on the generated toolbox's lid, 15 px up: 2026-11-27)
     # Region 9: on Splash Academy's low table (the plan's snack table), and one among the ball
     # pit's balls (src/world/bow.js shows it as the one orange ball with a leaf).
     "tan_7_splash": (7, 29.0, 1, 16, None),   # (P6, §7f: behind the pillow fort, on its own kids' table; at 41.2 m until 2026-11-26)
     "tan_7_ballpit": (7, 52.4, 1, 0, None),
 }
+# A tangerine moved on what it rests on, the piece left where it stands: id: (px aft, px down).
+# (Deck 9's two balconies: into the round table's top, the user, 2026-12-12.)
+TANGERINE_NUDGE = {"tan_9_balc": (4, 3), "tan_9_balc_fwd": (4, 3)}
 
 # What a tangerine lies on (plan-the-rest §7d, the user's choices of 2026-11-25; the rule: on food service or in a fruit
 # bowl, never on bare furniture, balanced on a thing, in the air or behind someone). `SEAT_SPOTS`: where in each piece's
@@ -1742,7 +1748,9 @@ LINES = {"haz_line_8": (8, 95, 2), "haz_line_8a": (8, 135, 1), "haz_line_8b": (8
 # is not named is the rule's. Deck 10's first balcony holds his sleep mask (14) on deck 12's long lounger, its towel
 # moved to the next balcony aft, blue and 35 px in as on deck 9's below (the user, 2026-11-21).
 BALCONY_SET = {(10, 62.9): dict(furniture=[("sunlounger-long-bg", 60, False)], towel=None),
-               (10, 66.9): dict(towel=(35, 1))}
+               (10, 66.9): dict(towel=(35, 1)),
+               # (Deck 9's first balcony keeps the plant the rule gave it, aft of the tangerine's table: the user, 2026-12-12.)
+               (9, 66.8): dict(furniture=[("plant-bg", 95, False)], towel=None)}
 OCCUPIED = {"haz_sunbather": (8, 181.4, "thing:balc-sunbather"), "haz_breakfast": (10, 178.8, "thing:balc-breakfast")}
 # Checkpoints on balconies, each at an ajar balcony door (a lamp over it): id: the room.
 BALCONY_CPS = {"cp_balc_9": "balcabin9", "cp_balc_8m": "balcabin8m", "cp_balc_8a": "balcabin8a",

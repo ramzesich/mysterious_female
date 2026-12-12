@@ -1915,7 +1915,8 @@ export class World {
         } else {
             y -= e.on;
         }
-        const tt = s.addTangerine(e.id, e.x, y, e.route);
+        // (`nx`, `ny`: the tangerine alone moved on its table, px aft and down: `TANGERINE_NUDGE`.)
+        const tt = s.addTangerine(e.id, e.x + (e.nx || 0), y + (e.ny || 0), e.route);
         // (Out of a crate just broken: it hops out and waits a moment on the floor before it is hers.)
         if (tt && this.popping && e.needs === `broken:${this.popping.id}`) this.popping.tangerine(tt);
     }

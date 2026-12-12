@@ -3130,3 +3130,12 @@ kids are: JJ new guests, JK the birthday girl leading, JL the Splash runners) as
   The measures and the tests: `docs/progress-decisions.md`, 2026-12-11. Preview and probes: `r63-*.png`, `r63-*.gif`,
   `r63_tries.py`, `r63_preview.py`, `r63_probe.py`, `r63_hop.py`, `r63_play.py` in `docs/part-11-round-3/deck9/`. Next: (3),
   T, the tangerine on the first balcony.
+- **(3) T BUILT and APPROVED** (2026-12-12, "Approved"): not the plan's breakfast tray. The user first set deck 9's aft balcony
+  tangerine (`tan_9_balc`, 240 m) on its round table, 3 px aft and 2 down, then 1 and 1 more (4, 3: the leaf's foot shows under
+  the rail's top bar), and said "this is how it's going to be placed and look like in our new location as well":
+  `tan_9_balc_fwd` at 66.4 m, the same table, the same nudge (`TANGERINE_NUDGE` in `tools/population.py`, `nx`/`ny` on the
+  entity, the fruit alone moved). A balcony with a tangerine gets nothing by rule, so its plant went; kept on the user's "Yes"
+  (`BALCONY_SET` (9, 66.8): the plant at 95 px where the rule had it, no towel; the builder now honours a busy balcony's
+  `BALCONY_SET` furniture). The piñata gives two (`tan_12_pinata`; `throw` and `region8` count two; the total stays 56). No
+  generations. Tests: throw, region8, region7 pass. Shots: `t-spot.png`, `t-nudge.png`, `t-place.png` (`t_spot.py`,
+  `t_nudge.py`, `t_place.py`). Next: (4), row 79, a gull at 86 m and an occupied balcony at 107 m.

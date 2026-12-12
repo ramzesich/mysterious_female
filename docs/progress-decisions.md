@@ -9274,3 +9274,20 @@ The user's go ("Yes") after the picture and the clips were approved; played by t
   `atrium` playtest climbs with the lunch). `GAME_DESIGN.md` and `docs/population.md` say what the atrium has now (the
   flights' table, the glass elevators' panels, the blocks). Bumbot's glimpse in the forward glass lift recorded with the
   new cars: as it was. 86 generations in all.
+
+## 2026-12-12: item T, the tangerine on deck 9's first balcony (deck 9; part 11, the third round)
+
+- **Not a tray, the user's way.** The plan had a breakfast tray on a small table. The user set the aft balcony's tangerine
+  (`tan_9_balc`, 240 m) first: 3 px aft and 2 down on its round table, then 1 and 1 more, so 4 aft and 3 down (the leaf's
+  foot shows under the rail's white top bar, which is drawn in front of the balcony's things). Then: "this is how it's going
+  to be placed and look like in our new location as well".
+- **`tan_9_balc_fwd`** (9, 66.8, "out"): the game's balcony tangerine as every one is, its table 40 px in from the forward
+  partition (66.4 m), the fruit nudged as the aft one. `TANGERINE_NUDGE` in `tools/population.py` (id: px aft, px down),
+  passed by `tools/build_world.py` as `nx`, `ny`, applied in `placeTangerine` (`src/world/world.js`) to the fruit only.
+- **The plant kept** (the user: "Yes"). A balcony with a tangerine gets nothing by the builder's rule; the first balcony's
+  plant went with it. `BALCONY_SET` (9, 66.8): `plant-bg` at 95 px (where the rule had it), no towel; the builder now skips
+  a busy balcony only when `BALCONY_SET` gives it no furniture (no other balcony changes).
+- **The piñata gives two** (`tan_12_pinata`), the total stays 56; the `throw` (lob) and `region8` (dash) checks count two;
+  `GAME_DESIGN.md`'s two lines and `docs/population.md`'s table changed with it.
+- Tests: `throw`, `region8`, `region7` pass; the rest not run. `check_corridors`: deck 9's corridor as before (the balconies
+  are not its walk). No generations.

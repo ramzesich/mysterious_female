@@ -1732,7 +1732,7 @@ def scenario_throw(b):
     """The throw (docs/plan-three-uses.md §1.2, §2): F rolls a tangerine, ↑ and F lob it. A roll that
     nothing takes lies where it stops and is hers again by walking over it; deck 4's vacuum swallows
     one and chokes, dead until she has left the deck; a gull at the pool takes one; a lob brings the
-    piñata down (three for one); Bumbot at his spot bats one back, and his beat is what it was."""
+    piñata down (two for one); Bumbot at his spot bats one back, and his beat is what it was."""
     S = "window.__ship"
     b.open("?reset&play&cards=all")
 
@@ -1800,8 +1800,8 @@ def scenario_throw(b):
     b.wait_for(f"!{g}.fruit && {g}.state === 'up' && {g}.loot.visible", timeout=5)
     ok &= check(not loose() and b.state()["tangerines"] == 2, "and goes off with it", loose())
 
-    # The piñata, by a lob from under it (it hangs in a small room past a wall): down it comes, three
-    # for one.
+    # The piñata, by a lob from under it (it hangs in a small room past a wall): down it comes, two
+    # for one (three until 2026-12-12: one went to deck 9's first balcony).
     pin = f"{S}.world.breakables.find(t => t.id === 'sec_pinata')"
     px = b.eval(f"{pin}.x")
     throw(px - 34, D12, lob=True)
@@ -1809,8 +1809,8 @@ def scenario_throw(b):
     wait(0.4)
     b.shot("throw-pinata")
     ok &= check(b.eval(f"{S}.save.broken.includes('sec_pinata')"), "a lob brings the piñata down")
-    ok &= check(b.eval(f"{S}.tangerines.filter(t => t.id.startsWith('tan_12_pinata')).length") == 3,
-                "and its three tangerines are there", b.eval(f"{S}.tangerines.map(t => t.id).filter(i => i.startsWith('tan_12'))"))
+    ok &= check(b.eval(f"{S}.tangerines.filter(t => t.id.startsWith('tan_12_pinata')).length") == 2,
+                "and its two tangerines are there", b.eval(f"{S}.tangerines.map(t => t.id).filter(i => i.startsWith('tan_12'))"))
 
     # Bumbot at his first spot: he bats it straight back to her, and his beat is what it was.
     cat = f"{S}.cats.find(c => c.name === 'bb1')"
@@ -7995,7 +7995,7 @@ def scenario_region8(b):
     b.hold("left", 1.1)
     wait(0.4)
     took = [t for t in save_list(b, "collected") if "pinata" in t]
-    ok &= check("sec_pinata" in save_list(b, "broken") and len(took) == 3, "the dash goes through it: three tangerines come down", took)
+    ok &= check("sec_pinata" in save_list(b, "broken") and len(took) == 2, "the dash goes through it: two tangerines come down", took)
     b.shot("region8-pinata")
     # Teppanyaki: the flares, each after its chef's flourish.
     f = b.eval(f"{T}.flares[1]")

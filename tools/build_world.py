@@ -18,7 +18,7 @@ from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
                         POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
-                        SEAT_SPOTS, SEATS, PICTURES, ENGRAVING, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TRAPDOOR_LANDS, TRAPDOOR_M)
+                        SEAT_SPOTS, SEATS, PICTURES, ENGRAVING, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TANGERINE_NUDGE, TRAPDOOR_LANDS, TRAPDOOR_M)
 from ship_layout import CHAPEL, EXTENT, FUNNEL, LINEN_ROOM, OUR_CABIN, PROMENADE, VENUES
 
 OUTSIDE = "promenade"       # the game's name for the outside route (deck 6's promenade came first)
@@ -218,10 +218,11 @@ def build_world():
                 ents.append(dict(kind="tangerine", id=tid if count == 1 else f"{tid}#{k}", x=px + sx, y=y, route=route,
                                  on=up + sy, needs=needs or "", first=k == 0))
             continue
+        nudge = dict(zip(("nx", "ny"), TANGERINE_NUDGE[tid])) if tid in TANGERINE_NUDGE else {}
         for k in range(count):
             ents.append(dict(kind="tangerine", id=tid if count == 1 else f"{tid}#{k}", x=x + k * 9 - (count - 1) * 4, y=y,
                              route=route, on="table" if on in ("table", "out") else int(on), needs=needs or "",
-                             first=k == 0))
+                             first=k == 0, **nudge))
 
     for iid, (where, at, what, needs, *on) in ITEMS.items():
         x, y, route = spot(where, at)
@@ -697,9 +698,10 @@ def build_world():
     for deck, ux in units:
         y = B.floor_y(deck)
         h = (ux * 7919 + deck * 104729) % 1000
-        if (y, ux) in busy:
-            continue
         own = own_sets.get((deck, ux), {})
+        # (A busy balcony gets nothing by rule; what `BALCONY_SET` names it still gets.)
+        if (y, ux) in busy and "furniture" not in own:
+            continue
         if "towel" in own:
             if own["towel"]:
                 towels.append(dict(x=ux + own["towel"][0], y=y - RAIL_H, tint=own["towel"][1]))
