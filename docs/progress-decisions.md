@@ -9462,3 +9462,17 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   No load route crosses the lobby; he turns his back to one within 62 px.
 - **"Approved."** Tests: `region4.golfer` (new), `region4`, `boot`, `atrium`; the rest not run. Next free letter PW. Next:
   (7) the officer's round on deck 9, 54 to 70 m.
+
+## 2026-12-12: the atrium's architecture washed 12%
+
+- **The user:** "I want to see if we can wash out the new atrium columns, glass lift columns and maybe anything else there
+  if needed." Shown in the running game (a copy of each piece filled with the corridor wall's colour over it), decks 5 to
+  8: the columns and the lifts' pier at 12%, 20% and 35%, then with the burl pilasters between the windows too; offered as
+  well, not chosen: the pier's burl only (its dark channels kept), deck 7's two plaque panels. **"Let's do 12"** (PW).
+  Then: "the new round staircase (decks 5-6) should also be washed. Let's see 8% and 12%": **"12"**.
+- **Built** in the pictures, not in the game: `tools/build_atrium.py`'s `WASH` (12) and `washed()` (toward
+  `build_ship_art.WALL`, alpha kept) on `column.png`, `pier.png` (whole), the pilasters inside `wall-6.png` and `wall-7.png`,
+  `stairs-back.png` and `stairs-front.png`. The builder first ran unchanged and gave back what was committed. As they were:
+  the walls, the glass cars, the tubes, the counter (washed by deck 5's level already), deck 7's plaque panels.
+- Shot in the game after the build, decks 5 to 10, equal to the 12% mocks. **"Approved."** Tests: `boot`, `atrium`, `lift`;
+  the rest not run.

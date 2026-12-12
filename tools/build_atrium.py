@@ -1,6 +1,7 @@
 """The atrium's double staircase and its two glass lifts (the user's stairs overhaul, 2026-12-11): the approved pieces
 in `assets/source/atrium-stairs/` (its README has the jobs, the geometry and what the user corrected) into
-`assets/ship/atrium/`, in their own colours.
+`assets/ship/atrium/`, in their own colours; the staircase's two pictures and the pier washed 12% toward the corridor wall
+(`WASH`).
 
     python tools/build_atrium.py
 
@@ -16,7 +17,7 @@ in `assets/source/atrium-stairs/` (its README has the jobs, the geometry and wha
 **The atrium's walls** (the user's visual overhaul, 2026-12-12: "Let's start with the background"; option B of three,
 "Let's not put windows on deck 5", Guest Services "more like on my photos"), from `assets/source/atrium/` (its README
 has the jobs), laid by rule along the atrium, 960 x 128 a deck (x from the atrium's forward end, a deck's ceiling at
-row 0, its floor line under row 127), in their own colours:
+row 0, its floor line under row 127), in their own colours (the column and the pilasters washed 12%, `WASH`):
 
 - `wall-upper.png` (decks 8 to 10): the cream wall, a white cornice with its hidden light, a white panelled band, a
   plain field (the paintings hang there), a brass dado, low panels, a skirting.
@@ -167,6 +168,18 @@ BAYS = {"A": (41, 221), "B": (249, 408), "C": (568, 711), "D": (739, 919)}
 COUNTER_X = 856
 WINDOW = 84
 DECK_WALLS = {5: "5", 6: "6", 7: "7", 8: "upper", 9: "upper", 10: "upper"}
+# The atrium's architecture washed toward the corridor wall (the user, 2026-12-12: "wash out the new atrium columns, glass
+# lift columns"; of 12%, 20% and 35% shown in the game, "Let's do 12"): the columns, the lifts' pier and the burl pilasters
+# between the windows, on every deck; then the double staircase, both its pictures (of 8% and 12%, "12").
+WASH = 12
+
+
+def washed(im, k=WASH / 100):
+    """A picture washed k of the way toward the corridor wall, its alpha kept."""
+    from build_ship_art import WALL
+    a = np.asarray(im.convert("RGBA")).astype(float)
+    a[..., :3] += (np.array(WALL, float) - a[..., :3]) * k
+    return Image.fromarray(np.round(a).astype("uint8"), "RGBA")
 
 
 def walls():
@@ -209,7 +222,7 @@ def walls():
                 glass.paste(gw.crop((34, 55, 114, 57)).convert("RGBA"), (x0 + 2, 55))
                 panes.append([x0 + 2, 39, WINDOW - 4, 73])
             for p in pils:
-                im.paste(gw.crop((116, 12, 128, 120)), (p, 12))
+                im.paste(washed(gw.crop((116, 12, 128, 120))).convert("RGB"), (p, 12))
         return im, glass, panes
 
     upper.save(OUT / "wall-upper.png")
@@ -232,7 +245,7 @@ def walls():
         x0, x1 = (4, 35) if y >= 124 else (5, 34) if (12 <= y <= 15 or 98 <= y <= 121) else (6, 33)
         for x in range(x0, x1 + 1):
             col.putpixel((x - 3, y), g.getpixel((x, y)))
-    col.save(OUT / "column.png")
+    washed(col).save(OUT / "column.png")
 
     # The counter: green out, cut to its outline, washed toward the corridor wall by deck 5's level.
     c = Image.open(WALLS / "guest-services-counter.png").convert("RGBA")
@@ -258,11 +271,13 @@ def walls():
 
 
 def main():
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
     OUT.mkdir(parents=True, exist_ok=True)
     walls()
-    both(steps()).save(OUT / "stairs-back.png")
-    both(key(Image.open(SRC / "front-t11.png"))).save(OUT / "stairs-front.png")
-    Image.open(SRC / "pier-upper-32.png").convert("RGBA").save(OUT / "pier.png")
+    washed(both(steps())).save(OUT / "stairs-back.png")
+    washed(both(key(Image.open(SRC / "front-t11.png")))).save(OUT / "stairs-front.png")
+    washed(Image.open(SRC / "pier-upper-32.png")).save(OUT / "pier.png")
     tubes().save(OUT / "tubes.png")
     whole, front = car()
     whole.save(OUT / "car.png")
