@@ -330,6 +330,10 @@ export class BootScene extends Phaser.Scene {
         this.load.spritesheet('waiter-serve', 'assets/ship/waiter/serve.png', { frameWidth: 128, frameHeight: 96 });
         this.load.json('waiter-serve-meta', 'assets/ship/waiter/serve.json');
         this.load.image('waiter-plate', 'assets/ship/waiter/plate.png');
+        // (Deck 9's golfer: his ball and his cup, its mouth and body apart: assets/source/people/golfer-raw/build_golf.py.)
+        this.load.image('golf-ball', 'assets/ship/golf/ball.png');
+        this.load.image('golf-cup-mouth', 'assets/ship/golf/cup-mouth.png');
+        this.load.image('golf-cup-body', 'assets/ship/golf/cup-body.png');
         // Magnum's pianist at his grand piano, his playing loop (tools/build_pianist.py).
         this.load.spritesheet('pianist', 'assets/ship/pianist.png', { frameWidth: 96, frameHeight: 64 });
         this.load.json('pianist-meta', 'assets/ship/pianist.json');

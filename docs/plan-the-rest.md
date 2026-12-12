@@ -1670,8 +1670,10 @@ the step's look, as always. "As its row" is this round's table above.
 loses his heart at the cry, as the lady in the robe did), the lady with the bags (deck 8's atrium, 84.2 to 90.4 m), the
 two sunbathers by the first pool (deck 11, about 116 and 118 m: a jump over each, as the old lady's sunbed; **2026-12-02: they lie on the cocktail's way by the midship stairs, and a loaded hop does not clear a sunbed: "Deck 6 forward of the trunk" below**), the two
 officers on their rounds (decks 9 and 10, 54 to 70 m, each stopping at a door with his clipboard; deck 10's round is
-cut from 50 m, so that her ride on the night watch's tray does not end in him), **and since 2026-11-30 the man with
-the deck plan (deck 9's atrium, 104.7 m) and the man photographing the dome (deck 10's atrium, 86.6 m; expected to
+cut from 50 m, so that her ride on the night watch's tray does not end in him; **deck 9's made a new mechanic
+2026-12-12, the user's: she measures the corridor with a tape measure, its end reeling back the hit, `haz_officer_9`,
+built and approved on `fill-ship`, part 11's deck 9, item 7**), **and since 2026-11-30 the man with
+the deck plan (deck 9's atrium, 104.7 m; **replaced 2026-12-12 by the golfer, `haz_golfer_9`, the user's: built and approved on `fill-ship`, part 11's deck 9, item 6**) and the man photographing the dome (deck 10's atrium, 86.6 m; expected to
 step back into her lane as he frames it)**. Expected to stay as they are: the
 studio's photographer (a door across the deck is 0.5 m behind him), the gym's lifter, the fans at the rope, the
 shuffleboard's two, Los Lobos' waiter, the stylist, and the two at step class (on their boards they stand taller than

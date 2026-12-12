@@ -9,6 +9,8 @@
 const PICK = {
     chips: () => '1',
     popcorn: () => '1',
+    // (Deck 9's golfer's ball, or a tangerine he putts, rolling under her foot: OY, the user, 2026-12-12.)
+    golfball: () => '1',
     lead: () => '2',
     trays: () => '3',
     // A paper (the user, 2026-11-16): at her front, sliding at her or lying where she steps, her
@@ -98,6 +100,8 @@ const PICK = {
     // Deck 4's housekeeper running (47), the jogger's rule without his apology: head on the spin, at her back the shove,
     // she into the housekeeper's back the bounce.
     runner: f => !f.front ? '9e' : f.faces ? '9a' : '9d',
+    // Deck 9's officer's tape measure, its end reeling back (QJ, the runner's rule): at her front the spin, at her back the shove.
+    tape: f => f.front ? '9a' : '9e',
     // Deck 6's cafe technician rolling back first (83; the user: "As the housekeeper"), by his motion, not his facing:
     // he rolls at her, the spin; into her back, the shove; she into him rolling away, the bounce (`dir` his motion's).
     techroll: f => !f.front ? '9e' : f.faces ? '9a' : '9d',

@@ -40,6 +40,11 @@ a balcony, the outside view, mid-climb, a lift's ride, the shaft's look down, th
 - Guest Services' counter a prop (`+ 0.1`), the receptionist behind it between a monitor and the card holder; its sign
   one of the ship's signs, the look `lit` (`src/signs.js`).
 
+**Washed 12% toward the corridor wall** (the user, 2026-12-12, of 12%, 20% and 35% laid over them in the game: "Let's
+do 12"; then the double staircase, of 8% and 12%: "12"): the columns, the burl pilasters between the windows (inside
+`wall-6`, `wall-7`), the lifts' pier and the staircase's two pictures, by the builder (`WASH`, `washed()`); the walls,
+the glass cars and the counter (already washed by deck 5's level) as they were.
+
 Left as they were: the skylight (drawn by the game), the walks' railings and fronts, the floors, deck 7's plaque
 panels, the game's cove light and downlights over decks 7 to 10. The pillars' places are the old ones (16 px nearer the
 lifts aft than forward, so the windows by the lifts are cut a little differently fore and aft).

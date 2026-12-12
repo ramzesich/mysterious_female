@@ -9468,3 +9468,70 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   mid-take (set last); `deliveries` waited a fixed 3 s.
 - Tests: `boot`, `region4` (with `region4.guest`), `deliveries`, `loads`, `mishaps`, `highlight` pass; `check_overlaps` its two
   old lines. The rest not run. 54 generations.
+
+## 2026-12-12: deck 9's item 6, the golfer in place of the man with the deck plan (part 11, the third round)
+
+- **The user:** "Let's think what we can place there instead of him. Something more unique and interesting." Of five offered,
+  "Your pick": a passenger practising his putt in the midship stairs' lobby (102 to 110 m). Settled one at a time (the
+  round's log, (6)): OU the classic golfer, OY his rolling ball her slip, PB in her lane, PD his juggle at her dash, PH a
+  tangerine he putts (she can slip on it rolling, it stays for her, he stays in her way), him at 103.4 m facing aft and his
+  cup at 105.8 m (the stairs' spot clear), PK his one ball fetched, PO his look; then PP the ball 7 px, PU his wash 12%.
+- **His art** (`assets/source/people/golfer-raw/`, its README; 62 generations): two pro characters in the drill officer's
+  style; PixMiniMax clips pinned to his stand or to an edit carrying the putter. Self-review fixed before showing: the
+  putt's turned frames left out, a stray blob taken out, the walk's lost putter drawn back by rule, the cup generated at
+  its size, the ball drawn round; the user's: 1 px lower, the cup 1 px lower, the ball's entry into the cup (the cup in two
+  layers, its mouth under the ball, its body over it).
+- **Built:** `haz_golfer_9` (`QUEUES`, `stand`, `bounce`, `dy` -1, `wash` 0.12), `src/world/golfer.js` (`Golfer`: one clock
+  for his round; the ball and the tangerine's rolls and her slip on them, `golfball` scenario 1 in `MISHAPS` and
+  `src/world/mishaps.js`; the cry turns him only with a load; his juggle at her dash), `GOLFER` in `src/config.js`; the
+  cast's `golfer` (`BY_HAND`; `("golfer", "juggle")` off the floor); `assets/ship/golf/` (BootScene's `golf-ball`,
+  `golf-cup-mouth`, `golf-cup-body`); start place `golfer9` (107.0 m, him on the screen; walked as given on 8003). The man
+  with the deck plan (`amb_planman`) is out of the data; his three pictures stay in the people's sheet.
+- **In play** (the user): a tangerine thrown at him hung where it reached him in the air: it drops now. "Why is collecting both
+  the ball and the tangerine? Why is tangerine hovering above the ground level?": it lies on his row now, and "He could putt
+  the ball and the tangerine one after the other, no need to bend": it drops at his putter's head beside his ball, the ball
+  putted first, then it. "His wash is too strong": 12% (PU).
+- **The checks:** a hop from aft clears him 44 to 76 px short (the usual); from forward the shut glass doors at 102 m leave 1.4
+  m: a hop clears him only right after them (40 to 59 px short), walking on she bounces; left as it is (said to the user).
+  No load route crosses the lobby; he turns his back to one within 62 px.
+- **"Approved."** Tests: `region4.golfer` (new), `region4`, `boot`, `atrium`; the rest not run. Next free letter PW. Next:
+  (7) the officer's round on deck 9, 54 to 70 m.
+
+## 2026-12-12: the atrium's architecture washed 12%
+
+- **The user:** "I want to see if we can wash out the new atrium columns, glass lift columns and maybe anything else there
+  if needed." Shown in the running game (a copy of each piece filled with the corridor wall's colour over it), decks 5 to
+  8: the columns and the lifts' pier at 12%, 20% and 35%, then with the burl pilasters between the windows too; offered as
+  well, not chosen: the pier's burl only (its dark channels kept), deck 7's two plaque panels. **"Let's do 12"** (PW).
+  Then: "the new round staircase (decks 5-6) should also be washed. Let's see 8% and 12%": **"12"**.
+- **Built** in the pictures, not in the game: `tools/build_atrium.py`'s `WASH` (12) and `washed()` (toward
+  `build_ship_art.WALL`, alpha kept) on `column.png`, `pier.png` (whole), the pilasters inside `wall-6.png` and `wall-7.png`,
+  `stairs-back.png` and `stairs-front.png`. The builder first ran unchanged and gave back what was committed. As they were:
+  the walls, the glass cars, the tubes, the counter (washed by deck 5's level already), deck 7's plaque panels.
+- Shot in the game after the build, decks 5 to 10, equal to the 12% mocks. **"Approved."** Tests: `boot`, `atrium`, `lift`;
+  the rest not run.
+
+## 2026-12-12: deck 9's item 7, the officer measuring the officers' corridor (part 11, the third round)
+
+- **The user:** "If we would use her here, but give her some more unique and interesting mechanic, what would you suggest?"
+  Of five ideas, the tape measure and the whistle; then the tape and the officer background, only the tape's end reeling
+  back a moving obstacle "like a runner would"; the whistle dropped ("Let's drop the entire whistling scenario"); "Also,
+  the officer bumps the player". Settled one at a time (the round's log, (7)): QJ the runner's rule, QP her dash lets go,
+  RX walking she turns to look, QT a tangerine measured and left, QW two doors each way, RR 3 m.
+- **Her art** (`assets/source/people/officer_9-raw/`, its README; about 106 generations): edits of her picture swapped her
+  hands and lost the board ("Don't animate. Generate her animations, but properly. And recheck more thoroughly"); a state of
+  her character with the tape measure and the board, its clips on her own skeleton, the case put in her fist by rule (the
+  generator lost it as her hand moved: "Add the tape yourself, but place it correctly in terms of layering"), the tape
+  drawn by rule. The user's corrections in the preview: the tab where marked on the door's frame, the tape level, "more
+  like a measuring tape", 1 px down, her feet going back with her, a faster reel; her walk the standard one of her state
+  ("Why can't we generate a normal walk, like any other approved NPC has?").
+- **Built:** `haz_officer_9` (`QUEUES`, `stand`, `bounce`, `dy` -1, `measurer`, `doors`; `tools/build_world.py` turns its
+  metres to px), `src/world/officer.js` (`Measurer`: one clock for her round; the tape and its tab drawn by rule; its end's
+  hit, `tape` in `MISHAPS` and `src/world/mishaps.js`, 9a at her front, 9e at her back; her bounce, the line's `hold`; a load
+  near out of her way; her dash; a tangerine glancing off her and measured where it lies, she out of the way meanwhile),
+  `MEASURER` in `src/config.js`; the cast's `officer_9` by hand (`BY_HAND`); start place `officer9` (52.0 m). The old
+  `amb_officer_9` is gone.
+- **In play** (the user): her walk glitched between steps (frame-by-frame moves, a back-step, her walk 4 to 6 px off her
+  stand): smooth now, paced by distance; a thrown tangerine got no reaction: it glances off her now and she measures it.
+  **"Approved."** Tests: `region9` (with `region9.officer`, new), `mishaps`, `highlight`, `boot` (31 scenarios) pass; the
+  rest not run.

@@ -1190,6 +1190,10 @@ def build_objects():
     # (`guest10`: deck 10 midships, 3 m aft of the guest of 10230's stretch (173.5 to 180.5 m, row 65), 4.1 m forward of his
     # door at 187.6 m: his aft end in the picture, clear of the "Do Not Disturb" door at 171.6 m.)
     add(point("guest10", "place", exact_x(183.5), floor_y(10), [prop("route", "inside")]))
+    # (Item 6: deck 9's midship stairs' lobby, just aft of the stairs' spot, the golfer 3.6 m forward at 103.4 m, his cup at 105.8 m.)
+    add(point("golfer9", "place", exact_x(107.0), floor_y(9), [prop("route", "inside")]))
+    # (Deck 9's officers' corridor, 2 m forward of the officer measuring it: part 11's deck 9, item 7.)
+    add(point("officer9", "place", exact_x(52.0), floor_y(9), [prop("route", "inside")]))
     # (Deck 8's two ends, for playing the deck through: inside, by the forward terrace's wall at 21.4 m and by the aft
     # hallway, 7 m forward of the aft terrace (at 249.5 m she stood behind the stern plating).)
     add(point("fwd8", "place", exact_x(23.0), floor_y(8), [prop("route", "inside")]))

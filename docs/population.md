@@ -270,6 +270,8 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 |---|---|---|---|---|---|
 | `haz_chips` (the slots' spills) | 7 | 1 | none: her slide, then the built fall (sit) | `slip` | `region3` |
 | `haz_popcorn` (the man with the tub's spills, 2026-11-27; on the Stardust balcony since 2026-12-05) | 7 | 1 | none: her slide, then the built fall (sit) | `popcornRustle`, `popcornSpill`, `slip` | `mishaps.popcorn` |
+| Deck 9's golfer's ball, or a tangerine he putts, rolling (`haz_golfer_9`, `golfball`, 2026-12-12) | 9 | 1 | none: her slide, then the built fall (sit) | `slip`, `knock`, `plop` | `region4.golfer` |
+| Deck 9's officer's tape measure, its end reeling back (`haz_officer_9`, `tape`, 2026-12-12) | 9 | 9a at her front, 9e at her back (the runner's rule) | the spin; the shove onto her belly | `knock`, `swish`, `clink` | `region9.officer` |
 | The dog's lead (`haz_dog_4`) | 4 | 2 | the built fall, then the dog's lick | `bark` | `deck4` |
 | Room-service trays (`haz_trays_*`; the Seven Seas' `haz_trays_5a` to `5c` until the lunch, §7f) | 5, 8, 10 | 3 | her ride on a tray | `crash` | `region6`, `region7`, `mishaps.things`, `mishaps.stretches` |
 | The papers (`haz_papers_5`, `5b`) | 5 | 4a, 4b | her leg up behind (belly) / in front (bottom) | `paperSlide` | `deck4`, `pocket` |
@@ -681,7 +683,12 @@ cabin at 150 or from the lobbies once opened.
 
 **The forward corridor 23.6-74 (region 9), "officers' country".** Calm. 30 `sign_captain`: the
 captain's cabin door with its name plate (the user's in-joke; E: it is locked, a polite knock; nobody answers, and she turns to us and shrugs, no words: secrets' refinement 12, 2026-12-05); 40-70
-`amb_officer_9` an officer walking with a clipboard (`loop(40, 70, 1.0)`, friendly, she passes him);
+**the officer measuring the corridor, 54 to 70 m** (`haz_officer_9`, part 11's deck 9, item 7, 2026-12-12;
+`src/world/officer.js`): at the doors at 56.25 and 64.25 m going aft, 68.25 and 60.25 m going forward, her tape measure's
+tab hooked on the door's frame, 3 m let out as she backs away bent over it, read, let go: its end flies back to her case
+(the hit, `tape`: the spin at her front, the shove at her back; a hop clears it); run into, she bounces her (10f); a
+load near, out of her way; her dash, she lets go (tape out) or turns to look (walking); a tangerine thrown at her
+glances off and she measures it where it lies, out of her way meanwhile, and leaves it;
 the forward terrace past 23.6.
 
 **The midship lobby and the atrium walk 82-110 (region 4).** Built; the trunk from Bliss comes up in
@@ -689,6 +696,14 @@ the corridor at 118, not here. 83-89.5 `haz_scooter_9`, the holiday granny on he
 built 2026-12-12): to and fro along the gallery at 0.6 m/s, clear of the glass lifts (the forward one's door at 91.2 m),
 0.8 s at each end and flipped round (no turning clip); run into she bounces her (10f), a hop clears her; her dash: through
 her, she brakes with a jolt and holds her hat down; a tangerine she eats on her scooter (`src/world/scooter.js`).
+103.4-105.8 `haz_golfer_9`, the golfer in the midship stairs' lobby (part 11's deck 9, item 6, built 2026-12-12, in place of
+the man with the deck plan who stood at 104.7 m): at 103.4 m facing aft, putting into a paper cup on its side at 105.8 m
+(the stairs' spot, 106.7 m, clear); his round: the putt, the ball into the cup, up to carrying the putter, his walk to the
+cup, the ball picked out, back, the ball at his feet again (about 11 s); in her way (10f), a hop clears him; his ball
+rolling is her slip (1, `golfball`); her dash, his putter juggled; a load near or "Excuse me!", his back to her; a
+tangerine reaching him drops at his putter's head beside his ball, he putts the ball, then it, short of the cup, where it
+lies for her (her slip while it rolls); out of her way washed 12% (`src/world/golfer.js`, `?at=golfer9`). The glass doors
+at 102 m are 1.4 m forward of him.
 
 **The midships corridor 110-194 (region 4), "housekeeping hour": the designed gauntlet.**
 
