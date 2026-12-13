@@ -1334,6 +1334,11 @@ export const LOOSE = {
     thudAt: 60,
     landKeep: 0.45,     // of its speed along the floor kept when it comes down hard (a lob stops near where it lands)
     hardAt: 260,        // px/s down that is a hard landing
+    // In a pool it floats in the water, not on it (the user, 2026-12-13: "A tangerine should float in the water, not lay on
+    // top of its surface"): its middle `sink` px under the surface, the rest of it seen through the water, bobbing `bob` px
+    // up and down in `bobMs`; dropped in, it goes under `dip` px, comes up and settles in about `dipMs`, gliding on `glide`
+    // of its way along meanwhile.
+    float: { sink: 2, bob: 1, bobMs: 1500, dip: 9, dipMs: 900, glide: 0.3 },
 };
 
 // F (RT on the controller): the throw (docs/plan-three-uses.md §1.2), one tangerine, underarm from

@@ -193,20 +193,46 @@ n = 0
 while x < X(119) + 4:
     if f.flying is None and n < 99 and x > MID - 108:
         f.flying, n = f.t, 99
-    f.step(behind=[her("run", int(len(f.frames)) % 8, x, 0, False)], key=abs(x - MID) < 8)
+    f.step(her("run", int(len(f.frames)) % 8, x, 0, False), key=abs(x - MID) < 8)      # (in front of them: the user)
     x += DASH * DT
 for j in range(16):
     f.step()
 f.save("4-dash")
 K += f.keys[:1]
-# 5. A tangerine lobbed onto the towel.
+# 5. A tangerine lobbed onto the towel, off it and on into the pool, where it floats in the water (LOOSE.float).
 f = Film()
-tx, ty, tvx, tvy, rest = MID - 130.0, 52.0, 165.0, 250.0, 0
-hit = False
-while rest < 14:
-    r = fruit
-    f.step(lambda im: im.alpha_composite(r, (round(tx - vx - r.width / 2), round(fy - ty - r.height))), her("stand", 0, MID - 140, 0, False),
-           dent=(round(tx), 2) if hit and ty < TOWEL + 8 and tvy > 150 else None, key=hit and abs(tvy) < 24 and ty > 45)
+tx, ty, tvx, tvy = MID - 130.0, 52.0, 165.0, 250.0
+hit, wet, s_ = False, None, 0.0
+SURF = fy - 0                         # the pool's surface on the screen: the deck's floor line and 4 px
+
+
+def fruit_at(im):
+    px, py = round(tx - vx - fruit.width / 2), round(fy - ty - fruit.height)
+    if wet is None:
+        im.alpha_composite(fruit, (px, py))
+        return
+    top = fy + 4
+    for i in range(fruit.width):
+        for j in range(fruit.height):
+            p = fruit.getpixel((i, j))
+            if p[3]:
+                if py + j > top:
+                    p = tuple(round(p[c] * 0.45 + (77, 155, 230)[c] * 0.55) for c in range(3)) + (255,)
+                elif py + j == top:
+                    continue
+                im.putpixel((px + i, py + j), p)
+
+
+while len(f.frames) < 84:
+    f.step(fruit_at, her("stand", 0, MID - 140, 0, False), dent=(round(tx), 2) if hit and ty < TOWEL + 8 and tvy > 150 else None,
+           key=(hit and abs(tvy) < 24 and ty > 45) or (wet is not None and abs(wet - 1.2) < DT / 2))
+    if wet is not None:
+        wet += DT
+        k = wet * 1000 / 900
+        tx += tvx * 0.3 * pow(2.718, -3 * k) * DT
+        import math
+        ty = -4 - 2 - 4 - math.sin(wet / 1.5 * 6.283) - 9 * 1.6 * pow(2.718, -3 * k) * math.sin(k * 6.283)
+        continue
     for _ in range(10):
         tx += tvx * DT / 10
         ty += tvy * DT / 10
@@ -214,17 +240,14 @@ while rest < 14:
         a, z = f.span()
         if tvy < 0 and not hit and ty <= TOWEL and a <= tx <= z:
             ty, tvy, hit = TOWEL, 190, True
-        if ty <= 0:
+        if ty <= 0 and tx < X(119):
             ty = 0
             tvy = -tvy * 0.35 if abs(tvy) > 60 else 0
-            tvx *= 0.6
-    if ty == 0 and abs(tvx) < 20:
-        tvx = 0
-        rest += 1
-    if len(f.frames) > 90:
-        break
+        if tx >= X(119) and ty <= -4:
+            wet = 0.0
+            break
 f.save("5-tangerine")
-K += f.keys[:1]
+K += f.keys[:2]
 cols = 2
 w, h = 480, 160
 s = Image.new("RGB", (cols * (w + 4), -(-len(K) // cols) * (h + 4)), (20, 20, 28))

@@ -3567,7 +3567,7 @@ Next: (7), the officer's round, 54 to 70 m.
   (`towelwar-raw/clean/`, `clean.py`: the tug with the still's own towel in every frame, the flight) and the film of all five
   moments over the spot, `deck11/vs-film-1` to `-5.gif`, `vs-film.png` (`vs_film.py`), shown; waiting for the user. The spring
   in it: 225 px/s up from 38 px, and on at what carries her past the far lady (140 to 250 px/s); from near the towel's start
-  she lands on it a second time. 88 generations so far. Next free choice: 11O. Shots:
+  she lands on it a second time. 92 generations so far. Next free choice: 11O. Shots:
   `deck11/s1-look.png`, `s1-place.png` (`s1_look.py`, `s1_load.py`). Deck 12's two are the same old kind: the Refinement
   session's deck.
 - **Found while gathering:** L5 and L6, the lamps at the bow stretches of decks 7 and 9, are not built; L6 was left out when deck

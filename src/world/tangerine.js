@@ -100,9 +100,31 @@ export class LooseTangerines {
         t.img.disableBody(false, false);
         const e = this.scene.save.loose.find(o => o.id === t.id);
         if (e) Object.assign(e, { x: Math.round(t.img.x), y: Math.round(t.img.y), float: t.floating || undefined });
-        if (t.floating) {
-            this.scene.tweens.add({ targets: t.img, y: t.img.y + 1, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    }
+
+    // Afloat in a pool (`LOOSE.float`): set by the water's surface each frame, in the water as she is when she swims (the
+    // water drawn over it); as the first pool drains it goes down with the water and lies on the tank's floor.
+    floats(t, dt) {
+        const s = this.scene, img = t.img, F = LOOSE.float;
+        t.pool = s.pools.find(w => img.x > w.x0 && img.x < w.x1 && (t.pool ? w === t.pool : Math.abs(img.y - w.y) < 16)) ?? null;
+        if (!t.pool) {
+            t.floating = t.resting = false;
+            img.setDepth(s.DEPTH.props + 0.05).enableBody(true, img.x, img.y, true, true);
+            return;
         }
+        let y = t.pool.y + F.sink + F.bob * Math.sin(s.time.now / F.bobMs * Math.PI * 2 + img.x);
+        if (t.fell) {
+            const f = t.fell, k = (f.s += dt * 1000) / F.dipMs, ease = Math.exp(-3 * k);
+            img.x = Phaser.Math.Clamp(img.x + f.vx * ease * dt, t.pool.x0 + 6, t.pool.x1 - 6);
+            y += F.dip * 1.6 * ease * Math.sin(k * Math.PI * 2);
+            if (k > 1.5) {
+                t.fell = null;
+                const e = s.save.loose.find(o => o.id === t.id);
+                if (e) Object.assign(e, { x: Math.round(img.x), y: Math.round(t.pool.y) });
+            }
+        }
+        // (Never through the tank's floor: the last of the first pool's water goes under its foot.)
+        img.setPosition(img.x, Math.round(Math.min(y, t.pool.bottom - 4))).setDepth(s.DEPTH.swimmer - 0.001);
     }
 
     // Gone: picked up, taken by something, or lost to the sea.
@@ -126,10 +148,11 @@ export class LooseTangerines {
         for (const t of [...this.all]) {
             const img = t.img, b = img.body;
             // (Shown on its own route; one inside shows wherever the deck does, as the others.)
-            img.setVisible(t.route === 'inside' || t.route === s.route);
+            img.setVisible((t.route === 'inside' || t.route === s.route) && !(t.floating && s.underPools(t.pool?.deck)));
             if (this.pickedUp(t, p, time)) continue;
             // (Lying still too: a vacuum comes by, a gull comes down to it.)
             if (s.world.offered?.(t)) continue;
+            if (t.floating) this.floats(t, dt);
             if (t.resting) continue;
             // Over the side: into the sea, gone. Off the bottom of the map: gone.
             if ((img.x < s.hullMinX || img.x > s.hullMaxX) && img.y >= s.waterY) {
@@ -146,9 +169,12 @@ export class LooseTangerines {
             const pool = t.route === 'inside' && s.pools.find(w => img.x > w.x0 && img.x < w.x1 && img.y > w.y + 2 && img.y < w.bottom + 16);
             if (pool) {
                 sfx.at(img.x, pool.y).splashSmall();
-                img.setPosition(img.x, pool.y).setAngle(0);
+                s.splash(img.x, pool.y);
+                t.fell = { s: 0, vx: b.velocity.x * LOOSE.float.glide };
                 t.floating = true;
+                img.setAngle(0);
                 this.rest(t);
+                this.floats(t, 0);
                 continue;
             }
             const onFloor = b.blocked.down || b.touching.down;
