@@ -3637,3 +3637,7 @@ scale), only when not cut short by a key. The strip of tablets, an errand's pick
 second horizontal separator." Built so (`src/pause.js`, the flag `home`); a question stands where it stood, with no line over it. The `pause`
 playtest passes; the rest not run. With it the user's list of 2026-12-13 (the towel animals, the portrait, the Medical Center, the tangerine count,
 the pause screen) is done.
+
+**Merged to main (2026-12-13, the user's word:** "Let's carefully update from the latest main, and merge back to main, and push"**)**: main had
+nothing new, a fast-forward. 59 scenarios (`boot`, `lang`, `pause`, `deck3`, `region3`, `region4`, `region6` to `region8`, `finale`, `highlight`, `keeps`,
+`rooms`, `loads`, `deliveries`, `checkpoints`, `claw`) and `sound` pass; the rest not run.
