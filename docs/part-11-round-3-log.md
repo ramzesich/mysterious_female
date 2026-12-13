@@ -3451,6 +3451,10 @@ Next: (7), the officer's round, 54 to 70 m.
        Next free letter VF.
     3. The pillows' delivery to 9245: "We will get a tangerine for the delivery. Let's update all the relevant tangerine
        counts accordingly, all the relevant documents included."
+       **Built and APPROVED (2026-12-13):** after "Thank you!" a tangerine out of the door's gap into her hands, as deck 10's
+       towel animals' (`towelThanks`, with an id: `tan_9_pillows`, once, in `collected`); 58 on the ship (was 57), three of
+       them a person's thanks; GAME_DESIGN.md, population.md §2.3 (its table 45), plan-three-uses.md, plan-the-rest.md §5.
+       `deck9/r13_pillows.py`.
     4. The steward with the jammed trolley, a question to discuss: "How do we get to the other side of him in order to help
        him? Because I went around by the balconies, having a link that already gave me the socks. How would that play normally
        in the game here?"
