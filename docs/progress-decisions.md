@@ -9556,7 +9556,7 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What:** at the corridor's end (241.05 m) a linen cart; E, and she folds a towel animal with her back to us, carries it to the
   last cabin's door, a hand takes it in, a heart; elephant, bear, swan, turtle, dragon, anteater, alligator, and round again.
-  `src/world/towelart.js`, `towelcart_10`, `?at=towels10`, `region4.towelart`. On `refine`, not merged.
+  `src/world/towelart.js`, `towelcart_10`, `?at=towels10`, `region4.towelart`. Merged to main 2026-12-13.
 - **Changes to the plan (the user's):** not a secret, no chime; a linen cart, not a table; her back to us; the midship stairs'
   towel animals and their rope go, a stuck sofa in their place (10X, not built yet; they stay until it is).
 - **Art:** 151 generations (the animals 114, the cart 25, her folding clip 12).
@@ -9568,7 +9568,7 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What:** deck 10's midship stairs up to the pool deck are blocked by a mustard sofa two men cannot get up, until region 6 is
   hers; the towel animals' table, its rope and its sign gone. No sign: she shrugs. `src/world/sofa.js`, `blk_sofa`, `?at=sofa10`,
-  `region4.sofa`. On `refine`, not merged.
+  `region4.sofa`. Merged to main 2026-12-13.
 - **Changes to the plan (the user's):** the towel animals and the rope taken out; the sofa in their place (asked first, since the
   stairs open would let her past the linen room, near-catch 4, the shaft and deck 8 forward).
 - **New rule:** a block with no sign has no rope and no padlock.

@@ -3603,5 +3603,10 @@ sounds (`sofaCreak`, `sofaThump`). The towel animals, their table, the rope and 
 its test. Tests: 68 scenarios pass (`boot`, `region3` to `region6`, `deck3`, `highlight`, `loads`, `rooms`, `mishaps`), `sound` too;
 `check_overlaps` its two old lines; `check_layers 9 10 11` nothing. 64 generations. Labels used: 10X to 10AD; **next 10AE**.
 
+**Merged to main (2026-12-13, the user's word:** "we carefully merge from main, and then merge our own work back there. And push"**)**, row S and
+the sofa, after main's deck 9 (the waltzing couple, the cadets) was taken in: only built files met, all rebuilt from the merged
+sources (her sheets, the heads, the maps: each side's things there, nothing else changed). 77 scenarios and `sound` pass;
+`check_overlaps` its two old lines, `check_layers 9 10 11` nothing.
+
 **Next:** 3 the man photographing the dome, 4 the hide-and-seek kid, 5 and 6 the
 balcony row's gull and washing line, 1 the officer (after deck 9's), 2 the lamp (its door to confirm).
