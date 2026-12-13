@@ -9650,8 +9650,10 @@ def scenario_region9__officer(b):
 def scenario_region9__p(b):
     """Deck 9's officers' corridor, item 8, P (the user, 2026-12-12; src/world/waltz.js, src/world/planes.js): the robot gone;
     the waltzing couple gliding and turning, their kneeling dip at each end held 1.5 s; standing they are too tall to hop,
-    the dip is hopped (a sweep of take-offs); run into, the spin (9a) and they miss a step; her dash passes, they miss a
-    step; a tangerine thrown at them waist high is shared (three bites, out of her way meanwhile), one on the floor stays;
+    in the dip, and going down into it and coming up, they are passed (a sweep of take-offs, none hit: the user,
+    2026-12-13); run or jumped into, she goes round them with their turn and sits dizzy (45), they dance on; her dash passes,
+    they miss a step; a tangerine thrown at them waist high is shared (three bites, out of her way meanwhile), a lob over
+    their heads too, a throw under their waists bounces off them and lies on her side; one on the floor stays;
     a load near, out of her way. The cadets throwing in turns; a plane at her head tangles in her hair (44), lower she sits
     (10f); crawling she is under a high one; at her dash they duck in and the throws wait; a tangerine near, a look."""
     S = "window.__ship"
@@ -9688,7 +9690,7 @@ def scenario_region9__p(b):
     wait(0.6)
     ok = check(js(b, f"!{W}.movers.find(m => m.def?.id === 'haz_robot_9')"), "deck 9's robot is gone", "")
     # Their round: glide, the dip at the aft end (down, held 1.5 s, up), back the other way.
-    couple("glide", round(exact_x(42)))
+    couple("glide", round(exact_x(39)))
     seen, end = [], now() + 12
     while now() < end:
         k = ws()
@@ -9699,7 +9701,7 @@ def scenario_region9__p(b):
         wait(0.05)
     ok &= check(seen[:5] == ["glide", "down", "held", "up", "glide"] and ws()["dir"] == -1,
                 "their round: the glide, the dip at the end (down, held, up), and back the other way", (seen, ws()["dir"]))
-    # Run into them gliding: the spin (9a), and they miss a step.
+    # Run into them gliding: their round with her (45), and they dance on.
     mid = round(exact_x(37))
     couple("glide", mid)
     b.teleport(mid + 80, D9)
@@ -9708,8 +9710,13 @@ def scenario_region9__p(b):
     b.key("left", True)
     hit = hit_within(3)
     b.key("left", False)
-    ok &= check(hit == "9a", "run into them: the spin (9a)", hit)
-    ok &= check(js(b, f"{WZ}.phase") in ("miss", "glide"), "and they missed a step", js(b, f"{WZ}.phase"))
+    rounds = set()
+    for _ in range(50):
+        wait(0.1)
+        r = ws()["round"]
+        rounds.add(r and r["stage"])
+    ok &= check(hit == "45" and {"round", "out", "dazed"} <= rounds and ws()["phase"] == "glide",
+                "run into them: round them with their turn, out and sat dizzy (45); they dance on", (hit, rounds, ws()["phase"]))
     # Standing they are too tall to hop: a jump at them from 60 px meets them.
     fresh()
     couple("glide", mid)
@@ -9722,7 +9729,7 @@ def scenario_region9__p(b):
     hit = hit_within(1.2)
     b.key("space", False)
     b.key("left", False)
-    ok &= check(hit == "9a", "standing, a hop over them meets them", hit)
+    ok &= check(hit == "45", "standing, a hop over them meets them (45)", hit)
     # The dip hopped: a sweep of take-offs over it, held still in its dip.
     clear, tried = [], []
     for d in range(40, 112, 8):
@@ -9739,7 +9746,35 @@ def scenario_region9__p(b):
         tried.append(d)
         if not hit:
             clear.append(d)
-    ok &= check(2 <= len(clear) < len(tried), "the dip is hopped: take-offs (px from their middle) that clear it, and some that do not", (clear, tried))
+    ok &= check(clear == tried, "in the dip they are passed: no take-off (px from their middle) meets them", (clear, tried))
+    # Coming up out of the dip (held at its middle frame, the fourth of eight), a hop passes too.
+    passed = []
+    for d in (48, 80):
+        fresh()
+        couple("up", mid)
+        b.eval(f"(q => {{ const st = q.step.bind(q); q.step = (p, ms) => {{ q.k = 400; return st(p, 0); }}; }})({WZ})")
+        b.teleport(mid + d + 70, D9)
+        wait(0.25)
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+        run_to(mid + d)
+        b.key("space", True)
+        passed.append(not hit_within(1.3))
+        b.key("space", False)
+        b.key("left", False)
+    ok &= check(all(passed), "coming up out of the dip they are passed too", passed)
+    # And walked through, in the dip and from its first frame going down: out of her way, washed as such.
+    fresh()
+    couple("held", mid, k=-1e9)
+    b.teleport(mid + 60, D9)
+    wait(0.25)
+    run_to(mid - 60)
+    b.key("left", False)
+    walked = js(b, f"{S}.player.x") <= mid - 50 and not js(b, f"{S}.lastMishap")
+    couple("down", mid)
+    wait(1 / 30)
+    k = ws()
+    ok &= check(walked and k["phase"] == "down" and not k["blocking"],
+                "in the dip they are walked through; from its first frame out of her way", (walked, k["phase"], k["blocking"]))
     b.eval(f"{WZ}.def.v = 0.5")
     # Her dash through them: passed, they miss a step. (A page of its own: what the sweep left is not this case's.)
     b.open("?reset&play&at=waltz9&cards=all")
@@ -9785,6 +9820,34 @@ def scenario_region9__p(b):
         wait(0.05)
     ok &= check("eat" in seen and aside and {"tangerine", "tangerine-bit1", "tangerine-bit2", "gone"} <= bites,
                 "a tangerine thrown at them waist high: shared, three bites, out of her way meanwhile", (seen, aside, sorted(bites)))
+    # A lob over their heads from 160 px: caught too. A throw from 130 px under their waists: off them, lying on her side.
+    for lob, d, label in ((True, 160, "a lob over their heads: caught"), (False, 130, "a throw under their waists: off them, lying on her side")):
+        b.open("?reset&play&at=waltz9&cards=all&tangerines=infinite")
+        wait(0.5)
+        couple("glide", mid)
+        b.eval(f"{WZ}.def.v = 0")
+        b.teleport(mid + d, D9)
+        b.tap("left", 0.03)
+        wait(0.3)
+        if lob:
+            b.key("up", True)
+        b.tap("f")
+        if lob:
+            b.key("up", False)
+        res, end = None, now() + 4
+        while now() < end and not res:
+            wait(1 / 60)
+            if ws()["phase"] == "eat":
+                res = "caught"
+            t = js(b, f"(t => t && t.resting ? [!!t.offThem, Math.round(t.img.x - {mid})] : null)({S}.loose.all[0])")
+            if t:
+                res = t
+        ok &= check(res == "caught" if lob else (isinstance(res, list) and res[0] and 20 <= res[1] <= 50), label, res)
+    b.open("?reset&play&at=waltz9&cards=all")
+    wait(0.5)
+    fresh()
+    couple("glide", mid)
+    b.eval(f"{WZ}.def.v = 0")
     # One lying on the floor by them stays (the user: "it stays there, and is pickable").
     b.eval(f"{S}.loose.make({{ x: {mid + 26}, y: {D9 - 5} }}, true)")
     wait(1.0)
@@ -11081,16 +11144,16 @@ def scenario_mishaps__stretches(b):
     ok &= check(len(G) == 3 and all(exact_x(150.3) <= x <= exact_x(158.8) for _, x, _ in G) and any(bl for *_, bl in G),
                 "the gallery's three browsers, between its pillars, in her way", G)
     # Deck 9's officers' corridor (item 8, 2026-12-12: the second robot gone, "one robot is enough"): the waltzing couple
-    # 31 to 43 m, the cadets' doors at about 44 and 52 m, the officer's round aft of them, 54 to 70.
+    # 31 to 40 m, the cadets' doors at about 44 and 52 m, the officer's round aft of them, 54 to 70.
     b.teleport(exact_x(40), D9)
     wait(1.0)
     lines = b.eval(f"""(m => ({{ robot: !!m.find(q => q.def?.id === 'haz_robot_9'),
         waltz: (q => q && [q.def.x0, q.def.x1])(m.find(q => q.def?.id === 'haz_waltz_9')),
         planes: (q => q && q.def.doors)(m.find(q => q.def?.id === 'haz_planes_9')),
         officer: (q => [q.def.x0, q.def.x1])(m.find(q => q.def?.id === 'haz_officer_9')) }}))({W}.movers)""")
-    ok &= check(not lines["robot"] and lines["waltz"] == [exact_x(31), exact_x(43)] and lines["planes"] == [exact_x(44), exact_x(52)]
+    ok &= check(not lines["robot"] and lines["waltz"] == [exact_x(31), exact_x(40)] and lines["planes"] == [exact_x(44), exact_x(52)]
                 and lines["officer"][0] >= exact_x(54) - 1,
-                "deck 9's corridor: no robot, the couple (31 to 43 m), the cadets (44, 52 m), the officer aft of them", lines)
+                "deck 9's corridor: no robot, the couple (31 to 40 m), the cadets (44, 52 m), the officer aft of them", lines)
     # (A hop clears a ball: held still in its lane's middle, she runs at the blue one and jumps 40 px short of it.)
     b.open("?play&reset&at=gym")
     GB2 = f"{W}.movers.find(m => m.def?.id === 'haz_gymball_2')"

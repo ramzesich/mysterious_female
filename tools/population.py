@@ -1676,9 +1676,9 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_officer_9": (9, 54, 70, 1.0, ["officer_9"], {"stand": True, "bounce": True, "dy": -1, "measurer": True,
                                                           "doors": {"aft": [56.25, 64.25], "fwd": [68.25, 60.25]}}),
           # Part 11's deck 9, item 8, P (the user, 2026-12-12: "Let's think of unique and fun NPC's to put there"; RZ and SA,
-          # SD): the officer and his wife waltzing, 31 to 43 m, gliding 0.5 m/s and turning, their kneeling dip at each end
+          # SD): the officer and his wife waltzing, 31 to 40 m (43 until 2026-12-13: "there has to be more space" before the cadets), gliding 0.5 m/s and turning, their kneeling dip at each end
           # (the only hop over them), the spin when run into; src/world/waltz.js.
-          "haz_waltz_9": (9, 31.0, 43.0, 0.5, ["waltz"], {"stand": True, "bounce": True, "dy": -1, "waltz": True}),
+          "haz_waltz_9": (9, 31.0, 40.0, 0.5, ["waltz"], {"stand": True, "bounce": True, "dy": -1, "waltz": True}),
           # And the two cadets throwing paper planes from their doorways (SA), he in the cabin door nearest 44 m, she in the
           # one nearest 52 m (`planeDoors`, m); src/world/planes.js.
           # (`clear`: the robot's old lane, 30.5 to 50 m, kept free of the corridor's carts and pictures as it was, the look

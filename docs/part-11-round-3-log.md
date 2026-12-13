@@ -3367,6 +3367,39 @@ Next: (7), the officer's round, 54 to 70 m.
        to his doorway, hers is not (she leans out over the jamb), so she is washed as a figure out of her way. To offer:
        both in full colour (as people in a doorway) or both washed (as out of her way), the user's choice.
     Next free letter UO.
+  - **The couple made again and APPROVED (2026-12-13, "Approved")**, after the merge of main (deck 10's goggles brothers;
+    the people's sheet, heads and maps rebuilt, 9f5a328f). The user, of the gag: "We don't need to overthink that. They
+    continue with their dance, and when the player runs/jumps into them, they are just pulled in, like spun with them a few
+    rounds (I typo'd that as "spilled"), dazzled, and then left on the ground sitting, dazzled". A preview composed from
+    the game's own frames (`deck9/r8_pull.py`, `r8-pull.gif`; no generations); the user's three faults in it: "She is spun
+    in the wrong direction" (they turn clockwise seen from above: she goes from his right through the near side to his
+    left), "She goes faster than they do" (now one round to a turn of theirs, 1.6 s), "When on the ground, she bumps up and
+    down" (her dazed loop's first frame, the pose before it, left out as the game does); "Great! This is what I meant".
+    **Built:** a new hit, **45** (`waltz: () => '45'`; `MISHAP_SCENES['45']`, `GAGS.waltzRound`, wordless: the user, "Remove
+    the bubble"), played by the couple themselves (`Waltz.ride`, `pullIn`, `turnRound`, `WALTZ.round`): her picture the
+    jogger's spin's frames (`jog-spin1`) by her place on the round, facing their middle (`byAngle`), in front of them on the
+    near half, behind on the far half, carried along with them; head on one round and a half, from their trailing side one
+    (she ends where they dance away from her); out of a jump brought down into it over 0.3 s (`now`: at once in the air);
+    let go, her spin on to its sit, then her dazed sit with the butterflies 1.5 s; they dance on (no missed step: only her
+    dash makes them miss one). Recorded `deck9/r8_round.py` (`r8-round-head`, `-behind`, `-jump`).
+    **Found and mended on the way:** standing they could be cleared at the top of a jump (the queue's `hold` looks no
+    higher than 60 px over the floor and her feet rise 65): the couple's own `hold`, up to `over` (70).
+    **The user's play, then:** "Tangerines have no effect" (measured: a level throw met them only from about 60 px, under
+    their waists from farther, and went through; a lob went over their heads): now caught to 92 px up, over their heads
+    (`catchHigh`), and one under their waists bounces off them (`offThem`, 0.3 of its speed) and lies on her side 21 to 45
+    px from them (a sweep of 60 to 300 px: F caught to about 60, then off them; a lob caught from 60 to 200). "The bend
+    also spins the player" and, asked, "It was meant to be the moment that they can be passed. Because they cannot be
+    hopped over": their bend, down, held and up, is out of her way from its first frame to its last (walked or hopped
+    through, no hit, washed at once: "The wash appears with a delay", it had waited for the held frame); the dip's height
+    profile (`WALTZ.dip`, `dipHits`) is gone. "They end their dance right before the paper plane cadets. I think, there has
+    to be more space between them": their stretch is **31 to 40 m** (43 before), their dip about 3 m short of the cadet's
+    door (`r8-gap.png`). Recorded `r8-bend.gif`.
+    **Found by the run of the touched scenarios:** `region9.officer` failed (also without today's change): the start
+    place `officer9` (52.0 m) stood in the cadets' planes' lane (they lie as far as about 51.6 m), a plane sat her down and
+    sent her to her checkpoint, out of the officer's reach, and his round froze; moved to 53.2 m. Tests: `boot`, `region9`
+    (all eight, `region9.p` with new checks: the round, the lob, the bounce off them, hops and a walk through the bend),
+    `mishaps`, `highlight` pass.
+  - **Still open:** the cadets' wash (finding 2 above). Next free letter UO.
 
 ## Deck 10 (the Refinement session)
 
