@@ -151,7 +151,8 @@ export const verbs = {
         this.pushSide = p.x < thing.x ? -1 : 1;        // which side of it she stands on
         p.setFlipX(this.pushSide > 0);
         // (Her hands on its end, a px clear of its body: the user, 2026-11-18, "shift her a pixel back".)
-        this.pushGap = thing.width / 2 + PLAYER.bodyWidth / 2 + PUSH_GAP;
+        // (`gap`: px further from this one, the steward's trolley: the user, 2026-12-13.)
+        this.pushGap = thing.width / 2 + PLAYER.bodyWidth / 2 + PUSH_GAP + (thing.gap ?? 0);
         p.body.reset(thing.x + this.pushSide * this.pushGap, p.y);
         if (!this.pushFollowOn) {
             this.pushFollowOn = true;
@@ -164,7 +165,7 @@ export const verbs = {
     pushFollow() {
         const t = this.pushing;
         if (!t || this.mode !== 'push') return;
-        const at = Phaser.Math.Clamp(this.player.x - this.pushSide * this.pushGap, t.min, t.max);
+        const at = Phaser.Math.Clamp(this.player.x - this.pushSide * this.pushGap, this.pushSide > 0 ? t.stopAt ?? t.min : t.min, t.max);
         if (at !== t.x) t.moveTo(at);
     },
 
@@ -186,7 +187,7 @@ export const verbs = {
         // She walks at the push's pace and the cart rolls on ahead of her, at her gap from it (the
         // user, 2026-11-18: one px further back), to the end of its way; there it holds her.
         // (The cart is set after the physics has moved her, before the frame is drawn: `pushFollow`.)
-        const ahead = -this.pushSide, end = ahead > 0 ? t.max : t.min;
+        const ahead = -this.pushSide, end = ahead > 0 ? t.max : t.stopAt ?? t.min;      // (`stopAt`: as far as it goes for now, the steward's next door)
         const vx = dir === ahead && (end - t.x) * ahead > 0 ? dir * VERBS.pushSpeed : 0;
         body.velocity.x = vx;
         if (this.anims.exists('her-push')) {

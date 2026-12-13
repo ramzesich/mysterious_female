@@ -690,6 +690,20 @@ export const SIEGE = {
 // `pace` m/s to its 12 frames a second, slower in step with them.)
 export const TAG = { lead: 1.6, chase: 1.8, pace: 2.1, tagS: 0.6, countS: 0.8, freezeS: 3, fps: 12, reach: 9, clear: 26 };
 
+// The steward's round (deck 9, src/world/steward.js; the user, 2026-12-13): times ms, places px, composed and approved in
+// docs/part-11-round-3/deck9/r18_scene.py. `lots`: the three pairs of pillows on his trolley (left edge from the trolley's, foot up from its
+// top rail, `rail` up from the floor). He: his picture's middle behind the trolley's (`grip`), his head in it, how far the trolley gives
+// as he tugs alone, by his clip's frame. A delivery, from the trolley's stop `stop` aft of a door: he is back `aside` px forward of the door
+// in `backMs`; the door opens, the arm is out, has them, pulls, the door shuts; the pile falls from `dropAt` of the pull; he is in
+// again by `inMs`, on from `goMs`. After his card: `offMs`, then the trolley aft at `wheelSpeed` px a second, by his planted foot.
+export const STEWARD = {
+    rail: 53, lots: [{ x: 5, up: 0 }, { x: 5, up: 22 }, { x: 5, up: 46 }],
+    grip: 16, head: -23, gives: [0, 0, 0, 1, 3, 4, 2, 0], tugFps: 6,
+    walkFps: 11,        // (his planted foot goes back 3.7 px a frame: at the push's 40 px a second it stays where it is on the carpet)
+    stop: 20, aside: 36, frame: 12, leaf: 10,
+    backMs: 220, openMs: 200, reachMs: 260, gripMs: 150, pullMs: 420, shutMs: 200, dropAt: 0.45, g: 0.0011, sag: 8, inMs: 1150, goMs: 1400,
+    offMs: 500, wheelFps: 14, wheelSpeed: 46, fortNear: 34,
+};
 export const PILLOWS = {
     gap: -6, leapMs: 320, up: 5, coverAt: 140, crawlMs: 420, fps: 14.3,
     sounds: [[10, 'towelFlump', 'far'], [13, 'towelFlump', 'near']],

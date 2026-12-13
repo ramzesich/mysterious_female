@@ -726,7 +726,7 @@ region 6). At the very end he is in the cabin when she brings the cat home.
 | Kind | How it reads | The rule |
 |---|---|---|
 | **Department cards** | A coloured reader on a crew way: a crew door, a crew trunk, a crew room | Deck (blue), Entertainment (red), Housekeeping (green), Officer's (gold). Each opens things on several decks (§6.1.5). The Officer's card opens every reader. **Public stairs and public doors are never card-locked** (the user, 2026-11-11: a fire door can't appear on a public staircase, and an escape route never locks): they are roped off by people or the ship's routine (below). A card door may open freely from one side (the officers' corridors from inside). **Fire-exit doors** with a push bar on one side only are the one-way doors (docs/plan-three-uses.md, step 4a: shut, seen edge on, the bar's end and a door closer on the free side, nothing on the other; open, the leaf with a plain steel push bar across it; it swings away from its free side, as it is pushed; once she has come through from its free side it stays propped open for good, so it never opens from its plain side) |
-| **New ways to move** | A pickup, each explained once the first time it is hers | Five, through the game: the lunge (region 1; the cry is hers from the start), the Gdańsk winter swimmers' badge (2: no swimming without it, 2026-12-03), pushing carts and crawling (4), grip socks (6), the parasol (8). Each makes old places new, and each tames a hazard (§6.1.7) |
+| **New ways to move** | A pickup, each explained once the first time it is hers | Five, through the game: the lunge (region 1; the cry is hers from the start), the Gdańsk winter swimmers' badge (2: no swimming without it, 2026-12-03), crawling (4), grip socks (6), the parasol (8). Each makes old places new, and each tames a hazard (§6.1.7) |
 | **Bumbot changes the ship** | A scripted scene | The doors he leaves open, the pool he drains, the alarm he trips (§6.1.8) |
 | **People and the ship's routine** | A person, a crowd or a thing on a flight, with a rope and a sign | A cleaner mopping, a photographer, a carpet being relaid, a sofa stuck on the stairs, a painter, a crowd of fans, a wedding party. Each block lifts on an event: the next region opening, or an errand done. The flight then stays open: that is how the guest stairs become shortcuts (§6.1.4) |
 
@@ -829,7 +829,7 @@ The long cabin corridors are where risk lives: a gauntlet of a few hazards betwe
 the start; the lunge is **learned, not given**: at her first sight of Bumbot she screams
 "Кісюнічка!!!", and from then on D lunges with the cry, one tangerine each, as §3.2 says (what it does to each
 hazard is there too). It is **never required**: breakables (stacked
-luggage, a jammed trolley, stacked deck chairs, crates, a piñata) hide shortcuts and secrets, never
+luggage, stacked deck chairs, crates, a piñata) hide shortcuts and secrets, never
 the way on. **58 tangerines** are on the ship, each where food plausibly is (§6.3), three of them a person's thanks (the old
 lady's two; since 2026-12-13 one out of cabin 9245's door for the pillows);
 scarce enough that each one counts. Since 2026-12-13 one more for each towel animal she folds (deck 10 aft, one until her
@@ -852,7 +852,7 @@ place that E opens full screen (§6.1.11).
 | 1 | Lower ship | Decks 4 and 5, deck 3's crew corridor | The start, at her crew cabin's door on deck 3 | The dash | Eating the officer's lunch at the Seven Seas: near-catch 1 |
 | 2 | Atrium + promenade | Deck 6 from the bow to the Library, the promenade, the atrium on 6-7, the boat walkway's gate | The Deck card, on the midships crew trunk up into Bliss | Swimming: the Gdańsk winter swimmers' badge, at the promenade's binoculars (2026-12-03) | Rides the glass elevator up where she can't; in the Library, near-catch 2: asleep on the return trolley, he bolts through a roped-off door and leaves it open |
 | 3 | Showtime | The theatre, its balcony, deck 7 from Magnum's to the Arcade | The door he left open | | On stage in the spotlight: near-catch 3, the rival on the lamp, he up the fly rope |
-| 4 | Housekeeping | Deck 9 midships round the linen room, the atrium's walks and midship lobbies on 8-10 | The Entertainment card, on the crew trunk from Bliss up to deck 9 | Pushing carts, crawling | Asleep on the linen room's shelf: near-catch 4, into the vent, the cart's pillows scattered |
+| 4 | Housekeeping | Deck 9 midships round the linen room, the atrium's walks and midship lobbies on 8-10 | The Entertainment card, on the crew trunk from Bliss up to deck 9 | Crawling, at the children's fort (pushing a cart is nothing to learn: two in the game, both hers to push from the start; the user, 2026-12-13) | Asleep on the linen room's shelf: near-catch 4, into the vent, the cart's pillows scattered |
 | 5 | Deck 8 forward | Deck 8 forward of the atrium, cabin 8206 | The ventilation shaft from the linen room, dropping her past the corridor's shut door | | (A glimpse, planned: his tail up the forward stairs) |
 | 6 | Lido | Deck 11 from the forward lobby aft: gym, pool deck, Garden Café, Great Outdoors and his ice cream machine | The forward stairs on up from deck 8 | Grip socks (climbs: a balcony's partition, the sun cover's posts) | Fishing at the pool: near-catch 5, he falls in and drains it; the hatch into deck 10 |
 | 7 | Outside | The balconies of decks 8-10, the boat walkway, the hallways inside | Grip socks, out through the balcony cabin on deck 9 or up from the boat walkway | | A glimpse: swiping at a gull on a rail a deck up |
@@ -1012,10 +1012,16 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   staircase up to 9 and its elevator to 10; the midship and aft cores' flights 7-10 (their 7-8 blocks
   lift as region 4 opens).
 - **The way in:** the Entertainment card on the Bliss/Magnum's trunk, up to deck 9.
-- **The corridor's life:** the **steward's cart** jammed across the corridor at its aft end (185.2 m,
-  rolling to 189.0 m, between the adjoining cabins' aft door and the crew door at its end): she pushes it free
-  along the corridor (the push verb: E at a cart's end, then walk); he is grateful and tosses her the
-  **Housekeeping card** (short, turned to her if she goes on). **The honeymoon couple** at their door (their bubble:
+- **The steward's round (Decided, the user, 2026-12-13; `src/world/steward.js`):** his trolley, heaped to the ceiling with pillows, fills
+  the corridor at 182 m; he pulls at it from its forward side and it only gives a little. Neither a jump nor her lunge clears it ("a
+  dash wouldn't clear anything in that interaction"). The way behind it is the family's two cabins (in at 175.6 m, out at 183.6),
+  **on hands and knees through the children's fort: crawling is learned there**, its hint with it. From behind she pushes (E, then
+  walk) and he pulls, walking backwards; at three cabin doors (179.6, 175.6, 171.6 m) he lets go and steps aside, an arm takes two
+  pillows in and the pile drops onto the trolley. Empty, he thanks her and tosses her the **Housekeeping card**, wheels the trolley
+  off aft, in at the crew door at 191.6 m, and is gone for good. She goes on forward to the linen room. (It takes the place of the
+  luggage stacked at 180 m, and of his trolley jammed behind it: that pile, an optional puzzle of 2026-11-13, had come to bar the way
+  to the card when he moved to the corridor's aft end.)
+- **The corridor's life:** **The honeymoon couple** at their door (their bubble:
   a camera): E and she takes their picture with it (they pose, the flash); their thanks is **the book** they found
   in their cabin. **The balcony cabin** (150 m): a cabin with a balcony, its door green, the card's
   first use; inside, a balcony door out: a view, and a dead end until the socks; from its balcony she
@@ -1024,17 +1030,14 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   swings open as she passes (its handle turns first).
 - **The corridor is the way (Decided, the user, 2026-11-18):** the card is earned at its aft end, past the honeymoon
   couple, the vacuum, the towel stack, the sprinkler, the balcony cabin's green door still locked, the swinging door,
-  the "Do Not Disturb" door, the cart to hop and the luggage stack, and brought back to the linen room.
-  - **The luggage stack**, full height, has its two answers (the lunge, or the way through the adjoining cabins):
-    the one puzzle on this deck's way.
+  the "Do Not Disturb" door, the cart to hop and the children's fort, and brought back to the linen room.
   - **The way back is the corridor changed, not the corridor again:** the towel stack stays
-    fallen until her next respawn (then, or on a reload, it stands again: the user, 2026-12-06: "19. Respawn", "22. Respawn"; "a respawn has to also include a reload case in itself, logically") and the luggage
-    stays broken if she broke it; the door, the vacuum and the sprinkler
+    fallen until her next respawn (then, or on a reload, it stands again: the user, 2026-12-06: "19. Respawn", "22. Respawn"; "a respawn has to also include a reload case in itself, logically"); the door, the vacuum and the sprinkler
     reach her from the other side (other scenarios of docs/plan-three-uses.md §1.6); the balcony
     cabin at 150 m opens to the card now: its tangerine, Bumbot's glimpse.
   - **The glass door at 194 m is shut from the aft lobby's side** until she opens it from the
     corridor, like the same doors on decks 8 and 10: she cannot come up behind him by deck 7 and
-    the aft stairs. Opened once, it stays propped open for good, and that loop is a second way back.
+    the aft stairs, past the fort. Opened once, it stays propped open for good, and that loop is a second way back.
 - **The "Do Not Disturb" doors** (seven, decks 8 to 10): the sign is a white hanger with a half-round top
   and a crossed red circle, hung on the lever where it is mounted (the user's design); it swings round with the door,
   and once the leaf is past edge-on it is behind it, its edge peeking past. Cabin 8206's door has the same inside, the
@@ -1050,9 +1053,9 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   Pushed, it bumps his shelf (its front 6 px past his nose) and he is off, she not held: his spring knocks
   the top two pillows aft, over her, to the aft rack; the lower two ride the cart 0.7 s more (the push goes on by
   itself that long) and slide off behind it, low under the chute's hatch, the door clear. The cover begins its fall as
-  his paws reach it and he goes in over it, at the opening's own height; the cover lies on the floor. **The one hint
-  of crawling** ("↓ to crawl", both languages, the controller's) shows the first time she stands on the cart once he
-  is gone (the user: "only when we jump on top of the cart"). Then the cart on to the mouth, up onto its rim, ↓ and ←.
+  his paws reach it and he goes in over it, at the opening's own height; the cover lies on the floor. The hint
+  of crawling ("↓ to crawl") is the children's fort's since 2026-12-13, which she passes first; here only for a game that
+  comes to the cart without it, the first time she stands on it once he is gone. Then the cart on to the mouth, up onto its rim, ↓ and ←.
   **The room and the shaft (the user, 2026-11-23; `docs/shaft-remake-log.md`):**
   - **The linen room is mirrored:** its door at its aft end, the wide rack and Bumbot's shelf forward of it, the
     shaft's mouth on its forward wall; its corridor door at 115.4 m, clear of the lift hall. She comes in, pushes the
@@ -1375,7 +1378,7 @@ lighting the decks she can reach.
 |---|---|---|---|
 | Deck | Blue | The gangway officer, for his lunch (region 1) | The midships crew trunk (4-5-6) up into Bliss; the boat walkway's gate on the promenade |
 | Entertainment | Red | The stage manager, for his pills (region 3) | The Bliss/Magnum's trunk up to deck 9; the stage door to the dressing room; the lighting booth on the theatre's balcony |
-| Housekeeping | Green | The steward, for his cart (region 4) | **The linen room's crew door** (so the shaft and region 5 need it); guest cabin doors, a steward's master key (the balcony cabin, the balcony guest's); the pantry on deck 5; the laundry chute and the laundry's door; the Garden Café's cold room |
+| Housekeeping | Green | The steward, for his round (region 4) | **The linen room's crew door** (so the shaft and region 5 need it); guest cabin doors, a steward's master key (the balcony cabin, the balcony guest's); the pantry on deck 5; the laundry chute and the laundry's door; the Garden Café's cold room |
 | Officer's | Gold | Dropped by the rival at the horn (region 8) | Every reader: the officers' corridors on decks 9 and 10, the bridge's door, the kids' clubs' staff door |
 
 Public doors are roped, not carded (2026-11-11): Magnum's door from deck 7's midship lobby ("CLOSED",
@@ -1397,7 +1400,7 @@ or a thing are below; everyone else, where they are and what they do: `docs/popu
 | The gangway officer | Deck 4, the shell door | The first errand | Lunch (tray) | The Deck card |
 | **The librarian** | The library, deck 6 | Her thread: the lost books | Each book, onto the trolley | The shelf filling; the nook at the end |
 | The stage manager | The theatre's stage | Errand | His pills from his cabin on deck 4 (a load), or the Medical Center's strip of tablets (deck 3, in her pocket) | The Entertainment card |
-| The steward | Deck 9's corridor | Errand, the push lesson | His cart pushed free | The Housekeeping card |
+| The steward | Deck 9's corridor | Errand; gone for good after it | A push at his trolley, past three doors | The Housekeeping card |
 | **The honeymoon couple** | Deck 9's corridor, at their door | A one-press errand | Their picture taken | A book |
 | **Her husband (the user)** | The Great Outdoors' entrance, by the ice cream machine; cabin 8206 at the end | The machine's keeper; the quiet moment | The mix's canister; a perfect cone | The machine never empty; a book |
 | The kid with the water pistol | The pool deck | Hazard, then ally | A perfect cone (melting tray) | Gulls squirted off the pool deck |

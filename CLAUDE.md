@@ -65,6 +65,7 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
 | `src/world/pass.js`, `tools/build_pass.py`, `assets/source/pass/` | The Seven Seas' pass and near-catch 1 (deck 5): `docs/near-catch-1-remake-log.md` |
 | `src/world/quiet.js`, `tools/build_quiet.py`, `assets/source/quiet/` | The Library's aft end and near-catch 2 (deck 6): `docs/near-catch-2-remake-log.md`. `?at=quiet` |
 | `src/world/stage.js`, `tools/build_stage.py`, `assets/source/stage/` | The Stardust's stage and near-catch 3 (deck 6; the stage washed 12%, the theatre's own pieces round it 6%, `-w6`): `docs/near-catch-3-remake-log.md` |
+| `src/world/steward.js`, `assets/source/people/steward-raw/`, `assets/source/things/tries/linen-load/`, `pillow-hand/` | **Deck 9's steward's round** (the user, 2026-12-13): his trolley of pillows in the way, the fort the way behind it (crawling learned there, `fortHint`), pushed past three doors (`PUSH_MORE` in `tools/population.py`: `doors`, `gap`, `block`; `stopAt`, `release()` on the pushable), the card, he is gone (`steward_gone`). One trolley, his clips of him alone (`apart.py`); `STEWARD` in the config; composed first in `docs/part-11-round-3/deck9/r18_scene.py`. `?at=steward`; `region4` |
 | `src/world/linen.js`, `tools/build_linen_pillows.py`, `assets/source/linen-pillows/` | The linen room's pillows and near-catch 4 (deck 9; the cart a wall until `bb4`, `PUSH_WALL`): `docs/near-catch-4-remake-log.md` |
 | `tools/build_pool.py`, `assets/source/pool/`, `src/world/lido.js` | The pool's scene, near-catch 5 (deck 11): `docs/pool-remake-log.md`. Her swimming (`assets/source/her/swim-rich/`, `swimShow`, `SWIM`); **no swimming without the winter swimmers' badge** (flag `morsow`, from deck 6's binoculars: `coldRim`, `PROBE`; `region6.cold`) |
 | `src/world/bridge.js`, `tools/build_bridge.py`, `assets/source/bridge/` | The bridge's forward end and near-catch 6 (deck 10; a soft call, never the cry): `docs/near-catch-6-remake-log.md`. `?at=bridge&did=horn` |
@@ -203,6 +204,8 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
     `assets/source/things/hammock/clips/start.py`)
   - `assets/source/arcade/claw/claw-shut-by-hand.png` (the claw machine's claw shut, 16 x 16, magenta empty; read by
     `tools/build_claw.py`)
+  - `assets/source/her/push2/frame-4-by-hand.png`, `frame-5-by-hand.png` (two frames of her push, facing left, magenta empty; what
+    they change is carried into the source frames by `mend_by_hand.py` there)
 
   When the user is given a file to edit, a build must not write that file on its next run.
 - Sprites face east; west is `flipX`. Background props are muted so they never read as interactive.

@@ -17,7 +17,7 @@ from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LA
 from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
-                        POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
+                        POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_MORE, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
                         SEAT_SPOTS, SEATS, PICTURES, ENGRAVING, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TANGERINE_NUDGE, TRAPDOOR_LANDS, TRAPDOOR_M)
 from ship_layout import CHAPEL, EXTENT, FUNNEL, LINEN_ROOM, OUR_CABIN, PROMENADE, VENUES
 
@@ -611,8 +611,13 @@ def build_world():
         x, y, route = spot(where, at)
         # (`goal`: the end it is pushed to, either way: the linen room's cart rolls forward, toward the bow.)
         goal = spot(where, to)[0]
+        # (`doors`: its stops, the last its goal: the steward's round.)
+        more = dict(PUSH_MORE.get(pid, {}))
+        if "doors" in more:
+            x, more["doors"] = B.exact_x(at), [slot_x(where, m) for m in more["doors"]]
+            goal = more["doors"][-1] + more.pop("stop")
         ents.append(dict(kind="push", id=pid, x=x, y=y, route=route, min=min(x, goal), max=max(x, goal), goal=goal, frame=frame,
-                         flag=flag or "", tall=tall, sides=sides, needs=needs[0] if needs else "", wall=PUSH_WALL.get(pid, "")))
+                         flag=flag or "", tall=tall, sides=sides, needs=needs[0] if needs else "", wall=PUSH_WALL.get(pid, ""), **more))
 
     for sid, (where, at, flag, needs, label) in SWITCHES.items():
         x, y, route = spot(where, at)

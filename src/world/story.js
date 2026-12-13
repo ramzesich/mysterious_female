@@ -4,7 +4,7 @@
 // region, in the order of docs/build-plan.md.
 
 import { sfx } from '../sfx.js';
-import { PLAYER, HAND_OVER, CHUTE, BUMBOT, OFFICER_LUNCH, VIEW } from '../config.js';
+import { PLAYER, HAND_OVER, CHUTE, BUMBOT, OFFICER_LUNCH, STEWARD, VIEW } from '../config.js';
 import { rumble } from '../rumble.js';
 import { lido } from './lido.js';
 import { outside } from './outside.js';
@@ -19,6 +19,7 @@ import { stage } from './stage.js';
 import { bridge } from './bridge.js';
 import { horn } from './horn.js';
 import { linen } from './linen.js';
+import { steward } from './steward.js';
 import { coffee } from './coffee.js';
 import { medical } from './medical.js';
 import { towelart } from './towelart.js';
@@ -46,11 +47,6 @@ function flashTextures(s) {
 
 const M = 48;
 
-// The steward and his jammed trolley (region 4): his `tug` is a picture of the two, drawn with the
-// trolley's middle this far behind his frame's middle; let go of it, he stands this far from it.
-const STEWARD_TUG = 17, STEWARD_FREE = 35;
-// (His head in that picture, px aft of its middle: his bubble over it.)
-const STEWARD_HEAD = 22;
 // His card tossed to her, his `toss` clip (frames 0 to 7): in his fingers at his pocket in frames 3
 // and 4 (px ahead of his middle, px up from his feet), out of his hand as it swings open in frame 5.
 const STEWARD_TOSS = { clip: 'toss', held: { 3: [1, 40], 4: [3, 41] }, release: 5, from: [19, 37] };
@@ -628,7 +624,7 @@ export class Story {
         // the world's, `buildDuct`.)
         this.linenCart = w.pushables.find(t => t.id === 'cart_linen');
         this.setupLinen();
-        this.stewardCart = w.pushables.find(t => t.id === 'cart_steward');
+        this.setupSteward();
         // The security officer's uniform, going round in the laundry's third washer while he waits.
         const laundry = w.rooms.laundry;
         if (laundry) {
@@ -645,37 +641,7 @@ export class Story {
     updateHousekeeping(dt, time) {
         const s = this.scene, w = this.world, P = this.P, her = s.player;
         this.updateLinen(time);
-        // The steward pulls at his trolley's handle, and goes along with it as she pushes: one picture
-        // of the two (his `tug`, the world's trolley hidden meanwhile), set by the trolley's middle
-        // (`STEWARD_TUG`); free, he stands back from it (`STEWARD_FREE`).
-        const st = this.who('npc_steward'), cart = this.stewardCart;
-        // (Thanking her, and after while she is by him: turned to her wherever she goes, once he has
-        // stepped off the handle.)
-        if (st && !this.stewardStepping && (this.thanking || (P.has('cart_free') && st.state !== 'acting'
-            && Math.abs(her.y - st.y) < 4 && Math.abs(her.x - st.x) < 4 * 48))) this.faceHer(st);
-        if (st && cart && st.state !== 'acting' && !this.thanking) {
-            const free = P.has('cart_free');
-            cart.items[0].setVisible(free);
-            st.bubbleDx = free ? 0 : STEWARD_HEAD;
-            const x = cart.x + (free ? STEWARD_FREE : STEWARD_TUG);
-            // (While she pushes it along he steps back with it, `tugwalk`; stopped, he tugs.)
-            // (Moved within the last 150 ms: a frame without a step is no stop.)
-            if (this.lastCartX !== undefined && cart.x !== this.lastCartX) this.cartMovedAt = time;
-            this.lastCartX = cart.x;
-            const moving = !free && time - (this.cartMovedAt ?? -1e9) < 150;
-            const idle = free ? 'idle' : moving ? 'tugwalk' : 'tug';
-            if (st.x !== x || st.free !== free || st.idle !== idle) {
-                st.x = x;
-                st.dir = -1;
-                st.free = free;
-                st.idle = idle;
-                this.people.idle(st);
-                this.people.place(st);
-            }
-            // (His card, if the thanks were cut short: loaded after the cart was freed.)
-            if (free && !P.save.cards.includes('hk') && s.mode === 'play' && s.route === 'inside'
-                && Math.abs(her.y - st.y) < 4 && Math.abs(her.x - st.x) < 110) this.stewardThanks();
-        }
+        this.updateSteward(time);
         // Out of the chute with a towel on her head: it slides off the moment she moves or jumps (the user, 2026-11-24: "Let
         // the towel fall down from our head as soon as we move or jump"; it had stayed a few steps).
         // (Watched only once she has stood on the floor in play: in the first frame after the climb out her body was not
@@ -700,21 +666,10 @@ export class Story {
         const st = this.who('npc_steward'), w = this.world, s = this.scene;
         if (!st || this.thanking || this.P.save.cards.includes('hk')) return;
         this.thanking = true;
-        this.stewardStepping = false;
         (async () => {
-            // (Let go of the handle: he steps back off it, `STEWARD_FREE` from its middle.)
-            const to = this.stewardCart ? this.stewardCart.x + STEWARD_FREE : st.x;
-            if (Math.abs(to - st.x) > 1) {
-                this.stewardStepping = true;
-                st.state = 'acting';
-                st.dir = Math.sign(to - st.x);
-                this.people.anim(st, 'walk');
-                const step = { x: st.x };
-                await w.tween({ targets: step, x: to, duration: Math.abs(to - st.x) / 80 * 1000,
-                                onUpdate: () => { st.x = step.x; this.people.place(st); } });
-                st.free = true;
-                this.stewardStepping = false;
-            }
+            // (He has let go of the handle and stands clear of the last door: src/world/steward.js.)
+            st.x = this.stewardCart ? this.stewardCart.doors[2] - STEWARD.aside : st.x;
+            st.bubbleDx = 0;
             st.idle = 'idle';
             this.faceHer(st);
             this.people.idle(st);
@@ -1063,6 +1018,7 @@ Object.assign(Story.prototype, stage);
 Object.assign(Story.prototype, bridge);
 Object.assign(Story.prototype, horn);
 Object.assign(Story.prototype, linen);
+Object.assign(Story.prototype, steward);
 Object.assign(Story.prototype, coffee);
 Object.assign(Story.prototype, medical);
 Object.assign(Story.prototype, towelart);

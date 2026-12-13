@@ -3477,6 +3477,39 @@ Next: (7), the officer's round, 54 to 70 m.
        a tangerine always there. To check when building 1: the fort's picture (`adjoin-fort.png`, its redraw `fort()` in
        tools/redecorate_rooms.py), landing clear of the beds, `region4`'s check "the blanket fort across the way through
        stops her", GAME_DESIGN.md (the luggage's two answers), docs/progression.md, docs/population.md rows 727 and 728.
+       **Settled in talk the same day (in place of 1 to 3; nothing built):** the pile had no reason left (an optional puzzle of
+       2026-11-13, when the steward stood at 122 m); "the push lesson" is none (she pushes two things in the whole game, neither
+       locked nor hinted: the user). The user: "I liked VF better" (the luggage is the steward's delivery round, pushed door to
+       door) "Also, a dash wouldn't clear anything in that interaction. I also want to keep the fort as a means to pass something
+       that blocks the passage in the corridor there". **Chosen: VJ** ("VJ"): his trolley heaped to the ceiling with the cases
+       fills the corridor, he on her side pulling it toward her; she goes behind it through the family's cabins, crawling
+       through the fort (crawling is locked until the linen room in the code: learned at the fort instead, its hint there); she
+       pushes forward, he pulls, stopping at doors where hands take cases in; empty, he tosses the card and wheels it off aft.
+       Not chosen: VG, VH, VI, VK, VL. **The load is linen, not cases**
+       (the user, on the rough `deck9/r16-rough.png`: "this kind of a trolley can't have the luggage cases on it. It has to be some
+       linen"): on his own trolley, in place of its sack, to the ceiling; she pushes to the left (forward), from 182 to 172.5 m.
+       Loads shown: VM, VN, VO (`deck9/r17-linen.png`, `assets/source/things/tries/linen-load/`). **VN, the pillows**
+       ("VN"), two at each of three doors. The whole scene in motion, waiting for the user's word: `deck9/r18_scene.py`
+       (`r18-scene.gif`, its marks and places the build's); his new clip `wheel`, the trolley wheeled off aft.
+       **BUILT and APPROVED in the game (2026-12-13, "Great! Approved").** `src/world/steward.js`, `STEWARD` in the config,
+       `PUSH_MORE` in tools/population.py; tests `region4`, `golden`, `finale` (he is no longer among those who stay at their places).
+       **The user's fixes on the way, each with its cause:**
+       - the preview: she a px, then another, further from the trolley (33 px, the linen cart's is 29). I said it was done when it was not:
+         the new trolley stood 2 px nearer, and I had counted her number, not measured the gap in the picture (`r21_distance.py`);
+       - "The hand should be generated properly": the doors' small hand was made for things at the floor; an arm of its own,
+         inpainted into the door's own picture (`tries/pillow-hand/`);
+       - "Both she and the cart get distorted": the generator redrew the trolley in every frame of his clips; he is cut out of them
+         and the game's one trolley drawn under his hands (`steward-raw/apart.py`);
+       - "glitches on her head/hair": her push clip itself, since November: the front of her hair had come apart in six of eight frames
+         (`assets/source/her/push2/mend_hair.py`); and two frames mended by the user in Paint (`frame-4-by-hand.png`, `-5-`);
+       - she showed under the fort, crawling: its picture 1 px lower;
+       - an invisible wall where he had stood, until he was in at his door: `refresh()` switches a thing's block by its `until`, and
+         switched the finished trolley's on again (`zone.aside`); found by the user since I had only gone aft after the card;
+       - "he does a moonwalk": his steps ran forward while he went backwards; reversed, and at 11 frames a second his planted shoe
+         stays on the carpet within 1 to 2 px (`r31_steps.py`).
+       Mine on the way: the family's door stayed shut as the arm came out (its picture is drawn nearer than the corridor's doors); she
+       could stand in him. 36 generations (the three loads 18, the arm 15, his walk 3). The next free letter: VP. Measured (`deck9/r15_stretch.py`): cabin doors at 163.6, 171.6,
+       179.6, 187.6 m; the family's at 175.6 and 183.6; 167.6 "Do Not Disturb"; the crew door 191.6. The details being settled.
   - **Also seen, not answered:** `tools/check_overlaps.py` lists two, not of this work: `balcony-washing` across a cabin door
     at deck 8, 135.2 m, and deck 10, 223.5 m; pictures of them offered to the user.
   - **After 4:** the user says whether deck 9 is closed; then deck 11's items (this session's); the merge to main only on the

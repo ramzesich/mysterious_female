@@ -211,8 +211,8 @@ TANGERINES = {
     "tan_8_balc_aft": (8, 245, 1, "out", None),
     "tan_5_pantry": ("pantry", 190, 1, 23, None),      # (1 px up: the user, 2026-11-25)
     "tan_9_balcabin": ("balcabin9", 150, 1, 30, None),
-    "tan_9_cart": (9, 172.6, 1, 28, None),
-    "tan_9_luggage": (9, 181.5, 1, "table", None),
+    "tan_9_cart": (9, 169.6, 1, 28, None),
+    "tan_9_luggage": (9, 185.6, 1, "table", None),
     "tan_9_fort": ("adjoin", 267, 2, 0, None),
     "tan_9_duct": ("duct", 567, 1, 0, None),
     "tan_9_balc": (9, 240, 1, "out", None),
@@ -275,7 +275,7 @@ SEATS = {
     # (2 px forward and 1 down, the bowl drawn in front of its table: the user, 2026-12-11.)
     "tan_8_fwd": ("fruit-bowl-green", 23.4, 0, 23, True, dict(over=True)),
     "tan_8_aft": ("roomtray-dome", 246, 14, 0, True),
-    "tan_9_luggage": ("roomtray-cup", 181.5, 0, 0, True),
+    "tan_9_luggage": ("roomtray-cup", 185.6, 0, 0, True),      # (behind the luggage until that went, 2026-12-13)
     "tan_10_mid": ("roomtray-dome", 182, 0, 0, True),
     # The green bowl: on the spa's reception desk (its top 26 px up), on the Topsiders bar's counter between its
     # canopy's posts, and on the Garden Café's patio table beside its juice (`tools/build_ship_map.py`).
@@ -284,7 +284,7 @@ SEATS = {
     "tan_11_fruit": ("fruit-bowl-green", 187.2, 2, 24, True),
     # The two trolleys, each the map's own piece with its plate.
     "tan_5_dessert": ("dessert-trolley-plate", 186.4, 0, 0, False),
-    "tan_9_cart": ("service-cart-plate", 172.6, 0, 0, False),
+    "tan_9_cart": ("service-cart-plate", 169.6, 0, 0, False),
     # (P4, §7f: from the towel trolley at 230 m, which stays, to a tray on its stand by the last cabin, 9245.)
     "tan_9_aft": ("roomtray-dome", 244.4, 0, 0, True),
 }
@@ -419,11 +419,10 @@ LINEN = dict(chute=129, cart_top=32, laundry_cart=200)
 # tall: it fills the doorway until then, the side she pushes from: -1 forward of it[, needs: the
 # flag before which it is not hers to push]).
 PUSHABLES = {
-    # (The steward's: a tall housekeeping trolley, too tall to hop, so that it is seen to block the
-    # corridor (the user, 2026-11-17: a low service cart had stood for it, "an invisible wall").)
-    # (At the corridor's aft end, so that the card is earned past the vacuum, the towel stack and the
-    # sprinkler and brought back; the user, 2026-11-18: it had stood at 122.6 m, all three aft of it.)
-    "cart_steward": (9, 185.2, 189.0, "thing:steward-trolley", "cart_free", True, -1),
+    # The steward's round (the user's VJ, 2026-12-13; src/world/steward.js): his trolley heaped to the ceiling with pillows, pushed
+    # forward from its aft side, which she reaches through the family's cabins and the children's fort, past three cabin doors
+    # (`PUSH_MORE`). (It had been jammed at 185.2 m behind luggage stacked across the corridor, and at 122.6 before that.)
+    "cart_steward": (9, 182, 172, "thing:steward-trolley-bare", "cart_free", True, 1),
     # The linen room's laundry cart: in her way between the door and the towels ("rim": solid, she stands on its rim; the
     # user, 2026-11-23: "make the cart an obstacle there: we cannot move past it, we have to push it"; it stood by the wall
     # and she walked past it, "top"), hers to push from the start: past the towels, where Bumbot wakes and is off into the
@@ -441,6 +440,9 @@ PUSHABLES = {
 # A pushable that is a wall to the ceiling until a flag is set, whatever its kind after: the linen room's cart under its
 # pillows (tools/build_linen_pillows.py, src/world/linen.js).
 PUSH_WALL = {"cart_linen": "bb4"}
+# More of a pushable: the cabin doors it stops at (m, slots), each a delivery; px she stands further from it; px its block reaches
+# forward and aft of its middle (forward he is in it, pulling; aft she is stopped where she takes hold); a condition after which it is gone.
+PUSH_MORE = {"cart_steward": {"doors": [179.6, 175.6, 171.6], "stop": 20, "gap": 4, "block": [48, 23], "until": "flag:steward_gone"}}
 
 # The trap door in the stage and the tip of the bow (m), where the catch is.
 # (The trap door 246.3 until 2026-11-24: where its new picture has the hole, tools/build_stage.py.)
@@ -630,7 +632,8 @@ PEOPLE = {
     # Region 4 (Housekeeping). The steward at his jammed cart (the story moves him with it), the
     # honeymooners at their door, the bedmaker in the cabin being cleaned; strollers on the atrium's
     # walks; the security officer in the laundry, waiting for his uniform.
-    "npc_steward": dict(at=(9, 186.0), who="steward", face=-1, idle="tug",
+    # (On his round since 2026-12-13, src/world/steward.js; gone once he has wheeled his trolley in at the crew door.)
+    "npc_steward": dict(at=(9, 181.6), who="steward", face=1, idle="tug", until="flag:steward_gone",
                         bubble=("cart", "!flag:cart_free", None, 4)),
     # (Their camera in the bride's hands; both 2 px lower than their sheet, as their scene has them: the user, 2026-12-13,
     # "move them 1px down", of its picture on the floor's row; src/world/honeymoon.js takes over from these very frames.)
@@ -909,7 +912,7 @@ SOLIDS = {
     "haz_cart_4_182": (4, 182, "towel-trolley"),
     "haz_cart_4_220": (4, 220, "service-cart"),
     "haz_cart_5_30": (5, 30, "towel-trolley"),
-    "haz_cart_9_172": (9, 172.6, "service-cart-plate"),      # (a plate by its dome, its tangerine on it: `SEATS`)
+    "haz_cart_9_172": (9, 169.6, "service-cart-plate"),      # (out of the steward's round's way, 172.6 until 2026-12-13; a plate by its dome, its tangerine on it: `SEATS`)
     "haz_cart_10_118": (10, 118, "towel-trolley"),
     "haz_cart_8_186": (8, 186, "service-cart"),
     "haz_cart_9_230": (9, 230, "towel-trolley"),
@@ -942,9 +945,7 @@ BREAKABLES = {
     # its side (assets/source/things/tries/crate-galley/), moved from 36 to 18; the other crates keep `crate-big`.
     # (`splinters`: it breaks into its own pieces and its tangerines hop out, src/world/crate.js.)
     "sec_crate_galley": ("galley", 18, [("@crate-galley", 0, 0)], {"splinters": True}),
-    # Delivered luggage, stacked to the ceiling outside a cabin: no hopping it.
-    "haz_luggage_9": (9, 180, [("suitcases", 0, 0), ("suitcases", 3, 25), ("suitcases", -2, 50), ("suitcases", 2, 75),
-                               ("suitcases", -1, 100)]),
+    # (Deck 9's luggage, stacked to the ceiling at 180 m, gone 2026-12-13: the steward's round has its place, `cart_steward`.)
     # Crates of cones and syrup, stacked between the Garden Café's two palms aft of her husband's table (the user, 2026-11-23:
     # at 217.9 m they stood between the soft serve machine and his table, and a cone cannot go over or through them).
     # (The galley's crate twice since 2026-12-06, the user: "the same crates with all the same mechanics", moved forward
@@ -1456,7 +1457,7 @@ DND = {"haz_dnd_9": (9, 167.6, "spaguest"), "haz_dnd_10m": (10, 131.6, "sleeper"
        "haz_dnd_10f": (10, 45.6, "dnd_nightwatch")}
 # Things she must crawl under or through: id: (deck or room, from, to (m or x), a picture drawn
 # in front of her or None).
-LOWS = {"haz_fort_9": ("adjoin", 236, 300, "@fort"),
+LOWS = {"haz_fort_9": ("adjoin", 236, 300, "@fort", {"dy": 1}),      # (1 px lower: she showed under it, crawling; the user, 2026-12-13)
         # Region 9: the pillow fort across Splash Academy (a PixelLab piece, 169 px long). (Taken
         # down for the night on the evening of the catch: with Bumbot in her arms she cannot crawl.)
         # (Since 2026-11-27 a pillow castle, the user's choice of four new forts, 95 px tall so that not getting on top

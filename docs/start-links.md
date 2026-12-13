@@ -170,7 +170,7 @@ new one added there should be added here too.
 | `housekeeping`: the corridor where the red trunk comes up | <http://localhost:8000/?play&at=housekeeping&cards=all> |
 | `deck9-aft`: deck 9's corridor, a few steps short of the darting vacuum | <http://localhost:8000/?play&at=deck9-aft&cards=all> |
 | `deck9-end`: deck 9 aft at 240 m, the last cabins (walk aft: cabin 9245, its tray on a stand with a tangerine, §7f P4) | <http://localhost:8000/?play&at=deck9-end&cards=all> |
-| `steward`: deck 9's corridor at its aft end, just forward of the steward's jammed trolley | <http://localhost:8000/?play&at=steward> |
+| `steward`: deck 9's corridor, 3.8 m forward of the steward and his trolley heaped with pillows (2026-12-13), with what she has by then: back to the door at 175.6 m, ↓ through the children's fort, out at the far door, E at the trolley and push forward | <http://localhost:8000/?play&at=steward&did=bb1,lunch,bb2,bb3,pills,stage_clear,hint_throw> |
 | `door9`: deck 9, aft of its swinging door (walk forward at it: 13a) | <http://localhost:8000/?play&at=door9> |
 | `gull9`: deck 9's balconies, by a perched gull (stand by it: 20) | <http://localhost:8000/?play&at=gull9> |
 | `sprinkler9`: deck 9's corridor, 4 m forward of its sprinkler (run aft into its rain: 16; tangerines make no difference) | <http://localhost:8000/?play&at=sprinkler9> |
