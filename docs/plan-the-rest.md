@@ -1893,6 +1893,9 @@ ride). **Every new thing is tried with her jumping on the deck below it** (M1).
 **For deck 11's step, found by the same check:** the two sunbathers (115.9 and 117.6 m), expected to become obstacles
 "as the old lady's sunbed", lie on the cocktail's way by the midship stairs, the way `region8` carries it. A loaded hop
 is 24 px, a sunbed 36. The cocktail keeps its aft way; the six checks' fourth decides whether they stay as they are.
+(**Corrected 2026-12-13:** no load comes past them: the pools spill it, so the cocktail has only its aft way. **The
+cocktail's whole errand is gone through with the user right after the sunbathers,** their word: "I think it was implemented
+automatically, and I never actually tested it.")
 
 **Kept for another place still:** the band's cymbal (`assets/source/things/tries/deck6/cymbal.png`): none of these rooms
 has a drummer.

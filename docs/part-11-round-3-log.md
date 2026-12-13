@@ -3537,6 +3537,19 @@ Next: (7), the officer's round, 54 to 70 m.
   slices, 56.5 to 63.5 m; (7) L8, the lamp by the spa's door, 74 m (8.7 m from the gym's lamp). Left as they are by the plan:
   64 to 90 m, 29.5 to 47 m, the bow tip. The strip: `docs/part-11-round-3/deck11/deck11-items.png` (`strip.py`). Nothing built,
   nothing decided.
+- **Added by the user, right after the sunbathers: the cocktail (1b).** "Write down to address the cocktail after the
+  sunbathers. I think it was implemented automatically, and I never actually tested it." Its whole errand is to be gone through
+  with the user: the old lady's wish on deck 12 (128.5 m, from region 8), the mojito at Topsiders' bar (`src_cocktail`,
+  155.4 m, deck 11), the way up, the handing over (`src/world/topdeck.js`). **Known already (2026-12-13, walked with real keys):
+  she cannot take it forward to the midship stairs: stepping into the pool at 140 m spills it (`enterPool`), so the aft stairs
+  are its only way; `region8` carries it up the midship flight only because the test sets her down past the pools.**
+- **(1) The sunbathers, under way.** The user: "I think we need to regenerate them properly. Right now they do not fit our usual
+  NPC's (in terms of visual style, size, proportions etc.)". Measured: heads about 10 px (hers 17), two unlike loungers; 4.1 m
+  of free floor from the pergola's post to the pool's rim; no load passes here (above), so the plan's worry about a loaded hop
+  falls away. Asked what they are in play: VP across her way, a jump each; VQ the stuck sunscreen bottle, its glob a slip
+  (mine); VR one walks to the pool and hurries back; VS a tug of war over a lounger's towel. Not answered yet. Shots:
+  `deck11/s1-look.png`, `s1-place.png` (`s1_look.py`, `s1_load.py`). Deck 12's two are the same old kind: the Refinement
+  session's deck.
 - **Found while gathering:** L5 and L6, the lamps at the bow stretches of decks 7 and 9, are not built; L6 was left out when deck
   9's items were gathered. Told to the user, theirs to say.
 
