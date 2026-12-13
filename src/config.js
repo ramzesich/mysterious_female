@@ -833,6 +833,7 @@ export const MISHAPS = {
     railgull: {},           // the gulls on the balcony rails
     funnelgull: {},         // the funnel's gulls, on the stairway
     golfball: {},
+    cap: {},                // deck 10's officer's cap, rolling at her (10AT)
     waltz: {},              // deck 9's waltzing couple (item 8, RZ): she runs into them, they twirl her (SL)
     planeHead: {},          // a cadet's paper plane at her head's height: stuck in her hair (item 8, SZ)
     plane: {},              // the same plane lower: she just sits down (the user, 2026-12-12)
@@ -1489,6 +1490,20 @@ export const DOMEMAN = { shuffleFps: 10, shuffle: 2, walkFps: 10, walk: 3, lower
     // (A thrown tangerine's bounce off him into his hand: its time in the air, ms, from in front and from behind him (over his hat),
     // its weight, px/s2; under `catchLow` px over the floor he does not notice it.)
     catchMs: 430, overMs: 620, weight: 900, catchLow: 8 };
+// Deck 10's officer who tosses his cap (the user, 2026-12-13, 10AT; src/world/capofficer.js): where on his round he starts (`startAt`), his
+// stroll (px/s, px a frame by his planted foot, ms between tosses, `room` px from an end he does not toss), his stops and frames, ms;
+// every second toss he drops. **The cap:** it rolls `rolls` px from his
+// hands, `evenS` s at one speed, then slowing over `slowS`; its fall and its bounce; its rim's radius; its half width and
+// height for her (a hop's); slower than `harmless` px/s it trips no one; tipping over, s a picture; how far past his round it may go (`past`).
+// **The chase:** px/s, px a frame, how long he gapes first, `pickAt` px behind the cap he bends for it; bent, what she meets of him is
+// lower (`bentOver`) and ahead of his feet. **The tangerine:** he sees one this near (`sees`, px), its time into the cap, ms; the cap's mouth from his
+// middle and his feet (`bowl`); where he holds it as he takes it out (`held`, by the frame); off him it bounces at `offV` px/s.
+export const CAPOFFICER = { startAt: 0.35, walk: 48, walkPx: 4.2, strollMs: [1800, 3600], room: 24, stopMs: 300, frameMs: 80, readyMs: 160, onMs: 600,
+    rolls: 140, evenS: 1, slowS: 0.75, fallS: 0.14, bounceS: 0.2, bounce: 7, r: 7.5, capHalf: 5, capHop: 15, harmless: 25,
+    tipS: 0.08, past: 150, chase: 112, chasePx: 8.4, startleMs: 520, pickAt: 24, waitMs: 900, pickMs: 95, saluteMs: 1000,
+    reach: 8, over: 42, bentOver: 32, bentAhead: 9, ahead: 40, load: 62, turnedMs: 1600, fedWash: 0.6,
+    sees: 110, catchLow: 10, catchMs: 400, weight: 900, bowl: [12, 37], digMs: [100, 100, 100, 100, 260, 100, 100, 100, 100, 120],
+    held: { 4: [14, 44], 5: [16, 38], 6: [14, 36], 7: [14, 36], 8: [14, 36], 9: [13, 36] }, offV: [60, 130] };
 // Deck 10's girl at hide-and-seek (the user, 2026-12-13, 10AL; src/world/hidegirl.js). px from her middle to her column's,
 // hidden (`tuck`), peeking (`peekOut`), looking down after a tangerine (`lookOut`), and how fast she moves there (`slide`, px/s);
 // Bumbusik this far past her column she slips out (`slip`), `behind` px behind her she stays, at `speed` (hers is 140),

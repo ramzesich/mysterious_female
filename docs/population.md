@@ -271,6 +271,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 |---|---|---|---|---|---|
 | `haz_chips` (the slots' spills) | 7 | 1 | none: her slide, then the built fall (sit) | `slip` | `region3` |
 | `haz_popcorn` (the man with the tub's spills, 2026-11-27; on the Stardust balcony since 2026-12-05) | 7 | 1 | none: her slide, then the built fall (sit) | `popcornRustle`, `popcornSpill`, `slip` | `mishaps.popcorn` |
+| Deck 10's officer's cap, rolling (`haz_capofficer_10`, `cap`, 2026-12-13) | 10 | 25a, 25b | none: the built falls | `knock`, `oh` | `region9.cap` |
 | Deck 9's golfer's ball, or a tangerine he putts, rolling (`haz_golfer_9`, `golfball`, 2026-12-12) | 9 | 1 | none: her slide, then the built fall (sit) | `slip`, `knock`, `plop` | `region4.golfer` |
 | Deck 9's officer's tape measure, its end reeling back (`haz_officer_9`, `tape`, 2026-12-12) | 9 | 9a at her front, 9e at her back (the runner's rule) | the spin; the shove onto her belly | `knock`, `swish`, `clink` | `region9.officer` |
 | The dog's lead (`haz_dog_4`) | 4 | 2 | the built fall, then the dog's lick | `bark` | `deck4` |
@@ -768,7 +769,11 @@ view: from it, `bb_glimpse_balcony` on the next balcony's rail aft, beside a gul
 | 38 | `book_10` | On the chart table | `pickup` | |
 | 40 | `rdr_bridge` + `cp_bridge` | The bridge's door (gold) and its crew door checkpoint | | Built door |
 
-**The officers' corridor 40-74 (region 9).** 50-70 `amb_officer_10` (`loop`, friendly); (60
+**The officers' corridor 40-74 (region 9).** 54-70 `haz_capofficer_10`, **the officer who tosses his cap** (the Refinement session,
+2026-12-13: 10AT; `amb_officer_10`, background, until then): he strolls, stops, throws his cap up and catches it on his bald head (10BA); **every
+second throw he drops it** and it rolls off ahead of him on its side, he after it, bent: at her feet she trips over it (`cap`, 25a, 25b), one hop
+clears the cap and him; run into, 10f; he picks it up, brushes it, puts it on. Her dash: he salutes. A tangerine: caught in the cap and eaten; while the
+cap is off him it bounces off him, and on the rolling cap it stops it. A load near, his back to her (`src/world/capofficer.js`). (60
 `cp_officer` went, §2.5); the lobby's gold doors at 74 and 82 (`rdr_fwd_10_lobby`).
 
 **The midship lobby and the atrium walk 82-110 (region 4).** Open over the atrium (built). 84.5-89.5 `haz_domeman_10`, **the man

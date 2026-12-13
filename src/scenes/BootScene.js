@@ -199,6 +199,9 @@ export class BootScene extends Phaser.Scene {
         this.load.image('balcony-unit-ajar', 'assets/ship/balconies/unit-ajar.png');
         this.load.image('balcony-washing', 'assets/ship/balconies/washing.png');
         for (let n = 2; n <= 7; n++) this.load.image(`balcony-washing-${n}`, `assets/ship/balconies/washing-${n}.png`);    // (each line its own laundry)
+        // (Deck 10's officer's cap, in the air, rolling, lying: assets/source/people/officer_10-raw/setup.py.)
+        this.load.spritesheet('officer-cap', 'assets/ship/officer-cap.png', { frameWidth: 29, frameHeight: 29 });
+        this.load.json('officer-cap-data', 'assets/ship/officer-cap.json');
         this.load.image('balcony-moves', 'assets/ship/balconies/moves.png');
         this.load.json('her-meta', 'assets/sprites/her.json');
         this.load.spritesheet('her-towel', 'assets/sprites/her-towel.png', { frameWidth: PLAYER.cell, frameHeight: PLAYER.cell });

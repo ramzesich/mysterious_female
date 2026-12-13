@@ -3710,3 +3710,26 @@ Tests: `region7.beach` (new), `boot`, `region4`, `region7`, `region8`, `region9`
 `region7`, `region8`, `throw`, `mishaps.gulls`, `.stretches`, `.balcony`); the whole suite not run; `check_overlaps` its two old lines. Labels used: 10AQ, 10AR; **next 10AS**.
 
 **Next on deck 10:** 1 the officer on his round (54 to 70 m), 2 the lamp L7 (its door to confirm).
+
+### 10AT, the officer who tosses his cap: BUILT and APPROVED (2026-12-13)
+
+**Offered:** 10AS the plan's round with a clipboard, **10AT his cap**, 10AU a white glove along the rail, 10AV sea charts unrolling, 10AW background. **The user: "10AT".**
+Then one at a time: the same man without what he carried (a roll of paper); the cap at her feet trips her; her dash, a salute; a tangerine caught in the cap and
+eaten. Asked "What if I throw a tangerine when he is after his rolling cap?" I offered two ways (10AX, 10AY): **"That's too much overthinking ... Let's make the
+tangerine bounce off him (either direction). If it hits the cap, the tangerine bounces off a bit, and the cap stops rolling".** Of two heads **10BA** (bald; 10AZ short
+hair), "But fix that black pixel sticking out of his elbow on both pictures".
+
+**The cap's roll:** first it tumbled over itself in profile: **"The cap cannot roll like this. It should roll on its side"**: a wheel, its open underside to us, its
+rings and light still and the visor going round (`cap_wheel.py`; seen from its top it had read as a white ball).
+
+**The drop:** I had him drop it only when she ran at him from far enough. In play: "it dropped his hat only once. I watched him and watched him and watched him", "I also
+followed him, jumped around him, he never dropped it again", and, of my mending it with more rules, **"Let's not overthink and overcomplicate the logic. Make him drop it every
+second time he throws it up."** So: `throws`, every second one; nothing about where she is. "Approved."
+
+**As built** (`src/world/capofficer.js`, `CAPOFFICER`): one clock, the stages stroll, stop, off, ready, toss or miss, chase, pickup; the cap the game's own from his hand on
+(`assets/ship/officer-cap.png`, `.json`, written by `officer_10-raw/setup.py`: a people's cell is 80 px and it flies 107 over his feet). A hop from 32 to 104 px short of the
+cap clears it and him, from either side (swept). Left out of the salute: the frame with his arm straight out in front.
+Tests: `region9.cap` (new), `boot`, `region4`, `region9`, `finale`, `mishaps`, `loads`, `deliveries`, `highlight`, `lang`, `sound` pass (after the last change `region9` and `boot`); the rest not run.
+81 generations (29 for the salute and the tangerine, estimated at 8 to 10: the wrong hand, his hair back, his face covered). Labels used: 10AS to 10BA; **next 10BB**.
+
+**Next on deck 10:** the lamp L7 (its door to confirm); with it the deck's items are done.

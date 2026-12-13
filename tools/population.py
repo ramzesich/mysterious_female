@@ -784,7 +784,7 @@ PEOPLE = {
     "amb_stylist": dict(at=(11, 59.2), who="stylist", face=1, idle="work", layer="back"),
     "amb_stepper_a": dict(at=(11, 67.7), who="stepper_a", face=1, idle="board", layer="back"),
     "amb_stepper_b": dict(at=(11, 69.3), who="stepper_b", face=1, idle="board", layer="back"),
-    "amb_officer_10": dict(at=(10, 60), who="officer_10", face=1, walk=(50, 70, 1.0), end_ms=1500, layer="back"),
+    # (Deck 10's officer is an obstacle now, 10AT: `haz_capofficer_10`; the user, 2026-12-13.)
     # (Deck 9's officer on her round, 54 to 70 m, is a line of her own since part 11's deck 9, item 7: `haz_officer_9`.)
     # (Splash Academy's counsellor taken out with its toddlers, 2026-11-27, the user.)
     # (On the bridge the security officer is the scene's own, in clips made there: frozen mid-creep behind Bumbot until
@@ -1670,6 +1670,11 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # ten of his walk (24 px). Run into, he bounces her (10f), a hop clears him; her dash: he nearly topples; a
           # tangerine he eats. src/world/domeman.js.
           "haz_domeman_10": (10, 84.5, 89.5, 0, ["domeman"], {"browse": [[0, 240, 1, 0]], "bounce": True, "dy": -1, "domeman": True}),
+          # Deck 10's officers' corridor (the Refinement session, the user, 2026-12-13: 10AT): the officer on his round, 54 to 70 m (cut from
+          # 50 m, so that the ride on the night watch's tray does not end in him). He strolls, stops, tosses his cap and catches it on
+          # his head; Bumbusik coming, he misses, it rolls at her on its side (her trip, `cap`), he after it, bent; a hop clears each. He
+          # bounces her (10f); her dash: he salutes; a tangerine: caught in his cap and eaten. src/world/capofficer.js.
+          "haz_capofficer_10": (10, 54, 70, 0, ["officer_10"], {"browse": [[0, 768, 1, 0]], "bounce": True, "dy": -1, "capofficer": True}),
           # Row 73, deck 9's atrium gallery (the user, 2026-12-12): OH the holiday granny on her red mobility scooter (OS), to
           # and fro over 83 to 89.5 m at 0.6 m/s (clear of the glass lifts, the forward one's door at 91.2 m), 0.8 s at each
           # end and flipped round (no turning clip); run into, she bounces her (10f), a hop clears her; OK her dash: a brake

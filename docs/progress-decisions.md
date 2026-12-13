@@ -9616,3 +9616,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Lessons:** a hazard's wait is measured against how long a runner is by it (0.7 s of 2 s: it never moved); a gag that ends at the first wall is timed where
   the walls are closest; white in a thing to be cut out of its background goes with the background.
 - **Art:** 12 generations.
+
+## 2026-12-13: deck 10's officer tosses his cap (the Refinement session)
+
+- **What:** the plan's round with a clipboard became 10AT: he throws his cap up, catches it on his head, drops it every second time; it rolls on its side, he after it. `haz_capofficer_10`,
+  `src/world/capofficer.js`, `cap` in `MISHAPS`, `?at=officers10`, `region9.cap`. On `refine`, not merged.
+- **Lessons:** a plain rhythm first, no conditions on where she is or how fast she comes (the user: "Let's not overthink and overcomplicate the logic"); whoever repeats a thing is tested
+  by standing by them, following them and jumping round them for a minute, not only by the approach they were designed for; a test command that prints nothing has not passed (a wrong
+  scenario name ran none); a round thing seen flat on must show what it is (a cap's inside, not its top); a salute's way up never through an arm straight out; a pose that must be exact is an
+  edit first and the clip pinned to it (a salute, a cap held as a bowl), or hands change sides and hair grows back.
+- **Art:** 81 generations.

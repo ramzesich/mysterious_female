@@ -370,7 +370,9 @@ CAST = {
     # (Her state "Tape measure C", 16285f8d-4fd1-4486-b41d-63347a1a8657, since part 11's deck 9, item 7: by hand,
     # assets/source/people/officer_9-raw/; her round sets every frame from its clock.)
     "officer_9": ("62e25632-167d-4c88-b585-04d3e606dd4e", {"walk": 14, "bend": 10, "tapeback": 10}, {}),
-    "officer_10": ("38a6dad3-4a22-46ef-902d-b6acc1a11204", {"walk": 8}, {}),
+    # (Deck 10's officer who tosses his cap, 10AT, the user, 2026-12-13: the same man, his clips made from his own picture:
+    # assets/source/people/officer_10-raw/README.md, setup.py writes his folder. In his own colours: on the palette his skin went grey and red.)
+    "officer_10": ("38a6dad3-4a22-46ef-902d-b6acc1a11204", {"walk": 11, "bite": 6}, {"own_colours": True}),
     "counsellor": ("2a5a0882-b53f-4069-af2a-92b877c3305a", {"cheer": 9}, {"cut": {"cheer": ("clap", [3, 4, 5, 6, 7, 8, 7, 6, 5, 4])}}),
     "poolkid_a": ("7638cecb-28a1-4d16-b1ca-f32388314e3b", {"hop": 9}, {"scale": 0.62, "cut": {"hop": ("jump", [3, 4, 5, 6, 7, 8])}}),
     "poolkid_b": ("8c73e72a-ca99-49ed-861f-12b4314638de", {"hop": 9}, {"scale": 0.66, "cut": {"hop": ("bounce", [3, 4, 5, 6, 7, 8])}}),

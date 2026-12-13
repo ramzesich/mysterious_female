@@ -37,6 +37,8 @@ OFF_THE_FLOOR = {"run", "jump", "shriek", "bounce", "step", "steps", "lunge", "k
                  ("rival", "swat"), ("rival", "swing"),
                  # (The golfer's juggle at her dash: his startled hop, its height kept.)
                  ("golfer", "juggle"),
+                 # (Deck 10's officer: his steps as generated, the far foot 2 px higher than the near one's.)
+                 ("officer_10", "walk"), ("officer_10", "chase"), ("officer_10", "miss"),
                  # (The girl at hide-and-seek: her start at the dash, its hop kept.)
                  ("hidegirl", "start"),
                  # (The dog's owner with the dog running round her legs: her feet stay where she

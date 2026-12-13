@@ -80,6 +80,8 @@ const PICK = {
     // coughing fit (60); the deckhand's water, a slip as on deck 5's wet floor (75).
     stool: f => f.front ? '25a' : '25b',
     cup: f => f.front ? '25a' : '25b',
+    // (Deck 10's officer's cap rolling at her, 10AT: "She trips over it", the user, 2026-12-13.)
+    cap: f => f.front ? '25a' : '25b',
     dust: () => '32',
     cork: () => '33',            // Magnum's champagne cork (deck 7's fill, 88)
     coffee: () => '34',          // the coffee station's overflow (deck 11, the user, 2026-12-06)
