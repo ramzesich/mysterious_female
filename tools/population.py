@@ -1091,10 +1091,9 @@ LIBRARY = dict(deck=6, shelf=(189.4, 190.7, 62), trolley=191.04, chair=166.75, t
 # The delivery robot (`haz_robot`): id: (deck, from m, to m, m/s). She rides on its top.
 # (Deck 6's to 46 m since 2026-12-05, plan-the-rest §7f "The robots": the sleepwalker and the maid's door have the floor
 # aft of it; `seek`: it sets off toward her as soon as she is in its corridor, the stretch between the walls across it.)
-ROBOTS = {"haz_robot": (6, 24.6, 46, 0.8, {"seek": True}),
-          # Part 11 (plan-the-rest §7f, 15): the officers' coffee, deck 9's officers' corridor from the captain's door's
-          # end; the officer walks aft of it since (the user, 2026-11-26: 54 to 70 m).
-          "haz_robot_9": (9, 30.5, 50, 0.8)}
+ROBOTS = {"haz_robot": (6, 24.6, 46, 0.8, {"seek": True})}
+# (Deck 9's second robot, the officers' coffee at 30.5 to 50 m, went with item 8: the user, 2026-12-12, "I would also love to
+# remove the robot. I think, one robot is enough, and it is quite boring"; the waltzing couple and the cadets have its floor.)
 # The gull with Bumbot's owl toy (§4 2.1, thing 4; the user, 2026-11-20): on the round wall light at
 # 140.6 m (`prop_lamp_prom_3`), between door 138 and the column; where it stands (m), its feet px up (the
 # light's hood), the thing it holds (ITEMS) and the flag of its drop. It keeps its place when she comes; her
@@ -1678,6 +1677,16 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # `doors`: the cabin doors she measures at (their forward edges, m), going aft and going forward (QW).
           "haz_officer_9": (9, 54, 70, 1.0, ["officer_9"], {"stand": True, "bounce": True, "dy": -1, "measurer": True,
                                                           "doors": {"aft": [56.25, 64.25], "fwd": [68.25, 60.25]}}),
+          # Part 11's deck 9, item 8, P (the user, 2026-12-12: "Let's think of unique and fun NPC's to put there"; RZ and SA,
+          # SD): the officer and his wife waltzing, 31 to 40 m (43 until 2026-12-13: "there has to be more space" before the cadets), gliding 0.5 m/s and turning, their kneeling dip at each end
+          # (the only hop over them), the spin when run into; src/world/waltz.js.
+          "haz_waltz_9": (9, 31.0, 40.0, 0.5, ["waltz"], {"stand": True, "bounce": True, "dy": -1, "waltz": True}),
+          # And the two cadets throwing paper planes from their doorways (SA), he in the cabin door nearest 44 m, she in the
+          # one nearest 52 m (`planeDoors`, m); src/world/planes.js.
+          # (`clear`: the robot's old lane, 30.5 to 50 m, kept free of the corridor's carts and pictures as it was, the look
+          # the previews were approved in.)
+          "haz_planes_9": (9, 44.0, 52.0, 0, ["cadet_m", "cadet_f"], {"planes": True, "planeDoors": [44.0, 52.0],
+                                                                    "clear": [30.5, 50.0]}),
           # Row 89 (plan-the-rest §7f; the user, 2026-12-05): the couple who stood at the forward plaque wall walk the aft
           # one (tools/build_ship_map.py: its plaque columns at 97.75 + 0.68 n), each a half of it, he the aft two columns,
           # she the forward two, at 0.3 m/s, standing 3 s at each plaque with their back to us, out of her way; walking,

@@ -3287,6 +3287,126 @@ Next: (7), the officer's round, 54 to 70 m.
     `mishaps` (`mishaps.stretches` reads her line now), `highlight`, `boot`; the rest not run. Next free letter RY. Next:
     (8) P, 30 to 54 m, the user's to fill.
 
+- **(8) P, the officers' corridor, 30 to 54 m: the waltz and the paper planes** (2026-12-12; main 2e1c6641 taken in
+  first). Explained: as the plan had it the robot stayed and P was one thing beside it (`haz_robot_9`, 30.5 to 50 m, the
+  ride and the bounce). The user: "Let's think of unique and fun NPC's to put there. I would also love to remove the
+  robot. I think, one robot is enough, and it is quite boring." **The robot goes** (its line in `ROBOTS`, the span check
+  in `region9`, its half of the plan's "The robots" row; deck 6's stays, the only one). Offered RY a long skipping rope,
+  RZ a waltz rehearsal, SA paper planes, SB a trumpeter's fanfare, SC officers sliding in their socks: **"RZ and SA"**.
+  - **SD** the waltz forward (about 31 to 43 m), the planes aft (the doors at about 44 and 52 m) (SE the other way).
+  - **RZ, the waltz:** **SF** an officer in dress whites and his wife in a long evening gown, rehearsing for the captain's
+    gala in long sweeping turns (SG two officers, SH older passengers); too tall to hop while dancing; **SI** at each
+    round's end he kneels and she lies back across his knee, under about 40 px for a second or so, the hop over them
+    (SJ a standing dip, SK the dash only); run into, **SL** they twirl her, the spin 9a, then her checkpoint (SM the
+    bounce); her dash passes, **SN** they miss a step, stop, he glances after her, and start the round again (SO a look
+    back, SP nothing); a tangerine, **SQ** he picks it up and they share it arm in arm bite by bite (one clip of the two),
+    out of her way while eating (SR he pockets it, SS they dance round it).
+  - **SA, the paper planes:** **ST** two off-duty cadets in short-sleeved whites, each leaning out of his own doorway, out
+    of her way, only the planes in it (SU an officer's two kids, SV a cadet against a kid); **SW** they throw in turns,
+    each plane gliding from head height down toward the other's door, a lull after each: she goes in a lull, hops a low
+    one or crawls under a high one (SX each plane its own way, SY only when she is near); a hit, **SZ** stuck nose first
+    in her hair, she crosses her eyes up at it, plucks it out and drops it, then her checkpoint (TA on her nose and a
+    sneeze, TB the bounce); her dash (a plane met in it does not hit), **TC** they duck back into their cabins and peek
+    out after a few seconds, a lull she made (TD a look, TE nothing); a tangerine, **TF** the nearer one looks at it (TG
+    eats it, TH they aim at it).
+  - The art (to come, each shown first): the couple in one picture together, their waltz, the kneeling dip, the missed
+    step, the twirl, the shared tangerine; the two cadets, their throw, the duck back, the look; a paper plane; her gag
+    with the plane in her hair. About 100 to 150 generations. **"Yes"** (record and start on the couple's standing
+    picture). Next free letter TI.
+  - **The art, approved one piece at a time** (2026-12-12; every job id in `assets/source/people/waltz-raw/README.md`,
+    `cadets-raw/README.md`, `assets/source/her-mishaps/plane-hair/README.md`; previews `docs/part-11-round-3/deck9/r8_*.py`):
+    - **The couple** (`waltz-raw/`): a rough of the approved dress-whites officer (`officer_10`) and the bride in a hold,
+      redrawn (`edit_image_pro_flash`): TI burgundy, **TJ royal blue** (taken), TK; 2 plain rows cut (52, 58) to the
+      officer's 63 px. **The waltz** TL (a whole turn, 16 frames, PixMiniMax pinned to the stand; TM, TN), his skin put
+      back in frames 9 to 11; "only she has no feet": the bride's own lower legs and pumps behind the gown, the hem lifted
+      3 px where it lay on the floor (`feet4.py`). **The dip** TO (54 px; TP, TQ 50 px), the clip into it `dip/k1`;
+      "his back leg should be on the ground level": the shin moved down 4 px, the thigh lengthened by its own row
+      (`knee.py`), and the user's own Paint edit of the held dip, `dip/dip-by-hand.png` (magenta empty; one stray px),
+      never written by a tool; held 1.5 s, the same frames back up. **The missed step** TR (TS), also their part in her
+      hit (**TT**; TU a twirl). **The shared tangerine** **TV** in their hold (TW arm in arm), the clip TY (TX): her hand
+      traced (`bite/fists.json`, the top of the hand, his cap's gold kept out), the fruit's middle 3 px under her
+      fingertips; her bite at 4, his at 12, her third the first half again. **"The tangerine flying up from the floor
+      does not look good. If it ends up on the floor, then it stays there, and is pickable. If it hits them waist and up,
+      it goes to their hands"** (this couple only).
+    - **The cadets** (`cadets-raw/`): edits of the approved short-sleeved officer: **UA** (him), **UC** (her) of TZ, UA,
+      UB, UC. Throws **UD** (him; UF) and UG (her; UE): "her plane didn't match the UD, so she needs the same plane"
+      (`same_plane.py`). "Those don't look like paper planes at all": **UI** (UH, UJ) generated at its size, in both hands
+      by rule (`ui_plane.py`), then "shift it 4px towards them, 2px down, and make the plane obscure the hand"; the
+      generator's flying plane out of the release frame (`release.py`). **"The door cannot be mirrored. All of the cabin
+      doors are the same"** (UK, UL offered): she leans out of her own door, her back in the gap, her front over its left
+      jamb; he as deck 6's kid, his back cut at the door's edge. "When either one of them throws the plane, stop their
+      hand at their pocket. Make them take out the plane at the start of their next throw" (frame 10's plane UI too).
+      The plane lands 2 px lower along its own path ("continue its path"); **"Be gone after a second"**.
+    - **Her gag SZ** (`her-mishaps/plane-hair/`): PixMiniMax UM, UN turned down ("her face gets too distorted in both");
+      her own character's clip by poses (`assets/source/her/plane-hair`, skeleton-v3, group
+      `362b752d-dd1c-4ee7-a16c-bd27a95beaae`, 3 generations), the plane by rule (`hold.py`): in her hair to frame 5,
+      pinched by its nose to frame 9, the lock of hair the generator pulled out taken out; "Fix her head here": frames 7
+      to 9 her head from frame 11. **"Now, the plane can only get tangled in Bumbusik's hair when it strikes her at her
+      head level. Anything lower just sit her down"** (the bounce, 10f). **"Yes."** About 98 generations for item 8's art.
+      Next free letter UO.
+  - **Built (2026-12-12, not approved yet; committed as work in progress)**: the robot out of `ROBOTS` (its lane, 30.5 to
+    50 m, kept clear of the corridor's carts and pictures by `clear` on `haz_planes_9`: without it a towel trolley and two
+    pictures came back, one trolley where her planes land); `haz_waltz_9` (31 to 43 m, 0.5 m/s, `src/world/waltz.js`
+    `Waltz`, `WALTZ`: a whole number of turns a leg, the dip at each end, its heights a profile, her middle against it; the
+    catch box 28 to 62 px up, 22 px either side: her level throw meets them at 30 to 33 px, his belt is at 32);
+    `haz_planes_9` (the cabin doors nearest 44 and 52 m, `src/world/planes.js` `PaperPlanes`, `PLANES`; her gag 44,
+    `planeHead`, a plane lower `plane`, 10f; the plane `assets/ship/paper-plane.png`, drawn only while she is on deck 9);
+    the people's `waltz`, `cadet_m`, `cadet_f` (`own_colours`; `export.py` in each raw folder); her clip `plane-hair` in her
+    sheet, the plane's own colours kept by `OWN_PX` in tools/build_sprites.py (on the palette its white went pale green);
+    start places `waltz9` (29.8 m, by the captain's door: aft of the couple is the planes' lane) and `cadets9` (48 m);
+    test `region9.p` (15 checks, all pass), `mishaps.stretches`' robot check now the couple's and the cadets' lines (not
+    run). Recordings `r8_play.py` (`r8-play-*.gif`).
+  - **The user's play (2026-12-12), two findings, to do next session:**
+    1. **The couple:** "the spinning gag doesn't work visually. I think she has to be pulled in and then spilled. That
+       would work both from a jump and when running in." A new gag of hers with the couple to design (she is pulled into
+       their dance and spun out, "spilled"): its look and art to settle with the user first (questions one at a time),
+       from her own character where she is drawn alone, or one clip of the three together (people with a thing are made
+       together); then the scenario (now `waltz: () => '9a'`).
+    2. **The cadets:** "why is [she] washed and he isn't?" Found: anyone in a doorway (`p.door`, the people's `doorway`
+       cut) is in full colour (src/highlight.js `inHerWay`: "anyone in a doorway (the room's dark's)"); his picture is cut
+       to his doorway, hers is not (she leans out over the jamb), so she is washed as a figure out of her way. To offer:
+       both in full colour (as people in a doorway) or both washed (as out of her way), the user's choice.
+    Next free letter UO.
+  - **The couple made again and APPROVED (2026-12-13, "Approved")**, after the merge of main (deck 10's goggles brothers;
+    the people's sheet, heads and maps rebuilt, 9f5a328f). The user, of the gag: "We don't need to overthink that. They
+    continue with their dance, and when the player runs/jumps into them, they are just pulled in, like spun with them a few
+    rounds (I typo'd that as "spilled"), dazzled, and then left on the ground sitting, dazzled". A preview composed from
+    the game's own frames (`deck9/r8_pull.py`, `r8-pull.gif`; no generations); the user's three faults in it: "She is spun
+    in the wrong direction" (they turn clockwise seen from above: she goes from his right through the near side to his
+    left), "She goes faster than they do" (now one round to a turn of theirs, 1.6 s), "When on the ground, she bumps up and
+    down" (her dazed loop's first frame, the pose before it, left out as the game does); "Great! This is what I meant".
+    **Built:** a new hit, **45** (`waltz: () => '45'`; `MISHAP_SCENES['45']`, `GAGS.waltzRound`, wordless: the user, "Remove
+    the bubble"), played by the couple themselves (`Waltz.ride`, `pullIn`, `turnRound`, `WALTZ.round`): her picture the
+    jogger's spin's frames (`jog-spin1`) by her place on the round, facing their middle (`byAngle`), in front of them on the
+    near half, behind on the far half, carried along with them; head on one round and a half, from their trailing side one
+    (she ends where they dance away from her); out of a jump brought down into it over 0.3 s (`now`: at once in the air);
+    let go, her spin on to its sit, then her dazed sit with the butterflies 1.5 s; they dance on (no missed step: only her
+    dash makes them miss one). Recorded `deck9/r8_round.py` (`r8-round-head`, `-behind`, `-jump`).
+    **Found and mended on the way:** standing they could be cleared at the top of a jump (the queue's `hold` looks no
+    higher than 60 px over the floor and her feet rise 65): the couple's own `hold`, up to `over` (70).
+    **The user's play, then:** "Tangerines have no effect" (measured: a level throw met them only from about 60 px, under
+    their waists from farther, and went through; a lob went over their heads): now caught to 92 px up, over their heads
+    (`catchHigh`), and one under their waists bounces off them (`offThem`, 0.3 of its speed) and lies on her side 21 to 45
+    px from them (a sweep of 60 to 300 px: F caught to about 60, then off them; a lob caught from 60 to 200). "The bend
+    also spins the player" and, asked, "It was meant to be the moment that they can be passed. Because they cannot be
+    hopped over": their bend, down, held and up, is out of her way from its first frame to its last (walked or hopped
+    through, no hit, washed at once: "The wash appears with a delay", it had waited for the held frame); the dip's height
+    profile (`WALTZ.dip`, `dipHits`) is gone. "They end their dance right before the paper plane cadets. I think, there has
+    to be more space between them": their stretch is **31 to 40 m** (43 before), their dip about 3 m short of the cadet's
+    door (`r8-gap.png`). Recorded `r8-bend.gif`.
+    **Found by the run of the touched scenarios:** `region9.officer` failed (also without today's change): the start
+    place `officer9` (52.0 m) stood in the cadets' planes' lane (they lie as far as about 51.6 m), a plane sat her down and
+    sent her to her checkpoint, out of the officer's reach, and his round froze; moved to 53.2 m. Tests: `boot`, `region9`
+    (all eight, `region9.p` with new checks: the round, the lob, the bounce off them, hops and a walk through the bend),
+    `mishaps`, `highlight` pass.
+  - **The cadets' wash, APPROVED (2026-12-13, "Approved").** Shown three ways in the running game (`r8-cadets-wash.png`:
+    now, UP both in full colour, UQ both washed; the two questions about the couple had both been labelled UO, so these
+    began at UP): **"Both washed 20%"**. Both cadets carry `washOwn` `PLANES.wash` (0.2) and `washInDoor`, read by
+    src/highlight.js `inHerWay` (one line: a figure cut to a doorway is the room's, in full colour, unless `washInDoor`);
+    she stays at 20% ducked in at her dash too (her picture is cut to her doorway then: before, she went full colour for
+    those 3 s). The planes stay in full colour. `r8-cadets-wash20.png`. Tests `boot`, `region9`, `highlight` pass.
+  - **Item 8 (P) APPROVED whole (2026-12-13); MERGED to main 12f53ce4 (pushed), on the user's word.** Next free letter UR.
+
 ## Deck 10 (the Refinement session)
 
 **Begun 2026-12-12**, by the decks-in-turn rule above (the user: "Let's start working on deck 10. Collect everything that

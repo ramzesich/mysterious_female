@@ -101,6 +101,11 @@ HER = {
         # poses (assets/source/her/creep-tiptoe/README.md). Each frame on its lowest pixel: her planted toes.
         "creep-tiptoe": [(f"creep-tiptoe/{i}.png", "feet") for i in range(8)],
         "creep-reach": [(f"creep-reach/{i}.png", "feet") for i in range(8)],
+        # (Deck 9's item 8, SZ, 2026-12-12: a cadet's paper plane strikes her head: stuck in her hair, she looks up, pulls
+        # it out, looks at it, lets it fall (the game's plane from frame 10). Her own character's, skeleton-v3 by poses,
+        # the plane in by rule and her head in 7 to 9 from 11: assets/source/her-mishaps/plane-hair/README.md, hold.py.
+        # Her feet planted: each frame on its lowest pixel.)
+        "plane-hair": [(f"../her-mishaps/plane-hair/held/{i}.png", "feet") for i in range(12)],
         # (The jackpot, the secrets' refinement 16, 2026-12-06: her pull at the slot machine's lever, her fist closing on its
         # knob 40 px up and taking it down to 27. Her own character's, skeleton-v3 by poses: assets/source/her/jackpot/
         # README.md. Her feet planted: each frame on its lowest pixel.)
@@ -588,6 +593,9 @@ def grey_top(im, rows):
 # Her clips with water on her (the user, 2026-11-23: "when she's wet, a lot of water pixels were turned to grey"): the
 # water's own blue kept (`water_blue`), told from the blouse's pale blue by its tint.
 WET = {"swim", "swim-reach", "swim-peek", "swim-tread", "swim-cry", "shower", "shiver", "splutter"}
+# A thing put into her frames by rule that keeps its own colours (deck 9's paper plane, 2026-12-12: on the palette its
+# whites went pale green): a mask per frame beside the frame (`own-<i>.png`), its px taken back from the source.
+OWN_PX = {"plane-hair": "../her-mishaps/plane-hair/held/own-{i}.png"}
 
 
 def build(spec):
@@ -618,6 +626,14 @@ def build(spec):
             images = [(blouse_grey(img), anchor) for img, anchor in images]
             if anim in WET:
                 images = [(water_blue(Image.open(src_dir / path), img), anchor) for (img, anchor), (path, _) in zip(images, sources)]
+        if anim in OWN_PX and spec.get("name") == "her":
+            kept = []
+            for i, ((img, anchor), (path, _)) in enumerate(zip(images, sources)):
+                own = Image.open(src_dir / OWN_PX[anim].format(i=i)).convert("L")
+                img = img.copy()
+                img.paste(Image.open(src_dir / path).convert("RGBA"), (0, 0), own)
+                kept.append((img, anchor))
+            images = kept
         anim_feet = max(lowest_row(img) for img, _ in images)
         # Placed by its thing (HER_MISHAPS): the clip moved sideways by its first frame's thing.
         shift = 0

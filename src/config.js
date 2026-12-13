@@ -830,6 +830,9 @@ export const MISHAPS = {
     railgull: {},           // the gulls on the balcony rails
     funnelgull: {},         // the funnel's gulls, on the stairway
     golfball: {},
+    waltz: {},              // deck 9's waltzing couple (item 8, RZ): she runs into them, they twirl her (SL)
+    planeHead: {},          // a cadet's paper plane at her head's height: stuck in her hair (item 8, SZ)
+    plane: {},              // the same plane lower: she just sits down (the user, 2026-12-12)
     tape: {},               // deck 9's officer's tape measure, its hooked end reeling back           // deck 9's golfer's ball, or a tangerine he putts, rolling
     crossgull: {},          // the gulls across her glide to the bow
     dnd: {},                // a "Do Not Disturb" door
@@ -990,6 +993,14 @@ export const MISHAP_SCENES = {
     // Deck 10's bedmaker's sheet (10F, the Refinement session, 2026-12-12): under it as it starts to fall, it drapes over her
     // and she staggers about as a ghost, dragging it out of the bedmaker's hands, then her checkpoint (`Bedsheet`'s ride).
     '43': { word: 'buried', react: 'reel', gag: 'bedsheet' },
+    // Deck 9's cadets' paper plane at her head (item 8, SZ; the user, 2026-12-12: "the plane can only get tangled in
+    // Bumbusik's hair when it strikes her at her head level. Anything lower just sit her down"): stuck in her hair, she
+    // looks up, pulls it out, looks at it, lets it fall (her own clip `plane-hair`, `PaperPlanes.ride`). Lower: 10f.
+    '44': { word: 'bonked', react: 'duck', gag: 'planeHair' },
+    // Deck 9's waltzing couple (item 8; the user, 2026-12-13, in place of 9a's spin, which "doesn't work visually": "they
+    // are just pulled in, like spun with them a few rounds, dazzled, and then left on the ground sitting, dazzled"): run or
+    // jumped into, she goes round them with their turn, let go on their trailing side, sits dizzy (`Waltz.ride`, `WALTZ.round`).
+    '45': { word: 'bumped', react: 'reel', down: 'sit', gag: 'waltzRound' },
     // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
     // head. (Its vending machine's cans are the slip, 1.)
     '38': { word: 'bonked', react: 'reel', down: 'sit', gag: 'drone' },
@@ -1174,6 +1185,9 @@ export const GAGS = {
     // 2026-12-02, D4: "remove the bubble, the animation itself should be convincing", and "She doesn't vanish from the
     // screen": the preview's fade-out of her picture is gone).
     // (Its last cough played twice: the clip's frames 0 to 13, then 8 to 13 again, its sound again at the 16th.)
+    planeHair: { holdMs: 0 },
+    // Deck 9's waltzing couple's round (45; played by src/world/waltz.js, `WALTZ.round`): then her checkpoint.
+    waltzRound: { holdMs: 200, wordless: true },     // (no word over her: the user, 2026-12-13, "Remove the bubble")
     cough: { holdMs: 0, wordless: true, sounds: { 'gag-cough': { 2: 'herCough', 6: 'herCough', 10: 'herCough', 16: 'herCough' } } },
     shock: { holdMs: 200, dazedMs: 1600, sits: { 'gag-shock': [14, 3], 'gag-shock-dazed': [0, 3] }, sounds: { 'gag-shock': { 2: 'yelp' } } },
     flare: { holdMs: 1000, slideMs: 260, back: 44, coverMs: 360, clearMs: 600, holdSootMs: 300, coughAtMs: 330 },
@@ -1513,6 +1527,44 @@ export const MEASURER = { walkSlide: 3.25, bendFps: 10, backFps: 10,
                           backStep: [-2, -3, -2, -2, -2, -3, 0, -1], out: 144, tab: [2, 30], standAt: [-14, 48],
                           exit: [15, 18], read: 1200, reel: 400, hook: 300, turn: 300, fruitReach: 80, fruitMin: 22, fruitRead: 900, glance: 50,
                           look: 1000 };
+
+// Deck 9's waltzing couple (item 8, RZ; src/world/waltz.js; the user, 2026-12-12): their glide (m/s, the line's own `v`),
+// a whole turn of their clip every `turnPx` px or so (each leg of their stretch a whole number of turns, so that they come
+// to its end on their standing frame); their dip at each end: down and up at `dipFps`, held `holdMs` (1.5 s), the moment
+// they are passed, out of her way from its first frame to its last (walked or hopped through; the user, 2026-12-13);
+// standing they are too tall to hop (`over` 70 px, her feet rise 65: never cleared); their missed step (TR) at `missFps`;
+// their reach either side (px); a tangerine caught waist high and up (`catchLow`..`catchHigh` px over the floor, `catchX` px either side of
+// their middle; the user: "If it hits them waist and up, it goes to their hands"), shared at `biteFps`: her bite at
+// `bites[0]`, his at `bites[1]`, her last at the first again on the clip's first half; the fruit in her fingers (`fists`,
+// px ahead of the cell's middle, up from its bottom, a frame each: bite/fists.json moved to the cell, its middle 3 px under
+// her fingertips).
+export const WALTZ = { turnPx: 38.4, dipFps: 10, holdMs: 1500, missFps: 10, biteFps: 10, over: 70, reach: 18,
+                       // (`catchHigh` over their heads, her hands up: a lob reaches them there; the user, 2026-12-13. Under the
+                       // waist one bounces off them, `offThem` of its speed back, and lies at their feet.)
+                       catchLow: 28, catchHigh: 92, catchX: 22, offThem: 0.3, bites: [4, 12],
+                       fists: [[14,44],[14,44],[-1,47],[2,47],[2,47],[1,47],[5,44],[6,44],[4,47],[1,47],[-3,49],[-2,49],[-3,49],[-3,49],[0,47],[-1,47]],
+                       // Their round with her (45; the user's preview r8-pull.gif, 2026-12-13): her middle `r` px from theirs, round
+                       // them the way they turn (clockwise seen from above: their leading side, behind them, the other side, in
+                       // front), one round to a turn of theirs, facing their middle (the jogger's spin's frames by her place on the
+                       // round, `byAngle`: west facing east, behind them facing us, east facing west, her back to us, then the
+                       // fifth); `rounds` met head on, `behind` from their trailing side (she ends on it either way); into the
+                       // round from where she was in `easeMs` (out of a jump, down to the floor); let go, she spins out on her own
+                       // at `outFps` and sits (the spin's own sit, its seat `sitPx` under the floor row), then her dazed sit
+                       // (butterflies, `dazedPx`) `dazedMs`.
+                       round: { r: 24, rounds: 1.5, behind: 1, byAngle: [6, 2, 3, 4, 5], easeMs: 300, outFps: 10, sitPx: 5, dazedPx: 3,
+                                dazedMs: 1500 } };
+
+// Deck 9's cadets throwing paper planes from their doorways (item 8, SA; src/world/planes.js; the user, 2026-12-12): the
+// throw at `fps` from the pocket (his frame 7, her 8) round to it, the plane let go at frame 3 from `release` (px from the
+// thrower's middle the way they face, px over the floor: where the generator had it, the clip's frame taken out), its glide
+// `flyMs` down to the floor `land` px short of the other's door's near edge, on along its own curve until 2 px lower (the
+// user: "continue its path"), lying `lieMs` and gone (the user: "Be gone after a second"); `lullMs` between throws; their
+// places in their doors (his middle `him` px in from his door's left edge, cut at `edge`; hers `her` px in, leaning out over
+// its left jamb: "The door cannot be mirrored"); her head's band (px down from her top) where a plane tangles in her hair;
+// at her dash they duck back in (`duckMs`, `duckPx` in), and the throws wait (TC); a tangerine near, the nearer looks
+// (`lookMs`, TF); both washed `wash` (20%), in their doorways too (the user, 2026-12-13, UQ).
+export const PLANES = { fps: 10, pocket: { cadet_m: 7, cadet_f: 8 }, releaseFrame: 3, release: [25, 47], flyMs: 2200, fallMs: 450, lieMs: 1000,
+                        lullMs: 1000, him: 14, her: 8, edge: 4, land: 26, head: 16, duckMs: 3000, duckPx: 16, lookMs: 1800, wash: 0.2 };
 
 // Deck 10's bedmaker shaking out a sheet in her doorway (10F; src/world/bedsheet.js, the art's README in
 // assets/source/people/bedmaker-raw/sheet/): her loop's pace (ms a frame, as approved), the frame of the fling (its sound)
