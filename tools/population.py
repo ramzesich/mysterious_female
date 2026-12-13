@@ -865,8 +865,9 @@ PROPS = {
     # the first pool; that pool's second ladder, at the end where Bumbot fishes; the attendant's hut
     # (a checkpoint); the wet-floor sign by the showers; the painter's bucket; deck 10's wet-floor sign.
     "prop_yoga_rack": (11, 95.75, "yoga-rack", 0, {}),
-    "amb_sun_1": (11, 115.9, "thing:sunbather-1", 0, dict(back=True)),
-    "amb_sun_2": (11, 117.6, "thing:sunbather-2", 0, dict(back=True)),
+    # (The two sunbathers here until 2026-12-13, on loungers of their own: the towel war since, `TOWELWARS`; the lounger they
+    # both want, the user's of deck 12, behind them.)
+    "prop_towelwar_bed": (11, 116.43, "sunlounger-long-bg", 0, dict(back=True)),
     "prop_ladder_aft": (11, 130.5, "pool-ladder-bg", -15, dict(back=True, flip=True)),
     "prop_pool_hut": (11, 140.8125, "@pool-hut", 0, dict(back=True)),
     "sign_wet_11": (11, 150.55, "wet-floor-sign-bg", 0, dict(back=True)),
@@ -1330,6 +1331,10 @@ TECHS = {"haz_tech_6": dict(deck=6, desk=-366, printer=-114, offset=0)}
 # 2026-12-03): his round's two turns (his axis, m: forward the user's "A", aft so that his duvet never reaches the cafe's
 # glass door, approved), his cabin (`room`, its door at `door` m), the two pillows by his door (px forward of its middle).
 SLEEPERS = {"haz_sleeper_6": dict(deck=6, room="sleeper6", door=60.9, fwd=55.4, aft=62.65, pillows=-36)}
+# Deck 11's towel war (part 11's deck 11, item 1; the user, 2026-12-13: "VS"; src/world/towelwar.js, `TOWELWAR` in
+# src/config.js): the middle between the two ladies, between the chess set's pergola and the first pool's rim.
+TOWELWARS = {"haz_towelwar_11": dict(deck=11, m=116.43)}
+
 # Deck 6's sticker door (row 87, src/world/doorjet.js `DoorJet`, `DOORJET` in src/config.js; the user, 2026-12-05): the
 # cabin door's slot (m) and where the kid's jet comes down to the floor, aft (m).
 DOORJETS = {"haz_doorjet_6": dict(deck=6, door=40.9, land=44.2)}

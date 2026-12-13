@@ -843,6 +843,7 @@ lobby doors on 9 and 10 are the gold ones).
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
 | 112 | `sec_chess` | The giant chess set (one row of eight squares; white rook, knight, king on 1 to 3, black pawn, queen, rook on 5, 7, 8; 2026-12-05) | `quirk(E)`: once, she pushes the black pawn forward onto square 4; the white king falls flat behind the knight; the chime; so it stays | |
+| 116.43 | `haz_towelwar_11` | **The towel war** (2026-12-13, part 11's deck 11, item 1; in the place of two sunbathers): two ladies tugging a ship's towel, a lounger behind them (`prop_towelwar_bed`) | Either bounces her (46); over the near one onto the towel, up and on over the far one; her dash: the towel flies up; a tangerine springs off it | `assets/source/people/towelwar-raw/` |
 | 119-131, 134-140 | the pools | Built; the first drains in `scn_drain` | | |
 | 123-128 | `gull_pool` | Two gulls circling over the gap where deck 12 is open above the pool | Dive at food within 4 m (the shadow 1 s before); a cone held up takes one away 20 s; gone while the kid is an ally | Gulls |
 | 128.5 | `door_hatch_pool` | The maintenance hatch on the tank's floor, seen a little from above (washed out under the water) | E in the dry tank: its lid up, down its ladder, out of deck 10's ceiling at 128.5 | Generated (`tools/build_pool.py`) |

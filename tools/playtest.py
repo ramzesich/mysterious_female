@@ -12784,6 +12784,101 @@ def scenario_region3__lookout(b):
     return ok
 
 
+def scenario_region6__towelwar(b):
+    """Deck 11's two ladies and their towel (VS, the user, 2026-12-13; src/world/towelwar.js): the tug, always tight; either of
+    them bounces her, from both sides; over the near one onto the towel, up off it and on clear of the far one, both ways, her
+    head under deck 12; her dash through, the towel flown up and tight again; a tangerine off the towel, into the pool, where it
+    floats in the water; a load walked past them; out of the pool, only stopped."""
+    S, W = "window.__ship", "window.__ship.world"
+    T = f"{W}.towelWar"
+    st = lambda: js(b, f"{T}.state()")
+    put = lambda x: (wait(1.3), b.eval(f"{S}.lastMishap = null"), b.teleport(x, D11), wait(1.2))
+    hit = f"{S}.lastMishap?.id ?? null"
+
+    def over(key, way, short):
+        """Run at them, jump `short` px before the near one: (dented, sprung, the least y, where she came down, hit)."""
+        near = st()["ladies"][0 if way > 0 else 1]
+        b.key(key, True)
+        dent, sprung, top, jumped, down, end = False, 0, 9999, False, None, now() + 4
+        while now() < end:
+            s, q = b.state(), st()
+            if not jumped and (near - s["x"]) * way <= short:
+                b.key("space", True)
+                jumped = True
+            dent |= q["dented"]
+            sprung = q["sprung"] or sprung
+            top = min(top, s["y"])
+            if js(b, hit) or (sprung and not q["sprung"] and not q["dented"]):
+                down = s["x"]
+                break
+            wait(1 / 60)
+        b.key("space", False)
+        b.key(key, False)
+        return dent, sprung, top, down, js(b, hit)
+
+    b.open("?reset&play&at=towelwar11&cards=all&tangerines=infinite")
+    wait(0.5)
+    q = st()
+    seen, tops = set(), set()
+    for _ in range(20):
+        seen.add(st()["frame"])
+        tops.add(round(st()["z"] - st()["a"]))
+        wait(0.1)
+    ok = check(len(seen) >= 12 and max(tops) - min(tops) <= 2, "the tug goes on, the towel as long in every frame", (sorted(seen), sorted(tops)))
+    for key, x, what in (("right", q["ladies"][0] - 130, "the coral one"), ("left", q["ladies"][1] + 58, "the purple one")):
+        put(x)
+        b.hold(key, 1.4)
+        ok &= check(js(b, hit) == "46", f"run into {what}: she bounces off", js(b, hit))
+        ok &= check(wait_js(b, f"{S}.mode === 'play'", 8), "then her checkpoint", b.state())
+    b.shot("region6-towelwar")
+    for key, way, x, shorts in (("right", 1, q["ladies"][0] - 190, (42, 66)), ("left", -1, q["ladies"][1] + 70, (40, 62))):
+        for short in shorts:
+            put(x)
+            dent, sprung, top, down, h = over(key, way, short)
+            far = q["ladies"][1 if way > 0 else 0]
+            ok &= check(dent and sprung * way >= 139 and h is None and down is not None and (down - far) * way > 25 and D11 - top <= 69,
+                        f"jumped {short} px short, going {key}: the dent, up and on, down past the far one", (dent, sprung, top, down, h))
+    put(q["ladies"][0] - 130)
+    b.key("right", True)
+    hold_until(b, [], lambda s: s["x"] > q["ladies"][0] - 75, 3)
+    b.tap("d")
+    flew = wait_js(b, f"{T}.state().flying !== null && {T}.state().pic >= 16", 1.5)
+    past = wait_js(b, f"{S}.player.x > {q['ladies'][1] + 10}", 2)
+    b.key("right", False)
+    ok &= check(flew and past and js(b, hit) is None, "dashed through, the towel up over her, nobody bounces her", (flew, past, js(b, hit)))
+    ok &= check(wait_js(b, f"{T}.state().flying === null && {T}.state().pic < 16", 3), "and it is tight between them again")
+    wait(1.5)
+    put(js(b, f"{W}.data.lido.pools[0].x0") - 340)
+    b.hold("right", 0.03)
+    b.key("up", True)
+    b.tap("f")
+    b.key("up", False)
+    up = wait_js(b, f"{S}.loose.all.some(t => t.towelWay)", 3)
+    float_ = wait_js(b, f"{S}.loose.all.some(t => t.floating)", 4)
+    wait(2.0)
+    f = js(b, f"(t => t && [t.img.y, t.pool.y, t.img.depth < {S}.DEPTH.poolWater && t.img.depth > {S}.DEPTH.poolTank])({S}.loose.all.find(t => t.floating))")
+    ok &= check(up and float_ and f and 0 <= f[0] - f[1] <= 4 and f[2], "a lobbed tangerine springs off the towel and floats in the pool's water", (up, float_, f))
+    # Out of the pool with the way held: only stopped at her side.
+    pool = js(b, f"{W}.data.lido")["pools"][0]
+    put(pool["x0"] + 110)
+    b.key("left", True)
+    wait(1.6)
+    b.key("space", True)
+    wait(0.4)
+    b.key("space", False)
+    wait(1.5)
+    s = b.state()
+    b.key("left", False)
+    ok &= check(js(b, hit) is None and s["mode"] == "play" and s["x"] >= q["ladies"][1] + 25, "out of the pool, the way held: only stopped", (js(b, hit), s))
+    # With a load she walks past in front of them.
+    b.open("?reset&play&at=towelwar11&cards=all&carry=lunch")
+    wait(0.5)
+    b.hold("right", 2.2)
+    s = b.state()
+    ok &= check(js(b, hit) is None and js(b, f"!!{W}.carry") and s["x"] > q["ladies"][1], "with a load in her hands she walks past them", s)
+    return ok
+
+
 def scenario_region6__cold(b):
     """The pools without the Gdańsk winter swimmers' badge (the user, 2026-12-03: "Without it, she probes the water with
     her leg and goes: Brrrr"): walked up to a rim she stops short of the water, her toe to it, her shiver and "Brrrr!";
@@ -12797,7 +12892,7 @@ def scenario_region6__cold(b):
     rim = pool["x0"] - 8
     anim = f"({S}.player.anims.currentAnim && {S}.player.anims.currentAnim.key)"
     ok = check(not js(b, f"{S}.maySwim()"), "a new game: no badge, no swimming")
-    b.teleport(pool["x0"] - 70, D11)
+    b.teleport(pool["x0"] - 38, D11)
     wait(0.5)
     b.key("right", True)
     probe = wait_js(b, f"{anim} === 'her-probe'", 3)
@@ -12811,13 +12906,13 @@ def scenario_region6__cold(b):
     ok &= check(s["mode"] == "play" and s["x"] == rim and s["y"] == D11 and js(b, f"{anim}") != "her-probe",
                 "hers again on the rim, pushing on: held there, no second probe", (s, js(b, f"{anim}")))
     b.key("right", False)
-    b.hold("left", 0.4)
+    b.hold("left", 0.2)            # (the two ladies at their towel stand 46 px from the rim)
     b.key("right", True)
     ok &= check(wait_js(b, f"{anim} === 'her-probe'", 3), "stepped back and come again: she probes again")
     b.key("right", False)
     hold_until(b, [], lambda s: s["mode"] == "play", 6)
     # Jumped in: a splash, "Brrrr!", back out onto the rim she came from.
-    b.teleport(pool["x0"] - 60, D11)
+    b.teleport(pool["x0"] - 40, D11)
     wait(0.4)
     b.key("right", True)
     hold_until(b, [], lambda s: s["x"] > pool["x0"] - 30, 2)
@@ -12849,7 +12944,7 @@ def scenario_region6__cold(b):
     # With the badge: straight in.
     b.open("?reset&play&at=pool&did=morsow")
     wait(0.4)
-    b.teleport(pool["x0"] - 70, D11)
+    b.teleport(pool["x0"] - 38, D11)
     wait(0.4)
     s = hold_until(b, "right", lambda s: s["mode"] == "swim", 3)
     ok &= check(s["mode"] == "swim", "with the badge she walks straight in and swims", s)

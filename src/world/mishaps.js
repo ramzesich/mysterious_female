@@ -105,6 +105,8 @@ const PICK = {
     // Deck 9's waltzing couple (item 8): run or jumped into, she goes round them with their turn and sits dizzy (45; the
     // user, 2026-12-13, in place of the spin, 9a).
     waltz: () => '45',
+    // Deck 11's two ladies at their towel (item 1, VS): either of them bounces her (46).
+    towelwar: () => '46',
     // The cadets' paper plane: at her head, in her hair (44); lower, she sits down (the bounce, 10f).
     planeHead: () => '44',
     plane: () => '10f',

@@ -3362,6 +3362,8 @@ export class ShipScene extends Phaser.Scene {
 
     updatePlay(input, dt, time) {
         const p = this.player;
+        // (Down on the two ladies' towel on deck 11 she is the towel's until it throws her: src/world/towelwar.js.)
+        if (this.world.towelWar?.carries(dt, time)) return;
         const body = p.body;
         let onFloor = body.blocked.down || body.touching.down;
         // The sun cover's top is a curved floor she lands on from above and walks along, its height
@@ -3505,6 +3507,8 @@ export class ShipScene extends Phaser.Scene {
         const accel = (onFloor ? (dir ? PLAYER.groundAccel : PLAYER.groundDecel) : PLAYER.airAccel) * (lunging ? 2 : 1);
         body.velocity.x = approach(body.velocity.x, dir * speed, accel * dt);
         if (wind) body.velocity.x = this.world.shaftWind.speed(dt);
+        // (Thrown off that towel she flies on as it threw her, until she lands: `sprung`, px/s.)
+        if (this.sprung && !onFloor) body.velocity.x = this.sprung;
         if (dir) p.setFlipX(dir < 0);
 
         if (input.jumpPressed) this.jumpBufferedAt = time;
@@ -3523,7 +3527,7 @@ export class ShipScene extends Phaser.Scene {
         // ends in her opening her parasol, which it should". The socks climb a post as they climb a partition's fin:
         // src/world/balcony.js, `tryPost`.)
         this.glidePress = !onFloor && !jumped && input.jumpPressed;
-        if (input.jumpReleased && body.velocity.y < -PLAYER.jumpCutVelocity) {
+        if (input.jumpReleased && !this.sprung && body.velocity.y < -PLAYER.jumpCutVelocity) {
             body.velocity.y = -PLAYER.jumpCutVelocity;
         }
         const gliding = !onFloor && this.updateGlide(input, dt);

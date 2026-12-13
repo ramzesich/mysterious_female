@@ -37,6 +37,7 @@ import { Scooter } from './scooter.js';
 import { Golfer } from './golfer.js';
 import { Measurer } from './officer.js';
 import { Waltz } from './waltz.js';
+import { TowelWar } from './towelwar.js';
 import { PaperPlanes } from './planes.js';
 import { ClawMachine } from './claw.js';
 import { TechRound } from './tech.js';
@@ -1698,6 +1699,9 @@ export class World {
                 break;
             case 'sleeper':
                 this.movers.push(new Sleeper(this, e));
+                break;
+            case 'towelwar':
+                this.movers.push(new TowelWar(this, e));
                 break;
             case 'doorjet':
                 this.movers.push(new DoorJet(this, e));

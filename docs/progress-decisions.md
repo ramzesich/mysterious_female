@@ -9590,3 +9590,10 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 ## 2026-12-13: the pause screen without counts until after the ending (the Refinement session)
 
 - **What (the user's):** the second line and the found things' rows show only once the ending is over (`home`). Merged to main 2026-12-13.
+
+## 2026-12-13: deck 11's towel war, and a tangerine in a pool (the Implementation session, `fill-ship`)
+
+- **What (the user's):** the two sunbathers by the first pool made over into two ladies tugging a towel (VS); the whole of it in
+  `docs/part-11-round-3-log.md`, "Deck 11", (1). A tangerine in any pool floats in the water, not on it.
+- **Additions of mine, told to the user:** the towel stays up 0.9 s at her dash; from the pool she is only stopped, not bounced.
+- **Art:** 92 generations. **Tests:** 26 scenarios and `sound` pass; the rest not run. Not merged to main.

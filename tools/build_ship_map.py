@@ -1082,7 +1082,7 @@ def build_objects():
     # Named places to start at, for testing: ?at=<name> (README).
     add(point("crew", "place", exact_x(CREW_DECK["cabin"]), floor_y(crew)))
     add(point("medical", "place", exact_x(CREW_DECK["medical"]), floor_y(crew)))
-    for name, deck, m in [("gangway", 4, 67), ("deck4", 4, 49), ("deck4-aft", 4, 112), ("deck5", 5, 50), ("pool", 11, 116), ("deck12", 12, 113), ("atrium", 7, 80), ("atrium-floor", 5, 82.7),
+    for name, deck, m in [("gangway", 4, 67), ("deck4", 4, 49), ("deck4-aft", 4, 112), ("deck5", 5, 50), ("pool", 11, 118.4), ("deck12", 12, 113), ("atrium", 7, 80), ("atrium-floor", 5, 82.7),
                           ("library", 6, 160), ("bar", 6, 112), ("theatre", 6, 215), ("bridge", 10, 37), ("officers10", 10, 72), ("deck9-end", 9, 240),
                           ("buffet", 11, 170), ("diner", 11, 220), ("spa", 11, 34), ("gym", 11, 88), ("bow", 7, 12), ("stern", 9, 247), ("housekeeping", 9, 117), ("deck9-aft", 9, 134), ("steward", 9, 177.4),
                           ("spinnaker", 12, 52), ("champs", 12, 92), ("court", 12, 150), ("sushi", 12, 178),
@@ -1209,6 +1209,8 @@ def build_objects():
     # (The honeymooners at their door, 2.5 m aft of it, their picture made again: the user, 2026-12-13.)
     add(point("honeymoon9", "place", exact_x(132.5), floor_y(9), [prop("route", "inside")]))
     add(point("waltz9", "place", exact_x(29.8), floor_y(9), [prop("route", "inside")]))
+    # (Deck 11's towel war, by the chess set, the two ladies 4 m aft of her.)
+    add(point("towelwar11", "place", exact_x(112.0), floor_y(11), [prop("route", "inside")]))
     # (Deck 8's two ends, for playing the deck through: inside, by the forward terrace's wall at 21.4 m and by the aft
     # hallway, 7 m forward of the aft terrace (at 249.5 m she stood behind the stern plating).)
     add(point("fwd8", "place", exact_x(23.0), floor_y(8), [prop("route", "inside")]))
@@ -2038,7 +2040,7 @@ def build_objects():
     decor("chess-11", "chess", exact_x(110.4), exact_x(114.4), deck=11)
     # Over it, white pipes on tall blue posts (the user's photo from deck 12).
     decor("pergola-11", "pergola", exact_x(110.1), exact_x(114.9), deck=11)
-    # (By the first pool, at 115.9 and 117.6, two sunbathers lie on loungers of their own: population.)
+    # (By the first pool, at 116.43, the two ladies at their towel, a lounger behind them: population, `TOWELWARS`.)
     # (The one at 141.4 m went: the pool attendant's hut moved aft onto the wood; the one at 144.6 to the middle of the
     # gap between the hut and the security officer, the parasol over it: the user, 2026-11-26.)
     for m in (142.45, 147.8):

@@ -186,7 +186,8 @@ tangerine gets her through a hit.
 **A tangerine she gets flies to the HUD's count** (0.4 s, on an arc, one after another): the save has
 it at once, the number changes as it lands, and the icon bumps (`TALLY`). A tangerine loose in the
 world bounces and rolls, lies where it stops (`save.loose`), and is hers again by walking over it; off
-the hull it falls into the sea, gone; in a pool it floats, to be swum to (`LOOSE` in `src/config.js`).
+the hull it falls into the sea, gone; in a pool it floats in the water (mostly under, seen through it; it dips as it falls in
+and bobs: the user, 2026-12-13), to be swum to (`LOOSE` in `src/config.js`).
 
 **The throw:**
 
@@ -1186,6 +1187,12 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   the two of them at La Cucina's window table, hangs on La Cucina's wall on deck 5 from the start: "The picture always
   hangs there"), and **he gives her the book** (*Atomic Habits*) he borrowed from the
   library. The rival, searching under the loungers: a glimpse, and the kid squirts him too.
+- **The towel war (Decided, the user, 2026-12-13; `src/world/towelwar.js`):** between the chess set and the first pool two ladies,
+  one in a coral turban, one older in a purple tracksuit, tug one of the ship's towels over the one free lounger. "Either one of
+  them bounces her. When she jumps over, she lands on the towel, and is bounced up and forward (her direction). The towel does not
+  go down, they tug it and it stays pulled tight between them." Her dash goes through in front of them and the towel flies up like a
+  sail; a tangerine springs off the towel as she does, nobody lets go for it; with a load she passes. Out of the pool with the way
+  held she is only stopped.
 - **Hazards:** **the wet patch** by the showers (its wet-floor sign in the muted background; the shower over it
   runs, its tray brims over, and a puddle lies on the floor's face; she slides with her momentum into the pool, fine,
   or into **the deck chair** standing at its aft end: a scare, gag 7a, face first onto it, it folds flat and she

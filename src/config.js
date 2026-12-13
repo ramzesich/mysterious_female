@@ -847,6 +847,7 @@ export const MISHAPS = {
     railgull: {},           // the gulls on the balcony rails
     funnelgull: {},         // the funnel's gulls, on the stairway
     golfball: {},
+    towelwar: {},           // deck 11's two ladies and their towel (item 1, VS): either of them bounces her
     waltz: {},              // deck 9's waltzing couple (item 8, RZ): she runs into them, they twirl her (SL)
     planeHead: {},          // a cadet's paper plane at her head's height: stuck in her hair (item 8, SZ)
     plane: {},              // the same plane lower: she just sits down (the user, 2026-12-12)
@@ -1018,6 +1019,9 @@ export const MISHAP_SCENES = {
     // are just pulled in, like spun with them a few rounds, dazzled, and then left on the ground sitting, dazzled"): run or
     // jumped into, she goes round them with their turn, let go on their trailing side, sits dizzy (`Waltz.ride`, `WALTZ.round`).
     '45': { word: 'bumped', react: 'reel', down: 'sit', gag: 'waltzRound' },
+    // Deck 11's towel war (item 1, VS; the user, 2026-12-13: "Either one of them bounces her"): the bounce, in a jump knocked
+    // back the way she came.
+    '46': { word: 'bumped', react: 'reel', down: 'sit', gag: 'towelWar' },
     // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
     // head. (Its vending machine's cans are the slip, 1.)
     '38': { word: 'bonked', react: 'reel', down: 'sit', gag: 'drone' },
@@ -1123,6 +1127,7 @@ export const GAGS = {
     // inflated flamingo is the cause)"): thrown about 1 m back onto her bottom, his ring bobbing; played by his own mover
     // (src/world/flamingo.js, `ride`), `walk` or `jump` by how she met it.
     flamingo: { holdMs: 1200 },
+    towelWar: { fall: 'gag-cart-bounce', her: 18, knock: 70, holdMs: 1200, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
     trolleyBounce: { fall: 'gag-cart-bounce', her: 18, holdMs: 1200, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 1: 'trolleyRattle', 5: 'thump' } } },
     // Magnum's cocktail waiter (35): the same bounce, held longer: the tray comes down on her head 0.78 s in.
     // The casino's poker player (36, 37a, 37b; played by src/world/cards.js): her groping, then `sitMs` sat with the card on
@@ -1552,6 +1557,22 @@ export const MEASURER = { walkSlide: 3.25, bendFps: 10, backFps: 10,
                           backStep: [-2, -3, -2, -2, -2, -3, 0, -1], out: 144, tab: [2, 30], standAt: [-14, 48],
                           exit: [15, 18], read: 1200, reel: 400, hook: 300, turn: 300, fruitReach: 80, fruitMin: 22, fruitRead: 900, glance: 50,
                           look: 1000 };
+
+// Deck 11's towel war (item 1, VS; src/world/towelwar.js; the user, 2026-12-13). Px, from the middle between the two (`x`):
+// where the bodies of the two stand (`ladies`), the group's half width. The tug's and the flight's frames a second, the
+// flight's frames in turn (`fly`: up there until she is out from under it: her cry's bubble goes before it meanwhile); the
+// towel's top `top` px up. `reach` past her own half her front meets one of them on the floor (where her back is drawn), `air` in a jump, come at them faster than `runAt` px/s (slower she is
+// only held); `over`: her feet this high she is over them;
+// `air`: in a jump, only this near her middle meets one. On the towel: `arms` px past its ends still catch her (the arms that
+// hold it); the dent under her feet, px, `dentMs` each; then `up` px/s up (deck 12 is 128 px over the floor and she is 59) and on
+// at what carries her `clear` px past the far one in `flightS`, at most `maxOn`. Her dash within `dashAt` px sends the towel
+// up. A tangerine off the towel: `fruitUp` px/s up, `fruitOn` on at the least; `tall`: how high one of the two is to it. `drop`: their picture on the floor.
+export const TOWELWAR = {
+    ladies: [-50, 47], half: 72, tugFps: 9, flyFps: 16, fly: [0, 1, 2, 3, 4, 5, 4, 5, 4, 5, 6, 7, 8, 9], drop: 1, top: 38,
+    reach: 23, over: 42, air: 11, arms: 14, runAt: 60,
+    dent: [3, 6, 3], dentMs: 50, up: 225, flightS: 0.46, clear: 18, maxOn: 240,
+    dashAt: 104, fruitUp: 230, fruitOn: 110, tall: 56,
+};
 
 // Deck 9's waltzing couple (item 8, RZ; src/world/waltz.js; the user, 2026-12-12): their glide (m/s, the line's own `v`),
 // a whole turn of their clip every `turnPx` px or so (each leg of their stretch a whole number of turns, so that they come

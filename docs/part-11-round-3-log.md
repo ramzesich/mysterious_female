@@ -3543,7 +3543,7 @@ Next: (7), the officer's round, 54 to 70 m.
   155.4 m, deck 11), the way up, the handing over (`src/world/topdeck.js`). **Known already (2026-12-13, walked with real keys):
   she cannot take it forward to the midship stairs: stepping into the pool at 140 m spills it (`enterPool`), so the aft stairs
   are its only way; `region8` carries it up the midship flight only because the test sets her down past the pools.**
-- **(1) The sunbathers, under way.** The user: "I think we need to regenerate them properly. Right now they do not fit our usual
+- **(1) The sunbathers: the towel war, BUILT and APPROVED (2026-12-13, "Approved").** The user: "I think we need to regenerate them properly. Right now they do not fit our usual
   NPC's (in terms of visual style, size, proportions etc.)". Measured: heads about 10 px (hers 17), two unlike loungers; 4.1 m
   of free floor from the pergola's post to the pool's rim; no load passes here (above), so the plan's worry about a loaded hop
   falls away. Asked what they are in play: VP across her way, a jump each; VQ the stuck sunscreen bottle, its glob a slip
@@ -3567,7 +3567,15 @@ Next: (7), the officer's round, 54 to 70 m.
   (`towelwar-raw/clean/`, `clean.py`: the tug with the still's own towel in every frame, the flight) and the film of all five
   moments over the spot, `deck11/vs-film-1` to `-5.gif`, `vs-film.png` (`vs_film.py`), shown; waiting for the user. The spring
   in it: 225 px/s up from 38 px, and on at what carries her past the far lady (140 to 250 px/s); from near the towel's start
-  she lands on it a second time. 92 generations so far. Next free choice: 11O. Shots:
+  she lands on it a second time. 92 generations. On the films: "4. She should dash in front of them, not behind them. 5. A
+  tangerine should float in the water, not lay on top of its surface (I understand, this is a general fix ...)": done, the
+  second in every pool (`LOOSE.float`, `LooseTangerines.floats`; approved). **Built** (`src/world/towelwar.js`, 46,
+  `?at=towelwar11`, `region6.towelwar`): as the films, the spring's own speed always clearing the far lady (one bounce); the
+  flying towel kept up 0.9 s (her cry's bubble hid it); out of the pool with the way held she is only stopped, a real run at
+  them bounces her. Take-offs from about 35 to 70 px short clear them, both ways. `?at=pool` moved to 118.4 m (it stood between
+  the two). Tests: region6, region8, throw, highlight, checkpoints, loads, boot (26), sound pass. Offered, unanswered: a small
+  light on deck 6's promenade (119.5 m) that `tools/check_layers.py` lists as seen through. **Next: 1b, the cocktail.** Next
+  free choice: 11O. Shots:
   `deck11/s1-look.png`, `s1-place.png` (`s1_look.py`, `s1_load.py`). Deck 12's two are the same old kind: the Refinement
   session's deck.
 - **Found while gathering:** L5 and L6, the lamps at the bow stretches of decks 7 and 9, are not built; L6 was left out when deck

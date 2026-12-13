@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BEDSHEETS, BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SHUTTLES, SOFAS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
+from population import (BEDSHEETS, BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SHUTTLES, SOFAS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -404,6 +404,9 @@ def build_world():
         ents.append(dict(kind="sleeper", id=sid, x=round(B.exact_x(sl["fwd"])), y=B.floor_y(sl["deck"]), route="inside",
                          fwd=round(B.exact_x(sl["fwd"])), aft=round(B.exact_x(sl["aft"])), door=door,
                          room=sl["room"], roomX0=door - room["door_x"], pillows=door + sl["pillows"]))
+    # (Deck 11's two ladies at their towel, src/world/towelwar.js: the middle between them.)
+    for tid, tw in TOWELWARS.items():
+        ents.append(dict(kind="towelwar", id=tid, x=round(B.exact_x(tw["m"])), y=B.floor_y(tw["deck"]), route="inside"))
     # (Deck 6's sticker door, 87, src/world/doorjet.js `DoorJet`: the door's middle, the jet's landing.)
     for jid, dj in DOORJETS.items():
         ents.append(dict(kind="doorjet", id=jid, x=slot_x(dj["deck"], dj["door"]), y=B.floor_y(dj["deck"]), route="inside",
