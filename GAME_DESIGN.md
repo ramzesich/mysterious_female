@@ -830,10 +830,9 @@ the start; the lunge is **learned, not given**: at her first sight of Bumbot she
 "Кісюнічка!!!", and from then on D lunges with the cry, one tangerine each, as §3.2 says (what it does to each
 hazard is there too). It is **never required**: breakables (stacked
 luggage, a jammed trolley, stacked deck chairs, crates, a piñata) hide shortcuts and secrets, never
-the way on. **56 tangerines** on the ship, each where food plausibly is (§6.3), two of them a person's thanks; and since
-2026-12-13 one more for each towel animal she folds (deck 10 aft, one until her next respawn), so there is no total: the
-count says how many she found, never "of" (the user).
-Scarce enough that each one counts.
+the way on. **57 tangerines** lie on the ship, each where food plausibly is (§6.3), two of them a person's thanks;
+scarce enough that each one counts. Since 2026-12-13 one more for each towel animal she folds (deck 10 aft, one until her
+next respawn), so their number has no limit and the count never says "of" (the user; §6.3).
 
 **The glass elevators' panels are the progress meter:** each lights the decks she can reach (none in region 1, since
 2026-12-11: they start at deck 6; 6-7 in region 2; 6-10 from region 4). The cores' elevators do the same (4-5, then 4-7, 4-10, 4-11,
@@ -1592,12 +1591,18 @@ a deck hidden until she enters it (`LOCKED_PARTS`) is off: `docs/plan-the-rest.m
 
 ### 6.3 Tangerines
 
-**Decided (the user, 2026-11-15 and 2026-11-19): 56.** The three painted in the bowl on her crew cabin's desk on deck 3
+**Decided (the user, 2026-11-15 and 2026-11-19): 56 placed on the ship; 57 since 2026-12-06**, when the casino's jackpot was
+remade to pay three, not two. Each of these is hers once. **And one source without end (the user, 2026-12-13): the towel
+animals** (deck 10 aft, §6.1.11, 28), a tangerine for each, one animal until her next respawn. "Load from last checkpoint" in the
+pause screen is a respawn too, so she can fold, load and walk back as often as she likes: left so (the user: "Leave as it
+is"), slow as it is. They are counted as found (`save.given`), and so the count on the win screen and, after the ending, on
+the pause screen has no "of". The three painted in the bowl on her crew cabin's desk on deck 3
 are real ones (`tan_3_bowl_*`), so all but the lunge is hers from the first minute; every D costs one (§3.2). No
 carrying cap, and the game can be finished without them. **A tangerine lies on food service or in a fruit bowl** (a
 tray, a trolley's plate, a bar, a bowl, a crate in a store, a balcony table), or where the story put it; never on bare
 furniture, balanced on a thing, in the air or behind someone (`SEATS` in `tools/population.py`; each one:
-`docs/population.md` §2.3). A run typically spends 25 to 30 of the about 42 a first player finds.
+`docs/population.md` §2.3). A run typically spends 25 to 30 of the about 42 a first player finds
+(an estimate of 2026-11, before the towel animals).
 
 ### 6.4 The win screen
 

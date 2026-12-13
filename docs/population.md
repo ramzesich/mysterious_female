@@ -89,11 +89,12 @@ last column is what the drawn pages hinted at until then.
 | `book_11` | 11 | Deck 7, the boat walkway's aft end, past the drill, on the lid of a life-jacket box (`prop_lifejacket_box`, 2026-11-21) | Pickup | (no hint: every page its book's opening since 2026-11-21) |
 | `book_14` | 14 | Deck 9, the officers' corridor's forward end (27.6 m), between its end wall and the captain's door, on a half-moon console table (`prop_console_9`, 2026-11-21) | Pickup | (no hint) |
 
-### 2.3 The tangerines (41 here; 56 in the game)
+### 2.3 The tangerines (41 here; 57 in the game, and the towel animals')
 
 Placed where food is; by touch. Trim to taste; §6.1 says about 40. (The table is the plan as first
 written; `TANGERINES` in `tools/population.py` is what the game has: 53, and since 2026-11-15 the
-three in her crew cabin's bowl, 56. Every press of D costs one: GAME_DESIGN.md §3.2.)
+three in her crew cabin's bowl, 56; 57 since 2026-12-06, the jackpot's three instead of two. Not in the table,
+having no end: one for each towel animal at `towelcart_10`, 2026-12-13, `save.given`. Every press of D costs one: GAME_DESIGN.md §3.2.)
 
 | Deck | m | Id | On what | Count |
 |---|---|---|---|---|

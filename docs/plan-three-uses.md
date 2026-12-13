@@ -163,6 +163,9 @@ now speaks of the lunge.
 
 ### 1.5 The tangerines: 56
 
+(**Since:** 57 placed from 2026-12-06, the jackpot paying three; and from 2026-12-13 no limit, a tangerine for each towel animal
+she folds: GAME_DESIGN.md §6.3.)
+
 The 53 on the ship are not moved and none is added on the decks. **One addition, the user's
 own: the bowl on her desk in the crew cabin on deck 3**, whose three painted tangerines become
 real ones (`tan_3_bowl`), each exactly where it is painted now (two in the bowl, one on top:
