@@ -3399,7 +3399,13 @@ Next: (7), the officer's round, 54 to 70 m.
     sent her to her checkpoint, out of the officer's reach, and his round froze; moved to 53.2 m. Tests: `boot`, `region9`
     (all eight, `region9.p` with new checks: the round, the lob, the bounce off them, hops and a walk through the bend),
     `mishaps`, `highlight` pass.
-  - **Still open:** the cadets' wash (finding 2 above). Next free letter UO.
+  - **The cadets' wash, APPROVED (2026-12-13, "Approved").** Shown three ways in the running game (`r8-cadets-wash.png`:
+    now, UP both in full colour, UQ both washed; the two questions about the couple had both been labelled UO, so these
+    began at UP): **"Both washed 20%"**. Both cadets carry `washOwn` `PLANES.wash` (0.2) and `washInDoor`, read by
+    src/highlight.js `inHerWay` (one line: a figure cut to a doorway is the room's, in full colour, unless `washInDoor`);
+    she stays at 20% ducked in at her dash too (her picture is cut to her doorway then: before, she went full colour for
+    those 3 s). The planes stay in full colour. `r8-cadets-wash20.png`. Tests `boot`, `region9`, `highlight` pass.
+  - **Item 8 (P) APPROVED whole (2026-12-13); not merged to main** (only on the user's word). Next free letter UR.
 
 ## Deck 10 (the Refinement session)
 

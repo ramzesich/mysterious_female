@@ -27,7 +27,9 @@ export class PaperPlanes {
         this.people = ['cadet_m', 'cadet_f'].map((who, i) => {
             const p = world.people.add({ id: `${def.id}_${i + 1}`, who, x: def.doors[i], y: def.y, route: 'inside', face: i ? -1 : 1,
                                          layer: 'back', owned: true, dy: -1 });
-            if (p) p.touch = null;
+            // (Both washed 20%, in their doorways too: the user, 2026-12-13, UQ "Both washed 20%"; he was in full colour as a
+            // figure cut to a doorway, she washed 35%. `washInDoor`: src/highlight.js `inHerWay`; `washOwn`, its level.)
+            if (p) Object.assign(p, { touch: null, washInDoor: true, washOwn: C.wash });
             return p;
         });
         this.planes = [];

@@ -405,7 +405,9 @@ export class Highlight {
     // --- The people at rest: whoever is not in her way, washed like the props where they stand -----------------------
     // Is this figure drawn in full colour, now?
     inHerWay(p) {
-        if (p.door) return true;
+        // (A figure cut to a doorway is the room's, in full colour; but for one washed in it too, `washInDoor`: deck 9's
+        // cadets, the user, 2026-12-13.)
+        if (p.door && !p.washInDoor) return true;
         if (BUSINESS.test(p.id) || p.bubble) return true;
         if (p.blocking !== undefined) return !!p.blocking;
         if (p.inWay !== undefined) return !!p.inWay;

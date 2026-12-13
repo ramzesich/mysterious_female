@@ -1549,9 +1549,9 @@ export const WALTZ = { turnPx: 38.4, dipFps: 10, holdMs: 1500, missFps: 10, bite
 // places in their doors (his middle `him` px in from his door's left edge, cut at `edge`; hers `her` px in, leaning out over
 // its left jamb: "The door cannot be mirrored"); her head's band (px down from her top) where a plane tangles in her hair;
 // at her dash they duck back in (`duckMs`, `duckPx` in), and the throws wait (TC); a tangerine near, the nearer looks
-// (`lookMs`, TF).
+// (`lookMs`, TF); both washed `wash` (20%), in their doorways too (the user, 2026-12-13, UQ).
 export const PLANES = { fps: 10, pocket: { cadet_m: 7, cadet_f: 8 }, releaseFrame: 3, release: [25, 47], flyMs: 2200, fallMs: 450, lieMs: 1000,
-                        lullMs: 1000, him: 14, her: 8, edge: 4, land: 26, head: 16, duckMs: 3000, duckPx: 16, lookMs: 1800 };
+                        lullMs: 1000, him: 14, her: 8, edge: 4, land: 26, head: 16, duckMs: 3000, duckPx: 16, lookMs: 1800, wash: 0.2 };
 
 // Deck 10's bedmaker shaking out a sheet in her doorway (10F; src/world/bedsheet.js, the art's README in
 // assets/source/people/bedmaker-raw/sheet/): her loop's pace (ms a frame, as approved), the frame of the fling (its sound)
