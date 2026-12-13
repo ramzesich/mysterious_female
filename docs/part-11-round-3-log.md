@@ -3520,6 +3520,8 @@ Next: (7), the officer's round, 54 to 70 m.
        answered:** eating one step down the scale (35 to 20, 20 to 12, 12 to 8), in place of 60%: in `src/highlight.js`.
   - **Also seen, not answered:** `tools/check_overlaps.py` lists two, not of this work: `balcony-washing` across a cabin door
     at deck 8, 135.2 m, and deck 10, 223.5 m; pictures of them offered to the user.
+  - **DECK 9 APPROVED AND CLOSED** (the user, 2026-12-13: "Deck 9 is approved and closed"). Deck 11's items are not to be gathered
+    until the user says so ("Don't gather anything yet").
   - **After 4:** the user says whether deck 9 is closed; then deck 11's items (this session's); the merge to main only on the
     user's word (`fill-ship` is ahead of main by everything since 79c13608).
 
