@@ -283,6 +283,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | The night watch's door and tray (`haz_dnd_10f`, 45.6 m; `haz_trays_10f`, 47.0 to 48.4 m; §7f) | 10 | 3, 23 | his tray ridden off; his door, he shrieks in its doorway, she tiptoes off | | `mishaps.stretches` |
 | Splash Academy's pillow (`haz_siege`, 2026-11-27) | 7 | 26 | her gag: it drops on her head, she plops down, her dazed sit (no butterflies) with it on her head | | `mishaps.stretches` |
 | Splash Academy's tag (`haz_tag`) | 7 | 27 | the built sit, dazed with no butterflies | | `mishaps.stretches` |
+| Deck 10's two brothers in swim goggles (`kid`; `haz_goggles_10`, 227.6 to 231.6 m; row 66, 2026-12-12), run into as one runs | 10 | 27 | the built sit, dazed with no butterflies | | `region4.goggles` |
 | The Art Gallery's painting (`haz_painting`, 2026-11-28) | 7 | 28 | the built sit, dizzy; they drop the painting | `frameDrop`, `frameDown` | `region3.painting` |
 | The gym's balls (`haz_gymball_1`, purple, 90.6 to 94.2 m; `haz_gymball_2`, blue, 96.3 to 99.3 m; §7f) | 11 | 25a, 25b | at her front she trips forward onto her belly; at her back she sits (the built falls) | | `mishaps.stretches` |
 | The deck chair (`haz_deckchair`, `haz_wet`) | 11 | 7a; **7b unreachable** (it stands still) | face first onto it, she sleds on it | `scrape`, `creak`, `thump` | `region6` |
@@ -795,6 +796,7 @@ view: from it, `bb_glimpse_balcony` on the next balcony's rail aft, beside a gul
 | 206-209 | `haz_trays_10a` | Trays | `trap`, opening `haz_dnd_10a` at 208 | |
 | 215 | `room_balcabin_10a` | The ajar balcony cabin, the way in | `room` | |
 | 224 | `haz_swing_10a` | A swinging door | | |
+| 227.6-231.6 | `haz_goggles_10` | **Two brothers in swim goggles** (row 66, the Refinement session, 2026-12-12: 10P to 10S), the little one with orange armbands and the older one with a snorkel, between their family's two cabins (the corridor's own doors at 227.6 and 231.6 m, the aft one with stickers) | Taking turns, one out at a time: armbands A to B, snorkel B to A, armbands B to A, snorkel A to B; each door ajar as one comes out or goes in, his back to us at it a moment, the next out 0.5 s after; run into, the kids' tag (27); a hop clears either; her dash: he stops dead, arms up (1 px lower), then runs on; a tangerine lying on his way, or thrown and reaching him, scooped up on the run and taken in | `SHUTTLES`, `src/world/goggles.js` |
 | 235 | `rdr_guest` + `room_guest_10` | The balcony guest's cabin (green): inside, his balcony door; E at it lets him in: `scn_guest` (thanks, `book_7`); his balcony door then an entry | `room` | The generic balcony cabin |
 | 240 | `haz_cart_10_240` | A standing cart | Hop | |
 

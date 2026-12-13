@@ -9535,3 +9535,20 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   stand): smooth now, paced by distance; a thrown tangerine got no reaction: it glances off her now and she measures it.
   **"Approved."** Tests: `region9` (with `region9.officer`, new), `mishaps`, `highlight`, `boot` (31 scenarios) pass; the
   rest not run.
+
+## 2026-12-12: deck 10's row 66, the two kids in swim goggles (the Refinement session)
+
+- **What:** two brothers in swim goggles, the little one with orange armbands (about 5) and the older one with a snorkel (about
+  10), taking turns between their family's two cabins on deck 10 aft (227.6 and 231.6 m), one out at a time; run into, the
+  kids' tag (27); a hop clears either; her dash, he stops dead, arms up; a tangerine lying on his way or thrown and reaching
+  him, scooped up on the run and taken in. `src/world/goggles.js`, `haz_goggles_10`, `?at=goggles10`, `region4.goggles`. On
+  `refine`, not merged.
+- **Changes to the plan (the user's):** the plan's one kid became two, their round the user's own ("What if we do the two");
+  two seconds inside became 0.5 s.
+- **Art:** 86 generations (six figures for two, two edits, sixteen clips); two of the user's own Paint edits (his back view, five
+  scoop frames); every job in `assets/source/people/goggles-raw/README.md` and `raw/jobs.txt`.
+- **Mended on the way (mine):** the run's hitch through his stand; the snorkel tube in front of his face in the run; specks in
+  the startles; the scoop made again on the run; the start place moved past the door that flies open. **The user's:** the towel
+  taken out, the back view and the scoop by hand, the startle 1 px down, a thrown tangerine caught too.
+- Tests: `boot`, `region4` (with `region4.goggles`, new), `mishaps`, `highlight` pass. The rest not run.
+

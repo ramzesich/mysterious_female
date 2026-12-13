@@ -1468,6 +1468,12 @@ export const BAGS = { fly: 450, rise: 14, bag: [35.5, 41], beat: 250, plan: [
 // `waitEvery` ms; while he waits there, E at his door reaches `reach` px either side of it (from where she hands it over).
 export const GUEST = { walkFps: 8, step: 2.7, watchFps: 10, glanceFps: 10, takeFps: 10, turnMs: 300, notice: 240, stand: 30, grip: 4,
     back: 4, backMs: 160, holdMs: 600, load: 62, turnedMs: 1600, waitEvery: 3400, reach: 40, inMs: 500 };
+// Deck 10 aft's two brothers in swim goggles (row 66, the user, 2026-12-12; src/world/goggles.js): their startle at her dash
+// played `startleDy` px lower than the floor rule puts it ("When they startle, move them 1px down"); the scoop's frame whose
+// hand is on the floor (`grab`) and how far ahead of his middle that hand is (`reach`, px); not startled again for `againMs`;
+// a door stays ajar while he is within `ajarPx` of it, and `shutAfter` s after he is in; a thrown tangerine within `catchPx` of his
+// middle (and between his feet and his head) has reached him.
+export const GOGGLES = { startleDy: 1, grab: 4, reach: 10, againMs: 1500, ajarPx: 18, shutAfter: 0.25, catchPx: 8 };
 export const FLAMINGO = { walkFps: 8, step: 4.3, fumbleFps: 8, turnMs: 160, reactFps: 10, bounceMs: 91, contactMs: 60, throwMs: [130, 115], ringFps: 12, load: 62, backMs: 1600, endMs: [600, 1400] };
 
 // Deck 9 aft's kid in a towel cape (row 63, the user, 2026-12-11; src/world/capekid.js): his spin at her dash, its frames a

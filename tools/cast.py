@@ -484,6 +484,16 @@ CAST = {
     # writes his folder), every one on one 96 x 80 canvas, shrunk by it. `listen` his stop at a door, his back to us; `spin`
     # his answer to her dash, its last frame held (src/world/capekid.js).
     "capekid": ("", {"walk": 8, "listen": 4, "bite": 6, "spin": 12}, {"scale": 0.68, "canvas": True}),
+    # Row 66, the two brothers in swim goggles shuttling between their family's two cabins on deck 10 aft (the Refinement
+    # session; the user, 2026-12-12, 10P to 10S, every picture and clip approved): the little one with orange armbands (about 5,
+    # `f3ab4a14-9bca-4748-8902-eb68ef717bda`, the Splash king's style) and the older one with a snorkel (about 10,
+    # `bd6d7780-b102-477f-9ec9-42736dba05e0`, the drill officer's style; his back view and five scoop frames the user's own
+    # Paint edits). PixMiniMax clips (assets/source/people/goggles-raw/, README.md, raw/jobs.txt; export.py writes both
+    # folders), on one 96 x 80 canvas, shrunk by it. `run` paced by its planted foot (4 and 6.4 px a frame at these sizes),
+    # `startle` his answer to her dash (1 px lower, `GOGGLES.startleDy`), `scoop` a tangerine taken up on the run. Set from
+    # one clock by src/world/goggles.js.
+    "goggles_arm": ("", {"run": 16, "startle": 10, "scoop": 16}, {"scale": 0.58, "canvas": True}),
+    "goggles_sno": ("", {"run": 13, "startle": 10, "scoop": 13}, {"scale": 0.8, "canvas": True}),
     # Row 73, the holiday granny on her red mobility scooter in deck 9's atrium gallery (the user, 2026-12-12: OS; OK her dash a
     # brake with a jolt, her hat held down; OP a tangerine eaten): character `1f214333-2752-4ed3-a609-d3cf7d1b6bd2`, pro in the
     # cabin maid's style; her edit and PixMiniMax clips by hand (assets/source/people/scooter-raw/, tries/jobs.txt; export.py

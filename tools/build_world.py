@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BEDSHEETS, BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
+from population import (BEDSHEETS, BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SHUTTLES, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -379,6 +379,11 @@ def build_world():
         ents.append(dict(kind="hurry", id=hid, x=round(B.exact_x(h["a"])), y=B.floor_y(h["deck"]), route="inside", who=h["who"],
                          a=round(B.exact_x(h["a"])), b=round(B.exact_x(h["b"])), v=h["v"], open=h["open"], turn=h["turn"],
                          inside=h["inside"], over=h["over"], reach=h["reach"]))
+    # (Deck 10 aft, row 66: the two brothers in swim goggles, src/world/goggles.js `Shuttle`: the doors' middles, px.)
+    for sid, h in SHUTTLES.items():
+        ents.append(dict(kind="shuttle", id=sid, x=round(B.exact_x(h["a"])), y=B.floor_y(h["deck"]), route="inside",
+                         a=round(B.exact_x(h["a"])), b=round(B.exact_x(h["b"])), open=h["open"], turn=h["turn"], gap=h["gap"],
+                         kids=h["kids"]))
     # (Deck 6's cafe technician, 83, src/world/tech.js `TechRound`: his chair's middle at his two desks, px.)
     for tid, h in TECHS.items():
         x0 = round(B.exact_x(73))

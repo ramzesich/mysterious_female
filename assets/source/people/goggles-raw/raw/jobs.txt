@@ -1,0 +1,21 @@
+goggles kids (row 66) PixelLab jobs, 2026-12-12. Characters: see ../README.md. PixMiniMax on pad/arm-east.png, pad/sno-east.png (96 x 80).
+arm-run1 eec41c78-813a-40df-99d3-8965d3b9df08 (pinned loop)
+arm-run2 d045c53e-03f2-44b4-a3f7-1575accbd05f (pinned loop, seed 7)
+sno-run1 25ff1350-e69f-41f0-94f0-a303467cb6a1 (pinned loop)
+sno-run2 90a765b0-4fc0-4549-93cc-ffee1fdb9634 (pinned loop, seed 7)
+arm-startle1 a5799fdb-9b0b-4ffc-8b0f-12eaa34282aa (pinned to stand)
+sno-startle1 29992175-6e90-475a-b65b-e1e1c3ea505a (pinned to stand)
+arm-scoop1 0e8515ef-c68b-4fcc-a2f6-98ffcda6c71a (unpinned)
+sno-scoop1 a93a0f2a-7cc7-4891-a613-528d77b826f8 (unpinned)
+arm-run3 1f06d716-ce42-40e5-a39a-03735846e202 (pinned loop on arm-run1/3, a stride)
+arm-run4 57762add-cc00-462e-99c6-3045249c9f6f (the same, seed 11)
+sno-run3 28683784-574e-40ad-a63a-00e7502e2a0e (pinned loop on sno-run1/3, a stride)
+sno-run4 9d884031-287f-462b-92b3-642a92021ec0 (the same, seed 11)
+sno-run4-mend: sno-run4 with frame 0's head in frames 2 to 6 (the tube had swung in front of his face): ../mend/sno_run_tube.py
+arm-scoop2 86be36b0-5caf-40f8-b559-385a96d82ad3 (a dip on the run, pinned to the run's stride)
+arm-scoop3 6e7fb1e4-7535-43b9-9811-3fe2b7ac6071 (the same, seed 5)
+sno-scoop2 bb0e8162-edc1-41e3-b9ff-54fdd2962fe7 (a dip on the run, pinned to the run's stride)
+sno-scoop3 39566cc1-a790-45b4-99d3-9dff2e2162b9 (the same, seed 5)
+arm-startle1-clean, sno-startle1-clean: the startles kept to their largest part (../mend/largest_part.py); the snorkel's frame 1 specks by his shins (../mend/startle_specks.py)
+The startles play 1 px lower than the floor rule puts them (the user, 2026-12-12: "When they startle, move them 1px down").
+sno-scoop2-hand: sno-scoop2 with frames 2 to 6 from the user's Paint edit raw/sno-scoop2-by-hand.png (the user's file: never written by a tool; one dark px taken out in frames 3, 4, 5), ../mend/scoop_from_hand.py
