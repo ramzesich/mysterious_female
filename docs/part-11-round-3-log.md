@@ -3405,7 +3405,7 @@ Next: (7), the officer's round, 54 to 70 m.
     src/highlight.js `inHerWay` (one line: a figure cut to a doorway is the room's, in full colour, unless `washInDoor`);
     she stays at 20% ducked in at her dash too (her picture is cut to her doorway then: before, she went full colour for
     those 3 s). The planes stay in full colour. `r8-cadets-wash20.png`. Tests `boot`, `region9`, `highlight` pass.
-  - **Item 8 (P) APPROVED whole (2026-12-13); not merged to main** (only on the user's word). Next free letter UR.
+  - **Item 8 (P) APPROVED whole (2026-12-13); MERGED to main 12f53ce4 (pushed), on the user's word.** Next free letter UR.
 
 ## Deck 10 (the Refinement session)
 
