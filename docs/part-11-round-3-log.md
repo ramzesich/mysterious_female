@@ -3522,8 +3522,10 @@ Next: (7), the officer's round, 54 to 70 m.
     at deck 8, 135.2 m, and deck 10, 223.5 m; pictures of them offered to the user.
   - **DECK 9 APPROVED AND CLOSED** (the user, 2026-12-13: "Deck 9 is approved and closed"). Deck 11's items are not to be gathered
     until the user says so ("Don't gather anything yet").
-  - **After 4:** the user says whether deck 9 is closed; then deck 11's items (this session's); the merge to main only on the
-    user's word (`fill-ship` is ahead of main by everything since 79c13608).
+  - **MERGED to main (2026-12-13, the user's word:** "Let's carefully update from the latest main, merge our work back to main,
+    and push"**)**: main had nothing new since 79c13608, a fast-forward. 79 scenarios (`boot`, `lang`, `region3`, `region4`,
+    `region6`, `region9`, `deliveries`, `loads`, `highlight`, `finale`, `keeps`, `rooms`, `checkpoints`, `mishaps`, `golden`,
+    `pause`, `claw`) and `sound` pass; the rest not run. **Next:** deck 11's items (this session's), only when the user says so.
 
 ## Deck 10 (the Refinement session)
 
