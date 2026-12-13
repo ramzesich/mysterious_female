@@ -3419,6 +3419,25 @@ Next: (7), the officer's round, 54 to 70 m.
     2. **"This open door should obscure the card reader"**: the atrium's forward glass door on deck 9 (its reader is on the
        column since the atrium's overhaul), and its twin on deck 10: the reader on the side the leaf swings to is hidden while
        the door is open (`b.behind`, `setBulkheadOpen`). No other card door's leaf lies over a reader. `deck9/r9_reader.py`.
+  - **The user's walk of deck 9, four more findings (2026-12-13; "we'll do those one by one"):**
+    1. The honeymooners: "A proper photographing animation should be generated here. Bumbusik photographs them, they thank
+       her, give her the book and go inside the room. Everything has to look and work well and smooth."
+       Recorded as it was (`deck9/r10_before.py`). Three poses for the picture over their place (`r10-poses.png`; edits of the
+       game's own pair, 5 generations each): UR the kiss, US his hug from behind, UT carried. **"US, and move them 1px down"**.
+       The beats shown with it: the bride holds their camera and holds it out; Bumbusik steps to her spot at their left and
+       takes it; they pose, she raises it to her eye, its own flash; they thank her, the bride takes it back; the groom holds
+       out the book; the door really opens, they walk in, it shuts. Then, of carrying her in: "We could use UT for the idea
+       of how the go in. But in its current state, UT is visually broken. She has to have her legs toward him": UU (face to
+       face, her legs round his waist; in at the door his back to us, she looking back over his shoulder), UV (across his
+       arms). The beats laid over the place (`deck9/r10_board.py`, `r10-board.png`): the bride's offer; the US picture; he
+       steps forward, takes the camera back and gives the book, she thanks behind him; he picks her up; in. **"Yes, UU"**.
+       65 generations to here. "Move the Just Married sign 1px to the right and 1px up": done. Next free letter UW.
+    2. "This vacuum should be moved to sit to the left of the door. When we exit the room it should not affect us."
+    3. The pillows' delivery to 9245: "We will get a tangerine for the delivery. Let's update all the relevant tangerine
+       counts accordingly, all the relevant documents included."
+    4. The steward with the jammed trolley, a question to discuss: "How do we get to the other side of him in order to help
+       him? Because I went around by the balconies, having a link that already gave me the socks. How would that play normally
+       in the game here?"
 
 ## Deck 10 (the Refinement session)
 

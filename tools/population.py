@@ -1071,7 +1071,8 @@ SIGNS = {
     "sign_lane_2": ("prom", 119.4, "WALKERS:\nkeep to the wall ↑", "painted", 58, {}),
     "sign_lane_3": ("prom", 213.6, "JOGGING TRACK\nby the rail", "plaque", 58, {}),
     # Region 4: the honeymooners' door, the card over it.
-    "sign_married": (9, 135.6, "JUST\nMARRIED", "card", 83, {}),
+    # (1 px aft and 1 up, the user, 2026-12-13.)
+    "sign_married": (9, 135.6 + 1 / 48, "JUST\nMARRIED", "card", 84, {}),
     "sign_drill": ("walkway", 183.2, "BOAT DRILL", "bulletin", 42, {}),
     # Region 9: the captain's cabin, the first door of deck 9's officers' corridor. (The name on
     # its plate is the user's to give: GAME_DESIGN.md §6.4.)
