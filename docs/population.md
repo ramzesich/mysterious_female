@@ -677,7 +677,7 @@ cabin at 150 or from the lobbies once opened.
 | all | partitions | Solid partitions, taller than a jump, running to the rail: going along a deck needs a wall jump off the partition (the socks); up a deck, a wall jump up it onto the balcony above; down, a drop onto the balcony below (one deck, fine) | | The partitions are drawn |
 | all | `gust_balc` | Gusts along the ship's side | Every 7 s, 1.5 s, a push aft of 1 m while airborne; the towels on the rails flap 0.7 s before, then a line of spray | Code, a towel sprite |
 | 100, 245 | `tan_8_balc_fwd`, `tan_8_balc_aft` | Balcony tables | | |
-| 120, 160, 200, 240 | `gull_8` | Perched gulls | A swoop when she lingers more than 2 s within 3 m; it hangs over her 1 s before (no shadow since 2026-11-19, the user); contact "Swooped" (with a tangerine on her it takes one and flies off with it, out of sight); a cone held up takes it away | Gulls |
+| 120, 160, 200, 240 | `gull_8` | Perched gulls | Within 2.6 m of one a quarter of a second, it goes up and hangs over where she was for 1 s, then swoops (every balcony gull, decks 8 to 10, the user, 2026-12-13; two seconds' lingering until then, "I basically just pass them"); keeping on the move is the way; with none on her she runs to and fro between the balcony's partitions with it on her head, 3 s (20); contact "Swooped" (with a tangerine on her it takes one and flies off with it, out of sight); a cone held up takes it away | Gulls |
 | 94.2, 135, 215 | `haz_line_8`, `haz_line_8a`, `haz_line_8b` | Laundry lines on two poles across two balconies made one, each its own laundry (the one at 94.2 m part 11's row 79, 2026-12-10) | Wade through at half her speed, the washing in front of her, as deck 4's garment rail (the user, 2026-12-10; hopped until then, crawled under until 2026-11-25) | Generated |
 | 150, 230 | balcony doors | The ajar doors of `room_balcabin_8m`, `room_balcabin_8a` | In | |
 | 180 | `haz_sunbather` | A sunbather behind a "Do Not Disturb" sign on his balcony | Entering it: "Startled" (she backs out) | A character |
@@ -813,8 +813,8 @@ she looks after it. Never in her way, never a hit (`HIDERS`, `src/world/hidegirl
 | 240 | `haz_cart_10_240` | A standing cart | Hop | |
 | 241.05 | `towelcart_10` | **The linen cart** at the corridor's end (row S, the Refinement session, 2026-12-13: 10T to 10W), washed as the corridor's props; the corridor's own washed cart by the last door gone | E: her back to us, she folds a towel animal (what she does cannot be seen), turns round with it, carries it to the last cabin's door (239.6 m), a knock, a hand takes it in, a heart, and a tangerine tossed back to her out of the gap (counted as found, `save.given`); one animal until her next respawn (or a reload), the cart without its pulse meanwhile; elephant, bear, swan, turtle, dragon, anteater, alligator, and round again; **a secret since 2026-12-13** (`sec_towelart`, its chime with the first heart); nothing with a load or Bumbot in her arms | `TOWELCARTS`, `src/world/towelart.js` |
 
-**Deck 10's balconies (outside).** `gust_balc`; `gull_10` at 150, 190, 230; `haz_line_10` at 125,
-245; ~~`bb_glimpse_balcony` at 160~~ (as planned; built on deck 9's rail, above) (Bumbot swiping at a gull on the rail: `batting`, the gull flaps
+**Deck 10's balconies (outside).** `gust_balc`; `gull_10` at 85.6 (10AQ), 150, 190, 230; `haz_line_10` at 99.4 (10AR, a
+family's beach laundry; both part 11's row 79, the Refinement session, 2026-12-13), 125, 224; ~~`bb_glimpse_balcony` at 160~~ (as planned; built on deck 9's rail, above) (Bumbot swiping at a gull on the rail: `batting`, the gull flaps
 off; `glimpse(region 4, once)`, seen from deck 9's balcony cabin); the ajar door at 215;
 `npc_balcony_guest` at 235 on his balcony (`static`, waves, a bubble with a door within 4 m, until
 let in). **The first balcony of the row (62.9 m, its forward end; §7f P3):** `keep_sleepmask` at 64.42, his sleep

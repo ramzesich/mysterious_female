@@ -3681,10 +3681,32 @@ or stopped; 30 px behind, at 115 px/s (Bumbusik runs 140), 3.8 px a frame. Out o
 Washed 20%, as the lady with the bags on deck 8's gallery. Never in her way, no hit, a load changes nothing; no secret.
 
 **Found on the way:** the railing's gold bar (21 and 22 px over the floor) ran across her mouth and, in the first peek, her eyes: both made again higher.
-Stopped just past her column, Bumbusik had made her turn round behind it and stay: mended. **Open, the user's:** the column's picture
+Stopped just past her column, Bumbusik had made her turn round behind it and stay: mended. **Settled, it stays (below):** the column's picture
 (`assets/ship/atrium/column.png`) has a 1 px sliver of the cream wall along its left edge, seen only against something behind it.
 Tests: `region4.hide` (new), `boot`, `region4`, `region6`, `region9`, `highlight`, `loads`, `deliveries`, `rooms`, `lang`, `finale`, `sound` pass (before her last 1 px down;
 `region4.hide` after it); the rest not run; `check_overlaps` its two old lines, `check_layers 9 10 11` nothing. 53 generations. Labels used: 10AK to 10AP;
 **next 10AQ**.
 
 **Next on deck 10:** 5 and 6 the balcony row's gull (about 84 m) and washing line (about 101 m), 1 the officer, 2 the lamp (its door to confirm).
+
+### 10AQ and 10AR, the balcony row's gull and washing line (row 79): BUILT and APPROVED (2026-12-13)
+
+**Why:** deck 10's row leads forward to his sleep mask (64.4 m) and held nothing forward of the line at 125.5 m: 61 m, half a minute. Now 26 m at the most.
+**10AQ** `gull_10_4`, on the balcony 83.8 to 86.4 m (a towel only), at 85.6 m. **10AR** `haz_line_10c`, the partition at 99.4 m; the table and chair aft of it
+go by the builder's own rule. Its laundry its own, a family's beach day (`washing-7.png`, from `tries/washing-v8`; v7's towel came see-through: a white
+stripe goes with the background, so no white in a thing to be cut out; the line the generator left out put back by `clean_washing.py`). Shown in a
+throwaway copy of the game (`git archive` in %TEMP%) before anything was built. 12 generations.
+
+**The balcony gulls, all twelve (the user, with the approval: "we need to fix the balcony gulls a little bit"):**
+- "Move them 1px down (when they sit)": their feet round the rail's top px (`tools/build_world.py`); the gull beside Bumbot in his balcony glimpse too.
+- "Reduce the delay before they fly up, it is too long now, and I basically just pass them without realizing they are a threat": measured, a runner is by one
+  0.7 s at most and it waited 2 s. Now 0.25 s (`LINGER` in `src/world/outside.js`), no hop on the rail first, the second's hang over her kept: on the
+  move it comes down behind her. The walkway's two (at once) and deck 12's terrace one (2 s) as they were.
+- "The gag (with the gull on our head) finishes too soon": 0.6 to 1.1 s, as she ran only to the next partition and froze there. Now she turns round at the
+  partitions and runs to and fro, 3 s, still running as the picture goes dark (`GAGS.gull.balconyMs`). "Approved."
+
+**The atrium column's cream edge stays** (the user: "Don't change it, it actually looks better this way").
+Tests: `region7.beach` (new), `boot`, `region4`, `region7`, `region8`, `region9`, `loads`, `mishaps`, `throw`, `sound` pass across the rounds (after the gag's change `boot`,
+`region7`, `region8`, `throw`, `mishaps.gulls`, `.stretches`, `.balcony`); the whole suite not run; `check_overlaps` its two old lines. Labels used: 10AQ, 10AR; **next 10AS**.
+
+**Next on deck 10:** 1 the officer on his round (54 to 70 m), 2 the lamp L7 (its door to confirm).

@@ -1160,7 +1160,8 @@ export const GAGS = {
     // `sledFrom` she sleds on it the way she dived, from her slide's speed to a stop over `slideMs`, at most `reach` px
     // past the patch's end (clear of the palm's pot); a beat (`holdMs`), her checkpoint.
     sledge: { holdMs: 1300, slideMs: 500, sledFrom: 6, reach: 14 },
-    gull: { holdMs: 400 },
+    // (`balconyMs`: on a balcony, shut in between its partitions, how long she runs to and fro with it before `holdMs`.)
+    gull: { holdMs: 400, balconyMs: 2600 },
     // The sprinkler (16): from her run she slides to a stop over `slideMs`; soaked, she stands
     // `holdWetMs`, sneezes (its sound `sneezeAtMs` in), and squelches off at `walkV` px/s for `walkMs`.
     sprinkler: { holdMs: 150, slideMs: 330, holdWetMs: 250, sneezeAtMs: 450, walkV: 26, walkMs: 2300 },  // (walkMs 1300 until 2026-11-19, the user: "it cuts off a bit too soon")

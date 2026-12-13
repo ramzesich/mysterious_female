@@ -704,7 +704,7 @@ def build_world():
     def unit_at(deck, m):
         return nearest_balcony(deck, B.exact_x(m))
 
-    perch = [dict(id=gid, x=unit_at(deck, m) + 88, y=B.floor_y(deck) - RAIL_H, floor=B.floor_y(deck), x0=unit_at(deck, m))
+    perch = [dict(id=gid, x=unit_at(deck, m) + 88, y=B.floor_y(deck) - RAIL_H + 1, floor=B.floor_y(deck), x0=unit_at(deck, m))     # (its feet round the rail's top px, not on its edge: the user, 2026-12-13)
              for gid, (deck, m) in PERCH.items()]
     perch += [dict(id=gid, x=B.exact_x(m), y=B.floor_y(7) - WALKWAY_RAIL, floor=B.floor_y(7), route=OUTSIDE, eager=True)
               for gid, m in WALKWAY_PERCH.items()]

@@ -1018,7 +1018,7 @@ export class Story {
         P.setFlag('glimpse_balcony');
         const depth = s.DEPTH.player + 0.35, y = g.railY, x = g.x1 + 46;
         const cat = s.add.sprite(x, y + 1, 'bumbot').setOrigin(0.5, 1).setDepth(depth);
-        const gull = s.add.image(x + 26, y, 'things', 'gull-perched').setOrigin(0.5, 1).setDepth(depth).setFlipX(true);
+        const gull = s.add.image(x + 26, y + 1, 'things', 'gull-perched').setOrigin(0.5, 1).setDepth(depth).setFlipX(true);
         cat.play('bumbot-wash');
         this.world.add([cat, gull]);
         // (Drawn over her, on deck 9's balconies: theirs to hide with that deck's side and across a cabin she is in.

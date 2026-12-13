@@ -1812,8 +1812,9 @@ TRAYS = {"haz_trays_10m": (10, 128.9, 130.7, "haz_dnd_10m", "trays_10m"),
 # Gusts along the ship's side, on the balconies: every s, for s, the tell before (s: the towels on
 # the rails and the laundry flap), px/s aft while she is in the air.
 GUSTS = dict(every=7.0, blow=1.5, tell=0.7, drift=60)
-# Gulls perched on the balconies' rails (`gull_8`...): id: (deck, m). She lingers within three
-# metres for two seconds: its shadow, then a swoop: "Swooped".
+# Gulls perched on the balconies' rails (`gull_8`...): id: (deck, m). She comes within three
+# metres: a quarter of a second and it goes up over her, a second later a swoop: "Swooped" (two seconds' lingering until
+# 2026-12-13: run past, they never moved, the user).
 PERCH = {"gull_8_1": (8, 120), "gull_8_2": (8, 166), "gull_8_3": (8, 200), "gull_8_4": (8, 240),
          "gull_9_1": (9, 130), "gull_9_2": (9, 170), "gull_9_3": (9, 210),
          # (Part 11's row 79: on the balcony 86.3 to 88.9 m, at 88.1 m; the one forward of it has a towel where a gull

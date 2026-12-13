@@ -9608,3 +9608,11 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Lessons:** what stands in front of a small figure (a railing's bar) is laid over every pose before it is chosen; a small figure is shrunk once and its
   clips made at its size; someone behind a column goes between the wall and the column's own picture, not under a copy of it.
 - **Art:** 53 generations.
+
+## 2026-12-13: deck 10's balcony gull and washing line, and the balcony gulls made a threat (the Refinement session)
+
+- **What:** row 79's deck 10 part: `gull_10_4` (85.6 m), `haz_line_10c` (99.4 m, a beach day's laundry). `?at=line10`, `?at=gull10`, `region7.beach`. On `refine`, not merged.
+- **Changes (the user's), all twelve balcony gulls:** 1 px lower on the rail; up after 0.25 s by them, not 2 s; their gag 3 s, she running to and fro between the partitions.
+- **Lessons:** a hazard's wait is measured against how long a runner is by it (0.7 s of 2 s: it never moved); a gag that ends at the first wall is timed where
+  the walls are closest; white in a thing to be cut out of its background goes with the background.
+- **Art:** 12 generations.
