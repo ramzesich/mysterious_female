@@ -340,12 +340,13 @@ ITEMS = {
     # massage, the user's: `amb_masseur`, src/world/spa.js.)
     # (His car stood on Entourage's air hockey table, left of its post; since 2026-12-09 the feather toy is there, and the car goes into
     # the Arcade's claw machine, the user's.)
-    # Hers: the bookmark in its book on the stripped bed of the cabin being cleaned (deck 9), and her plant
+    # Hers: her Casio clock (`bookmark` by name) on the chest of drawers left of the door in the cabin being cleaned (deck 9;
+    # on the stripped bed until 2026-12-13, the user: "a more appropriate place for the clock"), and her plant
     # on the maid's cabin's windowsill (deck 6): swapped from the plan's places, the cabin on deck 9 being
     # an inside one with no window (the user); the sill is reached with E from the bed, not the floor (`from`:
     # the user, 2026-11-20, "that's why we added the jump on top of the bed"). Her diary
     # on the Stardust balcony's last seat, by the railing over the stage.
-    "keep_bookmark": ("cleanup", 197, "keep:her:bookmark", None, 24, "thing:bookmark-book"),
+    "keep_bookmark": ("cleanup", 16, "keep:her:bookmark", None, 32, "thing:bookmark-book"),
     "keep_plant": ("maid6", 203, "keep:her:plant", None, 56, "thing:plant-pot", {"from": 20}),
     # Bumbot's owl toy, in the beak of the gull on the promenade's wall light (`OWL_GULL`): on the deck
     # under its beak once a lob has made it drop it (the game sets it there, 9 px aft of the gull).

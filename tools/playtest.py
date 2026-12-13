@@ -5461,9 +5461,9 @@ def scenario_region4(b):
     ok &= check(b.state()["mode"] == "play", "back by the door it leaves her alone", b.state())
     b.tap("e")
     wait(0.9)
-    # (Its stewardess works on deck 10 since 2026-11-20, in a doorway there since 2026-12-12 (10F); her bookmark lies on this bed.)
+    # (Its stewardess works on deck 10 since 2026-11-20, in a doorway there since 2026-12-12 (10F); her clock, `bookmark`, on the chest left of the door, 2026-12-13.)
     ok &= check(route(b) == "cleanup" and js(b, f"{W}.things.some(t => t.id === 'keep_bookmark' && t.route === 'cleanup')"),
-                "the cabin being cleaned: the bookmark on its stripped bed", route(b))
+                "the cabin being cleaned: her clock on the chest of drawers", route(b))
     b.shot("region4-cleanup")
     b.teleport(cl["doors"][0]["x"], D9, "cleanup")
     b.tap("e")
