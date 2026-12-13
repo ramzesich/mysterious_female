@@ -72,8 +72,9 @@ export const towelart = {
     },
 
     // The tangerine out of the door's gap (column by column past the frame's inner edge, as what the hand takes goes in), in a
-    // lob into her hands; then it is hers and flies to its count.
-    towelThanks(door, y) {
+    // lob into her hands; then it is hers and flies to its count. (`id`: one of the ship's own, found once, as deck 9's pillows'
+    // delivery pays; without it one more than those, `save.given`.)
+    towelThanks(door, y, id = null) {
         const s = this.scene, w = this.world, her = s.player, T = TOWELS.thanks;
         const img = s.add.image(0, 0, 'tangerine').setOrigin(0.5, 0.5).setDepth(her.depth + 0.002);
         w.add([img]);
@@ -90,7 +91,8 @@ export const towelart = {
                 img.setVisible(hidden < img.width).setCrop(hidden, 0, img.width - hidden, img.height);
                 if (t < T.ms) return;
                 s.events.off('update', fly);
-                s.save.given = (s.save.given ?? 0) + 1;
+                if (id) s.save.collected.push(id);
+                else s.save.given = (s.save.given ?? 0) + 1;
                 s.gainTangerine(img.x, img.y);
                 img.destroy();
                 done();

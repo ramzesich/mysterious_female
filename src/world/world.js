@@ -1604,9 +1604,13 @@ export class World {
                             if (e.book) s.time.delayedCall(700, () => this.giveBook(e.book));
                             this.refresh();
                         }, () => {
-                            // (Taken: her hands down, hers again; the pillows' thanks from the gap.)
-                            if (s.mode === 'scripted') { s.mode = 'play'; s.pose('stand'); }
+                            // (Taken: her hands down, hers again; the pillows' thanks from the gap, and a tangerine tossed out of
+                            // it to her, caught where she stands, as deck 10's towel animals' guest: the user, 2026-12-13.)
+                            const hers = () => { if (s.mode === 'scripted') { s.mode = 'play'; s.pose('stand'); } };
                             if (e.thanks) this.thanks(e.x - 11, e.y);
+                            if (!e.tangerine) return hers();
+                            s.pose('stand');
+                            this.story.towelThanks(e.x, e.y, e.tangerine).then(hers);
                         }));
                     });
                     return true;

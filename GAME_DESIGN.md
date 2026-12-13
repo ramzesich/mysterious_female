@@ -830,7 +830,8 @@ the start; the lunge is **learned, not given**: at her first sight of Bumbot she
 "Кісюнічка!!!", and from then on D lunges with the cry, one tangerine each, as §3.2 says (what it does to each
 hazard is there too). It is **never required**: breakables (stacked
 luggage, a jammed trolley, stacked deck chairs, crates, a piñata) hide shortcuts and secrets, never
-the way on. **57 tangerines** lie on the ship, each where food plausibly is (§6.3), two of them a person's thanks;
+the way on. **58 tangerines** are on the ship, each where food plausibly is (§6.3), three of them a person's thanks (the old
+lady's two; since 2026-12-13 one out of cabin 9245's door for the pillows);
 scarce enough that each one counts. Since 2026-12-13 one more for each towel animal she folds (deck 10 aft, one until her
 next respawn), so their number has no limit and the count never says "of" (the user; §6.3).
 

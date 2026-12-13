@@ -89,11 +89,11 @@ last column is what the drawn pages hinted at until then.
 | `book_11` | 11 | Deck 7, the boat walkway's aft end, past the drill, on the lid of a life-jacket box (`prop_lifejacket_box`, 2026-11-21) | Pickup | (no hint: every page its book's opening since 2026-11-21) |
 | `book_14` | 14 | Deck 9, the officers' corridor's forward end (27.6 m), between its end wall and the captain's door, on a half-moon console table (`prop_console_9`, 2026-11-21) | Pickup | (no hint) |
 
-### 2.3 The tangerines (41 here; 57 in the game, and the towel animals')
+### 2.3 The tangerines (45 here; 58 in the game, and the towel animals')
 
 Placed where food is; by touch. Trim to taste; §6.1 says about 40. (The table is the plan as first
 written; `TANGERINES` in `tools/population.py` is what the game has: 53, and since 2026-11-15 the
-three in her crew cabin's bowl, 56; 57 since 2026-12-06, the jackpot's three instead of two. Not in the table,
+three in her crew cabin's bowl, 56; 57 since 2026-12-06, the jackpot's three instead of two; 58 since 2026-12-13, the pillows' delivery's. Not in the table,
 having no end: one for each towel animal at `towelcart_10`, 2026-12-13, `save.given`. Every press of D costs one: GAME_DESIGN.md §3.2.)
 
 | Deck | m | Id | On what | Count |
@@ -118,6 +118,7 @@ having no end: one for each towel animal at `towelcart_10`, 2026-12-13, `save.gi
 | 9 | 172 | `tan_9_cart` | A standing room-service cart, on its plate | 1 |
 | 9 | 180 | `tan_9_luggage` | On a room-service tray on its stand, behind the luggage stack, breakable | 1 |
 | 9 (out) | 66.4 | `tan_9_balc_fwd` | A balcony table on the row's first balcony, forward of its plant (part 11's T, 2026-12-12: one of the piñata's three) | 1 |
+| 9 | 243.6 | `tan_9_pillows` | Cabin 9245's thanks for the pillows (`dlv_pillows`): tossed out of the door's gap into her hands (the user, 2026-12-13) | 1 |
 | 9 (out) | 240 | `tan_9_balc` | A balcony table (the tangerine 4 px aft and 3 px down into its top, the user, 2026-12-12) | 1 |
 | 10 | 182 | `tan_10_mid` | A room-service tray on its stand | 1 |
 | 11 | 32 | `tan_11_spa` | The green fruit bowl on the spa reception's desk | 1 |
@@ -737,7 +738,7 @@ corridor changed (the towel stack fallen, till her next respawn since 2026-12-06
 
 **The aft hallway 202-249.5 (region 7), "the sprinkler test".** 205.2 `src_pillows`, delivery 3: three pillows on the laundry
 cart emptied of its sheets, its tag 9245 (2026-11-23); 243.6 `dlv_pillows`, cabin 9245, the last door: E with the whole
-stack, a hand takes it, "Thank you!" from the crack (`DELIVERIES`). 206 `haz_swing_9a`; 214 and 222
+stack, a hand takes it, "Thank you!" from the crack and a tangerine tossed out of it to her (`DELIVERIES`; 2026-12-13). 206 `haz_swing_9a`; 214 and 222
 `haz_sprinkler_9a`, `haz_sprinkler_9b`, two sprinklers 8 m apart out of phase (`timed(5, 2)` each,
 offset 2.5 s): a rhythm to run; 225 `room_balcabin_9a` (the ajar door, the way in); 230
 `haz_cart_9_230`; 233.5-241.5 `haz_capekid_9`, the kid in a towel cape on patrol (part 11, §7f row 63, built 2026-12-11):

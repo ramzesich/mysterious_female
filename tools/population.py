@@ -1056,8 +1056,9 @@ SOURCES = {
 DELIVERIES = {"dlv_vase": (8, 115.6, "vase", "dlv_vase", 12, "8215", 48),
               # (`cabins-10-360`: 10211 at its first door, 111.2 m.)
               "dlv_tea": (10, 187.6, "tea", "dlv_tea", 13, "10230", 48),
-              # (`cabins-9-636`: 9235 at its first door, 203.2 m; 9245 the last. A thank-you only: `thanks`.)
-              "dlv_pillows": (9, 243.6, "pillows", "dlv_pillows", None, "9245", 48, {"thanks": True})}
+              # (`cabins-9-636`: 9235 at its first door, 203.2 m; 9245 the last. A thank-you, `thanks`, and a tangerine out of
+              # the gap into her hands, `tangerine`, its id: the user, 2026-12-13, "We will get a tangerine for the delivery".)
+              "dlv_pillows": (9, 243.6, "pillows", "dlv_pillows", None, "9245", 48, {"thanks": True, "tangerine": "tan_9_pillows"})}
 # Signs: id: (deck, m, text, style, dy px up, options). The style is a look of src/signs.js (notice, bulletin,
 # plaque, painted, card: the user's, 2026-11-21), or `plate`, a brass name plate (options: size, wrap).
 SIGNS = {

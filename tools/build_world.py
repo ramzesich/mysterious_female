@@ -884,7 +884,7 @@ def build_world():
                   catX=room_x0["cabin"] + fh["cat"], husbandX=room_x0["cabin"] + fh["husband"], downShut=fh["down_shut"], upShut=fh["up_shut"],
                   walls=[dict(x=B.exact_x(m), y=B.floor_y(deck), sign=sign) for deck, m, sign in fh["walls"]]),
         # (The pictures are counted by the list `PICTURES` in src/config.js, as the secrets are.)
-        totals=dict(tangerines=sum(e.get("count", 1) for e in ents if e["kind"] == "tangerine"), keeps=KEEPS))
+        totals=dict(tangerines=sum(e.get("count", 1) for e in ents if e["kind"] == "tangerine" or (e["kind"] == "delivery" and e.get("tangerine"))), keeps=KEEPS))
 
     # (An id is one thing's: an id twice among the things or among the rooms stops the build. The housekeeper of deck 4
     # stood in the map twice, and the game built her twice, one over the other, for days: plan-the-rest §7f, the fill for

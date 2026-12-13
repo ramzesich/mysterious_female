@@ -7815,6 +7815,7 @@ def scenario_deliveries(b):
     b.tap("e")
     wait(0.4)
     door = b.eval(f"{W}.things.find(t => t.id === 'dlv_pillows').x")
+    had = b.eval(f"{S}.save.tangerines")
     b.teleport(door + 6, D9)
     wait(0.3)
     b.tap("e")
@@ -7824,6 +7825,9 @@ def scenario_deliveries(b):
     wait(2.0)
     v += b.eval(f"[{S}.save.flags.includes('dlv_pillows'), {W}.carry, {W}.shown({src})]")
     ok &= check(v[0] and v[2] and v[3] is None and not v[4], "E at 9245: taken in with a thank-you, the cart's pillows gone", v)
+    # (And a tangerine out of the door's gap, the user, 2026-12-13: one of the ship's 58.)
+    v = b.eval(f"[{S}.save.tangerines - {had}, {S}.save.collected.filter(i => i === 'tan_9_pillows').length, {S}.mode, {W}.data.finale.totals.tangerines]")
+    ok &= check(v == [1, 1, "play", 58], "a tangerine with it, hers, counted once; 58 on the ship", v)
     return ok
 
 
