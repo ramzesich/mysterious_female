@@ -3527,6 +3527,19 @@ Next: (7), the officer's round, 54 to 70 m.
     `region6`, `region9`, `deliveries`, `loads`, `highlight`, `finale`, `keeps`, `rooms`, `checkpoints`, `mishaps`, `golden`,
     `pause`, `claw`) and `sound` pass; the rest not run. **Next:** deck 11's items (this session's), only when the user says so.
 
+## Deck 11 (2026-12-13)
+
+- **The items, gathered** (the user: "Let's collect deck 11's items from the fill plan and let me see them"), in the order she
+  meets them: (1) the two sunbathers, 115.9 and 117.6 m, through the six checks (a loaded hop is 24 px, a sunbed 36: the
+  cocktail's midship way); (2) row 34, the buffet with its stalls, 160 to 183 m, **with** (3) Washie (§7g), about 193 m, one
+  mock-up of the whole room; (4) row 67, the waitress in the Sports Bar, 203.5 to 208.5 m (after region 8 three fans stand
+  there); (5) row 71, the reader, 236.5 m; then the bow's items standing on this deck: (6) row 70, the guest with the cucumber
+  slices, 56.5 to 63.5 m; (7) L8, the lamp by the spa's door, 74 m (8.7 m from the gym's lamp). Left as they are by the plan:
+  64 to 90 m, 29.5 to 47 m, the bow tip. The strip: `docs/part-11-round-3/deck11/deck11-items.png` (`strip.py`). Nothing built,
+  nothing decided.
+- **Found while gathering:** L5 and L6, the lamps at the bow stretches of decks 7 and 9, are not built; L6 was left out when deck
+  9's items were gathered. Told to the user, theirs to say.
+
 ## Deck 10 (the Refinement session)
 
 **Begun 2026-12-12**, by the decks-in-turn rule above (the user: "Let's start working on deck 10. Collect everything that
