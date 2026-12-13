@@ -9563,3 +9563,14 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Found on the way:** `sound` had failed since the pause screen (2026-12-10): `sfx.freeze`, a control, was not in the test's list;
   added.
 - Tests: `boot`, `sound`, `region4` (with `region4.towelart`, new), `region7`, `deliveries`, `highlight`, `loads`, `rooms` pass. The rest not run.
+
+## 2026-12-13: the stuck sofa on the midship stairs (the Refinement session)
+
+- **What:** deck 10's midship stairs up to the pool deck are blocked by a mustard sofa two men cannot get up, until region 6 is
+  hers; the towel animals' table, its rope and its sign gone. No sign: she shrugs. `src/world/sofa.js`, `blk_sofa`, `?at=sofa10`,
+  `region4.sofa`. On `refine`, not merged.
+- **Changes to the plan (the user's):** the towel animals and the rope taken out; the sofa in their place (asked first, since the
+  stairs open would let her past the linen room, near-catch 4, the shaft and deck 8 forward).
+- **New rule:** a block with no sign has no rope and no padlock.
+- **Art:** 64 generations. **Mended, mine:** the mover's field `heard` broke her cry; renamed, tested.
+- Tests: 68 scenarios pass (`boot`, `region3` to `region6`, `deck3`, `highlight`, `loads`, `rooms`, `mishaps`), `sound` too. The rest not run.

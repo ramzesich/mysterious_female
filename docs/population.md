@@ -199,7 +199,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `blk_scenery` | Aft core, flight 7-8 | The theatre's scenery flats, "SCENERY MOVE" (generated since 2026-12-09: a palm on a beach, 198.15 m, and a sunset over the sea, 197.3 m, `thing:flat-palm`, `thing:flat-sun`, washed 20%) | Region 4 opens |
 | `blk_carpet` | (Gone 2026-12-11 with the atrium's own flights above deck 6: it stood on the 7-8 flight, on deck 7 at 88) | The sign "CARPET WORKS" (the fitter kneeling by a red roll until 2026-12-07; he is `haz_fitter_7` now, and stays) | |
 | `rdr_fwd_9_lobby`, `rdr_fwd_10_lobby` | The forward lobbies of decks 9 and 10: their doors at 74 and 82 | Gold | The Officer's card; the flights pass through untouched |
-| `blk_towels` | Midship core, flight 10-11 | A table of towel animals across the landing, "PLEASE DO NOT TOUCH" | Region 6 opens |
+| `blk_sofa` | Midship core, flight 10-11 | **A sofa stuck on the stairs** (the user, 2026-12-13, 10X to 10AD; a table of towel animals until then): a skinny newcomer heaves it up three times, wipes his forehead, listens; the old hand, sitting over it, scratches his head, then points the other way. No rope, no sign: she at the foot only shrugs. Washed 12%. No dash, no tangerine: they are up on the stairs | Region 6 opens |
 | `blk_fans` | Aft core, flights 10-11 and 11-12 | Three fans with drinks, a rope, "BIG GAME" | Region 8 opens |
 | `blk_paint` | Midship core, flight 11-12 | The painter, cones, "WET PAINT" | Region 8 opens |
 | `blk_wedding` | Forward core, flight 11-12, and deck 12's lobbies 67-82 | The wedding party | The cake |
@@ -1159,7 +1159,7 @@ diners, Los Lobos' waiter. About 60 figures from about 12 bodies.
 People: the librarian, the honeymooners, her husband, the jogger, the boat drill crew, the
 teppanyaki chef, the carpet fitter, the steward on his rounds, the engineer's read, the kid's four
 states, the old lady's five, the rival's eight; the ambient bodies. Things: the delivery robot, the
-luggage stacks, the towel animals, the carpet roll, the rope stands and signs, the readers in four
+luggage stacks, the stuck sofa, the carpet roll, the rope stands and signs, the readers in four
 colours, the trays on the floor, the ice bucket, the laundry lines, the pillow fort, the ball pit,
 the swinging lifeboat, the gate and ladder, the station locker, the sprinkler's burst, the towel
 stack's fall, the chip spill, the stage lights' swing, the trap door, the pit, the fly rope, the

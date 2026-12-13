@@ -264,7 +264,7 @@ REGIONS = {
 FLIGHT_LOCKS = {
     ("forward", 6): ("block", "search"), ("forward", 8): ("block", "florist"), ("forward", 12): ("block", "wedding"),
     ("midship", 6): ("block", "cleaner"), ("midship", 8): ("block", "auction"),
-    ("midship", 11): ("block", "towels"), ("midship", 12): ("block", "paint"),
+    ("midship", 11): ("block", "sofa"), ("midship", 12): ("block", "paint"),
     ("aft", 6): ("block", "rehearsal"), ("aft", 8): ("block", "scenery"),
     ("aft", 11): ("block", "fans"), ("aft", 12): ("block", "fans"),
     # (The atrium's 7-8 flight and its CARPET WORKS rope went with the game's own flights there, 2026-12-11; the fitter
@@ -285,7 +285,7 @@ BLOCKS = {
     "rehearsal": ("A rope", "REHEARSAL IN PROGRESS", ("region", 3)),
     "photographer": ("The photographer's backdrop", "PHOTO SESSION", ("region", 3)),
     "carpet": ("A roll of carpet, the fitter", "CARPET WORKS", ("region", 4)),
-    "towels": ("A table of towel animals", "PLEASE DO NOT TOUCH", ("region", 6)),
+    "sofa": ("A sofa stuck on the stairs, two men at it", "", ("region", 6)),     # (no sign, no rope: src/world/sofa.js; towel animals until 2026-12-13)
     "paint": ("The painter, cones", "WET PAINT", ("region", 8)),
     "fans": ("Three fans with drinks", "BIG GAME", ("region", 8)),
     "wedding": ("The wedding party", "PRIVATE EVENT", ("flag", "wedding")),

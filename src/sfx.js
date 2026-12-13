@@ -855,6 +855,9 @@ const things = {
     // Small steady things of a place: the bridge's radar, a party's beat through its door.
     ping: () => { tone(1480, 0.5, { type: 'sine', vol: 0.09 }); tone(1480, 0.4, { type: 'sine', vol: 0.028, t: 0.24 }); },
     thump: () => thud(78, 0.15, 0.3),
+    // The sofa stuck on the midship stairs: its frame creaking as it gives, its feet back on the step.
+    sofaCreak: () => tone(210, 0.28, { type: 'sawtooth', path: [[0, 190], [0.6, 260], [1, 230]], vol: 0.04, lp: 900, lq: 4, attack: 0.06, vib: [13, 8] }),
+    sofaThump: () => thud(88, 0.13, 0.2),
     // The gags' things (§3 1.3, 2026-11-19; on their clips' frames, `GAGS[...].sounds`):
     // the porter's luggage cart bumped (8a to 8d): its rail's knock, the bags rocking on it.
     cartBump: () => { clank(330, 0.16, 0.1); thud(150, 0.12, 0.18, 0.01); [0.07, 0.15].forEach(t => noise(0.05, { lo: 700, vol: 0.12, t })); },

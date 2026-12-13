@@ -1466,6 +1466,11 @@ export const GUEST = { walkFps: 8, step: 2.7, watchFps: 10, glanceFps: 10, takeF
 // a door stays ajar while he is within `ajarPx` of it, and `shutAfter` s after he is in; a thrown tangerine within `catchPx` of his
 // middle (and between his feet and his head) has reached him.
 export const GOGGLES = { startleDy: 1, grab: 4, reach: 10, againMs: 1500, ajarPx: 18, shutAfter: 0.25, catchPx: 8 };
+// The sofa stuck on the midship stairs (the user, 2026-12-13; src/world/sofa.js), one round of `round` ms: the newcomer's `heaves`
+// (8 frames of `heaveMs`, the sofa `rock`ed px by frame), his wipe (12 frames of `wipeMs`), listening until he bends to it again
+// at `bendAt`; the old hand's arm up at `raiseAt` (6 frames), scratching, down at `lowerAt`, pointing at `pointAt`; heard within `near` px.
+export const SOFA = { round: 6300, heaves: 3, heaveMs: 112.5, wipeMs: 110, bendAt: 5600, raiseAt: 900, raiseMs: 100, scratchMs: 135,
+    lowerAt: 3120, pointAt: 4100, pointMs: 105, rock: { 2: [1, -1], 3: [2, -2], 4: [2, -2], 5: [1, -1] }, near: 300, wash: 0.12 };
 // Deck 10's linen cart and the towel animals she folds at it (the user, 2026-12-13, 10T to 10W; src/world/towelart.js): the
 // seven in the user's order (the things atlas' `towelart-<name>`), each with how far ahead of her middle its near end is held,
 // px (the tall ones clear of her face, the low long ones in over her forearms); where she may stand at it (px from its middle, from and to) and how near E

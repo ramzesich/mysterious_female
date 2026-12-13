@@ -4835,6 +4835,13 @@ export class ShipScene extends Phaser.Scene {
     // lights up); just the lock: its padlock over her, and she shrugs (the user, 2026-11-24).
     showLock(res) {
         if (res.card) return this.showLocked(res.card);
+        // (A block she sees for herself, no sign and no padlock: a shrug alone.)
+        if (res.plain) {
+            if (this.time.now < (this.lockedUntil || 0)) return false;
+            this.lockedUntil = this.time.now + 900;
+            this.lastBlocked = { text: '', at: this.time.now, shrug: this.shrug() };
+            return false;
+        }
         return this.blockedBy(res.sign ? this.signNear(this.player.x, this.player.y) : null, res.sign ? `🚧 ${res.sign}` : '🔒');
     }
 

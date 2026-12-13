@@ -841,13 +841,9 @@ PROPS = {
     # the user's pick of two tries each, assets/source/things/tries/flats/, washed 20% as the props round them.)
     "prop_flat_1": (7, 198.15, "thing:flat-palm", 0, dict(until="region:4")),
     "prop_flat_2": (7, 197.3, "thing:flat-sun", 0, dict(until="region:4")),
-    # Region 4. The wet-floor sign under the sprinkler; the "Do Not Disturb" card; the towel animals
-    # on their table across the midship flight up from deck 10 (`blk_towels`).
+    # Region 4. The wet-floor sign under the sprinkler; the "Do Not Disturb" card. (The towel
+    # animals across the midship flight up from deck 10 went 2026-12-13: the stuck sofa, `SOFAS`.)
     "prop_wet_9": (9, 146.2, "wet-floor-sign-bg", 0, dict(back=True)),
-    "prop_towels_table": (10, 104.85, "towel-table", 0, dict(until="region:6")),
-    "prop_towels_swan": (10, 104.85, "towel-swan", 25, dict(until="region:6")),
-    "prop_towels_elephant": (10, 106.3, "thing:towel-elephant", 0, dict(until="region:6")),
-    "prop_towels_monkey": (10, 105.6, "thing:towel-monkey", 0, dict(until="region:6")),
     # Region 5. A steward's cart with a towel swan on it. (The shaft's way out is the shaft's own; Bumbot's dusty paw
     # prints from under it to the lobby's door were dropped, 2026-11-24, the user: "Let's drop the prints entirely".)
     # (In the background, washed as the corridor's props, behind her: it serves nothing and she passes it; the user,
@@ -859,7 +855,6 @@ PROPS = {
     # (The shaft's way out, the hatch in deck 8's ceiling shut and then hanging open, is the shaft's own since 2026-11-24:
     # a grille like the others, that falls with her and lies on the corridor's floor, the slot left in the ceiling; built
     # by `buildDuct` in src/world/world.js from tools/build_shaft.py's pieces.)
-    "prop_towels_rabbit": (10, 106.95, "thing:towel-rabbit", 0, dict(until="region:6", flip=True)),
     # Region 6. The rack with the yoga mats, the socks on its top; two sunbathers on the loungers by
     # the first pool; that pool's second ladder, at the end where Bumbot fishes; the attendant's hut
     # (a checkpoint); the wet-floor sign by the showers; the painter's bucket; deck 10's wet-floor sign.
@@ -1304,6 +1299,9 @@ WADES = {"haz_rail_4": (4, [137.0, 138.2]),
 # second), how long her door is ajar as she comes out (`open`), her back to us at the other (`turn`), inside (`inside`,
 # "two seconds or so"); `over`: her feet that high clear her heap (a well-timed hop); `reach`: px past half her body.
 HURRIES = {"haz_hurry_4": dict(deck=4, who="housekeeper", a=207.6, b=211.6, v=84, open=0.3, turn=0.3, inside=2.0, over=40, reach=8)}
+# The sofa stuck on the midship stairs, deck 10 to 11 (the user, 2026-12-13, 10X to 10AD; src/world/sofa.js): the block it stands for
+# (`BLOCKS` in tools/ship_layout.py), the stairs' foot (m).
+SOFAS = {"blk_sofa": dict(deck=10, at=103.33, block="sofa")}
 # Deck 10's aft end (the plan's row S, the user, 2026-12-13, 10T to 10W; src/world/towelart.js): the linen cart (its middle, m) where
 # she folds towel animals, and the last cabin's door, the corridor's own, where a hand takes each in. The corridor's own washed
 # cart by that door gives way to it (`clear`).

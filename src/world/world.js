@@ -27,6 +27,7 @@ import { Florist } from './florist.js';
 import { VrGirl } from './vrgirl.js';
 import { Polisher } from './polisher.js';
 import { Bedsheet } from './bedsheet.js';
+import { StuckSofa } from './sofa.js';
 import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
 import { Guest } from './guest.js';
@@ -1730,6 +1731,9 @@ export class World {
                 break;
             case 'dnd':
                 this.movers.push(new DndDoor(this, e));
+                break;
+            case 'sofa':
+                this.movers.push(new StuckSofa(this, e));
                 break;
             case 'bedsheet':
                 // (Deck 10's bedmaker shaking out a sheet in her doorway: src/world/bedsheet.js.)

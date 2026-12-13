@@ -6292,6 +6292,56 @@ def scenario_region4__sheet(b):
     return ok
 
 
+def scenario_region4__sofa(b):
+    """The sofa stuck on the midship stairs, deck 10 up to the pool deck (the user, 2026-12-13, 10X to 10AD; src/world/sofa.js): the
+    two men's round, the sofa rocking with the heaves, no rope and no sign; she at the foot and up: a shrug, no way up; gone
+    once region 6 is hers, the stairs open."""
+    S = "window.__ship"
+    K = mover("blk_sofa")
+    D10 = floor_y(10)
+    b.open("?reset&play&at=sofa10&did=bb1", start=None)
+    wait(0.8)
+    st = lambda: b.eval(f"{K}.state()")
+    ok = check(st()["on"], "the sofa and its two men are on the stairs", st())
+    seen, rock, end = set(), 0, now() + 7
+    while now() < end:
+        wait(1 / 30)
+        s = st()
+        seen.add((s["young"], s["old"]))
+        rock = max(rock, s["rock"])
+    ok &= check({y for y, _ in seen} == {"heave", "wipe"} and {o for _, o in seen} == {"raise", "scratch", "point"}, "their round: heaves, a wipe; scratching, pointing", sorted(seen))
+    ok &= check(("wipe", "point") in seen and rock == 2, "he listens while the old hand points; the sofa rocks 2 px", rock)
+    ropes = b.eval(f"{S}.progress.blockDrawings.filter(d => d.id === 'sofa').length")
+    ok &= check(ropes == 0, "no rope, no sign", ropes)
+    hold_until(b, "left", lambda s: s["x"] <= 5446, 5)
+    wait(0.2)
+    b.eval(f"{S}.lastBlocked = null")
+    b.key("up", True)
+    wait(0.15)
+    b.key("up", False)
+    q = b.eval(f"{S}.lastBlocked")
+    ok &= check(bool(q) and q["shrug"] and q["text"] == "" and b.eval(f"{S}.mode") == "play", "up at their foot: a shrug alone, no way up", q)
+    said = b.eval(f"!!{S}.alert?.visible")
+    ok &= check(not said, "no padlock over her", said)
+    wait(1.2)
+    # Her dash beside them: the cry reaches every mover, and it is nothing to them.
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 3; 1")
+    b.tap("d")
+    wait(1.2)
+    ok &= check(b.eval(f"{S}.save.tangerines") == 2 and st()["on"], "her dash beside them: nothing to them, the round goes on", b.eval(f"{S}.save.tangerines"))
+    b.teleport(5440, D10)
+    wait(0.5)
+    b.eval(f"{S}.save.regions.push(6); {S}.world.refresh(); {S}.progress.refresh(); 1")
+    wait(0.3)
+    left = b.eval(f"{K}.items.filter(i => i.visible).length + {K}.items.filter(i => {S}.highlight.rest.get(i)?.over.visible).length")
+    ok &= check(not st()["on"] and left == 0, "region 6 hers: gone, their wash with them", left)
+    b.key("up", True)
+    wait(0.5)
+    b.key("up", False)
+    ok &= check(b.eval(f"{S}.mode") == "stairs" or her(b)["y"] < D10, "and the stairs are open", (b.eval(f"{S}.mode"), her(b)["y"]))
+    return ok
+
+
 def scenario_region4__towelart(b):
     """Deck 10's aft end: the linen cart and the towel animals she folds at it (the plan's row S, the user, 2026-12-13, 10T to
     10W; src/world/towelart.js): E, her back to us folding, round with the animal in her hands, to the last cabin's door, a hand
@@ -7121,8 +7171,8 @@ def scenario_region6(b):
     ok &= check(person(b, "amb_treadmill")["on"] and person(b, "amb_weights")["on"], "the gym's two: a runner on a treadmill, a man with dumbbells")
     s = climb(b, "stairs-midship-11-12", 0.6)
     ok &= check(s["y"] == D11 and "WET PAINT" in blocked(b) and person(b, "blk_painter")["on"], "the midship flight up: wet paint, and the painter", blocked(b))
-    ok &= check(js(b, f"{S}.progress.blockLifted('towels')") and not js(b, f"{thing('prop_towels_table')}.items[0].visible"),
-                "the towel animals are gone from the midship flight below")
+    ok &= check(js(b, f"{S}.progress.blockLifted('sofa')") and not b.eval(f"{mover('blk_sofa')}.state().on"),
+                "the stuck sofa is gone from the midship flight below")
     b.shot("region6-painter")
     wait(0.6)
     b.teleport(exact_x(89.19) - 8, D11)

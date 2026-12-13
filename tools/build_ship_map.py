@@ -1193,6 +1193,8 @@ def build_objects():
     # (`goggles10`: deck 10 aft, 1.4 m aft of the door that flies open at 223.6 m (past it), 2.6 m forward of the two brothers in
     # swim goggles running between their doors at 227.6 and 231.6 m (row 66): they are in the picture.)
     add(point("goggles10", "place", exact_x(225.0), floor_y(10), [prop("route", "inside")]))
+    # (`sofa10`: deck 10's midship stairs' lobby, 2.2 m aft of the flight's foot: the stuck sofa and its two men in front of her.)
+    add(point("sofa10", "place", exact_x(105.5), floor_y(10), [prop("route", "inside")]))
     # (`towels10`: deck 10's aft end, between the standing cart at 237.7 m and the last cabin's door: the linen cart at 241.05 m,
     # 2.3 m aft, where she folds towel animals.)
     add(point("towels10", "place", exact_x(238.75), floor_y(10), [prop("route", "inside")]))

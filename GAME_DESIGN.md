@@ -728,7 +728,7 @@ region 6). At the very end he is in the cabin when she brings the cat home.
 | **Department cards** | A coloured reader on a crew way: a crew door, a crew trunk, a crew room | Deck (blue), Entertainment (red), Housekeeping (green), Officer's (gold). Each opens things on several decks (§6.1.5). The Officer's card opens every reader. **Public stairs and public doors are never card-locked** (the user, 2026-11-11: a fire door can't appear on a public staircase, and an escape route never locks): they are roped off by people or the ship's routine (below). A card door may open freely from one side (the officers' corridors from inside). **Fire-exit doors** with a push bar on one side only are the one-way doors (docs/plan-three-uses.md, step 4a: shut, seen edge on, the bar's end and a door closer on the free side, nothing on the other; open, the leaf with a plain steel push bar across it; it swings away from its free side, as it is pushed; once she has come through from its free side it stays propped open for good, so it never opens from its plain side) |
 | **New ways to move** | A pickup, each explained once the first time it is hers | Five, through the game: the lunge (region 1; the cry is hers from the start), the Gdańsk winter swimmers' badge (2: no swimming without it, 2026-12-03), pushing carts and crawling (4), grip socks (6), the parasol (8). Each makes old places new, and each tames a hazard (§6.1.7) |
 | **Bumbot changes the ship** | A scripted scene | The doors he leaves open, the pool he drains, the alarm he trips (§6.1.8) |
-| **People and the ship's routine** | A person, a crowd or a thing on a flight, with a rope and a sign | A cleaner mopping, a photographer, a carpet being relaid, a table of towel animals, a painter, a crowd of fans, a wedding party. Each block lifts on an event: the next region opening, or an errand done. The flight then stays open: that is how the guest stairs become shortcuts (§6.1.4) |
+| **People and the ship's routine** | A person, a crowd or a thing on a flight, with a rope and a sign | A cleaner mopping, a photographer, a carpet being relaid, a sofa stuck on the stairs, a painter, a crowd of fans, a wedding party. Each block lifts on an event: the next region opening, or an errand done. The flight then stays open: that is how the guest stairs become shortcuts (§6.1.4) |
 
 **Carrying.** Two classes of thing. **Pocket items** (cards, books, the Medical Center's strip of tablets) have no rules. **Trays**
 (a lunch, a cone, a coffee, a cocktail, a cake box, the ice cream mix's canister, the stage manager's pills, the
@@ -1091,7 +1091,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   the moment she moves or jumps and falls like cloth to lie flat, then fades. **The pantry** (deck 5, a green crew
   door by the restaurants): a small room with two doors and a tangerine.
 - **Blocks:** the lobbies' doors into the corridors of decks 8 and 10, and deck 9's aft one (shut from the lobby
-  side); the midship core's 10-11 flight (a table of towel animals across the landing, "PLEASE DO NOT TOUCH");
+  side); the midship core's 10-11 flight (a sofa stuck on the stairs, two men at it, no rope and no sign; a table of towel animals until 2026-12-13);
   the forward lobbies of decks 9 and 10 (gold, the officers' area).
 - **Blocks lifted now:** the midship and aft cores' 7-8 flights (the atrium's own 7-8 flight is gone since 2026-12-11).
 - **Hazards:** standing carts to hop; the swinging door; **the towel stack** (hidden: it falls on her
@@ -1190,7 +1190,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   Bar's crowd spilling onto the aft stairs (a block).
 - **Blocks:** the midship core's 11-12 flight (wet paint, a painter); the aft core's 10-11 and 11-12
   flights (the Sports Bar's crowd); the forward core's 11-12 flight (the wedding party in deck 12's
-  forward lobby); the spa's door at 74 m (a "CLOSED" rope, until region 9). **Lifted now:** the towel animals
+  forward lobby); the spa's door at 74 m (a "CLOSED" rope, until region 9). **Lifted now:** the stuck sofa
   (midship 10-11).
 - **The ways on:** **region 7**, the balcony cabin on deck 9 or the boat walkway, with the socks;
   **region 8**, with the socks, up either post of the canvas sun cover (226 or 233 m, ↑ and Space) onto the
@@ -1355,7 +1355,7 @@ No flight is card-locked (the user, 2026-11-11). Routine blocks lift on the even
 | 7-8 | The florist's buckets of flowers for the wedding, lift at region 5 | The Art Gallery's auction crates, lift at region 4 | The theatre's scenery flats, lift at region 4 | (none) |
 | 8-9 | Open (lobby doors gold) | Open | Open | (none) |
 | 9-10 | Open (lobby doors gold) | Open | Open | (none) |
-| 10-11 | Open | The towel animals, lift at region 6 | The Sports Bar's crowd, lifts at region 8 | |
+| 10-11 | Open | The stuck sofa, gone at region 6 | The Sports Bar's crowd, lifts at region 8 | |
 | 11-12 | The wedding party, lifts at region 9 | Wet paint, lifts at region 8 | The Sports Bar's crowd, lifts at region 8 | |
 
 The other vertical ways: the forward-cabins trunk (4-5, 50 m, free); the midships crew trunk (4-5-6,

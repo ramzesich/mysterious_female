@@ -3438,9 +3438,8 @@ game's size.
 is the only thing that keeps her from the pool deck (region 6) between reaching deck 9 (region 4) and the forward stairs (region 5):
 taken out with nothing in its place she walks past the linen room, near-catch 4, the shaft and deck 8 forward. What stands there
 instead is the user's to say (10X). **10X answered: "A stuck sofa"**: two crewmen carrying a sofa up have it wedged across the
-stairs, one pushes, the other scratches his head; no rope, no sign; gone once she has reached the pool deck. Not built: the
-two men, their look, her dash at them and a tangerine are to be asked first. Until then the towel animals and the rope stay, so
-that the stairs are never open in between.
+stairs, one pushes, the other scratches his head; no rope, no sign; gone once she has reached the pool deck. Built the same day,
+the section below.
 
 **The user's corrections, in their words:**
 
@@ -3459,5 +3458,30 @@ to us, the door, a heart each time, no secret, nothing with a load). Tests: `boo
 screen's since 2026-12-10, a control the test's list lacked: added. 151 generations (the animals 114, the cart 25, her clip 12).
 Labels used: 10T to 10X; **next 10Y**.
 
-**Next:** the stuck sofa on the midship stairs (10X), then 3 the man photographing the dome, 4 the hide-and-seek kid, 5 and 6 the
+### The stuck sofa on the midship stairs (10X): BUILT and APPROVED (2026-12-13)
+
+**The user's answers:** 10X "A stuck sofa"; 10Y "Old hand and newcomer"; 10Z "Mustard yellow"; 10AA "Push, stop, scratch"; 10AB and
+10AC, of her dash and a tangerine: "Are they on the stairs, and we cannot go up the stairs? What does it have to do with a dash?":
+none; 10AD, the layout, of a first rough "Move them further up", then A (the old hand sitting, so that his head is under the ceiling).
+
+**The user's corrections, in their words:**
+
+| # | On | In their words | What was done |
+|---|---|---|---|
+| 10-22 | the layering | "The glass railing should be in front of whomever/whatever is on the stairs" | previews shot in the running game at the flight's own depth from then on (it had been pasted over the shot) |
+| 10-23 | the old man | "The sitting old guy has three hands"; "The hand that is attached to the back of his head looks really misplaced" | the far hand out, then his raised arm made again, from his shoulder |
+| 10-24 | the feet | "Make the young guys' foot obscured by the stairs. Make the old guy's foot obscured by the sofa" | by rule in `tools/build_sofa.py` |
+| 10-25 | the newcomer's hanging hand | "Remove the extra black pixels from his hand" | four frames mended by px |
+| 10-26 | in play | "They have to get a slight background wash" | 12% of three strengths shown (8, 12, 20) |
+
+**As built:** `src/world/sofa.js` (`StuckSofa`, one clock, `SOFA` in `src/config.js`), `SOFAS` in `tools/population.py`, `BLOCKS["sofa"]` in
+`tools/ship_layout.py` **with no sign: a block with none has no rope either, and she shrugs with no padlock** (`plain` in
+`src/progression.js`, `showLock` in the ship scene), `tools/build_sofa.py` (`assets/source/sofa/`, its README has the jobs), two
+sounds (`sofaCreak`, `sofaThump`). The towel animals, their table, the rope and the sign gone (their sources in
+`assets/source/things/tries/towel-animals/midship-old/`). `?at=sofa10`, `region4.sofa`. **Found by the tests, mine:** a field named
+`heard` on the mover broke every cry on the ship (the lesson of 2026-11-19 again): `beat` now, and her dash beside the sofa is in
+its test. Tests: 68 scenarios pass (`boot`, `region3` to `region6`, `deck3`, `highlight`, `loads`, `rooms`, `mishaps`), `sound` too;
+`check_overlaps` its two old lines; `check_layers 9 10 11` nothing. 64 generations. Labels used: 10X to 10AD; **next 10AE**.
+
+**Next:** 3 the man photographing the dome, 4 the hide-and-seek kid, 5 and 6 the
 balcony row's gull and washing line, 1 the officer (after deck 9's), 2 the lamp (its door to confirm).

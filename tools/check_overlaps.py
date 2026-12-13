@@ -39,9 +39,6 @@ ALLOWED = [
     ("housekeeping-cart", "towel-stack"),   # deck 8's steward on his rounds: his towel stack lies on his cart's top shelf (the user, 2026-12-11: "Yes")
     # Housekeeping's carts and delivered luggage stand at cabin doors: what they are for.
     ("service-cart", "door-cabin"), ("towel-trolley", "door-cabin"), ("suitcases", "door-cabin"),
-    # Deck 11's midship lobby has the 10-11 flight's sign and the 11-12 flight's: the first is gone
-    # (region 6) before she can stand there.
-    ("text:PLEASE DO NOT TOUCH", "text:WET PAINT"), ("text:PLEASE DO NOT TOUCH", "paint-bucket"),
     ("door-crew", "life-ring"),             # the ring hangs on the promenade's rail, outside the foyer's wall
     ("parasol-", "sundae-"),                # a sundae on a table under its parasol
     ("laundry-cart-empty", "delivery-pillow-"),  # delivery 3's pillows on the cart's rim, within its handle's box
