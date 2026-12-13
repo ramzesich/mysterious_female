@@ -1267,9 +1267,10 @@ JACKPOTS = {"sec_jackpot": (7, 153.1, "jackpot")}
 CLAW_MACHINES = {"arc_claw": (7, 188.0)}
 
 # --- Region 4's own things (docs/population.md, deck 9: "housekeeping hour") ------------------------
-# The robot vacuum that darts out of the cabin being cleaned (`haz_vacuum_9`): id: (deck, m of the
-# doorway, how near she comes before it goes (m), how far it darts (m)).
-DARTERS = {"haz_vacuum_9": (9, 139.6, 2.0, 2.0)}
+# The robot vacuum by the cabin being cleaned (`haz_vacuum_9`): id: (deck, m of the door, px from its
+# middle, how near she comes before it goes (m), how far it darts (m)). On the corridor's floor just forward of the door's
+# frame (the user, 2026-12-13: "This vacuum should be moved to sit to the left of the door"; it stood in the doorway).
+DARTERS = {"haz_vacuum_9": (9, 139.6, -31, 2.0, 2.0)}
 # A stack of towels that topples (`haz_towels_9`): id: (deck, m). A jump landed beside it, or the
 # dash, brings it down on her.
 STACKS = {"haz_towels_9": (9, 141.6),

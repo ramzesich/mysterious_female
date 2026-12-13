@@ -625,7 +625,7 @@ const running = (p) => p.anims.currentAnim?.key === 'her-run' && p.anims.isPlayi
 export const runFrame = (p) => (running(p) ? p.anims.currentFrame.index - 1 : -1);
 const nearby = (s, d) => Math.abs(s.player.x - d.x) < 800 && Math.abs(s.player.y - d.y) < 300;
 
-// The robot vacuum in the doorway of the cabin being cleaned (population: `haz_vacuum_9`). Its red
+// The robot vacuum by the door of the cabin being cleaned (population: `haz_vacuum_9`). Its red
 // eye blinks while she is coming; as she comes into reach it rattles, then darts out along the
 // corridor at her (a fright; a jump as it rattles clears it; the dash sends it spinning) and backs
 // in again, harmless. Then it stays in until she has gone away and come again. It is deck 4's
@@ -648,10 +648,10 @@ export class Darter {
         this.rest();
     }
 
-    // In the doorway: dim, half in the cabin's dark; its eye on its front's light (1 x 2 px, at
-    // its picture's column 20 of 22, rows 6 and 7 of 11).
+    // By the door's frame, forward of it; its eye on its front's light (1 x 2 px, at its picture's column 20 of 22, rows 6
+    // and 7 of 11).
     rest() {
-        const v = this.sprite.setPosition(this.def.x, this.def.y + 2).setTint(0x9babb2).setAngle(0).setAlpha(1).setVisible(true);
+        const v = this.sprite.setPosition(this.def.x, this.def.y + 2).clearTint().setAngle(0).setAlpha(1).setVisible(true);
         this.eye.setPosition(v.x + (v.flipX ? -9.5 : 9.5), v.y - 4);
     }
 
@@ -685,7 +685,10 @@ export class Darter {
         const within = on && Math.abs(dx) < d.reach;
         this.eye.setVisible(this.state === 'in' && this.armed && on && Math.abs(dx) < d.reach * 2.3 && Math.floor(time / 130) % 2 === 0);
         if (this.state === 'in') {
-            if (!within && time > this.at) this.armed = true;
+            // (In a cabin, and coming out of the one beside it, she is none of its business until she has been out of its
+            // reach: the user, 2026-12-13, "When we exit the room it should not affect us".)
+            if (s.route !== 'inside') this.armed = false;
+            else if (!within && time > this.at) this.armed = true;
             if (within && this.armed) {
                 this.armed = false;
                 this.state = 'wait';

@@ -368,8 +368,8 @@ def build_world():
         ents.append(dict(kind="claw", id=cid, x=B.exact_x(m), y=B.floor_y(deck), route="inside"))
 
     # Region 4's hazards (src/world/movers.js).
-    for did, (deck, m, reach, dart) in DARTERS.items():
-        ents.append(dict(kind="darter", id=did, x=slot_x(deck, m), y=B.floor_y(deck), route="inside",
+    for did, (deck, m, px, reach, dart) in DARTERS.items():
+        ents.append(dict(kind="darter", id=did, x=slot_x(deck, m) + px, y=B.floor_y(deck), route="inside",
                          reach=round(reach * 48), dart=round(dart * 48)))
     for sid, (deck, m) in STACKS.items():
         ents.append(dict(kind="stack", id=sid, x=B.exact_x(m), y=B.floor_y(deck), route="inside"))

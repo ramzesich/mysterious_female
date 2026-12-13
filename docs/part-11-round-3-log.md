@@ -3440,6 +3440,10 @@ Next: (7), the officer's round, 54 to 70 m.
        mended by rule (the far arm), her epaulettes and tie put back, the camera level between the hands. **"Approved".** 80
        generations.
     2. "This vacuum should be moved to sit to the left of the door. When we exit the room it should not affect us."
+       Built: on the corridor's floor just forward of the door's frame (`DARTERS`, 31 px from its middle; its picture no longer
+       dimmed); in the cabin and as she comes out it is not armed, until she has been 2 m from it (`Darter`). **"Vacuum is
+       approved."** (`deck9/r11_vacuum.py`.) And "while we're here, let's find a more appropriate place for the clock. Maybe,
+       let's place a counter to the left of the door, and place a clock on top of it. Also, the picture has to be redrawn."
     3. The pillows' delivery to 9245: "We will get a tangerine for the delivery. Let's update all the relevant tangerine
        counts accordingly, all the relevant documents included."
     4. The steward with the jammed trolley, a question to discuss: "How do we get to the other side of him in order to help
