@@ -3547,7 +3547,12 @@ Next: (7), the officer's round, 54 to 70 m.
   NPC's (in terms of visual style, size, proportions etc.)". Measured: heads about 10 px (hers 17), two unlike loungers; 4.1 m
   of free floor from the pergola's post to the pool's rim; no load passes here (above), so the plan's worry about a loaded hop
   falls away. Asked what they are in play: VP across her way, a jump each; VQ the stuck sunscreen bottle, its glob a slip
-  (mine); VR one walks to the pool and hurries back; VS a tug of war over a lounger's towel. Not answered yet. Shots:
+  (mine); VR one walks to the pool and hurries back; VS a tug of war over a lounger's towel. **"VS"**, and its mechanic in the
+  user's words: "Either one of them bounces her. When she jumps over, she lands on the towel, and is bounced up and forward (her
+  direction). The towel does not go down, they tug it and it stays pulled tight between them". **The moving rough approved
+  ("Ok"):** `deck11/vs-rough.gif`, `-strip.png` (`vs_rough.py`): the two at 115.4 and 117.0 m, the towel's top 33 px up with a
+  dent of a few px under her feet as she lands, the empty lounger behind them, the spring 240 px/s up (deck 12 is 128 px over
+  the floor: 65 px for her feet) at her run's speed, landing 118.4 m aft, 113.9 m forward. Next: who the two are. Shots:
   `deck11/s1-look.png`, `s1-place.png` (`s1_look.py`, `s1_load.py`). Deck 12's two are the same old kind: the Refinement
   session's deck.
 - **Found while gathering:** L5 and L6, the lamps at the bow stretches of decks 7 and 9, are not built; L6 was left out when deck
