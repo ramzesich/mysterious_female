@@ -195,6 +195,7 @@ OWN_COLOURS |= {"towel-basket", "returned-books", "library-stool", "binoculars-s
 OWN_COLOURS |= {"shop-rack", "shop-rack-clothes"}
 OWN_COLOURS |= {"desk-bell", "desk-bell-down", "eye-chart", "med-scale", "pills-strip"}     # (the Medical Center's desk bell, up and struck, its eye chart, tools/draw_eye_chart.py, its scale, its strip of tablets, 2026-12-07)
 OWN_COLOURS |= {"housekeeping-cart", "towel-stack-swan"}     # (the steward on his rounds made again, his cart NZ and its towel stack OG, the user, 2026-12-11: assets/source/people/rounds-raw/)
+OWN_COLOURS |= {"linen-cart"} | {f"towelart-{n}" for n in ("elephant", "bear", "swan", "turtle", "dragon", "anteater", "alligator")}     # (deck 10's linen cart and the towel animals she folds at it, 10T and 10V, 2026-12-13: tries/towel-animals/)
 OWN_COLOURS |= {"auction-cart"}     # (the way home's block 3, deck 8's evening art auction, the user's choice of three, 2026-12-03)
 # Pictures kept on their whole canvas, not trimmed to what is drawn: the half of a thing drawn behind her that must stand
 # where its front half stands (the fort's tunnel openings' dark, `pillow-fort-back`, and the fort itself, cut to one box: 2026-11-27).

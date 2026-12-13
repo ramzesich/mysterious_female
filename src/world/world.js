@@ -4,7 +4,7 @@
 // tangerines, pickups, Bumbot's beats, switches, carts to push. The ship scene asks it what is at
 // her feet (E, ladders, the posts she climbs) and tells it what has happened (flags).
 
-import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, HINT, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES, COCKTAILS, HANDOVER } from '../config.js';
+import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, HINT, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES, COCKTAILS, HANDOVER, TOWELS } from '../config.js';
 import { parseLock } from '../progression.js';
 import { writeSave } from '../save.js';
 import { sfx } from '../sfx.js';
@@ -1673,6 +1673,14 @@ export class World {
             case 'hurry':
                 this.movers.push(new Hurry(this, e));
                 break;
+            // Deck 10's linen cart, the towel animals (src/world/towelart.js), washed at rest as the corridor's props are.
+            case 'towelcart': {
+                const img = this.image(e.x, e.y, 'thing:linen-cart').setOrigin(0.5, 1).setDepth(D.props);
+                this.add([img]);
+                const thing = { ...e, items: [img], reach: TOWELS.reach, rest: { k: TOWELS.wash, wall: 0xe9dfcc }, interact: () => this.story.towelCart(thing) };
+                this.things.push(thing);
+                break;
+            }
             case 'shuttle':
                 this.movers.push(new Shuttle(this, e));
                 break;

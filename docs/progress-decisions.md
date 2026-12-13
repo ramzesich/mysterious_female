@@ -9552,3 +9552,14 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   taken out, the back view and the scoop by hand, the startle 1 px down, a thrown tangerine caught too.
 - Tests: `boot`, `region4` (with `region4.goggles`, new), `mishaps`, `highlight` pass. The rest not run.
 
+## 2026-12-13: deck 10 aft, the linen cart and the towel animals (row S, the Refinement session)
+
+- **What:** at the corridor's end (241.05 m) a linen cart; E, and she folds a towel animal with her back to us, carries it to the
+  last cabin's door, a hand takes it in, a heart; elephant, bear, swan, turtle, dragon, anteater, alligator, and round again.
+  `src/world/towelart.js`, `towelcart_10`, `?at=towels10`, `region4.towelart`. On `refine`, not merged.
+- **Changes to the plan (the user's):** not a secret, no chime; a linen cart, not a table; her back to us; the midship stairs'
+  towel animals and their rope go, a stuck sofa in their place (10X, not built yet; they stay until it is).
+- **Art:** 151 generations (the animals 114, the cart 25, her folding clip 12).
+- **Found on the way:** `sound` had failed since the pause screen (2026-12-10): `sfx.freeze`, a control, was not in the test's list;
+  added.
+- Tests: `boot`, `sound`, `region4` (with `region4.towelart`, new), `region7`, `deliveries`, `highlight`, `loads`, `rooms` pass. The rest not run.

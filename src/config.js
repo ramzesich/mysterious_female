@@ -1466,6 +1466,14 @@ export const GUEST = { walkFps: 8, step: 2.7, watchFps: 10, glanceFps: 10, takeF
 // a door stays ajar while he is within `ajarPx` of it, and `shutAfter` s after he is in; a thrown tangerine within `catchPx` of his
 // middle (and between his feet and his head) has reached him.
 export const GOGGLES = { startleDy: 1, grab: 4, reach: 10, againMs: 1500, ajarPx: 18, shutAfter: 0.25, catchPx: 8 };
+// Deck 10's linen cart and the towel animals she folds at it (the user, 2026-12-13, 10T to 10W; src/world/towelart.js): the
+// seven in the user's order (the things atlas' `towelart-<name>`), each with how far ahead of her middle its near end is held,
+// px (the tall ones clear of her face, the low long ones in over her forearms); where she may stand at it (px from its middle, from and to) and how near E
+// works; her folding clip's frames a second, the frames a rustle of cloth plays on; how long she shows what she has made;
+// how high it is held (px); her steps to the door (ms a
+// px); from the knock to the door (ms); the cart's wash at rest, the corridor's props'.
+export const TOWELS = { animals: { elephant: 7, bear: 7, swan: 7, turtle: 1, dragon: 1, anteater: -2, alligator: -4 },
+    stand: [-15, -3], reach: 26, foldFps: 9, cloth: [2, 7, 11], showMs: 600, up: 31, pxMs: 14, knockMs: 450, wash: 0.35 };
 export const FLAMINGO = { walkFps: 8, step: 4.3, fumbleFps: 8, turnMs: 160, reactFps: 10, bounceMs: 91, contactMs: 60, throwMs: [130, 115], ringFps: 12, load: 62, backMs: 1600, endMs: [600, 1400] };
 
 // Deck 9 aft's kid in a towel cape (row 63, the user, 2026-12-11; src/world/capekid.js): his spin at her dash, its frames a

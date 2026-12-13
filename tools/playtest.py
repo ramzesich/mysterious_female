@@ -6292,6 +6292,61 @@ def scenario_region4__sheet(b):
     return ok
 
 
+def scenario_region4__towelart(b):
+    """Deck 10's aft end: the linen cart and the towel animals she folds at it (the plan's row S, the user, 2026-12-13, 10T to
+    10W; src/world/towelart.js): E, her back to us folding, round with the animal in her hands, to the last cabin's door, a hand
+    takes it in, a heart; the seven in order and round again; no chime, no secret; nothing with a load in her hands."""
+    S = "window.__ship"
+    F = f"{S}.world.story"
+    b.open("?reset&play&at=towels10&did=bb1", start=None)
+    wait(0.8)
+    cart = b.eval(f"(() => {{ const c = {S}.world.things.find(t => t.id === 'towelcart_10'); return c && {{ x: c.x }}; }})()")
+    ok = check(bool(cart), "the linen cart is there", cart and cart.get("x"))
+    secrets = b.eval(f"JSON.stringify({S}.save.seen ?? [])")
+    b.eval(f"window.__hearts = 0; const st = {F}, was = st.heart; st.heart = function (...a) {{ window.__hearts++; return was.apply(this, a); }}; 1")
+
+    def fold():
+        """She walks to the cart by the keys, E; what was seen of it until she is hers again and the door is shut."""
+        hold_until(b, "right", lambda s: s["x"] >= round(exact_x(241.05)) - 14, 4)
+        wait(0.2)
+        b.tap("e")
+        seen, back, face, end = [], False, None, now() + 9
+        while now() < end:
+            wait(1 / 30)
+            q = b.eval(f"(() => {{ const q = {F}.folding; return q && {{ stage: q.stage, animal: q.animal, img: !!q.img?.scene }}; }})()")
+            if not q:
+                if b.eval(f"{S}.mode === 'play'"):
+                    break
+                continue
+            if not seen or seen[-1][1] != q["stage"]:
+                seen.append((q["animal"], q["stage"]))
+            if q["stage"] == "fold":
+                back = back or (b.eval(f"{S}.player.anims.currentAnim?.key") == "her-towel-fold" and not q["img"])
+            if q["stage"] == "show":
+                face = b.eval(f"{S}.player.flipX")
+        return seen, back, face
+
+    names = b.eval("import('./src/config.js').then(c => { window.__towels = Object.keys(c.TOWELS.animals); }), 1") and (wait(0.3) or b.eval("window.__towels"))
+    got = []
+    for n in range(8):
+        seen, back, face = fold()
+        got.append(seen[0][0] if seen else None)
+        if n == 0:
+            ok &= check([s for _, s in seen if s != "step"] == ["fold", "show", "walk", "give"], "she folds, shows it, walks to the door, gives it", seen)
+            ok &= check(back, "folding with her back to us, the animal not seen", back)
+            ok &= check(face is True, "then turned to the door with it", face)
+    ok &= check(got == names + names[:1], "the seven in their order, then the first again", got)
+    ok &= check(b.eval("window.__hearts") == 8, "a heart each time", b.eval("window.__hearts"))
+    ok &= check(b.eval(f"JSON.stringify({S}.save.seen ?? [])") == secrets, "no secret counted", b.eval(f"JSON.stringify({S}.save.seen ?? [])"))
+    b.eval(f"{S}.world.carryBox.take('lunch')")
+    hold_until(b, "right", lambda s: s["x"] >= round(exact_x(241.05)) - 14, 4)
+    wait(0.2)
+    b.tap("e")
+    wait(0.3)
+    ok &= check(not b.eval(f"!!{F}.folding") and b.eval(f"{S}.mode === 'play'"), "nothing with a load in her hands", b.eval(f"{S}.mode"))
+    return ok
+
+
 def scenario_region4__goggles(b):
     """Deck 10 aft's two brothers in swim goggles (row 66, the Refinement session, 2026-12-12; src/world/goggles.js): they take
     turns between their doors at 227.6 and 231.6 m (armbands A to B, snorkel B to A, armbands B to A, snorkel A to B), one
@@ -10008,7 +10063,8 @@ def scenario_sound(b):
     # Every effect the code names is one that exists.
     names = set(sum(b.eval(f"Object.values({S}.groups)"), []))
     api = {"at", "listen", "speaker", "ambience", "toggle", "unlock", "render", "counts", "log", "groups", "layers", "demos", "muted",
-           "enabled", "running", "hold", "loop", "preload", "looping"}   # (loop, preload: the recordings, src/world/choir.js)
+           "enabled", "running", "hold", "loop", "preload", "looping",   # (loop, preload: the recordings, src/world/choir.js)
+           "freeze"}   # (the pause screen's: everything held still, 2026-12-10)
     used = {}
     for path in (ROOT / "src").rglob("*.js"):
         if path.name == "sfx.js":

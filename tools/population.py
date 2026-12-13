@@ -1304,6 +1304,10 @@ WADES = {"haz_rail_4": (4, [137.0, 138.2]),
 # second), how long her door is ajar as she comes out (`open`), her back to us at the other (`turn`), inside (`inside`,
 # "two seconds or so"); `over`: her feet that high clear her heap (a well-timed hop); `reach`: px past half her body.
 HURRIES = {"haz_hurry_4": dict(deck=4, who="housekeeper", a=207.6, b=211.6, v=84, open=0.3, turn=0.3, inside=2.0, over=40, reach=8)}
+# Deck 10's aft end (the plan's row S, the user, 2026-12-13, 10T to 10W; src/world/towelart.js): the linen cart (its middle, m) where
+# she folds towel animals, and the last cabin's door, the corridor's own, where a hand takes each in. The corridor's own washed
+# cart by that door gives way to it (`clear`).
+TOWELCARTS = {"towelcart_10": dict(deck=10, at=241.05, door=239.6)}
 # Deck 10 aft, row 66: the two brothers in swim goggles shuttling between their family's two cabins (src/world/goggles.js
 # `Shuttle`; the Refinement session, the user, 2026-12-12, 10P to 10S): the corridor's own doors at 227.6 and 231.6 m (the
 # sticker door the aft one); the armbands kid starts in the forward cabin, the snorkel kid in the aft one, and they take turns

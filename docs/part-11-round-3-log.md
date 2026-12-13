@@ -3420,7 +3420,7 @@ one thrown at him, each carried in and gone). Tests: `boot`, `region4`, `mishaps
 dome, 4 the hide-and-seek kid, 5 and 6 the balcony row's gull and washing line, 1 the officer (after deck 9's), 2 the lamp
 (its door to confirm).
 
-### Row S, the towel animals at deck 10's aft end: BEGUN (2026-12-13)
+### Row S, the towel animals at deck 10's aft end: BUILT and APPROVED (2026-12-13)
 
 **The user's answers:** "This is not to be counted as a secret. No chime either"; the towel animals **and the rope** at the midship
 stairs (`blk_towels`, the 10-11 flight) go; 10T "A linen cart"; 10U "Her back to us, a small animation of her doing something (we
@@ -3437,4 +3437,27 @@ game's size.
 **Open: the midship stairs.** The plan's "last table" does not exist (a washed cart stands by the last door, 239.6 m). `blk_towels`
 is the only thing that keeps her from the pool deck (region 6) between reaching deck 9 (region 4) and the forward stairs (region 5):
 taken out with nothing in its place she walks past the linen room, near-catch 4, the shaft and deck 8 forward. What stands there
-instead is the user's to say (10X).
+instead is the user's to say (10X). **10X answered: "A stuck sofa"**: two crewmen carrying a sofa up have it wedged across the
+stairs, one pushes, the other scratches his head; no rope, no sign; gone once she has reached the pool deck. Not built: the
+two men, their look, her dash at them and a tangerine are to be asked first. Until then the towel animals and the rope stay, so
+that the stairs are never open in between.
+
+**The user's corrections, in their words:**
+
+| # | On | In their words | What was done |
+|---|---|---|---|
+| 10-20 | the animals' first tries (from text) | "I think you can get better results. Animals have to be white, because cruise ship towels are white" (with a page of photos) | made from the photos (above) |
+| 10-21 | the first cart | "Generate a side-view cart, this one is not strictly side-view" | drawn flat by rule, only edges, then redrawn (`edit_image_pro_flash`) |
+
+**As built:** `src/world/towelart.js` (`towelCart`, mixed into the Story), `TOWELS` in `src/config.js` (the animals in order, each with
+how far out it is held: the tall ones clear of her face, the low long ones in over her forearms), `TOWELCARTS` in
+`tools/population.py` (kind `towelcart`, with `clear`, which takes the corridor's own washed cart away), `world.handPulls` (the
+deliveries' hand), her clip `towel-fold` (`assets/source/her/towel-fold/`, from her `carry-back` and back to it), the pictures
+`linen-cart` and `towelart-<name>` in the things atlas, in their own colours. `?at=towels10`, `region4.towelart` (the order, her back
+to us, the door, a heart each time, no secret, nothing with a load). Tests: `boot`, `region4`, `region7`, `deliveries`, `highlight`,
+`loads`, `rooms` pass; `check_overlaps` its two old lines; `check_layers 10` nothing. `sound` failed on `sfx.freeze`, the pause
+screen's since 2026-12-10, a control the test's list lacked: added. 151 generations (the animals 114, the cart 25, her clip 12).
+Labels used: 10T to 10X; **next 10Y**.
+
+**Next:** the stuck sofa on the midship stairs (10X), then 3 the man photographing the dome, 4 the hide-and-seek kid, 5 and 6 the
+balcony row's gull and washing line, 1 the officer (after deck 9's), 2 the lamp (its door to confirm).

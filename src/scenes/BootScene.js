@@ -1,4 +1,4 @@
-import { PLAYER, BUMBOT, THROW, GAG_CELL, BOOKS, DESK_THINGS, BED_THINGS, SHRUG, PROBE, QUIET, STAGE, SWIM, VERBS } from '../config.js';
+import { PLAYER, BUMBOT, THROW, GAG_CELL, BOOKS, DESK_THINGS, BED_THINGS, SHRUG, PROBE, QUIET, STAGE, SWIM, TOWELS, VERBS } from '../config.js';
 import { makeTextures } from '../textures.js';
 
 // The people's sheet from its parts (tools/build_people.py, `ROWS`): one texture `people` of several sources, frame n
@@ -504,6 +504,8 @@ export class BootScene extends Phaser.Scene {
         if (meta.anims.keys) this.anims.create({ key: 'her-keys', frames: frames('keys'), frameRate: 9 });
         if (meta.anims.knock) this.anims.create({ key: 'her-knock', frames: frames('knock'), frameRate: 9 });
         // At her cabin's mirror: a hand over her hair (the intro plays her `badge` clip frame by frame).
+        // At deck 10's linen cart, her back to us: folding a towel animal (src/world/towelart.js).
+        if (meta.anims['towel-fold']) this.anims.create({ key: 'her-towel-fold', frames: frames('towel-fold'), frameRate: TOWELS.foldFps });
         if (meta.anims.hair) this.anims.create({ key: 'her-hair', frames: frames('hair'), frameRate: 11 });
         // Facing us, a shrug: a way she cannot go, a near-catch missed (SHRUG).
         if (meta.anims.shrug) this.anims.create({ key: 'her-shrug', frames: frames('shrug'), frameRate: SHRUG.fps });
