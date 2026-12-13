@@ -11,7 +11,7 @@ Each entity has an **id** for the layout file (`tools/ship_layout.py`) and the m
 `npc_` a person, `amb_` scenery people (no collision, no bubble), `haz_` a hazard or obstacle, `blk_`
 a block on a flight, `rdr_` a card reader on a door or flight, `door_` a one-way or scripted door,
 `tan_` a tangerine, `book_` a library book, `item_` another pickup, `src_` a tray source, `cp_` a
-checkpoint, `sec_` a secret (the twenty-one of GAME_DESIGN.md §6.1.11, the user, 2026-12-05; the chute's `sec_chute` and the cat portrait's `sec_cat_look` 2026-12-09, the towel animals' `sec_towelart` 2026-12-13), `quirk_` a quirk that is
+checkpoint, `sec_` a secret (the twenty-four of GAME_DESIGN.md §6.1.11, the user, 2026-12-05; the chute's `sec_chute` and the cat portrait's `sec_cat_look` 2026-12-09, the towel animals' `sec_towelart` and the Medical Center's `sec_bell`, `sec_eye_chart`, `sec_scale` 2026-12-13), `quirk_` a quirk that is
 none, `prop_` a thing only to look at, `slot_` a photo slot, `room_` an enterable room, `bb_` a Bumbot
 beat, `riv_` a rival appearance, `scn_` a scripted scene, `sign_` a sign, `gull_` and `gust_` the
 weather.
@@ -342,9 +342,9 @@ stairs and no lift come down to it.
 |---|---|---|---|---|
 | 83.3, 84.1 | | The fire point: a hose cabinet, an extinguisher | Dressing | Atlas |
 | 85.5 | `room_medical` | The Medical Center's door (NCL's plan), its plaque over it; a first-aid cabinet, a seat to wait on. **A room since 2026-12-07** (plan-the-rest §7j): 80.8 to 88.8 m, nobody in it; a counter, a couch, a scale, the door (px 227 of 384), a desk, an eye chart, a porthole with the live sea. `?at=medical` | `room` | Generated |
-| 85.5, inside | `quirk_bell`, `sign_nurse` | The desk's bell (px 282), the notice RING FOR NURSE over it | `quirk(E)`, along the desk: she rings, waits 0.9 s, looks round, shrugs | `bell-tap` |
-| 85.5, inside | `quirk_chart` | The eye chart (px 330; its letters are `ROWS` in `tools/draw_eye_chart.py`) | `quirk(E)`: her back to us, her hand at the back of her head, then she turns and shrugs | `head-scratch` |
-| 85.5, inside | `quirk_scale` | The scale (px 184) | `quirk(E)`: she steps on, the needle swings (further by 6 degrees a tangerine, to its stop at 30), she reads it and steps down backwards | `lean-read` |
+| 85.5, inside | `sec_bell` (a secret since 2026-12-13, as the next two), `sign_nurse` | The desk's bell (px 282), the notice RING FOR NURSE over it | `quirk(E)`, along the desk: she rings, waits 0.9 s, looks round, shrugs | `bell-tap` |
+| 85.5, inside | `sec_eye_chart` | The eye chart (px 330; its letters are `ROWS` in `tools/draw_eye_chart.py`) | `quirk(E)`: her back to us, her hand at the back of her head, then she turns and shrugs | `head-scratch` |
+| 85.5, inside | `sec_scale` | The scale (px 184) | `quirk(E)`: she steps on, the needle swings (further by 6 degrees a tangerine, to its stop at 30), she reads it and steps down backwards | `lean-read` |
 | 85.5, inside | `item_strip` | A strip of tablets standing on the counter (px 36, 37 px up), from the start | Pickup into her pocket, shown on the HUD; gone once the stage manager has his pills | Generated |
 | 88.5 | | The crew's notice board | Dressing | Atlas |
 | 90 | `room_crewcabin`, `cp_crew` | The door marked CREW: her own crew cabin (patterned wallpaper; her standing mirror forward of the door: she stops in front of it and, turned to it, fixes her hair once or twice; a desk under Ukraine's flag with the trident; a bed for one, over it a picture of Bumbot by a bowl of fruit, from the user's photo) | The start; `room`; checkpoint, lit from the start | Drawn |

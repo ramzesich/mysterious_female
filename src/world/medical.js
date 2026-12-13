@@ -1,5 +1,7 @@
-// The Medical Center (deck 3; plan-the-rest §7j, the user, 2026-12-07): a room with nobody in it. Three plain moments by E, with
-// empty hands, again at every E; not secrets, no chime, no count. Any key after each one's main part ends it.
+// The Medical Center (deck 3; plan-the-rest §7j, the user, 2026-12-07): a room with nobody in it. Three moments by E, with
+// empty hands, again at every E; each a secret since 2026-12-13 (`sec_bell`, `sec_eye_chart`, `sec_scale`: the user, "every
+// usable item in the Medical Center a secret"): its chime the first time she does it to its end. Any key after each one's main
+// part ends it.
 import { MEDICAL } from '../config.js';
 import { sfx } from '../sfx.js';
 
@@ -33,6 +35,7 @@ export const medical = {
             if (cut) return;
             s.mode = 'play';
             s.shrug();
+            w.secretFound(thing.id);
         });
         return true;
     },
@@ -66,8 +69,8 @@ export const medical = {
             if (key) return;
             s.mode = 'play';
             s.shrug();
-            // (The cat portrait is a secret, `sec_cat_look`, the user, 2026-12-09: its chime the first time, as she shrugs. The
-            // eye chart is none: `secretFound` does nothing for it.)
+            // (Both secrets, the cat portrait (`sec_cat_look`, the user, 2026-12-09) and the eye chart: the chime the first
+            // time, as she shrugs.)
             w.secretFound(thing.id);
         });
         return true;
@@ -95,6 +98,7 @@ export const medical = {
             await this.walkScale(thing.x, M.at, M.from, M.px * (key ? 2 : 1), floor);
             her.body.enable = true;
             her.body.reset(her.x, floor);
+            if (!key) w.secretFound(thing.id);      // (read to the end: the chime as she is down again)
         });
         return true;
     },
@@ -128,7 +132,7 @@ export const medical = {
     // The scale's needle: a spring to where it should be, stopped at both its ends; drawn px by px over the dial.
     updateScale(dt) {
         const s = this.scene, w = this.world, M = MEDICAL.scale;
-        const t = this.scaleThing ??= w.things.find(q => q.id === 'quirk_scale');
+        const t = this.scaleThing ??= w.things.find(q => q.id === 'sec_scale');
         if (!t || s.route !== t.route) return;
         if (!this.needle) {
             this.needle = s.add.graphics().setDepth(t.items[0].depth + 0.002);

@@ -3623,3 +3623,10 @@ pause screen's tangerines a count alone. **Mine, mended before it was shown:** t
 thing away); the toss passed her face. Tests: `region4.towelart`, `region3.portrait`, `pause`, `finale`, `highlight`, `boot` pass; the
 rest not run. No generations. **Still to do, from the same message:** the Medical Center's things secrets; the pause screen with no counts (and
 no second line) until after the ending.
+
+### The Medical Center's bell, eye chart and scale: secrets, APPROVED (2026-12-13)
+
+**The user:** "every usable item in the Medical Center a secret"; "Standard secret rules applied to all of them". `quirk_bell`, `quirk_chart`,
+`quirk_scale` are `sec_bell`, `sec_eye_chart`, `sec_scale`: twenty-four secrets. The chime as she shrugs (the bell, the chart) or is down again (the
+scale), only when not cut short by a key. The strip of tablets, an errand's pickup, is none (said to the user, not objected to). Tests: `deck3`,
+`region3.portrait`, `boot` pass; the rest not run.

@@ -10,7 +10,9 @@ up with a towel on her head, the chime plays (only first time)"): `sec_chute`, r
 turns into a secret. With the first-time chime"): `sec_cat_look` (was `quirk_cat_look`), row 4, the chime as she shrugs
 (`eyeChart` in `src/world/medical.js`). **A twenty-first, 2026-12-13**: deck 10 aft's towel animals (the user: "Let's make this
 towel animal creation sequence a secret. Chime on the first use"), `sec_towelart`, row 28, the chime with the first one's heart
-(`src/world/towelart.js`). Where the rows below say eighteen, it was eighteen then.
+(`src/world/towelart.js`). **And three more the same day, twenty-four in all**: the Medical Center's bell, eye chart and scale (the
+user: "every usable item in the Medical Center a secret"), `sec_bell`, `sec_eye_chart`, `sec_scale` (were `quirk_`), rows 29 to 31,
+each chiming once she has done it to its end (`src/world/medical.js`); the strip of tablets is a pickup, no secret. Where the rows below say eighteen, it was eighteen then.
 
 **When:** after the win screen and the game's ending mechanics and logic are done (the user: "We'll do those when we're
 done with the ending screen and the game ending mechanics/logics").
@@ -47,5 +49,5 @@ refinement changes are updated with it.
 ## Settled with the user
 
 - The horn's cord, cabin 8206's desk and Bumbot's bed had `sec_` ids though none is a secret: renamed `horn_cord`,
-  `desk`, `bed` (the user, 2026-12-05). Only the eighteen secrets carry `sec_` (twenty since 2026-12-09: `sec_chute`, `sec_cat_look`; twenty-one since 2026-12-13: `sec_towelart`).
+  `desk`, `bed` (the user, 2026-12-05). Only the eighteen secrets carry `sec_` (twenty since 2026-12-09: `sec_chute`, `sec_cat_look`; twenty-four since 2026-12-13: `sec_towelart`, `sec_bell`, `sec_eye_chart`, `sec_scale`).
 - **The pictures' names, done 2026-12-06** (the user: "let's ... work on the renames"; agreed earlier that day: "Ok, let's do it, but not now. I will tell you when"): `slot_` is misleading (the user). The pictures counted by an explicit list, `PICTURES` in src/config.js, as `SECRETS` are (the win screen's "Pictures found" and its total, `src/world/finale.js`, `tools/build_world.py`, now count ids that start with `slot_`); the prefix `slot_` renamed `pic_` and the kind `slot` `picture` (about 100 references in some 20 files, eight files in `assets/ship/photos/`; the old logs left as written). The fill session's next merge takes the new names (its `pic_plaque`, row 90).

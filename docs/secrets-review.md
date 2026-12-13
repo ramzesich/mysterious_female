@@ -5,7 +5,8 @@ Everything in the game that is, or has been called, a secret, as it stands today
 already gone (2026-12-05, the user). **Added after the review (the user, 2026-12-09): the laundry chute is a secret, the
 nineteenth** (`sec_chute`, GAME_DESIGN.md §6.1.11's row 27), not a row of this review; **and row 4, the cat's portrait,
 the twentieth** (`sec_cat_look`; its look since 2026-12-07 her head-scratch and shrug); **deck 10 aft's towel animals the
-twenty-first** (`sec_towelart`, 2026-12-13, row 28). The five pictures (six since row 90, 2026-12-05: deck 7's plaque wall, the user's watercolour since 2026-12-06) are the win screen's own row and are not in this list.
+twenty-first** (`sec_towelart`, 2026-12-13, row 28); **the Medical Center's bell, eye chart and scale the twenty-second to the twenty-fourth**
+(`sec_bell`, `sec_eye_chart`, `sec_scale`, the same day, rows 29 to 31). The five pictures (six since row 90, 2026-12-05: deck 7's plaque wall, the user's watercolour since 2026-12-06) are the win screen's own row and are not in this list.
 
 Links are on port 8001 (the Refinement session's server). Each starts as near as a start place allows; the way from
 there is in the link's column. **Walked**: the test walked it from the link to the thing. A hazard on the way can still

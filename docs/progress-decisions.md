@@ -9581,3 +9581,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   respawn; no "of" on the tangerine count any more, the number given being without end (`save.given`). The noble Bumbot picture, asked for in
   the same message, was the twentieth already (`sec_cat_look`). On `refine`, not merged.
 - **New rule:** a thing used up until a respawn is `used`, never `done` (which takes it out of the world).
+
+## 2026-12-13: the Medical Center's three secrets (the Refinement session)
+
+- **What (the user's):** the bell, the eye chart and the scale are secrets (`sec_bell`, `sec_eye_chart`, `sec_scale`), twenty-four in all; it takes back plan
+  §7j's "plain" moments. On `refine`, not merged.

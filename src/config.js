@@ -762,11 +762,12 @@ export const PAUSE = { titleY: 62, rules: [100, 226], rule: 0x7f708a, optionY: 1
 // recorded (`world.secretFound(id)`, `save.seen`); the win screen counts them. Nothing else in the game is a secret.
 // (The linen room's chute is the nineteenth, the user, 2026-12-09: the chime as she pops up in the towels; the Art Gallery's
 // cat portrait the twentieth, the same day: the chime as she turns to us and shrugs at it; deck 10 aft's towel animals the
-// twenty-first, the user, 2026-12-13: the chime with the first one's heart.)
+// twenty-first, the user, 2026-12-13: the chime with the first one's heart; the same day the Medical Center's bell, eye chart
+// and scale, twenty-four: the chime as she shrugs, as she shrugs, as she steps down from her reading.)
 export const SECRETS = ['sec_dance', 'sec_spotlight', 'sec_peek_sea', 'sec_court', 'sec_telescope', 'sec_piano',
     'sec_slide', 'sec_captain', 'sec_chess', 'sec_hottub', 'sec_jackpot', 'sec_pinata', 'sec_oddbook', 'sec_crate_galley',
     'sec_cat_photo', 'sec_engraving', 'sec_shower', 'sec_ceremony', 'sec_chute', 'sec_cat_look',
-    'sec_towelart'];
+    'sec_towelart', 'sec_bell', 'sec_eye_chart', 'sec_scale'];
 
 // The pictures (the user's photos and paintings in frames, §6.4): E opens one full screen, the same every time, no chime;
 // recorded as seen and counted on the win screen ("Pictures found") by this list, as the secrets are by theirs (the

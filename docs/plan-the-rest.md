@@ -2187,6 +2187,8 @@ The bottles in the glass cabinet are the picture's, washed with the room, never 
 
 ### The three moments (plain: no chime, no count, not secrets)
 
+(**Secrets since 2026-12-13**, the user: `sec_bell`, `sec_eye_chart`, `sec_scale`, each chiming once she has done it to its end.)
+
 `QUIRKS` in `tools/population.py`, in the room as `quirk_stall` is in the restrooms; ids `quirk_bell`, `quirk_chart`,
 `quirk_scale`; each again at every E; any key after a moment ends it, as every quirk; each piece pulses where E would
 act (`IN_ROOM` in `src/highlight.js`, by its own shapes). Each clip of hers is her own character's (`animate_character`,

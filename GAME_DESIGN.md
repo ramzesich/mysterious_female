@@ -450,8 +450,8 @@ venue's position along the ship. Use it whenever a position or proportion needs 
 - **The Medical Center is a room she can go into** (Decided, the user, 2026-12-07; built the same day,
   `docs/plan-the-rest.md` §7j): a modern cruise ship's medical bay, not a clinic, with nobody in it. Bow to stern: a
   counter, a couch under a porthole with the live sea in it, a scale, the door, a desk with a bell, an eye chart. It runs
-  80.8 to 88.8 m, a little past the corridor's forward bulkhead, clear of her cabin. Three plain moments by E with empty
-  hands, again at every E, no chime and no count: **the bell** (a notice over it says RING FOR NURSE: she rings, waits,
+  80.8 to 88.8 m, a little past the corridor's forward bulkhead, clear of her cabin. Three moments by E with empty
+  hands, again at every E, each a secret since 2026-12-13 (§6.1.11, 29 to 31): **the bell** (a notice over it says RING FOR NURSE: she rings, waits,
   looks round, nobody comes, she shrugs), **the eye chart** (her back to us, a hand at the back of her head, then she
   turns and shrugs; its letters are plain until the user gives others), **the scale** (she steps on and leans in to read
   it; its needle starts at the bottom left and swings further the more tangerines she carries). On the counter, from the
@@ -1501,9 +1501,10 @@ top (about 640 px over the floor; the camera shows about 135 px over her): the c
 
 #### 6.1.11 Secrets, pictures and quirks
 
-**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): twenty-one, and nothing else is one** (eighteen
+**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): twenty-four, and nothing else is one** (eighteen
 until 2026-12-09, when the user made the laundry chute the nineteenth, 27, and the Art Gallery's cat portrait the
-twentieth, 4; the towel animals, 28, the twenty-first, 2026-12-13). A secret
+twentieth, 4; the towel animals, 28, the twenty-first, and the Medical
+Center's bell, eye chart and scale, 29 to 31, all 2026-12-13). A secret
 chimes when it is completed (the first time only), is recorded, and is counted on the win screen ("Secrets found");
 every one goes through the same code (`world.secretFound(id)`, the list `SECRETS` in `src/config.js`, their ids `sec_`).
 Their refinements, each the user's note, are in `docs/plan-secrets.md`: **all twelve done 2026-12-06** (the Chapel's
@@ -1533,6 +1534,9 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 | 26 | The Chapel's ceremony | Deck 12 (after the cake) | It has been seen |
 | 27 | The laundry chute | Deck 9, the linen room's hatch, to the laundry on deck 4 | She pops up in the cart of towels with a towel on her head (the user, 2026-12-09: "After the descent, when she pops up with a towel on her head, the chime plays (only first time)") |
 | 28 | The towel animals | Deck 10 aft, the linen cart, 241.05 m | The hand at the last cabin's door has taken her first one: the heart (the user, 2026-12-13: "Chime on the first use"). Each gives a tangerine, one animal until her next respawn |
+| 29 | The nurse's bell | Deck 3, the Medical Center's desk | Nobody comes: she turns to us and shrugs (the user, 2026-12-13: "every usable item in the Medical Center a secret") |
+| 30 | The eye chart | Deck 3, the Medical Center | She has looked at it, scratching her head, and turns to us and shrugs |
+| 31 | The scale | Deck 3, the Medical Center | She has read it and stepped down |
 
 **The pictures** (the hidden extras of §6.4, the user's photos): seven (six until 2026-12-09), a framed picture E opens full screen, the
 same every time, no chime (the user, 2026-12-05); counted on the win screen ("Pictures found"): the lifeboat, La
@@ -1544,7 +1548,6 @@ small picture of Bumbot by the fruit bowl drawn into the room, pulsing by its fr
 blurred round him and the bowl and redrawn, his lost whiskers drawn back; `assets/source/photos/crewcabin/`). The lighting catwalk's engraving is no picture: secret 22.
 
 **Not secrets** (the user, 2026-12-05): no chime, no record, never called secrets. They stay as moments of hers:
-the Medical Center's bell, eye chart and scale (deck 3),
 the occupied stall's knock (deck 12's restrooms), the ice
 cream for herself (deck 11), the reading chairs and the reading nook's armchair (only the odd book's opening of the nook
 is a secret), the shaft's grilles' looks down (the linen room to deck 8), the arms-wide pose at the bow's tip before he
@@ -1607,7 +1610,7 @@ furniture, balanced on a thing, in the air or behind someone (`SEATS` in `tools/
   tangerines, Bumbot's items, Bumbusik's items, her husband's items, pictures, the books given back at the Library
   ("Books returned", of 15), secrets (`WIN` in `src/config.js`, `winScreen` in `src/world/finale.js`); in Ukrainian
   each name the count's word first ("Мандаринок знайдено", "Речей Бумбусіка знайдено", "Книжок повернуто"); under it "Press E: the ship is still yours to explore" (X with the
-  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the twenty-one of §6.1.11
+  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the twenty-four of §6.1.11
   (`SECRETS` in `src/config.js`). **The win screen is done** (the user, 2026-12-05).
 
 ---
