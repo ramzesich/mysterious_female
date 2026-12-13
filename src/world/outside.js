@@ -132,13 +132,18 @@ export class Gusts {
     }
 }
 
-// A gull perched on a balcony's rail (population: `gull_8`...): she lingers near it for two
-// seconds and it goes up, hangs over her a second, and comes down on that spot: "Swooped" (or, if
+// A gull perched on a balcony's rail (population: `gull_8`...): she comes by it and in a quarter of a
+// second it goes up (`LINGER`), hangs over her a second, and comes down on that spot: "Swooped" (or, if
 // she carries food, the food is gone). Keeping on the move is the way. (No shadow on the floor since
 // 2026-11-19, the user.) With a tangerine on her it takes one and flies off with it, out of sight,
 // and is back once she is past (`flee`).
 // An eager gull's (the walkway's) look before its dive, ms: up off the rail and over where she will be.
 const EAGER = { markMs: 380, reach: 1.6 * M };   // (`reach`: the furthest from its rail it dives, px)
+// How long she is by a gull before it goes up, s. The balconies' are quick (the user, 2026-12-13, of 2 s: "it is too long now, and I
+// basically just pass them without realizing they are a threat": running past she is by one 0.7 s at most), with no hop on
+// the rail first; it still hangs over where she was for a second, so that keeping on the move is still the way. The
+// Great Outdoors' end rail's (`route: 'inside'`) keeps its two seconds and its hop.
+const LINGER = { balcony: 0.25, terrace: 2 };
 export class PerchGull {
     constructor(world, def) {
         const s = world.scene, D = s.DEPTH;
@@ -146,6 +151,7 @@ export class PerchGull {
         this.scene = s;
         this.def = def;             // { x, y: the rail's top, floor[, route: where it is, if not on a balcony] }
         this.route = def.route ?? OUT;
+        this.patience = this.route === OUT ? LINGER.balcony : LINGER.terrace;
         this.sprite = s.add.image(def.x, def.y, 'things', 'gull-perched').setOrigin(0.5, 1).setDepth(D.player + 0.34);
         // (A tangerine it takes stays in its beak until it is out of sight: `world.snatch`.)
         this.sprite.snatchMs = 8000;
@@ -181,17 +187,21 @@ export class PerchGull {
     // 20, the ship scene's `thingGag`: it has landed on her head (the world's gull hands over to their
     // clip, `gags` sheet, tools/build_gags.py): standing, she flails at it and breaks into a run;
     // running, she runs on; off she runs flailing with it sitting there, at her run's speed, out of
-    // the screen, or to the next partition or wall. Back from it, it flies back to its rail.
+    // the screen, or to the next partition or wall. On a balcony that was half a second (the user, 2026-12-13: "finishes
+    // too soon"): there she turns round at its ends and runs to and fro, `GAGS.gull.balconyMs`, and on as the picture goes
+    // dark. Back from it, it flies back to its rail.
     ride() {
         const s = this.scene, d = this.def, p = s.player, w = this.world;
-        const dir = p.flipX ? -1 : 1, running = p.anims.currentAnim?.key === 'her-run';
+        let dir = p.flipX ? -1 : 1;
+        const shut = this.route === OUT && !d.eager, running = p.anims.currentAnim?.key === 'her-run';
         return {
             play: (done) => {
                 this.state = 'onhead';
                 this.sprite.setVisible(false);
                 const m = s.cache.json.get('gags-meta');
-                const pic = s.add.sprite(p.x, d.floor, 'gags', m.anims['gull-flail'][0]).setOrigin((dir > 0 ? m.gull.x : m.cell - m.gull.x) / m.cell, m.floor / m.cell)
-                    .setFlipX(dir < 0).setDepth(p.depth);
+                const pic = s.add.sprite(p.x, d.floor, 'gags', m.anims['gull-flail'][0]).setDepth(p.depth);
+                const face = () => pic.setOrigin((dir > 0 ? m.gull.x : m.cell - m.gull.x) / m.cell, m.floor / m.cell).setFlipX(dir < 0);
+                face();
                 w.add([pic]);
                 this.pic = pic;
                 if (running) pic.play('gags-gull-run');
@@ -200,14 +210,21 @@ export class PerchGull {
                     pic.once('animationcomplete-gags-gull-flail', () => pic.play('gags-gull-run'));
                 }
                 // (The next partition ahead on her floor, or a wall: she runs no further.)
-                const end = s.partitionShort(p.x, s.stopShort(p.x, p.x + dir * 4800, d.floor, 8), d.floor, 8);
+                const x0 = p.x, endOf = way => s.partitionShort(x0, s.stopShort(x0, x0 + way * 4800, d.floor, 8), d.floor, 8);
+                const ends = { 1: endOf(1), '-1': endOf(-1) }, t0 = s.time.now;
                 let flapAt = 0, over = false;
-                s.script = (dt, time) => {
-                    if (over) return;
+                const run = (dt, time) => {
+                    if (over && !shut) return;
+                    const end = ends[dir];
                     const go = pic.anims.currentAnim?.key === 'gags-gull-run' || pic.anims.currentFrame.index - 1 >= 5;
                     if (go) pic.x += dir * PLAYER.runSpeed * dt;
                     if (time > flapAt) { flapAt = time + 380; sfx.at(pic.x, d.floor - 60).flap(); }
                     p.x = pic.x;
+                    if (shut) {
+                        if ((pic.x - end) * dir >= 0) { pic.x = p.x = end; dir = -dir; face(); }
+                        if (!over && time - t0 >= GAGS.gull.balconyMs) { over = true; done(); }
+                        return;
+                    }
                     const view = s.cameras.main.worldView;
                     if ((pic.x - end) * dir >= 0 || pic.x < view.x - 60 || pic.x > view.right + 60) {
                         over = true;
@@ -216,9 +233,12 @@ export class PerchGull {
                         done();
                     }
                 };
+                s.script = run;
+                this.run = shut ? run : null;
             },
             show: () => {
                 const x = this.pic?.x ?? p.x;
+                this.run = null;
                 this.pic?.destroy();
                 this.pic = null;
                 this.sprite.setVisible(true);
@@ -232,6 +252,8 @@ export class PerchGull {
 
     update(dt, time) {
         const s = this.scene, p = s.player, d = this.def;
+        // (Her checkpoint on its way, the scene's script is over: she runs on until the picture is dark.)
+        if (this.state === 'onhead' && this.run && !s.script) this.run(dt, time);
         if (this.state === 'taking' || this.state === 'onhead') return;
         if (this.state === 'gone') {
             // (Back once she is well past it, or gone from here.)
@@ -251,8 +273,8 @@ export class PerchGull {
         if (this.state === 'perched' && away) this.state = 'back';
         if (this.state === 'perched') {
             this.linger = near ? this.linger + dt : Math.max(0, this.linger - dt * 2);
-            // (Its hop on the rail before it goes, the balconies' gulls only: an eager one goes at once.)
-            this.sprite.setFrame('gull-perched').setPosition(d.x, d.y - (!d.eager && this.linger > 1.2 ? Math.floor(time / 110) % 2 : 0));
+            // (Its hop on the rail before it goes, the patient one's only.)
+            this.sprite.setFrame('gull-perched').setPosition(d.x, d.y - (this.patience > 1.2 && this.linger > 1.2 ? Math.floor(time / 110) % 2 : 0));
             if (near) this.sprite.setFlipX(p.x < d.x);
             // (An `eager` one, the boat walkway's: the moment she is within reach, straight up, no hop on the rail first, at where
             // her speed puts her by the dive: a runner past it gets it, one who stops short as it squawks does not. The user,
@@ -266,7 +288,7 @@ export class PerchGull {
                 // 2026-11-26: "There has to be some max range for them". Out of that stretch she is safe.)
                 this.targetX = Phaser.Math.Clamp(p.x + vx * (EAGER.markMs + 230) / 1000, d.x - EAGER.reach, d.x + EAGER.reach);
                 sfx.at(d.x, d.y).gull();
-            } else if (this.linger > 2 && time > this.at) {
+            } else if (!d.eager && this.linger > this.patience && time > this.at) {
                 this.state = 'mark';
                 this.at = time + 1000;
                 this.targetX = p.x;

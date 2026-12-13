@@ -18,3 +18,12 @@ poles), `no_background`, 6 generations each, 36 in all:
 and puts the line's own pixels back beside the poles: `washing-v<n>.png` to `washing-v<n>-clean.png`. Then
 `tools/build_balconies.py` cuts each by the approved picture's box into `assets/ship/balconies/washing-<n+1>.png`.
 Which line has which: `LINES` in `tools/population.py`.
+
+Deck 10's line at 99.4 m (10AR, the user, 2026-12-13), the same way, 6 generations each:
+
+| Try | Job | Seed | Laundry | Built as |
+|---|---|---|---|---|
+| v7 | `cbd934f3-fda4-4ed6-85dc-e91d23d81ac3` | 7 | a coral swimsuit, turquoise shorts, a straw hat, a teal and white towel (its white cut out with the background) | not used |
+| v8 | `848e730e-cc2a-4713-b36e-4565549ae40b` | 8 | a family's beach day: a child's coral swimsuit and navy shorts, a straw hat with a red ribbon, a teal and yellow towel | `washing-7.png` |
+
+v8 came without the line itself: `clean_washing.py` puts its grey back along its row.

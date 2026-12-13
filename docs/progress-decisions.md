@@ -9591,9 +9591,45 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What (the user's):** the second line and the found things' rows show only once the ending is over (`home`). Merged to main 2026-12-13.
 
+## 2026-12-13: the man photographing the dome (the Refinement session)
+
+- **What:** deck 10's atrium has its obstacle: the man who stood there shuffles backwards with his long lens up at the dome, takes his picture, walks
+  back; the bounce, the hop, her dash his near-topple, a thrown tangerine caught off its bounce and eaten. `src/world/domeman.js`, `haz_domeman_10`,
+  `?at=dome10`, `region4.dome`. On `refine`, not merged.
+- **Lessons:** a thing that must stay the same from pose to pose is carried by a clip from the approved picture, not drawn again by edits (six edits, six
+  cameras); a walk backwards is a generated walk forwards played the other way; nothing rises into a hand from the floor by itself.
+- **Art:** 63 generations (30 for the first pictures, one wasted on a job sent by mistake).
+
+## 2026-12-13: the girl at hide-and-seek (the Refinement session)
+
+- **What:** in row 74's place, deck 10's gallery has a little girl who hides behind a column and tiptoes along behind Bumbusik to the next; no hit, nothing to
+  hop. `src/world/hidegirl.js`, `HIDERS`, `?at=hide10`, `region4.hide`. On `refine`, not merged.
+- **Changes to the plan (the user's):** not an obstacle but a small scene, in place of a darting kid (the kids' tag is on deck 7, a running pair on deck 10).
+- **Lessons:** what stands in front of a small figure (a railing's bar) is laid over every pose before it is chosen; a small figure is shrunk once and its
+  clips made at its size; someone behind a column goes between the wall and the column's own picture, not under a copy of it.
+- **Art:** 53 generations.
+
+## 2026-12-13: deck 10's balcony gull and washing line, and the balcony gulls made a threat (the Refinement session)
+
+- **What:** row 79's deck 10 part: `gull_10_4` (85.6 m), `haz_line_10c` (99.4 m, a beach day's laundry). `?at=line10`, `?at=gull10`, `region7.beach`. On `refine`, not merged.
+- **Changes (the user's), all twelve balcony gulls:** 1 px lower on the rail; up after 0.25 s by them, not 2 s; their gag 3 s, she running to and fro between the partitions.
+- **Lessons:** a hazard's wait is measured against how long a runner is by it (0.7 s of 2 s: it never moved); a gag that ends at the first wall is timed where
+  the walls are closest; white in a thing to be cut out of its background goes with the background.
+- **Art:** 12 generations.
+
+## 2026-12-13: deck 10's officer tosses his cap (the Refinement session)
+
+- **What:** the plan's round with a clipboard became 10AT: he throws his cap up, catches it on his head, drops it every second time; it rolls on its side, he after it. `haz_capofficer_10`,
+  `src/world/capofficer.js`, `cap` in `MISHAPS`, `?at=officers10`, `region9.cap`. On `refine`, not merged.
+- **Lessons:** a plain rhythm first, no conditions on where she is or how fast she comes (the user: "Let's not overthink and overcomplicate the logic"); whoever repeats a thing is tested
+  by standing by them, following them and jumping round them for a minute, not only by the approach they were designed for; a test command that prints nothing has not passed (a wrong
+  scenario name ran none); a round thing seen flat on must show what it is (a cap's inside, not its top); a salute's way up never through an arm straight out; a pose that must be exact is an
+  edit first and the clip pinned to it (a salute, a cap held as a bowl), or hands change sides and hair grows back.
+- **Art:** 81 generations.
+
 ## 2026-12-13: deck 11's towel war, and a tangerine in a pool (the Implementation session, `fill-ship`)
 
 - **What (the user's):** the two sunbathers by the first pool made over into two ladies tugging a towel (VS); the whole of it in
   `docs/part-11-round-3-log.md`, "Deck 11", (1). A tangerine in any pool floats in the water, not on it.
 - **Additions of mine, told to the user:** the towel stays up 0.9 s at her dash; from the pool she is only stopped, not bounced.
-- **Art:** 92 generations. **Tests:** 26 scenarios and `sound` pass; the rest not run. Not merged to main.
+- **Art:** 92 generations. **Tests:** 26 scenarios and `sound` pass; the rest not run. Merged to main 2026-12-13 (83 scenarios and `sound` pass after it).

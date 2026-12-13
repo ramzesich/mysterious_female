@@ -212,7 +212,11 @@ CAST = {
     "kid": ("aadbd9aa-8895-4efb-bdde-f5c9ea240ff7", {"idle": 4, "walk": 8, "squirt": 11, "eat": 7, "raise": 10, "squirtup": 11},
             {"scale": 0.76, "canvas": True}),
     "bedmaker": ("76a0ee8f-2daf-428c-8a0f-c83445dfbd73", {"make": 4}, {}),     # (8 read frantic: the user, 2026-11-20)
-    "domeman": ("7a956cd3-6357-4fa6-a319-020144870524", {"idle": 4}, {}),
+    # (Deck 10's man photographing the dome, made an obstacle 2026-12-13, the user: 10AE he leans back and shuffles backwards
+    # with his camera up at it, 10AJ the long lens. Edits and PixMiniMax clips of the old character's picture, kept by hand:
+    # assets/source/people/domeman-raw/README.md, setup.py writes his folder. In his own colours, as the other new figures:
+    # on the palette his brown jacket went red in patches. Set from one clock by src/world/domeman.js.)
+    "domeman": ("7a956cd3-6357-4fa6-a319-020144870524", {"shuffle": 10, "lower": 10, "offer": 10, "walk": 10, "topple": 11, "bite": 6}, {"own_colours": True}),
     # (Her bags set down, a look, her hand in the red bag: assets/source/people/bagslady-raw/look/clips.py, 2026-12-09.)
     "bagslady": ("1528b5cf-4225-4d4b-85f8-e6f67ed664df", {"walk": 8, "bagsdown": 10, "bagslook": 6, "bagssearch": 8}, {}),
     "planman": ("3bccf530-3e86-4a11-b6de-c7a049b9572c", {}, {}),
@@ -366,7 +370,9 @@ CAST = {
     # (Her state "Tape measure C", 16285f8d-4fd1-4486-b41d-63347a1a8657, since part 11's deck 9, item 7: by hand,
     # assets/source/people/officer_9-raw/; her round sets every frame from its clock.)
     "officer_9": ("62e25632-167d-4c88-b585-04d3e606dd4e", {"walk": 14, "bend": 10, "tapeback": 10}, {}),
-    "officer_10": ("38a6dad3-4a22-46ef-902d-b6acc1a11204", {"walk": 8}, {}),
+    # (Deck 10's officer who tosses his cap, 10AT, the user, 2026-12-13: the same man, his clips made from his own picture:
+    # assets/source/people/officer_10-raw/README.md, setup.py writes his folder. In his own colours: on the palette his skin went grey and red.)
+    "officer_10": ("38a6dad3-4a22-46ef-902d-b6acc1a11204", {"walk": 11, "bite": 6}, {"own_colours": True}),
     "counsellor": ("2a5a0882-b53f-4069-af2a-92b877c3305a", {"cheer": 9}, {"cut": {"cheer": ("clap", [3, 4, 5, 6, 7, 8, 7, 6, 5, 4])}}),
     "poolkid_a": ("7638cecb-28a1-4d16-b1ca-f32388314e3b", {"hop": 9}, {"scale": 0.62, "cut": {"hop": ("jump", [3, 4, 5, 6, 7, 8])}}),
     "poolkid_b": ("8c73e72a-ca99-49ed-861f-12b4314638de", {"hop": 9}, {"scale": 0.66, "cut": {"hop": ("bounce", [3, 4, 5, 6, 7, 8])}}),
@@ -494,6 +500,11 @@ CAST = {
     # one clock by src/world/goggles.js.
     "goggles_arm": ("", {"run": 16, "startle": 10, "scoop": 16}, {"scale": 0.58, "canvas": True}),
     "goggles_sno": ("", {"run": 13, "startle": 10, "scoop": 13}, {"scale": 0.8, "canvas": True}),
+    # Deck 10's girl at hide-and-seek (the Refinement session, the user, 2026-12-13: 10AO): character
+    # `b80bcfa8-a62f-4035-9ae8-107e77bbc0d3`, pro in the armbands kid's style, shrunk once to her size in the game (40 px) and her
+    # poses and clips made at it, by hand (assets/source/people/hidegirl-raw/README.md, setup.py writes her folder). In her own
+    # colours. Set from one clock by src/world/hidegirl.js.
+    "hidegirl": ("", {"sneak": 12, "peek": 10, "start": 11, "look": 10}, {"own_colours": True}),
     # Row 73, the holiday granny on her red mobility scooter in deck 9's atrium gallery (the user, 2026-12-12: OS; OK her dash a
     # brake with a jolt, her hat held down; OP a tangerine eaten): character `1f214333-2752-4ed3-a609-d3cf7d1b6bd2`, pro in the
     # cabin maid's style; her edit and PixMiniMax clips by hand (assets/source/people/scooter-raw/, tries/jobs.txt; export.py

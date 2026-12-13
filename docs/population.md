@@ -272,12 +272,14 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 |---|---|---|---|---|---|
 | `haz_chips` (the slots' spills) | 7 | 1 | none: her slide, then the built fall (sit) | `slip` | `region3` |
 | `haz_popcorn` (the man with the tub's spills, 2026-11-27; on the Stardust balcony since 2026-12-05) | 7 | 1 | none: her slide, then the built fall (sit) | `popcornRustle`, `popcornSpill`, `slip` | `mishaps.popcorn` |
+| Deck 10's officer's cap, rolling (`haz_capofficer_10`, `cap`, 2026-12-13) | 10 | 25a, 25b | none: the built falls | `knock`, `oh` | `region9.cap` |
 | Deck 9's golfer's ball, or a tangerine he putts, rolling (`haz_golfer_9`, `golfball`, 2026-12-12) | 9 | 1 | none: her slide, then the built fall (sit) | `slip`, `knock`, `plop` | `region4.golfer` |
 | Deck 9's officer's tape measure, its end reeling back (`haz_officer_9`, `tape`, 2026-12-12) | 9 | 9a at her front, 9e at her back (the runner's rule) | the spin; the shove onto her belly | `knock`, `swish`, `clink` | `region9.officer` |
 | The dog's lead (`haz_dog_4`) | 4 | 2 | the built fall, then the dog's lick | `bark` | `deck4` |
 | Room-service trays (`haz_trays_*`; the Seven Seas' `haz_trays_5a` to `5c` until the lunch, §7f) | 5, 8, 10 | 3 | her ride on a tray | `crash` | `region6`, `region7`, `mishaps.things`, `mishaps.stretches` |
 | The papers (`haz_papers_5`, `5b`) | 5 | 4a, 4b | her leg up behind (belly) / in front (bottom) | `paperSlide` | `deck4`, `pocket` |
 | The paper rounds' stewards themselves (`carrier`; in her way since 2026-11-29, the user's play) | 5 | 10f | she bounces off and sits | `thump` | `mishaps.stewards` (run into, hopped, stood in their way, with the lunch) |
+| The man photographing the dome (`passenger`; `haz_domeman_10`, deck 10's atrium, 84.5 to 89.5 m; 2026-12-13), run into as he shuffles backwards or walks back | 10 | 10f | she bounces off and sits; he stands until she is gone | `thump` | `region4.dome` |
 | The guest of 10230 (`passenger`; `haz_guest_10`, deck 10, 173.5 to 180.5 m; row 65, 2026-12-12), run into as he paces | 10 | 10f | she bounces off and sits | `thump` | `region4.guest` |
 | The flamingo dad's ring (`flamingo`; `haz_flamingo_8`, deck 8, 153.2 to 157.3 m; row 62) | 8 | 10g | thrown about 1 m back off the ring onto her bottom, his ring bobbing; walked or run into (`flamingo-walk`), or in a jump at once from the air (`flamingo-jump`) | `boing`, `thump` | in the game: `deck8/fl-game` recordings (no playtest case yet) |
 | The robot vacuums (`haz_vacuum_4`, `_9`; deck 4's second, `vacuum-2`, 225.5 to 239 m, §7f) | 4, 9 | 5a, 5b | she rides it off | `vacRev`, `vacDart`, `thump` | `vacuum`, `region4`, `mishaps.stretches` |
@@ -677,7 +679,7 @@ cabin at 150 or from the lobbies once opened.
 | all | partitions | Solid partitions, taller than a jump, running to the rail: going along a deck needs a wall jump off the partition (the socks); up a deck, a wall jump up it onto the balcony above; down, a drop onto the balcony below (one deck, fine) | | The partitions are drawn |
 | all | `gust_balc` | Gusts along the ship's side | Every 7 s, 1.5 s, a push aft of 1 m while airborne; the towels on the rails flap 0.7 s before, then a line of spray | Code, a towel sprite |
 | 100, 245 | `tan_8_balc_fwd`, `tan_8_balc_aft` | Balcony tables | | |
-| 120, 160, 200, 240 | `gull_8` | Perched gulls | A swoop when she lingers more than 2 s within 3 m; it hangs over her 1 s before (no shadow since 2026-11-19, the user); contact "Swooped" (with a tangerine on her it takes one and flies off with it, out of sight); a cone held up takes it away | Gulls |
+| 120, 160, 200, 240 | `gull_8` | Perched gulls | Within 2.6 m of one a quarter of a second, it goes up and hangs over where she was for 1 s, then swoops (every balcony gull, decks 8 to 10, the user, 2026-12-13; two seconds' lingering until then, "I basically just pass them"); keeping on the move is the way; with none on her she runs to and fro between the balcony's partitions with it on her head, 3 s (20); contact "Swooped" (with a tangerine on her it takes one and flies off with it, out of sight); a cone held up takes it away | Gulls |
 | 94.2, 135, 215 | `haz_line_8`, `haz_line_8a`, `haz_line_8b` | Laundry lines on two poles across two balconies made one, each its own laundry (the one at 94.2 m part 11's row 79, 2026-12-10) | Wade through at half her speed, the washing in front of her, as deck 4's garment rail (the user, 2026-12-10; hopped until then, crawled under until 2026-11-25) | Generated |
 | 150, 230 | balcony doors | The ajar doors of `room_balcabin_8m`, `room_balcabin_8a` | In | |
 | 180 | `haz_sunbather` | A sunbather behind a "Do Not Disturb" sign on his balcony | Entering it: "Startled" (she backs out) | A character |
@@ -766,10 +768,24 @@ view: from it, `bb_glimpse_balcony` on the next balcony's rail aft, beside a gul
 | 38 | `book_10` | On the chart table | `pickup` | |
 | 40 | `rdr_bridge` + `cp_bridge` | The bridge's door (gold) and its crew door checkpoint | | Built door |
 
-**The officers' corridor 40-74 (region 9).** 50-70 `amb_officer_10` (`loop`, friendly); (60
+**The officers' corridor 40-74 (region 9).** 54-70 `haz_capofficer_10`, **the officer who tosses his cap** (the Refinement session,
+2026-12-13: 10AT; `amb_officer_10`, background, until then): he strolls, stops, throws his cap up and catches it on his bald head (10BA); **every
+second throw he drops it** and it rolls off ahead of him on its side, he after it, bent: at her feet she trips over it (`cap`, 25a, 25b), one hop
+clears the cap and him; run into, 10f; he picks it up, brushes it, puts it on. Her dash: he salutes. A tangerine: caught in the cap and eaten; while the
+cap is off him it bounces off him, and on the rolling cap it stops it. A load near, his back to her (`src/world/capofficer.js`). (60
 `cp_officer` went, §2.5); the lobby's gold doors at 74 and 82 (`rdr_fwd_10_lobby`).
 
-**The midship lobby and the atrium walk 82-110 (region 4).** Open over the atrium (built).
+**The midship lobby and the atrium walk 82-110 (region 4).** Open over the atrium (built). 84.5-89.5 `haz_domeman_10`, **the man
+photographing the dome** (the Refinement session, 2026-12-13: 10AE, 10AJ; he only stood at 86.6 m before): facing the dome he
+leans back with his camera up and shuffles backwards, forward along the gallery, 0.4 m/s; at the end he takes the picture (a
+click, no flash), lowers the camera, walks back and begins again. Run into, 10f; a hop clears him; he never backs into her
+standing (he stops a step short and takes his picture there), nor walks into her; her dash: he nearly topples; a tangerine
+thrown at him bounces up off him, he drops the camera to his belt, catches it and eats it, one on the floor he does not
+notice; a load near, his back to her (`src/world/domeman.js`). 97.1 and 101.4, the gallery's last two columns: `amb_hidegirl_10`,
+**the girl at hide-and-seek** (the Refinement session, 2026-12-13: 10AL, 10AO): behind a column, her braid with its red bow out,
+now and then a peek; once Bumbusik is past with her back to her she tiptoes along behind her to the other column; stopped, she
+crouches; turned round to, a finger to her lips (the shush); her dash: a start, and to the nearer column; a tangerine going by:
+she looks after it. Never in her way, never a hit (`HIDERS`, `src/world/hidegirl.js`).
 
 **The midships hallway 110-194 (region 6), "the hallway from the hatch".**
 
@@ -801,8 +817,8 @@ view: from it, `bb_glimpse_balcony` on the next balcony's rail aft, beside a gul
 | 240 | `haz_cart_10_240` | A standing cart | Hop | |
 | 241.05 | `towelcart_10` | **The linen cart** at the corridor's end (row S, the Refinement session, 2026-12-13: 10T to 10W), washed as the corridor's props; the corridor's own washed cart by the last door gone | E: her back to us, she folds a towel animal (what she does cannot be seen), turns round with it, carries it to the last cabin's door (239.6 m), a knock, a hand takes it in, a heart, and a tangerine tossed back to her out of the gap (counted as found, `save.given`); one animal until her next respawn (or a reload), the cart without its pulse meanwhile; elephant, bear, swan, turtle, dragon, anteater, alligator, and round again; **a secret since 2026-12-13** (`sec_towelart`, its chime with the first heart); nothing with a load or Bumbot in her arms | `TOWELCARTS`, `src/world/towelart.js` |
 
-**Deck 10's balconies (outside).** `gust_balc`; `gull_10` at 150, 190, 230; `haz_line_10` at 125,
-245; ~~`bb_glimpse_balcony` at 160~~ (as planned; built on deck 9's rail, above) (Bumbot swiping at a gull on the rail: `batting`, the gull flaps
+**Deck 10's balconies (outside).** `gust_balc`; `gull_10` at 85.6 (10AQ), 150, 190, 230; `haz_line_10` at 99.4 (10AR, a
+family's beach laundry; both part 11's row 79, the Refinement session, 2026-12-13), 125, 224; ~~`bb_glimpse_balcony` at 160~~ (as planned; built on deck 9's rail, above) (Bumbot swiping at a gull on the rail: `batting`, the gull flaps
 off; `glimpse(region 4, once)`, seen from deck 9's balcony cabin); the ajar door at 215;
 `npc_balcony_guest` at 235 on his balcony (`static`, waves, a bubble with a door within 4 m, until
 let in). **The first balcony of the row (62.9 m, its forward end; §7f P3):** `keep_sleepmask` at 64.42, his sleep

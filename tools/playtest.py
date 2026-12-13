@@ -6249,6 +6249,350 @@ def scenario_region4__guest(b):
     return ok
 
 
+def scenario_region4__dome(b):
+    """Deck 10's man photographing the dome (10AE, the Refinement session, 2026-12-13; src/world/domeman.js): he shuffles
+    backwards from 89.5 to 84.5 m with his camera up, takes the picture, lowers the camera, walks back, and begins again; he
+    never backs into her standing, nor walks into her; run into he bounces her (10f) and stands until she is gone; a hop
+    clears him from both sides, coming and going; her dash: through him, he nearly topples; a tangerine he eats."""
+    S = "window.__ship"
+    K = mover("haz_domeman_10")
+    D10 = floor_y(10)
+    X0, X1 = exact_x(84.5), exact_x(89.5)
+    st = lambda: b.eval(f"{K}.state()")
+    b.open("?reset&play&at=dome10", start=None)
+    wait(0.6)
+    k = st()
+    ok = check(k and k["stage"] == "shuffle" and k["blocking"] and k["visible"], "the man in his gallery, shuffling backwards, in her way", k)
+    ok &= check(b.eval(f"!{S}.world.people.byId.amb_domeman"), "the one who only stood there is gone")
+    # A whole round, she out of his way.
+    b.eval(f"{S}.player.setFlipX(true)")
+    seen, xs, end = [], [], now() + 40
+    while now() < end and seen.count("shuffle") < 2 + (seen[:1] == ["shuffle"]):
+        wait(1 / 20)
+        k = st()
+        xs.append(k["x"])
+        if not seen or seen[-1] != k["stage"]:
+            seen.append(k["stage"])
+    ok &= check(seen[:6] == ["shuffle", "aim", "lower", "walk", "raise", "shuffle"], "his round: backwards, the picture, the camera down, back, up again", seen)
+    ok &= check(min(xs) >= X0 - 0.5 and max(xs) <= X1 + 0.5 and min(xs) < X0 + 1 and max(xs) > X1 - 1, "over 84.5 to 89.5 m, not past", (min(xs) - X0, max(xs) - X1))
+
+    def at_stage(name, lo=X0 + 60, hi=X1 - 60):
+        return wait_js(b, f"(k => k.stage === '{name}' && k.x > {lo} && k.x < {hi})({K}.state())", 40)
+
+    # She stands behind him: he stops short, takes his picture there, and walks back.
+    at_stage("shuffle")
+    b.teleport(round(st()["x"] - 100), D10)
+    b.eval(f"{S}.lastMishap = null")
+    stopped = wait_js(b, f"{K}.state().stage === 'aim'", 8)
+    gap = st()["x"] - her(b)["x"]
+    ok &= check(stopped and 38 <= gap <= 47 and not b.eval(f"{S}.lastMishap"), "he never backs into her standing: he stops short and takes his picture", gap)
+    ok &= check(wait_js(b, f"{K}.state().stage === 'walk'", 5), "then walks back", st())
+    # And ahead of him, walking back: he stops and raises the camera.
+    at_stage("walk")
+    b.teleport(round(st()["x"] + 80), D10)
+    ok &= check(wait_js(b, f"{K}.state().stage === 'raise'", 5) and st()["x"] < her(b)["x"] - 30 and not b.eval(f"{S}.lastMishap"),
+                "nor walks into her: he raises the camera where he is", (st(), her(b)["x"]))
+    # Run into from each side: the bounce, and he stands until she is gone.
+    for side, key in ((1, "left"), (-1, "right")):
+        b.wait_for(f"{S}.mode === 'play'", timeout=12)
+        at_stage("shuffle")
+        b.teleport(round(st()["x"] + side * 75), D10)
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+        b.key(key, True)
+        hit = wait_js(b, f"!!{S}.lastMishap", 3)
+        b.key(key, False)
+        x = st()["x"]
+        wait(0.6)
+        ok &= check(hit and b.eval(f"{S}.lastMishap?.id") == "10f" and st()["struck"] and abs(st()["x"] - x) < 0.5,
+                    f"run into from {'the front' if side > 0 else 'behind'}: the bounce (10f), he stands still", (b.eval(f"{S}.lastMishap"), st()))
+        # (Back at her checkpoint she is far off, and he stands still as everyone far off does: on as she comes again.)
+        b.wait_for(f"{S}.mode === 'play' && !{S}.respawning", timeout=12)
+        b.teleport(round(exact_x(94.6)), D10)
+        ok &= check(wait_js(b, f"!{K}.state().struck", 2), "and on once she is gone", st())
+    # A hop over him from each side, while he shuffles and while he walks.
+    for stage in ("shuffle", "walk"):
+        for side, key in ((1, "left"), (-1, "right")):
+            b.wait_for(f"{S}.mode === 'play'", timeout=12)
+            at_stage(stage)
+            b.teleport(round(st()["x"] + side * 110), D10)
+            b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0")
+            b.key(key, True)
+            wait_js(b, f"Math.abs({S}.player.x - {K}.state().x) < 62", 3)
+            b.key("space", True)
+            wait(0.4)
+            b.key("space", False)
+            over = wait_js(b, f"({S}.player.x - {K}.state().x) * {side} < -30", 2)
+            b.key(key, False)
+            ok &= check(over and not b.eval(f"{S}.lastMishap"), f"a hop over him, he {stage}ing, from {'the front' if side > 0 else 'behind'}", b.eval(f"{S}.lastMishap"))
+    # Her dash through him: he nearly topples, then on as he was.
+    b.eval(f"{S}.save.verbs.push('dash')")
+    for stage in ("shuffle", "walk"):
+        b.wait_for(f"{S}.mode === 'play'", timeout=12)
+        at_stage(stage)
+        b.eval(f"{S}.save.tangerines = 5; {S}.lastMishap = null; {S}.safeUntil = 0")
+        b.teleport(round(st()["x"] + 120), D10)
+        b.key("left", True)
+        wait_js(b, f"{S}.player.x - {K}.state().x < 66", 3)
+        b.tap("d")
+        toppled = wait_js(b, f"{K}.state().stage === 'topple'", 1.5)
+        free = not st()["blocking"]
+        past = wait_js(b, f"{S}.player.x < {K}.state().x - 30", 2)
+        b.key("left", False)
+        ok &= check(toppled and free and past and not b.eval(f"{S}.lastMishap"), f"her dash through him, he {stage}ing: he nearly topples", (toppled, free, past, st()))
+        ok &= check(wait_js(b, f"{K}.state().stage === '{stage}'", 4), "and on as he was", st())
+    # A tangerine thrown at him from either side: it bounces up off him, he drops the camera and catches it, eats it, the camera
+    # up again. (The user, 2026-12-13: not up into his hand from the floor.)
+    for side in (1, -1):
+        b.wait_for(f"{S}.mode === 'play'", timeout=12)
+        at_stage("shuffle", lo=X0 + 100)
+        b.teleport(round(st()["x"] + side * 60), D10)
+        b.eval(f"{S}.save.tangerines = 3; {S}.lastMishap = null; {S}.player.setFlipX({str(side > 0).lower()})")
+        b.tap("f")
+        where = "the front" if side > 0 else "behind"
+        ok &= check(wait_js(b, f"{K}.state().stage === 'take'", 3) and not st()["blocking"], f"a tangerine thrown at him from {where}: it bounces off him, the camera down", st())
+        ys, end = [], now() + 1.5
+        while now() < end and not st()["eating"]:
+            ys.append(D10 - b.eval(f"{K}.fruit?.img.y ?? {D10}"))
+            wait(1 / 60)
+        ok &= check(st()["eating"] and max(ys) > 45, "up in an arc and into his hand: he eats it", (round(max(ys)), st()))
+        ok &= check(wait_js(b, f"{K}.state().stage === 'shuffle' && {K}.state().blocking", 12), "then the camera up again, and on backwards", st())
+    # One lying at his feet he does not notice.
+    at_stage("walk")
+    b.teleport(round(X1 + 130), D10)
+    b.eval(f"{S}.loose.make({{ x: {round(X1 - 70)}, y: {D10 - 6}, route: 'inside' }}, true)")
+    n = b.eval(f"{S}.loose.all.length")
+    ok &= check(not wait_js(b, f"{K}.state().stage === 'take'", 6) and b.eval(f"{S}.loose.all.length") == n, "one on the floor he walks past", (n, st()))
+    return ok
+
+
+def scenario_region9__cap(b):
+    """Deck 10's officer who tosses his cap (10AT, the Refinement session, 2026-12-13; src/world/capofficer.js), 54 to 70 m: he strolls,
+    stops, takes the cap off and tosses it: once he catches it on his head, the next time he drops it, by turns, whatever she does; it
+    rolls off ahead of him on its side: her trip (25a), he stands until she is gone, then picks it up; one hop clears the cap and
+    him, from either side; run into he bounces her (10f), he never walks into her standing; her dash: he salutes; a tangerine he
+    catches in the cap and eats, from either side; on the rolling cap it stops it, on him after the cap it only bounces; a load: his back."""
+    S = "window.__ship"
+    K = mover("haz_capofficer_10")
+    D10 = floor_y(10)
+    X0, X1, MID = exact_x(54), exact_x(70), exact_x(62)
+    st = lambda: b.eval(f"{K}.state()")
+
+    def put(dx, stage="stroll", way=1, walk=9e9, throws=0, face=None):
+        """He at 62 m facing `way`, she `dx` px from him; he strolls `walk` ms; `throws` so far (1: the next he drops)."""
+        b.wait_for(f"{S}.mode === 'play' && !{S}.respawning", timeout=15)
+        b.eval(f"(k => {{ const p = k.people[0]; k.cap = null; k.struck = 0; k.through = false; k.criedUntil = 0; k.throws = {throws};"
+               f" p.x = {MID}; p.dir = {way}; k.go('{stage}', {S}.time.now); k.walkFor = {walk}; }})({K})")
+        b.eval(f"{S}.loose.all.slice().forEach(t => {S}.loose.remove(t))")
+        b.teleport(round(MID + dx), D10)
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; {S}.player.setFlipX({str((dx if face is None else face) > 0).lower()})")
+
+    def rolling(way=1):
+        """The cap just off him and rolling, she well out of its way."""
+        put(360 * way, stage="ready", way=way, throws=1)
+        return wait_js(b, f"{K}.state().cap?.state === 'roll'", 3)
+
+    # (`stay`: a bump puts her back on the spot, as the user played it; at her lamp, far off, he stands still.)
+    b.open("?reset&play&stay&at=officers10&cards=all", start=None)
+    wait(0.5)
+    k = st()
+    ok = check(k and k["stage"] in ("stroll", "stop", "off", "ready", "toss", "on") and k["visible"] and k["blocking"], "the officer on his round, in her way", k)
+    ok &= check(b.eval(f"!{S}.world.people.byId.amb_officer_10"), "the one who was only background is gone")
+    # His throws, whatever she does: caught, dropped, caught, dropped (the user, 2026-12-13: "I watched him and watched him and watched
+    # him, he never dropped it again"; "I also followed him, jumped around him"; "Make him drop it every second time").
+    for what in ("standing by him", "following him and jumping round him"):
+        put(-70)
+        b.eval(f"{K}.walkFor = 1000")
+        turns, was, xs, key, end = [], None, [], None, now() + 100
+        while now() < end and len(turns) < 4:
+            k, h = st(), her(b)
+            if k["stage"] != was and k["stage"] in ("toss", "miss"):
+                turns.append(k["stage"])
+            was = k["stage"]
+            xs.append(k["x"])
+            if what != "standing by him":
+                dx = h["x"] - k["x"]
+                want = None if h["mode"] != "play" else "left" if dx > 80 else "right" if dx < -80 else key or "left"
+                if want != key:
+                    if key:
+                        b.key(key, False)
+                    if want:
+                        b.key(want, True)
+                    key = want
+                if h["mode"] == "play" and h["down"] and 34 < abs(dx) < 60:
+                    b.key("space", True)
+                    wait(0.3)
+                    b.key("space", False)
+            wait(0.05)
+        if key:
+            b.key(key, False)
+        ok &= check(turns == ["toss", "miss"] * 2, f"she {what}: he catches it, drops it, catches it, drops it", turns)
+        ok &= check(min(xs) >= X0 - 0.5 and max(xs) <= X1 + 0.5, "on 54 to 70 m, not past", (min(xs) - X0, max(xs) - X1))
+    # He drops it, she running at him: over it she goes.
+    put(430, stage="stop", throws=1)
+    b.key("left", True)
+    wait_js(b, f"{K}.state().cap?.state === 'roll'", 2)
+    gap = her(b)["x"] - st()["cap"]["x"]
+    hit = wait_js(b, f"!!{S}.lastMishap", 3)
+    b.key("left", False)
+    ok &= check(gap > 60 and hit and b.eval(f"{S}.lastMishap?.id") == "25a", "the cap rolls at her, with time for a hop: run into, she trips over it (25a)", (round(gap), b.eval(f"{S}.lastMishap")))
+    x = st()["x"]
+    wait(0.8)
+    ok &= check(st()["struck"] and abs(st()["x"] - x) < 0.5 and st()["cap"]["state"] == "lying", "the cap stops there, he stands", st())
+    b.shot("region9-cap")
+    b.wait_for(f"{S}.mode === 'play' && !{S}.respawning", timeout=15)
+    b.teleport(round(MID + 300), D10)
+    ok &= check(wait_js(b, f"{K}.state().stage === 'pickup'", 4) and wait_js(b, f"{K}.state().stage === 'stroll' && !{K}.state().cap", 6), "she gone, he picks it up and walks on", st())
+    # One hop over the cap and him, from either side.
+    for side, key in ((1, "left"), (-1, "right")):
+        put(side * 430, stage="stop", way=side, throws=1)
+        b.key(key, True)
+        wait_js(b, f"{K}.state().cap && ({S}.player.x - {K}.state().cap.x) * {side} <= 60", 6)
+        b.key("space", True)
+        wait(0.4)
+        b.key("space", False)
+        over = wait_js(b, f"({S}.player.x - {K}.state().x) * {side} < -40", 3)
+        b.key(key, False)
+        ok &= check(over and not b.eval(f"{S}.lastMishap"), f"a hop over the cap and him from {'aft' if side > 0 else 'forward'}", b.eval(f"{S}.lastMishap"))
+        ok &= check(wait_js(b, f"{K}.state().stage === 'pickup'", 5), "and he has his cap again", st())
+    # Run into, and she standing in his way.
+    put(80)
+    b.key("left", True)
+    hit = wait_js(b, f"!!{S}.lastMishap", 3)
+    b.key("left", False)
+    ok &= check(hit and b.eval(f"{S}.lastMishap?.id") == "10f" and st()["struck"], "run into, he bounces her (10f)", b.eval(f"{S}.lastMishap"))
+    put(90)
+    ok &= check(wait_js(b, f"{K}.state().dir === -1", 3) and MID + 90 - st()["x"] > 36 and not b.eval(f"{S}.lastMishap"), "she standing in his way: he turns back", st())
+    # Her dash.
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 5")
+    put(130)
+    b.key("left", True)
+    wait_js(b, f"{S}.player.x - {K}.state().x < 70", 3)
+    b.tap("d")
+    salutes = wait_js(b, f"{K}.state().stage === 'salute'", 1.5)
+    free = not st()["blocking"]
+    past = wait_js(b, f"{S}.player.x < {K}.state().x - 30", 2)
+    b.key("left", False)
+    ok &= check(salutes and free and past and not b.eval(f"{S}.lastMishap"), "her dash through him: he salutes", (salutes, free, past, st()))
+    ok &= check(wait_js(b, f"{K}.state().stage === 'stroll' && {K}.state().blocking", 4), "and on with his round", st())
+    # A tangerine caught in his cap and eaten, from either side.
+    for dx in (75, -75):
+        put(dx)
+        b.tap("f")
+        took = wait_js(b, f"{K}.state().stage === 'take'", 2)
+        k = st()
+        ok &= check(took and not k["blocking"] and k["dir"] == (1 if dx > 0 else -1), f"a tangerine from {'ahead' if dx > 0 else 'behind'}: turned to it, his cap off to catch it", k)
+        ok &= check(wait_js(b, f"{K}.state().eating", 4) and wait_js(b, f"{K}.state().stage === 'stroll' && {K}.state().blocking", 9), "he eats it, and on", st())
+    # While the cap is off him: on the cap it stops it, on him it only bounces; it is hers again each time.
+    ok &= check(rolling(), "the cap rolling, she stopped", st())
+    b.eval(f"(k => {{ const t = {S}.loose.throw(k.cap.x + 34, {D10} - 14, -160, -20); }})({K})")
+    left = js(b, f"{K}.cap.far * (1 - {K}.roll({K}.cap.t))")
+    ok &= check(wait_js(b, f"{K}.state().cap?.state === 'tip'", 0.5) and left > 30 and b.eval(f"{S}.loose.all.length") == 1, "a tangerine on the rolling cap stops it there, and bounces off", (left, st()))
+    ok &= check(rolling(), "rolling again", st())
+    wait_js(b, f"{K}.state().x > {MID} + 20", 2)
+    b.eval(f"(k => {{ {S}.loose.throw(k.people[0].x - 40, {D10} - 24, 260, -20); }})({K})")
+    ok &= check(wait_js(b, f"({S}.loose.all[0]?.img.body.velocity.x ?? 0) < -20", 1) and st()["stage"] == "chase", "one on him, after his cap: it bounces back off him, he runs on", st())
+    ok &= check(wait_js(b, f"{K}.state().stage === 'stroll'", 7) and b.eval(f"{S}.loose.all.length") == 1, "and it is left for her", b.eval(f"{S}.loose.all.length"))
+    # She between him and his cap, standing: he waits a moment, then goes round her, and no bump.
+    ok &= check(rolling(), "rolling once more", st())
+    wait_js(b, f"{K}.state().cap.x > {K}.state().x + 60", 2)
+    b.teleport(round(st()["x"] + 38), D10)
+    b.eval(f"{S}.lastMishap = null")
+    x = her(b)["x"]
+    ok &= check(wait_js(b, f"{K}.state().stage === 'pickup'", 6) and abs(her(b)["x"] - x) < 1 and not b.eval(f"{S}.lastMishap"), "she standing between him and his cap: he waits, then round her to it", (st(), her(b)["x"] - x))
+    # A load near him: his back, out of her way.
+    put(160)
+    b.eval(f"window.__ship.world.carryBox.take('tea')")
+    b.key("left", True)
+    ok &= check(wait_js(b, f"{K}.state().stage === 'back' && !{K}.state().blocking", 3), "with a load he turns his back and lets her by, no cap", st())
+    ok &= check(wait_js(b, f"{S}.player.x < {K}.state().x - 30", 4) and b.eval(f"!!window.__ship.world.carry") and not b.eval(f"{S}.lastMishap"), "and she is past with it")
+    b.key("left", False)
+    return ok
+
+
+def scenario_region4__hide(b):
+    """Deck 10's girl at hide-and-seek (10AL, the Refinement session, 2026-12-13; src/world/hidegirl.js), behind the atrium
+    gallery's last two columns: her braid out, a peek; Bumbusik past her column, she tiptoes along behind her; stopped, she
+    crouches; turned round to, a finger to her lips (the shush); at the other column in behind it; and back the same way.
+    Her dash: a start, and to the nearer column. A tangerine going by: she looks, it rolls on. Never a hit, never held."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    K = mover("amb_hidegirl_10")
+    D10 = floor_y(10)
+    st = lambda: b.eval(f"{K}.state()")
+    b.open("?reset&play&at=hide10", start=None)
+    wait(0.5)
+    L, R = b.eval(f"{K}.def.cols")
+    k = st()
+    ok = check(k["visible"] and k["stage"] in ("hide", "peek") and k["at"] == 0 and k["face"] == 1, "behind the forward column, her face away from her", k)
+    ok &= check(b.eval(f"{S}.DEPTH.decor") < k["depth"] < b.eval(f"{S}.DEPTH.decor") + 0.02, "behind the columns, in front of the wall", k["depth"])
+    ok &= check(wait_js(b, f"{K}.state().stage === 'peek' && {K}.state().x < {L} - 14", 6), "she peeks round it on Bumbusik's side", st())
+    ok &= check(wait_js(b, f"{K}.state().stage === 'hide' && Math.abs({K}.state().x - {L - 10}) < 1", 5), "and back in, her braid out", st())
+    # Past her column: along behind her.
+    b.key("right", True)
+    out = wait_js(b, f"{K}.state().stage === 'follow'", 4)
+    ok &= check(out and her(b)["x"] > L + 30, "Bumbusik past the column: she slips out after her", (st(), her(b)["x"]))
+    wait_js(b, f"{S}.player.x > {L + 105}", 3)
+    b.key("right", False)
+    wait(0.9)
+    ok &= check(st()["stage"] == "follow" and abs(her(b)["x"] - st()["x"] - 30) < 4, "Bumbusik stopped: she stops 30 px behind her, crouched", (st(), her(b)["x"]))
+    # Turned round: a finger to her lips, the shush.
+    b.tap("left", 0.05)
+    wait(0.3)
+    ok &= check(st()["stage"] == "hush", "Bumbusik turned round to her: a finger to her lips", st())
+    x = st()["x"]
+    wait(0.8)
+    ok &= check(st()["stage"] == "hush" and st()["x"] == x, "she stands still", st())
+    # Back through her: she keeps behind her, the other way, in behind the forward column.
+    b.key("left", True)
+    back = wait_js(b, f"{K}.state().stage === 'follow' && {K}.state().face === -1", 4)
+    wait_js(b, f"{S}.player.x < {L - 60}", 4)
+    b.key("left", False)
+    ok &= check(back and not b.eval(f"{S}.lastMishap"), "Bumbusik back through her: behind her the other way, nobody hit", st())
+    ok &= check(wait_js(b, f"{K}.state().stage !== 'follow' && {K}.state().at === 0 && Math.abs({K}.state().x - {L}) < 18", 4), "and in behind the forward column", st())
+    def comes(x):
+        """Bumbusik to x, forward of the forward column, from out of the picture: the girl is at that column then."""
+        b.teleport(L - 420, D10)
+        wait(0.4)
+        b.teleport(x, D10)
+        b.eval(f"{S}.lastMishap = null")
+        wait(0.1)
+
+    # All the way to the aft column.
+    b.key("right", True)
+    wait_js(b, f"{S}.player.x > {R - 4}", 6)
+    b.key("right", False)
+    ok &= check(wait_js(b, f"{K}.state().stage === 'hide' && {K}.state().at === 1", 4), "with her to the aft column, in behind it", st())
+    ok &= check(abs(st()["x"] - R) < 12, "hidden there", (st()["x"], R))
+    # Her dash, the girl in the open behind her: a start, and to the nearer column.
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 5")
+    comes(L - 90)
+    b.key("right", True)
+    wait_js(b, f"{K}.state().stage === 'follow' && {K}.state().x > {L + 6}", 4)
+    b.tap("d")
+    b.key("right", False)
+    ok &= check(wait_js(b, f"{K}.state().stage === 'start'", 1), "her dash: a start", st())
+    ok &= check(wait_js(b, f"{K}.state().stage === 'scurry'", 2), "and she scurries", st())
+    ok &= check(wait_js(b, f"['hide', 'peek'].includes({K}.state().stage)", 3), "to a column", st())
+    # Hidden, a dash past her only ducks her in.
+    comes(L - 110)
+    wait_js(b, f"{K}.state().stage === 'peek'", 8)
+    b.key("right", True)
+    b.tap("d")
+    wait(0.35)
+    b.key("right", False)
+    ok &= check(st()["stage"] in ("hide", "peek") and st()["at"] == 0 and st()["x"] > L - 12, "hidden, her dash past only ducks her in", st())
+    # A tangerine rolling by: she looks after it, and it rolls on.
+    comes(L - 95)
+    wait(0.3)
+    b.eval(f"{S}.save.tangerines = 3; {S}.player.setFlipX(false)")
+    n = b.eval(f"{S}.loose.all.length")
+    b.tap("f")
+    ok &= check(wait_js(b, f"{K}.state().stage === 'look'", 3), "a tangerine going by: she looks down after it", st())
+    ok &= check(wait_js(b, f"{K}.state().stage === 'hide'", 5) and b.eval(f"{S}.loose.all.length") == n + 1, "it rolls on, hers to pick up", (st(), b.eval(f"{S}.loose.all.length")))
+    ok &= check(not b.eval(f"{S}.lastMishap"), "and nothing of it ever touched her", b.eval(f"{S}.lastMishap"))
+    return ok
+
+
 def scenario_region4__sheet(b):
     """Deck 10's bedmaker shaking out a sheet in her doorway (10F, the Refinement session, 2026-12-12; src/world/bedsheet.js):
     the cabin behind her gone, its door open; under the sheet as it starts to fall she is caught (43): the drape, the ghost
@@ -8749,6 +9093,61 @@ def scenario_region7__cards(b):
     return ok
 
 
+def scenario_region7__beach(b):
+    """Deck 10's row 79 (part 11, 10AQ and 10AR, the user, 2026-12-13), walked forward as their links have it: the washing
+    line at 99.4 m with a family's beach laundry, waded at half her speed on the floor, no partition where it stands; on
+    round the five partitions after it; and the gull on the rail at 85.6 m, lingered by: it dives onto her (20)."""
+    S = "window.__ship"
+    D10 = floor_y(10)
+    LINE = f"{S}.world.movers.find(m => m.def?.id === 'haz_line_10c')"
+    GULL = f"{S}.world.movers.find(m => m.def?.id === 'gull_10_4')"
+    # (A partition ahead of her, forward: one just rounded, at her back, still answers `partitionAt`.)
+    AHEAD = (f"{S}.mode === 'play' && !!{S}.partitionAt() && {S}.world.data.outside.partitions"
+             f".some(q => q.y === {D10} && q.x < {S}.player.x && q.x > {S}.player.x - 20)")
+    b.open("?reset&play&at=line10&cards=all")
+    wait(0.3)
+    d = js(b, f"{LINE}.def")
+    ok = check(d and d["y"] == D10 and abs((d["x"] - 480) / 48 - 99.4) < 0.2, "a washing line on deck 10 at 99.4 m", d)
+    ok &= check(js(b, f"{LINE}.clothes.texture.key") == "balcony-washing-7", "its laundry is its own: the beach day's")
+    b.key("left", True)
+    hold_until(b, [], lambda s: js(b, f"{S}.wading"), 3)
+    wait(0.2)
+    v = js(b, f"[{S}.player.body.velocity.x, {S}.player.y]")
+    b.shot("region7-beach")
+    ok &= check(-100 < v[0] < -40 and abs(v[1] - D10) < 2, "in its washing she wades on the floor at half her speed", v)
+    # On forward, a press of Space at each partition, to the balcony aft of the gull's.
+    rounds, t0 = 0, now()
+    while b.state()["x"] > 4760 and now() - t0 < 20:
+        if js(b, AHEAD):
+            b.tap("space")
+            rounds += 1
+            wait(0.3)
+        wait(0.05)
+    b.key("left", False)
+    ok &= check(b.state()["x"] <= 4760 and rounds == 4, "on forward round four partitions to the balcony aft of the gull's", (b.state()["x"], rounds))
+    # The gull, from its own link: round the partitions aft of it, and she lingers.
+    b.open("?reset&play&at=gull10&cards=all")
+    wait(0.3)
+    g = js(b, f"{GULL}.def")
+    ok &= check(g and abs((g["x"] - 480) / 48 - 85.6) < 0.2 and g["floor"] == D10, "a gull on deck 10's rail at 85.6 m", g)
+    b.key("left", True)
+    t0 = now()
+    while b.state()["x"] > 4590 and now() - t0 < 8:
+        if js(b, AHEAD):
+            b.tap("space")
+            wait(0.3)
+        wait(0.05)
+    b.key("left", False)
+    states, t0, hit = set(), now(), False
+    while now() - t0 < 6 and not hit:
+        states.add(b.eval(f"{GULL}.state"))
+        hit = b.state()["mode"] == "scripted" and "Shoo" in alert(b)
+        wait(0.05)
+    b.shot("region7-gull10")
+    ok &= check(hit and "dive" in states, "she lingers by it: it dives onto her (20)", (sorted(states), alert(b), b.state()["x"]))
+    return ok
+
+
 def scenario_region8(b):
     """Region 8 (docs/build-plan.md, step 8): the climb from the Great Outdoors onto deck 12's aft
     terrace, Los Lobos' pinata, Teppanyaki's flares, the old lady on her sunbed and her mojito, the
@@ -9427,7 +9826,7 @@ def scenario_region9(b):
     # Deck 10: the officers' corridor behind its gold door, an officer walking it, the bridge.
     go(b, 10, 78)
     ok &= check(use_door(b, 10, 74, 1), "the Officer's card opens the officers' corridor on deck 10")
-    ok &= check(person(b, "amb_officer_10")["on"], "an officer walks it", person(b, "amb_officer_10"))
+    ok &= check(b.eval("window.__ship.world.movers.some(m => m.def?.id === 'haz_capofficer_10' && m.people[0].on)"), "an officer walks it")
     ok &= check(not b.eval("window.__ship.checkpoints.some(c => c.id === 'cp_officer')"), "(the officers' corridor has no checkpoint since plan-the-rest §7e)")
     # (Near-catch 6 as remade, 2026-11-25: src/world/bridge.js; its own checks are the case `region9.bridge`.)
     Q = f"{W}.story.bridge"

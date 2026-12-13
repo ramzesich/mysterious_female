@@ -16,7 +16,9 @@ def ochre(p):
 
 LINE = 18                       # the line's row: kept as the approved picture has it next to the poles
 base = Image.open(HERE / "washing-1.png").convert("RGBA").load()
-for i in range(1, 7):
+# (v8, deck 10's at 99.4 m, 2026-12-13: the generator left the line itself out; its own grey goes back all along its row, behind
+# whatever hangs there. v7's towel came see-through: not used.)
+for i in (1, 2, 3, 4, 5, 6, 8):
     im = Image.open(HERE / f"washing-v{i}.png").convert("RGBA")
     px = im.load()
     n = 0
@@ -28,5 +30,9 @@ for i in range(1, 7):
                 n += 1
     for x in INSIDE:
         px[x, LINE] = base[x, LINE]
+    if i == 8:
+        for x in range(12, 98):
+            if px[x, LINE][3] == 0:
+                px[x, LINE] = base[12, LINE]
     im.save(HERE / f"washing-v{i}-clean.png")
     print(i, "cleared", n)

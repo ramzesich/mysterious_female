@@ -641,7 +641,7 @@ PEOPLE = {
                       bubble=("camera", None, "flag:photo", 3)),
     "npc_groom": dict(at=(9, 135.75), who="groom", face=-1, idle="wait", until="flag:photo", dy=-2),
     # (The man with the deck plan who stood at 104.7 m is gone: the golfer, `haz_golfer_9`, has the lobby; the user, 2026-12-12.)
-    "amb_domeman": dict(at=(10, 86.6), who="domeman", face=1, idle="idle", layer="back"),
+    # (The man photographing the dome who stood at 86.6 m is an obstacle now: `haz_domeman_10`; the user, 2026-12-13.)
     "riv_laundry": dict(at=("laundry", 124), who="rival_towel", face=1, after="region:4", until="region:6"),
     # Region 5 (deck 8 forward, "calm, hers"): the birthday girl at the door with the balloons.
     # (Half her corridor's wash, its 35% too strong on her: the user, 2026-12-03, "Her wash has to be tuned", as the
@@ -790,7 +790,7 @@ PEOPLE = {
     "amb_stylist": dict(at=(11, 59.2), who="stylist", face=1, idle="work", layer="back"),
     "amb_stepper_a": dict(at=(11, 67.7), who="stepper_a", face=1, idle="board", layer="back"),
     "amb_stepper_b": dict(at=(11, 69.3), who="stepper_b", face=1, idle="board", layer="back"),
-    "amb_officer_10": dict(at=(10, 60), who="officer_10", face=1, walk=(50, 70, 1.0), end_ms=1500, layer="back"),
+    # (Deck 10's officer is an obstacle now, 10AT: `haz_capofficer_10`; the user, 2026-12-13.)
     # (Deck 9's officer on her round, 54 to 70 m, is a line of her own since part 11's deck 9, item 7: `haz_officer_9`.)
     # (Splash Academy's counsellor taken out with its toddlers, 2026-11-27, the user.)
     # (On the bridge the security officer is the scene's own, in clips made there: frozen mid-creep behind Bumbot until
@@ -1313,6 +1313,10 @@ SOFAS = {"blk_sofa": dict(deck=10, at=103.33, block="sofa")}
 # she folds towel animals, and the last cabin's door, the corridor's own, where a hand takes each in. The corridor's own washed
 # cart by that door gives way to it (`clear`).
 TOWELCARTS = {"towelcart_10": dict(deck=10, at=241.05, door=239.6)}
+# Deck 10's girl at hide-and-seek (the Refinement session, the user, 2026-12-13: 10AL, 10AO; src/world/hidegirl.js): behind the
+# atrium gallery's last two columns (the third and the fourth of tools/build_atrium.py's `COLUMNS`), tiptoeing from one to the
+# other behind Bumbusik. Never in her way: no hit, nothing to hop.
+HIDERS = {"amb_hidegirl_10": dict(deck=10, who="hidegirl", cols=[2, 3])}
 # Deck 10 aft, row 66: the two brothers in swim goggles shuttling between their family's two cabins (src/world/goggles.js
 # `Shuttle`; the Refinement session, the user, 2026-12-12, 10P to 10S): the corridor's own doors at 227.6 and 231.6 m (the
 # sticker door the aft one); the armbands kid starts in the forward cabin, the snorkel kid in the aft one, and they take turns
@@ -1675,6 +1679,18 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_capekid_9": (9, 233.5, 241.5, 0.45, ["capekid"], {"browse": [[0, 384, 0.45, [100.8, 292.8]]], "look": 4000,
                                                                  "lookClip": "listen", "slide": 2.0, "dy": -1, "capekid": True, "washBy": WASH_20}),
           "haz_filmer_8": (8, 97.6, 100.4, 0, ["filmer"], {"browse": [[0, 134, 1, 0]], "bounce": True, "dy": -1, "filmer": True}),
+          # Deck 10's atrium gallery (the Refinement session, the user, 2026-12-13: 10AE, 10AJ): the man photographing the dome.
+          # At the aft end he leans back with his camera up at the dome and shuffles backwards, forward along the gallery, not
+          # looking where he goes; at the other end he takes the picture, lowers the camera, walks back and begins again. Clear
+          # of the glass door (82 m) and of the forward lift's door (91.4 m); 240 px, fifteen rounds of his shuffle (16 px) and
+          # ten of his walk (24 px). Run into, he bounces her (10f), a hop clears him; her dash: he nearly topples; a
+          # tangerine he eats. src/world/domeman.js.
+          "haz_domeman_10": (10, 84.5, 89.5, 0, ["domeman"], {"browse": [[0, 240, 1, 0]], "bounce": True, "dy": -1, "domeman": True}),
+          # Deck 10's officers' corridor (the Refinement session, the user, 2026-12-13: 10AT): the officer on his round, 54 to 70 m (cut from
+          # 50 m, so that the ride on the night watch's tray does not end in him). He strolls, stops, tosses his cap and catches it on
+          # his head; Bumbusik coming, he misses, it rolls at her on its side (her trip, `cap`), he after it, bent; a hop clears each. He
+          # bounces her (10f); her dash: he salutes; a tangerine: caught in his cap and eaten. src/world/capofficer.js.
+          "haz_capofficer_10": (10, 54, 70, 0, ["officer_10"], {"browse": [[0, 768, 1, 0]], "bounce": True, "dy": -1, "capofficer": True}),
           # Row 73, deck 9's atrium gallery (the user, 2026-12-12): OH the holiday granny on her red mobility scooter (OS), to
           # and fro over 83 to 89.5 m at 0.6 m/s (clear of the glass lifts, the forward one's door at 91.2 m), 0.8 s at each
           # end and flipped round (no turning clip); run into, she bounces her (10f), a hop clears her; OK her dash: a brake
@@ -1817,14 +1833,17 @@ TRAYS = {"haz_trays_10m": (10, 128.9, 130.7, "haz_dnd_10m", "trays_10m"),
 # Gusts along the ship's side, on the balconies: every s, for s, the tell before (s: the towels on
 # the rails and the laundry flap), px/s aft while she is in the air.
 GUSTS = dict(every=7.0, blow=1.5, tell=0.7, drift=60)
-# Gulls perched on the balconies' rails (`gull_8`...): id: (deck, m). She lingers within three
-# metres for two seconds: its shadow, then a swoop: "Swooped".
+# Gulls perched on the balconies' rails (`gull_8`...): id: (deck, m). She comes within three
+# metres: a quarter of a second and it goes up over her, a second later a swoop: "Swooped" (two seconds' lingering until
+# 2026-12-13: run past, they never moved, the user).
 PERCH = {"gull_8_1": (8, 120), "gull_8_2": (8, 166), "gull_8_3": (8, 200), "gull_8_4": (8, 240),
          "gull_9_1": (9, 130), "gull_9_2": (9, 170), "gull_9_3": (9, 210),
          # (Part 11's row 79: on the balcony 86.3 to 88.9 m, at 88.1 m; the one forward of it has a towel where a gull
          # perches. The user, 2026-12-12.)
          "gull_9_4": (9, 87.6),
-         "gull_10_1": (10, 150), "gull_10_2": (10, 190), "gull_10_3": (10, 231)}
+         "gull_10_1": (10, 150), "gull_10_2": (10, 190), "gull_10_3": (10, 231),
+         # (Part 11's row 79 on deck 10, 10AQ: on the balcony 83.8 to 86.4 m, only a towel on it, at 85.6 m. The user, 2026-12-13.)
+         "gull_10_4": (10, 85)}
 # Gulls on the boat walkway's rail (plan-the-rest §7f, 6; the user, 2026-11-26, "Yes, those two"; its gusts dropped, "No
 # gusts there"): id: m. In the gaps between the boats, which are drawn in front of her and of the rail (at the plan's 160 m
 # one hid it): between two lifeboats, and 5 m forward of the boat drill, where waiting out the boat is what it punishes.
@@ -1838,10 +1857,13 @@ WALKWAY_RAIL = 30           # px, the walkway rail's top over its floor (measure
 # deck 4's garment rail (the user, 2026-12-10). Each line its own laundry (the user, 2026-12-10), its picture
 # `assets/ship/balconies/washing[-n].png`: 1 a striped towel, a white tee, a blue swimsuit, a pink top; 2 two white bath
 # towels and grey socks; 3 a child's yellow tee, red shorts, a striped beach towel; 4 a navy swimsuit, a white blouse, a
-# green beach towel; 5 an orange beach towel and two pillowcases; 6 jeans and a pink dress. Deck 8's at 95 m is part 11's
+# green beach towel; 5 an orange beach towel and two pillowcases; 6 jeans and a pink dress; 7 a family's beach day (a child's coral
+# swimsuit and navy shorts, a straw hat, a teal and yellow towel; 10AR, the user, 2026-12-13). Deck 8's at 95 m is part 11's
 # row 79 (the forward 43.5 m of deck 8's row held nothing; its partition at 94.2 m, the nearest).
 LINES = {"haz_line_8": (8, 95, 2), "haz_line_8a": (8, 135, 1), "haz_line_8b": (8, 215, 3), "haz_line_9": (9, 195.7, 4),
-         "haz_line_10a": (10, 125.4, 5), "haz_line_10b": (10, 224.4, 6)}
+         "haz_line_10a": (10, 125.4, 5), "haz_line_10b": (10, 224.4, 6),
+         # (Part 11's row 79 on deck 10, 10AR: the partition at 99.4 m, its laundry its own. The user, 2026-12-13.)
+         "haz_line_10c": (10, 99.4, 7)}
 # Balconies with someone on them behind a "Do Not Disturb" sign (`haz_sunbather`): id: (deck, m,
 # the picture). Landing on one: "Startled". The way past is by another deck.
 # Balconies furnished by hand, not by the builder's rule (deck, m on the balcony): what stands there (atlas piece,

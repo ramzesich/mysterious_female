@@ -847,6 +847,7 @@ export const MISHAPS = {
     railgull: {},           // the gulls on the balcony rails
     funnelgull: {},         // the funnel's gulls, on the stairway
     golfball: {},
+    cap: {},                // deck 10's officer's cap, rolling at her (10AT)
     towelwar: {},           // deck 11's two ladies and their towel (item 1, VS): either of them bounces her
     waltz: {},              // deck 9's waltzing couple (item 8, RZ): she runs into them, they twirl her (SL)
     planeHead: {},          // a cadet's paper plane at her head's height: stuck in her hair (item 8, SZ)
@@ -1179,7 +1180,8 @@ export const GAGS = {
     // `sledFrom` she sleds on it the way she dived, from her slide's speed to a stop over `slideMs`, at most `reach` px
     // past the patch's end (clear of the palm's pot); a beat (`holdMs`), her checkpoint.
     sledge: { holdMs: 1300, slideMs: 500, sledFrom: 6, reach: 14 },
-    gull: { holdMs: 400 },
+    // (`balconyMs`: on a balcony, shut in between its partitions, how long she runs to and fro with it before `holdMs`.)
+    gull: { holdMs: 400, balconyMs: 2600 },
     // The sprinkler (16): from her run she slides to a stop over `slideMs`; soaked, she stands
     // `holdWetMs`, sneezes (its sound `sneezeAtMs` in), and squelches off at `walkV` px/s for `walkMs`.
     sprinkler: { holdMs: 150, slideMs: 330, holdWetMs: 250, sneezeAtMs: 450, walkV: 26, walkMs: 2300 },  // (walkMs 1300 until 2026-11-19, the user: "it cuts off a bit too soon")
@@ -1501,6 +1503,40 @@ export const BAGS = { fly: 450, rise: 14, bag: [35.5, 41], beat: 250, plan: [
 // `waitEvery` ms; while he waits there, E at his door reaches `reach` px either side of it (from where she hands it over).
 export const GUEST = { walkFps: 8, step: 2.7, watchFps: 10, glanceFps: 10, takeFps: 10, turnMs: 300, notice: 240, stand: 30, grip: 4,
     back: 4, backMs: 160, holdMs: 600, load: 62, turnedMs: 1600, waitEvery: 3400, reach: 40, inMs: 500 };
+// Deck 10's man photographing the dome (the user, 2026-12-13, 10AE; src/world/domeman.js): his shuffle backwards and his walk
+// back, frames a second and px a frame (by their planted foot); the camera lowered, raised; his near-topple at her dash; how
+// long he holds still before the click and after it, ms; how near her standing in his way stops him, px behind him (his
+// backpack reaches 20) and ahead of him; a load this near turns his back, at least that long, ms; the middle of him she meets,
+// px forward of his feet's (the backpack), how near it, and how high over the floor her feet clear him; his wash with a tangerine,
+// the eaters' part of the place's (src/highlight.js's EATING_WASH).
+export const DOMEMAN = { shuffleFps: 10, shuffle: 2, walkFps: 10, walk: 3, lowerFps: 10, toppleFps: 11, offerFps: 14, aimMs: 600, shotMs: 700,
+    behind: 46, ahead: 40, load: 62, turnedMs: 1600, middle: 4, reach: 9, over: 42, fedWash: 0.6,
+    // (A thrown tangerine's bounce off him into his hand: its time in the air, ms, from in front and from behind him (over his hat),
+    // its weight, px/s2; under `catchLow` px over the floor he does not notice it.)
+    catchMs: 430, overMs: 620, weight: 900, catchLow: 8 };
+// Deck 10's officer who tosses his cap (the user, 2026-12-13, 10AT; src/world/capofficer.js): where on his round he starts (`startAt`), his
+// stroll (px/s, px a frame by his planted foot, ms between tosses, `room` px from an end he does not toss), his stops and frames, ms;
+// every second toss he drops. **The cap:** it rolls `rolls` px from his
+// hands, `evenS` s at one speed, then slowing over `slowS`; its fall and its bounce; its rim's radius; its half width and
+// height for her (a hop's); slower than `harmless` px/s it trips no one; tipping over, s a picture; how far past his round it may go (`past`).
+// **The chase:** px/s, px a frame, how long he gapes first, `pickAt` px behind the cap he bends for it; bent, what she meets of him is
+// lower (`bentOver`) and ahead of his feet. **The tangerine:** he sees one this near (`sees`, px), its time into the cap, ms; the cap's mouth from his
+// middle and his feet (`bowl`); where he holds it as he takes it out (`held`, by the frame); off him it bounces at `offV` px/s.
+export const CAPOFFICER = { startAt: 0.35, walk: 48, walkPx: 4.2, strollMs: [1800, 3600], room: 24, stopMs: 300, frameMs: 80, readyMs: 160, onMs: 600,
+    rolls: 140, evenS: 1, slowS: 0.75, fallS: 0.14, bounceS: 0.2, bounce: 7, r: 7.5, capHalf: 5, capHop: 15, harmless: 25,
+    tipS: 0.08, past: 150, chase: 112, chasePx: 8.4, startleMs: 520, pickAt: 24, waitMs: 900, pickMs: 95, saluteMs: 1000,
+    reach: 8, over: 42, bentOver: 32, bentAhead: 9, ahead: 40, load: 62, turnedMs: 1600, fedWash: 0.6,
+    sees: 110, catchLow: 10, catchMs: 400, weight: 900, bowl: [12, 37], digMs: [100, 100, 100, 100, 260, 100, 100, 100, 100, 120],
+    held: { 4: [14, 44], 5: [16, 38], 6: [14, 36], 7: [14, 36], 8: [14, 36], 9: [13, 36] }, offV: [60, 130] };
+// Deck 10's girl at hide-and-seek (the user, 2026-12-13, 10AL; src/world/hidegirl.js). px from her middle to her column's,
+// hidden (`tuck`), peeking (`peekOut`), looking down after a tangerine (`lookOut`), and how fast she moves there (`slide`, px/s);
+// Bumbusik this far past her column she slips out (`slip`), `behind` px behind her she stays, at `speed` (hers is 140),
+// `tuckAt` px short of the next column she makes for its back; farther than `lost` she gives up; `duck` and `peekFar` the
+// distances she peeks between, how long, how often; `turn`: how far past her column before she turns round behind it; px a
+// frame of her steps; her start's and her head's frames a second; her shush not again for `shushEvery`; her wash.
+export const HIDEGIRL = { tuck: 10, peekOut: 17, lookOut: 18, slide: 110, slip: 28, behind: 30, speed: 115, scurry: 150, tuckAt: 32, lost: 190,
+    duck: 52, peekFar: 200, peekMs: 1500, peekEvery: [2600, 4800], settleMs: 2200, turn: 24, stride: 3.8, fps: 10, startFps: 11,
+    notice: 70, shushEvery: 2500, wash: 0.2 };
 // Deck 10 aft's two brothers in swim goggles (row 66, the user, 2026-12-12; src/world/goggles.js): their startle at her dash
 // played `startleDy` px lower than the floor rule puts it ("When they startle, move them 1px down"); the scoop's frame whose
 // hand is on the floor (`grab`) and how far ahead of his middle that hand is (`reach`, px); not startled again for `againMs`;

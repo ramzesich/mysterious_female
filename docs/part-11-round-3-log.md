@@ -3815,3 +3815,101 @@ the pause screen) is done.
 **Merged to main (2026-12-13, the user's word:** "Let's carefully update from the latest main, and merge back to main, and push"**)**: main had
 nothing new, a fast-forward. 59 scenarios (`boot`, `lang`, `pause`, `deck3`, `region3`, `region4`, `region6` to `region8`, `finale`, `highlight`, `keeps`,
 `rooms`, `loads`, `deliveries`, `checkpoints`, `claw`) and `sound` pass; the rest not run.
+
+### The man photographing the dome: BUILT and APPROVED (2026-12-13)
+
+**Looked at first:** he only stood at 86.6 m, looking level, his camera lost in his hands, since the atrium's walls were remade in front
+of a column; and deck 8's gallery has had an older gent filming the atrium since this plan was written. Four ways offered: **10AE** he shuffles
+backwards, leaning back with his camera up, never looking where he goes; 10AF he lies on the floor; 10AG he stays a picture; 10AH someone else.
+**The user:** "10AE". Then one question at a time: her dash, he nearly topples; a tangerine, he eats it; the same man with a clear camera.
+Of two cameras (10AI short, **10AJ the long lens**): "I like 10AJ. He should be placed behind the railing, as the player"; "In the other frames
+his camera should look like the one in 10AJ"; of the camera laid in by its pixels: "Don't try to fix it manually, it doesn't work",
+"Regenerate". The clips shown on his spot and approved, the first two, then the last three.
+
+**As built** (`haz_domeman_10`, 84.5 to 89.5 m; `src/world/domeman.js`, `DOMEMAN` in the config; his pictures' README): one clock, always facing the
+dome: backwards 20 px/s (2 px a frame by his planted foot), still, the click, the camera down, back at 30 px/s, the camera up. 240 px, whole rounds
+of both clips. She meets his middle 4 px forward of his feet (the backpack), 9 px round it: take-offs 48 to 88 px short clear him going aft, 40 to
+84 going forward. He stands behind her standing 46 px short, and takes his picture there. Bumped, he stands until she is gone.
+**The user, in play:** "the only thing I dislike is how the tangerine flies up into his hand from the ground"; of three ways, "It bounces off him and
+he catches it": an arc under its own weight, 430 ms from in front, 620 ms from behind over his hat (behind his back going up, in front of him coming down),
+the camera's frames over the same time. Under 8 px over the floor he does not notice it. Measured: F from up to 75 px in front, 110 px behind.
+
+**Mine, mended before it was shown:** the link put her 5 m aft of him, off the picture (92.2 m now); his wash jumped as the eating began.
+Tests: `region4.dome` (new), `boot`, `region4`, `region6`, `region9`, `highlight`, `loads`, `deliveries`, `lang`, `rooms`, `checkpoints`, `finale`, `sound` pass
+(after the tangerine's change `region4.dome` alone); the rest not run; `check_overlaps` its two old lines, `check_layers 9 10 11` nothing. 63 generations.
+Labels used: 10AE to 10AJ; **next 10AK**.
+
+**Next on deck 10:** 4 the hide-and-seek kid (97 to 101.5 m), 5 and 6 the balcony row's gull and washing line, 1 the officer, 2 the lamp (its door to confirm).
+
+### The girl at hide-and-seek, row 74 made over: BUILT and APPROVED (2026-12-13)
+
+**Offered:** the plan's kid darting from column to column does not read as hide-and-seek with nobody seeking, and deck 10 has the goggles brothers and deck
+7 the tag already: 10AK a counter and a hider, **10AL a kid who hides behind her**, 10AM as planned, 10AN nothing. **The user: "10AL".** Then one
+question at a time: a girl with pigtails (over a dinosaur hoodie, a boy with a balloon); turned round to, she freezes with a finger to her
+lips; her dash, she scurries to the nearest column; a tangerine, she only looks at it. Of two girls **10AO** (brown braids with red bows; 10AP blonde).
+The poses and clips on her spot, and the "shh" sound: "Yes to all".
+
+**As built** (`amb_hidegirl_10`, the columns at 97.1 and 101.4 m; `src/world/hidegirl.js`, `HIDEGIRL` in the config): drawn between the wall and the
+columns' own pictures (DEPTH.decor + 0.012; they are at + 0.02), so that nothing is cut. Out after her from 28 px past the column, her back to her, running
+or stopped; 30 px behind, at 115 px/s (Bumbusik runs 140), 3.8 px a frame. Out of the picture she is at the column Bumbusik will reach first.
+Washed 20%, as the lady with the bags on deck 8's gallery. Never in her way, no hit, a load changes nothing; no secret.
+
+**Found on the way:** the railing's gold bar (21 and 22 px over the floor) ran across her mouth and, in the first peek, her eyes: both made again higher.
+Stopped just past her column, Bumbusik had made her turn round behind it and stay: mended. **Settled, it stays (below):** the column's picture
+(`assets/ship/atrium/column.png`) has a 1 px sliver of the cream wall along its left edge, seen only against something behind it.
+Tests: `region4.hide` (new), `boot`, `region4`, `region6`, `region9`, `highlight`, `loads`, `deliveries`, `rooms`, `lang`, `finale`, `sound` pass (before her last 1 px down;
+`region4.hide` after it); the rest not run; `check_overlaps` its two old lines, `check_layers 9 10 11` nothing. 53 generations. Labels used: 10AK to 10AP;
+**next 10AQ**.
+
+**Next on deck 10:** 5 and 6 the balcony row's gull (about 84 m) and washing line (about 101 m), 1 the officer, 2 the lamp (its door to confirm).
+
+### 10AQ and 10AR, the balcony row's gull and washing line (row 79): BUILT and APPROVED (2026-12-13)
+
+**Why:** deck 10's row leads forward to his sleep mask (64.4 m) and held nothing forward of the line at 125.5 m: 61 m, half a minute. Now 26 m at the most.
+**10AQ** `gull_10_4`, on the balcony 83.8 to 86.4 m (a towel only), at 85.6 m. **10AR** `haz_line_10c`, the partition at 99.4 m; the table and chair aft of it
+go by the builder's own rule. Its laundry its own, a family's beach day (`washing-7.png`, from `tries/washing-v8`; v7's towel came see-through: a white
+stripe goes with the background, so no white in a thing to be cut out; the line the generator left out put back by `clean_washing.py`). Shown in a
+throwaway copy of the game (`git archive` in %TEMP%) before anything was built. 12 generations.
+
+**The balcony gulls, all twelve (the user, with the approval: "we need to fix the balcony gulls a little bit"):**
+- "Move them 1px down (when they sit)": their feet round the rail's top px (`tools/build_world.py`); the gull beside Bumbot in his balcony glimpse too.
+- "Reduce the delay before they fly up, it is too long now, and I basically just pass them without realizing they are a threat": measured, a runner is by one
+  0.7 s at most and it waited 2 s. Now 0.25 s (`LINGER` in `src/world/outside.js`), no hop on the rail first, the second's hang over her kept: on the
+  move it comes down behind her. The walkway's two (at once) and deck 12's terrace one (2 s) as they were.
+- "The gag (with the gull on our head) finishes too soon": 0.6 to 1.1 s, as she ran only to the next partition and froze there. Now she turns round at the
+  partitions and runs to and fro, 3 s, still running as the picture goes dark (`GAGS.gull.balconyMs`). "Approved."
+
+**The atrium column's cream edge stays** (the user: "Don't change it, it actually looks better this way").
+Tests: `region7.beach` (new), `boot`, `region4`, `region7`, `region8`, `region9`, `loads`, `mishaps`, `throw`, `sound` pass across the rounds (after the gag's change `boot`,
+`region7`, `region8`, `throw`, `mishaps.gulls`, `.stretches`, `.balcony`); the whole suite not run; `check_overlaps` its two old lines. Labels used: 10AQ, 10AR; **next 10AS**.
+
+**Next on deck 10:** 1 the officer on his round (54 to 70 m), 2 the lamp L7 (its door to confirm).
+
+### 10AT, the officer who tosses his cap: BUILT and APPROVED (2026-12-13)
+
+**Offered:** 10AS the plan's round with a clipboard, **10AT his cap**, 10AU a white glove along the rail, 10AV sea charts unrolling, 10AW background. **The user: "10AT".**
+Then one at a time: the same man without what he carried (a roll of paper); the cap at her feet trips her; her dash, a salute; a tangerine caught in the cap and
+eaten. Asked "What if I throw a tangerine when he is after his rolling cap?" I offered two ways (10AX, 10AY): **"That's too much overthinking ... Let's make the
+tangerine bounce off him (either direction). If it hits the cap, the tangerine bounces off a bit, and the cap stops rolling".** Of two heads **10BA** (bald; 10AZ short
+hair), "But fix that black pixel sticking out of his elbow on both pictures".
+
+**The cap's roll:** first it tumbled over itself in profile: **"The cap cannot roll like this. It should roll on its side"**: a wheel, its open underside to us, its
+rings and light still and the visor going round (`cap_wheel.py`; seen from its top it had read as a white ball).
+
+**The drop:** I had him drop it only when she ran at him from far enough. In play: "it dropped his hat only once. I watched him and watched him and watched him", "I also
+followed him, jumped around him, he never dropped it again", and, of my mending it with more rules, **"Let's not overthink and overcomplicate the logic. Make him drop it every
+second time he throws it up."** So: `throws`, every second one; nothing about where she is. "Approved."
+
+**As built** (`src/world/capofficer.js`, `CAPOFFICER`): one clock, the stages stroll, stop, off, ready, toss or miss, chase, pickup; the cap the game's own from his hand on
+(`assets/ship/officer-cap.png`, `.json`, written by `officer_10-raw/setup.py`: a people's cell is 80 px and it flies 107 over his feet). A hop from 32 to 104 px short of the
+cap clears it and him, from either side (swept). Left out of the salute: the frame with his arm straight out in front.
+Tests: `region9.cap` (new), `boot`, `region4`, `region9`, `finale`, `mishaps`, `loads`, `deliveries`, `highlight`, `lang`, `sound` pass (after the last change `region9` and `boot`); the rest not run.
+81 generations (29 for the salute and the tangerine, estimated at 8 to 10: the wrong hand, his hair back, his face covered). Labels used: 10AS to 10BA; **next 10BB**.
+
+**Next on deck 10:** the lamp L7 (its door to confirm); with it the deck's items are done.
+
+**Merged to main (2026-12-13, the user's word:** "Let's carefully update from the latest main, merge our own work back to main, and push"**)**: the dome man, the girl
+at hide-and-seek, row 79's gull and line, the balcony gulls, the officer. Main had deck 9's close (the honeymooners, the cadets, the steward's round); only built files
+met (the people's sheets, the heads, the two maps), built again from the merged sources and compared with both sides: every person's frame, head and placed thing as its
+own side had it. 96 scenarios (`boot`, `lang`, `region3`, `region4`, `region6` to `region9`, `deliveries`, `loads`, `highlight`, `finale`, `keeps`, `rooms`,
+`checkpoints`, `mishaps`, `golden`, `pause`, `claw`, `throw`) and `sound` pass; the rest not run.

@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BEDSHEETS, BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SHUTTLES, SOFAS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
+from population import (BEDSHEETS, BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HIDERS, HURRIES, SHUTTLES, SOFAS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -388,6 +388,11 @@ def build_world():
         ents.append(dict(kind="towelcart", id=tid, x=cx, y=B.floor_y(h["deck"]), route="inside", door=round(B.exact_x(h["door"])),
                          clear=[cx - 24, cx + 24]))
     # (Deck 10 aft, row 66: the two brothers in swim goggles, src/world/goggles.js `Shuttle`: the doors' middles, px.)
+    for hid, h in HIDERS.items():
+        from build_atrium import COLUMNS
+        x0 = round(B.exact_x(B.ATRIUM["span"][0]))
+        cols = [x0 + COLUMNS[i] for i in h["cols"]]
+        ents.append(dict(kind="hider", id=hid, x=cols[0], y=B.floor_y(h["deck"]), route="inside", who=h["who"], cols=cols))
     for sid, h in SHUTTLES.items():
         ents.append(dict(kind="shuttle", id=sid, x=round(B.exact_x(h["a"])), y=B.floor_y(h["deck"]), route="inside",
                          a=round(B.exact_x(h["a"])), b=round(B.exact_x(h["b"])), open=h["open"], turn=h["turn"], gap=h["gap"],
@@ -707,7 +712,7 @@ def build_world():
     def unit_at(deck, m):
         return nearest_balcony(deck, B.exact_x(m))
 
-    perch = [dict(id=gid, x=unit_at(deck, m) + 88, y=B.floor_y(deck) - RAIL_H, floor=B.floor_y(deck), x0=unit_at(deck, m))
+    perch = [dict(id=gid, x=unit_at(deck, m) + 88, y=B.floor_y(deck) - RAIL_H + 1, floor=B.floor_y(deck), x0=unit_at(deck, m))     # (its feet round the rail's top px, not on its edge: the user, 2026-12-13)
              for gid, (deck, m) in PERCH.items()]
     perch += [dict(id=gid, x=B.exact_x(m), y=B.floor_y(7) - WALKWAY_RAIL, floor=B.floor_y(7), route=OUTSIDE, eager=True)
               for gid, m in WALKWAY_PERCH.items()]

@@ -34,6 +34,11 @@ const FISTS = {
     // (Deck 10's guest of 10230, 2026-12-12: his `bite` as the approved eaters' (people-rules B), his hand traced frame by
     // frame from his own stand (assets/source/people/guest10230-raw/README.md), frame 4's set by hand at his mouth.)
     guest10230: [[9, 29], [10, 34], [9, 42], [6, 44], [6, 46], [7, 44], [9, 42], [10, 34]],
+    // (Deck 10's man photographing the dome, 2026-12-13: his free hand's pixels in each frame of his eating, the fruit's foot
+    // on his palm, at his mouth in front of his fist: assets/source/people/domeman-raw/README.md.)
+    domeman: [[15, 41], [12, 47], [11, 48], [11, 48], [11, 48], [11, 48], [13, 46], [16, 43]],
+    // (Deck 10's officer, his tangerine out of his cap, 2026-12-13: on his palm, at his mouth: assets/source/people/officer_10-raw/README.md.)
+    officer_10: [[12, 36], [11, 43], [10, 46], [10, 47], [10, 47], [12, 44], [15, 40], [14, 37]],
     maitre: [[12, 31], [13, 38], [7, 46], [7, 46], [8, 45], [10, 43], [13, 38], [12, 31]],
     agent: [[12, 33], [9, 43], [7, 45], [6, 47], [5, 47], [13, 36], [12, 33], [12, 33]],
     // (Deck 6's fill, 2026-12-02: the photographer, the model ship's guest, the gallery's three and the two power walkers,
@@ -74,7 +79,7 @@ const DECK6_EATERS = ['studio', 'modelguest', 'gallery_a', 'gallery_b', 'gallery
 const BITE_AT = { atriumwoman: [3, 5], railman: [3, 5], res_pacer: [3, 5], line_a: [3, 5], line_b: [3, 5], line_c: [3, 5],
                   cleaner: [3, 5], tourist: [3, 5], maitre: [3, 5], agent: [3, 5],
                   ...Object.fromEntries(DECK6_EATERS.map(w => [w, [3, 5]])), plaquewoman: [3, 6], plaqueman: [3, 6], fitter: [3, 5], vrgirl: [3, 5],
-                  polisher: [3, 6], capekid: [3, 5], scooter: [3, 6], guest10230: [3, 5] };
+                  polisher: [3, 6], capekid: [3, 5], scooter: [3, 6], guest10230: [3, 5], domeman: [3, 6], officer_10: [3, 5] };
 // (The bitten pictures moved a little on some hands, px forward and down, by bite: the user, 2026-11-30: "Move the not
 // whole tangerine 1 px out (right) and 1 px up"; the man beside her: the half under his hand, lifted onto it.)
 const BITE_OFF = Object.fromEntries(['res_pacer', 'line_a', 'line_c', 'tourist'].map(w => [w, { 1: [1, -1], 2: [1, -1] }]));
@@ -85,7 +90,7 @@ BITE_OFF.guest10230 = { 2: [0, -2] };
 // Whose hand the fruit is drawn over, covering the palm (the user, 2026-11-16: the steward's sat
 // behind his palm); the others' fingers close over it.
 const FRUIT_OVER = new Set(['paperboy', 'paperwoman', 'atriumwoman', 'railman', 'res_pacer', 'guest10230', 'line_a', 'line_b', 'line_c', 'cleaner', 'tourist', 'maitre', 'agent',
-                            ...DECK6_EATERS, 'plaquewoman', 'plaqueman', 'fitter', 'vrgirl', 'polisher', 'capekid', 'scooter']);
+                            ...DECK6_EATERS, 'plaquewoman', 'plaqueman', 'fitter', 'vrgirl', 'polisher', 'capekid', 'scooter', 'domeman', 'officer_10']);
 const BITES = ['tangerine', 'tangerine-bit1', 'tangerine-bit2'];
 const BUBBLE = { w: 22, h: 20, rise: 8 };
 
@@ -519,6 +524,11 @@ export class People {
     // Whether someone has an eating clip and its fists (`bite`, FISTS).
     canEat(p) {
         return !!(FISTS[p.who] && p.meta?.anims?.bite);
+    }
+
+    // Where their hand has a tangerine in their eating clip's first frame: px ahead of their middle, px over their feet.
+    handAt(p) {
+        return FISTS[p.who][0];
     }
 
     // A tangerine taken into the hand of someone a mover owns (deck 5's strollers, pacer, browsers and cleaner, deck 4's
