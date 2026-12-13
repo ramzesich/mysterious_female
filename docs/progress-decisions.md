@@ -9586,3 +9586,7 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What (the user's):** the bell, the eye chart and the scale are secrets (`sec_bell`, `sec_eye_chart`, `sec_scale`), twenty-four in all; it takes back plan
   §7j's "plain" moments. On `refine`, not merged.
+
+## 2026-12-13: the pause screen without counts until after the ending (the Refinement session)
+
+- **What (the user's):** the second line and the found things' rows show only once the ending is over (`home`). On `refine`, not merged.

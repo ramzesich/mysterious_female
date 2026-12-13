@@ -3630,3 +3630,10 @@ no second line) until after the ending.
 `quirk_scale` are `sec_bell`, `sec_eye_chart`, `sec_scale`: twenty-four secrets. The chime as she shrugs (the bell, the chart) or is down again (the
 scale), only when not cut short by a key. The strip of tablets, an errand's pickup, is none (said to the user, not objected to). Tests: `deck3`,
 `region3.portrait`, `boot` pass; the rest not run.
+
+### The pause screen: no counts until after the ending, APPROVED (2026-12-13)
+
+**The user:** "Remove the counts from the pause menu. Show them only after the ending. Until then, there are only actionable menu items, and no
+second horizontal separator." Built so (`src/pause.js`, the flag `home`); a question stands where it stood, with no line over it. The `pause`
+playtest passes; the rest not run. With it the user's list of 2026-12-13 (the towel animals, the portrait, the Medical Center, the tangerine count,
+the pause screen) is done.

@@ -775,9 +775,9 @@ def scenario_intro(b):
 
 def scenario_pause(b):
     """The pause screen (docs/plan-pause.md; the user's design, 2026-12-10): Esc pauses, the game and its clock held (her
-    place, the scene's time); only rows above nothing, a count alone; nothing chosen until an arrow; Enter on the first
+    place, the scene's time); no counts and one separator before the ending; nothing chosen until an arrow; Enter on the first
     asks; Esc takes the question back; Enter again loads her last checkpoint, keeping what she found; the language switches
-    at once; after the finale "n of N"; Esc is a close-up's while one is open; restart keeps the save as a backup and goes
+    at once; after the finale the rows above nothing, "n of N"; Esc is a close-up's while one is open; restart keeps the save as a backup and goes
     to the welcome screen."""
     S = "window.__ship"
     P = "window.__game.scene.getScene('pause')"
@@ -791,8 +791,8 @@ def scenario_pause(b):
     ok = check(paused(), "Esc pauses: the pause screen over the ship, the ship paused")
     s1 = st()
     ok &= check(s1["sel"] is None and s1["asking"] is None, "nothing chosen at first", s1)
-    ok &= check(s1["rows"] == [["win.tangerines", "2"], ["win.cat", "1"]] and s1["rules"] == 2,
-                "only the rows above nothing, a count alone (no \"of\"), both separators", s1)
+    ok &= check(s1["rows"] == [] and s1["rules"] == 1, "before the ending no counts, though she has found things, and one separator", s1)
+    b.shot("pause-before")
     ok &= check(s1["go"] == "Press Esc to resume", "its line", s1["go"])
     t0, x0 = b.eval(f"{S}.time.now"), b.eval(f"{S}.player.x")
     wait(1.5)
@@ -805,7 +805,8 @@ def scenario_pause(b):
     ok &= check(sel == [0, 1, 0], "↓ chooses the first, then the next; ↑ back", sel)
     b.tap("enter"); wait(0.1)
     s2 = st()
-    ok &= check(s2["asking"] == "pause.load" and s2["go"] == "Press Enter to confirm, Esc to cancel", "Enter asks first", s2)
+    b.shot("pause-asks")
+    ok &= check(s2["asking"] == "pause.load" and s2["rules"] == 1 and s2["go"] == "Press Enter to confirm, Esc to cancel", "Enter asks first", s2)
     b.tap("escape"); wait(0.1)
     ok &= check(st()["asking"] is None and paused(), "Esc takes the question back, still paused", st())
     b.tap("enter"); wait(0.1); b.tap("enter"); wait(0.2)
@@ -831,7 +832,9 @@ def scenario_pause(b):
     b.eval(f"{S}.save.flags.push('home')")
     b.tap("escape"); wait(0.3)
     rows = st()["rows"]
-    ok &= check(paused() and rows[0][1] == "2" and rows[1][1].startswith("1 of "), "after the finale: \"n of N\", the tangerines a count alone", rows)
+    ok &= check(paused() and rows[0][1] == "2" and rows[1][1].startswith("1 of ") and len(rows) == 2 and st()["rules"] == 2,
+                "after the finale: the rows above nothing, \"n of N\", the tangerines a count alone, both separators", st())
+    b.shot("pause-after")
     b.tap("escape"); wait(0.3)
     # Esc is a close-up's while one is open: no pause.
     b.eval(f"{S}.viewing = true")

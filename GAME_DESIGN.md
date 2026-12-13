@@ -136,7 +136,7 @@ heartbeat).
 
 **M** switches the sound off and on; the choice is remembered in the browser.
 
-**A pause screen** (Decided, the user, 2026-12-10): Esc, or the controller's Menu; load from the last checkpoint, restart, the language, and what she has found so far (`docs/plan-pause.md`, `src/pause.js`). No map, at least for now.
+**A pause screen** (Decided, the user, 2026-12-10): Esc, or the controller's Menu; load from the last checkpoint, restart, the language; and, only once the ending is over, what she has found (until then no counts and no second line: the user, 2026-12-13; `docs/plan-pause.md`, `src/pause.js`). No map, at least for now.
 
 ### 3.2 Special move — "Кісюнічка!!!": the cry, and the lunge
 

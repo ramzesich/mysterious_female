@@ -2,8 +2,8 @@
 // (scenes too; not while something Esc closes is open: the ship scene's `canPause`): the ship scene is paused and the
 // game's time held, so that every clock read from it (scenes, timers, `time.now` everywhere) goes on after it as if no
 // time had passed; its sound held too. Over it: PAUSE in the name's lettering, three options in the rows' lettering
-// (nothing chosen until ↑ or ↓), the found things' rows as the win screen counts them (only those above nothing; "n of N"
-// only once the finale is over), and the line that says how to go back. Loading from the last checkpoint and restarting
+// (nothing chosen until ↑ or ↓), only once the finale is over a second line and the found things' rows as the win screen
+// counts them (those above nothing; until then no counts at all: the user, 2026-12-13), and the line that says how to go back. Loading from the last checkpoint and restarting
 // ask first; the language switches at once.
 import { VIEW, WIN, PAUSE, TITLE_BANDS, SAVE_KEY } from './config.js';
 import { pixelText } from './pixeltext.js';
@@ -86,10 +86,10 @@ export class PauseScene extends Phaser.Scene {
             add(s.add.image(cx - P.half, y, w.key).setOrigin(0, 0.5).setScale(2));
             if (on) add(s.add.image(cx - P.half - 22, y + 1, 'tangerine').setScale(3));
         });
-        // The rows: only those above nothing, a count alone until the finale is over, then "n of N" as the win screen.
+        // The rows, once the finale is over: only those above nothing, as the win screen says them.
         const done = this.ship.world.save.flags.includes('home');
-        const rows = story.foundRows().filter(([, n]) => n > 0);
-        this.rows = rows.map(([key, n, of]) => [key, done && of != null ? t('win.of', n, of) : String(n)]);
+        const rows = done ? story.foundRows().filter(([, n]) => n > 0) : [];
+        this.rows = rows.map(([key, n, of]) => [key, of != null ? t('win.of', n, of) : String(n)]);
         const rules = rows.length ? P.rules : P.rules.slice(0, 1);
         for (const y of rules) add(s.add.rectangle(cx - P.half, y, 2 * P.half, 2, P.rule).setOrigin(0));
         if (this.asking != null) {
