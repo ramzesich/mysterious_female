@@ -9590,3 +9590,12 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 ## 2026-12-13: the pause screen without counts until after the ending (the Refinement session)
 
 - **What (the user's):** the second line and the found things' rows show only once the ending is over (`home`). Merged to main 2026-12-13.
+
+## 2026-12-13: the man photographing the dome (the Refinement session)
+
+- **What:** deck 10's atrium has its obstacle: the man who stood there shuffles backwards with his long lens up at the dome, takes his picture, walks
+  back; the bounce, the hop, her dash his near-topple, a thrown tangerine caught off its bounce and eaten. `src/world/domeman.js`, `haz_domeman_10`,
+  `?at=dome10`, `region4.dome`. On `refine`, not merged.
+- **Lessons:** a thing that must stay the same from pose to pose is carried by a clip from the approved picture, not drawn again by edits (six edits, six
+  cameras); a walk backwards is a generated walk forwards played the other way; nothing rises into a hand from the floor by itself.
+- **Art:** 63 generations (30 for the first pictures, one wasted on a job sent by mistake).

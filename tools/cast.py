@@ -212,7 +212,11 @@ CAST = {
     "kid": ("aadbd9aa-8895-4efb-bdde-f5c9ea240ff7", {"idle": 4, "walk": 8, "squirt": 11, "eat": 7, "raise": 10, "squirtup": 11},
             {"scale": 0.76, "canvas": True}),
     "bedmaker": ("76a0ee8f-2daf-428c-8a0f-c83445dfbd73", {"make": 4}, {}),     # (8 read frantic: the user, 2026-11-20)
-    "domeman": ("7a956cd3-6357-4fa6-a319-020144870524", {"idle": 4}, {}),
+    # (Deck 10's man photographing the dome, made an obstacle 2026-12-13, the user: 10AE he leans back and shuffles backwards
+    # with his camera up at it, 10AJ the long lens. Edits and PixMiniMax clips of the old character's picture, kept by hand:
+    # assets/source/people/domeman-raw/README.md, setup.py writes his folder. In his own colours, as the other new figures:
+    # on the palette his brown jacket went red in patches. Set from one clock by src/world/domeman.js.)
+    "domeman": ("7a956cd3-6357-4fa6-a319-020144870524", {"shuffle": 10, "lower": 10, "offer": 10, "walk": 10, "topple": 11, "bite": 6}, {"own_colours": True}),
     # (Her bags set down, a look, her hand in the red bag: assets/source/people/bagslady-raw/look/clips.py, 2026-12-09.)
     "bagslady": ("1528b5cf-4225-4d4b-85f8-e6f67ed664df", {"walk": 8, "bagsdown": 10, "bagslook": 6, "bagssearch": 8}, {}),
     "planman": ("3bccf530-3e86-4a11-b6de-c7a049b9572c", {}, {}),

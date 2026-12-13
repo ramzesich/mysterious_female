@@ -1477,6 +1477,17 @@ export const BAGS = { fly: 450, rise: 14, bag: [35.5, 41], beat: 250, plan: [
 // `waitEvery` ms; while he waits there, E at his door reaches `reach` px either side of it (from where she hands it over).
 export const GUEST = { walkFps: 8, step: 2.7, watchFps: 10, glanceFps: 10, takeFps: 10, turnMs: 300, notice: 240, stand: 30, grip: 4,
     back: 4, backMs: 160, holdMs: 600, load: 62, turnedMs: 1600, waitEvery: 3400, reach: 40, inMs: 500 };
+// Deck 10's man photographing the dome (the user, 2026-12-13, 10AE; src/world/domeman.js): his shuffle backwards and his walk
+// back, frames a second and px a frame (by their planted foot); the camera lowered, raised; his near-topple at her dash; how
+// long he holds still before the click and after it, ms; how near her standing in his way stops him, px behind him (his
+// backpack reaches 20) and ahead of him; a load this near turns his back, at least that long, ms; the middle of him she meets,
+// px forward of his feet's (the backpack), how near it, and how high over the floor her feet clear him; his wash with a tangerine,
+// the eaters' part of the place's (src/highlight.js's EATING_WASH).
+export const DOMEMAN = { shuffleFps: 10, shuffle: 2, walkFps: 10, walk: 3, lowerFps: 10, toppleFps: 11, offerFps: 14, aimMs: 600, shotMs: 700,
+    behind: 46, ahead: 40, load: 62, turnedMs: 1600, middle: 4, reach: 9, over: 42, fedWash: 0.6,
+    // (A thrown tangerine's bounce off him into his hand: its time in the air, ms, from in front and from behind him (over his hat),
+    // its weight, px/s2; under `catchLow` px over the floor he does not notice it.)
+    catchMs: 430, overMs: 620, weight: 900, catchLow: 8 };
 // Deck 10 aft's two brothers in swim goggles (row 66, the user, 2026-12-12; src/world/goggles.js): their startle at her dash
 // played `startleDy` px lower than the floor rule puts it ("When they startle, move them 1px down"); the scoop's frame whose
 // hand is on the floor (`grab`) and how far ahead of his middle that hand is (`reach`, px); not startled again for `againMs`;

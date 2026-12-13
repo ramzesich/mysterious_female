@@ -3641,3 +3641,28 @@ the pause screen) is done.
 **Merged to main (2026-12-13, the user's word:** "Let's carefully update from the latest main, and merge back to main, and push"**)**: main had
 nothing new, a fast-forward. 59 scenarios (`boot`, `lang`, `pause`, `deck3`, `region3`, `region4`, `region6` to `region8`, `finale`, `highlight`, `keeps`,
 `rooms`, `loads`, `deliveries`, `checkpoints`, `claw`) and `sound` pass; the rest not run.
+
+### The man photographing the dome: BUILT and APPROVED (2026-12-13)
+
+**Looked at first:** he only stood at 86.6 m, looking level, his camera lost in his hands, since the atrium's walls were remade in front
+of a column; and deck 8's gallery has had an older gent filming the atrium since this plan was written. Four ways offered: **10AE** he shuffles
+backwards, leaning back with his camera up, never looking where he goes; 10AF he lies on the floor; 10AG he stays a picture; 10AH someone else.
+**The user:** "10AE". Then one question at a time: her dash, he nearly topples; a tangerine, he eats it; the same man with a clear camera.
+Of two cameras (10AI short, **10AJ the long lens**): "I like 10AJ. He should be placed behind the railing, as the player"; "In the other frames
+his camera should look like the one in 10AJ"; of the camera laid in by its pixels: "Don't try to fix it manually, it doesn't work",
+"Regenerate". The clips shown on his spot and approved, the first two, then the last three.
+
+**As built** (`haz_domeman_10`, 84.5 to 89.5 m; `src/world/domeman.js`, `DOMEMAN` in the config; his pictures' README): one clock, always facing the
+dome: backwards 20 px/s (2 px a frame by his planted foot), still, the click, the camera down, back at 30 px/s, the camera up. 240 px, whole rounds
+of both clips. She meets his middle 4 px forward of his feet (the backpack), 9 px round it: take-offs 48 to 88 px short clear him going aft, 40 to
+84 going forward. He stands behind her standing 46 px short, and takes his picture there. Bumped, he stands until she is gone.
+**The user, in play:** "the only thing I dislike is how the tangerine flies up into his hand from the ground"; of three ways, "It bounces off him and
+he catches it": an arc under its own weight, 430 ms from in front, 620 ms from behind over his hat (behind his back going up, in front of him coming down),
+the camera's frames over the same time. Under 8 px over the floor he does not notice it. Measured: F from up to 75 px in front, 110 px behind.
+
+**Mine, mended before it was shown:** the link put her 5 m aft of him, off the picture (92.2 m now); his wash jumped as the eating began.
+Tests: `region4.dome` (new), `boot`, `region4`, `region6`, `region9`, `highlight`, `loads`, `deliveries`, `lang`, `rooms`, `checkpoints`, `finale`, `sound` pass
+(after the tangerine's change `region4.dome` alone); the rest not run; `check_overlaps` its two old lines, `check_layers 9 10 11` nothing. 63 generations.
+Labels used: 10AE to 10AJ; **next 10AK**.
+
+**Next on deck 10:** 4 the hide-and-seek kid (97 to 101.5 m), 5 and 6 the balcony row's gull and washing line, 1 the officer, 2 the lamp (its door to confirm).

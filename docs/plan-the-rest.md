@@ -1674,7 +1674,7 @@ cut from 50 m, so that her ride on the night watch's tray does not end in him; *
 2026-12-12, the user's: she measures the corridor with a tape measure, its end reeling back the hit, `haz_officer_9`,
 built and approved on `fill-ship`, part 11's deck 9, item 7**), **and since 2026-11-30 the man with
 the deck plan (deck 9's atrium, 104.7 m; **replaced 2026-12-12 by the golfer, `haz_golfer_9`, the user's: built and approved on `fill-ship`, part 11's deck 9, item 6**) and the man photographing the dome (deck 10's atrium, 86.6 m; expected to
-step back into her lane as he frames it)**. Expected to stay as they are: the
+step back into her lane as he frames it; **BUILT and APPROVED 2026-12-13 on `refine`, the Refinement session's deck 10: `haz_domeman_10`, 84.5 to 89.5 m, shuffling backwards with his camera up, `src/world/domeman.js`, `?at=dome10`, `region4.dome`, 63 generations**)**. Expected to stay as they are: the
 studio's photographer (a door across the deck is 0.5 m behind him), the gym's lifter, the fans at the rope, the
 shuffleboard's two, Los Lobos' waiter, the stylist, and the two at step class (on their boards they stand taller than
 her hop clears), **and the drill's officer on the boat walkway (192.6 m: her crawl out from under the boat ends at

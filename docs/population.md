@@ -277,6 +277,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | Room-service trays (`haz_trays_*`; the Seven Seas' `haz_trays_5a` to `5c` until the lunch, §7f) | 5, 8, 10 | 3 | her ride on a tray | `crash` | `region6`, `region7`, `mishaps.things`, `mishaps.stretches` |
 | The papers (`haz_papers_5`, `5b`) | 5 | 4a, 4b | her leg up behind (belly) / in front (bottom) | `paperSlide` | `deck4`, `pocket` |
 | The paper rounds' stewards themselves (`carrier`; in her way since 2026-11-29, the user's play) | 5 | 10f | she bounces off and sits | `thump` | `mishaps.stewards` (run into, hopped, stood in their way, with the lunch) |
+| The man photographing the dome (`passenger`; `haz_domeman_10`, deck 10's atrium, 84.5 to 89.5 m; 2026-12-13), run into as he shuffles backwards or walks back | 10 | 10f | she bounces off and sits; he stands until she is gone | `thump` | `region4.dome` |
 | The guest of 10230 (`passenger`; `haz_guest_10`, deck 10, 173.5 to 180.5 m; row 65, 2026-12-12), run into as he paces | 10 | 10f | she bounces off and sits | `thump` | `region4.guest` |
 | The flamingo dad's ring (`flamingo`; `haz_flamingo_8`, deck 8, 153.2 to 157.3 m; row 62) | 8 | 10g | thrown about 1 m back off the ring onto her bottom, his ring bobbing; walked or run into (`flamingo-walk`), or in a jump at once from the air (`flamingo-jump`) | `boing`, `thump` | in the game: `deck8/fl-game` recordings (no playtest case yet) |
 | The robot vacuums (`haz_vacuum_4`, `_9`; deck 4's second, `vacuum-2`, 225.5 to 239 m, §7f) | 4, 9 | 5a, 5b | she rides it off | `vacRev`, `vacDart`, `thump` | `vacuum`, `region4`, `mishaps.stretches` |
@@ -770,7 +771,13 @@ view: from it, `bb_glimpse_balcony` on the next balcony's rail aft, beside a gul
 **The officers' corridor 40-74 (region 9).** 50-70 `amb_officer_10` (`loop`, friendly); (60
 `cp_officer` went, §2.5); the lobby's gold doors at 74 and 82 (`rdr_fwd_10_lobby`).
 
-**The midship lobby and the atrium walk 82-110 (region 4).** Open over the atrium (built).
+**The midship lobby and the atrium walk 82-110 (region 4).** Open over the atrium (built). 84.5-89.5 `haz_domeman_10`, **the man
+photographing the dome** (the Refinement session, 2026-12-13: 10AE, 10AJ; he only stood at 86.6 m before): facing the dome he
+leans back with his camera up and shuffles backwards, forward along the gallery, 0.4 m/s; at the end he takes the picture (a
+click, no flash), lowers the camera, walks back and begins again. Run into, 10f; a hop clears him; he never backs into her
+standing (he stops a step short and takes his picture there), nor walks into her; her dash: he nearly topples; a tangerine
+thrown at him bounces up off him, he drops the camera to his belt, catches it and eats it, one on the floor he does not
+notice; a load near, his back to her (`src/world/domeman.js`).
 
 **The midships hallway 110-194 (region 6), "the hallway from the hatch".**
 

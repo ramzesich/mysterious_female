@@ -635,7 +635,7 @@ PEOPLE = {
                       bubble=("camera", None, "flag:photo", 3)),
     "npc_groom": dict(at=(9, 135.75), who="groom", face=-1, idle="idle", until="flag:photo"),
     # (The man with the deck plan who stood at 104.7 m is gone: the golfer, `haz_golfer_9`, has the lobby; the user, 2026-12-12.)
-    "amb_domeman": dict(at=(10, 86.6), who="domeman", face=1, idle="idle", layer="back"),
+    # (The man photographing the dome who stood at 86.6 m is an obstacle now: `haz_domeman_10`; the user, 2026-12-13.)
     "riv_laundry": dict(at=("laundry", 124), who="rival_towel", face=1, after="region:4", until="region:6"),
     # Region 5 (deck 8 forward, "calm, hers"): the birthday girl at the door with the balloons.
     # (Half her corridor's wash, its 35% too strong on her: the user, 2026-12-03, "Her wash has to be tuned", as the
@@ -1659,6 +1659,13 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           "haz_capekid_9": (9, 233.5, 241.5, 0.45, ["capekid"], {"browse": [[0, 384, 0.45, [100.8, 292.8]]], "look": 4000,
                                                                  "lookClip": "listen", "slide": 2.0, "dy": -1, "capekid": True}),
           "haz_filmer_8": (8, 97.6, 100.4, 0, ["filmer"], {"browse": [[0, 134, 1, 0]], "bounce": True, "dy": -1, "filmer": True}),
+          # Deck 10's atrium gallery (the Refinement session, the user, 2026-12-13: 10AE, 10AJ): the man photographing the dome.
+          # At the aft end he leans back with his camera up at the dome and shuffles backwards, forward along the gallery, not
+          # looking where he goes; at the other end he takes the picture, lowers the camera, walks back and begins again. Clear
+          # of the glass door (82 m) and of the forward lift's door (91.4 m); 240 px, fifteen rounds of his shuffle (16 px) and
+          # ten of his walk (24 px). Run into, he bounces her (10f), a hop clears him; her dash: he nearly topples; a
+          # tangerine he eats. src/world/domeman.js.
+          "haz_domeman_10": (10, 84.5, 89.5, 0, ["domeman"], {"browse": [[0, 240, 1, 0]], "bounce": True, "dy": -1, "domeman": True}),
           # Row 73, deck 9's atrium gallery (the user, 2026-12-12): OH the holiday granny on her red mobility scooter (OS), to
           # and fro over 83 to 89.5 m at 0.6 m/s (clear of the glass lifts, the forward one's door at 91.2 m), 0.8 s at each
           # end and flipped round (no turning clip); run into, she bounces her (10f), a hop clears her; OK her dash: a brake
