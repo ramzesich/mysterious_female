@@ -3458,6 +3458,29 @@ Next: (7), the officer's round, 54 to 70 m.
     4. The steward with the jammed trolley, a question to discuss: "How do we get to the other side of him in order to help
        him? Because I went around by the balconies, having a link that already gave me the socks. How would that play normally
        in the game here?"
+       **Looked into (2026-12-13), WAITING FOR THE USER'S CHOICE of 1, 2 or 3; nothing built.** She needs only his trolley's
+       forward end (E there, walk aft: 185.2 to 189.0 m, about 5 s, his card; played from `?play&at=steward&did=stage_clear`),
+       and behind him all is shut before his card (the balconies need the socks of deck 11's gym, past the linen room; the
+       glass door at 194 m is padlocked from the aft lobby). But the user: "I was play-testing the deck, and couldn't get to
+       him, that's why I used the balconies. There's a pile of luggage bags before that. What am I missing?" **Nothing: a
+       fault of the way.** The pile at 180 m (`haz_luggage_9`, to the ceiling) has two answers by design, and before his card
+       only one works: the dash (a tangerine; nothing says it breaks). The way round, the adjoining cabins (in at 176 m, out
+       at 184), is barred by the blanket fort (`LOWS` `haz_fort_9`, the room's 236 to 300 px, solid to the ceiling over it),
+       which needs crawling, learned in the linen room with his card. So a player with no tangerine (the nearest
+       `tan_9_cart`, 172.6 m) is stuck, and the dash is required against GAME_DESIGN.md's rule ("never required"). It came with
+       the steward's move from 122 m to the corridor's aft end, 2026-11-18 (docs/progress-decisions.md of that day kept "the
+       luggage stack as the deck's one puzzle with two answers"). Played as in play (`did=bb1,lunch,bb2,bb3,pills,stage_clear`:
+       the dash, no card, no crawling, no tangerine): stopped by both (`deck9/r14-luggage.png`; his scene `r14-steward.png`).
+       **Offered:** (1, recommended) she may jump over the fort: no wall over it (about 49 px tall, her feet rise 65), its
+       teddy, which stands higher than that, moved onto a bed; the two tangerines inside (`tan_9_fort`) still for crawling,
+       the dash the quick way; (2) the pile moved aft of the steward, off the way to him; (3) the dash kept the only way, with
+       a tangerine always there. To check when building 1: the fort's picture (`adjoin-fort.png`, its redraw `fort()` in
+       tools/redecorate_rooms.py), landing clear of the beds, `region4`'s check "the blanket fort across the way through
+       stops her", GAME_DESIGN.md (the luggage's two answers), docs/progression.md, docs/population.md rows 727 and 728.
+  - **Also seen, not answered:** `tools/check_overlaps.py` lists two, not of this work: `balcony-washing` across a cabin door
+    at deck 8, 135.2 m, and deck 10, 223.5 m; pictures of them offered to the user.
+  - **After 4:** the user says whether deck 9 is closed; then deck 11's items (this session's); the merge to main only on the
+    user's word (`fill-ship` is ahead of main by everything since 79c13608).
 
 ## Deck 10 (the Refinement session)
 
