@@ -14,6 +14,7 @@ import { finale } from './finale.js';
 import { spa } from './spa.js';
 import { pass } from './pass.js';
 import { quiet } from './quiet.js';
+import { honeymoon } from './honeymoon.js';
 import { stage } from './stage.js';
 import { bridge } from './bridge.js';
 import { horn } from './horn.js';
@@ -103,6 +104,7 @@ export class Story {
         this.updatePass();
         this.updateQuiet();
         this.updateStage();
+        this.updateHoneymoon(dt);
         this.updateLido(dt, time, input);
         this.updateCoffee(dt, time, input);
         this.updateScale(dt);
@@ -399,6 +401,29 @@ export class Story {
         const all = this.world.data.flashes ?? (this.world.data.flash ? [this.world.data.flash] : []);
         this.flashOf ??= all.map(() => ({ at: null, charged: false }));
         all.forEach((f, i) => this.flashLamps(time, f, this.flashOf[i]));
+    }
+
+    // One flash off a camera at (x, y) on the floor `floor` (the honeymooners', in her hands): the burst and its light in the
+    // place as `flashLamps` has a camera's, and the screen softly white; fading by `age` ms, null once over.
+    flashOnce(x, y, floor) {
+        const s = this.scene, D = s.DEPTH.player + 0.3, ADD = Phaser.BlendModes.ADD;
+        flashTextures(s);
+        const fill = s.add.image(x, y, 'flash-glow').setBlendMode(ADD).setDepth(D).setScale(3);
+        const glow = s.add.image(x, y, 'flash-glow').setBlendMode(ADD).setDepth(D);
+        const white = s.add.rectangle(0, 0, VIEW.width, VIEW.height, 0xffffff, FLASH_WHITE).setOrigin(0);
+        this.world.add([fill, glow]);
+        s.uiLayer.add(white);
+        for (const img of [glow, fill]) roomCrop(img, floor - 126, floor);
+        sfx.at(x, floor).shutter();
+        return age => {
+            const k = Math.max(0, 1 - age / 420) ** 2;
+            glow.setScale(0.6 * (1.1 + 0.4 * (1 - k))).setAlpha(k);
+            roomCrop(glow, floor - 126, floor);
+            fill.setAlpha(0.32 * k);
+            white.setAlpha(FLASH_WHITE * Math.max(0, 1 - age / 320));
+            if (age >= 420) [fill, glow, white].forEach(o => o.destroy());
+            return age >= 420;
+        };
     }
 
     // The flash from its lamps (the user, 2026-12-02: "make it look more like a flash which has its sources"): the
@@ -708,69 +733,6 @@ export class Story {
     faceHer(p) {
         const dir = this.scene.player.x < p.x ? -1 : 1;
         if (p.dir !== dir) { p.dir = dir; this.people.place(p); }
-    }
-
-    // The honeymooners (population: `npc_honeymooners`, `scn_photo`): E, and she takes their picture
-    // with their camera: the flash, their kiss; the fourth book is their thanks. Then they go in.
-    photo() {
-        const bride = this.who('npc_bride'), groom = this.who('npc_groom');
-        if (this.P.has('photo') || !bride?.on || !groom?.on) return false;
-        if (!this.near('npc_bride', 70) && !this.near('npc_groom', 70)) return false;
-        const w = this.world, s = this.scene, her = s.player;
-        if (w.carry) return false;
-        w.cut(async () => {
-            const mid = (bride.x + groom.x) / 2, side = her.x < mid ? -1 : 1;
-            const face = side < 0 ? 1 : -1;                 // the way she looks at them
-            her.setFlipX(face < 0);
-            // Their camera crosses to her.
-            const cam = s.add.image(bride.x, bride.y - 34, w.icon('camera')).setDepth(s.DEPTH.player + 0.05).setScale(0.7);
-            w.add([cam]);
-            sfx.take();
-            await w.tween({ targets: cam, x: her.x + face * 9, y: her.y - 30, duration: 380, ease: 'Sine.easeInOut' });
-            // They turn to each other; she raises it.
-            bride.dir = 1;
-            groom.dir = -1;
-            this.people.place(bride);
-            this.people.place(groom);
-            if (s.anims.exists('her-camera')) her.anims.play('her-camera');
-            await w.tween({ targets: cam, x: her.x + face * 10, y: her.y - 49, duration: 300 });
-            this.people.play(bride, 'kiss');
-            this.people.play(groom, 'kiss');
-            sfx.at(mid, bride.y).kiss();
-            await w.wait(620);
-            sfx.shutter();
-            sfx.at(mid, bride.y).heart();
-            s.cameras.main.flash(260, 255, 255, 255);
-            for (let i = 0; i < 3; i++) {
-                const heart = s.add.text(mid + (i - 1) * 9, bride.y - 62, '♥', { fontFamily: 'Verdana, sans-serif', fontSize: '9px', color: '#e83b3b', resolution: 4 })
-                    .setOrigin(0.5).setDepth(s.DEPTH.fx);
-                w.add([heart]);
-                s.tweens.add({ targets: heart, y: heart.y - 20 - i * 5, alpha: 0, duration: 1100, delay: i * 140, onComplete: () => heart.destroy() });
-            }
-            await w.wait(950);
-            // The camera goes back; the book comes.
-            s.pose('stand');
-            bride.dir = groom.dir = side;
-            this.people.place(bride);
-            this.people.place(groom);
-            sfx.give();
-            await w.tween({ targets: cam, x: bride.x + side * 10, y: bride.y - 34, duration: 380, ease: 'Sine.easeInOut' });
-            cam.destroy();
-            await w.handOver(bride, '@book-4', () => w.giveBook(4));
-            // And in they go, at their door.
-            const door = groom.x - 7;
-            for (const p of [groom, bride]) {
-                p.dir = door < p.x ? -1 : 1;
-                this.people.anim(p, 'idle');
-                await w.tween({ targets: p, x: door, duration: Math.abs(door - p.x) * 9 + 60, onUpdate: () => this.people.place(p) });
-                sfx.at(door, p.y).door();
-                await w.tween({ targets: p.sprite, alpha: 0, scale: 0.92, duration: 220 });
-            }
-            this.P.setFlag('photo');
-            sfx.done();
-            for (const p of [groom, bride]) p.sprite.setAlpha(1).setScale(1);
-        });
-        return true;
     }
 
     // The linen room's chute (population: `scn_chute`; the user, 2026-11-24): E at its hatch, low in the wall. She steps
@@ -1096,6 +1058,7 @@ Object.assign(Story.prototype, finale);
 Object.assign(Story.prototype, spa);
 Object.assign(Story.prototype, pass);
 Object.assign(Story.prototype, quiet);
+Object.assign(Story.prototype, honeymoon);
 Object.assign(Story.prototype, stage);
 Object.assign(Story.prototype, bridge);
 Object.assign(Story.prototype, horn);

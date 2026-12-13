@@ -631,9 +631,11 @@ PEOPLE = {
     # walks; the security officer in the laundry, waiting for his uniform.
     "npc_steward": dict(at=(9, 186.0), who="steward", face=-1, idle="tug",
                         bubble=("cart", "!flag:cart_free", None, 4)),
-    "npc_bride": dict(at=(9, 135.0), who="bride", face=-1, idle="idle", until="flag:photo",
+    # (Their camera in the bride's hands; both 2 px lower than their sheet, as their scene has them: the user, 2026-12-13,
+    # "move them 1px down", of its picture on the floor's row; src/world/honeymoon.js takes over from these very frames.)
+    "npc_bride": dict(at=(9, 135.0 - 3 / 48), who="bride", face=-1, idle="camera", until="flag:photo", dy=-2,
                       bubble=("camera", None, "flag:photo", 3)),
-    "npc_groom": dict(at=(9, 135.75), who="groom", face=-1, idle="idle", until="flag:photo"),
+    "npc_groom": dict(at=(9, 135.75), who="groom", face=-1, idle="wait", until="flag:photo", dy=-2),
     # (The man with the deck plan who stood at 104.7 m is gone: the golfer, `haz_golfer_9`, has the lobby; the user, 2026-12-12.)
     "amb_domeman": dict(at=(10, 86.6), who="domeman", face=1, idle="idle", layer="back"),
     "riv_laundry": dict(at=("laundry", 124), who="rival_towel", face=1, after="region:4", until="region:6"),

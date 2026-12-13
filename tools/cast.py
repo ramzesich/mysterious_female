@@ -202,8 +202,8 @@ CAST = {
     "aud_granny": ("93caa538-db58-45db-98df-eb42a7277afa", {}, {"wash": 0.12}),
     # Region 4 (Housekeeping): deck 9's corridor, the atrium walks, the laundry.
     "steward": ("88741662-8a90-437a-bca4-c996663761ff", {"idle": 4, "tug": 6, "tugwalk": 8, "walk": 9, "thanks": 8, "toss": 8}, {}),
-    "bride": ("70b0bc20-aef9-46aa-bd9d-35f56c4c0008", {"idle": 4, "kiss": 7}, {}),
-    "groom": ("146b63d6-6f03-4675-9b0a-5d79914315ba", {"idle": 4, "kiss": 7}, {}),
+    "bride": ("70b0bc20-aef9-46aa-bd9d-35f56c4c0008", {"idle": 4, "kiss": 7, "camera": 6}, {"own": {"camera": "all"}}),
+    "groom": ("146b63d6-6f03-4675-9b0a-5d79914315ba", {"idle": 4, "kiss": 7, "wait": 6}, {"own": {"wait": "all"}}),
     "spaguest": ("1f5e5ce8-8dc1-4a1a-8d25-12a80ecab7a1", {"shriek": 10}, {}),
     # The kid with the water gun (the pool's, region 6; deck 9's swinging door; deck 6's sticker door, row 87). Made
     # again 2026-12-05 (the user: "I don't like the kid's look ... The water gun has to be hold horizontally"): try B, a

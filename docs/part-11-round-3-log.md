@@ -3432,6 +3432,13 @@ Next: (7), the officer's round, 54 to 70 m.
        arms). The beats laid over the place (`deck9/r10_board.py`, `r10-board.png`): the bride's offer; the US picture; he
        steps forward, takes the camera back and gives the book, she thanks behind him; he picks her up; in. **"Yes, UU"**.
        65 generations to here. "Move the Just Married sign 1px to the right and 1px up": done. Next free letter UW.
+       The clips on one clock over the place (`deck9/r10_film.py`, `r10-film.gif`): **"Approved"**. **Built:**
+       `tools/build_honeymoon.py`, `src/world/honeymoon.js` (`photo`, `wed`), `HONEYMOON` in the config, the two waiting as
+       clips of theirs (`bride/camera`, `groom/wait`), start place `honeymoon9`; she is free from the book's cover on, they go
+       in by themselves. The user's play: "Bumbusik has a wrong arm on some of the frames where she exchanges the camera or the
+       book": her reach came out of her near sleeve with her near arm at her side (three arms), and so did the bride's; both
+       mended by rule (the far arm), her epaulettes and tie put back, the camera level between the hands. **"Approved".** 80
+       generations.
     2. "This vacuum should be moved to sit to the left of the door. When we exit the room it should not affect us."
     3. The pillows' delivery to 9245: "We will get a tangerine for the delivery. Let's update all the relevant tangerine
        counts accordingly, all the relevant documents included."

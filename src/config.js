@@ -1575,6 +1575,18 @@ export const PLANES = { fps: 10, pocket: { cadet_m: 7, cadet_f: 8 }, releaseFram
                         lullMs: 1000, him: 14, her: 8, edge: 4, land: 26, head: 16, excuseMs: 3000, lookMs: 1800, wash: 0.2,
                         back: { v: 300, ease: 2.5, up: 0.3, lift: 6, high: 42, least: 24, leastMs: 450 } };
 
+// The honeymooners' picture (deck 9; the user, 2026-12-13; src/world/honeymoon.js, the preview r10-film.gif, approved): the
+// marks of its one clock (ms), and each clip's pace (ms a frame). `x0`: their cells' column 0, px from where the groom waits;
+// `mark`: where she stands for it, px from that column (the two hands' cameras are one there). Their feet `down` px under the
+// floor's row ("move them 1px down"). `reach`: how near E is. In at their door: `pushAt` ms into the carry it swings open.
+export const HONEYMOON = {
+    x0: -84, mark: 6, down: 1, reach: 70,
+    at: { offer: 300, reach: 650, take: 1100, pose: 1250, eye: 1900, shot: 3350, step: 3900, lower: 4550, back: 5500, book: 5650,
+          reach2: 7300, got: 7800, hers: 8460, up: 8650, carry: 10150, wave: 11600, walk: 12400, shut: 13050, over: 13500 },
+    ms: { offer: 100, pose: 100, held: 140, step: 95, book: 105, up: 90, carry: 90, wave: 100, walk: 90, reach: 90, eye: 110, lower: 110 },
+    pushAt: 700, openMs: 80, shutMs: 90,
+};
+
 // Deck 10's bedmaker shaking out a sheet in her doorway (10F; src/world/bedsheet.js, the art's README in
 // assets/source/people/bedmaker-raw/sheet/): her loop's pace (ms a frame, as approved), the frame of the fling (its sound)
 // and the one the catch is tested on (the sheet starting to fall); where she is caught, px from the doorway's middle (the

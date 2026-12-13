@@ -1206,6 +1206,8 @@ def build_objects():
     # (Deck 9's item 8: `cadets9` between the cadets' doors, the planes crossing her; `waltz9` at the couple's forward end,
     # by the captain's door, walk aft at them: aft of them is the planes' lane.)
     add(point("cadets9", "place", exact_x(48.0), floor_y(9), [prop("route", "inside")]))
+    # (The honeymooners at their door, 2.5 m aft of it, their picture made again: the user, 2026-12-13.)
+    add(point("honeymoon9", "place", exact_x(132.5), floor_y(9), [prop("route", "inside")]))
     add(point("waltz9", "place", exact_x(29.8), floor_y(9), [prop("route", "inside")]))
     # (Deck 8's two ends, for playing the deck through: inside, by the forward terrace's wall at 21.4 m and by the aft
     # hallway, 7 m forward of the aft terrace (at 249.5 m she stood behind the stern plating).)

@@ -5404,12 +5404,21 @@ def scenario_region4(b):
     wait(0.4)
     ok &= check(js(b, f"{W}.people.byId.npc_bride.bubbleItems[0].visible"), "the honeymooners hold out a camera")
     b.shot("region4-honeymooners")
+    # (Made again 2026-12-13, src/world/honeymoon.js: she steps to her spot, takes their camera, takes the picture; the book
+    # is hers, and she is free while they go in at their door.)
     b.tap("e")
-    wait(1.75)
+    W4 = f"{W}.story.wed"
+    ok &= check(wait_js(b, f"{W4}?.T > 2600", 8) and js(b, f"{W4}.herPic.visible") and not js(b, "window.__ship.player.visible")
+                and not js(b, f"{W}.people.byId.npc_bride.sprite.visible"), "E: she takes their camera and raises it", b.state())
     b.shot("region4-photo")
-    ok &= check(js(b, "window.__ship.player.anims.currentAnim.key") == "her-camera", "E: she takes their picture", b.state())
-    ok &= check(wait_flag(b, "photo", 16), "the flash, their kiss, and in they go", flags(b))
+    ok &= check(js(b, f"{W4}.x0 + 6") == js(b, "window.__ship.player.x"), "from her spot forward of them", b.state())
+    ok &= check(wait_js(b, f"!!{W4}?.flash", 3), "its flash")
+    ok &= check(wait_flag(b, "photo", 16), "the picture taken, their thanks", flags(b))
     ok &= check(js(b, "window.__ship.save.books['4']") == "held", "the fourth book is their thanks")
+    ok &= check(wait_js(b, "window.__ship.mode === 'play'", 3) and js(b, "window.__ship.player.visible") and js(b, f"!!{W4}"),
+                "she is free while they go in", b.state())
+    ok &= check(wait_js(b, f"{W4}?.T > 12500 && {W4}.swing.visible", 8), "their door open, he carries her in")
+    ok &= check(wait_js(b, f"!{W4}", 4), "and it shuts behind them")
     ok &= check(not person(b, "npc_bride")["on"] and not person(b, "npc_groom")["on"], "they have gone in")
     # The vacuum in the open cabin's doorway.
     vac = mover("haz_vacuum_9")
