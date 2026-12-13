@@ -48,13 +48,16 @@ font = ImageFont.truetype("arialbd.ttf", 30)
 parts = []
 if "tones" in sys.argv:
     NAMES, FILE = ("11C", "11D", "11E"), "vs-tones"        # (assets/source/people/towelwar-raw/tone.py)
+elif "longer" in sys.argv:
+    NAMES, FILE = ("11C", "11F", "11G"), "vs-longer"      # (longer.py)
 else:
     NAMES, FILE = ("11A", "11B"), "vs-close"
     for k, name in ((1, "11A"), (2, "11B")):
         still(k).save(RAW / f"still-{name}.png")
 for name in NAMES:
     im = bg.copy()
-    im.alpha_composite(Image.open(RAW / f"still-{name}.png").convert("RGBA"), (MID - vx - 64, fy - 70))
+    pic = Image.open(RAW / f"still-{name}.png").convert("RGBA")
+    im.alpha_composite(pic, (MID - vx - pic.width // 2, fy - 70))
     im.convert("RGB").resize((960, 540), Image.NEAREST).save(OUT / f"vs-place-{name}.png")
     c = im.crop((MID - vx - 190, fy - 76, MID - vx + 100, fy + 10)).convert("RGB")
     c = c.resize((c.width * 4, c.height * 4), Image.NEAREST)

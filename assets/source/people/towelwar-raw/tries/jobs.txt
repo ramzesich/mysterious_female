@@ -10,3 +10,8 @@ cloth2 (towel-rough yellow, navy, red in turn) edit_image_pro_flash c43f9268-53a
 cloth3 (towel-rough yellow, navy, red in turn) edit_image_pro_flash 591394e7-aa12-4163-a387-c49e8aad02ec seed 13 (6)
 ship1 (towel-rough-ship) edit_image_pro_flash af3f3006-f4be-485b-9a76-a14a9b2fef90 seed 21 (6)
 ship2 (same) 25f83c8a-f070-4543-bb34-382997df67a4 seed 22 (6)
+start.png = still-11G (tug2's ladies, ship2's towel = 11B, tone purple 11C, 28 px longer), the user's choices, 2026-12-13
+tug1 pixminimax 16 pinned e704d3ff-57d7-443f-9b2d-a7d0b0b1c332 seed 1 (1): the towel tilts and twists, not used
+tug2 pixminimax 16 pinned 7ca8f6b2-949e-427d-ac6d-5392c68a0cce seed 2 (1): USED, its towel laid again from the still (clean.py)
+fly1 pixminimax 12 pinned 6fe0c476-5ed3-453a-9c9e-7360e1a9c862 seed 3 (1): not used
+fly2 pixminimax 12 pinned 20c86402-d5bf-4bed-85b6-8ac16d99d3e9 seed 4 (1): USED from its frame 2
