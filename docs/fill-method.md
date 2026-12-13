@@ -148,7 +148,9 @@ Letters and numbers are never shared between two choices. **Two sessions build t
 turn** (the Implementation session decks 9 and 11, the Refinement session decks 10 and 12: `docs/plan-the-rest.md`
 §7f, "The order"), **and their choices never share a label either:** the Implementation session's go on in two
 letters (OU next), the Refinement session's are the deck's number and a letter (10A, 10B, ... then 10AA), begun again
-with each deck. Before a question is asked, the game is looked at for its answer.
+with each deck. **Since 2026-12-13 both sessions' choices are the deck's number and a letter** (the user: "we have a new
+choice naming pattern by placing deck number in front. I think we should start using it"): deck 11's from 11A. Before a
+question is asked, the game is looked at for its answer.
 
 **After the stop, not a step's end:** the user's choices written into the log in their words; the art's sources, tries
 and job ids, the roughs and the strip committed (nothing placed in the game yet); then straight on to the build.

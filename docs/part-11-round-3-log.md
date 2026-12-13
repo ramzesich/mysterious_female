@@ -3552,7 +3552,14 @@ Next: (7), the officer's round, 54 to 70 m.
   direction). The towel does not go down, they tug it and it stays pulled tight between them". **The moving rough approved
   ("Ok"):** `deck11/vs-rough.gif`, `-strip.png` (`vs_rough.py`): the two at 115.4 and 117.0 m, the towel's top 33 px up with a
   dent of a few px under her feet as she lands, the empty lounger behind them, the spring 240 px/s up (deck 12 is 128 px over
-  the floor: 65 px for her feet) at her run's speed, landing 118.4 m aft, 113.9 m forward. Next: who the two are. Shots:
+  the floor: 65 px for her feet) at her run's speed, landing 118.4 m aft, 113.9 m forward. **Who:** "two ladies" (VV), then
+  **"VY and VZ"**: the glamorous one in a coral turban, the sporty older one in a white visor and turquoise tracksuit (four pro
+  characters, `assets/source/people/towelwar-raw/tries/`, `jobs.txt`). **The towel is the ship's own** (the user's photo,
+  `reference/photos/deck_11_open_area.heic`: "This is how the ship towels look like"): thick terry cloth, wide mint-green and
+  white stripes along it, white borders; its loungers navy woven cloth on a silver-grey frame. The tug one picture of the two:
+  11A, 11B shown in place (`deck11/vs-close.png`, `vs-place.png`), not answered yet. Its towel's top is 38 px up (the rough's
+  33), so the spring is about 28 px. **The choices' names from here on: the deck's number in front (11A, 11B, ...)**, the user:
+  "we have a new choice naming pattern by placing deck number in front. I think we should start using it". Shots:
   `deck11/s1-look.png`, `s1-place.png` (`s1_look.py`, `s1_load.py`). Deck 12's two are the same old kind: the Refinement
   session's deck.
 - **Found while gathering:** L5 and L6, the lamps at the bow stretches of decks 7 and 9, are not built; L6 was left out when deck
