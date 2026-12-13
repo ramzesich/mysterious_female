@@ -17,7 +17,7 @@ from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LA
 from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
-                        POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
+                        POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_MORE, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
                         SEAT_SPOTS, SEATS, PICTURES, ENGRAVING, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TANGERINE_NUDGE, TRAPDOOR_LANDS, TRAPDOOR_M)
 from ship_layout import CHAPEL, EXTENT, FUNNEL, LINEN_ROOM, OUR_CABIN, PROMENADE, VENUES
 
@@ -368,8 +368,8 @@ def build_world():
         ents.append(dict(kind="claw", id=cid, x=B.exact_x(m), y=B.floor_y(deck), route="inside"))
 
     # Region 4's hazards (src/world/movers.js).
-    for did, (deck, m, reach, dart) in DARTERS.items():
-        ents.append(dict(kind="darter", id=did, x=slot_x(deck, m), y=B.floor_y(deck), route="inside",
+    for did, (deck, m, px, reach, dart) in DARTERS.items():
+        ents.append(dict(kind="darter", id=did, x=slot_x(deck, m) + px, y=B.floor_y(deck), route="inside",
                          reach=round(reach * 48), dart=round(dart * 48)))
     for sid, (deck, m) in STACKS.items():
         ents.append(dict(kind="stack", id=sid, x=B.exact_x(m), y=B.floor_y(deck), route="inside"))
@@ -616,8 +616,13 @@ def build_world():
         x, y, route = spot(where, at)
         # (`goal`: the end it is pushed to, either way: the linen room's cart rolls forward, toward the bow.)
         goal = spot(where, to)[0]
+        # (`doors`: its stops, the last its goal: the steward's round.)
+        more = dict(PUSH_MORE.get(pid, {}))
+        if "doors" in more:
+            x, more["doors"] = B.exact_x(at), [slot_x(where, m) for m in more["doors"]]
+            goal = more["doors"][-1] + more.pop("stop")
         ents.append(dict(kind="push", id=pid, x=x, y=y, route=route, min=min(x, goal), max=max(x, goal), goal=goal, frame=frame,
-                         flag=flag or "", tall=tall, sides=sides, needs=needs[0] if needs else "", wall=PUSH_WALL.get(pid, "")))
+                         flag=flag or "", tall=tall, sides=sides, needs=needs[0] if needs else "", wall=PUSH_WALL.get(pid, ""), **more))
 
     for sid, (where, at, flag, needs, label) in SWITCHES.items():
         x, y, route = spot(where, at)
@@ -889,7 +894,7 @@ def build_world():
                   catX=room_x0["cabin"] + fh["cat"], husbandX=room_x0["cabin"] + fh["husband"], downShut=fh["down_shut"], upShut=fh["up_shut"],
                   walls=[dict(x=B.exact_x(m), y=B.floor_y(deck), sign=sign) for deck, m, sign in fh["walls"]]),
         # (The pictures are counted by the list `PICTURES` in src/config.js, as the secrets are.)
-        totals=dict(tangerines=sum(e.get("count", 1) for e in ents if e["kind"] == "tangerine"), keeps=KEEPS))
+        totals=dict(tangerines=sum(e.get("count", 1) for e in ents if e["kind"] == "tangerine" or (e["kind"] == "delivery" and e.get("tangerine"))), keeps=KEEPS))
 
     # (An id is one thing's: an id twice among the things or among the rooms stops the build. The housekeeper of deck 4
     # stood in the map twice, and the game built her twice, one over the other, for days: plan-the-rest §7f, the fill for

@@ -3406,6 +3406,126 @@ Next: (7), the officer's round, 54 to 70 m.
     she stays at 20% ducked in at her dash too (her picture is cut to her doorway then: before, she went full colour for
     those 3 s). The planes stay in full colour. `r8-cadets-wash20.png`. Tests `boot`, `region9`, `highlight` pass.
   - **Item 8 (P) APPROVED whole (2026-12-13); MERGED to main 12f53ce4 (pushed), on the user's word.** Next free letter UR.
+  - **The user's play after it (2026-12-13), two faults, both mended and APPROVED ("These two are approved"):**
+    1. **The cadets at her dash** (in place of TC): "When I dash, there's a glitch with the paper-plane cadet on the right"
+       (stray pixels of her, cut to her doorway as she ducked in). "Let's not hide them at all, since they're in the
+       background anyway. Instead, on a dash, let's send the paper plane back, if we meet it head-on. If we meet it from the
+       back, it continues flying untouched." Built: `headOn`, `sendBack`, `sentBack` in `src/world/planes.js`, `PLANES.back`:
+       turned round in front of her, up and down to the floor short of its thrower's door (met at the door, at their feet),
+       fastest at first (at 230 px/s even it stayed at her hands, as if carried); going back it hits nobody; one met from
+       behind is done with her (`passed`), so it does not hit her where her dash ends. At "Excuse me!" with a load the next
+       throw still waits 3 s (`excuseMs`), no one hiding. Recorded and swept: `deck9/r8_sendback.py` (`r8-back-his`, `-hers`,
+       `-behind`).
+    2. **"This open door should obscure the card reader"**: the atrium's forward glass door on deck 9 (its reader is on the
+       column since the atrium's overhaul), and its twin on deck 10: the reader on the side the leaf swings to is hidden while
+       the door is open (`b.behind`, `setBulkheadOpen`). No other card door's leaf lies over a reader. `deck9/r9_reader.py`.
+  - **The user's walk of deck 9, four more findings (2026-12-13; "we'll do those one by one"):**
+    1. The honeymooners: "A proper photographing animation should be generated here. Bumbusik photographs them, they thank
+       her, give her the book and go inside the room. Everything has to look and work well and smooth."
+       Recorded as it was (`deck9/r10_before.py`). Three poses for the picture over their place (`r10-poses.png`; edits of the
+       game's own pair, 5 generations each): UR the kiss, US his hug from behind, UT carried. **"US, and move them 1px down"**.
+       The beats shown with it: the bride holds their camera and holds it out; Bumbusik steps to her spot at their left and
+       takes it; they pose, she raises it to her eye, its own flash; they thank her, the bride takes it back; the groom holds
+       out the book; the door really opens, they walk in, it shuts. Then, of carrying her in: "We could use UT for the idea
+       of how the go in. But in its current state, UT is visually broken. She has to have her legs toward him": UU (face to
+       face, her legs round his waist; in at the door his back to us, she looking back over his shoulder), UV (across his
+       arms). The beats laid over the place (`deck9/r10_board.py`, `r10-board.png`): the bride's offer; the US picture; he
+       steps forward, takes the camera back and gives the book, she thanks behind him; he picks her up; in. **"Yes, UU"**.
+       65 generations to here. "Move the Just Married sign 1px to the right and 1px up": done. Next free letter UW.
+       The clips on one clock over the place (`deck9/r10_film.py`, `r10-film.gif`): **"Approved"**. **Built:**
+       `tools/build_honeymoon.py`, `src/world/honeymoon.js` (`photo`, `wed`), `HONEYMOON` in the config, the two waiting as
+       clips of theirs (`bride/camera`, `groom/wait`), start place `honeymoon9`; she is free from the book's cover on, they go
+       in by themselves. The user's play: "Bumbusik has a wrong arm on some of the frames where she exchanges the camera or the
+       book": her reach came out of her near sleeve with her near arm at her side (three arms), and so did the bride's; both
+       mended by rule (the far arm), her epaulettes and tie put back, the camera level between the hands. **"Approved".** 80
+       generations.
+    2. "This vacuum should be moved to sit to the left of the door. When we exit the room it should not affect us."
+       Built: on the corridor's floor just forward of the door's frame (`DARTERS`, 31 px from its middle; its picture no longer
+       dimmed); in the cabin and as she comes out it is not armed, until she has been 2 m from it (`Darter`). **"Vacuum is
+       approved."** (`deck9/r11_vacuum.py`.) And "while we're here, let's find a more appropriate place for the clock. Maybe,
+       let's place a counter to the left of the door, and place a clock on top of it. Also, the picture has to be redrawn."
+       Counters UW, UX, UY and pictures UZ, VA, VB laid into the room's view (`deck9/r12_room.py`): "UY, but move the clock
+       1px up. I don't want a picture with a sea. Let's generate something looking similar to Salvador Dali's "The
+       Persistence of Memory""; VC, VD, VE: "VD". **Built** (`assets/source/ship/redeco/cleanup-counter/`, `laid` in
+       `tools/redecorate_rooms.py`; the vacuum's dock gone; `keep_bookmark` at 16 px, 32 up): **"Approved".** 45 generations.
+       Next free letter VF.
+    3. The pillows' delivery to 9245: "We will get a tangerine for the delivery. Let's update all the relevant tangerine
+       counts accordingly, all the relevant documents included."
+       **Built and APPROVED (2026-12-13):** after "Thank you!" a tangerine out of the door's gap into her hands, as deck 10's
+       towel animals' (`towelThanks`, with an id: `tan_9_pillows`, once, in `collected`); 58 on the ship (was 57), three of
+       them a person's thanks; GAME_DESIGN.md, population.md §2.3 (its table 45), plan-three-uses.md, plan-the-rest.md §5.
+       `deck9/r13_pillows.py`.
+    4. The steward with the jammed trolley, a question to discuss: "How do we get to the other side of him in order to help
+       him? Because I went around by the balconies, having a link that already gave me the socks. How would that play normally
+       in the game here?"
+       **Looked into (2026-12-13), WAITING FOR THE USER'S CHOICE of 1, 2 or 3; nothing built.** She needs only his trolley's
+       forward end (E there, walk aft: 185.2 to 189.0 m, about 5 s, his card; played from `?play&at=steward&did=stage_clear`),
+       and behind him all is shut before his card (the balconies need the socks of deck 11's gym, past the linen room; the
+       glass door at 194 m is padlocked from the aft lobby). But the user: "I was play-testing the deck, and couldn't get to
+       him, that's why I used the balconies. There's a pile of luggage bags before that. What am I missing?" **Nothing: a
+       fault of the way.** The pile at 180 m (`haz_luggage_9`, to the ceiling) has two answers by design, and before his card
+       only one works: the dash (a tangerine; nothing says it breaks). The way round, the adjoining cabins (in at 176 m, out
+       at 184), is barred by the blanket fort (`LOWS` `haz_fort_9`, the room's 236 to 300 px, solid to the ceiling over it),
+       which needs crawling, learned in the linen room with his card. So a player with no tangerine (the nearest
+       `tan_9_cart`, 172.6 m) is stuck, and the dash is required against GAME_DESIGN.md's rule ("never required"). It came with
+       the steward's move from 122 m to the corridor's aft end, 2026-11-18 (docs/progress-decisions.md of that day kept "the
+       luggage stack as the deck's one puzzle with two answers"). Played as in play (`did=bb1,lunch,bb2,bb3,pills,stage_clear`:
+       the dash, no card, no crawling, no tangerine): stopped by both (`deck9/r14-luggage.png`; his scene `r14-steward.png`).
+       **Offered:** (1, recommended) she may jump over the fort: no wall over it (about 49 px tall, her feet rise 65), its
+       teddy, which stands higher than that, moved onto a bed; the two tangerines inside (`tan_9_fort`) still for crawling,
+       the dash the quick way; (2) the pile moved aft of the steward, off the way to him; (3) the dash kept the only way, with
+       a tangerine always there. To check when building 1: the fort's picture (`adjoin-fort.png`, its redraw `fort()` in
+       tools/redecorate_rooms.py), landing clear of the beds, `region4`'s check "the blanket fort across the way through
+       stops her", GAME_DESIGN.md (the luggage's two answers), docs/progression.md, docs/population.md rows 727 and 728.
+       **Settled in talk the same day (in place of 1 to 3; nothing built):** the pile had no reason left (an optional puzzle of
+       2026-11-13, when the steward stood at 122 m); "the push lesson" is none (she pushes two things in the whole game, neither
+       locked nor hinted: the user). The user: "I liked VF better" (the luggage is the steward's delivery round, pushed door to
+       door) "Also, a dash wouldn't clear anything in that interaction. I also want to keep the fort as a means to pass something
+       that blocks the passage in the corridor there". **Chosen: VJ** ("VJ"): his trolley heaped to the ceiling with the cases
+       fills the corridor, he on her side pulling it toward her; she goes behind it through the family's cabins, crawling
+       through the fort (crawling is locked until the linen room in the code: learned at the fort instead, its hint there); she
+       pushes forward, he pulls, stopping at doors where hands take cases in; empty, he tosses the card and wheels it off aft.
+       Not chosen: VG, VH, VI, VK, VL. **The load is linen, not cases**
+       (the user, on the rough `deck9/r16-rough.png`: "this kind of a trolley can't have the luggage cases on it. It has to be some
+       linen"): on his own trolley, in place of its sack, to the ceiling; she pushes to the left (forward), from 182 to 172.5 m.
+       Loads shown: VM, VN, VO (`deck9/r17-linen.png`, `assets/source/things/tries/linen-load/`). **VN, the pillows**
+       ("VN"), two at each of three doors. The whole scene in motion, waiting for the user's word: `deck9/r18_scene.py`
+       (`r18-scene.gif`, its marks and places the build's); his new clip `wheel`, the trolley wheeled off aft.
+       **BUILT and APPROVED in the game (2026-12-13, "Great! Approved").** `src/world/steward.js`, `STEWARD` in the config,
+       `PUSH_MORE` in tools/population.py; tests `region4`, `golden`, `finale` (he is no longer among those who stay at their places).
+       **The user's fixes on the way, each with its cause:**
+       - the preview: she a px, then another, further from the trolley (33 px, the linen cart's is 29). I said it was done when it was not:
+         the new trolley stood 2 px nearer, and I had counted her number, not measured the gap in the picture (`r21_distance.py`);
+       - "The hand should be generated properly": the doors' small hand was made for things at the floor; an arm of its own,
+         inpainted into the door's own picture (`tries/pillow-hand/`);
+       - "Both she and the cart get distorted": the generator redrew the trolley in every frame of his clips; he is cut out of them
+         and the game's one trolley drawn under his hands (`steward-raw/apart.py`);
+       - "glitches on her head/hair": her push clip itself, since November: the front of her hair had come apart in six of eight frames
+         (`assets/source/her/push2/mend_hair.py`); and two frames mended by the user in Paint (`frame-4-by-hand.png`, `-5-`);
+       - she showed under the fort, crawling: its picture 1 px lower;
+       - an invisible wall where he had stood, until he was in at his door: `refresh()` switches a thing's block by its `until`, and
+         switched the finished trolley's on again (`zone.aside`); found by the user since I had only gone aft after the card;
+       - "he does a moonwalk": his steps ran forward while he went backwards; reversed, and at 11 frames a second his planted shoe
+         stays on the carpet within 1 to 2 px (`r31_steps.py`).
+       Mine on the way: the family's door stayed shut as the arm came out (its picture is drawn nearer than the corridor's doors); she
+       could stand in him. 36 generations (the three loads 18, the arm 15, his walk 3). The next free letter: VP. Measured (`deck9/r15_stretch.py`): cabin doors at 163.6, 171.6,
+       179.6, 187.6 m; the family's at 175.6 and 183.6; 167.6 "Do Not Disturb"; the crew door 191.6. The details being settled.
+  - **The second play-test of deck 9 (2026-12-13):**
+    1. The scooter lady: "when we dash past her, her wash is too strong. Please compare it to her wash when she eats a tangerine": 35%
+       (her place's) against 21% (60% of it, `EATING_WASH`). "All five" (with the waltzing couple, the measuring officer, the
+       breakfast stewardess, the boy in the cape); "21% figure is weird, as we always were talking about either 35%, 20%, or 12%, or
+       8%": **20% for the five whenever she can pass them** (`washBy` in their data, `WASH_20` in tools/population.py), approved. In her
+       dash only the scooter lady and the boy are washed at all; the couple, the officer and the stewardess stay in their full
+       colours there (I had said otherwise, having read the level and not looked at a dash: `deck9/r34_washes.py`). **Offered, not
+       answered:** eating one step down the scale (35 to 20, 20 to 12, 12 to 8), in place of 60%: in `src/highlight.js`.
+  - **Also seen, not answered:** `tools/check_overlaps.py` lists two, not of this work: `balcony-washing` across a cabin door
+    at deck 8, 135.2 m, and deck 10, 223.5 m; pictures of them offered to the user.
+  - **DECK 9 APPROVED AND CLOSED** (the user, 2026-12-13: "Deck 9 is approved and closed"). Deck 11's items are not to be gathered
+    until the user says so ("Don't gather anything yet").
+  - **MERGED to main (2026-12-13, the user's word:** "Let's carefully update from the latest main, merge our work back to main,
+    and push"**)**: main had nothing new since 79c13608, a fast-forward. 79 scenarios (`boot`, `lang`, `region3`, `region4`,
+    `region6`, `region9`, `deliveries`, `loads`, `highlight`, `finale`, `keeps`, `rooms`, `checkpoints`, `mishaps`, `golden`,
+    `pause`, `claw`) and `sound` pass; the rest not run. **Next:** deck 11's items (this session's), only when the user says so.
 
 ## Deck 10 (the Refinement session)
 
@@ -3733,3 +3853,9 @@ Tests: `region9.cap` (new), `boot`, `region4`, `region9`, `finale`, `mishaps`, `
 81 generations (29 for the salute and the tangerine, estimated at 8 to 10: the wrong hand, his hair back, his face covered). Labels used: 10AS to 10BA; **next 10BB**.
 
 **Next on deck 10:** the lamp L7 (its door to confirm); with it the deck's items are done.
+
+**Merged to main (2026-12-13, the user's word:** "Let's carefully update from the latest main, merge our own work back to main, and push"**)**: the dome man, the girl
+at hide-and-seek, row 79's gull and line, the balcony gulls, the officer. Main had deck 9's close (the honeymooners, the cadets, the steward's round); only built files
+met (the people's sheets, the heads, the two maps), built again from the merged sources and compared with both sides: every person's frame, head and placed thing as its
+own side had it. 96 scenarios (`boot`, `lang`, `region3`, `region4`, `region6` to `region9`, `deliveries`, `loads`, `highlight`, `finale`, `keeps`, `rooms`,
+`checkpoints`, `mishaps`, `golden`, `pause`, `claw`, `throw`) and `sound` pass; the rest not run.

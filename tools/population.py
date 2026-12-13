@@ -211,8 +211,8 @@ TANGERINES = {
     "tan_8_balc_aft": (8, 245, 1, "out", None),
     "tan_5_pantry": ("pantry", 190, 1, 23, None),      # (1 px up: the user, 2026-11-25)
     "tan_9_balcabin": ("balcabin9", 150, 1, 30, None),
-    "tan_9_cart": (9, 172.6, 1, 28, None),
-    "tan_9_luggage": (9, 181.5, 1, "table", None),
+    "tan_9_cart": (9, 169.6, 1, 28, None),
+    "tan_9_luggage": (9, 185.6, 1, "table", None),
     "tan_9_fort": ("adjoin", 267, 2, 0, None),
     "tan_9_duct": ("duct", 567, 1, 0, None),
     "tan_9_balc": (9, 240, 1, "out", None),
@@ -275,7 +275,7 @@ SEATS = {
     # (2 px forward and 1 down, the bowl drawn in front of its table: the user, 2026-12-11.)
     "tan_8_fwd": ("fruit-bowl-green", 23.4, 0, 23, True, dict(over=True)),
     "tan_8_aft": ("roomtray-dome", 246, 14, 0, True),
-    "tan_9_luggage": ("roomtray-cup", 181.5, 0, 0, True),
+    "tan_9_luggage": ("roomtray-cup", 185.6, 0, 0, True),      # (behind the luggage until that went, 2026-12-13)
     "tan_10_mid": ("roomtray-dome", 182, 0, 0, True),
     # The green bowl: on the spa's reception desk (its top 26 px up), on the Topsiders bar's counter between its
     # canopy's posts, and on the Garden Café's patio table beside its juice (`tools/build_ship_map.py`).
@@ -284,7 +284,7 @@ SEATS = {
     "tan_11_fruit": ("fruit-bowl-green", 187.2, 2, 24, True),
     # The two trolleys, each the map's own piece with its plate.
     "tan_5_dessert": ("dessert-trolley-plate", 186.4, 0, 0, False),
-    "tan_9_cart": ("service-cart-plate", 172.6, 0, 0, False),
+    "tan_9_cart": ("service-cart-plate", 169.6, 0, 0, False),
     # (P4, §7f: from the towel trolley at 230 m, which stays, to a tray on its stand by the last cabin, 9245.)
     "tan_9_aft": ("roomtray-dome", 244.4, 0, 0, True),
 }
@@ -340,12 +340,13 @@ ITEMS = {
     # massage, the user's: `amb_masseur`, src/world/spa.js.)
     # (His car stood on Entourage's air hockey table, left of its post; since 2026-12-09 the feather toy is there, and the car goes into
     # the Arcade's claw machine, the user's.)
-    # Hers: the bookmark in its book on the stripped bed of the cabin being cleaned (deck 9), and her plant
+    # Hers: her Casio clock (`bookmark` by name) on the chest of drawers left of the door in the cabin being cleaned (deck 9;
+    # on the stripped bed until 2026-12-13, the user: "a more appropriate place for the clock"), and her plant
     # on the maid's cabin's windowsill (deck 6): swapped from the plan's places, the cabin on deck 9 being
     # an inside one with no window (the user); the sill is reached with E from the bed, not the floor (`from`:
     # the user, 2026-11-20, "that's why we added the jump on top of the bed"). Her diary
     # on the Stardust balcony's last seat, by the railing over the stage.
-    "keep_bookmark": ("cleanup", 197, "keep:her:bookmark", None, 24, "thing:bookmark-book"),
+    "keep_bookmark": ("cleanup", 16, "keep:her:bookmark", None, 32, "thing:bookmark-book"),
     "keep_plant": ("maid6", 203, "keep:her:plant", None, 56, "thing:plant-pot", {"from": 20}),
     # Bumbot's owl toy, in the beak of the gull on the promenade's wall light (`OWL_GULL`): on the deck
     # under its beak once a lob has made it drop it (the game sets it there, 9 px aft of the gull).
@@ -418,11 +419,10 @@ LINEN = dict(chute=129, cart_top=32, laundry_cart=200)
 # tall: it fills the doorway until then, the side she pushes from: -1 forward of it[, needs: the
 # flag before which it is not hers to push]).
 PUSHABLES = {
-    # (The steward's: a tall housekeeping trolley, too tall to hop, so that it is seen to block the
-    # corridor (the user, 2026-11-17: a low service cart had stood for it, "an invisible wall").)
-    # (At the corridor's aft end, so that the card is earned past the vacuum, the towel stack and the
-    # sprinkler and brought back; the user, 2026-11-18: it had stood at 122.6 m, all three aft of it.)
-    "cart_steward": (9, 185.2, 189.0, "thing:steward-trolley", "cart_free", True, -1),
+    # The steward's round (the user's VJ, 2026-12-13; src/world/steward.js): his trolley heaped to the ceiling with pillows, pushed
+    # forward from its aft side, which she reaches through the family's cabins and the children's fort, past three cabin doors
+    # (`PUSH_MORE`). (It had been jammed at 185.2 m behind luggage stacked across the corridor, and at 122.6 before that.)
+    "cart_steward": (9, 182, 172, "thing:steward-trolley-bare", "cart_free", True, 1),
     # The linen room's laundry cart: in her way between the door and the towels ("rim": solid, she stands on its rim; the
     # user, 2026-11-23: "make the cart an obstacle there: we cannot move past it, we have to push it"; it stood by the wall
     # and she walked past it, "top"), hers to push from the start: past the towels, where Bumbot wakes and is off into the
@@ -440,6 +440,9 @@ PUSHABLES = {
 # A pushable that is a wall to the ceiling until a flag is set, whatever its kind after: the linen room's cart under its
 # pillows (tools/build_linen_pillows.py, src/world/linen.js).
 PUSH_WALL = {"cart_linen": "bb4"}
+# More of a pushable: the cabin doors it stops at (m, slots), each a delivery; px she stands further from it; px its block reaches
+# forward and aft of its middle (forward he is in it, pulling; aft she is stopped where she takes hold); a condition after which it is gone.
+PUSH_MORE = {"cart_steward": {"doors": [179.6, 175.6, 171.6], "stop": 20, "gap": 4, "block": [48, 23], "until": "flag:steward_gone"}}
 
 # The trap door in the stage and the tip of the bow (m), where the catch is.
 # (The trap door 246.3 until 2026-11-24: where its new picture has the hole, tools/build_stage.py.)
@@ -629,11 +632,14 @@ PEOPLE = {
     # Region 4 (Housekeeping). The steward at his jammed cart (the story moves him with it), the
     # honeymooners at their door, the bedmaker in the cabin being cleaned; strollers on the atrium's
     # walks; the security officer in the laundry, waiting for his uniform.
-    "npc_steward": dict(at=(9, 186.0), who="steward", face=-1, idle="tug",
+    # (On his round since 2026-12-13, src/world/steward.js; gone once he has wheeled his trolley in at the crew door.)
+    "npc_steward": dict(at=(9, 181.6), who="steward", face=1, idle="tug", until="flag:steward_gone",
                         bubble=("cart", "!flag:cart_free", None, 4)),
-    "npc_bride": dict(at=(9, 135.0), who="bride", face=-1, idle="idle", until="flag:photo",
+    # (Their camera in the bride's hands; both 2 px lower than their sheet, as their scene has them: the user, 2026-12-13,
+    # "move them 1px down", of its picture on the floor's row; src/world/honeymoon.js takes over from these very frames.)
+    "npc_bride": dict(at=(9, 135.0 - 3 / 48), who="bride", face=-1, idle="camera", until="flag:photo", dy=-2,
                       bubble=("camera", None, "flag:photo", 3)),
-    "npc_groom": dict(at=(9, 135.75), who="groom", face=-1, idle="idle", until="flag:photo"),
+    "npc_groom": dict(at=(9, 135.75), who="groom", face=-1, idle="wait", until="flag:photo", dy=-2),
     # (The man with the deck plan who stood at 104.7 m is gone: the golfer, `haz_golfer_9`, has the lobby; the user, 2026-12-12.)
     # (The man photographing the dome who stood at 86.6 m is an obstacle now: `haz_domeman_10`; the user, 2026-12-13.)
     "riv_laundry": dict(at=("laundry", 124), who="rival_towel", face=1, after="region:4", until="region:6"),
@@ -906,7 +912,7 @@ SOLIDS = {
     "haz_cart_4_182": (4, 182, "towel-trolley"),
     "haz_cart_4_220": (4, 220, "service-cart"),
     "haz_cart_5_30": (5, 30, "towel-trolley"),
-    "haz_cart_9_172": (9, 172.6, "service-cart-plate"),      # (a plate by its dome, its tangerine on it: `SEATS`)
+    "haz_cart_9_172": (9, 169.6, "service-cart-plate"),      # (out of the steward's round's way, 172.6 until 2026-12-13; a plate by its dome, its tangerine on it: `SEATS`)
     "haz_cart_10_118": (10, 118, "towel-trolley"),
     "haz_cart_8_186": (8, 186, "service-cart"),
     "haz_cart_9_230": (9, 230, "towel-trolley"),
@@ -939,9 +945,7 @@ BREAKABLES = {
     # its side (assets/source/things/tries/crate-galley/), moved from 36 to 18; the other crates keep `crate-big`.
     # (`splinters`: it breaks into its own pieces and its tangerines hop out, src/world/crate.js.)
     "sec_crate_galley": ("galley", 18, [("@crate-galley", 0, 0)], {"splinters": True}),
-    # Delivered luggage, stacked to the ceiling outside a cabin: no hopping it.
-    "haz_luggage_9": (9, 180, [("suitcases", 0, 0), ("suitcases", 3, 25), ("suitcases", -2, 50), ("suitcases", 2, 75),
-                               ("suitcases", -1, 100)]),
+    # (Deck 9's luggage, stacked to the ceiling at 180 m, gone 2026-12-13: the steward's round has its place, `cart_steward`.)
     # Crates of cones and syrup, stacked between the Garden Café's two palms aft of her husband's table (the user, 2026-11-23:
     # at 217.9 m they stood between the soft serve machine and his table, and a cone cannot go over or through them).
     # (The galley's crate twice since 2026-12-06, the user: "the same crates with all the same mechanics", moved forward
@@ -1053,8 +1057,9 @@ SOURCES = {
 DELIVERIES = {"dlv_vase": (8, 115.6, "vase", "dlv_vase", 12, "8215", 48),
               # (`cabins-10-360`: 10211 at its first door, 111.2 m.)
               "dlv_tea": (10, 187.6, "tea", "dlv_tea", 13, "10230", 48),
-              # (`cabins-9-636`: 9235 at its first door, 203.2 m; 9245 the last. A thank-you only: `thanks`.)
-              "dlv_pillows": (9, 243.6, "pillows", "dlv_pillows", None, "9245", 48, {"thanks": True})}
+              # (`cabins-9-636`: 9235 at its first door, 203.2 m; 9245 the last. A thank-you, `thanks`, and a tangerine out of
+              # the gap into her hands, `tangerine`, its id: the user, 2026-12-13, "We will get a tangerine for the delivery".)
+              "dlv_pillows": (9, 243.6, "pillows", "dlv_pillows", None, "9245", 48, {"thanks": True, "tangerine": "tan_9_pillows"})}
 # Signs: id: (deck, m, text, style, dy px up, options). The style is a look of src/signs.js (notice, bulletin,
 # plaque, painted, card: the user's, 2026-11-21), or `plate`, a brass name plate (options: size, wrap).
 SIGNS = {
@@ -1071,7 +1076,8 @@ SIGNS = {
     "sign_lane_2": ("prom", 119.4, "WALKERS:\nkeep to the wall ↑", "painted", 58, {}),
     "sign_lane_3": ("prom", 213.6, "JOGGING TRACK\nby the rail", "plaque", 58, {}),
     # Region 4: the honeymooners' door, the card over it.
-    "sign_married": (9, 135.6, "JUST\nMARRIED", "card", 83, {}),
+    # (1 px aft and 1 up, the user, 2026-12-13.)
+    "sign_married": (9, 135.6 + 1 / 48, "JUST\nMARRIED", "card", 84, {}),
     "sign_drill": ("walkway", 183.2, "BOAT DRILL", "bulletin", 42, {}),
     # Region 9: the captain's cabin, the first door of deck 9's officers' corridor. (The name on
     # its plate is the user's to give: GAME_DESIGN.md §6.4.)
@@ -1264,9 +1270,10 @@ JACKPOTS = {"sec_jackpot": (7, 153.1, "jackpot")}
 CLAW_MACHINES = {"arc_claw": (7, 188.0)}
 
 # --- Region 4's own things (docs/population.md, deck 9: "housekeeping hour") ------------------------
-# The robot vacuum that darts out of the cabin being cleaned (`haz_vacuum_9`): id: (deck, m of the
-# doorway, how near she comes before it goes (m), how far it darts (m)).
-DARTERS = {"haz_vacuum_9": (9, 139.6, 2.0, 2.0)}
+# The robot vacuum by the cabin being cleaned (`haz_vacuum_9`): id: (deck, m of the door, px from its
+# middle, how near she comes before it goes (m), how far it darts (m)). On the corridor's floor just forward of the door's
+# frame (the user, 2026-12-13: "This vacuum should be moved to sit to the left of the door"; it stood in the doorway).
+DARTERS = {"haz_vacuum_9": (9, 139.6, -31, 2.0, 2.0)}
 # A stack of towels that topples (`haz_towels_9`): id: (deck, m). A jump landed beside it, or the
 # dash, brings it down on her.
 STACKS = {"haz_towels_9": (9, 141.6),
@@ -1454,7 +1461,7 @@ DND = {"haz_dnd_9": (9, 167.6, "spaguest"), "haz_dnd_10m": (10, 131.6, "sleeper"
        "haz_dnd_10f": (10, 45.6, "dnd_nightwatch")}
 # Things she must crawl under or through: id: (deck or room, from, to (m or x), a picture drawn
 # in front of her or None).
-LOWS = {"haz_fort_9": ("adjoin", 236, 300, "@fort"),
+LOWS = {"haz_fort_9": ("adjoin", 236, 300, "@fort", {"dy": 1}),      # (1 px lower: she showed under it, crawling; the user, 2026-12-13)
         # Region 9: the pillow fort across Splash Academy (a PixelLab piece, 169 px long). (Taken
         # down for the night on the evening of the catch: with Bumbot in her arms she cannot crawl.)
         # (Since 2026-11-27 a pillow castle, the user's choice of four new forts, 95 px tall so that not getting on top
@@ -1514,6 +1521,10 @@ FOODGULLS = {"gull_pool": (11, 140.9, 145.6, 2, "circle", "kid_fed"),
              "gull_go": (11, 210.6, 219.2, 1, (210.9, 46), None)}
 # The buffet queue (`haz_queue`): id: (deck, from m, to m, m/s, who). They shuffle toward the
 # counter (forward) in threes, solid bodies that shove her back; for crew with a tray they turn aside.
+# Those of deck 9 she can pass, washed 20% then, not the 35% of their place (`washBy`: a part of the place's; src/highlight.js): the
+# scooter lady, the boy in the cape, the waltzing couple, the measuring officer, the breakfast stewardess. (The user, 2026-12-13, of the
+# scooter lady in her dash: "her wash is too strong"; "All five"; "21% figure is weird ... 35%, 20%, or 12%, or 8%".)
+WASH_20 = 0.2 / 0.35
 QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c", "queue_d", "queue_e", "queue_f"]),
           # Part 11 (plan-the-rest §7f, 11): the Photo Gallery (deck 6, between its two wall pillars, 150 to 159 m), three
           # of the buffet queue's own passengers a day earlier, their plates edited out (the user, 2026-11-26: "a"),
@@ -1661,7 +1672,7 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # people-rules D.16), a hop clears him; a load: he turns to his door; a tangerine he eats; her dash: his spin into a
           # hero pose. src/world/capekid.js.
           "haz_capekid_9": (9, 233.5, 241.5, 0.45, ["capekid"], {"browse": [[0, 384, 0.45, [100.8, 292.8]]], "look": 4000,
-                                                                 "lookClip": "listen", "slide": 2.0, "dy": -1, "capekid": True}),
+                                                                 "lookClip": "listen", "slide": 2.0, "dy": -1, "capekid": True, "washBy": WASH_20}),
           "haz_filmer_8": (8, 97.6, 100.4, 0, ["filmer"], {"browse": [[0, 134, 1, 0]], "bounce": True, "dy": -1, "filmer": True}),
           # Deck 10's atrium gallery (the Refinement session, the user, 2026-12-13: 10AE, 10AJ): the man photographing the dome.
           # At the aft end he leans back with his camera up at the dome and shuffles backwards, forward along the gallery, not
@@ -1679,7 +1690,7 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # and fro over 83 to 89.5 m at 0.6 m/s (clear of the glass lifts, the forward one's door at 91.2 m), 0.8 s at each
           # end and flipped round (no turning clip); run into, she bounces her (10f), a hop clears her; OK her dash: a brake
           # with a jolt, her hat held down; OP a tangerine: she stops and eats it on her scooter. src/world/scooter.js.
-          "haz_scooter_9": (9, 83.0, 89.5, 0.6, ["scooter"], {"pair": 24, "hold": 800, "bounce": True, "dy": -1, "scooter": True}),
+          "haz_scooter_9": (9, 83.0, 89.5, 0.6, ["scooter"], {"pair": 24, "hold": 800, "bounce": True, "dy": -1, "scooter": True, "washBy": WASH_20}),
           # Part 11's deck 9, item 6 (the user, 2026-12-12: in place of the deck-plan man, "something more unique and
           # interesting"; OU, PO): the golfer in the midship stairs' lobby, at 103.4 m facing aft (1.4 m from the glass doors),
           # putting into a paper cup on its side at 105.8 m (the line's aft end), the stairs' spot (106.7 m) clear; PK his one
@@ -1691,12 +1702,12 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # officer measuring the officers' corridor, 54 to 70 m, her tape measure hooked on a door's frame and let out
           # 3 m as she backs away bent over it; its end reeling back is the hit (`tape`); she bounces her; src/world/officer.js.
           # `doors`: the cabin doors she measures at (their forward edges, m), going aft and going forward (QW).
-          "haz_officer_9": (9, 54, 70, 1.0, ["officer_9"], {"stand": True, "bounce": True, "dy": -1, "measurer": True,
+          "haz_officer_9": (9, 54, 70, 1.0, ["officer_9"], {"stand": True, "bounce": True, "dy": -1, "measurer": True, "washBy": WASH_20,
                                                           "doors": {"aft": [56.25, 64.25], "fwd": [68.25, 60.25]}}),
           # Part 11's deck 9, item 8, P (the user, 2026-12-12: "Let's think of unique and fun NPC's to put there"; RZ and SA,
           # SD): the officer and his wife waltzing, 31 to 40 m (43 until 2026-12-13: "there has to be more space" before the cadets), gliding 0.5 m/s and turning, their kneeling dip at each end
           # (the only hop over them), the spin when run into; src/world/waltz.js.
-          "haz_waltz_9": (9, 31.0, 40.0, 0.5, ["waltz"], {"stand": True, "bounce": True, "dy": -1, "waltz": True}),
+          "haz_waltz_9": (9, 31.0, 40.0, 0.5, ["waltz"], {"stand": True, "bounce": True, "dy": -1, "waltz": True, "washBy": WASH_20}),
           # And the two cadets throwing paper planes from their doorways (SA), he in the cabin door nearest 44 m, she in the
           # one nearest 52 m (`planeDoors`, m); src/world/planes.js.
           # (`clear`: the robot's old lane, 30.5 to 50 m, kept free of the corridor's carts and pictures as it was, the look
@@ -1945,7 +1956,7 @@ SKIMMERS = {"haz_papers_5": (5, 26.0, 42.0, 0.7, "paperboy", {"dy": -1}),       
 BREAKFASTS = {"haz_breakfast_5": (5, [44.9, 48.9, 52.9], "roomservice", {"dy": -1}),      # (48.9: a lift's door, passed over)
               # (Part 11, §7f row 51: deck 5's round placed again on deck 9's corridor, as she is (the user, 2026-12-11: "Ok,
               # let's do it"). Two doors, not three: at 131.6 m she would be within the darting vacuum's ride (135.8 m).)
-              "haz_breakfast_9": (9, [123.6, 127.6], "roomservice")}
+              "haz_breakfast_9": (9, [123.6, 127.6], "roomservice", {"washBy": WASH_20})}
 # The climb on deck 4 (the feather on its shelf: ITEMS `keep_feather`): a laundry cart, a shelf
 # on the wall under the ceiling. Each: (m, atlas piece or "shelf", px up its top).
 # (The laundry cart is its own generated picture: the linen room's, drawn in code, had stood in for

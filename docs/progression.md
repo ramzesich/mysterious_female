@@ -47,8 +47,10 @@ in his cabin on deck 4, if she has not already pocketed a strip of them in the M
 up from Bliss, into housekeeping country.
 
 **Housekeeping.** Deck 9's corridor is a working corridor: towels, vacuums, doors that fly open and guests who would
-rather not be disturbed. At its far end a steward has his trolley wedged across the corridor. She puts her shoulder to
-it and pushes it free (a new trick), and he gives her his Housekeeping card. The card opens the linen room, and there,
+rather not be disturbed. Near its far end a steward pulls in vain at a trolley heaped to the ceiling
+with pillows. The only way behind it is through a family's cabins, on hands and knees through the blanket fort their
+children have built (a new trick). She pushes, he pulls, and at three doors the pillows go in; he thanks her with his
+Housekeeping card and wheels the empty trolley away. The card opens the linen room, and there,
 asleep on a shelf among the bottles, is Bumbot. A laundry cart stands between them. She pushes it toward him as quietly
 as she can, and just as it is about to touch him he springs at the cover on the mouth of a ventilation shaft, sends it
 clanging to the floor and slips into the dark opening. She pushes the cart on up to the mouth, climbs onto it and
@@ -105,9 +107,8 @@ next day he is still asleep there, and the ship is hers to wander.
 | Region 1 | **The lunge** (D), learned at her first sight of Bumbot | Never required: it breaks shortcuts and tames hazards |
 | Region 1 | **Deck card** (blue), from the gangway officer | The midships crew trunk up into region 2 |
 | Region 3 | **Entertainment card** (red), from the stage manager | The crew trunk from Bliss up to deck 9 (region 4) |
-| Region 4 | **Pushing**, at the steward's jammed trolley | Carts, the laundry cart up to the shaft's mouth |
+| Region 4 | **Crawling**, at the children's blanket fort in the family's cabins | The way round the steward's trolley; the shaft down to deck 8 (region 5) |
 | Region 4 | **Housekeeping card** (green), from the steward | The linen room's door |
-| Region 4 | **Crawling**, at the mouth of the linen room's ventilation shaft | The shaft down to deck 8 (region 5) |
 | Region 6 | **Grip socks** (wall jumps), on the gym's rack | The climb from deck 11 to deck 12 (region 8) |
 | Region 8 | **Officer's card** (gold), dropped by the security officer at the horn | The gold doors down the bow to the bridge (region 9) |
 | Region 8 | **The parasol** (a glide), left at the old lady's sunbed at the horn | The glide to the bow (region 10) |
@@ -155,16 +156,17 @@ cleaner, a rehearsal rope, a photographer.
 ### Region 4: Housekeeping (deck 9 midships)
 
 11. She arrives in deck 9's corridor beside the linen room, whose door needs the green card.
-12. She goes down the whole corridor, past its hazards, to **the steward**, whose trolley is jammed across its aft
-    end. E at the trolley's end and walking: **pushing**. She frees it, and he tosses her the **Housekeeping
-    card**.
+12. She goes down the corridor, past its hazards, to **the steward**, pulling at a trolley heaped to the ceiling with pillows
+    (182 m): no way over or past it. In at the family's door (175.6 m), through the children's fort (↓: **crawling**), out at
+    their far door (183.6 m), behind it. E and forward: she pushes, he pulls; at three doors two pillows go in. Empty, he tosses
+    her the **Housekeeping card** and wheels the trolley off aft, for good.
 13. Back to **the linen room** (green door; its door at the room's aft end, the room forward of it). Bumbot is
     asleep on a shelf. The laundry cart stands in her way with a stack of pillows in it, too tall to hop: she can
     only push it forward. **Near-catch 4** (remade 2026-11-24): as the cart bumps his shelf he leaps at the cover on
     the mouth of the ventilation shaft on the forward wall, knocks it to the floor and goes in; his spring scatters
     the pillows, and the cart is empty.
-14. She pushes the cart on to the mouth and jumps onto it (the first time she stands on it, the hint "↓ to crawl"),
-    and from its rim goes in on hands and knees (↓, then ←): **crawling**. **The shaft** slides her down a slope behind the wall and runs forward between decks 9 and 8, at
+14. She pushes the cart on to the mouth and jumps onto it and from its rim goes in on hands and
+    knees (↓, then ←). **The shaft** slides her down a slope behind the wall and runs forward between decks 9 and 8, at
     its true length, to a grille over deck 8's forward corridor that gives way under her: she drops in past the
     corridor's shut lobby door. One way.
 
@@ -241,7 +243,7 @@ Not needed for the finale: the balconies, the boat walkway and the hallways are 
 ## The chain in short
 
 Lunch → **Deck card** → Bliss → Library (Bumbot opens the aft door) → theatre → pills → **Entertainment card** →
-deck 9 → steward's trolley (**push**, **Housekeeping card**) → linen room (Bumbot into the shaft; **crawl**) →
+deck 9 → the children's fort (**crawl**) → steward's round (**Housekeeping card**) → linen room (Bumbot into the shaft) →
 deck 8 forward → forward stairs → deck 11: **grip socks** → the climb to deck 12 → engineer's coffee → the horn
 (**Officer's card**, **parasol**) → the wedding cake → the bridge (the alarm, the hatch) → the sunset glide → the
 catch → home to cabin 8206.

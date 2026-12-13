@@ -309,6 +309,11 @@ export class BootScene extends Phaser.Scene {
         this.load.json('hammock-meta', 'assets/ship/hammock/hammock.json');
         // The theatre's popcorn lying on the aisle's floor, frame by frame (tools/build_popcorn.py).
         this.load.spritesheet('popcorn', 'assets/ship/popcorn.png', { frameWidth: 80, frameHeight: 8 });
+        // (The honeymooners' picture, tools/build_honeymoon.py: src/world/honeymoon.js.)
+        this.load.json('honeymoon', 'assets/ship/honeymoon/honeymoon.json');
+        this.load.spritesheet('honeymoon-couple', 'assets/ship/honeymoon/couple.png', { frameWidth: 112, frameHeight: 80 });
+        this.load.spritesheet('honeymoon-her', 'assets/ship/honeymoon/her.png', { frameWidth: 96, frameHeight: 80 });
+        this.load.spritesheet('honeymoon-door', 'assets/ship/honeymoon/door.png', { frameWidth: 36, frameHeight: 74 });
         // (Deck 9's cadets' paper plane, nose to the right (item 8, UI; assets/source/people/cadets-raw/): src/world/planes.js.)
         this.load.image('paper-plane', 'assets/ship/paper-plane.png');
         this.load.json('popcorn-meta', 'assets/ship/popcorn.json');

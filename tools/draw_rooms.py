@@ -1100,15 +1100,12 @@ def cleanup(width):
     """The cabin mid-cleanup, deck 9 (population: `room_cleanup`), an inside cabin with its door held
     open: the bed stripped to its mattress, the sheets in a heap, the pillows piled on the chair, the
     wardrobe open, the housekeeping trolley in the middle of the room, a spray bottle and a bucket.
-    The robot vacuum's dock by the door. (The bedmaker who shook out a sheet at the bed's foot works on
-    deck 10 since, in the doorway of a cabin with nothing behind it since 2026-12-12: 10F, src/world/bedsheet.js. Her
-    bookmark lies on this bed.)"""
+    (A chest of drawers left of the door, her clock on it, and the painting are laid over this: tools/redecorate_rooms.py
+    `laid`, the user's, 2026-12-13; the robot vacuum's dock stood there.) (The bedmaker who shook out a sheet at the bed's foot works on
+    deck 10 since, in the doorway of a cabin with nothing behind it since 2026-12-12: 10F, src/world/bedsheet.js.)"""
     R = cabin_room(width, (60, 130, 200))
     r, box, d = R.r, R.box, R.d
     cabin_door(R, DOOR_X)
-    # The vacuum's dock by the door: a low grey wedge, a green light.
-    box(22, FLOOR - 7, 38, FLOOR - 1, SLATE)
-    r(24, FLOOR - 5, 26, FLOOR - 4, GREEN)
     wardrobe(R, 80, 108, open_=True)
     picture(R, 122, 36, 30, 22, (BLUE_LIGHT, BLUE, WHITE))
     stand(R.im, "towel-trolley", 132)

@@ -2629,47 +2629,38 @@ def scenario_golden(b):
     ok &= check(s["mode"] == "trunk" and s["y"] == D9, "the red trunk from Bliss climbs to deck 9", s)
     b.hold("right", 0.6)
     ok &= check(4 in save_list(b, "regions"), "region 4: deck 9's corridor", b.state())
-    # Region 4: the steward's cart fills the corridor at its aft end until she pushes it free
-    # (2026-11-18: past the vacuum, the towel stack and the sprinkler; the corridor itself is region4's).
-    b.teleport(exact_x(183.4), D9)
-    b.hold("right", 1.0)
+    # Region 4: the steward's trolley, heaped with pillows, fills the corridor; behind it through the family's cabins, crawling
+    # through the children's fort (learned there); pushed forward past his three doors (2026-12-13; the corridor is region4's).
+    b.teleport(exact_x(177.4), D9)
+    b.hold("right", 1.6)
     s = b.state()
-    ok &= check(s["x"] < exact_x(185.2), "the steward's cart blocks the corridor", s)
+    ok &= check(s["x"] < exact_x(181.5), "the steward and his trolley fill the corridor", s)
     b.hold(["right", "space"], 0.7)
-    ok &= check(b.state()["x"] < exact_x(185.2), "and can't be hopped where it is jammed", b.state())
+    ok &= check(b.state()["x"] < exact_x(181.5), "and can't be hopped", b.state())
     wait(0.5)
-    b.hold("right", 0.3)
     linen = b.eval("window.__ship.rooms.find(r => r.route === 'linen').door")
-    back = b.state()["x"]
     b.teleport(linen, D9)
     b.tap("e")
     wait(0.15)
     ok &= check("Housekeeping" in alert(b) and route(b) == "inside", "the linen room's crew door wants the Housekeeping card", alert(b))
     wait(0.5)
-    b.teleport(back - 6, D9)
-    b.hold("right", 0.3)
-    b.tap("e")
-    b.hold("right", 5.4)
-    ok &= check("cart_free" in flags(b), "pushed along to 189 m, it is free", b.state())
-    end = now() + 12
-    while now() < end and not ("hk" in save_list(b, "cards") and b.state()["mode"] == "play"):
-        wait(0.2)
+    ok &= check(through_the_family_fort(b) and "crawl" in save_list(b, "verbs"), "round him through the family's cabins: crawling is learned at the fort", b.state())
+    ok &= check(push_the_round(b)[-1] == 2 and "cart_free" in flags(b), "pushed forward past his three doors, the trolley is empty", b.state())
     ok &= check("hk" in save_list(b, "cards"), "the steward's thanks: the Housekeeping card", save_list(b, "cards"))
-    b.hold(["right", "space"], 0.7)
-    b.hold("right", 0.4)
-    ok &= check(b.state()["x"] > exact_x(189.5), "and she walks past it there", b.state())
+    s = hold_until(b, "left", lambda s: s["x"] < exact_x(171), 3)
+    ok &= check(s["x"] < exact_x(171), "and she goes on forward at once, past where he stood", s)
     b.teleport(linen, D9)
     b.tap("e")
     wait(0.8)
     ok &= check(route(b) == "linen", "with it, into the linen room")
-    # The laundry cart in her way: pushed forward up to his shelf it wakes him (near-catch 4); crawling is learned; the
+    # The laundry cart in her way: pushed forward up to his shelf it wakes him (near-catch 4); the
     # cart on to the shaft's mouth, in from its rim, the shaft to its end, the drop into deck 8.
     b.hold("left", 0.9)
     b.tap("e")
     ok &= check(b.state()["mode"] == "push", "E at the laundry cart's end: she takes hold", b.state())
     b.key("left", True)
     ok &= check(wait_flag(b, "bb4"), "near-catch 4 on the bottle shelf: he is gone into the shaft", flags(b))
-    ok &= check("crawl" in save_list(b, "verbs"), "crawling is learned there")
+    ok &= check("crawl" in save_list(b, "verbs"), "crawling is hers")
     ok &= check(wait_flag(b, "cart_linen", 8), "the laundry cart pushed to the shaft's mouth", b.state())
     b.key("left", False)
     ok &= check(into_the_shaft(b), "from the cart's rim, on hands and knees, into the shaft", b.state())
@@ -5335,11 +5326,51 @@ def scenario_region4__pillows(b):
     return ok
 
 
+STEWARD_CART = "window.__ship.world.pushables.find(t => t.id === 'cart_steward')"
+STEWARD_ROUND = "window.__ship.world.story.round"
+
+
+def through_the_family_fort(b):
+    """Round the steward's trolley (deck 9, 2026-12-13): in at the family's door (175.6 m), on hands and knees through the children's
+    fort, where crawling is learned, out at their other door (183.6 m). True if she is out in the corridor aft of him."""
+    ad = room(b, "adjoin")
+    b.teleport(ad["doors"][0]["outX"], D9)
+    b.tap("e")
+    wait(0.9)
+    hold_until(b, "right", lambda s: s["x"] > ad["x0"] + 224, 4)
+    wait(0.6)
+    hold_until(b, ["down", "right"], lambda s: s["x"] > ad["x0"] + 330, 6)
+    wait(0.3)
+    hold_until(b, "right", lambda s: s["x"] > ad["doors"][1]["x"] - 6, 3)
+    b.tap("e")
+    wait(0.9)
+    return route(b) == "inside" and abs(b.state()["x"] - exact_x(183.6)) < 12
+
+
+def push_the_round(b):
+    """Behind the steward's trolley: E, and forward, past his three doors, to his card. The doors served as it went, in order."""
+    hold_until(b, "left", lambda s: s["x"] < js(b, f"{STEWARD_CART}.x") + 32, 3)
+    wait(0.2)
+    b.tap("e")
+    wait(0.2)
+    b.key("left", True)
+    served, end = [], now() + 30
+    while now() < end and "cart_free" not in flags(b):
+        n = js(b, f"{STEWARD_ROUND}.served")
+        if not served or served[-1] != n:
+            served.append(n)
+        wait(0.1)
+    b.key("left", False)
+    wait_js(b, "window.__ship.save.cards.includes('hk')", 6)
+    wait_js(b, "window.__ship.mode === 'play'", 4)
+    return served
+
+
 def scenario_region4(b):
-    """Region 4 (docs/build-plan.md, step 4): Housekeeping, deck 9's corridor: the steward's cart and
+    """Region 4 (docs/build-plan.md, step 4): Housekeeping, deck 9's corridor: the steward's round and
     his card, the honeymooners' picture and the fourth book, the vacuum that darts out, the towel
     stack, the sprinkler, the balcony cabin and the glimpse from its balcony, the door that flies
-    open, "Do Not Disturb", the luggage and the adjoining cabins' fort, near-catch 4 into the vent,
+    open, "Do Not Disturb", the family's cabins and the children's fort, near-catch 4 into the vent,
     the laundry cart under it, the duct with its grilles down into deck 8, the chute to the laundry."""
     enter_region4(b)
     ok = True
@@ -5350,75 +5381,115 @@ def scenario_region4(b):
     b.teleport(trunk_x("magnums"), D9)
     b.hold("right", 0.7)
     ok &= check("cp_9_arrive" in save_list(b, "activated"), "the crew door by the trunk: a checkpoint as she arrives", save_list(b, "activated"))
-    # The steward and his jammed cart, at the corridor's aft end (2026-11-18): the door at 194 m aft
-    # of him is shut from the lobby, so that she cannot come up behind him.
+    # The steward's round (2026-12-13, src/world/steward.js): his trolley heaped to the ceiling with pillows fills the corridor; the
+    # door at 194 m aft of him is shut from the lobby, so that she cannot come up behind him that way.
     ok &= check(not use_door(b, 9, 194, 1), "the door aft of the steward is shut from the lobby")
-    cart = f"{W}.pushables.find(t => t.id === 'cart_steward')"
+    cart, rd = STEWARD_CART, STEWARD_ROUND
     cx = js(b, f"{cart}.x")
-    ok &= check(abs(cx - exact_x(185.2)) < 2, "his trolley at the corridor's aft end", cx)
-    b.teleport(cx - 100, D9)
+    ok &= check(abs(cx - exact_x(182)) < 2, "his trolley at 182 m", cx)
+    b.teleport(exact_x(178), D9)
     wait(0.3)
     st = person(b, "npc_steward")
-    ok &= check(st["on"] and abs(st["x"] - (cx + 17)) < 2 and not js(b, f"{cart}.items[0].visible"),
-                "the steward at his tall trolley's handle: one picture of the two", st)
-    ok &= check(js(b, f"{W}.people.byId.npc_steward.sprite.anims.currentAnim.key").endswith("tug"), "pulling at it")
-    b.hold("right", 1.5)
-    ok &= check(b.state()["x"] < cx, "the cart fills the corridor", b.state())
+    ok &= check(st["on"] and -22 < st["x"] - (cx - 16) < 2 and js(b, f"{cart}.items[0].visible && {rd}.lots.every(i => i.visible && i.alpha === 1)"),
+                "the steward at its handle, the three lots of pillows on it", st)
+    b.hold("right", 2.0)
+    ok &= check(b.state()["x"] < cx - 48, "he and it fill the corridor: she stops at his back", (b.state()["x"], cx))
     ok &= check(js(b, f"{W}.people.byId.npc_steward.bubbleItems[0].visible"), "his bubble shows a cart")
     b.shot("region4-steward")
     b.hold(["right", "space"], 0.7)
-    ok &= check(b.state()["x"] < cx, "and can't be hopped where it is jammed", b.state())
+    ok &= check(b.state()["x"] < cx - 48, "and can't be hopped", b.state())
+    b.eval("window.__ship.save.verbs.includes('dash') || window.__ship.save.verbs.push('dash'); window.__ship.save.tangerines += 1")
+    b.key("right", True)
+    b.tap("d")
+    wait(1.0)
+    b.key("right", False)
+    ok &= check(b.state()["x"] < cx - 48 and js(b, f"{cart}.x") == cx and js(b, f"{rd}.served") == 0, "nor does her dash clear it", b.state())
     linen = b.eval("window.__ship.rooms.find(r => r.route === 'linen').door")
     b.teleport(linen, D9)
     b.tap("e")
     wait(0.2)
     ok &= check("Housekeeping" in alert(b) and route(b) == "inside", "the linen room wants the Housekeeping card", alert(b))
     wait(0.5)
-    b.teleport(cx - 26, D9)
-    b.hold("right", 0.3)
+    # Round him: the family's cabins, the children's fort, where she learns to crawl; its two tangerines.
+    n = tangerines()
+    ok &= check("crawl" not in save_list(b, "verbs"), "she cannot crawl yet", save_list(b, "verbs"))
+    ok &= check(through_the_family_fort(b), "in at the family's door, through the fort, out at their other door", b.state())
+    ok &= check("crawl" in save_list(b, "verbs") and hints_shown(b).count("↓ to crawl") == 1, "crawling learned at the fort, its hint there", hints_shown(b))
+    ok &= check(tangerines() == n + 2, "two tangerines hidden in it", tangerines() - n)
+    # Behind it: E, and forward. At each door it stops, two pillows go in, the rest come down; she stands 33 px from its middle throughout.
+    hold_until(b, "left", lambda s: s["x"] < cx + 32, 3)
+    wait(0.2)
     b.tap("e")
-    gap = []
-    b.key("right", True)
-    wait(1.0)
-    for _ in range(3):
-        gap.append(js(b, f"{cart}.x - window.__ship.player.x"))
-        wait(0.3)
-    ok &= check(all(abs(g - 29) < 0.01 for g in gap), "she pushes it at her gap, 29 px from its middle", gap)
-    ok &= check(wait_js(b, "window.__ship.save.flags.includes('cart_free')", 6), "pushed along to 189 m, the cart is free", b.state())
-    b.key("right", False)
+    b.key("left", True)
+    wait(0.6)
+    gap, steps = [], []
+    for _ in range(4):
+        gap.append(round(js(b, f"window.__ship.player.x - {cart}.x"), 2))
+        steps.append(js(b, f"+{rd}.st.sprite.frame.name - {rd}.st.meta.anims.tugwalk[0]"))
+        wait(1 / 11)
+    ok &= check(all(g == 33 for g in gap), "she pushes it at her gap, 33 px from its middle", gap)
+    ok &= check(all(0 <= q < 8 for q in steps) and all((p - q) % 8 in (0, 1, 2) for p, q in zip(steps, steps[1:])) and len(set(steps)) > 1,
+                "he walks backwards: his steps run from the clip's end to its start", steps)
+    for i in range(3):
+        ok &= check(wait_js(b, f"{rd}.served === {i} && {rd}.T !== null && window.__ship.time.now - {rd}.T > 760", 9), f"door {i + 1}: it stops there", js(b, f"{cart}.x"))
+        ok &= check(js(b, f"{cart}.x === {cart}.doors[{i}] + 20 && {rd}.leaf.visible && {rd}.leaf.x === {cart}.doors[{i}] && {rd}.arm.visible"),
+                    "  the door a little open, the arm out to the pillows", js(b, f"[{cart}.x, {cart}.doors[{i}], {rd}.leaf.visible, {rd}.arm.visible]"))
+        if i == 1:
+            b.shot("region4-round")
+        left = 2 - i
+        ok &= check(wait_js(b, f"{rd}.lots.filter(l => l.alpha === 1).length === {left} && !{rd}.arm.visible", 3), f"  two pillows in, {left * 2} left on it",
+                    js(b, f"{rd}.lots.map(l => l.alpha)"))
+    ok &= check(wait_js(b, "window.__ship.save.flags.includes('cart_free')", 3), "after the third the trolley is empty", b.state())
+    b.key("left", False)
     wait(0.6)
     b.shot("region4-thanks")
     ok &= check(wait_js(b, "window.__ship.save.cards.includes('hk')", 4),
                 "he thanks her and tosses her the Housekeeping card, short", save_list(b, "cards"))
-    ok &= check(wait_js(b, "window.__ship.world.people.byId.npc_steward.sprite.anims.currentAnim.key.endsWith('idle')", 3),
-                "his thanks over")
-    st = person(b, "npc_steward")
-    ok &= check(st["x"] > exact_x(189) and abs(st["x"] - (js(b, f"{cart}.x") + 35)) < 2 and js(b, f"{cart}.items[0].visible"),
-                "and stands by his trolley, stepped back off its handle", st)
-    b.hold("right", 1.2)
-    ok &= check(b.state()["x"] > exact_x(189.5) and b.state()["mode"] == "play", "she walks past it, back against the wall", b.state())
-    ok &= check(js(b, f"{W}.people.byId.npc_steward.dir") == 1, "he has turned to her as she passed him")
+    wait_js(b, "window.__ship.mode === 'play'", 3)
+    # (The user, 2026-12-13: an invisible wall where he had stood, until he was in at his door.)
+    s = hold_until(b, "left", lambda s: s["x"] < exact_x(171), 3)
+    ok &= check(s["x"] < exact_x(171) and "steward_gone" not in flags(b), "she goes on forward at once, past where he stood", s)
+    # After him: he wheels it aft, in at the crew door, and is gone for good.
+    ok &= check(wait_js(b, f"{rd}.st.sprite.visible && {rd}.img.x > {cart}.x + 20", 4), "he wheels the empty trolley off aft", js(b, f"{rd}.img.x"))
+    for _ in range(200):
+        if "steward_gone" in flags(b):
+            break
+        if b.state()["x"] < min(js(b, f"{rd}.img.x") - 60, exact_x(188.5)):
+            b.hold("right", 0.2)
+        else:
+            wait(0.1)
+    ok &= check("steward_gone" in flags(b) and not person(b, "npc_steward")["on"] and not js(b, f"{rd}.img.visible"), "in at the crew door, and gone", b.state())
     ok &= check(use_door(b, 9, 194, -1), "the door at 194 m opens from the corridor")
     # The honeymooners.
     b.teleport(exact_x(133.6), D9)
     wait(0.4)
     ok &= check(js(b, f"{W}.people.byId.npc_bride.bubbleItems[0].visible"), "the honeymooners hold out a camera")
     b.shot("region4-honeymooners")
+    # (Made again 2026-12-13, src/world/honeymoon.js: she steps to her spot, takes their camera, takes the picture; the book
+    # is hers, and she is free while they go in at their door.)
     b.tap("e")
-    wait(1.75)
+    W4 = f"{W}.story.wed"
+    ok &= check(wait_js(b, f"{W4}?.T > 2600", 8) and js(b, f"{W4}.herPic.visible") and not js(b, "window.__ship.player.visible")
+                and not js(b, f"{W}.people.byId.npc_bride.sprite.visible"), "E: she takes their camera and raises it", b.state())
     b.shot("region4-photo")
-    ok &= check(js(b, "window.__ship.player.anims.currentAnim.key") == "her-camera", "E: she takes their picture", b.state())
-    ok &= check(wait_flag(b, "photo", 16), "the flash, their kiss, and in they go", flags(b))
+    ok &= check(js(b, f"{W4}.x0 + 6") == js(b, "window.__ship.player.x"), "from her spot forward of them", b.state())
+    ok &= check(wait_js(b, f"!!{W4}?.flash", 3), "its flash")
+    ok &= check(wait_flag(b, "photo", 16), "the picture taken, their thanks", flags(b))
     ok &= check(js(b, "window.__ship.save.books['4']") == "held", "the fourth book is their thanks")
+    ok &= check(wait_js(b, "window.__ship.mode === 'play'", 3) and js(b, "window.__ship.player.visible") and js(b, f"!!{W4}"),
+                "she is free while they go in", b.state())
+    ok &= check(wait_js(b, f"{W4}?.T > 12500 && {W4}.swing.visible", 8), "their door open, he carries her in")
+    ok &= check(wait_js(b, f"!{W4}", 4), "and it shuts behind them")
     ok &= check(not person(b, "npc_bride")["on"] and not person(b, "npc_groom")["on"], "they have gone in")
-    # The vacuum in the open cabin's doorway.
+    # The vacuum by the open cabin's door, forward of its frame (the user, 2026-12-13).
     vac = mover("haz_vacuum_9")
     vx = js(b, f"{vac}.def.x")
     # (In play she meets it walking aft from the trunk's door, its lamp hers: her one checkpoint, 2026-11-30.)
     b.eval("window.__ship.reachCheckpoint('cp_9_arrive')")
     b.teleport(vx - 160, D9)
     wait(0.3)
-    ok &= check(js(b, f"{vac}.state") == "in" and js(b, f"{vac}.armed"), "the vacuum waits in the cabin's doorway")
+    ok &= check(js(b, f"{vac}.state") == "in" and js(b, f"{vac}.armed"), "the vacuum waits by the cabin's door")
+    ok &= check(room(b, "cleanup")["doors"][0]["outX"] - vx == 31, "left of its frame", vx)
     b.key("right", True)
     hit = scared(b, "Weeeee", 2.5)
     b.key("right", False)
@@ -5448,12 +5519,12 @@ def scenario_region4(b):
     cl = room(b, "cleanup")
     b.teleport(cl["doors"][0]["outX"], D9)
     wait(0.5)
-    ok &= check(b.state()["mode"] == "play", "back in its doorway it leaves her alone", b.state())
+    ok &= check(b.state()["mode"] == "play", "back by the door it leaves her alone", b.state())
     b.tap("e")
     wait(0.9)
-    # (Its stewardess works on deck 10 since 2026-11-20, in a doorway there since 2026-12-12 (10F); her bookmark lies on this bed.)
+    # (Its stewardess works on deck 10 since 2026-11-20, in a doorway there since 2026-12-12 (10F); her clock, `bookmark`, on the chest left of the door, 2026-12-13.)
     ok &= check(route(b) == "cleanup" and js(b, f"{W}.things.some(t => t.id === 'keep_bookmark' && t.route === 'cleanup')"),
-                "the cabin being cleaned: the bookmark on its stripped bed", route(b))
+                "the cabin being cleaned: her clock on the chest of drawers", route(b))
     b.shot("region4-cleanup")
     b.teleport(cl["doors"][0]["x"], D9, "cleanup")
     b.tap("e")
@@ -5581,41 +5652,18 @@ def scenario_region4(b):
     wait(0.5)
     ok &= check(js(b, f"{tip}?.x ?? 0") < x0 - 35 and js(b, f"{tip}.flipX"), "away from the door, at her quick tiptoe", (x0, js(b, f"{tip}?.x")))
     ok &= check(wait_js(b, "window.__ship.mode === 'play'", 8), "and back at her checkpoint", b.state())
-    # The standing cart and its tangerine; the luggage to the ceiling.
+    # The standing cart and its tangerine; the one on the little table.
     # (Until she is over it, not for a time: the cart's top is 21 px wide, and 0.4 s carried her a
     # hair past it whenever the machine was quick.)
-    b.teleport(exact_x(172.6) - 44, D9)
-    hold_until(b, ["right", "space"], lambda s: s["x"] >= exact_x(172.6) - 6, 2)
+    b.teleport(exact_x(169.6) - 44, D9)
+    hold_until(b, ["right", "space"], lambda s: s["x"] >= exact_x(169.6) - 6, 2)
     wait(0.5)
     b.hold("left", 0.08)
     wait(0.2)
     ok &= check("tan_9_cart" in save_list(b, "collected") and b.state()["mode"] == "play", "onto the standing cart for its tangerine", b.state())
-    b.teleport(exact_x(178.4), D9)
-    b.hold("right", 1.0)
-    b.hold(["right", "space"], 0.8)
-    ok &= check(b.state()["x"] < exact_x(180), "the stack of luggage can't be hopped", b.state())
-    b.shot("region4-luggage")
-    # The adjoining cabins: in at 176; the children's fort bars the way through until she can crawl.
-    ad = room(b, "adjoin")
-    b.teleport(ad["doors"][0]["outX"], D9)
-    b.tap("e")
-    wait(0.9)
-    ok &= check(route(b) == "adjoin", "into the first of the adjoining cabins", route(b))
-    b.hold("right", 2.2)
-    ok &= check(b.state()["x"] < ad["x0"] + 236, "the blanket fort across the way through stops her", b.state()["x"] - ad["x0"])
-    b.shot("region4-fort")
-    b.teleport(ad["doors"][0]["x"], D9, "adjoin")
-    b.tap("e")
-    wait(0.9)
-    # The dash goes through the luggage.
-    b.teleport(exact_x(178.6), D9)
-    wait(0.2)
-    b.key("right", True)
-    b.tap("d")
-    wait(1.0)
-    b.key("right", False)
-    ok &= check("haz_luggage_9" in save_list(b, "broken") and b.state()["x"] > exact_x(180), "the dash goes through the luggage", b.state())
-    ok &= check("tan_9_luggage" in save_list(b, "collected"), "and she has the tangerine behind it", save_list(b, "collected"))
+    b.teleport(exact_x(185.6) - 30, D9)
+    b.hold("right", 0.4)
+    ok &= check("tan_9_luggage" in save_list(b, "collected"), "and the one on the little table past the family's far door", save_list(b, "collected"))
     b.teleport(exact_x(191.0), D9)
     b.hold("right", 0.5)
     ok &= check("cp_9_mid" in save_list(b, "activated"), "the crew door before the aft lobby: a checkpoint")
@@ -5709,17 +5757,6 @@ def scenario_region4(b):
                 "the grille hanging open after her, by its right edge")
     ok &= check(js(b, f"{W}.ductEyes === undefined"), "nothing of Bumbot in the shaft: he is long gone")
     b.shot("region4-dropped")
-    # Now that she crawls: the fort, and what is in it.
-    n = tangerines()
-    b.teleport(ad["x0"] + 200, D9, "adjoin")
-    wait(0.3)
-    s = hold_until(b, ["down", "right"], lambda s: s["x"] > ad["x0"] + 330, 5)
-    ok &= check(s["x"] > ad["x0"] + 330 and tangerines() == n + 2, "crawling through the blanket fort: two tangerines hidden in it", (s["x"] - ad["x0"], tangerines() - n))
-    b.teleport(ad["doors"][1]["x"], D9, "adjoin")
-    wait(0.3)
-    b.tap("e")
-    wait(0.9)
-    ok &= check(route(b) == "inside" and abs(b.state()["x"] - exact_x(183.6)) < 12, "and out of the second cabin's door, past the luggage", b.state())
     # The chute.
     b.teleport(js(b, f"{W}.data.linen.chuteX"), D9, "linen")
     wait(0.4)
@@ -6037,9 +6074,10 @@ def scenario_region4__scooter(b):
     b.teleport(x - 110, D9)
     wait(0.4)
     b.key("right", True)
-    braked, tapped, frames, end = False, False, set(), now() + 3
+    braked, tapped, frames, wash, end = False, False, set(), 0, now() + 3
     brake = js(b, f"{K}.people[0].meta.anims.brake")
     while now() < end:
+        wash = max(wash, b.eval(f"{K}.people[0].washK ?? 0"))
         wait(1 / 30)
         s = her(b)
         if not tapped and x - s["x"] < 70:
@@ -6051,6 +6089,8 @@ def scenario_region4__scooter(b):
         if s["x"] > x + 30:
             break
     b.key("right", False)
+    # (20%, not the 35% of her place, as deck 9's other four when she can pass them: the user, 2026-12-13.)
+    ok &= check(abs(wash - 0.2) < 0.002, "washed 20% as she goes through her", wash)
     s = her(b)
     ok &= check(tapped and braked and s["x"] > x and not b.eval(f"{S}.lastMishap"), "her dash: through her, and she brakes",
                 (tapped, braked, s["x"] - x))
@@ -8149,6 +8189,7 @@ def scenario_deliveries(b):
     b.tap("e")
     wait(0.4)
     door = b.eval(f"{W}.things.find(t => t.id === 'dlv_pillows').x")
+    had = b.eval(f"{S}.save.tangerines")
     b.teleport(door + 6, D9)
     wait(0.3)
     b.tap("e")
@@ -8158,6 +8199,9 @@ def scenario_deliveries(b):
     wait(2.0)
     v += b.eval(f"[{S}.save.flags.includes('dlv_pillows'), {W}.carry, {W}.shown({src})]")
     ok &= check(v[0] and v[2] and v[3] is None and not v[4], "E at 9245: taken in with a thank-you, the cart's pillows gone", v)
+    # (And a tangerine out of the door's gap, the user, 2026-12-13: one of the ship's 58.)
+    v = b.eval(f"[{S}.save.tangerines - {had}, {S}.save.collected.filter(i => i === 'tan_9_pillows').length, {S}.mode, {W}.data.finale.totals.tangerines]")
+    ok &= check(v == [1, 1, "play", 58], "a tangerine with it, hers, counted once; 58 on the ship", v)
     return ok
 
 
@@ -10185,7 +10229,8 @@ def scenario_region9__p(b):
     they miss a step; a tangerine thrown at them waist high is shared (three bites, out of her way meanwhile), a lob over
     their heads too, a throw under their waists bounces off them and lies on her side; one on the floor stays;
     a load near, out of her way. The cadets throwing in turns; a plane at her head tangles in her hair (44), lower she sits
-    (10f); crawling she is under a high one; at her dash they duck in and the throws wait; a tangerine near, a look."""
+    (10f); crawling she is under a high one; in her dash one met head on goes back,
+    one met from behind flies on, they stay in their doors; the atrium's open door hides the card reader behind it."""
     S = "window.__ship"
     W = f"{S}.world"
     WZ = f"{W}.movers.find(m => m.def?.id === 'haz_waltz_9')"
@@ -10411,7 +10456,7 @@ def scenario_region9__p(b):
                            (doors[1] - 40, "10f", "a plane lower: she sits (10f)")):
         b.open("?reset&play&at=cadets9&cards=all")
         wait(0.6)
-        b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; q.duckUntil = 0; }})({PL})")
+        b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; }})({PL})")
         b.teleport(x, D9)
         b.tap("left" if x > doors[0] + 100 else "left", 0.03)
         wait(0.2)
@@ -10421,7 +10466,7 @@ def scenario_region9__p(b):
     # Crawling she is under a high plane.
     b.open("?reset&play&at=cadets9&cards=all")
     wait(0.6)
-    b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; q.duckUntil = 0; }})({PL})")
+    b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; }})({PL})")
     b.teleport(doors[0] + 70, D9)
     b.key("down", True)
     wait(0.4)
@@ -10429,20 +10474,43 @@ def scenario_region9__p(b):
     hit = hit_within(3.5)
     b.key("down", False)
     ok &= check(not hit, "crawling, she is under a high plane", hit)
-    # Her dash by their doors: they duck in, the throws wait.
-    b.open("?reset&play&at=cadets9&cards=all")
-    wait(0.6)
-    b.eval(f"{S}.save.tangerines = 9")
-    b.eval(f"{S}.save.verbs.push('dash')")
-    b.teleport(doors[0] + 120, D9)
+    # Her dash (the user, 2026-12-13): they stay in their doors; a plane met head on goes back to its thrower, one met from
+    # behind flies on; neither hits her.
+    for x, key, back, label in ((doors[1] - 70, "left", True, "a plane met head on in her dash goes back to its thrower"),
+                                (doors[0] + 14, "right", False, "one met from behind flies on to the other's door")):
+        b.open("?reset&play&at=cadets9&cards=all&tangerines=infinite")
+        wait(0.6)
+        b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; }})({PL})")
+        b.teleport(x, D9)
+        b.tap(key, 0.03)
+        wait(0.2)
+        homes = [p["x"] for p in ps()["people"]]
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; {PL}.k = 1e9")
+        dashed, last, stayed, end = False, None, True, now() + 6
+        while now() < end:
+            k, her = ps(), b.eval(f"{S}.player.x")
+            stayed = stayed and [p["x"] for p in k["people"]] == homes
+            if k["planes"]:
+                last = k["planes"][0]
+                if not dashed and (0 < her - last["x"] < 110 if back else last["x"] - her > 50):
+                    b.tap("d", 0.02)
+                    dashed = True
+            elif dashed:
+                break
+            wait(0.03)
+        hit = b.eval(f"{S}.lastMishap && {S}.lastMishap.id")
+        near = last and (last["x"] < doors[0] + 80 if back else last["x"] > doors[1] - 40)
+        ok &= check(dashed and last["back"] == back and near and not hit, label, (last, hit))
+        ok &= check(stayed, "and they stay in their doors", homes)
+    # The atrium's forward glass door: its open leaf hides the card reader on the column behind it (the user, 2026-12-13).
+    b.open("?reset&play&at=scooter9&cards=all")
+    wait(0.4)
+    reader = lambda: js(b, f"(q => [q.open, ...q.behind.map(i => i.visible)])({S}.bulkheads.find(q => q.id === 'part-door-9-82'))")
+    shut = reader()
+    b.teleport(exact_x(82) - 18, D9)
+    b.tap("e")
     wait(0.2)
-    b.key("left", True)
-    wait(0.15)
-    b.tap("d")
-    wait(0.3)
-    b.key("left", False)
-    k = ps()
-    ok &= check(k["duck"], "her dash by their doors: they duck in", k["duck"])
+    ok &= check(shut == [False, True, True] and reader() == [True, False, False], "the open door hides the card reader behind it", (shut, reader()))
     return ok
 
 
@@ -10738,7 +10806,8 @@ def scenario_finale(b):
     b.teleport(exact_x(52), D8)
     wait(0.6)
     # (Placed by the story, wherever she is: the planner's place is in the chapel, shown only while she is in it.)
-    own = ("npc_steward", "npc_stagemanager", "npc_engineer_break", "amb_cer_planner")
+    # (The steward is at his work since 2026-12-13: he has wheeled his trolley off.)
+    own = ("npc_stagemanager", "npc_engineer_break", "amb_cer_planner")
     placed = lambda pid: b.eval(f"(p => !!p && !p.gone && !(p.until && {W}.cond(p.until)) && !(p.after && !{W}.cond(p.after)))({W}.people.byId['{pid}'])")
     ok &= check(b.eval(f"!Object.keys({W}.people.byId).some(k => k.startsWith('amb_home_'))") and all(placed(p) for p in own),
                 "nobody waits outside her cabin: those she helped stay at their own places", [(p, placed(p)) for p in own])

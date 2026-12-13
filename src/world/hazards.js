@@ -446,6 +446,8 @@ export class Queue {
             if (p) p.depth0 = p.sprite.depth;
             // (`wash`: their own level when out of her way, not their place's: deck 8's lady with the bags, 0.2.)
             if (p && def.wash !== undefined) p.washOwn = def.wash;
+            // (`washBy`: a part of their place's when out of her way, not all of it: deck 9's at 20%, the user, 2026-12-13.)
+            if (p && def.washBy !== undefined) p.washBy = def.washBy;
             if (p) p.along = (this.len * 0.2 + offsets[i % offsets.length] + Math.floor(i / offsets.length) * 520) % this.len;
             // (`stand`: a standing line, each at their own place, px along: the three at Shore excursions' desk.)
             if (p && def.stand) p.x = def.x0 + offsets[i % offsets.length];

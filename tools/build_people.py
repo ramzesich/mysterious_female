@@ -267,7 +267,11 @@ def build():
             frames = [load(clip_dir / f"{i}.png") for i in range(n)]
             # ("own": {clip: [colours]}: a thing in the clip kept in its own colours, not the palette's, as the
             # world's own picture of it is: the sushi chef's tin of sardines.)
-            own = {tuple(bytes.fromhex(c)) for c in opts.get("own", {}).get(clip_dir.name, [])}
+            # ("all": the whole clip in its own colours, the bride waiting with her camera, one picture with her scene's.)
+            own = opts.get("own", {}).get(clip_dir.name, [])
+            if own == "all":
+                frames, own = [Image.open(clip_dir / f"{i}.png").convert("RGBA") for i in range(n)], []
+            own = {tuple(bytes.fromhex(c)) for c in own}
             if own:
                 frames = [kept(f, Image.open(clip_dir / f"{i}.png").convert("RGBA"), own) for i, f in enumerate(frames)]
             if not frames:

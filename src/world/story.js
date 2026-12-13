@@ -4,7 +4,7 @@
 // region, in the order of docs/build-plan.md.
 
 import { sfx } from '../sfx.js';
-import { PLAYER, HAND_OVER, CHUTE, BUMBOT, OFFICER_LUNCH, VIEW } from '../config.js';
+import { PLAYER, HAND_OVER, CHUTE, BUMBOT, OFFICER_LUNCH, STEWARD, VIEW } from '../config.js';
 import { rumble } from '../rumble.js';
 import { lido } from './lido.js';
 import { outside } from './outside.js';
@@ -14,10 +14,12 @@ import { finale } from './finale.js';
 import { spa } from './spa.js';
 import { pass } from './pass.js';
 import { quiet } from './quiet.js';
+import { honeymoon } from './honeymoon.js';
 import { stage } from './stage.js';
 import { bridge } from './bridge.js';
 import { horn } from './horn.js';
 import { linen } from './linen.js';
+import { steward } from './steward.js';
 import { coffee } from './coffee.js';
 import { medical } from './medical.js';
 import { towelart } from './towelart.js';
@@ -45,11 +47,6 @@ function flashTextures(s) {
 
 const M = 48;
 
-// The steward and his jammed trolley (region 4): his `tug` is a picture of the two, drawn with the
-// trolley's middle this far behind his frame's middle; let go of it, he stands this far from it.
-const STEWARD_TUG = 17, STEWARD_FREE = 35;
-// (His head in that picture, px aft of its middle: his bubble over it.)
-const STEWARD_HEAD = 22;
 // His card tossed to her, his `toss` clip (frames 0 to 7): in his fingers at his pocket in frames 3
 // and 4 (px ahead of his middle, px up from his feet), out of his hand as it swings open in frame 5.
 const STEWARD_TOSS = { clip: 'toss', held: { 3: [1, 40], 4: [3, 41] }, release: 5, from: [19, 37] };
@@ -103,6 +100,7 @@ export class Story {
         this.updatePass();
         this.updateQuiet();
         this.updateStage();
+        this.updateHoneymoon(dt);
         this.updateLido(dt, time, input);
         this.updateCoffee(dt, time, input);
         this.updateScale(dt);
@@ -401,6 +399,29 @@ export class Story {
         all.forEach((f, i) => this.flashLamps(time, f, this.flashOf[i]));
     }
 
+    // One flash off a camera at (x, y) on the floor `floor` (the honeymooners', in her hands): the burst and its light in the
+    // place as `flashLamps` has a camera's, and the screen softly white; fading by `age` ms, null once over.
+    flashOnce(x, y, floor) {
+        const s = this.scene, D = s.DEPTH.player + 0.3, ADD = Phaser.BlendModes.ADD;
+        flashTextures(s);
+        const fill = s.add.image(x, y, 'flash-glow').setBlendMode(ADD).setDepth(D).setScale(3);
+        const glow = s.add.image(x, y, 'flash-glow').setBlendMode(ADD).setDepth(D);
+        const white = s.add.rectangle(0, 0, VIEW.width, VIEW.height, 0xffffff, FLASH_WHITE).setOrigin(0);
+        this.world.add([fill, glow]);
+        s.uiLayer.add(white);
+        for (const img of [glow, fill]) roomCrop(img, floor - 126, floor);
+        sfx.at(x, floor).shutter();
+        return age => {
+            const k = Math.max(0, 1 - age / 420) ** 2;
+            glow.setScale(0.6 * (1.1 + 0.4 * (1 - k))).setAlpha(k);
+            roomCrop(glow, floor - 126, floor);
+            fill.setAlpha(0.32 * k);
+            white.setAlpha(FLASH_WHITE * Math.max(0, 1 - age / 320));
+            if (age >= 420) [fill, glow, white].forEach(o => o.destroy());
+            return age >= 420;
+        };
+    }
+
     // The flash from its lamps (the user, 2026-12-02: "make it look more like a flash which has its sources"): the
     // studio's two softboxes, deck 5's flash unit on the photographer's camera. The tell: each lamp's face warms and
     // glows a little; the flash: its face white, a round burst, and its light filling the place; each fades out on the
@@ -603,7 +624,7 @@ export class Story {
         // the world's, `buildDuct`.)
         this.linenCart = w.pushables.find(t => t.id === 'cart_linen');
         this.setupLinen();
-        this.stewardCart = w.pushables.find(t => t.id === 'cart_steward');
+        this.setupSteward();
         // The security officer's uniform, going round in the laundry's third washer while he waits.
         const laundry = w.rooms.laundry;
         if (laundry) {
@@ -620,37 +641,7 @@ export class Story {
     updateHousekeeping(dt, time) {
         const s = this.scene, w = this.world, P = this.P, her = s.player;
         this.updateLinen(time);
-        // The steward pulls at his trolley's handle, and goes along with it as she pushes: one picture
-        // of the two (his `tug`, the world's trolley hidden meanwhile), set by the trolley's middle
-        // (`STEWARD_TUG`); free, he stands back from it (`STEWARD_FREE`).
-        const st = this.who('npc_steward'), cart = this.stewardCart;
-        // (Thanking her, and after while she is by him: turned to her wherever she goes, once he has
-        // stepped off the handle.)
-        if (st && !this.stewardStepping && (this.thanking || (P.has('cart_free') && st.state !== 'acting'
-            && Math.abs(her.y - st.y) < 4 && Math.abs(her.x - st.x) < 4 * 48))) this.faceHer(st);
-        if (st && cart && st.state !== 'acting' && !this.thanking) {
-            const free = P.has('cart_free');
-            cart.items[0].setVisible(free);
-            st.bubbleDx = free ? 0 : STEWARD_HEAD;
-            const x = cart.x + (free ? STEWARD_FREE : STEWARD_TUG);
-            // (While she pushes it along he steps back with it, `tugwalk`; stopped, he tugs.)
-            // (Moved within the last 150 ms: a frame without a step is no stop.)
-            if (this.lastCartX !== undefined && cart.x !== this.lastCartX) this.cartMovedAt = time;
-            this.lastCartX = cart.x;
-            const moving = !free && time - (this.cartMovedAt ?? -1e9) < 150;
-            const idle = free ? 'idle' : moving ? 'tugwalk' : 'tug';
-            if (st.x !== x || st.free !== free || st.idle !== idle) {
-                st.x = x;
-                st.dir = -1;
-                st.free = free;
-                st.idle = idle;
-                this.people.idle(st);
-                this.people.place(st);
-            }
-            // (His card, if the thanks were cut short: loaded after the cart was freed.)
-            if (free && !P.save.cards.includes('hk') && s.mode === 'play' && s.route === 'inside'
-                && Math.abs(her.y - st.y) < 4 && Math.abs(her.x - st.x) < 110) this.stewardThanks();
-        }
+        this.updateSteward(time);
         // Out of the chute with a towel on her head: it slides off the moment she moves or jumps (the user, 2026-11-24: "Let
         // the towel fall down from our head as soon as we move or jump"; it had stayed a few steps).
         // (Watched only once she has stood on the floor in play: in the first frame after the climb out her body was not
@@ -675,21 +666,10 @@ export class Story {
         const st = this.who('npc_steward'), w = this.world, s = this.scene;
         if (!st || this.thanking || this.P.save.cards.includes('hk')) return;
         this.thanking = true;
-        this.stewardStepping = false;
         (async () => {
-            // (Let go of the handle: he steps back off it, `STEWARD_FREE` from its middle.)
-            const to = this.stewardCart ? this.stewardCart.x + STEWARD_FREE : st.x;
-            if (Math.abs(to - st.x) > 1) {
-                this.stewardStepping = true;
-                st.state = 'acting';
-                st.dir = Math.sign(to - st.x);
-                this.people.anim(st, 'walk');
-                const step = { x: st.x };
-                await w.tween({ targets: step, x: to, duration: Math.abs(to - st.x) / 80 * 1000,
-                                onUpdate: () => { st.x = step.x; this.people.place(st); } });
-                st.free = true;
-                this.stewardStepping = false;
-            }
+            // (He has let go of the handle and stands clear of the last door: src/world/steward.js.)
+            st.x = this.stewardCart ? this.stewardCart.doors[2] - STEWARD.aside : st.x;
+            st.bubbleDx = 0;
             st.idle = 'idle';
             this.faceHer(st);
             this.people.idle(st);
@@ -708,69 +688,6 @@ export class Story {
     faceHer(p) {
         const dir = this.scene.player.x < p.x ? -1 : 1;
         if (p.dir !== dir) { p.dir = dir; this.people.place(p); }
-    }
-
-    // The honeymooners (population: `npc_honeymooners`, `scn_photo`): E, and she takes their picture
-    // with their camera: the flash, their kiss; the fourth book is their thanks. Then they go in.
-    photo() {
-        const bride = this.who('npc_bride'), groom = this.who('npc_groom');
-        if (this.P.has('photo') || !bride?.on || !groom?.on) return false;
-        if (!this.near('npc_bride', 70) && !this.near('npc_groom', 70)) return false;
-        const w = this.world, s = this.scene, her = s.player;
-        if (w.carry) return false;
-        w.cut(async () => {
-            const mid = (bride.x + groom.x) / 2, side = her.x < mid ? -1 : 1;
-            const face = side < 0 ? 1 : -1;                 // the way she looks at them
-            her.setFlipX(face < 0);
-            // Their camera crosses to her.
-            const cam = s.add.image(bride.x, bride.y - 34, w.icon('camera')).setDepth(s.DEPTH.player + 0.05).setScale(0.7);
-            w.add([cam]);
-            sfx.take();
-            await w.tween({ targets: cam, x: her.x + face * 9, y: her.y - 30, duration: 380, ease: 'Sine.easeInOut' });
-            // They turn to each other; she raises it.
-            bride.dir = 1;
-            groom.dir = -1;
-            this.people.place(bride);
-            this.people.place(groom);
-            if (s.anims.exists('her-camera')) her.anims.play('her-camera');
-            await w.tween({ targets: cam, x: her.x + face * 10, y: her.y - 49, duration: 300 });
-            this.people.play(bride, 'kiss');
-            this.people.play(groom, 'kiss');
-            sfx.at(mid, bride.y).kiss();
-            await w.wait(620);
-            sfx.shutter();
-            sfx.at(mid, bride.y).heart();
-            s.cameras.main.flash(260, 255, 255, 255);
-            for (let i = 0; i < 3; i++) {
-                const heart = s.add.text(mid + (i - 1) * 9, bride.y - 62, '♥', { fontFamily: 'Verdana, sans-serif', fontSize: '9px', color: '#e83b3b', resolution: 4 })
-                    .setOrigin(0.5).setDepth(s.DEPTH.fx);
-                w.add([heart]);
-                s.tweens.add({ targets: heart, y: heart.y - 20 - i * 5, alpha: 0, duration: 1100, delay: i * 140, onComplete: () => heart.destroy() });
-            }
-            await w.wait(950);
-            // The camera goes back; the book comes.
-            s.pose('stand');
-            bride.dir = groom.dir = side;
-            this.people.place(bride);
-            this.people.place(groom);
-            sfx.give();
-            await w.tween({ targets: cam, x: bride.x + side * 10, y: bride.y - 34, duration: 380, ease: 'Sine.easeInOut' });
-            cam.destroy();
-            await w.handOver(bride, '@book-4', () => w.giveBook(4));
-            // And in they go, at their door.
-            const door = groom.x - 7;
-            for (const p of [groom, bride]) {
-                p.dir = door < p.x ? -1 : 1;
-                this.people.anim(p, 'idle');
-                await w.tween({ targets: p, x: door, duration: Math.abs(door - p.x) * 9 + 60, onUpdate: () => this.people.place(p) });
-                sfx.at(door, p.y).door();
-                await w.tween({ targets: p.sprite, alpha: 0, scale: 0.92, duration: 220 });
-            }
-            this.P.setFlag('photo');
-            sfx.done();
-            for (const p of [groom, bride]) p.sprite.setAlpha(1).setScale(1);
-        });
-        return true;
     }
 
     // The linen room's chute (population: `scn_chute`; the user, 2026-11-24): E at its hatch, low in the wall. She steps
@@ -1096,10 +1013,12 @@ Object.assign(Story.prototype, finale);
 Object.assign(Story.prototype, spa);
 Object.assign(Story.prototype, pass);
 Object.assign(Story.prototype, quiet);
+Object.assign(Story.prototype, honeymoon);
 Object.assign(Story.prototype, stage);
 Object.assign(Story.prototype, bridge);
 Object.assign(Story.prototype, horn);
 Object.assign(Story.prototype, linen);
+Object.assign(Story.prototype, steward);
 Object.assign(Story.prototype, coffee);
 Object.assign(Story.prototype, medical);
 Object.assign(Story.prototype, towelart);

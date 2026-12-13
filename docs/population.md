@@ -53,11 +53,11 @@ while she carries a tray spills the tray instead (never a scare) unless the tabl
 |---|---|---|---|---|
 | `item_card_deck` | Deck card, blue | Deck 4, 66, the gangway officer | Given for his lunch | §6.1.5 |
 | `item_card_ent` | Entertainment card, red | Deck 6, 246, the stage manager | Given for his pills: the bottle (`item_pills`) or the strip (`item_strip`) | §6.1.5 |
-| `item_card_hk` | Housekeeping card, green | Deck 9, 186, the steward | Given for his cart | §6.1.5 |
+| `item_card_hk` | Housekeeping card, green | Deck 9, 170.9, the steward | Given for his round | §6.1.5 |
 | `item_card_off` | Officer's card, gold | Deck 12, 136, on the sun deck | Dropped by the rival at the horn; a glint; E | Every reader |
 | `item_dash` | The lunge (with the cry, which is hers from the start; the save's verb is still `dash`) | Deck 5, 247, the fruit bowl | The scream at near-catch 1 | §3.2 |
-| `item_push` | Pushing carts | Deck 9, 185.2, the steward's cart | E at the cart's end | Carts, the laundry cart, the library's ladder |
-| `item_crawl` | Crawling | Deck 9, the linen room's shaft | ↓ on the cart at the shaft's mouth, then ← | The shaft, laundry lines, the pillow fort |
+| (`item_push`) | Pushing carts | (Nothing to get or learn: the steward's trolley and the linen room's cart are hers to push from the start; the user, 2026-12-13) | E at the cart's end, then walk | |
+| `item_crawl` | Crawling | Deck 9, the family's cabins: the children's fort (2026-12-13; at the linen room's near-catch before) | ↓ at either side of it, then on | The shaft, laundry lines, the pillow fort |
 | `item_socks` | Grip socks | Deck 11, 96, the gym's rack | E | Wall jumps |
 | `item_parasol` | The parasol | Deck 12, 130, the old lady's sunbed, after the horn | E | The glide |
 
@@ -89,11 +89,11 @@ last column is what the drawn pages hinted at until then.
 | `book_11` | 11 | Deck 7, the boat walkway's aft end, past the drill, on the lid of a life-jacket box (`prop_lifejacket_box`, 2026-11-21) | Pickup | (no hint: every page its book's opening since 2026-11-21) |
 | `book_14` | 14 | Deck 9, the officers' corridor's forward end (27.6 m), between its end wall and the captain's door, on a half-moon console table (`prop_console_9`, 2026-11-21) | Pickup | (no hint) |
 
-### 2.3 The tangerines (41 here; 57 in the game, and the towel animals')
+### 2.3 The tangerines (45 here; 58 in the game, and the towel animals')
 
 Placed where food is; by touch. Trim to taste; §6.1 says about 40. (The table is the plan as first
 written; `TANGERINES` in `tools/population.py` is what the game has: 53, and since 2026-11-15 the
-three in her crew cabin's bowl, 56; 57 since 2026-12-06, the jackpot's three instead of two. Not in the table,
+three in her crew cabin's bowl, 56; 57 since 2026-12-06, the jackpot's three instead of two; 58 since 2026-12-13, the pillows' delivery's. Not in the table,
 having no end: one for each towel animal at `towelcart_10`, 2026-12-13, `save.given`. Every press of D costs one: GAME_DESIGN.md §3.2.)
 
 | Deck | m | Id | On what | Count |
@@ -115,9 +115,10 @@ having no end: one for each towel animal at `towelcart_10`, 2026-12-13, `save.gi
 | 8 (out) | 100 | `tan_8_balc_fwd` | A balcony table | 1 |
 | 8 (out) | 245 | `tan_8_balc_aft` | A balcony table | 1 |
 | 9 | 150 | `tan_9_balcabin` | The balcony cabin's basket | 1 |
-| 9 | 172 | `tan_9_cart` | A standing room-service cart, on its plate | 1 |
-| 9 | 180 | `tan_9_luggage` | On a room-service tray on its stand, behind the luggage stack, breakable | 1 |
+| 9 | 169.6 | `tan_9_cart` | A standing room-service cart, on its plate | 1 |
+| 9 | 185.6 | `tan_9_luggage` | On a room-service tray on its stand, past the family's far door (behind the luggage stack until that went, 2026-12-13) | 1 |
 | 9 (out) | 66.4 | `tan_9_balc_fwd` | A balcony table on the row's first balcony, forward of its plant (part 11's T, 2026-12-12: one of the piñata's three) | 1 |
+| 9 | 243.6 | `tan_9_pillows` | Cabin 9245's thanks for the pillows (`dlv_pillows`): tossed out of the door's gap into her hands (the user, 2026-12-13) | 1 |
 | 9 (out) | 240 | `tan_9_balc` | A balcony table (the tangerine 4 px aft and 3 px down into its top, the user, 2026-12-12) | 1 |
 | 10 | 182 | `tan_10_mid` | A room-service tray on its stand | 1 |
 | 11 | 32 | `tan_11_spa` | The green fruit bowl on the spa reception's desk | 1 |
@@ -699,7 +700,7 @@ the forward terrace past 23.6.
 the corridor at 118, not here. 83-89.5 `haz_scooter_9`, the holiday granny on her red mobility scooter (part 11, §7f row 73,
 built 2026-12-12): to and fro along the gallery at 0.6 m/s, clear of the glass lifts (the forward one's door at 91.2 m),
 0.8 s at each end and flipped round (no turning clip); run into she bounces her (10f), a hop clears her; her dash: through
-her, she brakes with a jolt and holds her hat down; a tangerine she eats on her scooter (`src/world/scooter.js`).
+her, she brakes with a jolt and holds her hat down, washed 20% (her `washBy`, as deck 9's other four; the user, 2026-12-13); a tangerine she eats on her scooter (`src/world/scooter.js`).
 103.4-105.8 `haz_golfer_9`, the golfer in the midship stairs' lobby (part 11's deck 9, item 6, built 2026-12-12, in place of
 the man with the deck plan who stood at 104.7 m): at 103.4 m facing aft, putting into a paper cup on its side at 105.8 m
 (the stairs' spot, 106.7 m, clear); his round: the putt, the ball into the cup, up to carrying the putter, his walk to the
@@ -716,30 +717,28 @@ at 102 m are 1.4 m forward of him.
 | 115.4 | the linen room (mirrored 2026-11-23: its door at its aft end, the room forward of it) | Built (§8): `bb_4` asleep on the wide rack's bottle shelf (36 px up, 63 px in); the laundry cart (the generated one, solid in her way, pushed forward from in front of the chute's hatch to the shaft's mouth); the shaft's mouth on the forward wall (its cover until he knocks it off; crawl, `scn_duct`); the chute hatch, straight over the laundry's cart on deck 4 (`rdr_chute`, `scn_chute`) | `scene` §9.5 | The vent's inside |
 | 118 | `rdr_trunk_bliss` | The trunk's deck 9 door, red, where she arrives | | |
 | 122-128 | `haz_breakfast_9` | The room-service round (part 11, §7f row 51, built 2026-12-11): deck 5's stewardess and trolley placed again, as she is | `BREAKFASTS`, the breakfast round (`Breakfast` in `src/world/movers.js`): door to door, 123.6 and 127.6 m (two, not three: at 131.6 m she would be in the darting vacuum's ride), the trolley between 122.65 and 126.65 m, the hand pulls each tray in (`handPulls`). Her trolley hopped; run into, 10c to 10e; run into her, 10f, with a tray 10a, 10b; her cry stops her a while; her dash is through her and the trolley, she spins round; a tangerine thrown to her goes in with the next tray. Back at the trunk's lamp (118 m) after a hit | Built (no new art) |
-| 134 | `npc_honeymooners` | The honeymoon couple at their door, a camera held out | `static`; bubble (a camera) within 3 m; E: she takes their picture (a clip, the flash, they kiss), `book_4`; then they go in | Two characters |
-| 140 | `room_cleanup` | The cabin mid-cleanup, its door open: the bed stripped, a cart inside | `room` (nothing to find; the hazards are at its door) | The inside cabin, drawn by hand |
-| 140 | `haz_vacuum_9` | The vacuum inside the cabin | `reactive(2, 0.3)`: it darts 2 m out of the doorway and back; contact "Іііі!" | Built |
+| 134 | `npc_honeymooners` | The honeymoon couple at their door, a camera held out | `static`, their camera in the bride's hands; bubble (a camera) within 3 m; E: `scn_photo`, `book_4`; then they go in (made again 2026-12-13) | Two characters |
+| 140 | `room_cleanup` | The cabin mid-cleanup, its door open: the bed stripped, a cart inside | `room` (`keep_bookmark`, her clock, on the chest of drawers left of the door, 2026-12-13; a painting of melting clocks; the hazards are at its door) | The inside cabin, drawn by hand, redecorated |
+| 139 | `haz_vacuum_9` | The vacuum on the corridor's floor, just forward of the cabin's door (in the doorway until 2026-12-13) | `reactive(2, 0.3)`: it darts 2 m at her and back; none of it as she comes out of the cabin, until she has been out of its reach; contact "Іііі!" | Built |
 | 141.6 | `haz_towels_9` | (The cabin doors beside it 8 px nearer to it and its heap drawn over them, the vacuum's open cabin with them: 2026-11-26, §7f.) The towel stack by the doorway (once fallen it stays fallen until her next respawn, when it stands again, nothing saved (2026-12-06, the user's "19. Respawn"; deck 4's the same); kept with what she broke till then, so that the way back from the steward crossed its heap: 2026-11-18), midway between two cabin doors (2026-11-18: its heap reaches 90 px the way it falls; the doors' frames are 159 px apart) | Coming at it (100 px, middle to middle) it wobbles hard; the moment she is past it, it falls on her as she runs on: "Buried", her head up in a towel turban with a towel swan; she gets past by stopping as it wobbles and waiting (at most 1.1 s) while it falls in front of her, then crossing the heap, which is behind her (the user, 2026-11-17 and 18; `TOWELS` in movers.js); a jump landed beside it or the dash brings it down too. The corridor's picture that it hid hangs in the nearest empty gap | Built, generated |
 | 146 | `sign_wet_9` + `haz_sprinkler_9` | The wet-floor sign and the sprinkler at 148 | `timed(5, 2, 147-149)`; "Drenched"; whatever she carries, 16: soaked, a sneeze, back the way she came | |
 | 150 | `rdr_balcabin` + `room_balcabin_9` | The balcony cabin (green, the card's first use): the generic balcony cabin; `tan_9_balcabin` in its basket; its balcony door out onto the balcony (a dead end until the socks: the partitions); its checkpoint on the balcony side only, `cp_balc_9` | `room` | Drawn by hand |
 | 158 | `haz_swing_9` | A cabin door that swings open | `reactive(3, 0.6)`; "Bonked" | |
 | 166 | `haz_dnd_9` | A "Do Not Disturb" door | E: "Startled"; otherwise nothing | |
-| 172 | `haz_cart_9_172` + `tan_9_cart` | A standing cart with a tangerine | Hop | |
-| 176, 184 | `room_adjoin_a`, `room_adjoin_b` | Two adjoining cabins with a connecting door between them | `room`: in at 176, through the connecting door, out at 184: the way past the stack | The inside cabin, with a connecting door |
-| 180 | `haz_luggage_9` | A stack of delivered luggage, full height, `tan_9_luggage` behind | Breakable (the dash) or the adjoining loop; not hoppable | Suitcases |
-| 185.2 | `haz_cart_steward` | The steward's tall housekeeping trolley jammed across the corridor, too tall to hop, the steward tugging at its handle (one picture of the two). **At the corridor's aft end since 2026-11-18** (it stood at 122, four metres from the trunk: the card was hers before the vacuum, the towel stack and the sprinkler) | The push glyph; E at its forward end and walk east: it rolls to 189.0 (3.8 m) with him stepping back, and stands back against the wall there (not solid); it cannot be passed before. She pushes at 40 px/s, 29 px from its middle (2026-11-18: her push remade, its steps on the floor) | The trolley, his tug, steps and toss |
-| 186 | `npc_steward` | The steward | `static`; bubble (a cart) within 4 m until the cart is free; then `scn_card_hk`, short (2026-11-18: about 1.3 s to the toss): he steps back, thanks her and tosses her `item_card_hk`; she is free to go on meanwhile, he turns to her as she passes, the card comes down where she is | Idle, thanks, toss |
+| 169.6 | `haz_cart_9_172` + `tan_9_cart` (at 172.6 until 2026-12-13) | A standing cart with a tangerine | Hop | |
+| 176, 184 | `room_adjoin_a`, `room_adjoin_b` | Two adjoining cabins with a connecting door between them | `room`: in at 175.6, on hands and knees through the children's fort (`haz_fort_9`, its picture 1 px lower since 2026-12-13; two tangerines in it), out at 183.6: the way behind the steward's trolley. Crawling is learned there, with its hint (`fortHint`) | The inside cabin, with a connecting door |
+| 182 to 172 | `cart_steward`, `npc_steward` | **The steward's round** (the user's VJ and VN, 2026-12-13; `src/world/steward.js`, `STEWARD`): his trolley, heaped to the ceiling with six pillows, he at its handle forward of it, both in her way (no hop, no lunge clears it) | Bubble (a cart) until she takes hold; from aft, E and forward: she 33 px from its middle, he walking backwards; at the doors at 179.6, 175.6 and 171.6 m it stops 1.4 s: he steps aside, the door opens a little, an arm takes the bottom two pillows in, the rest drop; then his thanks, the card tossed (`scn_card_hk`), the trolley wheeled aft in at the crew door (191.6 m), gone for good (`steward_gone`) | His own trolley, its sack off (`steward-trolley-bare`), the pillows (`tries/linen-load/`), the arm (`tries/pillow-hand/`), his clip `wheel` |
 | 188 | (the corridor's own) | No small housekeeping cart along the trolley's way, and the wall picture there hangs in the nearest empty gap (by rule, `drawCabinDoors`) | | |
 | 190 | `cp_9_mid` | A crew door (drawn at 191.6) | Checkpoint | |
 | 194 | the lobby door | `oneway(the corridor)`, as on decks 8 and 10 (2026-11-18): shut from the aft lobby until she opens it from the corridor, so that she cannot come up behind the steward by deck 7 and the aft stairs; opened once, it stays open (`door_9_aft_lobbies`) | | |
 
-**The corridor is the way (the user, 2026-11-18; built the same day)** (GAME_DESIGN.md, region 4): the steward at
-its aft end, so that the card is earned past everything and brought back; the way back is the
-corridor changed (the towel stack fallen, till her next respawn since 2026-12-06; the luggage broken if she broke it).
+**The corridor is the way (the user, 2026-11-18; built the same day)** (GAME_DESIGN.md, region 4): the steward
+near its aft end, so that the card is earned past everything and brought back; the way back is the
+corridor changed (the towel stack fallen, till her next respawn since 2026-12-06).
 
 **The aft hallway 202-249.5 (region 7), "the sprinkler test".** 205.2 `src_pillows`, delivery 3: three pillows on the laundry
 cart emptied of its sheets, its tag 9245 (2026-11-23); 243.6 `dlv_pillows`, cabin 9245, the last door: E with the whole
-stack, a hand takes it, "Thank you!" from the crack (`DELIVERIES`). 206 `haz_swing_9a`; 214 and 222
+stack, a hand takes it, "Thank you!" from the crack and a tangerine tossed out of it to her (`DELIVERIES`; 2026-12-13). 206 `haz_swing_9a`; 214 and 222
 `haz_sprinkler_9a`, `haz_sprinkler_9b`, two sprinklers 8 m apart out of phase (`timed(5, 2)` each,
 offset 2.5 s): a rhythm to run; 225 `room_balcabin_9a` (the ajar door, the way in); 230
 `haz_cart_9_230`; 233.5-241.5 `haz_capekid_9`, the kid in a towel cape on patrol (part 11, §7f row 63, built 2026-12-11):
@@ -1019,7 +1018,7 @@ the stern and the way back from `slot_stern`. `gust_balc` applies.
   and the stage manager's cabin, deck 5 forward the morning trays, deck 6 forward the delivery robot
   to ride, deck 8 forward the calm and the balloons, deck 8 midships the steward on his rounds, deck
   8 aft the breakfast rush of trays, deck 9 forward the captain's door, deck 9 midships the full
-  gauntlet (the push lesson, the honeymooners, the mid-cleanup cabin, the adjoining cabins), deck 9
+  gauntlet (the steward's round, the honeymooners, the mid-cleanup cabin, the adjoining cabins), deck 9
   aft the two sprinklers out of phase, deck 10 forward the officers, deck 10 midships the hatch's
   landing and the "Do Not Disturb" chain, deck 10 aft the balcony guest.
 - **The hazards escalate by region:** region 1 one moving thing and one breakable per stretch;
@@ -1107,8 +1106,10 @@ Input locked unless said; each sets its save flag.
    side; the towel off the moment she moves, falling like cloth to lie flat (`chute`, `chuteDrop`, `outOfTheChute`,
    `hatOff` in `src/world/story.js`; `CHUTE` in `src/config.js`; `tools/build_laundry_chute.py`). **A secret since
    2026-12-09** (the user's, `sec_chute`): the chime as she pops up in the towels, the first time only.
-6. **`scn_card_hk`:** the cart pushed to 130; the steward walks to her, thanks, the card.
-   **`scn_photo`:** E at the honeymooners: she raises their camera, the flash, they kiss, the book.
+6. **`scn_card_hk`:** the steward's round done (172 m), his thanks, the card tossed over the trolley.
+   **`scn_photo`:** E at the honeymooners: she steps to their left and takes their camera from the bride's hand; he hugs the
+   bride from behind, the flash; he takes the camera back and gives her the book, the bride's hands together in thanks; she is
+   free, and he carries his bride in at their door (made again 2026-12-13, `src/world/honeymoon.js`).
 7. **`bb_5` near-catch 5 (the pool, 131; remade 2026-11-24, `docs/pool-remake-log.md`):** he fishes on the rim, a paw down at the water (his `fish` clip, 2026-11-24). From the water (since 2026-11-25, the user) the scene starts when he and the hot tub behind him are both in the picture, about 81 px short of the rim: she stops, comes upright with her head out of the water, calls with a hand by her mouth (`swim-peek`, `swim-cry`, `swim-tread`), and watches from there, never moved; he fishes on until he hears her, and, squirted, comes down in the water in front of her. (~~She glides to the rim under him, looks up and reaches for him~~: her `swim-reach` is now only after her dive.) From
    the deck beside him she dives at him, he hops over her, she is in the pool and comes up under him. The kid stands
    up in the hot tub at 133 and squirts him in the back; over her head he goes and into the water behind her,

@@ -690,6 +690,20 @@ export const SIEGE = {
 // `pace` m/s to its 12 frames a second, slower in step with them.)
 export const TAG = { lead: 1.6, chase: 1.8, pace: 2.1, tagS: 0.6, countS: 0.8, freezeS: 3, fps: 12, reach: 9, clear: 26 };
 
+// The steward's round (deck 9, src/world/steward.js; the user, 2026-12-13): times ms, places px, composed and approved in
+// docs/part-11-round-3/deck9/r18_scene.py. `lots`: the three pairs of pillows on his trolley (left edge from the trolley's, foot up from its
+// top rail, `rail` up from the floor). He: his picture's middle behind the trolley's (`grip`), his head in it, how far the trolley gives
+// as he tugs alone, by his clip's frame. A delivery, from the trolley's stop `stop` aft of a door: he is back `aside` px forward of the door
+// in `backMs`; the door opens, the arm is out, has them, pulls, the door shuts; the pile falls from `dropAt` of the pull; he is in
+// again by `inMs`, on from `goMs`. After his card: `offMs`, then the trolley aft at `wheelSpeed` px a second, by his planted foot.
+export const STEWARD = {
+    rail: 53, lots: [{ x: 5, up: 0 }, { x: 5, up: 22 }, { x: 5, up: 46 }],
+    grip: 16, head: -23, gives: [0, 0, 0, 1, 3, 4, 2, 0], tugFps: 6,
+    walkFps: 11,        // (his planted foot goes back 3.7 px a frame: at the push's 40 px a second it stays where it is on the carpet)
+    stop: 20, aside: 36, frame: 12, leaf: 10,
+    backMs: 220, openMs: 200, reachMs: 260, gripMs: 150, pullMs: 420, shutMs: 200, dropAt: 0.45, g: 0.0011, sag: 8, inMs: 1150, goMs: 1400,
+    offMs: 500, wheelFps: 14, wheelSpeed: 46, fortNear: 34,
+};
 export const PILLOWS = {
     gap: -6, leapMs: 320, up: 5, coverAt: 140, crawlMs: 420, fps: 14.3,
     sounds: [[10, 'towelFlump', 'far'], [13, 'towelFlump', 'near']],
@@ -1603,10 +1617,25 @@ export const WALTZ = { turnPx: 38.4, dipFps: 10, holdMs: 1500, missFps: 10, bite
 // user: "continue its path"), lying `lieMs` and gone (the user: "Be gone after a second"); `lullMs` between throws; their
 // places in their doors (his middle `him` px in from his door's left edge, cut at `edge`; hers `her` px in, leaning out over
 // its left jamb: "The door cannot be mirrored"); her head's band (px down from her top) where a plane tangles in her hair;
-// at her dash they duck back in (`duckMs`, `duckPx` in), and the throws wait (TC); a tangerine near, the nearer looks
-// (`lookMs`, TF); both washed `wash` (20%), in their doorways too (the user, 2026-12-13, UQ).
+// a plane met head on in her dash goes `back` (the user, 2026-12-13; they no longer duck in): at `v` px/s over the whole way,
+// fastest at first (`ease`: it must get ahead of her, dashing at 280), `up` its share rising (`lift` px, or to `high` over the
+// floor if that is more), `least` px and `leastMs` at the least; at her "Excuse me!" with a load the throws wait `excuseMs`;
+// a tangerine near, the nearer looks (`lookMs`, TF); both washed `wash` (20%), in their doorways too (the user, 2026-12-13, UQ).
 export const PLANES = { fps: 10, pocket: { cadet_m: 7, cadet_f: 8 }, releaseFrame: 3, release: [25, 47], flyMs: 2200, fallMs: 450, lieMs: 1000,
-                        lullMs: 1000, him: 14, her: 8, edge: 4, land: 26, head: 16, duckMs: 3000, duckPx: 16, lookMs: 1800, wash: 0.2 };
+                        lullMs: 1000, him: 14, her: 8, edge: 4, land: 26, head: 16, excuseMs: 3000, lookMs: 1800, wash: 0.2,
+                        back: { v: 300, ease: 2.5, up: 0.3, lift: 6, high: 42, least: 24, leastMs: 450 } };
+
+// The honeymooners' picture (deck 9; the user, 2026-12-13; src/world/honeymoon.js, the preview r10-film.gif, approved): the
+// marks of its one clock (ms), and each clip's pace (ms a frame). `x0`: their cells' column 0, px from where the groom waits;
+// `mark`: where she stands for it, px from that column (the two hands' cameras are one there). Their feet `down` px under the
+// floor's row ("move them 1px down"). `reach`: how near E is. In at their door: `pushAt` ms into the carry it swings open.
+export const HONEYMOON = {
+    x0: -84, mark: 6, down: 1, reach: 70,
+    at: { offer: 300, reach: 650, take: 1100, pose: 1250, eye: 1900, shot: 3350, step: 3900, lower: 4550, back: 5500, book: 5650,
+          reach2: 7300, got: 7800, hers: 8460, up: 8650, carry: 10150, wave: 11600, walk: 12400, shut: 13050, over: 13500 },
+    ms: { offer: 100, pose: 100, held: 140, step: 95, book: 105, up: 90, carry: 90, wave: 100, walk: 90, reach: 90, eye: 110, lower: 110 },
+    pushAt: 700, openMs: 80, shutMs: 90,
+};
 
 // Deck 10's bedmaker shaking out a sheet in her doorway (10F; src/world/bedsheet.js, the art's README in
 // assets/source/people/bedmaker-raw/sheet/): her loop's pace (ms a frame, as approved), the frame of the fling (its sound)

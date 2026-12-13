@@ -1084,7 +1084,7 @@ def build_objects():
     add(point("medical", "place", exact_x(CREW_DECK["medical"]), floor_y(crew)))
     for name, deck, m in [("gangway", 4, 67), ("deck4", 4, 49), ("deck4-aft", 4, 112), ("deck5", 5, 50), ("pool", 11, 116), ("deck12", 12, 113), ("atrium", 7, 80), ("atrium-floor", 5, 82.7),
                           ("library", 6, 160), ("bar", 6, 112), ("theatre", 6, 215), ("bridge", 10, 37), ("officers10", 10, 72), ("deck9-end", 9, 240),
-                          ("buffet", 11, 170), ("diner", 11, 220), ("spa", 11, 34), ("gym", 11, 88), ("bow", 7, 12), ("stern", 9, 247), ("housekeeping", 9, 117), ("deck9-aft", 9, 134), ("steward", 9, 183.4),
+                          ("buffet", 11, 170), ("diner", 11, 220), ("spa", 11, 34), ("gym", 11, 88), ("bow", 7, 12), ("stern", 9, 247), ("housekeeping", 9, 117), ("deck9-aft", 9, 134), ("steward", 9, 177.4),
                           ("spinnaker", 12, 52), ("champs", 12, 92), ("court", 12, 150), ("sushi", 12, 178),
                           ("bistro", 12, 205), ("wake4", 4, 246.5), ("hall8", 8, 188), ("hall10", 10, 116), ("hall9a", 9, 204),
                           # (`atrium-stairs`: at the foot of the atrium's double staircase, between its newels, facing aft: ↑.)
@@ -1216,6 +1216,8 @@ def build_objects():
     # (Deck 9's item 8: `cadets9` between the cadets' doors, the planes crossing her; `waltz9` at the couple's forward end,
     # by the captain's door, walk aft at them: aft of them is the planes' lane.)
     add(point("cadets9", "place", exact_x(48.0), floor_y(9), [prop("route", "inside")]))
+    # (The honeymooners at their door, 2.5 m aft of it, their picture made again: the user, 2026-12-13.)
+    add(point("honeymoon9", "place", exact_x(132.5), floor_y(9), [prop("route", "inside")]))
     add(point("waltz9", "place", exact_x(29.8), floor_y(9), [prop("route", "inside")]))
     # (Deck 8's two ends, for playing the deck through: inside, by the forward terrace's wall at 21.4 m and by the aft
     # hallway, 7 m forward of the aft terrace (at 249.5 m she stood behind the stern plating).)

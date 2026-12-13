@@ -6,8 +6,9 @@
 // next throw"); the plane (UI) glides from the hand down to the floor short of the other's door, on along its own curve
 // until 2 px lower ("continue its path"), lies a second and is gone ("Be gone after a second"). They are out of her way;
 // only a plane in flight is. At her head it tangles in her hair (SZ, scenario 44, her own clip); lower she just sits down
-// (10f; the user: "Anything lower just sit her down"). In her dash a plane passes her; they duck back in and peek out after
-// a few seconds, the throws waiting (TC). A tangerine near them: the nearer stops a moment to look at it (TF). Their pictures:
+// (10f; the user: "Anything lower just sit her down"). In her dash a plane met head on is sent back to whoever threw it, one
+// met from behind flies on untouched; they themselves never hide (the user, 2026-12-13, in place of TC, their ducking in). At
+// her "Excuse me!" (a load, no dash) the throws wait a few seconds. A tangerine near them: the nearer stops a moment to look at it (TF). Their pictures:
 // the people's `cadet_m`, `cadet_f` (assets/source/people/cadets-raw/).
 
 import { PLANES as C } from '../config.js';
@@ -60,29 +61,12 @@ export class PaperPlanes {
             f.dir = -1;
             this.world.people.place(f);
         }
-        this.edgeM = hm + C.edge;
-        this.edgeF = hf;
         return true;
     }
 
-    // In her dash they duck back in (TC): the throws wait.
-    dashed() {
-        this.duck();
-    }
-
-    duck() {
-        const time = this.scene.time.now;
-        if (time < (this.duckUntil ?? 0)) return;
-        this.duckUntil = time + C.duckMs;
-        sfx.at(this.def.x, this.def.y).oh();
-    }
-
+    // "Excuse me!", a load in her hands and so no dash: the next throw waits, or a plane would spill it.
     heard() {
-        if (this.world.hears(this.def.x, this.def.y)) this.duck();
-    }
-
-    lunged() {
-        this.duck();
+        if (this.world.carry && this.world.hears(this.def.x, this.def.y)) this.holdUntil = this.scene.time.now + C.excuseMs;
     }
 
     // A tangerine come near one of them: the nearer stops a moment to look (TF); it stays where it is.
@@ -102,20 +86,15 @@ export class PaperPlanes {
         if (!nearby(s, d)) return;
         if (!this.doors && !this.find()) return;
         const ms = dt * 1000;
-        // (In her dash past their doors they duck back in, TC.)
-        if (s.lungeSafe() && here(s, d) && this.people.some(p => p && Math.abs(s.player.x - p.x) < 90)) this.duck();
         this.flyPlanes(ms, time);
         // (A plane is drawn over her layer: only while she is on its deck, or it shows through the floors.)
         const onDeck = Math.abs(s.player.y - d.y) < 100;
         for (const pl of this.planes) pl.img.setVisible(onDeck);
-        // Ducked in at her dash: slid back behind their doors' edges, peeking out again as it ends.
-        const duck = time < (this.duckUntil ?? 0) ? Math.min(1, (this.duckUntil - time) / 300, (time - (this.duckUntil - C.duckMs)) / 200) : 0;
-        const [m, f] = this.people;
         this.k += ms;
         let frames = [null, null];
         if (this.phase === 'wait') {
             const looking = this.people.some(p => p && time < (p.lookUntil ?? 0));
-            if (this.k >= this.waitMs && !this.planes.length && duck === 0 && !looking) {
+            if (this.k >= this.waitMs && !this.planes.length && time >= (this.holdUntil ?? 0) && !looking) {
                 this.phase = 'throw';
                 this.k = 0;
                 this.released = false;
@@ -139,22 +118,13 @@ export class PaperPlanes {
                 }
             }
         }
-        for (const [i, p] of [m, f].entries()) {
+        for (const [i, p] of this.people.entries()) {
             if (!p) continue;
             const A = p.meta.anims.throw;
             p.sprite.anims.stop();
             p.sprite.setFrame(frames[i] ?? A[C.pocket[p.who]]);
-            const home = i ? this.homeF : this.homeM;
-            p.x = home + (i ? 1 : -1) * Math.round(C.duckPx * duck);
+            p.x = i ? this.homeF : this.homeM;
             this.world.people.place(p);
-            // (Hers is cut at her door's leaf as she ducks in: only what is still in the gap or out over its jamb shows.)
-            if (i === 1) {
-                if (duck > 0) this.world.people.doorway(p, this.edgeF - 40, this.edgeF + 12, d.y - 90, d.y + 2);
-                else if (p.door) {
-                    p.door = null;
-                    p.sprite.setCrop();
-                }
-            }
             p.blocking = false;
         }
     }
@@ -172,7 +142,7 @@ export class PaperPlanes {
     }
 
     // Each plane along its curve (y by its share of the way to the power 1.3), on until 2 px lower than the floor's line it
-    // was aimed at; lying a second; gone. In flight it meets her.
+    // was aimed at; lying a second; gone. In flight it meets her. One sent back flies by `sentBack`.
     flyPlanes(ms, time) {
         const s = this.scene, her = s.player, d = this.def;
         for (const pl of this.planes.slice()) {
@@ -182,6 +152,13 @@ export class PaperPlanes {
                 continue;
             }
             pl.t += ms;
+            if (pl.back) {
+                if (this.sentBack(pl)) {
+                    pl.lie = 1;
+                    sfx.at(pl.img.x, d.y).plop();
+                } else if (here(s, d) && s.lungeSafe() && this.headOn(pl) && this.meets(pl)) this.sendBack(pl);
+                continue;
+            }
             const fe = ((pl.y1 + 2 - pl.y0) / (pl.y1 - pl.y0)) ** (1 / 1.3);
             const f = Math.min(pl.t / (pl.fall ? C.fallMs : C.flyMs), fe);
             pl.img.setPosition(pl.x0 + (pl.x1 - pl.x0) * f, pl.y0 + (pl.y1 - pl.y0) * f ** 1.3);
@@ -190,13 +167,48 @@ export class PaperPlanes {
                 sfx.at(pl.img.x, d.y).plop();
                 continue;
             }
-            if (!pl.fall && here(s, d) && this.meets(pl)) {
-                if (s.lungeSafe()) continue;                 // in her dash it passes her
+            if (!pl.fall && !pl.passed && here(s, d) && this.meets(pl)) {
+                // (In her dash: head on it goes back; from behind it flies on, and is done with her, or it would hit her
+                // where her dash ends.)
+                if (s.lungeSafe()) {
+                    if (this.headOn(pl)) this.sendBack(pl);
+                    else pl.passed = true;
+                    continue;
+                }
                 const head = pl.img.y <= her.body.top + C.head;
                 this.drop(pl);
                 s.scareContact(pl.img.x, head ? 'planeHead' : 'plane', { vx: pl.dir * 160, dir: pl.dir, ride: head ? this.ride(pl.dir) : null });
             }
         }
+    }
+
+    // Whether she faces the way it comes from.
+    headOn(pl) {
+        return (this.scene.player.flipX ? -1 : 1) !== pl.dir;
+    }
+
+    // Met head on in her dash: turned round in front of her, it goes back the way she is dashing, up and then down to the
+    // floor short of that door; met right at the door, at its thrower's feet. Going back it hits nobody.
+    sendBack(pl) {
+        const b = this.scene.player.body, img = pl.img, dir = -pl.dir;
+        const x0 = dir > 0 ? Math.max(img.x, b.right + img.width / 2) : Math.min(img.x, b.left - img.width / 2);
+        const door = this.doors[dir > 0 ? 1 : 0].img, short = (dir > 0 ? door.x : door.x + door.width) - dir * C.land;
+        const x1 = (short - x0) * dir > C.back.least ? short : x0 + dir * C.back.least;
+        const y0 = img.y, low = this.def.y + 1 - img.height / 2 + 2;
+        Object.assign(pl, { back: { x0, x1, y0, low, top: Math.min(y0 - C.back.lift, low - C.back.high), ms: Math.max(C.back.leastMs, Math.abs(x1 - x0) / C.back.v * 1000) },
+                            dir, t: 0 });
+        img.setFlipX(dir < 0).setPosition(x0, y0);
+        sfx.at(x0, y0).swish();
+    }
+
+    // Its way back: fast off her and slowing, up over the first part of its time and gliding down over the rest; true as it
+    // is down.
+    sentBack(pl) {
+        const q = pl.back, u = Math.min(1, pl.t / q.ms), up = C.back.up;
+        const y = u < up ? q.y0 + (q.top - q.y0) * Math.sin(u / up * Math.PI / 2)
+            : q.top + (q.low - q.top) * ((u - up) / (1 - up)) ** 1.3;
+        pl.img.setPosition(q.x0 + (q.x1 - q.x0) * (1 - (1 - u) ** C.back.ease), y);
+        return u >= 1;
     }
 
     meets(pl) {
@@ -243,8 +255,8 @@ export class PaperPlanes {
 
     // (For the tests.)
     state() {
-        return { phase: this.phase, turn: this.turn, planes: this.planes.map(pl => ({ x: pl.img.x, y: pl.img.y, lie: pl.lie })),
-                 duck: this.scene.time.now < (this.duckUntil ?? 0), doors: this.doors?.map(t => t.img.x) ?? null,
+        return { phase: this.phase, turn: this.turn, planes: this.planes.map(pl => ({ x: pl.img.x, y: pl.img.y, lie: pl.lie, dir: pl.dir, back: !!pl.back, passed: !!pl.passed })),
+                 doors: this.doors?.map(t => t.img.x) ?? null,
                  people: this.people.map(p => p && { x: p.x, dir: p.dir, frame: p.sprite.frame.name }) };
     }
 }

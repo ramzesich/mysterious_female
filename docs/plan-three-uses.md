@@ -163,7 +163,7 @@ now speaks of the lunge.
 
 ### 1.5 The tangerines: 56
 
-(**Since:** 57 placed from 2026-12-06, the jackpot paying three; and from 2026-12-13 no limit, a tangerine for each towel animal
+(**Since:** 57 placed from 2026-12-06, the jackpot paying three; 58 from 2026-12-13, the pillows' delivery paying one; and from that day no limit, a tangerine for each towel animal
 she folds: GAME_DESIGN.md §6.3.)
 
 The 53 on the ship are not moved and none is added on the decks. **One addition, the user's

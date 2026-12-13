@@ -1607,9 +1607,13 @@ export class World {
                             if (e.book) s.time.delayedCall(700, () => this.giveBook(e.book));
                             this.refresh();
                         }, () => {
-                            // (Taken: her hands down, hers again; the pillows' thanks from the gap.)
-                            if (s.mode === 'scripted') { s.mode = 'play'; s.pose('stand'); }
+                            // (Taken: her hands down, hers again; the pillows' thanks from the gap, and a tangerine tossed out of
+                            // it to her, caught where she stands, as deck 10's towel animals' guest: the user, 2026-12-13.)
+                            const hers = () => { if (s.mode === 'scripted') { s.mode = 'play'; s.pose('stand'); } };
                             if (e.thanks) this.thanks(e.x - 11, e.y);
+                            if (!e.tangerine) return hers();
+                            s.pose('stand');
+                            this.story.towelThanks(e.x, e.y, e.tangerine).then(hers);
                         }));
                     });
                     return true;
@@ -1910,26 +1914,31 @@ export class World {
                 // (`wall`: a wall to the ceiling until that flag is set, whatever its kind: the linen room's cart with its
                 // stack of pillows, "We cannot jump past it, or on top of it", the user, 2026-11-24.)
                 const walled = !!e.wall && !this.progress.has(e.wall);
-                const zone = s.add.zone(x, e.y, img.width - 4, (e.tall === true && !done()) || walled ? 128 : rim).setOrigin(0.5, 1);
+                // (`block`: px it reaches forward and aft of its middle: the steward pulling at his trolley is in her way too.)
+                const [fore, aft] = e.block ?? [(img.width - 4) / 2, (img.width - 4) / 2], at = to => to + (aft - fore) / 2;
+                const zone = s.add.zone(at(x), e.y, fore + aft, (e.tall === true && !done()) || walled ? 128 : rim).setOrigin(0.5, 1);
                 s.physics.add.existing(zone, true);
                 img.x = x;
                 // (A tall one, free: too tall to hop, it stands back against the wall, out of her
                 // way: the steward's trolley, the user, 2026-11-17.)
-                const aside = () => { zone.body.enable = false; img.setDepth(D.decor + 0.11); };
+                const aside = () => { zone.aside = true; zone.body.enable = false; img.setDepth(D.decor + 0.11); };
                 if (e.tall === true && done()) aside();
                 const thing = { ...e, x, items: [img], zone, width: img.width - 4, min: e.min, max: e.max, goal, sides: e.sides ?? 0, top, block, rim,
                     unwall: () => { zone.setSize(img.width - 4, rim); zone.body.updateFromGameObject(); },
                     moveTo: to => {
-                        thing.x = img.x = zone.x = to;
-                        if (to === goal && e.flag && !this.progress.has(e.flag)) {
-                            // Free of the doorway: it stands in the corridor, low enough to hop; a
-                            // tall one stands back against the wall.
-                            zone.setSize(img.width - 4, rim);
-                            if (e.tall === true) aside();
-                            this.progress.setFlag(e.flag);
-                            s.pushing = null;
-                            s.mode = 'play';
-                        }
+                        thing.x = img.x = to;
+                        zone.x = at(to);
+                        // (`doors`: a round with stops, over when its last delivery is: `release`, src/world/steward.js.)
+                        if (to === goal && e.flag && !e.doors && !this.progress.has(e.flag)) thing.release();
+                        zone.body.updateFromGameObject();
+                    },
+                    release: () => {
+                        // Free of the doorway: it stands in the corridor, low enough to hop; a
+                        // tall one stands back against the wall.
+                        zone.setSize(img.width - 4, rim);
+                        if (e.tall === true) aside();
+                        this.progress.setFlag(e.flag);
+                        if (s.pushing === thing) { s.pushing = null; s.mode = 'play'; }
                         zone.body.updateFromGameObject();
                     } };
                 this.pushables.push(thing);
@@ -3671,7 +3680,8 @@ export class World {
             const on = this.shown(t);
             for (const i of t.items) i.setVisible(on);
             if (t.lifted && this.carry?.kind === t.gives) t.lifted.forEach(i => i.setVisible(false));
-            if (t.zone?.body && (t.until || t.after)) t.zone.body.enable = on;
+            // (`aside`: a trolley pushed free is nobody's wall again, shown as it is.)
+            if (t.zone?.body && (t.until || t.after)) t.zone.body.enable = on && !t.zone.aside;
         }
         this.people.refresh();
         this.library.refresh();

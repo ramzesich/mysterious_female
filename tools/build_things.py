@@ -171,6 +171,7 @@ OWN_COLOURS |= {"linen-dolly", "water-crates", "porter-bags"}     # (part 11's t
 # (The two pillows under the feather's shelf on deck 4, in the laundry cart's place: F8, the user's play, 2026-11-29;
 # generated at their size with the delivery's pillows as the style, `tries/f8/`.)
 OWN_COLOURS |= {"pillow-pair"}
+OWN_COLOURS |= {"pillow-lot-1", "pillow-lot-2", "pillow-lot-3", "pillow-lot-2-flat", "pillow-lot-3-flat", "pillow-hand"}     # (deck 9's steward, his trolley's pillows, 2026-12-13: tries/linen-load/, tries/pillow-hand/)
 # La Cucina's wheel of parmesan (36): sixteen pictures of a turn, tools/build_cheese_wheel.py, each on the disc's canvas.
 WHEEL = {f"cheese-wheel-{i:02d}" for i in range(16)}
 OWN_COLOURS |= WHEEL
