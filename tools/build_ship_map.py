@@ -1106,6 +1106,10 @@ def build_objects():
     # (107.1 to 109.7 m): the user, 2026-12-12.)
     add(point("gull9fwd", "place", 4540, floor_y(9), [prop("route", "promenade")]))
     add(point("cards9", "place", 5560, floor_y(9), [prop("route", "promenade")]))
+    # (Part 11's row 79 on deck 10, 10AQ and 10AR: two balconies aft of the gull at 85.6 m; aft of the washing line at 99.4 m, on
+    # its own double balcony: the user, 2026-12-13.)
+    add(point("gull10", "place", 4815, floor_y(10), [prop("route", "promenade")]))
+    add(point("line10", "place", 5345, floor_y(10), [prop("route", "promenade")]))
     # (Deck 8's first balcony of all, aft of its painting on the easel (`pic_balcony`, 74.17 m): the user, 2026-12-02.)
     add(point("easel8", "place", 4100, floor_y(8), [prop("route", "promenade")]))
     # (The lighting booth's catwalk, a few steps short of its railing's end and the words scratched there (`sec_engraving`).)

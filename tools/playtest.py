@@ -8905,6 +8905,61 @@ def scenario_region7__cards(b):
     return ok
 
 
+def scenario_region7__beach(b):
+    """Deck 10's row 79 (part 11, 10AQ and 10AR, the user, 2026-12-13), walked forward as their links have it: the washing
+    line at 99.4 m with a family's beach laundry, waded at half her speed on the floor, no partition where it stands; on
+    round the five partitions after it; and the gull on the rail at 85.6 m, lingered by: it dives onto her (20)."""
+    S = "window.__ship"
+    D10 = floor_y(10)
+    LINE = f"{S}.world.movers.find(m => m.def?.id === 'haz_line_10c')"
+    GULL = f"{S}.world.movers.find(m => m.def?.id === 'gull_10_4')"
+    # (A partition ahead of her, forward: one just rounded, at her back, still answers `partitionAt`.)
+    AHEAD = (f"{S}.mode === 'play' && !!{S}.partitionAt() && {S}.world.data.outside.partitions"
+             f".some(q => q.y === {D10} && q.x < {S}.player.x && q.x > {S}.player.x - 20)")
+    b.open("?reset&play&at=line10&cards=all")
+    wait(0.3)
+    d = js(b, f"{LINE}.def")
+    ok = check(d and d["y"] == D10 and abs((d["x"] - 480) / 48 - 99.4) < 0.2, "a washing line on deck 10 at 99.4 m", d)
+    ok &= check(js(b, f"{LINE}.clothes.texture.key") == "balcony-washing-7", "its laundry is its own: the beach day's")
+    b.key("left", True)
+    hold_until(b, [], lambda s: js(b, f"{S}.wading"), 3)
+    wait(0.2)
+    v = js(b, f"[{S}.player.body.velocity.x, {S}.player.y]")
+    b.shot("region7-beach")
+    ok &= check(-100 < v[0] < -40 and abs(v[1] - D10) < 2, "in its washing she wades on the floor at half her speed", v)
+    # On forward, a press of Space at each partition, to the balcony aft of the gull's.
+    rounds, t0 = 0, now()
+    while b.state()["x"] > 4760 and now() - t0 < 20:
+        if js(b, AHEAD):
+            b.tap("space")
+            rounds += 1
+            wait(0.3)
+        wait(0.05)
+    b.key("left", False)
+    ok &= check(b.state()["x"] <= 4760 and rounds == 4, "on forward round four partitions to the balcony aft of the gull's", (b.state()["x"], rounds))
+    # The gull, from its own link: round the partitions aft of it, and she lingers.
+    b.open("?reset&play&at=gull10&cards=all")
+    wait(0.3)
+    g = js(b, f"{GULL}.def")
+    ok &= check(g and abs((g["x"] - 480) / 48 - 85.6) < 0.2 and g["floor"] == D10, "a gull on deck 10's rail at 85.6 m", g)
+    b.key("left", True)
+    t0 = now()
+    while b.state()["x"] > 4590 and now() - t0 < 8:
+        if js(b, AHEAD):
+            b.tap("space")
+            wait(0.3)
+        wait(0.05)
+    b.key("left", False)
+    states, t0, hit = set(), now(), False
+    while now() - t0 < 6 and not hit:
+        states.add(b.eval(f"{GULL}.state"))
+        hit = b.state()["mode"] == "scripted" and "Shoo" in alert(b)
+        wait(0.05)
+    b.shot("region7-gull10")
+    ok &= check(hit and "dive" in states, "she lingers by it: it dives onto her (20)", (sorted(states), alert(b), b.state()["x"]))
+    return ok
+
+
 def scenario_region8(b):
     """Region 8 (docs/build-plan.md, step 8): the climb from the Great Outdoors onto deck 12's aft
     terrace, Los Lobos' pinata, Teppanyaki's flares, the old lady on her sunbed and her mojito, the

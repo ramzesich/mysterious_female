@@ -1819,7 +1819,9 @@ PERCH = {"gull_8_1": (8, 120), "gull_8_2": (8, 166), "gull_8_3": (8, 200), "gull
          # (Part 11's row 79: on the balcony 86.3 to 88.9 m, at 88.1 m; the one forward of it has a towel where a gull
          # perches. The user, 2026-12-12.)
          "gull_9_4": (9, 87.6),
-         "gull_10_1": (10, 150), "gull_10_2": (10, 190), "gull_10_3": (10, 231)}
+         "gull_10_1": (10, 150), "gull_10_2": (10, 190), "gull_10_3": (10, 231),
+         # (Part 11's row 79 on deck 10, 10AQ: on the balcony 83.8 to 86.4 m, only a towel on it, at 85.6 m. The user, 2026-12-13.)
+         "gull_10_4": (10, 85)}
 # Gulls on the boat walkway's rail (plan-the-rest §7f, 6; the user, 2026-11-26, "Yes, those two"; its gusts dropped, "No
 # gusts there"): id: m. In the gaps between the boats, which are drawn in front of her and of the rail (at the plan's 160 m
 # one hid it): between two lifeboats, and 5 m forward of the boat drill, where waiting out the boat is what it punishes.
@@ -1833,10 +1835,13 @@ WALKWAY_RAIL = 30           # px, the walkway rail's top over its floor (measure
 # deck 4's garment rail (the user, 2026-12-10). Each line its own laundry (the user, 2026-12-10), its picture
 # `assets/ship/balconies/washing[-n].png`: 1 a striped towel, a white tee, a blue swimsuit, a pink top; 2 two white bath
 # towels and grey socks; 3 a child's yellow tee, red shorts, a striped beach towel; 4 a navy swimsuit, a white blouse, a
-# green beach towel; 5 an orange beach towel and two pillowcases; 6 jeans and a pink dress. Deck 8's at 95 m is part 11's
+# green beach towel; 5 an orange beach towel and two pillowcases; 6 jeans and a pink dress; 7 a family's beach day (a child's coral
+# swimsuit and navy shorts, a straw hat, a teal and yellow towel; 10AR, the user, 2026-12-13). Deck 8's at 95 m is part 11's
 # row 79 (the forward 43.5 m of deck 8's row held nothing; its partition at 94.2 m, the nearest).
 LINES = {"haz_line_8": (8, 95, 2), "haz_line_8a": (8, 135, 1), "haz_line_8b": (8, 215, 3), "haz_line_9": (9, 195.7, 4),
-         "haz_line_10a": (10, 125.4, 5), "haz_line_10b": (10, 224.4, 6)}
+         "haz_line_10a": (10, 125.4, 5), "haz_line_10b": (10, 224.4, 6),
+         # (Part 11's row 79 on deck 10, 10AR: the partition at 99.4 m, its laundry its own. The user, 2026-12-13.)
+         "haz_line_10c": (10, 99.4, 7)}
 # Balconies with someone on them behind a "Do Not Disturb" sign (`haz_sunbather`): id: (deck, m,
 # the picture). Landing on one: "Startled". The way past is by another deck.
 # Balconies furnished by hand, not by the builder's rule (deck, m on the balcony): what stands there (atlas piece,

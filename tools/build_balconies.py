@@ -4,7 +4,7 @@ assets/source/balconies/ and assets/sprites/her.png into assets/ship/balconies/ 
   assets/ship/balconies/unit.png       a balcony's recess over its rail: the back wall, the cabin's sliding glass door shut
   assets/ship/balconies/unit-ajar.png  the same with the door slid open on the lit cabin, a sheer curtain in the doorway,
                                        down to its threshold (seen through the rail's glass)
-  assets/ship/balconies/washing.png    a clothes line between two poles that stand on the floor (and washing-2 to -6, other laundry)
+  assets/ship/balconies/washing.png    a clothes line between two poles that stand on the floor (and washing-2 to -7, other laundry)
   assets/ship/balconies/moves.png      her three moves' frames (the mount onto the rail, the swing onto the partition's
                                        fin, the climb from perch to perch, the crossing round a partition), one cell each;
                                        and her grip on a lone post before the same climb (`post`)
@@ -215,9 +215,10 @@ def pieces():
     bb = w.getbbox()
     w.crop(bb).save(OUT / "washing.png")
     # (Each line its own laundry, the user, 2026-12-10: "each line having different laundry"; "All of them, except 6": the
-    # approved picture inpainted under its line, cleaned by tries/clean_washing.py, cut by the same box: washing-2 to -6.)
-    for n in range(1, 6):
-        Image.open(SRC / f"tries/washing-v{n}-clean.png").convert("RGBA").crop(bb).save(OUT / f"washing-{n + 1}.png")
+    # approved picture inpainted under its line, cleaned by tries/clean_washing.py, cut by the same box: washing-2 to -6; washing-7, a family's beach day,
+    # 10AR, the user, 2026-12-13, from the eighth.)
+    for n, v in ((2, 1), (3, 2), (4, 3), (5, 4), (6, 5), (7, 8)):
+        Image.open(SRC / f"tries/washing-v{v}-clean.png").convert("RGBA").crop(bb).save(OUT / f"washing-{n}.png")
     return dict(x=UNIT_X, w=UNIT_W, h=UNIT_H, washing=[bb[2] - bb[0], bb[3] - bb[1]])
 
 
