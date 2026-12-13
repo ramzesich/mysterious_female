@@ -528,12 +528,13 @@ export const finale = {
     },
 
     // What she has found, as the win screen counts it: [its words' key, how many, of how many], in its order (the pause
-    // screen shows the same rows: src/pause.js).
+    // screen shows the same rows: src/pause.js). The tangerines of no number: since the towel animals there is no end of
+    // them (the user, 2026-12-13).
     foundRows() {
         const save = this.world.save, T = this.F.totals;
         const keeps = kind => save.keeps.filter(k => k.startsWith(`keep:${kind}:`)).length;
         return [
-            ['win.tangerines', save.collected.filter(id => id.startsWith('tan_') && !save.spilled.includes(id)).length, T.tangerines],
+            ['win.tangerines', save.collected.filter(id => id.startsWith('tan_') && !save.spilled.includes(id)).length + (save.given ?? 0), null],
             ['win.cat', keeps('cat'), T.keeps.cat],
             ['win.her', keeps('her'), T.keeps.her],
             ['win.him', keeps('him'), T.keeps.him],
@@ -546,7 +547,7 @@ export const finale = {
 
     // The win screen (§6.1.9, §6.4): over the three of them in the cabin, the whole screen dimmed. The
     // game's name as the welcome screen has it (the menu's lettering, its sun colours), and a table of
-    // what she found, each "n of N", in the popups' lettering (the user's mock-up, 2026-12-05: `WIN` in
+    // what she found, each "n of N" (the tangerines a count alone), in the popups' lettering (the user's mock-up, 2026-12-05: `WIN` in
     // src/config.js); no message (the user, 2026-12-05). Any key, after a moment, and the game goes on.
     winScreen() {
         const s = this.scene;
@@ -558,7 +559,7 @@ export const finale = {
             const table = rows.flatMap(([key, n, of], i) => {
                 const y = WIN.tableY + i * WIN.step;
                 const name = this.winWords(`win-${key}`, t(key), '#fdcbb0');
-                const count = this.winWords(`win-${key}-n`, t('win.of', n, of), '#ffffff');
+                const count = this.winWords(`win-${key}-n`, of == null ? String(n) : t('win.of', n, of), '#ffffff');
                 return [s.add.image(cx - WIN.half, y, name.key).setOrigin(0).setScale(2),
                         s.add.image(cx + WIN.half - 2 * count.w, y, count.key).setOrigin(0).setScale(2)];
             });

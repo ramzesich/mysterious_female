@@ -196,7 +196,7 @@ export class Highlight {
             if (Math.abs(Math.abs(p.x - t.x) - end) < (t.top ? 18 : 10)) return { key: `push:${t.id}`, thing: t, items: t.items };
         }
         for (const t of w.things) {
-            if (!t.interact || t.done || !w.shown(t) || (s.holding && !t.look)) continue;
+            if (!t.interact || t.done || t.used || !w.shown(t) || (s.holding && !t.look)) continue;
             if (Math.abs(p.x - t.x) > (t.reach ?? 18)) continue;
             if (t.from != null ? Math.abs(p.y - (t.y - t.from)) > 4 : (Math.abs(p.y - t.y) > 8 && Math.abs(p.y - (t.level ?? t.y)) > 8)) continue;
             if (t.high && Math.abs(p.y - t.level) > 8) continue;

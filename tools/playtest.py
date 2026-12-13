@@ -826,7 +826,7 @@ def scenario_pause(b):
     b.eval(f"{S}.save.flags.push('home')")
     b.tap("escape"); wait(0.3)
     rows = st()["rows"]
-    ok &= check(paused() and rows[0][1].startswith("2 of "), "after the finale: \"n of N\"", rows)
+    ok &= check(paused() and rows[0][1] == "2" and rows[1][1].startswith("1 of "), "after the finale: \"n of N\", the tangerines a count alone", rows)
     b.tap("escape"); wait(0.3)
     # Esc is a close-up's while one is open: no pause.
     b.eval(f"{S}.viewing = true")
@@ -6345,14 +6345,16 @@ def scenario_region4__sofa(b):
 def scenario_region4__towelart(b):
     """Deck 10's aft end: the linen cart and the towel animals she folds at it (the plan's row S, the user, 2026-12-13, 10T to
     10W; src/world/towelart.js): E, her back to us folding, round with the animal in her hands, to the last cabin's door, a hand
-    takes it in, a heart; the seven in order and round again; no chime, no secret; nothing with a load in her hands."""
+    takes it in, a heart; the seven in order and round again; a secret, its chime with the first heart, once; a tangerine tossed
+    back to her each time, counted as found; one animal until her next respawn; nothing with a load in her hands."""
     S = "window.__ship"
     F = f"{S}.world.story"
     b.open("?reset&play&at=towels10&did=bb1", start=None)
     wait(0.8)
     cart = b.eval(f"(() => {{ const c = {S}.world.things.find(t => t.id === 'towelcart_10'); return c && {{ x: c.x }}; }})()")
     ok = check(bool(cart), "the linen cart is there", cart and cart.get("x"))
-    secrets = b.eval(f"JSON.stringify({S}.save.seen ?? [])")
+    chimes = lambda: b.eval("window.__sfx.counts.secret || 0")
+    c0 = chimes()
     b.eval(f"window.__hearts = 0; const st = {F}, was = st.heart; st.heart = function (...a) {{ window.__hearts++; return was.apply(this, a); }}; 1")
 
     def fold():
@@ -6378,16 +6380,32 @@ def scenario_region4__towelart(b):
 
     names = b.eval("import('./src/config.js').then(c => { window.__towels = Object.keys(c.TOWELS.animals); }), 1") and (wait(0.3) or b.eval("window.__towels"))
     got = []
+    found = lambda: b.eval(f"{F}.foundRows()[0]")
+    used = f"(c => c.used && c.items[0].visible)({S}.world.things.find(t => t.id === 'towelcart_10'))"
+    t0, f0 = b.state()["tangerines"], found()
     for n in range(8):
         seen, back, face = fold()
         got.append(seen[0][0] if seen else None)
         if n == 0:
+            wait(1)
+            if hint_up(b):                      # (her first tangerine: the throw's plate)
+                b.tap("escape"); wait(0.5)
+            ok &= check(b.state()["tangerines"] == t0 + 1 and found()[1] == f0[1] + 1 and found()[2] is None,
+                        "a tangerine back, counted as found, of no number", (b.state()["tangerines"], found()))
+            wait(0.5)
+            ok &= check(fold()[0] == [] and b.eval(used), "a second E: nothing until her next respawn, the cart still there", b.eval(used))
+            ok &= check(b.eval(f"{S}.highlight.state()") in (None, []) , "and no pulse at it", b.eval(f"{S}.highlight.state()"))
+        b.eval(f"{S}.world.respawned()")
+        if n == 0:
             ok &= check([s for _, s in seen if s != "step"] == ["fold", "show", "walk", "give"], "she folds, shows it, walks to the door, gives it", seen)
             ok &= check(back, "folding with her back to us, the animal not seen", back)
             ok &= check(face is True, "then turned to the door with it", face)
+            ok &= check("sec_towelart" in save_list(b, "seen") and chimes() == c0 + 1, "a secret: the chime with the first heart, recorded",
+                        (save_list(b, "seen"), chimes() - c0))
     ok &= check(got == names + names[:1], "the seven in their order, then the first again", got)
-    ok &= check(b.eval("window.__hearts") == 8, "a heart each time", b.eval("window.__hearts"))
-    ok &= check(b.eval(f"JSON.stringify({S}.save.seen ?? [])") == secrets, "no secret counted", b.eval(f"JSON.stringify({S}.save.seen ?? [])"))
+    ok &= check(b.eval("window.__hearts") == 8 and b.state()["tangerines"] == t0 + 8, "a heart and a tangerine each time",
+                (b.eval("window.__hearts"), b.state()["tangerines"]))
+    ok &= check(chimes() == c0 + 1, "after the first, no chime", chimes() - c0)
     b.eval(f"{S}.world.carryBox.take('lunch')")
     hold_until(b, "right", lambda s: s["x"] >= round(exact_x(241.05)) - 14, 4)
     wait(0.2)

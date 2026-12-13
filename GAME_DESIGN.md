@@ -830,7 +830,9 @@ the start; the lunge is **learned, not given**: at her first sight of Bumbot she
 "Кісюнічка!!!", and from then on D lunges with the cry, one tangerine each, as §3.2 says (what it does to each
 hazard is there too). It is **never required**: breakables (stacked
 luggage, a jammed trolley, stacked deck chairs, crates, a piñata) hide shortcuts and secrets, never
-the way on. **56 tangerines** on the ship, each where food plausibly is (§6.3), two of them a person's thanks.
+the way on. **56 tangerines** on the ship, each where food plausibly is (§6.3), two of them a person's thanks; and since
+2026-12-13 one more for each towel animal she folds (deck 10 aft, one until her next respawn), so there is no total: the
+count says how many she found, never "of" (the user).
 Scarce enough that each one counts.
 
 **The glass elevators' panels are the progress meter:** each lights the decks she can reach (none in region 1, since
@@ -1499,9 +1501,9 @@ top (about 640 px over the floor; the camera shows about 135 px over her): the c
 
 #### 6.1.11 Secrets, pictures and quirks
 
-**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): twenty, and nothing else is one** (eighteen
+**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): twenty-one, and nothing else is one** (eighteen
 until 2026-12-09, when the user made the laundry chute the nineteenth, 27, and the Art Gallery's cat portrait the
-twentieth, 4). A secret
+twentieth, 4; the towel animals, 28, the twenty-first, 2026-12-13). A secret
 chimes when it is completed (the first time only), is recorded, and is counted on the win screen ("Secrets found");
 every one goes through the same code (`world.secretFound(id)`, the list `SECRETS` in `src/config.js`, their ids `sec_`).
 Their refinements, each the user's note, are in `docs/plan-secrets.md`: **all twelve done 2026-12-06** (the Chapel's
@@ -1530,6 +1532,7 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 | 24 | Cabin 8206's shower | Deck 8 | Her shower is over |
 | 26 | The Chapel's ceremony | Deck 12 (after the cake) | It has been seen |
 | 27 | The laundry chute | Deck 9, the linen room's hatch, to the laundry on deck 4 | She pops up in the cart of towels with a towel on her head (the user, 2026-12-09: "After the descent, when she pops up with a towel on her head, the chime plays (only first time)") |
+| 28 | The towel animals | Deck 10 aft, the linen cart, 241.05 m | The hand at the last cabin's door has taken her first one: the heart (the user, 2026-12-13: "Chime on the first use"). Each gives a tangerine, one animal until her next respawn |
 
 **The pictures** (the hidden extras of §6.4, the user's photos): seven (six until 2026-12-09), a framed picture E opens full screen, the
 same every time, no chime (the user, 2026-12-05); counted on the win screen ("Pictures found"): the lifeboat, La
@@ -1599,11 +1602,12 @@ furniture, balanced on a thing, in the air or behind someone (`SEATS` in `tools/
   the name and the table.
 - **The win screen's look** (**Decided**, the user, 2026-12-05, from a mock-up in the game): the whole screen
   dimmed (86%); the game's name at the top in the welcome screen's own lettering and sun colours (БУМБУСІК in
-  Ukrainian); no line under it; a table in the popups' lettering, each "n of N" / "n з N":
+  Ukrainian); no line under it; a table in the popups' lettering, each "n of N" / "n з N"
+  (the tangerines a count alone since 2026-12-13, there being no end of them):
   tangerines, Bumbot's items, Bumbusik's items, her husband's items, pictures, the books given back at the Library
   ("Books returned", of 15), secrets (`WIN` in `src/config.js`, `winScreen` in `src/world/finale.js`); in Ukrainian
   each name the count's word first ("Мандаринок знайдено", "Речей Бумбусіка знайдено", "Книжок повернуто"); under it "Press E: the ship is still yours to explore" (X with the
-  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the twenty of §6.1.11
+  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the twenty-one of §6.1.11
   (`SECRETS` in `src/config.js`). **The win screen is done** (the user, 2026-12-05).
 
 ---

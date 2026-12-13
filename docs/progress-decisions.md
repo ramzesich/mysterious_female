@@ -9574,3 +9574,10 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **New rule:** a block with no sign has no rope and no padlock.
 - **Art:** 64 generations. **Mended, mine:** the mover's field `heard` broke her cry; renamed, tested.
 - Tests: 68 scenarios pass (`boot`, `region3` to `region6`, `deck3`, `highlight`, `loads`, `rooms`, `mishaps`), `sound` too. The rest not run.
+
+## 2026-12-13: the towel animals a secret, with a tangerine (the Refinement session)
+
+- **What (the user's):** `sec_towelart`, the twenty-first secret, chiming with the first heart; a tangerine with each; one animal until her next
+  respawn; no "of" on the tangerine count any more, the number given being without end (`save.given`). The noble Bumbot picture, asked for in
+  the same message, was the twentieth already (`sec_cat_look`). On `refine`, not merged.
+- **New rule:** a thing used up until a respawn is `used`, never `done` (which takes it out of the world).

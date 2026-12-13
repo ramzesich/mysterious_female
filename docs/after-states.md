@@ -91,9 +91,10 @@ Each leaves its place as the scene ended, for good, saved by its flag.
 | # | What she does | What changes | Stays? | Reset when | Saved | Again? |
 |---|---|---|---|---|---|---|
 | 39 | The cat photo (21): she looks at it | Bumbot walks out of the photo; it is empty | Until her next respawn | A respawn (or a reload) | No (the secret is) | Yes, once he is back; the chime only the first time |
+| 40 | Deck 10 aft's linen cart (28): she folds a towel animal, a tangerine for it | The cart does nothing more (no pulse) | Until her next respawn | A respawn (or a reload; the user, 2026-12-13) | No (the secret is, and the tangerine) | Yes, the next animal; the chime only the first time |
 
 ## The pattern so far
 
 - What she sets off for the story, and the secrets that change a thing, stay for good and are saved (1 to 7, 20, 21,
   29 to 38).
-- A hazard's mess clears itself (23, 25 to 28), or at her next respawn (19, the towel stacks; 22, the balloons; 39).
+- A hazard's mess clears itself (23, 25 to 28), or at her next respawn (19, the towel stacks; 22, the balloons; 39; 40).

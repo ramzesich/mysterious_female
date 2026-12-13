@@ -3610,3 +3610,16 @@ sources (her sheets, the heads, the maps: each side's things there, nothing else
 
 **Next:** 3 the man photographing the dome, 4 the hide-and-seek kid, 5 and 6 the
 balcony row's gull and washing line, 1 the officer (after deck 9's), 2 the lamp (its door to confirm).
+
+### The towel animals again: a secret, a tangerine, one a respawn: BUILT and APPROVED (2026-12-13)
+
+**The user:** "Let's make this towel animal creation sequence a secret. Chime on the first use"; "Standard secret rules"; "A towel animal can
+only be created once in a respawn. In addition to a heart it gives us a tangerine", and so "Remove the "out of" from the tangerine
+count, as now we can technically gain as many tangerines as we want". (It takes back 10T to 10W's "not to be counted as a secret".)
+
+**As built:** `sec_towelart`, the twenty-first, its chime with the first heart; the tangerine tossed out of the gap as the hand goes in, into her
+hands, and on to its count (`towelThanks`, `TOWELS.thanks`, `save.given`); the cart `used` until `respawned`; the win screen's and the
+pause screen's tangerines a count alone. **Mine, mended before it was shown:** the used cart had gone from the corridor (`done` takes a
+thing away); the toss passed her face. Tests: `region4.towelart`, `region3.portrait`, `pause`, `finale`, `highlight`, `boot` pass; the
+rest not run. No generations. **Still to do, from the same message:** the Medical Center's things secrets; the pause screen with no counts (and
+no second line) until after the ending.

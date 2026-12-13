@@ -1681,6 +1681,8 @@ export class World {
                 const img = this.image(e.x, e.y, 'thing:linen-cart').setOrigin(0.5, 1).setDepth(D.props);
                 this.add([img]);
                 const thing = { ...e, items: [img], reach: TOWELS.reach, rest: { k: TOWELS.wash, wall: 0xe9dfcc }, interact: () => this.story.towelCart(thing) };
+                // (One animal until her next respawn: the user, 2026-12-13.)
+                thing.respawned = () => { thing.used = false; };
                 this.things.push(thing);
                 break;
             }
@@ -3036,9 +3038,9 @@ export class World {
     }
 
     // Back at her checkpoint after a scare (the ship scene's `respawn`): whatever a respawn puts back (`respawned` on a
-    // mover: the cat photo's Bumbot, the user, 2026-12-06).
+    // mover: the cat photo's Bumbot, the user, 2026-12-06; on a thing: the linen cart's next towel animal, 2026-12-13).
     respawned() {
-        for (const m of this.movers) m.respawned?.();
+        for (const m of [...this.movers, ...this.things]) m.respawned?.();
     }
 
     // Standing still by a quirk's spot long enough sets it off (or ↑ there, where it says `up`: the cat photo).
@@ -3496,8 +3498,9 @@ export class World {
             if (Math.abs(Math.abs(p.x - t.x) - end) < 10) return s.startPush(t);
         }
         for (const t of this.things) {
-            // (`holding`: a thing she can take with Bumbot in her arms: book 15 on the way home.)
-            if (!t.interact || t.done || !this.shown(t) || (s.holding && !t.look && !t.holding)) continue;
+            // (`holding`: a thing she can take with Bumbot in her arms: book 15 on the way home. `used`: there, but nothing
+            // more to do at it until her next respawn: the linen cart.)
+            if (!t.interact || t.done || t.used || !this.shown(t) || (s.holding && !t.look && !t.holding)) continue;
             if (Math.abs(p.x - t.x) > (t.reach ?? 18)) continue;
             // (`from`: taken only standing that high, the plant from the maid's bed; else from the floor or up there.)
             if (t.from != null ? Math.abs(p.y - (t.y - t.from)) > 4 : (Math.abs(p.y - t.y) > 8 && Math.abs(p.y - (t.level ?? t.y)) > 8)) continue;

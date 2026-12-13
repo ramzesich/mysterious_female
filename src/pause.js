@@ -89,7 +89,7 @@ export class PauseScene extends Phaser.Scene {
         // The rows: only those above nothing, a count alone until the finale is over, then "n of N" as the win screen.
         const done = this.ship.world.save.flags.includes('home');
         const rows = story.foundRows().filter(([, n]) => n > 0);
-        this.rows = rows.map(([key, n, of]) => [key, done ? t('win.of', n, of) : String(n)]);
+        this.rows = rows.map(([key, n, of]) => [key, done && of != null ? t('win.of', n, of) : String(n)]);
         const rules = rows.length ? P.rules : P.rules.slice(0, 1);
         for (const y of rules) add(s.add.rectangle(cx - P.half, y, 2 * P.half, 2, P.rule).setOrigin(0));
         if (this.asking != null) {

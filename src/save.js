@@ -11,9 +11,10 @@ function emptySave() {
     // and secrets she has `seen`; the tangerines lying `loose` where they stopped (src/world/tangerine.js);
     // the things she has found (`keeps`, "keep:<whose>:<name>", docs/plan-three-uses.md §4.1); the tangerines knocked off
     // their place before she had them (`spilled`: in `collected` so that they are not put back, not counted as found until
-    // she picks them up, src/world/hazards.js's `fruitOff`).
+    // she picks them up, src/world/hazards.js's `fruitOff`); the tangerines `given` her, over and over, for what she does (how
+    // many: one for each towel animal, src/world/towelart.js; counted as found).
     return { activated: [], collected: [], broken: [], opened: [], cards: [], regions: [], flags: [], verbs: [], books: {}, bookOrder: [], read: [],
-             items: [], seen: [], tangerines: 0, loose: [], keeps: [], spilled: [], lastCheckpoint: null };
+             items: [], seen: [], tangerines: 0, loose: [], keeps: [], spilled: [], given: 0, lastCheckpoint: null };
 }
 
 export function loadSave() {

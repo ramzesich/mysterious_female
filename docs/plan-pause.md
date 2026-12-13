@@ -24,7 +24,7 @@ meanwhile"). The mock-ups were drawn in the running game with its own pieces (th
    shows in the table's place, the user: "Ok").
 6. **The found items table:** the finish screen's rows in the finish screen's order (tangerines, Bumbot's, Bumbusik's,
    husband's, pictures, books returned, secrets), from y 244, 34 px apart. **Only the rows with more than zero are
-   shown**, one after the other. **Before the finale a count alone ("23"); after it "n of N" ("41 of 56", "41 з 56")**
+   shown**, one after the other. **Before the finale a count alone ("23"); after it "n of N" ("4 of 8", "4 з 8"; the tangerines a count alone since 2026-12-13)**
    as the finish screen says it. **The table is 400 px wide** (half 200; the finish screen's stays 190): as wide as the
    widest option of both languages (the Ukrainian first, 398 px), the user's choice B over a shorter wording.
 7. **The bottom line**, as the finish screen's "...the ship is yours to explore" (Verdana 15 px, white on navy, at

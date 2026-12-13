@@ -761,10 +761,12 @@ export const PAUSE = { titleY: 62, rules: [100, 226], rule: 0x7f708a, optionY: 1
 // The secrets (the user's list, 2026-12-05: docs/plan-secrets.md): each one, completed, chimes the first time and is
 // recorded (`world.secretFound(id)`, `save.seen`); the win screen counts them. Nothing else in the game is a secret.
 // (The linen room's chute is the nineteenth, the user, 2026-12-09: the chime as she pops up in the towels; the Art Gallery's
-// cat portrait the twentieth, the same day: the chime as she turns to us and shrugs at it.)
+// cat portrait the twentieth, the same day: the chime as she turns to us and shrugs at it; deck 10 aft's towel animals the
+// twenty-first, the user, 2026-12-13: the chime with the first one's heart.)
 export const SECRETS = ['sec_dance', 'sec_spotlight', 'sec_peek_sea', 'sec_court', 'sec_telescope', 'sec_piano',
     'sec_slide', 'sec_captain', 'sec_chess', 'sec_hottub', 'sec_jackpot', 'sec_pinata', 'sec_oddbook', 'sec_crate_galley',
-    'sec_cat_photo', 'sec_engraving', 'sec_shower', 'sec_ceremony', 'sec_chute', 'sec_cat_look'];
+    'sec_cat_photo', 'sec_engraving', 'sec_shower', 'sec_ceremony', 'sec_chute', 'sec_cat_look',
+    'sec_towelart'];
 
 // The pictures (the user's photos and paintings in frames, §6.4): E opens one full screen, the same every time, no chime;
 // recorded as seen and counted on the win screen ("Pictures found") by this list, as the secrets are by theirs (the
@@ -1492,7 +1494,10 @@ export const SOFA = { round: 6300, heaves: 3, heaveMs: 112.5, wipeMs: 110, bendA
 // how high it is held (px); her steps to the door (ms a
 // px); from the knock to the door (ms); the cart's wash at rest, the corridor's props'.
 export const TOWELS = { animals: { elephant: 7, bear: 7, swan: 7, turtle: 1, dragon: 1, anteater: -2, alligator: -4 },
-    stand: [-15, -3], reach: 26, foldFps: 9, cloth: [2, 7, 11], showMs: 600, up: 31, pxMs: 14, knockMs: 450, wash: 0.35 };
+    stand: [-15, -3], reach: 26, foldFps: 9, cloth: [2, 7, 11], showMs: 600, up: 31, pxMs: 14, knockMs: 450, wash: 0.35,
+    // (The tangerine tossed back to her out of the door's gap (the user, 2026-12-13): how high it leaves it and how high she
+    // has it, px over the floor, the lob's top over the higher of them, its time, ms.)
+    thanks: { up: 31, to: 28, top: 8, ms: 480 } };
 export const FLAMINGO = { walkFps: 8, step: 4.3, fumbleFps: 8, turnMs: 160, reactFps: 10, bounceMs: 91, contactMs: 60, throwMs: [130, 115], ringFps: 12, load: 62, backMs: 1600, endMs: [600, 1400] };
 
 // Deck 9 aft's kid in a towel cape (row 63, the user, 2026-12-11; src/world/capekid.js): his spin at her dash, its frames a
