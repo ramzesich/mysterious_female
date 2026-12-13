@@ -2164,6 +2164,7 @@ export class Breakfast {
         this.i = 0;                 // the door she is at, or going to
         this.dir = 1;
         this.p = world.people.add({ id: def.id, who: def.who, x: def.doors[0] - 80, y: def.y, route: 'inside', face: 1, owned: true, inWay: true, dy: def.dy ?? 0 });
+        if (this.p && def.washBy !== undefined) this.p.washBy = def.washBy;       // (a line's own, `Queue`)
         this.cartX = def.doors[0] - K.park;
         this.x = this.cartX - K.handle;
         // (Under her, a hair below her depth: her hands are on its handle.)

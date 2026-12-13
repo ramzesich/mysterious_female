@@ -1517,6 +1517,10 @@ FOODGULLS = {"gull_pool": (11, 140.9, 145.6, 2, "circle", "kid_fed"),
              "gull_go": (11, 210.6, 219.2, 1, (210.9, 46), None)}
 # The buffet queue (`haz_queue`): id: (deck, from m, to m, m/s, who). They shuffle toward the
 # counter (forward) in threes, solid bodies that shove her back; for crew with a tray they turn aside.
+# Those of deck 9 she can pass, washed 20% then, not the 35% of their place (`washBy`: a part of the place's; src/highlight.js): the
+# scooter lady, the boy in the cape, the waltzing couple, the measuring officer, the breakfast stewardess. (The user, 2026-12-13, of the
+# scooter lady in her dash: "her wash is too strong"; "All five"; "21% figure is weird ... 35%, 20%, or 12%, or 8%".)
+WASH_20 = 0.2 / 0.35
 QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c", "queue_d", "queue_e", "queue_f"]),
           # Part 11 (plan-the-rest §7f, 11): the Photo Gallery (deck 6, between its two wall pillars, 150 to 159 m), three
           # of the buffet queue's own passengers a day earlier, their plates edited out (the user, 2026-11-26: "a"),
@@ -1664,13 +1668,13 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # people-rules D.16), a hop clears him; a load: he turns to his door; a tangerine he eats; her dash: his spin into a
           # hero pose. src/world/capekid.js.
           "haz_capekid_9": (9, 233.5, 241.5, 0.45, ["capekid"], {"browse": [[0, 384, 0.45, [100.8, 292.8]]], "look": 4000,
-                                                                 "lookClip": "listen", "slide": 2.0, "dy": -1, "capekid": True}),
+                                                                 "lookClip": "listen", "slide": 2.0, "dy": -1, "capekid": True, "washBy": WASH_20}),
           "haz_filmer_8": (8, 97.6, 100.4, 0, ["filmer"], {"browse": [[0, 134, 1, 0]], "bounce": True, "dy": -1, "filmer": True}),
           # Row 73, deck 9's atrium gallery (the user, 2026-12-12): OH the holiday granny on her red mobility scooter (OS), to
           # and fro over 83 to 89.5 m at 0.6 m/s (clear of the glass lifts, the forward one's door at 91.2 m), 0.8 s at each
           # end and flipped round (no turning clip); run into, she bounces her (10f), a hop clears her; OK her dash: a brake
           # with a jolt, her hat held down; OP a tangerine: she stops and eats it on her scooter. src/world/scooter.js.
-          "haz_scooter_9": (9, 83.0, 89.5, 0.6, ["scooter"], {"pair": 24, "hold": 800, "bounce": True, "dy": -1, "scooter": True}),
+          "haz_scooter_9": (9, 83.0, 89.5, 0.6, ["scooter"], {"pair": 24, "hold": 800, "bounce": True, "dy": -1, "scooter": True, "washBy": WASH_20}),
           # Part 11's deck 9, item 6 (the user, 2026-12-12: in place of the deck-plan man, "something more unique and
           # interesting"; OU, PO): the golfer in the midship stairs' lobby, at 103.4 m facing aft (1.4 m from the glass doors),
           # putting into a paper cup on its side at 105.8 m (the line's aft end), the stairs' spot (106.7 m) clear; PK his one
@@ -1682,12 +1686,12 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # officer measuring the officers' corridor, 54 to 70 m, her tape measure hooked on a door's frame and let out
           # 3 m as she backs away bent over it; its end reeling back is the hit (`tape`); she bounces her; src/world/officer.js.
           # `doors`: the cabin doors she measures at (their forward edges, m), going aft and going forward (QW).
-          "haz_officer_9": (9, 54, 70, 1.0, ["officer_9"], {"stand": True, "bounce": True, "dy": -1, "measurer": True,
+          "haz_officer_9": (9, 54, 70, 1.0, ["officer_9"], {"stand": True, "bounce": True, "dy": -1, "measurer": True, "washBy": WASH_20,
                                                           "doors": {"aft": [56.25, 64.25], "fwd": [68.25, 60.25]}}),
           # Part 11's deck 9, item 8, P (the user, 2026-12-12: "Let's think of unique and fun NPC's to put there"; RZ and SA,
           # SD): the officer and his wife waltzing, 31 to 40 m (43 until 2026-12-13: "there has to be more space" before the cadets), gliding 0.5 m/s and turning, their kneeling dip at each end
           # (the only hop over them), the spin when run into; src/world/waltz.js.
-          "haz_waltz_9": (9, 31.0, 40.0, 0.5, ["waltz"], {"stand": True, "bounce": True, "dy": -1, "waltz": True}),
+          "haz_waltz_9": (9, 31.0, 40.0, 0.5, ["waltz"], {"stand": True, "bounce": True, "dy": -1, "waltz": True, "washBy": WASH_20}),
           # And the two cadets throwing paper planes from their doorways (SA), he in the cabin door nearest 44 m, she in the
           # one nearest 52 m (`planeDoors`, m); src/world/planes.js.
           # (`clear`: the robot's old lane, 30.5 to 50 m, kept free of the corridor's carts and pictures as it was, the look
@@ -1930,7 +1934,7 @@ SKIMMERS = {"haz_papers_5": (5, 26.0, 42.0, 0.7, "paperboy", {"dy": -1}),       
 BREAKFASTS = {"haz_breakfast_5": (5, [44.9, 48.9, 52.9], "roomservice", {"dy": -1}),      # (48.9: a lift's door, passed over)
               # (Part 11, §7f row 51: deck 5's round placed again on deck 9's corridor, as she is (the user, 2026-12-11: "Ok,
               # let's do it"). Two doors, not three: at 131.6 m she would be within the darting vacuum's ride (135.8 m).)
-              "haz_breakfast_9": (9, [123.6, 127.6], "roomservice")}
+              "haz_breakfast_9": (9, [123.6, 127.6], "roomservice", {"washBy": WASH_20})}
 # The climb on deck 4 (the feather on its shelf: ITEMS `keep_feather`): a laundry cart, a shelf
 # on the wall under the ceiling. Each: (m, atlas piece or "shelf", px up its top).
 # (The laundry cart is its own generated picture: the linen room's, drawn in code, had stood in for

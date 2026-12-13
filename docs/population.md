@@ -698,7 +698,7 @@ the forward terrace past 23.6.
 the corridor at 118, not here. 83-89.5 `haz_scooter_9`, the holiday granny on her red mobility scooter (part 11, §7f row 73,
 built 2026-12-12): to and fro along the gallery at 0.6 m/s, clear of the glass lifts (the forward one's door at 91.2 m),
 0.8 s at each end and flipped round (no turning clip); run into she bounces her (10f), a hop clears her; her dash: through
-her, she brakes with a jolt and holds her hat down; a tangerine she eats on her scooter (`src/world/scooter.js`).
+her, she brakes with a jolt and holds her hat down, washed 20% (her `washBy`, as deck 9's other four; the user, 2026-12-13); a tangerine she eats on her scooter (`src/world/scooter.js`).
 103.4-105.8 `haz_golfer_9`, the golfer in the midship stairs' lobby (part 11's deck 9, item 6, built 2026-12-12, in place of
 the man with the deck plan who stood at 104.7 m): at 103.4 m facing aft, putting into a paper cup on its side at 105.8 m
 (the stairs' spot, 106.7 m, clear); his round: the putt, the ball into the cup, up to carrying the putter, his walk to the

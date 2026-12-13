@@ -3510,6 +3510,14 @@ Next: (7), the officer's round, 54 to 70 m.
        Mine on the way: the family's door stayed shut as the arm came out (its picture is drawn nearer than the corridor's doors); she
        could stand in him. 36 generations (the three loads 18, the arm 15, his walk 3). The next free letter: VP. Measured (`deck9/r15_stretch.py`): cabin doors at 163.6, 171.6,
        179.6, 187.6 m; the family's at 175.6 and 183.6; 167.6 "Do Not Disturb"; the crew door 191.6. The details being settled.
+  - **The second play-test of deck 9 (2026-12-13):**
+    1. The scooter lady: "when we dash past her, her wash is too strong. Please compare it to her wash when she eats a tangerine": 35%
+       (her place's) against 21% (60% of it, `EATING_WASH`). "All five" (with the waltzing couple, the measuring officer, the
+       breakfast stewardess, the boy in the cape); "21% figure is weird, as we always were talking about either 35%, 20%, or 12%, or
+       8%": **20% for the five whenever she can pass them** (`washBy` in their data, `WASH_20` in tools/population.py), approved. In her
+       dash only the scooter lady and the boy are washed at all; the couple, the officer and the stewardess stay in their full
+       colours there (I had said otherwise, having read the level and not looked at a dash: `deck9/r34_washes.py`). **Offered, not
+       answered:** eating one step down the scale (35 to 20, 20 to 12, 12 to 8), in place of 60%: in `src/highlight.js`.
   - **Also seen, not answered:** `tools/check_overlaps.py` lists two, not of this work: `balcony-washing` across a cabin door
     at deck 8, 135.2 m, and deck 10, 223.5 m; pictures of them offered to the user.
   - **After 4:** the user says whether deck 9 is closed; then deck 11's items (this session's); the merge to main only on the

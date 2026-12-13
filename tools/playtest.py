@@ -6074,9 +6074,10 @@ def scenario_region4__scooter(b):
     b.teleport(x - 110, D9)
     wait(0.4)
     b.key("right", True)
-    braked, tapped, frames, end = False, False, set(), now() + 3
+    braked, tapped, frames, wash, end = False, False, set(), 0, now() + 3
     brake = js(b, f"{K}.people[0].meta.anims.brake")
     while now() < end:
+        wash = max(wash, b.eval(f"{K}.people[0].washK ?? 0"))
         wait(1 / 30)
         s = her(b)
         if not tapped and x - s["x"] < 70:
@@ -6088,6 +6089,8 @@ def scenario_region4__scooter(b):
         if s["x"] > x + 30:
             break
     b.key("right", False)
+    # (20%, not the 35% of her place, as deck 9's other four when she can pass them: the user, 2026-12-13.)
+    ok &= check(abs(wash - 0.2) < 0.002, "washed 20% as she goes through her", wash)
     s = her(b)
     ok &= check(tapped and braked and s["x"] > x and not b.eval(f"{S}.lastMishap"), "her dash: through her, and she brakes",
                 (tapped, braked, s["x"] - x))
