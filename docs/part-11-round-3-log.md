@@ -3419,3 +3419,22 @@ one thrown at him, each carried in and gone). Tests: `boot`, `region4`, `mishaps
 **Next on deck 10** (the order offered): 11 the end's secret (the towel animal, about 240 m), 3 the man photographing the
 dome, 4 the hide-and-seek kid, 5 and 6 the balcony row's gull and washing line, 1 the officer (after deck 9's), 2 the lamp
 (its door to confirm).
+
+### Row S, the towel animals at deck 10's aft end: BEGUN (2026-12-13)
+
+**The user's answers:** "This is not to be counted as a secret. No chime either"; the towel animals **and the rope** at the midship
+stairs (`blk_towels`, the 10-11 flight) go; 10T "A linen cart"; 10U "Her back to us, a small animation of her doing something (we
+can't see what exactly)"; 10V "An elephant, a bear, a swan, a turtle, a dragon, an anteater, an alligator"; 10W "She hands the
+animal to the hand (that reaches out of the slightly opened door) and gets a heart. The player can repeat it again as many times
+as they want". Of the look: "proper towel animals, not like plush toys, and not like real animals", "white, because cruise ship
+towels are white".
+
+**The seven animals: APPROVED** (`assets/source/things/tries/towel-animals/`, its README has the jobs; `pick/` the ones to place; 114
+generations). From text alone they came as real animals; what worked: real towel animals' photos cut out and whitened, one
+converted to pixel art (`image_to_pixelart`) as the style, each animal's own photo as `create_image_pro`'s reference, at the
+game's size.
+
+**Open: the midship stairs.** The plan's "last table" does not exist (a washed cart stands by the last door, 239.6 m). `blk_towels`
+is the only thing that keeps her from the pool deck (region 6) between reaching deck 9 (region 4) and the forward stairs (region 5):
+taken out with nothing in its place she walks past the linen room, near-catch 4, the shaft and deck 8 forward. What stands there
+instead is the user's to say (10X).
