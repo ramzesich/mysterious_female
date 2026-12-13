@@ -98,7 +98,10 @@ export class Progression {
             if (!b.lockSpec) continue;
             if (b.lockSpec.kind === 'card') {
                 for (const side of [-1, 1]) {
-                    if (side !== b.lockSpec.free) this.reader(b.x + (b.readerAt?.[side < 0 ? 0 : 1] ?? side * 20), b.floor, b.lockSpec.card);
+                    if (side === b.lockSpec.free) continue;
+                    const items = this.reader(b.x + (b.readerAt?.[side < 0 ? 0 : 1] ?? side * 20), b.floor, b.lockSpec.card);
+                    // (On the side the door swings to, its open leaf is over it: `setBulkheadOpen`.)
+                    if (side === b.swing) b.behind = items;
                 }
             } else if (b.lockSpec.kind === 'block' || b.lockSpec.kind === 'flag') {
                 // On the side she comes to it from (the Library's rope in its reading room).
@@ -137,6 +140,7 @@ export class Progression {
         const reader = s.add.image(x, floor - 40, 'reader').setDepth(8);
         const light = s.add.rectangle(x, floor - 42, 4, 2, CARD_COLOURS[card] ?? 0xffffff).setDepth(8);
         s.worldLayer.add([reader, light]);
+        return [reader, light];
     }
 
     ropeAt(x, floor, id) {

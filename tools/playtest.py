@@ -9786,7 +9786,8 @@ def scenario_region9__p(b):
     they miss a step; a tangerine thrown at them waist high is shared (three bites, out of her way meanwhile), a lob over
     their heads too, a throw under their waists bounces off them and lies on her side; one on the floor stays;
     a load near, out of her way. The cadets throwing in turns; a plane at her head tangles in her hair (44), lower she sits
-    (10f); crawling she is under a high one; at her dash they duck in and the throws wait; a tangerine near, a look."""
+    (10f); crawling she is under a high one; in her dash one met head on goes back,
+    one met from behind flies on, they stay in their doors; the atrium's open door hides the card reader behind it."""
     S = "window.__ship"
     W = f"{S}.world"
     WZ = f"{W}.movers.find(m => m.def?.id === 'haz_waltz_9')"
@@ -10012,7 +10013,7 @@ def scenario_region9__p(b):
                            (doors[1] - 40, "10f", "a plane lower: she sits (10f)")):
         b.open("?reset&play&at=cadets9&cards=all")
         wait(0.6)
-        b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; q.duckUntil = 0; }})({PL})")
+        b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; }})({PL})")
         b.teleport(x, D9)
         b.tap("left" if x > doors[0] + 100 else "left", 0.03)
         wait(0.2)
@@ -10022,7 +10023,7 @@ def scenario_region9__p(b):
     # Crawling she is under a high plane.
     b.open("?reset&play&at=cadets9&cards=all")
     wait(0.6)
-    b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; q.duckUntil = 0; }})({PL})")
+    b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; }})({PL})")
     b.teleport(doors[0] + 70, D9)
     b.key("down", True)
     wait(0.4)
@@ -10030,20 +10031,43 @@ def scenario_region9__p(b):
     hit = hit_within(3.5)
     b.key("down", False)
     ok &= check(not hit, "crawling, she is under a high plane", hit)
-    # Her dash by their doors: they duck in, the throws wait.
-    b.open("?reset&play&at=cadets9&cards=all")
-    wait(0.6)
-    b.eval(f"{S}.save.tangerines = 9")
-    b.eval(f"{S}.save.verbs.push('dash')")
-    b.teleport(doors[0] + 120, D9)
+    # Her dash (the user, 2026-12-13): they stay in their doors; a plane met head on goes back to its thrower, one met from
+    # behind flies on; neither hits her.
+    for x, key, back, label in ((doors[1] - 70, "left", True, "a plane met head on in her dash goes back to its thrower"),
+                                (doors[0] + 14, "right", False, "one met from behind flies on to the other's door")):
+        b.open("?reset&play&at=cadets9&cards=all&tangerines=infinite")
+        wait(0.6)
+        b.eval(f"(q => {{ q.planes.forEach(pl => pl.img.destroy()); q.planes = []; q.phase = 'wait'; q.k = -1e9; q.turn = 0; }})({PL})")
+        b.teleport(x, D9)
+        b.tap(key, 0.03)
+        wait(0.2)
+        homes = [p["x"] for p in ps()["people"]]
+        b.eval(f"{S}.lastMishap = null; {S}.safeUntil = 0; {PL}.k = 1e9")
+        dashed, last, stayed, end = False, None, True, now() + 6
+        while now() < end:
+            k, her = ps(), b.eval(f"{S}.player.x")
+            stayed = stayed and [p["x"] for p in k["people"]] == homes
+            if k["planes"]:
+                last = k["planes"][0]
+                if not dashed and (0 < her - last["x"] < 110 if back else last["x"] - her > 50):
+                    b.tap("d", 0.02)
+                    dashed = True
+            elif dashed:
+                break
+            wait(0.03)
+        hit = b.eval(f"{S}.lastMishap && {S}.lastMishap.id")
+        near = last and (last["x"] < doors[0] + 80 if back else last["x"] > doors[1] - 40)
+        ok &= check(dashed and last["back"] == back and near and not hit, label, (last, hit))
+        ok &= check(stayed, "and they stay in their doors", homes)
+    # The atrium's forward glass door: its open leaf hides the card reader on the column behind it (the user, 2026-12-13).
+    b.open("?reset&play&at=scooter9&cards=all")
+    wait(0.4)
+    reader = lambda: js(b, f"(q => [q.open, ...q.behind.map(i => i.visible)])({S}.bulkheads.find(q => q.id === 'part-door-9-82'))")
+    shut = reader()
+    b.teleport(exact_x(82) - 18, D9)
+    b.tap("e")
     wait(0.2)
-    b.key("left", True)
-    wait(0.15)
-    b.tap("d")
-    wait(0.3)
-    b.key("left", False)
-    k = ps()
-    ok &= check(k["duck"], "her dash by their doors: they duck in", k["duck"])
+    ok &= check(shut == [False, True, True] and reader() == [True, False, False], "the open door hides the card reader behind it", (shut, reader()))
     return ok
 
 

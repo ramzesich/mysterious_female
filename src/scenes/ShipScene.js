@@ -1462,7 +1462,7 @@ export class ShipScene extends Phaser.Scene {
         }
         this.worldLayer.add(parts);
         const deck = key.split(':')[0];
-        const b = { id: o.name, x, w, x0, floor, key, deck, lock, open: false, shut, wall: g, openDoor: open, zone };
+        const b = { id: o.name, x, w, x0, floor, key, deck, lock, swing, open: false, shut, wall: g, openDoor: open, zone };
         // (Where its card readers stand, px from the wall, forward and aft: 20 px but where the map says otherwise, on an
         // atrium column's middle.)
         b.readerAt = readers;
@@ -1499,6 +1499,8 @@ export class ShipScene extends Phaser.Scene {
         b.open = open;
         b.shut.setVisible(!open);
         b.openDoor.setVisible(open);
+        // (The card reader the open leaf lies over, out of sight behind it: the user, 2026-12-13.)
+        for (const img of b.behind ?? []) img.setVisible(!open);
     }
 
     // The doors across a deck, and its walls, stop whatever moves along it, not only her (the user,

@@ -3406,6 +3406,19 @@ Next: (7), the officer's round, 54 to 70 m.
     she stays at 20% ducked in at her dash too (her picture is cut to her doorway then: before, she went full colour for
     those 3 s). The planes stay in full colour. `r8-cadets-wash20.png`. Tests `boot`, `region9`, `highlight` pass.
   - **Item 8 (P) APPROVED whole (2026-12-13); MERGED to main 12f53ce4 (pushed), on the user's word.** Next free letter UR.
+  - **The user's play after it (2026-12-13), two faults, both mended and APPROVED ("These two are approved"):**
+    1. **The cadets at her dash** (in place of TC): "When I dash, there's a glitch with the paper-plane cadet on the right"
+       (stray pixels of her, cut to her doorway as she ducked in). "Let's not hide them at all, since they're in the
+       background anyway. Instead, on a dash, let's send the paper plane back, if we meet it head-on. If we meet it from the
+       back, it continues flying untouched." Built: `headOn`, `sendBack`, `sentBack` in `src/world/planes.js`, `PLANES.back`:
+       turned round in front of her, up and down to the floor short of its thrower's door (met at the door, at their feet),
+       fastest at first (at 230 px/s even it stayed at her hands, as if carried); going back it hits nobody; one met from
+       behind is done with her (`passed`), so it does not hit her where her dash ends. At "Excuse me!" with a load the next
+       throw still waits 3 s (`excuseMs`), no one hiding. Recorded and swept: `deck9/r8_sendback.py` (`r8-back-his`, `-hers`,
+       `-behind`).
+    2. **"This open door should obscure the card reader"**: the atrium's forward glass door on deck 9 (its reader is on the
+       column since the atrium's overhaul), and its twin on deck 10: the reader on the side the leaf swings to is hidden while
+       the door is open (`b.behind`, `setBulkheadOpen`). No other card door's leaf lies over a reader. `deck9/r9_reader.py`.
 
 ## Deck 10 (the Refinement session)
 
