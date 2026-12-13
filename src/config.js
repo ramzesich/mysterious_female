@@ -1488,6 +1488,15 @@ export const DOMEMAN = { shuffleFps: 10, shuffle: 2, walkFps: 10, walk: 3, lower
     // (A thrown tangerine's bounce off him into his hand: its time in the air, ms, from in front and from behind him (over his hat),
     // its weight, px/s2; under `catchLow` px over the floor he does not notice it.)
     catchMs: 430, overMs: 620, weight: 900, catchLow: 8 };
+// Deck 10's girl at hide-and-seek (the user, 2026-12-13, 10AL; src/world/hidegirl.js). px from her middle to her column's,
+// hidden (`tuck`), peeking (`peekOut`), looking down after a tangerine (`lookOut`), and how fast she moves there (`slide`, px/s);
+// Bumbusik this far past her column she slips out (`slip`), `behind` px behind her she stays, at `speed` (hers is 140),
+// `tuckAt` px short of the next column she makes for its back; farther than `lost` she gives up; `duck` and `peekFar` the
+// distances she peeks between, how long, how often; `turn`: how far past her column before she turns round behind it; px a
+// frame of her steps; her start's and her head's frames a second; her shush not again for `shushEvery`; her wash.
+export const HIDEGIRL = { tuck: 10, peekOut: 17, lookOut: 18, slide: 110, slip: 28, behind: 30, speed: 115, scurry: 150, tuckAt: 32, lost: 190,
+    duck: 52, peekFar: 200, peekMs: 1500, peekEvery: [2600, 4800], settleMs: 2200, turn: 24, stride: 3.8, fps: 10, startFps: 11,
+    notice: 70, shushEvery: 2500, wash: 0.2 };
 // Deck 10 aft's two brothers in swim goggles (row 66, the user, 2026-12-12; src/world/goggles.js): their startle at her dash
 // played `startleDy` px lower than the floor rule puts it ("When they startle, move them 1px down"); the scoop's frame whose
 // hand is on the floor (`grab`) and how far ahead of his middle that hand is (`reach`, px); not startled again for `againMs`;

@@ -6325,6 +6325,90 @@ def scenario_region4__dome(b):
     return ok
 
 
+def scenario_region4__hide(b):
+    """Deck 10's girl at hide-and-seek (10AL, the Refinement session, 2026-12-13; src/world/hidegirl.js), behind the atrium
+    gallery's last two columns: her braid out, a peek; Bumbusik past her column, she tiptoes along behind her; stopped, she
+    crouches; turned round to, a finger to her lips (the shush); at the other column in behind it; and back the same way.
+    Her dash: a start, and to the nearer column. A tangerine going by: she looks, it rolls on. Never a hit, never held."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    K = mover("amb_hidegirl_10")
+    D10 = floor_y(10)
+    st = lambda: b.eval(f"{K}.state()")
+    b.open("?reset&play&at=hide10", start=None)
+    wait(0.5)
+    L, R = b.eval(f"{K}.def.cols")
+    k = st()
+    ok = check(k["visible"] and k["stage"] in ("hide", "peek") and k["at"] == 0 and k["face"] == 1, "behind the forward column, her face away from her", k)
+    ok &= check(b.eval(f"{S}.DEPTH.decor") < k["depth"] < b.eval(f"{S}.DEPTH.decor") + 0.02, "behind the columns, in front of the wall", k["depth"])
+    ok &= check(wait_js(b, f"{K}.state().stage === 'peek' && {K}.state().x < {L} - 14", 6), "she peeks round it on Bumbusik's side", st())
+    ok &= check(wait_js(b, f"{K}.state().stage === 'hide' && Math.abs({K}.state().x - {L - 10}) < 1", 5), "and back in, her braid out", st())
+    # Past her column: along behind her.
+    b.key("right", True)
+    out = wait_js(b, f"{K}.state().stage === 'follow'", 4)
+    ok &= check(out and her(b)["x"] > L + 30, "Bumbusik past the column: she slips out after her", (st(), her(b)["x"]))
+    wait_js(b, f"{S}.player.x > {L + 105}", 3)
+    b.key("right", False)
+    wait(0.9)
+    ok &= check(st()["stage"] == "follow" and abs(her(b)["x"] - st()["x"] - 30) < 4, "Bumbusik stopped: she stops 30 px behind her, crouched", (st(), her(b)["x"]))
+    # Turned round: a finger to her lips, the shush.
+    b.tap("left", 0.05)
+    wait(0.3)
+    ok &= check(st()["stage"] == "hush", "Bumbusik turned round to her: a finger to her lips", st())
+    x = st()["x"]
+    wait(0.8)
+    ok &= check(st()["stage"] == "hush" and st()["x"] == x, "she stands still", st())
+    # Back through her: she keeps behind her, the other way, in behind the forward column.
+    b.key("left", True)
+    back = wait_js(b, f"{K}.state().stage === 'follow' && {K}.state().face === -1", 4)
+    wait_js(b, f"{S}.player.x < {L - 60}", 4)
+    b.key("left", False)
+    ok &= check(back and not b.eval(f"{S}.lastMishap"), "Bumbusik back through her: behind her the other way, nobody hit", st())
+    ok &= check(wait_js(b, f"{K}.state().stage !== 'follow' && {K}.state().at === 0 && Math.abs({K}.state().x - {L}) < 18", 4), "and in behind the forward column", st())
+    def comes(x):
+        """Bumbusik to x, forward of the forward column, from out of the picture: the girl is at that column then."""
+        b.teleport(L - 420, D10)
+        wait(0.4)
+        b.teleport(x, D10)
+        b.eval(f"{S}.lastMishap = null")
+        wait(0.1)
+
+    # All the way to the aft column.
+    b.key("right", True)
+    wait_js(b, f"{S}.player.x > {R - 4}", 6)
+    b.key("right", False)
+    ok &= check(wait_js(b, f"{K}.state().stage === 'hide' && {K}.state().at === 1", 4), "with her to the aft column, in behind it", st())
+    ok &= check(abs(st()["x"] - R) < 12, "hidden there", (st()["x"], R))
+    # Her dash, the girl in the open behind her: a start, and to the nearer column.
+    b.eval(f"{S}.save.verbs.push('dash'); {S}.save.tangerines = 5")
+    comes(L - 90)
+    b.key("right", True)
+    wait_js(b, f"{K}.state().stage === 'follow' && {K}.state().x > {L + 6}", 4)
+    b.tap("d")
+    b.key("right", False)
+    ok &= check(wait_js(b, f"{K}.state().stage === 'start'", 1), "her dash: a start", st())
+    ok &= check(wait_js(b, f"{K}.state().stage === 'scurry'", 2), "and she scurries", st())
+    ok &= check(wait_js(b, f"['hide', 'peek'].includes({K}.state().stage)", 3), "to a column", st())
+    # Hidden, a dash past her only ducks her in.
+    comes(L - 110)
+    wait_js(b, f"{K}.state().stage === 'peek'", 8)
+    b.key("right", True)
+    b.tap("d")
+    wait(0.35)
+    b.key("right", False)
+    ok &= check(st()["stage"] in ("hide", "peek") and st()["at"] == 0 and st()["x"] > L - 12, "hidden, her dash past only ducks her in", st())
+    # A tangerine rolling by: she looks after it, and it rolls on.
+    comes(L - 95)
+    wait(0.3)
+    b.eval(f"{S}.save.tangerines = 3; {S}.player.setFlipX(false)")
+    n = b.eval(f"{S}.loose.all.length")
+    b.tap("f")
+    ok &= check(wait_js(b, f"{K}.state().stage === 'look'", 3), "a tangerine going by: she looks down after it", st())
+    ok &= check(wait_js(b, f"{K}.state().stage === 'hide'", 5) and b.eval(f"{S}.loose.all.length") == n + 1, "it rolls on, hers to pick up", (st(), b.eval(f"{S}.loose.all.length")))
+    ok &= check(not b.eval(f"{S}.lastMishap"), "and nothing of it ever touched her", b.eval(f"{S}.lastMishap"))
+    return ok
+
+
 def scenario_region4__sheet(b):
     """Deck 10's bedmaker shaking out a sheet in her doorway (10F, the Refinement session, 2026-12-12; src/world/bedsheet.js):
     the cabin behind her gone, its door open; under the sheet as it starts to fall she is caught (43): the drape, the ghost

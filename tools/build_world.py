@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BEDSHEETS, BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HURRIES, SHUTTLES, SOFAS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
+from population import (BEDSHEETS, BLASTS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HIDERS, HURRIES, SHUTTLES, SOFAS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -388,6 +388,11 @@ def build_world():
         ents.append(dict(kind="towelcart", id=tid, x=cx, y=B.floor_y(h["deck"]), route="inside", door=round(B.exact_x(h["door"])),
                          clear=[cx - 24, cx + 24]))
     # (Deck 10 aft, row 66: the two brothers in swim goggles, src/world/goggles.js `Shuttle`: the doors' middles, px.)
+    for hid, h in HIDERS.items():
+        from build_atrium import COLUMNS
+        x0 = round(B.exact_x(B.ATRIUM["span"][0]))
+        cols = [x0 + COLUMNS[i] for i in h["cols"]]
+        ents.append(dict(kind="hider", id=hid, x=cols[0], y=B.floor_y(h["deck"]), route="inside", who=h["who"], cols=cols))
     for sid, h in SHUTTLES.items():
         ents.append(dict(kind="shuttle", id=sid, x=round(B.exact_x(h["a"])), y=B.floor_y(h["deck"]), route="inside",
                          a=round(B.exact_x(h["a"])), b=round(B.exact_x(h["b"])), open=h["open"], turn=h["turn"], gap=h["gap"],

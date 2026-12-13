@@ -777,7 +777,11 @@ leans back with his camera up and shuffles backwards, forward along the gallery,
 click, no flash), lowers the camera, walks back and begins again. Run into, 10f; a hop clears him; he never backs into her
 standing (he stops a step short and takes his picture there), nor walks into her; her dash: he nearly topples; a tangerine
 thrown at him bounces up off him, he drops the camera to his belt, catches it and eats it, one on the floor he does not
-notice; a load near, his back to her (`src/world/domeman.js`).
+notice; a load near, his back to her (`src/world/domeman.js`). 97.1 and 101.4, the gallery's last two columns: `amb_hidegirl_10`,
+**the girl at hide-and-seek** (the Refinement session, 2026-12-13: 10AL, 10AO): behind a column, her braid with its red bow out,
+now and then a peek; once Bumbusik is past with her back to her she tiptoes along behind her to the other column; stopped, she
+crouches; turned round to, a finger to her lips (the shush); her dash: a start, and to the nearer column; a tangerine going by:
+she looks after it. Never in her way, never a hit (`HIDERS`, `src/world/hidegirl.js`).
 
 **The midships hallway 110-194 (region 6), "the hallway from the hatch".**
 

@@ -498,6 +498,11 @@ CAST = {
     # one clock by src/world/goggles.js.
     "goggles_arm": ("", {"run": 16, "startle": 10, "scoop": 16}, {"scale": 0.58, "canvas": True}),
     "goggles_sno": ("", {"run": 13, "startle": 10, "scoop": 13}, {"scale": 0.8, "canvas": True}),
+    # Deck 10's girl at hide-and-seek (the Refinement session, the user, 2026-12-13: 10AO): character
+    # `b80bcfa8-a62f-4035-9ae8-107e77bbc0d3`, pro in the armbands kid's style, shrunk once to her size in the game (40 px) and her
+    # poses and clips made at it, by hand (assets/source/people/hidegirl-raw/README.md, setup.py writes her folder). In her own
+    # colours. Set from one clock by src/world/hidegirl.js.
+    "hidegirl": ("", {"sneak": 12, "peek": 10, "start": 11, "look": 10}, {"own_colours": True}),
     # Row 73, the holiday granny on her red mobility scooter in deck 9's atrium gallery (the user, 2026-12-12: OS; OK her dash a
     # brake with a jolt, her hat held down; OP a tangerine eaten): character `1f214333-2752-4ed3-a609-d3cf7d1b6bd2`, pro in the
     # cabin maid's style; her edit and PixMiniMax clips by hand (assets/source/people/scooter-raw/, tries/jobs.txt; export.py

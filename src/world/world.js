@@ -32,6 +32,7 @@ import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
 import { Guest } from './guest.js';
 import { DomeMan } from './domeman.js';
+import { HideGirl } from './hidegirl.js';
 import { Shuttle } from './goggles.js';
 import { CapeKid } from './capekid.js';
 import { Scooter } from './scooter.js';
@@ -1687,6 +1688,9 @@ export class World {
                 this.things.push(thing);
                 break;
             }
+            case 'hider':
+                this.movers.push(new HideGirl(this, e));
+                break;
             case 'shuttle':
                 this.movers.push(new Shuttle(this, e));
                 break;

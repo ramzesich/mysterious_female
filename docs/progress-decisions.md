@@ -9599,3 +9599,12 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Lessons:** a thing that must stay the same from pose to pose is carried by a clip from the approved picture, not drawn again by edits (six edits, six
   cameras); a walk backwards is a generated walk forwards played the other way; nothing rises into a hand from the floor by itself.
 - **Art:** 63 generations (30 for the first pictures, one wasted on a job sent by mistake).
+
+## 2026-12-13: the girl at hide-and-seek (the Refinement session)
+
+- **What:** in row 74's place, deck 10's gallery has a little girl who hides behind a column and tiptoes along behind Bumbusik to the next; no hit, nothing to
+  hop. `src/world/hidegirl.js`, `HIDERS`, `?at=hide10`, `region4.hide`. On `refine`, not merged.
+- **Changes to the plan (the user's):** not an obstacle but a small scene, in place of a darting kid (the kids' tag is on deck 7, a running pair on deck 10).
+- **Lessons:** what stands in front of a small figure (a railing's bar) is laid over every pose before it is chosen; a small figure is shrunk once and its
+  clips made at its size; someone behind a column goes between the wall and the column's own picture, not under a copy of it.
+- **Art:** 53 generations.

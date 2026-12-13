@@ -3666,3 +3666,25 @@ Tests: `region4.dome` (new), `boot`, `region4`, `region6`, `region9`, `highlight
 Labels used: 10AE to 10AJ; **next 10AK**.
 
 **Next on deck 10:** 4 the hide-and-seek kid (97 to 101.5 m), 5 and 6 the balcony row's gull and washing line, 1 the officer, 2 the lamp (its door to confirm).
+
+### The girl at hide-and-seek, row 74 made over: BUILT and APPROVED (2026-12-13)
+
+**Offered:** the plan's kid darting from column to column does not read as hide-and-seek with nobody seeking, and deck 10 has the goggles brothers and deck
+7 the tag already: 10AK a counter and a hider, **10AL a kid who hides behind her**, 10AM as planned, 10AN nothing. **The user: "10AL".** Then one
+question at a time: a girl with pigtails (over a dinosaur hoodie, a boy with a balloon); turned round to, she freezes with a finger to her
+lips; her dash, she scurries to the nearest column; a tangerine, she only looks at it. Of two girls **10AO** (brown braids with red bows; 10AP blonde).
+The poses and clips on her spot, and the "shh" sound: "Yes to all".
+
+**As built** (`amb_hidegirl_10`, the columns at 97.1 and 101.4 m; `src/world/hidegirl.js`, `HIDEGIRL` in the config): drawn between the wall and the
+columns' own pictures (DEPTH.decor + 0.012; they are at + 0.02), so that nothing is cut. Out after her from 28 px past the column, her back to her, running
+or stopped; 30 px behind, at 115 px/s (Bumbusik runs 140), 3.8 px a frame. Out of the picture she is at the column Bumbusik will reach first.
+Washed 20%, as the lady with the bags on deck 8's gallery. Never in her way, no hit, a load changes nothing; no secret.
+
+**Found on the way:** the railing's gold bar (21 and 22 px over the floor) ran across her mouth and, in the first peek, her eyes: both made again higher.
+Stopped just past her column, Bumbusik had made her turn round behind it and stay: mended. **Open, the user's:** the column's picture
+(`assets/ship/atrium/column.png`) has a 1 px sliver of the cream wall along its left edge, seen only against something behind it.
+Tests: `region4.hide` (new), `boot`, `region4`, `region6`, `region9`, `highlight`, `loads`, `deliveries`, `rooms`, `lang`, `finale`, `sound` pass (before her last 1 px down;
+`region4.hide` after it); the rest not run; `check_overlaps` its two old lines, `check_layers 9 10 11` nothing. 53 generations. Labels used: 10AK to 10AP;
+**next 10AQ**.
+
+**Next on deck 10:** 5 and 6 the balcony row's gull (about 84 m) and washing line (about 101 m), 1 the officer, 2 the lamp (its door to confirm).

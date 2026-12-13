@@ -1305,6 +1305,10 @@ SOFAS = {"blk_sofa": dict(deck=10, at=103.33, block="sofa")}
 # she folds towel animals, and the last cabin's door, the corridor's own, where a hand takes each in. The corridor's own washed
 # cart by that door gives way to it (`clear`).
 TOWELCARTS = {"towelcart_10": dict(deck=10, at=241.05, door=239.6)}
+# Deck 10's girl at hide-and-seek (the Refinement session, the user, 2026-12-13: 10AL, 10AO; src/world/hidegirl.js): behind the
+# atrium gallery's last two columns (the third and the fourth of tools/build_atrium.py's `COLUMNS`), tiptoeing from one to the
+# other behind Bumbusik. Never in her way: no hit, nothing to hop.
+HIDERS = {"amb_hidegirl_10": dict(deck=10, who="hidegirl", cols=[2, 3])}
 # Deck 10 aft, row 66: the two brothers in swim goggles shuttling between their family's two cabins (src/world/goggles.js
 # `Shuttle`; the Refinement session, the user, 2026-12-12, 10P to 10S): the corridor's own doors at 227.6 and 231.6 m (the
 # sticker door the aft one); the armbands kid starts in the forward cabin, the snorkel kid in the aft one, and they take turns
