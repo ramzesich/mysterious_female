@@ -1910,7 +1910,8 @@ roughly twice their guesses.
 **BUILT 2026-12-14 and approved in play, with §7f's 34** (`src/world/washie.js`; docs/part-11-round-3-log.md, "2 and 3, the buffet"). **The same day the whole café was mirrored** (the user, 11BA: "What looks weird to me is that
 we wash our hands on our exit from the dining area"): he stands just inside the door from the pool deck, 161.8 m, not by the lifts. What differs from below, the user's: his uniform from
 their photo (a cream short-sleeved shirt, black trousers and half-apron); both face us in the duet, which is longer (the first meeting 4.4 s); his two lines repeat while she is near; he
-sings louder at her dash. No paw prints.
+sings louder at her dash. No paw prints. **He is heard too since the same day** (11BT, from the user's own recording of how he sang it, nearly on one note:
+`assets/source/sound/washie/`), in place of "No melody is made for the song" below.
 
 The user, 2026-11-21: "In the dining area on deck 11, there was a crew member guy, who was standing at the entrance to
 the dining area from the elevators and offering to sanitize the hands of the visitors. He was singing comedically:

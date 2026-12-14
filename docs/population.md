@@ -889,7 +889,7 @@ lobby doors on 9 and 10 are the gold ones).
 | 166.8 | `tan_11_fruit` | The fruit bowl on the second table | | |
 | 170.5 | `rdr_coldroom` + `room_coldroom` | The cold room (green): frost, shelves, `item_canister` (the ice cream mix, a heavy tray: no jumps at all; on the shelf only once the kid is fed, 2026-12-02) | `room`; E at the canister | Drawn by hand |
 | 193.4 | `cp_garden` | The service door | Checkpoint | |
-| 161.8 | `npc_washie` | **Washie** (§7g, 2026-12-14; `src/world/washie.js`), his sanitizer's stand beside him; the door forward of him (160) swings out onto the pool deck, the glass door at 194 into the lobby | Sings; the first meeting with free hands, 4.4 s; then never holds her: the duet by standing beside him or E; a tangerine washed and back; louder at her dash | `assets/ship/cafe/washie.png`, her `wash-hands`, `washie-wiggle` |
+| 161.8 | `npc_washie` | **Washie** (§7g, 2026-12-14; `src/world/washie.js`), his sanitizer's stand beside him; the door forward of him (160) swings out onto the pool deck, the glass door at 194 into the lobby | Sings; the first meeting with free hands, 4.4 s; his song heard (a recording, `sfx.washie`), once each time she comes near; then never holds her: the duet by standing beside him or E; a tangerine washed and back; louder at her dash | `assets/ship/cafe/washie.png`, her `wash-hands`, `washie-wiggle` |
 
 **The aft lobby 194-202.** `blk_fans` on the flights 10-11 and 11-12.
 

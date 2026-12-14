@@ -3717,7 +3717,16 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   - **The wash:** at the props' 20% "their wash is too strong"; of 11BF (12%) and 11BG (8%): **"Let's apply the 12% to all of the sitting diners in this area", "In this enclosed dining area"**: the big man and the thin
     lady too (20% before); the tables, chairs and bowl stay at 20%.
   - The two juices are gone (the sundae and his hand are there); the fruit bowl as it was. `eat-place.png`, `eat-close.png`, `eat-play.gif`, `eat-wash.png`, `eat-built.png`, `eat-built.gif`.
-  - **THE CAFÉ IS STILL NOT FINISHED (the user, after this: "Cafe is not finished yet"):** what is next in it is theirs to say. The next choice is **11BH**.
+  - **THE CAFÉ IS STILL NOT FINISHED (the user, after this: "Cafe is not finished yet"):** what is next in it is theirs to say. The next choice is **11BV**.
+- **The queue's people bounce her? No (the user, 2026-12-14: "No, let's leave them as they are"):** asked whether there was a practical reason they do not; they only hold her, as before. (If it ever comes
+  up: they walk as near as 1 m apart, and a fair hop needs about 1.4 m going aft and 1.9 m going forward.)
+- **Washie's song aloud, DONE (the user, 2026-12-14: "maybe we could add some audio cue to the washie-washie singing"), 11BT, chosen by ear in the game.** From the user's own recording of how he sang it
+  (theirs, in the git-ignored `reference/audio/`; measured: nearly all on one note, the last syllable of each half held), made a younger, brighter man's. `assets/source/sound/washie/` has the README and the
+  maker, `assets/sound/washie-*.mp3` the four takes.
+  - **When:** once each time she comes near, his bubbles as long as he sings them; from the pool as the door opens, not behind it shut; not by himself just before the first meeting, which has the duet; the two together in
+    the duet (her part the same recording at a woman's pitch), cut by a key; louder and quicker at her dash, his wiggle 2.4 s for it; its first half hummed over her idles. A tangerine washed has the bubbles alone (offered, not asked for).
+  - **Turned down on the way:** 11BM (a voice made in code, the words half heard: picked on a page of buttons, then in play "They don't sound well, now when I'm playing"), 11BK, 11BL, the generated singer 11BN, 11BO (14 generations), a made-up tune
+    hummed, whistled, plucked (11BP, 11BQ, 11BR: "Neither works"), 11BS (the recording as it was), 11BU (a hum following it). His bottle's squirts stay ("fine").
 - **AFTER THE CAFÉ: deck 11's (4), the Sports Bar's waitress (row 67, 203.5 to 208.5 m),** on the user's go-ahead; then (5) the reader (71), (6) the cucumber slices (70), (7) the lamp L8. Offered,
   unanswered: the dining area near the pool (the user's other two photos) and where it would be; his quick pace at her dash.
 

@@ -104,6 +104,9 @@ function recording(url) {
     return r;
 }
 
+// Washie's song, from the user's own recording of how he sang it (assets/source/sound/washie/): the one effect below that is not made here.
+export const WASHIE_TAKES = Object.fromEntries(['alone', 'duet', 'loud', 'head'].map(how => [how, new URL(`../assets/sound/washie-${how}.mp3`, import.meta.url).href]));
+
 // (`held`: its voices are made `HOLD` s long and kept, for `stop()` to fade out and end: a handle is returned.)
 const HOLD = 30;
 const NONE = { stop() {} };
@@ -680,6 +683,18 @@ const people = {
     lick: () => noise(0.16, { band: [2600, 1700], q: 1.8, vol: 0.11, attack: 0.04 }),
     // The fan on the aft stairs as his mug goes up (10BH): one man's "Yeah!".
     fanCheer: () => voice([[0, 210], [0.35, 330], [1, 240]], 0.5, 0.09, 0, { vib: [7, 12] }),
+    // Washie's song on deck 11 (src/world/washie.js), a recording (`WASHIE_TAKES`): he 'alone', the two together ('duet'), louder and quicker at her dash ('loud'), its
+    // first half hummed in her head ('head'). Not loaded yet, nothing is heard (he asks for them ahead, `sfx.preload`).
+    washie: (s = 0, how = 'alone') => {
+        const buf = recording(WASHIE_TAKES[how]).buf;
+        if (!buf) return;
+        const src = cur.c.createBufferSource(), g = cur.c.createGain();
+        src.buffer = buf;
+        g.gain.value = 0.55;
+        src.connect(g).connect(cur.dest);
+        src.start(cur.t);
+        cur.sources.push(src);
+    },
     laugh: () => [0, 0.13, 0.26, 0.39].forEach((t, i) => voice([[0, 300 - i * 18], [1, 240 - i * 14]], 0.1, 0.07 - i * 0.01, t, { vib: [0, 0] })),
     // Knuckles on a door, once.
     knock: () => { thud(210, 0.06, 0.2); noise(0.02, { band: 900, vol: 0.12 }); },
@@ -1081,9 +1096,15 @@ export const sfx = {
         horn: [[3], [0.5]],
         piano: [[0], [1], [2], [3]],
         hum: [[0], [1], [2]],
+        washie: [[0, 'alone'], [0, 'duet'], [0, 'loud'], [0, 'head']],
     },
     async render(name, args = [], seconds = 2, rate = 44100) {
         const ctx = new OfflineAudioContext(2, Math.ceil(seconds * rate), rate);
+        // (A recorded one is loaded first.)
+        if (name === 'washie') {
+            const r = recording(WASHIE_TAKES[args[1] ?? 'alone']);
+            r.buf ??= await ctx.decodeAudioData(await (await fetch(WASHIE_TAKES[args[1] ?? 'alone'])).arrayBuffer());
+        }
         off = chain(ctx, true);
         try {
             if (name === 'ambience') ambience(args[0] || {});

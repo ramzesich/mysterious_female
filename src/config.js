@@ -1575,14 +1575,14 @@ export const BUFFET = { stops: 0.6, stand: [2000, 4500], behind: [1200, 5000], a
 // of a pass (`again`: how far she has to have gone); the first meeting taken from `from` forward of him to `to` aft, she at
 // `spot`, `walk` px/s to it, its clock `scene` from the approved GIF (her hands and his squirts as [frame, ms], the mist's two puffs [from, long], the
 // duet, its end); the duet again after `still` beside him (`duet`, from and to); a tangerine: his clip `wash`, the squirts, its release, tossed to her within
-// `tossPx`; `hum`, how many of her idles come with his song.
+// `tossPx`; `sung`, one of his lines as he sings it aloud; `hum`, how many of her idles come with his song; `alone`: not aloud by himself with her this near and the first meeting about to begin, which has its own.
 // (Their wiggle together slower and longer since the user played it, 2026-12-14, "Their singing together happens very fast": 120 ms a frame, 2.6 s, where it was
-// 92 and 1.4; its step is five frames long, so that after frame 14 comes 5. His alone at her dash keeps the quick one.)
+// 92 and 1.4; its step is five frames long, so that after frame 14 comes 5. His alone at her dash keeps the quick one, its wiggle once more round since his song is heard, 2.4 s.)
 const TOGETHER = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 5, 6, 7, 8, 9, 10, 11].map(f => [f, 120]);
 const QUICK = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(f => [f, 92]);
 export const WASHIE = {
     stand: 26, near: 260, again: 340, line: 800, pause: 500, singMs: 95, from: 62, to: 36, spot: 50, walk: 100, duet: [-56, 22], still: 900, sparkMs: 600, tossPx: 340,
-    catchMs: 120, hum: 0.25,
+    sung: 1440, catchMs: 120, hum: 0.25, alone: 130,
     scene: {
         turn: 90, duet: 1780, end: 4400, puffs: [[470, 200], [750, 220]],
         hands: [[0, 60], [1, 80], [2, 80], [3, 180], [4, 160], [5, 160], [6, 170], ...[8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map(f => [f, 70]), [19, 90], [20, 400]],
@@ -1592,7 +1592,7 @@ export const WASHIE = {
     wash: [[3, 150], [4, 130], [3, 90], [4, 130], [3, 90], [10, 70], [11, 70], ...[12, 13, 14, 15, 16, 17, 18, 19].map(f => [f, 75]), [20, 120], [21, 90],
            [22, 80], [23, 80], [24, 80]],
     squirts: [150, 370], squirtMs: 190, release: 1450,
-    loud: [[1, 80], ...QUICK, [1, 90]],
+    loud: [[1, 80], ...QUICK, ...QUICK.slice(3), [1, 90]],
 };
 // The fan sitting on the aft stairs behind his rope (the user, 2026-12-14, 10BH; src/world/stairfan.js): ms a frame, his picture's
 // corner from the stairs' foot (px along and up), heard within `near` px, the sofa's wash.

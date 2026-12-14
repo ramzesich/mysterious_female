@@ -3852,7 +3852,10 @@ export class ShipScene extends Phaser.Scene {
         this.idle = this.lastIdle = Phaser.Utils.Array.GetRandom(choices);
         p.anims.play(`${this.towel ? 'her-towel' : 'her'}-${this.idle}`);
         // (Once she has met Washie his song stays in her head: about one idle in four, src/world/washie.js.)
-        if (this.progress.has('washie') && !this.world.washie?.near && Math.random() < WASHIE.hum) this.world.say(t('washie.hum'), 2200);
+        if (this.progress.has('washie') && !this.world.washie?.near && Math.random() < WASHIE.hum) {
+            this.world.say(t('washie.hum'), 2200);
+            sfx.washie(0, 'head');
+        }
     }
 
     // --- Ladders ---------------------------------------------------------------------------

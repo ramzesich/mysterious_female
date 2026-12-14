@@ -11,10 +11,14 @@
 // - **A tangerine** that reaches him comes back washed: caught, two squirts, polished on his shirt, tossed back to her, glinting, the count as before; if she
 //   has gone on meanwhile it is thrown after her and lies there, hers.
 // - **The song stays in her head:** after the meeting, about one of her idles in four comes with "♪ washie, washie…" (the ship scene's `standStill`).
+// - **Aloud** (the user, 2026-12-14: "some audio cue to the washie-washie singing"; 11BT, from their own recording of how he sang it, its voice made a younger man's:
+//   assets/source/sound/washie/): once each time she comes near, from where she can hear it (not behind the shut door to the pool deck: as it opens), his bubbles
+//   as long as he sings them; the two together in the duet; louder and quicker at her dash; its first half hummed over her idles. The rest of his rounds are the
+//   bubbles alone. A key in the duet or a tangerine cuts his voice short.
 // His pictures: tools/build_cafe.py, assets/source/people/washie-raw/; hers, `wash-hands` and `washie-wiggle`, are in her sheet.
 
 import { WASHIE as C, PLAYER } from '../config.js';
-import { sfx } from '../sfx.js';
+import { sfx, WASHIE_TAKES } from '../sfx.js';
 import { t } from '../lang.js';
 
 // The frame of a schedule [[frame, ms], ...] at `T` ms, or null once it is over.
@@ -47,6 +51,8 @@ export class Washie {
         this.state = 'sing';            // sing, scene (the first meeting), duet, loud, wash
         this.k = 0;                     // ms in the state
         this.rounds = 0;                // how often he has sung his two lines since she came near
+        this.aloud = false;             // whether he has sung them aloud since she came near
+        this.voice = null;              // (his song while it sounds, to be cut short)
         // E beside him: the duet again. (Not at the pool deck's door forward of him, whose E opens it: `duet`, from and to, px from his middle.)
         const [from, to] = C.duet;
         world.things.push({ id: def.id, kind: 'washie', x: def.x + (from + to) / 2, y: def.y, route: 'inside', reach: (to - from) / 2, items: [], interact: () => this.duet() });
@@ -69,10 +75,24 @@ export class Washie {
         }
     }
 
+    // His song aloud, whichever of the three; what sounded before it is cut short (`null`: only that).
+    sing(name) {
+        this.voice?.stop(0.08);
+        this.voice = name ? sfx.at(this.def.x, this.def.y).hold('washie', name) : null;
+    }
+
+    // Whether nothing stands between his voice and her (the pool deck's door, shut), and the meeting, which has its own, is not about to begin.
+    get heardNow() {
+        const s = this.scene, d = this.def;
+        return !s.soundscape.between({ x: d.x, y: d.y, route: 'inside' }) && (this.met || !this.herFree || Math.abs(s.player.x - d.x) > C.alone);
+    }
+
     // Something else begins: his lines after it from the start, a pause first, quietly.
     rest() {
+        this.slow = false;
         this.lines = 2 * C.line;
         this.rounds = Math.max(1, this.rounds);
+        this.aloud = true;
     }
 
     // Her hands free, on her feet on his floor, hers to move.
@@ -89,6 +109,7 @@ export class Washie {
             if (this.pop.visible) this.say(null);
             return;
         }
+        for (const url of Object.values(WASHIE_TAKES)) sfx.preload(url);
         this.k += ms;
         const dx = p.x - d.x, level = s.route === 'inside' && Math.abs(p.y - d.y) < 80;
         if (this.sparkAt !== undefined) this.sparkle();
@@ -101,14 +122,26 @@ export class Washie {
         if (this.state === 'wash') return void this.washing();
         // His song alone, his two lines over and over while she is near (the first round of a pass with the bubble's sound).
         this.show('sing', Math.floor(time / C.singMs) % 16);
-        if (!level || Math.abs(dx) > C.again) this.rounds = 0;
+        if (!level || Math.abs(dx) > C.again) {
+            this.rounds = 0;
+            this.aloud = false;
+        }
         if (level && Math.abs(dx) < C.near) {
-            if (this.lines === undefined) this.lines = 0;
-            else if ((this.lines += ms) >= 2 * C.line + C.pause) {
+            // (Aloud, his lines are as long as he sings them.)
+            const line = this.slow ? C.sung : C.line;
+            // (Aloud once, his lines begun again with it: she has come within hearing.)
+            if (!this.aloud && this.heardNow) {
+                this.aloud = true;
+                this.lines = 0;
+                this.slow = true;
+                this.sing('alone');
+            } else if (this.lines === undefined) this.lines = 0;
+            else if ((this.lines += ms) >= 2 * line + C.pause) {
+                this.slow = false;
                 this.lines = 0;
                 this.rounds++;
             }
-            this.say(this.lines < C.line ? t('washie.a') : this.lines < 2 * C.line ? t('washie.b') : null, 0, this.rounds > 0);
+            this.say(this.lines < line ? t('washie.a') : this.lines < 2 * line ? t('washie.b') : null, 0, this.rounds > 0 || this.aloud);
         } else if (this.lines !== undefined) {
             this.lines = undefined;
             this.say(null);
@@ -186,7 +219,8 @@ export class Washie {
             });
             once('line', S.duet, () => {
                 s.alert.setText(t('washie.all'), { side: -1 }).setVisible(true);
-                this.say(t('washie.all'), 1);
+                this.say(t('washie.all'), 1, true);
+                this.sing('duet');
             });
             if (T >= S.end) end();
         };
@@ -230,7 +264,8 @@ export class Washie {
         p.body.setVelocity(0, 0);
         p.setFlipX(false);
         s.alert.setText(t('washie.all'), { side }).setVisible(true);
-        this.say(t('washie.all'), -side);
+        this.say(t('washie.all'), -side, true);
+        this.sing('duet');
         let T = 0;
         s.script = (dt) => {
             T += dt * 1000;
@@ -240,6 +275,7 @@ export class Washie {
             this.show('wiggle', at(S.his, T) ?? 1);
             const key = T > 120 && Object.entries(i).some(([k, v]) => v === true && /^(left|right|up|down)$|Pressed$/.test(k));
             if (f !== null && !key) return;
+            if (key) this.sing(null);
             s.script = null;
             p.anims.timeScale = pace;
             p.setFlipX(faced);
@@ -259,7 +295,8 @@ export class Washie {
         this.state = 'loud';
         this.k = 0;
         this.rest();
-        this.say(t('washie.all'));
+        this.say(t('washie.all'), 0, true);
+        this.sing('loud');
     }
 
     loud() {
@@ -282,6 +319,7 @@ export class Washie {
         this.k = 0;
         this.squirted = 0;
         this.rest();
+        this.sing(null);
         this.left = s.player.x < d.x;               // (turned to her, whichever side she threw it from)
         sfx.at(d.x, d.y).take();
         return true;

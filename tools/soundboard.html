@@ -33,8 +33,10 @@
    <button data-mix='{}'>Silence</button></p>
 <div id="layers"></div>
 <script type="module">
-import { sfx } from '../src/sfx.js';
+import { sfx, WASHIE_TAKES } from '../src/sfx.js';
 
+// (Washie's song is recorded: loaded with the first press anywhere on the page.)
+window.addEventListener('pointermove', () => { for (const url of Object.values(WASHIE_TAKES)) sfx.preload(url); });
 const groups = document.getElementById('groups');
 const buttons = [];
 for (const [title, names] of Object.entries(sfx.groups)) {

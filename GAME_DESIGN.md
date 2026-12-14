@@ -689,7 +689,8 @@ every person, hazard and thing in them is placed in `docs/population.md`.
   her way as the passengers do (the cleaner, the paper rounds' stewards, above).
 - **"Washie, washie, happy, happy!"** (built 2026-12-14): the crewman with the sanitizer at the Garden Café's door from the pool deck (at its
   aft door, his real place, until the room was mirrored the same day, so that she meets him coming in), the
-  user's and the player's own joke: their first meeting, the duet, a tangerine washed, his song over her idles after. No
+  user's and the player's own joke: their first meeting, the duet, a tangerine washed, his song over her idles after; heard
+  aloud once as she comes near, from the user's own recording of how he sang it. No
   obstacle: `src/world/washie.js`, `docs/plan-the-rest.md` §7g.
 - **Secrets** exist: §6.1.11.
 

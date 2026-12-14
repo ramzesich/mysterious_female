@@ -9712,3 +9712,12 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Then two more eaters (the user's "Dessert and the dieter") by Washie's door,** and all four sitting diners washed 12% (the user: at the props' 20% "too strong"): 19 generations, approved in play;
   the log as above. **Lesson:** a white thing in a hand is lost on this room's pale wall (a spoon, a banana): give it a tone and an outline before it is shown; and say in a clip's words which end of a tool goes where
   (asked only for "the spoon", he ate its handle). Tests: `region6.buffet` (the four loops), `region6`, `region6.washie`, `boot`, `highlight`, `loads`.
+
+## 2026-12-14: Washie's song aloud (the Implementation session, `fill-ship`)
+
+- **What (the user's, 11BT):** his song is heard: once as she comes near, the two together in the duet, louder at her dash, hummed over her idles; from the user's own recording, its voice made a younger man's. The second recorded
+  sound in the game after deck 8's choir. The whole of it: docs/part-11-round-3-log.md, "2 and 3, the buffet with its stalls, and Washie"; assets/source/sound/washie/README.md.
+- **The café's queue stays as it is** (the user, asked the same day): it holds her back, never bounces her.
+- **Lessons:** a sound that stands for something the user remembers is asked of them first (a few seconds sung into a phone): eight tries of mine guessed its tune and every one was wrong; he sang nearly on one note. And a sound is
+  chosen in the game, not on a page of buttons: the one picked there was taken out at the first play. A recorded voice's pitch and its mouth are moved apart (`rubberband` with the formants kept, then the rate) to make another person of it.
+- **Tests:** `region6.washie` with the song (once a pass, not behind the shut door, the duet's and its cut); `boot lang region6` (13 scenarios), `sound` pass; `check_sound` within bounds; the rest not run. 14 generations. Not merged.
