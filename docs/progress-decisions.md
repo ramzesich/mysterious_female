@@ -9746,6 +9746,7 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   with no bodies, are gone from its picture (`bare_pipe` in `tools/draw_rooms.py`); the sounds `breaker` and `lampOn`. Her press is a clip of its own: the bell's, made for a higher bell, left her hand over the keys. 20 generations.
 - **The start place `catwalk`** is inside the booth's door now: the old one was past the bar.
 - **Found in play with keys:** going down on hands and knees right against a wall of the world's own (not the map's) she is twice as wide at once, deeper in it than the physics puts back, and crawls through. Mended here
-  (`LampBar.update`); **the old lady's wall on deck 12 has the same hole, not touched**: the user is asked who mends it.
+  (`LampBar.update`). **So it is at every standing cart, the crates, the luggage, the tarp's stack, deck 9's steward's trolley and the linen room's cart** (a sweep of all of them, 2026-12-14), not touched: the user is
+  asked. (The old lady's wall on deck 12, first reported with them, is sound: ↓ there drops her to the pool deck, which was taken for a crawl by her x alone.)
 - **Tests:** `region3.lampbar` new; `boot lang region3 highlight keeps loads eaters checkpoints pause gamepad mishaps` and their cases, and `sound`, pass; `check_sound` within bounds; `check_overlaps` its two old lines; the rest
   not run. Approved in play. On `refine`, not merged.
