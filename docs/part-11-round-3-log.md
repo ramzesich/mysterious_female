@@ -3956,3 +3956,10 @@ the deck below (469 jumps): nobody else. **For every new thing: "near in height"
 (take him out), 10BJ (leave him): **"10BH"**. He sits on the stairs behind the rope, drinks, rests, cheers twice; gone with the rope. The two on deck 11 as they were.
 `src/world/stairfan.js`, `STAIRFAN`, `STAIRFANS`, `?at=fan10`; a new sound, `fanCheer`. 12 generations. `region4.stairfan` (new), regions 4, 6, 8, `stairs`, `highlight`, `lang`, `finale`,
 `sound`, `boot` pass; the rest not run. **A test that must see every picture of a clip looks three times a picture, and presses keys between its looks.** Next letter 10BK.
+
+### 10BK, the couple at breakfast, and the balcony's tangerine: BUILT and APPROVED (2026-12-14)
+
+**The user's findings:** "These two are identical. Let's replace one of them." (the balcony at 178.8 m): of 10BK (a lady with a red bun, a pink robe), 10BL (a turban and a face mask), 10BM (an old friend),
+**10BK**, told by a crop: "Without enumerating screenshots, I don't know what's where": **every choice's label is drawn on its picture from now on.** Her robe's pinks evened (`RECOLOUR`). "Move the
+tangerine 3px to the right, 2px down", then "1 more px to the right and 1 more px down": `tan_10_balc` (4, 3) in `TANGERINE_NUDGE`, as deck 9's. Deck 8's two on the same table, at 100 and 245 m, offered.
+18 generations. `?at=balc10`. `region7`, `boot` pass. Next letter 10BN.

@@ -9648,3 +9648,5 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What:** 10BH, the third fan sits on the stairs he blocks (`src/world/stairfan.js`, `region4.stairfan`); deck 11's towel war no longer reaches down through its floor (`here()` in `src/world/towelwar.js`,
   `region4.cart`). On `refine`, not merged.
+
+- **Then:** the couple at breakfast on deck 10's balcony is no longer one man twice (10BK, a lady with a red bun); the tangerine at 160 m moved (4, 3) on its table, as deck 9's. On `refine`, not merged.
