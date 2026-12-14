@@ -6684,6 +6684,55 @@ def scenario_region4__sheet(b):
     return ok
 
 
+def scenario_region6__carpenter(b):
+    """The carpenter on the midship stairs, deck 11 up to deck 12 (the user, 2026-12-14, 11AI; src/world/carpenter.js): his whole round on the
+    stairs, the hole behind the panel, the rope's WALL REPAIR; she is kept down; neither her dash nor a tangerine is anything to him, nor he
+    to it; after the horn he is gone with the hole, and the stairs go up."""
+    S, K, D11 = "window.__ship", mover("blk_carpenter"), floor_y(11)
+    st = lambda: b.eval(f"{K}.state()")
+    b.open("?reset&play&at=carpenter11&tangerines=infinite", start=None)
+    wait(0.8)
+    ok = check(st()["on"] and st()["hole"], "he is on the stairs, the hole behind his panel", st())
+    steps, seen, end = b.eval(f"{K}.meta.steps.length"), set(), now() + 7
+    while now() < end:
+        wait(1 / 30)
+        seen.add(st()["step"])
+    ok &= check(len(seen) == steps, "his whole round in 6.2 s", (len(seen), steps))
+    s = climb(b, "stairs-midship-11-12", 0.6)
+    ok &= check(s["y"] == D11 and "WALL REPAIR" in blocked(b), "she is kept down: wall repair", (s, blocked(b)))
+    wait(1)
+
+    # A lob up past him, with him there and without: the same way, px for px.
+    def lob():
+        # (Her run to the left over before she is set down: a throw takes her speed with it.)
+        b.teleport(exact_x(109), D11)
+        b.hold("left", 0.1)
+        wait(0.6)
+        b.eval(f"{S}.player.x = {exact_x(108.6)}; {S}.player.body.reset({exact_x(108.6)}, {S}.player.y); 1")
+        wait(0.2)
+        b.eval(f"{S}.loose.all.slice().forEach(t => {S}.loose.claim(t).destroy()); 1")
+        b.key("up", True)
+        b.tap("f")
+        b.key("up", False)
+        way = []
+        for _ in range(80):
+            wait(1 / 60)
+            way.append(b.eval(f"(t => t ? [Math.round(t.img.x), Math.round(t.img.y)] : null)({S}.loose.all.at(-1))"))
+        return [q for q in way if q]
+    one = lob()
+    b.eval(f"window.__him = {K}; {S}.world.movers = {S}.world.movers.filter(m => m !== window.__him)")
+    two = lob()
+    # (From its first moment out of her hand, which is seen a frame sooner or later.)
+    apart = min(max(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(one[a:a + 60], two[c:c + 60])) for a in range(3) for c in range(3))
+    ok &= check(min(q[0] for q in one) < exact_x(105) and apart <= 2, "a tangerine flies by him as if he were not there", (apart, one[::12]))
+    b.open("?reset&play&at=carpenter11&did=horn", start=None)
+    wait(0.8)
+    ok &= check(not st()["on"] and not st()["hole"], "after the horn: nobody there, the wall whole", st())
+    s = climb(b, "stairs-midship-11-12", 4)
+    ok &= check(s["y"] == floor_y(12), "and the stairs go up to deck 12", s)
+    return ok
+
+
 def scenario_region4__sofa(b):
     """The sofa stuck on the midship stairs, deck 10 up to the pool deck (the user, 2026-12-13, 10X to 10AD; src/world/sofa.js): the
     two men's round, the sofa rocking with the heaves, no rope and no sign; she at the foot and up: a shrug, no way up; gone
@@ -7580,10 +7629,10 @@ def scenario_region6(b):
     ok &= check("cp_gym" in save_list(b, "activated"), "the gym's crew door: a checkpoint")
     ok &= check(person(b, "amb_treadmill")["on"] and person(b, "amb_weights")["on"], "the gym's two: a runner on a treadmill, a man with dumbbells")
     s = climb(b, "stairs-midship-11-12", 0.6)
-    ok &= check(s["y"] == D11 and "WET PAINT" in blocked(b) and person(b, "blk_painter")["on"], "the midship flight up: wet paint, and the painter", blocked(b))
+    ok &= check(s["y"] == D11 and "WALL REPAIR" in blocked(b) and b.eval(f"{mover('blk_carpenter')}.state().on"), "the midship flight up: wall repair, and the carpenter", blocked(b))
     ok &= check(js(b, f"{S}.progress.blockLifted('sofa')") and not b.eval(f"{mover('blk_sofa')}.state().on"),
                 "the stuck sofa is gone from the midship flight below")
-    b.shot("region6-painter")
+    b.shot("region6-carpenter")
     wait(0.6)
     b.teleport(exact_x(89.19) - 8, D11)
     wait(0.3)
@@ -9161,7 +9210,7 @@ def scenario_region8(b):
     W, T = "window.__ship.world", "window.__ship.world.data.topdeck"
     NOW = "window.__ship.time.now"
     lit = lambda: save_list(b, "activated")
-    # Before region 8: the fans are on the aft stairs, the painter on the midship flight; no coffee yet.
+    # Before region 8: the fans are on the aft stairs, the carpenter on the midship flight; no coffee yet.
     go(b, 11, 192)
     b.hold("right", 0.3)
     ok = check("cp_garden" in lit(), "the Garden Cafe's service door is lit on the way", lit())
@@ -9189,7 +9238,7 @@ def scenario_region8(b):
     b.shot("region8-terrace")
     ok &= check(not person(b, "blk_fan_a")["on"] and person(b, "amb_sportsbar_a")["on"], "the fans are off the stairs, in the Sports Bar",
                 (person(b, "blk_fan_a"), person(b, "amb_sportsbar_a")))
-    ok &= check(person(b, "blk_painter")["on"], "the painter stays at the midship flight until the horn (the user, 2026-12-14)", person(b, "blk_painter"))
+    ok &= check(b.eval(f"{mover('blk_carpenter')}.state().on"), "the carpenter stays on the midship flight until the horn (the user, 2026-12-14)")
     pocket = b.state()["tangerines"]
     b.eval("window.__ship.save.tangerines = 0; window.__ship.refreshHud()")   # (with one on her the gull takes it instead: 1.2a)
     # The terrace's gull: lingering by it, a swoop.
@@ -9319,7 +9368,7 @@ def scenario_region8(b):
     ok &= check(not b.eval(on_bar) and b.eval(f"{W}.carryBox.items[0].texture.key") == "tray-mojito", "off the bar while she has it, on its own tray")
     # (Forward of her nobody goes until the horn, the user, 2026-12-14: the midship flight and its lift's deck 12.)
     s = climb(b, "stairs-midship-11-12", 3.4)
-    ok &= check(s["y"] == D11 and "WET PAINT" in blocked(b), "the midship flight up is still wet paint: no way round her", (s, blocked(b)))
+    ok &= check(s["y"] == D11 and "WALL REPAIR" in blocked(b), "the midship flight up is still under repair: no way round her", (s, blocked(b)))
     landings = lambda: b.eval("(s => s.lifts.filter(l => !l.glass).map(l => l.id + ':' + s.progress.landingOpen(l.floors.find(f => f.deck === 12))))(window.__ship)")
     ok &= check(landings() == ["lift-forward:false", "lift-midship:false", "lift-aft:true"], "nor by the midship lift: its deck 12 is dark", landings())
     b.teleport(L["x"] + 120, D12)
@@ -9440,8 +9489,8 @@ def scenario_region8(b):
     ok &= check(wait_flag(b, "horn", 16), "the horn has sounded; she is hers again", flags(b)[-3:])
     ok &= check(not person(b, "npc_oldlady")["on"] and not person(b, "riv_sundeck")["on"], "the old lady and the security officer are gone",
                 (person(b, "npc_oldlady"), person(b, "riv_sundeck")))
-    ok &= check(landings()[1] == "lift-midship:true" and b.eval("window.__ship.progress.blockLifted('paint')") and not person(b, "blk_painter")["on"],
-                "and the midship flight and its lift go up to deck 12: the painter has finished", landings())
+    ok &= check(landings()[1] == "lift-midship:true" and b.eval("window.__ship.progress.blockLifted('panel')") and not b.eval(f"{mover('blk_carpenter')}.state().on"),
+                "and the midship flight and its lift go up to deck 12: the carpenter has finished", landings())
     gone = b.eval(f"{W}.things.filter(t => t.id.startsWith('gull_bow')).every(t => !{W}.shown(t))")
     ok &= check(gone, "the gulls have left the bow")
     wait(1.2)

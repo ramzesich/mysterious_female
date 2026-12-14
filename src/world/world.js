@@ -28,6 +28,7 @@ import { VrGirl } from './vrgirl.js';
 import { Polisher } from './polisher.js';
 import { Bedsheet } from './bedsheet.js';
 import { StuckSofa } from './sofa.js';
+import { Carpenter } from './carpenter.js';
 import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
 import { Guest } from './guest.js';
@@ -220,7 +221,7 @@ export class World {
             g.destroy();
         };
         this.carryBox.textures();
-        // Region 6: the pool attendant's hut (a checkpoint's door stands in it); the painter's bucket.
+        // Region 6: the pool attendant's hut (a checkpoint's door stands in it).
         make('pool-hut', 50, 96, g => {
             g.fillStyle(0x2e222f, 1).fillRect(3, 8, 44, 88);
             g.fillStyle(0xf4f4f4, 1).fillRect(4, 9, 42, 87);
@@ -229,12 +230,6 @@ export class World {
             g.fillStyle(0x4d9be6, 1).fillRect(1, 3, 48, 6);
             for (let x = 1; x < 49; x += 12) g.fillStyle(0xffffff, 1).fillRect(x, 3, 6, 6);
             g.fillStyle(0xe83b3b, 1).fillRect(21, 12, 8, 2).fillRect(24, 9, 2, 8);
-        });
-        make('paint-bucket', 14, 12, g => {
-            g.fillStyle(0x2e222f, 1).fillRect(1, 3, 12, 9).fillRect(0, 2, 14, 2);
-            g.fillStyle(0x9babb2, 1).fillRect(2, 4, 10, 7);
-            g.fillStyle(0x4d9be6, 1).fillRect(1, 2, 12, 1).fillRect(4, 4, 3, 5);
-            g.fillStyle(0x2e222f, 1).fillRect(3, 0, 8, 1).fillRect(2, 1, 1, 1).fillRect(11, 1, 1, 1);
         });
         // A book lying in the world (and handed to her), 10 x 13 (the user's A, 2026-12-09): its big cover's colours top to
         // bottom (`BOOK_STOPS`), a book's light on it (the spine's edge darker, a lit crease by it, the cover darker toward
@@ -1752,6 +1747,9 @@ export class World {
                 break;
             case 'sofa':
                 this.movers.push(new StuckSofa(this, e));
+                break;
+            case 'carpenter':
+                this.movers.push(new Carpenter(this, e));
                 break;
             case 'bedsheet':
                 // (Deck 10's bedmaker shaking out a sheet in her doorway: src/world/bedsheet.js.)

@@ -35,13 +35,13 @@ def round_():
 try:
     w = region8(b); when = "before"
     print("== before the horn"); round_()
-    x = b.eval(f"{W}.people.byId.blk_painter.sprite.visible"); print("   the painter there:", x)
+    x = b.eval(f"{W}.movers.find(m => m.def?.id === 'blk_carpenter').on"); print("   the carpenter there:", x)
     at(w, 12, 133.0, "left"); b.key("left", True)
     for i in range(6): b.tap("d"); b.tap("space"); b.wait(0.7)
     b.key("left", False); b.wait(0.5); print("   at the old lady, jumping and dashing at her 4 s: stopped at", m(w.st()["x"]))
     when = "after"; print("== after the horn")
     b.eval(f"{W}.story.P.setFlag('horn')"); b.wait(3); b.eval(f"{W}.refresh()"); round_()
-    print("   the painter there:", b.eval(f"{W}.people.byId.blk_painter.sprite.visible"))
+    print("   the carpenter there:", b.eval(f"{W}.movers.find(m => m.def?.id === 'blk_carpenter').on"))
     at(w, 12, 133.0, "left"); print("   past her sunbed:", w.go("left", 124.0, secs=8, e=False))
     print(b.eval("window.__errors || []"))
 finally:

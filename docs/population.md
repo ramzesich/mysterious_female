@@ -203,7 +203,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `rdr_fwd_9_lobby`, `rdr_fwd_10_lobby` | The forward lobbies of decks 9 and 10: their doors at 74 and 82 | Gold | The Officer's card; the flights pass through untouched |
 | `blk_sofa` | Midship core, flight 10-11 | **A sofa stuck on the stairs** (the user, 2026-12-13, 10X to 10AD; a table of towel animals until then): a skinny newcomer heaves it up three times, wipes his forehead, listens; the old hand, sitting over it, scratches his head, then points the other way. No rope, no sign: she at the foot only shrugs. Washed 12%. No dash, no tangerine: they are up on the stairs | Region 6 opens |
 | `blk_fans` | Aft core, flights 10-11 and 11-12 | Three fans with drinks, a rope, "BIG GAME" | Region 8 opens |
-| `blk_paint` | Midship core, flight 11-12 | The painter, cones, "WET PAINT"; the midship lift's deck 12 is dark as long (`LANDING_FLAGS` in `tools/ship_layout.py`) | The horn (region 8 until 2026-12-14) |
+| `blk_carpenter` (block `panel`) | Midship core, flight 11-12 | **The ship's carpenter and his loose wall panel**, "WALL REPAIR" (the user, 2026-12-14, 11AI; a painter by the lift's doors until then): on the stairs' third and fourth steps, behind the rope and the glass railing, he admires the panel, it slips off its corner, he catches it, heaves it back, presses it in and is pleased again (6.2 s; `src/world/carpenter.js`, `tools/build_carpenter.py`). In the background: no hit, her dash is nothing to him, a tangerine flies as if he were not there. Gone with the hole at the horn. The midship lift's deck 12 is dark as long (`LANDING_FLAGS` in `tools/ship_layout.py`). `?at=carpenter11`; `region6.carpenter` | The horn (region 8 until 2026-12-14) |
 | `blk_wedding` | Forward core, flight 11-12, and deck 12's lobbies 67-82 | The wedding party | The cake |
 | `blk_magnums` | Deck 7, 110, the midship lobby's door into Magnum's | A rope, "CLOSED" | Region 3 opens |
 | `rdr_entourage` | Deck 7, 74, the forward lobby's door into Entourage | Gold | The Officer's card |
@@ -937,8 +937,8 @@ inside; (72 `cp_chapel` went, §2.5); `blk_wedding`: the planner at 76, four gue
 ends facing it (`amb_champs_c` 93.58 with his wings and his cheer, `amb_champs_d` 90.67 with a pint, a still; the fan in
 stripes gone); the bar bigger (`champs-bar-long`, its right end at 4955 px as the old one's); a sofa under the aft
 windows (98.3, `sofa-champs`, in the aft high table's place); **`keep_handheld` at 97.92**, his handheld (15) on its
-left seat cushion, `pickup` after the table scene (`flag:table`); E; its close-up (the user, 2026-11-21); the midship lobby 102-110 with `blk_paint` on
-the 11-12 flight (the painter, "WET PAINT").
+left seat cushion, `pickup` after the table scene (`flag:table`); E; its close-up (the user, 2026-11-21); the midship lobby 102-110 with `blk_carpenter` on
+the 11-12 flight (the carpenter, "WALL REPAIR").
 
 **The sun deck 110-146 (the side walk over the pools).**
 

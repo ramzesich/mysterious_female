@@ -655,7 +655,7 @@ PEOPLE = {
     "amb_birthday": dict(at=(8, 71.95), who="partygirl", face=-1, idle="dance", layer="back", wash_by=0.5, until="flag:catch"),
     # Region 6 (Lido, deck 11). The gym's two; the kid with the water pistol, in the hot tub until
     # Bumbot's beat and on the aft pool deck after (the story moves him: src/world/lido.js); the
-    # security officer on his knees at a lounger; Topsiders' barman; the painter and the fans on the
+    # security officer on his knees at a lounger; Topsiders' barman; the fans on the
     # flights up; her husband at the first table by the ice cream machine; guests at the far tables.
     # (The treadmills' consoles are at their forward ends: she faces it, on the belt behind it; in front of the machine
     # and 2 px higher on its belt since 2026-11-26 (the user: "shift her 2 pixels up, and change her depth to obscure the
@@ -667,7 +667,6 @@ PEOPLE = {
                     bubble=("softserve", "!flag:kid_fed", None, 5)),
     "riv_loungers": dict(at=(11, 143.95), who="rival", face=1, idle="peek", layer="back", after="region:6", until="region:8"),
     "amb_barman_top": dict(at=(11, 155.65 + 6 / 48), who="barman_top", face=-1, idle="shake", layer="behind"),
-    "blk_painter": dict(at=(11, 107.95), who="painter", face=-1, idle="paint", until="flag:horn"),
     "blk_fan_a": dict(at=(11, 199.75), who="fan_a", face=-1, idle="cheer", until="region:8"),
     "blk_fan_b": dict(at=(11, 200.55), who="fan_b", face=-1, idle="cheer", until="region:8"),
     "blk_fan_c": dict(at=(10, 196.45), who="fan_c", face=-1, idle="cheer", until="region:8"),
@@ -869,7 +868,7 @@ PROPS = {
     # by `buildDuct` in src/world/world.js from tools/build_shaft.py's pieces.)
     # Region 6. The rack with the yoga mats, the socks on its top; two sunbathers on the loungers by
     # the first pool; that pool's second ladder, at the end where Bumbot fishes; the attendant's hut
-    # (a checkpoint); the wet-floor sign by the showers; the painter's bucket; deck 10's wet-floor sign.
+    # (a checkpoint); the wet-floor sign by the showers; deck 10's wet-floor sign.
     "prop_yoga_rack": (11, 95.75, "yoga-rack", 0, {}),
     # (The two sunbathers here until 2026-12-13, on loungers of their own: the towel war since, `TOWELWARS`; the lounger they
     # both want, the user's of deck 12, behind them.)
@@ -877,7 +876,6 @@ PROPS = {
     "prop_ladder_aft": (11, 130.5, "pool-ladder-bg", -15, dict(back=True, flip=True)),
     "prop_pool_hut": (11, 140.8125, "@pool-hut", 0, dict(back=True)),
     "sign_wet_11": (11, 150.55, "wet-floor-sign-bg", 0, dict(back=True)),
-    "prop_paint_bucket": (11, 107.45, "@paint-bucket", 0, dict(until="flag:horn")),
     "sign_wet_10m": (10, 154.2, "wet-floor-sign-bg", 0, dict(back=True)),
     # Region 7's hallways: the wet-floor signs under the sprinklers. (Deck 8's ice bucket and glasses on their tray are a
     # trap since 2026-11-23: `haz_trays_8ice`.)
@@ -1316,6 +1314,9 @@ HURRIES = {"haz_hurry_4": dict(deck=4, who="housekeeper", a=207.6, b=211.6, v=84
 # The sofa stuck on the midship stairs, deck 10 to 11 (the user, 2026-12-13, 10X to 10AD; src/world/sofa.js): the block it stands for
 # (`BLOCKS` in tools/ship_layout.py), the stairs' foot (m).
 SOFAS = {"blk_sofa": dict(deck=10, at=103.33, block="sofa")}
+# The carpenter on the midship stairs, deck 11 to 12 (the user, 2026-12-14, 11AI; src/world/carpenter.js), in place of the painter who stood
+# before the lift's doors: the block he stands for, the stairs' foot (m).
+CARPENTERS = {"blk_carpenter": dict(deck=11, at=107.0, block="panel")}
 # Deck 10's aft end (the plan's row S, the user, 2026-12-13, 10T to 10W; src/world/towelart.js): the linen cart (its middle, m) where
 # she folds towel animals, and the last cabin's door, the corridor's own, where a hand takes each in. The corridor's own washed
 # cart by that door gives way to it (`clear`).

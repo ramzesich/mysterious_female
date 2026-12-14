@@ -264,7 +264,7 @@ REGIONS = {
 FLIGHT_LOCKS = {
     ("forward", 6): ("block", "search"), ("forward", 8): ("block", "florist"), ("forward", 12): ("block", "wedding"),
     ("midship", 6): ("block", "cleaner"), ("midship", 8): ("block", "auction"),
-    ("midship", 11): ("block", "sofa"), ("midship", 12): ("block", "paint"),
+    ("midship", 11): ("block", "sofa"), ("midship", 12): ("block", "panel"),
     ("aft", 6): ("block", "rehearsal"), ("aft", 8): ("block", "scenery"),
     ("aft", 11): ("block", "fans"), ("aft", 12): ("block", "fans"),
     # (The atrium's 7-8 flight and its CARPET WORKS rope went with the game's own flights there, 2026-12-11; the fitter
@@ -287,13 +287,13 @@ BLOCKS = {
     "carpet": ("A roll of carpet, the fitter", "CARPET WORKS", ("region", 4)),
     "sofa": ("A sofa stuck on the stairs, two men at it", "", ("region", 6)),     # (no sign, no rope: src/world/sofa.js; towel animals until 2026-12-13)
     # (Until the horn, the user, 2026-12-14: the stretch of deck 12 forward of the old lady is reached only past her.)
-    "paint": ("The painter, cones", "WET PAINT", ("flag", "horn")),
+    "panel": ("The carpenter and his loose wall panel", "WALL REPAIR", ("flag", "horn")),
     "fans": ("Three fans with drinks", "BIG GAME", ("region", 8)),
     "wedding": ("The wedding party", "PRIVATE EVENT", ("flag", "wedding")),
 }
 
 # An elevator landing that stays dark until a flag, its region open or not, by (core, deck): deck 12 midships comes out forward of the old
-# lady, where nobody goes until the horn (the user, 2026-12-14), as by the stairs beside it (`paint`).
+# lady, where nobody goes until the horn (the user, 2026-12-14), as by the stairs beside it (`panel`).
 LANDING_FLAGS = {("midship", 12): "horn"}
 
 # The doors that lock, by (deck, metres) of their wall: ("card", id, free side) a reader on a crew

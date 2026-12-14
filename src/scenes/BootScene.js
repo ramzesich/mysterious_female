@@ -279,6 +279,10 @@ export class BootScene extends Phaser.Scene {
         // (The sofa stuck on the midship stairs and its two men: tools/build_sofa.py.)
         this.load.spritesheet('sofa', 'assets/ship/sofa/sofa.png', { frameWidth: 96, frameHeight: 96 });
         this.load.json('sofa-meta', 'assets/ship/sofa/sofa.json');
+        // (The carpenter on the midship stairs up from deck 11 and the hole behind his panel: tools/build_carpenter.py.)
+        this.load.spritesheet('carpenter', 'assets/ship/carpenter/carpenter.png', { frameWidth: 80, frameHeight: 96 });
+        this.load.image('carpenter-opening', 'assets/ship/carpenter/opening.png');
+        this.load.json('carpenter-meta', 'assets/ship/carpenter/carpenter.json');
         this.load.once('filecomplete-json-people-meta', (_key, _type, meta) => {
             meta.sheets.forEach((file, n) => this.load.image(`people-part-${n}`, `assets/sprites/${file}`));
         });

@@ -1205,6 +1205,8 @@ def build_objects():
     add(point("goggles10", "place", exact_x(225.0), floor_y(10), [prop("route", "inside")]))
     # (`sofa10`: deck 10's midship stairs' lobby, 2.2 m aft of the flight's foot: the stuck sofa and its two men in front of her.)
     add(point("sofa10", "place", exact_x(105.5), floor_y(10), [prop("route", "inside")]))
+    # (`carpenter11`: deck 11's midship lobby, just aft of the lift, 2 m aft of the stairs' foot: the carpenter on them in the picture.)
+    add(point("carpenter11", "place", exact_x(109.0), floor_y(11), [prop("route", "inside")]))
     # (`towels10`: deck 10's aft end, between the standing cart at 237.7 m and the last cabin's door: the linen cart at 241.05 m,
     # 2.3 m aft, where she folds towel animals.)
     add(point("towels10", "place", exact_x(238.75), floor_y(10), [prop("route", "inside")]))

@@ -246,7 +246,7 @@ CAST = {
     "fan_a": ("dc207d50-0515-4a17-b85e-03130517536d", {"cheer": 9}, {}),
     "fan_b": ("76e60a27-a813-4456-8d85-e7830eb21730", {"cheer": 9}, {}),
     "fan_c": ("beeb5d2c-2cc0-4145-98d0-b570504269aa", {"cheer": 7}, {}),
-    # The painter on the midship flight up; the gym's two; Topsiders' barman; guests at the Great
+    # The painter (no longer on the ship, 2026-12-14: src/world/carpenter.js); the gym's two; Topsiders' barman; guests at the Great
     # Outdoors' far tables, each seated on a wicker chair of their own.
     "painter": ("65140f65-b4ef-4826-9b38-f214bafbcbf6", {"paint": 7}, {}),
     "runner": ("134f92ce-a8aa-42a8-9a03-ec6539e27d08", {"run": 12}, {}),

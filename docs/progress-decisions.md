@@ -9650,3 +9650,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Topsiders' bar taller** (the user's 11X without the far poles): the barman's head shows; its posts longer by rule.
 - **Nothing forward of the old lady before the horn** (the user): the midship flight's paint and the midship lift's deck 12 wait for it.
 - **Her book is taken as the honeymooners'** (the user): the tray away first; one code for both.
+
+## 2026-12-14: a carpenter on the midship stairs up from deck 11 (the Implementation session, `fill-ship`)
+
+- **What (the user's, 11AI):** in place of the painter by the lift's doors, a carpenter on the stairs themselves whose wall panel will not stay in, behind "WALL REPAIR", until
+  the horn; the whole of it in `docs/part-11-round-3-log.md`, "1c".
+- **Additions of mine, told to the user:** the panel slips sideways from its corner, not toward us (a lean toward us does not show in a side view).
+- **Lessons:** who blocks a way stands on it, and what he works at must be there to work at (nobody rolls paint on wood panelling); a man on stairs is posed on the flight's own
+  steps, one foot higher, or his toes hang over the next; a flat thing that turns in a clip is one picture turned by rule, only the figure taken from the generated frames; a thing that slips
+  drops from what still holds it; look at a raised hand for what it could be read as (one finger up); a test's "equal" of two empty readings passes: check that there is something to compare.
+- **Art:** 51 generations. **Tests:** `region6.carpenter` new; `boot region6 region8 region4.sofa golden loads lift` pass; `check_overlaps` its two old lines; the rest not run. Not merged.

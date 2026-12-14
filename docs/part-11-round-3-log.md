@@ -3637,10 +3637,21 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   the exact same way as in the case with the "Just married" couple"; approved): the empty glass back on the tray, 250 ms, the tray fades (200 ms); then her
   book held out, and Bumbusik's arm goes out, her fist on it, to her chest, the sparkle, the cover. One code for both (`bookToHer`, `takesBook` in
   `src/world/honeymoon.js`, mirrored by `way`); her step back for the tray's sake is gone, she walks back to her side after the cover. `book-hand.png`.
-- **NEXT: the painter** (the user: "after the lady"): **11AD**, he moves left to the stairs he paints, clear of the lift's doors (he stands right before them, so
-  the lift looks blocked when only its deck 12 is). His clip faces right with a roller over his shoulder; his new spot shown in the game first.
-  Then deck 11's next: the buffet (row 34) with Washie. Next choice 11AF. Offered, unanswered:
-  deck 12's other sunbather (136.7 m, the man) is of the old style too.
+
+### 1c, the midship stairs' block: the carpenter (11AI)
+
+- The painter stood before the lift's doors, so the lift looked blocked when only its deck 12 is (11AD: he moves left). Shown on the stairs (11AF), before the
+  rope (11AG), under the flight (11AH). The user: "Is that a wallpaper in that area?" (it is the lobbies' mahogany panelling), then: "We need to generate another guy
+  who will stand on the stairs and block them. Any other place would make less sense. So he would need to fix something on the wall there." Of four (11AI a carpenter
+  and a loose panel, 11AJ the wall's handrail, 11AK a picture never straight, 11AL a loudspeaker): **11AI**.
+- **His answers:** stocky with a grey beard; the panel slips out again and again; no reaction to the dash; a tangerine "is not affected in any way and works as if
+  he wasn't there". After the first loop: "Place him one stair down ... He kinda looks up past the panel right now". Approved, placed, approved in the game.
+- **Built:** `src/world/carpenter.js`, `tools/build_carpenter.py`, `assets/source/people/carpenter-raw/` (its README has the jobs; 51 generations); the block is `panel`
+  ("WALL REPAIR") in `tools/ship_layout.py`, until the horn as before. Gone: the painter from the ship (his figure stays in the people's sheet, unused), his bucket, "WET PAINT".
+  `?at=carpenter11`, `region6.carpenter`. Pictures: `painter-where.png`, `carp-stills.png`, `carp-step-down.png`, `carp-loop.gif`, `carp-built.png`.
+- **Offered, unanswered:** the sofa's two men one deck below are washed 12%, he is in full colour as approved; a small wooden knock as the panel slips.
+- **NEXT: deck 11's buffet (row 34) with its stalls and Washie.** Next choice **11AM**. Offered, unanswered: deck 12's other sunbather (136.7 m, the man) is of the old
+  style too.
 
 ## Deck 10 (the Refinement session)
 

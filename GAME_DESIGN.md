@@ -729,7 +729,7 @@ region 6). At the very end he is in the cabin when she brings the cat home.
 | **Department cards** | A coloured reader on a crew way: a crew door, a crew trunk, a crew room | Deck (blue), Entertainment (red), Housekeeping (green), Officer's (gold). Each opens things on several decks (§6.1.5). The Officer's card opens every reader. **Public stairs and public doors are never card-locked** (the user, 2026-11-11: a fire door can't appear on a public staircase, and an escape route never locks): they are roped off by people or the ship's routine (below). A card door may open freely from one side (the officers' corridors from inside). **Fire-exit doors** with a push bar on one side only are the one-way doors (docs/plan-three-uses.md, step 4a: shut, seen edge on, the bar's end and a door closer on the free side, nothing on the other; open, the leaf with a plain steel push bar across it; it swings away from its free side, as it is pushed; once she has come through from its free side it stays propped open for good, so it never opens from its plain side) |
 | **New ways to move** | A pickup, each explained once the first time it is hers | Five, through the game: the lunge (region 1; the cry is hers from the start), the Gdańsk winter swimmers' badge (2: no swimming without it, 2026-12-03), crawling (4), grip socks (6), the parasol (8). Each makes old places new, and each tames a hazard (§6.1.7) |
 | **Bumbot changes the ship** | A scripted scene | The doors he leaves open, the pool he drains, the alarm he trips (§6.1.8) |
-| **People and the ship's routine** | A person, a crowd or a thing on a flight, with a rope and a sign | A cleaner mopping, a photographer, a carpet being relaid, a sofa stuck on the stairs, a painter, a crowd of fans, a wedding party. Each block lifts on an event: the next region opening, or an errand done. The flight then stays open: that is how the guest stairs become shortcuts (§6.1.4) |
+| **People and the ship's routine** | A person, a crowd or a thing on a flight, with a rope and a sign | A cleaner mopping, a photographer, a carpet being relaid, a sofa stuck on the stairs, a carpenter and his loose wall panel, a crowd of fans, a wedding party. Each block lifts on an event: the next region opening, or an errand done. The flight then stays open: that is how the guest stairs become shortcuts (§6.1.4) |
 
 **Carrying.** Two classes of thing. **Pocket items** (cards, books, the Medical Center's strip of tablets) have no rules. **Trays**
 (a lunch, a cone, a coffee, a cocktail, a cake box, the ice cream mix's canister, the stage manager's pills, the
@@ -1200,7 +1200,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   passengers with trays along the counter, a moving block to hop or to wait out at its gaps); gulls
   over the Great Outdoors and the pool's open gap (they dive at food); the Sports
   Bar's crowd spilling onto the aft stairs (a block).
-- **Blocks:** the midship core's 11-12 flight (wet paint, a painter, until the horn); the aft core's 10-11 and 11-12
+- **Blocks:** the midship core's 11-12 flight ("WALL REPAIR": a carpenter on the stairs whose wall panel will not stay in, until the horn; the user, 2026-12-14, in place of the painter); the aft core's 10-11 and 11-12
   flights (the Sports Bar's crowd); the forward core's 11-12 flight (the wedding party in deck 12's
   forward lobby); the spa's door at 74 m (a "CLOSED" rope, until region 9). **Lifted now:** the stuck sofa
   (midship 10-11).
@@ -1269,7 +1269,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   beside the funnel); **the funnel's stairway** up its sloped front and **its top**: the engineer's
   platform, the horn's cord, the telescope.
 - **The way in:** the socks: the climb from his machine onto the sun cover and up to the aft terrace.
-  **Lifted now:** the Sports Bar's crowd (aft 10-11, 11-12): a shortcut. **At the horn:** the painter (midship 11-12), and the
+  **Lifted now:** the Sports Bar's crowd (aft 10-11, 11-12): a shortcut. **At the horn:** the carpenter (midship 11-12), and the
   midship elevator's deck 12 lights (the user, 2026-12-14): the stretch of deck 12 forward of the old lady is reached only past her lounger,
   so his t-shirt, his handheld in Champs and the wedding planner wait for the horn too.
 - **People:** **the old lady** on the sun deck (128 m; made again from scratch, the user, 2026-12-14), lying on one of the ship's
