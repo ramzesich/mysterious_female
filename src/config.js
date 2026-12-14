@@ -184,6 +184,15 @@ export const BARS = { y: 452, heat: [0x4d9be6, 0x8fd3ff, 0xdff3ee, 0xfbe8a0, 0xf
 // `puffMs`, `puffLife`: her burnt gag's smoke off her hand, a puff every so often, each this long.
 export const COFFEE = { ms: 2400, none: 0.05, full: METER.good, over: METER.bad, taps: [-6, 8], meterAside: 22, pourEveryMs: 520, puffMs: 120, puffLife: 900 };
 
+// Guest Services (src/world/guestservices.js; the user, 2026-12-14). The letter: she stands `at` px aft of the counter's middle; the
+// receptionist's clip by its frames [frame, ms]; Bumbusik's reach by her bell's clip: her hand out (`out`) and back with the
+// envelope (`back`), in her fist (`fist`: by the clip's frame, px ahead of her middle, px up to the envelope's foot).
+export const GUEST_SERVICES = {
+    letter: {
+        at: 30, give: [[0, 260], [1, 110], [2, 110], [3, 110], [5, 330], [8, 110], [9, 110], [10, 110], [11, 260]],
+        out: [[0, 90], [5, 90], [3, 160]], back: [[3, 110], [5, 90], [6, 320]], fist: { 3: [25, 40], 5: [22, 41], 6: [18, 37] },
+    },
+};
 // The Medical Center's moments (src/world/medical.js; plan-the-rest §7j). The bell: she stands `stand` px beside it; her clip's
 // frames [its frame, ms], her palm on it at `hit`; she waits `wait` ms, looks round.
 export const MEDICAL = {

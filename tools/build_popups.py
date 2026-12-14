@@ -37,7 +37,7 @@ LIFT = 3
 FRAMES = {"speech": 8, "thought": 9, "shout": 1, "plate": 0}
 ICONS = {"padlock": 1, "ladder": 3, "hand": 7, "drop": 10, "snow": 13, "tray": 16, "pills": "pills/2.png", "book": 22,
          "cart": 26, "softserve": 28, "camera": 31, "canister": 33, "door": 37, "cocktail": 40, "coffee": 43,
-         "horn": 46, "cake": 50, "key": 52, "pad-a": 55, "pad-stick": 58}
+         "horn": 46, "cake": 50, "key": 52, "envelope": "envelope/2.png", "pad-a": 55, "pad-stick": 58}
 CARDS = ["deck", "ent", "hk", "off"]
 CARD_SIZE = (12, 18)
 

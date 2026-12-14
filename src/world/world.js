@@ -2766,6 +2766,7 @@ export class World {
         if (thing.gag === 'bell') return this.story.deskBell(thing);
         if (thing.gag === 'chart') return this.story.eyeChart(thing);
         if (thing.gag === 'scale') return this.story.weighIn(thing);
+        if (thing.gag === 'letter') return this.story.letter(thing);
         if (thing.gag === 'catphoto') return this.catPhoto?.look() ?? false;
         if (this.carry || !s.anims.exists(`her-${thing.clip}`)) return false;
         if (thing.clip === 'dance' && this.progress.has('table') && s.textures.exists('couple-dance')) return this.coupleDance(thing);

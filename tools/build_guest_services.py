@@ -1,0 +1,93 @@
+"""Guest Services (deck 5's atrium; the user, 2026-12-14): the letter left for her at the desk. `src/world/guestservices.js` plays it.
+
+    python tools/build_guest_services.py
+
+From `assets/source/guest-services/` (its README has the jobs) into `assets/ship/guest-services/`:
+- `give.png` + `guest.json`: the receptionist ducking under the counter and coming up with a plain envelope, held out (13
+  frames of 128 x 96, frame 0 her standing picture, the last the envelope held out), and one more, her hand empty. Each
+  frame only her own pixels over the counter's top: what differs from the bare counter, the green out. It is laid over the
+  counter by the counter's own place (`at`: the canvas's top left from the counter's, px).
+- `envelope.png`: the envelope alone, whole, for the moment it is in Bumbusik's hand.
+- `letter-en.png`, `letter-ua.png`: the open letter, one of each language, its text set in the books' lettering from
+  `letter-en.txt` and `letter-ua.txt` (one line of the file a line of the letter, an empty one a gap). **The texts are the
+  user's; until they come, stand-ins.** Nothing on it says who wrote it (the user).
+"""
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+import pixelzone
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC, OUT = ROOT / "assets" / "source" / "guest-services", ROOT / "assets" / "ship" / "guest-services"
+GREEN = (0, 200, 60)
+CELL = (128, 96)
+COUNTER_AT = (14, 36)           # the counter's top left in the set
+TOP, FOOT = 20, 48              # the rows she shows in: over the counter's top
+SKIN = (0xfd, 0xcb, 0xb0)
+ENVELOPE = (73, 41, 82, 47)     # the envelope in the last frame
+INK, LEFT, FIRST, LEADING, LINES, WIDE = "#3e3546", 18, 24, 12, 12, 206
+
+
+def own(im, bare):
+    """Her own pixels in a frame: what differs from the bare counter, the ground out."""
+    f = np.array(im.convert("RGB")).astype(int)
+    d = np.abs(f - bare).sum(2) > 60
+    d &= ~((f[..., 1] > 130) & (f[..., 1] > f[..., 0] * 1.35) & (f[..., 1] > f[..., 2] * 1.35))
+    d[FOOT:] = False
+    d[:TOP] = False
+    d[:, :36] = False
+    out = np.zeros((CELL[1], CELL[0], 4), np.uint8)
+    out[d] = np.c_[f[d], np.full(d.sum(), 255)].astype(np.uint8)
+    # (The generator's pale yellow flecks on her face, frames 1, 8 and 9: her skin.)
+    for y in range(TOP, FOOT):
+        for x in range(36, 68):
+            r, g, b, a = (int(v) for v in out[y, x])
+            if a and r > 225 and g > 215 and 120 < b < 205:
+                out[y, x, :3] = SKIN
+    return Image.fromarray(out)
+
+
+def give():
+    set0 = Image.new("RGBA", CELL, GREEN + (255,))
+    set0.alpha_composite(Image.open(ROOT / "assets/ship/atrium/counter.png").convert("RGBA"), COUNTER_AT)
+    bare = np.array(set0.convert("RGB")).astype(int)
+    frames = [own(Image.open(SRC / "give" / f"{i}.png"), bare) for i in range(11)]
+    end = own(Image.open(SRC / "give" / "end.png"), bare)
+    for x in range(72, 77):                 # (a shadow's few px left under her hand)
+        end.putpixel((x, 47), (0, 0, 0, 0))
+    empty = end.copy()
+    empty.paste((0, 0, 0, 0), (73, 38, 90, 50))
+    frames += [end, empty]
+    sheet = Image.new("RGBA", (CELL[0] * len(frames), CELL[1]))
+    for i, f in enumerate(frames):
+        sheet.paste(f, (i * CELL[0], 0))
+    sheet.save(OUT / "give.png")
+    e = Image.open(SRC / "give" / "end.png").convert("RGBA").crop(ENVELOPE)
+    for y in (1, 2, 3):                     # (under her fingers)
+        e.putpixel((0, y), (0xf3, 0xec, 0xdd, 255))
+    e.putpixel((0, 0), (0xc4, 0xb1, 0x96, 255))
+    e.save(OUT / "envelope.png")
+    (OUT / "guest.json").write_text(json.dumps({"cell": CELL, "frames": len(frames), "at": [-COUNTER_AT[0], -COUNTER_AT[1]],
+                                                "held": len(frames) - 2, "empty": len(frames) - 1}, indent=1) + "\n", encoding="utf8")
+
+
+def letters():
+    for lang in ("en", "ua"):
+        lines = (SRC / f"letter-{lang}.txt").read_text(encoding="utf8").rstrip("\n").split("\n")
+        assert len(lines) <= LINES, f"letter-{lang}.txt: {len(lines)} lines, {LINES} fit"
+        p = Image.open(SRC / "paper.png").convert("RGBA")
+        for i, line in enumerate(lines):
+            assert pixelzone.mask(line).width <= WIDE if line else True, f"letter-{lang}.txt: too long a line: {line}"
+            if line:
+                pixelzone.text(p, (LEFT, FIRST + i * LEADING), line, INK)
+        p.save(OUT / f"letter-{lang}.png")
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    give()
+    letters()
+    print("wrote", OUT.relative_to(ROOT), sorted(p.name for p in OUT.iterdir()))

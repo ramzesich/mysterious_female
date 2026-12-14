@@ -22,6 +22,7 @@ import { linen } from './linen.js';
 import { steward } from './steward.js';
 import { coffee } from './coffee.js';
 import { medical } from './medical.js';
+import { guestServices } from './guestservices.js';
 import { towelart } from './towelart.js';
 
 // (The flash's look, of three drawn in the running game: C, the lamps' burst and the place lit from them; the user,
@@ -1021,4 +1022,5 @@ Object.assign(Story.prototype, linen);
 Object.assign(Story.prototype, steward);
 Object.assign(Story.prototype, coffee);
 Object.assign(Story.prototype, medical);
+Object.assign(Story.prototype, guestServices);
 Object.assign(Story.prototype, towelart);

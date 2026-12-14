@@ -528,7 +528,10 @@ PEOPLE = {
     # idles' slow clock** (`PEOPLE_IDLE`, a frame a second: as `hold` it played at eight, the user: "looks too fast").)
     # (Deck 5's standing people 1 px down, level with her and the Restaurant Reservations trio, the user, 2026-12-03: "All of the standing NPC's (except for the kid with his toy car) move one pixel down. Both their walking and standing states".)
     "riv_rope": dict(at=(5, 81.05), who="rival", face=-1, idle="idle2", until="region:2", dy=-1),
-    "amb_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind", dy=-1),
+    # (`npc_`, in full colours, since 2026-12-14: she has a letter for her, QUIRKS' `gs_letter`; an envelope in her cloud
+    # until she has handed it over once, the user.)
+    "npc_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind", dy=-1,
+                          bubble=("envelope", None, "flag:letter", 4)),
     # (The photo session on the atrium's double staircase, the user, 2026-12-12, "make more sense now that we changed the
     # staircase": "place the photographer and the lady he photographs on the opposite stairways, somewhere just below the
     # middle of the way up", then "replace the old lady there with the bride from the wedding ceremony". He on the forward
@@ -1000,6 +1003,10 @@ QUIRKS = {
     # "Occupied!" from over its top (`top` px up); her embarrassed gag (23) and her checkpoint (the user, 2026-11-25).
     # Not a secret.
     "quirk_stall": ("restroom", 104, "E", None, 0, dict(reach=12, gag="stall", top=74)),
+    # Guest Services (the user, 2026-12-14; src/world/guestservices.js): E at the desk, the receptionist hands her a letter, which
+    # opens full screen; from the start, every time (the first time sets the flag `letter`, which takes the envelope out of her
+    # cloud). Nothing says whom it is from. Not a secret. No pulse (the user).
+    "gs_letter": (5, 99.75, "E", None, 0, dict(reach=34, gag="letter")),
     # The Medical Center's three moments (plan-the-rest §7j, deck 3; secrets since 2026-12-13; src/world/medical.js). The desk's
     # bell: she rings it, waits, looks round; nobody comes; she shrugs. (`frame`: its picture,
     # its foot `up` px over the floor, on the desk's top; E anywhere along the desk.)

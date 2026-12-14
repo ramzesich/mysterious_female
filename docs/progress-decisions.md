@@ -9702,3 +9702,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   O runs a loop of its own, which did not fade them with the side (`fadeBulkheads`; play's own frame is as it was; compared by pixel from five places).
 - **Tests:** `region9.glass` new; 36 scenarios (`boot region6 region8 region9 finale highlight checkpoints throw golden mishaps.gulls` and their cases) pass; `check_overlaps` its two old lines; the rest
   not run. Pictures: `docs/deck-12-glass/`. All approved in play. On `refine`, not merged.
+
+## Guest Services: the letter left for her (2026-12-14, the Refinement session)
+
+- **The user**, of five ideas for the desk: "Let's implement 1 and 2", the letter and the ship's loudspeaker. The letter: from the start; "nothing says whom the letter is from"; the text is the
+  user's to write (stand-ins in `assets/source/guest-services/letter-*.txt`); read again at the desk only; not a secret.
+- **What:** E at the counter: the receptionist ducks for a plain envelope and holds it out, Bumbusik takes it, it opens full screen; a key, and she hands it back. In play: "No need to pulse the
+  counter"; until she has had it once, an envelope in the receptionist's cloud; "Every next time she just gives us the letter on E". With a load: nothing.
+- **Built:** `src/world/guestservices.js`, `tools/build_guest_services.py`, the cloud's icon (`envelope` in `tools/build_popups.py`), `?at=guest5`. 45 generations.
+- **Tests:** `region2.letter` new; 23 scenarios (`boot lang atrium deck3 region1 region2 rooms loads checkpoints highlight` and their cases) pass; `check_overlaps` its two old lines; the rest not run. On `refine`, not merged.
+- **Next:** the loudspeaker: a desk microphone at the counter's aft end; she taps it, it squeals, the camera draws back to the atrium's floor, everyone there winces; the 25th secret.

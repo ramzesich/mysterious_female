@@ -13220,6 +13220,47 @@ def scenario_loads__tea(b):
     return ok
 
 
+def scenario_region2__letter(b):
+    """Guest Services' letter (deck 5; the user, 2026-12-14): an envelope in the receptionist's cloud until she has handed
+    it over once; E, the letter full screen; a key, it is handed back and she is free; every E after the same, no cloud;
+    no pulse, no chime; nothing with a load; the Ukrainian page in Ukrainian."""
+    S = MS
+    thing = f"{S}.world.things.find(t => t.id === 'gs_letter')"
+    desk = f"{S}.world.people.byId.npc_reception"
+    page = lambda: b.eval(f"({S}.uiLayer.list.find(o => String(o.texture?.key).startsWith('guest-letter'))?.texture.key) ?? ''")
+    cloud = lambda: bool(b.eval(f"{desk}.bubbleItems[0].visible"))
+    ok = True
+    for q, want in (("", "guest-letter-en"), ("&lang=ua", "guest-letter-ua")):
+        b.open(f"?reset&play&at=guest5{q}", start=None)
+        wait(0.8)
+        x = b.eval(f"({thing}).x")
+        ok &= check(cloud() and b.eval(f"{desk}.bubble.icon") == "envelope", "an envelope in the receptionist's cloud")
+        hold_until(b, "right", lambda s: s["x"] >= x - 20, 5)
+        wait(0.4)
+        ok &= check(b.eval(f"({S}.highlight.state().flatMap(q => q.parts)).length") == 0, "nothing at the counter pulses")
+        chimes = b.eval("window.__sfx.counts.secret || 0")
+        for turn in ("the first E", "E again"):
+            b.tap("e")
+            ok &= check(wait_js(b, f"{desk}.sprite.alpha === 0 && {S}.mode === 'scripted'", 1), f"{turn}: the receptionist's clip in her place")
+            wait_js(b, f"({S}.world.library.panels || 0) > 0", 6)
+            wait(0.6)
+            ok &= check(page() == want, f"{turn}: the letter open, {want}", page())
+            b.tap("e")
+            ok &= check(wait_js(b, f"{S}.mode === 'play'", 3) and page() == "", "a key: closed, handed back, she is free")
+            ok &= check(wait_js(b, f"{desk}.sprite.alpha === 1 && !({thing}).used", 3), "the envelope put away, the receptionist at her desk")
+            wait(0.3)
+            ok &= check(not cloud() and "letter" in save_list(b, "flags"), "no cloud once she has had it", save_list(b, "flags"))
+        ok &= check(b.eval("window.__sfx.counts.secret || 0") == chimes, "no chime: not a secret")
+    b.open("?reset&play&at=guest5&did=bb1&carry=lunch", start=None)
+    wait(0.8)
+    hold_until(b, "right", lambda s: s["x"] >= x - 20, 5)
+    wait(0.3)
+    b.tap("e")
+    wait(0.5)
+    ok &= check(b.state()["mode"] == "play" and b.eval(f"{desk}.sprite.alpha") == 1, "with the lunch in her hands: nothing")
+    return ok
+
+
 def scenario_highlight__people(b):
     """Whoever is not in her way is washed as the props where they stand are (step 2b of part 11's third round; the
     user, 2026-11-29: "they have to get the same wash as the props in that same location as they are. Because it
