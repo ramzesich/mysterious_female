@@ -25,3 +25,5 @@ colours (on the palette the cream shirt goes mint). Pro characters, 64 px, side 
 
 `cut.py <folder for the sheets to look at>` cuts them into `clips/` (strips of 96 px cells): the generator's strokes in the air off, his body in the squirt his
 still's own, his blush laid back in every frame that faces us, his raised palm from one clean frame. Frame 15 of `wiggle` is not used (his hair falls).
+
+| `wash2` a tangerine caught, squirted, polished, tossed (`wash1` not used); the fruit is the game's, at his palm of each frame (`PALM` in `washie_wash.py`) | 01d94e3f-3598-4937-a8e8-facf748d41b5, a55f9a3f-589b-4c84-92a9-e987a7f768ff |

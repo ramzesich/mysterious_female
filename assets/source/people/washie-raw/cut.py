@@ -74,7 +74,7 @@ def blush(im, still):
     return dx, dy, len(at)
 
 
-CLIPS = {"sing": "sing1", "squirt": "squirt1", "wiggle": "wiggle1", "her-rub": "her-rub1", "her-wiggle": "her-wiggle1"}
+CLIPS = {"sing": "sing1", "squirt": "squirt1", "wiggle": "wiggle1", "her-rub": "her-rub1", "her-wiggle": "her-wiggle1", "wash": "wash2"}
 if __name__ == "__main__":
     still, front = cut(HERE / "pins/he-east.png"), cut(HERE / "pins/he-south.png")
     for name, src in CLIPS.items():
@@ -110,9 +110,11 @@ if __name__ == "__main__":
                         px[x, y] = (0, 0, 0, 0)
                     elif a and r > 200 and g < 50 and b < 60 and not name.startswith("her"):
                         px[x, y] = (138, 52, 45, 255)                        # (a mouth of pure red, as dark as in the other frames)
+                    if a and name == "wash" and min(r, g, b) > 225 and 42 < x < 55 and 45 < y < 60:
+                        px[x, y] = (245, 239, 211, 255)                     # (white flecks on his shirt)
             if name.startswith("her"):
                 im = palettize(im)
-            elif name != "squirt":
+            elif name not in ("squirt", "wash"):
                 print(name, i, blush(im, front))
             im.save(d / f"{i:02d}.png")
         n = len(ims)
