@@ -1005,7 +1005,7 @@ QUIRKS = {
     "quirk_stall": ("restroom", 104, "E", None, 0, dict(reach=12, gag="stall", top=74)),
     # Guest Services (the user, 2026-12-14; src/world/guestservices.js): E at the desk, the receptionist hands her a letter, which
     # opens full screen; from the start, every time (the first time sets the flag `letter`, which takes the envelope out of her
-    # cloud). Nothing says whom it is from. Not a secret. No pulse (the user).
+    # cloud). Its text is the user's. Not a secret. No pulse (the user).
     "gs_letter": (5, 99.75, "E", None, 0, dict(reach=34, gag="letter")),
     # Its paging microphone at the counter's aft end (the user, the same day): she taps it, it squeals, everyone on the atrium's
     # floor claps their hands over their ears (`wince`, seen whole), then looks at her; she shrugs. The twenty-fifth secret.

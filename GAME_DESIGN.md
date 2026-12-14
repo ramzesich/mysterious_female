@@ -391,7 +391,8 @@ venue's position along the ship. Use it whenever a position or proportion needs 
     cornice on decks 8 to 10 and on deck 5 ("Let's not put windows on deck 5"); on deck 5 Guest Services as in the
     photos: a dark fluted wall with a small light under each batten, a long pleated counter with a brass band, a lit
     sign under the ceiling. **A letter is left for her there** (the user, 2026-12-14): an envelope in the receptionist's
-    cloud until the first E; E gives it every time, full screen; nothing says whom it is from; not a secret. **Its architecture is washed 12%** toward the corridor wall (the user, 2026-12-12: "Let's do
+    cloud until the first E; E gives it every time, full screen; S.O.S Pets Israel's urgent find
+    about Shprotik, the last living Bumbot (the user's text, in both languages); not a secret. **Its architecture is washed 12%** toward the corridor wall (the user, 2026-12-12: "Let's do
     12"): the columns, the pilasters between the windows, the lifts' pier and the double staircase.
   - **Deck 12 over deck 11's open area** is a side walk along the ship's side, its floor
     continuous, with deck 11's pools below and behind it.

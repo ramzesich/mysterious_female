@@ -9719,3 +9719,5 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Tests:** `region2.mic` new; 28 scenarios (`boot lang pause atrium deck3 region1 region2 highlight keeps finale loads eaters gamepad region9.lookout` and their cases) and `sound` pass, the rest not run; `check_overlaps` its two old lines. On `refine`, not merged.
 - **Found, not touched (offered):** deck 5's strolling couple come back, frozen, after the lunch (their line's `until` is not given to the people, whose refresh shows them again); the same two at deck 6's rail
   show dark through the closed side from deck 5.
+- **The letter's text** (the user's, both languages, the same day): S.O.S Pets Israel's, about Shprotik, the last living Bumbot; so signed, after all. Twelve lines did not fit the sheet as I had said;
+  the user: "Can you instead make the letter taller?" (11 px, both folds between the paragraphs). `region2.letter`, `boot`, `lang` pass.

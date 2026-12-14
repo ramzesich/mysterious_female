@@ -12,7 +12,7 @@ From `assets/source/guest-services/` (its README has the jobs) into `assets/ship
 - `envelope.png`: the envelope alone, whole, for the moment it is in Bumbusik's hand.
 - `letter-en.png`, `letter-ua.png`: the open letter, one of each language, its text set in the books' lettering from
   `letter-en.txt` and `letter-ua.txt` (one line of the file a line of the letter, an empty one a gap). **The texts are the
-  user's; until they come, stand-ins.** Nothing on it says who wrote it (the user).
+  user's own.** The sheet is made taller than it was generated, for its twelve lines (`TALLER`).
 """
 import json
 from pathlib import Path
@@ -31,6 +31,9 @@ TOP, FOOT = 20, 48              # the rows she shows in: over the counter's top
 SKIN = (0xfd, 0xcb, 0xb0)
 ENVELOPE = (73, 41, 82, 47)     # the envelope in the last frame
 INK, LEFT, FIRST, LEADING, LINES, WIDE = "#3e3546", 18, 24, 12, 12, 206
+# The sheet made 11 px taller than it was generated, for its twelve lines (the user, 2026-12-14): at each row, so many of the
+# rows over it once more, in a plain stretch, so that both folds fall between the paragraphs.
+TALLER = ((140, 7), (45, 4))
 
 
 def own(im, bare):
@@ -104,11 +107,18 @@ def tap():
     out.save(OUT / "tap.png")
 
 
+def paper():
+    p = np.array(Image.open(SRC / "paper.png").convert("RGBA"))
+    for y, n in TALLER:
+        p = np.concatenate([p[:y], p[y - n:y], p[y:]])
+    return Image.fromarray(p)
+
+
 def letters():
     for lang in ("en", "ua"):
         lines = (SRC / f"letter-{lang}.txt").read_text(encoding="utf8").rstrip("\n").split("\n")
         assert len(lines) <= LINES, f"letter-{lang}.txt: {len(lines)} lines, {LINES} fit"
-        p = Image.open(SRC / "paper.png").convert("RGBA")
+        p = paper()
         for i, line in enumerate(lines):
             assert pixelzone.mask(line).width <= WIDE if line else True, f"letter-{lang}.txt: too long a line: {line}"
             if line:
