@@ -11,6 +11,7 @@ import { wire } from '../wire.js';
 import { sfx } from '../sfx.js';
 import { t } from '../lang.js';
 import { FOOD } from './hazards.js';
+import { LockedOut } from './lockedout.js';
 
 const M = 48;
 // Where a gull sits on her head: its feet this far over her floor (her head's top at 59).
@@ -694,6 +695,7 @@ export const outside = {
         for (const g of B.perch) w.movers.push(new PerchGull(w, g));
         for (const l of B.lines) w.movers.push(new Laundry(w, l, this.gusts));
         for (const o of B.occupied) w.movers.push(new Occupied(w, o));
+        if (this.who('npc_balcony_guest')) w.movers.push(new LockedOut(w, this.who('npc_balcony_guest')));
         if (w.data.drill) w.movers.push(this.drill = new DrillBoat(w, w.data.drill));
         // The ajar balcony doors: the glass slid aside, the cabin's light, a curtain blowing out.
         this.ajar = {};
@@ -706,7 +708,8 @@ export const outside = {
                 const out = w.data.outside, U = s.cache.json.get('balcony-layout').unit;
                 const u = out.units.find(u => u.y === d.outY && d.outX >= u.x && d.outX < u.x + out.unit);
                 w.balconyUnits[`${u.x}:${u.y}`]?.setFlipX(false);
-                const door = s.add.image(u.x + U.x, u.y - out.partition, 'balcony-unit-ajar').setOrigin(0, 0).setDepth(D.exterior + 0.055);
+                // (The guest's own, shut until she lets him in: `refreshOutside`.)
+                const door = s.add.image(u.x + U.x, u.y - out.partition, room.id === 'guest10' ? 'guest-door-shut' : 'balcony-unit-ajar').setOrigin(0, 0).setDepth(D.exterior + 0.055);
                 w.add([door]);
                 s.shellSlopes.push({ deck: u.deck, gfx: door });
                 this.ajar[room.id] = [door];
@@ -761,32 +764,13 @@ export const outside = {
 
     // The guest's balcony door is shut until she has let him in.
     refreshOutside() {
-        const guest = this.ajar?.guest10;
-        if (guest) guest.forEach(i => i.setVisible(this.P.has('guest')));
+        this.ajar?.guest10?.forEach(i => i.setTexture(this.P.has('guest') ? 'guest-door-open' : 'guest-door-shut'));
     },
 
     updateOutside(dt, time) {
         const s = this.scene, w = this.world, her = s.player;
         if (!w.data.balcony) return;
         this.rivalOnWalkway(time);
-        // The guest on his balcony waves at her when she is in sight of him.
-        const g = this.who('npc_balcony_guest');
-        if (g?.on && s.route === OUT && g.state !== 'acting') {
-            const near = Math.abs(her.y - g.y) < 150 && Math.abs(her.x - g.x) < 6 * M;
-            if (near) {
-                g.dir = her.x < g.x ? -1 : 1;
-                this.people.place(g);
-                if (time > (this.guestWaveAt ?? 0)) {
-                    this.guestWaveAt = time + 3400;
-                    this.people.play(g, 'wave');
-                    // (His call with it, every other wave.)
-                    if (time > (this.guestHeyAt ?? 0)) {
-                        this.guestHeyAt = time + 6000;
-                        sfx.at(g.x, g.y).hey();
-                    }
-                }
-            }
-        }
     },
 
     // The security officer on the boat walkway, looking into a tender (population: `riv_walkway`):
@@ -831,7 +815,7 @@ export const outside = {
         }
         const door = room.doors.find(d => d.kind === 'balcony').x, rest = g.x;
         w.cut(async () => {
-            sfx.doorSlide();
+            sfx.door();
             g.state = 'acting';
             g.x = door + 6;
             g.dir = -1;

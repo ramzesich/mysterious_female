@@ -1109,6 +1109,8 @@ def build_objects():
     # (Part 11's row 79 on deck 10, 10AQ and 10AR: two balconies aft of the gull at 85.6 m; aft of the washing line at 99.4 m, on
     # its own double balcony: the user, 2026-12-13.)
     add(point("gull10", "place", 4815, floor_y(10), [prop("route", "promenade")]))
+    # (`lockout10`: deck 10 aft, on the balcony of the guest locked out, 1.4 m forward of him; 10BD, 2026-12-14.)
+    add(point("lockout10", "place", 11772, floor_y(10), [prop("route", "promenade")]))
     add(point("line10", "place", 5345, floor_y(10), [prop("route", "promenade")]))
     # (Deck 8's first balcony of all, aft of its painting on the easel (`pic_balcony`, 74.17 m): the user, 2026-12-02.)
     add(point("easel8", "place", 4100, floor_y(8), [prop("route", "promenade")]))

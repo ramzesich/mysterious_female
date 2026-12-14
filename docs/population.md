@@ -821,8 +821,8 @@ she looks after it. Never in her way, never a hit (`HIDERS`, `src/world/hidegirl
 **Deck 10's balconies (outside).** `gust_balc`; `gull_10` at 85.6 (10AQ), 150, 190, 230; `haz_line_10` at 99.4 (10AR, a
 family's beach laundry; both part 11's row 79, the Refinement session, 2026-12-13), 125, 224; ~~`bb_glimpse_balcony` at 160~~ (as planned; built on deck 9's rail, above) (Bumbot swiping at a gull on the rail: `batting`, the gull flaps
 off; `glimpse(region 4, once)`, seen from deck 9's balcony cabin); the ajar door at 215;
-`npc_balcony_guest` at 235 on his balcony (`static`, waves, a bubble with a door within 4 m, until
-let in). **The first balcony of the row (62.9 m, its forward end; §7f P3):** `keep_sleepmask` at 64.42, his sleep
+`npc_balcony_guest` at 236 on his balcony (**made to read, the user, 2026-12-14, 10BD**: he pulls at his locked door, knocks on its window, waves, round and round,
+a padlock in his cloud within 5 m; his own door, white with a window, shut until he is let in, then open; from his cabin he is seen through it, knocking; `src/world/lockedout.js`). **The first balcony of the row (62.9 m, its forward end; §7f P3):** `keep_sleepmask` at 64.42, his sleep
 mask (14) on the slats of deck 12's long lounger (`sunlounger-long`), set there by hand (`BALCONY_SET`), its towel
 moved to the next balcony, blue; `pickup` after the table scene (`flag:table`); E; its close-up (2026-11-21). No
 balcony under it on decks 9 and 8: ↓ and jump does nothing there.

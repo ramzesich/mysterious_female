@@ -9638,3 +9638,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What:** `cp_10_officers`, the white crew door with its lamp at 72 m (the plan's L7, its door confirmed as the glass one at 74 m). The officer's hit sent her back to Cagney's, on deck 12.
   `region9.lamp`. On `refine`, not merged. Deck 10's items from the fill plan are all done.
+
+## Deck 10's guest locked out on his balcony, made to read, 10BD (2026-12-14, the Refinement session)
+
+- **What:** the user, playing deck 10: "I have no clue of either him or what's needed here". He pulls at his door, knocks and waves; a padlock in his cloud; a real door of his own (10BG), through whose
+  window he is seen from his cabin. `src/world/lockedout.js`, `?at=lockout10`, `region7.lockedout`. On `refine`, not merged.

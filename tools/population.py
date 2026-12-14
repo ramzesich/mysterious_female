@@ -83,7 +83,7 @@ ROOMS = [
     dict(id="balcabin10a", deck=10, m=215, slot=True, width=288, windows=[(243, 45, 19, 82), (264, 45, 8, 82), (274, 45, 7, 82)], look="balcabin", door="cabin", lock=("oneway", 1),
          checkpoint="cp_hall_10a",
          doors=[dict(x=262, to="outside", deck=10, door="balcony")]),
-    dict(id="guest10", deck=10, m=235, slot=True, width=288, windows=[(243, 45, 18, 82), (263, 45, 18, 82)], look="balcabin", door="cabin", lock=("card", "hk", 0),
+    dict(id="guest10", deck=10, m=235, slot=True, width=288, windows=[(243, 45, 32, 82)], look="balcabin", door="cabin", lock=("card", "hk", 0),
          doors=[dict(x=262, to="outside", deck=10, door="balcony", lock=("flag", "guest"))]),
     # (Between the café's two last windows, its plate over the door: at 185 m it stood in a window, the user, 2026-11-24.)
     # The restrooms by the Chapel (the user, 2026-11-24: "make it entreable to a small restroom cabin, not too wide"):
@@ -705,7 +705,7 @@ PEOPLE = {
     # she has let him in: the story walks him in); the security officer looking into a tender on the
     # boat walkway (a glimpse: the story takes him away); the boat drill's two.
     "npc_balcony_guest": dict(at=("b10", 236.2), who="balcony_guest", face=-1, idle="idle", until="flag:guest",
-                              bubble=("door", None, "flag:guest", 5)),
+                              bubble=("padlock", None, "flag:guest", 5)),     # (a lock alone: the user, 2026-12-14; his round: src/world/lockedout.js)
     # (In, 16 px aft of where he stood: the wall lamp sat on his head, the user, 2026-11-26.)
     "npc_guest_in": dict(at=("guest10", 212), who="balcony_guest", face=-1, idle="idle", after="flag:guest"),
     # (In the gap between two tenders, turned to the stern of the one he looks into: at 207.6 m he stood half behind its

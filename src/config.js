@@ -1528,6 +1528,10 @@ export const CAPOFFICER = { startAt: 0.35, walk: 48, walkPx: 4.2, strollMs: [180
     reach: 8, over: 42, bentOver: 32, bentAhead: 9, ahead: 40, load: 62, turnedMs: 1600, fedWash: 0.6,
     sees: 110, catchLow: 10, catchMs: 400, weight: 900, bowl: [12, 37], digMs: [100, 100, 100, 100, 260, 100, 100, 100, 100, 120],
     held: { 4: [14, 44], 5: [16, 38], 6: [14, 36], 7: [14, 36], 8: [14, 36], 9: [13, 36] }, offV: [60, 130] };
+// Deck 10's guest locked out on his balcony (the user, 2026-12-14, 10BD; src/world/lockedout.js): ms a frame; the window in his
+// cabin's door (px in the room's picture from its left, over its floor); frames he listens between his knocks inside; his wave's own
+// place by the way he faces, where his middle is at the door (`bodyDx`); his call not again for `heyMs`; a tangerine off him, px/s.
+export const LOCKEDOUT = { frameMs: 100, window: [251, 81], rest: 5, waveDx: { '-1': 10, 1: 5 }, bodyDx: 4, heyMs: 6000, offV: [60, 130] };
 // Deck 10's girl at hide-and-seek (the user, 2026-12-13, 10AL; src/world/hidegirl.js). px from her middle to her column's,
 // hidden (`tuck`), peeking (`peekOut`), looking down after a tangerine (`lookOut`), and how fast she moves there (`slide`, px/s);
 // Bumbusik this far past her column she slips out (`slip`), `behind` px behind her she stays, at `speed` (hers is 140),

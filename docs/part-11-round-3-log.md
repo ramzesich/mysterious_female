@@ -3927,3 +3927,18 @@ on the steel over the glass door (nearly lost on the grey, a kind no other check
 Tests: `region9.lamp` (new), `region9`, `finale`, `checkpoints`, `highlight`, `boot` pass; the rest not run. Next letter 10BD.
 
 **Deck 10's items from the fill plan are all done;** the deck waits for the user to close it.
+
+### Deck 10 play-tested (2026-12-14): 10BD, the guest locked out on his balcony: BUILT and APPROVED
+
+**The user's first finding**, of `npc_balcony_guest` (built 2026-11-13, never gone through): "What is this? I have no clue of either him or what's needed here". Explained: his
+wish read as a window, he stood with his back to the door and covered its handle, nothing said locked; and under `cards=all` E on the balcony went through his door. **"10BD"**:
+make him read (10BE, take him out, not taken).
+
+**Settled, in the user's words:** "there's no door, just windows. We should place a balcony door there (no need for the checkpoint lamp, I think)": **10BG**, a white door with a
+window (10BF, the sliding glass shut, not taken); "Just put a lock in his bubble, no need for a door icon, that looks overloaded"; "He should stand facing left, on the other side of
+the door handle". Her dash: nothing. A tangerine: bounces off.
+
+**As built:** `src/world/lockedout.js`, `LOCKEDOUT`; his door outside and in, shut and open; his face through its window from the cabin; his walk and idle made again in his new look;
+a flag's door stays locked under `?cards=all`. The steps and book 7 are as they were. 49 generations (`assets/source/people/balcony_guest-raw/README.md`).
+**Found on the way:** a clip of someone pulling at a fixed thing needs the thing in its start and end pictures (a green pole, taken out after) and "short hard jerks", or his fists
+go with his body. Tests: `region7.lockedout` (new), `region7`, `rooms`, `highlight`, `throw`, `checkpoints`, `lang`, `region4.guest`, `boot`, `sound` pass; the rest not run. Next letter 10BH.

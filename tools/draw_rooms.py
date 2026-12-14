@@ -1310,7 +1310,31 @@ def guest10(width):
     wall_lamp(R, 196, FLOOR - 70)
     picture(R, 206, 34, 26, 20, (BLUE_LIGHT, GREEN, WHITE))
     balcony_door(R, False, "#0b5e65")
-    return redecorated("guest10", R)
+    return guest_door(redecorated("guest10", R))
+
+
+def guest_door(im):
+    """His balcony door made again (10BG, the user, 2026-12-14: "there's no door, just windows"): the redraw's white door with a
+    window in it (assets/source/ship/redeco/guest10-door/) in a picture of its own over the room's, `guest10-front.png`, which the
+    game takes off once she has let him in; under it, in the room's own picture, the doorway open: the balcony's rail and the live
+    view, the leaf swung in, edge on at its hinges."""
+    redraw = Image.open(ROOT / "assets/source/ship/redeco/guest10-door/out-1.png").convert("RGBA")
+    front = Image.new("RGBA", im.size)
+    front.paste(redraw.crop((83, 25, 122, 112)), (243, 41))
+    front.paste((0, 0, 0, 0), (251, 47, 274, 89))
+    front.save(OUT / "guest10-front.png")
+    rail = im.getpixel((246, 110))
+    im.paste((0, 0, 0, 0), (243, 45, 275, 127))
+    im.paste(rail, (243, 94, 275, 96))
+    for x in range(246, 275, 9):
+        im.paste(rail, (x, 96, x + 1, 127))
+    edge, face = front.getpixel((280, 60)), front.getpixel((248, 100))
+    im.paste(face, (275, 44, 281, 127))
+    im.paste(edge, (275, 44, 276, 127))
+    im.paste(edge, (280, 44, 281, 127))
+    im.paste(redraw.getpixel((86, 75)), (273, 89, 276, 95))
+    im.save(OUT / "guest10.png")
+    return im
 
 
 def atlas_names():

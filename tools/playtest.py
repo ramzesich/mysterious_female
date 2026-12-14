@@ -8418,7 +8418,7 @@ def scenario_region7(b):
     b.teleport(gx - 110, D10, "promenade")
     wait(0.8)
     guest = person(b, "npc_balcony_guest")
-    ok &= check(guest["on"] and js(b, f"{W}.people.byId.npc_balcony_guest.bubbleItems[0].visible"), "the guest on his balcony: his bubble shows a door", guest)
+    ok &= check(guest["on"] and js(b, f"{W}.people.byId.npc_balcony_guest.bubbleItems[0].visible"), "the guest on his balcony: a padlock in his cloud", guest)
     b.shot("region7-guest-out")
     b.teleport(gx, D10, "promenade")
     b.tap("e")
@@ -9124,6 +9124,80 @@ def scenario_region7__cards(b):
     b.key("right", False)
     b.shot("region7-gull9")
     ok &= check(hit and "dive" in states, "round onto its balcony, it dives onto her (20)", (sorted(states), alert(b)))
+    return ok
+
+
+def scenario_region7__lockedout(b):
+    """Deck 10's guest locked out on his balcony (10BD, the Refinement session, 2026-12-14; src/world/lockedout.js): his round, the same
+    whatever she does (waves, pulls at the handle, knocks, pulls, lets go), his fists on it; her dash past him does nothing; a tangerine
+    bounces off him; his door is shut from outside, also with every lock open; from his cabin he is seen through its window; let in,
+    the door stands open on both sides and he is gone from the balcony."""
+    S = "window.__ship"
+    K = mover("npc_balcony_guest")
+    D10 = floor_y(10)
+    st = lambda: b.eval(f"{K}.state()")
+
+    def round_of_his(act=None):
+        parts = []
+        for _ in range(95):
+            k = st()
+            if not parts or parts[-1] != (k["clip"], k["part"]):
+                parts.append((k["clip"], k["part"]))
+            if act:
+                act()
+            wait(0.1)
+        return parts
+
+    whole = ["wave", "grip", "tug", "turn", "rap", "turn", "tug", "grip"]
+    b.open("?reset&play&at=lockout10&cards=all&tangerines=infinite", start=None)
+    wait(0.5)
+    ok = check(st()["on"] and route(b) == "promenade", "the link: she is on his balcony, he at his door", (st(), b.state()))
+    got = round_of_his()
+    ok &= check({p for _, p in got} == set(range(8)) and all(whole[p] == c for c, p in got), "she standing by: his whole round", got)
+    got = round_of_his(lambda: b.tap("space"))
+    ok &= check({p for _, p in got} == set(range(8)), "she jumping by him: the same round", got)
+    # Her dash.
+    b.teleport(11772, D10, "promenade")
+    b.eval(f"{S}.player.setFlipX(false); {S}.lastMishap = null")
+    b.tap("d")
+    wait(1.0)
+    ok &= check(b.state()["x"] > 11850 and not b.eval(f"!!{S}.lastMishap") and st()["clip"] in whole, "her dash past him: nothing to either", (b.state(), st()))
+    # A tangerine.
+    b.teleport(11760, D10, "promenade")
+    wait(1.3)
+    b.eval(f"{S}.player.setFlipX(false)")
+    b.tap("f")
+    # (It may roll back to her feet, and be hers again.)
+    way = []
+    for _ in range(40):
+        wait(0.05)
+        way += [round(x) for x in b.eval(f"{S}.loose.all.map(t => t.img.x)")]
+    ok &= check(bool(way) and 11800 < max(way) < 11850 and way[-1] < max(way) - 15, "a tangerine bounces back off him", way)
+    # His door, from outside.
+    gr = room(b, "guest10")
+    b.teleport(gr["doors"][1]["outX"], D10, "promenade")
+    wait(0.2)
+    b.tap("e")
+    wait(0.6)
+    ok &= check(route(b) == "promenade" and "guest" not in flags(b), "every lock open, his door still doesn't open from outside", route(b))
+    b.shot("region7-lockedout")
+    # His cabin: his face in the door's window; let in.
+    b.open("?reset&play&at=towels10&did=bb1&cards=hk", start=None)
+    wait(0.4)
+    b.teleport(gr["doors"][0]["outX"], D10)
+    wait(0.3)
+    b.tap("e")
+    wait(1.0)
+    b.teleport(gr["doors"][1]["x"] - 70, D10, "guest10")
+    wait(0.3)
+    ok &= check(route(b) == "guest10" and st()["face"], "in his cabin: he is seen through the door's window", st())
+    b.shot("region7-lockedout-in")
+    b.teleport(gr["doors"][1]["x"], D10, "guest10")
+    b.tap("e")
+    ok &= check(wait_flag(b, "guest", 10), "E at the door lets him in", flags(b))
+    ok &= check(not st()["face"] and not st()["on"] and b.eval(f"!{S}.world.rooms.guest10.front && {S}.world.story.ajar.guest10[0].texture.key") == "guest-door-open",
+                "his door stands open inside and out, he is gone from the balcony", st())
+    b.shot("region7-lockedout-home")
     return ok
 
 

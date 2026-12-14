@@ -197,6 +197,11 @@ export class BootScene extends Phaser.Scene {
         this.load.json('balcony-layout', 'assets/ship/balconies/balconies.json');
         this.load.image('balcony-unit', 'assets/ship/balconies/unit.png');
         this.load.image('balcony-unit-ajar', 'assets/ship/balconies/unit-ajar.png');
+        // (The guest's locked door on deck 10, shut and open, and his face through it from inside: src/world/lockedout.js.)
+        this.load.image('guest-door-shut', 'assets/ship/balconies/guest-shut.png');
+        this.load.image('guest-door-open', 'assets/ship/balconies/guest-open.png');
+        this.load.spritesheet('guest-inside', 'assets/ship/guest/inside.png', { frameWidth: 23, frameHeight: 42 });
+        this.load.json('guest-data', 'assets/ship/guest/guest.json');
         this.load.image('balcony-washing', 'assets/ship/balconies/washing.png');
         for (let n = 2; n <= 7; n++) this.load.image(`balcony-washing-${n}`, `assets/ship/balconies/washing-${n}.png`);    // (each line its own laundry)
         // (Deck 10's officer's cap, in the air, rolling, lying: assets/source/people/officer_10-raw/setup.py.)
