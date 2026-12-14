@@ -789,7 +789,7 @@ not a hint (§7.1).
 | 5 | Її війна | Євгенія Подобна | **Her own, on the bed in cabin 8206 (the user)** |
 | 6 | Harry Potter and the Philosopher's Stone | J.K. Rowling | Deck 5, the shore excursions' brochure stand, its bottom row's middle pocket (2026-11-23, the user; the Atrium Café's table turned down) |
 | 7 | Понаїхали | Артем Чапай | The balcony guest's thanks |
-| 8 | Niebieskie nitki | Małgorzata Gutowska-Adamczyk | The old lady's sunbed, after the horn |
+| 8 | Niebieskie nitki | Małgorzata Gutowska-Adamczyk | The old lady's thanks for her mojito; left on her lounger after the horn if she never had one (2026-12-14) |
 | 9 | Двор | Аркадий Львов | The engineer's, at the funnel's top |
 | 10 | Боря, выйди с моря | Рафаил Гругман | The captain's, on the bridge's chart table |
 | 11 | נערה במעיל כחול | מוניקה הסה | The boat walkway's end, beyond the boat drill |
@@ -1270,11 +1270,11 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   platform, the horn's cord, the telescope.
 - **The way in:** the socks: the climb from his machine onto the sun cover and up to the aft terrace.
   **Lifted now:** the painter (midship 11-12) and the Sports Bar's crowd (aft 10-11, 11-12): shortcuts.
-- **People:** **the old lady** on the sun deck (128 m): her sunbed, towels and bags across the walk, a
-  glare, a book in her hands; passing her is a jump over the sunbed, or ↓ through the walk into the
-  pool below, neither of which a tray allows: with a tray the way is the aft stairs. Her cocktail
-  (optional: Topsiders' bar, a mojito on a tray): she dozes off, two tangerines, the only tangerines
-  anyone gives. **The engineer** at the "TECHNICAL, CREW ONLY" door at Cagney's forward end (165 m, the
+- **People:** **the old lady** on the sun deck (128 m; made again from scratch, the user, 2026-12-14), lying on one of the ship's
+  loungers across the walk with her book, a glare for whoever comes near. **Nobody passes her until the horn** (an invisible wall:
+  "We cannot jump over, dash through, or pass in any other way"). Her mojito (optional: Topsiders' bar, one, on a round bar tray; off the
+  bar while she has it, back if she spills it, none once given; the pools spill it, so the way is the aft stairs): the old lady drinks
+  it, gives Bumbusik **her book** (8) and falls asleep; she is no less in the way. **The engineer** at the "TECHNICAL, CREW ONLY" door at Cagney's forward end (165 m, the
   roof ladder's foot: the funnel's base is solid and its stairway climbs the forward face, so the
   ladder comes up forward of it); his bubble: a steaming cup. **His coffee** comes from the coffee machines beside the
   ice cream at the Great Outdoors (deck 11, 212 m): a hot tray with a "keep it hot" meter, the opposite
@@ -1288,8 +1288,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   the stairway. **What follows is his doing, not the horn's** (the user), shown by the camera, which pans to the sun
   deck, on to the bow and back to her: on the sun deck the security officer, on his knees at the loungers, is off them
   into the air as Bumbot shoots under him, and **his card flies out of his pocket**; Bumbot leaps the old lady's
-  sunbed and she is up and away with her book, **her parasol, another book, her bags and her towel left** where they
-  were; the officer goes after him, over the sunbed in his stride. At the bow he runs by the kids' pool and its gulls
+  lounger and she is up in a fright and away barefoot, **her parasol and her bags left** where they
+  were (and her book, if she still had it); the officer goes after him, over the sunbed in his stride. At the bow he runs by the kids' pool and its gulls
   go up one by one as he reaches each; the windscreen's go a moment later. She shrugs, and is hers: 13 s. After that
   the cord gives a toot. Also up there: **the telescope** (aimed aft and down; E standing at its eyepiece: she bends to it,
   the view swings to the Great Outdoors' soft-serve machine, where her husband overfills a bowl, eats a spoonful, smiles
@@ -1310,9 +1310,9 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   every few seconds (a "bonked" scare); **Teppanyaki's flare** (the chef's grill flames up every few
   seconds as she passes the counter: a "singed" scare, she pats her hair); the old lady (a block);
   gusts on the aft terrace.
-- **The books:** the old lady's, after the horn; the engineer's, from his hand with his thanks for the coffee.
+- **The books:** the old lady's, for her mojito (on her lounger after the horn if she never had one); the engineer's, from his hand with his thanks for the coffee.
 - **Secrets:** the telescope (9); Los Lobos' piñata (the dash or a lob breaks it: tangerines; 17); the sports court (E
-  at the ball: she picks it up and scores with a two-handed shot; 8). Tangerines: the piñata (2; 3 until 2026-12-12, one moved to deck 9's first balcony), Cagney's (1), the old lady (2).
+  at the ball: she picks it up and scores with a two-handed shot; 8). Tangerines: the piñata (2; 3 until 2026-12-12, one moved to deck 9's first balcony), Cagney's (1). (The old lady's two went to the ball pit and deck 8's aft table, the user, 2026-12-14.)
 
 **Region 9: The bow.**
 
@@ -1411,7 +1411,7 @@ or a thing are below; everyone else, where they are and what they do: `docs/popu
 | **The honeymoon couple** | Deck 9's corridor, at their door | A one-press errand | Their picture taken | A book |
 | **Her husband (the user)** | The Great Outdoors' entrance, by the ice cream machine; cabin 8206 at the end | The machine's keeper; the quiet moment | The mix's canister; a perfect cone | The machine never empty; a book |
 | The kid with the water pistol | The pool deck | Hazard, then ally | A perfect cone (melting tray) | Gulls squirted off the pool deck |
-| The old lady | The sun deck, deck 12 | A block; leaves as Bumbot leaps her sunbed (the horn's scene) | A cocktail (optional, tray) | Two tangerines; her parasol and a book after the horn |
+| The old lady | The sun deck, deck 12 | Nobody passes her (an invisible wall, 2026-12-14); up and away as Bumbot leaps her lounger (the horn's scene) | A mojito (optional, tray) | Her book; her parasol after the horn (her book too, if she never had her mojito) |
 | The engineer | Deck 12's technical door (he stays there) | Errand: the way up the funnel | His coffee from the station by the ice cream (hot; filled full there, 2026-12-06: E anywhere at the station, she crouches with a cup under an urn's tap and holds E, the meter grey, green, red as the ice cream's; let go in the green, a full cup; in the grey, a cup he refuses and is gone; in the red, or filled to the top, it overflows: her burnt gag, the cup broken, a little smoke off her hand, then her checkpoint) | His book, the ladder's chain unhooked |
 | The balcony guest | Deck 10 aft, on his balcony | Errand | His door opened from inside | His balcony door; a book |
 | The wedding planner | Deck 12's forward lobby | Errand | The cake from Cagney's (tray) | The lobby clears |

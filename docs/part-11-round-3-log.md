@@ -23,7 +23,7 @@ build, its play.
 | 5 | Deck 6 (L3, 28, N2, 33, 60, 22, 59 with 29, N3, 61, 30; the promenade's three items and its forward end; **and the promenade's 75, 76, 77**) || **Next.** From here on the Implementation session builds in worktree `../mysterious_female-fill-ship`, branch `fill-ship` (from `main` `a01979fd`, 2026-11-30: `deck4` with the Design session's update merged and pushed; the user: "branch deck4 is no longer fitting for the plan"), port 8003. It begins with the six checks for whoever stands in her lane on deck 6, and builds every person by `docs/people-rules.md`. **Owed to the measure when next touched** (§7f's note): legs not walked one after another, the jogger's lap, deck 8's row from 73.3 m, the promenade to the rope at 211.7 m. **Since 2026-12-02 the step has a second part: deck 6 forward of the trunk (the user's D10), planned and approved: the tag kids' mend (M1) and the pills' test (M2) first, then 80 to 87, L10 and the robot; the deck is not closed until it is built. This file's last section** |
 | 6 | Deck 7 (31, 23, 50, 32; **and the boat walkway's box 78 and the crew's hammock H; and since 2026-12-02 Magnum's cork 88, the two at the plaques 89, the plaque to read 90 (its words the user's), the balcony's seller, scoop and lighting man 91 to 93**) | |
 | 7 | Deck 9's corridor and deck 8 (51, 52; the lady with the bags) | |
-| 8 | Deck 11 (34 with Washie, one mock-up; the two sunbathers; 67, 71) | |
+| 8 | Deck 11 (34 with Washie, one mock-up; the two sunbathers; 67, 71) | **begun 2026-12-13:** the towel war done and merged; 1b the cocktail and the old lady built and approved 2026-12-14, its last two changes next ("Deck 11", 1b, NEXT) |
 | 9 | The hallways (62, 63, 25 with 64, 65, 66, the end's secret; **and the three atriums: 72, 73, 74, the lady with the bags, the man with the deck plan and the man photographing the dome through the six checks; the balcony rows' five, 79; the tangerine T**) | |
 | 10 | Deck 12 (L4, 53, 68, 54, 69, 55, 56) | |
 | 11 | The bow's decks (L5 to L9, 57, 58, 70; the two officers; **and since 2026-12-02 deck 9's robot bouncing her and the placeholder P in its corridor, the user's to fill**) | |
@@ -3616,8 +3616,23 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   `region8.horn`, `region9` and 49 scenarios in all pass, `sound` too. 102 generations.
 - **The user's corrections from playing it (2026-12-14):** the mojito leaves the bar while she has it, is back if she spills it, none once given (done);
   the small sunbather at 138.8 m removed (done); the bar taller, so that the barman's head shows (by rule, rows said over in its posts: 11X +20 px,
-  11Y +24 px, shown); a generated tray (11Z to 11AC, shown); the stretch forward of her is to be reached only after the horn (open: the midship
-  stairs' paint and the midship lift's deck 12 open at region 8 now). Next choice 11AD.
+  11Y +24 px, shown); a generated tray (11Z to 11AC, shown).
+- **The tray: 11Z** (the user), round, dark wood, a brass rim: in the game (`tray-mojito`), through the whole scene.
+- **NEXT, decided by the user 2026-12-14, not built yet** ("we'll implement" after the compacting):
+  1. **The bar: 11X, "but remove the far poles".** The bar's posts 20 px longer by rule (`docs/part-11-round-3/deck11/bar_look.py`, `tall(20)`: rows said
+     over at row 20 of `pool-bar`), **without its two inner, darker posts** (the far ones, columns about 13 to 15 and 44 to 46 of its 60), and the
+     barman (`amb_barman_top`, 155.65 m) 6 px aft, so that nothing crosses his face or his shaker. As a piece of its own source through
+     `tools/build_ship_art.py` (a new folder, as `sunlounger-long`), every wash twin, the pulse's `PIECES` name kept (`pool-bar`); the mojito
+     (`src_cocktail`, 26 px up, at the bar's forward end) and the fruit bowl as they are. Shown in the game, with the poles out, before it is called done.
+  2. **The stretch forward of the old lady is shut until the horn** ("Yes, I want those changes"). Now the midship stairs 11 to 12 and the midship lift's
+     deck 12 open at region 8 and come out on her far side. To do: `paint` in `tools/ship_layout.py`'s blocks `("region", 8)` to the horn's flag (the
+     sign and the painter `blk_painter`, `prop_paint_bucket` with it, `tools/population.py`); the lift's deck 12 landing dark until the horn (the
+     landings go by `regions` only, `region_at` in `tools/build_ship_map.py`, `regionOpen` in the ship scene's `showLiftPanel`/`step`: a landing needs a flag
+     of its own). What waits for the horn with it: his t-shirt (111.2 m), his handheld in Champs, the wedding planner (the cake's asking); none needed before.
+     Then: the walk round checked (`ck_solid_walk.py`'s legs must now fail before the horn and pass after), the tests that climb `stairs-midship-11-12`
+     before the horn (`region8`, `golden` if it does) mended, `golden` run, GAME_DESIGN.md §6.1.4's flight table, `docs/progression.md`.
+  Then deck 11's next: the buffet (row 34) with Washie. Next choice 11AD. Offered, unanswered: her book in the clips is plain blue, the real cover black
+  with a teal band; deck 12's other sunbather (136.7 m, the man) is of the old style too.
 
 ## Deck 10 (the Refinement session)
 

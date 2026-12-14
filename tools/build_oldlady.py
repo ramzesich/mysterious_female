@@ -44,6 +44,8 @@ def main():
     (OUT / "lady.json").write_text(json.dumps({"w": W, "h": H, "floor": FLOOR, "anims": anims}), encoding="utf-8")
     glass().save(OUT / "mojito.png")
     emptied(glass()).save(OUT / "mojito-empty.png")
+    # (Her mojito's tray, the user's 11Z of four: assets/source/things/tray-mojito/, its README.)
+    Image.open(ROOT / "assets/source/things/tray-mojito/sized/1.png").save(OUT / "tray.png")
     book().save(OUT / "book.png")
     book().rotate(90, expand=True).resize((13, 5), Image.NEAREST).save(OUT / "book-lying.png")
     print(f"wrote assets/ship/oldlady/: {len(cells)} frames, {sheet.size}", {c: len(a) for c, a in anims.items()})

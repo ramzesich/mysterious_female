@@ -9315,6 +9315,8 @@ def scenario_region8(b):
     b.tap("e")
     wait(0.3)
     ok &= check(carrying(b) == "cocktail", "a mojito from Topsiders' bar", carrying(b))
+    on_bar = f"{W}.things.find(t => t.id === 'src_cocktail').items[0].visible"
+    ok &= check(not b.eval(on_bar) and b.eval(f"{W}.carryBox.items[0].texture.key") == "tray-mojito", "off the bar while she has it, on its own tray")
     s = climb(b, "stairs-midship-11-12", 3.4)
     ok &= check(s["y"] == D12 and carrying(b) == "cocktail", "up the midship flight with it: the paint is dry", s)
     b.teleport(L["x"] - 120, D12)
@@ -9324,6 +9326,7 @@ def scenario_region8(b):
     b.tap("e")
     ok &= check(wait_flag(b, "lady", 20), "E with the mojito: she drinks it", flags(b)[-3:])
     ok &= check(b.eval("window.__ship.save.books['8']") == "held", "and gives her her book, the eighth", b.eval("window.__ship.save.books"))
+    ok &= check(not b.eval(on_bar), "and no second mojito on the bar")
     ok &= check(wait_js(b, f"{W}.story.oldLady.state().clip === 'doze'", 5), "and falls asleep", b.eval(f"{W}.story.oldLady.state()"))
     s = b.state()
     ok &= check(s["mode"] == "play" and s["x"] < L["x"] - L["half"], "she is back on the side she came from", s["x"] - L["x"])

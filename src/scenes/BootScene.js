@@ -112,6 +112,7 @@ export class BootScene extends Phaser.Scene {
         this.load.spritesheet('oldlady', 'assets/ship/oldlady/lady.png', { frameWidth: 132, frameHeight: 96 });
         this.load.json('oldlady-meta', 'assets/ship/oldlady/lady.json');
         this.load.image('load-mojito', 'assets/ship/oldlady/mojito.png');
+        this.load.image('tray-mojito', 'assets/ship/oldlady/tray.png');
         this.load.image('mojito-empty', 'assets/ship/oldlady/mojito-empty.png');
         this.load.image('oldlady-book', 'assets/ship/oldlady/book.png');
         this.load.image('oldlady-book-lying', 'assets/ship/oldlady/book-lying.png');

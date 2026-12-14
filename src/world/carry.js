@@ -25,7 +25,8 @@ export const LOADS = {
     'coffee-short': { thing: 'coffee-saucer', bare: true, ms: 50000, hot: true, spout: [0, 8] },
     'coffee-pour': { thing: 'coffee-saucer', bare: true },
     // (The old lady's mojito, the green one of her wish: the user, 2026-12-14; tools/build_oldlady.py.)
-    cocktail: { draw: 'mojito' },
+    // (Its round bar tray generated, the user's 11Z, 2026-12-14: assets/source/things/tray-mojito/.)
+    cocktail: { draw: 'mojito', tray: 'mojito' },
     cake: { thing: 'wedding-cake', fragile: true },
     canister: { thing: 'canister', heavy: true, bare: true },
     // The stage manager's pills (region 3): the bottle alone in her hands (the user, 2026-11-26), up the aft stairs to him.
@@ -83,7 +84,7 @@ export function coneTexture(scene, h, lean = 0) {
 // her middle, px up from her feet], by her fists (the user, 2026-11-23: it hung in the air before her as she jumped).
 // (A tray whose top surface is a row under its handles' tips: what stands on it stands on that row. The vase's, the
 // user's A of 2026-12-11.)
-const TRAY_LIP = { 'tray-18': 1, 'tray-22': 2 };   // (the tea's: rows 0 and 1 its handles, its pot on its rim, row 2)
+const TRAY_LIP = { 'tray-18': 1, 'tray-22': 2, 'tray-mojito': 3 };   // (the tea's: rows 0 and 1 its handles, its pot on its rim, row 2)
 const HOP_HOLDS = [['carry-rise', [7, 28]], ['carry-apex', [10, 19]], ['carry-fall', [11, 18]]];
 // On the atrium's double staircase (src/world/horseshoe.js; her clips `carry-stairs-up`, `carry-stairs-down`): the same, by
 // her fists there, her forearms level at her waist, 3 and 1 px nearer her than in her walk (measured in her sheet: 9 px

@@ -25,11 +25,11 @@ if __name__ == "__main__":
         at(w, 11, 153.4, "right")
         cells.append(("now", walk.snap(b)))
         b.eval(f"(() => {{ const s = {S}; window.__bar = s.worldLayer.list.concat(s.children.list).find(o => o.frame?.name === 'pool-bar-w20'); }})()")
-        for n, dx in ((20, 6), (24, 6)):
+        for n, dx, let in ((20, 6, "11X"), (24, 6, "11Y")):
             im = tall(n); o = io.BytesIO(); im.save(o, "PNG"); key = f"bar{n}"
             b.eval(f"new Promise(d => {{ const s = {S}; s.textures.once('addtexture-{key}', d); s.textures.addBase64('{key}', 'data:image/png;base64,{base64.b64encode(o.getvalue()).decode()}'); }})", settle=True)
             b.eval(f"window.__bar.setTexture('{key}'); {W}.people.byId.amb_barman_top.sprite.x = {W}.people.byId.amb_barman_top.x + {dx}")
-            b.wait(0.4); cells.append((f"+{n} px", walk.snap(b)))
+            b.wait(0.4); cells.append((let, walk.snap(b)))
     finally:
         b.close()
     k = 4; s = Image.new("RGB", (3 * 150 * k + 16, 110 * k), (20, 20, 28))

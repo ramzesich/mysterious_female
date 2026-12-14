@@ -217,7 +217,7 @@ new one added there should be added here too.
 | `chapel`: inside the Chapel | <http://localhost:8000/?play&at=chapel&cards=all> |
 | `champs`: Champs Bar | <http://localhost:8000/?play&at=champs&cards=all> |
 | `deck12`: the sun deck, over the pools | <http://localhost:8000/?play&at=deck12&cards=all> |
-| `sundeck`: the sun deck, by the old lady's sunbed | <http://localhost:8000/?play&at=sundeck&cards=all> |
+| `sundeck`: the sun deck, 4.5 m aft of the old lady on her lounger (no `&cards=all`: every flag set, she is gone); with her mojito in hand `&carry=cocktail`: walk left, E | <http://localhost:8000/?play&at=sundeck&carry=cocktail> |
 | `court`: the sports court | <http://localhost:8000/?play&at=court&cards=all> |
 | `technical`: the technical ladder's foot, at Cagney's | <http://localhost:8000/?play&at=technical&cards=all> |
 | `cagneys`: Cagney's, by the wedding cake | <http://localhost:8000/?play&at=cagneys&cards=all> |

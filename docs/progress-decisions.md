@@ -9633,3 +9633,16 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   `docs/part-11-round-3-log.md`, "Deck 11", (1). A tangerine in any pool floats in the water, not on it.
 - **Additions of mine, told to the user:** the towel stays up 0.9 s at her dash; from the pool she is only stopped, not bounced.
 - **Art:** 92 generations. **Tests:** 26 scenarios and `sound` pass; the rest not run. Merged to main 2026-12-13 (83 scenarios and `sound` pass after it).
+
+## 2026-12-14: deck 12's old lady and her mojito made over (the Implementation session, `fill-ship`)
+
+- **What (the user's):** the errand kept, her book its reward; the old lady made again from scratch with every clip she needs, on the ship's
+  lounger; nobody passes her until the horn; the whole of it in `docs/part-11-round-3-log.md`, "1b, the cocktail".
+- **Additions of mine, told to the user:** Bumbusik steps back for the book; the book left on the lounger if it was never given (the user's choice of
+  three); high lobs brought down on her; a yawn (a new sound); the glare's range as it was.
+- **Lessons:** a reward that lies where someone lay reads as laid there ("a bird nesting them like eggs"); a wall or a way shut is checked for every way
+  round it and **said plainly** where it is not what the user pictures (the far side was open by the midship stairs, and my own start link put them
+  there); a figure's new pose comes from her own standing picture turned limb by limb, then one redraw; the ground of a one-colour set drifts in
+  generated clips: take it from the picture's edge inwards, and never give it a thing's own colour; a clip's loose things (a hat, a book in the air) are
+  kept by size, not "the largest piece"; posts made longer by saying rows over cost nothing.
+- **Art:** 122 generations (the tray's 20 with them). **Tests:** `region8.lady` new; 49 scenarios and `sound` pass; the whole suite not run. Not merged.

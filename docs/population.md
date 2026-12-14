@@ -83,7 +83,7 @@ last column is what the drawn pages hinted at until then.
 | `book_5` | 5 | Deck 8, cabin 8206, on the bed | Pickup (a book like the rest since 2026-11-21: the bed is one of the places she reads, E on it) | Deck 7's stern strip |
 | `book_1` | 1 | Deck 11, 216, her husband (*Atomic Habits*, since 2026-11-23, the user: "switch the book to the Atomic Habits one"; from his fist, his `give` clip) | His thanks for a perfect cone | Los Lobos' piñata |
 | `book_7` | 7 | Deck 10, 235, the balcony guest | His thanks for his door | The telescope on the funnel |
-| `book_8` | 8 | Deck 12, 129, the old lady's sunbed, after the horn | Pickup | The lighting bridge over the stage |
+| `book_8` | 8 | Deck 12, 128.5, from the old lady's hand for her mojito; on her lounger after the horn if she never had one | E at her; pickup | The lighting bridge over the stage |
 | `book_9` | 8 | Deck 12, 166, the engineer at the technical door | He hands it over with his thanks for the coffee (since 2026-11-27; he lent it on the funnel's top after the horn) | The chapel's moment |
 | `book_10` | 9 | Deck 10, 38, the bridge's chart table | Pickup | The odd book on the library's top shelf |
 | `book_11` | 11 | Deck 7, the boat walkway's aft end, past the drill, on the lid of a life-jacket box (`prop_lifejacket_box`, 2026-11-21) | Pickup | (no hint: every page its book's opening since 2026-11-21) |
@@ -111,7 +111,7 @@ having no end: one for each towel animal at `towelcart_10`, 2026-12-13, `save.gi
 | 7 | 160 | `tan_7_jackpot` | The jackpot machine (`sec_jackpot`): out of its tray onto the carpet ahead of her (2026-12-06) | 3 |
 | 7 | 182.7 | `tan_7_tradewinds` | A gift basket in Tradewinds (moved with the basket for row 31, 2026-12-06) | 1 |
 | 8 | 41.4 | `tan_8_8206` | On cabin 8206's desk, right of the phone (the welcome basket: prop B, §7d); still there on the day after if not picked up (the user, 2026-11-22) | 2 |
-| 8 | 246 | `tan_8_aft` | A room-service tray on its stand, deck 8 aft | 1 |
+| 8 | 246 | `tan_8_aft` | A room-service tray on its stand, deck 8 aft, side by side (two since 2026-12-14: one was the old lady's) | 2 |
 | 8 (out) | 100 | `tan_8_balc_fwd` | A balcony table | 1 |
 | 8 (out) | 245 | `tan_8_balc_aft` | A balcony table | 1 |
 | 9 | 150 | `tan_9_balcabin` | The balcony cabin's basket | 1 |
@@ -126,7 +126,7 @@ having no end: one for each towel animal at `towelcart_10`, 2026-12-13, `save.gi
 | 11 | 187.2 | `tan_11_fruit` | The green fruit bowl on the Garden Café's patio table, past the queue (2026-11-25) | 2 |
 | 11 | 232.38 | `tan_11_crates` | Behind stacked crates between the Garden Café's two palms, aft of her husband's table, breakable (at 209, then 217.9 by the build, they stood on the cone's way to him: moved 2026-11-23, the user; two of the galley's crate since 2026-12-06, moved forward one crate width from 232.8: broken, its two hop out and are hers after a moment, `src/world/crate.js`) | 2 |
 | 12 | 54 | `tan_12_spinnaker` | The Spinnaker's bar | 2 |
-| 12 | 128 | `tan_12_lady` | The old lady's thanks for her cocktail | 2 |
+| 7 | 51.8 | `tan_7_ballpit2` | In the ball pit, 0.6 m from its first one (the old lady's other one, the user, 2026-12-14) | 1 |
 | 12 | 72.6 | `tan_12_restroom` | The restrooms' counter by the Chapel, right of the tap (was `tan_12_cagneys`, balanced on Cagney's trolley; moved 2026-11-24, the user) | 1 |
 | 12 | 211 | `tan_12_pinata` | Los Lobos' piñata, broken by the lunge | 2 |
 | The funnel | 186 | `tan_funnel` | The engineer's lunch box | 1 |
@@ -871,7 +871,7 @@ lobby doors on 9 and 10 are the gold ones).
 | 133 | `sec_hottub` | The hot tub (22 px aft of where it first stood); the kid in it until `bb_5`, his cap over its near rim | `quirk(E)`: its water bubbling all the while (2026-12-05); she climbs its steps, sits on the rim, lowers herself in and soaks, her head back, steam rising; on a key, out and down the steps facing forward | Her clips `in`, `soak`, `out` (built 2026-12-05) |
 | 136-160 | `npc_kid` | The kid with the water pistol | `patrol(136, 160, 1.0, squirt)`: squirts when she is within 4 m in front, every 2.5 s, the jet 3 m: "Splashed" (the wet gag, 16's, since 2026-11-19, whatever she carries); a jump clears him; the dash: he runs to 160 and hides 10 s; with a cone in her hand he waits, bubble (a soft serve); a stub: he takes it, frowns, resumes in 3 s; perfect: he eats, ally for good: `patrol(135, 160)` squirting gulls | Walk, squirt, run, eat |
 | 142 | `riv_loungers` | The rival on his knees looking under a lounger; the kid squirts him now and then | `glimpse(region 6)`, a loop | |
-| 145 | `src_cocktail` + `tan_11_topsiders` | Topsiders' bar: the mojito for the old lady (`source(cocktail)` once her errand is open), the barman (`amb_barman_top`), a tangerine | | |
+| 155.4 | `src_cocktail` + `tan_11_topsiders` | Topsiders' bar: the old lady's mojito (from region 8 until the horn; one: off the bar while she has it, back if spilled, none once given), the barman (`amb_barman_top`), a tangerine | | |
 | 149 | `sign_wet_11` | The wet-floor sign, muted, by the showers | | Built style |
 | 150-153 | `haz_wet` | The wet patch, under a pool shower that runs (2026-11-19: its tray brims over, a puddle on the floor's face, splashes off her feet) | On it she slides at her speed until the patch ends: into the pool at 140 if she came from aft (a splash, fine) or into the deck chair; the socks: no slide; a jump clears it | Drawn |
 | 155 | `haz_deckchair` | The deck chair at the patch's aft edge, its front legs in the puddle | It stands still (2026-11-19; it slid at her before, with no cause the user could see): sliding into it from forward she goes over it face first and sleds on it (7a): "Bumped"; from aft she slides away from it | A chair |
@@ -946,7 +946,7 @@ the 11-12 flight (the painter, "WET PAINT").
 |---|---|---|---|---|
 | 111.25 | `keep_tshirt` | His navy t-shirt (13), folded on the first of two loungers (`sunlounger-long`, 111.0 and 112.8, the user's: longer, no armrests) | `pickup` after the table scene (`flag:table`); E; its close-up | |
 | 119-140 | the walk | ↓ drops her through into the pool below (built) | | |
-| 126-131 | `npc_oldlady` | The old lady on her sunbed across the walk, bags and towels, a book in her hands | `static`; glares within 4 m; a full block (jump the sunbed from the rail side, or ↓ into the pool); bubble (a cocktail glass) within 3 m; E with the mojito: she dozes (`tan_12_lady` from her bag), still a block; in the horn's scene (`scn_horn`), as Bumbot leaps her sunbed, she is up and hurries off forward with her book: `item_parasol` at 130, `book_8` at 129; her canvas bag, her handbag, her towel over the bed's foot and her duffel stay (generated, 2026-11-27) | Sit, read, glare, doze, bolt |
+| 126.8-130.2 | `npc_oldlady` | **Made again, the user, 2026-12-14** (`src/world/oldlady.js`): the old lady lying on the ship's standard lounger with her book; her parasol past its foot, her bags at either end | An invisible wall round the lounger, to the sky, until `flag:horn`; glares within 4 m; bubble (a mojito) within 3.4 m; E with the mojito, from either side: she drinks it, `book_8` from her hand, asleep (`flag:lady`), the wall as before; a thrown tangerine bounces off her; in the horn's scene up and away forward, barefoot: `item_parasol` at 129.45, her bags stay, `book_8` lying on the lounger if not given | Her own sheet (`tools/build_oldlady.py`) |
 | 138 | `riv_sundeck` | The rival searching under the loungers | `glimpse(region 8)` until the horn's scene; as Bumbot shoots under him he is off his knees into the air, `item_card_off` out of his pocket to 134; then after him, over the sunbed | |
 | 140 | `amb_sunbathers` | Two on loungers | | |
 
