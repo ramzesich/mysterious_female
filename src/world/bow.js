@@ -271,13 +271,13 @@ export class Fog extends Steam {
 
 // The ball pit across Entourage (population: `haz_ballpit`): a padded box of coloured balls,
 // waist deep. Over its end wall with a hop, and she wades through it at half her speed, the balls
-// in front of her to the waist, popping up round her. No fright. One ball in it is a tangerine.
+// in front of her to the waist, popping up round her. No fright. Two balls in it are tangerines.
 export class BallPit {
     constructor(world, def) {
         const s = world.scene, D = s.DEPTH;
         this.world = world;
         this.scene = s;
-        this.def = def;             // { x0, x1, y, tangerine: its id, tanX }
+        this.def = def;             // { x0, x1, y, tangerines: [{ id, x }] }
         const { x0, x1, y } = def, w = x1 - x0;
         const ball = (g, x, yy, i) => {
             g.fillStyle(0x2e222f, 1).fillCircle(x, yy, 4);
@@ -320,13 +320,16 @@ export class BallPit {
             }
         }).setDepth(D.player + 0.04);
         s.withFoot(front);          // (to her floor's own row: her feet hidden whole)
-        // The one that is not a ball: orange, a leaf on it, a glint now and then.
-        this.odd = s.add.graphics().setDepth(D.player + 0.045);
-        this.odd.fillStyle(0x2e222f, 1).fillCircle(def.tanX, y - 29, 4);
-        this.odd.fillStyle(0xf79617, 1).fillCircle(def.tanX, y - 29, 3);
-        this.odd.fillStyle(0x1ebc73, 1).fillRect(def.tanX, y - 34, 2, 2);
-        this.odd.fillStyle(0xffffff, 1).fillRect(def.tanX - 2, y - 31, 1, 1);
-        world.add([back, front, this.odd]);
+        // The ones that are no balls: orange, a leaf on them, a glint now and then.
+        this.odd = def.tangerines.map(({ id, x }) => {
+            const g = s.add.graphics().setDepth(D.player + 0.045);
+            g.fillStyle(0x2e222f, 1).fillCircle(x, y - 29, 4);
+            g.fillStyle(0xf79617, 1).fillCircle(x, y - 29, 3);
+            g.fillStyle(0x1ebc73, 1).fillRect(x, y - 34, 2, 2);
+            g.fillStyle(0xffffff, 1).fillRect(x - 2, y - 31, 1, 1);
+            return { id, x, g };
+        });
+        world.add([back, front, ...this.odd.map(o => o.g)]);
         // Its end walls: a hop takes her over one.
         for (const ex of [x0 + 4, x1 - 4]) {
             const zone = s.add.zone(ex, y, 8, 24).setOrigin(0.5, 1);
@@ -334,13 +337,13 @@ export class BallPit {
             world.solids.push({ id: `${def.id}_wall`, x: ex, y, route: 'inside', items: [], zone });
         }
         world.things.push({ id: def.id, x: (x0 + x1) / 2, y, route: 'inside', items: [back, front] });
-        s.behindShell(this.odd, def.tanX, y);       // (behind the ship's side from outside, as the pit's front is)
+        for (const o of this.odd) s.behindShell(o.g, o.x, y);       // (behind the ship's side from outside, as the pit's front is)
         this.popAt = 0;
     }
 
     update(dt, time) {
         const s = this.scene, d = this.def, p = s.player;
-        this.odd.setVisible(!s.save.collected.includes(d.tangerine));
+        for (const o of this.odd) o.g.setVisible(!s.save.collected.includes(o.id));
         const inside = s.route === 'inside' && Math.abs(p.y - d.y) < 30 && p.x > d.x0 + 8 && p.x < d.x1 - 8;
         if (inside !== this.inside) {
             this.inside = inside;

@@ -3,3 +3,6 @@ __pycache__/
 
 # NCL reference material: copyrighted, kept locally only (GAME_DESIGN.md §5.3)
 reference/
+
+# (The deck 11 scripts' working pictures: docs/part-11-round-3/deck11/ck_walk.py.)
+docs/part-11-round-3/deck11/cocktail/

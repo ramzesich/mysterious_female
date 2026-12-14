@@ -220,7 +220,7 @@ for f in T["balls"]:
     x = metres(f["x"])
     add(deck_of(f["y"]), f["id"], "H", "ball", "the court's ball", (min(x, x + f["dir"] * f["reach"] / 48), max(x, x + f["dir"] * f["reach"] / 48)), 0.5)
 x = metres(T["lady"]["x"])
-add(12, "lady_sunbed", "S", "solid", "the old lady's sunbed", (x - T["lady"]["half"] / 48, x + T["lady"]["half"] / 48), e={"until": "flag:horn"})
+add(12, "lady_sunbed", "S", "solid", "the old lady on her lounger (a wall until the horn)", (x - T["lady"]["half"] / 48, x + T["lady"]["half"] / 48), e={"until": "flag:horn"})
 s = B["steam"]
 add(deck_of(s["y"]), s["id"], "H", "puff", "the sauna's steam", (metres(s["x0"]), metres(s["x1"])), 1.0)
 add(deck_of(B["siege"]["y"]), "haz_siege", "H", "siege", "the pillow siege", (metres(B["siege"]["x"]) - 1.5, metres(B["siege"]["x"]) + 1.5), e={"until": "flag:catch"})

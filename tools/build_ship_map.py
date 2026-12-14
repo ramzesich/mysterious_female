@@ -1248,7 +1248,7 @@ def build_objects():
     add(point("manager6", "place", exact_x(248.5 - 34 / 48), floor_y(6)))     # (by the stage manager, past the lamp and the trap door)
     # Region 8's: the aft terrace she climbs to, the sun deck by the old lady, the technical ladder's
     # foot, the funnel's top.
-    for name, m in (("terrace", 217), ("sundeck", 123), ("technical", 164.6), ("teppanyaki", 183)):
+    for name, m in (("terrace", 217), ("sundeck", 133), ("technical", 164.6), ("teppanyaki", 183)):
         add(point(name, "place", exact_x(m), floor_y(12)))
     # Region 9's: by the wedding cake in Cagney's, in Splash Academy, at the captain's door.
     add(point("cagneys", "place", exact_x(168.9), floor_y(12)))

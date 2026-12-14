@@ -1,5 +1,5 @@
 // Region 8, "Top deck + funnel" (GAME_DESIGN.md §6.1.3, docs/population.md deck 12, the roof, the
-// funnel and §6.8): deck 12's own things (the old lady's sunbed across the sun deck's walk, the
+// funnel and §6.8): deck 12's own things (the old lady's are src/world/oldlady.js, the
 // basketballs out of the sports court, Teppanyaki's flares, the gulls on the bow), the funnel's
 // (gusts and circling gulls on its stairway, the horn, the telescope), and the region's part of
 // the story, mixed into the Story: the old lady's mojito, the engineer's coffee, the horn and what
@@ -13,6 +13,7 @@ import { rumble, rumbleNow } from '../rumble.js';
 import { t } from '../lang.js';
 import { writeSave } from '../save.js';
 import { Gusts, PerchGull, windsock } from './outside.js';
+import { OldLady } from './oldlady.js';
 
 const M = 48;
 const HALF = PLAYER.height / 2;
@@ -25,9 +26,6 @@ const near = (s, x, y, dx = 900, dy = 320) => Math.abs(s.player.x - x) < dx && M
 const onDeck = (s, y) => s.player.y <= y + 4 && s.player.y > y - 140;
 const onFloor = body => body.blocked.down || body.touching.down;
 
-// The old lady on her sunbed across the walk (population: `npc_oldlady`): a block too wide and too
-// high for a tray's hop; a jump clears it (landing on it she slides on over: nobody stands on the
-// old lady). She glares at whoever comes near, and dozes once she has had her mojito.
 // The sushi chef's trade (§4 2.1, thing 7, the user's, 2026-11-20): a tangerine for Bumbot's tin of sardines (his
 // flamingo since 2026-12-02, `sardine-tin` and `tin` by name).
 // Measured in his built frames (px ahead of his middle, px up from his feet, facing east): his palm's top in
@@ -43,89 +41,6 @@ const SUSHI = {
     // (above the glass case: the case itself is not him).
     hitX: 22, top: 70, low: 38,
 };
-
-export class OldLady {
-    constructor(world, def) {
-        const s = world.scene, D = s.DEPTH;
-        this.world = world;
-        this.scene = s;
-        this.def = def;
-        // The sunbed stays when she has gone, and her bags and her towel with it: she leaves everything (the horn's scene
-        // remade, 2026-11-27: they slid along the floor beside her).
-        const bed = s.add.image(def.x, def.y, 'sunbed').setOrigin(0.5, 1).setDepth(D.props + 0.03);
-        // (Generated, the user's choice of three sets, 2026-11-27: her canvas bag with the flower at the bed's head, her
-        // burgundy handbag beyond it (her two tangerines lie between them), her striped towel hung over the bed's foot,
-        // her teal duffel clear of her parasol's foot. tools/build_horn.py. They were a wicker basket, a green duffel
-        // and a code-drawn towel.)
-        const bag = s.add.image(def.x - 40, def.y, 'lady-bag').setOrigin(0.5, 1).setDepth(D.props + 0.06);
-        const handbag = s.add.image(def.x - 79, def.y, 'lady-handbag').setOrigin(0.5, 1).setDepth(D.props + 0.06);
-        const duffel = s.add.image(def.x + 58, def.y, 'lady-duffel').setOrigin(0.5, 1).setDepth(D.props + 0.02);
-        const towel = s.add.image(def.x + 25, def.y - 1, 'lady-towel').setOrigin(0.5, 1).setDepth(D.props + 0.04);
-        world.add([bed, bag, handbag, duffel, towel]);
-        const zone = s.add.zone(def.x, def.y, def.half * 2, def.tall).setOrigin(0.5, 1);
-        s.physics.add.existing(zone, true);
-        world.things.push({ id: 'prop_sunbed', x: def.x, y: def.y, route: 'inside', items: [bed, bag, handbag, duffel, towel] });
-        const block = { id: 'blk_oldlady', x: def.x, y: def.y, route: 'inside', items: [], zone, until: 'flag:horn' };
-        world.things.push(block);
-        world.solids.push(block);
-        this.zone = zone;
-        this.glaring = false;
-        this.zAt = 0;
-    }
-
-    get lady() { return this.world.people.byId.npc_oldlady; }
-
-    update(dt, time) {
-        const s = this.scene, p = s.player, d = this.def, L = this.lady, people = this.world.people;
-        if (!L?.on || !near(s, d.x, d.y)) return;
-        if (L.state === 'acting' && !this.glaring) return;          // in a scene of her own
-        const close = s.route === 'inside' && Math.abs(p.y - d.y) < 60 && Math.abs(p.x - d.x) < 4 * M;
-        if (this.world.progress.has('lady')) {
-            if (L.idle !== 'dozing' || L.still) {
-                L.idle = 'dozing';
-                L.still = '';
-                this.glaring = false;
-                people.idle(L);
-            }
-            if (time > this.zAt) {
-                this.zAt = time + 1500;
-                if (this.snored = !this.snored) sfx.at(L.x, d.y).snore();       // (every other "z")
-                const z = s.add.text(L.x + 8, d.y - 58, 'z', { fontFamily: 'Verdana, sans-serif', fontSize: '8px', fontStyle: 'bold', color: '#4d65b4', resolution: 4 })
-                    .setOrigin(0.5).setDepth(s.DEPTH.fx);
-                this.world.add([z]);
-                s.tweens.add({ targets: z, x: z.x + 10, y: z.y - 18, alpha: 0, scale: 1.6, duration: 1400, onComplete: () => z.destroy() });
-            }
-        } else if (close && !this.glaring) {
-            this.glare();
-        } else if (!close && this.glaring && L.state !== 'acting') {
-            this.glaring = false;
-            L.still = '';
-            people.idle(L);
-        }
-        // Landing on her: on over, the way she was going.
-        const body = p.body;
-        if (s.mode === 'play' && s.route === 'inside' && this.zone.body.enable && onFloor(body)
-            && Math.abs(p.x - d.x) < d.half + PLAYER.bodyWidth / 2 && Math.abs(body.bottom - (d.y - d.tall)) < 3) {
-            this.way ??= Math.abs(body.velocity.x) > 20 ? Math.sign(body.velocity.x) : p.flipX ? -1 : 1;
-            body.velocity.x = this.way * 170;
-            if (!this.world.progress.has('lady') && time > (this.hmphAt ?? 0)) {
-                this.hmphAt = time + 1600;
-                sfx.creak();
-                this.glare();
-            }
-        } else {
-            this.way = null;
-        }
-    }
-
-    glare() {
-        const L = this.lady;
-        this.glaring = true;
-        L.still = 'glare';
-        this.world.people.play(L, 'glare');
-        sfx.at(L.x, L.y).grumble();
-    }
-}
 
 // Basketballs on the sports court (population: `haz_balls`), each hoop's own player shooting at it (the user,
 // 2026-11-19: "place two different basketball players on either side ... and make them throw the balls through their
@@ -913,17 +828,6 @@ export const topdeck = {
             g.generateTexture(key, w, h);
             g.destroy();
         };
-        // A sunbed seen from the side: white frame, a striped mattress, its head end up (forward).
-        make('sunbed', 62, 27, g => {
-            const ink = 0x2e222f;
-            g.fillStyle(ink, 1).fillRect(8, 12, 54, 7).fillRect(12, 18, 3, 9).fillRect(52, 18, 3, 9);
-            g.fillStyle(ink, 1).fillPoints([{ x: 0, y: 2 }, { x: 5, y: 0 }, { x: 15, y: 12 }, { x: 15, y: 19 }, { x: 8, y: 19 }], true);
-            g.fillStyle(0xf4f4f4, 1).fillRect(9, 16, 52, 2).fillRect(13, 18, 1, 8).fillRect(53, 18, 1, 8);
-            g.fillStyle(0x4d9be6, 1).fillRect(12, 13, 49, 3);
-            for (let x = 16; x < 60; x += 8) g.fillStyle(0xffffff, 1).fillRect(x, 13, 4, 3);
-            g.fillStyle(0x4d9be6, 1).fillPoints([{ x: 2, y: 3 }, { x: 5, y: 2 }, { x: 13, y: 12 }, { x: 13, y: 16 }, { x: 10, y: 16 }], true);
-            g.fillStyle(0xffffff, 1).fillPoints([{ x: 5, y: 6 }, { x: 7, y: 5 }, { x: 10, y: 9 }, { x: 8, y: 10 }], true);
-        });
         // (The windsock drawn here until 2026-11-27 is generated now: `windsock()` in src/world/outside.js.)
         this.world.icon('cocktail');
     },
@@ -957,55 +861,16 @@ export const topdeck = {
         const s = this.scene, w = this.world, her = s.player, T = this.T;
         if (!T) return;
         if (this.pulling) this.cordInFist();
-        const L = T.lady;
     },
 
-    // E at the old lady (population: `npc_oldlady`): her mojito from Topsiders' bar. She drinks it
-    // and dozes off; her thanks roll out of her bag: two tangerines.
+    // E at the old lady (population: `npc_oldlady`): her wish shown again, or her mojito from Topsiders' bar, for her book
+    // (`OldLady.mojito`, src/world/oldlady.js).
     oldLadyDrink() {
-        const L = this.near('npc_oldlady', this.T.lady.half + 34), w = this.world, s = this.scene;
-        if (!L || this.P.has('lady')) return false;
-        if (w.carry?.kind !== 'cocktail') {
-            if (w.carry) return false;
-            w.nudge(L);
-            return true;
-        }
-        L.state = 'acting';
-        this.oldLady.glaring = false;
-        w.cut(async () => {
-            const her = s.player;
-            her.setFlipX(L.x < her.x);
-            await w.wait(200);
-            w.carryBox.give();
-            const glass = s.add.image(her.x + (her.flipX ? -12 : 12), her.y - 34, 'shipart', 'umbrella-cocktail').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.05);
-            w.add([glass]);
-            sfx.give();
-            await w.tween({ targets: glass, x: L.x + 13, y: L.y - 34, duration: 380, ease: 'Sine.easeInOut' });
-            // A long sip, and another; a sigh.
-            L.still = '';
-            L.idle = 'read';
-            this.people.idle(L);
-            L.state = 'acting';
-            for (let i = 0; i < 2; i++) {
-                await w.tween({ targets: glass, y: L.y - 43, angle: -28, duration: 260 });
-                sfx.at(L.x, L.y).sip();
-                await w.wait(420);
-                await w.tween({ targets: glass, y: L.y - 34, angle: 0, duration: 220 });
-                await w.wait(240);
-            }
-            const heart = s.add.text(L.x + 4, L.y - 62, '♥', { fontFamily: 'Verdana, sans-serif', fontSize: '9px', color: '#e83b3b', resolution: 4 }).setOrigin(0.5).setDepth(s.DEPTH.fx);
-            w.add([heart]);
-            sfx.at(L.x, L.y).aah();
-            s.tweens.add({ targets: heart, y: heart.y - 16, alpha: 0, duration: 1000, onComplete: () => heart.destroy() });
-            await w.tween({ targets: glass, x: L.x + 30, y: L.y - 23, duration: 300 });
-            sfx.at(glass.x, glass.y).clink();
-            this.ladyGlass = glass;
-            L.state = 'idle';
-            sfx.done();
-            // (Her bag has tipped: what was in it.)
-            w.sparkle(this.T.lady.x - 39, L.y - 10);
-            this.P.setFlag('lady');
-        });
+        const L = this.near('npc_oldlady', this.T.lady.half + 34), w = this.world;
+        if (!L || this.P.has('lady') || this.oldLady.busy) return false;
+        if (w.carry?.kind === 'cocktail') return this.oldLady.mojito();
+        if (w.carry) return false;
+        w.nudge(L);
         return true;
     },
 

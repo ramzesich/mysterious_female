@@ -3581,6 +3581,44 @@ Next: (7), the officer's round, 54 to 70 m.
 - **Found while gathering:** L5 and L6, the lamps at the bow stretches of decks 7 and 9, are not built; L6 was left out when deck
   9's items were gathered. Told to the user, theirs to say.
 
+### 1b, the cocktail (2026-12-14): walked, the user's decisions
+
+Walked with real keys as it was (`docs/part-11-round-3/deck11/ck_walk.py`, `ck-errand.png`, `ck-faults.png`): it works from end to end; the
+pools spill it, so the way back is aft, the aft stairs or lift, Teppanyaki's flames, Cagney's, the court: 110 m, 45 s. Found: (1) the wish is a tall
+green mojito, the drink a 5 x 8 px orange cocktail; (2) it stands 4 px over the bar's counter; (3) the barman's head is behind the
+awning; (4) nobody holds the glass while she drinks, the tray is simply gone; (5) it is left in the air by the parasol; (6) her two
+tangerines only appear; (7) after the horn the bar still gives the drink, with no one to bring it to.
+
+- **The user:** asked what it is for (little: two tangerines, the coffee's walk again); to its removal: "No. Let's do it, but let her
+  give us her book instead. And when we pull the horn on the funnel, the lady leaves two tangerines on her bed."
+- **Her book is 8, "Niebieskie nitki"** (it lay on the bed after the horn). No mojito before the horn: **the book is left on the bed too**,
+  beside the tangerines, so that it cannot be missed (the user's choice of three).
+
+- **Her scene, approved as a rough** (`ck-rough.png`): the glass in her hand, the book in her lap, two sips, the book held out, she dozes; **no glass
+  afterwards** (the user: it would stand on the railing): back on Bumbusik's tray. In the horn's scene she runs empty-handed.
+- **The old lady is made again from scratch** (the user: "Same lady, but generated from scratch, in a proper reading position, fitting her
+  lounger. The lounger also has to be a standard ship lounger, like in other places": `sunlounger-long`), with all her clips. (Four edits of the old
+  one, 20 generations, dropped.)
+- **Impassable until the horn** (the user would like it; checked 2026-12-14: `ck_solid.py`, `ck_solid_walk.py`): nothing breaks. `golden` and ten more
+  scenarios pass with her solid, only `region8`'s two checks of the jump fail; no load passes her before the horn (the mojito and the coffee end aft of
+  her, the cake comes after); her far side is reached by the second pool and the midship stairs, and left by the same or by the down key. The mojito
+  does not move her: only the horn does (the user: "Ok"). The gusts' timed jump goes (the user: "That's fine"); row 55's line to be corrected.
+  How she looks impassable: 11O her parasol snapped open, 11P towels on a line, 11Q her luggage (`ck-block-rough.png`): "None of those make sense,
+  sorry. Let's just place an invisible wall there at the foot of the lounger. We cannot jump over, dash through, or pass in any other way."
+  So an invisible wall, until the horn. Next choice 11R.
+
+- **BUILT and APPROVED (2026-12-14):** the old lady 11S, reading 11W, all her clips (`src/world/oldlady.js`, `tools/build_oldlady.py`, the sources
+  `assets/source/people/oldlady2-raw/`, its README); the wall from the lounger's length to the sky, off for the mojito alone; her book (8) from her hand;
+  a thrown tangerine bounces off her ("if it would roll past we wouldn't be able to collect it"), a lob that would go over her comes down on her. In the
+  horn's scene she is up out of her sleep (her hat in the air) or off her book, and away barefoot; Bumbot's leap and the officer's hurdle longer, over the
+  standard lounger. **Her two tangerines moved** (left on the lounger "it looks like she's a bird nesting them like eggs"): one into the ball pit (deck
+  7, `tan_7_ballpit2`), one to deck 8's aft room-service table (`tan_8_aft`, two now, the user's pick of four places). `region8.lady` (new), `region8`,
+  `region8.horn`, `region9` and 49 scenarios in all pass, `sound` too. 102 generations.
+- **The user's corrections from playing it (2026-12-14):** the mojito leaves the bar while she has it, is back if she spills it, none once given (done);
+  the small sunbather at 138.8 m removed (done); the bar taller, so that the barman's head shows (by rule, rows said over in its posts: 11X +20 px,
+  11Y +24 px, shown); a generated tray (11Z to 11AC, shown); the stretch forward of her is to be reached only after the horn (open: the midship
+  stairs' paint and the midship lift's deck 12 open at region 8 now). Next choice 11AD.
+
 ## Deck 10 (the Refinement session)
 
 **Begun 2026-12-12**, by the decks-in-turn rule above (the user: "Let's start working on deck 10. Collect everything that

@@ -206,7 +206,8 @@ TANGERINES = {
     # programme: at 104 and 33 px they hung 7 px low in front of its edge, one over the phone; the user, 2026-11-22.)
     "tan_8_8206": ("cabin", 118, 2, 40, None),
     "tan_8_fwd": (8, 23.4, 1, "table", None),
-    "tan_8_aft": (8, 246, 1, "table", None),
+    # (Two since 2026-12-14: one of the old lady's, the user: left on her lounger they looked "like she's a bird nesting them like eggs".)
+    "tan_8_aft": (8, 246, 2, "table", None),
     "tan_8_balc_fwd": (8, 100, 1, "out", None),
     "tan_8_balc_aft": (8, 245, 1, "out", None),
     "tan_5_pantry": ("pantry", 190, 1, 23, None),      # (1 px up: the user, 2026-11-25)
@@ -238,7 +239,6 @@ TANGERINES = {
     # (On the bar: 54 m is the grand piano.)
     # (The pair along the counter to its aft end, off the barman's chest: plan-the-rest §7d.)
     "tan_12_spinnaker": (12, 56.1458, 2, 32, None),
-    "tan_12_lady": (12, 127.25, 2, 0, "lady"),
     # (Cagney's, balanced on its steel trolley's dome (plan-the-rest §7d, 7), moved to the restrooms' counter by the
     # Chapel, right of the tap: the user, 2026-11-24, "Place a tangerine here. Move some other tangerine here".)
     "tan_12_restroom": ("restroom", 44, 1, 33, None),
@@ -248,6 +248,7 @@ TANGERINES = {
     # pit's balls (src/world/bow.js shows it as the one orange ball with a leaf).
     "tan_7_splash": (7, 29.0, 1, 16, None),   # (P6, §7f: behind the pillow fort, on its own kids' table; at 41.2 m until 2026-11-26)
     "tan_7_ballpit": (7, 52.4, 1, 0, None),
+    "tan_7_ballpit2": (7, 51.8, 1, 0, None),      # (the old lady's other one, the user, 2026-12-14: "into the ball pit, near the tangerine that's already there")
 }
 # A tangerine moved on what it rests on, the piece left where it stands: id: (px aft, px down).
 # (Deck 9's two balconies: into the round table's top, the user, 2026-12-12.)
@@ -274,7 +275,8 @@ SEATS = {
     # (P5, §7f: from the corridor at 49.3 m to the forward terrace, in a green bowl on a patio table by its door.)
     # (2 px forward and 1 down, the bowl drawn in front of its table: the user, 2026-12-11.)
     "tan_8_fwd": ("fruit-bowl-green", 23.4, 0, 23, True, dict(over=True)),
-    "tan_8_aft": ("roomtray-dome", 246, 14, 0, True),
+    # (Its two side by side at the free end, the aft one over the other: the user's pick of four, 2026-12-14; `spots`, its own.)
+    "tan_8_aft": ("roomtray-dome", 246, 14, 0, True, {"spots": [(1, 19), (9, 19)]}),
     "tan_9_luggage": ("roomtray-cup", 185.6, 0, 0, True),      # (behind the luggage until that went, 2026-12-13)
     "tan_10_mid": ("roomtray-dome", 182, 0, 0, True),
     # The green bowl: on the spa's reception desk (its top 26 px up), on the Topsiders bar's counter between its
@@ -302,7 +304,7 @@ ITEMS = {
     # "it is better to be able pick up the pills from the start"; the plan had it there once the stage manager had asked),
     # until he has his pills (from here or from his shelf): a pocket thing, so that it goes up the ladder, shown on the HUD.
     "item_strip": ("medical", 36, "item:strip", None, 37, "thing:pills-strip", {"until": "flag:pills"}),
-    "item_parasol": (12, 129.12, "verb:parasol", "horn", 0, "thing:parasol-closed"),
+    "item_parasol": (12, 129.12 + 16 / 48, "verb:parasol", "horn", 0, "thing:parasol-closed"),
     # (Book 6, Harry Potter and the Philosopher's Stone, since 2026-11-23: her husband gives her book 1, Atomic Habits,
     # at his table, the user's swap. In the shore excursions' brochure stand at 134 m, in the bottom row's middle pocket,
     # its foot behind the pocket's lip (the stand's lowest five rows drawn again in front of it): the user, 2026-11-23,
@@ -311,7 +313,9 @@ ITEMS = {
     "book_2": ("lifeboat", 46, "book:2", None, 17),      # (on the bench left of the ladder, where a vest hung, midway between the flare box and the water can: the user, 2026-11-21)
     "book_3": ("dressing", 118, "book:3", None, 31),
     "book_5": ("cabin", 186, "book:5", None, 32),
-    "book_8": (12, 128.2 + 2 / 48, "book:8", "horn", 13),     # (2 px aft: the user, 2026-11-28)
+    # (Hers for her mojito since 2026-12-14, from the old lady's hand; left lying on the lounger as she runs if she never had one, so that
+    # it cannot be missed: the user. `OLDLADY.lies` in src/config.js is the same place.)
+    "book_8": (12, 128.5 + 7 / 48, "book:8", "flag:horn&!flag:lady", 14, "@oldlady-book-lying"),
     "book_10": (10, 37.5, "book:10", None, 33),       # on the chart table (1 px lower: the user, 2026-11-28)
     # (§4 2.1, 17: on the life-jacket box's lid at the boat walkway's aft end, its foot 2 px into the lid: the user.)
     "book_11": ("walkway", 230 + 2 / 48, "book:11", None, 30),
@@ -722,7 +726,9 @@ PEOPLE = {
     # gave way to the sofa: the user, 2026-11-21.)
     "amb_champs_b": dict(at=(12, 94.7917), who="champs_b", pose="back", layer="back", dy=-2),
     "amb_champs_c": dict(at=(12, 93.5833), who="champs_c", face=-1, idle="cheer", layer="back", dy=-2),
-    "npc_oldlady": dict(at=(12, 128.5), who="oldlady", face=1, idle="read", until="flag:horn", dy=11,
+    # (Made again from scratch, the user, 2026-12-14: what is seen of her is src/world/oldlady.js's own sheet, this her place, her wish,
+    # over her head at the lounger's head end, and what is asked of her.)
+    "npc_oldlady": dict(at=(12, 128.5), who="oldlady", face=1, idle="read", until="flag:horn", dy=-6, bubble_dx=-26,
                         bubble=("cocktail", "!flag:lady", None, 3.4)),
     "riv_sundeck": dict(at=(12, 134.75), who="rival", face=1, idle="peek", until="flag:horn"),
     "amb_shuffle_a": dict(at=(12, 156.05), who="shuffle_a", face=1, idle="push", layer="back"),
@@ -892,8 +898,8 @@ PROPS = {
     # Region 8. Two more sunbathers on the sun deck's loungers (the security officer looks under
     # them); the old lady's parasol leaning on her sunbed while she is there (hers to take after).
     "amb_sun_12a": (12, 136.7, "thing:sunbather-3", 0, dict(back=True)),
-    "amb_sun_12b": (12, 138.8, "thing:sunbather-4", 0, dict(back=True, flip=True)),
-    "prop_lady_parasol": (12, 129.12, "thing:parasol-closed", 0, dict(until="flag:horn")),
+    # (A second, smaller one at 138.8 m until 2026-12-14: the user, "Remove the small sunbather, she looks off".)
+    "prop_lady_parasol": (12, 129.12 + 16 / 48, "thing:parasol-closed", 0, dict(until="flag:horn")),
     # Region 9. The cake's table in Cagney's; the guests in two of the Spinnaker's armchairs (each
     # drawn in an armchair of its own, in a built one's place); a bench on its balcony; in the spa a
     # guest on the second massage table and a client in the second salon chair; three toddlers at
@@ -1013,7 +1019,8 @@ SOURCES = {
     # (Filled at the station since 2026-12-06, the user: "It has to work when I stand anywhere, covering the coffee
     # machine": `pour`, the station's middle in metres, E anywhere she overlaps it, `reach` px; src/world/coffee.js.)
     "src_coffee": (11, 212.42, "coffee", "region:8", [("coffee-cup", 22)], None, "flag:engineer", {"pour": 212.8, "reach": 31}),
-    "src_cocktail": (11, 155.38, "cocktail", "region:8", [("umbrella-cocktail", 30)], None, "flag:lady"),
+    # (One mojito: off the bar while she has it, there again if she spills it, none once the old lady has had hers: the user, 2026-12-14.)
+    "src_cocktail": (11, 155.38, "cocktail", "region:8&!flag:horn", [("load-mojito", 26)], None, "flag:lady", {"lift": True}),
     # The ice cream mix, on the cold room's shelf: taken once the machine has run empty. (One canister: off the shelf
     # while she carries it, as the lunch's tray, 2026-11-24.)
     # The stage manager's pills (region 3), on the shelf in his cabin on deck 4, carried up to him in her hands since
@@ -1991,9 +1998,10 @@ ROUNDS = {"haz_steward_rounds": (8, [167.6, 171.6, 175.6], "steward_rounds")}   
 
 # --- Region 8's own things (docs/population.md: deck 12 from Champs aft, the roof, the funnel;
 # src/world/topdeck.js) ------------------------------------------------------------------------------
-# The old lady's sunbed across the sun deck's walk (`npc_oldlady`): deck, its middle (m), half its
-# width and its height with her on it (px): too wide and high for a tray's hop, a jump clears it.
-LADY = dict(deck=12, m=128.5, half=30, tall=36, rival=134.75, card=134.0)
+# The old lady's lounger across the sun deck's walk (`npc_oldlady`, src/world/oldlady.js): deck, its middle (m), and the invisible wall
+# round it until the horn (the user, 2026-12-14: "We cannot jump over, dash through, or pass in any other way"): half its width and its
+# height, px. What it shuts and the ways round it, checked: docs/part-11-round-3-log.md, "1b, the cocktail".
+LADY = dict(deck=12, m=128.5, half=48, tall=400, rival=134.75, card=134.0)
 # Basketballs out of the sports court (`haz_balls`): id: (deck, the hoop (m), the way the ball
 # bounces: 1 aft, how far (m), every s, offset s). It comes off the rim (the tell), bounces twice
 # along the walk and rolls back: "Bonked".
@@ -2071,7 +2079,7 @@ BOW = dict(
     wedding=dict(deck=12, planner=83.25, chapel=68.6, look=76.6),
     piano=(12, 53.02), slide=dict(deck=12), captain=(9, 30), nook=dict(deck=6, m=189.4, up=44),
     steam=dict(deck=11, stove=51.7, walls=(47.9, 52.9), half=0.3, every=4.6, on=1.6, tell=0.8),
-    pit=dict(deck=7, a=49.3, b=53.7, tangerine="tan_7_ballpit"),
+    pit=dict(deck=7, a=49.3, b=53.7, tangerines=["tan_7_ballpit", "tan_7_ballpit2"]),
     # Splash Academy's kids (plan-the-rest §7f; the user, 2026-11-27: "1 and 2", tag "between the entrance from the
     # corridor and the fort"): the pillow siege's knight between the play kitchen and the kids' table, its king by the
     # teddy, each facing the castle (`haz_siege`, m; 2.5 and 3.7 m from its towers, so that the lob clears them and their

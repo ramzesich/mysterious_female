@@ -6,10 +6,10 @@ returned (assets/source/horn/tries/, the jobs in its README).
 - **Hers** (`ears`: her hands over her ears, hunched) into `assets/source/her/ears/`, her sources' 96 px canvas.
 - **Bumbot's** (`fright`: off his seat, back arched, tail puffed) into `assets/source/bumbot/remake/clips/fright/`.
 - **The officer's** (`start`: off his knees into the air and down onto his feet; `hurdle`: over the sunbed in his
-  stride) and **the old lady's** (`hurry`: quick short steps, her book in her hand) into one strip of their own,
+  stride) into a strip of their own (the old lady's `hurry` was its third row until 2026-12-14: tools/build_oldlady.py),
   `assets/ship/horn/clips.png` with `clips.json`: cells of 96 x 112, the figure's x at column 48, its floor under the
   bottom row, each figure in the colours of its own built sheet.
-- **The old lady's bags and towel** (the user's choice of three sets, 2026-11-27): `assets/source/horn/bags/`, map
+- **The old lady's bags** (the user's choice of three sets, 2026-11-27; the striped towel over her old bed's foot went with the bed, 2026-12-14): `assets/source/horn/bags/`, map
   objects of 32 px, brought to the game's size by each pixel's commonest colour (`BAGS`: the height each stands), in
   their own colours, into `assets/ship/horn/lady-<name>.png`. The towel's rail, which the generator drew, is cut off.
 """
@@ -29,14 +29,12 @@ STRIP = {
     "start": ("start-s4", list(range(9)), "rival", True),
     # (The generator drew a hurdle under him, apart from him: only his own piece is kept.)
     "hurdle": ("hurdle-s4", list(range(9)), "rival", True),
-    # (8 is 0 again: a loop of eight.)
-    "hurry": ("ladywalk-s5", list(range(8)), "oldlady", False),
 }
 HERS = {"ears": ("ears-s17", list(range(9)))}
 CATS = {"fright": ("fright-s3", list(range(9)))}
-PLANTED = {"hurry"}            # a walk: each frame set on its lowest pixel (the generator's frames drift 1 to 3 px)
+PLANTED = set()                # a walk: each frame set on its lowest pixel (the generator's frames drift 1 to 3 px)
 # her things at the sunbed: name -> (the source, its height in the game)
-BAGS = {"bag": ("bag-floral", 22), "handbag": ("handbag-burgundy", 17), "duffel": ("duffel-teal", 16), "towel": ("towel-draped", 19)}
+BAGS = {"bag": ("bag-floral", 22), "handbag": ("handbag-burgundy", 17), "duffel": ("duffel-teal", 16)}
 LEAST = 10                      # a loose piece smaller than this is a speck (the start's dust strokes)
 
 

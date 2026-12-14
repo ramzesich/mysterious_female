@@ -1,0 +1,13 @@
+A (11R) pro 3564361c-0ad0-4e43-962c-33825f529ccb (maid style 4677d8f1, 64 side, 10 gens)
+B (11S) pro 9a6bdec5-f194-4d47-b9e1-e2880e4febe2 (same, 10): CHOSEN by the user, 2026-12-14
+C (11T) pro b2ecdf2a-d13d-41d6-bd58-2a5875f8553c (same, 10)
+read1 (rough-read) edit_image_pro_flash 4216f757-b4b8-4900-9a66-7424133b5c3f seed 1 (5)
+read2 (rough-read) edit_image_pro_flash 39528cbc-f497-47fc-9133-d5ed89750f41 seed 2 (5)
+read3 (rough-read) edit_image_pro_flash 77262c53-a93c-47df-bba3-46d91589ae1e seed 3 (5)
+read3 = 11W, CHOSEN by the user, 2026-12-14 (stills/read.png: still.py)
+hold1 (rough-hold) 7dad4c00-1e50-47a2-8429-46ca88e5d8a9 seed 1 (5)
+give1 (rough-give) 853d7fb2-670b-4e9f-8ad9-8a2fef033cde seed 1 (5)
+doze1 (rough-bare) 7d679717-f7e8-4742-ace5-f41ec2c77a1b seed 1 (5)
+doze2 (rough-bare) 59199857-36ec-47c0-801a-4b8eb57a843f seed 2 (5)
+clips (pixminimax, 1 generation each): ids in clips.py; used: read-s1, look-s3 (look-s1 the book before her mouth, look-s2 no glasses, look-s4 no glare), take-s1, sip-s1, doze-s1, give-s1, nod-s1, upread-s1 (s2 not used), updoze-s1
+hurry: her character's skeleton-v3 running-8-frames, stride 0.6 (3); pixminimax hurry (1) not used

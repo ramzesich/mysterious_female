@@ -24,7 +24,8 @@ export const LOADS = {
     coffee: { thing: 'coffee-saucer', bare: true, ms: 50000, hot: true, spout: [0, 8] },
     'coffee-short': { thing: 'coffee-saucer', bare: true, ms: 50000, hot: true, spout: [0, 8] },
     'coffee-pour': { thing: 'coffee-saucer', bare: true },
-    cocktail: { frame: 'umbrella-cocktail' },
+    // (The old lady's mojito, the green one of her wish: the user, 2026-12-14; tools/build_oldlady.py.)
+    cocktail: { draw: 'mojito' },
     cake: { thing: 'wedding-cake', fragile: true },
     canister: { thing: 'canister', heavy: true, bare: true },
     // The stage manager's pills (region 3): the bottle alone in her hands (the user, 2026-11-26), up the aft stairs to him.

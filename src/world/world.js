@@ -2106,12 +2106,13 @@ export class World {
     }
 
     // A book given to her (the honeymooners' thanks): hers to carry to the Library.
-    giveBook(n) {
+    // (`then`: once its cover is put away.)
+    giveBook(n, then = null) {
         this.scene.hud?.expect('book');
         this.library.got(n);
         writeSave(this.save);
         this.refresh();
-        this.cover(n, () => this.scene.hud?.release('book'));
+        this.cover(n, () => { this.scene.hud?.release('book'); then?.(); });
     }
 
     // A book she has just got, its cover seen close (plan-the-rest §2.3; the user, 2026-11-18: "the screen is dimmed

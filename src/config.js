@@ -1269,19 +1269,18 @@ export const HORN = {
     floorAt: 164,                       // a shot's floor on the screen, px from its top (where the top's own floor is)
     sunAt: 2100, panSun: 1500, sunCalm: 200,    // the pan to the sun deck; nothing there yet
     catRun: 520,                        // px/s: Bumbot through a shot
-    // His leap over the sunbed and what stands at its foot: off the floor this far aft of its middle, down this far
-    // forward of it, this high.
-    catLeap: [70, 52, 30],
+    // His leap over the old lady on her lounger and what stands at its foot: off the floor this far aft of its middle, down this
+    // far forward of it, this high.
+    catLeap: [92, 66, 54],
     // (The officer is off his knees as Bumbot is still this far aft of him, so that he is rising as Bumbot passes under
     // him: the user, 2026-11-27, of 14 px: "the rival jumps a bit late, Bumbot is already past him".)
     startBefore: 100, startMs: 90,
     cardFrame: 3, cardMs: 520, cardUp: 16,
-    // (The old lady starts as Bumbot is this far aft of her: her book goes up, her start's fifth frame, as he is in the
-    // air over her.)
-    boltBefore: 205, boltMs: 91,
-    ladyStep: 6, hurry: 100, hurryMs: 45,
+    // (The old lady starts as Bumbot is this far aft of her: her arms are up, her hat or her book in the air, as he is over
+    // her; her clips' paces are `OLDLADY`'s.)
+    boltBefore: 120,
     turnMs: 140, chargeAfter: 420, charge: 340, chargeMs: 62,
-    hurdle: [74, 60, 250],              // off the floor this far aft of the sunbed's middle, down this far forward; px/s over it
+    hurdle: [96, 68, 280],              // off the floor this far aft of the lounger's middle, down this far forward; px/s over it
     sunHold: 250, panBow: 1700,         // the sun deck as they left it; the pan to the bow
     // Bumbot into the bow's picture, by the kids' pool; each gull is off as he is still this far from it, with a burst
     // (it was 30 px and a slow start: he was on the gull before it had left the water).
@@ -1290,6 +1289,19 @@ export const HORN = {
     bowHold: 1350, panBack: 1900,       // from his coming to the pan back to her
     endHold: 120,
 };
+
+// Deck 12's old lady on her lounger (made again, the user, 2026-12-14; src/world/oldlady.js). Her clips' ms a frame; a page turned every so
+// often, ms; `near`: the glare, m. **The mojito:** where Bumbusik stands for it, px aft of the lounger's middle (the tray where her hand
+// reaches), the frame of `take` her fingers are at the glass from, a sigh after each sip, how far Bumbusik steps back for the book and how long
+// it is held out, where it is in the held-out hand [px aft, px up]; `out`: clear of the wall, her middle. **The horn's scene:** her start's ms a
+// frame, where her steps begin, px/s and ms a frame of them (by her planted foot); where her book lies if she still had it, [px
+// from the middle, px up on the slats], seen from her start's `leftAt` frame. **A tangerine** off her: how tall she is, px up, over her chest and head, her lap,
+// her legs, how far from the middle she reaches, where a lob from aft and from forward comes down on her [px from the middle, px up], and how
+// far clear of the wall it lands. `z`: where her "z" starts.
+export const OLDLADY = { readMs: 100, pageEvery: [5000, 9000], lookMs: 90, near: 4, dozeMs: 190,
+    stand: 30, taken: 8, takeMs: 110, sipMs: 110, sighMs: 330, clear: 54, offerMs: 500, book: [16, 33], nodMs: 120, out: 8,
+    upMs: 70, leftAt: 3, off: 2, hurry: 140, hurryMs: 50, lies: [7, 14],
+    body: { chest: -8, knees: 20, reach: 41, head: 54, lap: 32, legs: 24, lobAft: [-18, 46], lobFore: [16, 26] }, fruitOut: 26, z: [-18, 56] };
 export const FLARE = { tellS: 0.9, riseS: 0.13, coolMs: 2500, lateMs: 1500, nearK: 0.65 };
 
 // The drill's boat (`DrillBoat`, src/world/outside.js; the user, 2026-11-19: "the drill starts too late, I can

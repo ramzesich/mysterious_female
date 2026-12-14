@@ -208,11 +208,13 @@ def build_world():
             # piece's picture has room for it.
             piece, m, dx, up, own, *opts = SEATS[tid]
             px = B.exact_x(m) + dx
-            spots = SEAT_SPOTS[piece]
+            # (`spots`: this seat's own, where the piece's are not the ones wanted.)
+            own_opts = dict(opts[0]) if opts else {}
+            spots = own_opts.pop("spots", None) or SEAT_SPOTS[piece]
             assert len(spots) >= count, tid
             if own:
                 ents.append(dict(kind="prop", id=f"seat_{tid}", x=px, y=y, route=route, frame=f"{piece}-bg", dy=up,
-                                 **(opts[0] if opts else {})))
+                                 **own_opts))
             for k in range(count):
                 sx, sy = spots[k]
                 ents.append(dict(kind="tangerine", id=tid if count == 1 else f"{tid}#{k}", x=px + sx, y=y, route=route,
@@ -281,6 +283,9 @@ def build_world():
         if "bubble" in d:
             icon, when, unless, *rng = d["bubble"]
             e["bubble"] = dict(icon=icon, when=when or "", unless=unless or "", range=rng[0] if rng else 4)
+            # (Over their own head in a picture of them lying: px from its middle.)
+            if "bubble_dx" in d:
+                e["bubbleDx"] = d["bubble_dx"]
         ents.append(e)
 
     for pid, (where, at, frame, dy, opts) in PROPS.items():
@@ -873,8 +878,7 @@ def build_world():
         tag=dict(id="haz_tag", y=B.floor_y(BOW["tag"]["deck"]), x0=B.exact_x(BOW["tag"]["a"]), x1=B.exact_x(BOW["tag"]["b"]),
                  x=B.exact_x((BOW["tag"]["a"] + BOW["tag"]["b"]) / 2), until="flag:catch"),
         pit=dict(id="haz_ballpit", x0=B.exact_x(pit["a"]), x1=B.exact_x(pit["b"]), y=B.floor_y(pit["deck"]),
-                 tangerine=pit["tangerine"],
-                 tanX=next(e["x"] for e in ents if e["id"] == pit["tangerine"])),
+                 tangerines=[dict(id=i, x=next(e["x"] for e in ents if e["id"] == i)) for i in pit["tangerines"]]),
         bridge=dict(y=B.floor_y(br["deck"]), ceil=B.floor_y(br["deck"]) - 128, x0=B.exact_x(br["a"]), x1=B.exact_x(br["b"]),
                     consoleX=B.exact_x(br["console"]), stationX=B.exact_x(br["station"]), helmX=B.exact_x(br["helm"]),
                     hatchX=B.BRIDGE_HATCH_COL * B.TILE + B.TILE // 2))

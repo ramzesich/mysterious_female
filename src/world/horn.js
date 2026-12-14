@@ -16,7 +16,7 @@
 //     choice of three ways), and its six gulls go up one by one as he reaches them;
 //   - back to her: she shrugs, and is hers.
 // After that the cord gives a toot.
-import { PLAYER, HORN, HORN_FISTS, HORN_REST } from '../config.js';
+import { PLAYER, HORN, HORN_FISTS, HORN_REST, OLDLADY } from '../config.js';
 import { sfx } from '../sfx.js';
 import { rumble } from '../rumble.js';
 
@@ -81,11 +81,11 @@ export const horn = {
         if (this.hornOwn) return this.hornOwn;
         const s = this.scene, w = this.world, D = s.DEPTH;
         const sprite = depth => s.add.sprite(0, 0, 'horn-clips', 0).setOrigin(0.5, 1).setDepth(depth).setVisible(false);
-        const officer = sprite(D.props + 0.08), lady = sprite(D.props + 0.08);
+        const officer = sprite(D.props + 0.08);
         // (Bumbot on the sun deck is on the people's layer, behind its railing as they are.)
         const runner = s.add.sprite(0, 0, 'bumbot').setOrigin(0.5, 1).setDepth(D.props + 0.09).setFlipX(true).setVisible(false);
-        w.add([officer, lady, runner]);
-        return (this.hornOwn = { officer, lady, runner });
+        w.add([officer, runner]);
+        return (this.hornOwn = { officer, runner });
     },
 
     hornScene() {
@@ -132,7 +132,7 @@ export const horn = {
         const catT = at => catAt + (in0 - at) / H.catRun * 1000;                // when he is at a spot on the sun deck
         const leap0 = L.x + H.catLeap[0], leap1 = L.x - H.catLeap[1];
         const startAt = catT(rx + H.startBefore), turnAt = startAt + 9 * H.startMs + H.turnMs, chargeAt = turnAt + H.chargeAfter;
-        const ladyAt = catT(lx + H.boltBefore), boltEnd = ladyAt + 9 * H.boltMs;
+        const ladyAt = catT(lx + H.boltBefore), ladyOff = this.oldLady;
         const off0 = L.x + H.hurdle[0], off1 = L.x - H.hurdle[1];
         const hurdleAt = chargeAt + (rx - off0) / H.charge * 1000, hurdleMs = (off0 - off1) / H.hurdle[2] * 1000;
         const goneAt = hurdleAt + hurdleMs + (off1 - (sunX - half) + 40) / H.charge * 1000;        // the officer out of the shot
@@ -153,6 +153,7 @@ export const horn = {
             this.hornCatGone = true;
             cat.setVisible(false);
             for (const sp of Object.values(own)) sp.setVisible(false);
+            ladyOff.gone();
             for (const q of [rival, lady]) {
                 if (!q) continue;
                 q.gone = true;
@@ -177,7 +178,6 @@ export const horn = {
                 s.viewOverride = 12;            // (deck 12 as it is from its own floor, for the shots to come: nothing changes up here)
                 for (const q of [rival, lady]) if (q) { q.state = 'acting'; q.sprite.anims.stop(); }
                 if (rival) rival.sprite.setFrame(people.rival.anims.peek[4]);
-                if (lady) { lady.still = ''; this.oldLady.glaring = false; lady.sprite.setFrame(people.oldlady.anims.read[0]); }
             }
             T += dt * 1000;
 
@@ -269,7 +269,7 @@ export const horn = {
                     o.setPosition(off0 + (off1 - off0) * k, floor).setFlipX(true);
                 }
             }
-            once('officerOff', bowThere, () => { own.officer.setVisible(false); rival?.sprite.setVisible(false); own.lady.setVisible(false); });
+            once('officerOff', bowThere, () => { own.officer.setVisible(false); rival?.sprite.setVisible(false); });
             once('yelp', startAt + H.startMs, () => sfx.yelp());
             // (His card: out of his pocket at the top of his start, over his shoulder, down to where it will lie. The
             // world's own card, the one that will lie there: shown from now, moved to its place.)
@@ -287,22 +287,10 @@ export const horn = {
                 if (k === 1) once('cardDown', 0, () => { sfx.sparkle(); w.sparkle(h0.x, h0.y - 4, w.cardColour('off')); });
             }
 
-            // --- The old lady: Bumbot over her sunbed, and she is up off it and away, her book in her hand; everything
-            // else of hers stays.
-            if (lady && T >= ladyAt && T < bowThere) {
-                const o = own.lady;
-                if (T < boltEnd) {
-                    // (Off the sunbed onto the floor in her last two frames: she sits `dy` px over it.)
-                    const i = Math.floor((T - ladyAt) / H.boltMs);
-                    lady.sprite.setFrame(people.oldlady.anims.bolt[i]).setY(floor - (lady.dy ?? 0) * (i < 7 ? 1 : i === 7 ? 0.5 : 0));
-                } else {
-                    lady.sprite.setVisible(false);
-                    const x = lx - H.ladyStep - (T - boltEnd) / 1000 * H.hurry;
-                    clipFrame(o, 'hurry', Math.floor((T - boltEnd) / H.hurryMs) % 8);
-                    o.setPosition(x, floor).setFlipX(true).setVisible(true);
-                }
-            }
-            once('oh', ladyAt + 3 * H.boltMs, () => sfx.oh());
+            // --- The old lady: Bumbot over her lounger, and she is up off it in a fright and away, barefoot; everything of
+            // hers stays (src/world/oldlady.js `leaves`).
+            if (lady && T >= ladyAt && T < bowThere) ladyOff.leaves(T - ladyAt);
+            once('oh', ladyAt + 2 * OLDLADY.upMs, () => sfx.oh());
 
             // --- The bow: the kids' pool's six go up one by one as he reaches each; the windscreen's six, forward of the
             // picture, a moment later, unseen.

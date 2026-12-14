@@ -49,7 +49,8 @@ export class LooseTangerines {
             && (z.plat.solid || (o.body.velocity.y >= 0 && o.body.bottom <= z.body.top + 6)));
         add(w.wallZones, o => route(o) === OUTSIDE);
         for (const z of w.ductFloors ?? []) add(z, o => route(o) === 'duct');
-        for (const t of [...w.pushables, ...w.lows, ...w.solids]) add(t.zone, o => t.route === route(o));
+        // (`hers`: an invisible wall for her alone, the old lady's on deck 12: a tangerine bounces off the old lady, src/world/oldlady.js.)
+        for (const t of [...w.pushables, ...w.lows, ...w.solids]) if (!t.hers) add(t.zone, o => t.route === route(o));
         for (const t of w.breakables) add(t.zone, o => !t.done && t.route === route(o));
         for (const r of w.robots ?? []) add(r.zone, o => route(o) === 'inside');
         // (A rope or a fire door that holds her holds it.)

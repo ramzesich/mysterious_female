@@ -659,6 +659,8 @@ const people = {
     grumble: () => voice([[0, 150], [0.5, 130], [1, 110]], 0.4, 0.09, 0, { lp: [[0, 500], [1, 380]], vib: [9, 5] }),
     aah: () => voice([[0, 330], [0.4, 390], [1, 350]], 0.5, 0.07, 0, { lp: [[0, 900], [0.4, 1500], [1, 1100]] }),
     // Someone asleep behind a door: in, and out.
+    // A yawn, falling asleep (deck 12's old lady).
+    yawn: () => voice([[0, 230], [0.35, 340], [0.6, 320], [1, 170]], 1.1, 0.06, 0, { lp: [[0, 500], [0.4, 1300], [1, 420]] }),
     snore: () => { noise(0.8, { band: [170, 240], q: 4, vol: 0.65, attack: 0.5, trem: [28, 0.6] }); tone(880, 0.5, { type: 'sine', to: 700, vol: 0.0156, t: 0.95, attack: 0.1 }); },
     // Hands: clapping for `s` seconds; with voices on top.
     clap: (s = 1.6) => applause(s, 0.2),

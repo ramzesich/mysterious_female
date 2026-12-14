@@ -107,7 +107,14 @@ export class BootScene extends Phaser.Scene {
         // (The chip machine's reels and its player, the casino lady: `slot-reels`, `slot-lady`, src/world/chips.js.)
         for (const n of ['pair', 'lever', 'reels', 'lights', 'slot-reels', 'slot-lady']) this.load.atlas(`jackpot-${n}`, `assets/ship/jackpot/${n}.png`, `assets/ship/jackpot/${n}.json`);
         this.load.json('jackpot', 'assets/ship/jackpot/jackpot.json');
-        for (const n of ['bag', 'handbag', 'duffel', 'towel']) this.load.image(`lady-${n}`, `assets/ship/horn/lady-${n}.png`);
+        for (const n of ['bag', 'handbag', 'duffel']) this.load.image(`lady-${n}`, `assets/ship/horn/lady-${n}.png`);
+        // Deck 12's old lady, her mojito and her book (tools/build_oldlady.py).
+        this.load.spritesheet('oldlady', 'assets/ship/oldlady/lady.png', { frameWidth: 132, frameHeight: 96 });
+        this.load.json('oldlady-meta', 'assets/ship/oldlady/lady.json');
+        this.load.image('load-mojito', 'assets/ship/oldlady/mojito.png');
+        this.load.image('mojito-empty', 'assets/ship/oldlady/mojito-empty.png');
+        this.load.image('oldlady-book', 'assets/ship/oldlady/book.png');
+        this.load.image('oldlady-book-lying', 'assets/ship/oldlady/book-lying.png');
         // The windsocks, limp, half filled and full (tools/build_windsock.py).
         for (const n of ['limp', 'half', 'full']) this.load.image(`windsock-${n}`, `assets/ship/windsock/${n}.png`);
         this.load.json('windsock', 'assets/ship/windsock/windsock.json');

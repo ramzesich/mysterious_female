@@ -9293,13 +9293,13 @@ def scenario_region8(b):
     b.hold("up", 3.0)
     s = b.state()
     ok &= check(s["y"] == F["roofY"] and s["mode"] == "play", "the chain is off: up the ladder to the roof", s)
-    # The old lady, before the horn: a block; a jump clears her sunbed; her mojito.
+    # The old lady, before the horn: nobody passes her (the invisible wall, the user, 2026-12-14); her mojito. (`region8.lady` has the rest.)
     L = b.eval(f"{T}.lady")
     b.teleport(L["x"] + 130, D12)
     wait(0.5)
     b.hold("left", 1.2)
     s = b.state()
-    ok &= check(abs(s["x"] - (L["x"] + L["half"] + 7)) < 3, "the old lady's sunbed is across the walk", s["x"] - L["x"])
+    ok &= check(abs(s["x"] - (L["x"] + L["half"] + 7)) < 3, "the old lady's lounger is across the walk", s["x"] - L["x"])
     ok &= check(person(b, "riv_sundeck")["on"], "the security officer is at the loungers", person(b, "riv_sundeck"))
     b.shot("region8-lady")
     wait(2.4)
@@ -9307,7 +9307,7 @@ def scenario_region8(b):
     b.hold(["left", "space"], 1.0)
     wait(0.3)
     s = b.state()
-    ok &= check(s["x"] < L["x"] - L["half"] and s["mode"] == "play", "a jump takes her over it", s["x"] - L["x"])
+    ok &= check(s["x"] > L["x"] + L["half"] and s["mode"] == "play", "a jump does not take her over it", s["x"] - L["x"])
     b.eval(f"{W}.carryBox.drop()")
     go(b, 11, 155.38)
     b.teleport(b.eval(f"{W}.things.find(t => t.id === 'src_cocktail').x") - 4, D11)
@@ -9320,13 +9320,13 @@ def scenario_region8(b):
     b.teleport(L["x"] - 120, D12)
     b.hold(["right", "space"], 1.2)
     s = b.state()
-    ok &= check(s["x"] < L["x"] - L["half"], "with a tray a hop does not clear the sunbed", s["x"] - L["x"])
+    ok &= check(s["x"] < L["x"] - L["half"], "nor from her head end, with a tray", s["x"] - L["x"])
     b.tap("e")
-    ok &= check(wait_flag(b, "lady", 12), "E with the mojito: she drinks it and dozes off", flags(b)[-3:])
-    wait(0.6)
-    b.hold("left", 0.7)
-    took = [t for t in save_list(b, "collected") if "lady" in t]
-    ok &= check(len(took) == 2, "two tangerines out of her bag", took)
+    ok &= check(wait_flag(b, "lady", 20), "E with the mojito: she drinks it", flags(b)[-3:])
+    ok &= check(b.eval("window.__ship.save.books['8']") == "held", "and gives her her book, the eighth", b.eval("window.__ship.save.books"))
+    ok &= check(wait_js(b, f"{W}.story.oldLady.state().clip === 'doze'", 5), "and falls asleep", b.eval(f"{W}.story.oldLady.state()"))
+    s = b.state()
+    ok &= check(s["mode"] == "play" and s["x"] < L["x"] - L["half"], "she is back on the side she came from", s["x"] - L["x"])
     b.shot("region8-lady-doze")
     # The court: a ball off the rim; her own shot.
     bl = b.eval(f"{T}.balls[0]")
@@ -9474,10 +9474,8 @@ def scenario_region8(b):
     b.shot("region8-parasol")
     b.eval("window.__ship.lockedUntil = 0")
     s = hold_until(b, "left", lambda s: s["x"] < L["x"] - 14, 3)
-    ok &= check(s["x"] < L["x"], "the sunbed is no block now", s["x"] - L["x"])
-    b.tap("e")
-    wait(0.3)
-    ok &= check(b.eval("window.__ship.save.books['8']") == "held", "and her book, the eighth, on it", b.eval("window.__ship.save.books"))
+    ok &= check(s["x"] < L["x"], "the lounger is no block now", s["x"] - L["x"])
+    ok &= check(not b.eval(f"{W}.things.some(t => t.id === 'book_8' && {W}.shown(t))"), "and no book on it: it was given already")
     # The glide: over an atrium walk's rail on deck 10, down to the atrium's floor on deck 5.
     b.eval("window.__ship.lockedUntil = 0; window.__ship.alert.setVisible(false)")
     go(b, 10, 92)
@@ -9596,9 +9594,13 @@ def scenario_region8__horn(b):
     ok &= check(abs(b.state()["x"] - her) < 12 and b.state()["y"] == top, "she stands where she pulled", b.state())
     c = js(b, f"(c => [c.items[0].visible, c.items[0].x, c.x])({S}.progress.cards.find(c => c.card === 'off'))")
     ok &= check(c[0] and abs(c[1] - c[2]) < 12, "the Officer's card lies at its place on the sun deck", c)
-    bags = js(b, f"(t => t.items.length === 5 && t.items.every(i => i.visible) && {W}.shown(t))({W}.things.find(t => t.id === 'prop_sunbed'))")
-    ok &= check(bags, "the sunbed, her two bags, her duffel and her towel stay where they were")
+    bags = js(b, f"(t => t.items.length === 4 && t.items.every(i => i.visible) && {W}.shown(t))({W}.things.find(t => t.id === 'prop_sunbed'))")
+    ok &= check(bags, "the lounger, her two bags and her duffel stay where they were")
     ok &= check(not js(b, f"{W}.solids.some(q => q.id === 'blk_oldlady' && {W}.shown(q))"), "and are no block")
+    o = js(b, f"{W}.story.oldLady.state()")
+    ok &= check(not o["visible"] and not o["book"] and js(b, f"{W}.things.some(t => t.id === 'book_8' && {W}.shown(t))"),
+                "the old lady is away; she never had her mojito: her book lies on the lounger", o)
+    ok &= check(not js(b, f"{W}.shown({W}.things.find(t => t.id === 'src_cocktail'))"), "and the pool bar has no mojito for nobody")
     ok &= check(not js(b, f"{W}.story.hornCat.visible"), "Bumbot is off the horn")
     ok &= check(js(b, f"{S}.viewOverride") is None, "the decks are shown as she sees them again")
     b.shot("region8-horn-after")
@@ -9616,6 +9618,81 @@ def scenario_region8__horn(b):
     return ok
 
 
+def scenario_region8__lady(b):
+    """Deck 12's old lady (made again, the user, 2026-12-14; src/world/oldlady.js): nobody passes her before the horn, running, jumping or
+    jumping in a dash, from either side; she glares at whoever comes near; a tangerine rolled at her or lobbed over her comes back to the
+    side it was thrown from; E with nothing shows her wish again; with her mojito, from her feet's side, she has it, gives her book, sleeps,
+    and is still no way past."""
+    S, W = "window.__ship", "window.__ship.world"
+    OL = f"{W}.story.oldLady"
+    b.open("?reset&play&at=sundeck")
+    wait(0.6)
+    b.eval(f"(P => {{ P.learn('dash'); }})({S}.progress); {S}.save.tangerines = 20; {S}.refreshHud()")
+    L = js(b, f"{W}.data.topdeck.lady")
+    ok = True
+    for way, sg in (("right", 1), ("left", -1)):
+        ends = []
+        for dash in (False, True):
+            for off in (90, 110, 130):
+                b.eval(f"{S}.save.tangerines = 20")
+                b.teleport(L["x"] - sg * 190, D12)
+                wait(0.3)
+                b.key(way, True)
+                hold_until(b, way, lambda s: (L["x"] - s["x"]) * sg < off, 3)
+                b.key(way, True)
+                if dash:
+                    b.tap("d")
+                b.key("space", True)
+                wait(1.5)
+                b.key("space", False)
+                b.key(way, False)
+                ends.append(round((b.state()["x"] - L["x"]) * sg))
+        ok &= check(all(-L["half"] - 9 < e < -L["half"] for e in ends), f"going {'aft' if sg > 0 else 'forward'}: no jump, no dash passes her", ends)
+        ok &= check(js(b, f"{OL}.glaring") and js(b, f"{OL}.clip") == "look", "and she glares", js(b, f"{OL}.state()"))
+        backs = []
+        for lob in (False, True):
+            for m in (56, 90, 140):
+                b.eval(f"(l => [...l.all].forEach(t => l.remove(t)))({S}.loose); {S}.save.tangerines = 20")
+                b.teleport(L["x"] - sg * m, D12)
+                b.eval(f"{S}.player.setFlipX({str(sg < 0).lower()})")
+                wait(0.4)
+                if lob:
+                    b.key("up", True)
+                b.tap("f")
+                wait(0.1)
+                b.key("up", False)
+                wait(3.2)
+                backs.append(js(b, f"{S}.loose.all.map(t => Math.round((t.img.x - {L['x']}) * {sg}))"))
+        ok &= check(all(x < -L["half"] for q in backs for x in q), "a tangerine, rolled or lobbed, comes back off her, never left behind the wall", backs)
+    b.eval(f"(l => [...l.all].forEach(t => l.remove(t)))({S}.loose)")
+    b.teleport(L["x"] + 56, D12)
+    wait(0.8)
+    ok &= check(js(b, f"{W}.people.byId.npc_oldlady.bubbleShown"), "her wish over her head")
+    b.tap("e")
+    wait(0.4)
+    ok &= check(b.state()["mode"] == "play" and "lady" not in flags(b), "E with nothing: her wish again, no more")
+    b.eval(f"{W}.carryBox.take('cocktail')")
+    wait(0.2)
+    b.tap("e")
+    seen = []
+    end = now() + 16
+    while now() < end and "lady" not in flags(b):
+        c = js(b, f"{OL}.clip")
+        if not seen or seen[-1] != c:
+            seen.append(c)
+        wait(0.05)
+    ok &= check([c for c in seen if c in ("take", "sip", "sip2", "back", "give")] == ["take", "sip", "sip2", "back", "give"],
+                "E with her mojito: she takes it, two sips, the glass back, her book held out", seen)
+    ok &= check(carrying(b) is None and b.eval(f"{S}.save.books['8']") == "held", "the tray gone, her book hers", b.eval(f"{S}.save.books"))
+    ok &= check(wait_js(b, f"{OL}.clip === 'doze'", 5), "she falls asleep")
+    b.shot("region8-lady-asleep")
+    b.hold(["left", "space"], 1.2)
+    s = b.state()
+    ok &= check(s["x"] > L["x"] + L["half"], "asleep she is no way past either: only the horn moves her", s["x"] - L["x"])
+    ok &= check(not b.errors, "no errors", b.errors[-2:])
+    return ok
+
+
 def scenario_region8__tshirt(b):
     """His navy t-shirt (§4 2.1, thing 13; deck 12): not on the sun deck's lounger before the table scene; after it,
     folded on the first of the two new loungers (the user's placing: both 2 px down, the second 4 px aft), and E takes
@@ -9628,8 +9705,8 @@ def scenario_region8__tshirt(b):
     b.open("?reset&play&at=deck12")
     wait(0.4)
     ok = check(not b.eval(f"!!({shirt}?.pick?.visible)"), "before the table scene: no shirt on the lounger")
-    # (Deck 12's only: deck 10's first balcony has one too since thing 14.)
-    got = [g for g in json.loads(b.eval(loungers)) if abs(g[1] - D12) < 8]
+    # (Deck 12's only, forward of the old lady's own: deck 10's first balcony has one too since thing 14.)
+    got = [g for g in json.loads(b.eval(loungers)) if abs(g[1] - D12) < 8 and g[0] < exact_x(120)]
     ok &= check(got == [[exact_x(111.0) - 40, D12 + 2], [exact_x(112.8) - 36, D12 + 2]],
                 "the two new loungers where the user put them", got)
     b.open("?reset&play&at=deck12&did=table")
@@ -9895,8 +9972,10 @@ def scenario_region9(b):
     # (The hop may carry her over it: back to it through the balls.)
     wait(0.2)
     s = b.state()
-    hold_until(b, "right" if s["x"] < pit["tanX"] else "left", lambda s: abs(s["x"] - pit["tanX"]) < 6, 5)
-    ok &= check(got("tan_7_ballpit"), "one of the balls is a tangerine", save_list(b, "collected")[-3:])
+    for q in pit["tangerines"]:
+        s = b.state()
+        hold_until(b, "right" if s["x"] < q["x"] else "left", lambda s: abs(s["x"] - q["x"]) < 6, 5)
+    ok &= check(got("tan_7_ballpit") and got("tan_7_ballpit2"), "two of the balls are tangerines", save_list(b, "collected")[-3:])
     hold_until(b, "left", lambda s: s["x"] < pit["x0"] + 16, 5)
     b.key("left", True)
     b.tap("space", 0.25)
