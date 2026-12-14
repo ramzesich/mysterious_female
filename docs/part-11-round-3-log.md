@@ -3651,8 +3651,23 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   `?at=carpenter11`, `region6.carpenter`. Pictures: `painter-where.png`, `carp-stills.png`, `carp-step-down.png`, `carp-loop.gif`, `carp-built.png`.
 - **Then (the user: "Ok to the open items", approved):** he is washed 12% as the sofa's two men one deck below, the panel and the hole not (washed, the panel was paler than
   its own wall: he and the panel are cells of their own since); `panelKnock` as the panel ends its drop, once a round, near him. `carp-faded.png`.
-- **NEXT: deck 11's buffet (row 34) with its stalls and Washie.** Next choice **11AM**. Offered, unanswered: deck 12's other sunbather (136.7 m, the man) is of the old
-  style too.
+- Offered, unanswered: deck 12's other sunbather (136.7 m, the man) is of the old style too.
+
+### 2 and 3, the buffet with its stalls, and Washie (begun 2026-12-14; nothing placed in the game yet)
+
+- **The room, approved as a mock-up** (`caf_mock.py`, laid into the running game; the pieces: `assets/source/ship/cafe-stalls/`, its README has the jobs, 37
+  generations). After the photo of the room inside. The user: the photos near the pool are of another dining area ("You listed photos of two different dining areas
+  on deck 11"): nothing of it is used; offered, unanswered: whether that one is to be added, and where.
+- **11AN** (of 11AM, the windows kept, and 11AN, the photo's grey-green tiled wall behind the stalls, x 8586 to 9208, its lit strip under the ceiling).
+- Five stalls 74 px wide, 90 px apart, the forward one's middle at x 8653: juices, desserts, bakery, pasta, salad bar, each under a hanging green sign (a new look
+  of `src/signs.js`: face #1f4a3c, white letters, rim #9babb2). The tray stand at x 9092. **Two lattice screens in place of the plan's low planter** (x 8563 and
+  9165, taller than the six, drawn over them and under her): the six come out from behind the aft one, go forward past the trays and the stalls, in behind the
+  forward one: nobody vanishes in sight. All washed 20%, the tiled wall 12%.
+- **The chairs and tables in profile** (the user: "Only the chairs and the tables have to be in profile", then "Great. Put the same tables and chairs also in the aft
+  part"): at 162.0, 164.6, 167.0 (12 px forward, one chair) and, in place of the round patio sets, 187.2 and 189.8 m; chairs 26 px from the table's middle, a diner 18 px;
+  what stands on the aft two 3 px higher (the new top is edge-on: the bowl, its two tangerines, the juices). The Great Outdoors' patio sets stay.
+- Pictures: `caf-room.png`, `caf-views-11AM.png`, `caf-views-11AN.png`, `caf-profile.png`, `caf-room-2.png`, `caf-aft.png`, `caf-duet.png`.
+- **NEXT:** Washie's uniform (the user's word), his tries; the two diners' looks; then the build. Next choice **11AO**.
 
 ## Deck 10 (the Refinement session)
 
