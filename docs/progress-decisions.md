@@ -9650,3 +9650,5 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   `region4.cart`). On `refine`, not merged.
 
 - **Then:** the couple at breakfast on deck 10's balcony is no longer one man twice (10BK, a lady with a red bun); the tangerine at 160 m moved (4, 3) on its table, as deck 9's. On `refine`, not merged.
+
+- **Deck 10 approved and closed (the user, 2026-12-14); all of it merged to main.**

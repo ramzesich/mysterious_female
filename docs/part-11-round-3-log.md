@@ -3963,3 +3963,14 @@ the deck below (469 jumps): nobody else. **For every new thing: "near in height"
 **10BK**, told by a crop: "Without enumerating screenshots, I don't know what's where": **every choice's label is drawn on its picture from now on.** Her robe's pinks evened (`RECOLOUR`). "Move the
 tangerine 3px to the right, 2px down", then "1 more px to the right and 1 more px down": `tan_10_balc` (4, 3) in `TANGERINE_NUDGE`, as deck 9's. Deck 8's two on the same table, at 100 and 243 m, the same, shown first ("Yes").
 18 generations. `?at=balc10`. `region7`, `boot` pass. Next letter 10BN.
+
+### DECK 10 APPROVED AND CLOSED (the user, 2026-12-14: "Deck 10 is approved and closed")
+
+Its items from the fill plan all built (the bedmaker, the guest of 10230, the two in goggles, the linen cart, the stuck sofa, the man at the dome, hide-and-seek, the balcony row's gull and
+line, the officer's cap, the lamp) and its play-test's findings answered (the guest locked out, the cart under the towel war, the fan on the stairs, the couple at breakfast, the balcony
+tangerines). Deck 12's items are not to be gathered until the user says so.
+
+**Merged to main (2026-12-14, the user's word:** "Let's carefully update from the latest main, merge back into main, and push"**)**: main had nothing new since 904b6f6a, a fast-forward: the lamp,
+the guest, the towel war's fix (the Implementation session's file), the fan, the lady at breakfast, the five balcony tangerines. 106 scenarios (`boot`, `lang`, `region3` to `region9`,
+`deliveries`, `loads`, `highlight`, `finale`, `keeps`, `rooms`, `checkpoints`, `mishaps`, `golden`, `pause`, `throw`, `stairs`) and `sound` pass; the rest not run. `check_overlaps` its two old
+lines, `check_layers 8 10 11` nothing.
