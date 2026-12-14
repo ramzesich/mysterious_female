@@ -228,7 +228,7 @@ TANGERINES = {
     # (On the reception's desk: 32 m, the spec's place, is inside the deck's front wall.)
     "tan_11_spa": (11, 35.3, 1, 40, None),
     "tan_11_topsiders": (11, 156.35, 1, 30, None),
-    # (Off the bare side table inside the buffet queue (plan-the-rest §7d, 4): in the green fruit bowl on the patio table at
+    # (Off the bare side table inside the buffet queue (plan-the-rest §7d, 4): in the green fruit bowl on the café's table at
     # 187.2 m, past the queue and the cold room's door; the user, 2026-11-25. Its place in the bowl: `SEATS`.)
     "tan_11_fruit": (11, 187.2, 2, 0, None),
     "tan_11_crates": (11, 232.38, 2, 0, "broken:haz_crates_11"),     # (where the crates stand: 232.8 until 2026-12-06)
@@ -269,7 +269,9 @@ TANGERINE_NUDGE = {"tan_9_balc": (4, 3), "tan_9_balc_fwd": (4, 3), "tan_10_balc"
 SEAT_SPOTS = {
     "roomtray-dome": [(8, 19)],            # (at the tray's free end, 2 px into its top: the user)
     "roomtray-cup": [(8, 18)],
-    "fruit-bowl-green": [(2, 10), (-7, 9)],   # (the first in the green apple's place, the user; the second on the grapes)
+    # (The first in the green apple's place, the user; the second on the grapes, 1 px higher since 2026-12-14, the user: "Move the left tangerine 1px up"; only
+    # the Garden Café's bowl has two.)
+    "fruit-bowl-green": [(2, 10), (-7, 10)],
     "dessert-trolley-plate": [(7, 17)],    # (on the plate where its right dome was)
     "service-cart-plate": [(9, 20)],       # (on the plate by the dome, 3 px in from the cart's end: the user)
     "towel-trolley": [(6, 28)],            # (on the folded towels on its top, right of its handle: the user, 2026-11-25)
@@ -289,7 +291,7 @@ SEATS = {
     # canopy's posts, and on the Garden Café's patio table beside its juice (`tools/build_ship_map.py`).
     "tan_11_spa": ("fruit-bowl-green", 35.3, 7, 26, True),
     "tan_11_topsiders": ("fruit-bowl-green", 156.35, -11, 26, True),      # (aft of the barmaid, before its aft post)
-    "tan_11_fruit": ("fruit-bowl-green", 187.2, 2, 24, True),
+    "tan_11_fruit": ("fruit-bowl-green", 187.2, 2, 27, True),         # (on the edge-on top of the café's table in profile, 2026-12-14)
     # The two trolleys, each the map's own piece with its plate.
     "tan_5_dessert": ("dessert-trolley-plate", 186.4, 0, 0, False),
     "tan_9_cart": ("service-cart-plate", 169.6, 0, 0, False),
@@ -1546,7 +1548,17 @@ FOODGULLS = {"gull_pool": (11, 140.9, 145.6, 2, "circle", "kid_fed"),
 # scooter lady, the boy in the cape, the waltzing couple, the measuring officer, the breakfast stewardess. (The user, 2026-12-13, of the
 # scooter lady in her dash: "her wash is too strong"; "All five"; "21% figure is weird ... 35%, 20%, or 12%, or 8%".)
 WASH_20 = 0.2 / 0.35
-QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c", "queue_d", "queue_e", "queue_f"]),
+# **The Garden Café's buffet** (the user, 2026-12-14, 11AN; part 11's row 34; docs/part-11-round-3-log.md), px in the world: the forward stall's middle and the
+# distance from one to the next, the stalls from forward aft (their signs), the trays' stand, the two screens. `haz_queue` walks from the aft screen's middle to the
+# forward one's (src/world/buffet.js).
+BUFFET = dict(first=8653, pitch=90, trays=9092, screens=(8563, 9165),
+              stalls={"juices": "JUICES", "desserts": "DESSERTS", "bakery": "BAKERY", "pasta": "PASTA", "salad": "SALAD BAR"})
+# The two diners at its forward tables ("Two contrasts", the user, 2026-12-14): the big man with his heap, the thin lady with her leaf: id: (deck, the table's m, who).
+DINERS = {"amb_diner_man": (11, 162.0, "man"), "amb_diner_lady": (11, 164.6, "lady")}
+# Washie by the aft lifts (plan-the-rest §7g, the user's and the player's own joke): "Washie, washie, happy, happy!" (src/world/washie.js): where he stands, px.
+WASHIE = dict(deck=11, x=9752)
+QUEUES = {"haz_queue": (11, 168.396, 180.9375, 0.7, ["queue_a", "queue_b", "queue_c", "queue_d", "queue_e", "queue_f"],
+                        {"buffet": [BUFFET["first"] + i * BUFFET["pitch"] for i in range(5)], "fed": "turn"}),
           # Part 11 (plan-the-rest §7f, 11): the Photo Gallery (deck 6, between its two wall pillars, 150 to 159 m), three
           # of the buffet queue's own passengers a day earlier, their plates edited out (the user, 2026-11-26: "a"),
           # browsing to and fro along the photo wall looking for their pictures: bodies to hop at the gaps.

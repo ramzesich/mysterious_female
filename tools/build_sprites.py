@@ -233,6 +233,10 @@ HER = {
         # A way she cannot go, and a near-catch missed: she turns to us and shrugs (the user, 2026-11-24; `shrug/`, its
         # README: skeleton-v3, custom poses).
         "shrug": [(f"shrug/{i}.png", "feet") for i in range(8)],
+        # With Washie by deck 11's aft lifts (the user, 2026-12-14; src/world/washie.js, assets/source/people/washie-raw/): her hands held out and rubbed,
+        # side-on; the duet's wiggle, facing us. Both cut by tools/build_cafe.py.
+        "wash-hands": [(f"wash-hands/{i}.png", "feet") for i in range(21)],
+        "washie-wiggle": [(f"washie-wiggle/{i}.png", "feet") for i in range(17)],
         # At her husband's table (the user, 2026-11-23; `sit-cone/`, its README): she sits down in the patio chair with
         # the cone she carried (the game's own `load-cone` in her fist, `bake.py`), licks it, and gets up after the book.
         "sit-cone": [(f"sit-cone/cone/sit3/{i}.png", "feet") for i in range(10)],

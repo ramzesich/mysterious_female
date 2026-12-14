@@ -29,6 +29,8 @@ import { Polisher } from './polisher.js';
 import { Bedsheet } from './bedsheet.js';
 import { StuckSofa } from './sofa.js';
 import { Carpenter } from './carpenter.js';
+import { Buffet, Diner } from './buffet.js';
+import { Washie } from './washie.js';
 import { StairFan } from './stairfan.js';
 import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
@@ -1526,7 +1528,7 @@ export class World {
                 // (`polisher`, `filmer`: deck 8's steward polishing the handrail and the gent filming the atrium:
                 // src/world/polisher.js, src/world/filmer.js; `flamingo`, its flamingo dad: src/world/flamingo.js; `capekid`, deck 9's
                 // kid in a towel cape: src/world/capekid.js; `scooter`, deck 9's holiday granny on her scooter: src/world/scooter.js.)
-                this.movers.push(e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.flamingo ? new Flamingo(this, e) : e.guest ? new Guest(this, e) : e.domeman ? new DomeMan(this, e) : e.capofficer ? new CapOfficer(this, e) : e.capekid ? new CapeKid(this, e) : e.scooter ? new Scooter(this, e) : e.golfer ? new Golfer(this, e) : e.measurer ? new Measurer(this, e) : e.waltz ? new Waltz(this, e) : e.planes ? new PaperPlanes(this, e) : new Queue(this, e));
+                this.movers.push(e.buffet ? new Buffet(this, e) : e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.flamingo ? new Flamingo(this, e) : e.guest ? new Guest(this, e) : e.domeman ? new DomeMan(this, e) : e.capofficer ? new CapOfficer(this, e) : e.capekid ? new CapeKid(this, e) : e.scooter ? new Scooter(this, e) : e.golfer ? new Golfer(this, e) : e.measurer ? new Measurer(this, e) : e.waltz ? new Waltz(this, e) : e.planes ? new PaperPlanes(this, e) : new Queue(this, e));
                 break;
             case 'trays':
                 this.movers.push(new Trays(this, e));
@@ -1752,6 +1754,12 @@ export class World {
                 break;
             case 'sofa':
                 this.movers.push(new StuckSofa(this, e));
+                break;
+            case 'diner':
+                this.movers.push(new Diner(this, e));
+                break;
+            case 'washie':
+                this.movers.push(new Washie(this, e));
                 break;
             case 'carpenter':
                 this.movers.push(new Carpenter(this, e));

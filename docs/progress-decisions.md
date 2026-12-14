@@ -9685,3 +9685,17 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **What:** deck 12's old lady and her mojito (1b), Topsiders' bar, the stretch shut until the horn, the carpenter (1c), with main's deck 10 (closed) taken in first. Both sides' work kept at every
   conflict; the world rebuilt is the two added together, nothing lost. **Tests:** 63 scenarios (`boot region4 region6 region7 region8 region9 finale loads golden lift highlight lang deliveries`) and
   `sound` pass; the rest not run. Next: deck 11's buffet with Washie.
+
+## 2026-12-14: the Garden Café's buffet with its stalls, and Washie (the Implementation session, `fill-ship`)
+
+- **What (the user's, 11AN and on; part 11's 34 with §7g):** deck 11's café made over from a mock-up of the whole room: a tiled serving wall, five stalls, two lattice screens, tables and chairs in profile,
+  two diners ("Two contrasts"), the six passengers going aft to forward and stopping at the stalls out of step; and Washie by the aft lifts, "Washie, washie, happy, happy!", his first meeting with her, the duet,
+  the tangerine washed, his song over her idles after. The whole of it, the user's words and every choice: docs/part-11-round-3-log.md, "2 and 3, the buffet with its stalls, and Washie".
+- **Additions of mine, told to the user:** the screens in place of the plan's low planter (over which people would have vanished in sight); each passenger's reach from behind; a tangerine turns a passenger; the first meeting always
+  at the same spot, from the lifts too; no duet at the glass door, whose E opens it.
+- **From the play:** the glass door swings into the lobby; his lines repeat while she is near; the two of them slower and longer.
+- **Lessons:** a whole room's mock-up laid into the running game (its pieces already generated on one sheet from one flat rough) settled the room in two answers, and its script's numbers were the build's; a clip's scene as a GIF from one clock in the
+  running game was the build's clock too. Put a thing behind something taller than it, never a fade, where people come and go. A blush, a small mark: show the change enlarged with the changed pixels framed, or it is asked what changed.
+  A new character in the popups' lettering is looked at in the picture (the font's subset had no ♪: a blank, every test green). A test of people on random rounds says whom it waits for, and is run on several seeds.
+- **Art:** 111 generations. **Tests:** `region6.buffet`, `region6.washie` new; 62 scenarios (`boot region6 region8 region9 golden highlight loads lang finale deliveries mishaps checkpoints`) pass before the three
+  corrections, `boot region6 region8 golden loads lang` after; `check_layers` nothing; `check_overlaps` its two old lines; the rest not run. Not merged.

@@ -1,4 +1,4 @@
-import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS } from '../config.js';
+import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS, WASHIE } from '../config.js';
 import { wire } from '../wire.js';
 import { Controls } from '../controls.js';
 import { scenario } from '../world/mishaps.js';
@@ -927,6 +927,7 @@ export class ShipScene extends Phaser.Scene {
                     if (prop(o, 'kind') === 'suncover') this.drawSunCover(o, String(prop(o, 'posts', '')).split(',').map(Number));
                     if (prop(o, 'kind') === 'sauna') this.drawSauna(decorGfx, o);
                     if (prop(o, 'kind') === 'showerbox') this.drawShowerBox(o);
+                    if (prop(o, 'kind') === 'cafewall') this.drawCafeWall(o, String(prop(o, 'signs', '')), String(prop(o, 'screens', '')), prop(o, 'screen', ''));
                     if (prop(o, 'kind') === 'gangway') this.drawGangway(decorGfx, o);
                     if (prop(o, 'kind') === 'crewdeck') this.drawCrewDeck(o);
                     if (prop(o, 'kind') === 'shelldoor') this.drawShellDoor(decorGfx, o);
@@ -2647,6 +2648,26 @@ export class ShipScene extends Phaser.Scene {
 
     // The pool shower's cubicle: a roof on corner posts, frosted glass walls to shoulder height, the
     // shower showing through them.
+    // The Garden Café's serving wall behind the buffet's stalls (the user, 2026-12-14, 11AN; tools/build_cafe.py): its glazed tiles from the floor to the
+    // ceiling, the lit strip under the ceiling over the ceiling's own shade, a green sign hung on two rods over each stall, and the two lattice screens the
+    // passengers come out from behind and go in behind (over them and under her, a tangerine on the floor over them: src/world/buffet.js).
+    drawCafeWall(o, signs, screens, screen) {
+        const D = DEPTH, y = o.y, items = [
+            this.add.image(o.x, y, 'cafe-wall').setOrigin(0, 1).setDepth(D.decor + 0.08),
+            this.add.image(o.x + 5, y - 128, 'cafe-lit').setOrigin(0).setDepth(D.decor + 0.26),
+        ];
+        const rods = this.add.graphics().setDepth(D.decor + 0.27).fillStyle(0x625565, 1);
+        for (const [x, text] of signs.split('|').filter(Boolean).map(q => q.split(':'))) {
+            const s = sign(this, Number(x), y - 112, text, 'buffet').setOrigin(0.5).setDepth(D.decor + 0.28);
+            for (const dx of [-Math.floor(s.width / 2) + 4, Math.floor(s.width / 2) - 5]) rods.fillRect(Number(x) + dx, y - 128, 1, 12);
+            items.push(s);
+        }
+        for (const x of screens.split(',').filter(Boolean)) {
+            items.push(this.add.image(Number(x), y, 'shipart', screen).setOrigin(0.5, 1).setDepth(D.props + 0.045));
+        }
+        this.worldLayer.add([...items, rods]);
+    }
+
     drawShowerBox(o) {
         const g = this.add.graphics().setDepth(DEPTH.decor + 0.15);
         const roof = o.y - 74;
@@ -3830,6 +3851,8 @@ export class ShipScene extends Phaser.Scene {
         const choices = IDLE.anims.filter(name => name !== this.lastIdle);
         this.idle = this.lastIdle = Phaser.Utils.Array.GetRandom(choices);
         p.anims.play(`${this.towel ? 'her-towel' : 'her'}-${this.idle}`);
+        // (Once she has met Washie his song stays in her head: about one idle in four, src/world/washie.js.)
+        if (this.progress.has('washie') && !this.world.washie?.near && Math.random() < WASHIE.hum) this.world.say(t('washie.hum'), 2200);
     }
 
     // --- Ladders ---------------------------------------------------------------------------

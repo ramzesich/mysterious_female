@@ -78,7 +78,11 @@ MUTE_W20 = 0.20
 SHADE = {"sunlounger-long": 0.7}
 # Pieces kept off the palette (on it Champs' brown leather went a grey mauve, and lighter a pink), and pieces made
 # lighter before their twins, every colour times this (the sofa: "make it lighter", the user, 2026-11-21).
-OWN = {"door-restroom", "sofa-champs", "patio-chair", "patio-table", "patio-chair-arm", "grand-piano"}  # (the patio set: on the palette its teak went olive, 2026-11-22)
+# The Garden Cafe's buffet (the user, 2026-12-14; `tools/build_cafe.py`, `cafe-stalls/README.md`): its five stalls, tray stand, lattice screen, its chair and
+# table in profile, in their own colours as they were approved.
+CAFE = ("cafe-stall-salad", "cafe-stall-pasta", "cafe-stall-bakery", "cafe-stall-desserts", "cafe-stall-juices", "cafe-trays", "cafe-screen", "cafe-chair-side",
+        "cafe-table-side")
+OWN = {"door-restroom", "sofa-champs", "patio-chair", "patio-table", "patio-chair-arm", "grand-piano"} | set(CAFE)  # (the patio set: on the palette its teak went olive, 2026-11-22)
 BRIGHTEN = {"sofa-champs": 1.9}
 RECOLOUR = {"towel-swan": {"fb6b1d": "ffffff", "f79617": "ffffff", "cd683d": "c7dcd0", "9e4539": "9babb2"}}
 # The theatre's seated people (`assets/source/ship/audience/`): ten, and eight more since 2026-12-02 (the user: "more
@@ -339,7 +343,7 @@ for _big in ("cucina-chair", "cucina-table", "seas-table-flowers", "seas-table-d
 # The Internet Café's printer, smaller, on a desk of its own (the user, 2026-12-03: "This printer needs to be smaller, and
 # sit on an office desk table"): the café's desk with its monitor and PC taken out (`cafe-desk-bare/make.py`) and a
 # generated printer, the user's try 6 (`printer-small/README.md`).
-for _cafe in ("cafe-desk-bare", "printer-small"):
+for _cafe in ("cafe-desk-bare", "printer-small", *CAFE):
     PIECES[_cafe] = (_cafe, 0, None, {})
 # Shore excursions' fourth poster (the user, 2026-11-29, of the fourth of those who browse its wall, who stood at the
 # orchid: "hang another picture for her to admire, right to the flower"; their choice of four tries, the sailing

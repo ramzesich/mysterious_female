@@ -883,10 +883,12 @@ lobby doors on 9 and 10 are the gold ones).
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
 | 150.3-158.8 (deck 6) | `haz_gallery` | The Photo Gallery's three browsers (§7f 11): the queue's passengers a day earlier, no plates, each from photo to photo of a stretch of their own (`browse`): 151.3-152.6, 154.0-156.0, 156.0-157.4 m (the third since 2026-12-06, off the cat photo's column; slower, 0.21 m/s, in step with the second; `apart`: never at the 156.0 photo together) | Bodies that hold her back; hop at a gap | `gallery_*` |
-| 162-180 | `haz_queue` | The buffet queue: six passengers with trays shuffling along the counter | `loop(162, 180, 0.4)` as a snake with a gap after every third; a full block that pushes her back; hop it at a gap | Shared bodies |
+| 168.4-180.9 | `haz_queue` | **The buffet with its stalls** (made over 2026-12-14, §7f's 34; `src/world/buffet.js`): six passengers with trays, out from behind the aft lattice screen (180.9), forward at 0.7 m/s along the stalls (salad 177.8, pasta 175.9, bakery 174.0, desserts 172.1, juices 170.3), in behind the forward one (168.4) | At each stall six times in ten: their back to us for 2 to 4.5 s, reaching, out of her lane; walking they hold her back, no hit: hop them one by one. A load, her cry or her dash: they turn aside; a tangerine turns the one it reaches | `queue_a` to `_f` with their `reach` |
+| 162.0, 164.6 | `amb_diner_man`, `amb_diner_lady` | Two diners at the forward tables: a big man and his heap, a thin elderly lady and one lettuce leaf | Loops, in the background (2026-12-14) | `assets/ship/cafe/diners.png` |
 | 176 | `tan_11_fruit` | The fruit counter | | |
 | 185 | `rdr_coldroom` + `room_coldroom` | The cold room (green): frost, shelves, `item_canister` (the ice cream mix, a heavy tray: no jumps at all; on the shelf only once the kid is fed, 2026-12-02) | `room`; E at the canister | Drawn by hand |
 | 192 | `cp_garden` | The service door | Checkpoint | |
+| 193.2 | `npc_washie` | **Washie** (§7g, 2026-12-14; `src/world/washie.js`), his sanitizer's stand beside him; the glass door aft of him (194) swings into the lobby | Sings; the first meeting with free hands, 4.4 s; then never holds her: the duet by standing beside him or E; a tangerine washed and back; louder at her dash | `assets/ship/cafe/washie.png`, her `wash-hands`, `washie-wiggle` |
 
 **The aft lobby 194-202.** `blk_fans` on the flights 10-11 and 11-12.
 

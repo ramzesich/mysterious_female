@@ -23,7 +23,7 @@ build, its play.
 | 5 | Deck 6 (L3, 28, N2, 33, 60, 22, 59 with 29, N3, 61, 30; the promenade's three items and its forward end; **and the promenade's 75, 76, 77**) || **Next.** From here on the Implementation session builds in worktree `../mysterious_female-fill-ship`, branch `fill-ship` (from `main` `a01979fd`, 2026-11-30: `deck4` with the Design session's update merged and pushed; the user: "branch deck4 is no longer fitting for the plan"), port 8003. It begins with the six checks for whoever stands in her lane on deck 6, and builds every person by `docs/people-rules.md`. **Owed to the measure when next touched** (§7f's note): legs not walked one after another, the jogger's lap, deck 8's row from 73.3 m, the promenade to the rope at 211.7 m. **Since 2026-12-02 the step has a second part: deck 6 forward of the trunk (the user's D10), planned and approved: the tag kids' mend (M1) and the pills' test (M2) first, then 80 to 87, L10 and the robot; the deck is not closed until it is built. This file's last section** |
 | 6 | Deck 7 (31, 23, 50, 32; **and the boat walkway's box 78 and the crew's hammock H; and since 2026-12-02 Magnum's cork 88, the two at the plaques 89, the plaque to read 90 (its words the user's), the balcony's seller, scoop and lighting man 91 to 93**) | |
 | 7 | Deck 9's corridor and deck 8 (51, 52; the lady with the bags) | |
-| 8 | Deck 11 (34 with Washie, one mock-up; the two sunbathers; 67, 71) | **begun 2026-12-13:** the towel war done and merged; 1b the cocktail and the old lady built and approved 2026-12-14, its last two changes next ("Deck 11", 1b, NEXT) |
+| 8 | Deck 11 (34 with Washie, one mock-up; the two sunbathers; 67, 71) | **begun 2026-12-13:** the towel war done and merged; 1b the cocktail and the old lady built and approved 2026-12-14, and the carpenter, merged; the buffet with its stalls and Washie done and approved 2026-12-14; next the Sports Bar's waitress (67) |
 | 9 | The hallways (62, 63, 25 with 64, 65, 66, the end's secret; **and the three atriums: 72, 73, 74, the lady with the bags, the man with the deck plan and the man photographing the dome through the six checks; the balcony rows' five, 79; the tangerine T**) | |
 | 10 | Deck 12 (L4, 53, 68, 54, 69, 55, 56) | |
 | 11 | The bow's decks (L5 to L9, 57, 58, 70; the two officers; **and since 2026-12-02 deck 9's robot bouncing her and the placeholder P in its corridor, the user's to fill**) | |
@@ -3653,7 +3653,7 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   its own wall: he and the panel are cells of their own since); `panelKnock` as the panel ends its drop, once a round, near him. `carp-faded.png`.
 - Offered, unanswered: deck 12's other sunbather (136.7 m, the man) is of the old style too.
 
-### 2 and 3, the buffet with its stalls, and Washie (begun 2026-12-14; nothing placed in the game yet)
+### 2 and 3, the buffet with its stalls, and Washie (2026-12-14, built and approved)
 
 - **The room, approved as a mock-up** (`caf_mock.py`, laid into the running game; the pieces: `assets/source/ship/cafe-stalls/`, its README has the jobs, 37
   generations). After the photo of the room inside. The user: the photos near the pool are of another dining area ("You listed photos of two different dining areas
@@ -3678,7 +3678,26 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
 - **The two diners (the user's "Two contrasts"):** a big man with a plate heaped absurdly high, eating steadily, at 162.0 m; a thin elderly lady with one lettuce leaf
   at 164.6, looking over at it. `assets/source/people/cafe-diners-raw/`; `diners.gif`, `diners.png`. Washed 20% as the cafe's props.
 - **A tangerine thrown to him** (`washie-wash.gif`, `.png`): caught, two squirts, polished on his shirt, tossed back glinting; about 2 s.
-- **NEXT:** the user's word on the diners and the wash; then the build. Next choice **11AX**.
+- The diners and the wash: **"Approved"**.
+- **BUILT (2026-12-14), waits for the user's play.** `tools/build_cafe.py` (the wall, the diners, Washie, the pieces and her two clips from their sources),
+  `drawCafeWall` in the ship scene, `BUFFET`, `DINERS`, `WASHIE` in `tools/population.py` and in `src/config.js`, `src/world/buffet.js` (`Buffet`, a `Queue` of its
+  own; `Diner`), `src/world/washie.js`; a popup's `side`; the sign look `buffet`; ♪ in the popups' lettering; her clips `wash-hands`, `washie-wiggle`.
+  - **The line:** each comes out from behind the aft screen on their own, 0.7 m/s (as they shuffled between their waits), six stops in ten at each stall, 2 to 4.5 s; measured
+    over 90 s: no two walkers nearer than 48 px, never two at a stall, each of them 23 to 33% of the time at stalls. **Made besides the mock-up: each one's reach** from
+    behind (6 generations, `assets/source/people/queue-reach-raw/`). A tangerine turns the one it reaches (their hands are full: the people's rules, A.1).
+  - **Washie:** the first meeting 3.15 s (3.23 with the walk to her spot), from forward, from the lifts (she goes to the same spot), in a jump (as she lands); never with a load, with
+    Bumbot in her arms, in her dash, or as she blinks after a respawn. After it: the duet by standing 0.9 s beside him or E, any key ends it; not at the lobby's glass door, whose E
+    opens it. A tangerine reaches him from 0.5 to 6 m thrown, lobbed or thrown in a jump (`washie_reach.py`). His bottle's sound is the perfume tester's `spritz`.
+  - `?at=cafe11`, `?at=washie11`; `region6.buffet`, `region6.washie`; `caf-built.png`, `caf-play.gif`, `caf_play.py`, `caf_links.py`. `check_layers` (10, 11, 12): nothing seen
+    through; `check_overlaps`: the same two old lines; `check_corridors`: no fault.
+- **The user's play (2026-12-14), three:** "Let's make this door open only to the other side" (the glass door at 194 m swings into the lobby: `OWN_SWING`, the lobby's
+  picture 18 px aft of its leaf, the rule deck 6's door has); "Let's make him repeat his singing bubble (when he sings)" (his two lines over and over while she is within 5.4 m,
+  0.8 s each, a 0.5 s rest; the bubble's sound only the first time round); "Their singing together happens very fast, it has be a bit slower and longer" (the duet 120 ms a frame,
+  2.6 s: it was 92 and 1.4; the first meeting 4.4 s in all). His wiggle alone at her dash keeps its quick pace. Found meanwhile and mended: the ♪ was missing from the popups' lettering
+  (drawn, `DRAWN` in `tools/build_popups.py`); she does not hum his song while he sings beside her. `washie-door.png`, `washie-slower.gif`, `washie-hum.png`.
+- **"Approved" (2026-12-14): the buffet and Washie are DONE.**
+- **NEXT: deck 11's (4), the Sports Bar's waitress (row 67, 203.5 to 208.5 m),** on the user's go-ahead; then (5) the reader (71), (6) the cucumber slices (70), (7) the lamp L8. Next choice **11AX**. Offered,
+  unanswered: the dining area near the pool (the user's other two photos) and where it would be; his quick pace at her dash.
 
 ## Deck 10 (the Refinement session)
 

@@ -94,6 +94,8 @@ const TEXTS = {
         // What she and the others say in a word.
         'say.thanks': 'Thank you!', 'say.occupied': 'Occupied!', 'say.oops': 'Oops!', 'call.kitty': 'Pss-pss-pss', 'say.ohno': 'Oh no, no, no!', 'say.whoa': 'Whoa!', 'say.hey': 'Hey!', 'say.meow': 'Meow!', 'say.brrr': 'Brrrr!',
         'say.knock': 'knock',
+        // Washie by the aft lifts on deck 11, the user's and the player's own joke: his words as he sang them, the same in both languages; the last over her idles after.
+        'washie.a': 'Washie, washie!', 'washie.b': 'Happy, happy!', 'washie.all': 'Washie, washie, happy, happy!', 'washie.hum': '♪ washie, washie…',
     },
     ua: {
         'language.name': 'Українська',
@@ -154,6 +156,7 @@ const TEXTS = {
         'fright.whoa': 'Ой-ой-ой!',
         'say.thanks': 'Дякую!', 'say.occupied': 'Зайнято!', 'say.oops': 'Ой!', 'call.kitty': 'Киць-киць-киць', 'say.ohno': 'Ой-ой-ой!', 'say.whoa': 'Ой-йой!', 'say.hey': 'Гей!', 'say.meow': 'Мяу!', 'say.brrr': 'Брррр!',
         'say.knock': 'тук',
+        'washie.a': 'Washie, washie!', 'washie.b': 'Happy, happy!', 'washie.all': 'Washie, washie, happy, happy!', 'washie.hum': '♪ washie, washie…',
     },
 };
 

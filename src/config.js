@@ -1567,6 +1567,33 @@ export const SOFA = { round: 6300, heaves: 3, heaveMs: 112.5, wipeMs: 110, bendA
 // The carpenter on the midship stairs up from deck 11 (the user, 2026-12-14; src/world/carpenter.js): his wash, as the sofa's two men's one deck
 // below; his panel's knock heard within `near` px.
 export const CARPENTER = { wash: 0.12, near: 300 };
+// The Garden Café's buffet (the user, 2026-12-14; src/world/buffet.js): how often each of the six stops at a stall they come to, for how long, how
+// long they are out of sight between two rounds (ms, from and to), how far apart walkers keep (px, a metre), a reach's ms a frame, the rest between two.
+export const BUFFET = { stops: 0.6, stand: [2000, 4500], behind: [1200, 5000], apart: 48, reachMs: 130, rest: [500, 1400] };
+// Washie by deck 11's aft lifts (plan-the-rest §7g, the user, 2026-12-14; src/world/washie.js), px from his middle and ms: his stand; his two lines
+// over and over while she is within `near`: `line` each, then `pause` ("make him repeat his singing bubble", the user), the bubble's sound only in the first round
+// of a pass (`again`: how far she has to have gone); the first meeting taken from `from` forward of him to `to` aft, she at
+// `spot`, `walk` px/s to it, its clock `scene` from the approved GIF (her hands and his squirts as [frame, ms], the mist's two puffs [from, long], the
+// duet, its end); the duet again after `still` beside him (`duet`, from and to); a tangerine: his clip `wash`, the squirts, its release, tossed to her within
+// `tossPx`; `hum`, how many of her idles come with his song.
+// (Their wiggle together slower and longer since the user played it, 2026-12-14, "Their singing together happens very fast": 120 ms a frame, 2.6 s, where it was
+// 92 and 1.4; its step is five frames long, so that after frame 14 comes 5. His alone at her dash keeps the quick one.)
+const TOGETHER = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 5, 6, 7, 8, 9, 10, 11].map(f => [f, 120]);
+const QUICK = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(f => [f, 92]);
+export const WASHIE = {
+    stand: 26, near: 260, again: 340, line: 800, pause: 500, singMs: 95, from: 62, to: 36, spot: 50, walk: 100, duet: [-66, 16], still: 900, sparkMs: 600, tossPx: 340,
+    catchMs: 120, hum: 0.25,
+    scene: {
+        turn: 90, duet: 1780, end: 4400, puffs: [[470, 200], [750, 220]],
+        hands: [[0, 60], [1, 80], [2, 80], [3, 180], [4, 160], [5, 160], [6, 170], ...[8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map(f => [f, 70]), [19, 90], [20, 400]],
+        squirt: [[0, 70], [1, 70], [2, 70], [3, 110], [4, 60], [6, 180], [4, 80], [6, 200], [13, 90], [14, 80], [15, 80], [0, 150]],
+        wiggle: [[1, 110], ...TOGETHER, [15, 110]], his: [[1, 110], ...TOGETHER, [1, 110]],
+    },
+    wash: [[3, 150], [4, 130], [3, 90], [4, 130], [3, 90], [10, 70], [11, 70], ...[12, 13, 14, 15, 16, 17, 18, 19].map(f => [f, 75]), [20, 120], [21, 90],
+           [22, 80], [23, 80], [24, 80]],
+    squirts: [150, 370], squirtMs: 190, release: 1450,
+    loud: [[1, 80], ...QUICK, [1, 90]],
+};
 // The fan sitting on the aft stairs behind his rope (the user, 2026-12-14, 10BH; src/world/stairfan.js): ms a frame, his picture's
 // corner from the stairs' foot (px along and up), heard within `near` px, the sofa's wash.
 export const STAIRFAN = { frameMs: 100, at: [-6, 101], near: 300, wash: 0.12 };

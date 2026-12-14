@@ -285,6 +285,12 @@ export class BootScene extends Phaser.Scene {
         this.load.spritesheet('sofa', 'assets/ship/sofa/sofa.png', { frameWidth: 96, frameHeight: 96 });
         this.load.spritesheet('stairfan', 'assets/ship/stairfan.png', { frameWidth: 96, frameHeight: 96 });
         this.load.json('sofa-meta', 'assets/ship/sofa/sofa.json');
+        // (The Garden Café's buffet on deck 11: its serving wall and the lit strip over it, its two diners, Washie by the aft lifts: tools/build_cafe.py.)
+        this.load.image('cafe-wall', 'assets/ship/cafe/wall.png');
+        this.load.image('cafe-lit', 'assets/ship/cafe/lit.png');
+        this.load.spritesheet('cafe-diners', 'assets/ship/cafe/diners.png', { frameWidth: 88, frameHeight: 80 });
+        this.load.spritesheet('washie', 'assets/ship/cafe/washie.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.json('cafe-meta', 'assets/ship/cafe/cafe.json');
         // (The carpenter on the midship stairs up from deck 11 and the hole behind his panel: tools/build_carpenter.py.)
         this.load.spritesheet('carpenter', 'assets/ship/carpenter/carpenter.png', { frameWidth: 80, frameHeight: 96 });
         this.load.image('carpenter-opening', 'assets/ship/carpenter/opening.png');

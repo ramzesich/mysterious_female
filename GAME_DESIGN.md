@@ -687,8 +687,9 @@ every person, hazard and thing in them is placed in `docs/population.md`.
 - **Passengers and machinery are the obstacles.** No crew member hunts or scares her: the security
   officer is her comic rival, a cat-hunter whose blunders open the ship; crew at work may stand in
   her way as the passengers do (the cleaner, the paper rounds' stewards, above).
-- **Planned: "Washie, washie, happy, happy!"**, the crewman with the sanitizer at the Garden Café's
-  door: `docs/plan-the-rest.md` §7g.
+- **"Washie, washie, happy, happy!"** (built 2026-12-14): the crewman with the sanitizer at the Garden Café's aft door, the
+  user's and the player's own joke: their first meeting, the duet, a tangerine washed, his song over her idles after. No
+  obstacle: `src/world/washie.js`, `docs/plan-the-rest.md` §7g.
 - **Secrets** exist: §6.1.11.
 
 ---
@@ -1196,8 +1197,9 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Hazards:** **the wet patch** by the showers (its wet-floor sign in the muted background; the shower over it
   runs, its tray brims over, and a puddle lies on the floor's face; she slides with her momentum into the pool, fine,
   or into **the deck chair** standing at its aft end: a scare, gag 7a, face first onto it, it folds flat and she
-  sleds on it); the kid; **the buffet queue** in the Garden Café (a shuffling line of
-  passengers with trays along the counter, a moving block to hop or to wait out at its gaps); gulls
+  sleds on it); the kid; **the buffet queue** in the Garden Café (six passengers with
+  trays along its five stalls since 2026-12-14, aft to forward, each stopping at stalls with their back to us, out of her way; walking they are a
+  moving block to hop or to wait out); gulls
   over the Great Outdoors and the pool's open gap (they dive at food); the Sports
   Bar's crowd spilling onto the aft stairs (a block).
 - **Blocks:** the midship core's 11-12 flight ("WALL REPAIR": a carpenter on the stairs whose wall panel will not stay in, until the horn; the user, 2026-12-14, in place of the painter); the aft core's 10-11 and 11-12

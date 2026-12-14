@@ -333,8 +333,10 @@ class Popup {
         const lift = kind === 'shout' ? 4 : kind === 'plate' ? 6 : GAP + TAIL + 2;
         // (`side`: set out to one side, its tail coming at the head aslant: Bumbot's "Meow!" in her
         // arms, his head under her chin, would have it down across her face.)
-        const side = this.from === 'bumbot' ? (this.s.player.flipX ? -1 : 1) : 0;
-        let x = Math.round(head.x - W / 2 + side * (W / 2 + 2)), y = Math.round(head.top - lift - H);
+        // (`opts.side`, -1 or 1: two who stand close and say long lines at once, each theirs out to their own side, over their own head still: Washie
+        // and her, the user, 2026-12-14.)
+        const side = this.from === 'bumbot' ? (this.s.player.flipX ? -1 : 1) : 0, out = this.opts.side ?? 0;
+        let x = Math.round(head.x - W / 2 + side * (W / 2 + 2) + out * (W / 2 - 16)), y = Math.round(head.top - lift - H);
         // Inside the view, then clear of those already placed: aside, the shorter way, then up. But while a scare
         // of hers is under way (her hit until her respawn, `scareFrom`), never pushed off her head: a gag or a fall
         // that carries her out of the view takes her popup out with her (the user, 2026-11-24: it stayed on the

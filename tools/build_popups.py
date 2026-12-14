@@ -43,7 +43,7 @@ CARD_SIZE = (12, 18)
 
 # Every letter a popup may need: Latin, Cyrillic, punctuation, arrows.
 CHARS = ([chr(c) for c in range(0x20, 0x7F)] + [chr(c) for c in range(0x410, 0x450)]
-         + list("ЄІЇҐєіїґЁё«»—–’‘“”…←→↑↓·"))
+         + list("ЄІЇҐєіїґЁё«»—–’‘“”…←→↑↓·♪"))
 
 
 def crop(a):
@@ -114,6 +114,8 @@ TIGHT = set("ШЩшщМмЖжЫы")
 
 
 BREVE = {"Й": "И", "й": "и"}
+# Drawn here, in the lettering's own one-px stroke, its foot on the capitals' base line: the note of Washie's song (2026-12-14), which the font's subset lacks.
+DRAWN = {"♪": ["...#..", "...##.", "...#.#", "...#.#", "...#..", "...#..", ".###..", "####..", ".##..."]}
 
 
 def glyphs(bold):
@@ -131,6 +133,18 @@ def glyphs(bold):
         # the books"). Galmuri9's own at this size broke its breve into dots and set the body a row short and low.)
         d.text((0, LIFT), BREVE.get(ch, ch), font=f, fill=255)
         a = np.array(im) > 127
+        if ch in DRAWN:
+            rows = DRAWN[ch]
+            cap = Image.new("L", (40, asc + desc + LIFT))
+            q = ImageDraw.Draw(cap)
+            q.fontmode = "1"
+            q.text((0, LIFT), "H", font=f, fill=255)
+            foot = int(np.nonzero((np.array(cap) > 127).any(axis=1))[0].max())
+            adv = len(rows[0]) + 2
+            a = np.zeros((a.shape[0], adv + 4), bool)
+            for r, row in enumerate(rows):
+                for c, mark in enumerate(row):
+                    a[foot - len(rows) + 1 + r, c] = mark == "#"
         if ch in BREVE:
             top = int(np.nonzero(a.any(axis=1))[0].min())
             cols = np.nonzero(a.any(axis=0))[0]
