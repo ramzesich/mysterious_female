@@ -170,6 +170,7 @@ user, 2026-11-28, built 2026-11-29: the lamp over the midships trunk's door on d
 | `cp_8206` | 8 | 43.3 | The lamp over cabin 8206's door | 5 |
 | `cp_9_arrive` | 9 | 118 | The lamp over the crew trunk's own door, above its arrows; lit as she steps out | 4 |
 | `cp_9_mid` | 9 | 190 | A crew door at the corridor's aft end | 4 |
+| `cp_10_officers` | 10 | 72 | The white crew door at the officers' corridor's aft end, 2 m past the glass door her Officer's card opens (L7, the Refinement session's 10BB, 2026-12-14): a hit by the officer who tosses his cap comes back here, not at Cagney's | 9 |
 | `cp_bridge` | 10 | 43 | The crew door by the bridge (the finale's retry) | 10 |
 | `cp_gym` | 11 | 82.7 | The crew door between the forward lobby and the gym's windows | 6 |
 | `cp_pool` | 11 | 140.81 | The pool attendant's hut, wholly on the deck's wood (10 px aft, the user, 2026-11-26) | 6 |

@@ -3913,3 +3913,17 @@ at hide-and-seek, row 79's gull and line, the balcony gulls, the officer. Main h
 met (the people's sheets, the heads, the two maps), built again from the merged sources and compared with both sides: every person's frame, head and placed thing as its
 own side had it. 96 scenarios (`boot`, `lang`, `region3`, `region4`, `region6` to `region9`, `deliveries`, `loads`, `highlight`, `finale`, `keeps`, `rooms`,
 `checkpoints`, `mishaps`, `golden`, `pause`, `claw`, `throw`) and `sound` pass; the rest not run.
+
+### 10BB, the lamp at the officers' corridor (L7): BUILT and APPROVED (2026-12-14)
+
+**The door, confirmed:** of the two glass doors on deck 10 that the Officer's card opens, the one at 74 m: she comes down the forward stairs from deck 12 and lands beside it;
+the atrium's, at 82 m, is not on that way. **Why:** walked with Cagney's lamp her last (`deck10/l7_look.py`), the officer's hit at 62 m sent her back to deck 12 at 165 m; the
+bridge's lamp (43 m) comes only after him.
+
+**Two shown in the running game** (`deck10/l7-a.png`, `l7-b.png`): **10BB** the white crew door with its lamp at 72 m, as the bridge's at the corridor's other end; 10BC the lamp alone
+on the steel over the glass door (nearly lost on the grey, a kind no other checkpoint has). **"10BB"**, then in play "Approved".
+
+**As built:** `cp_10_officers` in `CHECKPOINTS`, nothing else; 44 px clear of the glass door's open leaf, 2 m aft of where the officer turns. No art, no generations.
+Tests: `region9.lamp` (new), `region9`, `finale`, `checkpoints`, `highlight`, `boot` pass; the rest not run. Next letter 10BD.
+
+**Deck 10's items from the fill plan are all done;** the deck waits for the user to close it.

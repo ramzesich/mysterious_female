@@ -6365,6 +6365,40 @@ def scenario_region4__dome(b):
     return ok
 
 
+def scenario_region9__lamp(b):
+    """Deck 10's lamp at the officers' corridor (10BB, L7, the Refinement session, 2026-12-14): down the forward stairs from deck 12
+    with Cagney's lamp her last, through the glass door her card opens, past the white crew door at 72 m: it is lit; run into
+    the officer who tosses his cap, she comes back there, in play, clear of him; at the bridge's door that one takes over."""
+    S = "window.__ship"
+    D10 = floor_y(10)
+    mine = lambda: b.eval(f"{S}.save.lastCheckpoint")
+    b.open("?reset&play&at=technical&did=horn,wedding,cake_done&cards=all", start=None)
+    wait(0.5)
+    b.eval(f"{S}.reachCheckpoint('cp_technical')")
+    (x10, _), (x11, _) = flight_feet("stairs-forward-10-11")
+    b.teleport(x10 + 24, floor_y(12))
+    wait(0.3)
+    down = stairs_to(b, 11, at=x10) and stairs_to(b, 10, at=x11)
+    ok = check(down and mine() == "cp_technical", "down the forward stairs to deck 10: Cagney's lamp is still her last", (b.state(), mine()))
+    ok &= check(use_door(b, 10, 74, 1), "the glass door at 74 m opens")
+    hold_until(b, "left", lambda s: s["x"] < exact_x(72) - 14, 4)
+    ok &= check(mine() == "cp_10_officers", "past the white crew door at 72 m: its lamp is lit", mine())
+    b.shot("region9-lamp")
+    b.eval(f"{S}.lastMishap = null")
+    hold_until(b, "left", lambda s: b.eval(f"!!{S}.lastMishap"), 15)
+    ok &= check(b.eval(f"!!{S}.lastMishap"), "run into the officer", b.eval(f"{S}.lastMishap"))
+    wait_js(b, f"!{S}.respawning && {S}.mode === 'play'", 15)
+    s = b.state()
+    ok &= check(abs(s["x"] - exact_x(72)) < 10 and s["y"] == D10, "she comes back at that lamp", s)
+    b.eval(f"{S}.lastMishap = null")
+    wait(12)
+    ok &= check(not b.eval(f"!!{S}.lastMishap"), "standing there twelve seconds, nothing of his reaches her", b.eval(f"{S}.lastMishap"))
+    b.teleport(exact_x(44.5), D10)
+    hold_until(b, "left", lambda s: s["x"] < exact_x(43) - 80, 4)
+    ok &= check(mine() == "cp_bridge", "at the bridge's door, that lamp takes over", mine())
+    return ok
+
+
 def scenario_region9__cap(b):
     """Deck 10's officer who tosses his cap (10AT, the Refinement session, 2026-12-13; src/world/capofficer.js), 54 to 70 m: he strolls,
     stops, takes the cap off and tosses it: once he catches it on his head, the next time he drops it, by turns, whatever she does; it

@@ -170,6 +170,10 @@ CHECKPOINTS = {
     "cp_garden": (11, 192, "inside", False, None),
     # (Half a metre clear of the wall across the deck; the wine cabinet beside it is gone.)
     "cp_technical": (12, 165, "inside", False, "door-mahogany"),
+    # (Deck 10's officers' corridor, L7 (part 11's third round; the user, 2026-12-14: "10BB"): the white crew door 2 m past
+    # the glass door the Officer's card opens, the twin of the bridge's at the corridor's other end. The last lamp on her
+    # way down was Cagney's, on deck 12 at 165 m: a hit by the officer who tosses his cap cost her all of that again.)
+    "cp_10_officers": (10, 72, "inside", False, None),
     "cp_bridge": (10, 43, "inside", True, None),
 }
 

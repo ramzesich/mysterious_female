@@ -9633,3 +9633,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   `docs/part-11-round-3-log.md`, "Deck 11", (1). A tangerine in any pool floats in the water, not on it.
 - **Additions of mine, told to the user:** the towel stays up 0.9 s at her dash; from the pool she is only stopped, not bounced.
 - **Art:** 92 generations. **Tests:** 26 scenarios and `sound` pass; the rest not run. Merged to main 2026-12-13 (83 scenarios and `sound` pass after it).
+
+## Deck 10's lamp at the officers' corridor, 10BB (2026-12-14, the Refinement session)
+
+- **What:** `cp_10_officers`, the white crew door with its lamp at 72 m (the plan's L7, its door confirmed as the glass one at 74 m). The officer's hit sent her back to Cagney's, on deck 12.
+  `region9.lamp`. On `refine`, not merged. Deck 10's items from the fill plan are all done.
