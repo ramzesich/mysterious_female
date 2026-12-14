@@ -9643,3 +9643,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What:** the user, playing deck 10: "I have no clue of either him or what's needed here". He pulls at his door, knocks and waves; a padlock in his cloud; a real door of his own (10BG), through whose
   window he is seen from his cabin. `src/world/lockedout.js`, `?at=lockout10`, `region7.lockedout`. On `refine`, not merged.
+
+## Deck 10 play-tested: the fan on the aft stairs, the cart under the towel war (2026-12-14, the Refinement session)
+
+- **What:** 10BH, the third fan sits on the stairs he blocks (`src/world/stairfan.js`, `region4.stairfan`); deck 11's towel war no longer reaches down through its floor (`here()` in `src/world/towelwar.js`,
+  `region4.cart`). On `refine`, not merged.

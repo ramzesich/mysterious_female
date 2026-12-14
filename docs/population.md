@@ -203,7 +203,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `blk_carpet` | (Gone 2026-12-11 with the atrium's own flights above deck 6: it stood on the 7-8 flight, on deck 7 at 88) | The sign "CARPET WORKS" (the fitter kneeling by a red roll until 2026-12-07; he is `haz_fitter_7` now, and stays) | |
 | `rdr_fwd_9_lobby`, `rdr_fwd_10_lobby` | The forward lobbies of decks 9 and 10: their doors at 74 and 82 | Gold | The Officer's card; the flights pass through untouched |
 | `blk_sofa` | Midship core, flight 10-11 | **A sofa stuck on the stairs** (the user, 2026-12-13, 10X to 10AD; a table of towel animals until then): a skinny newcomer heaves it up three times, wipes his forehead, listens; the old hand, sitting over it, scratches his head, then points the other way. No rope, no sign: she at the foot only shrugs. Washed 12%. No dash, no tangerine: they are up on the stairs | Region 6 opens |
-| `blk_fans` | Aft core, flights 10-11 and 11-12 | Three fans with drinks, a rope, "BIG GAME" | Region 8 opens |
+| `blk_fans` | Aft core, flights 10-11 and 11-12 | Three fans with drinks, a rope, "BIG GAME"; the one on deck 10 sits on the stairs themselves (10BH, 2026-12-14, `src/world/stairfan.js`) | Region 8 opens |
 | `blk_paint` | Midship core, flight 11-12 | The painter, cones, "WET PAINT" | Region 8 opens |
 | `blk_wedding` | Forward core, flight 11-12, and deck 12's lobbies 67-82 | The wedding party | The cake |
 | `blk_magnums` | Deck 7, 110, the midship lobby's door into Magnum's | A rope, "CLOSED" | Region 3 opens |

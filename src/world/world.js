@@ -28,6 +28,7 @@ import { VrGirl } from './vrgirl.js';
 import { Polisher } from './polisher.js';
 import { Bedsheet } from './bedsheet.js';
 import { StuckSofa } from './sofa.js';
+import { StairFan } from './stairfan.js';
 import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
 import { Guest } from './guest.js';
@@ -1750,6 +1751,9 @@ export class World {
                 break;
             case 'dnd':
                 this.movers.push(new DndDoor(this, e));
+                break;
+            case 'stairfan':
+                this.movers.push(new StairFan(this, e));
                 break;
             case 'sofa':
                 this.movers.push(new StuckSofa(this, e));

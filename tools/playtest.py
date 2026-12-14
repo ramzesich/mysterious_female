@@ -6365,6 +6365,50 @@ def scenario_region4__dome(b):
     return ok
 
 
+def scenario_region4__stairfan(b):
+    """The fan on deck 10's aft stairs (the user, 2026-12-14, 10BH; src/world/stairfan.js): he sits on them behind the "BIG GAME" rope,
+    drinks, rests and cheers, over and over; up at their foot: no way, the rope's sign; her dash and a tangerine by him are nothing to
+    him; gone with the rope, the stairs open."""
+    S = "window.__ship"
+    K = mover("blk_fan_c")
+    st = lambda: b.eval(f"{K}.state()")
+    b.open("?reset&play&at=fan10&did=bb1&tangerines=infinite", start=None)
+    wait(0.5)
+    ok = check(st()["on"] and st()["visible"] and not b.eval(f"!!{S}.world.people.byId.blk_fan_c"), "he sits on the stairs, no longer beside them", st())
+    for what in ("standing by", "jumping about"):
+        seen = set()
+        # (Three looks at each of his pictures, a whole round and a bit.)
+        for k in range(180):
+            wait(1 / 30)
+            seen.add(st()["frame"])
+            if what != "standing by" and k % 30 in (0, 5):
+                b.key("space", k % 30 == 0)
+        ok &= check(seen >= set(range(24)), f"she {what}: his drink and his cheer, whole", sorted(seen))
+    b.shot("region4-stairfan")
+    foot = b.eval(f"{K}.def.x")
+    b.teleport(foot, floor_y(10))
+    wait(0.4)
+    b.eval(f"{S}.lastBlocked = null")
+    b.key("up", True)
+    wait(0.3)
+    b.key("up", False)
+    ok &= check(b.eval(f"{S}.mode") == "play" and b.state()["y"] == floor_y(10) and b.eval(f"{S}.lastBlocked?.text") == "BIG GAME", "up at their foot: no way, the rope's sign", b.eval(f"{S}.lastBlocked"))
+    wait(1.5)
+    b.eval(f"{S}.save.verbs.push('dash'); 1")
+    b.tap("d")
+    wait(1.0)
+    b.tap("f")
+    wait(1.0)
+    ok &= check(st()["on"] and not b.eval(f"!!{S}.lastMishap"), "her dash and a tangerine beside him: nothing", st())
+    b.teleport(foot, floor_y(10))
+    b.eval(f"{S}.save.regions.push(8); {S}.world.refresh(); {S}.progress.refresh(); 1")
+    wait(0.3)
+    ok &= check(not st()["on"] and not st()["visible"], "region 8: he is off the stairs", st())
+    b.hold("up", 1.0)
+    ok &= check(b.state()["y"] < floor_y(10) - 20, "and she goes up them", b.state())
+    return ok
+
+
 def scenario_region4__cart(b):
     """Deck 10's cart at 118 m, right under deck 11's towel war (the user, 2026-12-14: "a partial invisible wall ... One time it even
     bounced me"): every jump that clears it goes over clean, both ways, from any take-off; the two ladies over the ceiling never

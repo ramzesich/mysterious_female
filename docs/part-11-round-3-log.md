@@ -3949,3 +3949,10 @@ go with his body. Tests: `region7.lockedout` (new), `region7`, `rooms`, `highlig
 deck 11's towel war stands right over it and took her for being on its deck (`Math.abs(p.y - d.y) < 110`, and the top of a jump is 79 px under the next deck's floor). `here()` in
 `src/world/towelwar.js` now asks for her on its floor or over it, and so does its tangerine (**the Implementation session's file, two lines**). Jumped under everything else that moves from
 the deck below (469 jumps): nobody else. **For every new thing: "near in height" is under 79 px, or on its side of the floor.** `region4.cart` (fails without the fix), `region6.towelwar`, `boot` pass.
+
+### 10BH, the fan on the aft stairs: BUILT and APPROVED (2026-12-14)
+
+**The user's finding:** "What's this guy's purpose here?", of `blk_fan_c`, who stood beside the aft stairs; and `cards=all` takes the rope off and left him there. Of 10BH (he is the block himself), 10BI
+(take him out), 10BJ (leave him): **"10BH"**. He sits on the stairs behind the rope, drinks, rests, cheers twice; gone with the rope. The two on deck 11 as they were.
+`src/world/stairfan.js`, `STAIRFAN`, `STAIRFANS`, `?at=fan10`; a new sound, `fanCheer`. 12 generations. `region4.stairfan` (new), regions 4, 6, 8, `stairs`, `highlight`, `lang`, `finale`,
+`sound`, `boot` pass; the rest not run. **A test that must see every picture of a clip looks three times a picture, and presses keys between its looks.** Next letter 10BK.
