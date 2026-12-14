@@ -23,7 +23,7 @@ build, its play.
 | 5 | Deck 6 (L3, 28, N2, 33, 60, 22, 59 with 29, N3, 61, 30; the promenade's three items and its forward end; **and the promenade's 75, 76, 77**) || **Next.** From here on the Implementation session builds in worktree `../mysterious_female-fill-ship`, branch `fill-ship` (from `main` `a01979fd`, 2026-11-30: `deck4` with the Design session's update merged and pushed; the user: "branch deck4 is no longer fitting for the plan"), port 8003. It begins with the six checks for whoever stands in her lane on deck 6, and builds every person by `docs/people-rules.md`. **Owed to the measure when next touched** (§7f's note): legs not walked one after another, the jogger's lap, deck 8's row from 73.3 m, the promenade to the rope at 211.7 m. **Since 2026-12-02 the step has a second part: deck 6 forward of the trunk (the user's D10), planned and approved: the tag kids' mend (M1) and the pills' test (M2) first, then 80 to 87, L10 and the robot; the deck is not closed until it is built. This file's last section** |
 | 6 | Deck 7 (31, 23, 50, 32; **and the boat walkway's box 78 and the crew's hammock H; and since 2026-12-02 Magnum's cork 88, the two at the plaques 89, the plaque to read 90 (its words the user's), the balcony's seller, scoop and lighting man 91 to 93**) | |
 | 7 | Deck 9's corridor and deck 8 (51, 52; the lady with the bags) | |
-| 8 | Deck 11 (34 with Washie, one mock-up; the two sunbathers; 67, 71) | **begun 2026-12-13:** the towel war done and merged; 1b the cocktail and the old lady built and approved 2026-12-14, and the carpenter, merged; the buffet with its stalls and Washie done and approved 2026-12-14; next the Sports Bar's waitress (67) |
+| 8 | Deck 11 (34 with Washie, one mock-up; the two sunbathers; 67, 71) | **begun 2026-12-13:** the towel war done and merged; 1b the cocktail and the old lady built and approved 2026-12-14, and the carpenter, merged; the buffet with its stalls and Washie done and approved, **the café closed** 2026-12-14; next the Sports Bar's waitress (67) |
 | 9 | The hallways (62, 63, 25 with 64, 65, 66, the end's secret; **and the three atriums: 72, 73, 74, the lady with the bags, the man with the deck plan and the man photographing the dome through the six checks; the balcony rows' five, 79; the tangerine T**) | |
 | 10 | Deck 12 (L4, 53, 68, 54, 69, 55, 56) | |
 | 11 | The bow's decks (L5 to L9, 57, 58, 70; the two officers; **and since 2026-12-02 deck 9's robot bouncing her and the placeholder P in its corridor, the user's to fill**) | |
@@ -3717,7 +3717,7 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   - **The wash:** at the props' 20% "their wash is too strong"; of 11BF (12%) and 11BG (8%): **"Let's apply the 12% to all of the sitting diners in this area", "In this enclosed dining area"**: the big man and the thin
     lady too (20% before); the tables, chairs and bowl stay at 20%.
   - The two juices are gone (the sundae and his hand are there); the fruit bowl as it was. `eat-place.png`, `eat-close.png`, `eat-play.gif`, `eat-wash.png`, `eat-built.png`, `eat-built.gif`.
-  - **THE CAFÉ IS STILL NOT FINISHED (the user, after this: "Cafe is not finished yet"):** what is next in it is theirs to say. The next choice is **11BV**.
+  - (The café stayed open after this: "Cafe is not finished yet". The next choice is **11BV**.)
 - **The queue's people bounce her? No (the user, 2026-12-14: "No, let's leave them as they are"):** asked whether there was a practical reason they do not; they only hold her, as before. (If it ever comes
   up: they walk as near as 1 m apart, and a fair hop needs about 1.4 m going aft and 1.9 m going forward.)
 - **Washie's song aloud, DONE (the user, 2026-12-14: "maybe we could add some audio cue to the washie-washie singing"), 11BT, chosen by ear in the game.** From the user's own recording of how he sang it
@@ -3727,6 +3727,7 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
     the duet (her part the same recording at a woman's pitch), cut by a key; louder and quicker at her dash, his wiggle 2.4 s for it; its first half hummed over her idles. A tangerine washed has the bubbles alone (offered, not asked for).
   - **Turned down on the way:** 11BM (a voice made in code, the words half heard: picked on a page of buttons, then in play "They don't sound well, now when I'm playing"), 11BK, 11BL, the generated singer 11BN, 11BO (14 generations), a made-up tune
     hummed, whistled, plucked (11BP, 11BQ, 11BR: "Neither works"), 11BS (the recording as it was), 11BU (a hum following it). His bottle's squirts stay ("fine").
+- **THE CAFÉ IS CLOSED (the user, 2026-12-14, after the song: "All approved. Cafe is closed").**
 - **AFTER THE CAFÉ: deck 11's (4), the Sports Bar's waitress (row 67, 203.5 to 208.5 m),** on the user's go-ahead; then (5) the reader (71), (6) the cucumber slices (70), (7) the lamp L8. Offered,
   unanswered: the dining area near the pool (the user's other two photos) and where it would be; his quick pace at her dash.
 
