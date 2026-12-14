@@ -1276,7 +1276,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   loungers across the walk with her book, a glare for whoever comes near. **Nobody passes her until the horn** (an invisible wall:
   "We cannot jump over, dash through, or pass in any other way"). Her mojito (optional: Topsiders' bar, one, on a round bar tray; off the
   bar while she has it, back if she spills it, none once given; the pools spill it, so the way is the aft stairs): the old lady drinks
-  it, gives Bumbusik **her book** (8) and falls asleep; she is no less in the way. **The engineer** at the "TECHNICAL, CREW ONLY" door at Cagney's forward end (165 m, the
+  it, sets the glass back; the tray is gone before she holds out **her book** (8), which Bumbusik takes from her hand as the honeymooners';
+  then she falls asleep; she is no less in the way. **The engineer** at the "TECHNICAL, CREW ONLY" door at Cagney's forward end (165 m, the
   roof ladder's foot: the funnel's base is solid and its stairway climbs the forward face, so the
   ladder comes up forward of it); his bubble: a steaming cup. **His coffee** comes from the coffee machines beside the
   ice cream at the Great Outdoors (deck 11, 212 m): a hot tray with a "keep it hot" meter, the opposite

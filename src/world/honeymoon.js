@@ -16,7 +16,38 @@ import { sfx } from '../sfx.js';
 
 const M = C.at, MS = C.ms;
 
+// Her hand for a book held out to her, `T` on the clock's own marks (reach2, got, hers): her arm out to it; let go to her at `got`,
+// it comes from `from` (its top left corner there) to her chest, behind her fingers till it is near her. Returns her frame.
+// (`way`: 1 as she stands forward of who gives it, -1 aft of them, all of it mirrored.)
+function bookToHer(T, K, herPic, her, book, from, way = 1) {
+    const i = t0 => Math.min(4, Math.max(0, Math.floor((T - t0) / MS.reach)));
+    if (T < M.got) return K.reach[i(M.reach2)];
+    const k = Math.min(1, Math.max(0, (T - M.got - 300) / 360)), [x, y] = from, to = way > 0 ? her.x + 3 : her.x - 3 - book.width;
+    book.setVisible(true).setPosition(Math.round(x + (to - x) * k), Math.round(y + 3 * k)).setDepth(herPic.depth + (k < 0.5 ? -0.001 : 0.001));
+    return K.reach[4 - i(M.got + 300)];
+}
+
 export const honeymoon = {
+    // The same for anyone else who holds a book out to her (the old lady's, the user, 2026-12-14: "in the exact same way"): she
+    // stands by it, her hands free; `got()` as the giver lets go; done when the book is at her chest, she herself again.
+    takesBook(book, from, way, got) {
+        const s = this.scene, w = this.world, p = s.player, L = s.cache.json.get('honeymoon').her, q = { T: M.reach2 };
+        const herPic = s.add.sprite(p.x + (way > 0 ? L.x : 1 - L.x - L.cell[0]), p.y - 76, 'honeymoon-her', 0).setOrigin(0).setFlipX(way < 0).setDepth(p.depth);
+        w.add([herPic]);
+        let held = true;
+        const show = () => {
+            if (held && q.T >= M.got) { held = false; got(); }
+            herPic.setFrame(bookToHer(q.T, L.clips, herPic, p, book, from, way));
+        };
+        show();
+        p.setVisible(false);
+        return w.tween({ targets: q, T: M.hers, duration: M.hers - M.reach2, onUpdate: show }).then(() => {
+            show();
+            herPic.destroy();
+            p.setVisible(true);
+        });
+    },
+
     photo() {
         const bride = this.who('npc_bride'), groom = this.who('npc_groom'), w = this.world, s = this.scene;
         if (this.wed || this.P.has('photo') || !bride?.on || !groom?.on) return false;
@@ -148,14 +179,7 @@ export const honeymoon = {
         else if (T >= M.eye && T < M.lower) f = K.eye[2 + i(M.eye, MS.eye, 6)];
         else if (T >= M.lower && T < M.back) f = T < M.lower + MS.lower ? K.eye[7] : [...K.lower, K.hold[0]][i(M.lower + MS.lower, MS.lower, 4)];
         else if (T >= M.back && T < M.back + 700) f = K.reach[4 - i(M.back + 250, MS.reach, 5)];
-        else if (T >= M.reach2 && T < M.got) f = K.reach[i(M.reach2, MS.reach, 5)];
-        else if (T >= M.got) {
-            f = K.reach[4 - i(M.got + 300, MS.reach, 5)];
-            // (From where his hand let it go to her chest, behind her fingers till it is near her.)
-            const k = Math.min(1, Math.max(0, (T - M.got - 300) / 360)), a = L.at.at(-1);
-            const x = q.x0 + a[0], y = q.floor - 76 + C.down + a[1];
-            book.setVisible(true).setPosition(Math.round(x + (her.x + 3 - x) * k), Math.round(y + 3 * k)).setDepth(herPic.depth + (k < 0.5 ? -0.001 : 0.001));
-        }
+        else if (T >= M.reach2) f = bookToHer(T, K, herPic, her, book, [q.x0 + L.at.at(-1)[0], q.floor - 76 + C.down + L.at.at(-1)[1]]);
         her.setVisible(f == null);
         herPic.setVisible(f != null);
         if (f != null) herPic.setFrame(f);

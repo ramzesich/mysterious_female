@@ -138,27 +138,27 @@ export class OldLady {
             w.add([heart]);
             sfx.at(L.x, L.y).aah();
             s.tweens.add({ targets: heart, y: heart.y - 16, alpha: 0, duration: 1000, onComplete: () => heart.destroy() });
-            // The empty glass back on the tray; a step back, clear of the book.
+            // The empty glass back on the tray, and the tray away before the book comes (the user, 2026-12-14).
             await this.play('back', C.takeMs);
             glass.setTexture('mojito-empty').setScale(1);
             sfx.at(p.x, p.y).clink();
             this.show('give', 0);
-            await this.stepBack(d.x + C.clear);
-            await this.play('give', C.takeMs);
-            await w.wait(C.offerMs);
-            // Her book, the eighth (the user, 2026-12-14): her tray away, both hands for it.
+            await w.wait(C.trayMs);
+            await w.tween({ targets: w.carryBox.items, alpha: 0, duration: C.awayMs });
             w.carryBox.give();
             s.pose('stand');
-            this.show('nod', 0);
-            const book = s.add.image(d.x + C.book[0], d.y - C.book[1], 'oldlady-book').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.05);
+            // Her book, the eighth, held out; Bumbusik takes it from her hand as the honeymooners' ("in the exact same way": src/world/honeymoon.js).
+            await this.play('give', C.takeMs);
+            const book = s.add.image(d.x + C.book[0], d.y - C.book[1], 'oldlady-book').setOrigin(0).setVisible(false);
             w.add([book]);
-            sfx.at(L.x, L.y).give();
-            await w.tween({ targets: book, x: p.x, y: p.y - 40, duration: 420, ease: 'Sine.easeInOut' });
+            await story.takesBook(book, [book.x, book.y], -1, () => {
+                this.show('nod', 0);
+                sfx.at(L.x, L.y).give();
+            });
             await w.received(book, '@book-8');
             await new Promise(done => w.giveBook(8, done));
-            // (Round her head end, if that was the side she came from.)
-            if (side < 0) await story.stepTo(d.x - d.half - C.out, false);
-            else p.x = Math.max(p.x, d.x + d.half + C.out);
+            // (Back from her knees to the side she came from.)
+            await story.stepTo(d.x + side * (d.half + C.out), side > 0);
             p.body.reset(p.x, p.y);
             this.wall(true);
             sfx.done();
@@ -168,15 +168,6 @@ export class OldLady {
             this.play('nod', C.nodMs, { each: i => { if (i === 6) sfx.at(L.x, L.y).yawn(); } }).then(() => { this.busy = false; });
         });
         return true;
-    }
-
-    // A step back, her face to the old lady: her carrying walk the other way round.
-    async stepBack(x) {
-        const s = this.scene, p = s.player;
-        p.anims.playReverse('her-carry-run');
-        p.anims.timeScale = 0.5;
-        await this.world.tween({ targets: p, x, duration: Math.abs(x - p.x) * 14 });
-        s.pose('stand');
     }
 
     wall(up) {

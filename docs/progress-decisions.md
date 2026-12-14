@@ -9649,3 +9649,4 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Her book in its real cover** (the user, the same day): black with the teal band in every frame of hers, by rule, as it flies and as it lies.
 - **Topsiders' bar taller** (the user's 11X without the far poles): the barman's head shows; its posts longer by rule.
 - **Nothing forward of the old lady before the horn** (the user): the midship flight's paint and the midship lift's deck 12 wait for it.
+- **Her book is taken as the honeymooners'** (the user): the tray away first; one code for both.

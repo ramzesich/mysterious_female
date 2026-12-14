@@ -3633,6 +3633,10 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   `lift`, `loads`, `boot`, `lang` pass (the checks in `region8` that climbed the midship flight before the horn made over).
 - **The errand whole, one link** (`ck_whole.py`, real keys, no teleport): `?play&at=sundeck&did=morsow,bb5`: her wish, down over the second pool, the kid's jet,
   the wet patch, the bar; aft by the buffet's queue, the aft stairs, the two flames, the court's ball, to her: 52 s with the tray.
+- **The book handed over as the honeymooners'** (the user, having played it: "Before the book is passed to us, the tray has to disappear", "We reach for the book in
+  the exact same way as in the case with the "Just married" couple"; approved): the empty glass back on the tray, 250 ms, the tray fades (200 ms); then her
+  book held out, and Bumbusik's arm goes out, her fist on it, to her chest, the sparkle, the cover. One code for both (`bookToHer`, `takesBook` in
+  `src/world/honeymoon.js`, mirrored by `way`); her step back for the tray's sake is gone, she walks back to her side after the cover. `book-hand.png`.
 - **NEXT: the painter** (the user: "after the lady"): **11AD**, he moves left to the stairs he paints, clear of the lift's doors (he stands right before them, so
   the lift looks blocked when only its deck 12 is). His clip faces right with a roller over his shoulder; his new spot shown in the game first.
   Then deck 11's next: the buffet (row 34) with Washie. Next choice 11AF. Offered, unanswered:

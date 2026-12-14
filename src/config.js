@@ -1292,14 +1292,14 @@ export const HORN = {
 
 // Deck 12's old lady on her lounger (made again, the user, 2026-12-14; src/world/oldlady.js). Her clips' ms a frame; a page turned every so
 // often, ms; `near`: the glare, m. **The mojito:** where Bumbusik stands for it, px aft of the lounger's middle (the tray where her hand
-// reaches), the frame of `take` her fingers are at the glass from, a sigh after each sip, how far Bumbusik steps back for the book and how long
-// it is held out, where it is in the held-out hand [px aft, px up]; `out`: clear of the wall, her middle. **The horn's scene:** her start's ms a
+// reaches), the frame of `take` her fingers are at the glass from, a sigh after each sip, how long after the glass is back the
+// tray goes and in how long (before the book: the user), where the held-out book's top left corner is [px aft, px up]; `out`: clear of the wall, her middle. **The horn's scene:** her start's ms a
 // frame, where her steps begin, px/s and ms a frame of them (by her planted foot); where her book lies if she still had it, [px
 // from the middle, px up on the slats], seen from her start's `leftAt` frame. **A tangerine** off her: how tall she is, px up, over her chest and head, her lap,
 // her legs, how far from the middle she reaches, where a lob from aft and from forward comes down on her [px from the middle, px up], and how
 // far clear of the wall it lands. `z`: where her "z" starts.
 export const OLDLADY = { readMs: 100, pageEvery: [5000, 9000], lookMs: 90, near: 4, dozeMs: 190,
-    stand: 30, taken: 8, takeMs: 110, sipMs: 110, sighMs: 330, clear: 54, offerMs: 500, book: [16, 33], nodMs: 120, out: 8,
+    stand: 30, taken: 8, takeMs: 110, sipMs: 110, sighMs: 330, trayMs: 250, awayMs: 200, book: [11, 47], nodMs: 120, out: 8,
     upMs: 70, leftAt: 3, off: 2, hurry: 140, hurryMs: 50, lies: [7, 14],
     body: { chest: -8, knees: 20, reach: 41, head: 54, lap: 32, legs: 24, lobAft: [-18, 46], lobFore: [16, 26] }, fruitOut: 26, z: [-18, 56] };
 export const FLARE = { tellS: 0.9, riseS: 0.13, coolMs: 2500, lateMs: 1500, nearK: 0.65 };
