@@ -116,6 +116,8 @@ SKIP = {"newspaper",
 # Colours changed after the palette: PixelLab drew the parasol's stripes maroon and pink; in the
 # game they are the life rings' red and white. name -> {from: to}.
 RECOLOUR = {
+    # (The breakfast's lady, 10BK, 2026-12-14: her pink robe came out of the palette in patches of lilac and salmon; two near pinks.)
+    "balc-breakfast": {"eaaded": "f3b6cd", "ed8099": "e69ab9", "a24b6f": "b56a8e"},
     "parasol-open": {"7a3045": "e83b3b", "9e4539": "e83b3b", "6e2727": "ae2334", "966c6c": "c7dcd0",
                      "9babb2": "ffffff"},
     "parasol-closed": {"c32454": "e83b3b", "7a3045": "ae2334", "831c5d": "ae2334", "966c6c": "c7dcd0",

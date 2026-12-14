@@ -170,6 +170,7 @@ user, 2026-11-28, built 2026-11-29: the lamp over the midships trunk's door on d
 | `cp_8206` | 8 | 43.3 | The lamp over cabin 8206's door | 5 |
 | `cp_9_arrive` | 9 | 118 | The lamp over the crew trunk's own door, above its arrows; lit as she steps out | 4 |
 | `cp_9_mid` | 9 | 190 | A crew door at the corridor's aft end | 4 |
+| `cp_10_officers` | 10 | 72 | The white crew door at the officers' corridor's aft end, 2 m past the glass door her Officer's card opens (L7, the Refinement session's 10BB, 2026-12-14): a hit by the officer who tosses his cap comes back here, not at Cagney's | 9 |
 | `cp_bridge` | 10 | 43 | The crew door by the bridge (the finale's retry) | 10 |
 | `cp_gym` | 11 | 82.7 | The crew door between the forward lobby and the gym's windows | 6 |
 | `cp_pool` | 11 | 140.81 | The pool attendant's hut, wholly on the deck's wood (10 px aft, the user, 2026-11-26) | 6 |
@@ -202,7 +203,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `blk_carpet` | (Gone 2026-12-11 with the atrium's own flights above deck 6: it stood on the 7-8 flight, on deck 7 at 88) | The sign "CARPET WORKS" (the fitter kneeling by a red roll until 2026-12-07; he is `haz_fitter_7` now, and stays) | |
 | `rdr_fwd_9_lobby`, `rdr_fwd_10_lobby` | The forward lobbies of decks 9 and 10: their doors at 74 and 82 | Gold | The Officer's card; the flights pass through untouched |
 | `blk_sofa` | Midship core, flight 10-11 | **A sofa stuck on the stairs** (the user, 2026-12-13, 10X to 10AD; a table of towel animals until then): a skinny newcomer heaves it up three times, wipes his forehead, listens; the old hand, sitting over it, scratches his head, then points the other way. No rope, no sign: she at the foot only shrugs. Washed 12%. No dash, no tangerine: they are up on the stairs | Region 6 opens |
-| `blk_fans` | Aft core, flights 10-11 and 11-12 | Three fans with drinks, a rope, "BIG GAME" | Region 8 opens |
+| `blk_fans` | Aft core, flights 10-11 and 11-12 | Three fans with drinks, a rope, "BIG GAME"; the one on deck 10 sits on the stairs themselves (10BH, 2026-12-14, `src/world/stairfan.js`) | Region 8 opens |
 | `blk_carpenter` (block `panel`) | Midship core, flight 11-12 | **The ship's carpenter and his loose wall panel**, "WALL REPAIR" (the user, 2026-12-14, 11AI; a painter by the lift's doors until then): on the stairs' third and fourth steps, behind the rope and the glass railing, he admires the panel, it slips off its corner, he catches it, heaves it back, presses it in and is pleased again (6.2 s, a knock as it drops; he washed 12%; `src/world/carpenter.js`, `tools/build_carpenter.py`). In the background: no hit, her dash is nothing to him, a tangerine flies as if he were not there. Gone with the hole at the horn. The midship lift's deck 12 is dark as long (`LANDING_FLAGS` in `tools/ship_layout.py`). `?at=carpenter11`; `region6.carpenter` | The horn (region 8 until 2026-12-14) |
 | `blk_wedding` | Forward core, flight 11-12, and deck 12's lobbies 67-82 | The wedding party | The cake |
 | `blk_magnums` | Deck 7, 110, the midship lobby's door into Magnum's | A rope, "CLOSED" | Region 3 opens |
@@ -820,8 +821,8 @@ she looks after it. Never in her way, never a hit (`HIDERS`, `src/world/hidegirl
 **Deck 10's balconies (outside).** `gust_balc`; `gull_10` at 85.6 (10AQ), 150, 190, 230; `haz_line_10` at 99.4 (10AR, a
 family's beach laundry; both part 11's row 79, the Refinement session, 2026-12-13), 125, 224; ~~`bb_glimpse_balcony` at 160~~ (as planned; built on deck 9's rail, above) (Bumbot swiping at a gull on the rail: `batting`, the gull flaps
 off; `glimpse(region 4, once)`, seen from deck 9's balcony cabin); the ajar door at 215;
-`npc_balcony_guest` at 235 on his balcony (`static`, waves, a bubble with a door within 4 m, until
-let in). **The first balcony of the row (62.9 m, its forward end; §7f P3):** `keep_sleepmask` at 64.42, his sleep
+`npc_balcony_guest` at 236 on his balcony (**made to read, the user, 2026-12-14, 10BD**: he pulls at his locked door, knocks on its window, waves, round and round,
+a padlock in his cloud within 5 m; his own door, white with a window, shut until he is let in, then open; from his cabin he is seen through it, knocking; `src/world/lockedout.js`). **The first balcony of the row (62.9 m, its forward end; §7f P3):** `keep_sleepmask` at 64.42, his sleep
 mask (14) on the slats of deck 12's long lounger (`sunlounger-long`), set there by hand (`BALCONY_SET`), its towel
 moved to the next balcony, blue; `pickup` after the table scene (`flag:table`); E; its close-up (2026-11-21). No
 balcony under it on decks 9 and 8: ↓ and jump does nothing there.

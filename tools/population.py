@@ -83,7 +83,7 @@ ROOMS = [
     dict(id="balcabin10a", deck=10, m=215, slot=True, width=288, windows=[(243, 45, 19, 82), (264, 45, 8, 82), (274, 45, 7, 82)], look="balcabin", door="cabin", lock=("oneway", 1),
          checkpoint="cp_hall_10a",
          doors=[dict(x=262, to="outside", deck=10, door="balcony")]),
-    dict(id="guest10", deck=10, m=235, slot=True, width=288, windows=[(243, 45, 18, 82), (263, 45, 18, 82)], look="balcabin", door="cabin", lock=("card", "hk", 0),
+    dict(id="guest10", deck=10, m=235, slot=True, width=288, windows=[(243, 45, 32, 82)], look="balcabin", door="cabin", lock=("card", "hk", 0),
          doors=[dict(x=262, to="outside", deck=10, door="balcony", lock=("flag", "guest"))]),
     # (Between the café's two last windows, its plate over the door: at 185 m it stood in a window, the user, 2026-11-24.)
     # The restrooms by the Chapel (the user, 2026-11-24: "make it entreable to a small restroom cabin, not too wide"):
@@ -170,6 +170,10 @@ CHECKPOINTS = {
     "cp_garden": (11, 192, "inside", False, None),
     # (Half a metre clear of the wall across the deck; the wine cabinet beside it is gone.)
     "cp_technical": (12, 165, "inside", False, "door-mahogany"),
+    # (Deck 10's officers' corridor, L7 (part 11's third round; the user, 2026-12-14: "10BB"): the white crew door 2 m past
+    # the glass door the Officer's card opens, the twin of the bridge's at the corridor's other end. The last lamp on her
+    # way down was Cagney's, on deck 12 at 165 m: a hit by the officer who tosses his cap cost her all of that again.)
+    "cp_10_officers": (10, 72, "inside", False, None),
     "cp_bridge": (10, 43, "inside", True, None),
 }
 
@@ -252,7 +256,9 @@ TANGERINES = {
 }
 # A tangerine moved on what it rests on, the piece left where it stands: id: (px aft, px down).
 # (Deck 9's two balconies: into the round table's top, the user, 2026-12-12.)
-TANGERINE_NUDGE = {"tan_9_balc": (4, 3), "tan_9_balc_fwd": (4, 3)}
+# (Deck 10's the same: "3px to the right, 2px down", then "1 more px to the right and 1 more px down", the user, 2026-12-14.)
+TANGERINE_NUDGE = {"tan_9_balc": (4, 3), "tan_9_balc_fwd": (4, 3), "tan_10_balc": (4, 3),
+                   "tan_8_balc_fwd": (4, 3), "tan_8_balc_aft": (4, 3)}     # (and deck 8's two, shown to the user first: "Yes", 2026-12-14)
 
 # What a tangerine lies on (plan-the-rest §7d, the user's choices of 2026-11-25; the rule: on food service or in a fruit
 # bowl, never on bare furniture, balanced on a thing, in the air or behind someone). `SEAT_SPOTS`: where in each piece's
@@ -669,7 +675,7 @@ PEOPLE = {
     "amb_barman_top": dict(at=(11, 155.65 + 6 / 48), who="barman_top", face=-1, idle="shake", layer="behind"),
     "blk_fan_a": dict(at=(11, 199.75), who="fan_a", face=-1, idle="cheer", until="region:8"),
     "blk_fan_b": dict(at=(11, 200.55), who="fan_b", face=-1, idle="cheer", until="region:8"),
-    "blk_fan_c": dict(at=(10, 196.45), who="fan_c", face=-1, idle="cheer", until="region:8"),
+    # (The third, `fan_c`, sits on the stairs on deck 10: `STAIRFANS`, the user, 2026-12-14.)
     # (On the evening of the catch he waits in cabin 8206, and stays there after the ending: `npc_husband_home`, region 10.
     # The evening goes on after the ending, the user, 2026-11-23: "I want the exploration after the ending have the same
     # state as at the ending".)
@@ -704,7 +710,7 @@ PEOPLE = {
     # she has let him in: the story walks him in); the security officer looking into a tender on the
     # boat walkway (a glimpse: the story takes him away); the boat drill's two.
     "npc_balcony_guest": dict(at=("b10", 236.2), who="balcony_guest", face=-1, idle="idle", until="flag:guest",
-                              bubble=("door", None, "flag:guest", 5)),
+                              bubble=("padlock", None, "flag:guest", 5)),     # (a lock alone: the user, 2026-12-14; his round: src/world/lockedout.js)
     # (In, 16 px aft of where he stood: the wall lamp sat on his head, the user, 2026-11-26.)
     "npc_guest_in": dict(at=("guest10", 212), who="balcony_guest", face=-1, idle="idle", after="flag:guest"),
     # (In the gap between two tenders, turned to the stern of the one he looks into: at 207.6 m he stood half behind its
@@ -1317,6 +1323,8 @@ SOFAS = {"blk_sofa": dict(deck=10, at=103.33, block="sofa")}
 # The carpenter on the midship stairs, deck 11 to 12 (the user, 2026-12-14, 11AI; src/world/carpenter.js), in place of the painter who stood
 # before the lift's doors: the block he stands for, the stairs' foot (m).
 CARPENTERS = {"blk_carpenter": dict(deck=11, at=107.0, block="panel")}
+# The fan on the aft stairs behind the "BIG GAME" rope (the user, 2026-12-14, 10BH; src/world/stairfan.js): the flight's foot, its block.
+STAIRFANS = {"blk_fan_c": dict(deck=10, at=195.3333333, block="fans")}
 # Deck 10's aft end (the plan's row S, the user, 2026-12-13, 10T to 10W; src/world/towelart.js): the linen cart (its middle, m) where
 # she folds towel animals, and the last cabin's door, the corridor's own, where a hand takes each in. The corridor's own washed
 # cart by that door gives way to it (`clear`).

@@ -678,6 +678,8 @@ const people = {
     // A sip from a cup or a glass, and its swallow; a lick of an ice cream cone.
     sip: () => { noise(0.24, { band: [1100, 2600], q: 2.5, vol: 0.08, attack: 0.05, trem: [38, 0.5] }); tone(240, 0.09, { type: 'sine', to: 150, vol: 0.05, t: 0.32 }); },
     lick: () => noise(0.16, { band: [2600, 1700], q: 1.8, vol: 0.11, attack: 0.04 }),
+    // The fan on the aft stairs as his mug goes up (10BH): one man's "Yeah!".
+    fanCheer: () => voice([[0, 210], [0.35, 330], [1, 240]], 0.5, 0.09, 0, { vib: [7, 12] }),
     laugh: () => [0, 0.13, 0.26, 0.39].forEach((t, i) => voice([[0, 300 - i * 18], [1, 240 - i * 14]], 0.1, 0.07 - i * 0.01, t, { vib: [0, 0] })),
     // Knuckles on a door, once.
     knock: () => { thud(210, 0.06, 0.2); noise(0.02, { band: 900, vol: 0.12 }); },

@@ -6365,6 +6365,126 @@ def scenario_region4__dome(b):
     return ok
 
 
+def scenario_region4__stairfan(b):
+    """The fan on deck 10's aft stairs (the user, 2026-12-14, 10BH; src/world/stairfan.js): he sits on them behind the "BIG GAME" rope,
+    drinks, rests and cheers, over and over; up at their foot: no way, the rope's sign; her dash and a tangerine by him are nothing to
+    him; gone with the rope, the stairs open."""
+    S = "window.__ship"
+    K = mover("blk_fan_c")
+    st = lambda: b.eval(f"{K}.state()")
+    b.open("?reset&play&at=fan10&did=bb1&tangerines=infinite", start=None)
+    wait(0.5)
+    ok = check(st()["on"] and st()["visible"] and not b.eval(f"!!{S}.world.people.byId.blk_fan_c"), "he sits on the stairs, no longer beside them", st())
+    for what in ("standing by", "jumping about"):
+        seen = set()
+        # (Three looks at each of his pictures, a whole round and a bit.)
+        for k in range(180):
+            wait(1 / 30)
+            seen.add(st()["frame"])
+            if what != "standing by" and k % 30 in (0, 5):
+                b.key("space", k % 30 == 0)
+        ok &= check(seen >= set(range(24)), f"she {what}: his drink and his cheer, whole", sorted(seen))
+    b.shot("region4-stairfan")
+    foot = b.eval(f"{K}.def.x")
+    b.teleport(foot, floor_y(10))
+    wait(0.4)
+    b.eval(f"{S}.lastBlocked = null")
+    b.key("up", True)
+    wait(0.3)
+    b.key("up", False)
+    ok &= check(b.eval(f"{S}.mode") == "play" and b.state()["y"] == floor_y(10) and b.eval(f"{S}.lastBlocked?.text") == "BIG GAME", "up at their foot: no way, the rope's sign", b.eval(f"{S}.lastBlocked"))
+    wait(1.5)
+    b.eval(f"{S}.save.verbs.push('dash'); 1")
+    b.tap("d")
+    wait(1.0)
+    b.tap("f")
+    wait(1.0)
+    ok &= check(st()["on"] and not b.eval(f"!!{S}.lastMishap"), "her dash and a tangerine beside him: nothing", st())
+    b.teleport(foot, floor_y(10))
+    b.eval(f"{S}.save.regions.push(8); {S}.world.refresh(); {S}.progress.refresh(); 1")
+    wait(0.3)
+    ok &= check(not st()["on"] and not st()["visible"], "region 8: he is off the stairs", st())
+    b.hold("up", 1.0)
+    ok &= check(b.state()["y"] < floor_y(10) - 20, "and she goes up them", b.state())
+    return ok
+
+
+def scenario_region4__cart(b):
+    """Deck 10's cart at 118 m, right under deck 11's towel war (the user, 2026-12-14: "a partial invisible wall ... One time it even
+    bounced me"): every jump that clears it goes over clean, both ways, from any take-off; the two ladies over the ceiling never
+    reach her, and a tangerine thrown up under them is not theirs either."""
+    S = "window.__ship"
+    D10 = floor_y(10)
+    b.open("?reset&play&at=hall10&cards=all&tangerines=infinite", start=None)
+    wait(0.5)
+    x = b.eval(f"{S}.world.solids.find(t => t.id === 'haz_cart_10_118').zone.x")
+    ok, bad = True, []
+    for way, key in ((1, "right"), (-1, "left")):
+        for off in range(22, 70, 6):
+            b.eval(f"{S}.lastMishap = null")
+            b.teleport(x - way * (off + 50), D10)
+            b.key(key, True)
+            hold_until(b, [], lambda s: (s["x"] - x) * way > -off, 2)
+            b.key("space", True)
+            wait(0.35)
+            b.key("space", False)
+            s = hold_until(b, [], lambda s: (s["x"] - x) * way > 60 or s["mode"] != "play", 2)
+            b.key(key, False)
+            if s["mode"] != "play" or (s["x"] - x) * way < 60 or b.eval(f"!!{S}.lastMishap"):
+                bad.append((key, off, s["mode"], round(s["x"] - x), b.eval(f"{S}.lastMishap?.id")))
+                hold_until(b, [], lambda s: s["mode"] == "play" and not b.eval(f"{S}.respawning"), 12)
+            wait(0.3)
+    ok &= check(not bad, "sixteen jumps over the cart, both ways: all clear, nobody hits her", bad)
+    T = f"{S}.world.towelWar"
+    b.teleport(round(b.eval(f"{T}.def.x")) - 40, D10)
+    wait(0.5)
+    seen = []
+    b.key("right", True)
+    for _ in range(3):
+        b.key("space", True)
+        wait(0.35)
+        b.key("space", False)
+        seen.append(b.eval(f"[{T}.dent !== null, {T}.through]"))
+        wait(0.6)
+    b.key("right", False)
+    ok &= check(not b.eval(f"!!{S}.lastMishap") and not any(any(q) for q in seen), "jumping along under the two ladies: nothing of theirs", (seen, b.state()))
+    return ok
+
+
+def scenario_region9__lamp(b):
+    """Deck 10's lamp at the officers' corridor (10BB, L7, the Refinement session, 2026-12-14): down the forward stairs from deck 12
+    with Cagney's lamp her last, through the glass door her card opens, past the white crew door at 72 m: it is lit; run into
+    the officer who tosses his cap, she comes back there, in play, clear of him; at the bridge's door that one takes over."""
+    S = "window.__ship"
+    D10 = floor_y(10)
+    mine = lambda: b.eval(f"{S}.save.lastCheckpoint")
+    b.open("?reset&play&at=technical&did=horn,wedding,cake_done&cards=all", start=None)
+    wait(0.5)
+    b.eval(f"{S}.reachCheckpoint('cp_technical')")
+    (x10, _), (x11, _) = flight_feet("stairs-forward-10-11")
+    b.teleport(x10 + 24, floor_y(12))
+    wait(0.3)
+    down = stairs_to(b, 11, at=x10) and stairs_to(b, 10, at=x11)
+    ok = check(down and mine() == "cp_technical", "down the forward stairs to deck 10: Cagney's lamp is still her last", (b.state(), mine()))
+    ok &= check(use_door(b, 10, 74, 1), "the glass door at 74 m opens")
+    hold_until(b, "left", lambda s: s["x"] < exact_x(72) - 14, 4)
+    ok &= check(mine() == "cp_10_officers", "past the white crew door at 72 m: its lamp is lit", mine())
+    b.shot("region9-lamp")
+    b.eval(f"{S}.lastMishap = null")
+    hold_until(b, "left", lambda s: b.eval(f"!!{S}.lastMishap"), 15)
+    ok &= check(b.eval(f"!!{S}.lastMishap"), "run into the officer", b.eval(f"{S}.lastMishap"))
+    wait_js(b, f"!{S}.respawning && {S}.mode === 'play'", 15)
+    s = b.state()
+    ok &= check(abs(s["x"] - exact_x(72)) < 10 and s["y"] == D10, "she comes back at that lamp", s)
+    b.eval(f"{S}.lastMishap = null")
+    wait(12)
+    ok &= check(not b.eval(f"!!{S}.lastMishap"), "standing there twelve seconds, nothing of his reaches her", b.eval(f"{S}.lastMishap"))
+    b.teleport(exact_x(44.5), D10)
+    hold_until(b, "left", lambda s: s["x"] < exact_x(43) - 80, 4)
+    ok &= check(mine() == "cp_bridge", "at the bridge's door, that lamp takes over", mine())
+    return ok
+
+
 def scenario_region9__cap(b):
     """Deck 10's officer who tosses his cap (10AT, the Refinement session, 2026-12-13; src/world/capofficer.js), 54 to 70 m: he strolls,
     stops, takes the cap off and tosses it: once he catches it on his head, the next time he drops it, by turns, whatever she does; it
@@ -8433,7 +8553,7 @@ def scenario_region7(b):
     b.teleport(gx - 110, D10, "promenade")
     wait(0.8)
     guest = person(b, "npc_balcony_guest")
-    ok &= check(guest["on"] and js(b, f"{W}.people.byId.npc_balcony_guest.bubbleItems[0].visible"), "the guest on his balcony: his bubble shows a door", guest)
+    ok &= check(guest["on"] and js(b, f"{W}.people.byId.npc_balcony_guest.bubbleItems[0].visible"), "the guest on his balcony: a padlock in his cloud", guest)
     b.shot("region7-guest-out")
     b.teleport(gx, D10, "promenade")
     b.tap("e")
@@ -9139,6 +9259,80 @@ def scenario_region7__cards(b):
     b.key("right", False)
     b.shot("region7-gull9")
     ok &= check(hit and "dive" in states, "round onto its balcony, it dives onto her (20)", (sorted(states), alert(b)))
+    return ok
+
+
+def scenario_region7__lockedout(b):
+    """Deck 10's guest locked out on his balcony (10BD, the Refinement session, 2026-12-14; src/world/lockedout.js): his round, the same
+    whatever she does (waves, pulls at the handle, knocks, pulls, lets go), his fists on it; her dash past him does nothing; a tangerine
+    bounces off him; his door is shut from outside, also with every lock open; from his cabin he is seen through its window; let in,
+    the door stands open on both sides and he is gone from the balcony."""
+    S = "window.__ship"
+    K = mover("npc_balcony_guest")
+    D10 = floor_y(10)
+    st = lambda: b.eval(f"{K}.state()")
+
+    def round_of_his(act=None):
+        parts = []
+        for _ in range(95):
+            k = st()
+            if not parts or parts[-1] != (k["clip"], k["part"]):
+                parts.append((k["clip"], k["part"]))
+            if act:
+                act()
+            wait(0.1)
+        return parts
+
+    whole = ["wave", "grip", "tug", "turn", "rap", "turn", "tug", "grip"]
+    b.open("?reset&play&at=lockout10&cards=all&tangerines=infinite", start=None)
+    wait(0.5)
+    ok = check(st()["on"] and route(b) == "promenade", "the link: she is on his balcony, he at his door", (st(), b.state()))
+    got = round_of_his()
+    ok &= check({p for _, p in got} == set(range(8)) and all(whole[p] == c for c, p in got), "she standing by: his whole round", got)
+    got = round_of_his(lambda: b.tap("space"))
+    ok &= check({p for _, p in got} == set(range(8)), "she jumping by him: the same round", got)
+    # Her dash.
+    b.teleport(11772, D10, "promenade")
+    b.eval(f"{S}.player.setFlipX(false); {S}.lastMishap = null")
+    b.tap("d")
+    wait(1.0)
+    ok &= check(b.state()["x"] > 11850 and not b.eval(f"!!{S}.lastMishap") and st()["clip"] in whole, "her dash past him: nothing to either", (b.state(), st()))
+    # A tangerine.
+    b.teleport(11760, D10, "promenade")
+    wait(1.3)
+    b.eval(f"{S}.player.setFlipX(false)")
+    b.tap("f")
+    # (It may roll back to her feet, and be hers again.)
+    way = []
+    for _ in range(40):
+        wait(0.05)
+        way += [round(x) for x in b.eval(f"{S}.loose.all.map(t => t.img.x)")]
+    ok &= check(bool(way) and 11800 < max(way) < 11850 and way[-1] < max(way) - 15, "a tangerine bounces back off him", way)
+    # His door, from outside.
+    gr = room(b, "guest10")
+    b.teleport(gr["doors"][1]["outX"], D10, "promenade")
+    wait(0.2)
+    b.tap("e")
+    wait(0.6)
+    ok &= check(route(b) == "promenade" and "guest" not in flags(b), "every lock open, his door still doesn't open from outside", route(b))
+    b.shot("region7-lockedout")
+    # His cabin: his face in the door's window; let in.
+    b.open("?reset&play&at=towels10&did=bb1&cards=hk", start=None)
+    wait(0.4)
+    b.teleport(gr["doors"][0]["outX"], D10)
+    wait(0.3)
+    b.tap("e")
+    wait(1.0)
+    b.teleport(gr["doors"][1]["x"] - 70, D10, "guest10")
+    wait(0.3)
+    ok &= check(route(b) == "guest10" and st()["face"], "in his cabin: he is seen through the door's window", st())
+    b.shot("region7-lockedout-in")
+    b.teleport(gr["doors"][1]["x"], D10, "guest10")
+    b.tap("e")
+    ok &= check(wait_flag(b, "guest", 10), "E at the door lets him in", flags(b))
+    ok &= check(not st()["face"] and not st()["on"] and b.eval(f"!{S}.world.rooms.guest10.front && {S}.world.story.ajar.guest10[0].texture.key") == "guest-door-open",
+                "his door stands open inside and out, he is gone from the balcony", st())
+    b.shot("region7-lockedout-home")
     return ok
 
 

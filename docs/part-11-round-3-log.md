@@ -3986,3 +3986,64 @@ at hide-and-seek, row 79's gull and line, the balcony gulls, the officer. Main h
 met (the people's sheets, the heads, the two maps), built again from the merged sources and compared with both sides: every person's frame, head and placed thing as its
 own side had it. 96 scenarios (`boot`, `lang`, `region3`, `region4`, `region6` to `region9`, `deliveries`, `loads`, `highlight`, `finale`, `keeps`, `rooms`,
 `checkpoints`, `mishaps`, `golden`, `pause`, `claw`, `throw`) and `sound` pass; the rest not run.
+
+### 10BB, the lamp at the officers' corridor (L7): BUILT and APPROVED (2026-12-14)
+
+**The door, confirmed:** of the two glass doors on deck 10 that the Officer's card opens, the one at 74 m: she comes down the forward stairs from deck 12 and lands beside it;
+the atrium's, at 82 m, is not on that way. **Why:** walked with Cagney's lamp her last (`deck10/l7_look.py`), the officer's hit at 62 m sent her back to deck 12 at 165 m; the
+bridge's lamp (43 m) comes only after him.
+
+**Two shown in the running game** (`deck10/l7-a.png`, `l7-b.png`): **10BB** the white crew door with its lamp at 72 m, as the bridge's at the corridor's other end; 10BC the lamp alone
+on the steel over the glass door (nearly lost on the grey, a kind no other checkpoint has). **"10BB"**, then in play "Approved".
+
+**As built:** `cp_10_officers` in `CHECKPOINTS`, nothing else; 44 px clear of the glass door's open leaf, 2 m aft of where the officer turns. No art, no generations.
+Tests: `region9.lamp` (new), `region9`, `finale`, `checkpoints`, `highlight`, `boot` pass; the rest not run. Next letter 10BD.
+
+**Deck 10's items from the fill plan are all done;** the deck waits for the user to close it.
+
+### Deck 10 play-tested (2026-12-14): 10BD, the guest locked out on his balcony: BUILT and APPROVED
+
+**The user's first finding**, of `npc_balcony_guest` (built 2026-11-13, never gone through): "What is this? I have no clue of either him or what's needed here". Explained: his
+wish read as a window, he stood with his back to the door and covered its handle, nothing said locked; and under `cards=all` E on the balcony went through his door. **"10BD"**:
+make him read (10BE, take him out, not taken).
+
+**Settled, in the user's words:** "there's no door, just windows. We should place a balcony door there (no need for the checkpoint lamp, I think)": **10BG**, a white door with a
+window (10BF, the sliding glass shut, not taken); "Just put a lock in his bubble, no need for a door icon, that looks overloaded"; "He should stand facing left, on the other side of
+the door handle". Her dash: nothing. A tangerine: bounces off.
+
+**As built:** `src/world/lockedout.js`, `LOCKEDOUT`; his door outside and in, shut and open; his face through its window from the cabin; his walk and idle made again in his new look;
+a flag's door stays locked under `?cards=all`. The steps and book 7 are as they were. 49 generations (`assets/source/people/balcony_guest-raw/README.md`).
+**Found on the way:** a clip of someone pulling at a fixed thing needs the thing in its start and end pictures (a green pole, taken out after) and "short hard jerks", or his fists
+go with his body. Tests: `region7.lockedout` (new), `region7`, `rooms`, `highlight`, `throw`, `checkpoints`, `lang`, `region4.guest`, `boot`, `sound` pass; the rest not run. Next letter 10BH.
+
+### Deck 10's cart at 118 m, under the towel war: FIXED and APPROVED (2026-12-14)
+
+**The user's finding:** "when I jump over this cart, there's some glitch, like a partial invisible wall ... One time it even bounced me and I respawned." A sweep of take-offs gave hit 46:
+deck 11's towel war stands right over it and took her for being on its deck (`Math.abs(p.y - d.y) < 110`, and the top of a jump is 79 px under the next deck's floor). `here()` in
+`src/world/towelwar.js` now asks for her on its floor or over it, and so does its tangerine (**the Implementation session's file, two lines**). Jumped under everything else that moves from
+the deck below (469 jumps): nobody else. **For every new thing: "near in height" is under 79 px, or on its side of the floor.** `region4.cart` (fails without the fix), `region6.towelwar`, `boot` pass.
+
+### 10BH, the fan on the aft stairs: BUILT and APPROVED (2026-12-14)
+
+**The user's finding:** "What's this guy's purpose here?", of `blk_fan_c`, who stood beside the aft stairs; and `cards=all` takes the rope off and left him there. Of 10BH (he is the block himself), 10BI
+(take him out), 10BJ (leave him): **"10BH"**. He sits on the stairs behind the rope, drinks, rests, cheers twice; gone with the rope. The two on deck 11 as they were.
+`src/world/stairfan.js`, `STAIRFAN`, `STAIRFANS`, `?at=fan10`; a new sound, `fanCheer`. 12 generations. `region4.stairfan` (new), regions 4, 6, 8, `stairs`, `highlight`, `lang`, `finale`,
+`sound`, `boot` pass; the rest not run. **A test that must see every picture of a clip looks three times a picture, and presses keys between its looks.** Next letter 10BK.
+
+### 10BK, the couple at breakfast, and the balcony's tangerine: BUILT and APPROVED (2026-12-14)
+
+**The user's findings:** "These two are identical. Let's replace one of them." (the balcony at 178.8 m): of 10BK (a lady with a red bun, a pink robe), 10BL (a turban and a face mask), 10BM (an old friend),
+**10BK**, told by a crop: "Without enumerating screenshots, I don't know what's where": **every choice's label is drawn on its picture from now on.** Her robe's pinks evened (`RECOLOUR`). "Move the
+tangerine 3px to the right, 2px down", then "1 more px to the right and 1 more px down": `tan_10_balc` (4, 3) in `TANGERINE_NUDGE`, as deck 9's. Deck 8's two on the same table, at 100 and 243 m, the same, shown first ("Yes").
+18 generations. `?at=balc10`. `region7`, `boot` pass. Next letter 10BN.
+
+### DECK 10 APPROVED AND CLOSED (the user, 2026-12-14: "Deck 10 is approved and closed")
+
+Its items from the fill plan all built (the bedmaker, the guest of 10230, the two in goggles, the linen cart, the stuck sofa, the man at the dome, hide-and-seek, the balcony row's gull and
+line, the officer's cap, the lamp) and its play-test's findings answered (the guest locked out, the cart under the towel war, the fan on the stairs, the couple at breakfast, the balcony
+tangerines). Deck 12's items are not to be gathered until the user says so.
+
+**Merged to main (2026-12-14, the user's word:** "Let's carefully update from the latest main, merge back into main, and push"**)**: main had nothing new since 904b6f6a, a fast-forward: the lamp,
+the guest, the towel war's fix (the Implementation session's file), the fan, the lady at breakfast, the five balcony tangerines. 106 scenarios (`boot`, `lang`, `region3` to `region9`,
+`deliveries`, `loads`, `highlight`, `finale`, `keeps`, `rooms`, `checkpoints`, `mishaps`, `golden`, `pause`, `throw`, `stairs`) and `sound` pass; the rest not run. `check_overlaps` its two old
+lines, `check_layers 8 10 11` nothing.

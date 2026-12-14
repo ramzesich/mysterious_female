@@ -9660,3 +9660,28 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   steps, one foot higher, or his toes hang over the next; a flat thing that turns in a clip is one picture turned by rule, only the figure taken from the generated frames; a thing that slips
   drops from what still holds it; look at a raised hand for what it could be read as (one finger up); a test's "equal" of two empty readings passes: check that there is something to compare.
 - **Art:** 51 generations. **Tests:** `region6.carpenter` new; `boot region6 region8 region4.sofa golden loads lift` pass; `check_overlaps` its two old lines; the rest not run. Not merged. Then his wash (12%, him alone: a piece of the wall washed toward cream is paler than its wall) and the panel's knock.
+
+## Deck 10's lamp at the officers' corridor, 10BB (2026-12-14, the Refinement session)
+
+- **What:** `cp_10_officers`, the white crew door with its lamp at 72 m (the plan's L7, its door confirmed as the glass one at 74 m). The officer's hit sent her back to Cagney's, on deck 12.
+  `region9.lamp`. On `refine`, not merged. Deck 10's items from the fill plan are all done.
+
+## Deck 10's guest locked out on his balcony, made to read, 10BD (2026-12-14, the Refinement session)
+
+- **What:** the user, playing deck 10: "I have no clue of either him or what's needed here". He pulls at his door, knocks and waves; a padlock in his cloud; a real door of his own (10BG), through whose
+  window he is seen from his cabin. `src/world/lockedout.js`, `?at=lockout10`, `region7.lockedout`. On `refine`, not merged.
+
+## Deck 10 play-tested: the fan on the aft stairs, the cart under the towel war (2026-12-14, the Refinement session)
+
+- **What:** 10BH, the third fan sits on the stairs he blocks (`src/world/stairfan.js`, `region4.stairfan`); deck 11's towel war no longer reaches down through its floor (`here()` in `src/world/towelwar.js`,
+  `region4.cart`). On `refine`, not merged.
+
+- **Then:** the couple at breakfast on deck 10's balcony is no longer one man twice (10BK, a lady with a red bun); the tangerine at 160 m moved (4, 3) on its table, as deck 9's. On `refine`, not merged.
+
+- **Deck 10 approved and closed (the user, 2026-12-14); all of it merged to main.**
+
+## 2026-12-14: `fill-ship` merged to main (the Implementation session, the user's word)
+
+- **What:** deck 12's old lady and her mojito (1b), Topsiders' bar, the stretch shut until the horn, the carpenter (1c), with main's deck 10 (closed) taken in first. Both sides' work kept at every
+  conflict; the world rebuilt is the two added together, nothing lost. **Tests:** 63 scenarios (`boot region4 region6 region7 region8 region9 finale loads golden lift highlight lang deliveries`) and
+  `sound` pass; the rest not run. Next: deck 11's buffet with Washie.

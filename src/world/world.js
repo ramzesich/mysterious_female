@@ -29,6 +29,7 @@ import { Polisher } from './polisher.js';
 import { Bedsheet } from './bedsheet.js';
 import { StuckSofa } from './sofa.js';
 import { Carpenter } from './carpenter.js';
+import { StairFan } from './stairfan.js';
 import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
 import { Guest } from './guest.js';
@@ -455,7 +456,8 @@ export class World {
     // Whether a door of one of the plan's rooms lets her through (the scene's routeDoorAt found it).
     doorPasses({ d, leaving }) {
         const P = this.progress, lock = d.lockSpec;
-        if (!lock || P.openAll) return OK;
+        // (Every lock open, `?cards=all`: but a door whose opening is a scene, the locked-out guest's, stays one.)
+        if (!lock || (P.openAll && lock.kind !== 'flag')) return OK;
         switch (lock.kind) {
             case 'card':
                 return leaving || P.hasCard(lock.card) ? OK : { ok: false, card: lock.card };
@@ -1744,6 +1746,9 @@ export class World {
                 break;
             case 'dnd':
                 this.movers.push(new DndDoor(this, e));
+                break;
+            case 'stairfan':
+                this.movers.push(new StairFan(this, e));
                 break;
             case 'sofa':
                 this.movers.push(new StuckSofa(this, e));

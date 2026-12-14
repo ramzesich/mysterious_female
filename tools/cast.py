@@ -284,7 +284,8 @@ CAST = {
     # keeps pace with his 0.83 m/s. (His carry is drawn 1 px lower by the game, `Rounds` in src/world/movers.js: the user,
     # "Move his carry ground level 1px down"; a cell has no row under the floor's for it.)
     "steward_rounds": ("4d7b9542-ec1f-41ba-8bb5-445bb71f885e", {"push": 9, "carry": 9, "walk": 8}, {}),
-    "balcony_guest": ("6771ef05-487c-4392-bafa-95fa964dc005", {"idle": 4, "wave": 8, "walk": 8, "thanks": 7}, {}),
+    # (Made again 2026-12-14, the Refinement session's 10BD: assets/source/people/balcony_guest-raw/README.md; setup.py writes his clips.)
+    "balcony_guest": ("6771ef05-487c-4392-bafa-95fa964dc005", {"idle": 4, "wave": 8, "walk": 12, "thanks": 7, "grip": 10, "tug": 10, "turn": 10, "rap": 10}, {"own_colours": True}),
     "drill_winch": ("a9ac5ab7-cc28-4b90-94c8-a922be66a20d", {"crank": 8}, {}),
     "drill_officer": ("3ed991ae-cf74-4ce1-a636-8549344290a6", {"idle": 4}, {}),
     # Region 8 (deck 12 from Champs aft, the funnel). The old lady sits with her knees drawn up (the

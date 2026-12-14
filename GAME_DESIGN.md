@@ -1244,7 +1244,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   doors.
 - **Bumbot:** a glimpse, from the balcony cabin's balcony: **on the next balcony's rail, swiping at a gull beside
   him** (the gull flaps off), then off along the rails out of the picture.
-- **People:** **a guest locked out on his own balcony** (deck 10 aft; his bubble: a door): she enters
+- **People:** **a guest locked out on his own balcony** (deck 10 aft; he pulls at his door and knocks, his bubble: a padlock, 2026-12-14): she enters
   the hallway by another balcony, comes to his cabin door inside and opens it with the green card;
   his balcony door becomes an entry too, and his thanks is **the book** he was reading out there. A
   sunbather behind a "Do Not Disturb" sign (entering his balcony: the startled scare). **The boat

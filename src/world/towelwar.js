@@ -41,9 +41,11 @@ export class TowelWar {
         return Math.abs(p.x - this.def.x) < 900 && Math.abs(p.y - this.def.y) < 300;
     }
 
+    // (On their deck or over it: never from the deck below, where her jump under them comes within 80 px of their floor: deck 10's
+    // cart at 118 m, the user, 2026-12-14: "a partial invisible wall ... One time it even bounced me".)
     here() {
         const s = this.scene, p = s.player;
-        return s.route === 'inside' && s.mode === 'play' && Math.abs(p.y - this.def.y) < 110;
+        return s.route === 'inside' && s.mode === 'play' && p.y < this.def.y + 8 && p.y > this.def.y - 110;
     }
 
     // Nothing of theirs is in her way: a load or Bumbot in her hands, her dash.
@@ -187,7 +189,7 @@ export class TowelWar {
     // A tangerine: off the towel up and on its way; off one of the two, down.
     offered(t) {
         const s = this.scene, d = this.def, img = t.img, b = img.body;
-        if (t.resting || t.route !== 'inside' || !b || Math.abs(img.x - d.x) > 200 || Math.abs(img.y - d.y) > 130) return false;
+        if (t.resting || t.route !== 'inside' || !b || Math.abs(img.x - d.x) > 200 || img.y > d.y + 8 || img.y < d.y - 130) return false;
         const foot = img.y + 3, was = t.towelWas ?? foot, v = b.velocity;
         t.towelWas = foot;
         if (this.flying !== null) return false;

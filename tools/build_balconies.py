@@ -208,7 +208,9 @@ def crisp(im, n):
 
 def pieces():
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, src, n, h in (("unit", "unit-2", 20, UNIT_H), ("unit-ajar", "unit-ajar-1", 28, AJAR_H)):
+    for name, src, n, h in (("unit", "unit-2", 20, UNIT_H), ("unit-ajar", "unit-ajar-1", 28, AJAR_H),
+                            # (The guest of deck 10 aft's own, shut and open: 10BG, the user, 2026-12-14; tries/clean_shut.py.)
+                            ("guest-shut", "unit-shut-2-clean", 28, AJAR_H), ("guest-open", "unit-open-1-clean", 28, AJAR_H)):
         im = crisp(Image.open(SRC / "tries" / f"{src}.png"), n)
         im.crop((UNIT_X, 0, UNIT_X + UNIT_W, h)).save(OUT / f"{name}.png")
     w = Image.open(SRC / "tries/washing-1.png").convert("RGBA")
