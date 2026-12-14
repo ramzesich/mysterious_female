@@ -667,6 +667,7 @@ export class Queue {
             if (!this.gone) {
                 this.gone = true;
                 for (const p of this.people) {
+                    p.until = d.until;      // (else the people's own refresh shows them again, standing still, the user, 2026-12-14)
                     p.sprite.setVisible(false);
                     p.blocking = false;
                     p.on = false;
@@ -957,7 +958,8 @@ export class Queue {
                 p.moving = 0;
                 P.place(p);
                 p.sprite.setFlipX(false);
-                p.sprite.setDepth(s.DEPTH.player + 0.02);
+                // (In front of her only while she is on their deck: from deck 5 they showed, dark, through its closed side.)
+                p.sprite.setDepth(Math.abs(her.y - d.y) < 72 ? s.DEPTH.player + 0.02 : p.depth0);
                 p.washBy = 0.6;
                 p.blocking = false;
                 continue;

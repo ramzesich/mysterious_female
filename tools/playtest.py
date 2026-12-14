@@ -13306,6 +13306,42 @@ def scenario_region2__mic(b):
     return ok
 
 
+def scenario_region1__gone(b):
+    """Whoever leaves for good stays gone (the user, 2026-12-14: "Fix all of them"): they came back, standing still, at the
+    next look over who is where (`world.refresh`, after every scene). Deck 5's couple after the lunch, the cleaner once region
+    3 is open, the photographer and the lady after the catch, deck 10's guest with his tea. And the couple at deck 6's rail,
+    turned out to us, in front of her on their deck and never over its closed side from deck 5."""
+    S, W = MS, f"{MS}.world"
+    there = lambda ids: b.eval("[" + ",".join(f"(p => p.on && p.sprite.visible && p.sprite.alpha > 0)({W}.people.byId['{i}'])" for i in ids) + "]")
+    ok = True
+    for who, ids, x, end, flags in (
+            ("the couple on deck 5, after the lunch", ["haz_stroll_5_1", "haz_stroll_5_2"], 95.0, "progress.setFlag('lunch')", ""),
+            ("the cleaner, region 3 open", ["haz_cleaner_5_1"], 105.0, "progress.open('regions', 3)", ""),
+            ("the photographer and the lady, after the catch", ["haz_photo_5_1", "haz_posed_5_1"], 88.0, "progress.setFlag('catch')", "&cards=all"),
+            ("deck 10's guest, with his tea", ["haz_guest_10_1"], 177.0, "progress.setFlag('dlv_tea')", "")):
+        b.open(f"?reset&play&at=atrium-floor{flags}", start=None)
+        wait(0.6)
+        b.teleport(exact_x(x), D5 if "10" not in ids[0] else D10)
+        b.eval(f"{S}.scareContact = () => null")
+        wait(0.6)
+        ok &= check(all(there(ids)), f"{who}: there before", there(ids))
+        b.eval(f"{S}.{end}")
+        wait(0.6)
+        for _ in range(2):
+            b.eval(f"{W}.refresh()")
+            wait(0.5)
+        ok &= check(not any(there(ids)) and not any(b.eval("[" + ",".join(f"!!{W}.people.byId['{i}'].blocking" for i in ids) + "]")), f"{who}: gone, and still gone after two refreshes", there(ids))
+    b.open("?reset&play&at=atrium-floor&did=lunch", start=None)
+    wait(0.6)
+    pair = f"{W}.people.byId.haz_couple_6_1"
+    for deck, y, over in (("deck 5, under them", D5, False), ("their own deck", D5 - 144, True)):
+        b.teleport(exact_x(84.0), y)
+        out = wait_js(b, f"{W}.movers.find(m => m.def && m.def.id === 'haz_couple_6').out === true", 30)
+        wait(0.2)
+        ok &= check(out and b.eval(f"({pair}.sprite.depth > {S}.player.depth)") == over, f"turned out to us, from {deck}: {'in front of her' if over else 'behind the closed side'}", b.eval(f"{pair}.sprite.depth"))
+    return ok
+
+
 def scenario_highlight__people(b):
     """Whoever is not in her way is washed as the props where they stand are (step 2b of part 11's third round; the
     user, 2026-11-29: "they have to get the same wash as the props in that same location as they are. Because it
