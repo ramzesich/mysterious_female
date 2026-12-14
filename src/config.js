@@ -201,6 +201,14 @@ export const GUEST_SERVICES = {
         toks: [5, 8], squeal: 1.6, ms: 70, lag: 0.03, turn: 0.35, out: 0.5, back: 1.15, home: 0.7,
     },
 };
+// The lighting booth's bar of lamps across the catwalk (src/world/lampbar.js; the user, 2026-12-14). She stands `at` px into the room,
+// presses the green key by her clip [its frame, ms] (`hit`: her hand down); the bar goes up in `rise` s, from `after` ms on, and lets her by
+// with `clear` px under it; `lamps` ms after it is up the first lamp comes on, each `each` ms after the one before, blinking (ms from
+// its start: on, off, on). Walked into it rattles, `sway` ms, not again for `again` ms.
+export const LAMPBAR = {
+    at: 151, press: [[1, 80], [2, 80], [3, 80], [4, 260], [3, 80], [2, 80], [1, 80]], hit: 4,
+    after: 150, rise: 3, clear: 59, lamps: 300, each: 320, blink: [0, 50, 130], sway: 700, again: 500,
+};
 // The Medical Center's moments (src/world/medical.js; plan-the-rest §7j). The bell: she stands `stand` px beside it; her clip's
 // frames [its frame, ms], her palm on it at `hit`; she waits `wait` ms, looks round.
 export const MEDICAL = {

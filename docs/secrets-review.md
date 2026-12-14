@@ -47,7 +47,7 @@ hit her (a fresh link has no checkpoint lit near: a hit sends her back to deck 3
 | # | What | Where | What happens | Chime | Recorded | Link and the way |
 |---|---|---|---|---|---|---|
 | 21 | The cat photo | Deck 6, the Photo Gallery's wall | A photo with a black tail leaving the frame; nothing to do | no | no | <http://localhost:8001/?play&at=library>: walk **forward** 3 m, look at the wall. Walked |
-| 22 | The engraving | Deck 7, the lighting catwalk's handrail | E: the scratched words, close up | no (since today) | yes | <http://localhost:8001/?play&at=catwalk>: walk **aft** 1 m; E. Walked |
+| 22 | The engraving | Deck 7, the lighting catwalk's handrail | E: the scratched words, close up | no (since today) | yes | <http://localhost:8000/?play&at=catwalk>: since 2026-12-14 E at the console first (the bar of lamps goes up), then **aft** to the railing's end; E. Walked |
 | 23 | The shaft's grilles | From the linen room (deck 9) to deck 8 forward | Looks down at deck 8 as she crawls over each | no | no | <http://localhost:8001/?play&at=linen&did=bb4,cart_linen>: jump on the cart, ↓, ← into the shaft. Not walked by the test |
 | 24 | The shower | Cabin 8206 | E at the shower room's door: she showers, the towel turban | no | no | <http://localhost:8001/?play&at=cabin>: walk **forward** (left) to the shower room's door; E. Not walked by the test |
 | 25 | The reading chairs and the nook | Deck 6, the Library; the nook behind its bookcase | E: she sits and reads | no | no | Chairs: <http://localhost:8001/?play&at=library>, walk **aft** 7 m to the first armchair; E. Walked. The nook: <http://localhost:8001/?play&at=nook&did=books_all,nook> |

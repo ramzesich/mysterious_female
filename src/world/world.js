@@ -19,6 +19,7 @@ import { Jackpot } from './jackpot.js';
 import { ChipMachine } from './chips.js';
 import { CrateBreak } from './crate.js';
 import { CatPhoto } from './catphoto.js';
+import { LampBar } from './lampbar.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
 import { Cocktails } from './cocktails.js';
@@ -1884,6 +1885,8 @@ export class World {
                     this.add(thing.items);
                 }
                 if (e.trigger === 'E') thing.interact = () => this.quirk(thing);
+                // (The lighting booth's console: the bar of lamps it raises, src/world/lampbar.js.)
+                if (e.gag === 'lampbar') this.movers.push(this.lampBar = new LampBar(this, thing));
                 // (The Photo Gallery's cat photo: its picture and its round, src/world/catphoto.js.)
                 if (e.gag === 'catphoto') {
                     this.catPhoto = new CatPhoto(this, thing);
@@ -2768,6 +2771,7 @@ export class World {
         if (thing.gag === 'scale') return this.story.weighIn(thing);
         if (thing.gag === 'letter') return this.story.letter(thing);
         if (thing.gag === 'mic') return this.story.deskMic(thing);
+        if (thing.gag === 'lampbar') return this.lampBar.raise();
         if (thing.gag === 'catphoto') return this.catPhoto?.look() ?? false;
         if (this.carry || !s.anims.exists(`her-${thing.clip}`)) return false;
         if (thing.clip === 'dance' && this.progress.has('table') && s.textures.exists('couple-dance')) return this.coupleDance(thing);

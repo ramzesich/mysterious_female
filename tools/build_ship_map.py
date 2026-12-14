@@ -1150,9 +1150,9 @@ def build_objects():
     add(point("line10", "place", 5345, floor_y(10), [prop("route", "promenade")]))
     # (Deck 8's first balcony of all, aft of its painting on the easel (`pic_balcony`, 74.17 m): the user, 2026-12-02.)
     add(point("easel8", "place", 4100, floor_y(8), [prop("route", "promenade")]))
-    # (The lighting booth's catwalk, a few steps short of its railing's end and the words scratched there (`sec_engraving`).)
-    # (341 px aft of the booth's door, wherever it stands: 241.65 m since 2026-12-05.)
-    add(point("catwalk", "place", exact_x(241.65) + 341, floor_y(7), [prop("route", "lighting")]))
+    # (The lighting booth, just inside its door, wherever it stands: 241.65 m since 2026-12-05. On the catwalk itself, 341 px aft of
+    # the door, until 2026-12-14: that is past the bar of lamps.)
+    add(point("catwalk", "place", exact_x(241.65) + 24, floor_y(7), [prop("route", "lighting")]))
     # (His sleep mask, 14: deck 10's first balcony, aft of its long lounger; the mask is there after the table scene.)
     add(point("mask10", "place", 3610, floor_y(10), [prop("route", "promenade")]))
     # (17: deck 11's spa, between the sauna's aft door and the salon's wall, the steam's way.)

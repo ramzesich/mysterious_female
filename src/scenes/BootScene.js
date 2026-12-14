@@ -97,6 +97,12 @@ export class BootScene extends Phaser.Scene {
         this.load.image('guest-envelope', 'assets/ship/guest-services/envelope.png');
         for (const l of ['en', 'ua']) this.load.image(`guest-letter-${l}`, `assets/ship/guest-services/letter-${l}.png`);
         this.load.json('guest-services', 'assets/ship/guest-services/guest.json');
+        // The lighting booth's bar of lamps (tools/build_lamp_bar.py).
+        this.load.image('lampbar-truss', 'assets/ship/lamp-bar/truss.png');
+        this.load.spritesheet('lampbar-lamps', 'assets/ship/lamp-bar/lamps.png', { frameWidth: 22, frameHeight: 35 });
+        this.load.spritesheet('lampbar-beams', 'assets/ship/lamp-bar/beams.png', { frameWidth: 34, frameHeight: 60 });
+        this.load.spritesheet('lampbar-press', 'assets/ship/lamp-bar/press.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.json('lampbar', 'assets/ship/lamp-bar/lamp-bar.json');
         // Deck 11's giant chess pieces (tools/build_chess.py); the black pawn, the one she pushes, is `chess-pawn`.
         for (const n of ['rook-w', 'knight-w', 'queen-b', 'rook-b']) this.load.image(`chess-${n}`, `assets/ship/chess/${n}.png`);
         this.load.image('chess-pawn', 'assets/ship/chess/pawn-b.png');

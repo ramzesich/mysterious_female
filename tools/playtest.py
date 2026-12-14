@@ -13306,6 +13306,95 @@ def scenario_region2__mic(b):
     return ok
 
 
+def scenario_region3__lampbar(b):
+    """The lighting booth's bar of lamps (deck 7; the user, 2026-12-14): it stops her on the catwalk however she comes at it
+    (walked, dashed, in a jump, on hands and knees, also going down on them right against it) and rattles; E at the console, with
+    empty hands, raises it for good, its lamps on one after the other; then the words on the handrail."""
+    S, B = MS, f"{MS}.world.lampBar"
+    x = lambda: b.eval(f"{S}.player.x - {B}.x0")
+    count = lambda name: b.eval(f"window.__sfx.counts.{name} || 0")
+    pulse = lambda: b.eval(f"{S}.highlight.state().some(q => q.key === 'thing:booth_console' && q.parts.length && !q.leaving)")
+    at = lambda px: (b.teleport(b.eval(f"{B}.x0") + px, D7, "lighting"), wait(0.5), b.hold("right", 0.05))
+    edge, ok = 245, True
+    b.open("?reset&play&at=catwalk&cards=all&tangerines=infinite", start=None)
+    wait(0.8)
+    b.hold("right", 1.8)
+    ok &= check(abs(x() - 244) < 2 and count("rattle") == 1, "walked into: it stops her, and rattles", (x(), count("rattle")))
+    far = 0
+    for px in (170, 215, 243):
+        at(px)
+        b.tap("d")
+        for _ in range(12):
+            wait(0.05)
+            far = max(far, x())
+        wait(0.6)
+    ok &= check(far < edge, "not dashed through", far)
+    for px in (180, 215, 244):
+        for dash in (False, True):
+            at(px)
+            b.key("right", True)
+            b.key("space", True)
+            for i in range(16):
+                wait(0.05)
+                if dash and i in (3, 5):
+                    b.key("d", i == 3)
+                far = max(far, x())
+            b.key("space", False)
+            b.key("right", False)
+            wait(0.5)
+    ok &= check(far < edge, "nor jumped over", far)
+    for px in (200, 244):
+        at(px)
+        b.hold("right", 0.1)
+        b.key("down", True)
+        wait(0.1)
+        b.key("right", True)
+        for _ in range(24):
+            wait(0.05)
+            far = max(far, x())
+        crawled = b.eval(f"{S}.crawling")
+        b.key("down", False)
+        b.key("right", False)
+        wait(0.3)
+        ok &= check(crawled and far < edge, f"nor crawled under, from {px}", far)
+    at(150)
+    wait(0.6)
+    ok &= check(pulse(), "the console pulses")
+    b.tap("e")
+    ok &= check(wait_js(b, f"{S}.progress.has('lampbar')", 2) and wait_js(b, f"{S}.mode === 'play' && {S}.player.visible", 1) and b.eval(f"{B}.up") < 3,
+                "E: the key pressed, and she is free as it starts")
+    b.key("right", True)
+    ok &= check(wait_js(b, f"{B}.up > 25", 4) and x() < edge and b.eval(f"{B}.zone.body.enable"), "half way up it still stops her", x())
+    ok &= check(wait_js(b, f"{B}.up === 45", 3), "up")
+    wait(0.2)
+    ok &= check(wait_js(b, "(window.__sfx.counts.lampOn || 0) === 3", 3) and b.eval(f"{B}.lit.every(l => l)"), "its three lamps on, one after the other", count("lampOn"))
+    b.key("right", False)
+    hold_until(b, "right", lambda s: s["x"] >= b.eval(f"{B}.x0") + 455, 4)
+    b.tap("e")
+    ok &= check(wait_js(b, f"{S}.save.seen.includes('sec_engraving')", 2), "under it to the words on the handrail")
+    wait(0.5)
+    b.tap("escape")
+    wait(0.5)
+    at(150)
+    wait(0.6)
+    ok &= check(not pulse(), "the console's work is done: no pulse")
+    b.tap("e")
+    wait(0.5)
+    ok &= check(b.state()["mode"] == "play" and count("breaker") == 1, "and nothing at E")
+    b.open("?reset&play&at=catwalk&did=lampbar", start=None)
+    wait(0.8)
+    ok &= check(b.eval(f"[{B}.up, {B}.zone.body.enable, {B}.lit.every(l => l)]") == [45, False, True] and count("lampOn") == 0, "a game where it was raised: up and lit from the start")
+    b.open("?reset&play&at=catwalk&carry=lunch", start=None)
+    wait(0.8)
+    at(150)
+    wait(0.6)
+    ok &= check(not pulse(), "with the lunch in her hands: no pulse")
+    b.tap("e")
+    wait(0.5)
+    ok &= check(not b.eval(f"{S}.progress.has('lampbar')"), "and nothing at E")
+    return ok
+
+
 def scenario_region1__gone(b):
     """Whoever leaves for good stays gone (the user, 2026-12-14: "Fix all of them"): they came back, standing still, at the
     next look over who is where (`world.refresh`, after every scene). Deck 5's couple after the lunch, the cleaner once region

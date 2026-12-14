@@ -1006,7 +1006,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Secrets:** **the Art Gallery's cat portrait** (Bumbot as a nobleman: a second still, or ↑, she looks, scratches her
   head and shrugs; 4, the user, 2026-12-09); **the casino jackpot** (one slot machine with a glint; E: lights, a ding, tangerines pour out; 16); **the
   lighting bridge**'s engraving (the balcony's lighting booth is a red crew door: a catwalk over the stage, the words
-  scratched into its handrail; 22); the spotlight (standing in it on the stage after near-catch 3, she bows; 3). Tangerines: the jackpot (3),
+  scratched into its handrail; 22; on the way to them a bar of stage lamps hangs across the catwalk till E at the booth's console raises it, for good,
+  Decided, the user, 2026-12-14); the spotlight (standing in it on the stage after near-catch 3, she bows; 3). Tangerines: the jackpot (3),
   Tradewinds (1).
 
 **Region 4: Housekeeping.**

@@ -1011,6 +1011,9 @@ QUIRKS = {
     # Its paging microphone at the counter's aft end (the user, the same day): she taps it, it squeals, everyone on the atrium's
     # floor claps their hands over their ears (`wince`, seen whole), then looks at her; she shrugs. The twenty-fifth secret.
     "sec_mic": (5, 100.7917, "E", None, 0, dict(reach=27, gag="mic", frame="thing:desk-mic", up=38, hands=True)),
+    # The lighting booth's console (the user, 2026-12-14; src/world/lampbar.js): the catwalk's bar of lamps hangs across the way to the
+    # words on the handrail (`sec_engraving`); E at the desk and it goes up, for good. Not a secret.
+    "booth_console": ("lighting", 144, "E", None, 0, dict(reach=58, gag="lampbar", until="flag:lampbar", hands=True)),
     # The Medical Center's three moments (plan-the-rest §7j, deck 3; secrets since 2026-12-13; src/world/medical.js). The desk's
     # bell: she rings it, waits, looks round; nobody comes; she shrugs. (`frame`: its picture,
     # its foot `up` px over the floor, on the desk's top; E anywhere along the desk.)

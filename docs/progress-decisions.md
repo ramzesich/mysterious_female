@@ -9734,3 +9734,18 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   the people the line's own `until` as they go (the florist, the fitter and the VR girl had it).
 - **The couple at deck 6's rail**, turned out to us, are drawn in front of her only while she is on their deck: from deck 5 they showed dark through its closed side.
 - **Tests:** `region1.gone` new; 56 scenarios (`boot atrium region1 region2 region3 region4.guest mishaps eaters highlight finale loads` and their cases) pass, the rest not run. On `refine`, not merged.
+
+## The lighting booth's bar of lamps (2026-12-14, the Refinement session)
+
+- **The user:** "Let's think what we can put in the lighting room, since it is empty now. I want some obstacle on the way to our secret there." Of four (A the curtain's sandbags up and down, B the
+  bar of lamps down across the catwalk, C a loose grating, D a technician with a lamp): "Let's do B, but it will be a one-time raise. When raised, the lamp bar stays raised."
+- **What:** the bar hangs across the catwalk on two cables, its three lamps dark: 16 px under it (her crawl needs 26), its top as high as she jumps, a wall for her to the ceiling. Walked or dashed
+  into, it rattles and its lamps sway. E at the console (its top with the keys pulses; not with a load) and she presses the green key, free in 0.8 s; the bar goes up in 3 s, lets her under as its lamps
+  are over her head, and its lamps come on one by one. For good (the flag `lampbar`); the console does nothing more. Not a secret, no popup.
+- **Built:** `src/world/lampbar.js`, `LAMPBAR` in the config, `tools/build_lamp_bar.py`, `assets/source/lamp-bar/` (the look "LA" of two, the user); the three lamps painted on the room's wall, coloured strips
+  with no bodies, are gone from its picture (`bare_pipe` in `tools/draw_rooms.py`); the sounds `breaker` and `lampOn`. Her press is a clip of its own: the bell's, made for a higher bell, left her hand over the keys. 20 generations.
+- **The start place `catwalk`** is inside the booth's door now: the old one was past the bar.
+- **Found in play with keys:** going down on hands and knees right against a wall of the world's own (not the map's) she is twice as wide at once, deeper in it than the physics puts back, and crawls through. Mended here
+  (`LampBar.update`); **the old lady's wall on deck 12 has the same hole, not touched**: the user is asked who mends it.
+- **Tests:** `region3.lampbar` new; `boot lang region3 highlight keeps loads eaters checkpoints pause gamepad mishaps` and their cases, and `sound`, pass; `check_sound` within bounds; `check_overlaps` its two old lines; the rest
+  not run. Approved in play. On `refine`, not merged.

@@ -163,7 +163,7 @@ new one added there should be added here too.
 | `balc10`: outside, deck 10's balcony row midships, on the balcony before the couple at breakfast (178.8 m, to the right; their lady made again, 10BK, 2026-12-14); six balconies to the left, Space at each partition, a tangerine on its table | <http://localhost:8000/?play&at=balc10&cards=all> |
 | `gull10`: outside, deck 10's balcony row, two balconies aft of the gull on the rail at 85.6 m (← with Space at each partition; stop by it: it dives, 20) | <http://localhost:8000/?play&at=gull10&cards=all> |
 | `easel8`: outside, on deck 8's first balcony, the forward end of its row: the painting on its easel just forward of her (E opens it, the sturgeon; `cards=all` for the grip socks, to climb at the aft partition) | <http://localhost:8000/?play&at=easel8&cards=all> |
-| `catwalk`: inside the lighting booth (its door at the Stardust balcony's aft end, 241.65 m, since 2026-12-05), on its catwalk over the stage, a few steps short of the railing's end, where the words are scratched into the handrail (E there) | <http://localhost:8000/?play&at=catwalk> |
+| `catwalk`: inside the lighting booth (its door at the Stardust balcony's aft end, 241.65 m, since 2026-12-05), just inside its door (on the catwalk itself till 2026-12-14): aft, the bar of lamps across the catwalk; E at the console raises it; past it the words scratched into the handrail's end (E there). `&did=lampbar`: raised already | <http://localhost:8000/?play&at=catwalk> |
 | `mask10`: outside, deck 10's first balcony, aft of its long lounger (his sleep mask on it after the table scene, 14) | <http://localhost:8000/?play&at=mask10&did=table> |
 
 ## Deck 9
