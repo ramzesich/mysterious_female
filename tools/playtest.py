@@ -9189,7 +9189,7 @@ def scenario_region8(b):
     b.shot("region8-terrace")
     ok &= check(not person(b, "blk_fan_a")["on"] and person(b, "amb_sportsbar_a")["on"], "the fans are off the stairs, in the Sports Bar",
                 (person(b, "blk_fan_a"), person(b, "amb_sportsbar_a")))
-    ok &= check(not person(b, "blk_painter")["on"], "and the painter has finished", person(b, "blk_painter"))
+    ok &= check(person(b, "blk_painter")["on"], "the painter stays at the midship flight until the horn (the user, 2026-12-14)", person(b, "blk_painter"))
     pocket = b.state()["tangerines"]
     b.eval("window.__ship.save.tangerines = 0; window.__ship.refreshHud()")   # (with one on her the gull takes it instead: 1.2a)
     # The terrace's gull: lingering by it, a swoop.
@@ -9317,19 +9317,22 @@ def scenario_region8(b):
     ok &= check(carrying(b) == "cocktail", "a mojito from Topsiders' bar", carrying(b))
     on_bar = f"{W}.things.find(t => t.id === 'src_cocktail').items[0].visible"
     ok &= check(not b.eval(on_bar) and b.eval(f"{W}.carryBox.items[0].texture.key") == "tray-mojito", "off the bar while she has it, on its own tray")
+    # (Forward of her nobody goes until the horn, the user, 2026-12-14: the midship flight and its lift's deck 12.)
     s = climb(b, "stairs-midship-11-12", 3.4)
-    ok &= check(s["y"] == D12 and carrying(b) == "cocktail", "up the midship flight with it: the paint is dry", s)
-    b.teleport(L["x"] - 120, D12)
-    b.hold(["right", "space"], 1.2)
+    ok &= check(s["y"] == D11 and "WET PAINT" in blocked(b), "the midship flight up is still wet paint: no way round her", (s, blocked(b)))
+    landings = lambda: b.eval("(s => s.lifts.filter(l => !l.glass).map(l => l.id + ':' + s.progress.landingOpen(l.floors.find(f => f.deck === 12))))(window.__ship)")
+    ok &= check(landings() == ["lift-forward:false", "lift-midship:false", "lift-aft:true"], "nor by the midship lift: its deck 12 is dark", landings())
+    b.teleport(L["x"] + 120, D12)
+    b.hold(["left", "space"], 1.2)
     s = b.state()
-    ok &= check(s["x"] < L["x"] - L["half"], "nor from her head end, with a tray", s["x"] - L["x"])
+    ok &= check(s["x"] > L["x"] + L["half"] and carrying(b) == "cocktail", "nor over her with a tray", s["x"] - L["x"])
     b.tap("e")
     ok &= check(wait_flag(b, "lady", 20), "E with the mojito: she drinks it", flags(b)[-3:])
     ok &= check(b.eval("window.__ship.save.books['8']") == "held", "and gives her her book, the eighth", b.eval("window.__ship.save.books"))
     ok &= check(not b.eval(on_bar), "and no second mojito on the bar")
     ok &= check(wait_js(b, f"{W}.story.oldLady.state().clip === 'doze'", 5), "and falls asleep", b.eval(f"{W}.story.oldLady.state()"))
     s = b.state()
-    ok &= check(s["mode"] == "play" and s["x"] < L["x"] - L["half"], "she is back on the side she came from", s["x"] - L["x"])
+    ok &= check(s["mode"] == "play" and s["x"] > L["x"] + L["half"], "she is back on the side she came from", s["x"] - L["x"])
     b.shot("region8-lady-doze")
     # The court: a ball off the rim; her own shot.
     bl = b.eval(f"{T}.balls[0]")
@@ -9437,6 +9440,8 @@ def scenario_region8(b):
     ok &= check(wait_flag(b, "horn", 16), "the horn has sounded; she is hers again", flags(b)[-3:])
     ok &= check(not person(b, "npc_oldlady")["on"] and not person(b, "riv_sundeck")["on"], "the old lady and the security officer are gone",
                 (person(b, "npc_oldlady"), person(b, "riv_sundeck")))
+    ok &= check(landings()[1] == "lift-midship:true" and b.eval("window.__ship.progress.blockLifted('paint')") and not person(b, "blk_painter")["on"],
+                "and the midship flight and its lift go up to deck 12: the painter has finished", landings())
     gone = b.eval(f"{W}.things.filter(t => t.id.startsWith('gull_bow')).every(t => !{W}.shown(t))")
     ok &= check(gone, "the gulls have left the bow")
     wait(1.2)

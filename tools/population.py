@@ -667,7 +667,7 @@ PEOPLE = {
                     bubble=("softserve", "!flag:kid_fed", None, 5)),
     "riv_loungers": dict(at=(11, 143.95), who="rival", face=1, idle="peek", layer="back", after="region:6", until="region:8"),
     "amb_barman_top": dict(at=(11, 155.65 + 6 / 48), who="barman_top", face=-1, idle="shake", layer="behind"),
-    "blk_painter": dict(at=(11, 107.95), who="painter", face=-1, idle="paint", until="region:8"),
+    "blk_painter": dict(at=(11, 107.95), who="painter", face=-1, idle="paint", until="flag:horn"),
     "blk_fan_a": dict(at=(11, 199.75), who="fan_a", face=-1, idle="cheer", until="region:8"),
     "blk_fan_b": dict(at=(11, 200.55), who="fan_b", face=-1, idle="cheer", until="region:8"),
     "blk_fan_c": dict(at=(10, 196.45), who="fan_c", face=-1, idle="cheer", until="region:8"),
@@ -877,7 +877,7 @@ PROPS = {
     "prop_ladder_aft": (11, 130.5, "pool-ladder-bg", -15, dict(back=True, flip=True)),
     "prop_pool_hut": (11, 140.8125, "@pool-hut", 0, dict(back=True)),
     "sign_wet_11": (11, 150.55, "wet-floor-sign-bg", 0, dict(back=True)),
-    "prop_paint_bucket": (11, 107.45, "@paint-bucket", 0, dict(until="region:8")),
+    "prop_paint_bucket": (11, 107.45, "@paint-bucket", 0, dict(until="flag:horn")),
     "sign_wet_10m": (10, 154.2, "wet-floor-sign-bg", 0, dict(back=True)),
     # Region 7's hallways: the wet-floor signs under the sprinklers. (Deck 8's ice bucket and glasses on their tray are a
     # trap since 2026-11-23: `haz_trays_8ice`.)

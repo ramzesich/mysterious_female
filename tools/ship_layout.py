@@ -286,10 +286,15 @@ BLOCKS = {
     "photographer": ("The photographer's backdrop", "PHOTO SESSION", ("region", 3)),
     "carpet": ("A roll of carpet, the fitter", "CARPET WORKS", ("region", 4)),
     "sofa": ("A sofa stuck on the stairs, two men at it", "", ("region", 6)),     # (no sign, no rope: src/world/sofa.js; towel animals until 2026-12-13)
-    "paint": ("The painter, cones", "WET PAINT", ("region", 8)),
+    # (Until the horn, the user, 2026-12-14: the stretch of deck 12 forward of the old lady is reached only past her.)
+    "paint": ("The painter, cones", "WET PAINT", ("flag", "horn")),
     "fans": ("Three fans with drinks", "BIG GAME", ("region", 8)),
     "wedding": ("The wedding party", "PRIVATE EVENT", ("flag", "wedding")),
 }
+
+# An elevator landing that stays dark until a flag, its region open or not, by (core, deck): deck 12 midships comes out forward of the old
+# lady, where nobody goes until the horn (the user, 2026-12-14), as by the stairs beside it (`paint`).
+LANDING_FLAGS = {("midship", 12): "horn"}
 
 # The doors that lock, by (deck, metres) of their wall: ("card", id, free side) a reader on a crew
 # door, the free side -1 (bow) or 1 (stern) opening without the card, 0 none; ("oneway", free side) a

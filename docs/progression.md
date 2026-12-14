@@ -191,8 +191,9 @@ true place, deck 8 itself showing under its grilles): `docs/shaft-remake-log.md`
     walked out through them.
 19. **The way on:** at the Great Outdoors, by her husband's table and the ice cream machine, a climb with the
     socks: off the service station's roof, over the parasol, a wall jump off deck 12's end wall onto the sun cover,
-    and up it to deck 12's aft terrace. As region 8 opens, the blocks on the aft and midship stairs up to deck 12
-    lift.
+    and up it to deck 12's aft terrace. As region 8 opens, the block on the aft stairs up to deck 12
+    lifts. The midship stairs' wet paint and the midship elevator's deck 12 wait for the horn (the user, 2026-12-14): nothing forward of the
+    old lady is reached before it.
 
 (The ice cream errands, for the kid and for her husband, are optional.)
 

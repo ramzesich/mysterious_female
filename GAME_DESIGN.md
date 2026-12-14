@@ -1200,7 +1200,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   passengers with trays along the counter, a moving block to hop or to wait out at its gaps); gulls
   over the Great Outdoors and the pool's open gap (they dive at food); the Sports
   Bar's crowd spilling onto the aft stairs (a block).
-- **Blocks:** the midship core's 11-12 flight (wet paint, a painter); the aft core's 10-11 and 11-12
+- **Blocks:** the midship core's 11-12 flight (wet paint, a painter, until the horn); the aft core's 10-11 and 11-12
   flights (the Sports Bar's crowd); the forward core's 11-12 flight (the wedding party in deck 12's
   forward lobby); the spa's door at 74 m (a "CLOSED" rope, until region 9). **Lifted now:** the stuck sofa
   (midship 10-11).
@@ -1269,7 +1269,9 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   beside the funnel); **the funnel's stairway** up its sloped front and **its top**: the engineer's
   platform, the horn's cord, the telescope.
 - **The way in:** the socks: the climb from his machine onto the sun cover and up to the aft terrace.
-  **Lifted now:** the painter (midship 11-12) and the Sports Bar's crowd (aft 10-11, 11-12): shortcuts.
+  **Lifted now:** the Sports Bar's crowd (aft 10-11, 11-12): a shortcut. **At the horn:** the painter (midship 11-12), and the
+  midship elevator's deck 12 lights (the user, 2026-12-14): the stretch of deck 12 forward of the old lady is reached only past her lounger,
+  so his t-shirt, his handheld in Champs and the wedding planner wait for the horn too.
 - **People:** **the old lady** on the sun deck (128 m; made again from scratch, the user, 2026-12-14), lying on one of the ship's
   loungers across the walk with her book, a glare for whoever comes near. **Nobody passes her until the horn** (an invisible wall:
   "We cannot jump over, dash through, or pass in any other way"). Her mojito (optional: Topsiders' bar, one, on a round bar tray; off the
@@ -1368,7 +1370,7 @@ No flight is card-locked (the user, 2026-11-11). Routine blocks lift on the even
 | 8-9 | Open (lobby doors gold) | Open | Open | (none) |
 | 9-10 | Open (lobby doors gold) | Open | Open | (none) |
 | 10-11 | Open | The stuck sofa, gone at region 6 | The Sports Bar's crowd, lifts at region 8 | |
-| 11-12 | The wedding party, lifts at region 9 | Wet paint, lifts at region 8 | The Sports Bar's crowd, lifts at region 8 | |
+| 11-12 | The wedding party, lifts at region 9 | Wet paint, lifts at the horn (since 2026-12-14) | The Sports Bar's crowd, lifts at region 8 | |
 
 The other vertical ways: the forward-cabins trunk (4-5, 50 m, free); the midships crew trunk (4-5-6,
 125 m, blue: region 1's way on); the theatre's trunk (6 to 4, 240 m, one-way then

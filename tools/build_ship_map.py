@@ -23,7 +23,7 @@ AUDIENCE = {d: [p["at"][1] for p in PEOPLE.values() if str(p.get("who", "")).sta
 
 from ship_layout import (ATRIUM, BOW, CORES, DECKS, EXTENT, FRONT_WALL, FUNNEL, HULL_PLAIN_TO, LENGTH, MAST, RADAR_MAST, PLAYABLE,
                          OUR_CABIN, LINEN_ROOM, CHAPEL, CREW_DECK, BRIDGE_WALL_M, SPA_WALL_M, PROMENADE, STAGE, TRUNKS, VENUES,
-                         CARDS, REGIONS, FLIGHT_LOCKS, BLOCKS, DOOR_LOCKS, END_WALL_LOCKS, CARD_SPOTS, TRIGGERS)
+                         CARDS, REGIONS, FLIGHT_LOCKS, LANDING_FLAGS, BLOCKS, DOOR_LOCKS, END_WALL_LOCKS, CARD_SPOTS, TRIGGERS)
 
 ROOT = Path(__file__).resolve().parent.parent
 TILE = 16
@@ -1332,15 +1332,16 @@ def build_objects():
 
     # Elevators (§5.1): one in each core, aft of the stairs, decks 4-12, and the atrium's glass one,
     # decks 5-10, opening onto the side walks. Floors are listed top to bottom with each deck's
-    # number and the region its landing is in: a landing lights once its region is open, so an
-    # elevator never opens onto a place she can't reach yet (§6.1.2).
+    # number and the region its landing is in: a landing lights once its region is open (and its flag
+    # is set, LANDING_FLAGS), so an elevator never opens onto a place she can't reach yet (§6.1.2).
     def lift(name, x, decks, glass=False):
         decks = sorted(decks, reverse=True)
         stand = walk_y if glass else floor_y
         m = metres(x // TILE)
         props = [prop("floors", ",".join(str(stand(d)) for d in decks)),
                  prop("decks", ",".join(str(d) for d in decks)),
-                 prop("regions", ",".join(str(region_at(d, m)) for d in decks))]
+                 prop("regions", ",".join(str(region_at(d, m)) for d in decks)),
+                 prop("flags", ",".join(LANDING_FLAGS.get((name, d), "") for d in decks))]
         if glass:
             props.append(prop("glass", True, "bool"))
         add(point(f"lift-{name}", "lift", x, floor_y(decks[0]), props))

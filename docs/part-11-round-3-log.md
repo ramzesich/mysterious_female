@@ -3626,15 +3626,16 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
 - **Topsiders' bar taller** ("11X, but remove the far poles"; approved in the game): its posts 20 px longer and the two inner, darker ones out, by rule from the
   sheet's own piece (`assets/source/ship/pool-bar-tall/make.py`, then `tools/build_ship_art.py`; the name `pool-bar` kept for its washes and its pulse), the
   barman 6 px aft: his head and his shaker clear of everything. No generations. `boot`, `region8`, `region6`, `highlight`, `loads` (22 scenarios) pass.
-- **NEXT, decided by the user 2026-12-14, not built yet** ("we'll implement" after the compacting):
-  1. **The stretch forward of the old lady is shut until the horn** ("Yes, I want those changes"). Now the midship stairs 11 to 12 and the midship lift's
-     deck 12 open at region 8 and come out on her far side. To do: `paint` in `tools/ship_layout.py`'s blocks `("region", 8)` to the horn's flag (the
-     sign and the painter `blk_painter`, `prop_paint_bucket` with it, `tools/population.py`); the lift's deck 12 landing dark until the horn (the
-     landings go by `regions` only, `region_at` in `tools/build_ship_map.py`, `regionOpen` in the ship scene's `showLiftPanel`/`step`: a landing needs a flag
-     of its own). What waits for the horn with it: his t-shirt (111.2 m), his handheld in Champs, the wedding planner (the cake's asking); none needed before.
-     Then: the walk round checked (`ck_solid_walk.py`'s legs must now fail before the horn and pass after), the tests that climb `stairs-midship-11-12`
-     before the horn (`region8`, `golden` if it does) mended, `golden` run, GAME_DESIGN.md §6.1.4's flight table, `docs/progression.md`.
-  Then deck 11's next: the buffet (row 34) with Washie. Next choice 11AD. Offered, unanswered:
+- **The stretch forward of the old lady shut until the horn** ("The stretch is approved"): the midship flight 11-12's wet paint lifts at the horn (`BLOCKS`), its
+  painter and bucket with it, and the midship lift's deck 12 stays dark until then (`LANDING_FLAGS` in `tools/ship_layout.py`, the lift's `flags` in the map,
+  `landingOpen` in `src/progression.js`); the lift still runs between decks 4 and 11. Waiting with it: his t-shirt, his handheld in Champs, the planner's cake.
+  Walked with real keys before and after (`docs/part-11-round-3/deck11/ck_shut.py`, `shut-before-after.png`). `golden`, `region6`, `region8`, `region9`, `finale`,
+  `lift`, `loads`, `boot`, `lang` pass (the checks in `region8` that climbed the midship flight before the horn made over).
+- **The errand whole, one link** (`ck_whole.py`, real keys, no teleport): `?play&at=sundeck&did=morsow,bb5`: her wish, down over the second pool, the kid's jet,
+  the wet patch, the bar; aft by the buffet's queue, the aft stairs, the two flames, the court's ball, to her: 52 s with the tray.
+- **NEXT: the painter** (the user: "after the lady"): **11AD**, he moves left to the stairs he paints, clear of the lift's doors (he stands right before them, so
+  the lift looks blocked when only its deck 12 is). His clip faces right with a roller over his shoulder; his new spot shown in the game first.
+  Then deck 11's next: the buffet (row 34) with Washie. Next choice 11AF. Offered, unanswered:
   deck 12's other sunbather (136.7 m, the man) is of the old style too.
 
 ## Deck 10 (the Refinement session)

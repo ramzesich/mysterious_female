@@ -708,7 +708,7 @@ export class ShipScene extends Phaser.Scene {
                     break;
 
                 case 'lift':
-                    this.buildLift(o, prop(o, 'floors', ''), prop(o, 'decks', ''), prop(o, 'regions', ''), prop(o, 'glass', false));
+                    this.buildLift(o, prop(o, 'floors', ''), prop(o, 'decks', ''), prop(o, 'regions', ''), prop(o, 'flags', ''), prop(o, 'glass', false));
                     break;
 
                 case 'prop': {
@@ -2956,13 +2956,13 @@ export class ShipScene extends Phaser.Scene {
 
     // An elevator (§5.1). A core one has landing doors on every deck and a car that travels out of
     // sight; the atrium's glass one is a single car, seen on its rails. Floors run top to bottom.
-    buildLift(o, floors, decks, regions, glass) {
+    buildLift(o, floors, decks, regions, flags, glass) {
         const ys = String(floors).split(',').map(Number);
         const ds = String(decks).split(',').map(Number);
-        const rs = String(regions).split(',').map(Number);
+        const rs = String(regions).split(',').map(Number), fs = String(flags).split(',');
         const lift = {
             id: o.name, x: o.x, glass,
-            floors: ys.map((y, i) => ({ y, deck: ds[i], region: rs[i] })),
+            floors: ys.map((y, i) => ({ y, deck: ds[i], region: rs[i], flag: fs[i] ?? '' })),
             at: ys.length - 1, carY: ys[ys.length - 1],
         };
         if (glass) {
@@ -4656,7 +4656,7 @@ export class ShipScene extends Phaser.Scene {
             // Only the decks she can reach light up; the cursor skips the rest.
             const step = input.upPressed ? -1 : 1;
             let c = run.cursor + step;
-            while (c >= 0 && c < floors.length && !this.progress.regionOpen(floors[c].region)) c += step;
+            while (c >= 0 && c < floors.length && !this.progress.landingOpen(floors[c])) c += step;
             if (c >= 0 && c < floors.length) run.cursor = c;
             this.refreshLiftPanel();
         } else if (input.activatePressed) {
@@ -4780,7 +4780,7 @@ export class ShipScene extends Phaser.Scene {
         const carAt = lift.floors.reduce((best, f, i) =>
             (Math.abs(f.y - lift.carY) < Math.abs(lift.floors[best].y - lift.carY) ? i : best), 0);
         panel.buttons.forEach((b, i) => {
-            const ok = this.progress.regionOpen(lift.floors[i].region);
+            const ok = this.progress.landingOpen(lift.floors[i]);
             const chosen = i === cursor;
             b.circle.setFillStyle(chosen ? 0xf28c28 : ok ? 0x5b6470 : 0x9aa3ad)
                 .setStrokeStyle(2, chosen ? 0xffd98a : ok ? 0x2a2f36 : 0xb0b7be);

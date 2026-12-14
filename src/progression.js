@@ -170,6 +170,11 @@ export class Progression {
         return this.openAll || !n || this.save.regions.includes(n);
     }
 
+    // An elevator's landing: lit once its region is open, and its flag set if it has one (deck 12 midships: the horn).
+    landingOpen(floor) {
+        return this.regionOpen(floor.region) && this.flagSet(floor.flag);
+    }
+
     flagSet(name) {
         return this.openAll || !name || this.save.flags.includes(name);
     }
