@@ -3942,3 +3942,10 @@ the door handle". Her dash: nothing. A tangerine: bounces off.
 a flag's door stays locked under `?cards=all`. The steps and book 7 are as they were. 49 generations (`assets/source/people/balcony_guest-raw/README.md`).
 **Found on the way:** a clip of someone pulling at a fixed thing needs the thing in its start and end pictures (a green pole, taken out after) and "short hard jerks", or his fists
 go with his body. Tests: `region7.lockedout` (new), `region7`, `rooms`, `highlight`, `throw`, `checkpoints`, `lang`, `region4.guest`, `boot`, `sound` pass; the rest not run. Next letter 10BH.
+
+### Deck 10's cart at 118 m, under the towel war: FIXED and APPROVED (2026-12-14)
+
+**The user's finding:** "when I jump over this cart, there's some glitch, like a partial invisible wall ... One time it even bounced me and I respawned." A sweep of take-offs gave hit 46:
+deck 11's towel war stands right over it and took her for being on its deck (`Math.abs(p.y - d.y) < 110`, and the top of a jump is 79 px under the next deck's floor). `here()` in
+`src/world/towelwar.js` now asks for her on its floor or over it, and so does its tangerine (**the Implementation session's file, two lines**). Jumped under everything else that moves from
+the deck below (469 jumps): nobody else. **For every new thing: "near in height" is under 79 px, or on its side of the floor.** `region4.cart` (fails without the fix), `region6.towelwar`, `boot` pass.

@@ -6365,6 +6365,48 @@ def scenario_region4__dome(b):
     return ok
 
 
+def scenario_region4__cart(b):
+    """Deck 10's cart at 118 m, right under deck 11's towel war (the user, 2026-12-14: "a partial invisible wall ... One time it even
+    bounced me"): every jump that clears it goes over clean, both ways, from any take-off; the two ladies over the ceiling never
+    reach her, and a tangerine thrown up under them is not theirs either."""
+    S = "window.__ship"
+    D10 = floor_y(10)
+    b.open("?reset&play&at=hall10&cards=all&tangerines=infinite", start=None)
+    wait(0.5)
+    x = b.eval(f"{S}.world.solids.find(t => t.id === 'haz_cart_10_118').zone.x")
+    ok, bad = True, []
+    for way, key in ((1, "right"), (-1, "left")):
+        for off in range(22, 70, 6):
+            b.eval(f"{S}.lastMishap = null")
+            b.teleport(x - way * (off + 50), D10)
+            b.key(key, True)
+            hold_until(b, [], lambda s: (s["x"] - x) * way > -off, 2)
+            b.key("space", True)
+            wait(0.35)
+            b.key("space", False)
+            s = hold_until(b, [], lambda s: (s["x"] - x) * way > 60 or s["mode"] != "play", 2)
+            b.key(key, False)
+            if s["mode"] != "play" or (s["x"] - x) * way < 60 or b.eval(f"!!{S}.lastMishap"):
+                bad.append((key, off, s["mode"], round(s["x"] - x), b.eval(f"{S}.lastMishap?.id")))
+                hold_until(b, [], lambda s: s["mode"] == "play" and not b.eval(f"{S}.respawning"), 12)
+            wait(0.3)
+    ok &= check(not bad, "sixteen jumps over the cart, both ways: all clear, nobody hits her", bad)
+    T = f"{S}.world.towelWar"
+    b.teleport(round(b.eval(f"{T}.def.x")) - 40, D10)
+    wait(0.5)
+    seen = []
+    b.key("right", True)
+    for _ in range(3):
+        b.key("space", True)
+        wait(0.35)
+        b.key("space", False)
+        seen.append(b.eval(f"[{T}.dent !== null, {T}.through]"))
+        wait(0.6)
+    b.key("right", False)
+    ok &= check(not b.eval(f"!!{S}.lastMishap") and not any(any(q) for q in seen), "jumping along under the two ladies: nothing of theirs", (seen, b.state()))
+    return ok
+
+
 def scenario_region9__lamp(b):
     """Deck 10's lamp at the officers' corridor (10BB, L7, the Refinement session, 2026-12-14): down the forward stairs from deck 12
     with Cagney's lamp her last, through the glass door her card opens, past the white crew door at 72 m: it is lit; run into
