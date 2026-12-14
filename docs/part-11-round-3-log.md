@@ -3667,7 +3667,12 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   part"): at 162.0, 164.6, 167.0 (12 px forward, one chair) and, in place of the round patio sets, 187.2 and 189.8 m; chairs 26 px from the table's middle, a diner 18 px;
   what stands on the aft two 3 px higher (the new top is edge-on: the bowl, its two tangerines, the juices). The Great Outdoors' patio sets stay.
 - Pictures: `caf-room.png`, `caf-views-11AM.png`, `caf-views-11AN.png`, `caf-profile.png`, `caf-room-2.png`, `caf-aft.png`, `caf-duet.png`.
-- **NEXT:** Washie's uniform (the user's word), his tries; the two diners' looks; then the build. Next choice **11AO**.
+- The café bowl's left tangerine 1 px up (the user, on the mock-up: `caf-tangerine.png`): the bowl's second spot in `SEAT_SPOTS`, used by this bowl alone.
+- **Washie** (`assets/source/people/washie-raw/`, 40 generations): the uniform from the user's photo `deck_11_dining_area` (a cream short-sleeved shirt, black trousers,
+  a black half-apron). Of 11AR (slim) and 11AS (rounder), the user: 11AS, "a bit slimmer (not slim, but a bit slimmer than on 11AS)"; of 11AT and 11AU: **"11AT, but
+  give him back his blush that he has on 11AS"**. In his own colours. `washie-tries.png`, `washie-place.png`, `washie-slimmer.png`, `washie-blush.png`.
+- **NEXT:** his clips and hers for the first meeting, shown as a GIF on his spot; his answer to the dash (to be asked); the two diners' looks; then the build. Next
+  choice **11AV**.
 
 ## Deck 10 (the Refinement session)
 

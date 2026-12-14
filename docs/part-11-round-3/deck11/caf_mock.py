@@ -79,7 +79,8 @@ def lay(b):
             const n = String(o.frame?.name ?? ''), k = o.texture?.key ?? '';
             if (o.x < {X(186.2)} || o.x > {X(190.8)} || !o.visible || o.y < {F} - 60 || o.y > {F} + 2) continue;
             if (/^patio-/.test(n)) {{ o.setVisible(false); got.push(['gone', n, o.x]); }}
-            else if (/juice|bowl|fruit|tanger/.test(n + k)) {{ o.y -= 3; o.setDepth(Math.max(o.depth, 3.16)); got.push(['up', n, k, o.x, o.y, o.depth]); }}
+            else if (/juice|bowl|fruit|tanger/.test(n + k)) {{ o.y -= 3; if (k === 'tangerine' && o.x < {X(187.2)}) o.y -= 1;      // (the left one a px up, the user)
+                 o.setDepth(Math.max(o.depth, 3.16)); got.push(['up', n, k, o.x, o.y, o.depth]); }}
             else got.push(['?', n, k, o.x, o.y, o.depth]);
         }}
         return JSON.stringify(got); }})()"""))

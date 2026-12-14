@@ -1,0 +1,36 @@
+{
+  "group_id": "26afce4b-ef87-453c-b958-915292825579",
+  "states": [
+    {
+      "character": {
+        "id": "5d9b211b-5295-4734-96ef-4b21561cec40",
+        "name": "Idle",
+        "prompt": "A cheerful young Filipino cruise ship buffet waiter with a big happy open smile, short neat black hair, slim build, no hat. He wears a cream short-sleeved button-up shirt with a collar, small dark buttons, thin grey-brown trim on the sleeve ends and a small grey-brown emblem on the chest, a black half apron over black trousers, black shoes. He holds a small white spray bottle up near his mouth in one hand like a microphone; the other arm hangs relaxed.",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-14T14:10:55.532572+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {}
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-14T14:12:22.850331"
+}
