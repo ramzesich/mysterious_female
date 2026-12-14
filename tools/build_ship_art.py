@@ -285,6 +285,9 @@ TALL_4 = [
 for sheet, pieces in (("tall-3", TALL_3), ("tall-4", TALL_4)):
     for i, (name, h) in enumerate(pieces):
         PIECES[name] = (sheet, i, None, {"height": h} if h else {})
+# Topsiders' bar taller (the user, 2026-12-14: "make the bar taller in order to show the barman's head"; "11X, but remove the far poles"): the sheet's own,
+# its posts 20 px longer and the two inner ones out, by rule (`pool-bar-tall/make.py`).
+PIECES["pool-bar"] = ("pool-bar-tall", 0, None, {})
 PROPS_6 = [
     "spa-towels", "oil-bottles", "spa-candle", "spa-stones", "cucumber-water", "bathrobe",
     "spa-slippers", "hair-dryer", "shampoo", "comb-jar", "nail-polish", "lotion", "dumbbells",

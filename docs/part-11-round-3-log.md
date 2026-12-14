@@ -3623,21 +3623,19 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   called by `tools/build_oldlady.py`): only the book's own blues change, her outline and poses do not; the band is held to one row (read), one column (lying)
   so that it does not jump from frame to frame. The shut book that flies to Bumbusik and the one left lying are drawn the same. No generations. `region8`
   (with its cases) and `boot` pass.
+- **Topsiders' bar taller** ("11X, but remove the far poles"; approved in the game): its posts 20 px longer and the two inner, darker ones out, by rule from the
+  sheet's own piece (`assets/source/ship/pool-bar-tall/make.py`, then `tools/build_ship_art.py`; the name `pool-bar` kept for its washes and its pulse), the
+  barman 6 px aft: his head and his shaker clear of everything. No generations. `boot`, `region8`, `region6`, `highlight`, `loads` (22 scenarios) pass.
 - **NEXT, decided by the user 2026-12-14, not built yet** ("we'll implement" after the compacting):
-  1. **The bar: 11X, "but remove the far poles".** The bar's posts 20 px longer by rule (`docs/part-11-round-3/deck11/bar_look.py`, `tall(20)`: rows said
-     over at row 20 of `pool-bar`), **without its two inner, darker posts** (the far ones, columns about 13 to 15 and 44 to 46 of its 60), and the
-     barman (`amb_barman_top`, 155.65 m) 6 px aft, so that nothing crosses his face or his shaker. As a piece of its own source through
-     `tools/build_ship_art.py` (a new folder, as `sunlounger-long`), every wash twin, the pulse's `PIECES` name kept (`pool-bar`); the mojito
-     (`src_cocktail`, 26 px up, at the bar's forward end) and the fruit bowl as they are. Shown in the game, with the poles out, before it is called done.
-  2. **The stretch forward of the old lady is shut until the horn** ("Yes, I want those changes"). Now the midship stairs 11 to 12 and the midship lift's
+  1. **The stretch forward of the old lady is shut until the horn** ("Yes, I want those changes"). Now the midship stairs 11 to 12 and the midship lift's
      deck 12 open at region 8 and come out on her far side. To do: `paint` in `tools/ship_layout.py`'s blocks `("region", 8)` to the horn's flag (the
      sign and the painter `blk_painter`, `prop_paint_bucket` with it, `tools/population.py`); the lift's deck 12 landing dark until the horn (the
      landings go by `regions` only, `region_at` in `tools/build_ship_map.py`, `regionOpen` in the ship scene's `showLiftPanel`/`step`: a landing needs a flag
      of its own). What waits for the horn with it: his t-shirt (111.2 m), his handheld in Champs, the wedding planner (the cake's asking); none needed before.
      Then: the walk round checked (`ck_solid_walk.py`'s legs must now fail before the horn and pass after), the tests that climb `stairs-midship-11-12`
      before the horn (`region8`, `golden` if it does) mended, `golden` run, GAME_DESIGN.md §6.1.4's flight table, `docs/progression.md`.
-  Then deck 11's next: the buffet (row 34) with Washie. Next choice 11AD. Offered, unanswered: her book in the clips is plain blue, the real cover black
-  with a teal band; deck 12's other sunbather (136.7 m, the man) is of the old style too.
+  Then deck 11's next: the buffet (row 34) with Washie. Next choice 11AD. Offered, unanswered:
+  deck 12's other sunbather (136.7 m, the man) is of the old style too.
 
 ## Deck 10 (the Refinement session)
 
