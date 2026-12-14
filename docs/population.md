@@ -862,7 +862,7 @@ lobby doors on 9 and 10 are the gold ones).
 | 112 | `sec_chess` | The giant chess set (one row of eight squares; white rook, knight, king on 1 to 3, black pawn, queen, rook on 5, 7, 8; 2026-12-05) | `quirk(E)`: once, she pushes the black pawn forward onto square 4; the white king falls flat behind the knight; the chime; so it stays | |
 | 116.43 | `haz_towelwar_11` | **The towel war** (2026-12-13, part 11's deck 11, item 1; in the place of two sunbathers): two ladies tugging a ship's towel, a lounger behind them (`prop_towelwar_bed`) | Either bounces her (46); over the near one onto the towel, up and on over the far one; her dash: the towel flies up; a tangerine springs off it | `assets/source/people/towelwar-raw/` |
 | 119-131, 134-140 | the pools | Built; the first drains in `scn_drain` | | |
-| 123-128 | `gull_pool` | Two gulls circling over the gap where deck 12 is open above the pool | Dive at food within 4 m (the shadow 1 s before); a cone held up takes one away 20 s; gone while the kid is an ally | Gulls |
+| 123-128 | `gull_pool` | Two gulls circling over the gap where deck 12 is open above the pool, just over the beam of deck 12's glass wall (the user, 2026-12-14) | Dive at food within 4 m (the shadow 1 s before); a cone held up takes one away 20 s; gone while the kid is an ally | Gulls |
 | 128.5 | `door_hatch_pool` | The maintenance hatch on the tank's floor, seen a little from above (washed out under the water) | E in the dry tank: its lid up, down its ladder, out of deck 10's ceiling at 128.5 | Generated (`tools/build_pool.py`) |
 | 129.8 | the drain's grate | In the tank's floor at its aft end: where the water goes | Decor | Generated |
 | 131.7 | `haz_lever` | The drain's lever, a valve on a stand, knee-high, by the first pool's aft rim | Thrown by Bumbot: it goes over under him | Generated (`tools/build_pool.py`) |
@@ -918,7 +918,7 @@ second, the camera zooms out forward over the bow (-63.4 to 60.6 m, every deck c
 at the bar, `amb_barman_sp`; `amb_lounge` two in armchairs.
 
 **The kids' pool 57.5-67.** 60 `sec_slide` (E at its ladder: she climbs it, rides down its chute and off its foot into
-the pool; her own clips since 2026-12-05, `tools/build_slide_ride.py`); `gull_bow_a` six gulls about the pool until the horn (the block planned here, "they flap in her face:
+the pool; her own clips since 2026-12-05, `tools/build_slide_ride.py`); `gull_bow_a` six gulls about the pool until the horn (**the two afloat fly up as she swims at them** or jumps in by them, and sit down on the water once she is past or at rest, the user, 2026-12-14; the block planned here, "they flap in her face:
 Swooped if she pushes through before the horn; the way through is then the pool itself", was never built; since
 2026-11-27 one on the forward rim, two on the splash mushroom's cap, two afloat, in poses of
 their own: `FLOCK_BIRDS`; the one on the slide's top gone 2026-12-05, the user);

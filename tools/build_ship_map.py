@@ -685,6 +685,25 @@ def glass_walls_11(kind="outdoor"):
     return runs
 
 
+# Deck 12's tall glass wall (the user, 2026-12-14, from the photo of the deck): how tall, and how far apart its posts stand, in line with
+# deck 11's under them (a mullion between every two).
+GLASS_WALL_12 = {"height": 96, "bay": 96, "venues": ("Kids' pool", "Sun deck", "Sports court, shuffleboard, golf nets")}
+
+
+def glass_walls_12():
+    """Deck 12's tall glass wall, (x from, x to) each run: by the kids' pool and along the sun deck and the court. (Not the aft
+    terrace: an open rail there on the ship. The Spinnaker's balcony has its own windscreen, in front of her.)"""
+    runs = []
+    for deck, a, b, name, _ in sorted(VENUES):
+        if deck == 12 and name in GLASS_WALL_12["venues"]:
+            xa, xb = col(a) * TILE, col(b) * TILE
+            if runs and runs[-1][1] == xa:
+                runs[-1] = (runs[-1][0], xb)
+            else:
+                runs.append((xa, xb))
+    return runs
+
+
 def shell_owner(deck, c):
     """Whose cut-away a shell tile of `deck` at column `c` follows: its deck's, or a room's."""
     return next((r["key"] for r in shell_rooms() if r["deck"] == deck and r["x0"] <= c * TILE < r["x1"]), deck)
@@ -964,7 +983,7 @@ def shell_details(ext, solid):
         # 12, and deck 11's Great Outdoors; its pool deck has tall glass walls, built by the game:
         # glass_walls_11()).
         if deck >= 11:
-            walled = glass_walls_11() + glass_walls_11("terrace") if deck == 11 else []
+            walled = glass_walls_11() + glass_walls_11("terrace") if deck == 11 else glass_walls_12() if deck == 12 else []
             for x in range(x0, x1, TILE):
                 m = metres(x // TILE)
                 _, kind = venue_at(deck, m)
@@ -978,6 +997,21 @@ def shell_details(ext, solid):
             for x in range(x0, x1, 48):
                 if not indoor(deck, metres(x // TILE)) and not in_core(metres(x // TILE)) and not on_front_bulwark(deck, x)                         and not any(a <= x < b for a, b in walled):
                     rect(deck, x, floor - 50, 2, 26, "#e8eaec")
+
+    # Deck 12's tall glass wall on our side too, as on the far one: white posts and mullions, a beam along the top, a low white sill.
+    top, bay = floor_y(12) - GLASS_WALL_12["height"], GLASS_WALL_12["bay"]
+    for a, b in glass_walls_12():
+        w, foot = b - a, floor_y(12) - 6
+        rect(12, a, top + 6, w, foot - top - 6, "#bfe6f5", 0.3)
+        rect(12, a, foot, w, 6, "#e8eaec")
+        rect(12, a, foot - 1, w, 1, "#c7dcd0")
+        for x in range(a, b, bay // 2):
+            thick = 4 if (x - a) % bay == 0 else 2
+            rect(12, x, top + 6, thick, foot - top - 6, "#e8eaec")
+            rect(12, x + thick - 1, top + 6, 1, foot - top - 6, "#c7dcd0")
+        rect(12, a, top, w, 6, "#e8eaec")
+        rect(12, a, top, w, 1, "#ffffff")
+        rect(12, a, top + 5, w, 1, "#c7dcd0")
 
     # On top: the roof's white edge, the navy funnel with its dark grille, the white mast, the domes.
     roof = ROOF_ROW * TILE
@@ -1803,7 +1837,11 @@ def build_objects():
     # while she is out there (the user, 2026-11-07).
     for i, (a, b) in enumerate(glass_walls_11("terrace")):
         add(area(f"rail-11-{i}", "glasswall", a, floor_y(11), b - a, 0, [prop("style", "railing")]))
-    # So is deck 12's, the Spinnaker's balcony (the user, 2026-11-07).
+    # Deck 12's tall glass wall, behind everything on it (the user, 2026-12-14).
+    for i, (a, b) in enumerate(glass_walls_12()):
+        add(area(f"glass-wall-12-{i}", "glasswall", a, floor_y(12), b - a, 0,
+                 [prop("style", "tall"), prop("height", GLASS_WALL_12["height"], "int"), prop("bay", GLASS_WALL_12["bay"], "int")]))
+    # Deck 12's open front, the Spinnaker's balcony: a bulwark and windscreen in front of her too (the user, 2026-11-07).
     fa, fb = front_bulwark_12()
     add(area("bulwark-12", "bulwark", fa, floor_y(12), fb - fa, 0, [prop("glass", WINDSCREEN_ROWS * TILE, "int")]))
     # The end walls she passes behind: deck 7's front, to the mooring deck; deck 8's two ends.

@@ -10844,6 +10844,44 @@ def scenario_region9__p(b):
     return ok
 
 
+def scenario_region9__glass(b):
+    """Deck 12's tall glass wall (the user, 2026-12-14): by the kids' pool from the lounge's wall to the lobby's, and along the sun
+    deck and the court, on our side from outside too; the pool deck's two gulls fly their round over its beam; the two afloat on
+    the kids' pool fly up as she swims at them, and are down on the water once she is past, or at rest beside one."""
+    from build_ship_map import glass_walls_12
+    S = "window.__ship"
+    b.open("?reset&play&at=sundeck", start=None)
+    wait(0.5)
+    ok = check(glass_walls_12() == [(exact_x(57.5) - 8, exact_x(67)), (exact_x(110), exact_x(164))], "the wall's two runs", glass_walls_12())
+    b.hold("right", 3.2)
+    wait(1.5)
+    ys = []
+    for _ in range(130):                                   # (a whole round of theirs, 12 s)
+        b.advance(0.1, draw=False)
+        ys += b.eval(f"{S}.world.foodGulls.gull_pool.birds.map(q => {D12} - q.sprite.y)")
+    ok &= check(96 < min(ys) and max(ys) < 130, "the pool's gulls fly just over the wall's beam, 96 px up", [round(min(ys)), round(max(ys))])
+    b.open("?reset&play&at=spinnaker&cards=all", start=None)
+    wait(0.5)
+    b.hold("right", 3)
+    b.tap("e")
+    wait(1)
+    up = f"{S}.world.story.flocks.find(f => f.def.id === 'gull_bow_a').birds.filter(q => q.float).map(q => Math.round({D12} - q.sprite.y))"
+    ok &= check(max(b.eval(up)) < 0, "the two afloat sit on the water", b.eval(up))
+    seen, over = [], []
+    b.key("right", True)
+    for _ in range(80):
+        b.advance(0.05, draw=False)
+        x, mode, h = b.eval(f"{S}.player.x"), b.eval(f"{S}.mode"), b.eval(up)
+        seen.append(h)
+        # (Her head by a gull's middle in the water: it is up.)
+        over += [k for q, k in zip((exact_x(59.6875), exact_x(61.25)), h) if mode == "swim" and abs(q - x) < 14]
+    b.key("right", False)
+    ok &= check(len(over) > 4 and min(over) > 24, "each is up as she swims under it", over)
+    wait(1)
+    ok &= check(b.state()["mode"] == "swim" and max(b.eval(up)) < 0, "both down again, she at rest at the pool's end", b.eval(up))
+    return ok
+
+
 def scenario_region9__pick(b):
     """His guitar pick (§4 2.1, thing 16; deck 12, the Spinnaker Lounge): not on the amp before the table scene; after it,
     on the amp of the new bandstand corner between the cream armchair and the sofa, resting on its wide edge (the user's),

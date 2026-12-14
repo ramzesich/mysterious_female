@@ -196,7 +196,10 @@ export class FoodGulls {
         // front of her once under it (`band`). A perched one (the Great Outdoors') waits on its rail. None gives a
         // shadow (the user: "Remove the shadow spot", the pool's, 2026-11-19; the Great Outdoors', 2026-11-23).
         this.high = !def.perch;
-        this.top = this.high ? def.y - 206 : def.y - 112;
+        // (Their round just over the beam of deck 12's tall glass wall, 240 px over the pool deck: its bob is 9 px each way; the
+        // user, 2026-12-14. They hang for a dive where they always did, so the dive is as it was: `hover`.)
+        this.top = this.high ? def.y - 254 : def.y - 112;
+        this.hover = this.high ? def.y - 180 : this.top + 26;
         this.band = def.y - 128;
         this.birds = [];
         // (A perched one starts on its perch: from the circling ones' start it stood on air over the stretch until she came
@@ -332,7 +335,7 @@ export class FoodGulls {
         } else if (this.state === 'mark') {
             // It hangs over the spot.
             b.x += (this.targetX - b.x) * Math.min(1, dt * 5);
-            b.y += (this.top + 26 - b.y) * Math.min(1, dt * 5);
+            b.y += (this.hover - b.y) * Math.min(1, dt * 5);
             b.sprite.setFrame(flap).setPosition(b.x, b.y);
             if (time > this.at) {
                 this.state = 'dive';

@@ -865,6 +865,11 @@ export class ShipScene extends Phaser.Scene {
                     // photo from deck 12): from its floor up to deck 12's, behind everything on it.
                     const g = this.add.graphics().setDepth(DEPTH.back + 0.5);
                     const x1 = o.x + o.width;
+                    if (prop(o, 'style', '') === 'tall') {
+                        this.drawTallGlass(g, o, prop(o, 'height', 96), prop(o, 'bay', 96));
+                        this.worldLayer.add(g);
+                        break;
+                    }
                     if (prop(o, 'style', '') === 'railing') {
                         // The Great Outdoors' glass railing on the far side (the user): glass panes
                         // between white posts, an orange handrail on top.
@@ -2235,6 +2240,49 @@ export class ShipScene extends Phaser.Scene {
             g.fillStyle(0x9babb2, 1).fillRect(x + 2, top, 1, y - top);
         }
         g.fillStyle(0xe8eaec, 1).fillRect(x0, top, o.width, 3);
+    }
+
+    // Deck 12's tall glass wall (the user, 2026-12-14, the photo of the deck): panes between white posts, a thin mullion
+    // halfway, a beam along the top, a wooden handrail, a round lamp on each post, the deck's tan paint up its foot.
+    drawTallGlass(g, o, height, bay) {
+        const x0 = o.x, x1 = o.x + o.width, y = o.y, top = y - height;
+        const r = (colour, x, yy, w, h, alpha = 1) => {
+            const a = Math.max(x, x0), b = Math.min(x + w, x1);
+            if (b > a) g.fillStyle(colour, alpha).fillRect(a, yy, b - a, h);
+        };
+        r(0xbfe6f5, x0, top + 8, o.width, height - 14, 0.2);
+        r(0xab947a, x0, y - 6, o.width, 6);
+        r(0x9a8469, x0, y - 6, o.width, 1);
+        r(0x9a8469, x0, y - 1, o.width, 1);
+        r(0xe8eaec, x0, y - 9, o.width, 3);
+        r(0xc0c7cd, x0, y - 7, o.width, 1);
+        for (let x = x0 + bay / 2; x < x1; x += bay) {
+            r(0xe8eaec, x, top + 8, 3, height - 16);
+            r(0xc0c7cd, x + 2, top + 8, 1, height - 16);
+        }
+        r(0xcd683d, x0, y - 39, o.width, 1);
+        r(0x9e4539, x0, y - 38, o.width, 1);
+        r(0xffffff, x0, top, o.width, 1);
+        r(0xe8eaec, x0, top + 1, o.width, 6);
+        r(0xc0c7cd, x0, top + 6, o.width, 1);
+        r(0x9babb2, x0, top + 7, o.width, 1);
+        for (let x = x0; x < x1; x += bay) {
+            // The post, wider at its head and its foot.
+            r(0xc0c7cd, x - 1, top + 8, 7, 2);
+            r(0xf4f6f7, x, top + 2, 5, height - 2);
+            r(0xffffff, x, top + 2, 1, height - 2);
+            r(0xaeb7be, x + 4, top + 2, 1, height - 2);
+            r(0xf4f6f7, x - 1, y - 5, 7, 5);
+            r(0xaeb7be, x + 5, y - 5, 1, 5);
+            r(0xf4f6f7, x - 2, y - 2, 9, 2);
+            r(0xaeb7be, x + 6, y - 2, 1, 2);
+            // Its lamp.
+            r(0x7f8a91, x, y - 30, 5, 7);
+            r(0x7f8a91, x - 1, y - 29, 7, 5);
+            r(0xffffff, x, y - 29, 5, 3);
+            r(0xfbd98a, x, y - 26, 5, 2);
+            r(0xe8eaec, x + 1, y - 24, 3, 1);
+        }
     }
 
     // Over deck 11's chess set (the user's photo from deck 12): white pipes on tall blue posts.

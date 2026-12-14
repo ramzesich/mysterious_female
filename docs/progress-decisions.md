@@ -9685,3 +9685,18 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **What:** deck 12's old lady and her mojito (1b), Topsiders' bar, the stretch shut until the horn, the carpenter (1c), with main's deck 10 (closed) taken in first. Both sides' work kept at every
   conflict; the world rebuilt is the two added together, nothing lost. **Tests:** 63 scenarios (`boot region4 region6 region7 region8 region9 finale loads golden lift highlight lang deliveries`) and
   `sound` pass; the rest not run. Next: deck 11's buffet with Washie.
+
+## Deck 12's tall glass wall, and its gulls (2026-12-14, the Refinement session)
+
+- **The user:** "The implementation session will work on both deck 11 and 12" (deck 12's fill is theirs; before, the two sessions took the decks in turn), and for this one, from the photo of the
+  deck (`reference/photos/deck_12.heic`): "it also has high glass/window walls. I want to put them on deck 12 whenever appropriate".
+- **What:** a wall of panes between white posts, 96 px (the Spinnaker's windscreen's height), a beam along its top, a wooden handrail, a round lamp on each post, the deck's tan paint up its foot:
+  by the kids' pool (57.5 to 67 m) and along the sun deck and the court (110 to 164 m), where the ship's side photo has it; behind everything on the deck, and on our side from outside in
+  place of the 48 px bulwark. Not the aft terrace (an open rail on the ship), nor the Spinnaker's balcony (its windscreen). G1 of two: posts every 96 px, in line with deck 11's under them
+  (G2, every 64, nearer to the photo, busier behind people). Drawn by rule: `GLASS_WALL_12`, `glass_walls_12()` in the map builder, `drawTallGlass` in the ship scene. No generations.
+- **Gulls (the user's, in play):** the pool deck's two fly their round just over the beam (101 to 119 px over deck 12's floor; they crossed the panes); they hang for a dive where they did, so
+  the dive is as it was. The kids' pool's two afloat fly up as she swims at them (44 px) and come down once she is past: by distance alone they hovered over her as long as she rested at either end
+  of the pool, 31 to 34 px from one.
+- **Seen, not touched:** the outside view (O) opened from inside the spa shows a strip of the spa's door on the ship's side at 74 m, deck 11.
+- **Tests:** `region9.glass` new; 36 scenarios (`boot region6 region8 region9 finale highlight checkpoints throw golden mishaps.gulls` and their cases) pass; `check_overlaps` its two old lines; the rest
+  not run. Pictures: `docs/deck-12-glass/`. All approved in play. On `refine`, not merged.

@@ -535,7 +535,8 @@ marks); all round windows (deck 5's and the lower hull's, in line) are 24 px acr
 - **The details on the shell** (`shell_details`): round portholes on the lower hull, a navy
   waterline band, square windows on the cabin decks, balconies on decks 8-10 midships and aft, big
   windows on the public rooms, the bridge's window band, the white bulwark and glass windscreen on
-  the open parts of decks 11-12, the roof's edge, the navy funnel with its grille, the white mast,
+  the open parts of decks 11-12 (**deck 12's by the kids' pool and along the sun deck and the court is a tall glass wall, on its
+  far side too**, the user's photo, 2026-12-14: 96 px, posts every 96 px in line with deck 11's, `GLASS_WALL_12`), the roof's edge, the navy funnel with its grille, the white mast,
   three radar domes.
 - **Deck 6's promenade, two routes (Decided):** along deck 6 she can walk **inside** (the rooms,
   cut away as on any deck) **or outside on the promenade**, switching through varnished doors with
