@@ -12,6 +12,7 @@ in other places", "with all the required animations". In the game: `src/world/ol
 | `sets.py`, `sets2.py`, `sets/` | the clips' first and last pictures: the stills on one colour (blue where the green mojito is), the lounger a darker flat shape of it |
 | `clips.py`, `raw/` | PixMiniMax, 1 generation each; which are used: `tries/jobs.txt`; her hurried steps her character's `running-8-frames`, skeleton-v3, stride 0.6 |
 | `out.py`, `clean.py`, `clean/` | cut out of their sets (the ground's colour drifts from frame to frame: taken from the picture's edge inwards), every colour brought to one of her stills', frames left out that failed, barefoot by rule as she lies |
+| `cover8.py` | her book's blues to its real cover (black, the teal band), laid on at the build (the user, 2026-12-14: "The cover should match the real cover") |
 | `place.py` | a still tried at her spot (offline; `docs/part-11-round-3/deck11/ck_place.py` does it in the running game) |
 
 82 generations, and 20 for four edits of the old figure, dropped. After a change: `clean.py`, then `tools/build_oldlady.py`.

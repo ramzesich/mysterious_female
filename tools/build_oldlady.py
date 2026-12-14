@@ -20,13 +20,14 @@ CLIPS = ["read", "look", "take", "sip", "sip2", "back", "give", "nod", "doze", "
 def main():
     sys.path.insert(0, str(SRC))
     from clean import emptied
-    from poses import book, glass
+    from cover8 import LYING, SHUT, art, dressed
+    from poses import glass
     OUT.mkdir(parents=True, exist_ok=True)
     cells, anims = [], {}
     for c in CLIPS:
         anims[c] = []
-        for p in sorted((SRC / "clean" / c).glob("*.png")):
-            im = Image.open(p).convert("RGBA")
+        for k, p in enumerate(sorted((SRC / "clean" / c).glob("*.png"))):
+            im = dressed(Image.open(p).convert("RGBA"), c, k)      # (her book in the eighth's real cover)
             cell = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             if im.size == (W, H):
                 at = (0, 0)
@@ -46,8 +47,8 @@ def main():
     emptied(glass()).save(OUT / "mojito-empty.png")
     # (Her mojito's tray, the user's 11Z of four: assets/source/things/tray-mojito/, its README.)
     Image.open(ROOT / "assets/source/things/tray-mojito/sized/1.png").save(OUT / "tray.png")
-    book().save(OUT / "book.png")
-    book().rotate(90, expand=True).resize((13, 5), Image.NEAREST).save(OUT / "book-lying.png")
+    art(SHUT).save(OUT / "book.png")
+    art(LYING).save(OUT / "book-lying.png")
     print(f"wrote assets/ship/oldlady/: {len(cells)} frames, {sheet.size}", {c: len(a) for c, a in anims.items()})
 
 

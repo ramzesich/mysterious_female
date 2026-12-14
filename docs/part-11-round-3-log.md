@@ -3618,6 +3618,11 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   the small sunbather at 138.8 m removed (done); the bar taller, so that the barman's head shows (by rule, rows said over in its posts: 11X +20 px,
   11Y +24 px, shown); a generated tray (11Z to 11AC, shown).
 - **The tray: 11Z** (the user), round, dark wood, a brass rim: in the game (`tray-mojito`), through the whole scene.
+- **Her book in its real cover** (the user, 2026-12-14: "The cover should match the real cover"; approved): black, the teal band across it and over the
+  spine, the author's teal line over the band where the front shows (held out). By rule over the cleaned clips (`assets/source/people/oldlady2-raw/cover8.py`,
+  called by `tools/build_oldlady.py`): only the book's own blues change, her outline and poses do not; the band is held to one row (read), one column (lying)
+  so that it does not jump from frame to frame. The shut book that flies to Bumbusik and the one left lying are drawn the same. No generations. `region8`
+  (with its cases) and `boot` pass.
 - **NEXT, decided by the user 2026-12-14, not built yet** ("we'll implement" after the compacting):
   1. **The bar: 11X, "but remove the far poles".** The bar's posts 20 px longer by rule (`docs/part-11-round-3/deck11/bar_look.py`, `tall(20)`: rows said
      over at row 20 of `pool-bar`), **without its two inner, darker posts** (the far ones, columns about 13 to 15 and 44 to 46 of its 60), and the

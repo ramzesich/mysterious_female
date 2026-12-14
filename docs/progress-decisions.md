@@ -9646,3 +9646,4 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   generated clips: take it from the picture's edge inwards, and never give it a thing's own colour; a clip's loose things (a hat, a book in the air) are
   kept by size, not "the largest piece"; posts made longer by saying rows over cost nothing.
 - **Art:** 122 generations (the tray's 20 with them). **Tests:** `region8.lady` new; 49 scenarios and `sound` pass; the whole suite not run. Not merged.
+- **Her book in its real cover** (the user, the same day): black with the teal band in every frame of hers, by rule, as it flies and as it lies.
