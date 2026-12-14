@@ -457,6 +457,8 @@ export class Story {
             return;
         }
         q.at ??= time + 2500;
+        // (None begun while everyone has their hands over their ears: src/world/guestservices.js.)
+        if (this.squeal && !q.charged) q.at = Math.max(q.at, time + 1500);
         let left = q.at - time;
         if (left < 700 && !q.charged) sfx.at(mid, f.y).flashCharge(0.7);
         q.charged = left < 700;

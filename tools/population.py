@@ -1007,6 +1007,9 @@ QUIRKS = {
     # opens full screen; from the start, every time (the first time sets the flag `letter`, which takes the envelope out of her
     # cloud). Nothing says whom it is from. Not a secret. No pulse (the user).
     "gs_letter": (5, 99.75, "E", None, 0, dict(reach=34, gag="letter")),
+    # Its paging microphone at the counter's aft end (the user, the same day): she taps it, it squeals, everyone on the atrium's
+    # floor claps their hands over their ears (`wince`, seen whole), then looks at her; she shrugs. The twenty-fifth secret.
+    "sec_mic": (5, 100.7917, "E", None, 0, dict(reach=27, gag="mic", frame="thing:desk-mic", up=38, hands=True)),
     # The Medical Center's three moments (plan-the-rest §7j, deck 3; secrets since 2026-12-13; src/world/medical.js). The desk's
     # bell: she rings it, waits, looks round; nobody comes; she shrugs. (`frame`: its picture,
     # its foot `up` px over the floor, on the desk's top; E anywhere along the desk.)

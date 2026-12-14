@@ -197,6 +197,7 @@ export class Highlight {
         }
         for (const t of w.things) {
             if (!t.interact || t.done || t.used || !w.shown(t) || (s.holding && !t.look)) continue;
+            if (t.hands && w.carry) continue;       // (hers with nothing in her hands: Guest Services' microphone)
             if (Math.abs(p.x - t.x) > (t.reach ?? 18)) continue;
             if (t.from != null ? Math.abs(p.y - (t.y - t.from)) > 4 : (Math.abs(p.y - t.y) > 8 && Math.abs(p.y - (t.level ?? t.y)) > 8)) continue;
             if (t.high && Math.abs(p.y - t.level) > 8) continue;

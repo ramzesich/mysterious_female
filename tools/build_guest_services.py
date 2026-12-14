@@ -7,6 +7,8 @@ From `assets/source/guest-services/` (its README has the jobs) into `assets/ship
   frames of 128 x 96, frame 0 her standing picture, the last the envelope held out), and one more, her hand empty. Each
   frame only her own pixels over the counter's top: what differs from the bare counter, the green out. It is laid over the
   counter by the counter's own place (`at`: the canvas's top left from the counter's, px).
+- `tap.png`: Bumbusik tapping the desk microphone (13 frames of 96 x 96, facing aft; the game mirrors them), cut from their
+  green set by what differs from it bare, in her own sheet's colours.
 - `envelope.png`: the envelope alone, whole, for the moment it is in Bumbusik's hand.
 - `letter-en.png`, `letter-ua.png`: the open letter, one of each language, its text set in the books' lettering from
   `letter-en.txt` and `letter-ua.txt` (one line of the file a line of the letter, an empty one a gap). **The texts are the
@@ -52,9 +54,24 @@ def own(im, bare):
 
 def give():
     set0 = Image.new("RGBA", CELL, GREEN + (255,))
-    set0.alpha_composite(Image.open(ROOT / "assets/ship/atrium/counter.png").convert("RGBA"), COUNTER_AT)
+    set0.alpha_composite(Image.open(SRC / "counter-with-card.png").convert("RGBA"), COUNTER_AT)
     bare = np.array(set0.convert("RGB")).astype(int)
     frames = [own(Image.open(SRC / "give" / f"{i}.png"), bare) for i in range(11)]
+    e = Image.open(SRC / "give" / "end.png").convert("RGBA").crop(ENVELOPE)
+    for y in (1, 2, 3):                     # (under her fingers)
+        e.putpixel((0, y), (0xf3, 0xec, 0xdd, 255))
+    e.putpixel((0, 0), (0xc4, 0xb1, 0x96, 255))
+    e.save(OUT / "envelope.png")
+    # (The clip was made with a card holder standing behind the envelope, taken off the counter since (the user, 2026-12-14): in
+    # the two frames of the envelope coming up in front of it, what is left of both goes and the envelope is laid in whole.)
+    for n, x, y, keep in ((9, 66, 44, 66), (10, 70, 41, 70)):
+        f = frames[n]
+        for yy in range(38, FOOT):
+            for xx in range(58, 96):
+                r, g, b, al = f.getpixel((xx, yy))
+                if xx >= keep or (al and min(r, g, b) > 150 and max(r, g, b) - min(r, g, b) < 60):
+                    f.putpixel((xx, yy), (0, 0, 0, 0))
+        f.alpha_composite(e.crop((0, 0, e.width, min(e.height, FOOT - y))), (x, y))
     end = own(Image.open(SRC / "give" / "end.png"), bare)
     for x in range(72, 77):                 # (a shadow's few px left under her hand)
         end.putpixel((x, 47), (0, 0, 0, 0))
@@ -65,13 +82,26 @@ def give():
     for i, f in enumerate(frames):
         sheet.paste(f, (i * CELL[0], 0))
     sheet.save(OUT / "give.png")
-    e = Image.open(SRC / "give" / "end.png").convert("RGBA").crop(ENVELOPE)
-    for y in (1, 2, 3):                     # (under her fingers)
-        e.putpixel((0, y), (0xf3, 0xec, 0xdd, 255))
-    e.putpixel((0, 0), (0xc4, 0xb1, 0x96, 255))
-    e.save(OUT / "envelope.png")
     (OUT / "guest.json").write_text(json.dumps({"cell": CELL, "frames": len(frames), "at": [-COUNTER_AT[0], -COUNTER_AT[1]],
                                                 "held": len(frames) - 2, "empty": len(frames) - 1}, indent=1) + "\n", encoding="utf8")
+
+
+def tap():
+    sheet = np.array(Image.open(ROOT / "assets/sprites/her.png").convert("RGBA"))[:420].reshape(-1, 4)
+    hers = np.unique(sheet[sheet[:, 3] == 255][:, :3], axis=0).astype(int)
+    bare = np.array(Image.open(SRC / "mic" / "set-bare.png").convert("RGB")).astype(int)
+    out = Image.new("RGBA", (96 * 13, 96))
+    for i in range(13):
+        f = np.array(Image.open(SRC / "mic" / "tap" / f"{i}.png").convert("RGB")).astype(int)
+        d = np.abs(f - bare).sum(2) > 70
+        d &= ~((f[..., 1] > 130) & (f[..., 1] > f[..., 0] * 1.35) & (f[..., 1] > f[..., 2] * 1.35))
+        d[:, 62:] = False
+        a = np.zeros((96, 96, 4), np.uint8)
+        px = f[d]
+        near = hers[np.abs(px[:, None] - hers[None]).sum(2).argmin(1)]
+        a[d] = np.c_[near, np.full(len(px), 255)].astype(np.uint8)
+        out.paste(Image.fromarray(a), (i * 96, 0))
+    out.save(OUT / "tap.png")
 
 
 def letters():
@@ -89,5 +119,6 @@ def letters():
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     give()
+    tap()
     letters()
     print("wrote", OUT.relative_to(ROOT), sorted(p.name for p in OUT.iterdir()))

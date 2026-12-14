@@ -93,6 +93,7 @@ export class BootScene extends Phaser.Scene {
         this.load.json('piano-play-meta', 'assets/ship/piano/play.json');
         // Guest Services' letter (tools/build_guest_services.py; src/world/guestservices.js).
         this.load.spritesheet('guest-give', 'assets/ship/guest-services/give.png', { frameWidth: 128, frameHeight: 96 });
+        this.load.spritesheet('guest-tap', 'assets/ship/guest-services/tap.png', { frameWidth: 96, frameHeight: 96 });
         this.load.image('guest-envelope', 'assets/ship/guest-services/envelope.png');
         for (const l of ['en', 'ua']) this.load.image(`guest-letter-${l}`, `assets/ship/guest-services/letter-${l}.png`);
         this.load.json('guest-services', 'assets/ship/guest-services/guest.json');

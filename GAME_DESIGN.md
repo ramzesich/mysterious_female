@@ -1516,10 +1516,10 @@ top (about 640 px over the floor; the camera shows about 135 px over her): the c
 
 #### 6.1.11 Secrets, pictures and quirks
 
-**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): twenty-four, and nothing else is one** (eighteen
+**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): twenty-five, and nothing else is one** (eighteen
 until 2026-12-09, when the user made the laundry chute the nineteenth, 27, and the Art Gallery's cat portrait the
 twentieth, 4; the towel animals, 28, the twenty-first, and the Medical
-Center's bell, eye chart and scale, 29 to 31, all 2026-12-13). A secret
+Center's bell, eye chart and scale, 29 to 31, all 2026-12-13; Guest Services' microphone, 32, 2026-12-14). A secret
 chimes when it is completed (the first time only), is recorded, and is counted on the win screen ("Secrets found");
 every one goes through the same code (`world.secretFound(id)`, the list `SECRETS` in `src/config.js`, their ids `sec_`).
 Their refinements, each the user's note, are in `docs/plan-secrets.md`: **all twelve done 2026-12-06** (the Chapel's
@@ -1552,6 +1552,7 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 | 29 | The nurse's bell | Deck 3, the Medical Center's desk | Nobody comes: she turns to us and shrugs (the user, 2026-12-13: "every usable item in the Medical Center a secret") |
 | 30 | The eye chart | Deck 3, the Medical Center | She has looked at it, scratching her head, and turns to us and shrugs |
 | 31 | The scale | Deck 3, the Medical Center | She has read it and stepped down |
+| 32 | The ship's loudspeaker | Deck 5, the microphone at Guest Services' counter | She taps it, it squeals, everyone on the atrium's floor covers their ears (the view goes out to the whole of it) and looks at her; she turns to us and shrugs (the user, 2026-12-14) |
 
 **The pictures** (the hidden extras of §6.4, the user's photos): seven (six until 2026-12-09), a framed picture E opens full screen, the
 same every time, no chime (the user, 2026-12-05); counted on the win screen ("Pictures found"): the lifeboat, La
@@ -1631,7 +1632,7 @@ furniture, balanced on a thing, in the air or behind someone (`SEATS` in `tools/
   tangerines, Bumbot's items, Bumbusik's items, her husband's items, pictures, the books given back at the Library
   ("Books returned", of 15), secrets (`WIN` in `src/config.js`, `winScreen` in `src/world/finale.js`); in Ukrainian
   each name the count's word first ("Мандаринок знайдено", "Речей Бумбусіка знайдено", "Книжок повернуто"); under it "Press E: the ship is still yours to explore" (X with the
-  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the twenty-four of §6.1.11
+  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the twenty-five of §6.1.11
   (`SECRETS` in `src/config.js`). **The win screen is done** (the user, 2026-12-05).
 
 ---

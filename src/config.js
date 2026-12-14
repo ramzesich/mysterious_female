@@ -192,6 +192,14 @@ export const GUEST_SERVICES = {
         at: 30, give: [[0, 260], [1, 110], [2, 110], [3, 110], [5, 330], [8, 110], [9, 110], [10, 110], [11, 260]],
         out: [[0, 90], [5, 90], [3, 160]], back: [[3, 110], [5, 90], [6, 320]], fist: { 3: [25, 40], 5: [22, 41], 6: [18, 37] },
     },
+    // The microphone, one clock: she stands `at` px aft of the counter's middle; her taps by her clip's frames [frame, ms], its
+    // frames `toks` on the microphone's head; then the squeal, `squeal` s; everyone's hands go up `ms` a frame, each `lag` s after
+    // the one before, and come down; `turn` s after it they look at her; the camera out to the whole floor `out` s, back from
+    // `back` s after the squeal, in `home` s; then she shrugs, free.
+    mic: {
+        at: 69, tap: [[1, 90], [2, 90], [3, 90], [4, 90], [5, 140], [6, 100], [7, 100], [8, 160], [9, 90], [10, 90], [11, 90], [12, 160]],
+        toks: [5, 8], squeal: 1.6, ms: 70, lag: 0.03, turn: 0.35, out: 0.5, back: 1.15, home: 0.7,
+    },
 };
 // The Medical Center's moments (src/world/medical.js; plan-the-rest §7j). The bell: she stands `stand` px beside it; her clip's
 // frames [its frame, ms], her palm on it at `hit`; she waits `wait` ms, looks round.
@@ -786,11 +794,12 @@ export const PAUSE = { titleY: 62, rules: [100, 226], rule: 0x7f708a, optionY: 1
 // (The linen room's chute is the nineteenth, the user, 2026-12-09: the chime as she pops up in the towels; the Art Gallery's
 // cat portrait the twentieth, the same day: the chime as she turns to us and shrugs at it; deck 10 aft's towel animals the
 // twenty-first, the user, 2026-12-13: the chime with the first one's heart; the same day the Medical Center's bell, eye chart
-// and scale, twenty-four: the chime as she shrugs, as she shrugs, as she steps down from her reading.)
+// and scale, twenty-four: the chime as she shrugs, as she shrugs, as she steps down from her reading; Guest Services' microphone
+// the twenty-fifth, 2026-12-14: as she shrugs.)
 export const SECRETS = ['sec_dance', 'sec_spotlight', 'sec_peek_sea', 'sec_court', 'sec_telescope', 'sec_piano',
     'sec_slide', 'sec_captain', 'sec_chess', 'sec_hottub', 'sec_jackpot', 'sec_pinata', 'sec_oddbook', 'sec_crate_galley',
     'sec_cat_photo', 'sec_engraving', 'sec_shower', 'sec_ceremony', 'sec_chute', 'sec_cat_look',
-    'sec_towelart', 'sec_bell', 'sec_eye_chart', 'sec_scale'];
+    'sec_towelart', 'sec_bell', 'sec_eye_chart', 'sec_scale', 'sec_mic'];
 
 // The pictures (the user's photos and paintings in frames, §6.4): E opens one full screen, the same every time, no chime;
 // recorded as seen and counted on the win screen ("Pictures found") by this list, as the secrets are by theirs (the

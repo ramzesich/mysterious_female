@@ -11,7 +11,7 @@ Each entity has an **id** for the layout file (`tools/ship_layout.py`) and the m
 `npc_` a person, `amb_` scenery people (no collision, no bubble), `haz_` a hazard or obstacle, `blk_`
 a block on a flight, `rdr_` a card reader on a door or flight, `door_` a one-way or scripted door,
 `tan_` a tangerine, `book_` a library book, `item_` another pickup, `src_` a tray source, `cp_` a
-checkpoint, `sec_` a secret (the twenty-four of GAME_DESIGN.md §6.1.11, the user, 2026-12-05; the chute's `sec_chute` and the cat portrait's `sec_cat_look` 2026-12-09, the towel animals' `sec_towelart` and the Medical Center's `sec_bell`, `sec_eye_chart`, `sec_scale` 2026-12-13), `quirk_` a quirk that is
+checkpoint, `sec_` a secret (the twenty-five of GAME_DESIGN.md §6.1.11, the user, 2026-12-05; Guest Services' `sec_mic` 2026-12-14; the chute's `sec_chute` and the cat portrait's `sec_cat_look` 2026-12-09, the towel animals' `sec_towelart` and the Medical Center's `sec_bell`, `sec_eye_chart`, `sec_scale` 2026-12-13), `quirk_` a quirk that is
 none, `prop_` a thing only to look at, `slot_` a photo slot, `room_` an enterable room, `bb_` a Bumbot
 beat, `riv_` a rival appearance, `scn_` a scripted scene, `sign_` a sign, `gull_` and `gust_` the
 weather.
@@ -408,6 +408,7 @@ character, built in step 1 (the user, 2026-11-13).
 |---|---|---|---|---|
 | 99.55 | `npc_reception` | Guest Services' receptionist (`amb_reception` until 2026-12-14) | `static`; an envelope in her cloud until she has handed over the letter (`flag:letter`) | A character |
 | 99.75 | `gs_letter` | **The letter left for her** (the user, 2026-12-14): from the start, E at the counter with empty hands, every time; the receptionist ducks for a plain envelope, it opens full screen, she hands it back; nothing says whom it is from | `quirk(E)`; no chime, no count, no pulse | `tools/build_guest_services.py`; its text is the user's, in both languages (a stand-in until then) |
+| 100.79 | `sec_mic` | **The paging microphone** at the counter's aft end (the user, 2026-12-14): E with empty hands, any time; two taps, a squeal, the view out to the atrium's floor, glass door to glass door; everyone there covers their ears (`wince`: the receptionist, the strolling couple, the photographer, the bride or the lady), then looks at her; her shrug | `quirk(E)`; a secret, its chime the first time | `desk-mic`; `tap.png` |
 | 87.25, 89.42 | `haz_photo_5`, `haz_posed_5` | The photographer and the lady he photographs either side of the session's screen (88.375 m), **from the atrium stairs' opening until the catch** (the user, 2026-12-12; while the stairs are shut he and the wedding's bride are on the staircase's arms, `amb_photo_5`, `amb_posed_5`, and the floor is free); both in her way (2026-11-29: "one of the people, whom he photographs, should go") | after `lifted:photographer`, until `flag:catch`; two hops in a row; her pose in the screen's flash between them | Two characters |
 | 88-100 | `amb_trio` | A string trio on the atrium floor (optional) | `static`, a play loop | Three characters |
 | 90 | `tan_5_cafe` | The café's fruit bowl | | |

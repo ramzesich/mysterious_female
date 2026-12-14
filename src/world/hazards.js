@@ -563,7 +563,12 @@ export class Queue {
     }
 
     // Held still while they eat or stand with their back turned (`offered`): out of her way. True if so.
+    // (`held`: a moment of the story's has them, and sets their frames: Guest Services' microphone.)
     busy(p, time) {
+        if (p.held) {                  // (`blocking` left as it is, and so their colours)
+            p.moving = 0;
+            return true;
+        }
         if (p.bag) return this.bagging(p, time);
         if (!p.eating && time >= (p.turnedUntil ?? 0)) return false;
         if (!p.eating) {

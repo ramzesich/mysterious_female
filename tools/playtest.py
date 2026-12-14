@@ -13261,6 +13261,51 @@ def scenario_region2__letter(b):
     return ok
 
 
+def scenario_region2__mic(b):
+    """Guest Services' microphone (deck 5; the user, 2026-12-14): E, she taps it, it squeals, the view out to the atrium's
+    whole floor, hands over ears (the six who can be there, in both states of the photo session; not the cleaner past the
+    glass door), then all look at her, the camera home, her shrug and the chime, once; again at E; nothing with a load."""
+    S = MS
+    people = lambda: {i: f for i, f in b.eval(f"{S}.world.people.list.filter(p => p.on && p.meta.anims.wince).map(p => [p.id, p.meta.anims.wince.indexOf(+p.sprite.frame.name)])")}
+    cam = lambda: b.eval(f"(c => [c.zoom, Math.round(c.worldView.x), Math.round(c.worldView.right)])({S}.cameras.main)")
+    count = lambda name: b.eval(f"window.__sfx.counts.{name} || 0")
+    ok = True
+    for flags, want in (("", {"npc_reception", "haz_stroll_5_1", "haz_stroll_5_2", "amb_photo_5", "amb_posed_5"}),
+                        ("&did=bb1&cards=all", {"npc_reception", "haz_photo_5_1", "haz_posed_5_1"})):
+        b.open(f"?reset&play&at=guest5{flags}", start=None)
+        wait(0.8)
+        hold_until(b, "right", lambda s: s["x"] >= 5310, 5)
+        wait(1.0)
+        ok &= check(b.eval(f"{S}.highlight.state().some(q => q.key === 'thing:sec_mic' && q.parts.length)"), "the microphone pulses")
+        home, c0 = cam(), count("secret")
+        b.tap("e")
+        ok &= check(wait_js(b, "(window.__sfx.counts.micTok || 0) === 2", 3) and cam()[0] == 2, "two taps on it, seen close", count("micTok"))
+        ok &= check(wait_js(b, f"{S}.cameras.main.zoom === 1", 3) and count("micSqueal") == 1, "the squeal, and the view out", cam())
+        wait(0.3)
+        up, view = people(), cam()
+        ok &= check(view[1] == 4416 and view[2] == 5376, "the atrium's floor, glass door to glass door", view)
+        ok &= check(want <= {i for i, f in up.items() if f >= 3}, "everyone on it with their hands over their ears", up)
+        ok &= check(b.eval(f"{S}.player.frame.name") in b.eval(f"{S}.cache.json.get('her-meta').anims.ears"), "she too")
+        ok &= check(not b.eval(f"{S}.world.people.list.some(p => p.sprite.visible && p.sprite.alpha > 0 && p.route === 'inside' && p.y === {D5} - 144 && p.sprite.x > 4416 && p.sprite.x < 5376)"),
+                    "nobody of deck 6 on its closed side")
+        ok &= check(wait_js(b, f"{S}.mode === 'play'", 5) and b.eval(f"{S}.player.anims.currentAnim?.key") == "her-shrug", "they look at her; home again: free as she shrugs")
+        wait(1.0)
+        ok &= check(cam()[0] == 2 and abs(cam()[1] - home[1]) < 60 and not b.eval(f"{S}.world.people.list.some(p => p.held)"), "the camera hers again, everyone back to their own", (home, cam()))
+        ok &= check(count("secret") == c0 + 1 and "sec_mic" in save_list(b, "seen"), "a secret: the chime, recorded")
+        b.tap("e")
+        ok &= check(wait_js(b, "(window.__sfx.counts.micSqueal || 0) === 2", 4) and wait_js(b, f"{S}.mode === 'play'", 6) and count("secret") == c0 + 1,
+                    "E again: all of it again, no second chime")
+    b.open("?reset&play&at=guest5&did=bb1&carry=lunch", start=None)
+    wait(0.8)
+    hold_until(b, "right", lambda s: s["x"] >= 5310, 5)
+    wait(0.4)
+    ok &= check(not b.eval(f"{S}.highlight.state().length"), "with the lunch in her hands: no pulse")
+    b.tap("e")
+    wait(0.5)
+    ok &= check(b.state()["mode"] == "play" and count("micTok") == 0, "and nothing at E")
+    return ok
+
+
 def scenario_highlight__people(b):
     """Whoever is not in her way is washed as the props where they stand are (step 2b of part 11's third round; the
     user, 2026-11-29: "they have to get the same wash as the props in that same location as they are. Because it

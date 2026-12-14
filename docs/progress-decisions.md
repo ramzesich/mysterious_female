@@ -9711,4 +9711,11 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   counter"; until she has had it once, an envelope in the receptionist's cloud; "Every next time she just gives us the letter on E". With a load: nothing.
 - **Built:** `src/world/guestservices.js`, `tools/build_guest_services.py`, the cloud's icon (`envelope` in `tools/build_popups.py`), `?at=guest5`. 45 generations.
 - **Tests:** `region2.letter` new; 23 scenarios (`boot lang atrium deck3 region1 region2 rooms loads checkpoints highlight` and their cases) pass; `check_overlaps` its two old lines; the rest not run. On `refine`, not merged.
-- **Next:** the loudspeaker: a desk microphone at the counter's aft end; she taps it, it squeals, the camera draws back to the atrium's floor, everyone there winces; the 25th secret.
+- **Then the loudspeaker** (`sec_mic`, the twenty-fifth secret): a paging microphone at the counter's aft end; E, she taps it twice, it squeals, everyone on the atrium's floor covers their ears and then
+  looks at her, she shrugs. The user: "Pull back to the atrium"; not the cleaner, who stands past the glass door ("you said the zoom will be in the atrium"). The frame is the floor's 960 px, the screen
+  at half its zoom. With a load: nothing. The squeal one level note, the first of three: the one before, sliding and wavering, "sounds more like a ghost making a woo sounds".
+- **The counter's card holder is gone** (the user: "Every time I think that this thing is the actual letter waiting for me"; empty, of five shown).
+- **Built:** `deskMic` in `src/world/guestservices.js`, six `wince` clips, `desk-mic`, `tap.png`. 44 generations (four props for the counter not used).
+- **Tests:** `region2.mic` new; 28 scenarios (`boot lang pause atrium deck3 region1 region2 highlight keeps finale loads eaters gamepad region9.lookout` and their cases) and `sound` pass, the rest not run; `check_overlaps` its two old lines. On `refine`, not merged.
+- **Found, not touched (offered):** deck 5's strolling couple come back, frozen, after the lunch (their line's `until` is not given to the people, whose refresh shows them again); the same two at deck 6's rail
+  show dark through the closed side from deck 5.
