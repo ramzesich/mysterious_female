@@ -9709,4 +9709,6 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   as "on her way out". A room is mirrored in the picture first (the strip flipped, its words and doors set back upright): one answer.
 - **Tests:** `region6.buffet` and `region6.washie` rewritten for it (four seeds); `boot region6 region8 region9 golden highlight loads lang deliveries mishaps checkpoints finale` (62 scenarios) pass, `region8`
   once its café lamp's place was given anew (it held the old metre); `check_overlaps` its two old lines; `check_corridors` as before; the rest not run. Not merged.
-- The café stays open: two more eaters asked for.
+- **Then two more eaters (the user's "Dessert and the dieter") by Washie's door,** and all four sitting diners washed 12% (the user: at the props' 20% "too strong"): 19 generations, approved in play;
+  the log as above. **Lesson:** a white thing in a hand is lost on this room's pale wall (a spoon, a banana): give it a tone and an outline before it is shown; and say in a clip's words which end of a tool goes where
+  (asked only for "the spoon", he ate its handle). Tests: `region6.buffet` (the four loops), `region6`, `region6.washie`, `boot`, `highlight`, `loads`.

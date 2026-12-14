@@ -2116,9 +2116,8 @@ def build_objects():
     # (The last a metre forward, out of the checkpoint's door: plan-the-rest §7e.)
     for m in (164.2, 166.8):
         around(11, m, "cafe-table-side-bg", "cafe-chair-side-bg", **cafe_chair)
-        # (At 187.2 its juice to the table's forward end: the green fruit bowl with two tangerines beside it, population
-        # `SEATS`; plan-the-rest §7d, the user, 2026-11-25.)
-        put(11, m, "orange-juice-bg", height("cafe-table-side-bg"), x=exact_x(m) - (12 if m == 166.8 else 0))
+    # (Their juices gave way to the boy's sundae and the dieter's hand, population `DINERS`; the green fruit bowl with two tangerines stands on the aft one,
+    # population `SEATS`; plan-the-rest §7d, the user, 2026-11-25.)
     decor("downlights-11-cafe", "downlights", x_of(160), x_of(194), deck=11)
     decor("downlights-11-gym", "downlights", x_of(82), x_of(102), deck=11)
     # The Sports Bar, inside by the aft lobby: the back bar and its counter, stools, a TV, darts.

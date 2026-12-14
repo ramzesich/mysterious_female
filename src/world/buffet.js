@@ -8,7 +8,7 @@
 // props, and she passes in front of them; **walking they hold her back**, the one line on board that only holds (the user), and she hops them one by one.
 // Nobody walks through anybody: a walker passes in front of whoever stands at a stall and never stops at one that is taken; someone leaves a stall only
 // when no walker is within a metre, nor she. Her cry, her dash and a load of hers as for every line (`Queue`); a tangerine turns the one it reaches, their
-// hands full. And the café's two diners, each a loop of one picture at their table.
+// hands full. And the café's four diners, each a loop of one picture at their table.
 
 import { Queue } from './hazards.js';
 import { BUFFET as C } from '../config.js';
@@ -156,15 +156,16 @@ export class Buffet extends Queue {
     }
 }
 
-// One of the café's two diners (the user, 2026-12-14, "Two contrasts": the big man and his heap, the thin elderly lady and her one leaf of lettuce): a loop of
-// one picture with the plate, over the table they sit at and washed as it is (tools/build_cafe.py). In the background: nothing of hers reaches them.
+// One of the café's four diners (the user, 2026-12-14: "Two contrasts", the big man and his heap, the thin elderly lady and her one leaf of lettuce; and by Washie's
+// door "Dessert and the dieter", a boy and his sundae, a man in gym clothes and his one banana): a loop of one picture with the food, over the table they sit at,
+// washed 12% (tools/build_cafe.py). In the background: nothing of hers reaches them.
 export class Diner {
     constructor(world, def) {
         const s = this.scene = world.scene;
         this.def = def;
         const m = s.cache.json.get('cafe-meta').diners;
         this.steps = m[def.who];
-        this.first = def.who === 'lady' ? m.cols : 0;
+        this.first = m.rows.indexOf(def.who) * m.cols;
         this.round = this.steps.reduce((sum, [, ms]) => sum + ms, 0);
         // (Their table's middle is their cell's, the floor on its row 72.)
         this.img = s.add.image(def.x, def.y + 8, 'cafe-diners', this.first).setOrigin(0.5, 1).setFlipX(!!def.flip).setDepth(s.DEPTH.decor + 0.18);

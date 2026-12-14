@@ -6807,7 +6807,7 @@ def scenario_region4__sheet(b):
 def scenario_region6__buffet(b):
     """The Garden Café's buffet (the user, 2026-12-14, 11AN; src/world/buffet.js): a minute and a half of its six on the move, out of step, nobody through
     anybody, the stalls one to a person; walking they hold her back and she hops them, at a stall she passes in front; a load and her dash go through;
-    a tangerine turns one; the two diners' loops."""
+    a tangerine turns one; the four diners' loops."""
     S, K, D11 = "window.__ship", mover("haz_queue"), floor_y(11)
     b.open("?reset&play&at=cafe11&tangerines=infinite", start=None)
     wait(0.8)
@@ -6874,14 +6874,15 @@ def scenario_region6__buffet(b):
     wait(0.2)
     b.tap("f")
     ok &= check(wait_js(b, f"{K}.people.some(p => {S}.time.now < (p.turnedUntil ?? 0))", 2), "a tangerine turns the one it reaches")
-    # The diners.
-    b.teleport(exact_x(190.5), D11)
-    got = {k: set() for k in ("amb_diner_man", "amb_diner_lady")}
-    for _ in range(80):
-        wait(0.05)
-        for k in got:
-            got[k].add(b.eval(f"{mover(k)}.img.frame.name"))
-    ok &= check(all(len(v) > 6 for v in got.values()), "the two diners, each at their own loop", {k: len(v) for k, v in got.items()})
+    # The diners (each moves while she is near: the two by Washie's door, the two at the other end).
+    got = {}
+    for m, pair in ((165.5, ("amb_diner_boy", "amb_diner_dieter")), (190.5, ("amb_diner_man", "amb_diner_lady"))):
+        b.teleport(exact_x(m), D11)
+        for _ in range(110):
+            wait(0.05)
+            for k in pair:
+                got.setdefault(k, set()).add(b.eval(f"{mover(k)}.img.frame.name"))
+    ok &= check(all(len(v) > 6 for v in got.values()), "the four diners, each at their own loop", {k: len(v) for k, v in got.items()})
     return ok
 
 

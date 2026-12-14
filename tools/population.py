@@ -1553,8 +1553,10 @@ WASH_20 = 0.2 / 0.35
 # middle to the aft one's (`way`; src/world/buffet.js). (The room was mirrored the same day, the user's 11BA: x to 17952 - x.)
 BUFFET = dict(first=8939, pitch=90, trays=8860, screens=(8787, 9389), wall=(8744, 9366),
               stalls={"salad": "SALAD BAR", "pasta": "PASTA", "bakery": "BAKERY", "desserts": "DESSERTS", "juices": "JUICES"})
-# The two diners at its aft tables ("Two contrasts", the user, 2026-12-14): the big man with his heap, the thin lady with her leaf: id: (deck, the table's m, who).
-DINERS = {"amb_diner_man": (11, 191.708, "man"), "amb_diner_lady": (11, 189.233, "lady")}
+# The two diners at its aft tables ("Two contrasts", the user, 2026-12-14): the big man with his heap, the thin lady with her leaf; and two at the forward ones, back to back
+# ("Dessert and the dieter"): the boy with his sundae, the man with his one banana (the aft two turned as the room was: tools/build_world.py): id: (deck, the table's m, who).
+DINERS = {"amb_diner_man": (11, 191.708, "man"), "amb_diner_lady": (11, 189.233, "lady"),
+          "amb_diner_boy": (11, 164.2, "boy"), "amb_diner_dieter": (11, 166.8, "dieter")}
 # Washie just inside the door from the pool deck (by the aft lifts until the room was mirrored; plan-the-rest §7g, the user's and the player's own joke): "Washie, washie, happy, happy!" (src/world/washie.js): where he stands, px.
 WASHIE = dict(deck=11, x=8249)
 QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queue_c", "queue_d", "queue_e", "queue_f"],

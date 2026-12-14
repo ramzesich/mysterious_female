@@ -2,7 +2,8 @@
 
 - `wall.png`, `lit.png`: the serving wall behind the stalls, grey-green glazed tiles by their own repeat with the windows' pale frame at each end, and the lit strip
   under its ceiling (from assets/source/ship/cafe-stalls/cut/tiles.png), washed 12%; laid by the ship scene's `drawCafeWall`;
-- `diners.png`: the two diners' loops (88 x 80 cells, the man's row, the lady's), washed 20% as the cafe's props, over their tables (`Diner` in src/world/buffet.js);
+- `diners.png`: the four diners' loops (88 x 80 cells, a row each: `DINERS`), washed 12% (the user: 20%, the cafe's props' own, was "too strong"), over their tables
+  (`Diner` in src/world/buffet.js);
 - `washie.png`: Washie's clips, 96 x 96 cells, a row each, in his own colours; `cafe.json` has every clip's row and length, the diners' schedules, his palm in each
   frame of `wash` (src/world/washie.js).
 And the pieces of the room into assets/source/ship/<piece>/frame_0.png for tools/build_ship_art.py, her two clips into assets/source/her/ for tools/build_sprites.py.
@@ -27,6 +28,14 @@ PALM = {2: (62, 53), 3: (62, 51), 4: (62, 51), 10: (62, 51), 11: (59, 50), 12: (
 MAN = [[0, 260], [1, 100], [2, 90], [3, 140], [4, 100], [5, 120], [6, 110], [7, 110], [8, 110], [9, 120]] + [[14, 130], [13, 130]] * 5
 LADY = [[0, 900], [1, 120], [2, 120], [3, 130], [4, 130], [5, 500], [6, 500], [8, 130], [9, 130], [10, 130], [11, 130], [12, 130], [13, 130], [14, 150], [15, 150],
         [0, 1000]]
+# By Washie's door (the user's "Dessert and the dieter"): the boy reaches up, scoops, eats, grins, his legs swinging; the dieter looks at his one banana, nibbles, chews, sighs.
+BOY = [[0, 240]] + [[i, 120] for i in [*range(1, 16), 12, 13, 14, 15]]
+DIETER = [[0, 1300], [1, 140], [2, 160], [3, 240], [4, 240], [5, 140]] + [[7, 180], [8, 180], [9, 180], [8, 180]] * 2 + [[10, 300], [11, 180], [12, 260], [13, 700],
+                                                                                                                          [14, 300], [15, 200]]
+# Who, their strip (assets/source/people/), their loop: a row each, in this order.
+DINERS = {"man": ("cafe-diners-raw/clips/man.png", MAN), "lady": ("cafe-diners-raw/clips/lady.png", LADY),
+          "boy": ("cafe-eaters-raw/clips/boy.png", BOY), "dieter": ("cafe-eaters-raw/clips/man.png", DIETER)}
+DINERS_WASH = 0.12
 
 
 def washed(im, k):
@@ -60,10 +69,10 @@ def main():
     w = washed(wall(), 0.12)
     w.save(OUT / "wall.png")
     w.crop((5, 0, WALL_W - 5, 9)).save(OUT / "lit.png")
-    rows = [Image.open(PEOPLE / "cafe-diners-raw/clips" / f"{n}.png").convert("RGBA") for n in ("man", "lady")]
-    sheet = Image.new("RGBA", (rows[0].width, 160))
+    rows = [Image.open(PEOPLE / f).convert("RGBA") for f, _ in DINERS.values()]
+    sheet = Image.new("RGBA", (rows[0].width, 80 * len(rows)))
     for r, im in enumerate(rows):
-        sheet.paste(washed(im, 0.20), (0, r * 80))
+        sheet.paste(washed(im, DINERS_WASH), (0, r * 80))
     sheet.save(OUT / "diners.png")
     clips = {n: Image.open(PEOPLE / "washie-raw/clips" / f"{n}.png").convert("RGBA") for n in ("sing", "squirt", "wiggle", "wash")}
     cols = max(c.width for c in clips.values()) // 96
@@ -78,7 +87,7 @@ def main():
         (HER / clip).mkdir(exist_ok=True)
         for i in range(im.width // 96):
             im.crop((i * 96, 0, i * 96 + 96, 96)).save(HER / clip / f"{i}.png")
-    json.dump({"washie": meta, "palm": {str(k): v for k, v in PALM.items()}, "diners": {"cols": rows[0].width // 88, "man": MAN, "lady": LADY}},
+    json.dump({"washie": meta, "palm": {str(k): v for k, v in PALM.items()}, "diners": {"cols": rows[0].width // 88, "rows": list(DINERS), **{n: loop for n, (_, loop) in DINERS.items()}}},
               open(OUT / "cafe.json", "w", encoding="utf8"), separators=(",", ":"))
     print("cafe:", sheet.size, {k: len(v) for k, v in meta.items()})
 

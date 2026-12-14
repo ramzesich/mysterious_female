@@ -3711,8 +3711,13 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   - **The door from the pool deck swings out onto the deck** (`DOOR_PASSAGES` 160: -1): inward its leaf would have covered the two of them. The duet's E from 56 px forward of him to 22 aft, clear of that door's.
   - Walked with real keys: in from the bar, from the lifts, the canister from the cold room aft through the line, a cone from the lifts to the pool deck. No art, no generations.
     `caf-mirror.png`, `caf-mirror-view.png`, `caf-mirror-built.png`, `caf-mirror-play.gif`. `?at=washie11` (156.8 m, by the bar), `?at=cafe11` (168.8 m).
-- **THE CAFÉ IS STILL OPEN (the user): two more eaters,** in the chairs the user circled: the aft chair of the table at 164.2 m (facing forward) and the forward chair of the one at 166.8 m (facing aft), back
-  to back. Who they are is being asked. Nothing generated. Choices are used up to **11BA; the next is 11BB**.
+- **Two more eaters (the user, 2026-12-14: "Let's put two eaters here, where I circled"), DONE, "Approved" in play:** in the aft chair of the table at 164.2 m and the forward chair of the one at 166.8 m, back to
+  back. Of four pairs offered the user took "Dessert and the dieter": a boy with a huge sundae, his legs swinging (2.5 s round), and a man in gym clothes who looks at his one banana, nibbles, chews and sighs
+  (5.6 s; it never gets shorter). In the background as the first two. 11BD of 11BD and 11BE; 19 generations (`assets/source/people/cafe-eaters-raw/`, its README).
+  - **The wash:** at the props' 20% "their wash is too strong"; of 11BF (12%) and 11BG (8%): **"Let's apply the 12% to all of the sitting diners in this area", "In this enclosed dining area"**: the big man and the thin
+    lady too (20% before); the tables, chairs and bowl stay at 20%.
+  - The two juices are gone (the sundae and his hand are there); the fruit bowl as it was. `eat-place.png`, `eat-close.png`, `eat-play.gif`, `eat-wash.png`, `eat-built.png`, `eat-built.gif`.
+  - **THE CAFÉ IS STILL NOT FINISHED (the user, after this: "Cafe is not finished yet"):** what is next in it is theirs to say. The next choice is **11BH**.
 - **AFTER THE CAFÉ: deck 11's (4), the Sports Bar's waitress (row 67, 203.5 to 208.5 m),** on the user's go-ahead; then (5) the reader (71), (6) the cucumber slices (70), (7) the lamp L8. Offered,
   unanswered: the dining area near the pool (the user's other two photos) and where it would be; his quick pace at her dash.
 

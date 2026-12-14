@@ -390,7 +390,7 @@ def build_world():
     # (The carpenter on the midship stairs up from deck 11, src/world/carpenter.js; where he is drawn: tools/build_carpenter.py.)
     # (The Garden Café's two diners, turned, and Washie by its forward door: src/world/buffet.js, src/world/washie.js; the buffet's six are the queue `haz_queue`.)
     for did, (deck, at, who) in DINERS.items():
-        ents.append(dict(kind="diner", id=did, x=B.exact_x(at), y=B.floor_y(deck), route="inside", who=who, flip=True))
+        ents.append(dict(kind="diner", id=did, x=B.exact_x(at), y=B.floor_y(deck), route="inside", who=who, flip=who in ("man", "lady")))
     ents.append(dict(kind="washie", id="npc_washie", x=WASHIE["x"], y=B.floor_y(WASHIE["deck"]), route="inside"))
     for cid, h in CARPENTERS.items():
         ents.append(dict(kind="carpenter", id=cid, x=round(B.exact_x(h["at"])), y=B.floor_y(h["deck"]), route="inside", block=h["block"]))
