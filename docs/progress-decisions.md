@@ -9721,3 +9721,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   show dark through the closed side from deck 5.
 - **The letter's text** (the user's, both languages, the same day): S.O.S Pets Israel's, about Shprotik, the last living Bumbot; so signed, after all. Twelve lines did not fit the sheet as I had said;
   the user: "Can you instead make the letter taller?" (11 px, both folds between the paragraphs). `region2.letter`, `boot`, `lang` pass.
+
+## The atrium café's tangerine (2026-12-14, the Refinement session)
+
+- The user: "move this tangerine 2px down" (`TANGERINE_NUDGE`); the tiny fruit bowl hidden behind it taken away ("B" of two), though a tangerine lies on food service or in a bowl by the rule: it is a
+  café's table. `boot`, `region1`, `golden`, `region2` pass. On `refine`, not merged.

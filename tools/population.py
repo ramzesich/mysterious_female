@@ -258,7 +258,8 @@ TANGERINES = {
 # (Deck 9's two balconies: into the round table's top, the user, 2026-12-12.)
 # (Deck 10's the same: "3px to the right, 2px down", then "1 more px to the right and 1 more px down", the user, 2026-12-14.)
 TANGERINE_NUDGE = {"tan_9_balc": (4, 3), "tan_9_balc_fwd": (4, 3), "tan_10_balc": (4, 3),
-                   "tan_8_balc_fwd": (4, 3), "tan_8_balc_aft": (4, 3)}     # (and deck 8's two, shown to the user first: "Yes", 2026-12-14)
+                   "tan_8_balc_fwd": (4, 3), "tan_8_balc_aft": (4, 3),     # (and deck 8's two, shown to the user first: "Yes", 2026-12-14)
+                   "tan_5_cafe": (0, 2)}     # (the atrium's café, into its table's top: the user, 2026-12-14)
 
 # What a tangerine lies on (plan-the-rest §7d, the user's choices of 2026-11-25; the rule: on food service or in a fruit
 # bowl, never on bare furniture, balanced on a thing, in the air or behind someone). `SEAT_SPOTS`: where in each piece's
@@ -825,7 +826,7 @@ PROPS = {
     "prop_backdrop": (5, 88.375, "photo-backdrop", -1, dict(until="flag:catch")),
     "prop_wetfloor": (5, 109.2, "wet-floor-sign-bg", 0, dict(until="region:3", back=True)),
     "prop_coffee_cafe": (5, 85.72, "coffee-cup", 23, {}),
-    "prop_bowl_cafe": (5, 83.6, "fruit-bowl-2", 23, {}),
+    # (The atrium café's fruit bowl, smaller than the tangerine before it and hidden by it, taken away: the user, 2026-12-14.)
     "prop_bowl_7s": (5, 247.1875, "fruit-bowl", 33, {}),      # (on the pass's counter's forward end, 33 px up)
     "prop_board": (4, 190.6, "notice-board", 40, dict(back=True)),
     # (A framed painting of a cruise ship at golden hour where the climb's shelf was, at the corridor's pictures' height: the

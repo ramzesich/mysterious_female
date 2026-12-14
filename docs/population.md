@@ -102,7 +102,7 @@ having no end: one for each towel animal at `towelcart_10`, 2026-12-13, `save.gi
 | 4 | 30 | `tan_4_30` | On a room-service tray on its stand, by the luggage stack (2026-11-25, plan-the-rest §7d) | 1 |
 | 4 | 112 | `tan_4_laundry` | A shelf in the laundry (`room_laundry`), the laundress at her table clear of it | 1 |
 | 4 | 165 | `tan_4_store` | Crates in the dry store (`room_store`) | 2 |
-| 5 | 90 | `tan_5_cafe` | On the Atrium Café's table beside its fruit bowl (the user, 2026-11-25) | 1 |
+| 5 | 83.6 | `tan_5_cafe` | On the Atrium Café's table, 2 px into its top (the user, 2026-12-14; its fruit bowl, hidden behind it, gone) | 1 |
 | 5 | 190 | `tan_5_dessert` | The Four Seasons' dessert cart, on its plate | 1 |
 | 5 | 244-245 | `tan_5_bowl_1` to `_3` | Out of the Seven Seas' fruit bowl as Bumbot knocks it off the pass's counter: each where it rolls to rest (2026-11-24) | 3 |
 | 5 | 253 | `tan_5_galley` | The crate in the galley (`room_galley`), breakable: `sec_crate_galley`, a secret (2026-12-05); 18 px from its left wall since 2026-12-06 (was 36), its own picture; broken, its two hop out and are hers after a moment (`src/world/crate.js`) | 2 |
@@ -411,7 +411,7 @@ character, built in step 1 (the user, 2026-11-13).
 | 100.79 | `sec_mic` | **The paging microphone** at the counter's aft end (the user, 2026-12-14): E with empty hands, any time; two taps, a squeal, the view out to the atrium's floor, glass door to glass door; everyone there covers their ears (`wince`: the receptionist, the strolling couple, the photographer, the bride or the lady), then looks at her; her shrug | `quirk(E)`; a secret, its chime the first time | `desk-mic`; `tap.png` |
 | 87.25, 89.42 | `haz_photo_5`, `haz_posed_5` | The photographer and the lady he photographs either side of the session's screen (88.375 m), **from the atrium stairs' opening until the catch** (the user, 2026-12-12; while the stairs are shut he and the wedding's bride are on the staircase's arms, `amb_photo_5`, `amb_posed_5`, and the floor is free); both in her way (2026-11-29: "one of the people, whom he photographs, should go") | after `lifted:photographer`, until `flag:catch`; two hops in a row; her pose in the screen's flash between them | Two characters |
 | 88-100 | `amb_trio` | A string trio on the atrium floor (optional) | `static`, a play loop | Three characters |
-| 90 | `tan_5_cafe` | The café's fruit bowl | | |
+| 83.6 | `tan_5_cafe` | On the café's table | | |
 | 92 | `sec_lift_glimpse` | (Until 2026-12-11: the glass elevator at deck 5, the car's panel lighting 5 only. The two glass elevators start at deck 6 now; here stands the double staircase's foot, its two glass tubes behind it) | | Gone |
 
 **Part 11's third round on deck 5 (built 2026-11-29; `docs/part-11-round-3-log.md`):** `haz_bag_5` (84.6 m, a cabin
