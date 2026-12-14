@@ -9699,3 +9699,14 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   A new character in the popups' lettering is looked at in the picture (the font's subset had no ♪: a blank, every test green). A test of people on random rounds says whom it waits for, and is run on several seeds.
 - **Art:** 111 generations. **Tests:** `region6.buffet`, `region6.washie` new; 62 scenarios (`boot region6 region8 region9 golden highlight loads lang finale deliveries mishaps checkpoints`) pass before the three
   corrections, `boot region6 region8 golden loads lang` after; `check_layers` nothing; `check_overlaps` its two old lines; the rest not run. Not merged.
+
+## 2026-12-14: the Garden Café mirrored (the Implementation session, `fill-ship`)
+
+- **What (the user's, 11BA):** deck 11's café between the pool deck's door and the aft lobby turned end for end, so that Washie meets her as she comes in from the pool and not as she leaves; the six walk aft,
+  the way she goes. How she first gets there was measured in the game before anything was offered. The whole of it: docs/part-11-round-3-log.md, under "2 and 3, the buffet with its stalls, and Washie".
+- **Additions of mine, told to the user:** Washie's own sides and the checkpoint's door are not mirrored; the pool deck's door swings outward; one window pane fewer.
+- **Lesson:** where someone meets her is asked of her way there in play, not of the real ship or of the plan's order alone: the plan had said "she first reaches him from the pool side", and nobody had read that
+  as "on her way out". A room is mirrored in the picture first (the strip flipped, its words and doors set back upright): one answer.
+- **Tests:** `region6.buffet` and `region6.washie` rewritten for it (four seeds); `boot region6 region8 region9 golden highlight loads lang deliveries mishaps checkpoints finale` (62 scenarios) pass, `region8`
+  once its café lamp's place was given anew (it held the old metre); `check_overlaps` its two old lines; `check_corridors` as before; the rest not run. Not merged.
+- The café stays open: two more eaters asked for.

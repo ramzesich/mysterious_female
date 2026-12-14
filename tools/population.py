@@ -90,7 +90,7 @@ ROOMS = [
     # 124 px between the checkpoint's crew door and the glass doors, its door where it stood, 70 px in; a mirror at its
     # forward wall where she fixes her hair (`mirror`, as in her crew cabin).
     dict(id="restroom", deck=12, m=72.6, width=124, door_x=70, look="restroom", door="restroom", mirror=28),
-    dict(id="coldroom", deck=11, m=183.542, width=240, look="coldroom", door="crew", plate="COLD ROOM", plate_up=True,
+    dict(id="coldroom", deck=11, m=170.458, width=240, look="coldroom", door="crew", plate="COLD ROOM", plate_up=True,
          lock=("card", "hk", 0)),
 ]
 
@@ -167,7 +167,7 @@ CHECKPOINTS = {
     # where it stood, the whole hut on the deck's wood, the lounger beside it gone: the user, 2026-11-26.)
     "cp_pool": (11, 140.8125, "inside", False, None),
     # (Out of the café's window: its run ends short of it, its last table a metre forward.)
-    "cp_garden": (11, 192, "inside", False, None),
+    "cp_garden": (11, 193.354, "inside", False, None),
     # (Half a metre clear of the wall across the deck; the wine cabinet beside it is gone.)
     "cp_technical": (12, 165, "inside", False, "door-mahogany"),
     # (Deck 10's officers' corridor, L7 (part 11's third round; the user, 2026-12-14: "10BB"): the white crew door 2 m past
@@ -230,7 +230,7 @@ TANGERINES = {
     "tan_11_topsiders": (11, 156.35, 1, 30, None),
     # (Off the bare side table inside the buffet queue (plan-the-rest §7d, 4): in the green fruit bowl on the café's table at
     # 187.2 m, past the queue and the cold room's door; the user, 2026-11-25. Its place in the bowl: `SEATS`.)
-    "tan_11_fruit": (11, 187.2, 2, 0, None),
+    "tan_11_fruit": (11, 166.8, 2, 0, None),
     "tan_11_crates": (11, 232.38, 2, 0, "broken:haz_crates_11"),     # (where the crates stand: 232.8 until 2026-12-06)
     # On the hot tub's canopy: dropped onto from deck 12 above, ↓ through its walk (no climb up its posts, 2026-12-03).
     "tan_11_canopy": (11, 132.5, 1, 90, None),
@@ -291,7 +291,7 @@ SEATS = {
     # canopy's posts, and on the Garden Café's patio table beside its juice (`tools/build_ship_map.py`).
     "tan_11_spa": ("fruit-bowl-green", 35.3, 7, 26, True),
     "tan_11_topsiders": ("fruit-bowl-green", 156.35, -11, 26, True),      # (aft of the barmaid, before its aft post)
-    "tan_11_fruit": ("fruit-bowl-green", 187.2, 2, 27, True),         # (on the edge-on top of the café's table in profile, 2026-12-14)
+    "tan_11_fruit": ("fruit-bowl-green", 166.8, 2, 27, True),         # (on the edge-on top of the café's table in profile, 2026-12-14)
     # The two trolleys, each the map's own piece with its plate.
     "tan_5_dessert": ("dessert-trolley-plate", 186.4, 0, 0, False),
     "tan_9_cart": ("service-cart-plate", 169.6, 0, 0, False),
@@ -1549,16 +1549,16 @@ FOODGULLS = {"gull_pool": (11, 140.9, 145.6, 2, "circle", "kid_fed"),
 # scooter lady in her dash: "her wash is too strong"; "All five"; "21% figure is weird ... 35%, 20%, or 12%, or 8%".)
 WASH_20 = 0.2 / 0.35
 # **The Garden Café's buffet** (the user, 2026-12-14, 11AN; part 11's row 34; docs/part-11-round-3-log.md), px in the world: the forward stall's middle and the
-# distance from one to the next, the stalls from forward aft (their signs), the trays' stand, the two screens. `haz_queue` walks from the aft screen's middle to the
-# forward one's (src/world/buffet.js).
-BUFFET = dict(first=8653, pitch=90, trays=9092, screens=(8563, 9165),
-              stalls={"juices": "JUICES", "desserts": "DESSERTS", "bakery": "BAKERY", "pasta": "PASTA", "salad": "SALAD BAR"})
-# The two diners at its forward tables ("Two contrasts", the user, 2026-12-14): the big man with his heap, the thin lady with her leaf: id: (deck, the table's m, who).
-DINERS = {"amb_diner_man": (11, 162.0, "man"), "amb_diner_lady": (11, 164.6, "lady")}
-# Washie by the aft lifts (plan-the-rest §7g, the user's and the player's own joke): "Washie, washie, happy, happy!" (src/world/washie.js): where he stands, px.
-WASHIE = dict(deck=11, x=9752)
-QUEUES = {"haz_queue": (11, 168.396, 180.9375, 0.7, ["queue_a", "queue_b", "queue_c", "queue_d", "queue_e", "queue_f"],
-                        {"buffet": [BUFFET["first"] + i * BUFFET["pitch"] for i in range(5)], "fed": "turn"}),
+# distance from one to the next, the stalls from forward aft (their signs), the trays' stand, the two screens, the tiled wall. `haz_queue` walks from the forward screen's
+# middle to the aft one's (`way`; src/world/buffet.js). (The room was mirrored the same day, the user's 11BA: x to 17952 - x.)
+BUFFET = dict(first=8939, pitch=90, trays=8860, screens=(8787, 9389), wall=(8744, 9366),
+              stalls={"salad": "SALAD BAR", "pasta": "PASTA", "bakery": "BAKERY", "desserts": "DESSERTS", "juices": "JUICES"})
+# The two diners at its aft tables ("Two contrasts", the user, 2026-12-14): the big man with his heap, the thin lady with her leaf: id: (deck, the table's m, who).
+DINERS = {"amb_diner_man": (11, 191.708, "man"), "amb_diner_lady": (11, 189.233, "lady")}
+# Washie just inside the door from the pool deck (by the aft lifts until the room was mirrored; plan-the-rest §7g, the user's and the player's own joke): "Washie, washie, happy, happy!" (src/world/washie.js): where he stands, px.
+WASHIE = dict(deck=11, x=8249)
+QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queue_c", "queue_d", "queue_e", "queue_f"],
+                        {"buffet": [BUFFET["first"] + i * BUFFET["pitch"] for i in range(5)], "way": 1, "fed": "turn"}),
           # Part 11 (plan-the-rest §7f, 11): the Photo Gallery (deck 6, between its two wall pillars, 150 to 159 m), three
           # of the buffet queue's own passengers a day earlier, their plates edited out (the user, 2026-11-26: "a"),
           # browsing to and fro along the photo wall looking for their pictures: bodies to hop at the gaps.

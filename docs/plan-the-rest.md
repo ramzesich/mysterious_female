@@ -1639,7 +1639,7 @@ the step's look, as always. "As its row" is this round's table above.
 | 51 | Deck 9, 121.9 to 128.6 m, the doors at 123.6 and 127.6 m (**BUILT and APPROVED 2026-12-11** on `fill-ship`: `haz_breakfast_9`, as deck 5's, no new art; `?at=service9`, `region4.service`) | **A room-service round:** deck 5's stewardess and trolley (`haz_breakfast_5`) placed again; a hand takes a tray in at each door, which opens a little. **Two doors, not three:** at 131.6 m she would be within the darting vacuum's ride (the measure's `ride`) | `BREAKFASTS` | No load comes here | 10a to 10f as built |
 | 52 | Deck 8 forward, 56.8 to 64.5 m (**MADE OVER, BUILT and APPROVED 2026-12-09** on `fill-ship`: the user's JQ, she is swept into the line, a nuisance, no checkpoint; JM three new guests, JR their look, one height; JV the snake at each end; head-on the line turns short of her and walks away her way, she takes the tail; her step her lean over her character's own walk; `src/world/conga.js`, `CONGA`, `CONGAS`, `region5.conga`; about 95 generations; the log's section "52: the conga line") | **The party's conga line:** three kids in paper hats snaking to and fro; they only hold her, no fright ("Ok, let's see when we get there"); gone by the evening of the catch, as the balloons. The drop from the shaft is at 66.2 m, an ordinary shut cabin door at 55.3 m (the sea-view cabin moved to deck 10, 2026-12-03) | `QUEUES` (the hold), `until flag:catch` | None | None |
 | **Deck 11** | | | | | |
-| 34 | Deck 11, the Garden Cafe, 160 to 196 m | **Built 2026-12-14.** As its row, **in one step with Washie (§7g), one mock-up of the whole room** ("Ok"): its flow, aft to forward, begins where he stands | | | |
+| 34 | Deck 11, the Garden Cafe, 160 to 196 m | **Built 2026-12-14.** As its row, **in one step with Washie (§7g), one mock-up of the whole room** ("Ok"): its flow begins where he stands (mirrored the same day, forward to aft) | | | |
 | 67 | Deck 11, the Sports Bar, 203.5 to 208.5 m | **A waitress collects glasses** between the bar and the shelf under the screen, her back to us at each; walking, she bounces her | `QUEUES` `browse`; full hands: she turns her back to a tangerine | The cone, the canister (which cannot jump), the coffee, the cocktail: she turns away | The bounce |
 | 71 | Deck 11, the Great Outdoors, 236.5 m | **A reader pushes his chair back** and stands to stretch in her lane, then sits again; his closing book is its tell. A new way of getting in her way; the chair is the game's own, moved by the game | `amb_go_reader`, a clip from his seated picture | None comes there | The bounce |
 | **The hallways** (the cabin corridors of decks 8 to 10, midships and aft: "Let's fill them") | | | | | |
@@ -1907,7 +1907,8 @@ roughly twice their guesses.
 
 ## 7g. Part 12: "Washie, washie, happy, happy!" (medium; about 25 to 30 generations, a guess; added 2026-11-21)
 
-**BUILT 2026-12-14 and approved in play, with §7f's 34** (`src/world/washie.js`; docs/part-11-round-3-log.md, "2 and 3, the buffet"). What differs from below, the user's: his uniform from
+**BUILT 2026-12-14 and approved in play, with §7f's 34** (`src/world/washie.js`; docs/part-11-round-3-log.md, "2 and 3, the buffet"). **The same day the whole café was mirrored** (the user, 11BA: "What looks weird to me is that
+we wash our hands on our exit from the dining area"): he stands just inside the door from the pool deck, 161.8 m, not by the lifts. What differs from below, the user's: his uniform from
 their photo (a cream short-sleeved shirt, black trousers and half-apron); both face us in the duet, which is longer (the first meeting 4.4 s); his two lines repeat while she is near; he
 sings louder at her dash. No paw prints.
 

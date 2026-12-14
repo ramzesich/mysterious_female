@@ -1,5 +1,6 @@
 // "Washie, washie, happy, happy!" (plan-the-rest §7g; the user's and the player's own joke from the real ship: a crewman at the dining area's door by the
-// lifts, offering to wash everyone's hands and singing it): Washie on deck 11, by the Garden Café's aft door, beside his sanitizer's stand. Nobody gets past
+// lifts, offering to wash everyone's hands and singing it): Washie on deck 11, just inside the Garden Café's door from the pool
+// deck, beside his sanitizer's stand (by the aft lifts, as he really was, until the room was mirrored the same day: she had met him going out). Nobody gets past
 // him with dry hands. He is no obstacle: he never hits her and has no gag; she passes in front of him.
 // - **Alone** he sways and sings into his spray bottle, facing us, his two lines over and over while she is within `near`.
 // - **The first meeting** cannot be missed: the first time she comes to him with free hands, on her feet (from either side: she is always taken at the same
@@ -46,7 +47,7 @@ export class Washie {
         this.state = 'sing';            // sing, scene (the first meeting), duet, loud, wash
         this.k = 0;                     // ms in the state
         this.rounds = 0;                // how often he has sung his two lines since she came near
-        // E beside him: the duet again. (Not at the lobby's glass door aft of him, whose E opens it: `duet`, from and to, px from his middle.)
+        // E beside him: the duet again. (Not at the pool deck's door forward of him, whose E opens it: `duet`, from and to, px from his middle.)
         const [from, to] = C.duet;
         world.things.push({ id: def.id, kind: 'washie', x: def.x + (from + to) / 2, y: def.y, route: 'inside', reach: (to - from) / 2, items: [], interact: () => this.duet() });
     }
@@ -157,7 +158,7 @@ export class Washie {
         };
         s.script = (dt) => {
             if (!walked) {
-                // To her spot, forward of him (she may have come from the lifts, or over him in a jump).
+                // To her spot, forward of him (she may have come from aft, or over him in a jump).
                 this.show('sing', Math.floor(s.time.now / C.singMs) % 16);
                 const to = Math.sign(spot - p.x), step = C.walk * dt;
                 p.setFlipX(to < 0);

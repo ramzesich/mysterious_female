@@ -123,7 +123,7 @@ having no end: one for each towel animal at `towelcart_10`, 2026-12-13, `save.gi
 | 10 | 182 | `tan_10_mid` | A room-service tray on its stand | 1 |
 | 11 | 32 | `tan_11_spa` | The green fruit bowl on the spa reception's desk | 1 |
 | 11 | 145 | `tan_11_topsiders` | The green fruit bowl on Topsiders' counter | 1 |
-| 11 | 187.2 | `tan_11_fruit` | The green fruit bowl on the Garden Café's patio table, past the queue (2026-11-25) | 2 |
+| 11 | 166.8 | `tan_11_fruit` | The green fruit bowl on the Garden Café's table, before the queue (2026-11-25; at 187.2 until the room was mirrored, 2026-12-14) | 2 |
 | 11 | 232.38 | `tan_11_crates` | Behind stacked crates between the Garden Café's two palms, aft of her husband's table, breakable (at 209, then 217.9 by the build, they stood on the cone's way to him: moved 2026-11-23, the user; two of the galley's crate since 2026-12-06, moved forward one crate width from 232.8: broken, its two hop out and are hers after a moment, `src/world/crate.js`) | 2 |
 | 12 | 54 | `tan_12_spinnaker` | The Spinnaker's bar | 2 |
 | 7 | 51.8 | `tan_7_ballpit2` | In the ball pit, 0.6 m from its first one (the old lady's other one, the user, 2026-12-14) | 1 |
@@ -174,7 +174,7 @@ user, 2026-11-28, built 2026-11-29: the lamp over the midships trunk's door on d
 | `cp_bridge` | 10 | 43 | The crew door by the bridge (the finale's retry) | 10 |
 | `cp_gym` | 11 | 82.7 | The crew door between the forward lobby and the gym's windows | 6 |
 | `cp_pool` | 11 | 140.81 | The pool attendant's hut, wholly on the deck's wood (10 px aft, the user, 2026-11-26) | 6 |
-| `cp_garden` | 11 | 192 | The Garden Café's service door, its window run ending short of it | 6 |
+| `cp_garden` | 11 | 193.354 | The Garden Café's service door, its window run ending short of it (192 until 2026-12-14) | 6 |
 | `cp_technical` | 12 | 165 | A mahogany door at Cagney's forward end, the roof ladder's foot | 8 |
 | `cp_balc_9` | 9 (out) | 150 | The balcony cabin, its balcony door only | 7 |
 | `cp_hall_8m`/`cp_balc_8m`, `cp_hall_8a`/`cp_balc_8a`, `cp_hall_9a`/`cp_balc_9a`, `cp_hall_10a`/`cp_balc_10a` | 8, 9, 10 | | The four hallways' cabins with an ajar balcony door, both sides | 7 |
@@ -219,7 +219,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `rdr_laundry` | Deck 4, 112 | Green | `room_laundry` |
 | `rdr_linen` | Deck 9, 115.4 (one cabin door aft of 111.4 since 2026-11-23), the linen room's crew door | Green | The linen room (the shaft) |
 | `rdr_chute` | Deck 9, the linen room's hatch | Green | The chute |
-| `rdr_coldroom` | Deck 11, 185, the Garden Café's cold room | Green | `room_coldroom` |
+| `rdr_coldroom` | Deck 11, 170.5, the Garden Café's cold room | Green | `room_coldroom` |
 | `blk_spa` | Deck 11, 74, the spa's door | A rope, "CLOSED" | Region 9 opens |
 | `rdr_bridge` | Deck 10, 40, the bridge's door | Gold | The bridge |
 | `door_library_aft` | Deck 6, 194 | Shut by `blk_quiet` (a rope, "QUIET PLEASE"); it swings aft, into the stair lobby (2026-11-24) | Bumbot knocks the rope stand into it (`bb_2`): open for good, the stand lying in its doorway |
@@ -878,17 +878,17 @@ lobby doors on 9 and 10 are the gold ones).
 | 155 | `haz_deckchair` | The deck chair at the patch's aft edge, its front legs in the puddle | It stands still (2026-11-19; it slid at her before, with no cause the user could see): sliding into it from forward she goes over it face first and sleds on it (7a): "Bumped"; from aft she slides away from it | A chair |
 | 110-146 | the walk above | Deck 12's side walk covers the pool deck except the gap over 123-128 | | Built |
 
-**The Garden Café 160-194.**
+**The Garden Café 160-194.** (Mirrored 2026-12-14, the user's 11BA: she comes in from the pool, and meets Washie first.)
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
 | 150.3-158.8 (deck 6) | `haz_gallery` | The Photo Gallery's three browsers (§7f 11): the queue's passengers a day earlier, no plates, each from photo to photo of a stretch of their own (`browse`): 151.3-152.6, 154.0-156.0, 156.0-157.4 m (the third since 2026-12-06, off the cat photo's column; slower, 0.21 m/s, in step with the second; `apart`: never at the 156.0 photo together) | Bodies that hold her back; hop at a gap | `gallery_*` |
-| 168.4-180.9 | `haz_queue` | **The buffet with its stalls** (made over 2026-12-14, §7f's 34; `src/world/buffet.js`): six passengers with trays, out from behind the aft lattice screen (180.9), forward at 0.7 m/s along the stalls (salad 177.8, pasta 175.9, bakery 174.0, desserts 172.1, juices 170.3), in behind the forward one (168.4) | At each stall six times in ten: their back to us for 2 to 4.5 s, reaching, out of her lane; walking they hold her back, no hit: hop them one by one. A load, her cry or her dash: they turn aside; a tangerine turns the one it reaches | `queue_a` to `_f` with their `reach` |
-| 162.0, 164.6 | `amb_diner_man`, `amb_diner_lady` | Two diners at the forward tables: a big man and his heap, a thin elderly lady and one lettuce leaf | Loops, in the background (2026-12-14) | `assets/ship/cafe/diners.png` |
-| 176 | `tan_11_fruit` | The fruit counter | | |
-| 185 | `rdr_coldroom` + `room_coldroom` | The cold room (green): frost, shelves, `item_canister` (the ice cream mix, a heavy tray: no jumps at all; on the shelf only once the kid is fed, 2026-12-02) | `room`; E at the canister | Drawn by hand |
-| 192 | `cp_garden` | The service door | Checkpoint | |
-| 193.2 | `npc_washie` | **Washie** (§7g, 2026-12-14; `src/world/washie.js`), his sanitizer's stand beside him; the glass door aft of him (194) swings into the lobby | Sings; the first meeting with free hands, 4.4 s; then never holds her: the duet by standing beside him or E; a tangerine washed and back; louder at her dash | `assets/ship/cafe/washie.png`, her `wash-hands`, `washie-wiggle` |
+| 173.1-185.6 | `haz_queue` | **The buffet with its stalls** (made over 2026-12-14, §7f's 34; `src/world/buffet.js`): six passengers with trays, out from behind the forward lattice screen (173.1), aft at 0.7 m/s along the stalls (salad 176.2, pasta 178.1, bakery 180.0, desserts 181.9, juices 183.7), in behind the aft one (185.6) | At each stall six times in ten: their back to us for 2 to 4.5 s, reaching, out of her lane; walking they hold her back, no hit: hop them one by one. A load, her cry or her dash: they turn aside; a tangerine turns the one it reaches | `queue_a` to `_f` with their `reach` |
+| 191.7, 189.2 | `amb_diner_man`, `amb_diner_lady` | Two diners at the aft tables: a big man and his heap, a thin elderly lady and one lettuce leaf | Loops, in the background (2026-12-14) | `assets/ship/cafe/diners.png` |
+| 166.8 | `tan_11_fruit` | The fruit bowl on the second table | | |
+| 170.5 | `rdr_coldroom` + `room_coldroom` | The cold room (green): frost, shelves, `item_canister` (the ice cream mix, a heavy tray: no jumps at all; on the shelf only once the kid is fed, 2026-12-02) | `room`; E at the canister | Drawn by hand |
+| 193.4 | `cp_garden` | The service door | Checkpoint | |
+| 161.8 | `npc_washie` | **Washie** (§7g, 2026-12-14; `src/world/washie.js`), his sanitizer's stand beside him; the door forward of him (160) swings out onto the pool deck, the glass door at 194 into the lobby | Sings; the first meeting with free hands, 4.4 s; then never holds her: the duet by standing beside him or E; a tangerine washed and back; louder at her dash | `assets/ship/cafe/washie.png`, her `wash-hands`, `washie-wiggle` |
 
 **The aft lobby 194-202.** `blk_fans` on the flights 10-11 and 11-12.
 

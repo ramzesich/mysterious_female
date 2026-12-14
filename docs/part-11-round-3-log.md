@@ -3696,7 +3696,24 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   2.6 s: it was 92 and 1.4; the first meeting 4.4 s in all). His wiggle alone at her dash keeps its quick pace. Found meanwhile and mended: the ♪ was missing from the popups' lettering
   (drawn, `DRAWN` in `tools/build_popups.py`); she does not hum his song while he sings beside her. `washie-door.png`, `washie-slower.gif`, `washie-hum.png`.
 - **"Approved" (2026-12-14): the buffet and Washie are DONE.**
-- **NEXT: deck 11's (4), the Sports Bar's waitress (row 67, 203.5 to 208.5 m),** on the user's go-ahead; then (5) the reader (71), (6) the cucumber slices (70), (7) the lamp L8. Next choice **11AX**. Offered,
+- **The room mirrored (the user, 2026-12-14, 11BA; "Great, let's do it", then "Otherwise, approved", "Approved what we've done so far, but we're not finished with the cafe just
+  yet").** The user: "What looks weird to me is that we wash our hands on our exit from the dining area. His position is correct as to how it really was, because most of the people
+  were entering from the elevators' side. Let's analyze and see what side we are most likely to enter from for the first time." **Found:** from the pool. After near-catch 5 she stands in
+  the dry tank facing aft, at 129.3 m, the hatch 0.8 m behind her; one jump and she is out, the café's door 27 m ahead. From the lifts first only by the hatch and then 65 m aft along deck 10, or
+  by the aft lift from another deck (its deck 11 landing is lit once she has been there). My three (11AX the wash only when she comes from aft, 11AY he alone moved, 11AZ the forward door shut)
+  gave way to the user's: "What if we take this section between the door from the outside (near the mojito bar) and the staircase with the elevators, and mirror it? ... This way he would
+  meet us inside after the entrance from the mojito bar direction."
+  - **Mirrored about 177 m** (x to 17952 - x): the tables, the cold room's door (170.5 m), the ice cream counter, the trays (x 8860), the stalls (the first's middle 8939: salad, pasta, bakery, desserts,
+    juices), the screens (8787, 9389), the wall (8744 to 9366), the painting, the two diners; the six walk aft (`way: 1`, `Buffet` by it). Pictures turned, the signs, plates and doors not.
+  - **Not mirrored:** Washie and his stand (x 8249, the same sides: she stops forward of him as she comes in, the approved scene unchanged); the checkpoint's door (193.354 m, where he stood: by the
+    pool's door it would be 20 m from the pool's lamp, and a fright in the Great Outdoors would cost 30 m more and the buffet again); the fruit bowl with its juice, as approved.
+  - The aft windows five panes, not six (the checkpoint's door); the big man's table 14 px and the lady's 8 px forward of the exact mirror (191.708, 189.233 m).
+  - **The door from the pool deck swings out onto the deck** (`DOOR_PASSAGES` 160: -1): inward its leaf would have covered the two of them. The duet's E from 56 px forward of him to 22 aft, clear of that door's.
+  - Walked with real keys: in from the bar, from the lifts, the canister from the cold room aft through the line, a cone from the lifts to the pool deck. No art, no generations.
+    `caf-mirror.png`, `caf-mirror-view.png`, `caf-mirror-built.png`, `caf-mirror-play.gif`. `?at=washie11` (156.8 m, by the bar), `?at=cafe11` (168.8 m).
+- **THE CAFÉ IS STILL OPEN (the user): two more eaters,** in the chairs the user circled: the aft chair of the table at 164.2 m (facing forward) and the forward chair of the one at 166.8 m (facing aft), back
+  to back. Who they are is being asked. Nothing generated. Choices are used up to **11BA; the next is 11BB**.
+- **AFTER THE CAFÉ: deck 11's (4), the Sports Bar's waitress (row 67, 203.5 to 208.5 m),** on the user's go-ahead; then (5) the reader (71), (6) the cucumber slices (70), (7) the lamp L8. Offered,
   unanswered: the dining area near the pool (the user's other two photos) and where it would be; his quick pace at her dash.
 
 ## Deck 10 (the Refinement session)

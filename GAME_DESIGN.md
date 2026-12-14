@@ -687,7 +687,8 @@ every person, hazard and thing in them is placed in `docs/population.md`.
 - **Passengers and machinery are the obstacles.** No crew member hunts or scares her: the security
   officer is her comic rival, a cat-hunter whose blunders open the ship; crew at work may stand in
   her way as the passengers do (the cleaner, the paper rounds' stewards, above).
-- **"Washie, washie, happy, happy!"** (built 2026-12-14): the crewman with the sanitizer at the Garden Café's aft door, the
+- **"Washie, washie, happy, happy!"** (built 2026-12-14): the crewman with the sanitizer at the Garden Café's door from the pool deck (at its
+  aft door, his real place, until the room was mirrored the same day, so that she meets him coming in), the
   user's and the player's own joke: their first meeting, the duet, a tangerine washed, his song over her idles after. No
   obstacle: `src/world/washie.js`, `docs/plan-the-rest.md` §7g.
 - **Secrets** exist: §6.1.11.
@@ -1182,7 +1183,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   walk). He eats (his own clip with the cone, from a step away, she free at once), and from then on **he squirts the
   gulls** on the pool deck for her (they wheel in the sky over deck 12, and dive past its band). **The machine
   runs empty** after that cone; **her husband's bubble shows the canister**: the mix is in the Garden
-  Café's cold room (a green crew door at 185 m); the canister is a heavy tray (no jumps at all),
+  Café's cold room (a green crew door at 170.5 m); the canister is a heavy tray (no jumps at all),
   carried back past the buffet queue; E at the machine refills it, and **it never runs out again**:
   he keeps it. **A perfect cone for him:** she sits down with him and they eat looking at the wake (its photo slot,
   the two of them at La Cucina's window table, hangs on La Cucina's wall on deck 5 from the start: "The picture always
@@ -1198,7 +1199,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   runs, its tray brims over, and a puddle lies on the floor's face; she slides with her momentum into the pool, fine,
   or into **the deck chair** standing at its aft end: a scare, gag 7a, face first onto it, it folds flat and she
   sleds on it); the kid; **the buffet queue** in the Garden Café (six passengers with
-  trays along its five stalls since 2026-12-14, aft to forward, each stopping at stalls with their back to us, out of her way; walking they are a
+  trays along its five stalls since 2026-12-14, forward to aft, each stopping at stalls with their back to us, out of her way; walking they are a
   moving block to hop or to wait out); gulls
   over the Great Outdoors and the pool's open gap (they dive at food); the Sports
   Bar's crowd spilling onto the aft stairs (a block).

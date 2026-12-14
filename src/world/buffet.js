@@ -1,8 +1,9 @@
 // The Garden Café's buffet on deck 11 (the user, 2026-12-14; part 11's row 34, docs/part-11-round-3-log.md: "Put various food stalls there, by the walls,
 // and they would turn with their backs to the screen in order to inspect the stalls, pick up food dishes for their trays. This is to be implemented
 // randomly, out of sync between them"; "One way, from the stalls to some place where they are dispersed to the sitting tables"). Its six passengers
-// (`haz_queue`, tools/population.py `BUFFET`) come out from behind the aft lattice screen one by one, each with their tray, walk forward along the five
-// stalls at 0.7 m/s and go in behind the forward screen, to the tables; a while later each is at the aft one again. At each stall each of them, six times in
+// (`haz_queue`, tools/population.py `BUFFET`) come out from behind the forward lattice screen one by one, each with their tray, walk aft along the five
+// stalls at 0.7 m/s and go in behind the aft screen, to the tables; a while later each is at the forward one again (aft to forward until the room was
+// mirrored, the user, 2026-12-14, 11BA: she comes in from the pool, as they now go). At each stall each of them, six times in
 // ten, turns their back to us for 2 to 4.5 s and reaches at it, then walks on: every draw their own. **At a stall they are out of her lane**, washed as the
 // props, and she passes in front of them; **walking they hold her back**, the one line on board that only holds (the user), and she hops them one by one.
 // Nobody walks through anybody: a walker passes in front of whoever stands at a stall and never stops at one that is taken; someone leaves a stall only
@@ -18,13 +19,15 @@ export class Buffet extends Queue {
     constructor(world, def) {
         super(world, def);
         const D = this.scene.DEPTH;
-        // The stalls by the way they walk, aft to forward; where a walker at a screen's middle is out of sight.
-        this.stalls = [...def.buffet].sort((a, b) => b - a);
+        // Which way they walk (1: aft), the screens they come out from and go in behind, the stalls in that order.
+        const way = this.way = def.way;
+        [this.from, this.to] = way > 0 ? [def.x0, def.x1] : [def.x1, def.x0];
+        this.stalls = [...def.buffet].sort((a, b) => (a - b) * way);
         this.walkAt = D.props + 0.04;               // (under the screens, which stand at + 0.045, and under a tangerine on the floor)
         this.stallAt = D.props + 0.03;
-        // At first as if they had been at it a while: two at stalls, two on their way, two behind the aft screen.
+        // At first as if they had been at it a while: two at stalls, two on their way, two behind the first screen.
         this.people.forEach((p, i) => {
-            p.dir = -1;
+            p.dir = way;
             this.plan(p);
             if (i === 1 || i === 4) this.hide(p, 600 + i * 900);
             else if (i === 0 || i === 2) {
@@ -35,7 +38,7 @@ export class Buffet extends Queue {
             } else {
                 p.x = i === 3 ? (this.stalls[0] + this.stalls[1]) / 2 : (this.stalls[2] + this.stalls[3]) / 2;
                 p.at = 'walk';
-                p.stops = p.stops.filter(k => this.stalls[k] < p.x);
+                p.stops = p.stops.filter(k => (this.stalls[k] - p.x) * way > 0);
             }
             world.people.place(p);
         });
@@ -46,9 +49,9 @@ export class Buffet extends Queue {
         p.stops = this.stalls.map((_, k) => k).filter(() => Math.random() < C.stops);
     }
 
-    // Behind the aft screen, out of sight, for `ms`.
+    // Behind the screen they come out from, out of sight, for `ms`.
     hide(p, ms) {
-        Object.assign(p, { at: 'behind', x: this.def.x1, left: ms });
+        Object.assign(p, { at: 'behind', x: this.from, left: ms });
     }
 
     stand(p, k, ms) {
@@ -66,7 +69,7 @@ export class Buffet extends Queue {
     }
 
     update(dt, time) {
-        const s = this.scene, her = s.player, d = this.def, P = this.world.people;
+        const s = this.scene, her = s.player, d = this.def, P = this.world.people, way = this.way;
         if (!near(s, d, 1300)) return;
         const ms = dt * 1000, here = s.route === 'inside' && s.mode === 'play' && Math.abs(her.y - d.y) < 100, level = here && Math.abs(her.y - d.y) < 60;
         // For a load of hers, at her cry or through a dash they turn aside and the walkers all stand still meanwhile, as they did (the user, 2026-11-19).
@@ -83,7 +86,7 @@ export class Buffet extends Queue {
             if (p.at === 'behind') {
                 p.left -= ms;
                 // (Out only with room ahead, and not into her standing right at the screen's edge.)
-                if (p.left <= 0 && !still && clear(d.x1 - C.apart / 2, C.apart) && !(level && Math.abs(her.x - (d.x1 - 46)) < 22)) {
+                if (p.left <= 0 && !still && clear(this.from + way * C.apart / 2, C.apart) && !(level && Math.abs(her.x - (this.from + way * 46)) < 22)) {
                     p.at = 'walk';
                     this.plan(p);
                     walkers.push(p);
@@ -95,17 +98,17 @@ export class Buffet extends Queue {
                     walkers.push(p);
                 }
             } else if (!still) {
-                p.x -= d.v * 48 * dt;
+                p.x += way * d.v * 48 * dt;
                 walking = true;
                 const k = p.stops[0];
-                if (k !== undefined && p.x <= this.stalls[k]) {
+                if (k !== undefined && (p.x - this.stalls[k]) * way >= 0) {
                     p.stops.shift();
                     if (!this.people.some(q => q !== p && q.at === 'stall' && q.stall === k)) {
                         p.x = this.stalls[k];
                         this.stand(p, k, Phaser.Math.Between(...C.stand));
                     }
                 }
-                if (p.x <= d.x0) this.hide(p, Phaser.Math.Between(...C.behind));
+                if ((p.x - this.to) * way >= 0) this.hide(p, Phaser.Math.Between(...C.behind));
             }
             p.aside = yieldsAt(p);
             p.sprite.setAlpha(p.at === 'behind' ? 0 : 1).setDepth(p.at === 'stall' || p.aside ? this.stallAt : this.walkAt);
@@ -117,7 +120,7 @@ export class Buffet extends Queue {
                 p.sprite.anims.stop();
                 p.sprite.setFrame(p.meta.stand);
             }
-            p.moving = walking ? -d.v * 48 : 0;
+            p.moving = walking ? way * d.v * 48 : 0;
             P.place(p);
             // (Their back's pictures are never mirrored: the hand that reaches is the one the picture has.)
             if (p.at === 'stall' || p.aside) p.sprite.setFlipX(false);
@@ -164,7 +167,7 @@ export class Diner {
         this.first = def.who === 'lady' ? m.cols : 0;
         this.round = this.steps.reduce((sum, [, ms]) => sum + ms, 0);
         // (Their table's middle is their cell's, the floor on its row 72.)
-        this.img = s.add.image(def.x, def.y + 8, 'cafe-diners', this.first).setOrigin(0.5, 1).setDepth(s.DEPTH.decor + 0.18);
+        this.img = s.add.image(def.x, def.y + 8, 'cafe-diners', this.first).setOrigin(0.5, 1).setFlipX(!!def.flip).setDepth(s.DEPTH.decor + 0.18);
         world.add([this.img]);
     }
 

@@ -15,7 +15,7 @@ import random
 import struct
 import zlib
 from pathlib import Path
-from population import BUFFET, PEOPLE, LIBRARY
+from population import BUFFET, DINERS, PEOPLE, LIBRARY
 from wash_levels import frame as wash_frame, table as wash_table
 
 # Where the theatre's audience sit, per deck (m): their pictures have their own seats, so none is set there.
@@ -154,7 +154,7 @@ ALL_POOLS = [(11, a, b) for a, b in POOLS] + [(12, 58.6, 62.4)]
 # or the Sports Bar's dartboard). Deck 12's all; deck 11's to the pool deck, the Garden Café and the
 # Great Outdoors (the user chose these; the other ways out to open decks keep their white end walls).
 DOOR_PASSAGES = {12: {44: 1, 57.5: -1, 67: 1, 110: 1, 164: 1, 214: -1},
-                 11: {110: 1, 160: 1, 210: 1}}
+                 11: {110: 1, 160: -1, 210: 1}}      # (160: away from Washie, who stands just inside, 2026-12-14)
 
 
 def deck_parts(deck):
@@ -171,7 +171,7 @@ def deck_parts(deck):
 OWN_DOORS = {(10, BRIDGE_WALL_M), (11, SPA_WALL_M)}
 # A door that swings its own way. The Library's aft door, into the stair lobby: Bumbot knocks the rope stand into it
 # from the Library's side and it swings away from the knock (near-catch 2 remade, 2026-11-24).
-# (And the Garden Café's into the aft lobby, away from Washie, who stands by it: the user, 2026-12-14.)
+# (And the Garden Café's into the aft lobby: the user, 2026-12-14, when Washie stood by it.)
 OWN_SWING = {(6, 194): 1, (11, 194): 1}
 
 
@@ -1212,9 +1212,9 @@ def build_objects():
     # (`fan10`: deck 10's aft lobby, at the foot of the stairs the fan with his beer sits on; 10BH, 2026-12-14.)
     add(point("fan10", "place", exact_x(194.6), floor_y(10), [prop("route", "inside")]))
     add(point("sofa10", "place", exact_x(105.5), floor_y(10), [prop("route", "inside")]))
-    # (`cafe11`: just inside the Garden Café's forward doorway, the two diners, then the buffet ahead of her; `washie11`: 4.7 m forward of Washie.)
-    add(point("cafe11", "place", exact_x(160.6), floor_y(11), [prop("route", "inside")]))
-    add(point("washie11", "place", exact_x(188.5), floor_y(11), [prop("route", "inside")]))
+    # (`cafe11`: the Garden Café past its first two tables, the buffet ahead of her; `washie11`: by the mojito bar, 5 m forward of Washie.)
+    add(point("cafe11", "place", exact_x(168.8), floor_y(11), [prop("route", "inside")]))
+    add(point("washie11", "place", exact_x(156.8), floor_y(11), [prop("route", "inside")]))
     # (`carpenter11`: deck 11's midship lobby, just aft of the lift, 2 m aft of the stairs' foot: the carpenter on them in the picture.)
     add(point("carpenter11", "place", exact_x(109.0), floor_y(11), [prop("route", "inside")]))
     # (`towels10`: deck 10's aft end, between the standing cart at 237.7 m and the last cabin's door: the linen cart at 241.05 m,
@@ -2084,40 +2084,41 @@ def build_objects():
     # chairs, a painting between the windows, the Ice Cream Bar, window seats at round white tables
     # in beige armchairs, a fish on one of the tables.
     decor("cafe-doorway", "doorway", exact_x(160), exact_x(160), deck=11, text="Garden Café")
-    # (The last run ends short of the checkpoint's crew door at 192 m, five panes: plan-the-rest §7e.)
-    # (Six panes forward, then none along the stalls since 2026-12-14: the serving wall stands there, `cafewall` below.)
-    for a, b in ((160.8, 168.883), (184.2, 191.0)):
+    # (The last run ends short of the checkpoint's crew door at 193.4 m: plan-the-rest §7e.)
+    # (Five panes at each end, none along the stalls since 2026-12-14: the serving wall stands there, `cafewall` below.)
+    for a, b in ((163.0, 169.8), (185.117, 191.85)):
         add(area(f"cafe-windows-{a}", "decor", exact_x(a), floor_y(11) - 104, exact_x(b) - exact_x(a), 56,
                  [prop("kind", "bridgewindows")]))
-    at11(171.5, "painting-abstract", 66)
+    at11(182.5, "painting-abstract", 66)
     # **The buffet with its stalls** (the user, 2026-12-14, from a mock-up of the whole room, 11AN; part 11's row 34; after their photo of the room inside;
     # tools/build_cafe.py): along a wall of grey-green tiles with a lit strip under its ceiling, five stalls under hanging green signs, the trays' stand
-    # aft of them and an oak and lattice-glass screen at each end. The six come out from behind the aft one with their trays, go forward along the stalls
-    # and in behind the forward one, to the tables: population `BUFFET`, src/world/buffet.js (the screens are drawn by the ship scene, over them).
+    # forward of them and an oak and lattice-glass screen at each end. The six come out from behind the forward one with their trays, go aft along the stalls
+    # and in behind the aft one (the whole room mirrored the same day, the user's 11BA, so that she comes in by Washie and the trays), to the tables: population `BUFFET`, src/world/buffet.js (the screens are drawn by the ship scene, over them).
     stalls = [(BUFFET["first"] + i * BUFFET["pitch"], name) for i, name in enumerate(BUFFET["stalls"])]
-    decor("cafe-wall", "cafewall", 8586, 9208, deck=11, screens=",".join(str(x) for x in BUFFET["screens"]),
+    decor("cafe-wall", "cafewall", *BUFFET["wall"], deck=11, screens=",".join(str(x) for x in BUFFET["screens"]),
           screen=wash_frame("cafe-screen-bg", 11, 170), signs="|".join(f"{x}:{BUFFET['stalls'][n]}" for x, n in stalls))
     for x, name in stalls:
-        put(11, 0, f"cafe-stall-{name}-bg", x=x)
-    put(11, 0, "cafe-trays-bg", x=BUFFET["trays"])
+        put(11, 0, f"cafe-stall-{name}-bg", x=x, flip=True)
+    put(11, 0, "cafe-trays-bg", x=BUFFET["trays"], flip=True)
     # Its tables and chairs in profile (the user: "the chairs and the tables have to be in profile", "Put the same tables and chairs also in the aft part"),
     # the aft two in place of the round patio sets. The big man's chair 3 px forward, as he sits in it (the two diners: population `DINERS`); their tables'
     # coffee cups gave way to their plates.
     cafe_chair = dict(gap=26)
-    put(11, 0, "cafe-chair-side-bg", x=exact_x(162.0) - 29)
-    around(11, 162.0, "cafe-table-side-bg", "cafe-chair-side-bg", sides=(False, True), **cafe_chair)
-    around(11, 164.6, "cafe-table-side-bg", "cafe-chair-side-bg", **cafe_chair)
-    around(11, 166.75, "cafe-table-side-bg", "cafe-chair-side-bg", sides=(False, True), **cafe_chair)
-    put(11, 166.75, "fish-lemon-bg", height("cafe-table-side-bg"))
+    man, lady = (DINERS[k][1] for k in ("amb_diner_man", "amb_diner_lady"))
+    put(11, 0, "cafe-chair-side-bg", x=exact_x(man) + 29, flip=True)
+    around(11, man, "cafe-table-side-bg", "cafe-chair-side-bg", sides=(True, False), **cafe_chair)
+    around(11, lady, "cafe-table-side-bg", "cafe-chair-side-bg", **cafe_chair)
+    around(11, 187.25, "cafe-table-side-bg", "cafe-chair-side-bg", sides=(True, False), **cafe_chair)
+    put(11, 187.25, "fish-lemon-bg", height("cafe-table-side-bg"), flip=True)
     # (30 px forward of where it stood, the cold room's door aft of it, both between the windows: the user, 2026-11-24.)
-    at11(182.375, "ice-cream-counter")
-    at11(182.375, "ice-cream-sign", 56)
+    at11(171.625, "ice-cream-counter", flip=True)
+    at11(171.625, "ice-cream-sign", 56, flip=True)
     # (The last a metre forward, out of the checkpoint's door: plan-the-rest §7e.)
-    for m in (187.2, 189.8):
+    for m in (164.2, 166.8):
         around(11, m, "cafe-table-side-bg", "cafe-chair-side-bg", **cafe_chair)
         # (At 187.2 its juice to the table's forward end: the green fruit bowl with two tangerines beside it, population
         # `SEATS`; plan-the-rest §7d, the user, 2026-11-25.)
-        put(11, m, "orange-juice-bg", height("cafe-table-side-bg"), x=exact_x(m) - (12 if m == 187.2 else 0))
+        put(11, m, "orange-juice-bg", height("cafe-table-side-bg"), x=exact_x(m) - (12 if m == 166.8 else 0))
     decor("downlights-11-cafe", "downlights", x_of(160), x_of(194), deck=11)
     decor("downlights-11-gym", "downlights", x_of(82), x_of(102), deck=11)
     # The Sports Bar, inside by the aft lobby: the back bar and its counter, stools, a TV, darts.

@@ -6811,7 +6811,7 @@ def scenario_region6__buffet(b):
     S, K, D11 = "window.__ship", mover("haz_queue"), floor_y(11)
     b.open("?reset&play&at=cafe11&tangerines=infinite", start=None)
     wait(0.8)
-    b.teleport(exact_x(186), D11)
+    b.teleport(exact_x(171), D11)
     st = lambda: b.eval(f"{K}.state()")
     x0, x1 = b.eval(f"[{K}.def.x0, {K}.def.x1]")
     log = []
@@ -6824,8 +6824,8 @@ def scenario_region6__buffet(b):
     share = [sum(f[i]["at"] == "stall" for f in log) / len(log) for i in range(6)]
     ok &= check(all(v > 0.05 for v in share), "each of them stops at stalls", [round(v, 2) for v in share])
     ok &= check(all(any(f[i]["reaching"] for f in log) for i in range(6)), "and reaches at them")
-    ok &= check(all(any(f[i]["at"] == "behind" for f in log) and any(f[i]["x"] < x0 + 60 for f in log) for i in range(6)), "and goes the whole way round")
-    ok &= check(all(a[i]["x"] >= c[i]["x"] or a[i]["x"] < x0 + 4 for a, c in zip(log, log[1:]) for i in range(6)), "always forward, gone only behind the screen")
+    ok &= check(all(any(f[i]["at"] == "behind" for f in log) and any(f[i]["x"] > x1 - 60 for f in log) for i in range(6)), "and goes the whole way round")
+    ok &= check(all(a[i]["x"] <= c[i]["x"] or a[i]["x"] > x1 - 4 for a, c in zip(log, log[1:]) for i in range(6)), "always aft, gone only behind the screen")
     ok &= check(all(p["shown"] or p["x"] in (x0, x1) for f in log for p in f), "out of sight only at a screen's middle")
 
     def someone(how, lo=0, hi=1e9):
@@ -6839,13 +6839,13 @@ def scenario_region6__buffet(b):
         return None
 
     # Run into, a walker holds her at his side, no hit.
-    p = someone(lambda p: p["blocking"], x0 + 220, x1 - 60)
+    p = someone(lambda p: p["blocking"], x0 + 60, x1 - 220)
     b.eval(f"{K}.people.forEach(p => {{ p.stops = []; }}); 1")          # (no stop at a stall meanwhile)
-    b.teleport(p["x"] - 60, D11)
-    b.hold("right", 1.0)
+    b.teleport(p["x"] + 60, D11)
+    b.hold("left", 1.0)
     # (By whoever is ahead of her: another may have come between meanwhile.)
     s, line = b.state(), [q["x"] for q in st() if q["blocking"]]
-    ok &= check(s["mode"] == "play" and any(10 < x - s["x"] < 26 for x in line), "walking, they hold her back: no hit", (s["x"], line))
+    ok &= check(s["mode"] == "play" and any(10 < s["x"] - x < 26 for x in line), "walking, they hold her back: no hit", (s["x"], line))
     b.shot("region6-buffet")
     # At a stall they are passed in front of.
     p = someone(lambda p: p["at"] == "stall", x0 + 150)
@@ -6856,15 +6856,15 @@ def scenario_region6__buffet(b):
     # With the cone: the walkers she comes to turn aside and she walks through the line.
     b.open("?reset&play&at=cafe11&tangerines=infinite&did=kid_fed", start=None)
     wait(0.8)
-    b.teleport(exact_x(181.6), D11)
+    b.teleport(exact_x(172.4), D11)
     b.eval(f"{S}.world.carryBox.take('canister'); 1")
     asides, end, t0 = set(), now() + 30, now()
-    b.key("left", True)
-    while now() < end and b.state()["x"] > x0 - 60:
+    b.key("right", True)
+    while now() < end and b.state()["x"] < x1 + 60:
         wait(0.05)
         asides |= {p["id"] for p in st() if p["aside"]}
-    b.key("left", False)
-    ok &= check(b.state()["x"] <= x0 - 60 and carrying(b) == "canister" and len(asides) >= 1, "with the canister they turn aside and let her by", (round(now() - t0, 1), asides))
+    b.key("right", False)
+    ok &= check(b.state()["x"] >= x1 + 60 and carrying(b) == "canister" and len(asides) >= 1, "with the canister they turn aside and let her by", (round(now() - t0, 1), asides))
     b.eval(f"{S}.world.carryBox.drop(); 1")
     # A tangerine turns the one it reaches; she passes meanwhile.
     b.eval(f"{S}.progress.learn('throw'); 1")
@@ -6875,7 +6875,7 @@ def scenario_region6__buffet(b):
     b.tap("f")
     ok &= check(wait_js(b, f"{K}.people.some(p => {S}.time.now < (p.turnedUntil ?? 0))", 2), "a tangerine turns the one it reaches")
     # The diners.
-    b.teleport(exact_x(161), D11)
+    b.teleport(exact_x(190.5), D11)
     got = {k: set() for k in ("amb_diner_man", "amb_diner_lady")}
     for _ in range(80):
         wait(0.05)
@@ -6886,25 +6886,31 @@ def scenario_region6__buffet(b):
 
 
 def scenario_region6__washie(b):
-    """Washie by deck 11's aft lifts (plan-the-rest §7g, the user, 2026-12-14; src/world/washie.js): the first meeting with free hands, from forward, from the
-    lifts, over him in a jump; not with a load nor as she blinks after a respawn; never again held; the duet by stopping and by E, ended by a key; the glass
+    """Washie by the Garden Café's forward door (plan-the-rest §7g, the user, 2026-12-14; src/world/washie.js): the first meeting with free hands, in from the
+    pool deck, from aft, over him in a jump; not with a load nor as she blinks after a respawn; never again held; the duet by stopping and by E, ended by a key; the glass
     door's E is the door's; her dash sung louder; a tangerine washed and back, the count the same; his song over her idles, only after."""
     S, W, K, D11 = "window.__ship", "window.__ship.world", mover("npc_washie"), floor_y(11)
     st = lambda: b.eval(f"{K}.now()")
     flag = lambda: b.eval(f"{W}.progress.has('washie')")
     ALL = "Washie, washie, happy, happy!"
-    he = 9752
+    b.open("?reset&play&at=washie11", start=None)
+    he, door = b.eval(f"[{K}.def.x, {S}.bulkheads.find(k => k.id === 'deck-door-11-160').x]")
+    M = he / 48 - 10                                        # (his place, m; 161.8)
 
-    def fresh(more="", m=188.5):
+    def in_by(key="right"):
+        """Holding the way, E at the door as she comes to it."""
+        if abs(b.state()["x"] - door) < 24 and not b.eval(f"{S}.bulkheads.find(k => k.id === 'deck-door-11-160').open"): b.tap("e")
+
+    def fresh(more="", m=None):
         b.open("?reset&play&at=washie11&tangerines=infinite" + more, start=None)
         wait(0.8)
-        if m != 188.5:
+        if m is not None:
             b.teleport(exact_x(m), D11)
             wait(0.3)
 
     # His lines as she comes, then the meeting: her held spot, how long, the whole line twice.
     # (From out of his song's reach.)
-    fresh(m=185.5)
+    fresh(m=154.5)
     b.eval(f"{S}.idleAt = 1e12; 1")
     ok = check(st()["state"] == "sing" and not flag(), "he sings alone", st())
     b.key("right", True)
@@ -6912,6 +6918,7 @@ def scenario_region6__washie(b):
     end = now() + 8
     while now() < end:
         wait(1 / 60)
+        in_by()
         q, mode = st(), b.eval(f"{S}.mode")
         if q["says"] and q["says"] not in said: said.append(q["says"])
         if mode == "scripted" and t0 is None: t0, x = now(), b.state()["x"]
@@ -6924,7 +6931,7 @@ def scenario_region6__washie(b):
     ok &= check(s["x"] > he + 8 and s["mode"] == "play", "and runs on in front of him", s)
     b.key("right", False)
     # His lines go on over and over while she is near, and stop as she goes.
-    b.teleport(he - 150, D11)
+    b.teleport(he + 150, D11)
     turns, was, end = [], None, now() + 8
     while now() < end:
         wait(0.05)
@@ -6932,21 +6939,21 @@ def scenario_region6__washie(b):
         if q and q != was: turns.append(q)
         was = q
     ok &= check(len(turns) >= 6 and turns[:4] in (["Washie, washie!", "Happy, happy!"] * 2, ["Happy, happy!", "Washie, washie!"] * 2), "his two lines, over and over", turns)
-    b.teleport(he - 420, D11)
+    b.teleport(he + 420, D11)
     wait(1.5)
     ok &= check(st()["says"] is None, "and silent once she is gone", st())
-    # The lobby's glass door by her: E opens the door, not the duet.
-    b.teleport(he + 24, D11)
+    # The pool deck's door by her: E opens the door, not the duet.
+    b.teleport(door + 20, D11)
     wait(1.4)
-    ok &= check(st()["state"] == "sing", "standing at the glass door starts no duet", st())
+    ok &= check(st()["state"] == "sing", "standing at the door starts no duet", st())
     b.tap("e")
     wait(0.5)
-    ok &= check(st()["state"] == "sing" and b.eval(f"{S}.bulkheads.find(k => k.id === 'part-door-11-194').open"), "E there opens the door", st())
-    ok &= check(b.eval(f"{S}.bulkheads.find(k => k.id === 'part-door-11-194').swing") == 1, "away from him, into the lobby")
+    ok &= check(st()["state"] == "sing" and b.eval(f"{S}.bulkheads.find(k => k.id === 'deck-door-11-160').open"), "E there opens the door", st())
+    ok &= check(b.eval(f"{S}.bulkheads.find(k => k.id === 'deck-door-11-160').swing") == -1, "away from him, out onto the deck")
     # A second coming does not hold her; stopping by him is the duet again, a key ends it; E too.
-    b.teleport(exact_x(188.5), D11)
+    b.teleport(he + 150, D11)
     wait(0.5)
-    s = hold_until(b, "right", lambda q: q["x"] > he - 40 or q["mode"] != "play", timeout=4)
+    s = hold_until(b, "left", lambda q: q["x"] < he + 12 or q["mode"] != "play", timeout=4)
     ok &= check(s["mode"] == "play", "the second time he does not hold her", s)
     ok &= check(wait_js(b, f"{K}.now().state === 'duet'", 2.5), "she stops beside him: the duet again", st())
     wait(0.4)
@@ -6960,8 +6967,8 @@ def scenario_region6__washie(b):
     b.wait_for(f"{S}.mode === 'play'", timeout=5)
     # A tangerine thrown to him, washed and back: one fewer, then the same again.
     b.eval(f"{S}.progress.learn('throw'); {S}.idleAt = 1e12; 1")
-    b.teleport(he - 110, D11)
-    b.eval(f"{S}.player.setFlipX(false); 1")
+    b.teleport(he + 110, D11)
+    b.eval(f"{S}.player.setFlipX(true); 1")
     wait(0.5)
     n = b.eval(f"{S}.save.tangerines")
     b.tap("f")
@@ -6971,46 +6978,44 @@ def scenario_region6__washie(b):
     ok &= check(wait_js(b, f"{S}.save.tangerines === {n + 1}", 4) and wait_js(b, f"{K}.now().state === 'sing'", 2), "and tosses it back (here they never run out: one more)", (n, b.eval(f"{S}.save.tangerines")))
     # Her dash by him: he sings it louder.
     b.eval(f"{S}.progress.learn('dash'); {S}.save.verbs.includes('dash') || {S}.save.verbs.push('dash'); 1")
-    b.teleport(he - 130, D11)
+    b.teleport(he + 130, D11)
     wait(0.8)
-    b.key("right", True)
+    b.key("left", True)
     wait(0.2)
     b.tap("d")
     ok &= check(wait_js(b, f"{K}.now().state === 'loud' && {K}.now().says === '{ALL}'", 1) and b.eval(f"{S}.mode") == "play", "her dash: the whole line at once, and nobody held", st())
-    b.key("right", False)
+    b.key("left", False)
 
-    # From the lifts, through the glass door: at his spot all the same, he forward of... she turned to him.
-    fresh(m=196.5)
-    b.eval(f"{S}.bulkheads.filter(k => Math.abs(k.x - {exact_x(194)}) < 30).forEach(k => {S}.openBulkhead?.(k)); 1")
+    # From aft (by the lifts, through the buffet): at his spot all the same, forward of him, she turned to him.
+    fresh(m=M + 5)
     b.key("left", True)
     end = now() + 8
     while now() < end and not st()["state"] == "scene":
-        if b.state()["x"] < he + 60: b.tap("e")
         wait(0.1)
     b.key("left", False)
     at = [b.state()["x"]]
     wait(1.3)
-    ok &= check(st()["state"] == "scene" and abs(b.state()["x"] - (he - 50)) < 2 and not b.eval(f"{S}.player.flipX"), "from the lifts: to the same spot, facing him", (at, b.state()["x"]))
+    ok &= check(st()["state"] == "scene" and abs(b.state()["x"] - (he - 50)) < 2 and not b.eval(f"{S}.player.flipX"), "from aft: to the same spot, facing him", (at, b.state()["x"]))
     b.wait_for(f"{S}.mode === 'play'", timeout=5)
     # Over his line in a jump: taken as she lands.
-    fresh(m=190.3)
-    b.key("right", True)
+    fresh(m=M + 2.87)
+    b.key("left", True)
     wait(0.12)
     b.key("space", True)
     wait(0.3)
     b.key("space", False)
     ok &= check(wait_js(b, f"{K}.now().state === 'scene'", 2), "a jump by him: taken as she lands", (b.state()["x"], st()))
-    b.key("right", False)
+    b.key("left", False)
     b.wait_for(f"{S}.mode === 'play'", timeout=6)
     # With the canister: no scene, no hold, her pace the same.
     fresh()
     b.eval(f"{W}.carryBox.take('canister'); 1")
-    b.teleport(exact_x(189.5), D11)
+    b.teleport(he + 170, D11)
     wait(0.4)
     t0 = now()
-    s = hold_until(b, "right", lambda q: q["x"] > he + 16, timeout=6)
+    s = hold_until(b, "left", lambda q: q["x"] < he - 16, timeout=6)
     ok &= check(s["mode"] == "play" and not flag() and carrying(b) == "canister", "her hands full: no scene", (round(now() - t0, 2), s))
-    # Back at the lamp beside him, blinking: not until the blink is over.
+    # Blinking after a respawn beside him: not until the blink is over.
     fresh()
     b.eval(f"{S}.reachCheckpoint('cp_garden'); {S}.spawnAt({{x: {he - 56}, y: {D11}, route: 'inside'}}); {S}.safeUntil = {S}.time.now + 1500; 1")
     wait(0.8)
@@ -7019,7 +7024,7 @@ def scenario_region6__washie(b):
     b.wait_for(f"{S}.mode === 'play'", timeout=5)
     # His song over her idles: only after him.
     hum = "\u266a washie, washie\u2026"
-    b.teleport(exact_x(184), D11)
+    b.teleport(he + 440, D11)
     wait(0.3)
     heard = b.eval(f"(() => {{ const s = {S}, said = []; const say = s.world.say.bind(s.world); s.world.say = t => said.push(t); const r = Math.random; Math.random = () => 0.1;"
                    f"const one = on => {{ s.idle = null; s.idleAt = 0; s.lastIdle = null; if (!on) s.save.flags = s.save.flags.filter(f => f !== 'washie'); s.standStill(s.time.now + 1e6, 0); s.idle = null; }};"
@@ -9632,7 +9637,7 @@ def scenario_region8(b):
     NOW = "window.__ship.time.now"
     lit = lambda: save_list(b, "activated")
     # Before region 8: the fans are on the aft stairs, the carpenter on the midship flight; no coffee yet.
-    go(b, 11, 192)
+    go(b, 11, 193.354)
     b.hold("right", 0.3)
     ok = check("cp_garden" in lit(), "the Garden Cafe's service door is lit on the way", lit())
     s = climb(b, "stairs-aft-11-12", 0.8)
@@ -9674,7 +9679,7 @@ def scenario_region8(b):
         f"(window.__ship.world.movers.find(m => m.def === window.__ship.world.data.topdeck?.terrace?.gull || (m.def && m.def.x === {g['x']} && m.constructor.name === 'PerchGull')))"))
     wait(3.0)
     s = b.state()
-    ok &= check(s["y"] == D11 and abs(s["x"] - exact_x(192)) < 40, "she comes back at the Garden Cafe's door, a deck down", s)
+    ok &= check(s["y"] == D11 and abs(s["x"] - exact_x(193.354)) < 40, "she comes back at the Garden Cafe's door, a deck down", s)
     b.eval(f"window.__ship.save.tangerines = {pocket}; window.__ship.refreshHud()")
     # Up the aft stairs now, and aft to Los Lobos: the pinata hangs in the way.
     s = climb(b, "stairs-aft-11-12", 3.4)
