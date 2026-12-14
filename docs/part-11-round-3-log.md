@@ -3649,7 +3649,8 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
 - **Built:** `src/world/carpenter.js`, `tools/build_carpenter.py`, `assets/source/people/carpenter-raw/` (its README has the jobs; 51 generations); the block is `panel`
   ("WALL REPAIR") in `tools/ship_layout.py`, until the horn as before. Gone: the painter from the ship (his figure stays in the people's sheet, unused), his bucket, "WET PAINT".
   `?at=carpenter11`, `region6.carpenter`. Pictures: `painter-where.png`, `carp-stills.png`, `carp-step-down.png`, `carp-loop.gif`, `carp-built.png`.
-- **Offered, unanswered:** the sofa's two men one deck below are washed 12%, he is in full colour as approved; a small wooden knock as the panel slips.
+- **Then (the user: "Ok to the open items", approved):** he is washed 12% as the sofa's two men one deck below, the panel and the hole not (washed, the panel was paler than
+  its own wall: he and the panel are cells of their own since); `panelKnock` as the panel ends its drop, once a round, near him. `carp-faded.png`.
 - **NEXT: deck 11's buffet (row 34) with its stalls and Washie.** Next choice **11AM**. Offered, unanswered: deck 12's other sunbather (136.7 m, the man) is of the old
   style too.
 

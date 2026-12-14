@@ -2,8 +2,8 @@
 one step down; assets/source/people/carpenter-raw/, its README has the jobs) to assets/ship/carpenter/carpenter.png + .json and opening.png; played
 by src/world/carpenter.js.
 
-A cell is 80 x 96 px, its top left at (5542, 440) in the world, one for each picture of the round: the man's frame (`man/`, cut off the
-generated ones) over the one panel, drawn here at that moment's place and angle so that its wood never changes. `LOOP`: his clip and
+A cell is 80 x 96 px, its top left at (5542, 440) in the world, one for each picture of the round: the man's frames (`man/`, cut off the
+generated ones), and the one panel, drawn here at each place and angle it takes so that its wood never changes. `LOOP`: his clip and
 its frame, the panel (its top left corner in the cell, clockwise degrees), how long (ms).
     python tools/build_carpenter.py"""
 import json
@@ -59,30 +59,31 @@ def figure(clip, i):
     return m
 
 
-def picture(clip, i, at):
-    p, m = panel(*at), Image.new("RGBA", (CELL, CELL))
+def man(clip, i):
+    m = Image.new("RGBA", (CELL, CELL))
     m.paste(figure(clip, i), DOWN)
-    p.alpha_composite(m)
-    return p
+    return m
 
 
 def main():
     keys, cells, steps = {}, [], []
     for clip, i, at, ms in LOOP:
-        key = (clip, i, at)
-        if key not in keys:
-            keys[key] = len(cells)
-            cells.append(picture(*key))
-        steps.append([keys[key], ms])
+        # (He and the panel each their own cell: he is washed as a figure in the background, the panel keeps the wall's colours.)
+        for key, draw in (((clip, i), man), (at, panel)):
+            if key not in keys:
+                keys[key] = len(cells)
+                cells.append(draw(*key))
+        steps.append([keys[clip, i], keys[at], ms])
     sheet = Image.new("RGBA", (COLS * WIDE, -(-len(cells) // COLS) * CELL))
     for n, c in enumerate(cells):
         assert c.getchannel("A").getbbox()[2] <= WIDE, n
         sheet.paste(c.crop((0, 0, WIDE, CELL)), (n % COLS * WIDE, n // COLS * CELL))
+    knock = max(range(len(LOOP)), key=lambda n: LOOP[n][2][2])          # (the panel at the end of its drop: its knock)
     OUT.mkdir(parents=True, exist_ok=True)
     sheet.save(OUT / "carpenter.png")
     Image.open(SRC / "opening.png").convert("RGB").crop((16, 8, 48, 56)).save(OUT / "opening.png")
-    (OUT / "carpenter.json").write_text(json.dumps({"at": [X0, Y0], "hole": list(HOLE), "steps": steps}) + "\n", encoding="utf8")
-    print(f"{len(cells)} pictures, {len(steps)} steps, {sum(ms for _, ms in steps)} ms: {sheet.size}")
+    (OUT / "carpenter.json").write_text(json.dumps({"at": [X0, Y0], "hole": list(HOLE), "steps": steps, "knock": knock}) + "\n", encoding="utf8")
+    print(f"{len(cells)} pictures, {len(steps)} steps, {sum(s[2] for s in steps)} ms: {sheet.size}")
 
 
 if __name__ == "__main__":

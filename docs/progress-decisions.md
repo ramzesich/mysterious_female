@@ -9659,4 +9659,4 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Lessons:** who blocks a way stands on it, and what he works at must be there to work at (nobody rolls paint on wood panelling); a man on stairs is posed on the flight's own
   steps, one foot higher, or his toes hang over the next; a flat thing that turns in a clip is one picture turned by rule, only the figure taken from the generated frames; a thing that slips
   drops from what still holds it; look at a raised hand for what it could be read as (one finger up); a test's "equal" of two empty readings passes: check that there is something to compare.
-- **Art:** 51 generations. **Tests:** `region6.carpenter` new; `boot region6 region8 region4.sofa golden loads lift` pass; `check_overlaps` its two old lines; the rest not run. Not merged.
+- **Art:** 51 generations. **Tests:** `region6.carpenter` new; `boot region6 region8 region4.sofa golden loads lift` pass; `check_overlaps` its two old lines; the rest not run. Not merged. Then his wash (12%, him alone: a piece of the wall washed toward cream is paler than its wall) and the panel's knock.
