@@ -9,7 +9,8 @@ ROWS = range(12, 16)                                             # the cheeks' r
 for v in ("east", "west", "south", "north", "south-east", "south-west", "north-east", "north-west"):
     out = Image.open(T / "c/Slimmer_1/rotations" / f"{v}.png").convert("RGBA")
     of = Image.open(T / "b/Idle/rotations" / f"{v}.png").convert("RGBA")
-    got = [(x, y) for y in ROWS for x in range(64) if of.getpixel((x, y))[3] and of.getpixel((x, y))[:3] in PINK]
+    got = [(x, y) for y in ROWS for x in range(64) if of.getpixel((x, y))[3] and of.getpixel((x, y))[:3] in PINK
+           and out.getpixel((x, y))[0] > 190]        # (never on the face's own darker edge: the user, "the blush extends outside of his cheeks")
     for q in got:
         out.putpixel(q, of.getpixel(q))
     print(v, got)

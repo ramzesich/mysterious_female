@@ -3671,8 +3671,10 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
 - **Washie** (`assets/source/people/washie-raw/`, 40 generations): the uniform from the user's photo `deck_11_dining_area` (a cream short-sleeved shirt, black trousers,
   a black half-apron). Of 11AR (slim) and 11AS (rounder), the user: 11AS, "a bit slimmer (not slim, but a bit slimmer than on 11AS)"; of 11AT and 11AU: **"11AT, but
   give him back his blush that he has on 11AS"**. In his own colours. `washie-tries.png`, `washie-place.png`, `washie-slimmer.png`, `washie-blush.png`.
-- **NEXT:** his clips and hers for the first meeting, shown as a GIF on his spot; his answer to the dash (to be asked); the two diners' looks; then the build. Next
-  choice **11AV**.
+- His blush from the front two pixels a cheek, off the face's edge (the user: "the blush extends outside of his cheeks"; 11AV kept, not 11AW, one pixel further in).
+- **The first meeting as a GIF, shown, not yet approved** (`washie_scene.py`, every moment of one clock; `washie-scene.gif`, `.png`): he sings facing us; she is stopped
+  50 px from him, 3.15 s; two squirts; she rubs her hands; **both turn to us** for the duet (the plan had her face him), their two lines side by side.
+- **NEXT:** the user's word on it; his answer to the dash (to be asked); the tangerine washed; the two diners' looks; then the build. Next choice **11AX**.
 
 ## Deck 10 (the Refinement session)
 
