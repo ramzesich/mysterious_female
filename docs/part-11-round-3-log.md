@@ -3961,5 +3961,5 @@ the deck below (469 jumps): nobody else. **For every new thing: "near in height"
 
 **The user's findings:** "These two are identical. Let's replace one of them." (the balcony at 178.8 m): of 10BK (a lady with a red bun, a pink robe), 10BL (a turban and a face mask), 10BM (an old friend),
 **10BK**, told by a crop: "Without enumerating screenshots, I don't know what's where": **every choice's label is drawn on its picture from now on.** Her robe's pinks evened (`RECOLOUR`). "Move the
-tangerine 3px to the right, 2px down", then "1 more px to the right and 1 more px down": `tan_10_balc` (4, 3) in `TANGERINE_NUDGE`, as deck 9's. Deck 8's two on the same table, at 100 and 245 m, offered.
+tangerine 3px to the right, 2px down", then "1 more px to the right and 1 more px down": `tan_10_balc` (4, 3) in `TANGERINE_NUDGE`, as deck 9's. Deck 8's two on the same table, at 100 and 243 m, the same, shown first ("Yes").
 18 generations. `?at=balc10`. `region7`, `boot` pass. Next letter 10BN.

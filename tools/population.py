@@ -256,7 +256,8 @@ TANGERINES = {
 # A tangerine moved on what it rests on, the piece left where it stands: id: (px aft, px down).
 # (Deck 9's two balconies: into the round table's top, the user, 2026-12-12.)
 # (Deck 10's the same: "3px to the right, 2px down", then "1 more px to the right and 1 more px down", the user, 2026-12-14.)
-TANGERINE_NUDGE = {"tan_9_balc": (4, 3), "tan_9_balc_fwd": (4, 3), "tan_10_balc": (4, 3)}
+TANGERINE_NUDGE = {"tan_9_balc": (4, 3), "tan_9_balc_fwd": (4, 3), "tan_10_balc": (4, 3),
+                   "tan_8_balc_fwd": (4, 3), "tan_8_balc_aft": (4, 3)}     # (and deck 8's two, shown to the user first: "Yes", 2026-12-14)
 
 # What a tangerine lies on (plan-the-rest §7d, the user's choices of 2026-11-25; the rule: on food service or in a fruit
 # bowl, never on bare furniture, balanced on a thing, in the air or behind someone). `SEAT_SPOTS`: where in each piece's
