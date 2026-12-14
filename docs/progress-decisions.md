@@ -9697,6 +9697,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Gulls (the user's, in play):** the pool deck's two fly their round just over the beam (101 to 119 px over deck 12's floor; they crossed the panes); they hang for a dive where they did, so
   the dive is as it was. The kids' pool's two afloat fly up as she swims at them (44 px) and come down once she is past: by distance alone they hovered over her as long as she rested at either end
   of the pool, 31 to 34 px from one.
-- **Seen, not touched:** the outside view (O) opened from inside the spa shows a strip of the spa's door on the ship's side at 74 m, deck 11.
+- **Then:** the pool's other three answer her too: the rim's flies up over her head as she comes out of the lounge's door (never through the shut one), the mushroom's two up and apart as she runs
+  or jumps under them; down once she is past (`FLOCK_LIFT`). And the outside view (O) had the edge of the spa's door, or the bridge's, on the closed hull when it was opened from near them:
+  O runs a loop of its own, which did not fade them with the side (`fadeBulkheads`; play's own frame is as it was; compared by pixel from five places).
 - **Tests:** `region9.glass` new; 36 scenarios (`boot region6 region8 region9 finale highlight checkpoints throw golden mishaps.gulls` and their cases) pass; `check_overlaps` its two old lines; the rest
   not run. Pictures: `docs/deck-12-glass/`. All approved in play. On `refine`, not merged.

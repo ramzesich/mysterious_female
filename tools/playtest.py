@@ -10879,6 +10879,37 @@ def scenario_region9__glass(b):
     ok &= check(len(over) > 4 and min(over) > 24, "each is up as she swims under it", over)
     wait(1)
     ok &= check(b.state()["mode"] == "swim" and max(b.eval(up)) < 0, "both down again, she at rest at the pool's end", b.eval(up))
+    # The other three: the rim's as she comes out of the lounge, not through its shut door; the mushroom's two as she runs under.
+    b.open("?reset&play&at=spinnaker&cards=all", start=None)
+    wait(0.5)
+    b.hold("right", 3)
+    rest = f"{S}.world.story.flocks.find(f => f.def.id === 'gull_bow_a').birds.slice(0, 3).map(q => Math.round({D12} - q.sprite.y))"
+    ok &= check(b.eval(rest)[0] < 3, "she at the shut door: the rim's gull stands", b.eval(rest))
+    b.tap("e")
+    wait(0.4)
+    b.hold("right", 0.3)
+    ok &= check(b.eval(rest)[0] > 60, "out of the door: it is up over her head", b.eval(rest))
+    b.eval(f"{S}.spawnAt({{ x: {exact_x(66.4)}, y: {D12}, route: 'inside' }})")
+    wait(1)
+    ok &= check(b.eval(rest)[0] < 3, "she is away: it is down again", b.eval(rest))
+    b.key("left", True)
+    s = hold_until(b, [], lambda s: s["x"] < exact_x(64.75), 4)
+    two = b.eval(rest)[1:]
+    b.key("left", False)
+    ok &= check(min(two) > 80, "under the mushroom: its two gulls are up", two)
+    wait(1.5)
+    ok &= check(max(b.eval(rest)[1:]) < 63, "and sit on it again, she standing by", b.eval(rest))
+    # The outside view (O) from the spa: its door's edge is not on the closed hull; back in play it is as it was.
+    doors = f"{S}.bulkheads.filter(q => q.key).map(q => q.wall.alpha)"
+    b.eval(f"{S}.spawnAt({{ x: {exact_x(70)}, y: {D11}, route: 'inside' }})")
+    wait(1.5)
+    before = b.eval(doors)
+    b.tap("o")
+    wait(0.5)
+    ok &= check(max(before) == 1 and max(b.eval(doors)) == 0, "in the outside view no door of the spa's or the bridge's on the hull", [before, b.eval(doors)])
+    b.tap("o")
+    wait(0.5)
+    ok &= check(b.eval(doors) == before, "and back in play they are as they were", b.eval(doors))
     return ok
 
 

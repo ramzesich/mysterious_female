@@ -1597,6 +1597,14 @@ export class ShipScene extends Phaser.Scene {
             // (One left ajar stays so: the Library's aft door, after Bumbot.)
             // (Nor one a person is going through: `holdDoor`.)
             if (b.open && !b.ajar && !b.held?.size && !(onDeck && Math.abs(p.x - b.x) < BULKHEAD.shutAway)) this.setBulkheadOpen(b, false);
+        }
+        this.fadeBulkheads();
+    }
+
+    // A wall where a room's piece of the side meets the deck's (the spa's, the bridge's), drawn over the side: there only as
+    // much as either is cut open. (The outside view asks it too: its door's edge stood on the closed hull there, 2026-12-14.)
+    fadeBulkheads() {
+        for (const b of this.bulkheads) {
             if (!b.key) continue;
             const open = 1 - Math.min(this.shellAlpha[b.deck] ?? 1, this.shellAlpha[b.key] ?? 1);
             b.wall.setAlpha(open);
@@ -2636,6 +2644,7 @@ export class ShipScene extends Phaser.Scene {
         ov.wheel = (pointer, objects, dx, dy) => this.zoomOverview(dy > 0 ? 1 / 1.25 : 1.25, pointer);
         this.input.on('wheel', ov.wheel);
         this.updateCutaway(1);
+        this.fadeBulkheads();
     }
 
     zoomOverview(factor, pointer = null) {
@@ -2655,6 +2664,7 @@ export class ShipScene extends Phaser.Scene {
         if (input.zoomInPressed) this.zoomOverview(1.25);
         if (input.zoomOutPressed) this.zoomOverview(1 / 1.25);
         this.updateCutaway(dt);
+        this.fadeBulkheads();
     }
 
     leaveOverview() {

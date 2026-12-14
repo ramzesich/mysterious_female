@@ -2070,6 +2070,10 @@ FLOCK_BIRDS = {
     "gull_bow_a": [(57.625, 0, "look", 0, 0), (64.5208, 60, "doze", 1, 0),
                    (64.9375, 60, "preen", 0, 0), (59.6875, -4, "sit", 1, 1), (61.25, -4, "sit", 0, 1)],
 }
+# How each flies up out of her way and sits down again (the user, 2026-12-14), by flock: where she must be (m to m: the open
+# deck and the lounge's doorway; at the shut door she stands at 56.9, behind the wall) and each gull's flight, px aside (+ aft) and px up: the rim's over her head and clear of
+# the wall, the mushroom's two apart, the two afloat straight up.
+FLOCK_LIFT = {"gull_bow_a": ((57.0, 67), [(14, 72), (-10, 34), (10, 34), (0, 34), (0, 34)])}
 
 # --- Region 9's own things (docs/population.md: deck 12 forward, the spa, the officers' corridors,
 # the bridge, the kids' clubs; src/world/bow.js) -----------------------------------------------------

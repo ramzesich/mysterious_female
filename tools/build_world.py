@@ -13,7 +13,7 @@ from population import (BINOCULARS, DUSTERS, HOSES, READERS)
 from population import (BEDSHEETS, BLASTS, CARPENTERS, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HIDERS, HURRIES, SHUTTLES, SOFAS, STAIRFANS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
-from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
+from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCK_LIFT, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
 from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
@@ -856,7 +856,8 @@ def build_world():
         flocks=[dict(id=fid, x0=min(B.exact_x(g[0]) for g in FLOCK_BIRDS[fid]), x1=max(B.exact_x(g[0]) for g in FLOCK_BIRDS[fid]),
                      y=B.floor_y(deck) - up, n=len(FLOCK_BIRDS[fid]), front=up > 0,
                      birds=[dict(x=B.exact_x(m), y=B.floor_y(deck) - bu, pose=pose, flip=bool(fl), float=bool(fa))
-                            for m, bu, pose, fl, fa in FLOCK_BIRDS[fid]])
+                            for m, bu, pose, fl, fa in FLOCK_BIRDS[fid]],
+                     **(dict(open=[B.exact_x(m) for m in FLOCK_LIFT[fid][0]], lift=FLOCK_LIFT[fid][1]) if fid in FLOCK_LIFT else {}))
                 for fid, (deck, a, b, n, up) in FLOCKS.items()])
 
     # Region 9's (src/world/bow.js).

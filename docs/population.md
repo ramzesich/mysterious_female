@@ -918,7 +918,7 @@ second, the camera zooms out forward over the bow (-63.4 to 60.6 m, every deck c
 at the bar, `amb_barman_sp`; `amb_lounge` two in armchairs.
 
 **The kids' pool 57.5-67.** 60 `sec_slide` (E at its ladder: she climbs it, rides down its chute and off its foot into
-the pool; her own clips since 2026-12-05, `tools/build_slide_ride.py`); `gull_bow_a` six gulls about the pool until the horn (**the two afloat fly up as she swims at them** or jumps in by them, and sit down on the water once she is past or at rest, the user, 2026-12-14; the block planned here, "they flap in her face:
+the pool; her own clips since 2026-12-05, `tools/build_slide_ride.py`); `gull_bow_a` six gulls about the pool until the horn (**the two afloat fly up as she swims at them** or jumps in by them, and sit down on the water once she is past or at rest, **the rim's and the mushroom's two as she runs or jumps by**: `FLOCK_LIFT`; the user, 2026-12-14; the block planned here, "they flap in her face:
 Swooped if she pushes through before the horn; the way through is then the pool itself", was never built; since
 2026-11-27 one on the forward rim, two on the splash mushroom's cap, two afloat, in poses of
 their own: `FLOCK_BIRDS`; the one on the slide's top gone 2026-12-05, the user);

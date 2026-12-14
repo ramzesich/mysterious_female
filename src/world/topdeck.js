@@ -636,7 +636,8 @@ export class Flock {
     // up and aside out of her way, flapping, and sits down again once she has landed. On the scene's clock (`k`, 0 sat,
     // 1 up), not a tween's. One afloat on the kids' pool (the user, 2026-12-14: "make them fly up a little, when I swim past
     // them"): straight up as she swims at it, or jumps in by it, and down on the water once she is past it, or at rest beside
-    // it (at either end of the pool she is some 30 px from one).
+    // it (at either end of the pool she is some 30 px from one). Those on the pool's rim and on the mushroom's cap likewise as
+    // she runs or jumps by (the user, 2026-12-14), each its own way up (`lift`).
     dodge(dt, time) {
         const s = this.scene, p = s.player, d = this.def;
         const onFloor = p.body.blocked.down || p.body.touching.down;
@@ -648,21 +649,28 @@ export class Flock {
             if (s.route !== 'inside' || far > 44 || p.y > b.y + 48 || !(inWater || (!onFloor && p.y > b.y - 60))) return false;
             return far < 24 || !inWater || vx * Math.sign(off) > 10;
         };
+        const runsBy = b => {
+            const off = b.x - p.x, far = Math.abs(off);
+            if (s.route !== 'inside' || far > 44 || p.x < d.open[0] || p.x > d.open[1] || p.y > d.y + 4 || p.y < d.y - 90) return false;
+            // (Standing by it, she keeps the rim's up; the cap's two sit over her head, and come down.)
+            return !onFloor || vx * Math.sign(off) > 10 || (far < 24 && (b.y > d.y - 10 || Math.abs(vx) > 10));
+        };
+        const by = b => b.float ? swimsBy(b) : runsBy(b);
         for (const b of this.birds) {
-            if (!d.front && !b.float) continue;
             if (b.up && !b.dodge) continue;
             if (!b.dodge) {
-                if (b.float ? swimsBy(b) : s.mode === 'play' && s.route === 'inside' && !onFloor && Math.abs(p.x - b.x) < 24
+                if (!d.front ? by(b) : s.mode === 'play' && s.route === 'inside' && !onFloor && Math.abs(p.x - b.x) < 24
                     && head < b.y + 8 && p.y > b.y - 40) {
+                    const [aside, rise] = d.lift?.[b.i] ?? [10 * (Math.sign(b.x - p.x) || 1), 34];
                     b.up = true;
-                    b.dodge = { k: 0, side: b.float ? 0 : Math.sign(b.x - p.x) || 1, landed: 0 };
+                    b.dodge = { k: 0, aside, rise, landed: 0 };
                     sfx.at(b.x, d.y).flap();
                 }
                 continue;
             }
             const D = b.dodge;
-            // (Up while she is in the air, or by it in the water; down a moment (0.15 s) after she lands, or is past.)
-            D.landed = (b.float ? !swimsBy(b) : onFloor) ? D.landed + dt : 0;
+            // (Up while she is in the air, or by it; down a moment (0.15 s) after she lands, or is past.)
+            D.landed = (d.front ? onFloor : !by(b)) ? D.landed + dt : 0;
             const up = D.landed < 0.15;
             D.k = up ? Math.min(1, D.k + dt / 0.22) : Math.max(0, D.k - dt / 0.4);
             const e = Math.sin(D.k * Math.PI / 2);
@@ -673,7 +681,7 @@ export class Flock {
                 continue;
             }
             b.sprite.setFrame(Math.floor(time / 110) % 2 ? 'gull-up' : 'gull-down')
-                .setPosition(Math.round(b.x + D.side * 10 * e), Math.round(b.y - 34 * e));
+                .setPosition(Math.round(b.x + D.aside * e), Math.round(b.y - D.rise * e));
         }
     }
 
