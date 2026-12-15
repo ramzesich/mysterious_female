@@ -2448,7 +2448,9 @@ export class Rounds extends Breakfast {
 
     constructor(world, def) {
         super(world, def);
-        this.onCart = world.image(0, 0, this.kit.load).setOrigin(0.5, 1).setDepth(this.cartDepth + 0.005);
+        // (On the cart from the start: through the intro, before its first update, it hung at the world's corner, a speck in the sky.)
+        const f = this.dir < 0 ? -1 : 1;
+        this.onCart = world.image(this.cartX + f * STACK_ON_CART[0], def.y - STACK_ON_CART[1], this.kit.load).setOrigin(0.5, 1).setDepth(this.cartDepth + 0.005);
         world.add([this.onCart]);
     }
 

@@ -9768,3 +9768,14 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **The world picture is the user's own Paint edit now**, 8 x 9, its forward edge evened: `assets/source/things/guitar-pick-by-hand.png`, magenta empty, never written by a tool (`BY_HAND`, `MAGENTA` in
   `tools/build_things.py`, which now leaves out the built twin of a by-hand picture). Only the pick's seven pixels differ in the sheet. Its close-up is as it was. `region9.pick` passes; the rest not run.
   Approved in play. On `refine`, not merged.
+
+## Six clouds cleaned by the user, and two specks in the intro's sky (2026-12-15, the Refinement session)
+
+- **The clouds:** the user asked for all the game's clouds on one numbered sheet (38), chose 1, 3, 4, 11, 12 and 37 and took their loose specks off in Paint (11 a second time: its torn aft end).
+  One sheet, `assets/source/sky/clouds-by-hand.png`, with its boxes in `clouds-by-hand.json`; the clouds as the game drew them (mirrored, their edges lit), so `tools/build_sky.py` uses them as they are
+  (`BY_HAND`: `CLOUDS` 0, 3, 11, 10, 15 are 1, 3, 4, 11, 12). 12 and 37 are the binoculars' too (`tools/build_binoculars.py`). The god rays are worked out from the clouds' shapes, so they changed a little.
+- **The two specks** ("there are these two specks that need to be removed") were not clouds: Entourage's drone, the towel swan of deck 8's steward's cart (both at the world's corner) and the three lots of
+  pillows of deck 9's steward (at its edge), made at x 0 and placed only by their movers' first update, which the intro does not run. Each is made in its place now (`src/world/entourage.js`, `movers.js`
+  `Rounds`, `steward.js`). Everything drawn was compared before and after play begins: only these five jumped, none now.
+- **Checked:** `boot intro lang mishaps.entourage region4 region4.pillows region4.crawlstop loads.pillows region2.fill golden mishaps.stewards region7` and their cases (33 scenarios) pass, the rest not run.
+  Approved in play. On `refine`, not merged.

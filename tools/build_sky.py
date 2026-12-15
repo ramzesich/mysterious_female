@@ -51,6 +51,11 @@ CLOUDS = [
     ("small-soft/5.png", 1080, 122, False), ("wide-soft/3.png", 1300, 4, True), ("small-soft/9.png", 560, 128, True),
     ("mid-soft/5.png", 1420, 112, False),
 ]
+# The clouds the user cleaned by hand in Paint (2026-12-15: their loose specks gone), all on one sheet, magenta empty,
+# **never written by a tool**: `assets/source/sky/clouds-by-hand.png`, each in its box (`clouds-by-hand.json`, by its
+# number on the user's sheet). Drawn as the game had them, mirrored and lit, so used as they are. A cloud's place in
+# `CLOUDS` -> its number; 12 is in the binoculars' sky too, and 37 only there (tools/build_binoculars.py).
+BY_HAND = {0: 1, 3: 3, 11: 4, 10: 11, 15: 12}
 BLOOM = 0.85                    # the light round the sun ("turn the light down slightly", the user)
 LINING = 0.9                    # how bright a cloud's edge toward the sun goes (near it)
 RAYS = {"box": (-960, -330, 960, 540), "strength": 0.7, "reach": 420}   # (wide: the camera pans right past it)
@@ -76,6 +81,15 @@ DUSK_STRIP = {"names": [f"dusk-small/{i}.png" for i in (1, 2, 5, 7, 10, 13, 15, 
 
 def load(name):
     return np.asarray(Image.open(TRIES / name).convert("RGBA"), float)
+
+
+def by_hand(number):
+    """One of the user's own clouds, out of their sheet."""
+    sheet = ROOT / "assets" / "source" / "sky" / "clouds-by-hand"
+    box = json.loads(sheet.with_suffix(".json").read_text())["boxes"][str(number)]
+    a = np.asarray(Image.open(sheet.with_suffix(".png")).convert("RGBA").crop(box), float).copy()
+    a[(a[..., :3] == (255, 0, 255)).all(-1)] = 0
+    return a
 
 
 def save(a, path):
@@ -285,6 +299,8 @@ def main():
             px = px[:, ::-1].copy()
         h, w = px.shape[:2]
         px = lining(px, (w - x) / 2, (h - y) / 2, LINING)       # the sun in its texels
+        if i in BY_HAND:
+            px = by_hand(BY_HAND[i])
         frames[f"cloud-{i}"] = px
         placed.append((px, x, y))
         layout["clouds"].append({"frame": f"cloud-{i}", "x": x, "y": y})

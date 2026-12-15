@@ -34,3 +34,8 @@ edges"): the generator's darker outer ring and loose bits taken out.
 | `dusk-small` | `9d384e38-5efa-4c95-9e43-67d12ca53970` | 64x36 | the same, small and far | **Yes** (0, 3, 4, 12, 20 by the sun; twelve in the far strip) |
 | `dusk-wide` | `5684ed30-949b-45de-8869-a8e34bc0d653` | 128x56 | the same, wide and low | No: in the first mock-up; "a bit smaller, they are too prominent" |
 | `dusk-smallmid` | `506f4b64-1744-4f60-b74d-df4fc4bceaa0` | 80x44 | the same, between small and medium | No: dark outlines, odd shapes (a crescent, scattered bits) |
+
+## Cleaned by the user (2026-12-15)
+
+`big-soft/2`, `between-soft/2`, `between-soft/0`, `mid-soft/3`, `mid-soft/5` and `between-soft/1` are drawn from the user's own sheet, `../clouds-by-hand.png`
+(1, 3, 4, 11, 12, 37 on it), not from these; never written by a tool.

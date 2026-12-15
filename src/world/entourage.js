@@ -41,6 +41,8 @@ export class Entourage {
         this.zones = [[a - C.clear - C.pocket, a - C.clear], [a + C.clear, b - C.clear], [b + C.clear, b + C.clear + C.pocket]];
         this.x = (a + b) / 2;
         this.h = 70;                // px over the floor, its middle
+        // (There from the start: through the intro, before its first update, it hung at the world's corner, a speck in the sky.)
+        this.img.setPosition(this.x, def.y - this.h);
         this.legs = [];
         this.on = null;             // on her: { t0 }
         this.air = null;            // since when she spins in the air

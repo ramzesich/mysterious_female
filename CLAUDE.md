@@ -168,6 +168,8 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
   her lowest row shows under it; on the promenade's deck the row is left off.
 - Scale: one deck = 144px; she is 59px tall in an 84px cell, feet on the cell's bottom row. Every
   human-sized thing (doors, furniture, railings) is sized to her, never to the ship.
+- **A thing a mover places is made where it starts** (2026-12-15): no mover's update runs through the intro, and one made at (0, 0) hung there, a speck in the sky ahead of the bow
+  (the drone, the towel swan, deck 9's pillows). Set its place in the constructor, not only in `update`.
 - **Her body never grows at once** (2026-12-15): twice as wide on hands and knees the moment ↓ was pressed, right against a cart, she was deeper in it than the physics
   puts back, and crawled through every cart, crate and trolley. It widens over an eighth of a second as she sets off (`crawlBody` in `src/world/verbs.js`); a new pose with a
   bigger body does the same. `region4.crawlstop`.
@@ -184,6 +186,8 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
   opens a door with no lock and goes through (`door()` in `src/world/people.js`), a locked one turns them back. A
   new mover uses these, never its own range across a door.
 - **Files the user edits by hand are never written by a tool** (magenta #FF00FF is empty unless noted):
+  - `assets/source/sky/clouds-by-hand.png` (six clouds of the intro and the binoculars on one sheet, each in its box, `clouds-by-hand.json`:
+    `by_hand` in `tools/build_sky.py`, used by `tools/build_binoculars.py` too; run both after an edit)
   - `assets/source/livery/livery-by-hand.png` (used in place of `livery.png` while it is there; flat colours)
   - `assets/source/closeups/tshirt-logo-by-hand.png` (used in place of its built twin)
   - `assets/source/hud/socks-by-hand.png`, `assets/source/hud/parasol-by-hand.png` (both have pure white in them;
