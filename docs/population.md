@@ -424,7 +424,8 @@ browsing the posters), `cp_5_trunk` (125.2 m), `amb_rc_boy` (129.3 m) and his ca
 `haz_wine_5` (148.2 m, two crates on a dolly, a solid), `amb_cucina_waiter` at his cheese trolley and `haz_flare_5`
 (157.6 m); La Cucina's barrel moved to 153.7 m; the start place `atrium-floor` at 82.7 m.
 
-**Shore excursions, reservations 110-150.** Decor; the man who stood at the desk (`amb_agent`) browses the posters
+**Shore excursions, reservations 110-150 (the Excursion Hall).** (Its back one picture since 2026-12-15, `tools/build_excursion.py`: Shore
+Excursions' counter at 128 to 133 m, Restaurant Reservations' at 140.3 m; nobody and nothing in play has moved.) Decor; the man who stood at the desk (`amb_agent`) browses the posters
 with the three others since 2026-11-29, and nobody stands at the desk. `book_6` (134 m): the book in the
 brochure stand's bottom row, the middle pocket, its foot behind the pocket's lip (the user, 2026-11-23; till then on a
 table at the Atrium Café, book 1's place).

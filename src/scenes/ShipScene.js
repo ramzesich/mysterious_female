@@ -938,7 +938,6 @@ export class ShipScene extends Phaser.Scene {
                     if (prop(o, 'kind') === 'portico') this.drawPortico(decorGfx, o, prop(o, 'text', ''));
                     if (prop(o, 'kind') === 'dinewindows') this.drawDiningWindows(decorGfx, o, prop(o, 'xs', ''));
                     if (prop(o, 'kind') === 'downlights') this.drawDownlights(decorGfx, o);
-                    if (prop(o, 'kind') === 'resdesk') this.drawReservationsDesk(decorGfx, o, prop(o, 'text', ''));
                     if (prop(o, 'kind') === 'coffers') this.drawCoffers(decorGfx, o);
                     if (prop(o, 'kind') === 'lettering') this.drawLettering(o, prop(o, 'text', ''));
                     if (prop(o, 'kind') === 'stage') this.drawStage(decorGfx, o);
@@ -2023,21 +2022,6 @@ export class ShipScene extends Phaser.Scene {
             f.fillStyle(0xbfa985, 1).fillRect(x - 3, top - 4, 1, h + 18).fillRect(x + w + 1, top - 4, 1, h + 18);
             f.fillStyle(0xc9b48f, 1).fillRect(x - 8, top - 8, w + 16, 6);
         }
-    }
-
-    // Deck 5's Restaurant Reservations desk (the user's photo): a curved grey counter, a black top,
-    // brass letters on the burl-wood wall over it.
-    drawReservationsDesk(g, o, text) {
-        const cx = o.x, y = o.y, w = 56, h = 34;
-        g.fillStyle(0x7f8a92, 1).fillRoundedRect(cx - w / 2, y - h, w, h, { tl: 10, tr: 10, bl: 0, br: 0 });
-        g.fillStyle(0x9babb2, 1).fillRoundedRect(cx - w / 2 + 3, y - h + 4, w - 10, h - 4, { tl: 8, tr: 4, bl: 0, br: 0 });
-        for (let x = cx - w / 2 + 8; x < cx + w / 2 - 6; x += 8) g.fillStyle(0x8a959d, 1).fillRect(x, y - h + 6, 1, h - 6);
-        g.fillStyle(0x2e222f, 1).fillRoundedRect(cx - w / 2 - 3, y - h - 4, w + 6, 5, 2);
-        g.fillStyle(0x625565, 1).fillRect(cx - w / 2, y - h - 4, w, 1);
-        const name = this.add.text(cx, y - 92, text, {
-            fontFamily: 'Georgia, serif', fontSize: '8px', fontStyle: 'bold', color: '#e6b85c', resolution: 4,
-        }).setOrigin(0.5).setDepth(DEPTH.decor + 0.01);
-        this.worldLayer.add(name);
     }
 
     // The Windjammer's coffered ceiling: mahogany beams, dark green panels between.

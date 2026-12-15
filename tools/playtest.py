@@ -2998,6 +2998,39 @@ def scenario_region1__sevenseas(b):
     return ok
 
 
+def scenario_region1__excursion(b):
+    """The Excursion Hall redecorated (the user, 2026-12-15): its back one picture over the live sea, three windows either side of
+    Restaurant Reservations; the four posters each in the middle of their gilded frame; the flags, hers among them, on the
+    padded counter's top; the small props at deck 5's 20%; the lit sign; what stood there before gone."""
+    S = "window.__ship"
+    b.open("?reset&play&at=hall5", start=None)
+    wait(0.5)
+    x0 = exact_x(110)
+    ok = check(js(b, f"(k => k && [k.x, k.y, k.width, k.height])({S}.worldLayer.list.find(o => o.texture?.key === 'excursion-room'))") == [x0, D5 - 128, 1920, 128], "the hall is one picture")
+    js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('excursion-room').getSourceImage(); c.width = i.width; c.height = i.height;"
+          " const g = c.getContext('2d'); g.drawImage(i, 0, 0); window.__hall = g.getImageData(0, 0, i.width, i.height); return 1; })()")
+    glass = js(b, "(() => { const { data: d, width: W, height: H } = window.__hall, P = window.__ship.cache.json.get('excursion').panes;"
+                  " const n = P.map(() => 0); let out = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!d[(y * W + x) * 4 + 3]) {"
+                  " const k = P.findIndex(([a, t, w, h]) => x >= a && x < a + w && y >= t && y < t + h); k < 0 ? out++ : n[k]++; } return [n, out, P]; })()")
+    ok &= check(len(glass[0]) == 9 and all(n == w * h for n, (_, _, w, h) in zip(glass[0], glass[2])) and glass[1] == 0, "its windows' nine panes are open to the sea, and nothing else of it", glass[:2])
+    # A frame's bare mount round each poster: as wide on its left as on its right, within a px.
+    posters = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && /^poster-/.test(o.frame.name) && o.x > {x0} && o.x < {x0 + 1920}).map(o => {{ const q = o.getBounds(); return [o.frame.name, q.x - {x0}, q.right - {x0}, q.bottom - {D5 - 128}]; }})")
+    mount = js(b, "(P => P.map(([n, a, z, y]) => { const { data: d, width: W } = window.__hall, at = (x, r) => d.slice((r * W + x) * 4, (r * W + x) * 4 + 3), r = Math.round(y) - 10, A = Math.round(a), Z = Math.round(z);"
+                  " const pale = x => { const c = at(x, r); return c[0] > 225 && c[2] > 195; }; let l = 0, k = 0; while (pale(A - 1 - l)) l++; while (pale(Z + k)) k++; return [n, l, k]; }))(" + json.dumps(posters) + ")")
+    ok &= check(len(mount) == 4 and all(n.endswith("-w20") and 1 <= l <= 4 and abs(l - k) <= 1 for n, l, k in mount), "the four posters each in the middle of their frame", mount)
+    flags = js(b, f"{S}.worldLayer.list.filter(o => /^flag-/.test(o.frame?.name || '') && o.x > {x0} && o.x < {x0 + 1920}).map(o => {{ const {{ data: d, width: W }} = window.__hall, x = Math.round(o.x - {x0}), y = Math.round(o.y - {D5 - 128}),"
+                  " row = r => { const i = (r * W + x) * 4; return d[i] + d[i + 1] + d[i + 2]; }; return [o.frame.name, y, row(y - 2) < 260, row(y - 6) > 200]; })")
+    ok &= check(len(flags) == 5 and any(f[0] == "flag-ua" for f in flags) and all(f[2] and f[3] for f in flags), "the five flags stand on the padded counter's dark top, hers among them", flags)
+    put = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && Math.abs(o.depth - {S}.DEPTH.decor - 0.1) < 0.001 && o.x > {x0} && o.x < {x0 + 1920} && o.y > {D5 - 120} && o.y < {D5 + 4}).map(o => o.frame.name)")
+    ok &= check(len(put) >= 9 and all(f.endswith("-w20") for f in put) and not [f for f in put if f.startswith(("desk-screen", "world-map"))], "the small props at 20%, the old desks and the map gone", put)
+    sign = js(b, f"(o => o && [Math.round(o.x - {x0}), o.depth > {S}.worldLayer.list.find(k => k.texture?.key === 'excursion-room').depth])({S}.worldLayer.list.find(o => o.signText === 'SHORE EXCURSIONS'))")
+    ok &= check(sign == [992, True], "the lit sign over Shore Excursions' counter", sign)
+    b.teleport(exact_x(142.2), D5)
+    wait(1)
+    b.shot("region1-excursion")
+    return ok
+
+
 def scenario_region1__pass(b):
     """Near-catch 1 at the Seven Seas' pass, as remade (docs/near-catch-1-remake-log.md): the counter and what stands
     on it, the cry and the dash at once, his way along the counter into the bowl, the bowl's fall and its three

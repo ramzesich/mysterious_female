@@ -89,9 +89,7 @@ ROOM_LOOK = {
     "Le Bistro": (BISTRO_WALL, DINING_CARPET),
     "Los Lobos Cantina": (CANTINA_WALL, CANTINA_FLOOR),
 }
-# A span within a room with its own wall: the burl wood behind deck 5's Restaurant Reservations desk
-# (the user's photo). (Bliss's wooden dance floor was tried: one carpet reads better, the user.)
-RESERVATIONS = (5, 137.6, 143.0)
+# (Bliss's wooden dance floor was tried: one carpet reads better, the user.)
 CUCINA_FRONT = (150, 153.5)     # the portico stands on the grey-blue wall (tried in its middle: the user preferred this)
 FURNISHED = {3, 4, 5, 6, 7, 8, 9, 10, 11, 12}     # decks furnished from the photos: no placeholder venue signs on them
 
@@ -381,8 +379,6 @@ def build_layers():
                 tile = 0
             elif look and name == "La Cucina" and CUCINA_FRONT[0] <= m < CUCINA_FRONT[1]:
                 tile = CUCINA_WALL
-            elif deck == RESERVATIONS[0] and RESERVATIONS[1] <= m < RESERVATIONS[2]:
-                tile = BURL_WALL
             elif look:
                 tile = look[0]
             else:
@@ -1284,7 +1280,7 @@ def build_objects():
     # (§4 2.1, 2026-11-19: a start by each thing to find that had none near it, for the user to judge
     # where they lie: the dry store's door (deck 4), the maid's cabin's door (deck 6), the knitting lady's
     # (deck 5, aft of her basket), Shore excursions' desk (deck 5), the Stardust balcony's far end (deck 7).)
-    for name, deck, m in [("store4", 4, 161.5), ("maid6", 6, 46.5), ("knit5", 5, 28.0), ("shore5", 5, 133.4), ("cucina", 5, 152.6), ("seasons", 5, 169.3), ("seas5", 5, 206.6),
+    for name, deck, m in [("store4", 4, 161.5), ("maid6", 6, 46.5), ("knit5", 5, 28.0), ("hall5", 5, 110.6), ("shore5", 5, 133.4), ("cucina", 5, 152.6), ("seasons", 5, 169.3), ("seas5", 5, 206.6),
                           ("balcony7", 7, 236.0),
                           # (Deck 4's fill, part 11's third round, step 3b: a start just short of each new thing, walking
                           # aft unless said: the tourist (walk forward from aft of the luggage), the minibar stewardess, the
@@ -1609,20 +1605,20 @@ def build_objects():
     # the ceiling, over the counter's middle.)
     add(point("sign-guest-services", "sign", exact_x(ATRIUM["span"][0]) + 856, floor_y(5) - 109,
               [prop("text", "GUEST SERVICES"), prop("style", "lit")]))
-    # Shore excursions and reservations: desks, brochures, travel posters (not in the photos).
+    # The Excursion Hall, redecorated from the user's photo and a gallery of the real desks (2026-12-15): its whole back is one
+    # picture over the live sea, the atrium's cream wall and columns going on, Shore Excursions' counter with its two lit maps,
+    # Restaurant Reservations' padded counter before burl wood, windows either side of it (tools/build_excursion.py,
+    # src/world/roompicture.js). Here what stands and hangs in front of it: the brochure stands, the travel posters in the
+    # picture's gilded frames. (The flags stand on the padded counter, 34 px up: `DESK_FLAGS`, `keep_flag`.)
     put(5, 112.6, "brochure-stand-bg")
-    put(5, 114.0, "desk-screen-bg")
     put(5, 114.0, "poster-beach-bg", 46, x=x_of(114.0) - 30)
     put(5, 116.4, "poster-fjord-bg", 46)
     put(5, 118.4, "poster-city-bg", 46)
     put(5, 121.0, "orchid-bg")
     put(5, 122.0, "poster-sail-bg", 46)      # (the fourth browser's: the user, 2026-11-29)
-    put(5, 130.5, "world-map-bg", 48)
-    put(5, 132.6, "desk-screen-bg")
     put(5, 134.0, "brochure-stand-bg")
-    # Restaurant Reservations (NCL's plan puts it here; the user's photo): burl-wood walls, a curved
-    # grey counter with a black top, brass lettering over it.
-    decor("reservations-desk", "resdesk", exact_x(140.3), exact_x(140.3), text="Restaurant Reservations")
+    add(point("sign-shore-excursions", "sign", exact_x(110) + 992, floor_y(5) - 109,
+              [prop("text", "SHORE EXCURSIONS"), prop("style", "lit")]))
     put(5, 143.6, "easel-sign-bg")
     put(5, 146.5, "palm-bg")
     # La Cucina: the marble portico on its grey-blue wall, then dark wood, dark tables with lamps,
@@ -1663,7 +1659,7 @@ def build_objects():
     put(5, 225.2, "palm-bg")
     put(5, 234.8, "palm-bg")
     # Warm downlights along the public rooms' ceilings.
-    for a, b in ((110, 150), (150, 168)):
+    for a, b in ((150, 168),):
         decor(f"downlights-5-{a}", "downlights", x_of(a), x_of(b))
 
     # Deck 6, after NCL's plan and the user's photos (§5.3). Clear of its trunk doors (118, 125, 240),
