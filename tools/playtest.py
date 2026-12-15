@@ -7222,6 +7222,58 @@ def scenario_region6__waitress(b):
     return ok
 
 
+def scenario_region6__hatpair(b):
+    """The couple at the Great Outdoors' last table and the sun hat (the user, 2026-12-15: 11DH; src/world/hatpair.js): the whole round, her chair back with her and in
+    again, the hat on him and back; passed in front either way and in a jump, at every stage of it; neither the dash nor a tangerine does anything to them."""
+    S, D11, X = "window.__ship", floor_y(11), exact_x(241)
+    K = mover("amb_hat_pair")
+    st = lambda: b.eval(f"{K}.state()")
+    hit = lambda: b.eval(f"!!{S}.lastMishap")
+    her = lambda: b.state()["x"]
+    b.open("?reset&play&at=hatpair11&did=bb1,bb5&tangerines=infinite", start=None)
+    steps = b.eval(f"{K}.meta.steps")
+    total = sum(s[2] for s in steps) / 1000
+    ok = check(20 < total < 25 and abs(her() - exact_x(238.6)) < 4, "the start place, and a round's length", (her(), total))
+    old = b.eval(f"{S}.worldLayer.list.filter(o => /^(sundae|iced-coffee|lemonade|parasol-w|parasol-bg)/.test(o.frame?.name ?? '') && Math.abs(o.x - {X}) < 60 && Math.abs(o.y - {D11}) < 60).length")
+    tall = b.eval(f"{S}.worldLayer.list.filter(o => /^parasol-tall/.test(o.frame?.name ?? '') && Math.abs(o.x - {X}) < 4).length")
+    people = b.eval(f"{S}.world.people.list.filter(p => /^amb_go_h/.test(p.id)).length")
+    ok &= check(old == 0 and tall == 1 and people == 0, "the taller umbrella, a bare table, the old pair gone", (old, tall, people))
+    seen, chair, body = set(), set(), set()
+    for _ in range(int((total + 1) * 30)):
+        wait(1 / 30)
+        s = st()
+        seen.add(s["step"])
+        chair.add(s["chair"])
+        body.add(s["body"])
+        ok &= s["chair"] == steps[s["step"]][1] and s["frame"] == steps[s["step"]][0]
+    ok = check(ok and len(seen) == len(steps) and len(body) == 16, "the whole round and his breathing", (len(seen), len(steps), len(body)))
+    ok &= check(min(chair) == -8 and max(chair) == 0, "her chair back with her and in again", sorted(chair))
+    # Past them both ways, in a jump, in the dash: at a different moment of the round each time.
+    for what, side, go in (("walking", -1, "right"), ("walking", 1, "left"), ("jumping", -1, "right"), ("dashing", -1, "right"), ("dashing", 1, "left")):
+        b.teleport(X + side * 90, D11)
+        wait(2.1)
+        b.key(go, True)
+        wait(0.1)
+        before = st()["step"]
+        if what == "jumping":
+            b.tap("space")
+        if what == "dashing":
+            b.tap("d")
+        wait(1.0)
+        b.key(go, False)
+        n = (st()["step"] - before) % len(steps)
+        ok &= check((her() - X) * side < -20 and not hit() and n <= 14, f"{what} past to the {go}: nothing stops her, their round goes on", (her() - X, hit(), n))
+    b.teleport(X - 80, D11)
+    wait(0.5)
+    b.hold("right", 0.05)
+    b.tap("f")
+    wait(0.2)
+    n = b.eval(f"{S}.loose.all.length") if b.eval(f"!!{S}.loose.all") else 1
+    wait(1.5)
+    ok &= check(n == 1 and not hit(), "a tangerine thrown at them goes on its way", n)
+    return ok
+
+
 def scenario_region6__reader(b):
     """The Great Outdoors' reader (the user, 2026-12-15: 11CS, 11CV, 11CZ with a cover; src/world/reader11.js): reading, her tablet shut and laid down, up with her
     chair pushed back, stretching, down again; passable sitting, the bounce up, a hop clears her; a dash past her reading is looked after either way, at her
@@ -10736,13 +10788,15 @@ def scenario_region9(b):
     # (Her gag, 17: out of the burst with her hair a huge puff, she fans herself, swoons and sits;
     # then her checkpoint.)
     GAG = "window.__ship.world.movers.find(m => m.constructor.name === 'Steam').pic"
-    seen_gag = set()
+    seen_gag, low = set(), False
     end = now() + 8
     while now() < end and b.state()["mode"] != "play":
         seen_gag.add(b.eval(f"{GAG}?.anims.currentAnim?.key ?? null"))
+        low |= bool(b.eval(f"{GAG}?.anims.currentAnim?.key === 'gags-steam-swoon' && {GAG}.anims.currentFrame.index >= 5 && {GAG}.y === {D11 + 1}"))
         wait(0.1)
     ok &= check({"gags-steam-fan", "gags-steam-swoon"} <= seen_gag and b.state()["mode"] == "play",
                 "her hair a puff, she fans herself and swoons; then she is back", sorted(k for k in seen_gag if k))
+    ok &= check(low, "sat on the floor: 1 px lower than she stood")
     b.eval("window.__ship.lockedUntil = 0")
     rec = person(b, "amb_spa_reception")
     b.teleport(rec["x"] + 60, D11)
@@ -10975,6 +11029,146 @@ def scenario_region9__bridge_jump(b):
     return ok
 
 
+def scenario_region9__sneezer(b):
+    """The spa's salon made again and the man under the hood dryer (the user, 2026-12-15: 11DJ, 11DM, 11DO, 12%, mirrored; src/world/sneezer.js): the room as approved, his
+    round; a slice on her eyes from the front, running, standing and in a jump, then her checkpoint (47); off her hair from behind; nothing in her dash; a tangerine off him."""
+    S, D11, K = "window.__ship", floor_y(11), mover("haz_sneezer")
+    st = lambda: b.eval(f"{K}.state()")
+    hit = lambda: b.eval(f"{S}.lastMishap && {S}.lastMishap.id")
+    b.open("?reset&play&at=salon11&did=bb1&tangerines=infinite", start=None)
+    ok = check(abs(b.state()["x"] - exact_x(67.6)) < 4, "the start place", b.state()["x"])
+    pieces = b.eval(f"{S}.worldLayer.list.filter(o => /^(salon-|hood-dryer|manicure)/.test(o.frame?.name ?? '')).map(o => [o.frame.name, o.x]).sort()")
+    ok &= check(pieces == [["hood-dryer-lt", 3557], ["manicure-table-lt", 3469], ["salon-chair-lt", 3351], ["salon-station-lt", 3216.5], ["salon-station-lt", 3355.5]],
+                "the new pieces at 12%, the old ones gone", pieces)
+
+    def until(lo, hi):
+        end = now() + 16
+        while now() < end and not lo <= st()["t"] < hi:
+            b.advance(1 / 60, draw=False)
+        return lo <= st()["t"] < hi
+
+    # His round, seen from out of the slices' reach.
+    b.teleport(exact_x(60.2), D11)
+    ok &= check(until(-2600, -2400), "asleep", st())
+    seen, end = [], now() + 8.0
+    while now() < end:
+        b.advance(1 / 60, draw=False)
+        q = st()
+        k = ("ah" if q["speech"] else "achoo" if q["shout"] else "") + ":" + q["clip"]
+        if not seen or seen[-1] != k:
+            seen.append(k)
+    ok &= check(seen[:7] == [":calm", "ah:sneeze", "achoo:sneeze", ":sneeze", ":bare", ":fresh", ":calm"], "asleep, his warning, the sneeze, his eyes shut, a fresh slice", seen)
+    ok &= check(not hit(), "out of their reach nothing happens", hit())
+
+    def meet(m, t, keys=(), tap=None, after=1.2):
+        """Set down at m metres `t` ms from his sneeze, with the keys held; what hit her, and whether a slice was on her eyes."""
+        b.eval(f"{S}.lastMishap = null")
+        b.teleport(exact_x(57), D11)
+        wait(0.3)
+        until(t - 100, t - 40)
+        b.teleport(exact_x(m), D11)
+        for k in keys:
+            b.key(k, True)
+        if tap:
+            while st()["t"] < tap[1]:
+                b.advance(1 / 60, draw=False)
+            b.tap(tap[0])
+        worn, off, end = False, False, now() + after
+        while now() < end:
+            b.advance(1 / 60, draw=False)
+            q = st()
+            worn |= q["worn"] and b.eval(f"{K}.mask.visible")
+            off |= any(c["off"] for c in q["slices"])
+        for k in keys:
+            b.key(k, False)
+        return hit(), worn, off
+
+    for what, m, t, keys, tap in (("running at him", 60.6, -500, ["right"], None), ("stood in front of him", 62.2, -300, [], None), ("in a jump", 61.0, -400, ["right"], ("space", -40))):
+        if what.startswith("stood"):
+            b.teleport(exact_x(57), D11)
+            b.hold("right", 0.05)
+        got = meet(m, t, keys, tap)
+        ok &= check(got[0] == "47" and got[1], f"{what}: a slice on her eyes", got)
+        if what.startswith("running"):
+            b.shot("region9-sneezer")
+        ok &= check(wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom", 8) and not st()["worn"], "then her checkpoint, the slice gone", (b.state()["x"] / 48 - 10, st()["worn"]))
+    got = meet(63.9, -120, ["left"])
+    ok &= check(got[0] is None and not got[1] and got[2], "from behind they bounce off her hair", got)
+    for t in (-60, 60, 200):
+        got = meet(61.4, t - 150, ["right"], ("d", t))
+        ok &= check(got[0] is None and not got[1], f"her dash {t} ms from the sneeze: through them", got)
+    for m, way in ((62.0, "right"), (64.75, "left")):
+        b.teleport(exact_x(57), D11)
+        until(1000, 1400)
+        b.teleport(exact_x(m), D11)
+        b.hold(way, 0.04)
+        b.tap("f")
+        off, end = False, now() + 1.5
+        while now() < end:
+            b.advance(1 / 60, draw=False)
+            off |= bool(b.eval(f"{S}.loose.all.some(t => t.offMan)"))
+        ok &= check(off and not hit(), "a tangerine bounces off him", (m, way, off))
+    return ok
+
+
+def scenario_region9__colour(b):
+    """The salon's stylist and his client, the wrong colour (the user, 2026-12-15: 11DR; src/world/wrongcolour.js): a whole round, her hair through its colours and back;
+    her phone scrolled on all the while, at rest only as she looks up; the mirrors swapped; passed both ways, in a jump, in the dash; a tangerine goes by."""
+    S, D11, X = "window.__ship", floor_y(11), exact_x(57.3)
+    K = mover("amb_wrong_colour")
+    st = lambda: b.eval(f"{K}.state()")
+    hit = lambda: b.eval(f"!!{S}.lastMishap")
+    b.open("?reset&play&at=salon11&did=bb1&tangerines=infinite", start=None)
+    b.teleport(exact_x(59.0), D11)
+    M = b.eval(f"(({{ steps, up, flicks, thumbMs, rest }}) => ({{ steps, up, flicks, thumbMs, rest }}))({K}.meta)")
+    total = sum(m for _, m in M["steps"]) / 1000
+    ok = check(24 < total < 27, "a round's length", total)
+    ok &= check(b.eval(f"!{S}.world.people.byId.amb_stylist && {S}.worldLayer.list.filter(o => o.frame?.name === 'salon-station-lt' && o.flipX).map(o => o.x).join()") == "3216.5",
+                "the stylist of before gone, the forward table turned with them")
+    seen, hair, scrolled, stuck, still = set(), [], set(), 0, 0
+    last = None
+    for _ in range(int((total + 0.5) * 60)):
+        b.advance(1 / 60, draw=False)
+        q = st()
+        seen.add(q["step"])
+        if not hair or hair[-1] != q["hair"]:
+            hair.append(q["hair"])
+        if q["up"]:
+            still += q["phone"] >= M["rest"]
+        else:
+            scrolled.add(q["phone"])
+            stuck = stuck + 1 if q["phone"] == last else 0
+            ok &= stuck < 12
+        last = q["phone"]
+    ok = check(ok and len(seen) == len(M["steps"]), "the whole round, her finger never at rest but as she looks up", (len(seen), len(M["steps"]), stuck))
+    i = hair.index("green")
+    ok &= check(len(hair) >= 4 and all(c in ("red", "green", "blue", "pink") for c in hair) and hair[i:i + 3] == ["green", "blue", "pink"][:len(hair[i:i + 3])], "green, blue, pink, her own red", hair)
+    ok &= check(len(scrolled) == M["flicks"] and still > 30, "the phone scrolled, then at rest", (len(scrolled), still))
+    b.shot("region9-colour")
+    for what, side, go in (("walking", 1, "left"), ("walking", -1, "right"), ("jumping", 1, "left"), ("dashing", -1, "right"), ("dashing", 1, "left")):
+        b.teleport(X + side * 85, D11)
+        wait(2.1)
+        b.key(go, True)
+        wait(0.1)
+        before = st()["step"]
+        if what == "jumping":
+            b.tap("space")
+        if what == "dashing":
+            b.tap("d")
+        wait(0.9)
+        b.key(go, False)
+        n = (st()["step"] - before) % len(M["steps"])
+        ok &= check((b.state()["x"] - X) * side < 0 and not hit() and 4 <= n <= 22, f"{what} past to the {go}: nothing stops her, their round goes on", (b.state()["x"] - X, hit(), n))
+    b.teleport(X + 80, D11)
+    wait(0.5)
+    b.hold("left", 0.05)
+    b.tap("f")
+    wait(2.0)
+    q = b.eval(f"{S}.loose.all.map(t => t.img.x)")
+    ok &= check(len(q) == 1 and q[0] < X and not hit(), "a tangerine goes by them and lies there", q)
+    return ok
+
+
 def scenario_region9__massage(b):
     """The spa's massage (deck 11; the user, 2026-11-22; src/world/spa.js). The masseur works on his guest round and round.
     E at her table: he goes behind it, she goes to the sauna's bench and sits there; Bumbusik lies down, gets her round and,
@@ -10998,6 +11192,8 @@ def scenario_region9__massage(b):
     b.tap("e")
     ok &= check(wait_js(b, f"{M}.behind && Math.abs({M}.x - {home}) < 1 && {G}.sprite.anims.currentAnim?.key === 'people-massage_guest-sit'", 20),
                 "E: he stands behind her table, she sits on the sauna's bench", (b.eval(f"{M}.x"), b.eval(f"{G}.x")))
+    bench = b.eval(f"(o => [o.x, o.y])(window.__ship.worldLayer.list.find(o => /^sauna-bench/.test(o.frame?.name ?? '')))")
+    ok &= check(bench == [b.eval(f"{G}.x"), D11] and b.eval(f"{G}.sprite.y") == D11, "in the middle of the first bench, her feet on the floor", (bench, b.eval(f"[{G}.x, {G}.sprite.y]")))
     b.shot("region9-massage-sauna")
     ok &= check(wait_js(b, f"{gun} === 1", 90), "her massage, and his massage gun tossed to her", b.eval(f"{S}.save.keeps"))
     ok &= check(wait_js(b, f"!{ST}.busy", 40) and abs(b.eval(f"{G}.x") - home) < 1

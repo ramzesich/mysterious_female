@@ -908,6 +908,7 @@ export const MISHAPS = {
     funnelgull: {},         // the funnel's gulls, on the stairway
     golfball: {},
     cap: {},                // deck 10's officer's cap, rolling at her (10AT)
+    cucumber: {},           // deck 11's man under the hood dryer, his slices as he sneezes (row 70)
     towelwar: {},           // deck 11's two ladies and their towel (item 1, VS): either of them bounces her
     waltz: {},              // deck 9's waltzing couple (item 8, RZ): she runs into them, they twirl her (SL)
     planeHead: {},          // a cadet's paper plane at her head's height: stuck in her hair (item 8, SZ)
@@ -1083,6 +1084,8 @@ export const MISHAP_SCENES = {
     // Deck 11's towel war (item 1, VS; the user, 2026-12-13: "Either one of them bounces her"): the bounce, in a jump knocked
     // back the way she came.
     '46': { word: 'bumped', react: 'reel', down: 'sit', gag: 'towelWar' },
+    // The salon's man under the hood dryer (row 70; the user, 2026-12-15): his slice on her eyes as she sits down (`Sneezer.wear`), no butterflies.
+    '47': { word: 'bumped', react: 'reel', down: 'sit', dazed: 'her-dazed-sit-plain' },
     // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
     // head. (Its vending machine's cans are the slip, 1.)
     '38': { word: 'bonked', react: 'reel', down: 'sit', gag: 'drone' },
@@ -1251,8 +1254,8 @@ export const GAGS = {
     sprinkler: { holdMs: 150, slideMs: 330, holdWetMs: 250, sneezeAtMs: 450, walkV: 26, walkMs: 2300 },  // (walkMs 1300 until 2026-11-19, the user: "it cuts off a bit too soon")
     // The steam (17): a burst wraps her for `coverMs` (from her run she slides to a stop over
     // `slideMs`; set `clear` px clear of the sauna's door) and thins over `clearMs`, her hair a huge puff; she stands `holdPuffMs`, fans herself,
-    // swoons and sits (her plop `plopAtMs` into it).
-    steam: { holdMs: 900, slideMs: 330, clear: 34, coverMs: 380, clearMs: 650, holdPuffMs: 250, plopAtMs: 500 },
+    // swoons and sits (her plop `plopAtMs` into it; 1 px lower as she sits, the user, 2026-12-15).
+    steam: { sits: { 'gags-steam-swoon': [4, 1] }, holdMs: 900, slideMs: 330, clear: 34, coverMs: 380, clearMs: 650, holdPuffMs: 250, plopAtMs: 500 },
     // The flare (19): a puff of black smoke wraps her for `coverMs` while she jumps back out of the
     // flame (`back` px past its reach, over `slideMs`), and thins over `clearMs`: her face sooty, her
     // hair on end; she stands `holdSootMs`, blinks, and coughs out a puff (its sound `coughAtMs` in).
@@ -1841,6 +1844,17 @@ export const BARWAITRESS = {
     stride: 3, handsFps: 9, lookFps: 11, kickFps: 11, stands: 40, waitMs: [700, 1300],
     foot: { mugs: 10, free: 12 }, trap: 4, kickAt: 12, kickV: [190, -70], letBe: 1500, clinkAt: 2,
     behind: { at: 136, up: 4, frameMs: 110, rest: 14 },
+};
+
+// The salon's man under the hood dryer, deck 11 (src/world/sneezer.js), ms but where said: asleep `sleepMs`, his "Ah..." `ahMs` before the sneeze and his "Ah... ah..."
+// `ah2Ms`, "ACHOO!" over him for `shoutMs`; `out`: his frames as he is flung forward and sinks back, each until its ms; a fresh slice from `freshAt`, `freshMs` a
+// frame. The slices: from `from` (px from his middle, px up), at `v` (px a second along, up), `gravity`; on the floor until `lieMs`; off her back with `bounce` of
+// their speed; on her eyes in `onMs`, `eye` px from her head's middle. `word`: where his words come from. `body`: what of him a tangerine bounces off, [from, to
+// px from his middle, over, under px up], and how it goes off again, `fruit`.
+export const SNEEZER = {
+    sleepMs: 1500, breathMs: 160, ahMs: 1100, ah2Ms: 600, shoutMs: 800, out: [[60, 17], [200, 18], [420, 19], [520, 20], [620, 21], [740, 22], [860, 23]],
+    freshAt: 2400, freshMs: 100, from: [-20, 51], v: [[-129, 70], [-87, 95]], gravity: 300, lieMs: 3200, bounce: 0.3, onMs: 70, eye: [1, -0.6], word: [-3, 76],
+    body: [[-32, -14, 2, 24], [-20, 14, 14, 54]], fruit: [70, 90],
 };
 
 // The Great Outdoors' reader, deck 11 (src/world/reader11.js): ms of her reading before each stretch, and how many rounds of it she stands for; px from her

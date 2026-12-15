@@ -36,6 +36,9 @@ import { StairFan } from './stairfan.js';
 import { SportsBar } from './sportsbar.js';
 import { BarWaitress } from './barwaitress.js';
 import { Reader11 } from './reader11.js';
+import { HatPair } from './hatpair.js';
+import { Sneezer } from './sneezer.js';
+import { WrongColour } from './wrongcolour.js';
 import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
 import { Guest } from './guest.js';
@@ -1640,6 +1643,15 @@ export class World {
                 break;
             case 'mop':
                 this.movers.push(new Mop(this, e));
+                break;
+            case 'wrongcolour':
+                this.movers.push(new WrongColour(this, e));
+                break;
+            case 'sneezer':
+                this.movers.push(new Sneezer(this, e));
+                break;
+            case 'hatpair':
+                this.movers.push(new HatPair(this, e));
                 break;
             case 'popcorn':
                 this.movers.push(new Popcorn(this, e));

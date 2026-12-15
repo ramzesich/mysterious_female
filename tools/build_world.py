@@ -17,7 +17,7 @@ from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCK_LIFT, FLOCKS, FU
 from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BLISS_DOOR_M, BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
-                        POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_MORE, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
+                        POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, HAT_PAIR, SNEEZER, WRONG_COLOUR, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_MORE, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
                         SEAT_SPOTS, SEATS, PICTURES, ENGRAVING, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TANGERINE_NUDGE, TRAPDOOR_LANDS, TRAPDOOR_M)
 from ship_layout import CHAPEL, EXTENT, FUNNEL, LINEN_ROOM, OUR_CABIN, PROMENADE, VENUES
 
@@ -355,6 +355,12 @@ def build_world():
         ents.append(dict(kind="porthole", id=pid, x=B.exact_x(m), y=B.floor_y(deck), route="inside", up=up))
     for cid, (deck, m, half) in CHIPS.items():
         ents.append(dict(kind="spill", id=cid, x=B.exact_x(m), y=B.floor_y(deck), route="inside", half=round(half * 48), top=64))
+    for pid, (deck, m) in HAT_PAIR.items():
+        ents.append(dict(kind="hatpair", id=pid, x=B.exact_x(m), y=B.floor_y(deck), route="inside"))
+    for pid, (deck, x) in WRONG_COLOUR.items():
+        ents.append(dict(kind="wrongcolour", id=pid, x=x, y=B.floor_y(deck), route="inside"))
+    for pid, (deck, x) in SNEEZER.items():
+        ents.append(dict(kind="sneezer", id=pid, x=x, y=B.floor_y(deck), route="inside"))
     for pid, (deck, m, who, *opts) in POPCORN.items():
         ents.append(dict(kind="popcorn", id=pid, x=B.exact_x(m), y=B.floor_y(deck), route="inside", who=who, **(opts[0] if opts else {})))
     # The Art Gallery's painting (part 11's item 10).

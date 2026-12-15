@@ -1204,6 +1204,16 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   mugs from the crate by the big screen to the counter, her hands empty back; at both her back is to us and Bumbusik passes, walking she bounces her. Dashed at she
   looks back, the mugs wobbling a little; from behind only the mugs. A tangerine she stops with her foot and passes back. Once the bar is open she is behind the
   counter, wiping a mug, and neither is anything to the other.
+- **The wrong colour (Decided, the user, 2026-12-15; `src/world/wrongcolour.js`):** at the salon's forward mirror the stylist rubs a dye into his client's hair under a towel and whips it
+  off: green. He freezes, reads the next bottle's label with care; blue; pink; at last her own red, and he stands proud. She has scrolled on her phone through it all; now she looks up, shakes
+  her head, and he slumps and reaches for a bottle. Background: passed in front of, and nothing Bumbusik does reaches them.
+- **The man under the hood dryer (Decided, the user, 2026-12-15; `src/world/sneezer.js`, deck 11's salon, region 9):** a big man with a moustache sleeps under the dryer by the salon's
+  door, a slice of cucumber on each eye. Every 7.5 s he sneezes ("Ah... ah...", "ACHOO!") and the slices fly across the room. In Bumbusik's face: she sits down with the slice on her eyes,
+  then her checkpoint; from behind they bounce off her hair. Behind him she is safe. Her dash goes through them and he hears nothing; a tangerine bounces off his belly. The salon's
+  furniture and the stylist's client were made again with him, to everyone's size, all washed 12%.
+- **The couple and the sun hat (Decided, the user, 2026-12-15; `src/world/hatpair.js`):** at the next and last table a man in sunglasses is asleep and his wife sets her sun hat
+  on his head, leaning right across the table; she sits down and laughs behind her hand, freezes as his head comes up, and once he sleeps on takes the hat back. Background: passed
+  in front of, and nothing Bumbusik does reaches them.
 - **The Great Outdoors' reader (Decided, the user, 2026-12-15; `src/world/reader11.js`):** at the first parasol's table an old lady reads on her tablet (a book on the table
   "might imply that it can be collected by the player"). Now and then she folds its cover shut and lays it down, the warning, slides back with her chair, stands and stretches in
   Bumbusik's way, two seconds, and sits again: wait, hop over her, or run into her and bounce. A dash past her reading is looked after; at her stretching she drops into her chair at

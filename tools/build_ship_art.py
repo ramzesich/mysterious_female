@@ -339,6 +339,16 @@ OWN.add("parasol-tall")
 # The candle on her table (the user, 2026-12-15, 11DA; `table-candle/README.md`).
 PIECES["table-candle"] = ("table-candle", 0, None, {})
 OWN.add("table-candle")
+# The sauna's bench straight on (the user, 2026-12-15: "a view from the side, not a bit at an angle as they are now"; 11DT; `sauna-bench-2/make.py`), its seat as high as the
+# old one's: the massage's guest sits on it.
+PIECES["sauna-bench"] = ("sauna-bench-2", 0, None, {})
+OWN.add("sauna-bench")
+# The spa's salon made again (the user, 2026-12-15: "The props are disproportionate, and so is the lady sitting there"; tools/build_salon.py, its sources
+# assets/source/people/sneezer-raw/): a dressing table with its lit mirror, the chair in front of it, the hood dryer with its chair (the
+# man in it is the game's) and the manicure table. In their own colours.
+for _n in ("salon-station", "salon-chair", "hood-dryer", "manicure-table"):
+    PIECES[_n] = (f"{_n}-2", 0, None, {})
+    OWN.add(_n)
 # The chairs the diners sit on, redrawn side-on (the user, 2026-11-26: the old ones "facing wrong direction"; their
 # README): the Seven Seas' and the Four Seasons' dining chair, the Internet Café's office chair, the Sushi Bar's stool.
 for _side in ("dining-chair-side", "office-chair-side", "sushi-stool"):

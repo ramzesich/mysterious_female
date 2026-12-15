@@ -697,8 +697,7 @@ PEOPLE = {
                         under="far", cover=[("patio-chair-arm-w20", 219.646, 0)],
                         bubble=("canister", "flag:kid_fed", "flag:table", 5)),
     # (The reader at the table before theirs is a line of one since 2026-12-15: `haz_reader_11`, QUEUES.)
-    "amb_go_her": dict(at=(11, 240.52), who="go_her", face=1, layer="back"),
-    "amb_go_him": dict(at=(11, 241.48), who="go_him", face=-1, layer="back"),
+    # (The couple at the last table: `HAT_PAIR` since 2026-12-15.)
     "amb_audience_2": dict(hear="shh", at=(6, 213.25), who="aud_lady", face=1, layer="back"),
     # (The man with the popcorn tub, `haz_popcorn`: in deck 6's stalls at 226.54 m until 2026-12-05, then the Stardust
     # balcony's first seat, the user: "Move the popcorn man from deck 6 here, put him at the first forward row".)
@@ -815,7 +814,7 @@ PEOPLE = {
     # and goes out through the sauna, Bumbusik lies down for rounds of massage and gets his massage gun (6) the first time.
     "amb_masseur": dict(at=(11, 45.45), who="masseur", face=1, idle="mf-knead", layer="behind"),
     "amb_massage_guest": dict(at=(11, 45.45), who="massage_guest", face=1, layer="back"),
-    "amb_stylist": dict(at=(11, 59.2), who="stylist", face=1, idle="work", layer="back"),
+    # (The salon's stylist and his client: `WRONG_COLOUR` since 2026-12-15.)
     "amb_stepper_a": dict(at=(11, 67.7), who="stepper_a", face=1, idle="board", layer="back"),
     "amb_stepper_b": dict(at=(11, 69.3), who="stepper_b", face=1, idle="board", layer="back"),
     # (Deck 10's officer is an obstacle now, 10AT: `haz_capofficer_10`; the user, 2026-12-13.)
@@ -928,7 +927,6 @@ PROPS = {
     "prop_cake_table": (12, 167.75, "side-table", 0, {}),
     # (The Spinnaker's two guests are people of their own since 2026-12-15: `amb_lounge_her`, `amb_lounge_him` in PEOPLE.)
     "prop_bench_12": (12, 37.0, "gallery-bench", 0, dict(back=True)),
-    "amb_salon_client": (11, 59.95, "thing:salon-client", 0, dict(back=True)),
     # (Splash Academy's three toddlers at the play kitchen taken out, 2026-11-27, the user: its kids to be made again
     # with the room's obstacle.)
 }
@@ -1277,6 +1275,12 @@ PORTHOLES = {"look_wake": (4, 249.96, 52)}
 # Slot machines that pay out over the floor (`haz_chips`): id: (deck, m, half the spill's width m).
 # (The two either side of the jackpot's machine, 151.9 and 154.29, taken out: the user, 2026-12-06, refinement 16.)
 CHIPS = {"haz_chips_3": (7, 166.79, 0.9)}
+# The couple at the Great Outdoors' last table (the user, 2026-12-15: the sun hat; `HatPair` in src/world/hatpair.js). id: (deck, m of their table).
+HAT_PAIR = {"amb_hat_pair": (11, 241.0)}
+# The salon's man under the hood dryer (row 70; the user, 2026-12-15; `Sneezer` in src/world/sneezer.js). id: (deck, his picture's middle, px: tools/build_salon.py).
+SNEEZER = {"haz_sneezer": (11, 3552)}
+# The salon's stylist and his client, the wrong colour (the user, 2026-12-15; `WrongColour` in src/world/wrongcolour.js). id: (deck, their pictures' left edge, px).
+WRONG_COLOUR = {"amb_wrong_colour": (11, 3168)}
 # The theatre's popcorn (part 11's item 12, 2026-11-27): the man with the tub tips it now and then, and it lies on the
 # aisle's floor ahead of him (`Popcorn` in src/world/movers.js). id: (deck, m of the man, his person's id).
 POPCORN = {"haz_popcorn": (7, 204.2, "amb_audience_3"),     # (deck 6, 226.54 m until 2026-12-05: `amb_audience_3`)

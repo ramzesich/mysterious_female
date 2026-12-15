@@ -9918,3 +9918,30 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Checked:** the serve and its clearing at both tables frame by frame; the room from decks 4 and 6, the promenade, outside, through both glass doors: nothing of it shows. New: `region1.seasons`. `check_overlaps` lists the same two as before (decks 8 and 10).
   `boot region1 region2 mishaps loads throw golden highlight checkpoints rooms deliveries lang dash` and their cases (55 scenarios) pass, the rest not run. One of them, `mishaps.fitter` (deck 7's carpet fitter, not touched here), failed once and had its cause in the
   test: it put her down where he stood, he eased her 24 px aside, and the bulge came up beside her; he is moved first now (66 rounds, none missed). Approved in play. On `refine`, not merged.
+
+## 2026-12-15: the couple and the sun hat, the Great Outdoors' last table (the Implementation session, `fill-ship`)
+
+- **What (the user's, 11DE, 11DH):** the couple at 241 m drawn new from scratch in the terrace's own chairs, the taller umbrella behind their table, nothing on it. He sleeps; she sets her sun hat on his
+  head, laughs, freezes as his head comes up, takes it back. In none of the plan's rows. Background, washed 20%; neither the dash nor a tangerine does anything to them. The whole of it:
+  docs/part-11-round-3-log.md, "The couple at the last table".
+- **Changed on the way:** he nearly wakes where the hat was to slip over his face and stay; the laugh made again with her near hand.
+- **Tests:** `region6.hatpair` (new); `boot region6 region8 finale golden checkpoints throw loads mishaps highlight` and their cases pass; `check_overlaps` its two old lines; the rest not run.
+
+## 2026-12-15: the spa's salon and the man under the hood dryer (the Implementation session, `fill-ship`)
+
+- **What (the user's own, in row 70's place; 11DJ, 11DM, 11DO):** a big man asleep under the hood dryer in deck 11's salon sneezes every 7.5 s and his cucumber slices fly: in Bumbusik's face she sits down with one on
+  her eyes, then her checkpoint (47). The salon's furniture and the stylist's client made again in one style and to everyone's size, all at 12%. The whole of it: docs/part-11-round-3-log.md, "(6)".
+- **Changed from the plan:** nobody walks in her lane there; the old pieces of the same names (`salon-chair`, `hood-dryer`, `manicure-table`) have new sources, `salon-mirror` and `thing:salon-client` are drawn nowhere now.
+- **Tests:** `region9.sneezer` (new); `boot lang region9 mishaps highlight throw golden checkpoints finale` and their cases (45 scenarios) and `sound` pass; `check_overlaps` its two old lines, `check_sound` all within bounds; the rest not run.
+
+## 2026-12-15: the wrong colour, the salon's stylist and his client (the Implementation session, `fill-ship`)
+
+- **What (the user's, of five ideas; 11DR):** the salon's two mirrors swapped, the stylist and his client turned round at the forward one with a sequence of their own: he dyes her hair green, blue, pink and her own red while she scrolls on
+  her phone; she looks up and shakes her head; 25 s. Background, washed 12%, no sound; nothing Bumbusik does reaches them. The whole of it: docs/part-11-round-3-log.md, "The wrong colour".
+- **Changed on the way:** he reads the next bottle's label, not the one he used; the feed on her phone goes up with her finger (the user saw them go against each other).
+- **Tests:** `region9.colour` (new); `boot region9 highlight mishaps throw golden checkpoints finale` and their cases pass; `check_overlaps` its two old lines; the rest not run.
+
+## 2026-12-15: the sauna's benches, and her sit in the steam's gag (the Implementation session, `fill-ship`)
+
+- **What (the user's):** deck 11's two sauna benches drawn again straight on (11DT), the massage's guest level on the first as before; Bumbusik 1 px lower as she sits down in the steam's gag (17).
+- **Tests:** `boot region9 mishaps highlight` and their cases pass, with a check for each; `check_overlaps` its two old lines; the rest not run.
