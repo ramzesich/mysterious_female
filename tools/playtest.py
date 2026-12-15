@@ -11867,8 +11867,9 @@ def scenario_sound(b):
     spare = sorted(names - set(used))
     print(f"        ({len(names)} effects, {len(names) - len(spare)} of them used; not used: {', '.join(spare) or 'none'})")
     ok &= check(b.eval(f"{S}.enabled") and not b.eval(f"{S}.muted"), "sound is on")
+    # She runs until her third step sounds, not for a set time: this runs in real time, slower with other browsers open.
     n = count("step")
-    b.hold("right", 1.0)
+    hold_until(b, "right", lambda s: count("step") - n >= 3, timeout=4)
     wait(0.2)
     ok &= check(b.eval(f"{S}.running"), "the audio runs once a key has been pressed")
     ok &= check(count("step") - n >= 3, "her footsteps as she runs", count("step") - n)
