@@ -9878,3 +9878,11 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Checked:** every take-off both ways, standing and low; the room from decks 5 and 7, the promenade, outside, through both glass doors and in the crew door, with its lights on. `check_overlaps` lists two on decks 8 and 10 (balcony washing by cabin doors), the same
   before this change. New: `region2.bliss`; the fog's case in
   `mishaps.stretches` is the couple's. `boot region2 region3 region9 mishaps loads throw dash golden highlight sound checkpoints pause eaters finale` and their cases (73 scenarios, 1,696 checks) pass, the rest not run. Approved in play. On `refine`, not merged.
+
+## 2026-12-15: the couple and the sun hat, the Great Outdoors' last table (the Implementation session, `fill-ship`)
+
+- **What (the user's, 11DE, 11DH):** the couple at 241 m drawn new from scratch in the terrace's own chairs, the taller umbrella behind their table, nothing on it. He sleeps; she sets her sun hat on his
+  head, laughs, freezes as his head comes up, takes it back. In none of the plan's rows. Background, washed 20%; neither the dash nor a tangerine does anything to them. The whole of it:
+  docs/part-11-round-3-log.md, "The couple at the last table".
+- **Changed on the way:** he nearly wakes where the hat was to slip over his face and stay; the laugh made again with her near hand.
+- **Tests:** `region6.hatpair` (new); `boot region6 region8 finale golden checkpoints throw loads mishaps highlight` and their cases pass; `check_overlaps` its two old lines; the rest not run.

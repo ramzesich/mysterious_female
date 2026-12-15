@@ -349,6 +349,9 @@ export class BootScene extends Phaser.Scene {
         this.load.image('hammock', 'assets/ship/hammock/hammock.png');
         this.load.spritesheet('hammock-clips', 'assets/ship/hammock/clips.png', { frameWidth: 160, frameHeight: 96 });
         this.load.json('hammock-meta', 'assets/ship/hammock/hammock.json');
+        // The couple at the Great Outdoors' last table and the sun hat (tools/build_hat_pair.py).
+        this.load.spritesheet('hatpair', 'assets/ship/hatpair/pair.png', { frameWidth: 96, frameHeight: 72 });
+        this.load.json('hatpair-meta', 'assets/ship/hatpair/pair.json');
         // The theatre's popcorn lying on the aisle's floor, frame by frame (tools/build_popcorn.py).
         this.load.spritesheet('popcorn', 'assets/ship/popcorn.png', { frameWidth: 80, frameHeight: 8 });
         // (The honeymooners' picture, tools/build_honeymoon.py: src/world/honeymoon.js.)

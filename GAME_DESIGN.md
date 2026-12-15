@@ -1204,6 +1204,9 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   mugs from the crate by the big screen to the counter, her hands empty back; at both her back is to us and Bumbusik passes, walking she bounces her. Dashed at she
   looks back, the mugs wobbling a little; from behind only the mugs. A tangerine she stops with her foot and passes back. Once the bar is open she is behind the
   counter, wiping a mug, and neither is anything to the other.
+- **The couple and the sun hat (Decided, the user, 2026-12-15; `src/world/hatpair.js`):** at the next and last table a man in sunglasses is asleep and his wife sets her sun hat
+  on his head, leaning right across the table; she sits down and laughs behind her hand, freezes as his head comes up, and once he sleeps on takes the hat back. Background: passed
+  in front of, and nothing Bumbusik does reaches them.
 - **The Great Outdoors' reader (Decided, the user, 2026-12-15; `src/world/reader11.js`):** at the first parasol's table an old lady reads on her tablet (a book on the table
   "might imply that it can be collected by the player"). Now and then she folds its cover shut and lays it down, the warning, slides back with her chair, stands and stretches in
   Bumbusik's way, two seconds, and sits again: wait, hop over her, or run into her and bounce. A dash past her reading is looked after; at her stretching she drops into her chair at

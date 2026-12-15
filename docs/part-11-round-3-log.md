@@ -3768,6 +3768,19 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
 - **MERGED TO MAIN (2026-12-15, the user's word: "Carefully update from the latest main; merge back to main; push").** The café with Washie, the Sports Bar with its fans and waitress, the reader. Main had the Refinement session's sixteen
   commits (Guest Services, the lamp bar, the air bounce, the crawl, deck 12's glass walls, the clouds, the livery, Bliss): both sides kept, the sheets and the maps built again from the merged sources. A jump into the reader and the air bounce
   looked at together. 116 scenarios (`boot lang region3` to `region9`, `highlight throw loads deliveries checkpoints mishaps finale golden rooms keeps pause stairs`), `sound` pass; `check_overlaps` its two old lines; the rest not run.
+- **The couple at the last table, the sun hat (241 m; in none of the plan's rows, the user's own finding after the reader): BUILT and APPROVED 2026-12-15**
+  - **The fault:** they sat in wicker chairs of their own over the terrace's wooden ones, under the low umbrella in front of their table.
+  - **Settled, in the user's words:** of three things to do (the stolen sundae, arm wrestling, the sun hat) "3"; "Neither the dash nor the tangerines affect them"; "at first, let's fix
+    their table, umbrella, chairs" (11DE); "That's not her iced coffee. That's an unrelated glass, remove it ... Regenerate them properly from scratch": 11DF, 11DG, **11DH**; "there's something
+    wrong with the guy's hands ... remove what seems to be his far hand under his belly" (a patch of skin, out by rule); "She closes her mouth with either a wrong hand, or at the wrong side of
+    her mouth" (both: the far arm, drawn over the near cheek; the laugh alone made again with the near hand); asked whether they take the reader's 12%: "No", they stay at 20%.
+  - **As built:** `HAT_PAIR`, `src/world/hatpair.js`, `tools/build_hat_pair.py`, `assets/source/people/hatpair-raw/` (README with the jobs), `?at=hatpair11`, `region6.hatpair`. 39 generations. No sound.
+  - **Not as first told:** the hat was to slip down over his face and stay; he nearly wakes instead and drops off again, which ends where it began, so that the way back is the way there backwards.
+  - **Left:** the old figures `go_her`, `go_him` are still in the people's sheet, drawn nowhere.
+  - **Found on the way:** two people who do not touch are two layers: her freeze was moved to the moment his head comes up without a new clip. A hand at a mouth: say which arm ("the one closest
+    to the viewer, its elbow bends at her side, the forearm across the chest"), or the far one comes, drawn over the near cheek. Sitters cut from a redraw hung 3 px over the seat: measure the hips
+    against the seat's slats. Next choice 11DI.
+  - **Tests:** `region6.hatpair` (new) and what the terrace touches: see the decisions log. On `fill-ship`, not merged.
 - **AFTER THE CAFÉ: deck 11's (4), the Sports Bar's waitress (row 67, 203.5 to 208.5 m),** on the user's go-ahead; then (5) the reader (71), (6) the cucumber slices (70), (7) the lamp L8. Offered,
   unanswered: the dining area near the pool (the user's other two photos) and where it would be; his quick pace at her dash.
 

@@ -7187,6 +7187,58 @@ def scenario_region6__waitress(b):
     return ok
 
 
+def scenario_region6__hatpair(b):
+    """The couple at the Great Outdoors' last table and the sun hat (the user, 2026-12-15: 11DH; src/world/hatpair.js): the whole round, her chair back with her and in
+    again, the hat on him and back; passed in front either way and in a jump, at every stage of it; neither the dash nor a tangerine does anything to them."""
+    S, D11, X = "window.__ship", floor_y(11), exact_x(241)
+    K = mover("amb_hat_pair")
+    st = lambda: b.eval(f"{K}.state()")
+    hit = lambda: b.eval(f"!!{S}.lastMishap")
+    her = lambda: b.state()["x"]
+    b.open("?reset&play&at=hatpair11&did=bb1,bb5&tangerines=infinite", start=None)
+    steps = b.eval(f"{K}.meta.steps")
+    total = sum(s[2] for s in steps) / 1000
+    ok = check(20 < total < 25 and abs(her() - exact_x(238.6)) < 4, "the start place, and a round's length", (her(), total))
+    old = b.eval(f"{S}.worldLayer.list.filter(o => /^(sundae|iced-coffee|lemonade|parasol-w|parasol-bg)/.test(o.frame?.name ?? '') && Math.abs(o.x - {X}) < 60 && Math.abs(o.y - {D11}) < 60).length")
+    tall = b.eval(f"{S}.worldLayer.list.filter(o => /^parasol-tall/.test(o.frame?.name ?? '') && Math.abs(o.x - {X}) < 4).length")
+    people = b.eval(f"{S}.world.people.list.filter(p => /^amb_go_h/.test(p.id)).length")
+    ok &= check(old == 0 and tall == 1 and people == 0, "the taller umbrella, a bare table, the old pair gone", (old, tall, people))
+    seen, chair, body = set(), set(), set()
+    for _ in range(int((total + 1) * 30)):
+        wait(1 / 30)
+        s = st()
+        seen.add(s["step"])
+        chair.add(s["chair"])
+        body.add(s["body"])
+        ok &= s["chair"] == steps[s["step"]][1] and s["frame"] == steps[s["step"]][0]
+    ok = check(ok and len(seen) == len(steps) and len(body) == 16, "the whole round and his breathing", (len(seen), len(steps), len(body)))
+    ok &= check(min(chair) == -8 and max(chair) == 0, "her chair back with her and in again", sorted(chair))
+    # Past them both ways, in a jump, in the dash: at a different moment of the round each time.
+    for what, side, go in (("walking", -1, "right"), ("walking", 1, "left"), ("jumping", -1, "right"), ("dashing", -1, "right"), ("dashing", 1, "left")):
+        b.teleport(X + side * 90, D11)
+        wait(2.1)
+        b.key(go, True)
+        wait(0.1)
+        before = st()["step"]
+        if what == "jumping":
+            b.tap("space")
+        if what == "dashing":
+            b.tap("d")
+        wait(1.0)
+        b.key(go, False)
+        n = (st()["step"] - before) % len(steps)
+        ok &= check((her() - X) * side < -20 and not hit() and n <= 14, f"{what} past to the {go}: nothing stops her, their round goes on", (her() - X, hit(), n))
+    b.teleport(X - 80, D11)
+    wait(0.5)
+    b.hold("right", 0.05)
+    b.tap("f")
+    wait(0.2)
+    n = b.eval(f"{S}.loose.all.length") if b.eval(f"!!{S}.loose.all") else 1
+    wait(1.5)
+    ok &= check(n == 1 and not hit(), "a tangerine thrown at them goes on its way", n)
+    return ok
+
+
 def scenario_region6__reader(b):
     """The Great Outdoors' reader (the user, 2026-12-15: 11CS, 11CV, 11CZ with a cover; src/world/reader11.js): reading, her tablet shut and laid down, up with her
     chair pushed back, stretching, down again; passable sitting, the bounce up, a hop clears her; a dash past her reading is looked after either way, at her

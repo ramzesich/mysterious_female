@@ -696,8 +696,7 @@ PEOPLE = {
                         under="far", cover=[("patio-chair-arm-w20", 219.646, 0)],
                         bubble=("canister", "flag:kid_fed", "flag:table", 5)),
     # (The reader at the table before theirs is a line of one since 2026-12-15: `haz_reader_11`, QUEUES.)
-    "amb_go_her": dict(at=(11, 240.52), who="go_her", face=1, layer="back"),
-    "amb_go_him": dict(at=(11, 241.48), who="go_him", face=-1, layer="back"),
+    # (The couple at the last table: `HAT_PAIR` since 2026-12-15.)
     "amb_audience_2": dict(hear="shh", at=(6, 213.25), who="aud_lady", face=1, layer="back"),
     # (The man with the popcorn tub, `haz_popcorn`: in deck 6's stalls at 226.54 m until 2026-12-05, then the Stardust
     # balcony's first seat, the user: "Move the popcorn man from deck 6 here, put him at the first forward row".)
@@ -1274,6 +1273,8 @@ PORTHOLES = {"look_wake": (4, 249.96, 52)}
 # Slot machines that pay out over the floor (`haz_chips`): id: (deck, m, half the spill's width m).
 # (The two either side of the jackpot's machine, 151.9 and 154.29, taken out: the user, 2026-12-06, refinement 16.)
 CHIPS = {"haz_chips_3": (7, 166.79, 0.9)}
+# The couple at the Great Outdoors' last table (the user, 2026-12-15: the sun hat; `HatPair` in src/world/hatpair.js). id: (deck, m of their table).
+HAT_PAIR = {"amb_hat_pair": (11, 241.0)}
 # The theatre's popcorn (part 11's item 12, 2026-11-27): the man with the tub tips it now and then, and it lies on the
 # aisle's floor ahead of him (`Popcorn` in src/world/movers.js). id: (deck, m of the man, his person's id).
 POPCORN = {"haz_popcorn": (7, 204.2, "amb_audience_3"),     # (deck 6, 226.54 m until 2026-12-05: `amb_audience_3`)
