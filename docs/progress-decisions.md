@@ -9878,3 +9878,20 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Checked:** every take-off both ways, standing and low; the room from decks 5 and 7, the promenade, outside, through both glass doors and in the crew door, with its lights on. `check_overlaps` lists two on decks 8 and 10 (balcony washing by cabin doors), the same
   before this change. New: `region2.bliss`; the fog's case in
   `mishaps.stretches` is the couple's. `boot region2 region3 region9 mishaps loads throw dash golden highlight sound checkpoints pause eaters finale` and their cases (73 scenarios, 1,696 checks) pass, the rest not run. Approved in play. On `refine`, not merged.
+
+## The Spinnaker Lounge redecorated; her four songs at its piano (2026-12-15, the Refinement session)
+
+- **The user:** "let's do the visual overhaul of Spinnaker, in the similar way we did Bliss". From their two photos and two public ones, three flat roughs over the game's own picture (A windows from door to door, B a window lounge, a bandstand under
+  coloured glass, a bar in cherry wood, C cherry wood with upright windows): **B**. Settled one by one: the stage lamps come alive while she plays; nobody new in the room. The art approved washed **12%** (of their own colours, 12 and 20%).
+  `assets/source/spinnaker/` (README with the jobs, `roughs.py`); 76 generations.
+- **Built:** `tools/build_spinnaker.py` (the room's whole back one picture, its panes empty; the counter before the barman; the lamps' lenses; the two guests on the room's own seats), `src/world/spinnaker.js` (the picture just over the live sea, the lamps and
+  their beams), `SPINNAKER` in the config. The old windows, curtains, sofa, tables, bar and fans are out of the map; the carpet is teal hatched in cream. The guitar, its amp and his pick went from 47.9 to 51.8 m, by the piano.
+- **Her songs:** what she picked out till now was no tune ("What tune does she play now?"). The user's four, **the next one each time, round and round** ("play the songs in a loop, rather than randomly"), in their order: Jingle Bells, Feliz Navidad, the
+  Outlander theme (the old Skye Boat Song), Завтра by Surface Tension. The last is the lead guitar's line after the chorus (the user's idea), read out of their own recording: a guitar in octaves, each note measured in both; the recording itself is not in the
+  repository. 8 to 13.5 s each; she is held while she plays. `SPINNAKER_SONGS` in `src/sfx.js`, the tune and its chords.
+- **"I hardly recognized Jingle bells, and the other two I couldn't recognize at all":** the keys were sent one by one, and the sound engine takes the same effect twice within 0.03 s for one (`GAP`), so every melody note with a bass note under it was lost, 34 of 65.
+  A song is one effect now (`pianoSong`). My check had counted the notes asked for; `region9.spinnaker` reads the notes back out of the sound. "Great, all work well now".
+- **Corrections in play:** the first lamp's lens, half coloured (the window frame ran into it: the fifth lamp's lens and rim in its place); the piano 1 px down.
+- **For the Implementation session:** row 58 of `docs/plan-the-rest.md` (a couple at their dance lesson, the Spinnaker, 46 to 52 m) would dance before the new bandstand; left as it is in the plan.
+- **Checked:** the room from deck 11, the balcony, the kids' pool, through both doors, outside (O): nothing of it shows. `check_overlaps` lists the same two as before (decks 8 and 10). `boot region2 region3 region8 region9 finale throw golden highlight checkpoints
+  rooms keeps pause lang sound` and their cases (52 scenarios) pass, the rest not run. Approved in play. On `refine`, not merged.

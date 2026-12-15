@@ -8,14 +8,12 @@
 // opens the reading nook once all fourteen books are back. Places come from maps/world.json (`bow`).
 
 import { PLAYER, GAGS, SLIDE_RIDE, SWIM } from '../config.js';
-import { sfx } from '../sfx.js';
+import { sfx, SPINNAKER_SONGS } from '../sfx.js';
 import { rumble } from '../rumble.js';
 import { t } from '../lang.js';
 import { writeSave } from '../save.js';
 import { PillowSiege, Tag } from './splash.js';
 
-// The Spinnaker's piano: a note of her tune every this many ms (`piano()`).
-const PIANO_BEAT = 330;
 
 const M = 48;
 const HALF = PLAYER.height / 2;
@@ -558,13 +556,19 @@ export const bow = {
         return false;
     },
 
-    // E at the Spinnaker's grand piano (population: `sec_piano`): a few notes, one every `PIANO_BEAT` ms. She steps to its keys and plays standing,
-    // striking them (the secrets' refinement 10, the user, 2026-12-05): her own clip made at this piano, from her stand
-    // back to it, played where it was made (tools/build_piano_play.py), her own picture hidden while it plays.
+    // E at the Spinnaker's grand piano (population: `sec_piano`): one of her songs (`SPINNAKER_SONGS` in src/sfx.js; the user, 2026-12-15), the
+    // next one each time, round and round ("play the songs in a loop, rather than randomly"). She steps to its keys and plays standing, striking them (the secrets' refinement 10, the user,
+    // 2026-12-05): her own clip made at this piano, from her stand back to it, played where it was made (tools/build_piano_play.py), her own
+    // picture hidden while it plays. The bandstand's lamps come alive with her notes (src/world/spinnaker.js).
     piano() {
         const s = this.scene, w = this.world, her = s.player, B = this.B.piano, P = s.cache.json.get('piano-play-meta');
         if (w.carry || this.playing) return false;
         this.playing = true;
+        const pick = SPINNAKER_SONGS[(SPINNAKER_SONGS.indexOf(this.song) + 1) % SPINNAKER_SONGS.length], ms = pick.beat * 1000;
+        this.song = pick;
+        // When each note falls, for her hands and the lamps (the song itself is one sound, `pianoSong`).
+        let at = 0;
+        const notes = pick.tune.map(([, beats]) => { const n = at * ms; at += beats; return n; }), length = at * ms;
         w.cut(async () => {
             her.body.setVelocity(0, 0);
             if (Math.abs(her.x - B.x) > 1) {
@@ -576,40 +580,34 @@ export const bow = {
             her.body.reset(B.x, her.y);
             s.pose('stand');
             await w.wait(150);
-            let key = 0;
-            const note = () => {
-                sfx.piano(key++);
-                const n = s.add.text(B.x + 22 + Phaser.Math.Between(-6, 10), B.y - 58, Phaser.Math.Between(0, 1) ? '♪' : '♫', { fontFamily: 'Verdana, sans-serif', fontSize: '10px', color: '#2e222f', stroke: '#ffffff', strokeThickness: 2, resolution: 4 })
+            w.spinnaker?.play();
+            const strike = () => {
+                w.spinnaker?.note();
+                const q = s.add.text(B.x + 22 + Phaser.Math.Between(-6, 10), B.y - 58, Phaser.Math.Between(0, 1) ? '♪' : '♫', { fontFamily: 'Verdana, sans-serif', fontSize: '10px', color: '#2e222f', stroke: '#ffffff', strokeThickness: 2, resolution: 4 })
                     .setOrigin(0.5).setDepth(s.DEPTH.fx);
-                w.add([n]);
-                s.tweens.add({ targets: n, y: n.y - 26, x: n.x + Phaser.Math.Between(-8, 14), alpha: 0, duration: 1100, onComplete: () => n.destroy() });
+                w.add([q]);
+                s.tweens.add({ targets: q, y: q.y - 26, x: q.x + Phaser.Math.Between(-8, 14), alpha: 0, duration: 1100, onComplete: () => q.destroy() });
             };
-            if (P) {
-                const play = (this.pianoPlay ??= w.add(s.add.sprite(0, 0, 'piano-play', 0).setOrigin(0)));
-                play.setPosition(B.x + P.dx, B.y + P.dy).setFrame(0).setDepth(s.DEPTH.player).setVisible(true);
-                her.setVisible(false);
-                // (Her frames set from one clock, as the scenes' are: her raise and lowering at the clip's pace, and
-                // while her hands are at the keys one frame a note, each note on its strike: the user, "this doesn't
-                // match the music".)
-                const [p0, p1] = P.play, up = 1000 / P.fps;
-                const at = i => i <= p0 ? i * up : i <= p1 ? p0 * up + (i - p0) * PIANO_BEAT : p0 * up + (p1 - p0 + 1) * PIANO_BEAT + (i - p1 - 1) * up;
-                const t0 = s.time.now, end = at(P.n);
-                let shown = -1;
-                for (let t = 0; t < end; t = s.time.now - t0) {
-                    let i = 0;
-                    while (i + 1 < P.n && at(i + 1) <= t) i++;
-                    if (i !== shown) {
-                        play.setFrame(i);
-                        if (i >= p0 && i <= p1) note();
-                        shown = i;
-                    }
-                    await w.wait(16);
+            const play = (this.pianoPlay ??= w.add(s.add.sprite(0, 0, 'piano-play', 0).setOrigin(0)));
+            play.setPosition(B.x + P.dx, B.y + P.dy).setFrame(0).setDepth(s.DEPTH.player).setVisible(true);
+            her.setVisible(false);
+            // (Her frames set from one clock, as the scenes' are: her raise and lowering at the clip's pace, and while her hands are at the
+            // keys one frame a note, round and round its strikes, each note on its own: the user, "this doesn't match the music".)
+            const [p0, p1] = P.play, up = 1000 / P.fps, from = p0 * up, t0 = s.time.now, end = from + length + (P.n - 1 - p1) * up;
+            let k = -1, playing = false;
+            for (let t = 0; t < end; t = s.time.now - t0) {
+                const m = t - from;
+                if (m >= 0 && !playing) {
+                    playing = true;
+                    sfx.pianoSong(SPINNAKER_SONGS.indexOf(pick));
                 }
-                play.setVisible(false);
-                her.setVisible(true);
-            } else {
-                for (let k = 0; k < 8; k++) { note(); await w.wait(PIANO_BEAT); }
+                for (; k + 1 < notes.length && notes[k + 1] <= m; k++) strike();
+                play.setFrame(m < 0 ? Math.floor(t / up) : m < length ? p0 + Math.max(0, k) % (p1 - p0 + 1) : Math.min(P.n - 1, p1 + 1 + Math.floor((m - length) / up)));
+                await w.wait(16);
             }
+            w.spinnaker?.rest();
+            play.setVisible(false);
+            her.setVisible(true);
             s.pose('stand');
             w.secretFound('sec_piano');
             this.playing = false;

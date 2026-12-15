@@ -222,7 +222,7 @@ new one added there should be added here too.
 
 | Place | Link |
 |---|---|
-| `spinnaker`: the Spinnaker Lounge | <http://localhost:8000/?play&at=spinnaker&cards=all> |
+| `spinnaker`: the Spinnaker Lounge, half a metre forward of its piano (walk right till it pulses, E: the next of her four songs) | <http://localhost:8000/?play&at=spinnaker&cards=all> |
 | `chapel`: inside the Chapel | <http://localhost:8000/?play&at=chapel&cards=all> |
 | `champs`: Champs Bar | <http://localhost:8000/?play&at=champs&cards=all> |
 | `deck12`: the sun deck, over the pools | <http://localhost:8000/?play&at=deck12&cards=all> |

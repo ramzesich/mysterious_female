@@ -2223,29 +2223,14 @@ def build_objects():
     # lounge's doors open onto it.
     for m in (35.0, 39.0, 42.8):        # clear of the lounge's door (the user)
         at12(m, "planter-palm")
-    # The Spinnaker Lounge, the observation lounge (the user's photos): tall windows, a wood ceiling
-    # with fans, a blue carpet, cream armchairs with dark wood arms at white marble tables, a dark
-    # sofa, a piano and a bar.
-    # Its own windows, from the user's photos: tall panes in white frames, beige curtains gathered
-    # at each, a white sill, a brass handrail along them (drawn by the game).
-    decor("spinnaker-windows", "spinnakerwindows", exact_x(46.4), exact_x(56.4), deck=12)
-    add(point("sign-spinnaker", "sign", exact_x(45.4), floor_y(12) - 96, [prop("text", "Spinnaker Lounge"), prop("style", "plaque")]))
-    around(12, 46.9, "marble-table-bg", "armchair-cream-bg", on_top="martini-bg", sides=(False, True))
-    at12(49.4, "navy-sofa")
-    at12(50.8, "marble-table")
-    at12(50.8, "olives", height("marble-table-bg"))
-    # (46.44 and 52.1 m: armchairs with guests in them, tools/population.py.)
-    # (The bandstand corner between the cream armchair and the sofa, 2 px down: the user, 2026-11-21, with his guitar
-    # pick on the amp. The piano made again, 2026-12-05: its keys' end 8 px in front of where she stands to play it,
-    # `BOW["piano"]` in tools/population.py, as in the picture the user chose.)
-    put(12, 0, "grand-piano-bg", x=exact_x(53.02) + 8 + width("grand-piano-bg") // 2)
-    put(12, 0, "bandstand-bg", -2, x=2793)
-    at12(55.7, "back-bar")
-    at12(55.7, "bar-counter")
-    for m in (55.2, 56.2):
-        at12(m, "bar-stool")
-    for m in (47.5, 51.5, 55.5):
-        hang12(m, "ceiling-fan")
+    # The Spinnaker Lounge, the observation lounge: its whole back one picture over the live sea, its counter, its lamps
+    # (tools/build_spinnaker.py, src/world/spinnaker.js; redecorated from the user's photos, 2026-12-15). Here only what she
+    # uses: the piano (made again, 2026-12-05: its keys' end 8 px in front of where she stands to play it, `BOW["piano"]` in
+    # tools/population.py) and, by it since 2026-12-15, the guitar with its amp, 2 px down (the user, 2026-11-21), where his
+    # guitar pick lies. (Its two guests: `amb_lounge_her` and `_him`.)
+    # (The piano 1 px down: the user, 2026-12-15.)
+    put(12, 0, "grand-piano-bg", -1, x=exact_x(53.02) + 8 + width("grand-piano-bg") // 2)
+    put(12, 0, "bandstand-bg", -2, x=2980)
     # The kids' pool outside it, open to the sky: a splash pool sunk in the deck (the game fills
     # it; out of sight from deck 11), the slide into it, a mushroom fountain, the hot tub, toys.
     # The slide stands on the deck, the foot of its chute on the pool's rim (the user: it was off); the mushroom has no
@@ -2689,11 +2674,14 @@ def draw_tile(tile_id):
             px[y][x] = hex_rgba("#7f708a")
         rect(0, 15, 15, 15, hex_rgba("#6f7882"))
     elif tile_id == SPINNAKER_CARPET:
-        # The Spinnaker Lounge: a blue carpet with a pale scrolling pattern (the user's photo).
+        # The Spinnaker Lounge: a teal carpet hatched in cream (the user's photo; 2026-12-15).
         rect(0, 0, 15, 15, hex_rgba("#8e98a3"))
-        rect(0, 0, 15, 3, hex_rgba("#4d65b4"))
-        for x, y in ((1, 1), (2, 2), (6, 1), (9, 2), (10, 1), (14, 2)):
-            px[y][x] = hex_rgba("#8fd3ff" if x % 2 else "#323353")
+        rect(0, 0, 15, 3, hex_rgba("#265c70"))
+        for x, y in ((1, 1), (2, 1), (5, 2), (8, 1), (9, 1), (10, 2), (13, 1), (14, 2)):
+            px[y][x] = hex_rgba("#cecbbe")
+        for x in (4, 12):
+            for y in range(4):
+                px[y][x] = hex_rgba("#8fb0b4")
         rect(0, 15, 15, 15, hex_rgba("#6f7882"))
     elif tile_id == SUSHI_WALL:
         # The Sushi Bar: shoji panels, white paper in a light wood grid.

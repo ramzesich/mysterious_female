@@ -169,6 +169,7 @@ OWN_COLOURS = {"massage-gun", "plant-pot", "massage-pad", "robot", "splash-pillo
 # (The gym's balls, every frame of their roll: tools/build_gym_ball.py.)
 OWN_COLOURS |= {f"gym-ball-{c}-{i:02d}" for c in ("purple", "blue") for i in range(32)}
 # (Part 11's third round, deck 5, 2026-11-29: generated at their size with the game's own props as their style, approved as drawn.)
+OWN_COLOURS |= {"lounge-her", "lounge-him"}     # (the Spinnaker's two guests on their seats, 2026-12-15: tools/build_spinnaker.py)
 OWN_COLOURS |= {"linen-dolly", "water-crates", "porter-bags"}     # (part 11's third round, 38, 40, 41)
 # (The two pillows under the feather's shelf on deck 4, in the laundry cart's place: F8, the user's play, 2026-11-29;
 # generated at their size with the delivery's pillows as the style, `tries/f8/`.)

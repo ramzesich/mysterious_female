@@ -65,6 +65,7 @@ import { Perfume } from './perfume.js';
 import { Hammock } from './hammock.js';
 import { ShaftWind } from './shaftwind.js';
 import { Bliss } from './bliss.js';
+import { Spinnaker } from './spinnaker.js';
 import { Twist } from './twist.js';
 import { PillowSiege } from './splash.js';
 import { sign, SIGN_LOOKS } from '../signs.js';
@@ -1540,6 +1541,9 @@ export class World {
                 break;
             case 'bliss':       // (Bliss's room, its stage's lights and the lady on its sofa: src/world/bliss.js.)
                 this.movers.push(this.bliss = new Bliss(this, e));
+                break;
+            case 'spinnaker':   // (The Spinnaker Lounge's room and its bandstand's lights: src/world/spinnaker.js.)
+                this.movers.push(this.spinnaker = new Spinnaker(this, e));
                 break;
             case 'rounds':
                 this.movers.push(new Rounds(this, e));

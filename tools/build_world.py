@@ -617,6 +617,8 @@ def build_world():
                          door=door, flag=flag, route="inside", **({"dishes": dishes[0]} if dishes else {}), **opts))
     # Bliss's room (src/world/bliss.js; the user, 2026-12-15): its left edge, its floor, the crew door its rays cross.
     ents.append(dict(kind="bliss", id="bliss", x=B.exact_x(110), y=B.floor_y(6), route="inside", door=B.exact_x(BLISS_DOOR_M)))
+    # The Spinnaker Lounge's room (src/world/spinnaker.js; the user, 2026-12-15): its left edge, its floor.
+    ents.append(dict(kind="spinnaker", id="spinnaker", x=B.exact_x(44), y=B.floor_y(12), route="inside"))
     # Region 7's (src/world/outside.js).
     # (The steward on his rounds, made again on the breakfast round's pattern, 2026-12-11: his doors, as hers.)
     for rid, (deck, doors, who, *opts) in ROUNDS.items():

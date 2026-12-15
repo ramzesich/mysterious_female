@@ -10677,9 +10677,9 @@ def scenario_region9(b):
     play = f"[{S}.world.story.pianoPlay?.visible ?? false, {S}.player.visible]"
     ok &= check(b.state()["mode"] == "scripted" and b.eval(play) == [True, False], "E at the grand piano: she plays", b.eval(play))
     b.shot("region9-piano")
-    # (Her play is one strike a note since 2026-12-05, about 4.8 s: wait until she is hers again.)
+    # (Her songs are 8 to 13.5 s: wait until she is hers again.)
     t0 = now()
-    while b.state()["mode"] != "play" and now() - t0 < 8:
+    while b.state()["mode"] != "play" and now() - t0 < 16:
         wait(0.2)
     ok &= check("sec_piano" in seen() and b.state()["mode"] == "play", "a few notes, and back")
     # The kids' pool: up the slide's ladder, down its chute, into the water.
@@ -11478,31 +11478,90 @@ def scenario_region9__glass(b):
     return ok
 
 
+def scenario_region9__spinnaker(b):
+    """The Spinnaker Lounge redecorated (the user, 2026-12-15): its room one picture over the live sea, the old furniture out of it;
+    her four songs at the piano in the user's order, round and round, one strike a note; the bandstand's lamps and beams alive while
+    she plays, calm else; and every note of each song's tune really in its sound (sent key by key, more than half were lost)."""
+    S = "window.__ship"
+    L = f"{S}.world.spinnaker"
+    b.open("?reset&play&at=spinnaker", start=None)
+    wait(0.5)
+    x0 = exact_x(44)
+    got = js(b, f"""(() => {{ const n = {S}.worldLayer.list, k = n.find(o => o.texture?.key === 'spinnaker-room');
+        return [k && [k.x, k.y, k.width, k.height], n.filter(o => o.texture?.key === 'shipart' && o.x > {x0} && o.x < {x0 + 640}
+            && o.y > {D12 - 128} && o.y < {D12 + 4}).map(o => o.frame.name.replace(/-(bg|lt|w\\d+)$/, '')).filter(f => !/^(grand-piano|bandstand|door-deck)$/.test(f))]; }})()""")
+    ok = check(got == [[x0, D12 - 128, 648, 128], []], "the room is one picture, only the piano and the guitar with its amp of the map's in it", got)
+    glass = js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('spinnaker-room').getSourceImage(); c.width = i.width; c.height = i.height;"
+                  " const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data, L = window.__ship.cache.json.get('spinnaker').panes;"
+                  " let a = 0, b = 0; for (let y = 0; y < i.height; y++) for (let x = 0; x < i.width; x++) if (!d[(y * i.width + x) * 4 + 3]) (x >= L[0] && x < L[2] && y >= L[1] && y < L[3]) ? a++ : b++; return [a, b]; })()")
+    ok &= check(glass[0] > 8000 and glass[1] == 0, "its panes are open to the sea, and nothing else of it", glass)
+    rest = js(b, f"{L}.state()")
+    ok &= check(rest["level"] == 0, "the lamps calm", rest)
+    songs = b.eval("(async () => (await import('/src/sfx.js')).SPINNAKER_SONGS)()", settle=True)
+    ok &= check([s["name"] for s in songs] == ["Jingle Bells", "Feliz Navidad", "Outlander", "Завтра"], "four songs, in the user's order", [s["name"] for s in songs])
+    b.teleport(exact_x(53.02) - 5, D12)
+    wait(0.4)
+    heard, shown = [], []
+    for k in range(5):
+        n0 = js(b, f"[{L}.state().notes, window.__sfx.counts.pianoSong || 0]")
+        b.tap("e")
+        wait(1.6)
+        st = js(b, f"{L}.state()")
+        t0 = now()
+        while b.state()["mode"] != "play" and now() - t0 < 16:
+            wait(0.2)
+        n1 = js(b, f"[{L}.state().notes, window.__sfx.counts.pianoSong || 0]")
+        heard.append(b.eval(f"{S}.world.story.song.name"))
+        shown.append([st["level"] == 1, st["tints"] != rest["tints"], n1[0] - n0[0] == len(songs[k % 4]["tune"]), n1[1] - n0[1]])
+    ok &= check(heard == [songs[k % 4]["name"] for k in range(5)], "E: the next song each time, and round again", heard)
+    ok &= check(all(q == [True, True, True, 1] for q in shown), "the lamps alive, their colours moving on, a strike for each note, the song one sound", shown)
+    wait(1)
+    ok &= check(js(b, f"{L}.state().level") == 0, "she is done: the lamps calm again", js(b, f"{L}.state().level"))
+    # The tune read back out of each song's own sound: at each note's moment, the strongest pitch of the tune's range.
+    import numpy as np
+    for i, s in enumerate(songs):
+        B = s["beat"]
+        raw = b.eval(f"""(async () => {{ const [l] = await window.__sfx.render('pianoSong', [{i}], {sum(q[1] for q in s['tune']) * B + 1:.2f}, 22050);
+            const o = Int16Array.from(l, v => Math.max(-1, Math.min(1, v)) * 32767), u = new Uint8Array(o.buffer); let t = '';
+            for (let k = 0; k < u.length; k += 8192) t += String.fromCharCode(...u.subarray(k, k + 8192)); return btoa(t); }})()""", settle=True)
+        x, at, bad = np.frombuffer(base64.b64decode(raw), dtype=np.int16).astype(float), 0, []
+        for m, beats in s["tune"]:
+            a, n = int((at * B + 0.025) * 22050), int(22050 * min(0.16, beats * B * 0.85))
+            f, hz = np.abs(np.fft.rfft(x[a:a + n] * np.hanning(n), 32768)), np.fft.rfftfreq(32768, 1 / 22050)
+            power = {k: f[np.abs(hz / (440 * 2 ** ((k - 69) / 12)) - 1) < 0.018].max() for k in range(60, 90)}
+            if max(power, key=power.get) != m:
+                bad.append((at, m, max(power, key=power.get)))
+            at += beats
+        ok &= check(not bad, f"{s['name']}: all {len(s['tune'])} notes of its tune sound", bad)
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    return ok
+
+
 def scenario_region9__pick(b):
     """His guitar pick (§4 2.1, thing 16; deck 12, the Spinnaker Lounge): not on the amp before the table scene; after it,
-    on the amp of the new bandstand corner between the cream armchair and the sofa, resting on its wide edge (the user's),
-    and E takes it, a thing of his. The lounge as the user set it, 2026-11-21: the corner 2 px down, the two seated guests
-    2 px down, hers 5 px forward; the piano made again (2026-12-05), its keys' end 8 px in front of where she plays."""
+    on the amp on the bandstand, resting on its wide edge (the user's), and E takes it, a thing of his. The lounge as it is since
+    2026-12-15: the guitar and its amp by the piano, 2 px down, the piano 1 px down, its keys' end 8 px in front of where she plays,
+    the two guests on the room's own seats."""
     S = "window.__ship"
     item = f"{S}.world.things.find(t => t.id === 'keep_pick')"
     pieces = ("JSON.stringify((() => { const out = {}; const walk = l => { for (const o of l) { if (o.list) walk(o.list);"
-              " const f = o.frame?.name; if (typeof f === 'string' && /^(bandstand-w20|grand-piano-w20|lounge-her|lounge-him)$/.test(f)"
+              " const f = o.frame?.name; if (typeof f === 'string' && /^(bandstand-lt|grand-piano-lt|lounge-her|lounge-him)$/.test(f)"
               " && o.visible && Math.abs(o.y - %d) < 30) { const r = o.getBounds(); out[f] = [Math.round(r.x), Math.round(r.bottom)]; } } };"
               f" walk({S}.children.list); return out; }})())") % D12
     b.open("?reset&play&at=deck12")
     wait(0.4)
     ok = check(not b.eval(f"!!({item}?.pick?.visible)"), "before the table scene: no pick on the amp")
     got = json.loads(b.eval(pieces))
-    want = {"bandstand-w20": [2777, D12 + 2], "grand-piano-w20": [exact_x(53.02) + 8, D12], "lounge-her": [2689, D12 + 2],
-            "lounge-him": [2965, D12 + 2]}
-    ok &= check(all(got.get(k) == v for k, v in want.items()), "the corner, the piano and the two guests where the user put them",
+    want = {"bandstand-lt": [2964, D12 + 2], "grand-piano-lt": [exact_x(53.02) + 8, D12 + 1], "lounge-her": [2618, D12 + 1],
+            "lounge-him": [2734, D12 + 1]}
+    ok &= check(all(got.get(k) == v for k, v in want.items()), "the guitar by the piano, the piano and the two guests where the user has them",
                 got)
     b.open("?reset&play&at=deck12&did=table")
     wait(0.4)
     pick = b.eval(f"[{item}.pick.visible, {item}.pick.x, {item}.pick.y]")
-    ok &= check(pick == [True, exact_x(47.9375), D12 - 16], "after it: on the amp's top, point up", pick)
-    b.close_up("pick-amp", 2790, D12 - 24, 120, 60, 5)
-    b.teleport(exact_x(47.9375), D12)
+    ok &= check(pick == [True, exact_x(51.8333), D12 - 16], "after it: on the amp's top, point up", pick)
+    b.close_up("pick-amp", 2977, D12 - 24, 120, 60, 5)
+    b.teleport(exact_x(51.8333), D12)
     wait(0.3)
     b.tap("e")
     wait(0.4)
@@ -14304,7 +14363,7 @@ def scenario_highlight(b):
     ok &= check(bool(st) and st[0]["key"] == "thing:sec_piano" and st[0]["parts"][0]["mode"] == "muted" and st[0]["parts"][0]["frame"] == "grand-piano",
                 "at the grand piano: shown by its full twin, the wash pulsing off it", st)
     at(x - 160, y, settle=0.8)
-    ok &= check(b.eval(f"{H}.state()") == [] and b.eval(f"{H}.find(o => o.frame.name === 'grand-piano-w20').length") == 1,
+    ok &= check(b.eval(f"{H}.state()") == [] and b.eval(f"{H}.find(o => o.frame.name === 'grand-piano-lt').length") == 1,
                 "away from it: muted again, nothing left over", b.eval(f"{H}.state()"))
     # The Four Seasons' ice swan is a background piece only (the user, 2026-12-05): nothing pulses at it.
     st = at(exact_x(177.6) - 10, D5)

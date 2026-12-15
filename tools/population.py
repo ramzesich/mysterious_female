@@ -386,9 +386,10 @@ ITEMS = {
     # His handheld (15), on the left seat cushion of Champs' new sofa (deck 12, in the aft high table's place): only
     # after the table scene. Its close-up a pro redraw of his model's photo; its world picture the user's own pixels.
     "keep_handheld": (12, 97.9167, "keep:him:handheld", "flag:table", 18, "thing:handheld"),
-    # His guitar pick (16; his own, red, from the user's photo), on the amp of the Spinnaker's new bandstand corner,
+    # His guitar pick (16; his own, red, from the user's photo), on the amp on the Spinnaker's bandstand (by the piano since
+    # 2026-12-15, 47.94 m before),
     # resting on its wide edge, point up (the user's): only after the table scene.
-    "keep_pick": (12, 47.9375, "keep:him:pick", "flag:table", 16, "thing:guitar-pick"),
+    "keep_pick": (12, 51.8333, "keep:him:pick", "flag:table", 16, "thing:guitar-pick"),
 }
 
 # How many things to find there are of each kind, for the HUD (§4.1).
@@ -798,8 +799,8 @@ PEOPLE = {
     "amb_cer_bride": dict(at=("chapel", 218), who="wed_bride", face=-1, idle="idle", after="flag:wedding"),
     "amb_cer_d": dict(at=("chapel", 254), who="wed_guest_d", face=-1, after="flag:wedding", until="flag:catch&!flag:home"),
     "npc_pastrychef": dict(at=(12, 168.5), who="pastrychef", face=-1, idle="idle"),
-    "amb_barman_sp": dict(at=(12, 55.7), who="barman_sp", face=-1, idle="shine", layer="back",
-                          cover=[("bar-counter-bg", 55.7, 0), ("bar-stool-bg", 55.2, 0), ("bar-stool-bg", 56.2, 0)]),
+    # (Behind his counter, a picture of the room's: src/world/spinnaker.js.)
+    "amb_barman_sp": dict(at=(12, 55.7), who="barman_sp", face=-1, idle="shine", layer="back"),
     "amb_poolkid_a": dict(at=(12, 58.05), who="poolkid_a", face=1, idle="hop", layer="back"),
     # (In the kids' pool's bubble bath, not under the mushroom since 2026-12-05: the user, "inside the bubble bath ...
     # visible from his ring up", the water over him from his ring's middle down: `kidInBath` in src/world/bow.js.)
@@ -921,9 +922,10 @@ PROPS = {
     # guest on the second massage table and a client in the second salon chair; three toddlers at
     # Splash Academy's play kitchen.
     "prop_cake_table": (12, 167.75, "side-table", 0, {}),
-    # (Both 2 px down, hers 5 px forward too: the user, 2026-11-21, with the bandstand corner.)
-    "amb_lounge_her": (12, 46.3333, "thing:lounge-her", -2, dict(back=True)),
-    "amb_lounge_him": (12, 52.1, "thing:lounge-him", -2, dict(back=True)),
+    # (Since 2026-12-15 on the room's own seats, each generated with theirs, tools/build_spinnaker.py: she in the cream
+    # armchair by the forward door, he on the navy sofa.)
+    "amb_lounge_her": (12, 44 + 43 / 48, "thing:lounge-her", -1, dict(back=True)),
+    "amb_lounge_him": (12, 44 + 172 / 48, "thing:lounge-him", -1, dict(back=True)),
     "prop_bench_12": (12, 37.0, "gallery-bench", 0, dict(back=True)),
     "amb_salon_client": (11, 59.95, "thing:salon-client", 0, dict(back=True)),
     # (Splash Academy's three toddlers at the play kitchen taken out, 2026-11-27, the user: its kids to be made again

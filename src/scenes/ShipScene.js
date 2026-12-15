@@ -922,7 +922,6 @@ export class ShipScene extends Phaser.Scene {
                 case 'decor':
                     if (prop(o, 'kind') === 'windows') this.drawWindows(decorGfx, o);
                     if (prop(o, 'kind') === 'bridgewindows') this.drawBridgeWindows(decorGfx, o);
-                    if (prop(o, 'kind') === 'spinnakerwindows') this.drawSpinnakerWindows(decorGfx, o);
                     if (prop(o, 'kind') === 'chess') this.drawChess(decorGfx, o);
                     if (prop(o, 'kind') === 'court') this.drawCourt(decorGfx, o);
                     if (prop(o, 'kind') === 'pergola') this.drawPergola(decorGfx, o);
@@ -2331,57 +2330,6 @@ export class ShipScene extends Phaser.Scene {
                 g.fillRect(x + 2, ceiling + sag + 6, 4, 1);
             }
         }
-    }
-
-    // The Spinnaker Lounge's windows (the user's photos): tall panes in white frames looking out to
-    // sea, beige curtains gathered at both sides of each under a wood pelmet, a white sill, and a
-    // brass handrail along them on brackets.
-    drawSpinnakerWindows(g, o) {
-        const y = o.y, x0 = o.x, x1 = o.x + o.width;
-        const top = y - 118, sill = y - 46;
-        const n = Math.max(1, Math.round(o.width / 80));
-        const unit = o.width / n;
-        // The panes: one white-framed window per unit, the live sea and sky in it.
-        for (let i = 0; i < n; i++) {
-            const a = Math.round(x0 + i * unit), b = Math.round(x0 + (i + 1) * unit);
-            g.fillStyle(0xf4f4f4, 1).fillRect(a, top, b - a, sill - top);
-            const gx = a + 4, gw = b - a - 8, gy = top + 4, gh = sill - top - 6;
-            this.windowView.mask.fillRect(gx, gy, gw, gh);
-            this.glassGfx.fillStyle(0xffffff, 0.3).fillRect(gx + 4, gy + 3, 2, gh - 8);
-            this.glassGfx.fillStyle(0xe8eaec, 1).fillRect(Math.round((a + b) / 2) - 1, top, 2, sill - top);   // the mullion
-        }
-        g = this.glassGfx;                              // the rest hangs in front of the glass
-        // The sill, white. (A dark ledge under it was dropped: it made no sense, the user.)
-        g.fillStyle(0xf4f4f4, 1).fillRect(x0 - 4, sill - 2, o.width + 8, 3);
-        // A wood pelmet along the top; under it the curtains, gathered at each window's sides and
-        // tied back at sill height, their folds in darker beige.
-        g.fillStyle(0x9e6a3f, 1).fillRect(x0 - 6, top - 6, o.width + 12, 6);
-        g.fillStyle(0xc28d5a, 1).fillRect(x0 - 6, top - 6, o.width + 12, 1);
-        const tie = 0.62;
-        for (let i = 0; i <= n; i++) {
-            const mid = Math.round(x0 + i * unit);
-            for (let yy = top; yy < sill + 1; yy++) {
-                // Full where it hangs from the pelmet, drawn in to the tie-back, flaring out below.
-                const t = (yy - top) / (sill - top);
-                const w = t < tie ? 6 + 16 * Math.pow(1 - t / tie, 1.4) : 6 + 8 * Math.pow((t - tie) / (1 - tie), 0.8);
-                const a = Math.round(mid - w / 2), ww = Math.max(2, Math.round(w));
-                g.fillStyle(0xe6d6b8, 1).fillRect(a, yy, ww, 1);
-                // Its folds follow the gathering: darker lines at fixed fractions of its width, the
-                // edges shaded.
-                for (const f of [0.3, 0.62]) g.fillStyle(0xc8b38e, 1).fillRect(a + Math.round(ww * f), yy, 1, 1);
-                g.fillStyle(0xd2bf9a, 1).fillRect(a + ww - 1, yy, 1, 1);
-                g.fillStyle(0xf4ead8, 1).fillRect(a, yy, 1, 1);
-            }
-            // The tie-back: a cord round it.
-            const ty = Math.round(top + (sill - top) * tie);
-            g.fillStyle(0xab947a, 1).fillRect(mid - 4, ty - 1, 8, 2);
-            g.fillStyle(0xf9c22b, 1).fillRect(mid - 1, ty - 1, 2, 2);
-        }
-        // The brass handrail along the windows, on brackets.
-        const rail = sill + 12;
-        g.fillStyle(0xf9c22b, 1).fillRect(x0 - 4, rail, o.width + 8, 2);
-        g.fillStyle(0xcd683d, 1).fillRect(x0 - 4, rail + 2, o.width + 8, 1);
-        for (let x = x0 + 10; x < x1; x += 64) g.fillStyle(0xab947a, 1).fillRect(x, rail + 2, 2, 5);
     }
 
     // The giant chess set on deck 11 (the user's photo from deck 12): its board a mat on the deck, seen from the side,

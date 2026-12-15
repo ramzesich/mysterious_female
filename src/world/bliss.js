@@ -8,11 +8,11 @@
 
 import { BLISS as C } from '../config.js';
 
-const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
-const hex = ([r, g, b]) => (Math.min(255, r) << 16) | (Math.min(255, g) << 8) | Math.min(255, b);
+export const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+export const hex = ([r, g, b]) => (Math.min(255, r) << 16) | (Math.min(255, g) << 8) | Math.min(255, b);
 
 // A polygon's part inside a rectangle (a ray over the crew door, which stands in front of the room's picture).
-function inside(points, x0, y0, x1, y1) {
+export function inside(points, x0, y0, x1, y1) {
     const cut = (pts, keep, at) => pts.flatMap((p, i) => {
         const q = pts[(i + 1) % pts.length], a = keep(p), b = keep(q);
         return a ? (b ? [p] : [p, at(p, q)]) : b ? [at(p, q)] : [];
