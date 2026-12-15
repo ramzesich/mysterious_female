@@ -688,7 +688,7 @@ PEOPLE = {
     "npc_husband": dict(at=(11, 219.73), who="husband", face=1, idle="idle", until="flag:catch",
                         under="far", cover=[("patio-chair-arm-w20", 219.646, 0)],
                         bubble=("canister", "flag:kid_fed", "flag:table", 5)),
-    "amb_go_reader": dict(at=(11, 236.52), who="go_reader", face=1, layer="back"),
+    # (The reader at the table before theirs is a line of one since 2026-12-15: `haz_reader_11`, QUEUES.)
     "amb_go_her": dict(at=(11, 240.52), who="go_her", face=1, layer="back"),
     "amb_go_him": dict(at=(11, 241.48), who="go_him", face=-1, layer="back"),
     "amb_audience_2": dict(hear="shh", at=(6, 213.25), who="aud_lady", face=1, layer="back"),
@@ -1782,6 +1782,10 @@ QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queu
           # (src/world/barwaitress.js); behind the counter once it is open (src/world/sportsbar.js). 3 px a frame by her planted foot at 12 a second.
           "haz_barwaitress_11": (11, 202 + 87 / 48, 202 + 280 / 48, 0.75, ["barwaitress"],
                                  {"browse": [[0, 193, 0.75, [0, 193]]], "bounce": True, "slide": 3, "dy": -1, "barwaitress": True, "until": "region:8"}),
+          # Row 71 (the user, 2026-12-15): the old lady with a tablet at the Great Outdoors' table at 237 m, in its own chair: she gets up to stretch in
+          # Bumbusik's way and sits again; a mover of her own (src/world/reader11.js). Her picture's middle.
+          # `washBy`: 12% out of the way, the terrace's 20% for what is round her (the user, 2026-12-15).
+          "haz_reader_11": (11, 236.625, 236.625, 0, ["go_reader"], {"browse": [[0, 0, 1, 0]], "bounce": True, "reader11": True, "washBy": 0.6}),
           "haz_florist_7": (7, 75.5 + 26 / 48, 80.95 - 26 / 48, 1.125, ["florist"],
                             {"browse": [[0, (80.95 - 75.5) * 48 - 52, 1.125, [0, (80.95 - 75.5) * 48 - 52]]], "look": 2600, "bounce": True,
                              "slide": 5.4, "dy": -1, "fed": "turn", "stop": 26, "florist": True, "until": "flag:catch"}),

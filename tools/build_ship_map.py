@@ -1219,6 +1219,8 @@ def build_objects():
     add(point("carpenter11", "place", exact_x(109.0), floor_y(11), [prop("route", "inside")]))
     # (`bar11`: deck 11's aft lobby, the stairs' fan and the queue for the Sports Bar ahead of her; with `&regions=1,2,3,4,5,6,7,8` the bar is open.)
     add(point("bar11", "place", exact_x(196.4), floor_y(11), [prop("route", "inside")]))
+    # (`reader11`: the Great Outdoors, past the crates: the reader at the first parasol's table 3 m aft.)
+    add(point("reader11", "place", exact_x(233.4), floor_y(11), [prop("route", "inside")]))
     # (`towels10`: deck 10's aft end, between the standing cart at 237.7 m and the last cabin's door: the linen cart at 241.05 m,
     # 2.3 m aft, where she folds towel animals.)
     add(point("towels10", "place", exact_x(238.75), floor_y(10), [prop("route", "inside")]))
@@ -2133,11 +2135,14 @@ def build_objects():
     at11(212.8, "coffee-station")
     at11(214.6, "ice-cream-machine")
     at11(216.4, "juice-station")
+    # (The parasol over the reader's table, taller: the user, 2026-12-15, 11CV; `haz_reader_11` stands up under it. Put before the table, so behind it, and in
+    # front of the far railing, and 1 px forward of its middle: the user, the same day.)
+    at11(237.0 - 1 / 48, "parasol-tall")
     for m in (220.0, 224.0, 228.0, 237.0, 241.0):
         around(11, m, "patio-table-bg", "patio-chair-bg")
-        put(11, m, ("iced-coffee-bg", "sundae-bg", "lemonade-bg")[int(m) % 3], height("patio-table-bg") - ON_PATIO_TABLE)
-    for m in (237.0, 241.0):
-        at11(m, "parasol")
+        # (The reader's has a candle in a glass jar: the user, 2026-12-15, 11DA.)
+        put(11, m, "table-candle-bg" if m == 237.0 else ("iced-coffee-bg", "sundae-bg", "lemonade-bg")[int(m) % 3], height("patio-table-bg") - ON_PATIO_TABLE)
+    at11(241.0, "parasol")
     # From where deck 12 ends, a large canvas sun cover over the first tables, on two posts between
     # them (the user, 2026-11-07); the parasols beyond it, in the open sun.
     decor("sun-cover-11", "suncover", col(EXTENT[12][1]) * TILE, exact_x(233.0), deck=11,

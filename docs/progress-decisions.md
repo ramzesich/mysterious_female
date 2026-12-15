@@ -9736,3 +9736,11 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   kick of a tangerine. The whole of it: docs/part-11-round-3-log.md, "(4b)".
 - **Taken back on the way:** a whistle between her lips, blown at a dash (the user).
 - **Tests:** `region6.waitress` and what she touches, 90 scenarios, pass. Not merged.
+
+## 2026-12-15: the Great Outdoors' reader (the Implementation session, `fill-ship`)
+
+- **What (the user's, 11CS, 11CV, 11CZ, 11DA):** an old lady with a tablet at the terrace's first parasol: she shuts its cover, slides back with her chair, stretches in Bumbusik's way and sits again. Her looks after a dash, her startled drop, the
+  tangerine she catches. A taller umbrella behind the table and a candle on it. The whole of it: docs/part-11-round-3-log.md, "(5)".
+- **Changed on the way:** her book became a tablet (a book on a table reads as one to collect).
+- **Tests:** `region6.reader` (new); `boot lang region6 region7 region8 region9 highlight throw loads checkpoints mishaps finale golden` (73 scenarios), `sound` pass; `check_overlaps` its two old lines (the
+  candle before the pole allowed); the rest not run.

@@ -1200,6 +1200,11 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   mugs from the crate by the big screen to the counter, her hands empty back; at both her back is to us and Bumbusik passes, walking she bounces her. Dashed at she
   looks back, the mugs wobbling a little; from behind only the mugs. A tangerine she stops with her foot and passes back. Once the bar is open she is behind the
   counter, wiping a mug, and neither is anything to the other.
+- **The Great Outdoors' reader (Decided, the user, 2026-12-15; `src/world/reader11.js`):** at the first parasol's table an old lady reads on her tablet (a book on the table
+  "might imply that it can be collected by the player"). Now and then she folds its cover shut and lays it down, the warning, slides back with her chair, stands and stretches in
+  Bumbusik's way, two seconds, and sits again: wait, hop over her, or run into her and bounce. A dash past her reading is looked after; at her stretching she drops into her chair at
+  the shout. A tangerine thrown at her stretching she catches and eats in her chair; reading she takes no notice. Her umbrella is taller than the others, behind the table; a
+  candle in a glass jar stands on it. Washed 12% while out of the way.
 - **The towel war (Decided, the user, 2026-12-13; `src/world/towelwar.js`):** between the chess set and the first pool two ladies,
   one in a coral turban, one older in a purple tracksuit, tug one of the ship's towels over the one free lounger. "Either one of
   them bounces her. When she jumps over, she lands on the towel, and is bounced up and forward (her direction). The towel does not

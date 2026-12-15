@@ -333,6 +333,12 @@ PIECES["side-table"] = ("side-table-2", 0, None, {})
 PIECES["patio-chair"] = ("patio-chair", 0, None, {})
 PIECES["patio-table"] = ("patio-table", 0, None, {})
 PIECES["patio-chair-arm"] = ("patio-chair-arm", 0, None, {})   # (drawn in front of him: `patio-chair-arm/`)
+# The parasol over the Great Outdoors' reader, its pole 28 px longer (the user, 2026-12-15, 11CV; `parasol-tall/README.md`).
+PIECES["parasol-tall"] = ("parasol-tall", 0, None, {})
+OWN.add("parasol-tall")
+# The candle on her table (the user, 2026-12-15, 11DA; `table-candle/README.md`).
+PIECES["table-candle"] = ("table-candle", 0, None, {})
+OWN.add("table-candle")
 # The chairs the diners sit on, redrawn side-on (the user, 2026-11-26: the old ones "facing wrong direction"; their
 # README): the Seven Seas' and the Four Seasons' dining chair, the Internet Café's office chair, the Sushi Bar's stool.
 for _side in ("dining-chair-side", "office-chair-side", "sushi-stool"):

@@ -41,6 +41,7 @@ ALLOWED = [
     # Housekeeping's carts and delivered luggage stand at cabin doors: what they are for.
     ("service-cart", "door-cabin"), ("towel-trolley", "door-cabin"), ("suitcases", "door-cabin"),
     ("door-crew", "life-ring"),             # the ring hangs on the promenade's rail, outside the foyer's wall
+    ("parasol-tall", "table-candle"),       # the candle on the reader's table, before its umbrella's pole (the user, 2026-12-15)
     ("parasol-", "sundae-"),                # a sundae on a table under its parasol
     ("laundry-cart-empty", "delivery-pillow-"),  # delivery 3's pillows on the cart's rim, within its handle's box
     ("stage-back", "stage-valance"),        # the stage's valance laid again over its own picture: Bumbot goes up the rope behind it

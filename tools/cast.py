@@ -255,7 +255,9 @@ CAST = {
     "runner": ("134f92ce-a8aa-42a8-9a03-ec6539e27d08", {"run": 12}, {}),
     "lifter": ("f0fd3504-2ccd-4982-91a9-55e0f6ba4863", {"curl": 7}, {}),
     "barman_top": ("9dca3658-e553-4840-8dc1-16f2be45f8e6", {"shake": 8}, {}),
-    "go_reader": ("5f4c8274-b10f-4549-9073-245277a981a5", {}, {"scale": 0.8}),
+    # (Made again, 2026-12-15, plan-the-rest row 71: an old lady with a tablet who gets up to stretch; her folder is written from reader11-raw/ by its
+    # to_sheet.py, its README has the jobs; her frames are set from one list, src/world/reader11.js. The first was the character 5f4c8274-b10f-4549-9073-245277a981a5.)
+    "go_reader": (None, {}, {"own_colours": True}),
     "go_her": ("33919b16-1c1c-42a3-a788-b3f0cc837078", {}, {"scale": 0.8}),
     "go_him": ("cc92f5ad-c324-47c6-84da-97466fcd2f18", {}, {"scale": 0.8}),
     # Deck 10's hallway under the pool: who is behind its two "Do Not Disturb" doors, and who throws

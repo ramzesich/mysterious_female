@@ -7162,6 +7162,117 @@ def scenario_region6__waitress(b):
     return ok
 
 
+def scenario_region6__reader(b):
+    """The Great Outdoors' reader (the user, 2026-12-15: 11CS, 11CV, 11CZ with a cover; src/world/reader11.js): reading, her tablet shut and laid down, up with her
+    chair pushed back, stretching, down again; passable sitting, the bounce up, a hop clears her; a dash past her reading is looked after either way, at her
+    stretching drops her into her chair; a tangerine in the air she catches up and eats, reading or on the floor she lets it be; a load keeps her down; she does not
+    get up into Bumbusik."""
+    S, D11, X = "window.__ship", floor_y(11), exact_x(236.5)
+    K = mover("haz_reader_11")
+    st = lambda: b.eval(f"{K}.state()")
+    hit = lambda: b.eval(f"!!{S}.lastMishap")
+    her = lambda: b.state()["x"]
+    wash = lambda: round(b.eval(f"{K}.people[0].washK ?? 0"), 2)
+
+    def at(dx, settle=0.4):
+        b.open("?reset&play&at=reader11&did=bb1,bb5&tangerines=infinite", start=None)
+        b.teleport(X + dx, D11)
+        wait(settle)
+
+    def stage(what, more="true", secs=14):
+        return wait_js(b, f"(k => k.stage === '{what}' && {more})({K}.state())", secs)
+
+    at(-110)
+    seen, ok = {}, True
+    stage("read")
+    for _ in range(30 * 12):
+        wait(1 / 30)
+        s = st()
+        e = seen.setdefault(s["stage"], {"way": set(), "chair": set(), "wash": set()})
+        e["way"].add(s["blocking"])
+        e["chair"].add(s["chair"])
+        e["wash"].add(wash())
+        ok &= s["blocking"] == (s["stage"] in ("rise", "up", "sit") and s["at"] >= 22)
+    ok = check(ok and set(seen) == {"read", "shut", "rise", "up", "sit"} and not hit(), "her round, in the way only off her chair", {k: v["way"] for k, v in seen.items()})
+    ok &= check(seen["read"]["chair"] == {0} and seen["up"]["chair"] == {-17} and 0 in seen["sit"]["chair"], "her chair goes back with her and in again", {k: v["chair"] for k, v in seen.items()})
+    ok &= check(seen["shut"]["wash"] == {0.12} and 0 in seen["up"]["wash"], "washed 12% sitting, in her colours up", {k: v["wash"] for k, v in seen.items()})
+    for side, go in ((-1, "right"), (1, "left")):
+        at(side * 90)
+        stage("read")
+        b.hold(go, 1.1)
+        ok &= check((her() - X) * side < -20 and not hit(), f"passed sitting, to the {go}", her() - X)
+        at(side * 90)
+        stage("up")
+        b.key(go, True)
+        ok &= check(wait_js(b, f"{S}.lastMishap?.what === 'passenger'", 2) and st()["struck"], f"run into up, to the {go}: the bounce, and she stands", st())
+        b.key(go, False)
+        at(side * 140)
+        stage("read")
+        b.key(go, True)
+        wait_js(b, f"Math.abs({S}.player.x - {X}) < 75", 3)
+        b.tap("d")
+        ok &= check(stage("look", f"k.clip === '{'look' if side < 0 else 'lookback'}'", 1) and not hit(), f"dashed past reading, to the {go}: looked after", st())
+        b.key(go, False)
+        ok &= check(stage("read", "true", 3), "and she reads on", st())
+        at(side * 140)
+        stage("up")
+        b.key(go, True)
+        wait_js(b, f"Math.abs({S}.player.x - {X}) < 75", 3)
+        b.tap("d")
+        ok &= check(stage("drop", "!k.blocking", 1) and not hit(), f"at her stretch, to the {go}: she drops into her chair", st())
+        b.key(go, False)
+        ok &= check(stage("read", "k.chair === 0", 6), "and back to her tablet", st())
+    at(-120)
+    stage("up", "k.at >= 28")
+    b.key("right", True)
+    wait_js(b, f"{X} - {S}.player.x < 62", 3)
+    b.key("space", True)
+    wait(0.4)
+    b.key("space", False)
+    wait(0.5)
+    b.key("right", False)
+    ok &= check(her() > X + 10 and not hit(), "a hop clears her", her() - X)
+    at(-82)
+    stage("read")
+    b.tap("f")
+    wait(1)
+    ok &= check(not st()["eating"] and not st()["fruit"] and b.eval(f"{S}.loose.all.length") == 1, "a tangerine at her reading: by her", st())
+    for side, lob in ((-1, False), (1, False), (-1, True)):
+        at(side * (150 if lob else 82))
+        if side > 0:
+            b.tap("left")
+        stage("up", "k.clip === 'tab'")
+        if lob:
+            b.key("up", True)
+        b.tap("f")
+        if lob:
+            b.key("up", False)
+        got = stage("eat", "k.eating && !k.blocking && k.fruit", 3)
+        kinds = set()
+        for _ in range(30 * 6):
+            wait(1 / 30)
+            f = st()["fruit"]
+            if f:
+                kinds.add(f[2])
+        ok &= check(got and kinds == {"tangerine", "tangerine-bit1", "tangerine-bit2"} and not st()["fruit"] and not hit(), f"caught {'from a lob' if lob else 'from a throw'}, eaten in three bites", kinds)
+        if lob:
+            b.shot("region6-reader-fed")
+    ok &= check(stage("read", "k.chair === 0 && !k.eating", 6), "then she reads on", st())
+    at(150)
+    stage("up")
+    b.eval(f"{S}.world.carryBox.take('cone')")
+    hold_until(b, "left", lambda s: s["x"] < X - 60, 4)
+    ok &= check(carrying(b) == "cone" and not hit() and her() < X - 50, "a cone gets by: she sits down for it", (carrying(b), st()))
+    at(0)
+    end = now() + 8
+    stages = set()
+    while now() < end:
+        stages.add(st()["stage"])
+        wait(0.1)
+    ok &= check(stages <= {"read", "shut"} and stages == {"read"} and not hit(), "Bumbusik standing at her chair: she stays sitting", stages)
+    return ok
+
+
 def scenario_region6__carpenter(b):
     """The carpenter on the midship stairs, deck 11 up to deck 12 (the user, 2026-12-14, 11AI; src/world/carpenter.js): his whole round on the
     stairs, the hole behind the panel, the rope's WALL REPAIR; she is kept down; neither her dash nor a tangerine is anything to him, nor he

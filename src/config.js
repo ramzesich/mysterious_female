@@ -1779,6 +1779,18 @@ export const BARWAITRESS = {
     behind: { at: 136, up: 4, frameMs: 110, rest: 14 },
 };
 
+// The Great Outdoors' reader, deck 11 (src/world/reader11.js): ms of her reading before each stretch, and how many rounds of it she stands for; px from her
+// picture's middle back to her body's and to her chair's; how far a hop and a step are from her (`reach`); from which frame of `tab` she is in the way; how near a
+// load keeps her down, Bumbusik standing there too (`stands`); how near the dash's shout reaches her, and how far before her it is seen going by (`by`); a tangerine
+// `catchLow` px or more over the floor goes into her hands in `flyMs`, `arc` px up on the way. `slide`: the chair's place by the frame of `tab`; `fruit`: the
+// tangerine's middle by the frame, px from her middle and over the floor (both measured: assets/source/people/reader11-raw/to_sheet.py).
+export const READER11 = {
+    readMs: 3500, stretches: 3, middle: 6, chair: 2, reach: 6, upFrom: 22, load: 110, stands: 44, hears: 96, by: 12, catchLow: 10, flyMs: 170, arc: 8,
+    slide: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, -11, -16, -17, -17, -17, -17, -17, -17, -17, -17, -17, -17, -17, -17, -17],
+    fruit: { catch: [[-25, 68], [-24, 73], [-10, 74], [6, 62], [7, 50], [2, 41], [-2, 36], [-2, 36]],
+             bite: [[-2, 36], [-2, 36], [-3, 38], [-4, 39], [-7, 41], [-6, 40], [-5, 38], [-2, 37], [-2, 36]] },
+};
+
 // The atrium walk's carpet fitter and his bulge (deck 7's play-test, 4; src/world/fitter.js). His jump: `beside` px from it he
 // gathers, then `airMs` up `up` px; never with Bumbusik within `clear` px of it. The bulge `high` px, `half` px to each side; its
 // ripple `ripple` px high at `run` px/s, then `trembleMs` before it pops; `atHer` how often it makes for her, else `near` px or
