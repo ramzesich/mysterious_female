@@ -3813,7 +3813,7 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
 - **(7) L8, THE LAMP INSIDE THE SPA (72.2 m): BUILT and APPROVED 2026-12-15. DECK 11'S ITEMS ARE ALL DONE.** **11DV**, then swapped with the cooler. Next free name **11DW**.
   - **Walked before deciding** (`deck11/lamp_ways.py`): down from deck 12 the last lamp is Cagney's (deck 12, 165 m), since the gym's, 82.72 m, is past the stairs (75 to 79 m) and the lift (80 m) from the spa's door: the steam cost her about
     115 m and a flight. From the bridge it is deck 10's at 72 m. I had suggested dropping it, and had said a hit in the spa goes back to the gym: wrong for whoever comes by the stairs.
-  - **As built:** `cp_spa` in `CHECKPOINTS`, the white crew door, its middle at 3946 px; the small things on the floor up to 22 px forward, the cooler 25 px forward. No art, no generations.
+  - **As built:** `cp_spa` in `CHECKPOINTS`, the white crew door, its middle at 3946 px; the small things on the floor up to 38 px forward, the cooler 9 px forward. No art, no generations.
   - **The user, in play:** "Let's move it further inside" (the first, at 73.28 m, stood under the glass door's leaf as it opens, 3986 to 4026 px), "We can swap it with the water cooler". The leaf had covered 5 px of the cooler before too: clear now.
   - **Lesson:** what stands by a door across a deck is looked at with the door open, from the side its leaf swings to.
   - Told to the user: the stove's wooden guard, "Leave it": closed.

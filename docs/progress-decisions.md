@@ -9910,6 +9910,6 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What (11DV, the user's "Yes", then "We can swap it with the water cooler"):** `cp_spa`, the white crew door with its lamp at 72.2 m, forward of the cooler, clear of the spa's glass door as it stands open. Coming down from deck 12 her last
   lamp was Cagney's, deck 12 at 165 m: the gym's is on the other side of the stairs.
-- **Moved for it:** the aerobics studio's small things up to 22 px forward, the cooler 25 px.
+- **Moved for it:** the aerobics studio's small things up to 38 px forward, the cooler 9 px.
 - **Left as it is:** the sauna stove's wooden guard (the user: "Leave it").
 - **Tests:** `region9.spalamp` (new); `boot region9 checkpoints highlight finale golden` and their cases pass; `check_overlaps` its two old lines; the rest not run.
