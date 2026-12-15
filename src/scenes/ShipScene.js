@@ -3536,7 +3536,7 @@ export class ShipScene extends Phaser.Scene {
 
         // The verbs (§6.1.2, src/world/verbs.js): crawling under things, a kick off a wall in grip
         // socks, a glide under the parasol.
-        const crawling = this.updateCrawl(input, onFloor);
+        const crawling = this.updateCrawl(input, onFloor, dt);
         const aside = this.updateAside(input, onFloor);
         const lunging = this.isLunging();
         // (Waist deep in the kids' club's ball pit she wades: src/world/bow.js.)

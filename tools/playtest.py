@@ -7310,6 +7310,67 @@ def scenario_region4__wind(b):
     return ok
 
 
+def scenario_region4__crawlstop(b):
+    """What stops her standing stops her on hands and knees (found 2026-12-14: ↓ right against a thing made her body twice as wide
+    inside it, and she crawled through carts, crates, the steward's trolley): each kind of thing, from both sides, ↓ right against
+    it and a little short of it; a locked one-way end from its shut side. The forts and the pinata are still crawled under."""
+    S = MS
+    ok = True
+    def fresh():
+        b.open("?reset&play", start=None)
+        wait(0.2)
+        b.eval(f"{S}.progress.learn('crawl')")
+    def crawl(l, r, y, route, side, short):
+        b.teleport(l - 32 if side > 0 else r + 32, y, route)
+        wait(0.25)
+        key, gap = ("right", lambda: l - b.eval(f"{S}.player.x")) if side > 0 else ("left", lambda: b.eval(f"{S}.player.x") - r)
+        b.key(key, True)
+        if short:
+            for _ in range(30):
+                wait(1 / 60)
+                if gap() < 16:
+                    break
+        else:
+            wait(0.4)
+        b.key("down", True)
+        near, crawled = gap(), False
+        for _ in range(16):
+            wait(0.05)
+            near, crawled = min(near, gap()), crawled or b.eval(f"!!{S}.crawling")
+        b.key("down", False)
+        b.key(key, False)
+        return crawled, near
+    box = lambda what, i: b.eval(f"(t => [t.zone.body.left, t.zone.body.right, t.zone.body.bottom, t.route || 'inside'])({what}.find(t => t.id === '{i}'))")
+    fresh()
+    W = f"{S}.world"
+    for what, i in ((f"{W}.solids", "haz_cart_4_90"), (f"{W}.solids", "haz_bag_5"), (f"{W}.solids", "haz_tarp_7_stack"), (f"{W}.solids", "blk_lampbar"),
+                    (f"{W}.pushables", "cart_steward"), (f"{W}.pushables", "cart_linen"), (f"{W}.breakables", "haz_luggage_4"), (f"{W}.breakables", "haz_crates_11"),
+                    (f"{S}.bulkheads", "part-door-11-40")):
+        z = box(what, i)
+        sides = (1, -1)
+        got = [crawl(*z, side, short) for side in sides for short in (False, True)]
+        ok &= check(all(c and near > 0 for c, near in got), f"{i} is not crawled through", [(c, round(near, 1)) for c, near in got])
+    fresh()
+    z = b.eval(f"(t => [t.zone.body.left, t.zone.body.right, t.zone.body.bottom, 'inside'])({S}.progress.barriers.find(t => t.id === 'end-wall-9-aft'))")
+    got = [crawl(*z, -1, short) for short in (False, True)]
+    ok &= check(all(c and near > 0 for c, near in got), "nor a one-way end from its shut side", got)
+    for i in ("haz_fort_9", "haz_fort_7"):
+        for side in (1, -1):
+            l, r, y, route = box(f"{W}.lows", i)
+            b.teleport(l - 32 if side > 0 else r + 32, y, route)
+            wait(0.25)
+            key = "right" if side > 0 else "left"
+            b.key(key, True)
+            wait(0.4)
+            at = b.eval(f"{S}.player.x")
+            b.key("down", True)
+            through = wait_js(b, f"{S}.player.x > {r + 10}" if side > 0 else f"{S}.player.x < {l - 10}", 4)
+            b.key("down", False)
+            b.key(key, False)
+            ok &= check((at < l if side > 0 else at > r) and through, f"{i}: standing it stops her, on hands and knees she is through it", at)
+    return ok
+
+
 def scenario_region4__crawl(b):
     """Her crawl (made again, the user, 2026-12-07): its planted hands, knees and shoes on one floor line in every frame;
     stopped, she brings the step to its end and rests on all fours; back down the shaft she stops short of the slope's

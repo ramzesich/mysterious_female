@@ -760,6 +760,7 @@ export const VERBS = {
     crawlSpeed: 88,
     crawlFps: 20,
     crawlHeight: 26,
+    crawlWidth: 30, crawlGrow: 125,    // her body's width on hands and knees, and the px a second it widens to it as she sets off
     crawlDrop: 1,         // px her picture is drawn under her body on hands and knees (the user, 2026-11-26), `setCrawl`
     glideFall: 55,
     pushSpeed: 40,        // px/s: her push clip's steps at 11 frames a second (it was 60, her feet slid)

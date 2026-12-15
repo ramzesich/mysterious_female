@@ -106,8 +106,6 @@ export class LampBar {
         }
         // Down: walked or dashed into, its lamps knock about a little.
         const p = s.player.body;
-        // (Going down on hands and knees right against it she is twice as wide at once, deeper in it than the physics puts back.)
-        if (s.route === 'lighting' && p.right > this.zone.body.left + 1 && p.center.x < this.zone.body.left + 16) s.player.x -= p.right - this.zone.body.left;
         const against = s.route === 'lighting' && (p.blocked.right || p.touching.right) && Math.abs(p.right - this.zone.body.left) < 2;
         if (against && !this.against && time - this.hitAt > L.again) {
             this.hitAt = time;

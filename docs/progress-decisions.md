@@ -9746,7 +9746,17 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   with no bodies, are gone from its picture (`bare_pipe` in `tools/draw_rooms.py`); the sounds `breaker` and `lampOn`. Her press is a clip of its own: the bell's, made for a higher bell, left her hand over the keys. 20 generations.
 - **The start place `catwalk`** is inside the booth's door now: the old one was past the bar.
 - **Found in play with keys:** going down on hands and knees right against a wall of the world's own (not the map's) she is twice as wide at once, deeper in it than the physics puts back, and crawls through. Mended here
-  (`LampBar.update`). **So it is at every standing cart, the crates, the luggage, the tarp's stack, deck 9's steward's trolley and the linen room's cart** (a sweep of all of them, 2026-12-14), not touched: the user is
-  asked. (The old lady's wall on deck 12, first reported with them, is sound: ↓ there drops her to the pool deck, which was taken for a crawl by her x alone.)
+  (`LampBar.update`). **So it is at every standing cart, the crates, the luggage, the tarp's stack, deck 9's steward's trolley and the linen room's cart** (a sweep of all of them, 2026-12-14), mended the next day, below.
+  (The old lady's wall on deck 12, first reported with them, is sound: ↓ there drops her to the pool deck, which was taken for a crawl by her x alone.)
 - **Tests:** `region3.lampbar` new; `boot lang region3 highlight keeps loads eaters checkpoints pause gamepad mishaps` and their cases, and `sound`, pass; `check_sound` within bounds; `check_overlaps` its two old lines; the rest
   not run. Approved in play. On `refine`, not merged.
+
+## What stops her standing stops her crawling (2026-12-15, the Refinement session)
+
+- **Found** building the lamp bar: ↓ right against a cart, crates, the luggage, the tarp's stack, the steward's pillow trolley or the linen room's cart, then on, and she crawled through it: her body went from 14 to
+  30 px wide at once, deeper in the thing than the physics puts back. The user: "Yes"; then "Let's try, but check thoroughly that nothing breaks".
+- **Mended** in one place, not thing by thing: her body widens as she sets off, 125 px a second (`crawlBody`, `VERBS.crawlGrow`), by time, so that a fast screen does not outrun the physics. (Told first as a step back of
+  8 px; changed, and said so, since doors and ropes stop her the same way.) The lamp bar's own mend is gone.
+- **Checked:** every standing obstacle, 83 doors, the ropes and the rooms' ends from both sides, the one-way ends from their shut side; the two forts and the pinata still crawled under; open-floor crawling the same in
+  every frame; 30, 75, 144 and 240 Hz. `region4.crawlstop` new; 112 scenarios (`boot trunk throw overboard golden sweep region1 region2 region3 region4 region5 region7 region8 region9 finale gamepad rooms loads highlight
+  checkpoints mishaps sound.walls` and their cases) pass, the rest not run. Approved. On `refine`, not merged.
