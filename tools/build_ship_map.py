@@ -2861,6 +2861,22 @@ def livery_box():
     return x0, y0, x1, y1
 
 
+def livery_by_hand(edited, built):
+    """The user's Paint copy of the livery (white is empty: the livery has no white), as the game
+    takes it: Paint's blended edges are brought to the nearest of the livery's flat colours or to
+    empty. A colour the user took out (under 100 px of it left) is not one of them."""
+    from PIL import Image
+    import numpy as np
+    assert edited.size == built.size, f"livery-by-hand.png is {edited.size}, not {built.size}"
+    rgb = np.asarray(edited.convert("RGB"))
+    shades, at, count = np.unique(rgb.reshape(-1, 3), axis=0, return_inverse=True, return_counts=True)
+    flat = {c[:3] for _, c in built.getcolors(1 << 24) if c[3]}
+    flat = [c for c in map(tuple, shades[count >= 100].tolist()) if c in flat]
+    to = np.array([(255, 255, 255, 0)] + [c + (255,) for c in flat], np.uint8)
+    far = ((shades[:, None].astype(int) - to[None, :, :3].astype(int)) ** 2).sum(-1)
+    return Image.fromarray(to[far.argmin(1)][at.reshape(-1)].reshape(rgb.shape[:2] + (4,)))
+
+
 def livery_pieces(ext, solid):
     """The ship's sun livery (§5.3), the real one after the user's side photo (`tools/build_livery.py`
     builds it from PixelLab tiles), cut by the wall each part of it is painted on: each deck's piece
@@ -2874,8 +2890,9 @@ def livery_pieces(ext, solid):
     # (The user's own touches come first: `livery-by-hand.png`, a copy of `livery.png` edited by
     # hand, is used in its place while it is there; `tools/build_livery.py` never writes it.)
     by_hand = ROOT / "assets" / "source" / "livery" / "livery-by-hand.png"
-    src = Image.open(by_hand if by_hand.exists() else ROOT / "assets" / "source" / "livery" / "livery.png").convert("RGBA")
+    src = Image.open(ROOT / "assets" / "source" / "livery" / "livery.png").convert("RGBA")
     if by_hand.exists():
+        src = livery_by_hand(Image.open(by_hand), src)
         print("the livery: from livery-by-hand.png (the user's own)")
     W, H = src.size
     ox, oy = ORIGIN
