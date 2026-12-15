@@ -15,3 +15,5 @@ and grey pixels round its rim removed or set to the red beside them): the user's
 Its world picture (`../../../things/guitar-pick.png`, 8 x 9) is the close-up's outline shrunk by majority, coloured by
 hand (one dark red outline, its red, a lit right edge, a deeper part, a few grip dots), and turned point up so that it
 rests on its wide edge on the amp (pointing down it stood on its tip).
+
+Since 2026-12-15 the game uses the user's own Paint edit of it, `../../../things/guitar-pick-by-hand.png` (magenta empty, never written by a tool); `guitar-pick.png` is kept for comparison.

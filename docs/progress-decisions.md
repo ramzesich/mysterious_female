@@ -9760,3 +9760,11 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Checked:** every standing obstacle, 83 doors, the ropes and the rooms' ends from both sides, the one-way ends from their shut side; the two forts and the pinata still crawled under; open-floor crawling the same in
   every frame; 30, 75, 144 and 240 Hz. `region4.crawlstop` new; 112 scenarios (`boot trunk throw overboard golden sweep region1 region2 region3 region4 region5 region7 region8 region9 finale gamepad rooms loads highlight
   checkpoints mishaps sound.walls` and their cases) pass, the rest not run. Approved. On `refine`, not merged.
+
+## His guitar pick drawn by the user (2026-12-15, the Refinement session)
+
+- **"It vanished":** it had not. It lies on the Spinnaker's amp only after the table scene (`flag:table`, as all four of his), and `?cards=all` does not set that flag: a test link needs `&did=table`
+  (the list's `spinnaker` and `champs` links left as they are, the user: "No need").
+- **The world picture is the user's own Paint edit now**, 8 x 9, its forward edge evened: `assets/source/things/guitar-pick-by-hand.png`, magenta empty, never written by a tool (`BY_HAND`, `MAGENTA` in
+  `tools/build_things.py`, which now leaves out the built twin of a by-hand picture). Only the pick's seven pixels differ in the sheet. Its close-up is as it was. `region9.pick` passes; the rest not run.
+  Approved in play. On `refine`, not merged.

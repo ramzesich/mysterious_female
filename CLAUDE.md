@@ -188,6 +188,7 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
   - `assets/source/closeups/tshirt-logo-by-hand.png` (used in place of its built twin)
   - `assets/source/hud/socks-by-hand.png`, `assets/source/hud/parasol-by-hand.png` (both have pure white in them;
     read by `tools/build_hud.py`)
+  - `assets/source/things/guitar-pick-by-hand.png` (his guitar pick's world picture, magenta empty; its close-up is not made from it)
   - `assets/source/things/handheld-by-hand.png` (his handheld's world picture; **white** is empty: `BY_HAND` in
     `tools/build_things.py`)
   - `assets/source/people/husband-raw/dance/couple-by-hand.png` (the couple's dance at Bliss, all its frames in one

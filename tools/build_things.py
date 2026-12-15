@@ -220,10 +220,11 @@ WASH = {"lifejacket-box": (0.20, (0xc9, 0xce, 0xd3)),
 # user's edit of its close-up shrunk to 10 x 10 by majority with a dark rim (their D), in its own colours.
 # The coffee's cup on its saucer (`coffee-saucer`, what she carries from the Great Outdoors' station): the user's own Paint
 # edit of the approved try (`tries/coffee-cup/`, try 6 without its grey tray), 2026-12-06, in its own colours.
+# His guitar pick (16): the user's own Paint edit of its world picture, 8 x 9, 2026-12-15, in its own colours.
 BY_HAND = {"handheld": "handheld-by-hand", "snack-tube": "snack-tube-by-hand", "flag-ua": "flag-ua-by-hand",
            "bookmark-book": "bookmark-book-by-hand", "coffee-saucer": "coffee-cup-by-hand",
-           "desk-bell": "desk-bell-by-hand"}
-MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand", "coffee-cup-by-hand", "desk-bell-by-hand"}
+           "desk-bell": "desk-bell-by-hand", "guitar-pick": "guitar-pick-by-hand"}
+MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand", "coffee-cup-by-hand", "desk-bell-by-hand", "guitar-pick-by-hand"}
 
 
 def by_hand(path):
@@ -370,7 +371,7 @@ def outlined(img, colour):
 
 
 def build():
-    pieces = [(p.stem, piece(p)) for p in sorted(SRC.glob("*.png")) if p.stem not in SKIP and p.stem not in BY_HAND.values()]
+    pieces = [(p.stem, piece(p)) for p in sorted(SRC.glob("*.png")) if p.stem not in SKIP and p.stem not in BY_HAND and p.stem not in BY_HAND.values()]
     pieces += [(name, by_hand(SRC / f"{stem}.png")) for name, stem in BY_HAND.items()]
     # (A close-up the user finished by hand is read from their file, magenta empty: her massage pad's.)
     pieces += [(name, piece(CLOSEUPS / f"{src}.png" if (CLOSEUPS / f"{src}.png").exists() else CLOSEUPS / f"{src}-by-hand.png", name))
