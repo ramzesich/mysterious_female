@@ -3829,7 +3829,7 @@ Their screenshots: `docs/part-11-round-3/deck11/playtest-1/shot-1.png` to `shot-
 | # | Where | The user's words | What it is in the game (looked up, nothing changed) | State |
 |---|---|---|---|---|
 | 1 | The spa's reception, 33 to 40 m | "What is this (circled)? It looks like a mug placed on the floor. I think, this should be put on some proper place. Let's slightly redecorate Spa & Salon" | A jug of cucumber water (`cucumber-water`, 38.9 m, 10 px tall), set on the floor by `tools/build_ship_map.py` with nothing under it: a fault. The reception now: bamboo 33.8, the desk 35.6 with its fruit bowl and the receptionist, the towel shelf 37.4 with the painting over it. | **Done, approved 2026-12-15** (below) |
-| 2 | The spa, 47.2 and 53.6 m | "The slippers are too tiny, let's regenerate (and replace all of those)" | `spa-slippers`, 5 px tall, under the two bathrobes either side of the sauna: those two are all there are. | Open |
+| 2 | The spa, 47.2 and 53.6 m | "The slippers are too tiny, let's regenerate (and replace all of those)" | `spa-slippers`, 5 px tall, under the two bathrobes either side of the sauna: those two are all there are. | **Done, approved 2026-12-15** (below) |
 | 3 | The aerobics studio, 65 to 74 m | "Aerobics is too white. Let's: a) redecorate a bit, b) come up with some unique obstacle here." | A bare pale wall; the mat rack 66.6, the two at their step boards 67.7 and 69.3 (`amb_stepper_a`, `_b`, background), small things on the floor, the new lamp's door 72.2 (`cp_spa`), the cooler 72.8. Whatever comes must leave the lamp safe to come back to, and the spa's glass door's leaf (3986 to 4026 px) free. | Open |
 | 4 | The gym, 82 to 102 m; the man with the dumbbells, 99.95 m | "Let's make him an obstacle too. And, I would also redecorate a little bit." | `amb_weights` (`lifter`, his clip `curl`), background, between the weight bench (99.0) and the dumbbell rack (101.0). The gym's two rolling balls are at 90.6 to 94.2 and 96.3 to 99.3 m. The wall is the same pale one as the studio's, with windows. | Open |
 | 5 | The Great Outdoors, her husband's table, 219.7 m | "I cannot give him the ice cream." | The rule as built (`husband()` in `src/world/lido.js`): he takes a cone only once the machine has been refilled, that is after the kid (136 to 160 m) had the first one. Before that E with a perfect cone does nothing and says nothing: no bubble, no hint that it is the kid's. | Open: how it should be is the user's |
@@ -3842,6 +3842,10 @@ Their screenshots: `docs/part-11-round-3/deck11/playtest-1/shot-1.png` to `shot-
 - The fruit bowl with its tangerine (`tan_11_spa`) 14 px forward and 11 px up, at the new desk's free end, clear of the receptionist.
 - As built: `assets/source/ship/spa-reception/` (README with the jobs, `planter.py`, `make.py`), the pieces `spa-counter`, `spa-towel-cabinet`, `spa-drinks`, `bamboo-box`; `docs/part-11-round-3/deck11/spa_built.py` lays the game over the approved picture.
 - Learned: a container, a planter or a box beside flat furniture is looked at for a side face of its own; and a generated thing is sized against the real one first (a dispenser came a metre tall).
+
+**(2) THE SLIPPERS, BUILT and APPROVED 2026-12-15.** **11EB.** Next free name **11EE**. 30 generations.
+- Three were shown in both places (`slippers-mock.png`, `slippers-mock-far.png`): 11EB side on in a line, 11EC one a step ahead and 2 px up (off the floor to the eye), 11ED stood on their heels against the wall. Built: 18 x 7 px, a slipper 12 px long beside her shoe's 9, white towelling with the robe's dark outline, 20%; both pairs (`slippers-built.png`).
+- `assets/source/ship/spa-slippers/` (its README the jobs). `boot region9` pass, `check_overlaps` its two old lines, the rest not run.
 
 ## Deck 10 (the Refinement session)
 

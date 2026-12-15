@@ -9920,3 +9920,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Also the user's:** the bamboo's container straight on, on deck 12 by Teppanyaki too; the word "SAUNA" inside the sauna gone.
 - **Moved for it:** the desk's fruit bowl with its tangerine, 14 px forward and 11 px up.
 - **Tests:** `boot region9` and their cases (15 scenarios) pass; `check_overlaps` its two old lines; the rest not run.
+
+## 2026-12-15: the spa's slippers (the Implementation session, `fill-ship`)
+
+- **What (finding 2 of the user's play of deck 11; 11EB):** the two pairs under the bathrobes either side of the sauna made again, side on, 18 x 7 px (they were 5 x 5, "too tiny"). Nothing moved.
+- **Tests:** `boot region9` and their cases pass; `check_overlaps` its two old lines; the rest not run.
