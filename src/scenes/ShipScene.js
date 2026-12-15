@@ -739,7 +739,7 @@ export class ShipScene extends Phaser.Scene {
                         fontFamily: 'Verdana, sans-serif', fontSize: '7px', fontStyle: plaque ? 'bold' : 'normal',
                         color: plaque ? '#45293f' : '#8f846f', backgroundColor: plaque ? '#d9a43b' : '#f3ecdd',
                         padding: { x: 3, y: 2 }, resolution: 4,
-                    }).setOrigin(0.5).setDepth(DEPTH.decor);
+                    }).setOrigin(0.5).setDepth(DEPTH.decor + 0.01);      // (over a room's picture)
                     this.worldLayer.add(text);
                     break;
                 }
@@ -936,9 +936,7 @@ export class ShipScene extends Phaser.Scene {
                     if (prop(o, 'kind') === 'crewdeck') this.drawCrewDeck(o);
                     if (prop(o, 'kind') === 'shelldoor') this.drawShellDoor(decorGfx, o);
                     if (prop(o, 'kind') === 'portico') this.drawPortico(decorGfx, o, prop(o, 'text', ''));
-                    if (prop(o, 'kind') === 'dinewindows') this.drawDiningWindows(decorGfx, o, prop(o, 'xs', ''), prop(o, 'style', ''));
-                    if (prop(o, 'kind') === 'pillars') this.drawPillars(decorGfx, o, prop(o, 'xs', ''), prop(o, 'style', ''));
-                    if (prop(o, 'kind') === 'wavepanel') this.drawWavePanel(decorGfx, o);
+                    if (prop(o, 'kind') === 'dinewindows') this.drawDiningWindows(decorGfx, o, prop(o, 'xs', ''));
                     if (prop(o, 'kind') === 'downlights') this.drawDownlights(decorGfx, o);
                     if (prop(o, 'kind') === 'resdesk') this.drawReservationsDesk(decorGfx, o, prop(o, 'text', ''));
                     if (prop(o, 'kind') === 'coffers') this.drawCoffers(decorGfx, o);
@@ -2011,67 +2009,20 @@ export class ShipScene extends Phaser.Scene {
         this.worldLayer.add(name);
     }
 
-    // Windows on the dining rooms' wall, the live sea in them, with beige drapes (La Cucina) or white
-    // sheer curtains (the Four Seasons, the Seven Seas). Drawn on the back wall: the sea view is
-    // what those rooms are about (the user, 2026-11-03).
-    drawDiningWindows(g, o, xs, style) {
+    // Windows on La Cucina's wall, the live sea in them, with beige drapes. Drawn on the back wall: the sea view is what the
+    // dining rooms are about (the user, 2026-11-03). (The Four Seasons and the Seven Seas: src/world/roompicture.js.)
+    drawDiningWindows(g, o, xs) {
         const y = o.y;
         for (const cx of String(xs).split(',').filter(Boolean).map(Number)) {
             const x = cx - 17, top = y - 100, w = 34, h = 50;
-            g.fillStyle(style === 'drapes' ? 0x46291f : 0xf4f4f4, 1).fillRect(x - 2, top - 2, w + 4, h + 4);
+            g.fillStyle(0x46291f, 1).fillRect(x - 2, top - 2, w + 4, h + 4);
             this.windowView.mask.fillRect(x, top, w, h);
             const f = this.glassGfx;                    // on the glass and in front of it
             f.fillStyle(0xffffff, 0.35).fillRect(x + 3, top + 4, 8, 2);
-            if (style === 'drapes') {
-                f.fillStyle(0xd9c7a5, 1).fillRect(x - 6, top - 4, 9, h + 18).fillRect(x + w - 3, top - 4, 9, h + 18);
-                f.fillStyle(0xbfa985, 1).fillRect(x - 3, top - 4, 1, h + 18).fillRect(x + w + 1, top - 4, 1, h + 18);
-                f.fillStyle(0xc9b48f, 1).fillRect(x - 8, top - 8, w + 16, 6);
-            } else {
-                f.fillStyle(0xffffff, 0.6).fillRect(x - 3, top - 4, 8, h + 10).fillRect(x + w - 5, top - 4, 8, h + 10);
-                f.fillStyle(0xffffff, 1).fillRect(x - 6, top - 6, w + 12, 3);
-            }
+            f.fillStyle(0xd9c7a5, 1).fillRect(x - 6, top - 4, 9, h + 18).fillRect(x + w - 3, top - 4, 9, h + 18);
+            f.fillStyle(0xbfa985, 1).fillRect(x - 3, top - 4, 1, h + 18).fillRect(x + w + 1, top - 4, 1, h + 18);
+            f.fillStyle(0xc9b48f, 1).fillRect(x - 8, top - 8, w + 16, 6);
         }
-    }
-
-    // Pillars floor to ceiling: burl wood with a brass ring (the Four Seasons, like the atrium's), or
-    // white columns (the Seven Seas).
-    drawPillars(g, o, xs, style) {
-        const y = o.y, top = y - this.deckPitch + 16;
-        for (const cx of String(xs).split(',').filter(Boolean).map(Number)) {
-            if (style === 'burl') {
-                g.fillStyle(0x9e4539, 1).fillRect(cx - 5, top, 10, y - top);
-                g.fillStyle(0xcd683d, 1).fillRect(cx - 3, top, 3, y - top);
-                g.fillStyle(0xd9a43b, 1).fillRect(cx - 7, y - 96, 14, 3);
-            } else {
-                // Marble, like La Cucina's portico: fluted, outlined, a capital and a base.
-                const edge = 0xb9b2a3;
-                g.fillStyle(edge, 1).fillRect(cx - 8, top, 16, y - top);
-                g.fillStyle(0xefebe2, 1).fillRect(cx - 7, top + 8, 14, y - top - 17);
-                g.fillStyle(0xd6d0c3, 1).fillRect(cx - 3, top + 10, 1, y - top - 21).fillRect(cx + 1, top + 10, 1, y - top - 21);
-                g.fillStyle(0xd6d0c3, 1).fillRect(cx + 4, top + 8, 3, y - top - 17);
-                g.fillStyle(0xefebe2, 1).fillRect(cx - 10, top, 20, 7).fillRect(cx - 10, y - 9, 20, 9);
-                g.fillStyle(edge, 1).fillRect(cx - 10, top + 7, 20, 1).fillRect(cx - 10, y - 10, 20, 1);
-            }
-        }
-    }
-
-    // The Seven Seas' backlit glass panel: blue waves behind a lattice, in a gilded frame.
-    drawWavePanel(g, o) {
-        const x0 = o.x, x1 = o.x + o.width, top = o.y - 112, bottom = o.y - 14;
-        g.fillStyle(0xc9b48f, 1).fillRect(x0 - 3, top - 3, x1 - x0 + 6, bottom - top + 6);
-        const bands = [0x8fd3ff, 0x6fbcef, 0x4d9be6, 0x4d83cf, 0x4d65b4, 0x484a77];
-        const bandH = (bottom - top) / bands.length;
-        bands.forEach((c, i) => g.fillStyle(c, 1).fillRect(x0, top + i * bandH, x1 - x0, bandH + 1));
-        for (let k = 0; k < 7; k++) {
-            const base = top + 8 + k * 14;
-            for (let x = x0; x < x1; x += 1) {
-                const wy = base + Math.round(4 * Math.sin((x - x0) / 11 + k * 1.3));
-                g.fillStyle(k < 3 ? 0xffffff : 0xcfeeff, 0.75).fillRect(x, wy, 1, 2);
-            }
-        }
-        g.fillStyle(0xe8eaec, 0.7);
-        for (let x = x0 + 26; x < x1 - 4; x += 27) g.fillRect(x, top, 2, bottom - top);
-        for (let y = top + 24; y < bottom - 4; y += 25) g.fillRect(x0, y, x1 - x0, 2);
     }
 
     // Deck 5's Restaurant Reservations desk (the user's photo): a curved grey counter, a black top,

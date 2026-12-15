@@ -44,8 +44,8 @@ COLS = SEA + LENGTH * PER_M + SEA
  KIDS_WALL, TEEN_WALL, CASINO_WALL, ARCADE_WALL, KIDS_CARPET, CASINO_CARPET, ARCADE_CARPET,
  BALCONY_RAIL, BRIDGE_WALL, BRIDGE_FLOOR, SPA_WALL, SAUNA_WALL, GYM_FLOOR, CAFE_WALL, CAFE_CARPET,
  SPINNAKER_CARPET, SUSHI_WALL, TEPPAN_WALL, BISTRO_WALL, CANTINA_WALL, CANTINA_FLOOR,
- CREW_FLOOR) = range(1, 74)
-TILE_COUNT = 73
+ CREW_FLOOR, SEVENSEAS_CARPET) = range(1, 75)
+TILE_COUNT = 74
 
 # The furnished rooms' own walls and carpets (the user's photos, §5.3): the wall, and the carpet.
 # La Cucina's first metres are the grey-blue wall its marble portico stands on.
@@ -53,7 +53,7 @@ ROOM_LOOK = {
     "Crew corridor (start)": (CREWWALL, CREW_FLOOR),
     "La Cucina": (WALNUT, DIAMOND_CARPET),
     "Four Seasons": (DINING_WALL, DINING_CARPET),
-    "Seven Seas": (DINING_WALL, DINING_CARPET),
+    "Seven Seas": (DINING_WALL, SEVENSEAS_CARPET),
     "Shore excursions, reservations": (VENUEWALL, LOBBY_CARPET),
     "Internet Café": (VENUEWALL, CABIN_CARPET),
     "Bliss Ultra Lounge": (BLISS_WALL, BLISS_CARPET),
@@ -1284,7 +1284,7 @@ def build_objects():
     # (§4 2.1, 2026-11-19: a start by each thing to find that had none near it, for the user to judge
     # where they lie: the dry store's door (deck 4), the maid's cabin's door (deck 6), the knitting lady's
     # (deck 5, aft of her basket), Shore excursions' desk (deck 5), the Stardust balcony's far end (deck 7).)
-    for name, deck, m in [("store4", 4, 161.5), ("maid6", 6, 46.5), ("knit5", 5, 28.0), ("shore5", 5, 133.4), ("cucina", 5, 152.6), ("seasons", 5, 169.3),
+    for name, deck, m in [("store4", 4, 161.5), ("maid6", 6, 46.5), ("knit5", 5, 28.0), ("shore5", 5, 133.4), ("cucina", 5, 152.6), ("seasons", 5, 169.3), ("seas5", 5, 206.6),
                           ("balcony7", 7, 236.0),
                           # (Deck 4's fill, part 11's third round, step 3b: a start just short of each new thing, walking
                           # aft unless said: the tourist (walk forward from aft of the luggage), the minibar stewardess, the
@@ -1630,7 +1630,7 @@ def build_objects():
     decor("cucina-portico", "portico", x_of(151.8), x_of(151.8), text="La Cucina")
     put(5, 150.5, "menu-lectern-bg")
     cucina = [155.5, 159.8, 164.1]
-    decor("cucina-windows", "dinewindows", x_of(150), x_of(168), xs=",".join(str(x_of(m)) for m in cucina), style="drapes")
+    decor("cucina-windows", "dinewindows", x_of(150), x_of(168), xs=",".join(str(x_of(m)) for m in cucina))
     for m in cucina:
         dinner(m, "cucina-table-bg", "cucina-chair-bg")      # (bigger, 2026-11-26: tools/build_ship_art.py)
     put(5, 153.7, "wine-barrel-bg")     # (by the portico: La Cucina's waiter flames pasta at his trolley where it stood, part 11's 21; the user, 2026-11-29)
@@ -1646,27 +1646,24 @@ def build_objects():
     put(5, 177.6, "ice-swan-bg")
     put(5, 186.4, "dessert-trolley-plate-bg")      # (a plate for its right dome, its tangerine on it: population `SEATS`)
     put(5, 192.6, "service-station-lt")
-    # The Seven Seas: its backlit wave panel between white columns (the user's photo from the inner
-    # balcony), white-cloth tables either side under sheer curtains.
+    # The Seven Seas, redecorated from the user's photo (2026-12-15): its whole back is one picture over the live sea, taupe
+    # panels, white columns, a window at every table and the lit glass of the waves in the middle (tools/build_sevenseas.py,
+    # src/world/roompicture.js). Here what stands in front of it.
     # Its entrance, straight off the aft lobby (the user, 2026-11-03: make it clear): a welcome
     # station, the host's counter and the menu lectern, a brass plaque with the name over them.
     put(5, 203.3, "counter-bg")
     put(5, 204.3, "menu-lectern-bg")
     add(point("sign-seven-seas", "sign", exact_x(203.6), floor_y(5) - 62,
               [prop("text", "Seven Seas"), prop("style", "plaque")]))
-    seas = [208.6, 213.0, 217.4, 221.8, 238.2, 242.6, 247.0]
-    decor("seas-windows", "dinewindows", x_of(205), x_of(252), xs=",".join(str(x_of(m)) for m in seas), style="sheers")
-    decor("seas-panel", "wavepanel", x_of(230) - 80, x_of(230) + 80)
-    decor("seas-columns", "pillars", x_of(205), x_of(252), xs=",".join(str(x_of(m)) for m in (227.6, 232.4)), style="white")
-    # (Under the last window stands the pass, not a table: near-catch 1 remade, 2026-11-24, the user. Its counter is
-    # the game's own piece, `PASS` in src/config.js, tools/build_pass.py; the cabinet of plates that stood for it is gone.)
-    for i, m in enumerate(seas[:-1]):
-        # (Side-on chairs since 2026-11-26, the Four Seasons' too: tools/build_ship_art.py.)
+    # (Under the last window stood the pass, not a table: near-catch 1 remade, 2026-11-24, the user. Its counter is
+    # the game's own piece, `PASS` in src/config.js, tools/build_pass.py.)
+    # (All of it at 12%, as the room's picture and its two diners: tools/wash_levels.py, the user, 2026-12-15.)
+    for i, m in enumerate((208.6, 213.0, 217.4, 221.8, 238.2, 242.6)):
         dinner(m, ("seas-table-flowers-bg", "seas-table-dinner-bg")[i % 2], "dining-chair-side-bg")
     put(5, 225.2, "palm-bg")
     put(5, 234.8, "palm-bg")
     # Warm downlights along the public rooms' ceilings.
-    for a, b in ((110, 150), (150, 168), (202, 252)):
+    for a, b in ((110, 150), (150, 168)):
         decor(f"downlights-5-{a}", "downlights", x_of(a), x_of(b))
 
     # Deck 6, after NCL's plan and the user's photos (§5.3). Clear of its trunk doors (118, 125, 240),
@@ -2687,6 +2684,13 @@ def draw_tile(tile_id):
         for x in (4, 12):
             for y in range(4):
                 px[y][x] = hex_rgba("#8fb0b4")
+        rect(0, 15, 15, 15, hex_rgba("#6f7882"))
+    elif tile_id == SEVENSEAS_CARPET:
+        # The Seven Seas: a navy carpet with cream waves (the photos of the real room; the user's 5K, 2026-12-15).
+        rect(0, 0, 15, 15, hex_rgba("#8e98a3"))
+        rect(0, 0, 15, 3, hex_rgba("#222a4e"))
+        for x, y in ((0, 2), (1, 1), (2, 1), (3, 2), (4, 2), (8, 1), (9, 2), (10, 2), (11, 1)):
+            px[y][x] = hex_rgba("#cec4a4")
         rect(0, 15, 15, 15, hex_rgba("#6f7882"))
     elif tile_id == SUSHI_WALL:
         # The Sushi Bar: shoji panels, white paper in a light wood grid.

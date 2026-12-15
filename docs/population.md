@@ -444,7 +444,7 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 | 180 | | The ice swan | A background piece (its E, her shiver, taken out: the user, 2026-12-05) | |
 | 190 | `tan_5_dessert` | The dessert cart | | |
 
-**The Seven Seas 202-255.** (Part 11, §7f, 2026-11-26: Bumbot's knocked-down trays, `haz_trays_5a` to `5c`, at 219.4, 226.8 and 236.4 m between the tables and palms, from the start until the lunch is delivered; no door behind them; a low hop with the lunch clears each.) 
+**The Seven Seas 202-255.** (Part 11, §7f, 2026-11-26: Bumbot's knocked-down trays, `haz_trays_5a` to `5c`, at 219.4, 226.8 and 236.4 m between the tables and palms, from the start until the lunch is delivered; no door behind them; a low hop with the lunch clears each.) (Redecorated 2026-12-15, `tools/build_sevenseas.py`: light panels, white columns, a window at each table, the lit glass of the waves at 230 m; everyone and everything on their old places, the small window over the counter gone.)
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|

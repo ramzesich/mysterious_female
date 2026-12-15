@@ -9945,3 +9945,14 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What (the user's):** deck 11's two sauna benches drawn again straight on (11DT), the massage's guest level on the first as before; Bumbusik 1 px lower as she sits down in the steam's gag (17).
 - **Tests:** `boot region9 mishaps highlight` and their cases pass, with a check for each; `check_overlaps` its two old lines; the rest not run.
+
+## The Seven Seas redecorated (2026-12-15, the Refinement session)
+
+- **The user's**, the second of the four rooms. Three flat roughs: 5K light panels, white columns and the lit wave glass, after their photo of the stair hall at its door; 5L the real dining room (a public gallery: red mahogany and gold swags, much as the Four
+  Seasons); 5M as 5K with the waves all along the top: **5K**, with the real room's gold swags, navy carpet with cream waves and lit case of menus.
+- **The wash:** 12% (5P, of their own colours, 12 and 20%), and then **"all the props in the Seven Seas"** the same: the tables, the chairs, the palms, the host's desk, the menu stand, the two diners. What she meets or uses keeps its own colours: the host, the trays, the
+  galley's counter with the bowl and the lunch (said to the user).
+- **"They look too pale"** (the two diners): I had washed them in the people's sheet, and the game washes whoever is seated as the props round them: 23% in all. The sheet's wash is out; measured in the game, 12%.
+- **Built:** `tools/build_sevenseas.py` (2336 x 128), `src/world/roompicture.js` as it was, a level of its own in `tools/wash_levels.py`, a carpet tile. Gone: the old windows, the wave panel and the pillars, with what drew them in the ship scene. The room's name plate
+  was behind the new picture: every such plate is drawn over a room's picture now. Nothing has moved; the small window over the counter is gone, so Bumbot has a plain wall behind him. `?at=seas5`. 45 generations.
+- **Checked:** near-catch 1 frame by frame on the new wall; the room from decks 4 and 6, the lobby and outside: nothing of it shows. New: `region1.sevenseas`. `boot region1 region2 region3 mishaps loads throw golden highlight checkpoints rooms deliveries lang dash finale` and their cases (69 scenarios) pass, the rest not run; `check_overlaps` its two old lines. Approved in play. On `refine`, not merged.

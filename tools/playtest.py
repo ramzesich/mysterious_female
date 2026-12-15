@@ -2968,6 +2968,36 @@ def scenario_region1__seasons(b):
     return ok
 
 
+def scenario_region1__sevenseas(b):
+    """The Seven Seas redecorated (the user, 2026-12-15): its back one picture over the live sea, a window at each of the six
+    tables; every prop of the room at 12%, its two seated diners too and no more (they were washed twice at first, "too
+    pale"); the host, in her way, in his own colours; the room's name over its wall."""
+    S = "window.__ship"
+    b.open("?reset&play&at=seas5", start=None)
+    wait(0.5)
+    x0 = exact_x(202)
+    ok = check(js(b, f"(k => k && [k.x, k.y, k.width, k.height])({S}.worldLayer.list.find(o => o.texture?.key === 'sevenseas-room'))") == [x0, D5 - 128, 2336, 128], "the room is one picture")
+    glass = js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('sevenseas-room').getSourceImage(); c.width = i.width; c.height = i.height;"
+                  " const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data, P = window.__ship.cache.json.get('sevenseas').panes;"
+                  " const n = P.map(() => 0); let out = 0; for (let y = 0; y < i.height; y++) for (let x = 0; x < i.width; x++) if (!d[(y * i.width + x) * 4 + 3]) {"
+                  " const k = P.findIndex(([a, t, w, h]) => x >= a && x < a + w && y >= t && y < t + h); k < 0 ? out++ : n[k]++; } return [n, out]; })()")
+    ok &= check(len(glass[0]) == 6 and min(glass[0]) > 3800 and glass[1] == 0, "its six windows are open to the sea, and nothing else of it", glass)
+    put = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && Math.abs(o.depth - {S}.DEPTH.decor - 0.1) < 0.001 && o.x > {x0} && o.x < {x0 + 2336} && Math.abs(o.y - {D5}) < 4).map(o => [o.frame.name, Math.round(o.x - {x0})])")
+    tables = sorted(x for f, x in put if f.startswith("seas-table"))
+    ok &= check(len(tables) == 6 and all(abs(t - w) <= 1 for t, w in zip(tables, (318, 528, 740, 950, 1739, 1949))), "the six tables on their old places, a window behind each", tables)
+    ok &= check(len(put) >= 22 and all(f.endswith("-lt") for f, _ in put), "every prop at 12%", put)
+    people = js(b, f"(() => {{ const H = {S}.highlight, P = {S}.world.people.byId; return ['amb_7s_her', 'amb_7s_him'].map(k => H.figureLevel(P[k]).k); }})()")
+    raw = js(b, "(() => ['seas_navy', 'seas_white'].map(w => { const s = window.__ship, p = s.world.people.byId[w === 'seas_navy' ? 'amb_7s_her' : 'amb_7s_him'].sprite, f = p.frame, c = document.createElement('canvas'); c.width = f.cutWidth; c.height = f.cutHeight;"
+                " const g = c.getContext('2d'); g.drawImage(f.source.image, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0;"
+                " for (let i = 0; i < d.length; i += 4) if (d[i + 3] && d[i] === 46 && d[i + 1] === 34 && d[i + 2] === 47) n++; return n; }))()")
+    ok &= check(all(abs(k - 0.12) < 0.001 for k in people) and min(raw) > 20, "the two diners at 12%, once: the sheet's own colours under it", (people, raw))
+    name = js(b, f"(o => o && o.depth)({S}.worldLayer.list.find(o => o.text === 'Seven Seas'))")
+    back = js(b, f"{S}.worldLayer.list.find(o => o.texture?.key === 'sevenseas-room').depth")
+    ok &= check(name and name > back, "the room's name over its wall", (name, back))
+    b.shot("region1-sevenseas")
+    return ok
+
+
 def scenario_region1__pass(b):
     """Near-catch 1 at the Seven Seas' pass, as remade (docs/near-catch-1-remake-log.md): the counter and what stands
     on it, the cry and the dash at once, his way along the counter into the bowl, the bowl's fall and its three

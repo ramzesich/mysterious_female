@@ -62,6 +62,7 @@ new one added there should be added here too.
 | `cucina`: deck 5, at La Cucina's entrance (its portico); the photo of her with her husband on its wall | <http://localhost:8000/?play&at=cucina> |
 | `seasons`: deck 5, in the Four Seasons, just inside its forward door; walk right through the room | <http://localhost:8000/?play&at=seasons> |
 | `gangway` with the officer's lunch in her hands (walk forward to him, E: he takes it, eats, hands her his card) | <http://localhost:8000/?play&at=gangway&did=bb1&carry=lunch> |
+| `seas5`: deck 5 aft, in the Seven Seas, just past its host; walk right through the room (three trays on the floor, the lit glass of the waves, near-catch 1 at its end) | <http://localhost:8000/?play&at=seas5> |
 | `pass5`: deck 5 aft, 6 m short of the Seven Seas' pass (walk aft: Bumbot there, near-catch 1; the corridor from La Cucina is walled off at 167 m) | <http://localhost:8000/?play&at=pass5> |
 | `shore5`: deck 5, forward of Restaurant Reservations' desk (her flag among the little flags at its far end, 9; walk aft: the husband pacing with his phone, his wife and the clerk talking, the desk) | <http://localhost:8000/?play&at=shore5> |
 | `atrium-floor`: the atrium's floor, by the café (82.7 m since 2026-11-29, forward of the cabin bag) | <http://localhost:8000/?play&at=atrium-floor&cards=all> |

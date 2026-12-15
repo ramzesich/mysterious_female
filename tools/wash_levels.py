@@ -23,6 +23,7 @@ PLACES = [
     (11, 202, 210, 12),     # the Sports Bar, dark cherry wood (its room one picture since 2026-12-15)
     (6, 110, 124, 0),       # Bliss, the dark lounge with the DJ: its props in their own colours (the user, 2026-11-26, of 20%, 12%
                             # and their own colours shown in place: "3")
+    (5, 202, 255, 12),      # the Seven Seas, as its room's picture and its diners (the user, 2026-12-15: "all the props in the Seven Seas")
     (5, 150, 168, 0),       # La Cucina in its own colours (the user, 2026-11-26)
     (12, 44, 57.5, 12),     # the Spinnaker Lounge, as its room's picture (the user, 2026-12-15, of its own colours, 12% and 20%)
     # Cagney's in its own colours (the user, 2026-11-26: "Make all background props in Cagney's their original color

@@ -578,9 +578,9 @@ PEOPLE = {
     "amb_7s_burgundy": dict(at=(5, 184.2 + 17 / 48), who="seas_burgundy", face=-1, layer="back",
                             cover=[("velvet-chair-arm", 184.2 + 19 / 48, 0, True), ("seas-table-flowers-w20", 184.2, 0)]),
     "amb_7s_her": dict(at=(5, 213.0 - 16 / 48), who="seas_navy", face=1, layer="back",
-                       cover=[("seas-table-dinner-w20", 213.0, 0)]),
+                       cover=[("seas-table-dinner-lt", 213.0, 0)]),
     "amb_7s_him": dict(at=(5, 221.8 + 17 / 48), who="seas_white", face=-1, layer="back",
-                      cover=[("seas-table-dinner-w20", 221.8, 0)]),
+                      cover=[("seas-table-dinner-lt", 221.8, 0)]),
     # Region 2, deck 6: the cabins, the Internet Cafe, the atrium walk, Bliss, the shops, the Windjammer.
     # (Twice her bed-making, then she stretches her back, in a loop: `cycle`, the user, 2026-11-20.)
     "amb_maid": dict(at=("maid6", 150), who="maid", face=1, idle="make", cycle=[("make", 2), ("stretch", 1)]),
