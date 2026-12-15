@@ -356,6 +356,10 @@ export class BootScene extends Phaser.Scene {
         this.load.spritesheet('sneezer', 'assets/ship/salon/sneezer.png', { frameWidth: 96, frameHeight: 64 });
         this.load.spritesheet('cucumber', 'assets/ship/salon/slice.png', { frameWidth: 6, frameHeight: 6 });
         this.load.json('sneezer-meta', 'assets/ship/salon/sneezer.json');
+        // Its stylist and his client, the wrong colour (the same builder: the cells' sizes are in colour.json).
+        this.load.spritesheet('colour', 'assets/ship/salon/colour.png', { frameWidth: 70, frameHeight: 82 });
+        this.load.spritesheet('colour-phone', 'assets/ship/salon/colour-phone.png', { frameWidth: 42, frameHeight: 41 });
+        this.load.json('colour-meta', 'assets/ship/salon/colour.json');
         // The theatre's popcorn lying on the aisle's floor, frame by frame (tools/build_popcorn.py).
         this.load.spritesheet('popcorn', 'assets/ship/popcorn.png', { frameWidth: 80, frameHeight: 8 });
         // (The honeymooners' picture, tools/build_honeymoon.py: src/world/honeymoon.js.)

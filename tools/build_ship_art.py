@@ -340,9 +340,9 @@ OWN.add("parasol-tall")
 PIECES["table-candle"] = ("table-candle", 0, None, {})
 OWN.add("table-candle")
 # The spa's salon made again (the user, 2026-12-15: "The props are disproportionate, and so is the lady sitting there"; tools/build_salon.py, its sources
-# assets/source/people/sneezer-raw/): a dressing table with its lit mirror, the chair in front of it, the client in hers, the hood dryer with its chair (the
+# assets/source/people/sneezer-raw/): a dressing table with its lit mirror, the chair in front of it, the hood dryer with its chair (the
 # man in it is the game's) and the manicure table. In their own colours.
-for _n in ("salon-station", "salon-chair", "salon-client", "hood-dryer", "manicure-table"):
+for _n in ("salon-station", "salon-chair", "hood-dryer", "manicure-table"):
     PIECES[_n] = (f"{_n}-2", 0, None, {})
     OWN.add(_n)
 # The chairs the diners sit on, redrawn side-on (the user, 2026-11-26: the old ones "facing wrong direction"; their

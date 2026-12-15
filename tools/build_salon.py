@@ -1,10 +1,13 @@
 """Deck 11's salon made again (the user, 2026-12-15: 11DJ, 11DM, 11DO, all of it at 12%, mirrored; docs/part-11-round-3-log.md, "6, the salon"), from
 assets/source/people/sneezer-raw/:
 - the ship's pieces, each on its own canvas in its own colours, the near blacks the ship's ink: `salon-station` (a dressing table with its lit mirror),
-  `salon-chair`, `salon-client` (the lady in her chair), `hood-dryer` (with its chair) and `manicure-table` into assets/source/ship/<piece>-2/ (run
+  `salon-chair`, `hood-dryer` (with its chair) and `manicure-table` into assets/source/ship/<piece>-2/ (run
   tools/build_ship_art.py after);
 - the man under the dryer, every frame of his, washed 12% as they are, turned to face forward: assets/ship/salon/sneezer.png and .json; the cucumber
   slice in its flight and on the eyes in full colour: slice.png. Played by src/world/sneezer.js.
+- the stylist and his client at the forward mirror, the wrong colour (the user, 2026-12-15: 11DR, assets/source/people/wrongcolour-raw/scene.py), washed the same: the two
+  without her phone, colour.png, her phone and what it rests on, colour-phone.png, the round, colour.json. Played by src/world/wrongcolour.js.
+(`salon-client-2` is the client as she sat there at first, the source of their rough.)
     python tools/build_salon.py"""
 import json
 import sys
@@ -53,7 +56,7 @@ def nails():
 
 
 still = lambda n: Image.open(RAW / f"still/{n}.png").convert("RGBA")
-for name, im in (("salon-station", still("table")), ("salon-chair", still("chair")), ("salon-client", still("client")),
+for name, im in (("salon-station", still("table")), ("salon-chair", still("chair")), ("salon-client", still("client")),        # (no piece of the ship's any more: wrongcolour-raw/pair.py reads it)
                  ("hood-dryer", still("furniture").transpose(Image.FLIP_LEFT_RIGHT)), ("manicure-table", nails())):
     d = ROOT / f"assets/source/ship/{name}-2"; d.mkdir(parents=True, exist_ok=True)
     im = inked(im); im.save(d / "frame_0.png"); print(name, im.getbbox())
@@ -74,3 +77,30 @@ for k, n in enumerate(("full", "half", "edge")):
 s.crop((0, 0, 18, 6)).save(OUT / "slice.png")
 json.dump({"w": W, "h": H, "clips": clips}, open(OUT / "sneezer.json", "w"), separators=(",", ":"))
 print(len(cells), "cells", sheet.size, clips)
+
+# The wrong colour: each picture of the round once, her phone's sixteen apart.
+sys.path.insert(0, str(ROOT / "assets/source/people/wrongcolour-raw"))
+import scene as C                                                                        # noqa: E402
+
+
+def packed(ims, name, cols):
+    """The cells cut to what any of them has; saved; their place in the 128 x 96."""
+    b = [im.getbbox() for im in ims]; x0, y0, x1, y1 = min(q[0] for q in b), min(q[1] for q in b), max(q[2] for q in b), max(q[3] for q in b)
+    w, h = x1 - x0, y1 - y0; sh = Image.new("RGBA", (cols * w, -(-len(ims) // cols) * h))
+    for i, im in enumerate(ims):
+        sh.paste(im.crop((x0, y0, x1, y1)), (i % cols * w, i // cols * h))
+    sh.save(OUT / name); print(name, len(ims), "cells of", (w, h), sh.size)
+    return [x0, y0], [w, h]
+
+
+S, seen, ims, steps = C.steps(), {}, [], []
+for step, ms in S:
+    if step not in seen:
+        seen[step] = len(ims); ims.append(washed(C.compose(step, only="pair")))
+    steps.append([seen[step], ms])
+up = [i for i, (step, _) in enumerate(S) if step[0][0] == "no-1"]
+pair, pw = packed(ims, "colour.png", 14)
+phone, hw = packed([washed(C.compose(S[0][0], i, "phone")) for i in range(len(C.FLICKS))], "colour-phone.png", 8)
+json.dump({"floor": 88, "pair": pair, "pairCell": pw, "phone": phone, "phoneCell": hw, "steps": steps, "hair": [step[2] for step, _ in S], "up": [up[0], up[-1] + 1],
+           "flicks": len(C.FLICKS), "thumbMs": C.THUMB_MS, "rest": 13}, open(OUT / "colour.json", "w"), separators=(",", ":"))
+print(len(steps), "steps", sum(m for _, m in steps) / 1000, "s")

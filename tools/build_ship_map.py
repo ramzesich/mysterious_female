@@ -2079,10 +2079,10 @@ def build_objects():
     for m, swing in ((47.9, 1), (52.9, -1)):
         add(point(f"sauna-door-{m}", "bulkhead", exact_x(m) + swing * 3, floor_y(11), [
             prop("leaf", "glass"), prop("width", 6, "int"), prop("swing", swing, "int"), prop("wall", "#6e3a22")]))
-    # The salon, made again (the user, 2026-12-15; tools/build_salon.py), each piece's middle in px as approved: two dressing tables, a chair at the one, the
-    # stylist's client at the other; the manicure table; by the doorway, turned from it, the hood dryer with its chair (`haz_sneezer` sits in it).
-    for x, frame in ((3216.5, "salon-station"), (3212, "salon-chair"), (3355.5, "salon-station"), (3357.5, "salon-client"), (3469, "manicure-table"), (3557, "hood-dryer")):
-        put(11, 0, frame + "-bg", x=x)
+    # The salon, made again (the user, 2026-12-15; tools/build_salon.py), each piece's middle in px as approved: two dressing tables, the forward one
+    # turned with the stylist and his client at it (`amb_wrong_colour`), the empty chair at the aft one (swapped, the user, the same day); the manicure table; by the doorway, turned from it, the hood dryer with its chair (`haz_sneezer` sits in it).
+    for x, frame, flip in ((3216.5, "salon-station", True), (3355.5, "salon-station", False), (3351, "salon-chair", False), (3469, "manicure-table", False), (3557, "hood-dryer", False)):
+        put(11, 0, frame + "-bg", x=x, flip=flip)
     # (The aerobics studio washed only slightly, as the gym and the theatre: the user, 2026-11-20.)
     put(11, 66.6, "yoga-rack-lt")
     # (67-70 m: the step class.)

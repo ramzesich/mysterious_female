@@ -9893,3 +9893,10 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   her eyes, then her checkpoint (47). The salon's furniture and the stylist's client made again in one style and to everyone's size, all at 12%. The whole of it: docs/part-11-round-3-log.md, "(6)".
 - **Changed from the plan:** nobody walks in her lane there; the old pieces of the same names (`salon-chair`, `hood-dryer`, `manicure-table`) have new sources, `salon-mirror` and `thing:salon-client` are drawn nowhere now.
 - **Tests:** `region9.sneezer` (new); `boot lang region9 mishaps highlight throw golden checkpoints finale` and their cases (45 scenarios) and `sound` pass; `check_overlaps` its two old lines, `check_sound` all within bounds; the rest not run.
+
+## 2026-12-15: the wrong colour, the salon's stylist and his client (the Implementation session, `fill-ship`)
+
+- **What (the user's, of five ideas; 11DR):** the salon's two mirrors swapped, the stylist and his client turned round at the forward one with a sequence of their own: he dyes her hair green, blue, pink and her own red while she scrolls on
+  her phone; she looks up and shakes her head; 25 s. Background, washed 12%, no sound; nothing Bumbusik does reaches them. The whole of it: docs/part-11-round-3-log.md, "The wrong colour".
+- **Changed on the way:** he reads the next bottle's label, not the one he used; the feed on her phone goes up with her finger (the user saw them go against each other).
+- **Tests:** `region9.colour` (new); `boot region9 highlight mishaps throw golden checkpoints finale` and their cases pass; `check_overlaps` its two old lines; the rest not run.

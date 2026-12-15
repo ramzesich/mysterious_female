@@ -11001,9 +11001,8 @@ def scenario_region9__sneezer(b):
     b.open("?reset&play&at=salon11&did=bb1&tangerines=infinite", start=None)
     ok = check(abs(b.state()["x"] - exact_x(67.6)) < 4, "the start place", b.state()["x"])
     pieces = b.eval(f"{S}.worldLayer.list.filter(o => /^(salon-|hood-dryer|manicure)/.test(o.frame?.name ?? '')).map(o => [o.frame.name, o.x]).sort()")
-    ok &= check(pieces == [["hood-dryer-lt", 3557], ["manicure-table-lt", 3469], ["salon-chair-lt", 3212], ["salon-client-lt", 3357.5], ["salon-station-lt", 3216.5], ["salon-station-lt", 3355.5]],
+    ok &= check(pieces == [["hood-dryer-lt", 3557], ["manicure-table-lt", 3469], ["salon-chair-lt", 3351], ["salon-station-lt", 3216.5], ["salon-station-lt", 3355.5]],
                 "the new pieces at 12%, the old ones gone", pieces)
-    ok &= check(b.eval(f"{S}.highlight.figureLevel({S}.world.people.byId.amb_stylist).k") == 0.12, "the stylist washed as they are")
 
     def until(lo, hi):
         end = now() + 16
@@ -11072,6 +11071,64 @@ def scenario_region9__sneezer(b):
             b.advance(1 / 60, draw=False)
             off |= bool(b.eval(f"{S}.loose.all.some(t => t.offMan)"))
         ok &= check(off and not hit(), "a tangerine bounces off him", (m, way, off))
+    return ok
+
+
+def scenario_region9__colour(b):
+    """The salon's stylist and his client, the wrong colour (the user, 2026-12-15: 11DR; src/world/wrongcolour.js): a whole round, her hair through its colours and back;
+    her phone scrolled on all the while, at rest only as she looks up; the mirrors swapped; passed both ways, in a jump, in the dash; a tangerine goes by."""
+    S, D11, X = "window.__ship", floor_y(11), exact_x(57.3)
+    K = mover("amb_wrong_colour")
+    st = lambda: b.eval(f"{K}.state()")
+    hit = lambda: b.eval(f"!!{S}.lastMishap")
+    b.open("?reset&play&at=salon11&did=bb1&tangerines=infinite", start=None)
+    b.teleport(exact_x(59.0), D11)
+    M = b.eval(f"(({{ steps, up, flicks, thumbMs, rest }}) => ({{ steps, up, flicks, thumbMs, rest }}))({K}.meta)")
+    total = sum(m for _, m in M["steps"]) / 1000
+    ok = check(24 < total < 27, "a round's length", total)
+    ok &= check(b.eval(f"!{S}.world.people.byId.amb_stylist && {S}.worldLayer.list.filter(o => o.frame?.name === 'salon-station-lt' && o.flipX).map(o => o.x).join()") == "3216.5",
+                "the stylist of before gone, the forward table turned with them")
+    seen, hair, scrolled, stuck, still = set(), [], set(), 0, 0
+    last = None
+    for _ in range(int((total + 0.5) * 60)):
+        b.advance(1 / 60, draw=False)
+        q = st()
+        seen.add(q["step"])
+        if not hair or hair[-1] != q["hair"]:
+            hair.append(q["hair"])
+        if q["up"]:
+            still += q["phone"] >= M["rest"]
+        else:
+            scrolled.add(q["phone"])
+            stuck = stuck + 1 if q["phone"] == last else 0
+            ok &= stuck < 12
+        last = q["phone"]
+    ok = check(ok and len(seen) == len(M["steps"]), "the whole round, her finger never at rest but as she looks up", (len(seen), len(M["steps"]), stuck))
+    i = hair.index("green")
+    ok &= check(len(hair) >= 4 and all(c in ("red", "green", "blue", "pink") for c in hair) and hair[i:i + 3] == ["green", "blue", "pink"][:len(hair[i:i + 3])], "green, blue, pink, her own red", hair)
+    ok &= check(len(scrolled) == M["flicks"] and still > 30, "the phone scrolled, then at rest", (len(scrolled), still))
+    b.shot("region9-colour")
+    for what, side, go in (("walking", 1, "left"), ("walking", -1, "right"), ("jumping", 1, "left"), ("dashing", -1, "right"), ("dashing", 1, "left")):
+        b.teleport(X + side * 85, D11)
+        wait(2.1)
+        b.key(go, True)
+        wait(0.1)
+        before = st()["step"]
+        if what == "jumping":
+            b.tap("space")
+        if what == "dashing":
+            b.tap("d")
+        wait(0.9)
+        b.key(go, False)
+        n = (st()["step"] - before) % len(M["steps"])
+        ok &= check((b.state()["x"] - X) * side < 0 and not hit() and 4 <= n <= 22, f"{what} past to the {go}: nothing stops her, their round goes on", (b.state()["x"] - X, hit(), n))
+    b.teleport(X + 80, D11)
+    wait(0.5)
+    b.hold("left", 0.05)
+    b.tap("f")
+    wait(2.0)
+    q = b.eval(f"{S}.loose.all.map(t => t.img.x)")
+    ok &= check(len(q) == 1 and q[0] < X and not hit(), "a tangerine goes by them and lies there", q)
     return ok
 
 

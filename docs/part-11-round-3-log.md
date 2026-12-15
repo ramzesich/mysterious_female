@@ -3794,6 +3794,16 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
   - **Found on the way:** a new sound named `aah` would have taken the place of one that exists (later in the same object wins without a word): grep the name first. A sitter's chair is kept the same for a second person by editing the first one's
     approved picture ("Replace the man with a different person in the same salon chair"). Near blacks of a generated piece are brought to the ship's ink before a wash, or the same wash looks uneven. "2" answered two open questions: asked which.
   - **Tests:** `region9.sneezer` (new) and what it touches: see the decisions log. On `fill-ship`, not merged.
+- **THE WRONG COLOUR (the salon's forward mirror, 57 m; the user's own, after the sneezing man): BUILT and APPROVED 2026-12-15.** **11DR.** Next free name **11DS**.
+  - "Ok, now, we're swapping these two chairs. And giving the hair dresser and the lady their own sequence. Let's have some ideas": of five (the wrong colour, one snip too many, the hairspray, the hairdryer, the curlers) "1"; "We can also
+    mirror the lady and the stylist". Neither the dash nor a tangerine does anything ("1", "1"). The rough's story and timing: "Yes. Replace whatever she's reading now with a phone which she scrolls endlessly"; "And she has to look down into her phone".
+  - **In play of the film:** "All good, except it looks like the woman's thumb and the pictures on her phone go in the opposite directions": so they did; the clip is played backwards (the finger flicks up) and the feed drawn by rule, up with it.
+  - **As built:** `WRONG_COLOUR`, `src/world/wrongcolour.js`, `tools/build_salon.py`, `assets/source/people/wrongcolour-raw/` (README with the jobs), `region9.colour`; `amb_stylist` and the piece `salon-client` gone. 55 generations. No sound.
+  - **Not as first told:** he does not stare at the bottle he used: he takes out the next one and reads its label, or the bottle would have had to change its colour in his hand.
+  - **Found on the way:** a colour that changes in a round is one set of clips in two plain hues (her red hair, a blue bottle) turned by rule, each rule kept to where that thing can be (his fingers and her phone had taken the dye); two people who touch are
+    one clip only while they touch, and each their own after; a figure whose hands work on by themselves (the phone) is a layer on a clock of its own. A finger that scrolls goes the way the pictures go: look at both, enlarged, in the order they play. A
+    head-shake in profile is lost: she turns to us and frowns.
+  - **Tests:** `region9.colour` (new), `region9.sneezer` brought up to date, and what they touch: see the decisions log. On `fill-ship`, not merged.
 - **AFTER THE CAFÉ: deck 11's (4), the Sports Bar's waitress (row 67, 203.5 to 208.5 m),** on the user's go-ahead; then (5) the reader (71), (6) the cucumber slices (70), (7) the lamp L8. Offered,
   unanswered: the dining area near the pool (the user's other two photos) and where it would be; his quick pace at her dash.
 
