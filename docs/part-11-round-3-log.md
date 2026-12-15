@@ -3804,6 +3804,12 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
     one clip only while they touch, and each their own after; a figure whose hands work on by themselves (the phone) is a layer on a clock of its own. A finger that scrolls goes the way the pictures go: look at both, enlarged, in the order they play. A
     head-shake in profile is lost: she turns to us and frowns.
   - **Tests:** `region9.colour` (new), `region9.sneezer` brought up to date, and what they touch: see the decisions log. On `fill-ship`, not merged.
+- **THE SAUNA'S BENCHES (49.5 and 50.7 m; the user's own): BUILT and APPROVED 2026-12-15.** **11DT.** Next free name **11DV**.
+  - "Let's generate these benches so that they get a view from the side, not a bit at an angle as they are now. Note, that the lady that is having the massage can go and sit on them, so that must still be leveled (and layered) properly": straight on,
+    the seat's slab at the old one's height (13 to 17 px up, her towel's hem 14), the first one's middle under her (2858 px). `assets/source/ship/sauna-bench-2/` (rough, tries, jobs in `make.py`). 15 generations.
+  - **The steam's gag (17), in play:** "When she sits down in the sauna, as part of the gag, her ground level has to be 1px lower": `sits` on `GAGS.steam`, by `seated` (her clip leaves out its cell 0: its frame is one less than the sheet's).
+  - Told to the user, not answered: the stove's wooden guard is still of the old greenish wood.
+  - **Tests:** `boot region9 mishaps highlight` and their cases (38 scenarios) pass, two checks added. On `fill-ship`, not merged.
 - **AFTER THE CAFÉ: deck 11's (4), the Sports Bar's waitress (row 67, 203.5 to 208.5 m),** on the user's go-ahead; then (5) the reader (71), (6) the cucumber slices (70), (7) the lamp L8. Offered,
   unanswered: the dining area near the pool (the user's other two photos) and where it would be; his quick pace at her dash.
 

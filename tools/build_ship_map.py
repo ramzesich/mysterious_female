@@ -2072,8 +2072,9 @@ def build_objects():
     at11(53.6, "bathrobe", 34)          # and one by the sauna's far door (the user)
     at11(53.6, "spa-slippers")
     decor("sauna-11", "sauna", exact_x(47.9), exact_x(52.9), deck=11)
-    at11(49.6, "sauna-bench")
-    at11(50.7, "sauna-bench")
+    # (The first one's middle under the massage's guest as she sits, `MASSAGE.bench` in src/config.js; the new ones, 2026-12-15.)
+    for x in (2858, 2913):
+        put(11, 0, "sauna-bench-bg", x=x)
     at11(51.7, "sauna-stove")
     # Its ends: cedar walls across the deck, a glass door in each opening into it with E.
     for m, swing in ((47.9, 1), (52.9, -1)):

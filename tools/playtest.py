@@ -10753,13 +10753,15 @@ def scenario_region9(b):
     # (Her gag, 17: out of the burst with her hair a huge puff, she fans herself, swoons and sits;
     # then her checkpoint.)
     GAG = "window.__ship.world.movers.find(m => m.constructor.name === 'Steam').pic"
-    seen_gag = set()
+    seen_gag, low = set(), False
     end = now() + 8
     while now() < end and b.state()["mode"] != "play":
         seen_gag.add(b.eval(f"{GAG}?.anims.currentAnim?.key ?? null"))
+        low |= bool(b.eval(f"{GAG}?.anims.currentAnim?.key === 'gags-steam-swoon' && {GAG}.anims.currentFrame.index >= 5 && {GAG}.y === {D11 + 1}"))
         wait(0.1)
     ok &= check({"gags-steam-fan", "gags-steam-swoon"} <= seen_gag and b.state()["mode"] == "play",
                 "her hair a puff, she fans herself and swoons; then she is back", sorted(k for k in seen_gag if k))
+    ok &= check(low, "sat on the floor: 1 px lower than she stood")
     b.eval("window.__ship.lockedUntil = 0")
     rec = person(b, "amb_spa_reception")
     b.teleport(rec["x"] + 60, D11)
@@ -11155,6 +11157,8 @@ def scenario_region9__massage(b):
     b.tap("e")
     ok &= check(wait_js(b, f"{M}.behind && Math.abs({M}.x - {home}) < 1 && {G}.sprite.anims.currentAnim?.key === 'people-massage_guest-sit'", 20),
                 "E: he stands behind her table, she sits on the sauna's bench", (b.eval(f"{M}.x"), b.eval(f"{G}.x")))
+    bench = b.eval(f"(o => [o.x, o.y])(window.__ship.worldLayer.list.find(o => /^sauna-bench/.test(o.frame?.name ?? '')))")
+    ok &= check(bench == [b.eval(f"{G}.x"), D11] and b.eval(f"{G}.sprite.y") == D11, "in the middle of the first bench, her feet on the floor", (bench, b.eval(f"[{G}.x, {G}.sprite.y]")))
     b.shot("region9-massage-sauna")
     ok &= check(wait_js(b, f"{gun} === 1", 90), "her massage, and his massage gun tossed to her", b.eval(f"{S}.save.keeps"))
     ok &= check(wait_js(b, f"!{ST}.busy", 40) and abs(b.eval(f"{G}.x") - home) < 1

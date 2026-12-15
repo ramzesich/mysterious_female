@@ -67,6 +67,7 @@ export class Steam {
                     .setOrigin(0.5, m.floor / m.cell).setFlipX(dir < 0).setDepth(p.depth);
                 this.world.add([pic]);
                 this.pic = pic;
+                s.seated(pic, g);
                 // (Doors and walls stop her slide: she stays in the sauna.)
                 const x0 = pic.x, end = s.stopShort(pic.x, pic.x + dir * v * g.slideMs / 2000, d.y, 16);
                 this.burst = { x: pic.x, t: 0 };

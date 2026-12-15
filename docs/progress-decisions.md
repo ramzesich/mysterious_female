@@ -9900,3 +9900,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   her phone; she looks up and shakes her head; 25 s. Background, washed 12%, no sound; nothing Bumbusik does reaches them. The whole of it: docs/part-11-round-3-log.md, "The wrong colour".
 - **Changed on the way:** he reads the next bottle's label, not the one he used; the feed on her phone goes up with her finger (the user saw them go against each other).
 - **Tests:** `region9.colour` (new); `boot region9 highlight mishaps throw golden checkpoints finale` and their cases pass; `check_overlaps` its two old lines; the rest not run.
+
+## 2026-12-15: the sauna's benches, and her sit in the steam's gag (the Implementation session, `fill-ship`)
+
+- **What (the user's):** deck 11's two sauna benches drawn again straight on (11DT), the massage's guest level on the first as before; Bumbusik 1 px lower as she sits down in the steam's gag (17).
+- **Tests:** `boot region9 mishaps highlight` and their cases pass, with a check for each; `check_overlaps` its two old lines; the rest not run.

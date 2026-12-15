@@ -1242,8 +1242,8 @@ export const GAGS = {
     sprinkler: { holdMs: 150, slideMs: 330, holdWetMs: 250, sneezeAtMs: 450, walkV: 26, walkMs: 2300 },  // (walkMs 1300 until 2026-11-19, the user: "it cuts off a bit too soon")
     // The steam (17): a burst wraps her for `coverMs` (from her run she slides to a stop over
     // `slideMs`; set `clear` px clear of the sauna's door) and thins over `clearMs`, her hair a huge puff; she stands `holdPuffMs`, fans herself,
-    // swoons and sits (her plop `plopAtMs` into it).
-    steam: { holdMs: 900, slideMs: 330, clear: 34, coverMs: 380, clearMs: 650, holdPuffMs: 250, plopAtMs: 500 },
+    // swoons and sits (her plop `plopAtMs` into it; 1 px lower as she sits, the user, 2026-12-15).
+    steam: { sits: { 'gags-steam-swoon': [4, 1] }, holdMs: 900, slideMs: 330, clear: 34, coverMs: 380, clearMs: 650, holdPuffMs: 250, plopAtMs: 500 },
     // The flare (19): a puff of black smoke wraps her for `coverMs` while she jumps back out of the
     // flame (`back` px past its reach, over `slideMs`), and thins over `clearMs`: her face sooty, her
     // hair on end; she stands `holdSootMs`, blinks, and coughs out a puff (its sound `coughAtMs` in).
