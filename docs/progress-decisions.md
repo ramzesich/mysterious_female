@@ -9779,3 +9779,12 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   `Rounds`, `steward.js`). Everything drawn was compared before and after play begins: only these five jumped, none now.
 - **Checked:** `boot intro lang mishaps.entourage region4 region4.pillows region4.crawlstop loads.pillows region2.fill golden mishaps.stewards region7` and their cases (33 scenarios) pass, the rest not run.
   Approved in play. On `refine`, not merged.
+
+## The livery touched up by the user (2026-12-15, the Refinement session)
+
+- **The user's own Paint edit** of the ship's livery, at the game's size: the grey shapes by the sun and at the tail erased, the two on the big red arc and the one on the yellow band painted in the colours beside them,
+  the orange patches on the green ribbon painted over. `assets/source/livery/livery-by-hand.png`, white empty (the livery has no white), the canvas `livery.png`'s own; never written by a tool.
+- **Built:** `tools/build_ship_map.py` takes it in place of the built one (`livery_by_hand`): each blended shade Paint left (about 1,400 px, most all but white) becomes the nearest of the livery's flat colours or
+  empty; a colour taken out (the grey, 4 px left) is not one of them. The builder gave back the committed files exactly before the change.
+- **Checked:** the whole ship rendered before and after (`tools/render_ship.py`): above the water only the touched places differ. `boot deck3 region3.lookout region6.lookout region9.lookout` pass, the rest not run.
+  A few orange slivers a pixel high are left on the ribbon's top edge, shown to the user. Approved. On `refine`, not merged.

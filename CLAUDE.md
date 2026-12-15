@@ -188,7 +188,8 @@ the order to build it; §7f, part 11's fill, is the current work), with **`docs/
 - **Files the user edits by hand are never written by a tool** (magenta #FF00FF is empty unless noted):
   - `assets/source/sky/clouds-by-hand.png` (six clouds of the intro and the binoculars on one sheet, each in its box, `clouds-by-hand.json`:
     `by_hand` in `tools/build_sky.py`, used by `tools/build_binoculars.py` too; run both after an edit)
-  - `assets/source/livery/livery-by-hand.png` (used in place of `livery.png` while it is there; flat colours)
+  - `assets/source/livery/livery-by-hand.png` (the ship's livery since 2026-12-15, in place of `livery.png`; white empty, its
+    canvas `livery.png`'s own: `livery_by_hand` in `tools/build_ship_map.py`, run it after an edit)
   - `assets/source/closeups/tshirt-logo-by-hand.png` (used in place of its built twin)
   - `assets/source/hud/socks-by-hand.png`, `assets/source/hud/parasol-by-hand.png` (both have pure white in them;
     read by `tools/build_hud.py`)
