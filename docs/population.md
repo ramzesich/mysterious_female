@@ -173,6 +173,7 @@ user, 2026-11-28, built 2026-11-29: the lamp over the midships trunk's door on d
 | `cp_10_officers` | 10 | 72 | The white crew door at the officers' corridor's aft end, 2 m past the glass door her Officer's card opens (L7, the Refinement session's 10BB, 2026-12-14): a hit by the officer who tosses his cap comes back here, not at Cagney's | 9 |
 | `cp_bridge` | 10 | 43 | The crew door by the bridge (the finale's retry) | 10 |
 | `cp_gym` | 11 | 82.7 | The crew door between the forward lobby and the gym's windows | 6 |
+| `cp_spa` | 11 | 72.21 | The white crew door inside the spa, forward of the water cooler (L8, 11DV, the user, 2026-12-15): off the forward stairs or the lift she never passes the gym's, and the sauna's steam sent her back to Cagney's | 9 |
 | `cp_pool` | 11 | 140.81 | The pool attendant's hut, wholly on the deck's wood (10 px aft, the user, 2026-11-26) | 6 |
 | `cp_garden` | 11 | 193.354 | The Garden Café's service door, its window run ending short of it (192 until 2026-12-14) | 6 |
 | `cp_technical` | 12 | 165 | A mahogany door at Cagney's forward end, the roof ladder's foot | 8 |

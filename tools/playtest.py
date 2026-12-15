@@ -6503,6 +6503,40 @@ def scenario_region9__lamp(b):
     return ok
 
 
+def scenario_region9__spalamp(b):
+    """Deck 11's lamp inside the spa (L8, 11DV; the user, 2026-12-15): down the forward stairs from deck 12 with Cagney's lamp her
+    last (she never passes the gym's), in at the spa's glass door, its leaf clear of the cooler and of the lamp's door; past the
+    lamp it is lit; the sauna's steam puts her back there, in play, and nothing reaches her there."""
+    S, D11 = "window.__ship", floor_y(11)
+    mine = lambda: b.eval(f"{S}.save.lastCheckpoint")
+    b.open("?reset&play&at=technical&did=horn,wedding,cake_done&cards=all", start=None)
+    wait(0.5)
+    b.eval(f"{S}.reachCheckpoint('cp_technical')")
+    b.teleport(flight_feet("stairs-forward-11-12")[1][0], floor_y(12))
+    wait(0.3)
+    ok = check(stairs_to(b, 11) and mine() == "cp_technical", "down the forward stairs to deck 11: Cagney's lamp is still her last", (b.state(), mine()))
+    b.teleport(exact_x(74) + 16, D11)
+    b.tap("e")
+    wait(0.5)
+    ok &= check(b.eval(f"{S}.bulkheads.find(d => d.id === 'spa-door').open"), "the spa's glass door opens")
+    at = b.eval(f"""(() => {{ const o = {{}}; for (const q of {S}.worldLayer.list) {{ const f = q.frame?.name; if (!q.getBounds || q.y !== {D11}) continue; const r = q.getBounds();
+        if (r.right > {exact_x(71.5)} && r.left < {exact_x(74)} && /^(water-dispenser|door-crew|door-deck)/.test(f)) o[f.replace(/-(lt|ajar)$/, '')] = [r.left, r.right]; }} return o; }})()""")
+    ok &= check(len(at) == 3 and at["door-crew"][1] < at["water-dispenser"][0] and at["water-dispenser"][1] < at["door-deck"][0],
+                "the lamp's door, the cooler and the open leaf clear of each other", at)
+    ok &= check(walk_to(b, 11, 71.4, limit=10) == "" and mine() == "cp_spa", "past the lamp inside the spa: it is lit", mine())
+    b.shot("region9-spalamp")
+    r = walk_to(b, 11, 51.7, limit=30)
+    ok &= check(r == "" or r.startswith("hit: 17"), "on to the sauna's stove", r)
+    ok &= check(wait_js(b, f"{S}.lastMishap?.id === '17'", 8), "the steam has her", b.eval(f"{S}.lastMishap"))
+    wait(2)
+    wait_js(b, f"!{S}.respawning && {S}.mode === 'play'", 15)
+    s = b.state()
+    ok &= check(abs(s["x"] - 3946) < 10 and s["y"] == D11, "she comes back at the lamp", s)
+    b.eval(f"{S}.lastMishap = null")
+    wait(12)
+    return ok & check(not b.eval(f"!!{S}.lastMishap"), "standing there twelve seconds, nothing reaches her", b.eval(f"{S}.lastMishap"))
+
+
 def scenario_region9__cap(b):
     """Deck 10's officer who tosses his cap (10AT, the Refinement session, 2026-12-13; src/world/capofficer.js), 54 to 70 m: he strolls,
     stops, takes the cap off and tosses it: once he catches it on his head, the next time he drops it, by turns, whatever she does; it

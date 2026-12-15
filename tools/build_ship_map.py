@@ -2087,9 +2087,11 @@ def build_objects():
     # (The aerobics studio washed only slightly, as the gym and the theatre: the user, 2026-11-20.)
     put(11, 66.6, "yoga-rack-lt")
     # (67-70 m: the step class.)
-    for m, frame in ((70.3, "gym-bottle"), (70.8, "yoga-mat"), (71.3, "medicine-ball"), (71.9, "dumbbells"),
-                     (72.4, "kettlebell"), (73.0, "water-dispenser")):
-        put(11, m, frame + "-lt")
+    # (Their middles in px: forward of where they stood for the checkpoint's door, its middle at 3946, between them and the
+    # cooler, which is clear of the glass door's leaf as it stands open, 3986 to 4026: the user, 2026-12-15.)
+    for x, frame in ((3853, "gym-bottle"), (3866, "yoga-mat"), (3882.5, "medicine-ball"), (3900.5, "dumbbells"),
+                     (3917, "kettlebell"), (3975, "water-dispenser")):
+        put(11, 0, frame + "-lt", x=x)
     # The fitness centre over the atrium's dome: machines in a row before big windows.
     add(area("fitness-windows", "decor", exact_x(83.2), floor_y(11) - 104, exact_x(100.8) - exact_x(83.2), 56,
              [prop("kind", "bridgewindows")]))

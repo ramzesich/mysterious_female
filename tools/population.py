@@ -163,6 +163,10 @@ CHECKPOINTS = {
     # (On the strip of wall between the lobby's door and the gym's windows: at 84 m it stood on a
     # treadmill, in the windows.)
     "cp_gym": (11, 82.72, "inside", False, None),
+    # (Inside the spa, L8 (part 11's third round; the user, 2026-12-15: "Yes", 11DV, then "swap it with the water cooler": forward of
+    # the cooler, clear of the glass door's leaf as it stands open): off the forward stairs or the lift she never passes the
+    # gym's, and the sauna's steam sent her back to Cagney's, on deck 12 at 165 m.)
+    "cp_spa": (11, 72.2083, "inside", False, None),
     # (The pool attendant's hut aft of pool 2's rim: the kid's and the wet patch's frights come back here. 10 px aft of
     # where it stood, the whole hut on the deck's wood, the lounger beside it gone: the user, 2026-11-26.)
     "cp_pool": (11, 140.8125, "inside", False, None),
