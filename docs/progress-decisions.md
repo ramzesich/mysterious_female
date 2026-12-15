@@ -9804,3 +9804,18 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   stop in mid step (the waiter steadying his tray); told to the user, left as they are.
 - **Checked:** the same 820 jumps again: 307 throws, none over 0.35 s to the floor, one picture of her in every frame, the same hits off everyone who stands still. New: `mishaps.air`, five checks in `region9.cap`. `boot mishaps region2
   region3 region4 region5 region7 region9 loads eaters throw golden dash checkpoints pause gamepad highlight lang` and their cases (101 scenarios, 2,477 checks) pass, the rest not run. Approved in play. On `refine`, not merged.
+
+## Bliss redecorated; the old couple at the twist; the lady with the martini (2026-12-15, the Refinement session)
+
+- **The user:** "examine the photos of the Bliss lounge and let's think how we can redecorate it". Three flat roughs over the game's own picture (A the evening of their video, B the daytime of their photo, C both): **A**. Then "the fog machine makes
+  little sense now, sending the fog onto the chairs ... Let's remove the fog machine and place something different there, maybe a dancing old couple"; "put someone on the sofa with a drink"; "The disco ball should also beam light rays".
+- **Settled one by one:** the twist (deck 9 has a waltz); in her way, hopped when low; dressed for the 60s (pair B of three); at her dash they dance on; a tangerine, "They don't want it"; a lady with a martini; the DJ alone on the stage; the lights calm,
+  alive while she dances. The art approved, "but the color is too strong": washed **20%** (of 8, 12, 20, 35). Pictures and ids: `assets/source/bliss/`, `people/twist-raw/`, `people/bliss_lady-raw/` (READMEs); 122 generations.
+- **"Are you sure we cannot jump over them when they stand tall?"** A real jump recorded and laid over every frame: her feet rise 65 px, their heads are 61 to 64 px up and too far apart; the best try misses by 5 px. So standing they are uncrossable by rule.
+  Low (45 to 48 px): some 25 px of take-offs, both ways (the ship's others about 29).
+- **"Why is there a green spot on the sofa under the sitting lady?"** Her dress hung 5 px over the cushion's front: ended where she sits, in every frame, by rule (`hemmed` in `tools/build_bliss.py`).
+- **Built:** `tools/build_bliss.py`, `src/world/bliss.js`, `src/world/twist.js`. Gone: the fog machine (its class, data, picture; gag 17 stays the sauna's), the gilded sofa, the fringed stools, the BAR sign, the old bar. The floor stays the one carpet (the parquet of the photo was
+  turned down on 2026-11-03). Mine, said to the user: a load passes the couple, as it does the waltz; the seats are part of the room's picture.
+- **Checked:** every take-off both ways, standing and low; the room from decks 5 and 7, the promenade, outside, through both glass doors and in the crew door, with its lights on. `check_overlaps` lists two on decks 8 and 10 (balcony washing by cabin doors), the same
+  before this change. New: `region2.bliss`; the fog's case in
+  `mishaps.stretches` is the couple's. `boot region2 region3 region9 mishaps loads throw dash golden highlight sound checkpoints pause eaters finale` and their cases (73 scenarios, 1,696 checks) pass, the rest not run. Approved in play. On `refine`, not merged.

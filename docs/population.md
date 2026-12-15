@@ -302,7 +302,8 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | The court's basketballs | 12 | 14a, 14b | stiff onto her back / her face, lying dazed | `bounce`, `headBonk`, `bellyFlop` | `region8`, `mishaps.ball` |
 | The boat drill (`haz_drill`) | 7 | 15 | Ouch!: onto all fours, dizzy, the boat down to her back, she crawls away through the fade (since 2026-11-21) | `boatThump` | `region7`, `mishaps.things` |
 | The sprinklers | 8 to 10 | 16 | soaked, a sneeze, she squelches back | `herSneeze`, `splashSmall` | `region4`, `mishaps.things` |
-| The sauna's steam; Bliss's fog machine (`haz_fog`, deck 6 at the DJ booth, §7f) | 11, 6 | 17 | her hair a puff, she fans herself and swoons | `steam`, `plop`, `herCough` | `region9`, `mishaps.stretches` |
+| The sauna's steam (and Bliss's fog machine, `haz_fog`, until 2026-12-15) | 11 | 17 | her hair a puff, she fans herself and swoons | `steam`, `plop`, `herCough` | `region9` |
+| Bliss's old couple at the twist (`passenger`; `haz_twist_6`, deck 6, 116.5 m; 2026-12-15), run or jumped into; too tall to hop standing, hopped when low | 6 | 10f | she bounces off and sits; they dance on | `thump` | `region2.bliss`, `mishaps.stretches` |
 | The towel stacks (`haz_towels_9`; `haz_towels_4`, 169.6 m, §7f) | 4, 9 | 18 | buried, up in a towel turban | `towelFall`, `cloth`, `towelFlump` | `region4`, `mishaps.things`, `mishaps.stretches` |
 | Teppanyaki's flares | 12 | 19 | sooty, blinking, a cough | `flare`, `yelpHot`, `herCough` | `region8` |
 | The gulls on the rails (the boat walkway's two, `WALKWAY_PERCH`, go up the moment she is near, §7f) | balconies, the walkway, 12 | 20 | on her head; with a tangerine, it takes one | `gullDive`, `flap` | `region7`, `region8`, `pocket`, `mishaps.gulls`, `mishaps.stretches` |
@@ -468,12 +469,15 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 **The atrium walk 82-102.** `amb_couple_6` at the balcony rail; the forward glass elevator's car (`bb_lift`,
 §9.2); the double staircase's two arms come up either side of the two elevators (no stairs up to 7 here since 2026-12-11).
 
-**Bliss 110-124.**
+**Bliss 110-124.** Redecorated from the user's photos 2026-12-15 (`assets/source/bliss/README.md`): the room one picture, washed 20%: the sofa, two tub
+chairs and their table, two columns, two paintings, the BLISS sign, the stage with its star curtain, the bar's hatch.
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 114 | `amb_dj` | The DJ in his booth | `static`, bobs | A character |
-| 117 | `sec_dance` | The dance floor | `quirk(still 3)`: she dances | A clip |
+| 112.6 | `amb_bliss_lady` | A lady with a martini on the sofa, watching the couple | Behind her way; her foot to the music, a sip now and then | Built 2026-12-15 |
+| 116.5 | `haz_twist_6` | **The old couple at the twist**, between the two speakers (the user, 2026-12-15, where the fog machine was) | 3 s standing (no jump clears them), down, 1.5 s low (the hop), up; run or jumped into, 10f; her dash and a load pass; they do not want a tangerine | Built (`src/world/twist.js`) |
+| 119.6 | `sec_dance` | Under the disco ball, before the star curtain | `still(1)`: she dances 10 s (with her husband after his book); the stage's lamps, their beams and the ball's rays come alive | Built (`src/world/bliss.js`) |
+| 121.3 | `amb_dj` | The DJ in his booth | Stands; plays along while she dances | A character |
 | 118 | `rdr_trunk_bliss` | The crew trunk's deck 6 door, red (the way to region 4) | As built, decks 6-7-9 | Trunk art built |
 
 **The shops, Perspectives 124-136.** 125 the midships crew trunk's deck 6 door (blue, where she comes up from region 1); 132

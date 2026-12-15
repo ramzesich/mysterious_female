@@ -680,6 +680,26 @@ export const VIKING = {
     land: { chop: 5, 'chop-w': 6 },       // the chop's frame the blade meets the floor
 };
 
+// Bliss's lights (src/world/bliss.js; the user, 2026-12-15): the lamps' colours in turn, `beat` of them a second in the show (the
+// DJ's groove), their beams' sweep (rad/s), its width (px at the floor) and strength; the disco ball's rays, their turn (rad/s),
+// how far each reaches (px, in turn), their colours and strength, the spot at a ray's end; the show's fade; the curtain's lights
+// (the small, the big) and their twinkle. The lady on the sofa: her foot's frames, her sip's, the two it is held at.
+export const BLISS = {
+    colours: [[96, 120, 255], [230, 90, 200], [90, 230, 120], [255, 150, 60], [130, 220, 255], [200, 110, 255]], beat: 2,
+    sweep: 2.2, swing: 34, beam: 0.16, rays: 14, turn: 0.45, reach: [96, 132, 74, 118], white: [0xffffff, 0xd6e8ff, 0xffecc8], ray: 0.41, spot: 0.45,
+    fadeMs: 400, star: [[214, 236, 96], [250, 250, 190]], twinkle: 1.3, starMs: 80,
+    nodMs: 90, sipMs: 120, sipHold: [8, 9], sipHoldMs: 320,
+};
+
+// The old couple twisting at Bliss (src/world/twist.js; the user, 2026-12-15): `up` rounds of their twist standing at `fps`, down
+// and up at `downMs` a frame, `low` rounds low at `lowFps`; how high they are drawn in each frame of the way down and low (px;
+// standing, too tall: 99); `reach` either side of their middle on the floor, `heads` in the air (their heads, less 4 px: 29 px of take-offs, as over the others), `forgive` px of their hair; a
+// tangerine meets them within `off` px and goes back at `offV` of its speed.
+export const TWIST = {
+    up: 5, fps: 10, downMs: 75, low: 1, lowFps: 8, high: [60, 59, 57, 55, 52, 50, 48], lowHigh: 47, reach: 24, heads: 19, forgive: 5,
+    off: 26, offV: 0.3,
+};
+
 export const COUPLE = { runIn: 1, dance: 9, frames: 97, gap: 28, her: 52, floor: 93, edge: 40, off: 220, hearts: 4, linger: 400 };
 
 // The court's secret (deck 12, `sec_court`; the user, 2026-12-05): her own clip `court-shot`

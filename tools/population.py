@@ -594,6 +594,9 @@ PEOPLE = {
     "amb_cucina_waiter": dict(at=(5, 157.35), who="cucina_waiter", face=1, dy=-1),
     # (Standing, hands down, until she dances; then his `bob`, slower: the world's dance quirk. 2 px aft: the user, 2026-12-02.)
     "amb_dj": dict(at=(6, 121.3 + 2 / 48), who="dj", face=-1, layer="behind"),
+    # On Bliss's sofa, behind her way (the user, 2026-12-15): a lady with a martini, watching the couple twist; src/world/bliss.js sets
+    # her frames.
+    "amb_bliss_lady": dict(at=(6, 112.5625), who="bliss_lady", face=1),
     # (The Photo Studio's photographer and the model ship's guest are standing lines of one since deck 6's fill, `QUEUES`
     # `haz_studio_6`, `haz_modelguest_6`: the user, 2026-12-01, "1. Obstacle 2. Obstacle".)
     "amb_barman_wj": dict(at=(6, 142.1), who="barmaid", face=-1, idle="idle", layer="back",
@@ -981,7 +984,7 @@ QUIRKS = {
     # 3 s, where nothing showed a dance floor.)
     # (`moved`: not again until she has moved after it: the user, 2026-12-02, "Don't restart the dance if she didn't move
     # after her previous dance".)
-    "sec_dance": (6, 117.2 + 113 / 48, "still:1", "dance", 10000, dict(reach=36, glitter=(119.4, 113), moved=True)),
+    "sec_dance": (6, 117.2 + 113 / 48, "still:1", "dance", 10000, dict(reach=36, glitter=(119.4, 89), moved=True)),
     # On the stage, aft of the open trap door, where the dancers had stood: she bows to the house. (Moved from centre stage,
     # 247.3, to where the user stood in their screenshot, and 1 s of standing still, not 3: the user, 2026-12-05.)
     "sec_spotlight": (6, 248.95, "still:1", "bow", 2000, dict(reach=14, needs="bb3", face=-1)),
@@ -1743,6 +1746,9 @@ QUEUES = {"haz_queue": (11, 168.4, 181.5, 0.4, ["queue_a", "queue_b", "queue_c",
           # SD): the officer and his wife waltzing, 31 to 40 m (43 until 2026-12-13: "there has to be more space" before the cadets), gliding 0.5 m/s and turning, their kneeling dip at each end
           # (the only hop over them), the spin when run into; src/world/waltz.js.
           "haz_waltz_9": (9, 31.0, 40.0, 0.5, ["waltz"], {"stand": True, "bounce": True, "dy": -1, "waltz": True, "washBy": WASH_20}),
+          # Bliss's old couple at the twist, between its speakers (the user, 2026-12-15, where the fog machine was): too tall to hop
+          # standing, hopped when low; run or jumped into, 10f; src/world/twist.js.
+          "haz_twist_6": (6, 116.4, 116.6, 0, ["twist"], {"stand": True, "bounce": True, "dy": -1, "twist": True}),
           # And the two cadets throwing paper planes from their doorways (SA), he in the cabin door nearest 44 m, she in the
           # one nearest 52 m (`planeDoors`, m); src/world/planes.js.
           # (`clear`: the robot's old lane, 30.5 to 50 m, kept free of the corridor's carts and pictures as it was, the look
@@ -1929,14 +1935,9 @@ DRILL = dict(m=186.0, period=10.0, down=3.0, tell=1.0,
 # pattern, `Rounds` in src/world/movers.js): a housekeeping steward wheels his cart door to door and hands in a towel stack
 # with a towel swan: id: (deck, the doors' m, who). (Until then (deck, 162, 182 m, 0.9 m/s, two doors he pulled his cart
 # into for 3 s, who), a block across the hallway.)
-# The DJ's fog machine at Bliss (`haz_fog`; plan-the-rest §7f, 5, the user's choice of three tries and of three places,
-# 2026-11-26: "at the DJ booth", a few px aft): on the floor, its nozzle forward. Every `every` s, after a tell of `tell` s
-# (its light blinks red, wisps, a hiss), a low puff rolls `reach` m forward along the floor for `on` s: caught in it, gag
-# 17 (as the sauna's steam). The room's walls (m): what the puff and the gag's cloud are kept inside; `stop` (m), a door
-# forward of it that no puff may reach (at 120.05 m, the trunk's door's at 118 m: at 1.05 m it rolled over its foot).
-# (Since 2026-12-02 forward of the trunk's door, between the speaker stands, its puff rolling away from the door: the
-# user's Bliss in the editor, docs/editor/2026-12-02-185817, 176 px forward, then 2 and 3 px aft; no `stop`.)
-FOG = dict(deck=6, m=120.054 - 176 / 48 + 5 / 48, every=3.8, on=1.6, tell=0.9, reach=0.8, walls=(110.0, 124.0))
+# Bliss's crew door (the Bliss/Magnum's trunk's), which its disco ball's rays cross (m). (The DJ's fog machine, `haz_fog`, stood
+# between its speakers until 2026-12-15: the user, "sending the fog onto the chairs"; the old couple twists there.)
+BLISS_DOOR_M = 118.17
 
 # --- Region 1's decks filled (docs/plan-three-uses.md §4.2; step 4, 2026-11-16) -----------------
 # A suitcase on its wheels rolling to and fro with the ship's slow roll: id: (deck, m from, m to, m/s).

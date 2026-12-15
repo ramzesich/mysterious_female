@@ -19,7 +19,8 @@ clip.** A rule changes only on the user's word; a correction made on one person 
    - **hops it**: the jogger, it rolls on;
    - **looks at it**: anyone standing about who is not in her way (`PEOPLE` idlers) turns to it for 1.8 s. **The look
      is enough for them** (the user, 2026-11-30);
-   - **nothing**: only on the user's word (the housekeeper: "Let the tangerine just roll by").
+   - **nothing**: only on the user's word (the housekeeper: "Let the tangerine just roll by"; Bliss's twisting couple, "They don't
+     want it", 2026-12-15: it bounces off them and lies where it lands).
 2. **What reaches them:** thrown into their hand's reach or lying at their feet, a box round their middle 11 px either
    way and 31 up and down (`Queue.offered`).
 3. **Where they eat:** a `QUEUES` person where they stand (`People.eatFromFloor`); **the porter by the wall for 10 s**

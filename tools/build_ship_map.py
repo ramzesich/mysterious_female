@@ -1680,20 +1680,14 @@ def build_objects():
     # (The printer smaller, on a desk of its own, the user, 2026-12-03; it was on the floor at 71.6 m.)
     put(6, 0, "cafe-desk-bare-bg", x=exact_x(73) - 114 + 26)
     put(6, 0, "printer-small-bg", height("cafe-desk-bare-bg"), x=exact_x(73) - 114 + 26)
-    # The Bliss Ultra Lounge: near-black walls, a dotted carpet, a wooden dance floor under a disco
-    # ball, the DJ booth, purple velvet seats round cocktail tables, a bar with a neon sign.
-    put(6, 112.4, "velvet-sofa-bg")
-    around(6, 114.6, "cocktail-table-bg", "velvet-stool-bg")
-    # (The stand 26 px forward, and a second one between the fog machine and the trunk's door: the user's Bliss in the
-    # editor, 2026-12-02, docs/editor/2026-12-02-185817, "put another speaker where I marked on my screenshot".)
+    # The Bliss Ultra Lounge: its room is one picture with the sofa, the tub chairs, the stage and the bar in it
+    # (tools/build_bliss.py, src/world/bliss.js; the user's redecoration from their photos, 2026-12-15), a dotted carpet
+    # (the one carpet: the user, 2026-11-03). Here what stands in it: the two speaker stands and the DJ's booth.
+    # (The stand 26 px forward, and a second one 1.6 m aft of it: the user's Bliss in the editor, 2026-12-02,
+    # docs/editor/2026-12-02-185817, "put another speaker where I marked on my screenshot". Between them the old couple twists.)
     put(6, 116.2 - 26 / 48, "speaker-stand-bg")
     put(6, 117.27, "speaker-stand-bg")
-    put(6, 119.4, "disco-ball-bg", DECK_PITCH - TILE - height("disco-ball-bg"))
     put(6, 121.3, "dj-booth-bg")
-    put(6, 122.9, "neon-bar-bg", 62)
-    put(6, 122.9, "bar-counter-bg")
-    for m in (122.4, 123.4):
-        put(6, m, "velvet-stool-bg")
     # The Gift Shops and the Perspectives Photo Studio.
     # (Even gaps, with deck 6's basket of beach towels between the dress stand and the counter: the user, 2026-12-02, "so
     # that all of them have similar spacing between them". Then 9 px, the row 12 px short of the midships trunk's door's
