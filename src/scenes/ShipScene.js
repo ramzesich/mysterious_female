@@ -1,4 +1,4 @@
-import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS } from '../config.js';
+import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAPS, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS } from '../config.js';
 import { wire } from '../wire.js';
 import { Controls } from '../controls.js';
 import { scenario } from '../world/mishaps.js';
@@ -3486,7 +3486,7 @@ export class ShipScene extends Phaser.Scene {
         if (time < this.flinchUntil) {
             if (this.gagPending && GAGS[this.gagPending.sc.gag]?.drop) body.velocity.x = 0;
             // (Knocked back off what she met: she keeps that way until she lands, `knock`.)
-            if (!GAGS[this.gagPending?.sc.gag]?.knock) body.velocity.x = approach(body.velocity.x, 0, POCKET.slow * dt);
+            if (!GAGS[this.gagPending?.sc.gag]?.knock && !this.endThrow) body.velocity.x = approach(body.velocity.x, 0, POCKET.slow * dt);
             return;
         }
         // (A throw in the air: off her hand on the swing, while she flies on.)
@@ -5635,6 +5635,7 @@ export class ShipScene extends Phaser.Scene {
         this.safeUntil = 0;
         this.flinchUntil = 0;
         this.gagPending = null;
+        this.endThrow?.();
         this.throwUntil = 0;
         this.throwing = null;
         this.lungeUntil = 0;
@@ -5682,6 +5683,7 @@ export class ShipScene extends Phaser.Scene {
     // built fall on its side stands in (`down`), or she runs off.
     mishap(sc, fromX, ride = null) {
         const p = this.player;
+        if (this.mode === 'play' && !ride?.now && this.throwBack(sc, fromX, ride)) return;
         // (`ride.now`: a gag that plays from where she is in the air, at once: thrown back off the flamingo dad's ring in a
         // jump; held for her landing she "slides down, and then bounces back", the user, 2026-12-10.)
         if (this.mode === 'play' && !this.grounded && !ride?.now) {
@@ -5746,6 +5748,51 @@ export class ShipScene extends Phaser.Scene {
                 };
             },
         });
+    }
+
+    // Someone met in a jump whose gag is the common bounce (`back` in `GAGS`): she bounces off them there and then, the clip's
+    // frames in the air over her own fall (her body falls and is stopped by walls and floors as ever), and where she lands the
+    // gag goes on from its seated frame (`fallGag`, `ride.from`). False: not such a hit, or she is on the floor.
+    throwBack(sc, fromX, ride) {
+        const p = this.player, g = GAGS[sc.gag], b = g?.back;
+        if (!b || !MISHAPS[this.lastMishap?.what]?.person || !this.anims.exists(g.fall)) return false;
+        // (In a jump's first frame `grounded` is still the last one's.)
+        if (this.grounded && p.body.velocity.y > -50) return false;
+        const away = p.x >= fromX ? 1 : -1, frames = this.anims.get(g.fall).frames;
+        this.gagPending = { sc, fromX, ride: { ...ride, from: b.sits, thrown: true } };
+        this.flinchUntil = this.time.now + 10000;
+        if (this.gliding) {
+            this.gliding = false;
+            this.world.showParasol(false);
+            sfx.parasolShut();
+        }
+        p.setFlipX(away > 0);
+        p.body.setVelocity(away * b.speed, Math.max(0, p.body.velocity.y));
+        sfx.scare();
+        rumble('bump');
+        for (const n of [].concat(g.sounds?.[g.fall]?.[1] ?? [])) sfx.at(p.x, p.y)[n]();
+        this.alert.setText(fright(g.word ?? sc.word)).setVisible(true);
+        const pic = this.add.sprite(p.x, p.y, 'her-mishaps').setOrigin(0.5, 1).setFlipX(p.flipX).setDepth(p.depth), t0 = this.time.now;
+        this.worldLayer.add(pic);
+        // (No nearer a wall or a shut door behind her than she has room to sit, `b.room`.)
+        const stop = this.stopShort(p.x, p.x + away * 80, this.takeoffY ?? p.y, b.room);
+        const place = () => {
+            if (!this.gagPending) return this.endThrow();
+            if ((p.x - stop) * away >= 0) p.body.velocity.x = 0;
+            let i = 0, t = this.time.now - t0;
+            while (i < b.ms.length && t >= b.ms[i]) t -= b.ms[i++];
+            p.setVisible(false);
+            pic.setFrame(frames[i].textureFrame).setPosition(p.x + away * g.her, p.body.bottom);
+        };
+        this.endThrow = () => {
+            this.endThrow = null;
+            this.events.off('postupdate', place);
+            pic.destroy();
+            p.setVisible(true);
+        };
+        this.events.on('postupdate', place);
+        place();
+        return true;
     }
 
     // Her gag at a "Do Not Disturb" door (23), the door opened on its guest: "Oh, sorry!", a startled hop, both hands
@@ -5873,10 +5920,13 @@ export class ShipScene extends Phaser.Scene {
         const p = this.player, g = GAGS[sc.gag];
         this.beginScare();
         this.scareFrom = { x: p.x, y: p.y };
-        sfx.scare();
-        rumble('bump');
+        // (`thrown`: met in the air, all of it came then: `throwBack`.)
+        if (!ride?.thrown) {
+            sfx.scare();
+            rumble('bump');
+        }
         // (`wordless`: no word over her, it would hide what comes down on her: Magnum's waiter's tray, 35.)
-        if (!g.wordless) this.alert.setText(fright(g.word ?? sc.word)).setVisible(true);
+        if (!g.wordless && !ride?.thrown) this.alert.setText(fright(g.word ?? sc.word)).setVisible(true);
         this.script = null;
         ride?.hide?.();
         // (Set down by the thing in the clip's own facing: turned, the other way.)
@@ -6142,7 +6192,7 @@ export class ShipScene extends Phaser.Scene {
         const y = s.y;
         const at = (a, f) => { const w = g.sits[a.key]; s.y = y + (w && f.index - 1 >= w[0] ? w[1] : 0); };
         s.on('animationupdate', at);
-        s.on('animationstart', (a) => at(a, a.frames[0]));
+        s.on('animationstart', (a, f) => at(a, f ?? a.frames[0]));
     }
 
     // Her gags with the jogger (§1.6, 9a to 9d; `GAGS` jogSpin, jogBowled, jogShoved, jogBounce): her clip

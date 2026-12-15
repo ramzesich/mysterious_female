@@ -90,7 +90,8 @@ clip.** A rule changes only on the user's word; a correction made on one person 
     the Stardust's lamp (F6: "the spin will be played when only someone runs into her ..."). The running housekeeper:
     head-on 9a, at her back 9e, she into the housekeeper's back 9d. The jogger's 9a only while he runs at her.
 24. **Then her checkpoint** (the lamp passed last) with the 2 s blink; the person stands until she is gone (walking on,
-    the tourist went through her as she sat). The tourist's map at every bump (`showsMap`, held by `afterGag`).
+    the tourist went through her as she sat). **Never frozen in the middle of something:** he finishes it, then stands, on
+    both feet (the user, 2026-12-15, of deck 10's officer with his cap in the air). The tourist's map at every bump (`showsMap`, held by `afterGag`).
 25. **Her bottom touches the floor, not her bent feet**, in every gag that ends sitting (`sits`; the user, 2026-12-02:
     "This is how I was always correcting the sits"): her bottom's lowest row on the row her standing feet stand on.
 
@@ -101,7 +102,9 @@ clip.** A rule changes only on the user's word; a correction made on one person 
     is not hopped.
 27. **In the air only her middle counts, against what is drawn** (`touch_parts`: the porter to his shoulders, his heap
     to 36 px of 54). A hop that meets them knocks her back (`knock`, 70 px/s, no higher than she was), the gag where she
-    lands; nothing slides to her.
+    lands; nothing slides to her. **Anyone who gives her the common bounce (10f) throws her back at the hit itself** (the
+    user, 2026-12-15: "I jump onto an NPC, bump into them in mid air, slide down, and then the bounce gag plays"): 120 px/s
+    away from them, the clip's frames in the air as she falls, its sitting ones where she lands; a wall behind her stops it.
 28. **Before anyone is made an obstacle:** the hop swept (the third guard); whoever already stands in her lane through
     the six checks of `docs/plan-the-rest.md` §7f ("Those who stand in her way"); walkers 1 px lower than their sheet;
     the walk paced by its planted foot (`slide`); every stop with its reason in the picture.

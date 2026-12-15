@@ -2025,7 +2025,7 @@ export class Skimmer {
     // bounces off (10f) and it is her checkpoint; else she is held at the steward's side.
     block(time, her, walking) {
         const s = this.scene, d = this.def, p = this.p;
-        if (!p.blocking || s.route !== 'inside' || s.mode !== 'play') return;
+        if (!p.blocking || s.route !== 'inside' || s.mode !== 'play' || s.endThrow) return;
         const dx = her.x - this.x, reach = PLAYER.bodyWidth / 2 + Skimmer.REACH_BODY;
         if (Math.abs(dx) >= reach || her.y <= d.y - Skimmer.OVER || Math.abs(her.y - d.y) >= 60) return;
         // (In her dash she is through: he turns to the wall a while, as at her cry; the user, 2026-12-09.)

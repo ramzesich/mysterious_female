@@ -453,8 +453,9 @@ The scene-level kinds of correction are in `docs/sequence-remake-plan.md`, the c
 - **Gags:** set on the floor of the place, not at her feet; stopped short of a wall or door (`stopShort`); what one
   reads of her is read at the hit (`thingGag`): record each case. From her feet a gag never puts her on a thing. **A
   hit in the air at a thing she could land on** is met at its top while she is over it (`People.ahead`), one way into
-  the pose, never down and then up; **any other air hit** waits for her landing (`gagPending`), her picture set on her
-  body's foot first, her arc kept unless `drop` in `GAGS`.
+  the pose, never down and then up; **at a person whose gag is the common bounce** (10f; `person` in `MISHAPS`, `back` in
+  `GAGS`) she is thrown back there and then, the clip's frames in the air over her own fall (`throwBack`); **any other air
+  hit** waits for her landing (`gagPending`), her picture set on her body's foot first, her arc kept unless `drop` in `GAGS`.
 - **A sequence is one clock and pure functions of it,** not chained tweens: any moment shown alone, a skip is the clock
   at its end, switched states set from the clock each frame so seeking back undoes them.
 

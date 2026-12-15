@@ -6580,6 +6580,31 @@ def scenario_region9__cap(b):
     hit = wait_js(b, f"!!{S}.lastMishap", 3)
     b.key("left", False)
     ok &= check(hit and b.eval(f"{S}.lastMishap?.id") == "10f" and st()["struck"], "run into, he bounces her (10f)", b.eval(f"{S}.lastMishap"))
+    # Run into in the middle of something, he finishes it (the user, 2026-12-15: "he was in the middle of throwing up his cap, and he
+    # just froze mid action"): the cap comes down on his head; dropped, he is after it while she sits behind him; she between
+    # him and it, he waits; strolling, he stands on both feet.
+    def caught(what, throws, side):
+        """She runs into him a third of a second into `what`, from ahead of him (`side` 1) or behind."""
+        put(side * 200, stage="stroll" if what == "stroll" else "ready", throws=throws)
+        wait_js(b, f"{K}.state().stage === '{what}'", 2)
+        wait(0.35)
+        b.eval(f"(k => {{ const S = {S}, p = k.people[0]; k.graceUntil = k.bouncedAt = 0; S.player.body.reset(p.x + {side * 16}, {D10});"
+               f" S.player.setFlipX({str(side > 0).lower()}); S.player.body.setVelocityX({-side * 140}); }})({K})")
+        return wait_js(b, f"{S}.lastMishap?.id === '10f'", 0.3)
+    down = f"{S}.mode !== 'play' && !{S}.respawning"
+    hit = caught("toss", 0, -1)
+    ok &= check(hit and wait_js(b, f"{K}.state().stage === 'on'", 1.5) and b.eval(down) and b.eval(f"!{K}.capImg.visible"),
+                "run into as he tosses it: the cap comes down on his head all the same", st())
+    hit = caught("miss", 1, -1)
+    at = st()["x"]
+    ok &= check(hit and wait_js(b, f"{K}.state().x > {at} + 40", 1.9) and b.eval(down), "as he drops it, she behind him: he is after it while she sits", (at, st()))
+    hit = caught("miss", 1, 1)
+    at = st()["x"]
+    rolls = wait_js(b, f"{K}.state().cap?.x > {at} + 60", 1.6)
+    ok &= check(hit and rolls and b.eval(down) and abs(st()["x"] - at) < 0.5, "she in front of him: the cap rolls by, he waits", (at, st()))
+    hit = caught("stroll", 0, -1)
+    wait(0.5)
+    ok &= check(hit and b.eval(down) and b.eval(f"(p => p.sprite.frame.name == p.meta.stand)({K}.people[0])"), "strolling: he stands on both feet", st())
     put(90)
     ok &= check(wait_js(b, f"{K}.state().dir === -1", 3) and MID + 90 - st()["x"] > 36 and not b.eval(f"{S}.lastMishap"), "she standing in his way: he turns back", st())
     # Her dash.
@@ -11786,6 +11811,81 @@ def scenario_mishaps__stewards(b):
         ok &= check(eats and why == "" and got == [False, None], f"{who} eating a thrown tangerine: she walks through", (eats, why, got))
         b.eval(f"{MS}.save.tangerines = 0; {MS}.refreshHud()")
         wait_js(b, f"!{M5}.eating", 12)
+    return ok
+
+
+def scenario_mishaps__air(b):
+    """Met in a jump, a person throws her back there and then (the user, 2026-12-15: "I jump onto an NPC, bump into them in mid
+    air, slide down, and then the bounce gag plays"; the ship scene's `throwBack`): at the hit the clip's frames in the air, one
+    picture of her, away from them; sat where she lands, on the floor; short of a wall behind her."""
+    b.open("?play&at=deck5")
+    ok = True
+    D5 = floor_y(5)
+    b.eval(f"""(() => {{ const S = {MS}; window.__air = null;
+        S.events.on('postupdate', () => {{ const A = window.__air; if (!A) return;
+            const pics = S.worldLayer.list.filter(o => o.texture?.key === 'her-mishaps' && o.visible);
+            A.push([S.endThrow ? 'air' : S.mode === 'play' ? 'play' : S.respawning ? 'fade' : 'down', S.player.x, S.player.body.bottom,
+                    pics.length + (S.player.visible ? 1 : 0), pics[0]?.y ?? null, !!S.lastMishap, window.__airP?.x ?? null]); }}); }})()""")
+
+    def jump(who, gap, hold, side=-1, at=None):
+        """From `gap` px short of them, running: Space at once, held `hold` s. What was shown, frame by frame, till the fade."""
+        b.wait_for(f"{MS}.mode === 'play' && !{MS}.respawning", timeout=15)
+        P = f"{MS}.world.people.byId.{who}"
+        if at is not None:
+            b.eval(f"(p => {{ p.x = {at}; p.sprite.x = {at}; }})({P})")
+        b.teleport(b.eval(f"{P}.x") + side * 120, D5)
+        wait(1.3)
+        b.eval(f"(S => {{ const p = {P}; S.lastMishap = null; S.safeUntil = 0; S.world.touchCool = 0; window.__air = []; window.__airP = p;"
+               f" for (const m of S.world.movers) if (m.people?.includes(p)) m.graceUntil = m.bouncedAt = 0;"
+               f" S.player.body.reset(p.x + {side * gap}, {D5}); S.player.setFlipX({str(side > 0).lower()}); S.player.body.setVelocityX({-side * 140}); }})({MS})")
+        key = "right" if side < 0 else "left"
+        b.key(key, True)
+        b.key("space", True)
+        wait(hold)
+        b.key("space", False)
+        wait(0.7)
+        b.key(key, False)
+        wait(0.6)
+        got = b.eval("window.__air")
+        x = b.eval(f"{P}.x")
+        b.eval("window.__air = null")
+        return got, x
+
+    for who, label in (("haz_host_5_1", "the Seven Seas' host"), ("haz_waiter", "the Seven Seas' waiter")):
+        for side in (-1, 1):
+            for gap, hold, when in ((34, 0.4, "on the way up"), (92, 0.4, "coming down")):
+                got, x = jump(who, gap, hold, side)
+                first = next((i for i, q in enumerate(got) if q[5]), None)
+                if first is None:
+                    # (The waiter walks: over him or short of him is no hit, and no fault.)
+                    ok &= check(who == "haz_waiter" or when == "coming down", f"{label}, {when}: no hit", (side, gap))
+                    continue
+                air = [q for q in got if q[0] == "air"]
+                after = got[first:]
+                on_floor = got[first][2] > D5 - 1
+                sat = next((q for q in after if q[0] == "down"), None)
+                ok &= check(on_floor or (after[0][0] == "air" and 2 <= len(air) <= 24), f"{label}, {when}, side {side}: thrown back at the hit, down in 0.4 s", (len(air), after[0]))
+                ok &= check(all(q[3] == 1 for q in after if q[0] in ("air", "down")), f"{label}, {when}, side {side}: one picture of her all the way", [q for q in after if q[3] != 1][:3])
+                # (Away from him: back the way she came, or on past him when she was over his middle already.)
+                away = 1 if got[first][1] >= got[first][6] else -1
+                ok &= check(sat and abs(sat[2] - D5) < 0.5 and (sat[1] - got[first][1]) * away > -3, f"{label}, {when}, side {side}: sat on the floor, away from him", (got[first][1], got[first][6], sat))
+    # A wall behind her: she sits clear of it.
+    b.teleport(exact_x(203.2), D5)
+    wait(0.4)
+    b.key("left", True)
+    wall, was = None, None
+    for _ in range(40):
+        wait(0.25)
+        wall = b.state()["x"]
+        if was is not None and abs(wall - was) < 0.5:
+            break
+        was = wall
+    b.key("left", False)
+    home = b.eval(f"{MS}.world.people.byId.haz_host_5_1.x")
+    got, x = jump("haz_host_5_1", 30, 0.4, at=wall + 48)
+    sat = next((q for q in got if q[0] == "down"), None)
+    ok &= check(sat and sat[1] - wall >= 18, "a wall 18 px behind her: she is not thrown into it", (wall, sat))
+    b.eval(f"{MS}.world.people.byId.haz_host_5_1.x = {home}")
     return ok
 
 

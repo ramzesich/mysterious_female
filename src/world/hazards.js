@@ -1063,7 +1063,8 @@ export class Queue {
     hold(p, time) {
         const s = this.scene, her = s.player, d = this.def;
         {
-            if (!p.blocking || !here(s, d)) return;
+            // (Thrown back off someone in a jump (`throwBack`), no one holds her.)
+            if (!p.blocking || !here(s, d) || s.endThrow) return;
             // (`over`, `reach`: two who stand talking, 24 px apart, are one hop: clear with her feet 30 px up and 4 px
             // round each, her jump is over them for 29 px of take-offs, as over one person alone, 31. Measured: her feet
             // are over 42 px for 61 px of a jump, over 30 px for 75.)

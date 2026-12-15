@@ -9788,3 +9788,19 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   empty; a colour taken out (the grey, 4 px left) is not one of them. The builder gave back the committed files exactly before the change.
 - **Checked:** the whole ship rendered before and after (`tools/render_ship.py`): above the water only the touched places differ. `boot deck3 region3.lookout region6.lookout region9.lookout` pass, the rest not run.
   A few orange slivers a pixel high are left on the ribbon's top edge, shown to the user. Approved. On `refine`, not merged.
+
+## A jump into someone bounces at once; the officer finishes his toss (2026-12-15, the Refinement session)
+
+- **The user:** "I jump onto an NPC, bump into them in mid air, slide down, and then the bounce gag plays ... think of a general fix that wouldn't break anything else (important!)". Measured first: 820 jumps at 41 people or
+  groups, both sides, ten take-offs. 32 of them play the common bounce (10f), and every hit in the air waited for her landing: 0.55 to 0.73 s going up, about 0.13 s coming down; with some (the waiter, the tourist, the officer)
+  she flew on through them and bounced on their far side.
+- **Built, one rule for them all:** the bounce's own clip starts in the air, so its first three frames play at the hit, over her own fall (her body still stopped by floors and walls), 120 px/s away from them (B of two, 70 and 120), and
+  its sitting frames where she lands (`throwBack` in the ship scene; `back` in `GAGS.trolleyBounce`; `person` in `MISHAPS`: passenger, carrier, waiter, stewardess). Her word, the start and the bump's sound come at the hit. Nobody holds her
+  at their side meanwhile. She is stopped 30 px short of a wall or shut door behind her. A hit in a jump's first two frames, which sat her 6 px over the floor, is thrown too. No new art. What hits her is not changed.
+- **Left as they were:** the porter, the flamingo dad, the waltz, the sleepwalker (their own ways); Magnum's cocktail waiter, the florist, the jogger, the VR girl, the towel war's two ladies (gags of their own, which still wait for her
+  landing: offered one by one); the cadets' paper plane (10f, but a thing).
+- **Deck 10's officer** ("he was in the middle of throwing up his cap, and he just froze mid action"): bumped into, he finishes what he is at (the cap off, its flight, its picking up), is after a dropped cap unless she sits between him and it, then
+  stands till she is gone, on both feet (`FINISHES` in `src/world/capofficer.js`). Nearly everyone else was bumped at eight moments of their rounds: nobody else stops in the middle of an action; the Viking and the Seven Seas' waiter
+  stop in mid step (the waiter steadying his tray); told to the user, left as they are.
+- **Checked:** the same 820 jumps again: 307 throws, none over 0.35 s to the floor, one picture of her in every frame, the same hits off everyone who stands still. New: `mishaps.air`, five checks in `region9.cap`. `boot mishaps region2
+  region3 region4 region5 region7 region9 loads eaters throw golden dash checkpoints pause gamepad highlight lang` and their cases (101 scenarios, 2,477 checks) pass, the rest not run. Approved in play. On `refine`, not merged.
