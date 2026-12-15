@@ -10992,6 +10992,89 @@ def scenario_region9__bridge_jump(b):
     return ok
 
 
+def scenario_region9__sneezer(b):
+    """The spa's salon made again and the man under the hood dryer (the user, 2026-12-15: 11DJ, 11DM, 11DO, 12%, mirrored; src/world/sneezer.js): the room as approved, his
+    round; a slice on her eyes from the front, running, standing and in a jump, then her checkpoint (47); off her hair from behind; nothing in her dash; a tangerine off him."""
+    S, D11, K = "window.__ship", floor_y(11), mover("haz_sneezer")
+    st = lambda: b.eval(f"{K}.state()")
+    hit = lambda: b.eval(f"{S}.lastMishap && {S}.lastMishap.id")
+    b.open("?reset&play&at=salon11&did=bb1&tangerines=infinite", start=None)
+    ok = check(abs(b.state()["x"] - exact_x(67.6)) < 4, "the start place", b.state()["x"])
+    pieces = b.eval(f"{S}.worldLayer.list.filter(o => /^(salon-|hood-dryer|manicure)/.test(o.frame?.name ?? '')).map(o => [o.frame.name, o.x]).sort()")
+    ok &= check(pieces == [["hood-dryer-lt", 3557], ["manicure-table-lt", 3469], ["salon-chair-lt", 3212], ["salon-client-lt", 3357.5], ["salon-station-lt", 3216.5], ["salon-station-lt", 3355.5]],
+                "the new pieces at 12%, the old ones gone", pieces)
+    ok &= check(b.eval(f"{S}.highlight.figureLevel({S}.world.people.byId.amb_stylist).k") == 0.12, "the stylist washed as they are")
+
+    def until(lo, hi):
+        end = now() + 16
+        while now() < end and not lo <= st()["t"] < hi:
+            b.advance(1 / 60, draw=False)
+        return lo <= st()["t"] < hi
+
+    # His round, seen from out of the slices' reach.
+    b.teleport(exact_x(60.2), D11)
+    ok &= check(until(-2600, -2400), "asleep", st())
+    seen, end = [], now() + 8.0
+    while now() < end:
+        b.advance(1 / 60, draw=False)
+        q = st()
+        k = ("ah" if q["speech"] else "achoo" if q["shout"] else "") + ":" + q["clip"]
+        if not seen or seen[-1] != k:
+            seen.append(k)
+    ok &= check(seen[:7] == [":calm", "ah:sneeze", "achoo:sneeze", ":sneeze", ":bare", ":fresh", ":calm"], "asleep, his warning, the sneeze, his eyes shut, a fresh slice", seen)
+    ok &= check(not hit(), "out of their reach nothing happens", hit())
+
+    def meet(m, t, keys=(), tap=None, after=1.2):
+        """Set down at m metres `t` ms from his sneeze, with the keys held; what hit her, and whether a slice was on her eyes."""
+        b.eval(f"{S}.lastMishap = null")
+        b.teleport(exact_x(57), D11)
+        wait(0.3)
+        until(t - 100, t - 40)
+        b.teleport(exact_x(m), D11)
+        for k in keys:
+            b.key(k, True)
+        if tap:
+            while st()["t"] < tap[1]:
+                b.advance(1 / 60, draw=False)
+            b.tap(tap[0])
+        worn, off, end = False, False, now() + after
+        while now() < end:
+            b.advance(1 / 60, draw=False)
+            q = st()
+            worn |= q["worn"] and b.eval(f"{K}.mask.visible")
+            off |= any(c["off"] for c in q["slices"])
+        for k in keys:
+            b.key(k, False)
+        return hit(), worn, off
+
+    for what, m, t, keys, tap in (("running at him", 60.6, -500, ["right"], None), ("stood in front of him", 62.2, -300, [], None), ("in a jump", 61.0, -400, ["right"], ("space", -40))):
+        if what.startswith("stood"):
+            b.teleport(exact_x(57), D11)
+            b.hold("right", 0.05)
+        got = meet(m, t, keys, tap)
+        ok &= check(got[0] == "47" and got[1], f"{what}: a slice on her eyes", got)
+        if what.startswith("running"):
+            b.shot("region9-sneezer")
+        ok &= check(wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom", 8) and not st()["worn"], "then her checkpoint, the slice gone", (b.state()["x"] / 48 - 10, st()["worn"]))
+    got = meet(63.9, -120, ["left"])
+    ok &= check(got[0] is None and not got[1] and got[2], "from behind they bounce off her hair", got)
+    for t in (-60, 60, 200):
+        got = meet(61.4, t - 150, ["right"], ("d", t))
+        ok &= check(got[0] is None and not got[1], f"her dash {t} ms from the sneeze: through them", got)
+    for m, way in ((62.0, "right"), (64.75, "left")):
+        b.teleport(exact_x(57), D11)
+        until(1000, 1400)
+        b.teleport(exact_x(m), D11)
+        b.hold(way, 0.04)
+        b.tap("f")
+        off, end = False, now() + 1.5
+        while now() < end:
+            b.advance(1 / 60, draw=False)
+            off |= bool(b.eval(f"{S}.loose.all.some(t => t.offMan)"))
+        ok &= check(off and not hit(), "a tangerine bounces off him", (m, way, off))
+    return ok
+
+
 def scenario_region9__massage(b):
     """The spa's massage (deck 11; the user, 2026-11-22; src/world/spa.js). The masseur works on his guest round and round.
     E at her table: he goes behind it, she goes to the sauna's bench and sits there; Bumbusik lies down, gets her round and,

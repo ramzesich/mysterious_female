@@ -19,6 +19,7 @@ PLACES = [
     (6, 160, 194, 12),      # the Library
     (7, 110, 130, 8),       # Magnum's, the dark wood bar, at 8% (the user, 2026-12-05: 12% before, then its own colours, then
                             # with the new pianist "Let's make the props 8%")
+    (11, 55, 65, 12),       # the spa's salon, made again (the user, 2026-12-15: "Let's make all 12%")
     (11, 202, 210, 12),     # the Sports Bar, dark cherry wood (its room one picture since 2026-12-15)
     (6, 110, 124, 0),       # Bliss, the dark lounge with the DJ: its props in their own colours (the user, 2026-11-26, of 20%, 12%
                             # and their own colours shown in place: "3")

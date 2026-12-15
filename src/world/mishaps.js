@@ -109,6 +109,8 @@ const PICK = {
     waltz: () => '45',
     // Deck 11's two ladies at their towel (item 1, VS): either of them bounces her (46).
     towelwar: () => '46',
+    // Deck 11's man under the hood dryer: a slice of cucumber at her face (47; from behind it bounces off her: src/world/sneezer.js).
+    cucumber: () => '47',
     // The cadets' paper plane: at her head, in her hair (44); lower, she sits down (the bounce, 10f).
     planeHead: () => '44',
     plane: () => '10f',

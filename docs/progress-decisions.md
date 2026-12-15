@@ -9886,3 +9886,10 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   docs/part-11-round-3-log.md, "The couple at the last table".
 - **Changed on the way:** he nearly wakes where the hat was to slip over his face and stay; the laugh made again with her near hand.
 - **Tests:** `region6.hatpair` (new); `boot region6 region8 finale golden checkpoints throw loads mishaps highlight` and their cases pass; `check_overlaps` its two old lines; the rest not run.
+
+## 2026-12-15: the spa's salon and the man under the hood dryer (the Implementation session, `fill-ship`)
+
+- **What (the user's own, in row 70's place; 11DJ, 11DM, 11DO):** a big man asleep under the hood dryer in deck 11's salon sneezes every 7.5 s and his cucumber slices fly: in Bumbusik's face she sits down with one on
+  her eyes, then her checkpoint (47). The salon's furniture and the stylist's client made again in one style and to everyone's size, all at 12%. The whole of it: docs/part-11-round-3-log.md, "(6)".
+- **Changed from the plan:** nobody walks in her lane there; the old pieces of the same names (`salon-chair`, `hood-dryer`, `manicure-table`) have new sources, `salon-mirror` and `thing:salon-client` are drawn nowhere now.
+- **Tests:** `region9.sneezer` (new); `boot lang region9 mishaps highlight throw golden checkpoints finale` and their cases (45 scenarios) and `sound` pass; `check_overlaps` its two old lines, `check_sound` all within bounds; the rest not run.

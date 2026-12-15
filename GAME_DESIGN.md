@@ -1204,6 +1204,10 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   mugs from the crate by the big screen to the counter, her hands empty back; at both her back is to us and Bumbusik passes, walking she bounces her. Dashed at she
   looks back, the mugs wobbling a little; from behind only the mugs. A tangerine she stops with her foot and passes back. Once the bar is open she is behind the
   counter, wiping a mug, and neither is anything to the other.
+- **The man under the hood dryer (Decided, the user, 2026-12-15; `src/world/sneezer.js`, deck 11's salon, region 9):** a big man with a moustache sleeps under the dryer by the salon's
+  door, a slice of cucumber on each eye. Every 7.5 s he sneezes ("Ah... ah...", "ACHOO!") and the slices fly across the room. In Bumbusik's face: she sits down with the slice on her eyes,
+  then her checkpoint; from behind they bounce off her hair. Behind him she is safe. Her dash goes through them and he hears nothing; a tangerine bounces off his belly. The salon's
+  furniture and the stylist's client were made again with him, to everyone's size, all washed 12%.
 - **The couple and the sun hat (Decided, the user, 2026-12-15; `src/world/hatpair.js`):** at the next and last table a man in sunglasses is asleep and his wife sets her sun hat
   on his head, leaning right across the table; she sits down and laughs behind her hand, freezes as his head comes up, and once he sleeps on takes the hat back. Background: passed
   in front of, and nothing Bumbusik does reaches them.

@@ -690,6 +690,9 @@ const people = {
     whistle: () => tone(2200, 0.5, { type: 'sine', vol: 0.06, attack: 0.02, release: 0.06, vib: [28, 60] }),
     // A sneeze, a "shh", someone chewing, a man's short laugh.
     sneeze: () => { voice([[0, 420], [1, 520]], 0.16, 0.05, 0, { lp: [[0, 700], [1, 1400]] }); noise(0.2, { hp: [1800, 3200], vol: 0.09, t: 0.17, attack: 0.01 }); voice([[0, 600], [1, 330]], 0.16, 0.07, 0.17); },
+    // A man's breath drawn in before a sneeze, "ah..." (the salon's, deck 11); his slice of cucumber down on the floor or off her hair.
+    breathIn: () => voice([[0, 190], [0.6, 250], [1, 300]], 0.34, 0.07, 0, { lp: [[0, 700], [1, 1500]] }),
+    plip: () => { noise(0.05, { lo: [1800, 700], vol: 0.12, attack: 0.004 }); bloop(r(420, 520), 0.04, 0.03); },
     shush: () => noise(0.45, { band: [3600, 4600], q: 1.2, vol: 0.07, attack: 0.08, release: 0.12 }),
     // Her soft call to Bumbot on the bridge (near-catch 6): three short hisses, "pss-pss-pss".
     pspsps: () => [0, 0.17, 0.34].forEach(t => noise(0.1, { band: [5200, 6800], q: 1.4, vol: 0.07, t, attack: 0.012, release: 0.05 })),

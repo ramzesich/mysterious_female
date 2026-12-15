@@ -1255,6 +1255,8 @@ def build_objects():
     add(point("bar11", "place", exact_x(196.4), floor_y(11), [prop("route", "inside")]))
     # (`reader11`: the Great Outdoors, past the crates: the reader at the first parasol's table 3 m aft.)
     add(point("reader11", "place", exact_x(233.4), floor_y(11), [prop("route", "inside")]))
+    # (`salon11`: the aerobics studio, the salon's doorway 2.6 m forward: the man under the hood dryer just past it.)
+    add(point("salon11", "place", exact_x(67.6), floor_y(11), [prop("route", "inside")]))
     # (`hatpair11`: past the reader, the couple and the sun hat at the last table 2.4 m aft.)
     add(point("hatpair11", "place", exact_x(238.6), floor_y(11), [prop("route", "inside")]))
     # (`towels10`: deck 10's aft end, between the standing cart at 237.7 m and the last cabin's door: the linen cart at 241.05 m,
@@ -2077,11 +2079,10 @@ def build_objects():
     for m, swing in ((47.9, 1), (52.9, -1)):
         add(point(f"sauna-door-{m}", "bulkhead", exact_x(m) + swing * 3, floor_y(11), [
             prop("leaf", "glass"), prop("width", 6, "int"), prop("swing", swing, "int"), prop("wall", "#6e3a22")]))
-    for m in (57.0, 59.8):
-        at11(m, "salon-mirror", 44)
-    at11(57.0, "salon-chair")       # (59.8 m: the chair with a client in it, tools/population.py)
-    at11(62.3, "hood-dryer")
-    at11(63.8, "manicure-table")
+    # The salon, made again (the user, 2026-12-15; tools/build_salon.py), each piece's middle in px as approved: two dressing tables, a chair at the one, the
+    # stylist's client at the other; the manicure table; by the doorway, turned from it, the hood dryer with its chair (`haz_sneezer` sits in it).
+    for x, frame in ((3216.5, "salon-station"), (3212, "salon-chair"), (3355.5, "salon-station"), (3357.5, "salon-client"), (3469, "manicure-table"), (3557, "hood-dryer")):
+        put(11, 0, frame + "-bg", x=x)
     # (The aerobics studio washed only slightly, as the gym and the theatre: the user, 2026-11-20.)
     put(11, 66.6, "yoga-rack-lt")
     # (67-70 m: the step class.)
