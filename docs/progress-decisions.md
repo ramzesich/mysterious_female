@@ -9721,3 +9721,11 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Lessons:** a sound that stands for something the user remembers is asked of them first (a few seconds sung into a phone): eight tries of mine guessed its tune and every one was wrong; he sang nearly on one note. And a sound is
   chosen in the game, not on a page of buttons: the one picked there was taken out at the first play. A recorded voice's pitch and its mouth are moved apart (`rubberband` with the formants kept, then the rate) to make another person of it.
 - **Tests:** `region6.washie` with the song (once a pass, not behind the shut door, the duet's and its cut); `boot lang region6` (13 scenarios), `sound` pass; `check_sound` within bounds; the rest not run. 14 generations. Not merged.
+
+## 2026-12-15: the Sports Bar made again, closed and open, and its waiting fans (the Implementation session, `fill-ship`)
+
+- **What (the user's, 11BY, 11CD):** the Sports Bar on deck 11 after their photos of the real one, one picture in two states: closed until she has been on deck 12, the three fans waiting for it in the aft lobby and on the stairs; open after,
+  the fans in. The aft stairs' rope and its BIG GAME sign are gone: the fan sitting on them closes them. The flight from deck 10 opens at region 6, not 8.
+- **Why:** nothing in the game said why a crowd for a game stood on the stairs beside an empty bar; and the bar's green walls and counter were the Windjammer's.
+- **Also:** the gull on the Great Outdoors' rail is behind the open door there.
+- The whole of it, its lessons and tests: docs/part-11-round-3-log.md, "(4a)". 116 generations. Not merged.

@@ -78,7 +78,7 @@ ROOM_LOOK = {
     "Aerobics": (VENUEWALL, WOOD_FLOOR),
     "Fitness": (VENUEWALL, GYM_FLOOR),
     "Garden Café buffet, Ice Cream Bar": (CAFE_WALL, CAFE_CARPET),
-    "Sports Bar": (WINDJAMMER_WALL, WOOD_FLOOR),
+    "Sports Bar": (WALNUT, WOOD_FLOOR),      # (the room itself is one picture: tools/build_sportsbar.py)
     # Deck 12 (NCL's plan, the user's photos, 2026-11-07).
     "Spinnaker Lounge": (DINING_WALL, SPINNAKER_CARPET),
     "Chapel lobby": (DINING_WALL, LOBBY_CARPET),
@@ -1217,6 +1217,8 @@ def build_objects():
     add(point("washie11", "place", exact_x(156.8), floor_y(11), [prop("route", "inside")]))
     # (`carpenter11`: deck 11's midship lobby, just aft of the lift, 2 m aft of the stairs' foot: the carpenter on them in the picture.)
     add(point("carpenter11", "place", exact_x(109.0), floor_y(11), [prop("route", "inside")]))
+    # (`bar11`: deck 11's aft lobby, the stairs' fan and the queue for the Sports Bar ahead of her; with `&regions=1,2,3,4,5,6,7,8` the bar is open.)
+    add(point("bar11", "place", exact_x(196.4), floor_y(11), [prop("route", "inside")]))
     # (`towels10`: deck 10's aft end, between the standing cart at 237.7 m and the last cabin's door: the linen cart at 241.05 m,
     # 2.3 m aft, where she folds towel animals.)
     add(point("towels10", "place", exact_x(238.75), floor_y(10), [prop("route", "inside")]))
@@ -2120,14 +2122,8 @@ def build_objects():
     # population `SEATS`; plan-the-rest §7d, the user, 2026-11-25.)
     decor("downlights-11-cafe", "downlights", x_of(160), x_of(194), deck=11)
     decor("downlights-11-gym", "downlights", x_of(82), x_of(102), deck=11)
-    # The Sports Bar, inside by the aft lobby: the back bar and its counter, stools, a TV, darts.
+    # The Sports Bar, inside by the aft lobby: one picture, closed and open (src/world/sportsbar.js; the user's photos, 2026-12-15).
     decor("sports-doorway", "doorway", exact_x(202), exact_x(202), deck=11, text="Sports Bar")
-    at11(204.6, "back-bar")
-    at11(204.6, "bar-counter")
-    for m in (203.6, 204.6, 205.6):
-        at11(m, "bar-stool")
-    at11(207.6, "wall-tv", 62)
-    at11(209.0, "dartboard", 54)
     # The Great Outdoors, open aft: the self-service station first, the coffee machines and the soft
     # serve ice cream machine (the finale's place in §4's first plan, to be decided later); then
     # round beige tables and armchairs, parasols where the sky is open, palms.

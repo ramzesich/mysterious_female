@@ -6366,24 +6366,22 @@ def scenario_region4__dome(b):
 
 
 def scenario_region4__stairfan(b):
-    """The fan on deck 10's aft stairs (the user, 2026-12-14, 10BH; src/world/stairfan.js): he sits on them behind the "BIG GAME" rope,
-    drinks, rests and cheers, over and over; up at their foot: no way, the rope's sign; her dash and a tangerine by him are nothing to
-    him; gone with the rope, the stairs open."""
+    """The fan waiting on the aft stairs (the user, 2026-12-14, 10BH; 2026-12-15, 11BY; src/world/stairfan.js): he sits on the flight from deck 10, his
+    mug empty; up at their foot: no way, no rope and no sign, her shrug; her dash and a tangerine by him are nothing to him. Once she has been on deck
+    11 he is on the next flight, this one open both ways; once on deck 12, on neither."""
     S = "window.__ship"
-    K = mover("blk_fan_c")
-    st = lambda: b.eval(f"{K}.state()")
+    K, K11 = mover("blk_fan_c"), mover("blk_fan_c11")
+    st = lambda k=K: b.eval(f"{k}.state()")
+    ropes = lambda: b.eval(f"{S}.progress.blockDrawings.filter(d => d.id.startsWith('fans')).length")
     b.open("?reset&play&at=fan10&did=bb1&tangerines=infinite", start=None)
     wait(0.5)
-    ok = check(st()["on"] and st()["visible"] and not b.eval(f"!!{S}.world.people.byId.blk_fan_c"), "he sits on the stairs, no longer beside them", st())
-    for what in ("standing by", "jumping about"):
-        seen = set()
-        # (Three looks at each of his pictures, a whole round and a bit.)
-        for k in range(180):
-            wait(1 / 30)
-            seen.add(st()["frame"])
-            if what != "standing by" and k % 30 in (0, 5):
-                b.key("space", k % 30 == 0)
-        ok &= check(seen >= set(range(24)), f"she {what}: his drink and his cheer, whole", sorted(seen))
+    ok = check(st()["on"] and st()["visible"] and not st(K11)["visible"] and ropes() == 0, "he sits on deck 10's stairs, no rope across them", (st(), st(K11), ropes()))
+    seen = set()
+    # (Three looks at each of his pictures, a whole round and a bit.)
+    for _ in range(90):
+        wait(1 / 30)
+        seen.add(st()["frame"])
+    ok &= check(seen == set(range(12)), "his sigh, whole", sorted(seen))
     b.shot("region4-stairfan")
     foot = b.eval(f"{K}.def.x")
     b.teleport(foot, floor_y(10))
@@ -6392,7 +6390,8 @@ def scenario_region4__stairfan(b):
     b.key("up", True)
     wait(0.3)
     b.key("up", False)
-    ok &= check(b.eval(f"{S}.mode") == "play" and b.state()["y"] == floor_y(10) and b.eval(f"{S}.lastBlocked?.text") == "BIG GAME", "up at their foot: no way, the rope's sign", b.eval(f"{S}.lastBlocked"))
+    ok &= check(b.eval(f"{S}.mode") == "play" and b.state()["y"] == floor_y(10) and b.eval(f"{S}.lastBlocked?.shrug") and b.eval(f"{S}.lastBlocked.text") == "",
+                "up at their foot: no way, a shrug", b.eval(f"{S}.lastBlocked"))
     wait(1.5)
     b.eval(f"{S}.save.verbs.push('dash'); 1")
     b.tap("d")
@@ -6400,12 +6399,31 @@ def scenario_region4__stairfan(b):
     b.tap("f")
     wait(1.0)
     ok &= check(st()["on"] and not b.eval(f"!!{S}.lastMishap"), "her dash and a tangerine beside him: nothing", st())
+    # On deck 11 (region 6): he has moved up a flight, and the one below is open.
+    foot11 = b.eval(f"{K11}.def.x")
+    b.teleport(foot11 - 60, floor_y(11))
+    wait(0.5)
+    ok &= check(6 in save_list(b, "regions") and not st()["visible"] and st(K11)["visible"], "on deck 11: he sits on the flight up to deck 12", (st(), st(K11)))
+    b.teleport(foot11, floor_y(11))
+    wait(0.3)
+    b.eval(f"{S}.lastBlocked = null")
+    b.key("up", True)
+    wait(0.3)
+    b.key("up", False)
+    ok &= check(b.eval(f"{S}.mode") == "play" and b.state()["y"] == floor_y(11) and b.eval(f"{S}.lastBlocked?.shrug"), "up at its foot: no way, a shrug", b.eval(f"{S}.lastBlocked"))
+    wait(1.5)
+    b.hold("down", 1.0)
+    ok &= check(b.state()["y"] > floor_y(11) + 20, "down the stairs to deck 10: open", b.state())
     b.teleport(foot, floor_y(10))
+    wait(0.4)
+    b.hold("up", 1.0)
+    ok &= check(b.state()["y"] < floor_y(10) - 20, "and up them from deck 10", b.state())
+    b.teleport(foot11, floor_y(11))
     b.eval(f"{S}.save.regions.push(8); {S}.world.refresh(); {S}.progress.refresh(); 1")
     wait(0.3)
-    ok &= check(not st()["on"] and not st()["visible"], "region 8: he is off the stairs", st())
+    ok &= check(not st()["visible"] and not st(K11)["visible"], "region 8: he is off the stairs", (st(), st(K11)))
     b.hold("up", 1.0)
-    ok &= check(b.state()["y"] < floor_y(10) - 20, "and she goes up them", b.state())
+    ok &= check(b.state()["y"] < floor_y(11) - 20, "and she goes up to deck 12", b.state())
     return ok
 
 
@@ -8275,7 +8293,9 @@ def scenario_region6(b):
     wait(1.0)
     # The aft lobby: the fans on the stairs.
     s = climb(b, "stairs-aft-11-12", 0.6)
-    ok &= check(s["y"] == D11 and "BIG GAME" in blocked(b) and person(b, "blk_fan_a")["on"], "the aft flight up: the Sports Bar's fans", blocked(b))
+    ok &= check(s["y"] == D11 and b.eval("window.__ship.lastBlocked?.shrug") and b.eval(f"{mover('blk_fan_c11')}.state().visible") and person(b, "blk_fan_a")["on"],
+                "the aft flight up: a fan sitting on it, waiting for the Sports Bar", b.eval("window.__ship.lastBlocked"))
+    ok &= check(b.eval(f"{mover('sportsbar')}.state()") == {"open": False, "shown": ["closed"]}, "the bar is closed", b.eval(f"{mover('sportsbar')}.state()"))
     b.shot("region6-fans")
     wait(0.6)
     # The Great Outdoors: the machine. A short swirl, too long a one, and a proper one.
@@ -8309,6 +8329,8 @@ def scenario_region6(b):
     ok &= check(wait_js(b, f"{W}.foodGulls.gull_go.grabbed === 1", 2), "and the gull is down for it and off with it")
     b.shot("region6-toppled")
     ok &= check(wait_js(b, f"{W}.foodGulls.gull_go.state === 'idle'", 12), "back on its rail after a while")
+    ok &= check(wait_js(b, f"{W}.foodGulls.gull_go.birds[0].sprite.depth < 3.1", 4), "and behind the door's open leaf there (the user, 2026-12-15)",
+                js(b, f"{W}.foodGulls.gull_go.birds[0].sprite.depth"))
     ok &= check(swirl(1.75) == "cone" and carrying(b) == "cone", "let go in the green: a proper cone", carrying(b))
     b.shot("region6-cone")
     ok &= check(0.5 < js(b, f"{W}.carryBox.left()") < 1, "and it is melting")
@@ -9661,7 +9683,8 @@ def scenario_region8(b):
     b.hold("right", 0.3)
     ok = check("cp_garden" in lit(), "the Garden Cafe's service door is lit on the way", lit())
     s = climb(b, "stairs-aft-11-12", 0.8)
-    ok &= check(s["y"] == D11 and "BIG GAME" in blocked(b), "the aft flight up to deck 12 is roped off: the fans", blocked(b))
+    ok &= check(s["y"] == D11 and b.eval("window.__ship.lastBlocked?.shrug") and b.eval(f"{mover('blk_fan_c11')}.state().visible"),
+                "the aft flight up to deck 12: the fan sits on it", b.eval("window.__ship.lastBlocked"))
     wait(1.0)
     src = b.eval(f"{W}.things.find(t => t.id === 'src_coffee').x")
     b.teleport(src - 6, D11)
@@ -9684,6 +9707,8 @@ def scenario_region8(b):
     b.shot("region8-terrace")
     ok &= check(not person(b, "blk_fan_a")["on"] and person(b, "amb_sportsbar_a")["on"], "the fans are off the stairs, in the Sports Bar",
                 (person(b, "blk_fan_a"), person(b, "amb_sportsbar_a")))
+    ok &= check(b.eval(f"{mover('sportsbar')}.state()") == {"open": True, "shown": ["open"]} and not b.eval(f"{mover('blk_fan_c11')}.state().visible"), "the bar is open, the stairs free",
+                b.eval(f"{mover('sportsbar')}.state()"))
     ok &= check(b.eval(f"{mover('blk_carpenter')}.state().on"), "the carpenter stays on the midship flight until the horn (the user, 2026-12-14)")
     pocket = b.state()["tangerines"]
     b.eval("window.__ship.save.tangerines = 0; window.__ship.refreshHud()")   # (with one on her the gull takes it instead: 1.2a)

@@ -681,8 +681,6 @@ const people = {
     // A sip from a cup or a glass, and its swallow; a lick of an ice cream cone.
     sip: () => { noise(0.24, { band: [1100, 2600], q: 2.5, vol: 0.08, attack: 0.05, trem: [38, 0.5] }); tone(240, 0.09, { type: 'sine', to: 150, vol: 0.05, t: 0.32 }); },
     lick: () => noise(0.16, { band: [2600, 1700], q: 1.8, vol: 0.11, attack: 0.04 }),
-    // The fan on the aft stairs as his mug goes up (10BH): one man's "Yeah!".
-    fanCheer: () => voice([[0, 210], [0.35, 330], [1, 240]], 0.5, 0.09, 0, { vib: [7, 12] }),
     // Washie's song on deck 11 (src/world/washie.js), a recording (`WASHIE_TAKES`): he 'alone', the two together ('duet'), louder and quicker at her dash ('loud'), its
     // first half hummed in her head ('head'). Not loaded yet, nothing is heard (he asks for them ahead, `sfx.preload`).
     washie: (s = 0, how = 'alone') => {

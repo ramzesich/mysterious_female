@@ -266,7 +266,7 @@ FLIGHT_LOCKS = {
     ("midship", 6): ("block", "cleaner"), ("midship", 8): ("block", "auction"),
     ("midship", 11): ("block", "sofa"), ("midship", 12): ("block", "panel"),
     ("aft", 6): ("block", "rehearsal"), ("aft", 8): ("block", "scenery"),
-    ("aft", 11): ("block", "fans"), ("aft", 12): ("block", "fans"),
+    ("aft", 11): ("block", "fans10"), ("aft", 12): ("block", "fans"),
     # (The atrium's 7-8 flight and its CARPET WORKS rope went with the game's own flights there, 2026-12-11; the fitter
     # himself stays on deck 7's walk.)
     ("atrium", 6): ("block", "photographer"),
@@ -288,7 +288,10 @@ BLOCKS = {
     "sofa": ("A sofa stuck on the stairs, two men at it", "", ("region", 6)),     # (no sign, no rope: src/world/sofa.js; towel animals until 2026-12-13)
     # (Until the horn, the user, 2026-12-14: the stretch of deck 12 forward of the old lady is reached only past her.)
     "panel": ("The carpenter and his loose wall panel", "WALL REPAIR", ("flag", "horn")),
-    "fans": ("Three fans with drinks", "BIG GAME", ("region", 8)),
+    # (The fans waiting for the Sports Bar to open, no sign and no rope: the user, 2026-12-15; "BIG GAME" until then. The flight up from deck 10 opens
+    # as she comes to deck 11, where the lift beside it goes by then too; the one up to deck 12 once she has been there: src/world/stairfan.js.)
+    "fans10": ("A fan sitting on the stairs", "", ("region", 6)),
+    "fans": ("A fan sitting on the stairs", "", ("region", 8)),
     "wedding": ("The wedding party", "PRIVATE EVENT", ("flag", "wedding")),
 }
 

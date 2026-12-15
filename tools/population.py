@@ -675,8 +675,9 @@ PEOPLE = {
                     bubble=("softserve", "!flag:kid_fed", None, 5)),
     "riv_loungers": dict(at=(11, 143.95), who="rival", face=1, idle="peek", layer="back", after="region:6", until="region:8"),
     "amb_barman_top": dict(at=(11, 155.65 + 6 / 48), who="barman_top", face=-1, idle="shake", layer="behind"),
-    "blk_fan_a": dict(at=(11, 199.75), who="fan_a", face=-1, idle="cheer", until="region:8"),
-    "blk_fan_b": dict(at=(11, 200.55), who="fan_b", face=-1, idle="cheer", until="region:8"),
+    # (First in the queue for the Sports Bar, facing its door, against the wall, clear of the lift's doors: the user, 2026-12-15, 11BY.)
+    "blk_fan_a": dict(at=(11, 200.6), who="fan_a", face=1, idle="waiting", until="region:8", layer="back"),
+    "blk_fan_b": dict(at=(11, 201.3), who="fan_b", face=1, idle="waiting", until="region:8", layer="back"),
     # (The third, `fan_c`, sits on the stairs on deck 10: `STAIRFANS`, the user, 2026-12-14.)
     # (On the evening of the catch he waits in cabin 8206, and stays there after the ending: `npc_husband_home`, region 10.
     # The evening goes on after the ending, the user, 2026-11-23: "I want the exploration after the ending have the same
@@ -763,8 +764,9 @@ PEOPLE = {
     "amb_bistro_him": dict(at=(12, 206.71 + 0.1), who="bistro_him", face=-1, layer="back"),
     "amb_lobos_waiter": dict(at=(12, 209.55), who="lobos_waiter", face=-1, idle="shake", layer="back"),
     "amb_sportsbar_a": dict(at=(11, 205.9), who="fan_a", face=1, idle="cheer", after="region:8", layer="back"),
-    "amb_sportsbar_b": dict(at=(11, 206.75), who="fan_b", face=1, idle="cheer", after="region:8", layer="back"),
-    "amb_sportsbar_c": dict(at=(11, 208.5), who="fan_c", face=-1, idle="cheer", after="region:8", layer="back"),
+    # (The one in the middle with her back to us, under the big screen: the user, 2026-12-15.)
+    "amb_sportsbar_b": dict(at=(11, 206.75), who="fan_b", face=1, idle="watch", after="region:8", layer="back"),
+    "amb_sportsbar_c": dict(at=(11, 207.5), who="fan_c", face=-1, idle="cheer", after="region:8", layer="back"),
     # Region 9 (The bow). The wedding party across deck 12's forward lobby, the planner at the rope
     # on Champs' side of its door (the story takes them into the chapel: src/world/bow.js), and in
     # the chapel after; Cagney's pastry chef by the cake; the Spinnaker's barman; two kids at the
@@ -1325,8 +1327,12 @@ SOFAS = {"blk_sofa": dict(deck=10, at=103.33, block="sofa")}
 # The carpenter on the midship stairs, deck 11 to 12 (the user, 2026-12-14, 11AI; src/world/carpenter.js), in place of the painter who stood
 # before the lift's doors: the block he stands for, the stairs' foot (m).
 CARPENTERS = {"blk_carpenter": dict(deck=11, at=107.0, block="panel")}
-# The fan on the aft stairs behind the "BIG GAME" rope (the user, 2026-12-14, 10BH; src/world/stairfan.js): the flight's foot, its block.
-STAIRFANS = {"blk_fan_c": dict(deck=10, at=195.3333333, block="fans")}
+# The fan waiting on the aft stairs (the user, 2026-12-14, 10BH; 2026-12-15, 11BY; src/world/stairfan.js): the flight's foot, its way up, its block,
+# and the block that must be gone before he is there.
+STAIRFANS = {"blk_fan_c": dict(deck=10, at=195.3333333, way=1, block="fans10"),
+             "blk_fan_c11": dict(deck=11, at=199.0, way=-1, block="fans", after="fans10")}
+# The Sports Bar (src/world/sportsbar.js): its forward end, the condition that opens it.
+SPORTSBARS = {"sportsbar": dict(deck=11, at=202.0, opens="region:8")}
 # Deck 10's aft end (the plan's row S, the user, 2026-12-13, 10T to 10W; src/world/towelart.js): the linen cart (its middle, m) where
 # she folds towel animals, and the last cabin's door, the corridor's own, where a hand takes each in. The corridor's own washed
 # cart by that door gives way to it (`clear`).

@@ -316,11 +316,14 @@ export class FoodGulls {
             b.y += (h.y - b.y) * Math.min(1, dt * 4);
             const settled = h.perched && Math.abs(b.x - h.x) < 2 && Math.abs(b.y - h.y) < 2;
             b.sprite.setFrame(settled ? 'gull-perched' : flap).setPosition(b.x, b.y).setFlipX(h.perched ? false : h.dir < 0);
+            // (On its rail, the far one, it is behind the door's open leaf and the menu board there: the user, 2026-12-15.)
+            if (h.perched) b.sprite.setDepth(settled ? s.DEPTH.decor + 0.05 : s.DEPTH.player + 0.34);
         }
         const carry = this.world.carry;
         const food = carry && FOOD.includes(carry.kind);
         const inZone = here(s, d) && Math.abs(p.y - d.y) < 60 && p.x > d.x0 && p.x < d.x1;
         const b = this.diver;
+        if (this.state !== 'idle' && !this.high) b.sprite.setDepth(s.DEPTH.player + 0.34);
         if (this.state === 'idle') {
             if (food && inZone && !this.off() && time > this.at) {
                 // Where she will be if she keeps on as she goes: it goes to hang over that spot.

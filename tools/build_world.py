@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BEDSHEETS, BLASTS, CARPENTERS, DINERS, WASHIE, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HIDERS, HURRIES, SHUTTLES, SOFAS, STAIRFANS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
+from population import (BEDSHEETS, BLASTS, CARPENTERS, DINERS, WASHIE, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HIDERS, HURRIES, SHUTTLES, SOFAS, SPORTSBARS, STAIRFANS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -396,7 +396,10 @@ def build_world():
         ents.append(dict(kind="carpenter", id=cid, x=round(B.exact_x(h["at"])), y=B.floor_y(h["deck"]), route="inside", block=h["block"]))
     # (The fan on the aft stairs, src/world/stairfan.js.)
     for fid, h in STAIRFANS.items():
-        ents.append(dict(kind="stairfan", id=fid, x=round(B.exact_x(h["at"])), y=B.floor_y(h["deck"]), route="inside", block=h["block"]))
+        ents.append(dict(kind="stairfan", id=fid, x=round(B.exact_x(h["at"])), y=B.floor_y(h["deck"]), route="inside", block=h["block"], way=h["way"], after=h.get("after")))
+    # (The Sports Bar, closed and open, src/world/sportsbar.js.)
+    for bid, h in SPORTSBARS.items():
+        ents.append(dict(kind="sportsbar", id=bid, x=round(B.exact_x(h["at"])), y=B.floor_y(h["deck"]), route="inside", opens=h["opens"]))
     # (Deck 10's aft end: the linen cart and its towel animals, src/world/towelart.js.)
     for tid, h in TOWELCARTS.items():
         cx = round(B.exact_x(h["at"]))

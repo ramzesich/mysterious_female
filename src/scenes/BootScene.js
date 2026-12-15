@@ -285,6 +285,8 @@ export class BootScene extends Phaser.Scene {
         this.load.spritesheet('sofa', 'assets/ship/sofa/sofa.png', { frameWidth: 96, frameHeight: 96 });
         this.load.spritesheet('stairfan', 'assets/ship/stairfan.png', { frameWidth: 96, frameHeight: 96 });
         this.load.json('sofa-meta', 'assets/ship/sofa/sofa.json');
+        // (The Sports Bar on deck 11, closed and open: tools/build_sportsbar.py.)
+        for (const k of ['closed', 'open']) this.load.image(`sportsbar-${k}`, `assets/ship/sports-bar/${k}.png`);
         // (The Garden Café's buffet on deck 11: its serving wall and the lit strip over it, its two diners, Washie by the aft lifts: tools/build_cafe.py.)
         this.load.image('cafe-wall', 'assets/ship/cafe/wall.png');
         this.load.image('cafe-lit', 'assets/ship/cafe/lit.png');

@@ -1190,6 +1190,12 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   the two of them at La Cucina's window table, hangs on La Cucina's wall on deck 5 from the start: "The picture always
   hangs there"), and **he gives her the book** (*Atomic Habits*) he borrowed from the
   library. The rival, searching under the loungers: a glimpse, and the kid squirts him too.
+- **The Sports Bar (Decided, the user, 2026-12-15; `src/world/sportsbar.js`, `src/world/stairfan.js`):** made again after the user's photos of the real one
+  (cherry wood, the long bar with its brass rail, the big screen over the cabinet of sports gear, the buttoned black bench, pale green chairs). **It is closed
+  until she has been on deck 12:** the screens and lights off, the shutter down, the stools and chairs up; **three fans wait for it** (the user: "If there is a
+  big game, why would they be at the stairs?"): one first in the queue peering in, one looking at his watch, the bearded one sat on the stairs with an empty
+  mug, and he is what closes them, no rope and no sign. Nobody in the hallway is in her way; she is crew and goes through the bar. Open, the match is on and
+  the three are in, the middle one with her back to us. The stairs from deck 10 open when she first comes to deck 11 (the lift beside them goes there by then).
 - **The towel war (Decided, the user, 2026-12-13; `src/world/towelwar.js`):** between the chess set and the first pool two ladies,
   one in a coral turban, one older in a purple tracksuit, tug one of the ship's towels over the one free lounger. "Either one of
   them bounces her. When she jumps over, she lands on the towel, and is bounced up and forward (her direction). The towel does not
@@ -1205,7 +1211,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   over the Great Outdoors and the pool's open gap (they dive at food); the Sports
   Bar's crowd spilling onto the aft stairs (a block).
 - **Blocks:** the midship core's 11-12 flight ("WALL REPAIR": a carpenter on the stairs whose wall panel will not stay in, until the horn; the user, 2026-12-14, in place of the painter); the aft core's 10-11 and 11-12
-  flights (the Sports Bar's crowd); the forward core's 11-12 flight (the wedding party in deck 12's
+  flights (a fan waiting for the Sports Bar to open, sitting on the stairs, no rope: below); the forward core's 11-12 flight (the wedding party in deck 12's
   forward lobby); the spa's door at 74 m (a "CLOSED" rope, until region 9). **Lifted now:** the stuck sofa
   (midship 10-11).
 - **The ways on:** **region 7**, the balcony cabin on deck 9 or the boat walkway, with the socks;
@@ -1273,7 +1279,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   beside the funnel); **the funnel's stairway** up its sloped front and **its top**: the engineer's
   platform, the horn's cord, the telescope.
 - **The way in:** the socks: the climb from his machine onto the sun cover and up to the aft terrace.
-  **Lifted now:** the Sports Bar's crowd (aft 10-11, 11-12): a shortcut. **At the horn:** the carpenter (midship 11-12), and the
+  **Lifted now:** the fan on the aft stairs (11-12; the 10-11 flight is open since region 6): a shortcut, and **the Sports Bar opens**. **At the horn:** the carpenter (midship 11-12), and the
   midship elevator's deck 12 lights (the user, 2026-12-14): the stretch of deck 12 forward of the old lady is reached only past her lounger,
   so his t-shirt, his handheld in Champs and the wedding planner wait for the horn too.
 - **People:** **the old lady** on the sun deck (128 m; made again from scratch, the user, 2026-12-14), lying on one of the ship's
@@ -1374,8 +1380,8 @@ No flight is card-locked (the user, 2026-11-11). Routine blocks lift on the even
 | 7-8 | The florist's buckets of flowers for the wedding, lift at region 5 | The Art Gallery's auction crates, lift at region 4 | The theatre's scenery flats, lift at region 4 | (none) |
 | 8-9 | Open (lobby doors gold) | Open | Open | (none) |
 | 9-10 | Open (lobby doors gold) | Open | Open | (none) |
-| 10-11 | Open | The stuck sofa, gone at region 6 | The Sports Bar's crowd, lifts at region 8 | |
-| 11-12 | The wedding party, lifts at region 9 | Wet paint, lifts at the horn (since 2026-12-14) | The Sports Bar's crowd, lifts at region 8 | |
+| 10-11 | Open | The stuck sofa, gone at region 6 | A fan sitting on the stairs, gone at region 6 (since 2026-12-15) | |
+| 11-12 | The wedding party, lifts at region 9 | Wet paint, lifts at the horn (since 2026-12-14) | The same fan, moved up a flight; gone at region 8 | |
 
 The other vertical ways: the forward-cabins trunk (4-5, 50 m, free); the midships crew trunk (4-5-6,
 125 m, blue: region 1's way on); the theatre's trunk (6 to 4, 240 m, one-way then

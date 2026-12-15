@@ -203,7 +203,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `blk_carpet` | (Gone 2026-12-11 with the atrium's own flights above deck 6: it stood on the 7-8 flight, on deck 7 at 88) | The sign "CARPET WORKS" (the fitter kneeling by a red roll until 2026-12-07; he is `haz_fitter_7` now, and stays) | |
 | `rdr_fwd_9_lobby`, `rdr_fwd_10_lobby` | The forward lobbies of decks 9 and 10: their doors at 74 and 82 | Gold | The Officer's card; the flights pass through untouched |
 | `blk_sofa` | Midship core, flight 10-11 | **A sofa stuck on the stairs** (the user, 2026-12-13, 10X to 10AD; a table of towel animals until then): a skinny newcomer heaves it up three times, wipes his forehead, listens; the old hand, sitting over it, scratches his head, then points the other way. No rope, no sign: she at the foot only shrugs. Washed 12%. No dash, no tangerine: they are up on the stairs | Region 6 opens |
-| `blk_fans` | Aft core, flights 10-11 and 11-12 | Three fans with drinks, a rope, "BIG GAME"; the one on deck 10 sits on the stairs themselves (10BH, 2026-12-14, `src/world/stairfan.js`) | Region 8 opens |
+| `fans10`, `fans` | Aft core, flights 10-11 and 11-12 | The bearded fan sitting on the stairs, waiting for the Sports Bar, his mug empty; no rope, no sign (11BY, 2026-12-15, `src/world/stairfan.js`) | 10-11: region 6 opens (he moves up a flight); 11-12: region 8 opens |
 | `blk_carpenter` (block `panel`) | Midship core, flight 11-12 | **The ship's carpenter and his loose wall panel**, "WALL REPAIR" (the user, 2026-12-14, 11AI; a painter by the lift's doors until then): on the stairs' third and fourth steps, behind the rope and the glass railing, he admires the panel, it slips off its corner, he catches it, heaves it back, presses it in and is pleased again (6.2 s, a knock as it drops; he washed 12%; `src/world/carpenter.js`, `tools/build_carpenter.py`). In the background: no hit, her dash is nothing to him, a tangerine flies as if he were not there. Gone with the hole at the horn. The midship lift's deck 12 is dark as long (`LANDING_FLAGS` in `tools/ship_layout.py`). `?at=carpenter11`; `region6.carpenter` | The horn (region 8 until 2026-12-14) |
 | `blk_wedding` | Forward core, flight 11-12, and deck 12's lobbies 67-82 | The wedding party | The cake |
 | `blk_magnums` | Deck 7, 110, the midship lobby's door into Magnum's | A rope, "CLOSED" | Region 3 opens |
@@ -891,10 +891,10 @@ lobby doors on 9 and 10 are the gold ones).
 | 193.4 | `cp_garden` | The service door | Checkpoint | |
 | 161.8 | `npc_washie` | **Washie** (§7g, 2026-12-14; `src/world/washie.js`), his sanitizer's stand beside him; the door forward of him (160) swings out onto the pool deck, the glass door at 194 into the lobby | Sings; the first meeting with free hands, 4.4 s; his song heard (a recording, `sfx.washie`), once each time she comes near; then never holds her: the duet by standing beside him or E; a tangerine washed and back; louder at her dash | `assets/ship/cafe/washie.png`, her `wash-hands`, `washie-wiggle` |
 
-**The aft lobby 194-202.** `blk_fans` on the flights 10-11 and 11-12.
+**The aft lobby 194-202.** The bearded fan on the flight up (`blk_fan_c11`); the queue for the Sports Bar at its door, 200.6 and 201.3 m (`blk_fan_a`, `blk_fan_b`), against the wall, the lift's doors clear.
 
-**The Sports Bar 202-210.** `amb_sportsbar` (three at the TV after region 8; empty before, the fans
-are on the stairs).
+**The Sports Bar 202-210.** Closed until region 8 (`sportsbar`, src/world/sportsbar.js), the fans waiting outside; open after, `amb_sportsbar_a` to `_c` at the big screen
+(205.9, 206.75 with her back to us, 207.5 m). The waitress (row 67): to come.
 
 **The Great Outdoors 210-244, his place.**
 

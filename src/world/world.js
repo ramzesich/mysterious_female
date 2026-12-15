@@ -32,6 +32,7 @@ import { Carpenter } from './carpenter.js';
 import { Buffet, Diner } from './buffet.js';
 import { Washie } from './washie.js';
 import { StairFan } from './stairfan.js';
+import { SportsBar } from './sportsbar.js';
 import { Filmer } from './filmer.js';
 import { Flamingo } from './flamingo.js';
 import { Guest } from './guest.js';
@@ -1748,6 +1749,9 @@ export class World {
                 break;
             case 'dnd':
                 this.movers.push(new DndDoor(this, e));
+                break;
+            case 'sportsbar':
+                this.movers.push(new SportsBar(this, e));
                 break;
             case 'stairfan':
                 this.movers.push(new StairFan(this, e));
