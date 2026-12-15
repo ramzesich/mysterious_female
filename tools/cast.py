@@ -538,4 +538,7 @@ CAST = {
     # src/world/bliss.js. Both folders are written by tools/build_bliss.py.
     "twist": ("", {"twist": 10, "down": 13, "low": 8}, {"own_colours": True}),
     "bliss_lady": ("", {"sip": 8, "nod": 11}, {"own_colours": True}),
+    # The Spinnaker's two guests (spin_lady-raw/, the user, 2026-12-15), their frames set by src/world/spinnaker.js.
+    "spin_lady": ("", {"page": 10, "look": 9}, {"own_colours": True}),
+    "spin_man": ("", {"sip": 9}, {"own_colours": True}),
 }

@@ -9895,3 +9895,12 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **For the Implementation session:** row 58 of `docs/plan-the-rest.md` (a couple at their dance lesson, the Spinnaker, 46 to 52 m) would dance before the new bandstand; left as it is in the plan.
 - **Checked:** the room from deck 11, the balcony, the kids' pool, through both doors, outside (O): nothing of it shows. `check_overlaps` lists the same two as before (decks 8 and 10). `boot region2 region3 region8 region9 finale throw golden highlight checkpoints
   rooms keeps pause lang sound` and their cases (52 scenarios) pass, the rest not run. Approved in play. On `refine`, not merged.
+
+## The Spinnaker's two guests drawn again, with loops of their own (2026-12-15, the Refinement session)
+
+- **The user:** "let's regenerate these two. They should be proportionate, and have a little loops of their own". Measured: their heads were 11 px wide next to her 16, and they sat 4 to 8 px lower than the approved lady at Bliss. The same two people, from flat
+  roughs at her proportions on the room's own seats: the user chose 12F of three ladies and 12H of three men. 38 generations; the pictures and ids: `assets/source/people/spin_lady-raw/README.md`.
+- **Their loops:** the lady reads, turns a page, after two or three pages looks up and blinks; the old man sips his coffee. Their waits are drawn anew each time. **They take no notice of her piano** (the user, asked), nor of her cry or a tangerine (mine).
+- **Built:** people of their own (`spin_lady`, `spin_man`; `clean.py` cuts them off their seats, which are in the room's picture now), their rounds in `src/world/spinnaker.js`. The two old pictures are gone from the things. The poster is 8 px shorter, so that it ends over the lady's hair.
+- **His guitar pick** looked at on the amp in its new place ("Let me see how it looks like with the guitar pick"): approved.
+- **Checked:** new in `region9.spinnaker`: where they sit, their rounds, her cry beside them. `boot region2 region9 finale throw eaters golden highlight keeps rooms` and their cases (31 scenarios) pass, the rest not run. Approved in play. On `refine`, not merged.

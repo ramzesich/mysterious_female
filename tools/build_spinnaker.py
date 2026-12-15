@@ -5,14 +5,12 @@ From the generated pieces in `assets/source/spinnaker/tries/` (its README has th
 
 - `room.png`: the whole back of the room as one picture, 648 x 128 (the ceiling to the floor), washed 12% (the user, of their
   own colours, 12 and 20%): the cherry wall with its poster and the lounge's plate (drawn by rule in the signs' letters,
-  src/signs.js), the leaning windows, the bandstand, the bar's wall, the fans, the empty seats and tables. The panes are
+  src/signs.js), the leaning windows, the bandstand, the bar's wall, the fans, the seats and tables (the cream armchair and the navy sofa under
+  the two guests, who are people of their own: `assets/source/people/spin_lady-raw/clean.py`). The panes are
   empty: the game's live sea and sky show through them.
 - `counter.png`: the bar's counter with its stools, in front of the barman.
 - `lens.png`: the seven lamps' lenses, white, for the game to colour (`src/world/spinnaker.js`).
 - `spinnaker.json`: where everything is, px from the room's left edge and its ceiling: the lamps, the stage, the panes' box.
-
-And the two guests, each with the seat they sit on (washed; they are not), to `assets/source/things/lounge-her.png` and
-`lounge-him.png`: run `tools/build_things.py` after.
 
     python tools/build_spinnaker.py"""
 import json
@@ -25,7 +23,6 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets" / "source" / "spinnaker" / "tries"
-THINGS = ROOT / "assets" / "source" / "things"
 OUT = ROOT / "assets" / "ship" / "spinnaker"
 W, H = 648, 128
 WALL, WASH = (232, 224, 204), 0.12
@@ -33,12 +30,22 @@ LOUNGE, BAND, BAR = 12, 268, 524            # the three parts' left edges
 PANES = (82, 18, 524, 86)                   # the box the windows' glass is in
 FRAME = (20, 11, 236, 26)                   # the coloured glass in its wood ring, in the bandstand's picture
 FANS = (116, 222)
-SEATS = (("round", 62), ("cognac", 98), ("cross", 208))     # their left edges
+SEATS = (("cream", 26), ("round", 62), ("cognac", 98), ("navy", 142), ("cross", 208))     # their left edges
 COUNTER = 527
 
 
 def piece(name):
     return Image.open(SRC / f"{name}.png").convert("RGBA")
+
+
+def lounge_part():
+    """The poster 8 plain rows shorter, so that it ends over the lady's hair; the panel's wood carried on under it."""
+    im = piece("lounge-s11")
+    box, out = (17, 42, 52, 85), [y for y in range(42, 85) if y not in (64, 65, 66, 67, 68, 76, 79, 80)]
+    rows = {y: im.crop((box[0], y, box[2], y + 1)) for y in range(38, 85)}
+    for i, y in enumerate(range(42, 85)):
+        im.paste(rows[out[i]] if i < len(out) else rows[38 + i % 3], (box[0], y))
+    return im
 
 
 def bandstand():
@@ -90,7 +97,7 @@ def fan():
 
 def room():
     im = Image.new("RGBA", (W, H), (*WALL, 255))
-    lounge, band, other = piece("lounge-s11"), bandstand(), piece("band-s11")
+    lounge, band, other = lounge_part(), bandstand(), piece("band-s11")
     im.paste(lounge, (LOUNGE, 0)), im.paste(piece("bar-s11"), (BAR, 0)), im.paste(band, (BAND, 0))
     # One ceiling along the room: a run of 128 px of the lounge's (two lamps, a beam).
     run = lounge.crop((58, 0, 186, 14))
@@ -153,42 +160,13 @@ def counter():
     return washed(im)
 
 
-def old_man():
-    """His legs 2 px longer: his shoes hung over the floor."""
-    a = np.array(piece("him-s11"))
-    sofa = Image.new("RGBA", (64, 48))
-    seat = piece("seat-navy")
-    sofa.paste(seat, (2, 47 - seat.height))
-    sofa, out, x = np.array(sofa), a.copy(), slice(34, 52)
-    legs = a[36:45, x]
-    same = np.abs(legs[..., :3].astype(int) - sofa[36:45, x, :3].astype(int)).sum(2) < 90
-    out[38:47, x] = np.where(same[..., None], sofa[38:47, x], legs)
-    return Image.fromarray(out).crop((2, 0, 62, 47))
-
-
-def guest(p, seat):
-    """Someone on their seat: the seat washed as the room, they in their own colours."""
-    a, s = np.array(p), Image.new("RGBA", p.size)
-    s.paste(seat, (0, p.height - seat.height))
-    s = np.array(s)
-    there = a[..., 3] > 0
-    same = (np.abs(a[..., :3].astype(int) - s[..., :3].astype(int)).max(2) < 26) & there & (s[..., 3] > 0)
-    lab, n = ndimage.label(there & ~same)
-    who = ndimage.binary_fill_holes(lab == 1 + int(np.argmax(ndimage.sum(there, lab, range(1, n + 1)))))
-    w = np.array(washed(p))
-    w[who] = a[who]
-    return Image.fromarray(w).crop(p.getbbox())
-
-
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     lens, at = lamps()
     room().save(OUT / "room.png")
     counter().save(OUT / "counter.png")
     lens.save(OUT / "lens.png")
-    her, him = guest(piece("her-s3").crop((7, 0, 41, 47)), piece("seat-cream")), guest(old_man(), piece("seat-navy"))
-    her.save(THINGS / "lounge-her.png"), him.save(THINGS / "lounge-him.png")
     info = {"width": W, "height": H, "wall": list(WALL), "wash": WASH, "lamps": at, "lens": [12, 8], "beams": 44,
             "stage": [BAND + 12, BAND + 244], "panes": list(PANES), "counter": [COUNTER, H - 40]}
     (OUT / "spinnaker.json").write_text(json.dumps(info, separators=(",", ":")) + "\n", encoding="utf8")
-    print(f"room {W} x {H}, {len(at)} lamps, the guests {her.size} and {him.size}")
+    print(f"room {W} x {H}, {len(at)} lamps")

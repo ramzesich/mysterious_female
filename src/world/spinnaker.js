@@ -3,7 +3,8 @@
 // just over the live sea and sky (the ship scene's `windowView`), which show through its panes; the bar's counter stands in front
 // of the barman. The bandstand's seven lamps are calm until she plays the piano ("Alive while she plays", the user): then their
 // beams come down on the stage, sweeping slowly, and at each note the colours move on one lamp and the beams flare
-// (`piano` in src/world/bow.js: `play`, `note`, `rest`).
+// (`piano` in src/world/bow.js: `play`, `note`, `rest`). And the two guests, each on a round of their own, their waits drawn anew each
+// time: the lady reads, turns a page, now and then looks up; the old man sips his coffee. They take no notice of the piano (the user).
 
 import { SPINNAKER as C } from '../config.js';
 import { mix, hex, inside } from './bliss.js';
@@ -47,7 +48,30 @@ export class Spinnaker {
         });
     }
 
+    // A guest's round: one frame after another, each for its time; `next` writes the next stretch of it.
+    guest(id, time, next) {
+        const p = this.scene.world.people.byId[id];
+        if (!p?.on) return;
+        const g = (this.guests ??= {})[id] ??= { plan: [], until: time };
+        if (time < g.until) return;
+        if (!g.plan.length) g.plan = next(p.meta, g);
+        const [frame, ms] = g.plan.shift();
+        g.until = time + ms;
+        p.sprite.anims.stop();
+        p.sprite.setFrame(frame);
+    }
+
     update(dt, time) {
+        const her = this.scene.player, R = Phaser.Math.Between;
+        if (her.x > this.left - 500 && her.x < this.left + this.L.width + 500 && Math.abs(her.y - this.def.y) < 200) {
+            this.guest('amb_lounge_her', time, (m, g) => {
+                g.left = (g.left ?? R(...C.pages)) - 1;
+                const look = g.left < 0;
+                if (look) g.left = R(...C.pages);
+                return [[m.stand, R(...C.read)], ...(look ? m.anims.look.map((f, i) => [f, C.lookHold[i] ?? C.lookMs]) : m.anims.page.map(f => [f, C.pageMs]))];
+            });
+            this.guest('amb_lounge_him', time, m => [[m.stand, R(...C.rest)], ...m.anims.sip.map((f, i) => [f, C.sipHold[i] ?? C.sipMs])]);
+        }
         const to = this.on ? 1 : 0;
         if (this.level === to && !to) return;
         const step = (dt > 1 ? dt : dt * 1000) / C.fadeMs;

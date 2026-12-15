@@ -697,6 +697,10 @@ export const BLISS = {
 export const SPINNAKER = {
     colours: [[255, 112, 84], [255, 200, 84], [120, 222, 120], [104, 172, 255], [196, 128, 244]],
     sweep: 1.5, swing: 22, beam: 0.24, note: 0.2, noteMs: 420, fadeMs: 350,
+    // The two guests (the user, "little loops of their own"): how long each is still between (ms, from, to), the lady's page and her look
+    // up (after so many pages), the frames she holds with her eyes up (ms), the old man's sip and how long the cup is at his mouth.
+    read: [1400, 4200], pageMs: 100, pages: [2, 3], lookMs: 110, lookHold: { 2: 650, 5: 420 },
+    rest: [3600, 8000], sipMs: 110, sipHold: { 6: 650 },
 };
 
 // The old couple twisting at Bliss (src/world/twist.js; the user, 2026-12-15): `up` rounds of their twist standing at `fps`, down

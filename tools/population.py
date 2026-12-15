@@ -801,6 +801,10 @@ PEOPLE = {
     "npc_pastrychef": dict(at=(12, 168.5), who="pastrychef", face=-1, idle="idle"),
     # (Behind his counter, a picture of the room's: src/world/spinnaker.js.)
     "amb_barman_sp": dict(at=(12, 55.7), who="barman_sp", face=-1, idle="shine", layer="back"),
+    # The Spinnaker's two guests on the seats in its picture (redrawn to her proportions, 2026-12-15, with loops of their own: she turns
+    # a page and looks up now and then, he sips his coffee); src/world/spinnaker.js sets their frames.
+    "amb_lounge_her": dict(at=(12, 44 + 43 / 48), who="spin_lady", face=1, dy=-1, hear="own"),
+    "amb_lounge_him": dict(at=(12, 44 + 184 / 48), who="spin_man", face=1, dy=-1, hear="own"),
     "amb_poolkid_a": dict(at=(12, 58.05), who="poolkid_a", face=1, idle="hop", layer="back"),
     # (In the kids' pool's bubble bath, not under the mushroom since 2026-12-05: the user, "inside the bubble bath ...
     # visible from his ring up", the water over him from his ring's middle down: `kidInBath` in src/world/bow.js.)
@@ -922,10 +926,7 @@ PROPS = {
     # guest on the second massage table and a client in the second salon chair; three toddlers at
     # Splash Academy's play kitchen.
     "prop_cake_table": (12, 167.75, "side-table", 0, {}),
-    # (Since 2026-12-15 on the room's own seats, each generated with theirs, tools/build_spinnaker.py: she in the cream
-    # armchair by the forward door, he on the navy sofa.)
-    "amb_lounge_her": (12, 44 + 43 / 48, "thing:lounge-her", -1, dict(back=True)),
-    "amb_lounge_him": (12, 44 + 172 / 48, "thing:lounge-him", -1, dict(back=True)),
+    # (The Spinnaker's two guests are people of their own since 2026-12-15: `amb_lounge_her`, `amb_lounge_him` in PEOPLE.)
     "prop_bench_12": (12, 37.0, "gallery-bench", 0, dict(back=True)),
     "amb_salon_client": (11, 59.95, "thing:salon-client", 0, dict(back=True)),
     # (Splash Academy's three toddlers at the play kitchen taken out, 2026-11-27, the user: its kids to be made again

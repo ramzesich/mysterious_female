@@ -2227,7 +2227,7 @@ def build_objects():
     # (tools/build_spinnaker.py, src/world/spinnaker.js; redecorated from the user's photos, 2026-12-15). Here only what she
     # uses: the piano (made again, 2026-12-05: its keys' end 8 px in front of where she stands to play it, `BOW["piano"]` in
     # tools/population.py) and, by it since 2026-12-15, the guitar with its amp, 2 px down (the user, 2026-11-21), where his
-    # guitar pick lies. (Its two guests: `amb_lounge_her` and `_him`.)
+    # guitar pick lies. (Its two guests: `amb_lounge_her` and `_him` in tools/population.py.)
     # (The piano 1 px down: the user, 2026-12-15.)
     put(12, 0, "grand-piano-bg", -1, x=exact_x(53.02) + 8 + width("grand-piano-bg") // 2)
     put(12, 0, "bandstand-bg", -2, x=2980)

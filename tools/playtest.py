@@ -11481,7 +11481,8 @@ def scenario_region9__glass(b):
 def scenario_region9__spinnaker(b):
     """The Spinnaker Lounge redecorated (the user, 2026-12-15): its room one picture over the live sea, the old furniture out of it;
     her four songs at the piano in the user's order, round and round, one strike a note; the bandstand's lamps and beams alive while
-    she plays, calm else; and every note of each song's tune really in its sound (sent key by key, more than half were lost)."""
+    she plays, calm else; and every note of each song's tune really in its sound (sent key by key, more than half were lost). The two
+    guests on its seats: the lady turns pages and looks up, the old man sips, each on a round of their own; nothing of hers disturbs them."""
     S = "window.__ship"
     L = f"{S}.world.spinnaker"
     b.open("?reset&play&at=spinnaker", start=None)
@@ -11497,6 +11498,27 @@ def scenario_region9__spinnaker(b):
     ok &= check(glass[0] > 8000 and glass[1] == 0, "its panes are open to the sea, and nothing else of it", glass)
     rest = js(b, f"{L}.state()")
     ok &= check(rest["level"] == 0, "the lamps calm", rest)
+    # The guests: where they sit, and their rounds (their waits are drawn anew: a wait for each clip, not a time).
+    who = {i: js(b, f"(p => ({{ x: p.x - {x0}, stand: p.meta.stand, anims: p.meta.anims }}))({S}.world.people.byId.{i})") for i in ("amb_lounge_her", "amb_lounge_him")}
+    ok &= check([who[i]["x"] for i in who] == [43, 184], "the lady on the cream armchair, the old man on the navy sofa", [who[i]["x"] for i in who])
+    frame = lambda i: js(b, f"(q => [q.frame.name, q.flipX])({S}.world.people.byId.{i}.sprite)")
+
+    def clips(seconds):
+        seen = {i: {"still": 0} for i in who}
+        end = now() + seconds
+        while now() < end:
+            wait(0.05)
+            for i, w in who.items():
+                f, flip = frame(i)
+                k = next((c for c, fr in w["anims"].items() if f in fr), "still" if f == w["stand"] else "?") + (" turned" if flip else "")
+                seen[i][k] = seen[i].get(k, 0) + 1
+        return seen
+    got = clips(30)
+    ok &= check(set(got["amb_lounge_her"]) == {"still", "page", "look"} and set(got["amb_lounge_him"]) == {"still", "sip"}, "she turns pages and looks up, he sips, and between they are still", got)
+    b.teleport(exact_x(48.6), D12)
+    b.tap("d")
+    got = clips(3)
+    ok &= check(all(not k.endswith(("turned", "?")) for q in got.values() for k in q), "her cry beside them does not disturb them", got)
     songs = b.eval("(async () => (await import('/src/sfx.js')).SPINNAKER_SONGS)()", settle=True)
     ok &= check([s["name"] for s in songs] == ["Jingle Bells", "Feliz Navidad", "Outlander", "Завтра"], "four songs, in the user's order", [s["name"] for s in songs])
     b.teleport(exact_x(53.02) - 5, D12)
@@ -11540,21 +11562,19 @@ def scenario_region9__spinnaker(b):
 def scenario_region9__pick(b):
     """His guitar pick (§4 2.1, thing 16; deck 12, the Spinnaker Lounge): not on the amp before the table scene; after it,
     on the amp on the bandstand, resting on its wide edge (the user's), and E takes it, a thing of his. The lounge as it is since
-    2026-12-15: the guitar and its amp by the piano, 2 px down, the piano 1 px down, its keys' end 8 px in front of where she plays,
-    the two guests on the room's own seats."""
+    2026-12-15: the guitar and its amp by the piano, 2 px down, the piano 1 px down, its keys' end 8 px in front of where she plays."""
     S = "window.__ship"
     item = f"{S}.world.things.find(t => t.id === 'keep_pick')"
     pieces = ("JSON.stringify((() => { const out = {}; const walk = l => { for (const o of l) { if (o.list) walk(o.list);"
-              " const f = o.frame?.name; if (typeof f === 'string' && /^(bandstand-lt|grand-piano-lt|lounge-her|lounge-him)$/.test(f)"
+              " const f = o.frame?.name; if (typeof f === 'string' && /^(bandstand-lt|grand-piano-lt)$/.test(f)"
               " && o.visible && Math.abs(o.y - %d) < 30) { const r = o.getBounds(); out[f] = [Math.round(r.x), Math.round(r.bottom)]; } } };"
               f" walk({S}.children.list); return out; }})())") % D12
     b.open("?reset&play&at=deck12")
     wait(0.4)
     ok = check(not b.eval(f"!!({item}?.pick?.visible)"), "before the table scene: no pick on the amp")
     got = json.loads(b.eval(pieces))
-    want = {"bandstand-lt": [2964, D12 + 2], "grand-piano-lt": [exact_x(53.02) + 8, D12 + 1], "lounge-her": [2618, D12 + 1],
-            "lounge-him": [2734, D12 + 1]}
-    ok &= check(all(got.get(k) == v for k, v in want.items()), "the guitar by the piano, the piano and the two guests where the user has them",
+    want = {"bandstand-lt": [2964, D12 + 2], "grand-piano-lt": [exact_x(53.02) + 8, D12 + 1]}
+    ok &= check(all(got.get(k) == v for k, v in want.items()), "the guitar by the piano and the piano where the user has them",
                 got)
     b.open("?reset&play&at=deck12&did=table")
     wait(0.4)
