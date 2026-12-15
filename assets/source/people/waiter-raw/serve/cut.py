@@ -66,6 +66,30 @@ def cut(im):
     return out
 
 
+# Where the plate's own leaves are, by frame (x0, y0, x1, y1): on his hand, and from 10 on the table.
+LEAVES = {6: (49, 44, 66, 48), 7: (48, 45, 63, 49), 8: (48, 45, 63, 49), 9: (49, 46, 66, 51), **{k: (49, 60, 66, 67) for k in range(10, 16)}}
+
+
+def ungreen(im, k):
+    """The set's green left at his edges in the cut (the user, 2026-12-15, plain to see on the Four Seasons' cherry wall): a pixel
+    of it outside the plate's leaves is taken out where it is at the edge, else it takes its neighbours' commonest colour."""
+    px, box, marks = im.load(), LEAVES.get(k), []
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a and g > r + 20 and g > b + 20 and not (box and box[0] <= x <= box[2] and box[1] <= y <= box[3]):
+                marks.append((x, y))
+    for x, y in marks:
+        round_ = [(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1) if (i or j) and (x + i, y + j) not in marks]
+        if any(not px[x + i, y + j][3] for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            new = (0, 0, 0, 0)
+        else:
+            near_ = [px[n] for n in round_ if px[n][3]]
+            new = max(near_, key=near_.count)
+        px[x, y] = new
+    return len(marks)
+
+
 if __name__ == "__main__":
     (HERE / "clip").mkdir(exist_ok=True)
     for k, (src, i) in enumerate(SEQ):
@@ -76,6 +100,10 @@ if __name__ == "__main__":
     last = Image.new("RGBA", (128, 96)); last.alpha_composite(Image.open(HERE / "plate.png"), (50, PLATE_Y))
     last.alpha_composite(Image.open(HERE / "waiter-tray.png"))
     last.save(HERE / "clip" / f"{len(SEQ) - 1:02d}.png")
+    for k in range(len(SEQ)):
+        f = Image.open(HERE / "clip" / f"{k:02d}.png").convert("RGBA")
+        if ungreen(f, k):
+            f.save(HERE / "clip" / f"{k:02d}.png")
     out = HERE.parents[4] / "assets" / "ship" / "waiter"
     out.mkdir(exist_ok=True)
     frames = [Image.open(HERE / "clip" / f"{k:02d}.png") for k in range(len(SEQ))]

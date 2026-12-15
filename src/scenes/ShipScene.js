@@ -739,7 +739,7 @@ export class ShipScene extends Phaser.Scene {
                         fontFamily: 'Verdana, sans-serif', fontSize: '7px', fontStyle: plaque ? 'bold' : 'normal',
                         color: plaque ? '#45293f' : '#8f846f', backgroundColor: plaque ? '#d9a43b' : '#f3ecdd',
                         padding: { x: 3, y: 2 }, resolution: 4,
-                    }).setOrigin(0.5).setDepth(DEPTH.decor);
+                    }).setOrigin(0.5).setDepth(DEPTH.decor + 0.01);      // (over a room's picture)
                     this.worldLayer.add(text);
                     break;
                 }
@@ -922,7 +922,6 @@ export class ShipScene extends Phaser.Scene {
                 case 'decor':
                     if (prop(o, 'kind') === 'windows') this.drawWindows(decorGfx, o);
                     if (prop(o, 'kind') === 'bridgewindows') this.drawBridgeWindows(decorGfx, o);
-                    if (prop(o, 'kind') === 'spinnakerwindows') this.drawSpinnakerWindows(decorGfx, o);
                     if (prop(o, 'kind') === 'chess') this.drawChess(decorGfx, o);
                     if (prop(o, 'kind') === 'court') this.drawCourt(decorGfx, o);
                     if (prop(o, 'kind') === 'pergola') this.drawPergola(decorGfx, o);
@@ -937,11 +936,8 @@ export class ShipScene extends Phaser.Scene {
                     if (prop(o, 'kind') === 'crewdeck') this.drawCrewDeck(o);
                     if (prop(o, 'kind') === 'shelldoor') this.drawShellDoor(decorGfx, o);
                     if (prop(o, 'kind') === 'portico') this.drawPortico(decorGfx, o, prop(o, 'text', ''));
-                    if (prop(o, 'kind') === 'dinewindows') this.drawDiningWindows(decorGfx, o, prop(o, 'xs', ''), prop(o, 'style', ''));
-                    if (prop(o, 'kind') === 'pillars') this.drawPillars(decorGfx, o, prop(o, 'xs', ''), prop(o, 'style', ''));
-                    if (prop(o, 'kind') === 'wavepanel') this.drawWavePanel(decorGfx, o);
+                    if (prop(o, 'kind') === 'dinewindows') this.drawDiningWindows(decorGfx, o, prop(o, 'xs', ''));
                     if (prop(o, 'kind') === 'downlights') this.drawDownlights(decorGfx, o);
-                    if (prop(o, 'kind') === 'resdesk') this.drawReservationsDesk(decorGfx, o, prop(o, 'text', ''));
                     if (prop(o, 'kind') === 'coffers') this.drawCoffers(decorGfx, o);
                     if (prop(o, 'kind') === 'lettering') this.drawLettering(o, prop(o, 'text', ''));
                     if (prop(o, 'kind') === 'stage') this.drawStage(decorGfx, o);
@@ -2012,82 +2008,20 @@ export class ShipScene extends Phaser.Scene {
         this.worldLayer.add(name);
     }
 
-    // Windows on the dining rooms' wall, the live sea in them, with beige drapes (La Cucina) or white
-    // sheer curtains (the Four Seasons, the Seven Seas). Drawn on the back wall: the sea view is
-    // what those rooms are about (the user, 2026-11-03).
-    drawDiningWindows(g, o, xs, style) {
+    // Windows on La Cucina's wall, the live sea in them, with beige drapes. Drawn on the back wall: the sea view is what the
+    // dining rooms are about (the user, 2026-11-03). (The Four Seasons and the Seven Seas: src/world/roompicture.js.)
+    drawDiningWindows(g, o, xs) {
         const y = o.y;
         for (const cx of String(xs).split(',').filter(Boolean).map(Number)) {
             const x = cx - 17, top = y - 100, w = 34, h = 50;
-            g.fillStyle(style === 'drapes' ? 0x46291f : 0xf4f4f4, 1).fillRect(x - 2, top - 2, w + 4, h + 4);
+            g.fillStyle(0x46291f, 1).fillRect(x - 2, top - 2, w + 4, h + 4);
             this.windowView.mask.fillRect(x, top, w, h);
             const f = this.glassGfx;                    // on the glass and in front of it
             f.fillStyle(0xffffff, 0.35).fillRect(x + 3, top + 4, 8, 2);
-            if (style === 'drapes') {
-                f.fillStyle(0xd9c7a5, 1).fillRect(x - 6, top - 4, 9, h + 18).fillRect(x + w - 3, top - 4, 9, h + 18);
-                f.fillStyle(0xbfa985, 1).fillRect(x - 3, top - 4, 1, h + 18).fillRect(x + w + 1, top - 4, 1, h + 18);
-                f.fillStyle(0xc9b48f, 1).fillRect(x - 8, top - 8, w + 16, 6);
-            } else {
-                f.fillStyle(0xffffff, 0.6).fillRect(x - 3, top - 4, 8, h + 10).fillRect(x + w - 5, top - 4, 8, h + 10);
-                f.fillStyle(0xffffff, 1).fillRect(x - 6, top - 6, w + 12, 3);
-            }
+            f.fillStyle(0xd9c7a5, 1).fillRect(x - 6, top - 4, 9, h + 18).fillRect(x + w - 3, top - 4, 9, h + 18);
+            f.fillStyle(0xbfa985, 1).fillRect(x - 3, top - 4, 1, h + 18).fillRect(x + w + 1, top - 4, 1, h + 18);
+            f.fillStyle(0xc9b48f, 1).fillRect(x - 8, top - 8, w + 16, 6);
         }
-    }
-
-    // Pillars floor to ceiling: burl wood with a brass ring (the Four Seasons, like the atrium's), or
-    // white columns (the Seven Seas).
-    drawPillars(g, o, xs, style) {
-        const y = o.y, top = y - this.deckPitch + 16;
-        for (const cx of String(xs).split(',').filter(Boolean).map(Number)) {
-            if (style === 'burl') {
-                g.fillStyle(0x9e4539, 1).fillRect(cx - 5, top, 10, y - top);
-                g.fillStyle(0xcd683d, 1).fillRect(cx - 3, top, 3, y - top);
-                g.fillStyle(0xd9a43b, 1).fillRect(cx - 7, y - 96, 14, 3);
-            } else {
-                // Marble, like La Cucina's portico: fluted, outlined, a capital and a base.
-                const edge = 0xb9b2a3;
-                g.fillStyle(edge, 1).fillRect(cx - 8, top, 16, y - top);
-                g.fillStyle(0xefebe2, 1).fillRect(cx - 7, top + 8, 14, y - top - 17);
-                g.fillStyle(0xd6d0c3, 1).fillRect(cx - 3, top + 10, 1, y - top - 21).fillRect(cx + 1, top + 10, 1, y - top - 21);
-                g.fillStyle(0xd6d0c3, 1).fillRect(cx + 4, top + 8, 3, y - top - 17);
-                g.fillStyle(0xefebe2, 1).fillRect(cx - 10, top, 20, 7).fillRect(cx - 10, y - 9, 20, 9);
-                g.fillStyle(edge, 1).fillRect(cx - 10, top + 7, 20, 1).fillRect(cx - 10, y - 10, 20, 1);
-            }
-        }
-    }
-
-    // The Seven Seas' backlit glass panel: blue waves behind a lattice, in a gilded frame.
-    drawWavePanel(g, o) {
-        const x0 = o.x, x1 = o.x + o.width, top = o.y - 112, bottom = o.y - 14;
-        g.fillStyle(0xc9b48f, 1).fillRect(x0 - 3, top - 3, x1 - x0 + 6, bottom - top + 6);
-        const bands = [0x8fd3ff, 0x6fbcef, 0x4d9be6, 0x4d83cf, 0x4d65b4, 0x484a77];
-        const bandH = (bottom - top) / bands.length;
-        bands.forEach((c, i) => g.fillStyle(c, 1).fillRect(x0, top + i * bandH, x1 - x0, bandH + 1));
-        for (let k = 0; k < 7; k++) {
-            const base = top + 8 + k * 14;
-            for (let x = x0; x < x1; x += 1) {
-                const wy = base + Math.round(4 * Math.sin((x - x0) / 11 + k * 1.3));
-                g.fillStyle(k < 3 ? 0xffffff : 0xcfeeff, 0.75).fillRect(x, wy, 1, 2);
-            }
-        }
-        g.fillStyle(0xe8eaec, 0.7);
-        for (let x = x0 + 26; x < x1 - 4; x += 27) g.fillRect(x, top, 2, bottom - top);
-        for (let y = top + 24; y < bottom - 4; y += 25) g.fillRect(x0, y, x1 - x0, 2);
-    }
-
-    // Deck 5's Restaurant Reservations desk (the user's photo): a curved grey counter, a black top,
-    // brass letters on the burl-wood wall over it.
-    drawReservationsDesk(g, o, text) {
-        const cx = o.x, y = o.y, w = 56, h = 34;
-        g.fillStyle(0x7f8a92, 1).fillRoundedRect(cx - w / 2, y - h, w, h, { tl: 10, tr: 10, bl: 0, br: 0 });
-        g.fillStyle(0x9babb2, 1).fillRoundedRect(cx - w / 2 + 3, y - h + 4, w - 10, h - 4, { tl: 8, tr: 4, bl: 0, br: 0 });
-        for (let x = cx - w / 2 + 8; x < cx + w / 2 - 6; x += 8) g.fillStyle(0x8a959d, 1).fillRect(x, y - h + 6, 1, h - 6);
-        g.fillStyle(0x2e222f, 1).fillRoundedRect(cx - w / 2 - 3, y - h - 4, w + 6, 5, 2);
-        g.fillStyle(0x625565, 1).fillRect(cx - w / 2, y - h - 4, w, 1);
-        const name = this.add.text(cx, y - 92, text, {
-            fontFamily: 'Georgia, serif', fontSize: '8px', fontStyle: 'bold', color: '#e6b85c', resolution: 4,
-        }).setOrigin(0.5).setDepth(DEPTH.decor + 0.01);
-        this.worldLayer.add(name);
     }
 
     // The Windjammer's coffered ceiling: mahogany beams, dark green panels between.
@@ -2331,57 +2265,6 @@ export class ShipScene extends Phaser.Scene {
                 g.fillRect(x + 2, ceiling + sag + 6, 4, 1);
             }
         }
-    }
-
-    // The Spinnaker Lounge's windows (the user's photos): tall panes in white frames looking out to
-    // sea, beige curtains gathered at both sides of each under a wood pelmet, a white sill, and a
-    // brass handrail along them on brackets.
-    drawSpinnakerWindows(g, o) {
-        const y = o.y, x0 = o.x, x1 = o.x + o.width;
-        const top = y - 118, sill = y - 46;
-        const n = Math.max(1, Math.round(o.width / 80));
-        const unit = o.width / n;
-        // The panes: one white-framed window per unit, the live sea and sky in it.
-        for (let i = 0; i < n; i++) {
-            const a = Math.round(x0 + i * unit), b = Math.round(x0 + (i + 1) * unit);
-            g.fillStyle(0xf4f4f4, 1).fillRect(a, top, b - a, sill - top);
-            const gx = a + 4, gw = b - a - 8, gy = top + 4, gh = sill - top - 6;
-            this.windowView.mask.fillRect(gx, gy, gw, gh);
-            this.glassGfx.fillStyle(0xffffff, 0.3).fillRect(gx + 4, gy + 3, 2, gh - 8);
-            this.glassGfx.fillStyle(0xe8eaec, 1).fillRect(Math.round((a + b) / 2) - 1, top, 2, sill - top);   // the mullion
-        }
-        g = this.glassGfx;                              // the rest hangs in front of the glass
-        // The sill, white. (A dark ledge under it was dropped: it made no sense, the user.)
-        g.fillStyle(0xf4f4f4, 1).fillRect(x0 - 4, sill - 2, o.width + 8, 3);
-        // A wood pelmet along the top; under it the curtains, gathered at each window's sides and
-        // tied back at sill height, their folds in darker beige.
-        g.fillStyle(0x9e6a3f, 1).fillRect(x0 - 6, top - 6, o.width + 12, 6);
-        g.fillStyle(0xc28d5a, 1).fillRect(x0 - 6, top - 6, o.width + 12, 1);
-        const tie = 0.62;
-        for (let i = 0; i <= n; i++) {
-            const mid = Math.round(x0 + i * unit);
-            for (let yy = top; yy < sill + 1; yy++) {
-                // Full where it hangs from the pelmet, drawn in to the tie-back, flaring out below.
-                const t = (yy - top) / (sill - top);
-                const w = t < tie ? 6 + 16 * Math.pow(1 - t / tie, 1.4) : 6 + 8 * Math.pow((t - tie) / (1 - tie), 0.8);
-                const a = Math.round(mid - w / 2), ww = Math.max(2, Math.round(w));
-                g.fillStyle(0xe6d6b8, 1).fillRect(a, yy, ww, 1);
-                // Its folds follow the gathering: darker lines at fixed fractions of its width, the
-                // edges shaded.
-                for (const f of [0.3, 0.62]) g.fillStyle(0xc8b38e, 1).fillRect(a + Math.round(ww * f), yy, 1, 1);
-                g.fillStyle(0xd2bf9a, 1).fillRect(a + ww - 1, yy, 1, 1);
-                g.fillStyle(0xf4ead8, 1).fillRect(a, yy, 1, 1);
-            }
-            // The tie-back: a cord round it.
-            const ty = Math.round(top + (sill - top) * tie);
-            g.fillStyle(0xab947a, 1).fillRect(mid - 4, ty - 1, 8, 2);
-            g.fillStyle(0xf9c22b, 1).fillRect(mid - 1, ty - 1, 2, 2);
-        }
-        // The brass handrail along the windows, on brackets.
-        const rail = sill + 12;
-        g.fillStyle(0xf9c22b, 1).fillRect(x0 - 4, rail, o.width + 8, 2);
-        g.fillStyle(0xcd683d, 1).fillRect(x0 - 4, rail + 2, o.width + 8, 1);
-        for (let x = x0 + 10; x < x1; x += 64) g.fillStyle(0xab947a, 1).fillRect(x, rail + 2, 2, 5);
     }
 
     // The giant chess set on deck 11 (the user's photo from deck 12): its board a mat on the deck, seen from the side,

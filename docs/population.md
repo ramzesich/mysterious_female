@@ -425,7 +425,8 @@ browsing the posters), `cp_5_trunk` (125.2 m), `amb_rc_boy` (129.3 m) and his ca
 `haz_wine_5` (148.2 m, two crates on a dolly, a solid), `amb_cucina_waiter` at his cheese trolley and `haz_flare_5`
 (157.6 m); La Cucina's barrel moved to 153.7 m; the start place `atrium-floor` at 82.7 m.
 
-**Shore excursions, reservations 110-150.** Decor; the man who stood at the desk (`amb_agent`) browses the posters
+**Shore excursions, reservations 110-150 (the Excursion Hall).** (Its back one picture since 2026-12-15, `tools/build_excursion.py`: Shore
+Excursions' counter at 128 to 133 m, Restaurant Reservations' at 140.3 m; nobody and nothing in play has moved.) Decor; the man who stood at the desk (`amb_agent`) browses the posters
 with the three others since 2026-11-29, and nobody stands at the desk. `book_6` (134 m): the book in the
 brochure stand's bottom row, the middle pocket, its foot behind the pocket's lip (the user, 2026-11-23; till then on a
 table at the Atrium Café, book 1's place).
@@ -435,7 +436,7 @@ table at the Atrium Café, book 1's place).
 **The pantry 167-169 (`room_pantry`).** A passage with shelves, crates; doors at both ends (green);
 a shortcut past the waiter; built as a short room. Drawn by hand.
 
-**The Four Seasons 168-194.**
+**The Four Seasons 168-194.** (Redecorated 2026-12-15, `tools/build_seasons.py`: cherry wood, a window and a chandelier at every table, grey velvet armchairs; everyone and everything on their old places.)
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
@@ -445,7 +446,7 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 | 180 | | The ice swan | A background piece (its E, her shiver, taken out: the user, 2026-12-05) | |
 | 190 | `tan_5_dessert` | The dessert cart | | |
 
-**The Seven Seas 202-255.** (Part 11, §7f, 2026-11-26: Bumbot's knocked-down trays, `haz_trays_5a` to `5c`, at 219.4, 226.8 and 236.4 m between the tables and palms, from the start until the lunch is delivered; no door behind them; a low hop with the lunch clears each.) 
+**The Seven Seas 202-255.** (Part 11, §7f, 2026-11-26: Bumbot's knocked-down trays, `haz_trays_5a` to `5c`, at 219.4, 226.8 and 236.4 m between the tables and palms, from the start until the lunch is delivered; no door behind them; a low hop with the lunch clears each.) (Redecorated 2026-12-15, `tools/build_sevenseas.py`: light panels, white columns, a window at each table, the lit glass of the waves at 230 m; everyone and everything on their old places, the small window over the counter gone.)
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
@@ -928,7 +929,7 @@ windscreen until the horn, drawn over her, one taking off aside from a jump at i
 landed (2026-11-23); a bench. `look_spinnaker` at 31.5 (the first metre from the windscreen): look-out 4, still half a
 second, the camera zooms out forward over the bow (-63.4 to 60.6 m, every deck closed; built 2026-11-23, `LOOKOUTS`).
 
-**The Spinnaker Lounge 44-57.5.** A bandstand corner between the cream armchair and the sofa (a guitar on its stand by a small amp, 47.6 to 48.3); **`keep_pick` at 47.94**, his guitar pick (16) on the amp, `pickup` after the table scene (`flag:table`); E; its close-up (the user, 2026-11-21; the piano 8 px forward, the two guests in their armchairs 2 px down). 48 `sec_piano` (`quirk(E)`: she steps to the keys of the grand piano at 53.02 m and plays standing, one strike a note; the piano and her clip made again 2026-12-05, `tools/build_piano_play.py`); 54 `tan_12_spinnaker`
+**The Spinnaker Lounge 44-57.5** (redecorated 2026-12-15, `tools/build_spinnaker.py`, `src/world/spinnaker.js`): a window lounge to 49.6 m, a bandstand under coloured glass to 55 m, the bar. `amb_lounge_her` in the cream armchair at 44.9 (reads, turns a page, looks up), `amb_lounge_him` on the navy sofa at 47.8 (sips his coffee): loops of their own, deaf to all she does. A guitar on its stand by a small amp, 51.75 to 52.4; **`keep_pick` at 51.83** (47.94 until 2026-12-15), his guitar pick (16) on the amp, `pickup` after the table scene (`flag:table`); E; its close-up. `sec_piano` (`quirk(E)`: she steps to the keys of the grand piano at 53.02 m and plays standing, one strike a note, the next of her four songs each time, `SPINNAKER_SONGS`; the stage's lamps alive with it; the piano and her clip made again 2026-12-05, `tools/build_piano_play.py`); 54 `tan_12_spinnaker`
 at the bar, `amb_barman_sp`; `amb_lounge` two in armchairs.
 
 **The kids' pool 57.5-67.** 60 `sec_slide` (E at its ladder: she climbs it, rides down its chute and off its foot into

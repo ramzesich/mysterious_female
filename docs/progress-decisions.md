@@ -9879,6 +9879,46 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   before this change. New: `region2.bliss`; the fog's case in
   `mishaps.stretches` is the couple's. `boot region2 region3 region9 mishaps loads throw dash golden highlight sound checkpoints pause eaters finale` and their cases (73 scenarios, 1,696 checks) pass, the rest not run. Approved in play. On `refine`, not merged.
 
+## The Spinnaker Lounge redecorated; her four songs at its piano (2026-12-15, the Refinement session)
+
+- **The user:** "let's do the visual overhaul of Spinnaker, in the similar way we did Bliss". From their two photos and two public ones, three flat roughs over the game's own picture (A windows from door to door, B a window lounge, a bandstand under
+  coloured glass, a bar in cherry wood, C cherry wood with upright windows): **B**. Settled one by one: the stage lamps come alive while she plays; nobody new in the room. The art approved washed **12%** (of their own colours, 12 and 20%).
+  `assets/source/spinnaker/` (README with the jobs, `roughs.py`); 76 generations.
+- **Built:** `tools/build_spinnaker.py` (the room's whole back one picture, its panes empty; the counter before the barman; the lamps' lenses; the two guests on the room's own seats), `src/world/spinnaker.js` (the picture just over the live sea, the lamps and
+  their beams), `SPINNAKER` in the config. The old windows, curtains, sofa, tables, bar and fans are out of the map; the carpet is teal hatched in cream. The guitar, its amp and his pick went from 47.9 to 51.8 m, by the piano.
+- **Her songs:** what she picked out till now was no tune ("What tune does she play now?"). The user's four, **the next one each time, round and round** ("play the songs in a loop, rather than randomly"), in their order: Jingle Bells, Feliz Navidad, the
+  Outlander theme (the old Skye Boat Song), Завтра by Surface Tension. The last is the lead guitar's line after the chorus (the user's idea), read out of their own recording: a guitar in octaves, each note measured in both; the recording itself is not in the
+  repository. 8 to 13.5 s each; she is held while she plays. `SPINNAKER_SONGS` in `src/sfx.js`, the tune and its chords.
+- **"I hardly recognized Jingle bells, and the other two I couldn't recognize at all":** the keys were sent one by one, and the sound engine takes the same effect twice within 0.03 s for one (`GAP`), so every melody note with a bass note under it was lost, 34 of 65.
+  A song is one effect now (`pianoSong`). My check had counted the notes asked for; `region9.spinnaker` reads the notes back out of the sound. "Great, all work well now".
+- **Corrections in play:** the first lamp's lens, half coloured (the window frame ran into it: the fifth lamp's lens and rim in its place); the piano 1 px down.
+- **For the Implementation session:** row 58 of `docs/plan-the-rest.md` (a couple at their dance lesson, the Spinnaker, 46 to 52 m) would dance before the new bandstand; left as it is in the plan.
+- **Checked:** the room from deck 11, the balcony, the kids' pool, through both doors, outside (O): nothing of it shows. `check_overlaps` lists the same two as before (decks 8 and 10). `boot region2 region3 region8 region9 finale throw golden highlight checkpoints
+  rooms keeps pause lang sound` and their cases (52 scenarios) pass, the rest not run. Approved in play. On `refine`, not merged.
+
+## The Spinnaker's two guests drawn again, with loops of their own (2026-12-15, the Refinement session)
+
+- **The user:** "let's regenerate these two. They should be proportionate, and have a little loops of their own". Measured: their heads were 11 px wide next to her 16, and they sat 4 to 8 px lower than the approved lady at Bliss. The same two people, from flat
+  roughs at her proportions on the room's own seats: the user chose 12F of three ladies and 12H of three men. 38 generations; the pictures and ids: `assets/source/people/spin_lady-raw/README.md`.
+- **Their loops:** the lady reads, turns a page, after two or three pages looks up and blinks; the old man sips his coffee. Their waits are drawn anew each time. **They take no notice of her piano** (the user, asked), nor of her cry or a tangerine (mine).
+- **Built:** people of their own (`spin_lady`, `spin_man`; `clean.py` cuts them off their seats, which are in the room's picture now), their rounds in `src/world/spinnaker.js`. The two old pictures are gone from the things. The poster is 8 px shorter, so that it ends over the lady's hair.
+- **His guitar pick** looked at on the amp in its new place ("Let me see how it looks like with the guitar pick"): approved.
+- **Checked:** new in `region9.spinnaker`: where they sit, their rounds, her cry beside them. `boot region2 region9 finale throw eaters golden highlight keeps rooms` and their cases (31 scenarios) pass, the rest not run. Approved in play. On `refine`, not merged.
+
+## The Four Seasons redecorated (2026-12-15, the Refinement session)
+
+- **The user**, after a look at every enclosed place of the ship for what needs an overhaul as Bliss and the Spinnaker had: in this order, the Four Seasons, the Seven Seas, the Excursion Hall (deck 5, 110 to 150 m), the stair and lift halls.
+- **The look:** three flat roughs from their photos (5A cherry wood and big windows; 5B the same with the middle open into the round dining room behind its etched glass; 5C light walls): 5B. Then, as it was being made: **"Let's drop the middle section here. It's
+  overloaded, and the fake depth that it gives is something we don't have in the game in other places"**: the wall runs straight through, a window at every table. No view into a far room is offered again. Between the windows columns and paintings in turn (5E, of
+  columns everywhere and these); three paintings, after the black and white one in their photo. The chairs are the photos' grey velvet armchairs (the user, asked).
+- **The wash:** "Give the 20% wash only to the walls (I mean, leave the tables, NPC's and other props as they were)". The sideboard and the service station at its two ends, "too washed out", at 12% (of 20, 12 and their own colours).
+- **Built:** `tools/build_seasons.py`, `src/world/roompicture.js` (made so that the next rooms can use it), `velvet-chair` and its near arm in the ship's atlas; the old windows, pillars and chandeliers out of the map, the deck's downlights end at La Cucina. Nothing
+  she meets has moved: the tables (the waiter's serve is made at two of them), the diners, the swan and its puddle, the trolley and its tangerine, the pantry's door. `?at=seasons` (from La Cucina's entrance a run meets the flambé). 85 generations, 36 of them the dropped middle's.
+- **The waiter's serve** had green of its set left at his edges, unseen on the cream wall: 68 px out, by rule (`ungreen` in `assets/source/people/waiter-raw/serve/cut.py`), the salad's leaves kept (the user's yes).
+- **Checked:** the serve and its clearing at both tables frame by frame; the room from decks 4 and 6, the promenade, outside, through both glass doors: nothing of it shows. New: `region1.seasons`. `check_overlaps` lists the same two as before (decks 8 and 10).
+  `boot region1 region2 mishaps loads throw golden highlight checkpoints rooms deliveries lang dash` and their cases (55 scenarios) pass, the rest not run. One of them, `mishaps.fitter` (deck 7's carpet fitter, not touched here), failed once and had its cause in the
+  test: it put her down where he stood, he eased her 24 px aside, and the bulge came up beside her; he is moved first now (66 rounds, none missed). Approved in play. On `refine`, not merged.
+
 ## 2026-12-15: the couple and the sun hat, the Great Outdoors' last table (the Implementation session, `fill-ship`)
 
 - **What (the user's, 11DE, 11DH):** the couple at 241 m drawn new from scratch in the terrace's own chairs, the taller umbrella behind their table, nothing on it. He sleeps; she sets her sun hat on his
@@ -9906,6 +9946,26 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **What (the user's):** deck 11's two sauna benches drawn again straight on (11DT), the massage's guest level on the first as before; Bumbusik 1 px lower as she sits down in the steam's gag (17).
 - **Tests:** `boot region9 mishaps highlight` and their cases pass, with a check for each; `check_overlaps` its two old lines; the rest not run.
 
+## The Seven Seas redecorated (2026-12-15, the Refinement session)
+
+- **The user's**, the second of the four rooms. Three flat roughs: 5K light panels, white columns and the lit wave glass, after their photo of the stair hall at its door; 5L the real dining room (a public gallery: red mahogany and gold swags, much as the Four
+  Seasons); 5M as 5K with the waves all along the top: **5K**, with the real room's gold swags, navy carpet with cream waves and lit case of menus.
+- **The wash:** 12% (5P, of their own colours, 12 and 20%), and then **"all the props in the Seven Seas"** the same: the tables, the chairs, the palms, the host's desk, the menu stand, the two diners. What she meets or uses keeps its own colours: the host, the trays, the
+  galley's counter with the bowl and the lunch (said to the user).
+- **"They look too pale"** (the two diners): I had washed them in the people's sheet, and the game washes whoever is seated as the props round them: 23% in all. The sheet's wash is out; measured in the game, 12%.
+- **Built:** `tools/build_sevenseas.py` (2336 x 128), `src/world/roompicture.js` as it was, a level of its own in `tools/wash_levels.py`, a carpet tile. Gone: the old windows, the wave panel and the pillars, with what drew them in the ship scene. The room's name plate
+  was behind the new picture: every such plate is drawn over a room's picture now. Nothing has moved; the small window over the counter is gone, so Bumbot has a plain wall behind him. `?at=seas5`. 45 generations.
+- **Checked:** near-catch 1 frame by frame on the new wall; the room from decks 4 and 6, the lobby and outside: nothing of it shows. New: `region1.sevenseas`. `boot region1 region2 region3 mishaps loads throw golden highlight checkpoints rooms deliveries lang dash finale` and their cases (69 scenarios) pass, the rest not run; `check_overlaps` its two old lines. Approved in play. On `refine`, not merged.
+
+## The Excursion Hall redecorated (2026-12-15, the Refinement session)
+
+- **The user's**, the third of the four rooms. Their photo of the reservations counter gave the burl wood and the padded counter; a public gallery (cruisedeckplans.com, r=6767) the real Shore Excursions desk: a ribbed counter before a dark slatted wall, two lit maps,
+  a lit sign. Three flat roughs: 5R burl wood all along, 5S the atrium's cream wall going on with burl only behind Reservations, 5T burl with windows on the sea: **"5S, with windows around restaurant reservations as on 5T"**.
+- **The wash:** of the new pieces' own colours, 12% and 20%: **"5X, but leave the props as they are now"**: 20%, which is the props' level on deck 5 already.
+- **Built:** `tools/build_excursion.py` (1920 x 128), mostly the atrium's own art, so the two places read as one; `src/world/roompicture.js` as it was. Shore Excursions' counter stands between the trunk's door and the brochure stand with book 6. Gone: the small world map, the
+  two little desks with screens, the desk drawn in code (`drawReservationsDesk`) with its burl tiles, the ceiling's lamps in this hall. Nothing in play has moved: the browsers and their posters, the boy and his car, the book, the flags, the door, the crates. A start, `?at=hall5`. 54 generations.
+- **Checked:** the hall from decks 4 and 6, the lobby, La Cucina and outside: nothing of it shows; walked from end to end with real keys. New: `region1.excursion`. `boot lang region1 region2 region3 mishaps loads throw golden highlight checkpoints rooms deliveries dash finale` and their cases (70 scenarios) pass, the rest not run; `check_overlaps` its two old lines. Approved in play. On `refine`, not merged.
+
 ## 2026-12-15: the lamp inside the spa, L8 (the Implementation session, `fill-ship`)
 
 - **What (11DV, the user's "Yes", then "We can swap it with the water cooler"):** `cp_spa`, the white crew door with its lamp at 72.2 m, forward of the cooler, clear of the spa's glass door as it stands open. Coming down from deck 12 her last
@@ -9925,3 +9985,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What (finding 2 of the user's play of deck 11; 11EB):** the two pairs under the bathrobes either side of the sauna made again, side on, 18 x 7 px (they were 5 x 5, "too tiny"). Nothing moved.
 - **Tests:** `boot region9` and their cases pass; `check_overlaps` its two old lines; the rest not run.
+
+## 2026-12-15: deck 11's lamp, reception and slippers merged with main's rooms (the Implementation session, on the user's word)
+
+- **What:** main (the Spinnaker, the Four Seasons, the Seven Seas, the Excursion Hall) into `fill-ship`, then `fill-ship` to main. The ship's atlas and the maps built again; compared with both sides entry by entry: every change of each, nothing else.
+- **Tests:** `boot lang region1 region9 mishaps loads throw golden highlight checkpoints rooms finale` and their cases (63 scenarios) and `sound` pass; `check_overlaps` its two old lines; the rest not run.

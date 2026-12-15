@@ -390,9 +390,10 @@ ITEMS = {
     # His handheld (15), on the left seat cushion of Champs' new sofa (deck 12, in the aft high table's place): only
     # after the table scene. Its close-up a pro redraw of his model's photo; its world picture the user's own pixels.
     "keep_handheld": (12, 97.9167, "keep:him:handheld", "flag:table", 18, "thing:handheld"),
-    # His guitar pick (16; his own, red, from the user's photo), on the amp of the Spinnaker's new bandstand corner,
+    # His guitar pick (16; his own, red, from the user's photo), on the amp on the Spinnaker's bandstand (by the piano since
+    # 2026-12-15, 47.94 m before),
     # resting on its wide edge, point up (the user's): only after the table scene.
-    "keep_pick": (12, 47.9375, "keep:him:pick", "flag:table", 16, "thing:guitar-pick"),
+    "keep_pick": (12, 51.8333, "keep:him:pick", "flag:table", 16, "thing:guitar-pick"),
 }
 
 # How many things to find there are of each kind, for the HUD (§4.1).
@@ -577,13 +578,13 @@ PEOPLE = {
                            cover=[("cucina-table", 164.1, 0)]),
     # (The waiter's two diners, tables 2 and 4 of the Seven Seas' forward part, sat as the two above: the user, 2026-11-28.)
     "amb_7s_green": dict(at=(5, 175.4 - 16 / 48), who="seas_green", face=1, layer="back",
-                         cover=[("seas-table-flowers-w20", 175.4, 0)]),
+                         cover=[("velvet-chair-arm", 175.4 - 19 / 48, 0), ("seas-table-flowers-w20", 175.4, 0)]),
     "amb_7s_burgundy": dict(at=(5, 184.2 + 17 / 48), who="seas_burgundy", face=-1, layer="back",
-                            cover=[("seas-table-flowers-w20", 184.2, 0)]),
+                            cover=[("velvet-chair-arm", 184.2 + 19 / 48, 0, True), ("seas-table-flowers-w20", 184.2, 0)]),
     "amb_7s_her": dict(at=(5, 213.0 - 16 / 48), who="seas_navy", face=1, layer="back",
-                       cover=[("seas-table-dinner-w20", 213.0, 0)]),
+                       cover=[("seas-table-dinner-lt", 213.0, 0)]),
     "amb_7s_him": dict(at=(5, 221.8 + 17 / 48), who="seas_white", face=-1, layer="back",
-                      cover=[("seas-table-dinner-w20", 221.8, 0)]),
+                      cover=[("seas-table-dinner-lt", 221.8, 0)]),
     # Region 2, deck 6: the cabins, the Internet Cafe, the atrium walk, Bliss, the shops, the Windjammer.
     # (Twice her bed-making, then she stretches her back, in a loop: `cycle`, the user, 2026-11-20.)
     "amb_maid": dict(at=("maid6", 150), who="maid", face=1, idle="make", cycle=[("make", 2), ("stretch", 1)]),
@@ -801,8 +802,12 @@ PEOPLE = {
     "amb_cer_bride": dict(at=("chapel", 218), who="wed_bride", face=-1, idle="idle", after="flag:wedding"),
     "amb_cer_d": dict(at=("chapel", 254), who="wed_guest_d", face=-1, after="flag:wedding", until="flag:catch&!flag:home"),
     "npc_pastrychef": dict(at=(12, 168.5), who="pastrychef", face=-1, idle="idle"),
-    "amb_barman_sp": dict(at=(12, 55.7), who="barman_sp", face=-1, idle="shine", layer="back",
-                          cover=[("bar-counter-bg", 55.7, 0), ("bar-stool-bg", 55.2, 0), ("bar-stool-bg", 56.2, 0)]),
+    # (Behind his counter, a picture of the room's: src/world/spinnaker.js.)
+    "amb_barman_sp": dict(at=(12, 55.7), who="barman_sp", face=-1, idle="shine", layer="back"),
+    # The Spinnaker's two guests on the seats in its picture (redrawn to her proportions, 2026-12-15, with loops of their own: she turns
+    # a page and looks up now and then, he sips his coffee); src/world/spinnaker.js sets their frames.
+    "amb_lounge_her": dict(at=(12, 44 + 43 / 48), who="spin_lady", face=1, dy=-1, hear="own"),
+    "amb_lounge_him": dict(at=(12, 44 + 184 / 48), who="spin_man", face=1, dy=-1, hear="own"),
     "amb_poolkid_a": dict(at=(12, 58.05), who="poolkid_a", face=1, idle="hop", layer="back"),
     # (In the kids' pool's bubble bath, not under the mushroom since 2026-12-05: the user, "inside the bubble bath ...
     # visible from his ring up", the water over him from his ring's middle down: `kidInBath` in src/world/bow.js.)
@@ -924,9 +929,7 @@ PROPS = {
     # guest on the second massage table and a client in the second salon chair; three toddlers at
     # Splash Academy's play kitchen.
     "prop_cake_table": (12, 167.75, "side-table", 0, {}),
-    # (Both 2 px down, hers 5 px forward too: the user, 2026-11-21, with the bandstand corner.)
-    "amb_lounge_her": (12, 46.3333, "thing:lounge-her", -2, dict(back=True)),
-    "amb_lounge_him": (12, 52.1, "thing:lounge-him", -2, dict(back=True)),
+    # (The Spinnaker's two guests are people of their own since 2026-12-15: `amb_lounge_her`, `amb_lounge_him` in PEOPLE.)
     "prop_bench_12": (12, 37.0, "gallery-bench", 0, dict(back=True)),
     # (Splash Academy's three toddlers at the play kitchen taken out, 2026-11-27, the user: its kids to be made again
     # with the room's obstacle.)

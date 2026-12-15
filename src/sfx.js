@@ -335,6 +335,31 @@ export const PIANO_TUNES = [
     { chords: [[52, [55, 59, 62]], [45, [55, 61, 64]]], tune: [[71, 1.5], [72, 0.5], [74, 2], [73, 1], [76, 1], [74, 2]] },
     { chords: [[50, [53, 57, 60]], [43, [53, 59, 62]]], tune: [[77, 1], [76, 1], [74, 1], [72, 1], [71, 2], [72, 2]] },
 ];
+// What she plays at the Spinnaker's piano, each time the next of these, round and round (the user, 2026-12-15; `piano()` in src/world/bow.js):
+// `beat` s, the right hand's [MIDI note, beats], the left hand's chords [the beat it starts on, its bass note, [the chord], how
+// many beats, the chord every so many]. The Outlander theme is the old Scottish Skye Boat Song; Feliz Navidad is Jose Feliciano's
+// (its chorus once, its rhythm read off a score of it); Завтра is Surface Tension's, the lead guitar's line after the chorus, read out of
+// the user's recording (its notes, its chords; a tenth quicker).
+export const SPINNAKER_SONGS = [
+    { name: 'Jingle Bells', beat: 0.27,
+      tune: [[76, 1], [76, 1], [76, 2], [76, 1], [76, 1], [76, 2], [76, 1], [79, 1], [72, 1.5], [74, 0.5], [76, 4],
+             [77, 1], [77, 1], [77, 1.5], [77, 0.5], [77, 1], [76, 1], [76, 1], [76, 0.5], [76, 0.5], [79, 1], [79, 1], [77, 1], [74, 1], [72, 4]],
+      left: [[0, 48, [55, 60, 64], 4, 2], [4, 48, [55, 60, 64], 4, 2], [8, 48, [55, 60, 64], 4, 2], [12, 48, [55, 60, 64], 4, 2],
+             [16, 53, [57, 60, 65], 4, 2], [20, 48, [55, 60, 64], 4, 2], [24, 43, [55, 59, 65], 4, 2], [28, 48, [55, 60, 64], 4, 2]] },
+    { name: 'Feliz Navidad', beat: 0.37,
+      tune: [[67, 0.5], [72, 1], [71, 0.5], [72, 0.5], [69, 5.5], [69, 0.5], [74, 1], [72, 0.5], [69, 0.5], [67, 5.5], [67, 0.5], [72, 1], [71, 0.5], [72, 0.5], [69, 1.5], [65, 0.5], [69, 1], [69, 1], [67, 0.5], [67, 0.5], [69, 0.5], [67, 0.5], [65, 1], [65, 1], [64, 3]],
+      left: [[2.5, 53, [57, 60, 65], 4, 1], [6.5, 43, [55, 59, 62], 4, 1], [10.5, 48, [55, 60, 64], 4, 1], [14.5, 48, [55, 60, 64], 4, 1],
+             [18.5, 53, [57, 60, 65], 4, 1], [22.5, 43, [55, 59, 62], 4, 1], [26.5, 48, [55, 60, 64], 3, 1]] },
+    { name: 'Outlander', beat: 0.19,
+      tune: [[69, 3], [71, 1], [69, 2], [74, 4], [74, 2], [76, 3], [78, 1], [76, 2], [81, 6], [78, 3], [76, 1], [78, 2], [71, 4], [73, 2], [74, 6]],
+      left: [[0, 50, [57, 62, 66], 6, 3], [6, 50, [57, 62, 66], 6, 3], [12, 45, [57, 61, 64], 6, 3], [18, 45, [57, 61, 64], 6, 3],
+             [24, 50, [57, 62, 66], 6, 3], [30, 43, [55, 59, 62], 4, 2], [34, 45, [57, 61, 64], 2, 2], [36, 50, [57, 62, 66], 6, 3]] },
+    { name: 'Завтра', beat: 0.6,
+      tune: [[72, 1.5], [74, 0.75], [76, 0.75], [77, 1], [72, 1.75], [69, 0.25], [79, 0.75], [77, 0.75], [76, 0.5], [71, 2], [79, 0.75], [77, 0.75], [76, 0.5],
+             [69, 2], [79, 0.75], [77, 0.75], [76, 0.5], [69, 2], [71, 2], [72, 2.5]],
+      left: [[0, 53, [57, 60, 65], 4, 1], [4, 48, [55, 60, 64], 4, 1], [8, 43, [55, 59, 62], 4, 1], [12, 45, [57, 60, 64], 4, 1],
+             [16, 53, [57, 60, 65], 4, 1], [20, 48, [55, 60, 64], 2.5, 1]] },
+];
 // A piano's string struck: the note, its octave and twelfth dying sooner, a soft felt knock, the top rolled off.
 function pianoNote(m, dur, vol, t = 0) {
     const f = hz(m);
@@ -779,7 +804,21 @@ const people = {
         for (const m of [45, 57, 60, 64, 69]) tone(hz(m), 0.6, { type: 'sawtooth', vol: V * (m < 50 ? 0.05 : 0.018), lp: 2400, attack: 0.006, release: 0.4, t: end - 0.02 });
         noise(0.7, { hp: 5000, vol: V * 0.05, t: end - 0.02, release: 0.5 });
     },
-    // The piano in the atrium: note `n` of the tune she picks out.
+    // One of her songs at the Spinnaker's piano (n: which of SPINNAKER_SONGS), whole and in one go: the keys sent one by one, two in
+    // the same moment were one (`GAP`), and the tune lost a note under every bass note (2026-12-15).
+    pianoSong: (n = 0) => {
+        const S = SPINNAKER_SONGS[n % SPINNAKER_SONGS.length], B = S.beat;
+        let at = 0;
+        for (const [m, beats] of S.tune) {
+            pianoNote(m, Math.min(2.2, Math.max(0.45, beats * B * 1.3)), 0.1, at * B);
+            at += beats;
+        }
+        for (const [from, bass, chord, beats, every] of S.left) {
+            pianoNote(bass, Math.min(1.8, beats * B), 0.042, from * B);
+            for (let b = every; b < beats; b += every) chord.forEach((m, k) => pianoNote(m, Math.min(0.9, every * B), 0.014, (from + b) * B + k * 0.008));
+        }
+    },
+    // A key struck by a tangerine coming down on them: note `n` of a made-up run.
     piano: (n = 0) => {
         const f = hz([64, 67, 72, 71, 67, 69, 65, 67, 64, 62, 60, 64, 67, 72, 74, 72][n % 16]);
         tone(f, 0.9, { type: 'triangle', vol: 0.1, attack: 0.005 });
@@ -1111,7 +1150,7 @@ export const sfx = {
         land: [['carpet'], ['deck'], ['metal'], ['duct']],
         step: [['carpet'], ['deck'], ['metal'], ['duct'], ['stair'], ['crawl']],
         horn: [[3], [0.5]],
-        piano: [[0], [1], [2], [3]],
+        piano: [[0], [1], [2], [3]], pianoSong: [[0], [1], [2], [3]],
         hum: [[0], [1], [2]],
         washie: [[0, 'alone'], [0, 'duet'], [0, 'loud'], [0, 'head']],
     },

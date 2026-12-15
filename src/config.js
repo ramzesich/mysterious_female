@@ -691,6 +691,18 @@ export const BLISS = {
     nodMs: 90, sipMs: 120, sipHold: [8, 9], sipHoldMs: 320,
 };
 
+// The Spinnaker's bandstand lights while she plays its piano (src/world/spinnaker.js; the user, 2026-12-15): the lamps' colours in
+// turn (the coloured glass's over them), moving on one lamp a note; their beams' sweep (rad/s), its width (px at the floor), their
+// strength, and how much more a beam has at a note, dying away in `noteMs`; the show's fade.
+export const SPINNAKER = {
+    colours: [[255, 112, 84], [255, 200, 84], [120, 222, 120], [104, 172, 255], [196, 128, 244]],
+    sweep: 1.5, swing: 22, beam: 0.24, note: 0.2, noteMs: 420, fadeMs: 350,
+    // The two guests (the user, "little loops of their own"): how long each is still between (ms, from, to), the lady's page and her look
+    // up (after so many pages), the frames she holds with her eyes up (ms), the old man's sip and how long the cup is at his mouth.
+    read: [1400, 4200], pageMs: 100, pages: [2, 3], lookMs: 110, lookHold: { 2: 650, 5: 420 },
+    rest: [3600, 8000], sipMs: 110, sipHold: { 6: 650 },
+};
+
 // The old couple twisting at Bliss (src/world/twist.js; the user, 2026-12-15): `up` rounds of their twist standing at `fps`, down
 // and up at `downMs` a frame, `low` rounds low at `lowFps`; how high they are drawn in each frame of the way down and low (px;
 // standing, too tall: 99); `reach` either side of their middle on the floor, `heads` in the air (their heads, less 4 px: 29 px of take-offs, as over the others), `forgive` px of their hair; a

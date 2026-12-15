@@ -66,6 +66,15 @@ export class BootScene extends Phaser.Scene {
         // (Bliss's room, its stage's lamps' lenses and its disco ball, tools/build_bliss.py: the user's, 2026-12-15.)
         for (const k of ['room', 'lens', 'ball']) this.load.image(`bliss-${k}`, `assets/ship/bliss/${k}.png`);
         this.load.json('bliss', 'assets/ship/bliss/bliss.json');
+        // (The rooms whose back is one still picture, src/world/roompicture.js: the Excursion Hall's, tools/build_excursion.py, the
+        // Four Seasons', tools/build_seasons.py, and the Seven Seas', tools/build_sevenseas.py.)
+        for (const id of ['excursion', 'seasons', 'sevenseas']) {
+            this.load.image(`${id}-room`, `assets/ship/${id}/room.png`);
+            this.load.json(id, `assets/ship/${id}/${id}.json`);
+        }
+        // (The Spinnaker Lounge's room, its counter and its stage's lamps' lenses, tools/build_spinnaker.py: the user's, 2026-12-15.)
+        for (const k of ['room', 'counter', 'lens']) this.load.image(`spinnaker-${k}`, `assets/ship/spinnaker/${k}.png`);
+        this.load.json('spinnaker', 'assets/ship/spinnaker/spinnaker.json');
         this.load.image('rescue-boat', 'assets/ship/rescue-boat.png');
         this.load.image('crate-galley', 'assets/ship/crate-galley.png');
         // (The Photo Gallery's cat photo, whole framed photos a frame: tools/build_cat_photo.py.)

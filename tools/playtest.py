@@ -2936,6 +2936,101 @@ def js(b, text):
     return b.eval(text)
 
 
+def scenario_region1__seasons(b):
+    """The Four Seasons redecorated (the user, 2026-12-15): its back one picture over the live sea, a window at every table; the
+    tables on their old places with the grey velvet armchairs; the two cabinets at 12%; each diner between their armchair and
+    its near arm, their table over both; the waiter's serve with none of its set's green left but the salad's."""
+    S = "window.__ship"
+    b.open("?reset&play&at=seasons", start=None)
+    wait(0.5)
+    x0 = exact_x(168)
+    ok = check(js(b, f"(k => k && [k.x, k.y, k.width, k.height])({S}.worldLayer.list.find(o => o.texture?.key === 'seasons-room'))") == [x0, D5 - 128, 1248, 128], "the room is one picture")
+    glass = js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('seasons-room').getSourceImage(); c.width = i.width; c.height = i.height;"
+                  " const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data, P = window.__ship.cache.json.get('seasons').panes;"
+                  " const n = P.map(() => 0); let out = 0; for (let y = 0; y < i.height; y++) for (let x = 0; x < i.width; x++) if (!d[(y * i.width + x) * 4 + 3]) {"
+                  " const k = P.findIndex(([a, t, w, h]) => x >= a && x < a + w && y >= t && y < t + h); k < 0 ? out++ : n[k]++; } return [n, out]; })()")
+    ok &= check(len(glass[0]) == 5 and min(glass[0]) > 5000 and glass[1] == 0, "its five windows are open to the sea, and nothing else of it", glass)
+    put = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && Math.abs(o.depth - {S}.DEPTH.decor - 0.1) < 0.001 && o.x > {x0} && o.x < {x0 + 1248} && Math.abs(o.y - {D5}) < 4).map(o => [o.frame.name, Math.round(o.x - {x0}), o.flipX])")
+    tables = sorted(x for f, x, _ in put if f.startswith("seas-table"))
+    ok &= check(tables == [144, 355, 566, 778, 989], "the five tables on their old places", tables)
+    chairs = sorted((x, flip) for f, x, flip in put if f == "velvet-chair")
+    ok &= check(len(chairs) == 10 and all(flip == bool(i % 2) for i, (_, flip) in enumerate(chairs)), "a velvet armchair at each side of them, facing it", chairs)
+    ok &= check({f for f, _, _ in put if f.startswith(("sideboard", "service-station"))} == {"sideboard-lt", "service-station-lt"}, "the two cabinets at 12%", put)
+    for who in ("amb_7s_green", "amb_7s_burgundy"):
+        layers = js(b, f"(p => [p.sprite.depth, p.coverPics.map(c => [c.frame.name, c.depth])])({S}.world.people.byId.{who})")
+        ok &= check([c[0] for c in layers[1]] == ["velvet-chair-arm", "seas-table-flowers-w20"] and all(c[1] > layers[0] for c in layers[1]), f"{who}: the chair's near arm, then the table, in front", layers)
+    green = js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('waiter-serve').getSourceImage(); c.width = i.width; c.height = i.height;"
+                  " const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data; let n = 0;"
+                  " for (let k = 0; k < d.length; k += 4) { const x = (k / 4) % i.width % 128, y = Math.floor(k / 4 / i.width) % 96;"
+                  " if (d[k + 3] && d[k + 1] > d[k] + 20 && d[k + 1] > d[k + 2] + 20 && !(x >= 48 && x <= 66 && y >= 44 && y <= 67)) n++; } return n; })()")
+    ok &= check(green == 0, "no green of its set left on the waiter", green)
+    b.shot("region1-seasons")
+    return ok
+
+
+def scenario_region1__sevenseas(b):
+    """The Seven Seas redecorated (the user, 2026-12-15): its back one picture over the live sea, a window at each of the six
+    tables; every prop of the room at 12%, its two seated diners too and no more (they were washed twice at first, "too
+    pale"); the host, in her way, in his own colours; the room's name over its wall."""
+    S = "window.__ship"
+    b.open("?reset&play&at=seas5", start=None)
+    wait(0.5)
+    x0 = exact_x(202)
+    ok = check(js(b, f"(k => k && [k.x, k.y, k.width, k.height])({S}.worldLayer.list.find(o => o.texture?.key === 'sevenseas-room'))") == [x0, D5 - 128, 2336, 128], "the room is one picture")
+    glass = js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('sevenseas-room').getSourceImage(); c.width = i.width; c.height = i.height;"
+                  " const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data, P = window.__ship.cache.json.get('sevenseas').panes;"
+                  " const n = P.map(() => 0); let out = 0; for (let y = 0; y < i.height; y++) for (let x = 0; x < i.width; x++) if (!d[(y * i.width + x) * 4 + 3]) {"
+                  " const k = P.findIndex(([a, t, w, h]) => x >= a && x < a + w && y >= t && y < t + h); k < 0 ? out++ : n[k]++; } return [n, out]; })()")
+    ok &= check(len(glass[0]) == 6 and min(glass[0]) > 3800 and glass[1] == 0, "its six windows are open to the sea, and nothing else of it", glass)
+    put = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && Math.abs(o.depth - {S}.DEPTH.decor - 0.1) < 0.001 && o.x > {x0} && o.x < {x0 + 2336} && Math.abs(o.y - {D5}) < 4).map(o => [o.frame.name, Math.round(o.x - {x0})])")
+    tables = sorted(x for f, x in put if f.startswith("seas-table"))
+    ok &= check(len(tables) == 6 and all(abs(t - w) <= 1 for t, w in zip(tables, (318, 528, 740, 950, 1739, 1949))), "the six tables on their old places, a window behind each", tables)
+    ok &= check(len(put) >= 22 and all(f.endswith("-lt") for f, _ in put), "every prop at 12%", put)
+    people = js(b, f"(() => {{ const H = {S}.highlight, P = {S}.world.people.byId; return ['amb_7s_her', 'amb_7s_him'].map(k => H.figureLevel(P[k]).k); }})()")
+    raw = js(b, "(() => ['seas_navy', 'seas_white'].map(w => { const s = window.__ship, p = s.world.people.byId[w === 'seas_navy' ? 'amb_7s_her' : 'amb_7s_him'].sprite, f = p.frame, c = document.createElement('canvas'); c.width = f.cutWidth; c.height = f.cutHeight;"
+                " const g = c.getContext('2d'); g.drawImage(f.source.image, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0;"
+                " for (let i = 0; i < d.length; i += 4) if (d[i + 3] && d[i] === 46 && d[i + 1] === 34 && d[i + 2] === 47) n++; return n; }))()")
+    ok &= check(all(abs(k - 0.12) < 0.001 for k in people) and min(raw) > 20, "the two diners at 12%, once: the sheet's own colours under it", (people, raw))
+    name = js(b, f"(o => o && o.depth)({S}.worldLayer.list.find(o => o.text === 'Seven Seas'))")
+    back = js(b, f"{S}.worldLayer.list.find(o => o.texture?.key === 'sevenseas-room').depth")
+    ok &= check(name and name > back, "the room's name over its wall", (name, back))
+    b.shot("region1-sevenseas")
+    return ok
+
+
+def scenario_region1__excursion(b):
+    """The Excursion Hall redecorated (the user, 2026-12-15): its back one picture over the live sea, three windows either side of
+    Restaurant Reservations; the four posters each in the middle of their gilded frame; the flags, hers among them, on the
+    padded counter's top; the small props at deck 5's 20%; the lit sign; what stood there before gone."""
+    S = "window.__ship"
+    b.open("?reset&play&at=hall5", start=None)
+    wait(0.5)
+    x0 = exact_x(110)
+    ok = check(js(b, f"(k => k && [k.x, k.y, k.width, k.height])({S}.worldLayer.list.find(o => o.texture?.key === 'excursion-room'))") == [x0, D5 - 128, 1920, 128], "the hall is one picture")
+    js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('excursion-room').getSourceImage(); c.width = i.width; c.height = i.height;"
+          " const g = c.getContext('2d'); g.drawImage(i, 0, 0); window.__hall = g.getImageData(0, 0, i.width, i.height); return 1; })()")
+    glass = js(b, "(() => { const { data: d, width: W, height: H } = window.__hall, P = window.__ship.cache.json.get('excursion').panes;"
+                  " const n = P.map(() => 0); let out = 0; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!d[(y * W + x) * 4 + 3]) {"
+                  " const k = P.findIndex(([a, t, w, h]) => x >= a && x < a + w && y >= t && y < t + h); k < 0 ? out++ : n[k]++; } return [n, out, P]; })()")
+    ok &= check(len(glass[0]) == 9 and all(n == w * h for n, (_, _, w, h) in zip(glass[0], glass[2])) and glass[1] == 0, "its windows' nine panes are open to the sea, and nothing else of it", glass[:2])
+    # A frame's bare mount round each poster: as wide on its left as on its right, within a px.
+    posters = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && /^poster-/.test(o.frame.name) && o.x > {x0} && o.x < {x0 + 1920}).map(o => {{ const q = o.getBounds(); return [o.frame.name, q.x - {x0}, q.right - {x0}, q.bottom - {D5 - 128}]; }})")
+    mount = js(b, "(P => P.map(([n, a, z, y]) => { const { data: d, width: W } = window.__hall, at = (x, r) => d.slice((r * W + x) * 4, (r * W + x) * 4 + 3), r = Math.round(y) - 10, A = Math.round(a), Z = Math.round(z);"
+                  " const pale = x => { const c = at(x, r); return c[0] > 225 && c[2] > 195; }; let l = 0, k = 0; while (pale(A - 1 - l)) l++; while (pale(Z + k)) k++; return [n, l, k]; }))(" + json.dumps(posters) + ")")
+    ok &= check(len(mount) == 4 and all(n.endswith("-w20") and 1 <= l <= 4 and abs(l - k) <= 1 for n, l, k in mount), "the four posters each in the middle of their frame", mount)
+    flags = js(b, f"{S}.worldLayer.list.filter(o => /^flag-/.test(o.frame?.name || '') && o.x > {x0} && o.x < {x0 + 1920}).map(o => {{ const {{ data: d, width: W }} = window.__hall, x = Math.round(o.x - {x0}), y = Math.round(o.y - {D5 - 128}),"
+                  " row = r => { const i = (r * W + x) * 4; return d[i] + d[i + 1] + d[i + 2]; }; return [o.frame.name, y, row(y - 2) < 260, row(y - 6) > 200]; })")
+    ok &= check(len(flags) == 5 and any(f[0] == "flag-ua" for f in flags) and all(f[2] and f[3] for f in flags), "the five flags stand on the padded counter's dark top, hers among them", flags)
+    put = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && Math.abs(o.depth - {S}.DEPTH.decor - 0.1) < 0.001 && o.x > {x0} && o.x < {x0 + 1920} && o.y > {D5 - 120} && o.y < {D5 + 4}).map(o => o.frame.name)")
+    ok &= check(len(put) >= 9 and all(f.endswith("-w20") for f in put) and not [f for f in put if f.startswith(("desk-screen", "world-map"))], "the small props at 20%, the old desks and the map gone", put)
+    sign = js(b, f"(o => o && [Math.round(o.x - {x0}), o.depth > {S}.worldLayer.list.find(k => k.texture?.key === 'excursion-room').depth])({S}.worldLayer.list.find(o => o.signText === 'SHORE EXCURSIONS'))")
+    ok &= check(sign == [992, True], "the lit sign over Shore Excursions' counter", sign)
+    b.teleport(exact_x(142.2), D5)
+    wait(1)
+    b.shot("region1-excursion")
+    return ok
+
+
 def scenario_region1__pass(b):
     """Near-catch 1 at the Seven Seas' pass, as remade (docs/near-catch-1-remake-log.md): the counter and what stands
     on it, the cry and the dash at once, his way along the counter into the bowl, the bowl's fall and its three
@@ -4224,6 +4319,9 @@ def scenario_mishaps__fitter(b):
         """Her there, him there, the bulge up at `bulge`; nothing touches her until it is all in place."""
         b.eval(f"{Q}.hitAt = 1e12; {Q}.bouncedAt = 1e12")
         wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom && !{S}.isSafe()", 12)
+        # (He first: stood where she is put down, he eased her 24 px aside, and the bulge came up beside her, not under her; once
+        # in some forty rounds, 2026-12-15.)
+        b.eval(f"(q => {{ q.people[0].x = {exact_x(man)}; q.stage = 'walk'; q.boots = 0; }})({Q})")
         b.teleport(exact_x(m), D7)
         wait(0.3)
         up = f"q.b = {{ at: 'up', x: {exact_x(bulge)}, t0: {S}.time.now - 5000 }};" if bulge else ""
@@ -10763,9 +10861,9 @@ def scenario_region9(b):
     play = f"[{S}.world.story.pianoPlay?.visible ?? false, {S}.player.visible]"
     ok &= check(b.state()["mode"] == "scripted" and b.eval(play) == [True, False], "E at the grand piano: she plays", b.eval(play))
     b.shot("region9-piano")
-    # (Her play is one strike a note since 2026-12-05, about 4.8 s: wait until she is hers again.)
+    # (Her songs are 8 to 13.5 s: wait until she is hers again.)
     t0 = now()
-    while b.state()["mode"] != "play" and now() - t0 < 8:
+    while b.state()["mode"] != "play" and now() - t0 < 16:
         wait(0.2)
     ok &= check("sec_piano" in seen() and b.state()["mode"] == "play", "a few notes, and back")
     # The kids' pool: up the slide's ladder, down its chute, into the water.
@@ -11708,31 +11806,110 @@ def scenario_region9__glass(b):
     return ok
 
 
+def scenario_region9__spinnaker(b):
+    """The Spinnaker Lounge redecorated (the user, 2026-12-15): its room one picture over the live sea, the old furniture out of it;
+    her four songs at the piano in the user's order, round and round, one strike a note; the bandstand's lamps and beams alive while
+    she plays, calm else; and every note of each song's tune really in its sound (sent key by key, more than half were lost). The two
+    guests on its seats: the lady turns pages and looks up, the old man sips, each on a round of their own; nothing of hers disturbs them."""
+    S = "window.__ship"
+    L = f"{S}.world.spinnaker"
+    b.open("?reset&play&at=spinnaker", start=None)
+    wait(0.5)
+    x0 = exact_x(44)
+    got = js(b, f"""(() => {{ const n = {S}.worldLayer.list, k = n.find(o => o.texture?.key === 'spinnaker-room');
+        return [k && [k.x, k.y, k.width, k.height], n.filter(o => o.texture?.key === 'shipart' && o.x > {x0} && o.x < {x0 + 640}
+            && o.y > {D12 - 128} && o.y < {D12 + 4}).map(o => o.frame.name.replace(/-(bg|lt|w\\d+)$/, '')).filter(f => !/^(grand-piano|bandstand|door-deck)$/.test(f))]; }})()""")
+    ok = check(got == [[x0, D12 - 128, 648, 128], []], "the room is one picture, only the piano and the guitar with its amp of the map's in it", got)
+    glass = js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('spinnaker-room').getSourceImage(); c.width = i.width; c.height = i.height;"
+                  " const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data, L = window.__ship.cache.json.get('spinnaker').panes;"
+                  " let a = 0, b = 0; for (let y = 0; y < i.height; y++) for (let x = 0; x < i.width; x++) if (!d[(y * i.width + x) * 4 + 3]) (x >= L[0] && x < L[2] && y >= L[1] && y < L[3]) ? a++ : b++; return [a, b]; })()")
+    ok &= check(glass[0] > 8000 and glass[1] == 0, "its panes are open to the sea, and nothing else of it", glass)
+    rest = js(b, f"{L}.state()")
+    ok &= check(rest["level"] == 0, "the lamps calm", rest)
+    # The guests: where they sit, and their rounds (their waits are drawn anew: a wait for each clip, not a time).
+    who = {i: js(b, f"(p => ({{ x: p.x - {x0}, stand: p.meta.stand, anims: p.meta.anims }}))({S}.world.people.byId.{i})") for i in ("amb_lounge_her", "amb_lounge_him")}
+    ok &= check([who[i]["x"] for i in who] == [43, 184], "the lady on the cream armchair, the old man on the navy sofa", [who[i]["x"] for i in who])
+    frame = lambda i: js(b, f"(q => [q.frame.name, q.flipX])({S}.world.people.byId.{i}.sprite)")
+
+    def clips(seconds):
+        seen = {i: {"still": 0} for i in who}
+        end = now() + seconds
+        while now() < end:
+            wait(0.05)
+            for i, w in who.items():
+                f, flip = frame(i)
+                k = next((c for c, fr in w["anims"].items() if f in fr), "still" if f == w["stand"] else "?") + (" turned" if flip else "")
+                seen[i][k] = seen[i].get(k, 0) + 1
+        return seen
+    got = clips(30)
+    ok &= check(set(got["amb_lounge_her"]) == {"still", "page", "look"} and set(got["amb_lounge_him"]) == {"still", "sip"}, "she turns pages and looks up, he sips, and between they are still", got)
+    b.teleport(exact_x(48.6), D12)
+    b.tap("d")
+    got = clips(3)
+    ok &= check(all(not k.endswith(("turned", "?")) for q in got.values() for k in q), "her cry beside them does not disturb them", got)
+    songs = b.eval("(async () => (await import('/src/sfx.js')).SPINNAKER_SONGS)()", settle=True)
+    ok &= check([s["name"] for s in songs] == ["Jingle Bells", "Feliz Navidad", "Outlander", "Завтра"], "four songs, in the user's order", [s["name"] for s in songs])
+    b.teleport(exact_x(53.02) - 5, D12)
+    wait(0.4)
+    heard, shown = [], []
+    for k in range(5):
+        n0 = js(b, f"[{L}.state().notes, window.__sfx.counts.pianoSong || 0]")
+        b.tap("e")
+        wait(1.6)
+        st = js(b, f"{L}.state()")
+        t0 = now()
+        while b.state()["mode"] != "play" and now() - t0 < 16:
+            wait(0.2)
+        n1 = js(b, f"[{L}.state().notes, window.__sfx.counts.pianoSong || 0]")
+        heard.append(b.eval(f"{S}.world.story.song.name"))
+        shown.append([st["level"] == 1, st["tints"] != rest["tints"], n1[0] - n0[0] == len(songs[k % 4]["tune"]), n1[1] - n0[1]])
+    ok &= check(heard == [songs[k % 4]["name"] for k in range(5)], "E: the next song each time, and round again", heard)
+    ok &= check(all(q == [True, True, True, 1] for q in shown), "the lamps alive, their colours moving on, a strike for each note, the song one sound", shown)
+    wait(1)
+    ok &= check(js(b, f"{L}.state().level") == 0, "she is done: the lamps calm again", js(b, f"{L}.state().level"))
+    # The tune read back out of each song's own sound: at each note's moment, the strongest pitch of the tune's range.
+    import numpy as np
+    for i, s in enumerate(songs):
+        B = s["beat"]
+        raw = b.eval(f"""(async () => {{ const [l] = await window.__sfx.render('pianoSong', [{i}], {sum(q[1] for q in s['tune']) * B + 1:.2f}, 22050);
+            const o = Int16Array.from(l, v => Math.max(-1, Math.min(1, v)) * 32767), u = new Uint8Array(o.buffer); let t = '';
+            for (let k = 0; k < u.length; k += 8192) t += String.fromCharCode(...u.subarray(k, k + 8192)); return btoa(t); }})()""", settle=True)
+        x, at, bad = np.frombuffer(base64.b64decode(raw), dtype=np.int16).astype(float), 0, []
+        for m, beats in s["tune"]:
+            a, n = int((at * B + 0.025) * 22050), int(22050 * min(0.16, beats * B * 0.85))
+            f, hz = np.abs(np.fft.rfft(x[a:a + n] * np.hanning(n), 32768)), np.fft.rfftfreq(32768, 1 / 22050)
+            power = {k: f[np.abs(hz / (440 * 2 ** ((k - 69) / 12)) - 1) < 0.018].max() for k in range(60, 90)}
+            if max(power, key=power.get) != m:
+                bad.append((at, m, max(power, key=power.get)))
+            at += beats
+        ok &= check(not bad, f"{s['name']}: all {len(s['tune'])} notes of its tune sound", bad)
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    return ok
+
+
 def scenario_region9__pick(b):
     """His guitar pick (§4 2.1, thing 16; deck 12, the Spinnaker Lounge): not on the amp before the table scene; after it,
-    on the amp of the new bandstand corner between the cream armchair and the sofa, resting on its wide edge (the user's),
-    and E takes it, a thing of his. The lounge as the user set it, 2026-11-21: the corner 2 px down, the two seated guests
-    2 px down, hers 5 px forward; the piano made again (2026-12-05), its keys' end 8 px in front of where she plays."""
+    on the amp on the bandstand, resting on its wide edge (the user's), and E takes it, a thing of his. The lounge as it is since
+    2026-12-15: the guitar and its amp by the piano, 2 px down, the piano 1 px down, its keys' end 8 px in front of where she plays."""
     S = "window.__ship"
     item = f"{S}.world.things.find(t => t.id === 'keep_pick')"
     pieces = ("JSON.stringify((() => { const out = {}; const walk = l => { for (const o of l) { if (o.list) walk(o.list);"
-              " const f = o.frame?.name; if (typeof f === 'string' && /^(bandstand-w20|grand-piano-w20|lounge-her|lounge-him)$/.test(f)"
+              " const f = o.frame?.name; if (typeof f === 'string' && /^(bandstand-lt|grand-piano-lt)$/.test(f)"
               " && o.visible && Math.abs(o.y - %d) < 30) { const r = o.getBounds(); out[f] = [Math.round(r.x), Math.round(r.bottom)]; } } };"
               f" walk({S}.children.list); return out; }})())") % D12
     b.open("?reset&play&at=deck12")
     wait(0.4)
     ok = check(not b.eval(f"!!({item}?.pick?.visible)"), "before the table scene: no pick on the amp")
     got = json.loads(b.eval(pieces))
-    want = {"bandstand-w20": [2777, D12 + 2], "grand-piano-w20": [exact_x(53.02) + 8, D12], "lounge-her": [2689, D12 + 2],
-            "lounge-him": [2965, D12 + 2]}
-    ok &= check(all(got.get(k) == v for k, v in want.items()), "the corner, the piano and the two guests where the user put them",
+    want = {"bandstand-lt": [2964, D12 + 2], "grand-piano-lt": [exact_x(53.02) + 8, D12 + 1]}
+    ok &= check(all(got.get(k) == v for k, v in want.items()), "the guitar by the piano and the piano where the user has them",
                 got)
     b.open("?reset&play&at=deck12&did=table")
     wait(0.4)
     pick = b.eval(f"[{item}.pick.visible, {item}.pick.x, {item}.pick.y]")
-    ok &= check(pick == [True, exact_x(47.9375), D12 - 16], "after it: on the amp's top, point up", pick)
-    b.close_up("pick-amp", 2790, D12 - 24, 120, 60, 5)
-    b.teleport(exact_x(47.9375), D12)
+    ok &= check(pick == [True, exact_x(51.8333), D12 - 16], "after it: on the amp's top, point up", pick)
+    b.close_up("pick-amp", 2977, D12 - 24, 120, 60, 5)
+    b.teleport(exact_x(51.8333), D12)
     wait(0.3)
     b.tap("e")
     wait(0.4)
@@ -12097,8 +12274,9 @@ def scenario_sound(b):
     spare = sorted(names - set(used))
     print(f"        ({len(names)} effects, {len(names) - len(spare)} of them used; not used: {', '.join(spare) or 'none'})")
     ok &= check(b.eval(f"{S}.enabled") and not b.eval(f"{S}.muted"), "sound is on")
+    # She runs until her third step sounds, not for a set time: this runs in real time, slower with other browsers open.
     n = count("step")
-    b.hold("right", 1.0)
+    hold_until(b, "right", lambda s: count("step") - n >= 3, timeout=4)
     wait(0.2)
     ok &= check(b.eval(f"{S}.running"), "the audio runs once a key has been pressed")
     ok &= check(count("step") - n >= 3, "her footsteps as she runs", count("step") - n)
@@ -14533,7 +14711,7 @@ def scenario_highlight(b):
     ok &= check(bool(st) and st[0]["key"] == "thing:sec_piano" and st[0]["parts"][0]["mode"] == "muted" and st[0]["parts"][0]["frame"] == "grand-piano",
                 "at the grand piano: shown by its full twin, the wash pulsing off it", st)
     at(x - 160, y, settle=0.8)
-    ok &= check(b.eval(f"{H}.state()") == [] and b.eval(f"{H}.find(o => o.frame.name === 'grand-piano-w20').length") == 1,
+    ok &= check(b.eval(f"{H}.state()") == [] and b.eval(f"{H}.find(o => o.frame.name === 'grand-piano-lt').length") == 1,
                 "away from it: muted again, nothing left over", b.eval(f"{H}.state()"))
     # The Four Seasons' ice swan is a background piece only (the user, 2026-12-05): nothing pulses at it.
     st = at(exact_x(177.6) - 10, D5)

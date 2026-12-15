@@ -60,8 +60,11 @@ new one added there should be added here too.
 | `deck5`: deck 5's corridor between its two paper rounds (the first forward of her, the second aft) | <http://localhost:8000/?play&at=deck5&cards=all> |
 | `knit5`: deck 5's forward corridor, aft of the knitting lady and her basket (the wool, 2) | <http://localhost:8000/?play&at=knit5> |
 | `cucina`: deck 5, at La Cucina's entrance (its portico); the photo of her with her husband on its wall | <http://localhost:8000/?play&at=cucina> |
+| `seasons`: deck 5, in the Four Seasons, just inside its forward door; walk right through the room | <http://localhost:8000/?play&at=seasons> |
 | `gangway` with the officer's lunch in her hands (walk forward to him, E: he takes it, eats, hands her his card) | <http://localhost:8000/?play&at=gangway&did=bb1&carry=lunch> |
+| `seas5`: deck 5 aft, in the Seven Seas, just past its host; walk right through the room (three trays on the floor, the lit glass of the waves, near-catch 1 at its end) | <http://localhost:8000/?play&at=seas5> |
 | `pass5`: deck 5 aft, 6 m short of the Seven Seas' pass (walk aft: Bumbot there, near-catch 1; the corridor from La Cucina is walled off at 167 m) | <http://localhost:8000/?play&at=pass5> |
+| `hall5`: deck 5, at the forward end of the Excursion Hall; walk right through it (the four browsers at the posters, the trunk's lamp at 125 m, the toy car, the pacer, the couple at Restaurant Reservations) | <http://localhost:8000/?play&at=hall5> |
 | `shore5`: deck 5, forward of Restaurant Reservations' desk (her flag among the little flags at its far end, 9; walk aft: the husband pacing with his phone, his wife and the clerk talking, the desk) | <http://localhost:8000/?play&at=shore5> |
 | `atrium-floor`: the atrium's floor, by the café (82.7 m since 2026-11-29, forward of the cabin bag) | <http://localhost:8000/?play&at=atrium-floor&cards=all> |
 | `atrium-stairs`: at the foot of the atrium's double staircase, between its two newels (92.3 m; 2026-12-11). ↑ up the aft arm (she faces aft), or ← first for the forward one; on deck 6 the two glass lifts stand between the arms' tops (E at either) | <http://localhost:8000/?play&at=atrium-stairs&cards=all> |
@@ -224,7 +227,7 @@ new one added there should be added here too.
 
 | Place | Link |
 |---|---|
-| `spinnaker`: the Spinnaker Lounge | <http://localhost:8000/?play&at=spinnaker&cards=all> |
+| `spinnaker`: the Spinnaker Lounge, half a metre forward of its piano (walk right till it pulses, E: the next of her four songs) | <http://localhost:8000/?play&at=spinnaker&cards=all> |
 | `chapel`: inside the Chapel | <http://localhost:8000/?play&at=chapel&cards=all> |
 | `champs`: Champs Bar | <http://localhost:8000/?play&at=champs&cards=all> |
 | `deck12`: the sun deck, over the pools | <http://localhost:8000/?play&at=deck12&cards=all> |
