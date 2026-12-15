@@ -2936,6 +2936,38 @@ def js(b, text):
     return b.eval(text)
 
 
+def scenario_region1__seasons(b):
+    """The Four Seasons redecorated (the user, 2026-12-15): its back one picture over the live sea, a window at every table; the
+    tables on their old places with the grey velvet armchairs; the two cabinets at 12%; each diner between their armchair and
+    its near arm, their table over both; the waiter's serve with none of its set's green left but the salad's."""
+    S = "window.__ship"
+    b.open("?reset&play&at=seasons", start=None)
+    wait(0.5)
+    x0 = exact_x(168)
+    ok = check(js(b, f"(k => k && [k.x, k.y, k.width, k.height])({S}.worldLayer.list.find(o => o.texture?.key === 'seasons-room'))") == [x0, D5 - 128, 1248, 128], "the room is one picture")
+    glass = js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('seasons-room').getSourceImage(); c.width = i.width; c.height = i.height;"
+                  " const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data, P = window.__ship.cache.json.get('seasons').panes;"
+                  " const n = P.map(() => 0); let out = 0; for (let y = 0; y < i.height; y++) for (let x = 0; x < i.width; x++) if (!d[(y * i.width + x) * 4 + 3]) {"
+                  " const k = P.findIndex(([a, t, w, h]) => x >= a && x < a + w && y >= t && y < t + h); k < 0 ? out++ : n[k]++; } return [n, out]; })()")
+    ok &= check(len(glass[0]) == 5 and min(glass[0]) > 5000 and glass[1] == 0, "its five windows are open to the sea, and nothing else of it", glass)
+    put = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && Math.abs(o.depth - {S}.DEPTH.decor - 0.1) < 0.001 && o.x > {x0} && o.x < {x0 + 1248} && Math.abs(o.y - {D5}) < 4).map(o => [o.frame.name, Math.round(o.x - {x0}), o.flipX])")
+    tables = sorted(x for f, x, _ in put if f.startswith("seas-table"))
+    ok &= check(tables == [144, 355, 566, 778, 989], "the five tables on their old places", tables)
+    chairs = sorted((x, flip) for f, x, flip in put if f == "velvet-chair")
+    ok &= check(len(chairs) == 10 and all(flip == bool(i % 2) for i, (_, flip) in enumerate(chairs)), "a velvet armchair at each side of them, facing it", chairs)
+    ok &= check({f for f, _, _ in put if f.startswith(("sideboard", "service-station"))} == {"sideboard-lt", "service-station-lt"}, "the two cabinets at 12%", put)
+    for who in ("amb_7s_green", "amb_7s_burgundy"):
+        layers = js(b, f"(p => [p.sprite.depth, p.coverPics.map(c => [c.frame.name, c.depth])])({S}.world.people.byId.{who})")
+        ok &= check([c[0] for c in layers[1]] == ["velvet-chair-arm", "seas-table-flowers-w20"] and all(c[1] > layers[0] for c in layers[1]), f"{who}: the chair's near arm, then the table, in front", layers)
+    green = js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('waiter-serve').getSourceImage(); c.width = i.width; c.height = i.height;"
+                  " const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data; let n = 0;"
+                  " for (let k = 0; k < d.length; k += 4) { const x = (k / 4) % i.width % 128, y = Math.floor(k / 4 / i.width) % 96;"
+                  " if (d[k + 3] && d[k + 1] > d[k] + 20 && d[k + 1] > d[k + 2] + 20 && !(x >= 48 && x <= 66 && y >= 44 && y <= 67)) n++; } return n; })()")
+    ok &= check(green == 0, "no green of its set left on the waiter", green)
+    b.shot("region1-seasons")
+    return ok
+
+
 def scenario_region1__pass(b):
     """Near-catch 1 at the Seven Seas' pass, as remade (docs/near-catch-1-remake-log.md): the counter and what stands
     on it, the cry and the dash at once, his way along the counter into the bowl, the bowl's fall and its three
@@ -4224,6 +4256,9 @@ def scenario_mishaps__fitter(b):
         """Her there, him there, the bulge up at `bulge`; nothing touches her until it is all in place."""
         b.eval(f"{Q}.hitAt = 1e12; {Q}.bouncedAt = 1e12")
         wait_js(b, f"{S}.mode === 'play' && !{S}.scareFrom && !{S}.isSafe()", 12)
+        # (He first: stood where she is put down, he eased her 24 px aside, and the bulge came up beside her, not under her; once
+        # in some forty rounds, 2026-12-15.)
+        b.eval(f"(q => {{ q.people[0].x = {exact_x(man)}; q.stage = 'walk'; q.boots = 0; }})({Q})")
         b.teleport(exact_x(m), D7)
         wait(0.3)
         up = f"q.b = {{ at: 'up', x: {exact_x(bulge)}, t0: {S}.time.now - 5000 }};" if bulge else ""

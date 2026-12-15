@@ -9904,3 +9904,17 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Built:** people of their own (`spin_lady`, `spin_man`; `clean.py` cuts them off their seats, which are in the room's picture now), their rounds in `src/world/spinnaker.js`. The two old pictures are gone from the things. The poster is 8 px shorter, so that it ends over the lady's hair.
 - **His guitar pick** looked at on the amp in its new place ("Let me see how it looks like with the guitar pick"): approved.
 - **Checked:** new in `region9.spinnaker`: where they sit, their rounds, her cry beside them. `boot region2 region9 finale throw eaters golden highlight keeps rooms` and their cases (31 scenarios) pass, the rest not run. Approved in play. On `refine`, not merged.
+
+## The Four Seasons redecorated (2026-12-15, the Refinement session)
+
+- **The user**, after a look at every enclosed place of the ship for what needs an overhaul as Bliss and the Spinnaker had: in this order, the Four Seasons, the Seven Seas, the Excursion Hall (deck 5, 110 to 150 m), the stair and lift halls.
+- **The look:** three flat roughs from their photos (5A cherry wood and big windows; 5B the same with the middle open into the round dining room behind its etched glass; 5C light walls): 5B. Then, as it was being made: **"Let's drop the middle section here. It's
+  overloaded, and the fake depth that it gives is something we don't have in the game in other places"**: the wall runs straight through, a window at every table. No view into a far room is offered again. Between the windows columns and paintings in turn (5E, of
+  columns everywhere and these); three paintings, after the black and white one in their photo. The chairs are the photos' grey velvet armchairs (the user, asked).
+- **The wash:** "Give the 20% wash only to the walls (I mean, leave the tables, NPC's and other props as they were)". The sideboard and the service station at its two ends, "too washed out", at 12% (of 20, 12 and their own colours).
+- **Built:** `tools/build_seasons.py`, `src/world/roompicture.js` (made so that the next rooms can use it), `velvet-chair` and its near arm in the ship's atlas; the old windows, pillars and chandeliers out of the map, the deck's downlights end at La Cucina. Nothing
+  she meets has moved: the tables (the waiter's serve is made at two of them), the diners, the swan and its puddle, the trolley and its tangerine, the pantry's door. `?at=seasons` (from La Cucina's entrance a run meets the flambé). 85 generations, 36 of them the dropped middle's.
+- **The waiter's serve** had green of its set left at his edges, unseen on the cream wall: 68 px out, by rule (`ungreen` in `assets/source/people/waiter-raw/serve/cut.py`), the salad's leaves kept (the user's yes).
+- **Checked:** the serve and its clearing at both tables frame by frame; the room from decks 4 and 6, the promenade, outside, through both glass doors: nothing of it shows. New: `region1.seasons`. `check_overlaps` lists the same two as before (decks 8 and 10).
+  `boot region1 region2 mishaps loads throw golden highlight checkpoints rooms deliveries lang dash` and their cases (55 scenarios) pass, the rest not run. One of them, `mishaps.fitter` (deck 7's carpet fitter, not touched here), failed once and had its cause in the
+  test: it put her down where he stood, he eased her 24 px aside, and the bulge came up beside her; he is moved first now (66 rounds, none missed). Approved in play. On `refine`, not merged.

@@ -574,9 +574,9 @@ PEOPLE = {
                            cover=[("cucina-table", 164.1, 0)]),
     # (The waiter's two diners, tables 2 and 4 of the Seven Seas' forward part, sat as the two above: the user, 2026-11-28.)
     "amb_7s_green": dict(at=(5, 175.4 - 16 / 48), who="seas_green", face=1, layer="back",
-                         cover=[("seas-table-flowers-w20", 175.4, 0)]),
+                         cover=[("velvet-chair-arm", 175.4 - 19 / 48, 0), ("seas-table-flowers-w20", 175.4, 0)]),
     "amb_7s_burgundy": dict(at=(5, 184.2 + 17 / 48), who="seas_burgundy", face=-1, layer="back",
-                            cover=[("seas-table-flowers-w20", 184.2, 0)]),
+                            cover=[("velvet-chair-arm", 184.2 + 19 / 48, 0, True), ("seas-table-flowers-w20", 184.2, 0)]),
     "amb_7s_her": dict(at=(5, 213.0 - 16 / 48), who="seas_navy", face=1, layer="back",
                        cover=[("seas-table-dinner-w20", 213.0, 0)]),
     "amb_7s_him": dict(at=(5, 221.8 + 17 / 48), who="seas_white", face=-1, layer="back",

@@ -343,6 +343,11 @@ OWN.add("table-candle")
 # README): the Seven Seas' and the Four Seasons' dining chair, the Internet Café's office chair, the Sushi Bar's stool.
 for _side in ("dining-chair-side", "office-chair-side", "sushi-stool"):
     PIECES[_side] = (_side, 0, None, {})
+# The Four Seasons' grey velvet armchair, and its near arm, drawn over who sits in it (the user, 2026-12-15, from the photos of
+# the room; `tools/build_seasons.py --chairs`, `assets/source/seasons/README.md`). Their own colours.
+for _velvet in ("velvet-chair", "velvet-chair-arm"):
+    PIECES[_velvet] = (_velvet, 0, None, {})
+    OWN.add(_velvet)
 # And their tables and La Cucina's chairs, bigger (the user, 2026-11-26: "too low and too small"; `cucina-table/README.md`).
 for _big in ("cucina-chair", "cucina-table", "seas-table-flowers", "seas-table-dinner", "cafe-desk", "office-chair-arm", "footrest", "cafe-desk-under"):
     PIECES[_big] = (_big, 0, None, {})

@@ -433,7 +433,7 @@ table at the Atrium Café, book 1's place).
 **The pantry 167-169 (`room_pantry`).** A passage with shelves, crates; doors at both ends (green);
 a shortcut past the waiter; built as a short room. Drawn by hand.
 
-**The Four Seasons 168-194.**
+**The Four Seasons 168-194.** (Redecorated 2026-12-15, `tools/build_seasons.py`: cherry wood, a window and a chandelier at every table, grey velvet armchairs; everyone and everything on their old places.)
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|

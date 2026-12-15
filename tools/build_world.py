@@ -617,6 +617,8 @@ def build_world():
                          door=door, flag=flag, route="inside", **({"dishes": dishes[0]} if dishes else {}), **opts))
     # Bliss's room (src/world/bliss.js; the user, 2026-12-15): its left edge, its floor, the crew door its rays cross.
     ents.append(dict(kind="bliss", id="bliss", x=B.exact_x(110), y=B.floor_y(6), route="inside", door=B.exact_x(BLISS_DOOR_M)))
+    # The rooms whose back is one still picture (src/world/roompicture.js): the Four Seasons' (the user, 2026-12-15).
+    ents.append(dict(kind="roompicture", id="seasons", x=B.exact_x(168), y=B.floor_y(5), route="inside"))
     # The Spinnaker Lounge's room (src/world/spinnaker.js; the user, 2026-12-15): its left edge, its floor.
     ents.append(dict(kind="spinnaker", id="spinnaker", x=B.exact_x(44), y=B.floor_y(12), route="inside"))
     # Region 7's (src/world/outside.js).

@@ -1280,7 +1280,7 @@ def build_objects():
     # (§4 2.1, 2026-11-19: a start by each thing to find that had none near it, for the user to judge
     # where they lie: the dry store's door (deck 4), the maid's cabin's door (deck 6), the knitting lady's
     # (deck 5, aft of her basket), Shore excursions' desk (deck 5), the Stardust balcony's far end (deck 7).)
-    for name, deck, m in [("store4", 4, 161.5), ("maid6", 6, 46.5), ("knit5", 5, 28.0), ("shore5", 5, 133.4), ("cucina", 5, 152.6),
+    for name, deck, m in [("store4", 4, 161.5), ("maid6", 6, 46.5), ("knit5", 5, 28.0), ("shore5", 5, 133.4), ("cucina", 5, 152.6), ("seasons", 5, 169.3),
                           ("balcony7", 7, 236.0),
                           # (Deck 4's fill, part 11's third round, step 3b: a start just short of each new thing, walking
                           # aft unless said: the tourist (walk forward from aft of the luggage), the minibar stewardess, the
@@ -1632,18 +1632,16 @@ def build_objects():
     put(5, 153.7, "wine-barrel-bg")     # (by the portico: La Cucina's waiter flames pasta at his trolley where it stood, part 11's 21; the user, 2026-11-29)
     put(5, 161.95, "olive-tree-bg")
     put(5, 166.7, "wine-trolley-bg")      # (clear of the pantry's crew door at 166 m)
-    # The Four Seasons: cream, burl-wood pillars, white-cloth tables, beige chairs, sheer curtains,
-    # chandeliers.
-    seasons = [171.0, 175.4, 179.8, 184.2, 188.6]
-    decor("seasons-windows", "dinewindows", x_of(168), x_of(194), xs=",".join(str(x_of(m)) for m in seasons), style="sheers")
-    decor("seasons-pillars", "pillars", x_of(168), x_of(194), xs=",".join(str(x_of(m)) for m in (173.2, 182.0, 190.8)), style="burl")
-    for i, m in enumerate(seasons):
-        dinner(m, ("seas-table-dinner-bg", "seas-table-flowers-bg")[i % 2], "dining-chair-side-bg")
-        put(5, m, "chandelier-bg", DECK_PITCH - TILE - height("chandelier-bg"))
-    put(5, 168.9, "sideboard-bg")
+    # The Four Seasons, redecorated from the user's photos (2026-12-15): its whole back is one picture over the live sea, cherry
+    # wood with a window and a chandelier at every table (tools/build_seasons.py, src/world/roompicture.js). Here what stands in
+    # front of it: the white-cloth tables with grey velvet armchairs, the sideboard, the swan, the trolley, the service station.
+    for i, m in enumerate((171.0, 175.4, 179.8, 184.2, 188.6)):
+        around(5, m, ("seas-table-dinner-bg", "seas-table-flowers-bg")[i % 2], "velvet-chair", gap=(21, 19)[i % 2])
+    # (The two cabinets at its ends at 12%, the rest of what stands here at the deck's 20%: the user, 2026-12-15, "too washed out".)
+    put(5, 168.9, "sideboard-lt")
     put(5, 177.6, "ice-swan-bg")
     put(5, 186.4, "dessert-trolley-plate-bg")      # (a plate for its right dome, its tangerine on it: population `SEATS`)
-    put(5, 192.6, "service-station-bg")
+    put(5, 192.6, "service-station-lt")
     # The Seven Seas: its backlit wave panel between white columns (the user's photo from the inner
     # balcony), white-cloth tables either side under sheer curtains.
     # Its entrance, straight off the aft lobby (the user, 2026-11-03: make it clear): a welcome
@@ -1664,7 +1662,7 @@ def build_objects():
     put(5, 225.2, "palm-bg")
     put(5, 234.8, "palm-bg")
     # Warm downlights along the public rooms' ceilings.
-    for a, b in ((110, 150), (150, 194), (202, 252)):
+    for a, b in ((110, 150), (150, 168), (202, 252)):
         decor(f"downlights-5-{a}", "downlights", x_of(a), x_of(b))
 
     # Deck 6, after NCL's plan and the user's photos (§5.3). Clear of its trunk doors (118, 125, 240),
