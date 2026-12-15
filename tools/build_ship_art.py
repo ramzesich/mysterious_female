@@ -349,6 +349,11 @@ OWN.add("sauna-bench")
 for _n in ("salon-station", "salon-chair", "hood-dryer", "manicure-table"):
     PIECES[_n] = (f"{_n}-2", 0, None, {})
     OWN.add(_n)
+# The spa's reception redecorated (the user, 2026-12-15, 11DX and 11EA; `spa-reception/README.md`): its counter, the towels' cabinet, the water dispenser on
+# its cabinet, the bamboo in a container seen straight on (Teppanyaki's on deck 12 too). In their own colours.
+for _n in ("spa-counter", "spa-towel-cabinet", "spa-drinks", "bamboo-box"):
+    PIECES[_n] = (_n, 0, None, {})
+    OWN.add(_n)
 # The chairs the diners sit on, redrawn side-on (the user, 2026-11-26: the old ones "facing wrong direction"; their
 # README): the Seven Seas' and the Four Seasons' dining chair, the Internet Café's office chair, the Sushi Bar's stool.
 for _side in ("dining-chair-side", "office-chair-side", "sushi-stool"):

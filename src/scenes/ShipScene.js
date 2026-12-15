@@ -2418,11 +2418,6 @@ export class ShipScene extends Phaser.Scene {
         g.fillStyle(0xae2334, 1).fillRect(o.x + 19, o.y - 62, 1, 3);
         g.fillStyle(0x7a4528, 1).fillRect(o.x + w - 30, o.y - 7, 8, 7);
         g.fillStyle(0x9a5b33, 1).fillRect(o.x + w - 23, o.y - 13, 1, 7).fillRect(o.x + w - 24, o.y - 13, 4, 1);
-        // Its name on a wooden plaque over the door.
-        const name = this.add.text(o.x + 22, ceiling + 14, 'SAUNA', {
-            fontFamily: 'Georgia, serif', fontSize: '6px', fontStyle: 'bold', color: '#fbe9a6', resolution: 4,
-        }).setOrigin(0, 0.5).setDepth(DEPTH.decor + 0.05);
-        this.worldLayer.add(name);
     }
 
     // A white canopy on two posts over the hot tub (as on the real ship, the user).

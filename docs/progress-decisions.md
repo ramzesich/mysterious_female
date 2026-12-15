@@ -9913,3 +9913,10 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Moved for it:** the aerobics studio's small things up to 38 px forward, the cooler 9 px.
 - **Left as it is:** the sauna stove's wooden guard (the user: "Leave it").
 - **Tests:** `region9.spalamp` (new); `boot region9 checkpoints highlight finale golden` and their cases pass; `check_overlaps` its two old lines; the rest not run.
+
+## 2026-12-15: the spa's reception redecorated (the Implementation session, `fill-ship`)
+
+- **What (finding 1 of the user's play of deck 11; 11DX with the old painting, 11EA):** the jug of cucumber water that stood on the floor is a glass dispenser on a cabinet of its own; a new desk and a towels' cabinet in the salon's look.
+- **Also the user's:** the bamboo's container straight on, on deck 12 by Teppanyaki too; the word "SAUNA" inside the sauna gone.
+- **Moved for it:** the desk's fruit bowl with its tangerine, 14 px forward and 11 px up.
+- **Tests:** `boot region9` and their cases (15 scenarios) pass; `check_overlaps` its two old lines; the rest not run.

@@ -2055,12 +2055,10 @@ def build_objects():
     for m, text in ((40, "Massage & Sauna"), (55, "Salon"), (65, "Aerobics")):
         decor(f"spa-doorway-{m}", "doorway", exact_x(m), exact_x(m), deck=11, text=text)
     add(point("sign-spa", "sign", exact_x(35.2), floor_y(11) - 100, [prop("text", "Spa & Salon"), prop("style", "plaque")]))
-    at11(33.8, "bamboo")
-    at11(35.6, "spa-desk")
-    at11(37.4, "towel-shelf")
-    at11(37.4, "spa-towels", height("towel-shelf-bg"))
-    at11(37.4, "painting-flowers", 56)
-    at11(38.9, "cucumber-water")
+    # The reception redecorated (the user, 2026-12-15: 11DX "but the picture from now", 11EA; `assets/source/ship/spa-reception/README.md`): each piece's
+    # middle in px as approved; the cucumber water in a dispenser on a cabinet of its own (the jug stood on the floor, "a mug placed on the floor").
+    for x, frame, up in ((2101.5, "bamboo-box", 0), (2183, "spa-counter", 0), (2264, "spa-towel-cabinet", 0), (2264, "painting-flowers", 62), (2337.5, "spa-drinks", 0)):
+        put(11, 0, frame + "-bg", up, x=x)
     # The two massage tables and the round side table between them with its candle on the middle of its top, remade
     # (the user, 2026-11-22; tools/build_ship_art.py). The masseuse and her guest: tools/population.py.
     at11(42.2, "massage-table")
@@ -2355,7 +2353,7 @@ def build_objects():
     # (The bonsai at the top's left end, the teapot at its right: the round side table is 18 px wide since 2026-11-22.)
     at12(191.9 - 3.5 / 48, "bonsai", height("side-table-bg") - ON_SIDE_TABLE)
     at12(191.9 + 5.5 / 48, "iron-teapot", height("side-table-bg") - ON_SIDE_TABLE)
-    at12(193.0, "bamboo")
+    at12(193.0, "bamboo-box")          # (its container straight on, as the spa's: the user, 2026-12-15)
     # Le Bistro: its zinc bar, a candlelit table for two, a painting, a chandelier.
     decor("bistro-doorway", "doorway", exact_x(202), exact_x(202), deck=12, text="Le Bistro")
     at12(203.7, "bistro-bar")

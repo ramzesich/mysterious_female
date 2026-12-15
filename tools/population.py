@@ -292,9 +292,9 @@ SEATS = {
     "tan_8_aft": ("roomtray-dome", 246, 14, 0, True, {"spots": [(1, 19), (9, 19)]}),
     "tan_9_luggage": ("roomtray-cup", 185.6, 0, 0, True),      # (behind the luggage until that went, 2026-12-13)
     "tan_10_mid": ("roomtray-dome", 182, 0, 0, True),
-    # The green bowl: on the spa's reception desk (its top 26 px up), on the Topsiders bar's counter between its
+    # The green bowl: on the spa's reception desk (its top 38 px up), on the Topsiders bar's counter between its
     # canopy's posts, and on the Garden Café's patio table beside its juice (`tools/build_ship_map.py`).
-    "tan_11_spa": ("fruit-bowl-green", 35.3, 7, 26, True),
+    "tan_11_spa": ("fruit-bowl-green", 35.3, -7, 37, True),      # (at the new counter's free end, clear of the receptionist, 2026-12-15)
     "tan_11_topsiders": ("fruit-bowl-green", 156.35, -11, 26, True),      # (aft of the barmaid, before its aft post)
     "tan_11_fruit": ("fruit-bowl-green", 166.8, 2, 27, True),         # (on the edge-on top of the café's table in profile, 2026-12-14)
     # The two trolleys, each the map's own piece with its plate.
