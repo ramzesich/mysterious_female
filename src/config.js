@@ -1768,6 +1768,17 @@ export const FLORIST = {
     arms: [17, 44], head: [21, 27], landS: 0.75, top: 88, sits: 26, gaspFps: 10, gaspFrom: 4, petals: [0xe882aa, 0xfaf0e1, 0xf07828],
 };
 
+// The Sports Bar's waitress, deck 11 (src/world/barwaitress.js): px of her walk a frame; frames a second of her hands at the crate and the counter, of her look
+// back and the mugs' wobble, of her kick; from how near Bumbusik standing in her way turns her back, and after how long. The kick: where the tangerine is under
+// her foot ahead of her middle (px, with the mugs and without), the frame her foot is on it and the one it goes at, how it goes (px/s along and up), how
+// long she lets it be after. Behind the counter (src/world/sportsbar.js): her middle from the room's forward end and how much higher than the floor she stands
+// (px), her pictures' ms, how many she rests between two wipes.
+export const BARWAITRESS = {
+    stride: 3, handsFps: 9, lookFps: 11, kickFps: 11, stands: 40, waitMs: [700, 1300],
+    foot: { mugs: 10, free: 12 }, trap: 4, kickAt: 12, kickV: [190, -70], letBe: 1500, clinkAt: 2,
+    behind: { at: 136, up: 4, frameMs: 110, rest: 14 },
+};
+
 // The atrium walk's carpet fitter and his bulge (deck 7's play-test, 4; src/world/fitter.js). His jump: `beside` px from it he
 // gathers, then `airMs` up `up` px; never with Bumbusik within `clear` px of it. The bulge `high` px, `half` px to each side; its
 // ripple `ripple` px high at `run` px/s, then `trembleMs` before it pops; `atHer` how often it makes for her, else `near` px or

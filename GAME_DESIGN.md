@@ -1196,6 +1196,10 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   big game, why would they be at the stairs?"): one first in the queue peering in, one looking at his watch, the bearded one sat on the stairs with an empty
   mug, and he is what closes them, no rope and no sign. Nobody in the hallway is in her way; she is crew and goes through the bar. Open, the match is on and
   the three are in, the middle one with her back to us. The stairs from deck 10 open when she first comes to deck 11 (the lift beside them goes there by then).
+  **Its waitress** (Decided, the user, 2026-12-15; `src/world/barwaitress.js`), ginger, in a referee's striped shirt: while it is closed she carries columns of clean
+  mugs from the crate by the big screen to the counter, her hands empty back; at both her back is to us and Bumbusik passes, walking she bounces her. Dashed at she
+  looks back, the mugs wobbling a little; from behind only the mugs. A tangerine she stops with her foot and passes back. Once the bar is open she is behind the
+  counter, wiping a mug, and neither is anything to the other.
 - **The towel war (Decided, the user, 2026-12-13; `src/world/towelwar.js`):** between the chess set and the first pool two ladies,
   one in a coral turban, one older in a purple tracksuit, tug one of the ship's towels over the one free lounger. "Either one of
   them bounces her. When she jumps over, she lands on the towel, and is bounced up and forward (her direction). The towel does not

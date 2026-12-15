@@ -675,9 +675,10 @@ PEOPLE = {
                     bubble=("softserve", "!flag:kid_fed", None, 5)),
     "riv_loungers": dict(at=(11, 143.95), who="rival", face=1, idle="peek", layer="back", after="region:6", until="region:8"),
     "amb_barman_top": dict(at=(11, 155.65 + 6 / 48), who="barman_top", face=-1, idle="shake", layer="behind"),
-    # (First in the queue for the Sports Bar, facing its door, against the wall, clear of the lift's doors: the user, 2026-12-15, 11BY.)
-    "blk_fan_a": dict(at=(11, 200.6), who="fan_a", face=1, idle="waiting", until="region:8", layer="back"),
-    "blk_fan_b": dict(at=(11, 201.3), who="fan_b", face=1, idle="waiting", until="region:8", layer="back"),
+    # (First in the queue for the Sports Bar, facing its door, against the wall, clear of the lift's doors: the user, 2026-12-15, 11BY;
+    # washed 12%, as the third on the stairs and all three in the bar, not the lobby's 20%.)
+    "blk_fan_a": dict(at=(11, 200.6), who="fan_a", face=1, idle="waiting", until="region:8", layer="back", wash_by=0.6),
+    "blk_fan_b": dict(at=(11, 201.3), who="fan_b", face=1, idle="waiting", until="region:8", layer="back", wash_by=0.6),
     # (The third, `fan_c`, sits on the stairs on deck 10: `STAIRFANS`, the user, 2026-12-14.)
     # (On the evening of the catch he waits in cabin 8206, and stays there after the ending: `npc_husband_home`, region 10.
     # The evening goes on after the ending, the user, 2026-11-23: "I want the exploration after the ending have the same
@@ -1776,6 +1777,11 @@ QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queu
           # Deck 7's play-test, 3, the forward lobby (the user, 2026-12-07: GF, GQ): the florist whose vases close the stairs up,
           # between her two urns, 75.5 and 80.95 m (she stops `stop` px short of each), 1.125 m/s by her planted foot, 5.4 px a
           # frame at 10 a second; a mover of her own (src/world/florist.js). Her hands full, a tangerine turns her back.
+          # Row 67 (the user, 2026-12-15, 11BY, 11CG, 11CM): the Sports Bar's waitress while it is closed, between the counter forward of its beer tap and the
+          # crate of mugs by the big screen: a column of clean mugs there, her hands empty back; her back to us at each, out of her way. A mover of her own
+          # (src/world/barwaitress.js); behind the counter once it is open (src/world/sportsbar.js). 3 px a frame by her planted foot at 12 a second.
+          "haz_barwaitress_11": (11, 202 + 87 / 48, 202 + 280 / 48, 0.75, ["barwaitress"],
+                                 {"browse": [[0, 193, 0.75, [0, 193]]], "bounce": True, "slide": 3, "dy": -1, "barwaitress": True, "until": "region:8"}),
           "haz_florist_7": (7, 75.5 + 26 / 48, 80.95 - 26 / 48, 1.125, ["florist"],
                             {"browse": [[0, (80.95 - 75.5) * 48 - 52, 1.125, [0, (80.95 - 75.5) * 48 - 52]]], "look": 2600, "bounce": True,
                              "slide": 5.4, "dy": -1, "fed": "turn", "stop": 26, "florist": True, "until": "flag:catch"}),

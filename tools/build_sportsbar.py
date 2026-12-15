@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from palettize import palettize
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/ship/sports-bar"
 SAT, WASH = 0.65, 0.12      # colours 35% weaker, then washed 12% toward the room's own wall
@@ -29,3 +31,17 @@ for state in ("closed", "open"):
     im, wall = tone(made[f"bare_{state}"].crop((0, 0, 384, 128)))
     im.save(OUT / f"{state}.png")
     print("wrote", f"assets/ship/sports-bar/{state}.png", im.size, "its wall", wall)
+
+# The waitress behind the counter once it is open, wiping a mug (assets/source/people/barwaitress-raw/, `polish1`): her frames, 96 px, and what of the room is
+# in front of her: the counter from its top down, the beer tap, the aft stool's back and its beer.
+front = Image.new("RGBA", im.size)
+for box in ((34, 92, 190, 128), (104, 78, 121, 92), (152, 82, 163, 92)):
+    front.paste(im.crop(box), box[:2])
+front.save(OUT / "open-front.png")
+sheet = Image.new("RGBA", (96 * 16, 96))
+for k in range(16):
+    f = Image.open(ROOT / f"assets/source/people/barwaitress-raw/tries/polish1/{k}.png").convert("RGBA")
+    f.putalpha(f.getchannel("A").point(lambda v: 255 * (v > 127)))
+    sheet.paste(palettize(f), (96 * k, 0))
+sheet.save(OUT / "waitress.png")
+print("wrote assets/ship/sports-bar/open-front.png, waitress.png")

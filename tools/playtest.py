@@ -7071,6 +7071,97 @@ def scenario_region6__washie(b):
     return ok
 
 
+def scenario_region6__waitress(b):
+    """The Sports Bar's waitress (the user, 2026-12-15, 11BY, 11CG, 11CM; src/world/barwaitress.js): the bar closed, mugs from the crate to the counter, her hands
+    empty back, passable at both; walking she bounces Bumbusik, a hop clears her; dashed at she looks back, the mugs wobbling, from behind the mugs alone; a
+    tangerine stopped and passed back; a cone gets by. The bar open: behind the counter, no one on the floor."""
+    S, D11 = "window.__ship", floor_y(11)
+    K = mover("haz_barwaitress_11")
+    st = lambda: b.eval(f"{K}.state()")
+    hit = lambda: b.eval(f"!!{S}.lastMishap")
+
+    def at(m, q="", settle=1.2):
+        b.open("?reset&play&at=bar11&did=bb1,bb5&tangerines=infinite" + q, start=None)
+        wait(0.6)
+        b.teleport(exact_x(m), D11)
+        wait(settle)
+
+    def walking(mugs, a, z):
+        return wait_js(b, f"(() => {{ const k = {K}.state(); return k.stage === 'walk' && !k.act && k.mugs === {'true' if mugs else 'false'} && k.x > {exact_x(a)} && k.x < {exact_x(z)}; }})()", 28)
+
+    at(202.8)
+    seen = set()
+    ok, way = True, {}
+    for _ in range(30 * 16):
+        wait(1 / 30)
+        s = st()
+        seen.add((s["stage"], s["mugs"]))
+        ok &= s["blocking"] == (s["stage"] == "walk")
+        if s["stage"] == "walk":
+            way[s["mugs"]] = s["dir"]
+    ok = check(ok and seen == {("walk", True), ("walk", False), ("hands", True), ("hands", False)} and way == {True: -1, False: 1} and not hit(),
+               "her round: mugs to the counter, empty hands back, in the way only walking", (sorted(seen), way))
+    for mugs in (True, False):
+        for front in (True, False):
+            at(202.8)
+            ok &= walking(mugs, 204.9, 206.3)
+            s = st()
+            side = s["dir"] if front else -s["dir"]
+            b.teleport(s["x"] + side * 62, D11)
+            go = "left" if side > 0 else "right"
+            b.key(go, True)
+            wait(0.1)
+            b.tap("d")
+            acts = set()
+            for _ in range(40):
+                wait(1 / 30)
+                s = st()
+                if s["act"]:
+                    acts.add(s["act"]["kind"])
+            b.key(go, False)
+            want = {"look"} if front else {"wobble"} if mugs else set()
+            ok &= check(acts == want and not hit(), f"dashed {'at' if front else 'from behind'}, {'the mugs' if mugs else 'her hands empty'}: {want or 'on she walks'}", acts)
+    at(203.0)
+    walking(True, 205.5, 206.6)
+    b.key("right", True)
+    ok &= check(wait_js(b, f"{S}.lastMishap?.what === 'passenger'", 4) and st()["struck"], "run into: the bounce, and she stands", st())
+    b.key("right", False)
+    at(203.0)
+    walking(True, 205.5, 206.4)
+    b.key("right", True)
+    wait_js(b, f"{K}.state().x - {S}.player.x < 56", 4)
+    b.key("space", True)
+    wait(0.45)
+    b.key("space", False)
+    wait(0.5)
+    b.key("right", False)
+    ok &= check(b.state()["x"] > st()["x"] and not hit(), "a hop clears her", (b.state()["x"], st()["x"]))
+    for mugs, m in ((True, 203.4), (False, 208.6)):
+        at(m)
+        walking(mugs, 205.3, 206.4)
+        if not mugs:
+            b.tap("left")
+        n = b.eval(f"{S}.loose.all.length")
+        b.tap("f")
+        got = wait_js(b, f"{K}.state().act?.kind === 'kick' && {K}.state().act.k >= 6", 4)
+        s = st()
+        ok &= check(got and s["act"]["ball"] and abs(abs(s["act"]["ball"][0] - s["x"]) - (10 if mugs else 12)) <= 1 and not s["blocking"], "a tangerine: under her foot, she out of the way", s)
+        if mugs:
+            b.shot("region6-waitress-kick")
+        ok &= check(wait_js(b, f"!{K}.state().act?.ball && ({S}.loose.all.length > {n} || {S}.save.tangerines > 0)", 3), "and passed back", b.eval(f"{S}.loose.all.length"))
+    at(209.0)
+    b.eval(f"{S}.world.carryBox.take('cone')")
+    hold_until(b, "left", lambda s: s["x"] < exact_x(202.8), 6)
+    ok &= check(carrying(b) == "cone" and not hit() and b.state()["x"] < exact_x(203.2), "the kid's cone gets by her", carrying(b))
+    at(203.2, "&regions=1,2,3,4,5,6,7,8")
+    bar = b.eval(f"{mover('sportsbar')}.state()")
+    ok &= check(not st()["visible"] and bar["open"] and bar["waitress"] is not False, "the bar open: she is behind the counter", (st()["visible"], bar))
+    b.hold("right", 1.6)
+    ok &= check(b.state()["x"] > exact_x(206.5) and not hit(), "and no one in the way", b.state()["x"])
+    b.shot("region6-waitress-open")
+    return ok
+
+
 def scenario_region6__carpenter(b):
     """The carpenter on the midship stairs, deck 11 up to deck 12 (the user, 2026-12-14, 11AI; src/world/carpenter.js): his whole round on the
     stairs, the hole behind the panel, the rope's WALL REPAIR; she is kept down; neither her dash nor a tangerine is anything to him, nor he
@@ -8295,7 +8386,7 @@ def scenario_region6(b):
     s = climb(b, "stairs-aft-11-12", 0.6)
     ok &= check(s["y"] == D11 and b.eval("window.__ship.lastBlocked?.shrug") and b.eval(f"{mover('blk_fan_c11')}.state().visible") and person(b, "blk_fan_a")["on"],
                 "the aft flight up: a fan sitting on it, waiting for the Sports Bar", b.eval("window.__ship.lastBlocked"))
-    ok &= check(b.eval(f"{mover('sportsbar')}.state()") == {"open": False, "shown": ["closed"]}, "the bar is closed", b.eval(f"{mover('sportsbar')}.state()"))
+    ok &= check(b.eval(f"{mover('sportsbar')}.state()") == {"open": False, "shown": ["closed"], "waitress": False}, "the bar is closed", b.eval(f"{mover('sportsbar')}.state()"))
     b.shot("region6-fans")
     wait(0.6)
     # The Great Outdoors: the machine. A short swirl, too long a one, and a proper one.
@@ -9707,7 +9798,7 @@ def scenario_region8(b):
     b.shot("region8-terrace")
     ok &= check(not person(b, "blk_fan_a")["on"] and person(b, "amb_sportsbar_a")["on"], "the fans are off the stairs, in the Sports Bar",
                 (person(b, "blk_fan_a"), person(b, "amb_sportsbar_a")))
-    ok &= check(b.eval(f"{mover('sportsbar')}.state()") == {"open": True, "shown": ["open"]} and not b.eval(f"{mover('blk_fan_c11')}.state().visible"), "the bar is open, the stairs free",
+    ok &= check(b.eval(f"{mover('sportsbar')}.state()")["shown"] == ["open"] and not b.eval(f"{mover('blk_fan_c11')}.state().visible"), "the bar is open, the stairs free",
                 b.eval(f"{mover('sportsbar')}.state()"))
     ok &= check(b.eval(f"{mover('blk_carpenter')}.state().on"), "the carpenter stays on the midship flight until the horn (the user, 2026-12-14)")
     pocket = b.state()["tangerines"]

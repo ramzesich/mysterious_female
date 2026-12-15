@@ -111,7 +111,7 @@ op.put("right-2", 184, (324, 84, 341, 98), by_shape=True)
 aft = chair()
 fore = aft.transpose(Image.FLIP_LEFT_RIGHT)
 op.im.paste(fore, (297, 79), fore); op.im.paste(aft, (349, 79), aft)
-op.crate()
+# (No crate once it is open: she has unpacked it.)
 bare_open = op.im.copy()          # (without the doors and the sign, which the game draws: tools/build_sportsbar.py)
 op.doors()
 op.im.save(D / "open.png")
@@ -134,7 +134,7 @@ def down(im, x, seat_row, top):
 
 
 stool = cut("left-2", 0, (150, 83, 176, F), stool_px)
-for x in (42, 66, 154):
+for x in (42, 126, 154):       # (none where the waitress sets her mugs down, forward of the tap)
     down(stool, x, 11, 92)
 down(fore, 308, 26, 98); down(aft, 338, 26, 98)
 cl.crate()

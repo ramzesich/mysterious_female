@@ -9729,3 +9729,10 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Why:** nothing in the game said why a crowd for a game stood on the stairs beside an empty bar; and the bar's green walls and counter were the Windjammer's.
 - **Also:** the gull on the Great Outdoors' rail is behind the open door there.
 - The whole of it, its lessons and tests: docs/part-11-round-3-log.md, "(4a)". 116 generations. Not merged.
+
+## 2026-12-15: the Sports Bar's waitress (the Implementation session, `fill-ship`)
+
+- **What (the user's, 11BY, 11CG, 11CM, 11CQ):** while the bar is closed she carries columns of mugs from the crate to the counter and bounces Bumbusik walking; behind the counter once it is open. Her look back at a dash, the mugs' wobble, her
+  kick of a tangerine. The whole of it: docs/part-11-round-3-log.md, "(4b)".
+- **Taken back on the way:** a whistle between her lips, blown at a dash (the user).
+- **Tests:** `region6.waitress` and what she touches, 90 scenarios, pass. Not merged.

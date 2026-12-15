@@ -245,6 +245,9 @@ CAST = {
     "husband": ("5b85cf25-df58-47e2-b592-affd32aff145", {"idle": 4, "wave": 6, "laugh": 8, "give": 6, "eat": 5, "embrace": 8, "run": 14, "bowl-fill": 5, "bowl-eat": 8, "bowl-walk": 8}, {"own_colours": True}),
     "fan_a": ("dc207d50-0515-4a17-b85e-03130517536d", {"cheer": 9, "waiting": 10}, {"cut": {"waiting": ("wait", [0] * 14 + [1, 2, 3, 4] + [5] * 4 + [6] * 10 + [10, 11] + [0] * 2)}}),
     "fan_b": ("76e60a27-a813-4456-8d85-e7830eb21730", {"cheer": 9, "waiting": 10, "watch": 9}, {"cut": {"watch": ("behind", [0] * 14 + [1, 2, 3, 3, 2, 1, 2, 3, 3, 3, 2, 1]), "waiting": ("wait", [0] * 12 + [1, 2, 3] + [4] * 9 + [6, 7, 8, 9, 10, 11] + [0] * 7)}}),
+    # (The Sports Bar's waitress, 2026-12-15: her folder is written from barwaitress-raw/clips, its README has the jobs; her frames are set from one clock,
+    # src/world/barwaitress.js.)
+    "barwaitress": ("b789d32e-f6a2-444a-aa57-1bd0bc81d732", {"walk": 12, "walkmugs": 12, "look": 11, "lookmugs": 11, "wobble": 11, "kick": 11, "kickmugs": 11, "counter": 9}, {}),
     "fan_c": ("beeb5d2c-2cc0-4145-98d0-b570504269aa", {"cheer": 7}, {}),
     # The painter (no longer on the ship, 2026-12-14: src/world/carpenter.js); the gym's two; Topsiders' barman; guests at the Great
     # Outdoors' far tables, each seated on a wicker chair of their own.

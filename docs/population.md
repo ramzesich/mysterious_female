@@ -894,7 +894,7 @@ lobby doors on 9 and 10 are the gold ones).
 **The aft lobby 194-202.** The bearded fan on the flight up (`blk_fan_c11`); the queue for the Sports Bar at its door, 200.6 and 201.3 m (`blk_fan_a`, `blk_fan_b`), against the wall, the lift's doors clear.
 
 **The Sports Bar 202-210.** Closed until region 8 (`sportsbar`, src/world/sportsbar.js), the fans waiting outside; open after, `amb_sportsbar_a` to `_c` at the big screen
-(205.9, 206.75 with her back to us, 207.5 m). The waitress (row 67): to come.
+(205.9, 206.75 with her back to us, 207.5 m). The waitress (row 67, `haz_barwaitress_11`, 203.81 to 207.83 m): closed, mugs from the crate to the counter, the bounce; open, behind the counter (src/world/barwaitress.js, 2026-12-15).
 
 **The Great Outdoors 210-244, his place.**
 
