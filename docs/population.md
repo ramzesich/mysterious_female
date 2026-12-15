@@ -11,7 +11,7 @@ Each entity has an **id** for the layout file (`tools/ship_layout.py`) and the m
 `npc_` a person, `amb_` scenery people (no collision, no bubble), `haz_` a hazard or obstacle, `blk_`
 a block on a flight, `rdr_` a card reader on a door or flight, `door_` a one-way or scripted door,
 `tan_` a tangerine, `book_` a library book, `item_` another pickup, `src_` a tray source, `cp_` a
-checkpoint, `sec_` a secret (the twenty-four of GAME_DESIGN.md §6.1.11, the user, 2026-12-05; the chute's `sec_chute` and the cat portrait's `sec_cat_look` 2026-12-09, the towel animals' `sec_towelart` and the Medical Center's `sec_bell`, `sec_eye_chart`, `sec_scale` 2026-12-13), `quirk_` a quirk that is
+checkpoint, `sec_` a secret (the twenty-five of GAME_DESIGN.md §6.1.11, the user, 2026-12-05; Guest Services' `sec_mic` 2026-12-14; the chute's `sec_chute` and the cat portrait's `sec_cat_look` 2026-12-09, the towel animals' `sec_towelart` and the Medical Center's `sec_bell`, `sec_eye_chart`, `sec_scale` 2026-12-13), `quirk_` a quirk that is
 none, `prop_` a thing only to look at, `slot_` a photo slot, `room_` an enterable room, `bb_` a Bumbot
 beat, `riv_` a rival appearance, `scn_` a scripted scene, `sign_` a sign, `gull_` and `gust_` the
 weather.
@@ -102,7 +102,7 @@ having no end: one for each towel animal at `towelcart_10`, 2026-12-13, `save.gi
 | 4 | 30 | `tan_4_30` | On a room-service tray on its stand, by the luggage stack (2026-11-25, plan-the-rest §7d) | 1 |
 | 4 | 112 | `tan_4_laundry` | A shelf in the laundry (`room_laundry`), the laundress at her table clear of it | 1 |
 | 4 | 165 | `tan_4_store` | Crates in the dry store (`room_store`) | 2 |
-| 5 | 90 | `tan_5_cafe` | On the Atrium Café's table beside its fruit bowl (the user, 2026-11-25) | 1 |
+| 5 | 83.6 | `tan_5_cafe` | On the Atrium Café's table, 2 px into its top (the user, 2026-12-14; its fruit bowl, hidden behind it, gone) | 1 |
 | 5 | 190 | `tan_5_dessert` | The Four Seasons' dessert cart, on its plate | 1 |
 | 5 | 244-245 | `tan_5_bowl_1` to `_3` | Out of the Seven Seas' fruit bowl as Bumbot knocks it off the pass's counter: each where it rolls to rest (2026-11-24) | 3 |
 | 5 | 253 | `tan_5_galley` | The crate in the galley (`room_galley`), breakable: `sec_crate_galley`, a secret (2026-12-05); 18 px from its left wall since 2026-12-06 (was 36), its own picture; broken, its two hop out and are hers after a moment (`src/world/crate.js`) | 2 |
@@ -302,7 +302,8 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | The court's basketballs | 12 | 14a, 14b | stiff onto her back / her face, lying dazed | `bounce`, `headBonk`, `bellyFlop` | `region8`, `mishaps.ball` |
 | The boat drill (`haz_drill`) | 7 | 15 | Ouch!: onto all fours, dizzy, the boat down to her back, she crawls away through the fade (since 2026-11-21) | `boatThump` | `region7`, `mishaps.things` |
 | The sprinklers | 8 to 10 | 16 | soaked, a sneeze, she squelches back | `herSneeze`, `splashSmall` | `region4`, `mishaps.things` |
-| The sauna's steam; Bliss's fog machine (`haz_fog`, deck 6 at the DJ booth, §7f) | 11, 6 | 17 | her hair a puff, she fans herself and swoons | `steam`, `plop`, `herCough` | `region9`, `mishaps.stretches` |
+| The sauna's steam (and Bliss's fog machine, `haz_fog`, until 2026-12-15) | 11 | 17 | her hair a puff, she fans herself and swoons | `steam`, `plop`, `herCough` | `region9` |
+| Bliss's old couple at the twist (`passenger`; `haz_twist_6`, deck 6, 116.5 m; 2026-12-15), run or jumped into; too tall to hop standing, hopped when low | 6 | 10f | she bounces off and sits; they dance on | `thump` | `region2.bliss`, `mishaps.stretches` |
 | The towel stacks (`haz_towels_9`; `haz_towels_4`, 169.6 m, §7f) | 4, 9 | 18 | buried, up in a towel turban | `towelFall`, `cloth`, `towelFlump` | `region4`, `mishaps.things`, `mishaps.stretches` |
 | Teppanyaki's flares | 12 | 19 | sooty, blinking, a cough | `flare`, `yelpHot`, `herCough` | `region8` |
 | The gulls on the rails (the boat walkway's two, `WALKWAY_PERCH`, go up the moment she is near, §7f) | balconies, the walkway, 12 | 20 | on her head; with a tangerine, it takes one | `gullDive`, `flap` | `region7`, `region8`, `pocket`, `mishaps.gulls`, `mishaps.stretches` |
@@ -406,10 +407,12 @@ character, built in step 1 (the user, 2026-11-13).
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 84 | `amb_reception` | Guest Services' receptionist | `static` | A character |
+| 99.55 | `npc_reception` | Guest Services' receptionist (`amb_reception` until 2026-12-14) | `static`; an envelope in her cloud until she has handed over the letter (`flag:letter`) | A character |
+| 99.75 | `gs_letter` | **The letter left for her** (the user, 2026-12-14): from the start, E at the counter with empty hands, every time; the receptionist ducks for a plain envelope, it opens full screen, she hands it back; from S.O.S Pets Israel, about Shprotik | `quirk(E)`; no chime, no count, no pulse | `tools/build_guest_services.py`; its text is the user's, in both languages |
+| 100.79 | `sec_mic` | **The paging microphone** at the counter's aft end (the user, 2026-12-14): E with empty hands, any time; two taps, a squeal, the view out to the atrium's floor, glass door to glass door; everyone there covers their ears (`wince`: the receptionist, the strolling couple, the photographer, the bride or the lady), then looks at her; her shrug | `quirk(E)`; a secret, its chime the first time | `desk-mic`; `tap.png` |
 | 87.25, 89.42 | `haz_photo_5`, `haz_posed_5` | The photographer and the lady he photographs either side of the session's screen (88.375 m), **from the atrium stairs' opening until the catch** (the user, 2026-12-12; while the stairs are shut he and the wedding's bride are on the staircase's arms, `amb_photo_5`, `amb_posed_5`, and the floor is free); both in her way (2026-11-29: "one of the people, whom he photographs, should go") | after `lifted:photographer`, until `flag:catch`; two hops in a row; her pose in the screen's flash between them | Two characters |
 | 88-100 | `amb_trio` | A string trio on the atrium floor (optional) | `static`, a play loop | Three characters |
-| 90 | `tan_5_cafe` | The café's fruit bowl | | |
+| 83.6 | `tan_5_cafe` | On the café's table | | |
 | 92 | `sec_lift_glimpse` | (Until 2026-12-11: the glass elevator at deck 5, the car's panel lighting 5 only. The two glass elevators start at deck 6 now; here stands the double staircase's foot, its two glass tubes behind it) | | Gone |
 
 **Part 11's third round on deck 5 (built 2026-11-29; `docs/part-11-round-3-log.md`):** `haz_bag_5` (84.6 m, a cabin
@@ -466,12 +469,15 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 **The atrium walk 82-102.** `amb_couple_6` at the balcony rail; the forward glass elevator's car (`bb_lift`,
 §9.2); the double staircase's two arms come up either side of the two elevators (no stairs up to 7 here since 2026-12-11).
 
-**Bliss 110-124.**
+**Bliss 110-124.** Redecorated from the user's photos 2026-12-15 (`assets/source/bliss/README.md`): the room one picture, washed 20%: the sofa, two tub
+chairs and their table, two columns, two paintings, the BLISS sign, the stage with its star curtain, the bar's hatch.
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 114 | `amb_dj` | The DJ in his booth | `static`, bobs | A character |
-| 117 | `sec_dance` | The dance floor | `quirk(still 3)`: she dances | A clip |
+| 112.6 | `amb_bliss_lady` | A lady with a martini on the sofa, watching the couple | Behind her way; her foot to the music, a sip now and then | Built 2026-12-15 |
+| 116.5 | `haz_twist_6` | **The old couple at the twist**, between the two speakers (the user, 2026-12-15, where the fog machine was) | 3 s standing (no jump clears them), down, 1.5 s low (the hop), up; run or jumped into, 10f; her dash and a load pass; they do not want a tangerine | Built (`src/world/twist.js`) |
+| 119.6 | `sec_dance` | Under the disco ball, before the star curtain | `still(1)`: she dances 10 s (with her husband after his book); the stage's lamps, their beams and the ball's rays come alive | Built (`src/world/bliss.js`) |
+| 121.3 | `amb_dj` | The DJ in his booth | Stands; plays along while she dances | A character |
 | 118 | `rdr_trunk_bliss` | The crew trunk's deck 6 door, red (the way to region 4) | As built, decks 6-7-9 | Trunk art built |
 
 **The shops, Perspectives 124-136.** 125 the midships crew trunk's deck 6 door (blue, where she comes up from region 1); 132
@@ -592,7 +598,7 @@ she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 241.65 | `rdr_booth` + `room_lighting` | The lighting booth (red), its door at the balcony's aft end by the parapet since 2026-12-05 (the user: a catwalk "not above the stage makes zero sense"; at 206 till then): the room 240.4-250.4, the console, a window on the stage's front, the catwalk over the stage (its own floor there, `plat_booth`), `slot_lighting` at its end, the hatch Bumbot vanished through (decor) | `room` | Drawn by hand |
+| 241.65 | `rdr_booth` + `room_lighting` | The lighting booth (red), its door at the balcony's aft end by the parapet since 2026-12-05 (the user: a catwalk "not above the stage makes zero sense"; at 206 till then): the room 240.4-250.4, the console, a window on the stage's front, the catwalk over the stage (its own floor there, `plat_booth`), `sec_engraving` at its end; **across the way to it a bar of three lamps** (2026-12-14, `src/world/lampbar.js`: room px 251 to 353, 16 px over the grating, a wall for her to the ceiling) until E at the console (`booth_console`, the flag `lampbar`) | `room` | Drawn by hand |
 | 204.2 | `haz_popcorn` | The man with the popcorn tub (`amb_audience_3`) in the first seat (from deck 6's stalls, 2026-12-05, the user: "put him at the first forward row"; the seat still dealt, its draw thrown away): his tub tips 1 s after she is within 800 px, then 6 to 9 s after each spill is gone (`POPCORN.first`, `again`, as the woman's on deck 6); the spill lies 204.5 to 205.8 m, a slip (1) | `Popcorn` | Built |
 | 211.45-217.14 | `haz_seller_7` | The popsicle seller (row 91, 2026-12-05): an old-time vendor in a white jacket and cap, a tray of popsicles on a strap; walks between two seated guests (210.85, 216.54 m: their seats held, `SELLER_SEATS`) at 0.75 m/s and stops 0.6 m on the stage side of each, his back to us, a popsicle held out (`hand`) 2.6 s; walking, he bounces her (10f), a hop clears him; hands full, at a tangerine he turns his back | `QUEUES` `browse`, `bounce`, `fed: 'turn'` | Built |
 | 219.625-220.125 | `haz_popsicle_7` | A popsicle dropped from the seller's tray (row 92, 2026-12-05), between the little girl's seat and the next: the seller's own popsicle laid on its side in lime (`popsicle-lying`, the things atlas), in a melt puddle drawn as the ice swan's in the palette's limes (`Mop`'s `look: 'lime'`, `thing`, `glints`); wet for good (`still`): run onto, a slip (1), standing or hopped nothing | `MOPS` | Built |
@@ -862,7 +868,7 @@ lobby doors on 9 and 10 are the gold ones).
 | 112 | `sec_chess` | The giant chess set (one row of eight squares; white rook, knight, king on 1 to 3, black pawn, queen, rook on 5, 7, 8; 2026-12-05) | `quirk(E)`: once, she pushes the black pawn forward onto square 4; the white king falls flat behind the knight; the chime; so it stays | |
 | 116.43 | `haz_towelwar_11` | **The towel war** (2026-12-13, part 11's deck 11, item 1; in the place of two sunbathers): two ladies tugging a ship's towel, a lounger behind them (`prop_towelwar_bed`) | Either bounces her (46); over the near one onto the towel, up and on over the far one; her dash: the towel flies up; a tangerine springs off it | `assets/source/people/towelwar-raw/` |
 | 119-131, 134-140 | the pools | Built; the first drains in `scn_drain` | | |
-| 123-128 | `gull_pool` | Two gulls circling over the gap where deck 12 is open above the pool | Dive at food within 4 m (the shadow 1 s before); a cone held up takes one away 20 s; gone while the kid is an ally | Gulls |
+| 123-128 | `gull_pool` | Two gulls circling over the gap where deck 12 is open above the pool, just over the beam of deck 12's glass wall (the user, 2026-12-14) | Dive at food within 4 m (the shadow 1 s before); a cone held up takes one away 20 s; gone while the kid is an ally | Gulls |
 | 128.5 | `door_hatch_pool` | The maintenance hatch on the tank's floor, seen a little from above (washed out under the water) | E in the dry tank: its lid up, down its ladder, out of deck 10's ceiling at 128.5 | Generated (`tools/build_pool.py`) |
 | 129.8 | the drain's grate | In the tank's floor at its aft end: where the water goes | Decor | Generated |
 | 131.7 | `haz_lever` | The drain's lever, a valve on a stand, knee-high, by the first pool's aft rim | Thrown by Bumbot: it goes over under him | Generated (`tools/build_pool.py`) |
@@ -922,7 +928,7 @@ second, the camera zooms out forward over the bow (-63.4 to 60.6 m, every deck c
 at the bar, `amb_barman_sp`; `amb_lounge` two in armchairs.
 
 **The kids' pool 57.5-67.** 60 `sec_slide` (E at its ladder: she climbs it, rides down its chute and off its foot into
-the pool; her own clips since 2026-12-05, `tools/build_slide_ride.py`); `gull_bow_a` six gulls about the pool until the horn (the block planned here, "they flap in her face:
+the pool; her own clips since 2026-12-05, `tools/build_slide_ride.py`); `gull_bow_a` six gulls about the pool until the horn (**the two afloat fly up as she swims at them** or jumps in by them, and sit down on the water once she is past or at rest, **the rim's and the mushroom's two as she runs or jumps by**: `FLOCK_LIFT`; the user, 2026-12-14; the block planned here, "they flap in her face:
 Swooped if she pushes through before the horn; the way through is then the pool itself", was never built; since
 2026-11-27 one on the forward rim, two on the splash mushroom's cap, two afloat, in poses of
 their own: `FLOCK_BIRDS`; the one on the slide's top gone 2026-12-05, the user);

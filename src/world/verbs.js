@@ -40,7 +40,7 @@ export const verbs = {
     // --- Crawling: ↓ on the floor, then ←/→ -------------------------------------------------------
     // Under a laundry line, through a pillow fort, along the duct. She stays down while there is
     // something over her.
-    updateCrawl(input, onFloor) {
+    updateCrawl(input, onFloor, dt) {
         const p = this.player;
         // (Under something low she stays down; standing, it stops her like a wall.)
         const low = this.route === 'duct' || (this.crawling && this.world.lowAt(p.x, p.y));
@@ -55,20 +55,29 @@ export const verbs = {
         // (Nor where ↓ and Space is her way down a balcony's partition or a column: src/world/balcony.js.)
         const want = low || (input.down && !this.downLatch && can && (onFloor || this.crawling) && !this.balconyWayDown());
         if (want !== this.crawling) this.setCrawl(want);
+        else if (want && p.body.width < VERBS.crawlWidth && (input.left || input.right)) {
+            this.crawlBody(Math.min(VERBS.crawlWidth, p.body.width + Math.min(2, VERBS.crawlGrow * dt)));
+        }
         return this.crawling;
     },
 
     setCrawl(on) {
-        const p = this.player, body = p.body;
-        const h = on ? VERBS.crawlHeight : PLAYER.bodyHeight;
-        const w = on ? 30 : PLAYER.bodyWidth;
+        const p = this.player;
         // (On hands and knees her picture is `VERBS.crawlDrop` px lower than her body, as `herDrop` sets it: the user,
         // 2026-11-26, "shift her crawl one pixel down, everywhere in the game".)
         const down = PLAYER.sink + (on ? VERBS.crawlDrop : 0);
         if (on || this.crawling) p.setDisplayOrigin(p.width / 2, p.height - down);
-        body.setSize(w, h);
-        body.setOffset((PLAYER.cell - w) / 2, PLAYER.cell - h - down);
         this.crawling = on;
+        this.crawlBody(PLAYER.bodyWidth);
+    },
+
+    // Her body on hands and knees is twice as wide as standing. Made so at once, right against a cart, she was deeper in it than the
+    // physics puts back, and crawled through it (found 2026-12-14): it widens as she sets off (`updateCrawl`), a little at a
+    // time, so that whatever stops her goes on stopping her.
+    crawlBody(w) {
+        const h = this.crawling ? VERBS.crawlHeight : PLAYER.bodyHeight, down = PLAYER.sink + (this.crawling ? VERBS.crawlDrop : 0);
+        this.player.body.setSize(w, h);
+        this.player.body.setOffset((PLAYER.cell - w) / 2, PLAYER.cell - h - down);
     },
 
     poseCrawl(vx) {

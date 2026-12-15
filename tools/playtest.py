@@ -6598,6 +6598,31 @@ def scenario_region9__cap(b):
     hit = wait_js(b, f"!!{S}.lastMishap", 3)
     b.key("left", False)
     ok &= check(hit and b.eval(f"{S}.lastMishap?.id") == "10f" and st()["struck"], "run into, he bounces her (10f)", b.eval(f"{S}.lastMishap"))
+    # Run into in the middle of something, he finishes it (the user, 2026-12-15: "he was in the middle of throwing up his cap, and he
+    # just froze mid action"): the cap comes down on his head; dropped, he is after it while she sits behind him; she between
+    # him and it, he waits; strolling, he stands on both feet.
+    def caught(what, throws, side):
+        """She runs into him a third of a second into `what`, from ahead of him (`side` 1) or behind."""
+        put(side * 200, stage="stroll" if what == "stroll" else "ready", throws=throws)
+        wait_js(b, f"{K}.state().stage === '{what}'", 2)
+        wait(0.35)
+        b.eval(f"(k => {{ const S = {S}, p = k.people[0]; k.graceUntil = k.bouncedAt = 0; S.player.body.reset(p.x + {side * 16}, {D10});"
+               f" S.player.setFlipX({str(side > 0).lower()}); S.player.body.setVelocityX({-side * 140}); }})({K})")
+        return wait_js(b, f"{S}.lastMishap?.id === '10f'", 0.3)
+    down = f"{S}.mode !== 'play' && !{S}.respawning"
+    hit = caught("toss", 0, -1)
+    ok &= check(hit and wait_js(b, f"{K}.state().stage === 'on'", 1.5) and b.eval(down) and b.eval(f"!{K}.capImg.visible"),
+                "run into as he tosses it: the cap comes down on his head all the same", st())
+    hit = caught("miss", 1, -1)
+    at = st()["x"]
+    ok &= check(hit and wait_js(b, f"{K}.state().x > {at} + 40", 1.9) and b.eval(down), "as he drops it, she behind him: he is after it while she sits", (at, st()))
+    hit = caught("miss", 1, 1)
+    at = st()["x"]
+    rolls = wait_js(b, f"{K}.state().cap?.x > {at} + 60", 1.6)
+    ok &= check(hit and rolls and b.eval(down) and abs(st()["x"] - at) < 0.5, "she in front of him: the cap rolls by, he waits", (at, st()))
+    hit = caught("stroll", 0, -1)
+    wait(0.5)
+    ok &= check(hit and b.eval(down) and b.eval(f"(p => p.sprite.frame.name == p.meta.stand)({K}.people[0])"), "strolling: he stands on both feet", st())
     put(90)
     ok &= check(wait_js(b, f"{K}.state().dir === -1", 3) and MID + 90 - st()["x"] > 36 and not b.eval(f"{S}.lastMishap"), "she standing in his way: he turns back", st())
     # Her dash.
@@ -7776,6 +7801,67 @@ def scenario_region4__wind(b):
     ok &= check(b.state()["mode"] == "play" and q()["down"][3] == 1, "only her legs under it: nothing", (b.state(), q()))
     b.tap("o"); wait(1.5)
     ok &= check(js(b, f"!{W}.fan.visible && !{W}.spiders.some(k => k.img.visible)"), "none of it in the outside view")
+    return ok
+
+
+def scenario_region4__crawlstop(b):
+    """What stops her standing stops her on hands and knees (found 2026-12-14: ↓ right against a thing made her body twice as wide
+    inside it, and she crawled through carts, crates, the steward's trolley): each kind of thing, from both sides, ↓ right against
+    it and a little short of it; a locked one-way end from its shut side. The forts and the pinata are still crawled under."""
+    S = MS
+    ok = True
+    def fresh():
+        b.open("?reset&play", start=None)
+        wait(0.2)
+        b.eval(f"{S}.progress.learn('crawl')")
+    def crawl(l, r, y, route, side, short):
+        b.teleport(l - 32 if side > 0 else r + 32, y, route)
+        wait(0.25)
+        key, gap = ("right", lambda: l - b.eval(f"{S}.player.x")) if side > 0 else ("left", lambda: b.eval(f"{S}.player.x") - r)
+        b.key(key, True)
+        if short:
+            for _ in range(30):
+                wait(1 / 60)
+                if gap() < 16:
+                    break
+        else:
+            wait(0.4)
+        b.key("down", True)
+        near, crawled = gap(), False
+        for _ in range(16):
+            wait(0.05)
+            near, crawled = min(near, gap()), crawled or b.eval(f"!!{S}.crawling")
+        b.key("down", False)
+        b.key(key, False)
+        return crawled, near
+    box = lambda what, i: b.eval(f"(t => [t.zone.body.left, t.zone.body.right, t.zone.body.bottom, t.route || 'inside'])({what}.find(t => t.id === '{i}'))")
+    fresh()
+    W = f"{S}.world"
+    for what, i in ((f"{W}.solids", "haz_cart_4_90"), (f"{W}.solids", "haz_bag_5"), (f"{W}.solids", "haz_tarp_7_stack"), (f"{W}.solids", "blk_lampbar"),
+                    (f"{W}.pushables", "cart_steward"), (f"{W}.pushables", "cart_linen"), (f"{W}.breakables", "haz_luggage_4"), (f"{W}.breakables", "haz_crates_11"),
+                    (f"{S}.bulkheads", "part-door-11-40")):
+        z = box(what, i)
+        sides = (1, -1)
+        got = [crawl(*z, side, short) for side in sides for short in (False, True)]
+        ok &= check(all(c and near > 0 for c, near in got), f"{i} is not crawled through", [(c, round(near, 1)) for c, near in got])
+    fresh()
+    z = b.eval(f"(t => [t.zone.body.left, t.zone.body.right, t.zone.body.bottom, 'inside'])({S}.progress.barriers.find(t => t.id === 'end-wall-9-aft'))")
+    got = [crawl(*z, -1, short) for short in (False, True)]
+    ok &= check(all(c and near > 0 for c, near in got), "nor a one-way end from its shut side", got)
+    for i in ("haz_fort_9", "haz_fort_7"):
+        for side in (1, -1):
+            l, r, y, route = box(f"{W}.lows", i)
+            b.teleport(l - 32 if side > 0 else r + 32, y, route)
+            wait(0.25)
+            key = "right" if side > 0 else "left"
+            b.key(key, True)
+            wait(0.4)
+            at = b.eval(f"{S}.player.x")
+            b.key("down", True)
+            through = wait_js(b, f"{S}.player.x > {r + 10}" if side > 0 else f"{S}.player.x < {l - 10}", 4)
+            b.key("down", False)
+            b.key(key, False)
+            ok &= check((at < l if side > 0 else at > r) and through, f"{i}: standing it stops her, on hands and knees she is through it", at)
     return ok
 
 
@@ -11323,6 +11409,75 @@ def scenario_region9__p(b):
     return ok
 
 
+def scenario_region9__glass(b):
+    """Deck 12's tall glass wall (the user, 2026-12-14): by the kids' pool from the lounge's wall to the lobby's, and along the sun
+    deck and the court, on our side from outside too; the pool deck's two gulls fly their round over its beam; the two afloat on
+    the kids' pool fly up as she swims at them, and are down on the water once she is past, or at rest beside one."""
+    from build_ship_map import glass_walls_12
+    S = "window.__ship"
+    b.open("?reset&play&at=sundeck", start=None)
+    wait(0.5)
+    ok = check(glass_walls_12() == [(exact_x(57.5) - 8, exact_x(67)), (exact_x(110), exact_x(164))], "the wall's two runs", glass_walls_12())
+    b.hold("right", 3.2)
+    wait(1.5)
+    ys = []
+    for _ in range(130):                                   # (a whole round of theirs, 12 s)
+        b.advance(0.1, draw=False)
+        ys += b.eval(f"{S}.world.foodGulls.gull_pool.birds.map(q => {D12} - q.sprite.y)")
+    ok &= check(96 < min(ys) and max(ys) < 130, "the pool's gulls fly just over the wall's beam, 96 px up", [round(min(ys)), round(max(ys))])
+    b.open("?reset&play&at=spinnaker&cards=all", start=None)
+    wait(0.5)
+    b.hold("right", 3)
+    b.tap("e")
+    wait(1)
+    up = f"{S}.world.story.flocks.find(f => f.def.id === 'gull_bow_a').birds.filter(q => q.float).map(q => Math.round({D12} - q.sprite.y))"
+    ok &= check(max(b.eval(up)) < 0, "the two afloat sit on the water", b.eval(up))
+    seen, over = [], []
+    b.key("right", True)
+    for _ in range(80):
+        b.advance(0.05, draw=False)
+        x, mode, h = b.eval(f"{S}.player.x"), b.eval(f"{S}.mode"), b.eval(up)
+        seen.append(h)
+        # (Her head by a gull's middle in the water: it is up.)
+        over += [k for q, k in zip((exact_x(59.6875), exact_x(61.25)), h) if mode == "swim" and abs(q - x) < 14]
+    b.key("right", False)
+    ok &= check(len(over) > 4 and min(over) > 24, "each is up as she swims under it", over)
+    wait(1)
+    ok &= check(b.state()["mode"] == "swim" and max(b.eval(up)) < 0, "both down again, she at rest at the pool's end", b.eval(up))
+    # The other three: the rim's as she comes out of the lounge, not through its shut door; the mushroom's two as she runs under.
+    b.open("?reset&play&at=spinnaker&cards=all", start=None)
+    wait(0.5)
+    b.hold("right", 3)
+    rest = f"{S}.world.story.flocks.find(f => f.def.id === 'gull_bow_a').birds.slice(0, 3).map(q => Math.round({D12} - q.sprite.y))"
+    ok &= check(b.eval(rest)[0] < 3, "she at the shut door: the rim's gull stands", b.eval(rest))
+    b.tap("e")
+    wait(0.4)
+    b.hold("right", 0.3)
+    ok &= check(b.eval(rest)[0] > 60, "out of the door: it is up over her head", b.eval(rest))
+    b.eval(f"{S}.spawnAt({{ x: {exact_x(66.4)}, y: {D12}, route: 'inside' }})")
+    wait(1)
+    ok &= check(b.eval(rest)[0] < 3, "she is away: it is down again", b.eval(rest))
+    b.key("left", True)
+    s = hold_until(b, [], lambda s: s["x"] < exact_x(64.75), 4)
+    two = b.eval(rest)[1:]
+    b.key("left", False)
+    ok &= check(min(two) > 80, "under the mushroom: its two gulls are up", two)
+    wait(1.5)
+    ok &= check(max(b.eval(rest)[1:]) < 63, "and sit on it again, she standing by", b.eval(rest))
+    # The outside view (O) from the spa: its door's edge is not on the closed hull; back in play it is as it was.
+    doors = f"{S}.bulkheads.filter(q => q.key).map(q => q.wall.alpha)"
+    b.eval(f"{S}.spawnAt({{ x: {exact_x(70)}, y: {D11}, route: 'inside' }})")
+    wait(1.5)
+    before = b.eval(doors)
+    b.tap("o")
+    wait(0.5)
+    ok &= check(max(before) == 1 and max(b.eval(doors)) == 0, "in the outside view no door of the spa's or the bridge's on the hull", [before, b.eval(doors)])
+    b.tap("o")
+    wait(0.5)
+    ok &= check(b.eval(doors) == before, "and back in play they are as they were", b.eval(doors))
+    return ok
+
+
 def scenario_region9__pick(b):
     """His guitar pick (§4 2.1, thing 16; deck 12, the Spinnaker Lounge): not on the amp before the table scene; after it,
     on the amp of the new bandstand corner between the cream armchair and the sofa, resting on its wide edge (the user's),
@@ -12138,6 +12293,81 @@ def scenario_mishaps__stewards(b):
     return ok
 
 
+def scenario_mishaps__air(b):
+    """Met in a jump, a person throws her back there and then (the user, 2026-12-15: "I jump onto an NPC, bump into them in mid
+    air, slide down, and then the bounce gag plays"; the ship scene's `throwBack`): at the hit the clip's frames in the air, one
+    picture of her, away from them; sat where she lands, on the floor; short of a wall behind her."""
+    b.open("?play&at=deck5")
+    ok = True
+    D5 = floor_y(5)
+    b.eval(f"""(() => {{ const S = {MS}; window.__air = null;
+        S.events.on('postupdate', () => {{ const A = window.__air; if (!A) return;
+            const pics = S.worldLayer.list.filter(o => o.texture?.key === 'her-mishaps' && o.visible);
+            A.push([S.endThrow ? 'air' : S.mode === 'play' ? 'play' : S.respawning ? 'fade' : 'down', S.player.x, S.player.body.bottom,
+                    pics.length + (S.player.visible ? 1 : 0), pics[0]?.y ?? null, !!S.lastMishap, window.__airP?.x ?? null]); }}); }})()""")
+
+    def jump(who, gap, hold, side=-1, at=None):
+        """From `gap` px short of them, running: Space at once, held `hold` s. What was shown, frame by frame, till the fade."""
+        b.wait_for(f"{MS}.mode === 'play' && !{MS}.respawning", timeout=15)
+        P = f"{MS}.world.people.byId.{who}"
+        if at is not None:
+            b.eval(f"(p => {{ p.x = {at}; p.sprite.x = {at}; }})({P})")
+        b.teleport(b.eval(f"{P}.x") + side * 120, D5)
+        wait(1.3)
+        b.eval(f"(S => {{ const p = {P}; S.lastMishap = null; S.safeUntil = 0; S.world.touchCool = 0; window.__air = []; window.__airP = p;"
+               f" for (const m of S.world.movers) if (m.people?.includes(p)) m.graceUntil = m.bouncedAt = 0;"
+               f" S.player.body.reset(p.x + {side * gap}, {D5}); S.player.setFlipX({str(side > 0).lower()}); S.player.body.setVelocityX({-side * 140}); }})({MS})")
+        key = "right" if side < 0 else "left"
+        b.key(key, True)
+        b.key("space", True)
+        wait(hold)
+        b.key("space", False)
+        wait(0.7)
+        b.key(key, False)
+        wait(0.6)
+        got = b.eval("window.__air")
+        x = b.eval(f"{P}.x")
+        b.eval("window.__air = null")
+        return got, x
+
+    for who, label in (("haz_host_5_1", "the Seven Seas' host"), ("haz_waiter", "the Seven Seas' waiter")):
+        for side in (-1, 1):
+            for gap, hold, when in ((34, 0.4, "on the way up"), (92, 0.4, "coming down")):
+                got, x = jump(who, gap, hold, side)
+                first = next((i for i, q in enumerate(got) if q[5]), None)
+                if first is None:
+                    # (The waiter walks: over him or short of him is no hit, and no fault.)
+                    ok &= check(who == "haz_waiter" or when == "coming down", f"{label}, {when}: no hit", (side, gap))
+                    continue
+                air = [q for q in got if q[0] == "air"]
+                after = got[first:]
+                on_floor = got[first][2] > D5 - 1
+                sat = next((q for q in after if q[0] == "down"), None)
+                ok &= check(on_floor or (after[0][0] == "air" and 2 <= len(air) <= 24), f"{label}, {when}, side {side}: thrown back at the hit, down in 0.4 s", (len(air), after[0]))
+                ok &= check(all(q[3] == 1 for q in after if q[0] in ("air", "down")), f"{label}, {when}, side {side}: one picture of her all the way", [q for q in after if q[3] != 1][:3])
+                # (Away from him: back the way she came, or on past him when she was over his middle already.)
+                away = 1 if got[first][1] >= got[first][6] else -1
+                ok &= check(sat and abs(sat[2] - D5) < 0.5 and (sat[1] - got[first][1]) * away > -3, f"{label}, {when}, side {side}: sat on the floor, away from him", (got[first][1], got[first][6], sat))
+    # A wall behind her: she sits clear of it.
+    b.teleport(exact_x(203.2), D5)
+    wait(0.4)
+    b.key("left", True)
+    wall, was = None, None
+    for _ in range(40):
+        wait(0.25)
+        wall = b.state()["x"]
+        if was is not None and abs(wall - was) < 0.5:
+            break
+        was = wall
+    b.key("left", False)
+    home = b.eval(f"{MS}.world.people.byId.haz_host_5_1.x")
+    got, x = jump("haz_host_5_1", 30, 0.4, at=wall + 48)
+    sat = next((q for q in got if q[0] == "down"), None)
+    ok &= check(sat and sat[1] - wall >= 18, "a wall 18 px behind her: she is not thrown into it", (wall, sat))
+    b.eval(f"{MS}.world.people.byId.haz_host_5_1.x = {home}")
+    return ok
+
+
 def scenario_mishaps__robe(b):
     """Deck 4's lady in her bathrobe, a standing line of one since 2026-11-29 (F8: "Yes, make her turn"): in her
     colours; run into, she bounces off (10f); a hop over her is clear."""
@@ -12587,11 +12817,10 @@ def scenario_mishaps__stretches(b):
     f1 = b.eval(f"[{GB}.sprite.frame.name, {GB2}.sprite.frame.name]")
     ok &= check(f0[0].startswith("gym-ball-purple-") and f0[1].startswith("gym-ball-blue-") and f0[0] != f1[0] and f0[1] != f1[1],
                 "the gym's balls: purple and blue, each turning as it rolls", (f0, f1))
-    # (Bliss's fog machine (5): she walks into its puff from forward of it, set off at its tell; since 2026-12-02 it stands
-    # forward of the trunk's door, its puff rolling forward.)
-    FG = f"{W}.movers.find(m => m.def?.id === 'haz_fog')"
-    fog = lambda: (wait_js(b, f"(p => p[0] === 'on' && p[1] > 0.2)({FG}.phase({MS}.time.now))", 8), at(exact_x(115.0), D6, False))
-    ok &= both(b, "Bliss's fog machine (17)", want="17", **run("", "right", fog), clip="^gags-steam", within=8)
+    # (Bliss's old couple at the twist, where its fog machine was until 2026-12-15: run into, they standing. `region2.bliss`.)
+    TW = f"{W}.movers.find(m => m.def?.id === 'haz_twist_6')"
+    twist = lambda: (at(exact_x(114.6), D6, False), b.eval(f"(m => {{ m.k = 100; m.graceUntil = m.bouncedAt = 0; }})({TW})"))
+    ok &= both(b, "Bliss's old couple at the twist (10f)", want="10f", **run("", "right", twist), clip="^gag-cart-bounce", within=8)
     # (The boat walkway's gull by the drill (6): she lingers by it; with none on her its gag (20), with two it takes one.)
     walk_gull = lambda: (b.teleport(exact_x(181.0) + 20, D7, "promenade"), b.eval(f"{MS}.player.setFlipX(true)"))
     ok &= mishap_hit(b, "the walkway's gull (20)", 0, walk_gull, "20", "^gags-gull", within=14, fresh=lambda: b.open("?play&reset"))
@@ -13627,6 +13856,328 @@ def scenario_loads__tea(b):
     ok &= check(why == "" and carrying(b) == "tea", f"the tea along deck 10 to 10230 in {now() - t0:.0f} s: onto the trolley, over the trays, the sprinkler waited out", why)
     b.tap("e")
     ok &= check(wait_js(b, f"{S}.save.flags.includes('dlv_tea')", 8) and carrying(b) is None, "the tea delivered, still hot", (carrying(b), her(b)))
+    return ok
+
+
+def scenario_region2__bliss(b):
+    """Bliss redecorated (the user, 2026-12-15): its room one picture, the old furniture gone; the old couple at the twist: too
+    tall to hop standing, hopped from 25 px of take-offs when low, both ways, thrown back off them in a jump; her dash and a load
+    pass, they dancing on; a tangerine off them; the lamps, their beams and the disco ball's rays while she dances, still else;
+    the lady on the sofa sipping now and then."""
+    b.open("?play&at=bar&did=bb1&tangerines=infinite")
+    ok, D6 = True, floor_y(6)
+    W = f"{MS}.world"
+    T = f"{W}.movers.find(m => m.def?.id === 'haz_twist_6')"
+    L = f"{W}.bliss"
+    mid, x0 = b.eval(f"{T}.state().x"), exact_x(110)
+    frames = js(b, f"""(() => {{ const n = {MS}.worldLayer.list, k = n.find(o => o.texture?.key === 'bliss-room');
+        return [k && [k.x, k.y, k.width, k.height], n.filter(o => o.texture?.key === 'shipart' && o.x > {x0} && o.x < {x0 + 672}
+            && Math.abs(o.y - {D6}) < 120).map(o => o.frame.name.replace(/-(bg|lt|w\\d+)$/, '')).filter(f => /velvet|neon|cocktail|disco|bar-counter/.test(f))]; }})()""")
+    ok &= check(frames[0] == [x0, D6 - 128, 672, 128] and not frames[1], "the room is one picture from glass door to glass door, the old furniture out of it", frames)
+    ok &= check(not js(b, f"{W}.movers.some(m => m.def?.id === 'haz_fog')"), "no fog machine")
+    # Each way, standing and low: which take-offs (px from their middle) carry her over.
+    b.eval(f"""(S => {{ window.__met = []; window.__keep = S.scareContact; S.scareContact = (x, w) => {{ window.__met.push(w); return true; }}; }})({MS})""")
+
+    def hops(way, k, offs):
+        over = []
+        for off in offs:
+            b.teleport(mid - way * (off + 40), D6)
+            b.eval(f"(m => {{ window.__met.length = 0; m.k = {k}; m.bouncedAt = 0; }})({T})")
+            key = "right" if way > 0 else "left"
+            b.key(key, True)
+            wait_js(b, f"({MS}.player.x - {mid - way * off}) * {way} >= 0", 2)
+            b.eval(f"{T}.graceUntil = 0")
+            b.key("space", True)
+            wait(0.85)
+            b.key("space", False)
+            b.key(key, False)
+            wait(0.1)
+            if not js(b, "window.__met.length") and (b.eval(f"{MS}.player.x") - mid) * way > 0:
+                over.append(off)
+        return over
+
+    low = js(b, f"{T}.round.reduce((n, r) => n + (r[2] === 'up' || r[2] === 'down' ? r[1] : 0), 0)")
+    for way, name in ((1, "aft"), (-1, "forward")):
+        up, down = hops(way, 300, (40, 50, 54, 58, 62, 70)), hops(way, low - 100, range(40, 78, 4))
+        ok &= check(up == [], f"going {name}, they standing: no jump clears them", up)
+        ok &= check({52, 56, 60, 64} <= set(down) and not {40, 76} & set(down), f"going {name}, they low: cleared from some 25 px of take-offs, met nearer and farther", down)
+    b.eval(f"{MS}.scareContact = window.__keep")
+    # Jumped into, they standing: thrown back in the air.
+    b.teleport(mid - 100, D6)
+    wait(1.2)
+    b.eval(f"(m => {{ m.k = 0; m.graceUntil = m.bouncedAt = 0; {MS}.safeUntil = 0; {MS}.lastMishap = null; }})({T})")
+    b.key("right", True)
+    wait_js(b, f"{MS}.player.x >= {mid - 62}", 2)
+    b.eval(f"{T}.graceUntil = 0")
+    b.key("space", True)
+    thrown = wait_js(b, f"!!{MS}.endThrow", 1.5)
+    b.key("space", False)
+    b.key("right", False)
+    ok &= check(thrown and js(b, f"{MS}.player.y") < D6 - 10 and js(b, f"{MS}.lastMishap?.id") == "10f", "jumped into standing, they throw her back there and then (10f)",
+                js(b, f"[{MS}.player.y, {MS}.lastMishap?.id]"))
+    wait_js(b, f"{MS}.mode !== 'play'", 3)           # (in the throw she is still in play)
+    wait_js(b, f"{MS}.mode === 'play' && !{MS}.respawning", 12)
+    # Her dash, their tangerine, a load.
+    b.teleport(mid - 90, D6)
+    wait(1.2)
+    b.eval(f"{T}.k = 200; {T}.graceUntil = {T}.bouncedAt = 0; {MS}.lastMishap = null")
+    b.key("right", True)
+    wait(0.05)
+    b.tap("d")
+    phases = []
+    for _ in range(12):
+        wait(0.05)
+        phases.append(js(b, f"{T}.state().phase"))
+    b.key("right", False)
+    ok &= check(js(b, f"{MS}.player.x") > mid + 40 and js(b, f"{MS}.mode") == "play" and js(b, f"{MS}.lastMishap") is None and set(phases) == {"up"},
+                "her dash goes through them, they dance on", (js(b, f"{MS}.player.x - {mid}"), phases))
+    wait(1.0)                       # (her dash over)
+    b.teleport(mid - 70, D6)
+    wait(1.2)
+    b.eval(f"{MS}.player.setFlipX(false); {T}.k = 0; window.__off = null; window.__tw = {T}.offered; {T}.offered = function (t) {{ const a = t.img.body?.velocity.x, r = window.__tw.call(this, t); "
+           f"if (t.offTwist && !window.__off) window.__off = [a, t.img.body.velocity.x, r]; return r; }}")
+    b.tap("f")
+    off = wait_js(b, "!!window.__off", 2) and js(b, "window.__off")
+    ok &= check(off and off[0] > 0 and off[1] < 0 and off[2] is False, "a tangerine thrown at them bounces off, theirs no more than before", off)
+    b.eval(f"{W}.carryBox.start('pills')")
+    b.teleport(mid - 90, D6)
+    wait(1.2)
+    b.eval(f"{T}.graceUntil = {T}.bouncedAt = 0; {MS}.lastMishap = null")
+    b.hold("right", 1.6)
+    ok &= check(js(b, f"!!{W}.carry") and js(b, f"{MS}.player.x") > mid + 40 and js(b, f"{MS}.lastMishap") is None, "with a load in her hands she walks by them",
+                js(b, f"[{MS}.player.x - {mid}, !!{W}.carry]"))
+    b.open("?play&reset&at=bar")
+    # The lady: seen to sip within her longest round, her foot going; the lights still.
+    seen = set()
+    end = now() + 40
+    meta = js(b, f"{W}.people.byId.amb_bliss_lady.meta")
+    while now() < end and not (set(meta["anims"]["sip"]) & seen and set(meta["anims"]["nod"]) & seen):
+        wait(0.05)
+        seen.add(js(b, f"{L}.state().lady"))
+    ok &= check(bool(set(meta["anims"]["sip"]) & seen and set(meta["anims"]["nod"]) & seen), "the lady on the sofa: her foot to the music, a sip", sorted(seen))
+    rest = js(b, f"{L}.state()")
+    ok &= check(not rest["lit"] and rest["stars"] > 100, "the lamps still, the curtain's lights", rest)
+    b.teleport(exact_x(117.2 + 113 / 48), D6)
+    wait(3.0)
+    a = js(b, f"{L}.state()")
+    wait(1.0)
+    c = js(b, f"{L}.state()")
+    ok &= check(js(b, f"{MS}.mode") == "scripted" and a["lit"] and a["level"] == 1 and a["tints"] != c["tints"], "she dances: the lamps change with the beat, the rays on", (a, c))
+    b.shot("region2-bliss")
+    wait(9.0)
+    end_ = js(b, f"{L}.state()")
+    ok &= check(js(b, f"{MS}.mode") == "play" and not end_["lit"] and end_["tints"] == rest["tints"], "the music over, the light as it was", end_)
+    return ok
+
+
+def scenario_region2__letter(b):
+    """Guest Services' letter (deck 5; the user, 2026-12-14): an envelope in the receptionist's cloud until she has handed
+    it over once; E, the letter full screen; a key, it is handed back and she is free; every E after the same, no cloud;
+    no pulse, no chime; nothing with a load; the Ukrainian page in Ukrainian."""
+    S = MS
+    thing = f"{S}.world.things.find(t => t.id === 'gs_letter')"
+    desk = f"{S}.world.people.byId.npc_reception"
+    page = lambda: b.eval(f"({S}.uiLayer.list.find(o => String(o.texture?.key).startsWith('guest-letter'))?.texture.key) ?? ''")
+    cloud = lambda: bool(b.eval(f"{desk}.bubbleItems[0].visible"))
+    ok = True
+    for q, want in (("", "guest-letter-en"), ("&lang=ua", "guest-letter-ua")):
+        b.open(f"?reset&play&at=guest5{q}", start=None)
+        wait(0.8)
+        x = b.eval(f"({thing}).x")
+        ok &= check(cloud() and b.eval(f"{desk}.bubble.icon") == "envelope", "an envelope in the receptionist's cloud")
+        hold_until(b, "right", lambda s: s["x"] >= x - 20, 5)
+        wait(0.4)
+        ok &= check(b.eval(f"({S}.highlight.state().flatMap(q => q.parts)).length") == 0, "nothing at the counter pulses")
+        chimes = b.eval("window.__sfx.counts.secret || 0")
+        for turn in ("the first E", "E again"):
+            b.tap("e")
+            ok &= check(wait_js(b, f"{desk}.sprite.alpha === 0 && {S}.mode === 'scripted'", 1), f"{turn}: the receptionist's clip in her place")
+            wait_js(b, f"({S}.world.library.panels || 0) > 0", 6)
+            wait(0.6)
+            ok &= check(page() == want, f"{turn}: the letter open, {want}", page())
+            b.tap("e")
+            ok &= check(wait_js(b, f"{S}.mode === 'play'", 3) and page() == "", "a key: closed, handed back, she is free")
+            ok &= check(wait_js(b, f"{desk}.sprite.alpha === 1 && !({thing}).used", 3), "the envelope put away, the receptionist at her desk")
+            wait(0.3)
+            ok &= check(not cloud() and "letter" in save_list(b, "flags"), "no cloud once she has had it", save_list(b, "flags"))
+        ok &= check(b.eval("window.__sfx.counts.secret || 0") == chimes, "no chime: not a secret")
+    b.open("?reset&play&at=guest5&did=bb1&carry=lunch", start=None)
+    wait(0.8)
+    hold_until(b, "right", lambda s: s["x"] >= x - 20, 5)
+    wait(0.3)
+    b.tap("e")
+    wait(0.5)
+    ok &= check(b.state()["mode"] == "play" and b.eval(f"{desk}.sprite.alpha") == 1, "with the lunch in her hands: nothing")
+    return ok
+
+
+def scenario_region2__mic(b):
+    """Guest Services' microphone (deck 5; the user, 2026-12-14): E, she taps it, it squeals, the view out to the atrium's
+    whole floor, hands over ears (the six who can be there, in both states of the photo session; not the cleaner past the
+    glass door), then all look at her, the camera home, her shrug and the chime, once; again at E; nothing with a load."""
+    S = MS
+    people = lambda: {i: f for i, f in b.eval(f"{S}.world.people.list.filter(p => p.on && p.meta.anims.wince).map(p => [p.id, p.meta.anims.wince.indexOf(+p.sprite.frame.name)])")}
+    cam = lambda: b.eval(f"(c => [c.zoom, Math.round(c.worldView.x), Math.round(c.worldView.right)])({S}.cameras.main)")
+    count = lambda name: b.eval(f"window.__sfx.counts.{name} || 0")
+    ok = True
+    for flags, want in (("", {"npc_reception", "haz_stroll_5_1", "haz_stroll_5_2", "amb_photo_5", "amb_posed_5"}),
+                        ("&did=bb1&cards=all", {"npc_reception", "haz_photo_5_1", "haz_posed_5_1"})):
+        b.open(f"?reset&play&at=guest5{flags}", start=None)
+        wait(0.8)
+        hold_until(b, "right", lambda s: s["x"] >= 5310, 5)
+        wait(1.0)
+        ok &= check(b.eval(f"{S}.highlight.state().some(q => q.key === 'thing:sec_mic' && q.parts.length)"), "the microphone pulses")
+        home, c0 = cam(), count("secret")
+        b.tap("e")
+        ok &= check(wait_js(b, "(window.__sfx.counts.micTok || 0) === 2", 3) and cam()[0] == 2, "two taps on it, seen close", count("micTok"))
+        ok &= check(wait_js(b, f"{S}.cameras.main.zoom === 1", 3) and count("micSqueal") == 1, "the squeal, and the view out", cam())
+        wait(0.3)
+        up, view = people(), cam()
+        ok &= check(view[1] == 4416 and view[2] == 5376, "the atrium's floor, glass door to glass door", view)
+        ok &= check(want <= {i for i, f in up.items() if f >= 3}, "everyone on it with their hands over their ears", up)
+        ok &= check(b.eval(f"{S}.player.frame.name") in b.eval(f"{S}.cache.json.get('her-meta').anims.ears"), "she too")
+        ok &= check(not b.eval(f"{S}.world.people.list.some(p => p.sprite.visible && p.sprite.alpha > 0 && p.route === 'inside' && p.y === {D5} - 144 && p.sprite.x > 4416 && p.sprite.x < 5376)"),
+                    "nobody of deck 6 on its closed side")
+        ok &= check(wait_js(b, f"{S}.mode === 'play'", 5) and b.eval(f"{S}.player.anims.currentAnim?.key") == "her-shrug", "they look at her; home again: free as she shrugs")
+        wait(1.0)
+        ok &= check(cam()[0] == 2 and abs(cam()[1] - home[1]) < 60 and not b.eval(f"{S}.world.people.list.some(p => p.held)"), "the camera hers again, everyone back to their own", (home, cam()))
+        ok &= check(count("secret") == c0 + 1 and "sec_mic" in save_list(b, "seen"), "a secret: the chime, recorded")
+        b.tap("e")
+        ok &= check(wait_js(b, "(window.__sfx.counts.micSqueal || 0) === 2", 4) and wait_js(b, f"{S}.mode === 'play'", 6) and count("secret") == c0 + 1,
+                    "E again: all of it again, no second chime")
+    b.open("?reset&play&at=guest5&did=bb1&carry=lunch", start=None)
+    wait(0.8)
+    hold_until(b, "right", lambda s: s["x"] >= 5310, 5)
+    wait(0.4)
+    ok &= check(not b.eval(f"{S}.highlight.state().length"), "with the lunch in her hands: no pulse")
+    b.tap("e")
+    wait(0.5)
+    ok &= check(b.state()["mode"] == "play" and count("micTok") == 0, "and nothing at E")
+    return ok
+
+
+def scenario_region3__lampbar(b):
+    """The lighting booth's bar of lamps (deck 7; the user, 2026-12-14): it stops her on the catwalk however she comes at it
+    (walked, dashed, in a jump, on hands and knees, also going down on them right against it) and rattles; E at the console, with
+    empty hands, raises it for good, its lamps on one after the other; then the words on the handrail."""
+    S, B = MS, f"{MS}.world.lampBar"
+    x = lambda: b.eval(f"{S}.player.x - {B}.x0")
+    count = lambda name: b.eval(f"window.__sfx.counts.{name} || 0")
+    pulse = lambda: b.eval(f"{S}.highlight.state().some(q => q.key === 'thing:booth_console' && q.parts.length && !q.leaving)")
+    at = lambda px: (b.teleport(b.eval(f"{B}.x0") + px, D7, "lighting"), wait(0.5), b.hold("right", 0.05))
+    edge, ok = 245, True
+    b.open("?reset&play&at=catwalk&cards=all&tangerines=infinite", start=None)
+    wait(0.8)
+    b.hold("right", 1.8)
+    ok &= check(abs(x() - 244) < 2 and count("rattle") == 1, "walked into: it stops her, and rattles", (x(), count("rattle")))
+    far = 0
+    for px in (170, 215, 243):
+        at(px)
+        b.tap("d")
+        for _ in range(12):
+            wait(0.05)
+            far = max(far, x())
+        wait(0.6)
+    ok &= check(far < edge, "not dashed through", far)
+    for px in (180, 215, 244):
+        for dash in (False, True):
+            at(px)
+            b.key("right", True)
+            b.key("space", True)
+            for i in range(16):
+                wait(0.05)
+                if dash and i in (3, 5):
+                    b.key("d", i == 3)
+                far = max(far, x())
+            b.key("space", False)
+            b.key("right", False)
+            wait(0.5)
+    ok &= check(far < edge, "nor jumped over", far)
+    for px in (200, 244):
+        at(px)
+        b.hold("right", 0.1)
+        b.key("down", True)
+        wait(0.1)
+        b.key("right", True)
+        for _ in range(24):
+            wait(0.05)
+            far = max(far, x())
+        crawled = b.eval(f"{S}.crawling")
+        b.key("down", False)
+        b.key("right", False)
+        wait(0.3)
+        ok &= check(crawled and far < edge, f"nor crawled under, from {px}", far)
+    at(150)
+    wait(0.6)
+    ok &= check(pulse(), "the console pulses")
+    b.tap("e")
+    ok &= check(wait_js(b, f"{S}.progress.has('lampbar')", 2) and wait_js(b, f"{S}.mode === 'play' && {S}.player.visible", 1) and b.eval(f"{B}.up") < 3,
+                "E: the key pressed, and she is free as it starts")
+    b.key("right", True)
+    ok &= check(wait_js(b, f"{B}.up > 25", 4) and x() < edge and b.eval(f"{B}.zone.body.enable"), "half way up it still stops her", x())
+    ok &= check(wait_js(b, f"{B}.up === 45", 3), "up")
+    wait(0.2)
+    ok &= check(wait_js(b, "(window.__sfx.counts.lampOn || 0) === 3", 3) and b.eval(f"{B}.lit.every(l => l)"), "its three lamps on, one after the other", count("lampOn"))
+    b.key("right", False)
+    hold_until(b, "right", lambda s: s["x"] >= b.eval(f"{B}.x0") + 455, 4)
+    b.tap("e")
+    ok &= check(wait_js(b, f"{S}.save.seen.includes('sec_engraving')", 2), "under it to the words on the handrail")
+    wait(0.5)
+    b.tap("escape")
+    wait(0.5)
+    at(150)
+    wait(0.6)
+    ok &= check(not pulse(), "the console's work is done: no pulse")
+    b.tap("e")
+    wait(0.5)
+    ok &= check(b.state()["mode"] == "play" and count("breaker") == 1, "and nothing at E")
+    b.open("?reset&play&at=catwalk&did=lampbar", start=None)
+    wait(0.8)
+    ok &= check(b.eval(f"[{B}.up, {B}.zone.body.enable, {B}.lit.every(l => l)]") == [45, False, True] and count("lampOn") == 0, "a game where it was raised: up and lit from the start")
+    b.open("?reset&play&at=catwalk&carry=lunch", start=None)
+    wait(0.8)
+    at(150)
+    wait(0.6)
+    ok &= check(not pulse(), "with the lunch in her hands: no pulse")
+    b.tap("e")
+    wait(0.5)
+    ok &= check(not b.eval(f"{S}.progress.has('lampbar')"), "and nothing at E")
+    return ok
+
+
+def scenario_region1__gone(b):
+    """Whoever leaves for good stays gone (the user, 2026-12-14: "Fix all of them"): they came back, standing still, at the
+    next look over who is where (`world.refresh`, after every scene). Deck 5's couple after the lunch, the cleaner once region
+    3 is open, the photographer and the lady after the catch, deck 10's guest with his tea. And the couple at deck 6's rail,
+    turned out to us, in front of her on their deck and never over its closed side from deck 5."""
+    S, W = MS, f"{MS}.world"
+    there = lambda ids: b.eval("[" + ",".join(f"(p => p.on && p.sprite.visible && p.sprite.alpha > 0)({W}.people.byId['{i}'])" for i in ids) + "]")
+    ok = True
+    for who, ids, x, end, flags in (
+            ("the couple on deck 5, after the lunch", ["haz_stroll_5_1", "haz_stroll_5_2"], 95.0, "progress.setFlag('lunch')", ""),
+            ("the cleaner, region 3 open", ["haz_cleaner_5_1"], 105.0, "progress.open('regions', 3)", ""),
+            ("the photographer and the lady, after the catch", ["haz_photo_5_1", "haz_posed_5_1"], 88.0, "progress.setFlag('catch')", "&cards=all"),
+            ("deck 10's guest, with his tea", ["haz_guest_10_1"], 177.0, "progress.setFlag('dlv_tea')", "")):
+        b.open(f"?reset&play&at=atrium-floor{flags}", start=None)
+        wait(0.6)
+        b.teleport(exact_x(x), D5 if "10" not in ids[0] else D10)
+        b.eval(f"{S}.scareContact = () => null")
+        wait(0.6)
+        ok &= check(all(there(ids)), f"{who}: there before", there(ids))
+        b.eval(f"{S}.{end}")
+        wait(0.6)
+        for _ in range(2):
+            b.eval(f"{W}.refresh()")
+            wait(0.5)
+        ok &= check(not any(there(ids)) and not any(b.eval("[" + ",".join(f"!!{W}.people.byId['{i}'].blocking" for i in ids) + "]")), f"{who}: gone, and still gone after two refreshes", there(ids))
+    b.open("?reset&play&at=atrium-floor&did=lunch", start=None)
+    wait(0.6)
+    pair = f"{W}.people.byId.haz_couple_6_1"
+    for deck, y, over in (("deck 5, under them", D5, False), ("their own deck", D5 - 144, True)):
+        b.teleport(exact_x(84.0), y)
+        out = wait_js(b, f"{W}.movers.find(m => m.def && m.def.id === 'haz_couple_6').out === true", 30)
+        wait(0.2)
+        ok &= check(out and b.eval(f"({pair}.sprite.depth > {S}.player.depth)") == over, f"turned out to us, from {deck}: {'in front of her' if over else 'behind the closed side'}", b.eval(f"{pair}.sprite.depth"))
     return ok
 
 

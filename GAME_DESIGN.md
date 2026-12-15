@@ -390,7 +390,9 @@ venue's position along the ship. Use it whenever a position or proportion needs 
     drapes on decks 6 and 7, the live sea in them (deck 7's two plaque walls are solid); a cream wall under a white
     cornice on decks 8 to 10 and on deck 5 ("Let's not put windows on deck 5"); on deck 5 Guest Services as in the
     photos: a dark fluted wall with a small light under each batten, a long pleated counter with a brass band, a lit
-    sign under the ceiling. **Its architecture is washed 12%** toward the corridor wall (the user, 2026-12-12: "Let's do
+    sign under the ceiling. **A letter is left for her there** (the user, 2026-12-14): an envelope in the receptionist's
+    cloud until the first E; E gives it every time, full screen; S.O.S Pets Israel's urgent find
+    about Shprotik, the last living Bumbot (the user's text, in both languages); not a secret. **Its architecture is washed 12%** toward the corridor wall (the user, 2026-12-12: "Let's do
     12"): the columns, the pilasters between the windows, the lifts' pier and the double staircase.
   - **Deck 12 over deck 11's open area** is a side walk along the ship's side, its floor
     continuous, with deck 11's pools below and behind it.
@@ -535,7 +537,8 @@ marks); all round windows (deck 5's and the lower hull's, in line) are 24 px acr
 - **The details on the shell** (`shell_details`): round portholes on the lower hull, a navy
   waterline band, square windows on the cabin decks, balconies on decks 8-10 midships and aft, big
   windows on the public rooms, the bridge's window band, the white bulwark and glass windscreen on
-  the open parts of decks 11-12, the roof's edge, the navy funnel with its grille, the white mast,
+  the open parts of decks 11-12 (**deck 12's by the kids' pool and along the sun deck and the court is a tall glass wall, on its
+  far side too**, the user's photo, 2026-12-14: 96 px, posts every 96 px in line with deck 11's, `GLASS_WALL_12`), the roof's edge, the navy funnel with its grille, the white mast,
   three radar domes.
 - **Deck 6's promenade, two routes (Decided):** along deck 6 she can walk **inside** (the rooms,
   cut away as on any deck) **or outside on the promenade**, switching through varnished doors with
@@ -1006,7 +1009,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **Secrets:** **the Art Gallery's cat portrait** (Bumbot as a nobleman: a second still, or ↑, she looks, scratches her
   head and shrugs; 4, the user, 2026-12-09); **the casino jackpot** (one slot machine with a glint; E: lights, a ding, tangerines pour out; 16); **the
   lighting bridge**'s engraving (the balcony's lighting booth is a red crew door: a catwalk over the stage, the words
-  scratched into its handrail; 22); the spotlight (standing in it on the stage after near-catch 3, she bows; 3). Tangerines: the jackpot (3),
+  scratched into its handrail; 22; on the way to them a bar of stage lamps hangs across the catwalk till E at the booth's console raises it, for good,
+  Decided, the user, 2026-12-14); the spotlight (standing in it on the stage after near-catch 3, she bows; 3). Tangerines: the jackpot (3),
   Tradewinds (1).
 
 **Region 4: Housekeeping.**
@@ -1533,10 +1537,10 @@ top (about 640 px over the floor; the camera shows about 135 px over her): the c
 
 #### 6.1.11 Secrets, pictures and quirks
 
-**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): twenty-four, and nothing else is one** (eighteen
+**The secrets (Decided, the user, 2026-12-05; `docs/plan-secrets.md`): twenty-five, and nothing else is one** (eighteen
 until 2026-12-09, when the user made the laundry chute the nineteenth, 27, and the Art Gallery's cat portrait the
 twentieth, 4; the towel animals, 28, the twenty-first, and the Medical
-Center's bell, eye chart and scale, 29 to 31, all 2026-12-13). A secret
+Center's bell, eye chart and scale, 29 to 31, all 2026-12-13; Guest Services' microphone, 32, 2026-12-14). A secret
 chimes when it is completed (the first time only), is recorded, and is counted on the win screen ("Secrets found");
 every one goes through the same code (`world.secretFound(id)`, the list `SECRETS` in `src/config.js`, their ids `sec_`).
 Their refinements, each the user's note, are in `docs/plan-secrets.md`: **all twelve done 2026-12-06** (the Chapel's
@@ -1569,6 +1573,7 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 | 29 | The nurse's bell | Deck 3, the Medical Center's desk | Nobody comes: she turns to us and shrugs (the user, 2026-12-13: "every usable item in the Medical Center a secret") |
 | 30 | The eye chart | Deck 3, the Medical Center | She has looked at it, scratching her head, and turns to us and shrugs |
 | 31 | The scale | Deck 3, the Medical Center | She has read it and stepped down |
+| 32 | The ship's loudspeaker | Deck 5, the microphone at Guest Services' counter | She taps it, it squeals, everyone on the atrium's floor covers their ears (the view goes out to the whole of it) and looks at her; she turns to us and shrugs (the user, 2026-12-14) |
 
 **The pictures** (the hidden extras of §6.4, the user's photos): seven (six until 2026-12-09), a framed picture E opens full screen, the
 same every time, no chime (the user, 2026-12-05); counted on the win screen ("Pictures found"): the lifeboat, La
@@ -1648,7 +1653,7 @@ furniture, balanced on a thing, in the air or behind someone (`SEATS` in `tools/
   tangerines, Bumbot's items, Bumbusik's items, her husband's items, pictures, the books given back at the Library
   ("Books returned", of 15), secrets (`WIN` in `src/config.js`, `winScreen` in `src/world/finale.js`); in Ukrainian
   each name the count's word first ("Мандаринок знайдено", "Речей Бумбусіка знайдено", "Книжок повернуто"); under it "Press E: the ship is still yours to explore" (X with the
-  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the twenty-four of §6.1.11
+  controller). The HUD stays as it is under the dim (the user). What counts as a secret: the twenty-five of §6.1.11
   (`SECRETS` in `src/config.js`). **The win screen is done** (the user, 2026-12-05).
 
 ---

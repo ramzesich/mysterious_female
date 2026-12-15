@@ -133,6 +133,8 @@ const IN_ROOM = {
     // user, 2026-12-02): its last stretch of handrail and its end post, by their shapes.
     sec_engraving: { key: 'room-lighting', box: [446, 90, 34, 37], full: false,
         keep: [[446, 92, 472, 96], [472, 90, 478, 126]] },
+    // The lighting booth's console (src/world/lampbar.js): its desk top with the keys and the faders.
+    booth_console: { key: 'room-lighting', box: [86, 92, 118, 9], full: false, keep: [[87, 93, 202, 99]] },
     // The picture over her bed in her crew cabin (`pic_crewcabin`, the user, 2026-12-09), its frame and its nail
     // (tools/draw_rooms.py's `bumbot_picture`, placed at 172, 46), washed with the room; by their shapes, so that the
     // wallpaper's dots round it stay as they are.
@@ -197,6 +199,7 @@ export class Highlight {
         }
         for (const t of w.things) {
             if (!t.interact || t.done || t.used || !w.shown(t) || (s.holding && !t.look)) continue;
+            if (t.hands && w.carry) continue;       // (hers with nothing in her hands: Guest Services' microphone)
             if (Math.abs(p.x - t.x) > (t.reach ?? 18)) continue;
             if (t.from != null ? Math.abs(p.y - (t.y - t.from)) > 4 : (Math.abs(p.y - t.y) > 8 && Math.abs(p.y - (t.level ?? t.y)) > 8)) continue;
             if (t.high && Math.abs(p.y - t.level) > 8) continue;

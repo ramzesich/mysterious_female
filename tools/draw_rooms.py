@@ -894,7 +894,7 @@ def nook(width):
 def lighting(width):
     """The lighting booth and the catwalk over the stage, deck 7 (population: `room_lighting`): the
     console under a window on the stage, then out through a frame onto the catwalk in the flies:
-    lamps on a bar, ropes and sandbags, the hatch in the ceiling Bumbot went through, and a photo
+    a pipe the game's own bar of lamps hangs from (`bare_pipe`), ropes and sandbags, the hatch in the ceiling Bumbot went through, and a photo
     slot at its far end (446)."""
     R = Room(width, "#3e3546", "#2e222f", ceiling=DARK, skirting=SLATE, floor=SLATE, fleck=DARK, pitch=48)
     r, box, d = R.r, R.box, R.d
@@ -958,7 +958,21 @@ def lighting(width):
     r(430, 9, 432, 30, SLATE)
     r(416, 13, 416, 46, WOOD)
     d.ellipse([413, 46, 419, 54], outline=WOOD)
-    return rail_end(redecorated("lighting", R))
+    return rail_end(bare_pipe(redecorated("lighting", R)))
+
+
+# The three lamps painted over the catwalk, with their light, are the game's own since 2026-12-14, on a bar that comes down
+# (tools/build_lamp_bar.py): under their pipe the wall is bare, taken there and back from the clear stretch over the railing's end.
+def bare_pipe(im):
+    im = im.copy()
+    px, src = im.load(), im.copy().load()
+    a, b = 434, 466
+    for x in range(250, 362):
+        k = (x - 250) % (2 * (b - a))
+        sx = a + k if k < b - a else 2 * b - a - 1 - k
+        for y in range(19, RAIL_TOP):
+            px[x, y] = src[sx, y]
+    return im
 
 
 # The catwalk's railing ends at a post at the catwalk's far end, and on its handrail just before that post the words are

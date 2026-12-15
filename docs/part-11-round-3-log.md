@@ -3765,6 +3765,9 @@ tangerines only appear; (7) after the horn the bar still gives the drink, with n
     sea: a dark casing; a thing generated at 16 px is a thing half a metre tall: leave out plain rows before it is shown; a reaction to the dash starts at the shout, or she is off the screen before it is seen.
   - **Left as they are, told to the user:** the couple's own umbrella in front of their table, a railing's post beside the reader's pole.
   - **Tests:** `region6.reader` (new) and what she touches: see the decisions log.
+- **MERGED TO MAIN (2026-12-15, the user's word: "Carefully update from the latest main; merge back to main; push").** The café with Washie, the Sports Bar with its fans and waitress, the reader. Main had the Refinement session's sixteen
+  commits (Guest Services, the lamp bar, the air bounce, the crawl, deck 12's glass walls, the clouds, the livery, Bliss): both sides kept, the sheets and the maps built again from the merged sources. A jump into the reader and the air bounce
+  looked at together. 116 scenarios (`boot lang region3` to `region9`, `highlight throw loads deliveries checkpoints mishaps finale golden rooms keeps pause stairs`), `sound` pass; `check_overlaps` its two old lines; the rest not run.
 - **AFTER THE CAFÉ: deck 11's (4), the Sports Bar's waitress (row 67, 203.5 to 208.5 m),** on the user's go-ahead; then (5) the reader (71), (6) the cucumber slices (70), (7) the lamp L8. Offered,
   unanswered: the dining area near the pool (the user's other two photos) and where it would be; his quick pace at her dash.
 

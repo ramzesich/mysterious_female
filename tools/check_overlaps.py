@@ -38,6 +38,7 @@ ALLOWED = [
     ("stage-back", "stage-lamp"),           # near-catch 3's lantern hangs over the stage's picture (the user, 2026-12-06: "Yes, add")
     ("housekeeping-cart", "towel-stack"),   # deck 8's steward on his rounds: his towel stack lies on his cart's top shelf (the user, 2026-12-11: "Yes")
     ("steward-trolley-bare", "pillow-lot-"),     # deck 9's steward on his round: his pillows are on his trolley (the user, 2026-12-13)
+    ("atrium-counter", "desk-mic"),         # Guest Services' microphone stands on its counter (the user approved it there, 2026-12-14)
     # Housekeeping's carts and delivered luggage stand at cabin doors: what they are for.
     ("service-cart", "door-cabin"), ("towel-trolley", "door-cabin"), ("suitcases", "door-cabin"),
     ("door-crew", "life-ring"),             # the ring hangs on the promenade's rail, outside the foyer's wall

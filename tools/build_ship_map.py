@@ -686,6 +686,25 @@ def glass_walls_11(kind="outdoor"):
     return runs
 
 
+# Deck 12's tall glass wall (the user, 2026-12-14, from the photo of the deck): how tall, and how far apart its posts stand, in line with
+# deck 11's under them (a mullion between every two).
+GLASS_WALL_12 = {"height": 96, "bay": 96, "venues": ("Kids' pool", "Sun deck", "Sports court, shuffleboard, golf nets")}
+
+
+def glass_walls_12():
+    """Deck 12's tall glass wall, (x from, x to) each run: by the kids' pool and along the sun deck and the court. (Not the aft
+    terrace: an open rail there on the ship. The Spinnaker's balcony has its own windscreen, in front of her.)"""
+    runs = []
+    for deck, a, b, name, _ in sorted(VENUES):
+        if deck == 12 and name in GLASS_WALL_12["venues"]:
+            xa, xb = col(a) * TILE, col(b) * TILE
+            if runs and runs[-1][1] == xa:
+                runs[-1] = (runs[-1][0], xb)
+            else:
+                runs.append((xa, xb))
+    return runs
+
+
 def shell_owner(deck, c):
     """Whose cut-away a shell tile of `deck` at column `c` follows: its deck's, or a room's."""
     return next((r["key"] for r in shell_rooms() if r["deck"] == deck and r["x0"] <= c * TILE < r["x1"]), deck)
@@ -965,7 +984,7 @@ def shell_details(ext, solid):
         # 12, and deck 11's Great Outdoors; its pool deck has tall glass walls, built by the game:
         # glass_walls_11()).
         if deck >= 11:
-            walled = glass_walls_11() + glass_walls_11("terrace") if deck == 11 else []
+            walled = glass_walls_11() + glass_walls_11("terrace") if deck == 11 else glass_walls_12() if deck == 12 else []
             for x in range(x0, x1, TILE):
                 m = metres(x // TILE)
                 _, kind = venue_at(deck, m)
@@ -979,6 +998,21 @@ def shell_details(ext, solid):
             for x in range(x0, x1, 48):
                 if not indoor(deck, metres(x // TILE)) and not in_core(metres(x // TILE)) and not on_front_bulwark(deck, x)                         and not any(a <= x < b for a, b in walled):
                     rect(deck, x, floor - 50, 2, 26, "#e8eaec")
+
+    # Deck 12's tall glass wall on our side too, as on the far one: white posts and mullions, a beam along the top, a low white sill.
+    top, bay = floor_y(12) - GLASS_WALL_12["height"], GLASS_WALL_12["bay"]
+    for a, b in glass_walls_12():
+        w, foot = b - a, floor_y(12) - 6
+        rect(12, a, top + 6, w, foot - top - 6, "#bfe6f5", 0.3)
+        rect(12, a, foot, w, 6, "#e8eaec")
+        rect(12, a, foot - 1, w, 1, "#c7dcd0")
+        for x in range(a, b, bay // 2):
+            thick = 4 if (x - a) % bay == 0 else 2
+            rect(12, x, top + 6, thick, foot - top - 6, "#e8eaec")
+            rect(12, x + thick - 1, top + 6, 1, foot - top - 6, "#c7dcd0")
+        rect(12, a, top, w, 6, "#e8eaec")
+        rect(12, a, top, w, 1, "#ffffff")
+        rect(12, a, top + 5, w, 1, "#c7dcd0")
 
     # On top: the roof's white edge, the navy funnel with its dark grille, the white mast, the domes.
     roof = ROOF_ROW * TILE
@@ -1083,7 +1117,7 @@ def build_objects():
     # Named places to start at, for testing: ?at=<name> (README).
     add(point("crew", "place", exact_x(CREW_DECK["cabin"]), floor_y(crew)))
     add(point("medical", "place", exact_x(CREW_DECK["medical"]), floor_y(crew)))
-    for name, deck, m in [("gangway", 4, 67), ("deck4", 4, 49), ("deck4-aft", 4, 112), ("deck5", 5, 50), ("pool", 11, 118.4), ("deck12", 12, 113), ("atrium", 7, 80), ("atrium-floor", 5, 82.7),
+    for name, deck, m in [("gangway", 4, 67), ("deck4", 4, 49), ("deck4-aft", 4, 112), ("deck5", 5, 50), ("pool", 11, 118.4), ("deck12", 12, 113), ("atrium", 7, 80), ("atrium-floor", 5, 82.7), ("guest5", 5, 98.4),
                           ("library", 6, 160), ("bar", 6, 112), ("theatre", 6, 215), ("bridge", 10, 37), ("officers10", 10, 72), ("deck9-end", 9, 240),
                           ("buffet", 11, 170), ("diner", 11, 220), ("spa", 11, 34), ("gym", 11, 88), ("bow", 7, 12), ("stern", 9, 247), ("housekeeping", 9, 117), ("deck9-aft", 9, 134), ("steward", 9, 177.4),
                           ("spinnaker", 12, 52), ("champs", 12, 92), ("court", 12, 150), ("sushi", 12, 178),
@@ -1117,9 +1151,9 @@ def build_objects():
     add(point("line10", "place", 5345, floor_y(10), [prop("route", "promenade")]))
     # (Deck 8's first balcony of all, aft of its painting on the easel (`pic_balcony`, 74.17 m): the user, 2026-12-02.)
     add(point("easel8", "place", 4100, floor_y(8), [prop("route", "promenade")]))
-    # (The lighting booth's catwalk, a few steps short of its railing's end and the words scratched there (`sec_engraving`).)
-    # (341 px aft of the booth's door, wherever it stands: 241.65 m since 2026-12-05.)
-    add(point("catwalk", "place", exact_x(241.65) + 341, floor_y(7), [prop("route", "lighting")]))
+    # (The lighting booth, just inside its door, wherever it stands: 241.65 m since 2026-12-05. On the catwalk itself, 341 px aft of
+    # the door, until 2026-12-14: that is past the bar of lamps.)
+    add(point("catwalk", "place", exact_x(241.65) + 24, floor_y(7), [prop("route", "lighting")]))
     # (His sleep mask, 14: deck 10's first balcony, aft of its long lounger; the mask is there after the table scene.)
     add(point("mask10", "place", 3610, floor_y(10), [prop("route", "promenade")]))
     # (17: deck 11's spa, between the sauna's aft door and the salon's wall, the steam's way.)
@@ -1654,20 +1688,14 @@ def build_objects():
     # (The printer smaller, on a desk of its own, the user, 2026-12-03; it was on the floor at 71.6 m.)
     put(6, 0, "cafe-desk-bare-bg", x=exact_x(73) - 114 + 26)
     put(6, 0, "printer-small-bg", height("cafe-desk-bare-bg"), x=exact_x(73) - 114 + 26)
-    # The Bliss Ultra Lounge: near-black walls, a dotted carpet, a wooden dance floor under a disco
-    # ball, the DJ booth, purple velvet seats round cocktail tables, a bar with a neon sign.
-    put(6, 112.4, "velvet-sofa-bg")
-    around(6, 114.6, "cocktail-table-bg", "velvet-stool-bg")
-    # (The stand 26 px forward, and a second one between the fog machine and the trunk's door: the user's Bliss in the
-    # editor, 2026-12-02, docs/editor/2026-12-02-185817, "put another speaker where I marked on my screenshot".)
+    # The Bliss Ultra Lounge: its room is one picture with the sofa, the tub chairs, the stage and the bar in it
+    # (tools/build_bliss.py, src/world/bliss.js; the user's redecoration from their photos, 2026-12-15), a dotted carpet
+    # (the one carpet: the user, 2026-11-03). Here what stands in it: the two speaker stands and the DJ's booth.
+    # (The stand 26 px forward, and a second one 1.6 m aft of it: the user's Bliss in the editor, 2026-12-02,
+    # docs/editor/2026-12-02-185817, "put another speaker where I marked on my screenshot". Between them the old couple twists.)
     put(6, 116.2 - 26 / 48, "speaker-stand-bg")
     put(6, 117.27, "speaker-stand-bg")
-    put(6, 119.4, "disco-ball-bg", DECK_PITCH - TILE - height("disco-ball-bg"))
     put(6, 121.3, "dj-booth-bg")
-    put(6, 122.9, "neon-bar-bg", 62)
-    put(6, 122.9, "bar-counter-bg")
-    for m in (122.4, 123.4):
-        put(6, m, "velvet-stool-bg")
     # The Gift Shops and the Perspectives Photo Studio.
     # (Even gaps, with deck 6's basket of beach towels between the dress stand and the counter: the user, 2026-12-02, "so
     # that all of them have similar spacing between them". Then 9 px, the row 12 px short of the midships trunk's door's
@@ -1811,7 +1839,11 @@ def build_objects():
     # while she is out there (the user, 2026-11-07).
     for i, (a, b) in enumerate(glass_walls_11("terrace")):
         add(area(f"rail-11-{i}", "glasswall", a, floor_y(11), b - a, 0, [prop("style", "railing")]))
-    # So is deck 12's, the Spinnaker's balcony (the user, 2026-11-07).
+    # Deck 12's tall glass wall, behind everything on it (the user, 2026-12-14).
+    for i, (a, b) in enumerate(glass_walls_12()):
+        add(area(f"glass-wall-12-{i}", "glasswall", a, floor_y(12), b - a, 0,
+                 [prop("style", "tall"), prop("height", GLASS_WALL_12["height"], "int"), prop("bay", GLASS_WALL_12["bay"], "int")]))
+    # Deck 12's open front, the Spinnaker's balcony: a bulwark and windscreen in front of her too (the user, 2026-11-07).
     fa, fb = front_bulwark_12()
     add(area("bulwark-12", "bulwark", fa, floor_y(12), fb - fa, 0, [prop("glass", WINDSCREEN_ROWS * TILE, "int")]))
     # The end walls she passes behind: deck 7's front, to the mooring deck; deck 8's two ends.
@@ -2837,6 +2869,22 @@ def livery_box():
     return x0, y0, x1, y1
 
 
+def livery_by_hand(edited, built):
+    """The user's Paint copy of the livery (white is empty: the livery has no white), as the game
+    takes it: Paint's blended edges are brought to the nearest of the livery's flat colours or to
+    empty. A colour the user took out (under 100 px of it left) is not one of them."""
+    from PIL import Image
+    import numpy as np
+    assert edited.size == built.size, f"livery-by-hand.png is {edited.size}, not {built.size}"
+    rgb = np.asarray(edited.convert("RGB"))
+    shades, at, count = np.unique(rgb.reshape(-1, 3), axis=0, return_inverse=True, return_counts=True)
+    flat = {c[:3] for _, c in built.getcolors(1 << 24) if c[3]}
+    flat = [c for c in map(tuple, shades[count >= 100].tolist()) if c in flat]
+    to = np.array([(255, 255, 255, 0)] + [c + (255,) for c in flat], np.uint8)
+    far = ((shades[:, None].astype(int) - to[None, :, :3].astype(int)) ** 2).sum(-1)
+    return Image.fromarray(to[far.argmin(1)][at.reshape(-1)].reshape(rgb.shape[:2] + (4,)))
+
+
 def livery_pieces(ext, solid):
     """The ship's sun livery (§5.3), the real one after the user's side photo (`tools/build_livery.py`
     builds it from PixelLab tiles), cut by the wall each part of it is painted on: each deck's piece
@@ -2850,8 +2898,9 @@ def livery_pieces(ext, solid):
     # (The user's own touches come first: `livery-by-hand.png`, a copy of `livery.png` edited by
     # hand, is used in its place while it is there; `tools/build_livery.py` never writes it.)
     by_hand = ROOT / "assets" / "source" / "livery" / "livery-by-hand.png"
-    src = Image.open(by_hand if by_hand.exists() else ROOT / "assets" / "source" / "livery" / "livery.png").convert("RGBA")
+    src = Image.open(ROOT / "assets" / "source" / "livery" / "livery.png").convert("RGBA")
     if by_hand.exists():
+        src = livery_by_hand(Image.open(by_hand), src)
         print("the livery: from livery-by-hand.png (the user's own)")
     W, H = src.size
     ox, oy = ORIGIN

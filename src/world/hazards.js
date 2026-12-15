@@ -196,7 +196,10 @@ export class FoodGulls {
         // front of her once under it (`band`). A perched one (the Great Outdoors') waits on its rail. None gives a
         // shadow (the user: "Remove the shadow spot", the pool's, 2026-11-19; the Great Outdoors', 2026-11-23).
         this.high = !def.perch;
-        this.top = this.high ? def.y - 206 : def.y - 112;
+        // (Their round just over the beam of deck 12's tall glass wall, 240 px over the pool deck: its bob is 9 px each way; the
+        // user, 2026-12-14. They hang for a dive where they always did, so the dive is as it was: `hover`.)
+        this.top = this.high ? def.y - 254 : def.y - 112;
+        this.hover = this.high ? def.y - 180 : this.top + 26;
         this.band = def.y - 128;
         this.birds = [];
         // (A perched one starts on its perch: from the circling ones' start it stood on air over the stretch until she came
@@ -335,7 +338,7 @@ export class FoodGulls {
         } else if (this.state === 'mark') {
             // It hangs over the spot.
             b.x += (this.targetX - b.x) * Math.min(1, dt * 5);
-            b.y += (this.top + 26 - b.y) * Math.min(1, dt * 5);
+            b.y += (this.hover - b.y) * Math.min(1, dt * 5);
             b.sprite.setFrame(flap).setPosition(b.x, b.y);
             if (time > this.at) {
                 this.state = 'dive';
@@ -563,7 +566,12 @@ export class Queue {
     }
 
     // Held still while they eat or stand with their back turned (`offered`): out of her way. True if so.
+    // (`held`: a moment of the story's has them, and sets their frames: Guest Services' microphone.)
     busy(p, time) {
+        if (p.held) {                  // (`blocking` left as it is, and so their colours)
+            p.moving = 0;
+            return true;
+        }
         if (p.bag) return this.bagging(p, time);
         if (!p.eating && time >= (p.turnedUntil ?? 0)) return false;
         if (!p.eating) {
@@ -662,6 +670,7 @@ export class Queue {
             if (!this.gone) {
                 this.gone = true;
                 for (const p of this.people) {
+                    p.until = d.until;      // (else the people's own refresh shows them again, standing still, the user, 2026-12-14)
                     p.sprite.setVisible(false);
                     p.blocking = false;
                     p.on = false;
@@ -952,7 +961,8 @@ export class Queue {
                 p.moving = 0;
                 P.place(p);
                 p.sprite.setFlipX(false);
-                p.sprite.setDepth(s.DEPTH.player + 0.02);
+                // (In front of her only while she is on their deck: from deck 5 they showed, dark, through its closed side.)
+                p.sprite.setDepth(Math.abs(her.y - d.y) < 72 ? s.DEPTH.player + 0.02 : p.depth0);
                 p.washBy = 0.6;
                 p.blocking = false;
                 continue;
@@ -1056,7 +1066,8 @@ export class Queue {
     hold(p, time) {
         const s = this.scene, her = s.player, d = this.def;
         {
-            if (!p.blocking || !here(s, d)) return;
+            // (Thrown back off someone in a jump (`throwBack`), no one holds her.)
+            if (!p.blocking || !here(s, d) || s.endThrow) return;
             // (`over`, `reach`: two who stand talking, 24 px apart, are one hop: clear with her feet 30 px up and 4 px
             // round each, her jump is over them for 29 px of take-offs, as over one person alone, 31. Measured: her feet
             // are over 42 px for 61 px of a jump, over 30 px for 75.)

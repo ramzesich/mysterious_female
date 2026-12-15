@@ -498,6 +498,22 @@ const ship = {
     alarmClock: () => { for (let i = 0; i < 9; i++) bell(i % 2 ? 2350 : 2093, 0.09, 0.07, i * 0.066, [1, 2.4, 4.1]); },
     // A reception desk's call bell, tapped once (the Medical Center's).
     deskBell: () => { noise(0.012, { hp: 3000, vol: 0.06 }); bell(2217, 1.1, 0.08, 0.005, [1, 2.71, 5.2]); },
+    // A paging microphone, over the ship's loudspeakers (Guest Services'): a fingertip on it, dull and big; and its squeal, the
+    // feedback: at once on one high note, harsh and dead level (no slide and no wobble: "more like a ghost making a woo", the
+    // user, 2026-12-14), and cut off as the microphone is switched off, with a pop (`s`: its length).
+    micTok: () => { tone(150, 0.09, { type: 'sine', path: [[0, 190], [1, 95]], vol: 0.2 }); noise(0.05, { band: 900, q: 1.2, vol: 0.12 }); noise(0.16, { band: 1400, q: 2, vol: 0.03, t: 0.05 }); },
+    micSqueal: (s = 1.6) => {
+        const held = { attack: 0.09, release: 0.012 };
+        tone(3150, s, { type: 'sine', drive: 6, vol: 0.06, ...held });
+        tone(6300, s, { type: 'sine', vol: 0.014, ...held });
+        noise(s, { band: 3150, q: 14, vol: 0.03, ...held });
+        tone(95, 0.07, { type: 'sine', vol: 0.16, t: s });
+        noise(0.02, { lo: 2500, vol: 0.08, t: s });
+    },
+    // A heavy switch pressed: the lighting booth's console.
+    breaker: () => { noise(0.025, { band: 1900, q: 1.2, vol: 0.2 }); thud(150, 0.07, 0.14); },
+    // A stage lamp switched on: its breaker's clack and the filament's ping as it warms (the lighting booth's three).
+    lampOn: () => { noise(0.025, { band: 1900, q: 1.2, vol: 0.2 }); thud(150, 0.07, 0.14); tone(1480, 0.35, { type: 'sine', vol: 0.016, attack: 0.03, t: 0.04 }); },
     // A ladder's folded lower part let down from above (the promenade's aft end, part 11's P1): it slides down its
     // rails, 0.28 s, and lands on the deck.
     ladderDrop: () => { noise(0.26, { band: 2200, vol: 0.1 }); clank(380, 0.24, 0.13, 0.27); thud(110, 0.14, 0.16, 0.27); },

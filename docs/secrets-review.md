@@ -6,7 +6,7 @@ already gone (2026-12-05, the user). **Added after the review (the user, 2026-12
 nineteenth** (`sec_chute`, GAME_DESIGN.md §6.1.11's row 27), not a row of this review; **and row 4, the cat's portrait,
 the twentieth** (`sec_cat_look`; its look since 2026-12-07 her head-scratch and shrug); **deck 10 aft's towel animals the
 twenty-first** (`sec_towelart`, 2026-12-13, row 28); **the Medical Center's bell, eye chart and scale the twenty-second to the twenty-fourth**
-(`sec_bell`, `sec_eye_chart`, `sec_scale`, the same day, rows 29 to 31). The five pictures (six since row 90, 2026-12-05: deck 7's plaque wall, the user's watercolour since 2026-12-06) are the win screen's own row and are not in this list.
+(`sec_bell`, `sec_eye_chart`, `sec_scale`, the same day, rows 29 to 31); **Guest Services' microphone the twenty-fifth** (`sec_mic`, 2026-12-14, row 32). The five pictures (six since row 90, 2026-12-05: deck 7's plaque wall, the user's watercolour since 2026-12-06) are the win screen's own row and are not in this list.
 
 Links are on port 8001 (the Refinement session's server). Each starts as near as a start place allows; the way from
 there is in the link's column. **Walked**: the test walked it from the link to the thing. A hazard on the way can still
@@ -47,7 +47,7 @@ hit her (a fresh link has no checkpoint lit near: a hit sends her back to deck 3
 | # | What | Where | What happens | Chime | Recorded | Link and the way |
 |---|---|---|---|---|---|---|
 | 21 | The cat photo | Deck 6, the Photo Gallery's wall | A photo with a black tail leaving the frame; nothing to do | no | no | <http://localhost:8001/?play&at=library>: walk **forward** 3 m, look at the wall. Walked |
-| 22 | The engraving | Deck 7, the lighting catwalk's handrail | E: the scratched words, close up | no (since today) | yes | <http://localhost:8001/?play&at=catwalk>: walk **aft** 1 m; E. Walked |
+| 22 | The engraving | Deck 7, the lighting catwalk's handrail | E: the scratched words, close up | no (since today) | yes | <http://localhost:8000/?play&at=catwalk>: since 2026-12-14 E at the console first (the bar of lamps goes up), then **aft** to the railing's end; E. Walked |
 | 23 | The shaft's grilles | From the linen room (deck 9) to deck 8 forward | Looks down at deck 8 as she crawls over each | no | no | <http://localhost:8001/?play&at=linen&did=bb4,cart_linen>: jump on the cart, ↓, ← into the shaft. Not walked by the test |
 | 24 | The shower | Cabin 8206 | E at the shower room's door: she showers, the towel turban | no | no | <http://localhost:8001/?play&at=cabin>: walk **forward** (left) to the shower room's door; E. Not walked by the test |
 | 25 | The reading chairs and the nook | Deck 6, the Library; the nook behind its bookcase | E: she sits and reads | no | no | Chairs: <http://localhost:8001/?play&at=library>, walk **aft** 7 m to the first armchair; E. Walked. The nook: <http://localhost:8001/?play&at=nook&did=books_all,nook> |

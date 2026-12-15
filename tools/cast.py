@@ -532,4 +532,10 @@ CAST = {
     # round to the pocket; their stand is the pocket frame. src/world/planes.js.
     "cadet_m": ("", {"throw": 10}, {"own_colours": True}),
     "cadet_f": ("", {"throw": 10}, {"own_colours": True}),
+    # Bliss redecorated (the user, 2026-12-15): the old couple at the twist, one picture of the two on an 84 x 72 canvas
+    # (assets/source/people/twist-raw/): `twist` standing, `down` their way down (backwards up), `low` the twist low;
+    # src/world/twist.js. The lady with the martini on the sofa (bliss_lady-raw/): `sip`, `nod` her foot to the music;
+    # src/world/bliss.js. Both folders are written by tools/build_bliss.py.
+    "twist": ("", {"twist": 10, "down": 13, "low": 8}, {"own_colours": True}),
+    "bliss_lady": ("", {"sip": 8, "nod": 11}, {"own_colours": True}),
 }

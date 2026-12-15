@@ -66,6 +66,7 @@ new one added there should be added here too.
 | `atrium-floor`: the atrium's floor, by the café (82.7 m since 2026-11-29, forward of the cabin bag) | <http://localhost:8000/?play&at=atrium-floor&cards=all> |
 | `atrium-stairs`: at the foot of the atrium's double staircase, between its two newels (92.3 m; 2026-12-11). ↑ up the aft arm (she faces aft), or ← first for the forward one; on deck 6 the two glass lifts stand between the arms' tops (E at either) | <http://localhost:8000/?play&at=atrium-stairs&cards=all> |
 | `atrium-floor`, deck 5 as she first walks it (part 11's third round: walk aft the whole deck: the bag, the flash, the two strolling, the wet floor, the four at the posters, the trunk's lamp, the boy's car, the wine, the flamed pasta) | <http://localhost:8000/?play&at=atrium-floor> |
+| `guest5`: deck 5, by the palm at Guest Services' counter (walk aft a few steps, E: the receptionist's letter) | <http://localhost:8000/?play&at=guest5> |
 | `atrium-floor` once the lunch is delivered: deck 5's red suitcase rolling by Guest Services (walk aft, right, to the lift; part 11) | <http://localhost:8000/?play&at=atrium-floor&did=lunch> |
 
 ## Deck 6
@@ -166,7 +167,7 @@ new one added there should be added here too.
 | `balc10`: outside, deck 10's balcony row midships, on the balcony before the couple at breakfast (178.8 m, to the right; their lady made again, 10BK, 2026-12-14); six balconies to the left, Space at each partition, a tangerine on its table | <http://localhost:8000/?play&at=balc10&cards=all> |
 | `gull10`: outside, deck 10's balcony row, two balconies aft of the gull on the rail at 85.6 m (← with Space at each partition; stop by it: it dives, 20) | <http://localhost:8000/?play&at=gull10&cards=all> |
 | `easel8`: outside, on deck 8's first balcony, the forward end of its row: the painting on its easel just forward of her (E opens it, the sturgeon; `cards=all` for the grip socks, to climb at the aft partition) | <http://localhost:8000/?play&at=easel8&cards=all> |
-| `catwalk`: inside the lighting booth (its door at the Stardust balcony's aft end, 241.65 m, since 2026-12-05), on its catwalk over the stage, a few steps short of the railing's end, where the words are scratched into the handrail (E there) | <http://localhost:8000/?play&at=catwalk> |
+| `catwalk`: inside the lighting booth (its door at the Stardust balcony's aft end, 241.65 m, since 2026-12-05), just inside its door (on the catwalk itself till 2026-12-14): aft, the bar of lamps across the catwalk; E at the console raises it; past it the words scratched into the handrail's end (E there). `&did=lampbar`: raised already | <http://localhost:8000/?play&at=catwalk> |
 | `mask10`: outside, deck 10's first balcony, aft of its long lounger (his sleep mask on it after the table scene, 14) | <http://localhost:8000/?play&at=mask10&did=table> |
 
 ## Deck 9

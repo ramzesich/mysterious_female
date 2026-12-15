@@ -22,6 +22,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
+from build_sky import by_hand
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets" / "source" / "binoculars"
 SKY = ROOT / "assets" / "source" / "sky" / "tries"
@@ -31,7 +33,8 @@ W, H = 600, 320
 TOP, STRIP_H, WATER = 100, 80, 66          # the shore's strip from y 100, its last sand row WATER - 1 (y 165)
 SKY_TOP, HAZE = (95, 184, 240), (205, 238, 255)
 SEA_FAR, SEA_NEAR = (150, 205, 238), (88, 164, 226)
-CLOUDS = [("mid-soft/2.png", 70, 30), ("mid-soft/5.png", 330, 56), ("between-soft/1.png", 470, 14)]
+# (A number: the user's own cloud, off their sheet, `by_hand` in tools/build_sky.py: 2026-12-15.)
+CLOUDS = [("mid-soft/2.png", 70, 30), (12, 330, 56), (37, 470, 14)]
 PIECES = [("gen-a2.png", 0), ("gen-b.png", 172), ("gen-c2.png", 344)]
 SEAMS = {1: (30, 80), 2: (8, 38)}           # where in each overlap the seam may run (past the middle piece's flat towels)
 SET = np.array([150, 205, 238])             # the swimmers' set
@@ -142,7 +145,7 @@ def ripples():
 def clouds():
     pic = Image.new("RGBA", (W, 120))
     for name, x, y in CLOUDS:
-        pic.alpha_composite(Image.open(SKY / name).convert("RGBA"), (x, y))
+        pic.alpha_composite(Image.fromarray(by_hand(name).astype(np.uint8)) if isinstance(name, int) else Image.open(SKY / name).convert("RGBA"), (x, y))
     return pic
 
 

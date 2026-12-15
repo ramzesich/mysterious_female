@@ -164,7 +164,7 @@ SEAM = {}   # (the tennis ball's was "a2a947", until it became his rattle ball, 
 # washed picture, kept so.
 # (Delivery 1's vase of flowers and the low table it waits on, §5 3.2: in their own colours, as the user approved them;
 # `delivery/`, its README.)
-OWN_COLOURS = {"massage-gun", "plant-pot", "massage-pad", "robot", "splash-pillow", "fog-machine", "grip-socks", "canister", "delivery-vase", "delivery-teapot", "delivery-pillow-bottom", "delivery-pillow-mid", "delivery-pillow-top", "tray-stand", "tshirt-folded", "sleepmask", "guitar-pick", "lifejacket-box", "warning-light", "console-table",
+OWN_COLOURS = {"massage-gun", "plant-pot", "massage-pad", "robot", "splash-pillow", "grip-socks", "canister", "delivery-vase", "delivery-teapot", "delivery-pillow-bottom", "delivery-pillow-mid", "delivery-pillow-top", "tray-stand", "tshirt-folded", "sleepmask", "guitar-pick", "lifejacket-box", "warning-light", "console-table",
                "lifeboat-hatch-back", "lifeboat-hatch-front"}
 # (The gym's balls, every frame of their roll: tools/build_gym_ball.py.)
 OWN_COLOURS |= {f"gym-ball-{c}-{i:02d}" for c in ("purple", "blue") for i in range(32)}
@@ -195,12 +195,13 @@ OWN_COLOURS |= {"towel-basket", "returned-books", "library-stool", "binoculars-s
 # 2026-12-02, assets/source/things/tries/deck6/shop_rack_cut.py.)
 OWN_COLOURS |= {"shop-rack", "shop-rack-clothes"}
 OWN_COLOURS |= {"desk-bell", "desk-bell-down", "eye-chart", "med-scale", "pills-strip"}     # (the Medical Center's desk bell, up and struck, its eye chart, tools/draw_eye_chart.py, its scale, its strip of tablets, 2026-12-07)
+OWN_COLOURS |= {"desk-mic"}     # (Guest Services' paging microphone, the user, 2026-12-14: assets/source/guest-services/mic/)
 OWN_COLOURS |= {"housekeeping-cart", "towel-stack-swan"}     # (the steward on his rounds made again, his cart NZ and its towel stack OG, the user, 2026-12-11: assets/source/people/rounds-raw/)
 OWN_COLOURS |= {"linen-cart"} | {f"towelart-{n}" for n in ("elephant", "bear", "swan", "turtle", "dragon", "anteater", "alligator")}     # (deck 10's linen cart and the towel animals she folds at it, 10T and 10V, 2026-12-13: tries/towel-animals/)
 OWN_COLOURS |= {"auction-cart"}     # (the way home's block 3, deck 8's evening art auction, the user's choice of three, 2026-12-03)
 # Pictures kept on their whole canvas, not trimmed to what is drawn: the half of a thing drawn behind her that must stand
 # where its front half stands (the fort's tunnel openings' dark, `pillow-fort-back`, and the fort itself, cut to one box: 2026-11-27).
-KEEP_CANVAS = {"pillow-fort", "pillow-fort-back"} | WHEEL | CUP
+KEEP_CANVAS = {"pillow-fort", "pillow-fort-back", "desk-mic"} | WHEEL | CUP
 # A thing's twin with its light off: name -> (the lit thing, how far its reds are darkened toward a dull red).
 DIM = {"warning-light-off": ("warning-light", 0.75)}
 # Background things washed toward the wall behind them, as tools/wash_levels.py washes the ship's pieces: name ->
@@ -219,10 +220,11 @@ WASH = {"lifejacket-box": (0.20, (0xc9, 0xce, 0xd3)),
 # user's edit of its close-up shrunk to 10 x 10 by majority with a dark rim (their D), in its own colours.
 # The coffee's cup on its saucer (`coffee-saucer`, what she carries from the Great Outdoors' station): the user's own Paint
 # edit of the approved try (`tries/coffee-cup/`, try 6 without its grey tray), 2026-12-06, in its own colours.
+# His guitar pick (16): the user's own Paint edit of its world picture, 8 x 9, 2026-12-15, in its own colours.
 BY_HAND = {"handheld": "handheld-by-hand", "snack-tube": "snack-tube-by-hand", "flag-ua": "flag-ua-by-hand",
            "bookmark-book": "bookmark-book-by-hand", "coffee-saucer": "coffee-cup-by-hand",
-           "desk-bell": "desk-bell-by-hand"}
-MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand", "coffee-cup-by-hand", "desk-bell-by-hand"}
+           "desk-bell": "desk-bell-by-hand", "guitar-pick": "guitar-pick-by-hand"}
+MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand", "coffee-cup-by-hand", "desk-bell-by-hand", "guitar-pick-by-hand"}
 
 
 def by_hand(path):
@@ -369,7 +371,7 @@ def outlined(img, colour):
 
 
 def build():
-    pieces = [(p.stem, piece(p)) for p in sorted(SRC.glob("*.png")) if p.stem not in SKIP and p.stem not in BY_HAND.values()]
+    pieces = [(p.stem, piece(p)) for p in sorted(SRC.glob("*.png")) if p.stem not in SKIP and p.stem not in BY_HAND and p.stem not in BY_HAND.values()]
     pieces += [(name, by_hand(SRC / f"{stem}.png")) for name, stem in BY_HAND.items()]
     # (A close-up the user finished by hand is read from their file, magenta empty: her massage pad's.)
     pieces += [(name, piece(CLOSEUPS / f"{src}.png" if (CLOSEUPS / f"{src}.png").exists() else CLOSEUPS / f"{src}-by-hand.png", name))

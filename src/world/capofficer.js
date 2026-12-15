@@ -16,6 +16,9 @@ import { CAPOFFICER as C, CRY, PLAYER } from '../config.js';
 import { sfx } from '../sfx.js';
 
 const OUT_OF_HER_WAY = ['back', 'salute', 'take', 'dig', 'eat', 'after'];
+// What he finishes though she has run into him: the cap off his head, its flight, its picking up (the user, 2026-12-15: "he was in the
+// middle of throwing up his cap, and he just froze mid action").
+const FINISHES = ['off', 'toss', 'miss', 'pickup'];
 const HAS_CAP = ['stroll', 'stop', 'on', 'off', 'ready'];      // on his head or in his hand
 
 export class CapOfficer extends Queue {
@@ -87,16 +90,22 @@ export class CapOfficer extends Queue {
         p.moving = 0;
         p.washBy = ['take', 'dig', 'after'].includes(this.stage) ? C.fedWash : undefined;
         this.rolls(dt, time);
-        // (She ran into him or fell over his cap: he stands until she is gone.)
+        // (She ran into him or fell over his cap: he finishes what he is at (`FINISHES`; after his cap, if she is not in front of
+        // him), then stands until she is gone.)
         if (this.struck) {
             if (time < this.struck + 300 || s.mode !== 'play' || s.gagPending || s.respawning || s.scareFrom) {
-                this.t0 += dt * 1000;
-                if (this.stage === 'chase') this.show(A.miss[A.miss.length - 1]);
-                p.blocking = true;
-                return;
+                const chasing = this.stage === 'chase';
+                if (!(FINISHES.includes(this.stage) || chasing && (her.x - p.x) * this.cap.dir < 0)) {
+                    this.t0 += dt * 1000;
+                    if (chasing) this.show(A.miss[A.miss.length - 1]);
+                    else if (this.stage === 'stroll') this.show(p.meta.stand);
+                    p.blocking = true;
+                    return;
+                }
+            } else {
+                this.struck = 0;
+                if (this.stage === 'chase') this.from = p.x;
             }
-            this.struck = 0;
-            if (this.stage === 'chase') this.from = p.x;
         }
         if (this.stage === 'eat') {
             p.blocking = false;
@@ -170,7 +179,7 @@ export class CapOfficer extends Queue {
             }
         }
         p.blocking = !OUT_OF_HER_WAY.includes(this.stage) && !this.through;
-        if (p.blocking) this.hold(p, time);
+        if (p.blocking && !this.struck) this.hold(p, time);
     }
 
     // The cap in the air, where his clip has it at its frame `i`.

@@ -256,6 +256,8 @@ def walls():
             if gg > 120 and gg > r * 1.5 and gg > b * 1.5:
                 px[x, y] = (0, 0, 0, 0)
     c = c.crop(c.getbbox())
+    # (Its card holder taken off: at this size it read as the letter waiting for her: the user, 2026-12-14.)
+    c.paste((0, 0, 0, 0), (48, 0, 62, 12))
     k = wash_levels.level(5, 99.8) / 100
     q = c.load()
     for y in range(c.height):

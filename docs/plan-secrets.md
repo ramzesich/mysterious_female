@@ -12,7 +12,8 @@ turns into a secret. With the first-time chime"): `sec_cat_look` (was `quirk_cat
 towel animal creation sequence a secret. Chime on the first use"), `sec_towelart`, row 28, the chime with the first one's heart
 (`src/world/towelart.js`). **And three more the same day, twenty-four in all**: the Medical Center's bell, eye chart and scale (the
 user: "every usable item in the Medical Center a secret"), `sec_bell`, `sec_eye_chart`, `sec_scale` (were `quirk_`), rows 29 to 31,
-each chiming once she has done it to its end (`src/world/medical.js`); the strip of tablets is a pickup, no secret. Where the rows below say eighteen, it was eighteen then.
+each chiming once she has done it to its end (`src/world/medical.js`); the strip of tablets is a pickup, no secret. **The twenty-fifth, 2026-12-14**: Guest Services' microphone, `sec_mic`, row 32, the chime
+as she shrugs (`src/world/guestservices.js`); the letter there is none. Where the rows below say eighteen, it was eighteen then.
 
 **When:** after the win screen and the game's ending mechanics and logic are done (the user: "We'll do those when we're
 done with the ending screen and the game ending mechanics/logics").

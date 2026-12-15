@@ -1,4 +1,4 @@
-import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS, WASHIE } from '../config.js';
+import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAPS, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS, WASHIE } from '../config.js';
 import { wire } from '../wire.js';
 import { Controls } from '../controls.js';
 import { scenario } from '../world/mishaps.js';
@@ -865,6 +865,11 @@ export class ShipScene extends Phaser.Scene {
                     // photo from deck 12): from its floor up to deck 12's, behind everything on it.
                     const g = this.add.graphics().setDepth(DEPTH.back + 0.5);
                     const x1 = o.x + o.width;
+                    if (prop(o, 'style', '') === 'tall') {
+                        this.drawTallGlass(g, o, prop(o, 'height', 96), prop(o, 'bay', 96));
+                        this.worldLayer.add(g);
+                        break;
+                    }
                     if (prop(o, 'style', '') === 'railing') {
                         // The Great Outdoors' glass railing on the far side (the user): glass panes
                         // between white posts, an orange handrail on top.
@@ -1593,6 +1598,14 @@ export class ShipScene extends Phaser.Scene {
             // (One left ajar stays so: the Library's aft door, after Bumbot.)
             // (Nor one a person is going through: `holdDoor`.)
             if (b.open && !b.ajar && !b.held?.size && !(onDeck && Math.abs(p.x - b.x) < BULKHEAD.shutAway)) this.setBulkheadOpen(b, false);
+        }
+        this.fadeBulkheads();
+    }
+
+    // A wall where a room's piece of the side meets the deck's (the spa's, the bridge's), drawn over the side: there only as
+    // much as either is cut open. (The outside view asks it too: its door's edge stood on the closed hull there, 2026-12-14.)
+    fadeBulkheads() {
+        for (const b of this.bulkheads) {
             if (!b.key) continue;
             const open = 1 - Math.min(this.shellAlpha[b.deck] ?? 1, this.shellAlpha[b.key] ?? 1);
             b.wall.setAlpha(open);
@@ -2238,6 +2251,49 @@ export class ShipScene extends Phaser.Scene {
         g.fillStyle(0xe8eaec, 1).fillRect(x0, top, o.width, 3);
     }
 
+    // Deck 12's tall glass wall (the user, 2026-12-14, the photo of the deck): panes between white posts, a thin mullion
+    // halfway, a beam along the top, a wooden handrail, a round lamp on each post, the deck's tan paint up its foot.
+    drawTallGlass(g, o, height, bay) {
+        const x0 = o.x, x1 = o.x + o.width, y = o.y, top = y - height;
+        const r = (colour, x, yy, w, h, alpha = 1) => {
+            const a = Math.max(x, x0), b = Math.min(x + w, x1);
+            if (b > a) g.fillStyle(colour, alpha).fillRect(a, yy, b - a, h);
+        };
+        r(0xbfe6f5, x0, top + 8, o.width, height - 14, 0.2);
+        r(0xab947a, x0, y - 6, o.width, 6);
+        r(0x9a8469, x0, y - 6, o.width, 1);
+        r(0x9a8469, x0, y - 1, o.width, 1);
+        r(0xe8eaec, x0, y - 9, o.width, 3);
+        r(0xc0c7cd, x0, y - 7, o.width, 1);
+        for (let x = x0 + bay / 2; x < x1; x += bay) {
+            r(0xe8eaec, x, top + 8, 3, height - 16);
+            r(0xc0c7cd, x + 2, top + 8, 1, height - 16);
+        }
+        r(0xcd683d, x0, y - 39, o.width, 1);
+        r(0x9e4539, x0, y - 38, o.width, 1);
+        r(0xffffff, x0, top, o.width, 1);
+        r(0xe8eaec, x0, top + 1, o.width, 6);
+        r(0xc0c7cd, x0, top + 6, o.width, 1);
+        r(0x9babb2, x0, top + 7, o.width, 1);
+        for (let x = x0; x < x1; x += bay) {
+            // The post, wider at its head and its foot.
+            r(0xc0c7cd, x - 1, top + 8, 7, 2);
+            r(0xf4f6f7, x, top + 2, 5, height - 2);
+            r(0xffffff, x, top + 2, 1, height - 2);
+            r(0xaeb7be, x + 4, top + 2, 1, height - 2);
+            r(0xf4f6f7, x - 1, y - 5, 7, 5);
+            r(0xaeb7be, x + 5, y - 5, 1, 5);
+            r(0xf4f6f7, x - 2, y - 2, 9, 2);
+            r(0xaeb7be, x + 6, y - 2, 1, 2);
+            // Its lamp.
+            r(0x7f8a91, x, y - 30, 5, 7);
+            r(0x7f8a91, x - 1, y - 29, 7, 5);
+            r(0xffffff, x, y - 29, 5, 3);
+            r(0xfbd98a, x, y - 26, 5, 2);
+            r(0xe8eaec, x + 1, y - 24, 3, 1);
+        }
+    }
+
     // Over deck 11's chess set (the user's photo from deck 12): white pipes on tall blue posts.
     drawPergola(g, o) {
         const top = o.y - 112;
@@ -2589,6 +2645,7 @@ export class ShipScene extends Phaser.Scene {
         ov.wheel = (pointer, objects, dx, dy) => this.zoomOverview(dy > 0 ? 1 / 1.25 : 1.25, pointer);
         this.input.on('wheel', ov.wheel);
         this.updateCutaway(1);
+        this.fadeBulkheads();
     }
 
     zoomOverview(factor, pointer = null) {
@@ -2608,6 +2665,7 @@ export class ShipScene extends Phaser.Scene {
         if (input.zoomInPressed) this.zoomOverview(1.25);
         if (input.zoomOutPressed) this.zoomOverview(1 / 1.25);
         this.updateCutaway(dt);
+        this.fadeBulkheads();
     }
 
     leaveOverview() {
@@ -3449,7 +3507,7 @@ export class ShipScene extends Phaser.Scene {
         if (time < this.flinchUntil) {
             if (this.gagPending && GAGS[this.gagPending.sc.gag]?.drop) body.velocity.x = 0;
             // (Knocked back off what she met: she keeps that way until she lands, `knock`.)
-            if (!GAGS[this.gagPending?.sc.gag]?.knock) body.velocity.x = approach(body.velocity.x, 0, POCKET.slow * dt);
+            if (!GAGS[this.gagPending?.sc.gag]?.knock && !this.endThrow) body.velocity.x = approach(body.velocity.x, 0, POCKET.slow * dt);
             return;
         }
         // (A throw in the air: off her hand on the swing, while she flies on.)
@@ -3499,7 +3557,7 @@ export class ShipScene extends Phaser.Scene {
 
         // The verbs (§6.1.2, src/world/verbs.js): crawling under things, a kick off a wall in grip
         // socks, a glide under the parasol.
-        const crawling = this.updateCrawl(input, onFloor);
+        const crawling = this.updateCrawl(input, onFloor, dt);
         const aside = this.updateAside(input, onFloor);
         const lunging = this.isLunging();
         // (Waist deep in the kids' club's ball pit she wades: src/world/bow.js.)
@@ -5603,6 +5661,7 @@ export class ShipScene extends Phaser.Scene {
         this.safeUntil = 0;
         this.flinchUntil = 0;
         this.gagPending = null;
+        this.endThrow?.();
         this.throwUntil = 0;
         this.throwing = null;
         this.lungeUntil = 0;
@@ -5650,6 +5709,7 @@ export class ShipScene extends Phaser.Scene {
     // built fall on its side stands in (`down`), or she runs off.
     mishap(sc, fromX, ride = null) {
         const p = this.player;
+        if (this.mode === 'play' && !ride?.now && this.throwBack(sc, fromX, ride)) return;
         // (`ride.now`: a gag that plays from where she is in the air, at once: thrown back off the flamingo dad's ring in a
         // jump; held for her landing she "slides down, and then bounces back", the user, 2026-12-10.)
         if (this.mode === 'play' && !this.grounded && !ride?.now) {
@@ -5714,6 +5774,51 @@ export class ShipScene extends Phaser.Scene {
                 };
             },
         });
+    }
+
+    // Someone met in a jump whose gag is the common bounce (`back` in `GAGS`): she bounces off them there and then, the clip's
+    // frames in the air over her own fall (her body falls and is stopped by walls and floors as ever), and where she lands the
+    // gag goes on from its seated frame (`fallGag`, `ride.from`). False: not such a hit, or she is on the floor.
+    throwBack(sc, fromX, ride) {
+        const p = this.player, g = GAGS[sc.gag], b = g?.back;
+        if (!b || !MISHAPS[this.lastMishap?.what]?.person || !this.anims.exists(g.fall)) return false;
+        // (In a jump's first frame `grounded` is still the last one's.)
+        if (this.grounded && p.body.velocity.y > -50) return false;
+        const away = p.x >= fromX ? 1 : -1, frames = this.anims.get(g.fall).frames;
+        this.gagPending = { sc, fromX, ride: { ...ride, from: b.sits, thrown: true } };
+        this.flinchUntil = this.time.now + 10000;
+        if (this.gliding) {
+            this.gliding = false;
+            this.world.showParasol(false);
+            sfx.parasolShut();
+        }
+        p.setFlipX(away > 0);
+        p.body.setVelocity(away * b.speed, Math.max(0, p.body.velocity.y));
+        sfx.scare();
+        rumble('bump');
+        for (const n of [].concat(g.sounds?.[g.fall]?.[1] ?? [])) sfx.at(p.x, p.y)[n]();
+        this.alert.setText(fright(g.word ?? sc.word)).setVisible(true);
+        const pic = this.add.sprite(p.x, p.y, 'her-mishaps').setOrigin(0.5, 1).setFlipX(p.flipX).setDepth(p.depth), t0 = this.time.now;
+        this.worldLayer.add(pic);
+        // (No nearer a wall or a shut door behind her than she has room to sit, `b.room`.)
+        const stop = this.stopShort(p.x, p.x + away * 80, this.takeoffY ?? p.y, b.room);
+        const place = () => {
+            if (!this.gagPending) return this.endThrow();
+            if ((p.x - stop) * away >= 0) p.body.velocity.x = 0;
+            let i = 0, t = this.time.now - t0;
+            while (i < b.ms.length && t >= b.ms[i]) t -= b.ms[i++];
+            p.setVisible(false);
+            pic.setFrame(frames[i].textureFrame).setPosition(p.x + away * g.her, p.body.bottom);
+        };
+        this.endThrow = () => {
+            this.endThrow = null;
+            this.events.off('postupdate', place);
+            pic.destroy();
+            p.setVisible(true);
+        };
+        this.events.on('postupdate', place);
+        place();
+        return true;
     }
 
     // Her gag at a "Do Not Disturb" door (23), the door opened on its guest: "Oh, sorry!", a startled hop, both hands
@@ -5841,10 +5946,13 @@ export class ShipScene extends Phaser.Scene {
         const p = this.player, g = GAGS[sc.gag];
         this.beginScare();
         this.scareFrom = { x: p.x, y: p.y };
-        sfx.scare();
-        rumble('bump');
+        // (`thrown`: met in the air, all of it came then: `throwBack`.)
+        if (!ride?.thrown) {
+            sfx.scare();
+            rumble('bump');
+        }
         // (`wordless`: no word over her, it would hide what comes down on her: Magnum's waiter's tray, 35.)
-        if (!g.wordless) this.alert.setText(fright(g.word ?? sc.word)).setVisible(true);
+        if (!g.wordless && !ride?.thrown) this.alert.setText(fright(g.word ?? sc.word)).setVisible(true);
         this.script = null;
         ride?.hide?.();
         // (Set down by the thing in the clip's own facing: turned, the other way.)
@@ -6110,7 +6218,7 @@ export class ShipScene extends Phaser.Scene {
         const y = s.y;
         const at = (a, f) => { const w = g.sits[a.key]; s.y = y + (w && f.index - 1 >= w[0] ? w[1] : 0); };
         s.on('animationupdate', at);
-        s.on('animationstart', (a) => at(a, a.frames[0]));
+        s.on('animationstart', (a, f) => at(a, f ?? a.frames[0]));
     }
 
     // Her gags with the jogger (§1.6, 9a to 9d; `GAGS` jogSpin, jogBowled, jogShoved, jogBounce): her clip

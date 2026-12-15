@@ -184,6 +184,31 @@ export const BARS = { y: 452, heat: [0x4d9be6, 0x8fd3ff, 0xdff3ee, 0xfbe8a0, 0xf
 // `puffMs`, `puffLife`: her burnt gag's smoke off her hand, a puff every so often, each this long.
 export const COFFEE = { ms: 2400, none: 0.05, full: METER.good, over: METER.bad, taps: [-6, 8], meterAside: 22, pourEveryMs: 520, puffMs: 120, puffLife: 900 };
 
+// Guest Services (src/world/guestservices.js; the user, 2026-12-14). The letter: she stands `at` px aft of the counter's middle; the
+// receptionist's clip by its frames [frame, ms]; Bumbusik's reach by her bell's clip: her hand out (`out`) and back with the
+// envelope (`back`), in her fist (`fist`: by the clip's frame, px ahead of her middle, px up to the envelope's foot).
+export const GUEST_SERVICES = {
+    letter: {
+        at: 30, give: [[0, 260], [1, 110], [2, 110], [3, 110], [5, 330], [8, 110], [9, 110], [10, 110], [11, 260]],
+        out: [[0, 90], [5, 90], [3, 160]], back: [[3, 110], [5, 90], [6, 320]], fist: { 3: [25, 40], 5: [22, 41], 6: [18, 37] },
+    },
+    // The microphone, one clock: she stands `at` px aft of the counter's middle; her taps by her clip's frames [frame, ms], its
+    // frames `toks` on the microphone's head; then the squeal, `squeal` s; everyone's hands go up `ms` a frame, each `lag` s after
+    // the one before, and come down; `turn` s after it they look at her; the camera out to the whole floor `out` s, back from
+    // `back` s after the squeal, in `home` s; then she shrugs, free.
+    mic: {
+        at: 69, tap: [[1, 90], [2, 90], [3, 90], [4, 90], [5, 140], [6, 100], [7, 100], [8, 160], [9, 90], [10, 90], [11, 90], [12, 160]],
+        toks: [5, 8], squeal: 1.6, ms: 70, lag: 0.03, turn: 0.35, out: 0.5, back: 1.15, home: 0.7,
+    },
+};
+// The lighting booth's bar of lamps across the catwalk (src/world/lampbar.js; the user, 2026-12-14). She stands `at` px into the room,
+// presses the green key by her clip [its frame, ms] (`hit`: her hand down); the bar goes up in `rise` s, from `after` ms on, and lets her by
+// with `clear` px under it; `lamps` ms after it is up the first lamp comes on, each `each` ms after the one before, blinking (ms from
+// its start: on, off, on). Walked into it rattles, `sway` ms, not again for `again` ms.
+export const LAMPBAR = {
+    at: 151, press: [[1, 80], [2, 80], [3, 80], [4, 260], [3, 80], [2, 80], [1, 80]], hit: 4,
+    after: 150, rise: 3, clear: 59, lamps: 300, each: 320, blink: [0, 50, 130], sway: 700, again: 500,
+};
 // The Medical Center's moments (src/world/medical.js; plan-the-rest §7j). The bell: she stands `stand` px beside it; her clip's
 // frames [its frame, ms], her palm on it at `hit`; she waits `wait` ms, looks round.
 export const MEDICAL = {
@@ -655,6 +680,26 @@ export const VIKING = {
     land: { chop: 5, 'chop-w': 6 },       // the chop's frame the blade meets the floor
 };
 
+// Bliss's lights (src/world/bliss.js; the user, 2026-12-15): the lamps' colours in turn, `beat` of them a second in the show (the
+// DJ's groove), their beams' sweep (rad/s), its width (px at the floor) and strength; the disco ball's rays, their turn (rad/s),
+// how far each reaches (px, in turn), their colours and strength, the spot at a ray's end; the show's fade; the curtain's lights
+// (the small, the big) and their twinkle. The lady on the sofa: her foot's frames, her sip's, the two it is held at.
+export const BLISS = {
+    colours: [[96, 120, 255], [230, 90, 200], [90, 230, 120], [255, 150, 60], [130, 220, 255], [200, 110, 255]], beat: 2,
+    sweep: 2.2, swing: 34, beam: 0.16, rays: 14, turn: 0.45, reach: [96, 132, 74, 118], white: [0xffffff, 0xd6e8ff, 0xffecc8], ray: 0.41, spot: 0.45,
+    fadeMs: 400, star: [[214, 236, 96], [250, 250, 190]], twinkle: 1.3, starMs: 80,
+    nodMs: 90, sipMs: 120, sipHold: [8, 9], sipHoldMs: 320,
+};
+
+// The old couple twisting at Bliss (src/world/twist.js; the user, 2026-12-15): `up` rounds of their twist standing at `fps`, down
+// and up at `downMs` a frame, `low` rounds low at `lowFps`; how high they are drawn in each frame of the way down and low (px;
+// standing, too tall: 99); `reach` either side of their middle on the floor, `heads` in the air (their heads, less 4 px: 29 px of take-offs, as over the others), `forgive` px of their hair; a
+// tangerine meets them within `off` px and goes back at `offV` of its speed.
+export const TWIST = {
+    up: 5, fps: 10, downMs: 75, low: 1, lowFps: 8, high: [60, 59, 57, 55, 52, 50, 48], lowHigh: 47, reach: 24, heads: 19, forgive: 5,
+    off: 26, offV: 0.3,
+};
+
 export const COUPLE = { runIn: 1, dance: 9, frames: 97, gap: 28, her: 52, floor: 93, edge: 40, off: 220, hearts: 4, linger: 400 };
 
 // The court's secret (deck 12, `sec_court`; the user, 2026-12-05): her own clip `court-shot`
@@ -735,6 +780,7 @@ export const VERBS = {
     crawlSpeed: 88,
     crawlFps: 20,
     crawlHeight: 26,
+    crawlWidth: 30, crawlGrow: 125,    // her body's width on hands and knees, and the px a second it widens to it as she sets off
     crawlDrop: 1,         // px her picture is drawn under her body on hands and knees (the user, 2026-11-26), `setCrawl`
     glideFall: 55,
     pushSpeed: 40,        // px/s: her push clip's steps at 11 frames a second (it was 60, her feet slid)
@@ -777,11 +823,12 @@ export const PAUSE = { titleY: 62, rules: [100, 226], rule: 0x7f708a, optionY: 1
 // (The linen room's chute is the nineteenth, the user, 2026-12-09: the chime as she pops up in the towels; the Art Gallery's
 // cat portrait the twentieth, the same day: the chime as she turns to us and shrugs at it; deck 10 aft's towel animals the
 // twenty-first, the user, 2026-12-13: the chime with the first one's heart; the same day the Medical Center's bell, eye chart
-// and scale, twenty-four: the chime as she shrugs, as she shrugs, as she steps down from her reading.)
+// and scale, twenty-four: the chime as she shrugs, as she shrugs, as she steps down from her reading; Guest Services' microphone
+// the twenty-fifth, 2026-12-14: as she shrugs.)
 export const SECRETS = ['sec_dance', 'sec_spotlight', 'sec_peek_sea', 'sec_court', 'sec_telescope', 'sec_piano',
     'sec_slide', 'sec_captain', 'sec_chess', 'sec_hottub', 'sec_jackpot', 'sec_pinata', 'sec_oddbook', 'sec_crate_galley',
     'sec_cat_photo', 'sec_engraving', 'sec_shower', 'sec_ceremony', 'sec_chute', 'sec_cat_look',
-    'sec_towelart', 'sec_bell', 'sec_eye_chart', 'sec_scale'];
+    'sec_towelart', 'sec_bell', 'sec_eye_chart', 'sec_scale', 'sec_mic'];
 
 // The pictures (the user's photos and paintings in frames, §6.4): E opens one full screen, the same every time, no chime;
 // recorded as seen and counted on the win screen ("Pictures found") by this list, as the secrets are by theirs (the
@@ -811,7 +858,8 @@ export const LUNGE = {
 
 // How she takes a hit (docs/plan-three-uses.md §1.6). Every obstacle that can hit her by its own
 // name: each `scareContact`, `scareAir`, `Carry.spill` and `world.lunged` names one (`mark`: what a
-// lunge through it leaves on her hair, 'wet', 'soot', 'steam'). Which of its scenarios a hit is,
+// lunge through it leaves on her hair, 'wet', 'soot', 'steam'; `person`: someone she bounces off, in a jump at once
+// where she meets them: `back` in `GAGS`). Which of its scenarios a hit is,
 // by the side of her it is on and who was moving: src/world/mishaps.js.
 export const MISHAPS = {
     chips: {},              // the casino's spilled chips
@@ -826,8 +874,8 @@ export const MISHAPS = {
     jogger: {},             // the jogger (the promenade)
     breakfast: {},          // the breakfast stewardess's tray (deck 5)
     trolley: {},            // her room-service trolley, wheeled or parked at a door
-    stewardess: {},         // the breakfast stewardess herself, her hands empty
-    waiter: {},             // the Seven Seas' waiter on his round (deck 5)
+    stewardess: { person: true },   // the breakfast stewardess herself, her hands empty
+    waiter: { person: true },   // the Seven Seas' waiter on his round (deck 5)
     jet: {},                // the kid's water pistol (deck 11)
     light: {},              // the stage's swinging light
     door: {},               // a door that flies open
@@ -857,10 +905,10 @@ export const MISHAPS = {
     dnd: {},                // a "Do Not Disturb" door
     balcony: {},            // the occupied balcony
     gymball: {},            // the gym's balls rolling with the ship (deck 11)
-    carrier: {},            // a paper round's steward run into (deck 5; the user's play, 2026-11-29)
+    carrier: { person: true },  // a paper round's steward run into (deck 5; the user's play, 2026-11-29)
     robot: {},              // a delivery robot run into (decks 6 and 9; the user, 2026-12-02: it bounces her)
     flamingo: {},           // deck 8's flamingo dad's ring run or jumped into: thrown back about 1 m (10g, row 62)
-    passenger: {},          // a passenger run into: the two strolling and the three at the desk (deck 5), the gallery's (part 11's third round)
+    passenger: { person: true },    // a passenger run into: the two strolling and the three at the desk (deck 5), the gallery's (part 11's third round)
     mop: {},                // the cleaner's wet floor (deck 5)
     car: {},                // the boy's remote-control car (deck 5)
     wheel: {},              // La Cucina's wheel of parmesan rolling with the ship (deck 5)
@@ -1129,7 +1177,11 @@ export const GAGS = {
     // (src/world/flamingo.js, `ride`), `walk` or `jump` by how she met it.
     flamingo: { holdMs: 1200 },
     towelWar: { fall: 'gag-cart-bounce', her: 18, knock: 70, holdMs: 1200, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
-    trolleyBounce: { fall: 'gag-cart-bounce', her: 18, holdMs: 1200, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 1: 'trolleyRattle', 5: 'thump' } } },
+    // (`back`: met in a jump, a person throws her back at once from where she is (the ship scene's `throwBack`; the user, 2026-12-15:
+    // "I jump onto an NPC, bump into them in mid air, slide down, and then the bounce gag plays"): `speed` px a second away
+    // from them, the clip's frames in the air by `ms`, the last of them till she lands, its frame `sits` (from 0) there; `room` px kept
+    // between her middle and a wall or shut door behind her, unless she met them nearer it.)
+    trolleyBounce: { fall: 'gag-cart-bounce', back: { speed: 120, ms: [70, 90], sits: 3, room: 30 }, her: 18, holdMs: 1200, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 1: 'trolleyRattle', 5: 'thump' } } },
     // Magnum's cocktail waiter (35): the same bounce, held longer: the tray comes down on her head 0.78 s in.
     // The casino's poker player (36, 37a, 37b; played by src/world/cards.js): her groping, then `sitMs` sat with the card on
     // her face, it drops off, `dazedMs`; the jogger's throw, the same; her built fall. No word over her. **Every sit at the

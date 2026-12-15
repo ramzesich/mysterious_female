@@ -11,11 +11,11 @@ import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
 from population import (BEDSHEETS, BLASTS, CARPENTERS, DINERS, WASHIE, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HIDERS, HURRIES, SHUTTLES, SOFAS, SPORTSBARS, STAIRFANS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
-from population import FLASHES, FOG, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
+from population import FLASHES, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
-from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
+from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCK_LIFT, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
 from population import OWL_GULL, BOW, FINALE, PROM_AFT
-from population import BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
+from population import BLISS_DOOR_M, BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
                         POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_MORE, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
                         SEAT_SPOTS, SEATS, PICTURES, ENGRAVING, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TANGERINE_NUDGE, TRAPDOOR_LANDS, TRAPDOOR_M)
@@ -615,12 +615,8 @@ def build_world():
         opts = next((r for r in rest if isinstance(r, dict)), {})
         ents.append(dict(kind="trays", id=tid, x=B.exact_x((a + b) / 2), x0=B.exact_x(a), x1=B.exact_x(b), y=B.floor_y(deck),
                          door=door, flag=flag, route="inside", **({"dishes": dishes[0]} if dishes else {}), **opts))
-    # The DJ's fog machine at Bliss (plan-the-rest §7f, 5; src/world/bow.js `Fog`): its middle on the floor, the room's
-    # inner walls and ceiling for the puffs.
-    ents.append(dict(kind="fog", id="haz_fog", x=B.exact_x(FOG["m"]), y=B.floor_y(FOG["deck"]), route="inside",
-                     reach=round(FOG["reach"] * 48), x0=B.exact_x(FOG["walls"][0]) + 6, x1=B.exact_x(FOG["walls"][1]) - 6,
-                     top=B.floor_y(FOG["deck"]) - 122, period=FOG["every"], on=FOG["on"], tell=FOG["tell"], half=0,
-                     **({"stop": B.exact_x(FOG["stop"]) + 18} if "stop" in FOG else {})))
+    # Bliss's room (src/world/bliss.js; the user, 2026-12-15): its left edge, its floor, the crew door its rays cross.
+    ents.append(dict(kind="bliss", id="bliss", x=B.exact_x(110), y=B.floor_y(6), route="inside", door=B.exact_x(BLISS_DOOR_M)))
     # Region 7's (src/world/outside.js).
     # (The steward on his rounds, made again on the breakfast round's pattern, 2026-12-11: his doors, as hers.)
     for rid, (deck, doors, who, *opts) in ROUNDS.items():
@@ -863,7 +859,8 @@ def build_world():
         flocks=[dict(id=fid, x0=min(B.exact_x(g[0]) for g in FLOCK_BIRDS[fid]), x1=max(B.exact_x(g[0]) for g in FLOCK_BIRDS[fid]),
                      y=B.floor_y(deck) - up, n=len(FLOCK_BIRDS[fid]), front=up > 0,
                      birds=[dict(x=B.exact_x(m), y=B.floor_y(deck) - bu, pose=pose, flip=bool(fl), float=bool(fa))
-                            for m, bu, pose, fl, fa in FLOCK_BIRDS[fid]])
+                            for m, bu, pose, fl, fa in FLOCK_BIRDS[fid]],
+                     **(dict(open=[B.exact_x(m) for m in FLOCK_LIFT[fid][0]], lift=FLOCK_LIFT[fid][1]) if fid in FLOCK_LIFT else {}))
                 for fid, (deck, a, b, n, up) in FLOCKS.items()])
 
     # Region 9's (src/world/bow.js).

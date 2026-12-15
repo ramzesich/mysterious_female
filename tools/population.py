@@ -258,7 +258,8 @@ TANGERINES = {
 # (Deck 9's two balconies: into the round table's top, the user, 2026-12-12.)
 # (Deck 10's the same: "3px to the right, 2px down", then "1 more px to the right and 1 more px down", the user, 2026-12-14.)
 TANGERINE_NUDGE = {"tan_9_balc": (4, 3), "tan_9_balc_fwd": (4, 3), "tan_10_balc": (4, 3),
-                   "tan_8_balc_fwd": (4, 3), "tan_8_balc_aft": (4, 3)}     # (and deck 8's two, shown to the user first: "Yes", 2026-12-14)
+                   "tan_8_balc_fwd": (4, 3), "tan_8_balc_aft": (4, 3),     # (and deck 8's two, shown to the user first: "Yes", 2026-12-14)
+                   "tan_5_cafe": (0, 2)}     # (the atrium's café, into its table's top: the user, 2026-12-14)
 
 # What a tangerine lies on (plan-the-rest §7d, the user's choices of 2026-11-25; the rule: on food service or in a fruit
 # bowl, never on bare furniture, balanced on a thing, in the air or behind someone). `SEAT_SPOTS`: where in each piece's
@@ -530,7 +531,10 @@ PEOPLE = {
     # idles' slow clock** (`PEOPLE_IDLE`, a frame a second: as `hold` it played at eight, the user: "looks too fast").)
     # (Deck 5's standing people 1 px down, level with her and the Restaurant Reservations trio, the user, 2026-12-03: "All of the standing NPC's (except for the kid with his toy car) move one pixel down. Both their walking and standing states".)
     "riv_rope": dict(at=(5, 81.05), who="rival", face=-1, idle="idle2", until="region:2", dy=-1),
-    "amb_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind", dy=-1),
+    # (`npc_`, in full colours, since 2026-12-14: she has a letter for her, QUIRKS' `gs_letter`; an envelope in her cloud
+    # until she has handed it over once, the user.)
+    "npc_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind", dy=-1,
+                          bubble=("envelope", None, "flag:letter", 4)),
     # (The photo session on the atrium's double staircase, the user, 2026-12-12, "make more sense now that we changed the
     # staircase": "place the photographer and the lady he photographs on the opposite stairways, somewhere just below the
     # middle of the way up", then "replace the old lady there with the bride from the wedding ceremony". He on the forward
@@ -592,6 +596,9 @@ PEOPLE = {
     "amb_cucina_waiter": dict(at=(5, 157.35), who="cucina_waiter", face=1, dy=-1),
     # (Standing, hands down, until she dances; then his `bob`, slower: the world's dance quirk. 2 px aft: the user, 2026-12-02.)
     "amb_dj": dict(at=(6, 121.3 + 2 / 48), who="dj", face=-1, layer="behind"),
+    # On Bliss's sofa, behind her way (the user, 2026-12-15): a lady with a martini, watching the couple twist; src/world/bliss.js sets
+    # her frames.
+    "amb_bliss_lady": dict(at=(6, 112.5625), who="bliss_lady", face=1),
     # (The Photo Studio's photographer and the model ship's guest are standing lines of one since deck 6's fill, `QUEUES`
     # `haz_studio_6`, `haz_modelguest_6`: the user, 2026-12-01, "1. Obstacle 2. Obstacle".)
     "amb_barman_wj": dict(at=(6, 142.1), who="barmaid", face=-1, idle="idle", layer="back",
@@ -827,7 +834,7 @@ PROPS = {
     "prop_backdrop": (5, 88.375, "photo-backdrop", -1, dict(until="flag:catch")),
     "prop_wetfloor": (5, 109.2, "wet-floor-sign-bg", 0, dict(until="region:3", back=True)),
     "prop_coffee_cafe": (5, 85.72, "coffee-cup", 23, {}),
-    "prop_bowl_cafe": (5, 83.6, "fruit-bowl-2", 23, {}),
+    # (The atrium café's fruit bowl, smaller than the tangerine before it and hidden by it, taken away: the user, 2026-12-14.)
     "prop_bowl_7s": (5, 247.1875, "fruit-bowl", 33, {}),      # (on the pass's counter's forward end, 33 px up)
     "prop_board": (4, 190.6, "notice-board", 40, dict(back=True)),
     # (A framed painting of a cruise ship at golden hour where the climb's shelf was, at the corridor's pictures' height: the
@@ -982,7 +989,7 @@ QUIRKS = {
     # 3 s, where nothing showed a dance floor.)
     # (`moved`: not again until she has moved after it: the user, 2026-12-02, "Don't restart the dance if she didn't move
     # after her previous dance".)
-    "sec_dance": (6, 117.2 + 113 / 48, "still:1", "dance", 10000, dict(reach=36, glitter=(119.4, 113), moved=True)),
+    "sec_dance": (6, 117.2 + 113 / 48, "still:1", "dance", 10000, dict(reach=36, glitter=(119.4, 89), moved=True)),
     # On the stage, aft of the open trap door, where the dancers had stood: she bows to the house. (Moved from centre stage,
     # 247.3, to where the user stood in their screenshot, and 1 s of standing still, not 3: the user, 2026-12-05.)
     "sec_spotlight": (6, 248.95, "still:1", "bow", 2000, dict(reach=14, needs="bb3", face=-1)),
@@ -1005,6 +1012,16 @@ QUIRKS = {
     # "Occupied!" from over its top (`top` px up); her embarrassed gag (23) and her checkpoint (the user, 2026-11-25).
     # Not a secret.
     "quirk_stall": ("restroom", 104, "E", None, 0, dict(reach=12, gag="stall", top=74)),
+    # Guest Services (the user, 2026-12-14; src/world/guestservices.js): E at the desk, the receptionist hands her a letter, which
+    # opens full screen; from the start, every time (the first time sets the flag `letter`, which takes the envelope out of her
+    # cloud). Its text is the user's. Not a secret. No pulse (the user).
+    "gs_letter": (5, 99.75, "E", None, 0, dict(reach=34, gag="letter")),
+    # Its paging microphone at the counter's aft end (the user, the same day): she taps it, it squeals, everyone on the atrium's
+    # floor claps their hands over their ears (`wince`, seen whole), then looks at her; she shrugs. The twenty-fifth secret.
+    "sec_mic": (5, 100.7917, "E", None, 0, dict(reach=27, gag="mic", frame="thing:desk-mic", up=38, hands=True)),
+    # The lighting booth's console (the user, 2026-12-14; src/world/lampbar.js): the catwalk's bar of lamps hangs across the way to the
+    # words on the handrail (`sec_engraving`); E at the desk and it goes up, for good. Not a secret.
+    "booth_console": ("lighting", 144, "E", None, 0, dict(reach=58, gag="lampbar", until="flag:lampbar", hands=True)),
     # The Medical Center's three moments (plan-the-rest §7j, deck 3; secrets since 2026-12-13; src/world/medical.js). The desk's
     # bell: she rings it, waits, looks round; nobody comes; she shrugs. (`frame`: its picture,
     # its foot `up` px over the floor, on the desk's top; E anywhere along the desk.)
@@ -1750,6 +1767,9 @@ QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queu
           # SD): the officer and his wife waltzing, 31 to 40 m (43 until 2026-12-13: "there has to be more space" before the cadets), gliding 0.5 m/s and turning, their kneeling dip at each end
           # (the only hop over them), the spin when run into; src/world/waltz.js.
           "haz_waltz_9": (9, 31.0, 40.0, 0.5, ["waltz"], {"stand": True, "bounce": True, "dy": -1, "waltz": True, "washBy": WASH_20}),
+          # Bliss's old couple at the twist, between its speakers (the user, 2026-12-15, where the fog machine was): too tall to hop
+          # standing, hopped when low; run or jumped into, 10f; src/world/twist.js.
+          "haz_twist_6": (6, 116.4, 116.6, 0, ["twist"], {"stand": True, "bounce": True, "dy": -1, "twist": True}),
           # And the two cadets throwing paper planes from their doorways (SA), he in the cabin door nearest 44 m, she in the
           # one nearest 52 m (`planeDoors`, m); src/world/planes.js.
           # (`clear`: the robot's old lane, 30.5 to 50 m, kept free of the corridor's carts and pictures as it was, the look
@@ -1945,14 +1965,9 @@ DRILL = dict(m=186.0, period=10.0, down=3.0, tell=1.0,
 # pattern, `Rounds` in src/world/movers.js): a housekeeping steward wheels his cart door to door and hands in a towel stack
 # with a towel swan: id: (deck, the doors' m, who). (Until then (deck, 162, 182 m, 0.9 m/s, two doors he pulled his cart
 # into for 3 s, who), a block across the hallway.)
-# The DJ's fog machine at Bliss (`haz_fog`; plan-the-rest §7f, 5, the user's choice of three tries and of three places,
-# 2026-11-26: "at the DJ booth", a few px aft): on the floor, its nozzle forward. Every `every` s, after a tell of `tell` s
-# (its light blinks red, wisps, a hiss), a low puff rolls `reach` m forward along the floor for `on` s: caught in it, gag
-# 17 (as the sauna's steam). The room's walls (m): what the puff and the gag's cloud are kept inside; `stop` (m), a door
-# forward of it that no puff may reach (at 120.05 m, the trunk's door's at 118 m: at 1.05 m it rolled over its foot).
-# (Since 2026-12-02 forward of the trunk's door, between the speaker stands, its puff rolling away from the door: the
-# user's Bliss in the editor, docs/editor/2026-12-02-185817, 176 px forward, then 2 and 3 px aft; no `stop`.)
-FOG = dict(deck=6, m=120.054 - 176 / 48 + 5 / 48, every=3.8, on=1.6, tell=0.9, reach=0.8, walls=(110.0, 124.0))
+# Bliss's crew door (the Bliss/Magnum's trunk's), which its disco ball's rays cross (m). (The DJ's fog machine, `haz_fog`, stood
+# between its speakers until 2026-12-15: the user, "sending the fog onto the chairs"; the old couple twists there.)
+BLISS_DOOR_M = 118.17
 
 # --- Region 1's decks filled (docs/plan-three-uses.md §4.2; step 4, 2026-11-16) -----------------
 # A suitcase on its wheels rolling to and fro with the ship's slow roll: id: (deck, m from, m to, m/s).
@@ -2100,6 +2115,10 @@ FLOCK_BIRDS = {
     "gull_bow_a": [(57.625, 0, "look", 0, 0), (64.5208, 60, "doze", 1, 0),
                    (64.9375, 60, "preen", 0, 0), (59.6875, -4, "sit", 1, 1), (61.25, -4, "sit", 0, 1)],
 }
+# How each flies up out of her way and sits down again (the user, 2026-12-14), by flock: where she must be (m to m: the open
+# deck and the lounge's doorway; at the shut door she stands at 56.9, behind the wall) and each gull's flight, px aside (+ aft) and px up: the rim's over her head and clear of
+# the wall, the mushroom's two apart, the two afloat straight up.
+FLOCK_LIFT = {"gull_bow_a": ((57.0, 67), [(14, 72), (-10, 34), (10, 34), (0, 34), (0, 34)])}
 
 # --- Region 9's own things (docs/population.md: deck 12 forward, the spa, the officers' corridors,
 # the bridge, the kids' clubs; src/world/bow.js) -----------------------------------------------------

@@ -9744,3 +9744,137 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Changed on the way:** her book became a tablet (a book on a table reads as one to collect).
 - **Tests:** `region6.reader` (new); `boot lang region6 region7 region8 region9 highlight throw loads checkpoints mishaps finale golden` (73 scenarios), `sound` pass; `check_overlaps` its two old lines (the
   candle before the pole allowed); the rest not run.
+
+## Deck 12's tall glass wall, and its gulls (2026-12-14, the Refinement session)
+
+- **The user:** "The implementation session will work on both deck 11 and 12" (deck 12's fill is theirs; before, the two sessions took the decks in turn), and for this one, from the photo of the
+  deck (`reference/photos/deck_12.heic`): "it also has high glass/window walls. I want to put them on deck 12 whenever appropriate".
+- **What:** a wall of panes between white posts, 96 px (the Spinnaker's windscreen's height), a beam along its top, a wooden handrail, a round lamp on each post, the deck's tan paint up its foot:
+  by the kids' pool (57.5 to 67 m) and along the sun deck and the court (110 to 164 m), where the ship's side photo has it; behind everything on the deck, and on our side from outside in
+  place of the 48 px bulwark. Not the aft terrace (an open rail on the ship), nor the Spinnaker's balcony (its windscreen). G1 of two: posts every 96 px, in line with deck 11's under them
+  (G2, every 64, nearer to the photo, busier behind people). Drawn by rule: `GLASS_WALL_12`, `glass_walls_12()` in the map builder, `drawTallGlass` in the ship scene. No generations.
+- **Gulls (the user's, in play):** the pool deck's two fly their round just over the beam (101 to 119 px over deck 12's floor; they crossed the panes); they hang for a dive where they did, so
+  the dive is as it was. The kids' pool's two afloat fly up as she swims at them (44 px) and come down once she is past: by distance alone they hovered over her as long as she rested at either end
+  of the pool, 31 to 34 px from one.
+- **Then:** the pool's other three answer her too: the rim's flies up over her head as she comes out of the lounge's door (never through the shut one), the mushroom's two up and apart as she runs
+  or jumps under them; down once she is past (`FLOCK_LIFT`). And the outside view (O) had the edge of the spa's door, or the bridge's, on the closed hull when it was opened from near them:
+  O runs a loop of its own, which did not fade them with the side (`fadeBulkheads`; play's own frame is as it was; compared by pixel from five places).
+- **Tests:** `region9.glass` new; 36 scenarios (`boot region6 region8 region9 finale highlight checkpoints throw golden mishaps.gulls` and their cases) pass; `check_overlaps` its two old lines; the rest
+  not run. Pictures: `docs/deck-12-glass/`. All approved in play. On `refine`, not merged.
+
+## Guest Services: the letter left for her (2026-12-14, the Refinement session)
+
+- **The user**, of five ideas for the desk: "Let's implement 1 and 2", the letter and the ship's loudspeaker. The letter: from the start; "nothing says whom the letter is from"; the text is the
+  user's to write (stand-ins in `assets/source/guest-services/letter-*.txt`); read again at the desk only; not a secret.
+- **What:** E at the counter: the receptionist ducks for a plain envelope and holds it out, Bumbusik takes it, it opens full screen; a key, and she hands it back. In play: "No need to pulse the
+  counter"; until she has had it once, an envelope in the receptionist's cloud; "Every next time she just gives us the letter on E". With a load: nothing.
+- **Built:** `src/world/guestservices.js`, `tools/build_guest_services.py`, the cloud's icon (`envelope` in `tools/build_popups.py`), `?at=guest5`. 45 generations.
+- **Tests:** `region2.letter` new; 23 scenarios (`boot lang atrium deck3 region1 region2 rooms loads checkpoints highlight` and their cases) pass; `check_overlaps` its two old lines; the rest not run. On `refine`, not merged.
+- **Then the loudspeaker** (`sec_mic`, the twenty-fifth secret): a paging microphone at the counter's aft end; E, she taps it twice, it squeals, everyone on the atrium's floor covers their ears and then
+  looks at her, she shrugs. The user: "Pull back to the atrium"; not the cleaner, who stands past the glass door ("you said the zoom will be in the atrium"). The frame is the floor's 960 px, the screen
+  at half its zoom. With a load: nothing. The squeal one level note, the first of three: the one before, sliding and wavering, "sounds more like a ghost making a woo sounds".
+- **The counter's card holder is gone** (the user: "Every time I think that this thing is the actual letter waiting for me"; empty, of five shown).
+- **Built:** `deskMic` in `src/world/guestservices.js`, six `wince` clips, `desk-mic`, `tap.png`. 44 generations (four props for the counter not used).
+- **Tests:** `region2.mic` new; 28 scenarios (`boot lang pause atrium deck3 region1 region2 highlight keeps finale loads eaters gamepad region9.lookout` and their cases) and `sound` pass, the rest not run; `check_overlaps` its two old lines. On `refine`, not merged.
+- **Found (mended the same day, below):** deck 5's strolling couple come back, frozen, after the lunch (their line's `until` is not given to the people, whose refresh shows them again); the same two at deck 6's rail
+  show dark through the closed side from deck 5.
+- **The letter's text** (the user's, both languages, the same day): S.O.S Pets Israel's, about Shprotik, the last living Bumbot; so signed, after all. Twelve lines did not fit the sheet as I had said;
+  the user: "Can you instead make the letter taller?" (11 px, both folds between the paragraphs). `region2.letter`, `boot`, `lang` pass.
+
+## The atrium café's tangerine (2026-12-14, the Refinement session)
+
+- The user: "move this tangerine 2px down" (`TANGERINE_NUDGE`); the tiny fruit bowl hidden behind it taken away ("B" of two), though a tangerine lies on food service or in a bowl by the rule: it is a
+  café's table. `boot`, `region1`, `golden`, `region2` pass. On `refine`, not merged.
+
+## Whoever leaves for good stays gone (2026-12-14, the Refinement session)
+
+- **Found** with the loudspeaker's wide view; the user: "Fix all of them". A `QUEUES` line with `until` hid its people once, and the next `world.refresh` (after any scene) showed them again, standing
+  still: deck 5's strolling couple after the lunch, the cleaner from region 3 on, the photographer and the lady after the catch; deck 10's guest only in a save loaded again. `Queue.update` now gives
+  the people the line's own `until` as they go (the florist, the fitter and the VR girl had it).
+- **The couple at deck 6's rail**, turned out to us, are drawn in front of her only while she is on their deck: from deck 5 they showed dark through its closed side.
+- **Tests:** `region1.gone` new; 56 scenarios (`boot atrium region1 region2 region3 region4.guest mishaps eaters highlight finale loads` and their cases) pass, the rest not run. On `refine`, not merged.
+
+## The lighting booth's bar of lamps (2026-12-14, the Refinement session)
+
+- **The user:** "Let's think what we can put in the lighting room, since it is empty now. I want some obstacle on the way to our secret there." Of four (A the curtain's sandbags up and down, B the
+  bar of lamps down across the catwalk, C a loose grating, D a technician with a lamp): "Let's do B, but it will be a one-time raise. When raised, the lamp bar stays raised."
+- **What:** the bar hangs across the catwalk on two cables, its three lamps dark: 16 px under it (her crawl needs 26), its top as high as she jumps, a wall for her to the ceiling. Walked or dashed
+  into, it rattles and its lamps sway. E at the console (its top with the keys pulses; not with a load) and she presses the green key, free in 0.8 s; the bar goes up in 3 s, lets her under as its lamps
+  are over her head, and its lamps come on one by one. For good (the flag `lampbar`); the console does nothing more. Not a secret, no popup.
+- **Built:** `src/world/lampbar.js`, `LAMPBAR` in the config, `tools/build_lamp_bar.py`, `assets/source/lamp-bar/` (the look "LA" of two, the user); the three lamps painted on the room's wall, coloured strips
+  with no bodies, are gone from its picture (`bare_pipe` in `tools/draw_rooms.py`); the sounds `breaker` and `lampOn`. Her press is a clip of its own: the bell's, made for a higher bell, left her hand over the keys. 20 generations.
+- **The start place `catwalk`** is inside the booth's door now: the old one was past the bar.
+- **Found in play with keys:** going down on hands and knees right against a wall of the world's own (not the map's) she is twice as wide at once, deeper in it than the physics puts back, and crawls through. Mended here
+  (`LampBar.update`). **So it is at every standing cart, the crates, the luggage, the tarp's stack, deck 9's steward's trolley and the linen room's cart** (a sweep of all of them, 2026-12-14), mended the next day, below.
+  (The old lady's wall on deck 12, first reported with them, is sound: ↓ there drops her to the pool deck, which was taken for a crawl by her x alone.)
+- **Tests:** `region3.lampbar` new; `boot lang region3 highlight keeps loads eaters checkpoints pause gamepad mishaps` and their cases, and `sound`, pass; `check_sound` within bounds; `check_overlaps` its two old lines; the rest
+  not run. Approved in play. On `refine`, not merged.
+
+## What stops her standing stops her crawling (2026-12-15, the Refinement session)
+
+- **Found** building the lamp bar: ↓ right against a cart, crates, the luggage, the tarp's stack, the steward's pillow trolley or the linen room's cart, then on, and she crawled through it: her body went from 14 to
+  30 px wide at once, deeper in the thing than the physics puts back. The user: "Yes"; then "Let's try, but check thoroughly that nothing breaks".
+- **Mended** in one place, not thing by thing: her body widens as she sets off, 125 px a second (`crawlBody`, `VERBS.crawlGrow`), by time, so that a fast screen does not outrun the physics. (Told first as a step back of
+  8 px; changed, and said so, since doors and ropes stop her the same way.) The lamp bar's own mend is gone.
+- **Checked:** every standing obstacle, 83 doors, the ropes and the rooms' ends from both sides, the one-way ends from their shut side; the two forts and the pinata still crawled under; open-floor crawling the same in
+  every frame; 30, 75, 144 and 240 Hz. `region4.crawlstop` new; 112 scenarios (`boot trunk throw overboard golden sweep region1 region2 region3 region4 region5 region7 region8 region9 finale gamepad rooms loads highlight
+  checkpoints mishaps sound.walls` and their cases) pass, the rest not run. Approved. On `refine`, not merged.
+
+## His guitar pick drawn by the user (2026-12-15, the Refinement session)
+
+- **"It vanished":** it had not. It lies on the Spinnaker's amp only after the table scene (`flag:table`, as all four of his), and `?cards=all` does not set that flag: a test link needs `&did=table`
+  (the list's `spinnaker` and `champs` links left as they are, the user: "No need").
+- **The world picture is the user's own Paint edit now**, 8 x 9, its forward edge evened: `assets/source/things/guitar-pick-by-hand.png`, magenta empty, never written by a tool (`BY_HAND`, `MAGENTA` in
+  `tools/build_things.py`, which now leaves out the built twin of a by-hand picture). Only the pick's seven pixels differ in the sheet. Its close-up is as it was. `region9.pick` passes; the rest not run.
+  Approved in play. On `refine`, not merged.
+
+## Six clouds cleaned by the user, and two specks in the intro's sky (2026-12-15, the Refinement session)
+
+- **The clouds:** the user asked for all the game's clouds on one numbered sheet (38), chose 1, 3, 4, 11, 12 and 37 and took their loose specks off in Paint (11 a second time: its torn aft end).
+  One sheet, `assets/source/sky/clouds-by-hand.png`, with its boxes in `clouds-by-hand.json`; the clouds as the game drew them (mirrored, their edges lit), so `tools/build_sky.py` uses them as they are
+  (`BY_HAND`: `CLOUDS` 0, 3, 11, 10, 15 are 1, 3, 4, 11, 12). 12 and 37 are the binoculars' too (`tools/build_binoculars.py`). The god rays are worked out from the clouds' shapes, so they changed a little.
+- **The two specks** ("there are these two specks that need to be removed") were not clouds: Entourage's drone, the towel swan of deck 8's steward's cart (both at the world's corner) and the three lots of
+  pillows of deck 9's steward (at its edge), made at x 0 and placed only by their movers' first update, which the intro does not run. Each is made in its place now (`src/world/entourage.js`, `movers.js`
+  `Rounds`, `steward.js`). Everything drawn was compared before and after play begins: only these five jumped, none now.
+- **Checked:** `boot intro lang mishaps.entourage region4 region4.pillows region4.crawlstop loads.pillows region2.fill golden mishaps.stewards region7` and their cases (33 scenarios) pass, the rest not run.
+  Approved in play. On `refine`, not merged.
+
+## The livery touched up by the user (2026-12-15, the Refinement session)
+
+- **The user's own Paint edit** of the ship's livery, at the game's size: the grey shapes by the sun and at the tail erased, the two on the big red arc and the one on the yellow band painted in the colours beside them,
+  the orange patches on the green ribbon painted over. `assets/source/livery/livery-by-hand.png`, white empty (the livery has no white), the canvas `livery.png`'s own; never written by a tool.
+- **Built:** `tools/build_ship_map.py` takes it in place of the built one (`livery_by_hand`): each blended shade Paint left (about 1,400 px, most all but white) becomes the nearest of the livery's flat colours or
+  empty; a colour taken out (the grey, 4 px left) is not one of them. The builder gave back the committed files exactly before the change.
+- **Checked:** the whole ship rendered before and after (`tools/render_ship.py`): above the water only the touched places differ. `boot deck3 region3.lookout region6.lookout region9.lookout` pass, the rest not run.
+  A few orange slivers a pixel high are left on the ribbon's top edge, shown to the user. Approved. On `refine`, not merged.
+
+## A jump into someone bounces at once; the officer finishes his toss (2026-12-15, the Refinement session)
+
+- **The user:** "I jump onto an NPC, bump into them in mid air, slide down, and then the bounce gag plays ... think of a general fix that wouldn't break anything else (important!)". Measured first: 820 jumps at 41 people or
+  groups, both sides, ten take-offs. 32 of them play the common bounce (10f), and every hit in the air waited for her landing: 0.55 to 0.73 s going up, about 0.13 s coming down; with some (the waiter, the tourist, the officer)
+  she flew on through them and bounced on their far side.
+- **Built, one rule for them all:** the bounce's own clip starts in the air, so its first three frames play at the hit, over her own fall (her body still stopped by floors and walls), 120 px/s away from them (B of two, 70 and 120), and
+  its sitting frames where she lands (`throwBack` in the ship scene; `back` in `GAGS.trolleyBounce`; `person` in `MISHAPS`: passenger, carrier, waiter, stewardess). Her word, the start and the bump's sound come at the hit. Nobody holds her
+  at their side meanwhile. She is stopped 30 px short of a wall or shut door behind her. A hit in a jump's first two frames, which sat her 6 px over the floor, is thrown too. No new art. What hits her is not changed.
+- **Left as they were:** the porter, the flamingo dad, the waltz, the sleepwalker (their own ways); Magnum's cocktail waiter, the florist, the jogger, the VR girl, the towel war's two ladies (gags of their own, which still wait for her
+  landing: offered one by one); the cadets' paper plane (10f, but a thing).
+- **Deck 10's officer** ("he was in the middle of throwing up his cap, and he just froze mid action"): bumped into, he finishes what he is at (the cap off, its flight, its picking up), is after a dropped cap unless she sits between him and it, then
+  stands till she is gone, on both feet (`FINISHES` in `src/world/capofficer.js`). Nearly everyone else was bumped at eight moments of their rounds: nobody else stops in the middle of an action; the Viking and the Seven Seas' waiter
+  stop in mid step (the waiter steadying his tray); told to the user, left as they are.
+- **Checked:** the same 820 jumps again: 307 throws, none over 0.35 s to the floor, one picture of her in every frame, the same hits off everyone who stands still. New: `mishaps.air`, five checks in `region9.cap`. `boot mishaps region2
+  region3 region4 region5 region7 region9 loads eaters throw golden dash checkpoints pause gamepad highlight lang` and their cases (101 scenarios, 2,477 checks) pass, the rest not run. Approved in play. On `refine`, not merged.
+
+## Bliss redecorated; the old couple at the twist; the lady with the martini (2026-12-15, the Refinement session)
+
+- **The user:** "examine the photos of the Bliss lounge and let's think how we can redecorate it". Three flat roughs over the game's own picture (A the evening of their video, B the daytime of their photo, C both): **A**. Then "the fog machine makes
+  little sense now, sending the fog onto the chairs ... Let's remove the fog machine and place something different there, maybe a dancing old couple"; "put someone on the sofa with a drink"; "The disco ball should also beam light rays".
+- **Settled one by one:** the twist (deck 9 has a waltz); in her way, hopped when low; dressed for the 60s (pair B of three); at her dash they dance on; a tangerine, "They don't want it"; a lady with a martini; the DJ alone on the stage; the lights calm,
+  alive while she dances. The art approved, "but the color is too strong": washed **20%** (of 8, 12, 20, 35). Pictures and ids: `assets/source/bliss/`, `people/twist-raw/`, `people/bliss_lady-raw/` (READMEs); 122 generations.
+- **"Are you sure we cannot jump over them when they stand tall?"** A real jump recorded and laid over every frame: her feet rise 65 px, their heads are 61 to 64 px up and too far apart; the best try misses by 5 px. So standing they are uncrossable by rule.
+  Low (45 to 48 px): some 25 px of take-offs, both ways (the ship's others about 29).
+- **"Why is there a green spot on the sofa under the sitting lady?"** Her dress hung 5 px over the cushion's front: ended where she sits, in every frame, by rule (`hemmed` in `tools/build_bliss.py`).
+- **Built:** `tools/build_bliss.py`, `src/world/bliss.js`, `src/world/twist.js`. Gone: the fog machine (its class, data, picture; gag 17 stays the sauna's), the gilded sofa, the fringed stools, the BAR sign, the old bar. The floor stays the one carpet (the parquet of the photo was
+  turned down on 2026-11-03). Mine, said to the user: a load passes the couple, as it does the waltz; the seats are part of the room's picture.
+- **Checked:** every take-off both ways, standing and low; the room from decks 5 and 7, the promenade, outside, through both glass doors and in the crew door, with its lights on. `check_overlaps` lists two on decks 8 and 10 (balcony washing by cabin doors), the same
+  before this change. New: `region2.bliss`; the fog's case in
+  `mishaps.stretches` is the couple's. `boot region2 region3 region9 mishaps loads throw dash golden highlight sound checkpoints pause eaters finale` and their cases (73 scenarios, 1,696 checks) pass, the rest not run. Approved in play. On `refine`, not merged.

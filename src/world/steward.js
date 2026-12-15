@@ -39,6 +39,9 @@ export const steward = {
         cart.items.push(...lots);       // (shown, pulsing with it)
         this.round = { cart, st, img, lots, arm, leaf, depth, served: 0, T: null, sway: 0, moved: -1e9 };
         cart.stopAt = cart.doors[0] + STEWARD.stop;
+        // (On the trolley from the start: through the intro, before the first update, they lay at the world's edge, a speck in
+        // the sky.)
+        this.stewardPile(cart.x, null, 0);
     },
 
     updateSteward(time) {

@@ -19,6 +19,7 @@ import { Jackpot } from './jackpot.js';
 import { ChipMachine } from './chips.js';
 import { CrateBreak } from './crate.js';
 import { CatPhoto } from './catphoto.js';
+import { LampBar } from './lampbar.js';
 import { WetPatch, FoodGulls, Queue, Trays } from './hazards.js';
 import { VikingRound } from './viking.js';
 import { Cocktails } from './cocktails.js';
@@ -63,7 +64,8 @@ import { Dolly } from './dolly.js';
 import { Perfume } from './perfume.js';
 import { Hammock } from './hammock.js';
 import { ShaftWind } from './shaftwind.js';
-import { Fog } from './bow.js';
+import { Bliss } from './bliss.js';
+import { Twist } from './twist.js';
 import { PillowSiege } from './splash.js';
 import { sign, SIGN_LOOKS } from '../signs.js';
 import { binocularView } from './binoculars.js';
@@ -1531,13 +1533,13 @@ export class World {
                 // (`polisher`, `filmer`: deck 8's steward polishing the handrail and the gent filming the atrium:
                 // src/world/polisher.js, src/world/filmer.js; `flamingo`, its flamingo dad: src/world/flamingo.js; `capekid`, deck 9's
                 // kid in a towel cape: src/world/capekid.js; `scooter`, deck 9's holiday granny on her scooter: src/world/scooter.js.)
-                this.movers.push(e.buffet ? new Buffet(this, e) : e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.barwaitress ? new BarWaitress(this, e) : e.reader11 ? new Reader11(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.flamingo ? new Flamingo(this, e) : e.guest ? new Guest(this, e) : e.domeman ? new DomeMan(this, e) : e.capofficer ? new CapOfficer(this, e) : e.capekid ? new CapeKid(this, e) : e.scooter ? new Scooter(this, e) : e.golfer ? new Golfer(this, e) : e.measurer ? new Measurer(this, e) : e.waltz ? new Waltz(this, e) : e.planes ? new PaperPlanes(this, e) : new Queue(this, e));
+                this.movers.push(e.buffet ? new Buffet(this, e) : e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.barwaitress ? new BarWaitress(this, e) : e.reader11 ? new Reader11(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.flamingo ? new Flamingo(this, e) : e.guest ? new Guest(this, e) : e.domeman ? new DomeMan(this, e) : e.capofficer ? new CapOfficer(this, e) : e.capekid ? new CapeKid(this, e) : e.scooter ? new Scooter(this, e) : e.golfer ? new Golfer(this, e) : e.measurer ? new Measurer(this, e) : e.waltz ? new Waltz(this, e) : e.twist ? new Twist(this, e) : e.planes ? new PaperPlanes(this, e) : new Queue(this, e));
                 break;
             case 'trays':
                 this.movers.push(new Trays(this, e));
                 break;
-            case 'fog':
-                this.movers.push(new Fog(this, e));
+            case 'bliss':       // (Bliss's room, its stage's lights and the lady on its sofa: src/world/bliss.js.)
+                this.movers.push(this.bliss = new Bliss(this, e));
                 break;
             case 'rounds':
                 this.movers.push(new Rounds(this, e));
@@ -1898,6 +1900,8 @@ export class World {
                     this.add(thing.items);
                 }
                 if (e.trigger === 'E') thing.interact = () => this.quirk(thing);
+                // (The lighting booth's console: the bar of lamps it raises, src/world/lampbar.js.)
+                if (e.gag === 'lampbar') this.movers.push(this.lampBar = new LampBar(this, thing));
                 // (The Photo Gallery's cat photo: its picture and its round, src/world/catphoto.js.)
                 if (e.gag === 'catphoto') {
                     this.catPhoto = new CatPhoto(this, thing);
@@ -2780,6 +2784,9 @@ export class World {
         if (thing.gag === 'bell') return this.story.deskBell(thing);
         if (thing.gag === 'chart') return this.story.eyeChart(thing);
         if (thing.gag === 'scale') return this.story.weighIn(thing);
+        if (thing.gag === 'letter') return this.story.letter(thing);
+        if (thing.gag === 'mic') return this.story.deskMic(thing);
+        if (thing.gag === 'lampbar') return this.lampBar.raise();
         if (thing.gag === 'catphoto') return this.catPhoto?.look() ?? false;
         if (this.carry || !s.anims.exists(`her-${thing.clip}`)) return false;
         if (thing.clip === 'dance' && this.progress.has('table') && s.textures.exists('couple-dance')) return this.coupleDance(thing);
@@ -2805,7 +2812,10 @@ export class World {
             if (thing.say) this.say(thing.say, thing.ms);
             // (Her bow on the stage is to a house that claps; her dance has a beat to it.)
             if (thing.clip === 'bow') sfx.clap(thing.ms / 1000);
-            if (thing.clip === 'dance') sfx.discoGroove();
+            if (thing.clip === 'dance') {
+                sfx.discoGroove();
+                this.bliss?.wake(thing.ms);
+            }
             await this.wait(thing.ms);
             if (dance) {
                 p.anims.timeScale = pace;
@@ -2840,6 +2850,7 @@ export class World {
             p.anims.timeScale = 1;
             s.pose('front');
             sfx.discoGroove();
+            this.bliss?.wake(thing.ms);
             if (thing.glitter) {
                 const [gx, gy] = thing.glitter;
                 for (let i = 0; i * 400 < thing.ms; i++) {
