@@ -196,6 +196,11 @@ def part_doors():
     return doors
 
 
+def swings_in(deck, m):
+    """Does the door at `m` metres on `deck`, a stair lobby's forward end, open into the lobby (over its first panel)?"""
+    return any(d == deck and at == m and swing == 1 for d, at, swing in part_doors())
+
+
 def passage_wall_col(deck, m):
     """The wall's column where the indoors meet an open deck at `m` metres on `deck`."""
     c = col(m)
@@ -1572,16 +1577,6 @@ def build_objects():
     put(crew, 93.2, "exit-sign-bg", 90)      # (between two tube lights, not on one)
     add(point("sign-deck-3", "sign", exact_x(97.0), floor_y(crew) - 80, [prop("text", "DECK 3"), prop("style", "plaque")]))
 
-    # A framed picture in each stair and elevator lobby, left of its stairs; on decks 8-10 the deck's
-    # directory board hangs there instead (the user's photo of deck 8; decks 9 and 10 are like it).
-    for core, (a, _) in CORES.items():
-        for deck in PLAYABLE:
-            if deck not in (8, 9, 10):
-                # (By the spa's wall on deck 11, clear of its sign.)
-                # (And clear of the leaf of a door that swings into the lobby: the Library's, deck 6.)
-                shift = 78 if deck == 11 and a == SPA_WALL_M else 48 if OWN_SWING.get((deck, a)) == 1 else 30
-                put(deck, 0, ("picture-art-bg", "picture-sea-bg")[deck % 2], 46, x=col(a) * TILE + shift)
-
     # Deck 5, furnished from the user's photos (§5.3): the atrium café and Guest Services, the shore
     # excursions and reservations desks, La Cucina, the Four Seasons and the Seven Seas.
     def decor(name, kind, x0, x1, deck=5, **props):
@@ -1991,13 +1986,12 @@ def build_objects():
     # The lobbies: the deck's directory board, blue in a brass frame, and an exit sign over the stairs.
     for deck in (8, 9, 10):
         for core, (a, _) in CORES.items():
-            # Hung 20 px further aft where the wall has a card reader on the lobby's side (decks 9
-            # and 10 forward: the reader sits 20 px from the wall, 40 px up; the audit, 2026-11-15),
-            # or where a one-way door swings open into the lobby (its leaf 28 px; 2026-11-18).
-            lock = DOOR_LOCKS.get((deck, a))
-            x = col(a) * TILE + (50 if lock and lock[0] in ("card", "oneway") else 30)
-            add(area(f"directory-{deck}-{core}", "decor", x - 13, floor_y(deck), 26, 0, [prop("kind", "directory")]))
-            put(deck, 0, "exit-sign-bg", 112, x=col(a) * TILE + 5 * TILE)
+            # On the first panel (px 11 to 49 of the hall), at its aft edge where a card reader is at its forward one (decks 9
+            # and 10 forward); on the second where a door swings into the hall over the first (its leaf 28 px).
+            x = col(a) * TILE + (63 if swings_in(deck, a) else 23 if (DOOR_LOCKS.get((deck, a)) or [""])[0] == "card" else 17)
+            add(area(f"directory-{deck}-{core}", "decor", x, floor_y(deck), 26, 0, [prop("kind", "directory")]))
+            # (Over the stairs' lower end's side of the hall: deck 9's flight comes down where the others' go up.)
+            put(deck, 0, "exit-sign-bg", 112, x=col(a) * TILE + (14 if deck % 2 else 5) * TILE)
         # The atrium's walk: downlights and a warm cove along its ceiling (deck 10's is the dome:
         # the cove only), and paintings on its cream walls, clear of the pillars, the staircase and
         # the glass elevator.

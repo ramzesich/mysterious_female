@@ -627,6 +627,19 @@ def build_world():
     ents.append(dict(kind="roompicture", id="excursion", x=B.exact_x(110), y=B.floor_y(5), route="inside"))
     ents.append(dict(kind="roompicture", id="seasons", x=B.exact_x(168), y=B.floor_y(5), route="inside"))
     ents.append(dict(kind="roompicture", id="sevenseas", x=B.exact_x(202), y=B.floor_y(5), route="inside"))
+    # The stair and lift halls (src/world/halls.js, tools/build_halls.py; the user, 2026-12-17): which of each one's five panels
+    # stay bare of a picture (the directory board's on decks 8 to 10; the first where a door swings into the hall over it, and
+    # where the spa's sign hangs).
+    halls = []
+    for core, (a, _) in B.CORES.items():
+        for deck in B.PLAYABLE:
+            bare = {0} if B.swings_in(deck, a) or (deck, a) == (11, B.SPA_WALL_M) else set()
+            if deck in (8, 9, 10):
+                bare.add(1 if 0 in bare else 0)
+            if (deck, core) == (7, "midship"):
+                bare.add(2)                     # (the Art Gallery's easel stands before it)
+            halls.append(dict(core=core, deck=deck, x=B.col(a) * B.TILE, y=B.floor_y(deck), bare=sorted(bare)))
+    ents.append(dict(kind="halls", id="halls", x=halls[0]["x"], y=halls[0]["y"], route="inside", halls=halls))
     # The Spinnaker Lounge's room (src/world/spinnaker.js; the user, 2026-12-15): its left edge, its floor.
     ents.append(dict(kind="spinnaker", id="spinnaker", x=B.exact_x(44), y=B.floor_y(12), route="inside"))
     # Region 7's (src/world/outside.js).

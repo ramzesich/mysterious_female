@@ -9990,3 +9990,16 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What:** main (the Spinnaker, the Four Seasons, the Seven Seas, the Excursion Hall) into `fill-ship`, then `fill-ship` to main. The ship's atlas and the maps built again; compared with both sides entry by entry: every change of each, nothing else.
 - **Tests:** `boot lang region1 region9 mishaps loads throw golden highlight checkpoints rooms finale` and their cases (63 scenarios) and `sound` pass; `check_overlaps` its two old lines; the rest not run.
+
+## 2026-12-17: the stair and lift halls redecorated (the Refinement session)
+
+- **The user's**, the fourth and last of the rooms (three halls on each of decks 4 to 12, one flat coral wall until now). Three flat roughs: HA from their photos of the aft stairs and deck 8's lifts, HB taupe all through, HC mahogany and marble; then their mixes; HG,
+  the two looks by deck, chosen and then set aside: **"analyze the staircases on the real ship. How forward differ from aft"**. They are one design; only the pictures differ, landing by landing; HC's mahogany is the corridor outside and its marble another lobby's (`assets/source/halls/README.md`).
+- **"I just don't like that there's little contrast between the stairs and the background":** of four ways, **HA3**: the cloth a little darker, the steps open and dark as on the ship with a narrow cream side, a dark line round it and its shadow on the wall; 3 : 1 against the wall, it was 2 : 1.
+- **The pictures:** another set in every hall, none twice in a staircase; at their own colours (P0 of 0, 20, 35 and 50%).
+- **The wash:** 12% at first; **"do the 35%, but not the background around the elevators. Leave that one as it is now"**: the stairs' side 35%, the lift's 12%, the stairs in their full colours.
+- **Built:** `tools/build_halls.py`, `src/world/halls.js` (the backs and the pictures), the ship scene's `hallFlight` and `buildLift`. The flights' lines and the lifts have not moved. Gone: the one small picture in each hall, the flights drawn in code.
+- **Moved for it (said to the user):** the directory boards of decks 8 to 10 up over the handrail, on the second panel where a door opens over the first; deck 9's exit signs to the other side, off the new stairs; the red discs' numbers drawn anew (12 read as 11).
+  Bare panels: where a door opens over one, under the spa's sign, behind the Art Gallery's easel on deck 7.
+- **Left as it is, offered:** the inside of the lift's car, plain yellow.
+- **Checked:** all twenty-seven photographed in the game; the stairs up and down, the lift and the doors with real keys; the stuck sofa and the fan on the new steps; nothing shows from outside. 48 generations. New: `halls`. `boot lift lang halls region1` to `region6`, `region8 mishaps loads throw highlight checkpoints rooms deliveries finale golden` and their cases (113 scenarios) pass, the rest not run; `check_overlaps` its two old lines. Approved in play. On `refine`, not merged.

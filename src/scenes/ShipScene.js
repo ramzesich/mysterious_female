@@ -20,7 +20,7 @@ import { balcony } from '../world/balcony.js';
 import { Intro } from '../intro.js';
 import { Popups } from '../popup.js';
 import { Hud } from '../hud.js';
-import { sign } from '../signs.js';
+import { sign, liftDisc } from '../signs.js';
 import { Highlight } from '../highlight.js';
 import { installClock, holdClock } from '../pause.js';
 
@@ -103,16 +103,12 @@ const ROOF = { reach: 26, far: 94, lip: 83, frameMs: 120, frontMs: 300, turnMs: 
 // The bridge's back wall (deck 10): its thickness; how far she goes from its door before it shuts.
 const BULKHEAD = { width: 12, shutAway: 70 };
 
-// How stairs look (§5.3, the user's photos): the stair cores' flights, and the atrium's curving
-// staircase.
+// How the funnel's stairway looks. (The stair cores' flights are pictures, `hallFlight`; the atrium's staircase is
+// src/world/horseshoe.js.)
 const STAIR_LOOKS = {
     // The funnel's steel stairway (§6.1.10): grating treads, white rails.
     steel: { carpet: 0x9babb2, fleck: 0x625565, nosing: 0x3e3546, side: 0x7f708a, edge: 0x3e3546, thickness: 5,
-             glass: false, plain: true, brass: 0xe3e7ea, rail: 0xe8eaec, railLight: 0xffffff },
-    core: { carpet: 0x0b5e65, fleck: 0x4d9be6, nosing: 0x2e222f, side: 0xd8cdb8, edge: 0xb9ab90, thickness: 8,
-            glass: true, brass: 0xd9a43b, rail: 0xcd683d, railLight: 0xe6904e },
-    atrium: { carpet: 0x0b5e65, fleck: 0x8ff8e2, nosing: 0x2e222f, side: 0xf4efe4, edge: 0xd9a43b, thickness: 10,
-              glass: false, brass: 0xd9a43b, rail: 0xcd683d, railLight: 0xe6904e },
+             brass: 0xe3e7ea, rail: 0xe8eaec, railLight: 0xffffff },
 };
 
 // How a side walk looks (§5.3): the atrium's balconies, and deck 12's walk over the pools.
@@ -572,18 +568,10 @@ export class ShipScene extends Phaser.Scene {
         this.pools = [];
         this.walkGroup = this.physics.add.staticGroup();
         this.crates = this.physics.add.staticGroup();
-        // A flight's balustrade is in front of her while she climbs it, behind her when she passes.
-        // The atrium's flights in front of the glass elevator are drawn on their own, over it.
-        const stairsGfx = {
-            back: this.add.graphics().setDepth(DEPTH.stairs),
-            backRail: this.add.graphics().setDepth(DEPTH.balustrade),
-            front: this.add.graphics().setDepth(DEPTH.frontStairs),
-            frontRail: this.add.graphics().setDepth(DEPTH.frontBalustrade),
-        };
         const decorGfx = this.add.graphics().setDepth(DEPTH.decor);
         // The walls' own lines (panel seams), behind every door and fitting on them.
         this.wallGfx = this.add.graphics().setDepth(DEPTH.decor - 0.05);
-        this.worldLayer.add([this.wallGfx, decorGfx, ...Object.values(stairsGfx)]);
+        this.worldLayer.add([this.wallGfx, decorGfx]);
         // The sea-view windows show the live background (§5.2, the user, 2026-11-07): a copy of it
         // over the wall, cut to their panes; whatever is on the glass (glints, mullions, curtains)
         // goes on `glassGfx` over it.
@@ -659,8 +647,7 @@ export class ShipScene extends Phaser.Scene {
                         this.worldLayer.add([fg, fr]);
                         this.drawStairs(fg, fr, flight);
                         this.stairTreads(flight);
-                    } else if (flight.front) this.drawStairs(stairsGfx.front, stairsGfx.frontRail, flight);
-                    else this.drawStairs(stairsGfx.back, stairsGfx.backRail, flight);
+                    } else this.hallFlight(flight);
                     break;
                 }
 
@@ -1915,12 +1902,19 @@ export class ShipScene extends Phaser.Scene {
         return length;
     }
 
-    // Stairs are in the background plane: she walks up them "behind" the floor slabs (§5.1). Drawn
-    // from the user's photos (§5.3): blue carpet on the treads with a dark nosing, the flight's
-    // side face below them; in front, a glass balustrade in brass under a wooden handrail in the
-    // cores, gold ring scrollwork and a curled rail end on the atrium's curving staircase.
+    // A flight in one of the stair halls (tools/build_halls.py, from the user's photos; 2026-12-17). Stairs are in the
+    // background plane: she walks up them "behind" the floor slabs (§5.1). Two pictures, its steps with their shadow on
+    // the wall behind her, its rail, posts and glass in front of her while she climbs, behind her when she passes.
+    hallFlight(f) {
+        const way = f.top.x > f.bottom.x ? 'up' : 'down', x = Math.min(f.top.x, f.bottom.x) - 48;
+        for (const [part, depth] of [['back', DEPTH.stairs], ['front', DEPTH.balustrade]]) {
+            this.worldLayer.add(this.add.image(x, f.bottom.y - 172, `flight-${way}-${part}`).setOrigin(0).setDepth(depth));
+        }
+    }
+
+    // The funnel's stairway, step by step: its treads and side face, its rail in front of her.
     drawStairs(g, front, f) {
-        const look = STAIR_LOOKS[f.look] || (f.curve ? STAIR_LOOKS.atrium : STAIR_LOOKS.core);
+        const look = STAIR_LOOKS[f.look];
         const steps = this.stairSteps(f);
         // On whole pixels, so nothing shimmers as the camera glides.
         const at = t => {
@@ -1949,23 +1943,9 @@ export class ShipScene extends Phaser.Scene {
         // The balustrade, a rail height above the treads.
         const h = SIDEWALK.railHeight;
         const line = Array.from({ length: 25 }, (_, i) => at(i / 24));
-        if (look.glass) {
-            front.fillStyle(0x8fd3ff, 0.22);
-            front.fillPoints([...line.map(q => ({ x: q.x, y: q.y - 2 })), ...line.slice().reverse().map(q => ({ x: q.x, y: q.y - h }))], true);
-            for (let i = 0; i <= 24; i += 6) front.fillStyle(look.brass, 1).fillRect(line[i].x, line[i].y - h, 1, h - 2);
-        } else if (look.plain) {
-            // Steel: a post every so often, a mid rail.
-            for (let i = 0; i <= 24; i += 4) front.fillStyle(look.brass, 1).fillRect(line[i].x, line[i].y - h, 1, h);
-            for (let i = 0; i < 24; i++) front.lineStyle(1, look.brass, 1).lineBetween(line[i].x, line[i].y - h / 2, line[i + 1].x, line[i + 1].y - h / 2);
-        } else {
-            // Gold scrollwork: a row of rings between a gold bottom rail and the handrail.
-            front.lineStyle(1, look.brass, 1);
-            for (let i = 0; i < 24; i++) {
-                front.lineBetween(line[i].x, line[i].y - 3, line[i + 1].x, line[i + 1].y - 3);
-                front.strokeCircle(line[i].x, line[i].y - h / 2 - 1, 3);
-            }
-            front.fillStyle(look.rail, 1).fillCircle(line[0].x, line[0].y - h + 3, 3);  // the curl at its foot
-        }
+        // Steel: a post every so often, a mid rail.
+        for (let i = 0; i <= 24; i += 4) front.fillStyle(look.brass, 1).fillRect(line[i].x, line[i].y - h, 1, h);
+        for (let i = 0; i < 24; i++) front.lineStyle(1, look.brass, 1).lineBetween(line[i].x, line[i].y - h / 2, line[i + 1].x, line[i + 1].y - h / 2);
         for (let i = 0; i < 24; i++) {
             front.lineStyle(2, look.rail, 1).lineBetween(line[i].x, line[i].y - h, line[i + 1].x, line[i + 1].y - h);
             front.lineStyle(1, look.railLight, 1).lineBetween(line[i].x, line[i].y - h - 1, line[i + 1].x, line[i + 1].y - h - 1);
@@ -2101,7 +2081,7 @@ export class ShipScene extends Phaser.Scene {
     // A deck's directory board in a lobby (the user's deck 8 photo): blue in a brass frame, the
     // deck's plan in white across its top, its rooms listed below.
     drawDirectory(g, o) {
-        const top = o.y - 72, w = o.width, h = 42;
+        const top = o.y - 90, w = o.width, h = 42;       // (over the hall's handrail, level with its pictures)
         g.fillStyle(0xd9a43b, 1).fillRect(o.x, top, w, h);
         g.fillStyle(0x323353, 1).fillRect(o.x + 2, top + 2, w - 4, h - 4);
         g.fillStyle(0x4d65b4, 1).fillRect(o.x + 3, top + 3, w - 6, 6);
@@ -2938,25 +2918,23 @@ export class ShipScene extends Phaser.Scene {
                 const number = this.add.text(o.x, f.y - 82, String(f.deck), {
                     fontFamily: 'Verdana, sans-serif', fontSize: '7px', fontStyle: 'bold', color: '#f28c28', backgroundColor: '#14161c',
                     padding: { x: 2, y: 1 }, resolution: 4,
-                }).setOrigin(0.5).setDepth(DEPTH.props);
+                }).setOrigin(0.5).setDepth(DEPTH.props + 0.12);
                 // The deck's number on a red disc beside the doors (the user's deck 8 photo).
-                const disc = this.add.circle(o.x - 27, f.y - 46, 4, 0xae2334).setDepth(DEPTH.props);
-                const digit = this.add.text(o.x - 27, f.y - 46, String(f.deck), {
-                    fontFamily: 'Verdana, sans-serif', fontSize: '5px', fontStyle: 'bold', color: '#ffffff', resolution: 4,
-                }).setOrigin(0.5).setDepth(DEPTH.props);
-                this.worldLayer.add([disc, digit]);
+                const disc = this.add.image(o.x - 28, f.y - 46, liftDisc(this, f.deck)).setDepth(DEPTH.props);
+                this.worldLayer.add(disc);
                 this.worldLayer.add([car, frame, number]);
-                f.leaves = this.makeLeaves(o.x, 'lift-leaf', DEPTH.props);
+                f.leaves = this.makeLeaves(o.x, ['lift-leaf-l', 'lift-leaf-r'], DEPTH.props);
                 this.setLeaves(f.leaves, f.y, 0);
             }
         }
         this.lifts.push(lift);
     }
 
-    // (`up`: px over the floor the leaves' foot is, a glass car's sill.)
+    // (`up`: px over the floor the leaves' foot is, a glass car's sill; `texture`: one for both, or the left one's and the right one's.)
     makeLeaves(x, texture, depth, width = LEAF, up = 0) {
-        const left = this.add.image(x - width, 0, texture).setOrigin(0, 1).setDepth(depth);
-        const right = this.add.image(x, 0, texture).setOrigin(0, 1).setDepth(depth);
+        const [l, r] = [texture].flat();
+        const left = this.add.image(x - width, 0, l).setOrigin(0, 1).setDepth(depth);
+        const right = this.add.image(x, 0, r ?? l).setOrigin(0, 1).setDepth(depth);
         this.worldLayer.add([left, right]);
         return { left, right, width, up, open: 0 };
     }

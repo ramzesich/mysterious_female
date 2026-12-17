@@ -106,3 +106,22 @@ export function sign(scene, x, y, text, look) {
     image.signText = String(text ?? '');
     return image;
 }
+
+// The red disc beside a lift's doors with its deck's number in the signs' own figures (9 px; a 1 one px wide, so that the
+// two-figure decks fit). Its texture's key.
+export function liftDisc(scene, deck) {
+    const key = `lift-disc:${deck}`;
+    if (scene.textures.exists(key)) return key;
+    const tex = scene.textures.createCanvas(key, 9, 9), ctx = tex.getContext();
+    ctx.fillStyle = '#ae2334';
+    for (const [y, x, w] of [[0, 3, 3], [1, 1, 7], [2, 1, 7], [3, 0, 9], [4, 0, 9], [5, 0, 9], [6, 1, 7], [7, 1, 7], [8, 3, 3]]) ctx.fillRect(x, y, w, 1);
+    const figures = [...String(deck)].map(ch => ch === '1' ? ['#', '#', '#', '#', '#'] : glyph(ch));
+    let x = Math.floor((9 - figures.reduce((w, f) => w + f[0].length + 1, -1)) / 2);
+    ctx.fillStyle = '#ffffff';
+    for (const f of figures) {
+        f.forEach((row, y) => [...row].forEach((q, i) => { if (q === '#') ctx.fillRect(x + i, 2 + y, 1, 1); }));
+        x += f[0].length + 1;
+    }
+    tex.refresh();
+    return key;
+}

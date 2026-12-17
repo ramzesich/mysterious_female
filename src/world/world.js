@@ -70,6 +70,7 @@ import { ShaftWind } from './shaftwind.js';
 import { Bliss } from './bliss.js';
 import { Spinnaker } from './spinnaker.js';
 import { roomPicture } from './roompicture.js';
+import { stairHalls } from './halls.js';
 import { Twist } from './twist.js';
 import { PillowSiege } from './splash.js';
 import { sign, SIGN_LOOKS } from '../signs.js';
@@ -1545,6 +1546,9 @@ export class World {
                 break;
             case 'bliss':       // (Bliss's room, its stage's lights and the lady on its sofa: src/world/bliss.js.)
                 this.movers.push(this.bliss = new Bliss(this, e));
+                break;
+            case 'halls':       // (The stair and lift halls' backs and pictures: src/world/halls.js.)
+                stairHalls(this, e);
                 break;
             case 'roompicture': // (A room whose whole back is one still picture: src/world/roompicture.js.)
                 roomPicture(this, e);

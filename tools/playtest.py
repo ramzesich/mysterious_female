@@ -3031,6 +3031,55 @@ def scenario_region1__excursion(b):
     return ok
 
 
+def scenario_halls(b):
+    """The stair and lift halls redecorated (the user, 2026-12-17): the same back in all twenty-seven, no picture twice in a
+    staircase, each clear of the doors, boards and readers; a flight's pictures on the line she climbs, its rail in front of
+    her and its steps behind; the lift's frame, doors and number; the discs' figures; a climb and a lift's doors in play."""
+    S = "window.__ship"
+    cores = {"forward": 74, "midship": 102, "aft": 194}
+    b.open("?reset&play&at=golfer9", start=None)
+    wait(0.8)
+    L = f"{S}.worldLayer.list"
+    rooms = js(b, f"{L}.filter(o => o.texture?.key === 'halls-room').map(o => [o.x, o.y + o.height])")
+    ok = check(sorted(rooms) == sorted([exact_x(m), floor_y(d)] for m in cores.values() for d in range(4, 13)), "one back in each of the 27 halls", len(rooms))
+    art = js(b, f"{L}.filter(o => o.texture?.key === 'halls-art').map(o => {{ const q = o.getBounds(); return [o.frame.name, q.x, q.y, q.right, q.bottom]; }})")
+    ok &= check(len(art) > 100 and len({a[0] for a in art}) == len(art), "no picture hangs twice", len(art))
+    boards = js(b, f"{S}.map.getObjectLayer('objects').objects.filter(o => /^directory-/.test(o.name)).map(o => [o.x, o.y - 90, o.x + o.width, o.y - 48])")
+    hung = js(b, f"{L}.filter(o => o.texture?.key === 'reader' || /^exit-sign/.test(o.frame?.name || '')).map(o => {{ const q = o.getBounds(); return [q.x, q.y, q.right, q.bottom]; }})")
+    apart = lambda p, q: p[2] <= q[0] or q[2] <= p[0] or p[3] <= q[1] or q[3] <= p[1]
+    meet = [(a[0], q) for a in art for q in boards + hung if not apart(a[1:], q)] + [(p, q) for p in boards for q in hung if not apart(p, q)]
+    ok &= check(len(boards) == 9 and not meet, "the pictures and the directory boards clear of each other, the card readers and the exit signs", meet[:3])
+    fl = js(b, f"{S}.flights.filter(f => !f.horseshoe && !f.outside).map(f => [f.name, f.bottom.x, f.bottom.y, f.top.x, f.top.y])")
+    pics = js(b, f"{L}.filter(o => /^flight-/.test(o.texture?.key || '')).map(o => [o.texture.key, o.x, o.y, o.depth])")
+    D = js(b, f"(D => [D.stairs, D.playerBehind, D.balustrade])({S}.DEPTH)")
+    right = [n for n, x0, y0, x1, y1 in fl for part, z in (("back", D[0]), ("front", D[2]))
+             if [f"flight-{'up' if x1 > x0 else 'down'}-{part}", min(x0, x1) - 48, y0 - 172, z] not in pics]
+    ok &= check(len(fl) == 24 and len(pics) == 48 and not right and D[0] < D[1] < D[2], "every flight's steps behind her and its rail before her, on its own line", right[:3])
+    # Her foot's line against the steps as drawn: their first px under it, at points along each of the two pictures.
+    js(b, "(() => { window.__steps = {}; for (const w of ['up', 'down']) { const c = document.createElement('canvas'), i = window.__ship.textures.get(`flight-${w}-back`).getSourceImage();"
+          " c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); window.__steps[w] = g.getImageData(0, 0, i.width, i.height); } return 1; })()")
+    gaps = js(b, "['up', 'down'].map(w => { const { data: d, width: W, height: H } = window.__steps[w], out = []; for (let x = 60; x < 212; x += 4) { const k = (x - 48) / 176, line = 172 - 144 * (w === 'up' ? k : 1 - k);"
+                 " let y = 0; while (y < H && d[(y * W + x) * 4 + 3] < 255) y++; out.push(Math.round(y - line)); } return [Math.min(...out), Math.max(...out)]; })")
+    ok &= check(all(-11 <= lo and hi <= 5 for lo, hi in gaps), "the steps under the line she climbs, within a step", gaps)
+    lift = js(b, f"(x => {L}.filter(o => Math.abs((o.getBounds?.().centerX ?? 0) - x) < 24 && Math.abs(o.y - {floor_y(9)}) < 100 && (/^lift-/.test(o.texture?.key || '') || o.text === '9')).map(o => [o.text || o.texture.key, o.depth]))({exact_x(102) + 288})")
+    z = dict(lift)
+    ok &= check(z.get("9", 0) > z.get("lift-frame", 99) > z.get("lift-leaf-l", 99) == z.get("lift-leaf-r", 0), "the lift's number over its frame, its doors behind it", lift)
+    discs = js(b, f"[...new Set({L}.map(o => o.texture?.key || '').filter(k => k.startsWith('lift-disc:')))].length")
+    ok &= check(discs == 9, "a disc with its number for each deck", discs)
+    # In play: up from deck 9 to 10, then the lift's doors open on its car.
+    x0 = exact_x(102)
+    hold_until(b, "left", lambda s: s["x"] < x0 + 244, 3)
+    s = hold_until(b, "up", lambda s: s["mode"] == "play" and s["y"] == floor_y(10), 6)
+    ok &= check(s["y"] == floor_y(10) and abs(s["x"] - x0 - 64) < 4, "she climbs from deck 9 to deck 10", s)
+    b.shot("halls-top")
+    b.teleport(x0 + 288, floor_y(10))
+    wait(0.6)
+    b.tap("e")
+    ok &= check(b.wait_for(f"{S}.lifts.find(l => l.id === 'lift-midship').floors.find(f => f.deck === 10).leaves.open === 1", timeout=20) is not False, "the lift's doors slide open")
+    b.shot("halls-lift")
+    return ok
+
+
 def scenario_region1__pass(b):
     """Near-catch 1 at the Seven Seas' pass, as remade (docs/near-catch-1-remake-log.md): the counter and what stands
     on it, the cry and the dash at once, his way along the counter into the bowl, the bowl's fall and its three

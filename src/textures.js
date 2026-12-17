@@ -139,12 +139,9 @@ function grid(w, h, pick) {
     return rows;
 }
 
-// The brass frame round a core elevator's doorway, 40x76 (the user's photos).
-const liftFrameRows = () => grid(40, 76, (x, y) => (x <= 1 || x >= 38 || y <= 1 ? (y === 0 || x === 0 || x === 39 ? 'C' : 'e') : '.'));
 // Inside the car, lit: warm walls and a handrail.
 const liftCarRows = () => grid(36, 74, (x, y) => (y === 44 || y === 45 ? 'm' : y < 3 ? 'L' : 'Y'));
-// Bronze leaves, brushed in vertical strokes.
-const liftLeafRows = () => grid(18, 74, (x, y) => (y === 0 || y === 73 ? 'C' : x % 6 === 2 ? 'z' : 'Z'));
+// (Its frame and its leaves are pictures, tools/build_halls.py's.)
 
 // The glass car, 64x80, about a 2 m cylinder at her scale (the user's photos): a slim steel frame,
 // a roof, and glass all round, its curve caught in two highlights. Its floor is the bottom 3 rows,
@@ -266,9 +263,7 @@ export function makeTextures(scene) {
         makeSingle(scene, `arrow-${up ? 'up' : 'down'}-on`, arrowRows(up, true));
     }
     makeSingle(scene, 'reader', READER);
-    makeSingle(scene, 'lift-frame', liftFrameRows());
     makeSingle(scene, 'lift-car', liftCarRows());
-    makeSingle(scene, 'lift-leaf', liftLeafRows());
     makeSingle(scene, 'glass-car', glassCarRows());
     makeSingle(scene, 'glass-leaf', glassLeafRows());
 

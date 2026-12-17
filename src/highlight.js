@@ -289,7 +289,7 @@ export class Highlight {
             for (const o of near) if (o === near[0] || (Math.abs(o.x - near[0].x) < 1 && o.frame.name === near[0].frame.name)) add(o);
         } else if (tg.lift) {
             const { x, y } = tg.lift;
-            for (const o of this.find(o => ['lift-leaf', 'lift-frame'].includes(o.texture?.key) && o.visible
+            for (const o of this.find(o => ['lift-leaf-l', 'lift-leaf-r', 'lift-frame'].includes(o.texture?.key) && o.visible
                 && Math.abs(o.getBounds().centerX - x) < 24 && Math.abs(o.getBounds().bottom - y) < 8)) add(o);
         } else if (tg.bulkhead) {
             add(this.shutPicture(tg.bulkhead));
