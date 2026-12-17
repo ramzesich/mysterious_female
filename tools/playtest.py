@@ -7540,6 +7540,12 @@ def scenario_region6__carpenter(b):
     b.open("?reset&play&at=carpenter11&tangerines=infinite", start=None)
     wait(0.8)
     ok = check(st()["on"] and st()["hole"], "he is on the stairs, the hole behind his panel", st())
+    # The panel in the middle of the hall's last panel of cloth, and of that cloth; the picture that hangs there down (the user's K1, 2026-12-17).
+    art = f"{S}.world.hallArt['midship-11-4']"
+    at = js(b, f"(m => [m.hole[0] - {exact_x(102)}, m.hole[0] + 32 - {exact_x(102)}, {S}.cache.json.get('halls').panels[4]])({K}.meta)")
+    tint = js(b, f"(o => {{ const c = document.createElement('canvas'), f = o.frame; c.width = 80; c.height = 96; const g = c.getContext('2d'); g.drawImage(f.source.image, f.cutX, f.cutY, 80, 96, 0, 0, 80, 96); return [...g.getImageData(52, 36, 1, 1).data]; }})({K}.panel)")
+    ok &= check(at[0] - at[2][0] == at[2][0] + at[2][1] - at[1] and tint[0] - tint[2] < 70, "the panel of the hall's own cloth, in the middle of it", (at, tint))
+    ok &= check(not b.eval(f"{art}.visible"), "the picture there is down while he works")
     steps, seen, end = b.eval(f"{K}.meta.steps.length"), set(), now() + 7
     while now() < end:
         wait(1 / 30)
@@ -7575,6 +7581,7 @@ def scenario_region6__carpenter(b):
     b.open("?reset&play&at=carpenter11&did=horn", start=None)
     wait(0.8)
     ok &= check(not st()["on"] and not st()["hole"], "after the horn: nobody there, the wall whole", st())
+    ok &= check(b.eval(f"{S}.world.hallArt['midship-11-4'].visible"), "and the picture hung there again")
     s = climb(b, "stairs-midship-11-12", 4)
     ok &= check(s["y"] == floor_y(12), "and the stairs go up to deck 12", s)
     return ok

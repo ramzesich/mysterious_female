@@ -2,7 +2,10 @@
 one step down; assets/source/people/carpenter-raw/, its README has the jobs) to assets/ship/carpenter/carpenter.png + .json and opening.png; played
 by src/world/carpenter.js.
 
-A cell is 80 x 96 px, its top left at (5542, 440) in the world, one for each picture of the round: the man's frames (`man/`, cut off the
+(Since 2026-12-17 the panel is the redecorated hall's own cloth, cut from its wall where it hangs, and he and it a step higher, in the
+middle of one of the wall's panels (the user's K1): run tools/build_halls.py first.)
+
+A cell is 80 x 96 px, its top left at (5532, 432) in the world, one for each picture of the round: the man's frames (`man/`, cut off the
 generated ones), and the one panel, drawn here at each place and angle it takes so that its wood never changes. `LOOP`: his clip and
 its frame, the panel (its top left corner in the cell, clockwise degrees), how long (ms).
     python tools/build_carpenter.py"""
@@ -16,9 +19,10 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "assets" / "source" / "people" / "carpenter-raw", ROOT / "assets" / "ship" / "carpenter"
 CELL, COLS = 96, 8
 WIDE = 80                               # (the sheet's cells: nothing of them past it, and the lift's button clear of it)
-X0, Y0 = 5542, 440
+X0, Y0 = 5532, 432
 DOWN = (10, 8)                          # one step down from where his clips were made (the user: "He kinda looks up past the panel right now")
-HOLE = (5584, 458)                      # the opening behind the panel: two of the wall's own boards wide
+HOLE = (5574, 450)                      # the opening behind the panel, in the middle of the hall's last panel of cloth
+HALL = (5376, 560)                      # the hall: its forward edge, deck 11's floor
 REST, LOW, UP = (42, 18, 0), (42, 18, 19), (44, 10, 18)
 LOOP = [("nod", i, REST, 130) for i in range(13)] + [("nod", 0, REST, 500)]
 LOOP += [("slip", 2, (42, 18, 2), 220), ("slip", 2, (42, 18, 7), 60), ("slip", 3, (42, 18, 14), 60), ("slip", 4, (42, 18, 20), 60),
@@ -30,9 +34,34 @@ LOOP += [("push", 1, (44, 10, 17), 110), ("push", 2, (43, 12, 14), 110), ("push"
 LOOP += [("proud", 3, REST, 120), ("proud", 4, REST, 130), ("proud", 5, REST, 140), ("proud", 8, REST, 500)]
 
 
-def panel(x, y, deg):
+def cloth():
+    """The panel: the hall's own wall where it hangs, washed as it is, a dark seam round it, a brass screw in each corner."""
+    hall = Image.open(OUT.parent / "halls" / "hall.png").convert("RGBA")
+    x, y = HOLE[0] - HALL[0], HOLE[1] - (HALL[1] - hall.height)
+    p = hall.crop((x, y, x + 32, y + 48))
+    w, h = p.size
+    px = p.load()
+    shade = lambda c, k: tuple(round(v * k) for v in c[:3]) + (255,)
+    for i in range(w):
+        for j in range(h):
+            if i in (0, w - 1) or j in (0, h - 1):
+                px[i, j] = shade(px[i, j], .48)
+            elif i == 1 or j == 1:
+                px[i, j] = tuple(min(255, v + 22) for v in px[i, j][:3]) + (255,)
+            elif i == w - 2 or j == h - 2:
+                px[i, j] = shade(px[i, j], .84)
+    for i in (3, w - 4):
+        for j in (3, h - 4):
+            px[i, j] = (233, 196, 118, 255)
+            px[i, j + 1] = shade(px[i, j + 1], .62)
+    return p
+
+
+def panel(x, y, deg, src=[]):
     """The panel with its top left corner at (x, y), turned `deg` clockwise: each pixel asked back into its own picture."""
-    src, im = Image.open(SRC / "panel-rough.png").convert("RGBA"), Image.new("RGBA", (CELL, CELL))
+    if not src:
+        src.append(cloth())
+    src, im = src[0], Image.new("RGBA", (CELL, CELL))
     c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
     for v in range(CELL):
         for u in range(CELL):

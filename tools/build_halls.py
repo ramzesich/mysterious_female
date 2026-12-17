@@ -9,6 +9,7 @@ From the generated pieces in `assets/source/halls/tries/` (its README has the jo
   washed `WASH`, its lift's `LIFT_WASH`.
 - `lift-frame.png`, `lift-leaf-l.png`, `lift-leaf-r.png`: the lift's frame and its two doors, washed as the
   wall round them.
+- `lift-car.png`: the inside of its car behind the open doors, dark bronze (the user's LB3: "LB, but darker").
 - `flight-<up|down>-<back|front>.png`: a flight as it rises aft (`up`, from the even decks) or forward (`down`), its steps with
   their shadow on the wall behind her, its rail, posts and glass in front of her while she climbs. In their own colours, so that
   the stairs stand out from the wall (the user: "there's little contrast between the stairs and the background").
@@ -16,7 +17,9 @@ From the generated pieces in `assets/source/halls/tries/` (its README has the jo
   `halls.json`: what hangs in each hall, `[frame, left, top]` on each of its five panels, px from its top left corner. No
   picture twice in a staircase; three kinds, one after the other from deck to deck, as the landings change on the ship.
 
-    python tools/build_halls.py"""
+    python tools/build_halls.py
+
+(And after it tools/build_carpenter.py: deck 11's carpenter's panel is cut from this wall.)"""
 import json
 import math
 from pathlib import Path
@@ -84,6 +87,18 @@ def back():
     out[:, LIFT:] = lift
     out[:10, 238:] = out[:10, [236 - i % 226 for i in range(W - 238)]]      # (the cove one line all along)
     return out
+
+
+def car():
+    """The car's back wall, the middle one of the generated three, its bronze and the plate at its foot darkened; its ceiling's
+    light and its brass rail as they came."""
+    a = load("cars")[7:81, 54:90].copy()
+    dark = np.ones(a.shape[:2], bool)
+    dark[:4] = dark[43:46] = False
+    for x in (4, 28):                                   # (the rail's brackets)
+        dark[45:48, x:x + 4] = a[45:48, x:x + 4, 0] < a[45:48, x:x + 4, 2] * 1.9
+    a[dark] = (a * np.array((.50, .48, .45)))[dark]
+    return washed(a, LIFT_WASH)
 
 
 def flight():
@@ -196,6 +211,7 @@ def main():
     whole.crop((door[0], door[1], door[0] + 18, H)).save(OUT / "lift-leaf-l.png")
     whole.crop((door[0] + 18, door[1], door[2], H)).save(OUT / "lift-leaf-r.png")
     whole.save(OUT / "hall.png")
+    picture(car()).save(OUT / "lift-car.png")
     flights()
     (OUT / "halls.json").write_text(json.dumps({"height": H, "panels": [[x, PANEL] for x in PANELS], "halls": art()}, separators=(",", ":")) + "\n", encoding="utf8")
     print("the stair and lift halls:", ", ".join(sorted(p.name for p in OUT.iterdir())))

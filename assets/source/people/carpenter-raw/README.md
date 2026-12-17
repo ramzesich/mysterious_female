@@ -1,7 +1,8 @@
 # The carpenter on the midship stairs, deck 11 to 12 (11AI, 2026-12-14)
 
 In place of the painter who stood before the lift's doors (the user: "another guy who will stand on the stairs and block them ... he would need to
-fix something on the wall there"). Built by `tools/build_carpenter.py` from `man/`, `panel-rough.png` and `opening.png`. 51 generations.
+fix something on the wall there"). Built by `tools/build_carpenter.py` from `man/` and `opening.png`; the panel is cut from the redecorated hall's
+own wall since 2026-12-17 (`panel-rough.png`, the old coral wall's, is kept, no longer used). 51 generations.
 
 | What | Job / id |
 |---|---|

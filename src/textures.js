@@ -127,8 +127,8 @@ function arrowRows(up, lit) {
 // A card reader beside a locked door, 6x10; its light is tinted to the card's colour (§6.2).
 const READER = ['dddddd', 'dppppd', 'dWWWWd', 'dWWWWd', 'dppppd', 'dpddpd', 'dppppd', 'dppppd', 'dppppd', 'dddddd'];
 
-// Elevators (§5.1). A doorway is 36x74, closed by two 18px leaves that slide apart (the scene crops
-// them, so they are plain all the way across).
+// Elevators (§5.1). A doorway is 36x74, closed by two 18px leaves that slide apart (the scene crops them). The cores' lifts
+// are pictures, tools/build_halls.py's.
 function grid(w, h, pick) {
     const rows = [];
     for (let y = 0; y < h; y++) {
@@ -138,10 +138,6 @@ function grid(w, h, pick) {
     }
     return rows;
 }
-
-// Inside the car, lit: warm walls and a handrail.
-const liftCarRows = () => grid(36, 74, (x, y) => (y === 44 || y === 45 ? 'm' : y < 3 ? 'L' : 'Y'));
-// (Its frame and its leaves are pictures, tools/build_halls.py's.)
 
 // The glass car, 64x80, about a 2 m cylinder at her scale (the user's photos): a slim steel frame,
 // a roof, and glass all round, its curve caught in two highlights. Its floor is the bottom 3 rows,
@@ -263,7 +259,6 @@ export function makeTextures(scene) {
         makeSingle(scene, `arrow-${up ? 'up' : 'down'}-on`, arrowRows(up, true));
     }
     makeSingle(scene, 'reader', READER);
-    makeSingle(scene, 'lift-car', liftCarRows());
     makeSingle(scene, 'glass-car', glassCarRows());
     makeSingle(scene, 'glass-leaf', glassLeafRows());
 

@@ -72,10 +72,10 @@ export class BootScene extends Phaser.Scene {
             this.load.image(`${id}-room`, `assets/ship/${id}/room.png`);
             this.load.json(id, `assets/ship/${id}/${id}.json`);
         }
-        // (The stair and lift halls: their back, the lift's frame and doors, the flights, the pictures: tools/build_halls.py, the
+        // (The stair and lift halls: their back, the lift's car, frame and doors, the flights, the pictures: tools/build_halls.py, the
         // user's, 2026-12-17.)
         this.load.image('halls-room', 'assets/ship/halls/hall.png');
-        for (const k of ['lift-frame', 'lift-leaf-l', 'lift-leaf-r', 'flight-up-back', 'flight-up-front', 'flight-down-back', 'flight-down-front']) this.load.image(k, `assets/ship/halls/${k}.png`);
+        for (const k of ['lift-car', 'lift-frame', 'lift-leaf-l', 'lift-leaf-r', 'flight-up-back', 'flight-up-front', 'flight-down-back', 'flight-down-front']) this.load.image(k, `assets/ship/halls/${k}.png`);
         this.load.atlas('halls-art', 'assets/ship/halls/art.png', 'assets/ship/halls/art.json');
         this.load.json('halls', 'assets/ship/halls/halls.json');
         // (The Spinnaker Lounge's room, its counter and its stage's lamps' lenses, tools/build_spinnaker.py: the user's, 2026-12-15.)

@@ -5,10 +5,13 @@
 
 export function stairHalls(world, def) {
     const s = world.scene, L = s.cache.json.get('halls'), depth = s.DEPTH.decor - 0.04;
+    world.hallArt = {};         // (by its frame's name: the carpenter on deck 11 has one down while he works)
     for (const { core, deck, x, y, bare } of def.halls) {
         s.worldLayer.add(s.add.image(x, y - L.height, 'halls-room').setOrigin(0).setDepth(depth));
         L.halls[`${core}-${deck}`].forEach(([frame, px, top], k) => {
-            if (!bare.includes(k)) s.worldLayer.add(s.add.image(x + px, y - L.height + top, 'halls-art', frame).setOrigin(0).setDepth(depth + 0.01));
+            if (bare.includes(k)) return;
+            const pic = world.hallArt[frame] = s.add.image(x + px, y - L.height + top, 'halls-art', frame).setOrigin(0).setDepth(depth + 0.01);
+            s.worldLayer.add(pic);
         });
     }
 }

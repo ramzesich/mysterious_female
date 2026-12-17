@@ -2,7 +2,8 @@
 // block them ... he would need to fix something on the wall there", 11AI; a painter stood by the lift's doors until then): a panel of
 // the wall that will not stay in. He admires it, it slips, he catches it, heaves it back and is pleased again, all of it one round of
 // pictures (`steps`, tools/build_carpenter.py). Behind the rope and its WALL REPAIR (`BLOCKS` in tools/ship_layout.py, `panel`), gone at the
-// horn with the hole behind the panel: the wall is whole again. He is up on the stairs, in the background: no hit, no dash, and a
+// horn with the hole behind the panel: the wall is whole again, and the picture that hangs there on every other deck is back on it
+// (the hall redecorated, the panel its own cloth: the user's K1, 2026-12-17). He is up on the stairs, in the background: no hit, no dash, and a
 // tangerine flies as if he were not there (the user). Drawn where she is on a flight (`playerBehind`), the glass railing in front of him.
 
 import { CARPENTER as C } from '../config.js';
@@ -28,7 +29,8 @@ export class Carpenter {
     get on() { return !this.scene.progress.blockLifted(this.def.block); }
 
     update(dt, time) {
-        const on = this.on;
+        const on = this.on, art = this.world.hallArt?.['midship-11-4'];
+        if (art?.visible === on) art.setVisible(!on);
         if (on !== this.pic.visible) for (const i of this.items) i.setVisible(on);
         if (!on) return;
         let t = time % this.round, i = 0;
