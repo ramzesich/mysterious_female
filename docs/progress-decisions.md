@@ -10072,7 +10072,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **The drill (the user's):** the winch's man, his wheel and his cable washed 20% as the officer is; its lamp too while it is off, in full colour the whole time it warns.
 - **Cost:** 90 generations.
 - **Tests:** `boot promenade region2 region7` and their cases pass; her climb into the boat, the ladder let down, the drill and the climb up the aft column filmed and looked at; the rest not run. Approved in play. On `refine`, not merged.
-- **Seen, not touched:** a burst of blue sparks for a moment on the wall by the "Walkers" sign (119.6 m), in the game before this too; its cause not found.
+- **Seen, not touched:** a burst of blue sparks for a moment on the wall by the "Walkers" sign (119.6 m), in the game before this too; its cause found the same day: Bliss's dance
+  through the wall, the entry "only on her own side of the wall" below.
 
 ## 2026-12-17: the ice cream's order and the machine's refill (the Implementation session, `fill-ship`)
 
@@ -10104,3 +10105,16 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   paused: read afresh there); the desk and the bed run in a `cut`.
 - **Tests:** `gamepad` (with a new check of each window, and that a fresh press still dashes and jumps), `pause`, `boot`, `deck4.porthole`, `keeps` pass; the rest
   not run. Approved in play.
+
+## 2026-12-17: she uses things only on her own side of the wall (the Refinement session)
+
+- **Found** behind the blue sparks by the "Walkers" sign (the user: "What is that? Who opened it?"): they were Bliss's disco ball. Standing still on the
+  promenade there she danced the lounge's dance, through the wall. Whatever is inside counts as shown wherever she is, and E, her standing still and the pulse
+  asked only that and the height. So from outside she could use everything inside at her height: on the promenade Bliss's dance, Bumbot's photo, the Library's
+  armchairs, trolley and odd book; on the boat walkway the jackpot, the claw machine, book 15, two things to find; on the balconies the three deliveries,
+  two books, eight "Do Not Disturb" doors; in the galley the lunch outside, in the nook the Library's trolley. Since step 2 (2026-11-13).
+- **Mended** (the user: "this sounds like a good idea. Only it has to be thoroughly checked and tested, that nothing breaks"): `world.usable(t)`, on her route and
+  shown, asked by E, by standing still and by the pulse. In the galley E at the painted dishes no longer takes the lunch off the counter outside.
+- **Tests:** every outdoor deck swept before and after (only these gone); a new scenario, `sides`: the 86 things each used from its own side, 43 tries from the
+  wrong one, none (without the rule it fails); the whole suite, 171 scenarios: all pass but `finale`'s check of the bed seen close, which still expected her free
+  behind the picture (the mend of the closing press, the entry above); corrected, passes. Approved in play.

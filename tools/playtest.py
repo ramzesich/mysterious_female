@@ -860,6 +860,71 @@ def scenario_pause(b):
     return ok
 
 
+def scenario_sides(b):
+    """She uses a thing, or sets it off, only on her own side of the wall (the user, 2026-12-17: on the promenade she danced
+    Bliss's dance through it). Every thing E acts on, or standing still sets off, tried from where it is, and from every
+    floor outside and every room at its height: there neither E nor the pulse finds it. Then the real thing with real keys:
+    no dance, no photo out on the promenade, and the dance in Bliss."""
+    S = "window.__ship"
+    b.open("?reset&play&cards=all&did=bb1,bb2,bb3,bb4,bb5")
+    # (Each thing's own doing taken out, who reached it written down: the scenes are their own tests'.)
+    things = json.loads(b.eval(f"""(() => {{ window.__used = [];
+        const L = {S}.world.things.filter(t => {S}.world.shown({{ ...t, route: 'inside' }}) && (t.interact || (t.quirk && t.trigger.startsWith('still'))));
+        L.forEach((t, i) => {{ t.testId = i; if (t.interact) t.interact = () => {{ window.__used.push(i); return true; }}; }});
+        {S}.world.quirk = t => {{ window.__used.push(t.testId); }};
+        {S}.world.story.interact = () => false;
+        {S}.scareContact = () => {{}};
+        return JSON.stringify(L.map((t, i) => ({{ i, id: t.id, x: t.x, y: t.y, level: t.level ?? null, from: t.from ?? null, high: !!t.high,
+            route: t.route, e: !!t.interact }}))); }})()"""))
+    rooms = json.loads(b.eval(f"JSON.stringify({S}.rooms.filter(r => r.room.getBounds).map(r => [r.route, r.floor, r.room.getBounds().x, r.room.getBounds().right]))"))
+    outside = [D6, D7, D8, D9, D10]
+
+    def used(x, y, route):
+        """What E, or standing still, reaches at a spot, and what pulses there."""
+        b.eval(f"{S}.spawnAt({{x: {x}, y: {y}, route: '{route}'}}); window.__used.length = 0")
+        wait(0.1)
+        pulse = b.eval(f"{S}.highlight.target()?.thing?.testId ?? null")
+        b.eval(f"{S}.world.interact()")
+        # (Standing still: the second and a half gone by at once.)
+        b.eval(f"(w => {{ const t = {S}.time.now; w.updateQuirks(t, {{}}); w.updateQuirks(t + 1600, {{}}); w.things.forEach(q => {{ q.again = 0; q.stillSince = null; q.waitMove = false; }}); }})({S}.world)")
+        return b.eval("window.__used.slice()"), pulse
+
+    lost, through, tried = [], [], 0
+    for t in things:
+        y = t["y"] - t["from"] if t["from"] is not None else t["level"] if t["high"] else t["y"]
+        got, _ = used(t["x"], y, t["route"])
+        # (Two at one spot: the first takes E.)
+        if t["i"] not in got and not any(abs(things[g]["x"] - t["x"]) < 40 for g in got):
+            lost.append((t["id"], t["route"]))
+        if t["route"] != "inside":
+            continue
+        for floor in {t["y"], t["level"] or t["y"]}:
+            spots = [("promenade", floor)] if any(abs(f - floor) <= 8 for f in outside) else []
+            spots += [(r, f) for r, f, x0, x1 in rooms if abs(f - floor) <= 8 and x0 - 10 < t["x"] < x1 + 10]
+            for route, y in spots:
+                tried += 1
+                got, pulse = used(t["x"], y, route)
+                bad = [things[g]["id"] for g in [*got, *([pulse] if pulse is not None else [])] if things[g]["route"] != route]
+                if bad:
+                    through.append((route, sorted(set(bad))))
+    ok = check(len(things) > 60 and not lost, f"each of the {len(things)} things she can use or set off is hers on its own side", lost)
+    ok &= check(tried > 25 and not through, f"and none of them through a wall: {tried} tries from outside and from the rooms", through)
+    for x, what in ((6219, "Bliss's dance"), (8102, "Bumbot's photo")):
+        b.open("?reset&play")
+        # (The jogger and the reader's papers are the promenade's own: not what this asks.)
+        b.eval(f"{S}.scareContact = () => {{}}")
+        b.teleport(x - 150, D6, "promenade")
+        hold_until(b, "right", lambda s: s["x"] >= x - 14, 5)
+        wait(2.5)
+        ok &= check(b.eval(f"{S}.mode") == "play", f"standing still on the promenade before {what}: nothing", b.state())
+    b.open("?reset&play")
+    b.teleport(6219 - 100, D6)
+    hold_until(b, "right", lambda s: s["x"] >= 6219 - 14, 5)
+    ok &= check(wait_js(b, f"{S}.player.anims.currentAnim?.key === 'her-dance'", 4), "in Bliss itself she dances")
+    ok &= check(not b.errors, "no errors", b.errors[-3:])
+    return ok
+
+
 def scenario_lang(b):
     """The two languages (the user, 2026-11-14): every text the game says has an English and a
     Ukrainian version; `?lang=` sets one for a session. And no hint is left to translate."""
@@ -12725,11 +12790,14 @@ def scenario_finale(b):
     wait(0.6)
     seen = "(() => { const s = window.__ship; const k = s.textures.exists('bed-seen') && s.textures.get('bed-seen').getSourceImage(); return [!!s.viewing, k ? k.width : 0]; })()"
     got = b.eval(seen)
-    ok &= check(b.state()["mode"] == "play" and got == [True, 400], "E by him from the floor: a purr, the bed seen close", got)
+    # (Held while it shows, since 2026-12-17: the key that closes it was her jump or her dash too.)
+    x = b.state()["x"]
+    ok &= check(b.state()["mode"] == "scripted" and got == [True, 400], "E by him from the floor: a purr, the bed seen close, she held", got)
     b.shot("finale-bed-seen")
     b.tap("e")
     wait(0.6)
-    ok &= check(not b.eval("window.__ship.viewing"), "  and a key closes it", None)
+    ok &= check(not b.eval("window.__ship.viewing") and b.state()["mode"] == "play" and b.state()["x"] == x,
+                "  and a key closes it, she hers again where she stood", b.state())
     ok &= check(not b.errors, "no errors", b.errors[:3])
     return ok
 

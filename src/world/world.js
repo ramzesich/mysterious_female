@@ -3116,7 +3116,7 @@ export class World {
         const onFloor = p.body.blocked.down || p.body.touching.down;
         const still = Math.abs(p.body.velocity.x) < 5 && onFloor;
         for (const t of this.things) {
-            if (!t.quirk || !t.trigger.startsWith('still') || !this.shown(t)) continue;
+            if (!t.quirk || !t.trigger.startsWith('still') || !this.usable(t)) continue;
             // (The cat photo only while he sits in it: once he has gone, nothing until her respawn.)
             if (t.gag === 'catphoto' && !this.catPhoto?.ready) {
                 t.stillSince = null;
@@ -3566,7 +3566,7 @@ export class World {
         for (const t of this.things) {
             // (`holding`: a thing she can take with Bumbot in her arms: book 15 on the way home. `used`: there, but nothing
             // more to do at it until her next respawn: the linen cart.)
-            if (!t.interact || t.done || t.used || !this.shown(t) || (s.holding && !t.look && !t.holding)) continue;
+            if (!t.interact || t.done || t.used || !this.usable(t) || (s.holding && !t.look && !t.holding)) continue;
             if (Math.abs(p.x - t.x) > (t.reach ?? 18)) continue;
             // (`from`: taken only standing that high, the plant from the maid's bed; else from the floor or up there.)
             if (t.from != null ? Math.abs(p.y - (t.y - t.from)) > 4 : (Math.abs(p.y - t.y) > 8 && Math.abs(p.y - (t.level ?? t.y)) > 8)) continue;
@@ -3586,6 +3586,13 @@ export class World {
         if (t.after && !this.cond(t.after)) return false;
         if (t.until && this.cond(t.until)) return false;
         return t.route === 'inside' || t.route === this.scene.route || t.route === this.peek;
+    }
+
+    // Whether she can use a thing, or set it off: it is there, and on her side of the wall (the user, 2026-12-17). What is inside is built and shown
+    // wherever she is, so from the promenade, the boat walkway and the balconies she used what stood behind the ship's side at her height: Bliss's dance,
+    // the Library's armchairs, the jackpot, the deliveries.
+    usable(t) {
+        return t.route === this.scene.route && this.shown(t);
     }
 
     showParasol(on) {
