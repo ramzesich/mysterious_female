@@ -84,7 +84,14 @@ PROMENADE = {"deck": 6, "span": (100, 231), "enclosed": [(100, 116), (212, 231)]
              # (219.23: straight under deck 8's partition over it, which she climbs on to from it; it was at 220.1, the user,
              # 2026-11-28: "so that the climb would make more sense visually".)
              # Its back wall (the photo): round portholes on deck 6, a glazed bay two decks tall.
-             "portholes": [105.5, 156.4, 158.6, 168.3, 193.6, 200.9, 203.3],    # (156.4, 158.6: clear of a plate butt, the user, 2026-11-20)
+             # (Tall ovals as the real ones since 2026-12-17, clear of the davits' legs by a few px: 156.4, 168.3 and 200.9
+             # moved for them; the one at 105.5 was never seen, behind the walled end's inner wall.)
+             "portholes": [155.896, 158.6, 169.375, 193.6, 201.333, 203.3],
+             # The fittings of the user's overhaul of 2026-12-17 (tools/build_promenade.py, which refuses an overlap): an
+             # assembly station's sign hung under the walkway below each big boat over the open part, its letter; a fire hose
+             # box, a louvred vent, the life rafts' racks on the walkway (each its left edge, m).
+             "stations": [(147.5, "B"), (159.5, "C"), (171.5, "D"), (205.5, "E")],
+             "hoses": [136.458, 189.167], "vents": [132.5, 176.667], "rafts": [132.542, 196.5],
              "glazed": [(123.4, 131.0)]}
 
 # Cabin 8206, the user's own cabin on the cruise (2026-11-06): an oceanview with a picture window on

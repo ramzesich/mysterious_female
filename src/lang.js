@@ -34,6 +34,9 @@ const TEXTS = {
         'hint.interact.pad': 'X to interact',
         'hint.dash': 'D to dash',
         'hint.dash.pad': 'B to dash',
+        // (Under it, what it takes: the user's words, 2026-12-17.)
+        'hint.dash.cost': 'Costs a tangerine',
+        'hint.dash.cost.pad': 'Costs a tangerine',
         // Her D with a load in her hands: no dash, so not her cry but this (the user, 2026-11-28).
         'cry.excuse': 'Excuse me!!!',
         // (Crawling, as Bumbot is gone into the linen room's vent: near-catch 4, 2026-11-24.)
@@ -108,6 +111,8 @@ const TEXTS = {
         'hint.interact.pad': 'X — взаємодіяти',
         'hint.dash': 'D — ривок',
         'hint.dash.pad': 'B — ривок',
+        'hint.dash.cost': 'Коштує одну мандаринку',
+        'hint.dash.cost.pad': 'Коштує одну мандаринку',
         'cry.excuse': 'Щоб вас дощ намочив!!!',
         'hint.crawl': '↓ — повзти',
         'hint.round': 'Пробіл біля перегородки — перелізти',

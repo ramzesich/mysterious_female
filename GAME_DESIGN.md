@@ -136,6 +136,16 @@ heartbeat).
 
 **M** switches the sound off and on; the choice is remembered in the browser.
 
+**A press that closes a window does nothing else** (Decided, the user, 2026-12-17): B and A are her dash and her jump too, so the one that closes the pause
+screen, the whole-ship view or a thing seen close counts for that alone, until it is let go and pressed again.
+
+**She uses a thing, or sets it off, only on her own side of the wall** (Decided, the user, 2026-12-17): nothing inside answers E, or her standing still, from
+the promenade, the boat walkway, a balcony or another room, and nothing pulses there.
+
+**Crates break under her feet too** (Decided, the user, 2026-12-17): come down on, by a jump or a fall, a crate gives way as her dash breaks it: the lid holds her a moment, her
+knees bent, then she sinks through, its boards down under her, its sides tipping over ("explode under her feet" was turned down). One crate a jump: of a stack the next one
+holds her until she jumps on it again; the dash takes the stack whole. The galley's, deck 11's two (a tangerine in each), and deck 5's two of wine, empty, their dolly left.
+
 **A pause screen** (Decided, the user, 2026-12-10): Esc, or the controller's Menu; load from the last checkpoint, restart, the language; and, only once the ending is over, what she has found (until then no counts and no second line: the user, 2026-12-13; `docs/plan-pause.md`, `src/pause.js`). No map, at least for now.
 
 ### 3.2 Special move — "Кісюнічка!!!": the cry, and the lunge
@@ -553,27 +563,30 @@ marks); all round windows (deck 5's and the lower hull's, in line) are 24 px acr
   promenade the rooms are hidden and nothing on the deck is cut away (`route`, "inside" or
   "promenade"); the rooms' stairs, elevators, trunks and ladders are out of reach. **The promenade
   is two decks tall**: white columns between bays, **the lifeboats hanging high up** (deck 7's
-  level), a beige deck strip, a white railing with a wooden handrail and life rings in front of
-  her. Its fore and aft parts are enclosed by a wall with **large glassless window openings**,
-  drawn in front of her, so she is partly concealed there (a sill hiding her legs). Its ends are
+  level), a beige deck strip, a white railing with a mahogany handrail and life rings in front of
+  her. Its fore and aft parts are enclosed by a wall with **large glassless window openings**, rounded, steel-edged, each
+  with its sill, drawn in front of her, so she is partly concealed there (a sill hiding her legs). **Overhauled
+  2026-12-17 after the user's photos** (`tools/build_promenade.py`): the walkway a steel edge on brackets with the crew's
+  white railing; white davits standing on the deck under the big boats' hooks; tall windows two decks high, oval portholes,
+  assembly stations' signs, life rafts' racks on the walkway, hose boxes; ladders of steel with yellow grips. Its ends are
   closed: back in only through the doors. Its span, enclosed ends and doors: `PROMENADE` in
   `tools/ship_layout.py`. Only a few windows on the promenade's wall, none on deck 7 where the
   boats hang; deck 5's windows there are round. `?at=promenade` starts on it, `?at=library` inside.
 - **Lifeboats:** as the real ones (the user's photos), a **red-orange canopy roof over a white
-  hull**, hanging from white davits; drawn in code (`tools/draw_lifeboat.py`), every red lifeboat in
-  one design (round windows, the boarding hatch's outline), about five times her height. They hang
-  over the promenade's open middle at deck 7's level from davit arms on the white columns, and fade
-  when she is inside deck 6 or 7.
+  hull**, hanging from white davits; generated on their old outlines (2026-12-17, `tools/build_promenade.py`), every red
+  lifeboat in one design (round windows, the boarding hatch's outline), numbered 1, 3, 5, 7, 9 from the bow (5 the one she
+  climbs into), about five times her height; the two white tenders and the two orange rescue boats likewise. They hang at
+  deck 7's level from the davits (the rescue boats from the deck over them), and fade when she is inside deck 6 or 7.
 - **The sun livery** is the real one: generated with PixelLab from the user's side photo, centred
   about 40 m from the bow on deck 6, its ribbons running aft to about 142 m (`tools/build_livery.py`).
   **The user's own touches to it go into `assets/source/livery/livery-by-hand.png`**, a hand-edited
   copy of `livery.png` that the map builder uses in its place while it is there.
-- **The side is plated, not one flat white:** seams along it every metre and a half, between the
-  floors and the windows; the plates' butts staggered across them, a plate here and there a shade
-  off the rest; shade under the forecastle and the roofs; faint streaks under some portholes, under
-  the scuppers along the promenade's foot and the outlets low on the hull; a dull band over the boot
-  topping; two shell doors on deck 3, the draught marks, the bow thrusters' marks, the load line.
-  Painted by rules (`tools/shell_paint.py`) and cut into the map's tiles; nothing over the livery.
+- **The side is flat** (the user, 2026-12-17, of its seams and plates' joints: "They make the ship look somewhat like a
+  building", "Looks like bricks"; they had been there since step 11): no seams, no joints, only broad patches a shade
+  lighter or darker, hardly seen, over the livery too; shade under the forecastle and the roofs; faint streaks under some
+  portholes, under the scuppers along the promenade's foot and the outlets low on the hull, faint rust under the sills of
+  the promenade's walled ends; a dull band over the boot topping; two shell doors on deck 3, the draught marks, the bow
+  thrusters' marks, the load line. Painted by rules (`tools/shell_paint.py`) and cut into the map's tiles.
 
 ### 5.4 Scale
 
@@ -893,7 +906,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   lunch beside him from the start. 110 px from him she stops and cries, and after a little pause dashes at him ("She
   has to learn the dash here"); he looks back, turns and bolts along the counter behind her into the bowl, which falls
   off the end, its three tangerines rolling out; he leaps down and is off through the restaurant; she turns after
-  him, shrugs, and is free, one plate over her: "D to dash". Held 2.4 s.
+  him, shrugs, and is free, one plate: "D to dash", under it "Costs a tangerine" (the user, 2026-12-17). Held 2.4 s.
   She takes the covered tray off the counter (one tray: gone from it while she has it, a fresh one there if she spills
   it, none once he has his) and carries it the length of deck 5 to the forward stairs and down to the gangway (or down
   the midship stairs and along deck 4's forward half; deck 4's whole length is cut for a load by the feather's laundry
@@ -1252,7 +1265,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **The book:** her husband's (above).
 - **Secrets:** **the hot tub** (E: she sits in it, steam rising, a relax idle; 15); the giant chess set (E: she moves a
   pawn; 14). (The table with him gives La Cucina's picture, §6.1.11.) Tangerines: the Garden Café's fruit counter (2),
-  Topsiders' bar (1), the Great Outdoors' service station behind stacked crates (breakable, 2: the galley's crates, broken the same way).
+  Topsiders' bar (1), the Great Outdoors' service station behind stacked crates (breakable, one in each of the two: the galley's crates, broken the same way).
 
 **Region 7: Outside (optional).**
 
@@ -1585,7 +1598,7 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 | 16 | The casino's jackpot | Deck 7 | It pays out (three tangerines) |
 | 17 | Los Lobos' piñata | Deck 12 | It breaks (the dash or a lob: two tangerines) |
 | 18 | The odd book | Deck 6, the Library | It opens the reading nook (only then) |
-| 19 | The galley's crate | Deck 5, inside the galley | It breaks into splinters (the dash: two tangerines, hers after a moment) |
+| 19 | The galley's crate | Deck 5, inside the galley | It breaks into splinters (the dash), or gives way under her (come down on): two tangerines, hers after a moment |
 | 21 | The cat photo | Deck 6, the Photo Gallery, 158.8 m | She has looked at it (standing under it a second, or ↑ there): Bumbot in it yawns and strolls out of the picture; empty until her next respawn |
 | 22 | The engraving | Deck 7, the lighting catwalk | E opens its close-up |
 | 24 | Cabin 8206's shower | Deck 8 | Her shower is over |

@@ -10061,6 +10061,20 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Tests:** `boot lang deck3 halls deckshift stairs lift trunk atrium balcony ladder region1 region6 region8 region9 mishaps highlight throw eaters golden checkpoints dash rooms keeps finale loads deliveries pause` and their cases (100 scenarios, 4 min 45 s) and `sound` pass;
   `check_overlaps` its two old lines; `check_sits` all within bounds; the rest not run.
 
+## 2026-12-17: the promenade, the boat walkway, the boats and the hull (the Refinement session)
+
+- **What (the user: "What bothers me the most are the ladders, railings, the boat walkway as a whole, the boats, the background windows"):** all of it made again after the user's photos. A rough of the whole stretch in the running game first, approved, then the pieces
+  generated on it one after another: the lifeboat, the tender and the rescue boat, then the davits, life rafts, windows, ovals and ladder. The rails, columns, walkway and signs by rule. The boats keep their outlines, rings and hatch, so her climb and the drill fit as they did.
+- **Placement (the user circled a lamp half on a davit's leg: "They have to make sense"):** everything there measured against everything new. Moved: two lamps (173.5 and 206.5 m), three ovals (156.4, 168.3, 200.9 m), three life rings' places, the gull of 200 m. The davits have no legs
+  over the walled ends (one would stand before the door at 111 m). The `promenade` playtest checks it in the game from now on.
+- **The hull (the user: "a little bit of a texture to the hull with its glassless windows"):** of three ideas "3", welds and weather; in the game its lines along the seams made storeys of the side ("somewhat like a building"), with the plates' joints "bricks". So flat, F3 of three: no
+  seams, no joints (there since step 11), only soft patches; the openings keep their steel edges, sills and a little rust. The patches come round every 48 m (the tileset 10,000 tiles; without that 55,000).
+- **The drill (the user's):** the winch's man, his wheel and his cable washed 20% as the officer is; its lamp too while it is off, in full colour the whole time it warns.
+- **Cost:** 90 generations.
+- **Tests:** `boot promenade region2 region7` and their cases pass; her climb into the boat, the ladder let down, the drill and the climb up the aft column filmed and looked at; the rest not run. Approved in play. On `refine`, not merged.
+- **Seen, not touched:** a burst of blue sparks for a moment on the wall by the "Walkers" sign (119.6 m), in the game before this too; its cause found the same day: Bliss's dance
+  through the wall, the entry "only on her own side of the wall" below.
+
 ## 2026-12-17: the ice cream's order and the machine's refill (the Implementation session, `fill-ship`)
 
 - **What (findings 5 and 6 of the user's play of deck 11, by their own rules):** the machine is empty until the mix is poured in, once, before the first cone; then a cone for anyone, in any order. Her husband's bubble is an ice cream until his
@@ -10071,6 +10085,65 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 ## 2026-12-17: deck 11 approved and closed (the Implementation session)
 
 - The user, after playing it through. Nothing changed in the game; a whole-deck link in `docs/start-links.md`, starting by the spa's lamp (from the reception a hit before any lamp sent her to deck 3).
+
+## 2026-12-17: the promenade and the hull merged with main's end of deck 11 (the Refinement session, on the user's word)
+
+- **What:** main (the ice cream's order, the mix's can, deck 11 closed) into `refine`, then `refine` to main. Both sides' entries kept here; the maps built again
+  and compared thing by thing with both sides: main's one change to the ship's map and its two to the world's, and all of `refine`'s, nothing else.
+- **Tests:** `boot lang deck3 promenade stairs lift trunk atrium balcony ladder pool deckshift halls overboard region1 region2 region4 region6 region7 region8
+  region9 finale mishaps highlight throw eaters golden checkpoints deliveries loads keeps` with their cases, 133 scenarios, and `sound` alone: all pass.
+  `check_overlaps` its two old lines; `check_sits` all within bounds; the rest not run.
+
+## 2026-12-17: the press that closes a window is not the game's too (the Refinement session)
+
+- **The user, playing with the controller:** "when I close a hint window (by pressing B on my controller), that key also registers in the game and sends me in a
+  dash. Same thing when I pressed A in a menu, she jumped then in a game".
+- **Found:** the pause screen (B dashed, A on "Load from last checkpoint" jumped: the paused scene's controls had not seen the button go down, so on the way back
+  it was a new press); the whole-ship view and the porthole (closed and acted on in the same frame); cabin 8206's desk and Bumbot's bed seen close (she was not
+  held behind the picture). The brass hint plates, the close-ups, the books' row, the binoculars and the claw machine were clean, however long the press.
+- **Mended:** `controls.used()`: what is held as a window closes is no press until it is let go (Phaser keeps a paused scene's controller as it was when it
+  paused: read afresh there); the desk and the bed run in a `cut`.
+- **Tests:** `gamepad` (with a new check of each window, and that a fresh press still dashes and jumps), `pause`, `boot`, `deck4.porthole`, `keeps` pass; the rest
+  not run. Approved in play.
+
+## 2026-12-17: she uses things only on her own side of the wall (the Refinement session)
+
+- **Found** behind the blue sparks by the "Walkers" sign (the user: "What is that? Who opened it?"): they were Bliss's disco ball. Standing still on the
+  promenade there she danced the lounge's dance, through the wall. Whatever is inside counts as shown wherever she is, and E, her standing still and the pulse
+  asked only that and the height. So from outside she could use everything inside at her height: on the promenade Bliss's dance, Bumbot's photo, the Library's
+  armchairs, trolley and odd book; on the boat walkway the jackpot, the claw machine, book 15, two things to find; on the balconies the three deliveries,
+  two books, eight "Do Not Disturb" doors; in the galley the lunch outside, in the nook the Library's trolley. Since step 2 (2026-11-13).
+- **Mended** (the user: "this sounds like a good idea. Only it has to be thoroughly checked and tested, that nothing breaks"): `world.usable(t)`, on her route and
+  shown, asked by E, by standing still and by the pulse. In the galley E at the painted dishes no longer takes the lunch off the counter outside.
+- **Tests:** every outdoor deck swept before and after (only these gone); a new scenario, `sides`: the 86 things each used from its own side, 43 tries from the
+  wrong one, none (without the rule it fails); the whole suite, 171 scenarios: all pass but `finale`'s check of the bed seen close, which still expected her free
+  behind the picture (the mend of the closing press, the entry above); corrected, passes. Approved in play.
+
+## 2026-12-17: the dash's hint says what it takes (the Refinement session)
+
+- The plate after the Seven Seas' scene said only "D to dash", while every dash takes a tangerine and with none D does nothing but blink the count. Now two lines,
+  the user's words: "D to dash" / "Costs a tangerine", «D — ривок» / «Коштує одну мандаринку»; the same with B on the controller (`hint.dash.cost`).
+- **Tests:** `region1.pass` (checks both lines), `lang`, `boot` pass; the rest not run. Approved in play.
+
+## 2026-12-17: crates give way under her (the Refinement session)
+
+- **The user:** "A jump/fall on top of a tangerine crate must break it like a dash does"; then "We also have non-tangerine crates at some place. Let's make them
+  breakable too. But they're empty": deck 5's two of wine (deck 4's water is bottles in plastic; deck 7's auction crates keep the stairs shut: both left).
+- **Three takes.** (1) The dash's break as she fell through: "There's no feedback, she just goes through the crates as if nothing happened", "One crate at a time
+  please". (2) A stop on the lid, a burst to both sides, a shake of the screen, she thrown back up: "It looks like the crates explode under her feet". (3) Approved:
+  it gives way: a tenth of a second on the lid, knees bent (her `call` clip's frame 1), then she sinks through it at 105 px/s, the boards pushed down under her, the
+  sides tipping over outward to lie flat, the tangerine rolling out; a sound of its own (`giveWay`). On a stack she is let down onto the lower crate, which holds her
+  until she has jumped again.
+- **Built:** each crate of a stack its own breakable (deck 11's tangerines one in each, two as before); the wine's one picture cut by its rows, the dolly left
+  standing in nobody's way; a crate by a wall lets its tangerines out into the room whichever way she faces. The dash is as it was.
+- **Tests:** `region6.crates` (new), `boot region1 region6 loads region4.crawlstop throw` with their cases, `sound` pass; `region1.fill`'s check of the wine as a
+  solid brought up to date. `check_overlaps` its two old lines; `check_sound` fails on the Spinnaker's four songs alone, as before. The rest not run. Approved in play.
+
+## 2026-12-17: the closing press, the wall's own side, the dash's price and the crates to main (the Refinement session, on the user's word)
+
+- **What:** `refine` to main, which had gained nothing since the last merge: no conflicts, the maps as their sources build them.
+- **Tests:** `boot lang deck3 gamepad pause sides promenade stairs lift trunk atrium balcony ladder pool deckshift halls overboard region1` to `region9 finale
+  mishaps highlight throw eaters golden checkpoints deliveries loads keeps` with their cases, 154 scenarios: all pass. `sound` alone, after the crates: passes.
 
 ## 2026-12-17: deck 12 begun: the cake, the wedding, the ceremony, the shuffleboard (the Implementation session, `fill-ship`)
 
@@ -10083,3 +10156,10 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **The shuffleboard (row 54):** the two really play; the disc trips her running or standing. Its tangerine rule was first a chain of pushes that left two discs; made again with one disc and a plain knock.
 - **The documents' gaps filled, by a rule run over them:** the source files, tools and by-hand files `CLAUDE.md` did not name, and the ids and hits `docs/population.md` did not (its §2.10).
 - **Art:** about 130 generations.
+
+## 2026-12-17: deck 12's cake, wedding, ceremony and shuffleboard merged with main's promenade, boats and crates (the Implementation session, on the user's word)
+
+- **What:** main (the promenade and the flat hull, the press that closes a window, the wall's own side, the dash's price, the crates that give way) into `fill-ship`, then `fill-ship` to main. The things atlas and the maps built again and compared with both sides, entry by entry: every change of each, nothing else.
+- **Tests: the whole suite** (the user: the relevant tests, and "same for all the previous changes that were not tested"): **175 scenarios, 3,073 checks, all pass**, in 8 min 33 s: what the entries above leave as "the rest not run" is run. `check_overlaps` its two old lines (a balcony's washing over a cabin door, decks 8 and 10); `check_layers`
+  nothing seen through; `check_corridors` NEW: 0 (the disc has its line there); `check_sits` all within bounds; `check_sound` fails on the Spinnaker's four songs as before (each 7.5 s long, the checker's whole window, so it finds no end), the three new sounds within bounds.
+- Not merged with `refine` (its session takes main when it wants).

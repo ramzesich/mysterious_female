@@ -51,7 +51,7 @@ hit her (a fresh link has no checkpoint lit near: a hit sends her back to deck 3
 | 23 | The shaft's grilles | From the linen room (deck 9) to deck 8 forward | Looks down at deck 8 as she crawls over each | no | no | <http://localhost:8001/?play&at=linen&did=bb4,cart_linen>: jump on the cart, ↓, ← into the shaft. Not walked by the test |
 | 24 | The shower | Cabin 8206 | E at the shower room's door: she showers, the towel turban | no | no | <http://localhost:8001/?play&at=cabin>: walk **forward** (left) to the shower room's door; E. Not walked by the test |
 | 25 | The reading chairs and the nook | Deck 6, the Library; the nook behind its bookcase | E: she sits and reads | no | no | Chairs: <http://localhost:8001/?play&at=library>, walk **aft** 7 m to the first armchair; E. Walked. The nook: <http://localhost:8001/?play&at=nook&did=books_all,nook> |
-| 26 | The Chapel's ceremony | Deck 12, the Chapel | The first time in after the cake: seen from the back | no | as a story flag | <http://localhost:8001/?play&at=chapel&did=wedding>: it starts at once. Walked |
+| 26 | The Chapel's ceremony (**since 2026-12-17 its bouquet, caught: `sec_bouquet`**) | Deck 12, the Chapel | The first time in after the cake: seen from the back | no | as a story flag | <http://localhost:8001/?play&at=chapel&did=wedding>: it starts at once. Walked |
 
 ## D. Not secrets in any sense today
 

@@ -860,6 +860,71 @@ def scenario_pause(b):
     return ok
 
 
+def scenario_sides(b):
+    """She uses a thing, or sets it off, only on her own side of the wall (the user, 2026-12-17: on the promenade she danced
+    Bliss's dance through it). Every thing E acts on, or standing still sets off, tried from where it is, and from every
+    floor outside and every room at its height: there neither E nor the pulse finds it. Then the real thing with real keys:
+    no dance, no photo out on the promenade, and the dance in Bliss."""
+    S = "window.__ship"
+    b.open("?reset&play&cards=all&did=bb1,bb2,bb3,bb4,bb5")
+    # (Each thing's own doing taken out, who reached it written down: the scenes are their own tests'.)
+    things = json.loads(b.eval(f"""(() => {{ window.__used = [];
+        const L = {S}.world.things.filter(t => {S}.world.shown({{ ...t, route: 'inside' }}) && (t.interact || (t.quirk && t.trigger.startsWith('still'))));
+        L.forEach((t, i) => {{ t.testId = i; if (t.interact) t.interact = () => {{ window.__used.push(i); return true; }}; }});
+        {S}.world.quirk = t => {{ window.__used.push(t.testId); }};
+        {S}.world.story.interact = () => false;
+        {S}.scareContact = () => {{}};
+        return JSON.stringify(L.map((t, i) => ({{ i, id: t.id, x: t.x, y: t.y, level: t.level ?? null, from: t.from ?? null, high: !!t.high,
+            route: t.route, e: !!t.interact }}))); }})()"""))
+    rooms = json.loads(b.eval(f"JSON.stringify({S}.rooms.filter(r => r.room.getBounds).map(r => [r.route, r.floor, r.room.getBounds().x, r.room.getBounds().right]))"))
+    outside = [D6, D7, D8, D9, D10]
+
+    def used(x, y, route):
+        """What E, or standing still, reaches at a spot, and what pulses there."""
+        b.eval(f"{S}.spawnAt({{x: {x}, y: {y}, route: '{route}'}}); window.__used.length = 0")
+        wait(0.1)
+        pulse = b.eval(f"{S}.highlight.target()?.thing?.testId ?? null")
+        b.eval(f"{S}.world.interact()")
+        # (Standing still: the second and a half gone by at once.)
+        b.eval(f"(w => {{ const t = {S}.time.now; w.updateQuirks(t, {{}}); w.updateQuirks(t + 1600, {{}}); w.things.forEach(q => {{ q.again = 0; q.stillSince = null; q.waitMove = false; }}); }})({S}.world)")
+        return b.eval("window.__used.slice()"), pulse
+
+    lost, through, tried = [], [], 0
+    for t in things:
+        y = t["y"] - t["from"] if t["from"] is not None else t["level"] if t["high"] else t["y"]
+        got, _ = used(t["x"], y, t["route"])
+        # (Two at one spot: the first takes E.)
+        if t["i"] not in got and not any(abs(things[g]["x"] - t["x"]) < 40 for g in got):
+            lost.append((t["id"], t["route"]))
+        if t["route"] != "inside":
+            continue
+        for floor in {t["y"], t["level"] or t["y"]}:
+            spots = [("promenade", floor)] if any(abs(f - floor) <= 8 for f in outside) else []
+            spots += [(r, f) for r, f, x0, x1 in rooms if abs(f - floor) <= 8 and x0 - 10 < t["x"] < x1 + 10]
+            for route, y in spots:
+                tried += 1
+                got, pulse = used(t["x"], y, route)
+                bad = [things[g]["id"] for g in [*got, *([pulse] if pulse is not None else [])] if things[g]["route"] != route]
+                if bad:
+                    through.append((route, sorted(set(bad))))
+    ok = check(len(things) > 60 and not lost, f"each of the {len(things)} things she can use or set off is hers on its own side", lost)
+    ok &= check(tried > 25 and not through, f"and none of them through a wall: {tried} tries from outside and from the rooms", through)
+    for x, what in ((6219, "Bliss's dance"), (8102, "Bumbot's photo")):
+        b.open("?reset&play")
+        # (The jogger and the reader's papers are the promenade's own: not what this asks.)
+        b.eval(f"{S}.scareContact = () => {{}}")
+        b.teleport(x - 150, D6, "promenade")
+        hold_until(b, "right", lambda s: s["x"] >= x - 14, 5)
+        wait(2.5)
+        ok &= check(b.eval(f"{S}.mode") == "play", f"standing still on the promenade before {what}: nothing", b.state())
+    b.open("?reset&play")
+    b.teleport(6219 - 100, D6)
+    hold_until(b, "right", lambda s: s["x"] >= 6219 - 14, 5)
+    ok &= check(wait_js(b, f"{S}.player.anims.currentAnim?.key === 'her-dance'", 4), "in Bliss itself she dances")
+    ok &= check(not b.errors, "no errors", b.errors[-3:])
+    return ok
+
+
 def scenario_lang(b):
     """The two languages (the user, 2026-11-14): every text the game says has an English and a
     Ukrainian version; `?lang=` sets one for a session. And no hint is left to translate."""
@@ -1336,6 +1401,22 @@ def scenario_promenade(b):
     ok &= check(route() == "promenade" and s["x"] >= x_of(PROMENADE["span"][0]) and s["y"] == floor_y(6),
                 "its fore end is closed", (route(), s))
     b.shot("promenade-fore")
+    # Nothing that stands or hangs out here is on a davit, a porthole, a sign, a ladder (tools/build_promenade.py's boxes;
+    # the user, 2026-12-17, of a lamp half on a davit's leg: "They have to make sense"). People pass before them; the
+    # card's reader is its ladder's own, the drill's sign and the rope's card stood by their posts before.
+    boxes = json.loads((ROOT / "assets/ship/promenade/promenade.json").read_text(encoding="utf-8"))["boxes"]
+    things = json.loads(b.eval("""(() => { const s = window.__ship, E = s.DEPTH.exterior, P = s.DEPTH.player, o = [];
+        for (const c of s.worldLayer.list) { if (c.type !== 'Image' || c.depth < E + 0.085 || c.depth > P + 0.35) continue;
+            const r = c.getBounds(), k = c.texture.key, f = String(c.frame.name);
+            if (r.right < 5280 || r.x > 11580 || r.bottom < 1010 || r.y > 1290 || r.width > 160) continue;
+            if (k !== 'things' && !k.startsWith('sign:') || /hatch|shop-rack|^book/.test(f)) continue;
+            if (f.startsWith('gull') && !c.visible) continue;
+            o.push([k === 'things' ? f : k, r.x, r.y, r.right, r.bottom]); }
+        return JSON.stringify(o); })()"""))
+    fine = {("sign:bulletin:BOAT DRILL", "column"), ("sign:rope:MAINTENANCE", "davit-plinth")}
+    bad = [(t, q) for t in things for q in boxes if t[1] < q[3] + 2 and q[1] - 2 < t[3] and t[2] < q[4] and q[2] < t[4]
+           and (t[0], q[0]) not in fine and not (q[0] == "davit-foot" and t[0].startswith("gull"))]
+    ok &= check(len(things) > 15 and not bad, "every lamp, sign, gull and fitting clear of the davits, portholes and ladders", (len(things), bad))
     return ok
 
 
@@ -3230,8 +3311,10 @@ def scenario_region1__pass(b):
     b.shot("pass-after")
     ok &= check(b.eval(f"{cat}.away && !{cat}.sprite.visible"), "he is away, off the screen")
     ok &= check("bb1" in flags(b) and "dash" in save_list(b, "verbs"), "the beat is set, the dash is hers", flags(b))
-    ok &= check("D to dash" not in early and wait_js(b, f"({S}.world.hintLog || []).includes('D to dash')", 2),
-                "once the scene has ended, a beat later, its hint: D to dash", (early, hints_shown(b)))
+    # (Two lines since 2026-12-17, the key and what it takes: the user's words.)
+    ok &= check(not any("D to dash" in h for h in early)
+                and wait_js(b, f"({S}.world.hintLog || []).includes('D to dash\\nCosts a tangerine')", 2),
+                "once the scene has ended, a beat later, its hint: D to dash, costs a tangerine", (early, hints_shown(b)))
     st = b.state()
     ok &= check(abs(st["y"] - cf) < 1 and b.eval(f"{S}.player.body.enable"), "she stands on the floor, hers again", st["y"] - cf)
     rest = b.eval(f"{S}.tangerines.filter(t => t.id.startsWith('tan_5_bowl')).map(t => [Math.round(t.sprite.x - {q}.x0), Math.round(t.sprite.y - {cf})])")
@@ -9315,6 +9398,86 @@ def scenario_region6(b):
     return ok
 
 
+def scenario_region6__crates(b):
+    """Crates broken from above (the user, 2026-12-17: "A jump/fall on top of a tangerine crate must break it like a dash does",
+    "There's no feedback", "One crate at a time", and the plain ones too, empty): the galley's, deck 11's two, deck 5's two
+    of wine. She stands on the lid a moment, it gives way and she sinks through it (not "explode under her feet"); one
+    crate a landing, the next holds her until she jumps again; their tangerines on the floor, inside the room; the wine's
+    none, its dolly left. The dash takes a stack whole. Walked into, they stand; luggage she still stands on."""
+    S = "window.__ship"
+    ok = True
+    B = lambda i: f"{S}.world.breakables.find(t => t.id === '{i}')"
+    sets = ((("sec_crate_galley",), "tan_5_galley", 2, "galley", floor_y(5)),
+            (("haz_crates_11_top", "haz_crates_11"), "tan_11_crates", 2, "inside", D11),
+            (("haz_wine_5_top", "haz_wine_5"), "none", 0, "inside", floor_y(5)))
+    quiet = f"{S}.scareContact = () => {{}}"
+    for ids, tid, count, route, fl in sets:
+        b.open("?reset&play&cards=all")
+        x = b.eval(f"{B(ids[0])}.x")
+        walls = b.eval(f"(r => r ? [r.x0, r.x0 + r.width] : [0, 1e6])({S}.world.rooms['{route}']?.def)")
+        bad = []
+        for off, face in ((-7, "left"), (7, "right"), (0, "left")):
+            b.open("?reset&play&cards=all")
+            b.eval(quiet)
+            top = b.eval(f"{B(ids[0])}.zone.body.top")
+            # (Straight down on it, facing either way.)
+            b.eval(f"{S}.spawnAt({{x: {max(walls[0] + 10, x + off)}, y: {top} - 40, route: '{route}'}}); {S}.player.setFlipX({'true' if face == 'left' else 'false'})")
+            for n, cid in enumerate(ids):
+                lid = b.eval(f"{B(cid)}.zone.body.top")
+                down = wait_js(b, f"{S}.world.stomp?.t.id === '{cid}'", 1.5)
+                wait(0.05)
+                held = b.eval(f"[{S}.player.y, {S}.player.x, !!{B(cid)}.done]")
+                burst = wait_js(b, f"{B(cid)}.done", 0.4)
+                # (Through it, never up off it, onto the next one's lid or the floor, and that one whole while she stands there.)
+                tops = []
+                for _ in range(12):
+                    wait(0.1)
+                    tops.append(b.state()["y"])
+                last = n + 1 == len(ids)
+                on = fl if last else b.eval(f"{B(ids[n + 1])}.zone.body.top")
+                under = False if last else b.eval(f"!!{B(ids[n + 1])}.done")
+                if not down or abs(held[0] - lid) > 0.6 or held[2] or not burst or under or min(tops) < lid - 1 or abs(tops[-1] - on) > 1 or b.state()["mode"] != "play":
+                    bad.append((cid, off, face, down, held, lid, burst, under, tops))
+                if not last:
+                    b.tap("space", 0.1)
+            wait(1.3)
+            tans = b.eval(f"{S}.tangerines.filter(t => t.id.startsWith('{tid}') && t.sprite.active).map(t => [Math.round(t.sprite.x), Math.round(t.sprite.y)])")
+            got = b.eval(f"{S}.save.collected.filter(i => i.startsWith('{tid}')).length")
+            s = b.state()
+            if len(tans) + got != count or any(not walls[0] + 6 < q[0] < walls[1] - 6 or abs(q[1] - fl) > 4 for q in tans) or abs(s["y"] - fl) > 1 or s["mode"] != "play":
+                bad.append(("after", off, face, tans, got, s))
+        ok &= check(not bad, f"{ids[0]}: each landing: the lid holds a moment, that crate alone gives way and she is let down onto what is under it; {count} tangerines on the floor", bad)
+        b.open("?reset&play&cards=all")
+        b.eval(quiet)
+        b.teleport(x + 60, fl, route)
+        b.hold("left", 1.0)
+        ok &= check(b.eval(f"!{B(ids[-1])}.done && {S}.player.x > {x}"), "  walked into, it stands in her way", b.state())
+        b.eval(f"{S}.save.tangerines = 3")
+        b.teleport(x + 60, fl, route)
+        b.key("left", True); wait(0.05)
+        b.tap("d"); wait(0.5); b.key("left", False)
+        ok &= check(all(i in save_list(b, "broken") for i in ids), "  her dash goes through, all of it", save_list(b, "broken"))
+    # With real keys, and a load.
+    b.open("?reset&play&cards=all")
+    b.eval(f"{quiet}; {S}.world.carryBox.start('lunch')")
+    x = b.eval(f"{B('haz_wine_5')}.x")
+    b.teleport(x + 60, floor_y(5)); wait(0.2)
+    b.key("left", True); wait_js(b, f"{S}.player.x < {x + 34}", 2); b.tap("space"); wait_js(b, f"{S}.world.stomp", 1.5); b.key("left", False)
+    ok &= check(wait_js(b, f"{S}.save.broken.includes('haz_wine_5_top')", 1), "a jump onto the wine with the lunch: the upper crate broken", save_list(b, "broken"))
+    b.shot("crate-from-above")
+    wait(1.5)
+    ok &= check(carrying(b) == "lunch" and b.state()["mode"] == "play", "  and the lunch still on her tray", (carrying(b), b.state()))
+    # The luggage on deck 4 is no crate.
+    b.open("?reset&play")
+    L = B("haz_luggage_4")
+    lx, ltop, ly = b.eval(f"[{L}.x, {L}.zone.body.top, {L}.y]")
+    b.eval(f"{quiet}; {S}.spawnAt({{x: {lx}, y: {ltop} - 20, route: 'inside'}})")
+    wait(0.8)
+    ok &= check(b.eval(f"!{L}.done") and b.state()["y"] < ly - 4, "the stacked luggage holds her as it did", b.state())
+    ok &= check(not b.errors, "no errors", b.errors[-3:])
+    return ok
+
+
 def scenario_region6__toss(b):
     """E with an ice cream and nothing there to use it on (the user, 2026-12-17): she tosses it down and can fill another; a stub at the machine too; not a step short of a shut
     door, of the kid or of her husband, who get it at the next E; a door's E still the door's; any other load stays in her hands."""
@@ -12948,11 +13111,14 @@ def scenario_finale(b):
     wait(0.6)
     seen = "(() => { const s = window.__ship; const k = s.textures.exists('bed-seen') && s.textures.get('bed-seen').getSourceImage(); return [!!s.viewing, k ? k.width : 0]; })()"
     got = b.eval(seen)
-    ok &= check(b.state()["mode"] == "play" and got == [True, 400], "E by him from the floor: a purr, the bed seen close", got)
+    # (Held while it shows, since 2026-12-17: the key that closes it was her jump or her dash too.)
+    x = b.state()["x"]
+    ok &= check(b.state()["mode"] == "scripted" and got == [True, 400], "E by him from the floor: a purr, the bed seen close, she held", got)
     b.shot("finale-bed-seen")
     b.tap("e")
     wait(0.6)
-    ok &= check(not b.eval("window.__ship.viewing"), "  and a key closes it", None)
+    ok &= check(not b.eval("window.__ship.viewing") and b.state()["mode"] == "play" and b.state()["x"] == x,
+                "  and a key closes it, she hers again where she stood", b.state())
     ok &= check(not b.errors, "no errors", b.errors[:3])
     return ok
 
@@ -13232,6 +13398,45 @@ def scenario_gamepad(b):
         b.pad_tap("MENU")
         wait(1.0)
         ok &= check(b.eval(stage) in ("done", "none"), "Menu skips the intro", b.eval(stage))
+
+        # The press that closes a window is not the game's too (the user, 2026-12-17: B out of the pause screen dashed, A in it
+        # jumped): the pause screen, the whole ship, cabin 8206's desk; let go and pressed again, it is.
+        b.open("?reset&play&at=wake4&tangerines=infinite")
+        S = "window.__ship"
+        b.eval(f"{S}.save.verbs.push('dash')")
+        b.eval(f"(s => {{ window.__went = []; const cry = s.tryCry.bind(s); s.tryCry = t => {{ window.__went.push('dash'); cry(t); }};"
+               f" s.events.on('postupdate', () => {{ if (s.player.body.velocity.y < -100) window.__went.push('jump'); }}); }})({S})")
+        b.teleport(b.eval(f"{S}.world.things.find(t => t.id === 'look_wake').x") - 10, D4)
+        paused = "window.__game.scene.isActive('pause')"
+
+        def pause():
+            b.pad_tap("MENU"); wait(0.3)
+
+        def load():
+            pause()
+            b.pad_tap("DOWN"); wait(0.1)
+            b.pad_tap("A"); wait(0.1)
+
+        windows = [("the pause screen", pause, "B", paused), ("\"Load from last checkpoint\"", load, "A", paused),
+                   ("the whole ship", lambda: b.pad_tap("RS"), "B", f"!!{S}.overview"),
+                   ("the desk", lambda: b.eval(f"{S}.world.seenClose('desk')"), "B", f"!!{S}.viewing"),
+                   ("the desk", lambda: b.eval(f"{S}.world.seenClose('desk')"), "A", f"!!{S}.viewing")]
+        for what, opens, button, shown in windows:
+            for held in (0.1, 0.5):
+                opens(); wait(0.8)
+                was = b.eval(shown)
+                b.eval("window.__went.length = 0")
+                b.pad_tap(button, held); wait(0.8)
+                got = [was, b.eval(shown), b.eval("window.__went.length")]
+                ok &= check(got == [True, False, 0], f"{button} held {held} s closes {what}, and does nothing in the game", got)
+        hold_until(b, [], lambda s: s["mode"] == "play", 5); wait(0.5)
+        for button, does in (("B", "dash"), ("A", "jump")):
+            pause()
+            b.pad_tap("B"); wait(0.6)
+            b.eval("window.__went.length = 0")
+            b.pad_tap(button); wait(0.2)
+            ok &= check(does in b.eval("window.__went"), f"pressed again, {button} is her {does}", b.eval("window.__went.slice(0, 3)"))
+            wait(1.0)
 
         # A controller the browser puts in another slot still plays.
         b.fake_pad(False)
@@ -14387,8 +14592,9 @@ def scenario_region1__fill(b):
     s = b.state()
     ok = check(s["y"] == D5 and abs(s["x"] - exact_x(82.9)) < 30 and b.eval(f"{S}.save.tangerines") == 0, "the start place stands clear of the bag and the cafe's tangerine", s)
     # 26, 27: the solids.
-    sol = b.eval(f"{W}.solids.filter(t => /^haz_(bag|wine)_5$/.test(t.id)).map(t => [t.id, Math.round(t.zone.x), t.zone.width, t.zone.height])")
-    ok &= check(len(sol) == 2 and all(h <= 25 for _, _, _, h in sol), "the bag and the wine stand as things to hop, no taller than a cart", sol)
+    # (The wine's two are crates she breaks since 2026-12-17: their tops over the floor.)
+    sol = b.eval(f"[...{W}.solids, ...{W}.breakables].filter(t => /^haz_(bag|wine)_5/.test(t.id)).map(t => [t.id, Math.round(t.zone.x), t.zone.width, t.y - t.zone.body.top])")
+    ok &= check(len(sol) == 3 and all(h <= 25 for _, _, _, h in sol), "the bag and the wine stand as things to hop, no taller than a cart", sol)
     # The lamp over the trunk's door: lit by walking past it.
     b.teleport(exact_x(124.2), D5)
     b.hold("right", 0.8)
@@ -14765,7 +14971,7 @@ def scenario_loads(b):
     # to come at her and hops it), the three at the desk and the two strolling (they turn their backs), the wet floor
     # (she waits for it to dry), the flash (nothing with a load), the bag (onto it).
     mv = lambda mid: f"{S}.world.movers.find(m => m.def && m.def.id === '{mid}')"
-    solid = lambda sid: (b.eval(f"{S}.world.solids.find(t => t.id === '{sid}').zone.x") - 480) / 48
+    solid = lambda sid: (b.eval(f"[...{S}.world.solids, ...{S}.world.breakables].find(t => t.id === '{sid}').zone.x") - 480) / 48
     fl, car, mop, wheel = mv("haz_flare_5"), mv("haz_car_5"), mv("haz_mop_5"), mv("haz_wheel_5")
     lull = f"(f => f.phase({S}.time.now)[0] === 'calm' && {S}.time.now < f.coolUntil - 2000)({fl})"      # (within half a second of a flame's end: the next is 2.1 s after it)
     # (The wheel of parmesan: she waits aft of its roll for it to be coming at her, in the forward half, and hops it.)

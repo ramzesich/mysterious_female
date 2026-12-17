@@ -4,7 +4,7 @@
 // tangerines, pickups, Bumbot's beats, switches, carts to push. The ship scene asks it what is at
 // her feet (E, ladders, the posts she climbs) and tells it what has happened (flags).
 
-import { PLAYER, SWIM, CRY, MISHAPS, BED_JOY, VIEW, HINT, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES, COCKTAILS, HANDOVER, TOWELS } from '../config.js';
+import { PLAYER, CRATE, SWIM, CRY, MISHAPS, BED_JOY, VIEW, HINT, BOOKS, DESK_THINGS, BED_THINGS, SHAFT, POOL, LADDER, COUPLE, SECRETS, PICTURES, COCKTAILS, HANDOVER, TOWELS } from '../config.js';
 import { parseLock } from '../progression.js';
 import { writeSave } from '../save.js';
 import { sfx } from '../sfx.js';
@@ -598,7 +598,10 @@ export class World {
         // card is used at its reader (the user's D6, 2026-12-02); and past the drill, one let down from above (`latch`:
         // part 11's P1).
         this.ladders = this.data.ladders.map(L => {
-            const g = s.add.graphics().setDepth(D.exterior + 0.09);
+            // (Its two pictures, tools/build_promenade.py: the part that slides, behind the fixed one.)
+            const g = s.add.container(0, 0).setDepth(D.exterior + 0.09);
+            g.low = s.add.image(L.x - 16, 0, 'prom-ladder-low').setOrigin(0, 1);
+            g.add([g.low, s.add.image(L.x - 16, L.y0 - 190, 'prom-ladder').setOrigin(0)]);
             this.add([g]);
             s.shellSlopes.push({ deck: [6, 7], gfx: g });
             const down = !L.latch || this.progress.flagSet(L.latch) ? 1 : 0;
@@ -699,24 +702,9 @@ export class World {
 
     // A ladder between routes, `down` from 0 (its lower part folded up behind the upper, its foot `LADDER.fold` px up)
     // to 1 (to the floor). The two parts' rails lie on each other and so do their rungs (every 8 px from the foot), so
-    // folded it reads as one short ladder with a bar at its foot; the folded part's inner edges show a little.
+    // folded it reads as one short ladder with a bar at its foot.
     drawLadder(g, L, down) {
-        const rails = (a, b) => g.fillStyle(0xe8eaec, 1).fillRect(L.x - 7, a, 2, b - a).fillRect(L.x + 5, a, 2, b - a);
-        const rungs = (a, b) => { for (let y = b - 6; y > a; y -= 8) g.fillStyle(0xc7dcd0, 1).fillRect(L.x - 6, y, 12, 2); };
-        g.clear();
-        if (!L.latch) {
-            rails(L.y1 - 6, L.y0);
-            rungs(L.y1, L.y0);
-            return;
-        }
-        const fold = LADDER.fold, foot = Math.round(L.y0 - fold * (1 - down)), lower = fold + 4;
-        // (The upper part to `fold` px over the floor, its rungs those of the whole ladder; the lower part from its foot.)
-        rails(L.y1 - 6, L.y0 - fold);
-        for (let y = L.y0 - 6; y > L.y1; y -= 8) if (y < L.y0 - fold) g.fillStyle(0xc7dcd0, 1).fillRect(L.x - 6, y, 12, 2);
-        rails(foot - lower, foot);
-        rungs(foot - lower, foot);
-        if (down < 1) g.fillStyle(0xb9c4c8, 1).fillRect(L.x - 5, foot - lower + 10, 1, lower - 12).fillRect(L.x + 4, foot - lower + 10, 1, lower - 12);
-        g.fillStyle(0xe8eaec, 1).fillRect(L.x - 7, foot - 2, 14, 2);
+        g.low.y = Math.round(L.y0 - LADDER.fold * (1 - down));
     }
 
     // A ladder let down: its lower part slides to the floor (`LADDER.slideMs`), from the moment she starts down it.
@@ -1433,9 +1421,17 @@ export class World {
                 if (this.save.broken.includes(e.id)) break;
                 const items = [];
                 let w = 0, h = 0;
-                for (const [frame, dx, dy] of e.pieces) {
+                // (A piece's `rows`: those of its picture alone, a crate of two drawn on their dolly; `stays`: what is left standing there, the dolly, in nobody's way.)
+                const part = (img, rows) => {
+                    if (!rows) return img;
+                    const f = img.frame, name = `${f.name}:${rows.join('-')}`;
+                    if (!img.texture.has(name)) img.texture.add(name, f.sourceIndex, f.cutX, f.cutY + rows[0], f.cutWidth, rows[1] - rows[0]);
+                    return img.setFrame(name);
+                };
+                if (e.stays) this.add([part(this.image(e.x, e.y, e.stays[0]), e.stays[1]).setOrigin(0.5, 1).setDepth(depth + 0.028)]);
+                for (const [frame, dx, dy, rows] of e.pieces) {
                     // ("@name": drawn by the game, not a piece of the atlas.) In front of what it hides.
-                    const img = (frame.startsWith('@') ? s.add.image(e.x + dx, e.y - dy, frame.slice(1)) : s.add.image(e.x + dx, e.y - dy, 'shipart', frame))
+                    const img = part(this.image(e.x + dx, e.y - dy, frame), rows)
                         .setOrigin(0.5, 1).setDepth(depth + 0.03);
                     items.push(img);
                     w = Math.max(w, Math.abs(dx) * 2 + img.width);
@@ -1443,7 +1439,9 @@ export class World {
                 }
                 // (`hang`: it hangs on a string, this many px up to its foot: only it is in the way,
                 // at head height; on hands and knees she passes under it.)
+                // (`up`: it stands on another, that high.)
                 const zone = e.hang ? s.add.zone(e.x, e.y - e.hang, w - 4, h - e.hang - 2).setOrigin(0.5, 1)
+                    : e.up ? s.add.zone(e.x, e.y - e.up, w - 6, h - e.up - 3).setOrigin(0.5, 1)
                     : s.add.zone(e.x, e.y, w - 6, h - (e.inset ?? 3)).setOrigin(0.5, 1);   // (`inset`: its top that much under the picture's)
                 s.physics.add.existing(zone, true);
                 if (e.string) items.push(s.add.rectangle(e.x, e.y - ROOM.height, 1, ROOM.height - h + 2, 0xab947a).setOrigin(0.5, 0).setDepth(depth + 0.029));
@@ -2180,7 +2178,8 @@ export class World {
         for (const t of A.things.filter(t => found.includes(t.key)).sort((a, b) => a.z - b.z)) this.drawArranged(ctx, t, A.smooth !== false);
         tex.refresh();
         s.viewing = true;
-        this.library.panel(`${scene}-seen`, { scale: 2 }).then(() => { s.viewing = false; });
+        // (She held while it shows: the key that closes it is not also her jump or her dash.)
+        this.cut(() => this.library.panel(`${scene}-seen`, { scale: 2 }).then(() => { s.viewing = false; }));
         return true;
     }
 
@@ -3139,7 +3138,7 @@ export class World {
         const onFloor = p.body.blocked.down || p.body.touching.down;
         const still = Math.abs(p.body.velocity.x) < 5 && onFloor;
         for (const t of this.things) {
-            if (!t.quirk || !t.trigger.startsWith('still') || !this.shown(t)) continue;
+            if (!t.quirk || !t.trigger.startsWith('still') || !this.usable(t)) continue;
             // (The cat photo only while he sits in it: once he has gone, nothing until her respawn.)
             if (t.gag === 'catphoto' && !this.catPhoto?.ready) {
                 t.stillSince = null;
@@ -3520,6 +3519,8 @@ export class World {
             s.route = p.y <= L.y1 + 2 ? L.routeTop : L.routeBottom;
             this.onLadder = null;
         }
+        // (Taken from play on a crate's lid, by a hit: it bursts all the same.)
+        if (this.stomp && s.mode !== 'play') this.endStomp();
         this.updateDuct(input, time, dt);
         this.updateLadders(time);
         this.updateSpecials(time);
@@ -3589,7 +3590,7 @@ export class World {
         for (const t of this.things) {
             // (`holding`: a thing she can take with Bumbot in her arms: book 15 on the way home. `used`: there, but nothing
             // more to do at it until her next respawn: the linen cart.)
-            if (!t.interact || t.done || t.used || !this.shown(t) || (s.holding && !t.look && !t.holding)) continue;
+            if (!t.interact || t.done || t.used || !this.usable(t) || (s.holding && !t.look && !t.holding)) continue;
             if (Math.abs(p.x - t.x) > (t.reach ?? 18)) continue;
             // (`from`: taken only standing that high, the plant from the maid's bed; else from the floor or up there.)
             if (t.from != null ? Math.abs(p.y - (t.y - t.from)) > 4 : (Math.abs(p.y - t.y) > 8 && Math.abs(p.y - (t.level ?? t.y)) > 8)) continue;
@@ -3609,6 +3610,13 @@ export class World {
         if (t.after && !this.cond(t.after)) return false;
         if (t.until && this.cond(t.until)) return false;
         return t.route === 'inside' || t.route === this.scene.route || t.route === this.peek;
+    }
+
+    // Whether she can use a thing, or set it off: it is there, and on her side of the wall (the user, 2026-12-17). What is inside is built and shown
+    // wherever she is, so from the promenade, the boat walkway and the balconies she used what stood behind the ship's side at her height: Bliss's dance,
+    // the Library's armchairs, the jackpot, the deliveries.
+    usable(t) {
+        return t.route === this.scene.route && this.shown(t);
     }
 
     showParasol(on) {
@@ -3813,25 +3821,90 @@ export class World {
         };
         for (const t of this.solids) s.physics.add.collider(p, t.zone, null, () => t.route === s.route && !(t.through && s.isLunging()) && !t.open?.() && onto(t));
         for (const r of this.robots ?? []) r.addCollider(p);
-        // The lunge goes through a breakable, and it is gone for good.
+        // The lunge goes through a breakable, and it is gone for good. So does she coming down on top of a crate of tangerines, the galley's and deck 11's two
+        // (the user, 2026-12-17: "A jump/fall on top of a tangerine crate must break it like a dash does"): `stompOn`, one at a time.
+        const onTop = t => t.splinters && s.mode === 'play' && !s.gagPending && !this.spent && p.body.velocity.y > 0 && p.body.prev.y + p.body.height <= t.zone.body.top + 1;
         for (const t of this.breakables) {
             s.physics.add.collider(p, t.zone, null, () => {
                 if (t.route !== s.route || t.done) return false;
-                if (!s.isLunging()) return true;
+                if (!s.isLunging()) {
+                    if (onTop(t)) this.stompOn(t);
+                    return true;
+                }
                 this.breakThing(t);
                 return false;
             });
         }
     }
 
-    // A breakable smashed (by her lunge; the piñata by a lob too): gone for good.
-    breakThing(t) {
+    // She has come down on a crate (`CRATE.stomp`): she stands on its lid, knees bent, the crate shaking under her; then it gives way and she sinks through it onto what is
+    // under it, the floor or the next crate: that one holds her until she has jumped again (`spent`).
+    stompOn(t) {
+        if (this.stomp) return;
+        const s = this.scene;
+        this.stomp = { t, at: s.time.now, step: 'lid', xs: t.items.map(i => i.x) };
+        sfx.at(t.x, t.y).land('deck');
+        rumble('land');
+    }
+
+    // Each frame of play: true while the crate has her.
+    stomping(time) {
+        const s = this.scene, p = s.player, down = p.body.blocked.down || p.body.touching.down;
+        if (this.spent) {
+            this.spent.stood ||= down;
+            if (this.spent.stood && !down && !this.stomp) this.spent = null;
+        }
+        const k = this.stomp;
+        if (!k) return false;
+        const ms = time - k.at, A = CRATE.stomp;
+        // (With a load, or Bumbot, in her arms her own knees are the fall's.)
+        if (this.carry || s.holding) s.pose('fall');
+        else {
+            p.anims.stop();
+            p.setTexture('her', s.cache.json.get('her-meta').anims.call[1]);
+        }
+        if (k.step === 'lid') {
+            p.body.setVelocity(0, 0);
+            k.t.items.forEach((i, n) => i.setX(k.xs[n] + (Math.floor(ms / 30) % 2 ? 1 : -1)));
+            if (ms >= A.holdMs) {
+                k.step = 'sink';
+                k.at = time;
+                this.spent = { stood: false };
+                if (!k.t.done) this.breakThing(k.t, true);
+            }
+        } else if (k.step === 'sink') {
+            p.body.setVelocity(0, A.sink);
+            if (down && ms > 60) {
+                k.step = 'stand';
+                k.at = time;
+                p.body.setVelocity(0, 0);
+            }
+        } else {
+            p.body.setVelocity(0, 0);
+            if (ms >= A.landMs) this.stomp = null;
+        }
+        s.takeoffY = p.y;
+        s.lastGroundedAt = time;
+        s.grounded = true;
+        return true;
+    }
+
+    endStomp() {
+        const { t, step } = this.stomp;
+        this.stomp = null;
+        if (step === 'lid' && !t.done) this.breakThing(t, true);
+    }
+
+    // A breakable smashed (by her lunge, or under her feet, `above`; the piñata by a lob too): gone for good.
+    breakThing(t, above = false) {
         const s = this.scene;
         t.done = true;
+        // (What stands on it goes with it: the dash takes both of deck 11's.)
+        for (const o of this.breakables) if (o.on === t.id && !o.done && !above) this.breakThing(o);
         // (The galley's crate breaks into its own pieces, its tangerines hopping out: src/world/crate.js.)
         if (t.splinters) {
-            sfx.at(t.x, t.y).smash();
-            this.popping = new CrateBreak(this, t, s.player.flipX ? -1 : 1);
+            if (above) sfx.at(t.x, t.y).giveWay(); else sfx.at(t.x, t.y).smash();
+            this.popping = new CrateBreak(this, t, s.player.flipX ? -1 : 1, above);
             this.movers.push(this.popping);
         } else s.smash(t.x, t.y - (t.hang ?? 0) - 12);
         if (t.hang) this.confetti(t.x, t.y - t.hang - 10, t.y);

@@ -48,7 +48,7 @@ Each plays and the world is as it was; she can do it again, the chime only the f
 | 16 | The hot tub (15) | Yes |
 | 17 | The engraving (22) | Yes |
 | 41 | The Medical Center's bell, eye chart and scale (29 to 31, 2026-12-13) | Yes |
-| 18 | The Chapel's ceremony (26) | No: once (as built; plan-the-rest row 94 checks it). Its picture went to the Sushi Bar, 2026-12-06 |
+| 18 | The bride's bouquet, caught in the Chapel (26; the ceremony watched until 2026-12-17) | The kiss is seen once; the bouquet is thrown again until she has it, on every coming back and after the ending. Caught, the bride's hands stay empty, and a vase with it is on cabin 8206's desk from the catch on. Its picture went to the Sushi Bar, 2026-12-06 |
 
 ## C. Things she knocks, breaks, pushes or spills
 

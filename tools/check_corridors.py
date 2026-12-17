@@ -217,6 +217,8 @@ for f in T["flares"]:           # she jumps back 44 px (`GAGS.flare`); her comin
 for f in T["balls"]:
     x = metres(f["x"])
     add(deck_of(f["y"]), f["id"], "H", "ball", "the court's ball", (min(x, x + f["dir"] * f["reach"] / 48), max(x, x + f["dir"] * f["reach"] / 48)), 0.5)
+q = T["shuffle"]             # (54, 2026-12-17: the disc's whole way, from one cue to the other, `SHUFFLE`)
+add(deck_of(q["y"]), "shuffleboard", "H", "ball", "the shuffleboard's disc", (metres(q["a"]) + 33 / 48, metres(q["b"]) - 39 / 48), 0.5)
 x = metres(T["lady"]["x"])
 add(12, "lady_sunbed", "S", "solid", "the old lady on her lounger (a wall until the horn)", (x - T["lady"]["half"] / 48, x + T["lady"]["half"] / 48), e={"until": "flag:horn"})
 s = B["steam"]

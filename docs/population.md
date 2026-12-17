@@ -124,7 +124,7 @@ having no end: one for each towel animal at `towelcart_10`, 2026-12-13, `save.gi
 | 11 | 32 | `tan_11_spa` | The green fruit bowl on the spa reception's desk | 1 |
 | 11 | 145 | `tan_11_topsiders` | The green fruit bowl on Topsiders' counter | 1 |
 | 11 | 166.8 | `tan_11_fruit` | The green fruit bowl on the Garden Café's table, before the queue (2026-11-25; at 187.2 until the room was mirrored, 2026-12-14) | 2 |
-| 11 | 232.38 | `tan_11_crates` | Behind stacked crates between the Garden Café's two palms, aft of her husband's table, breakable (at 209, then 217.9 by the build, they stood on the cone's way to him: moved 2026-11-23, the user; two of the galley's crate since 2026-12-06, moved forward one crate width from 232.8: broken, its two hop out and are hers after a moment, `src/world/crate.js`) | 2 |
+| 11 | 232.38 | `tan_11_crates` | Behind stacked crates between the Garden Café's two palms, aft of her husband's table, breakable (at 209, then 217.9 by the build, they stood on the cone's way to him: moved 2026-11-23, the user; two of the galley's crate since 2026-12-06, moved forward one crate width from 232.8: `src/world/crate.js`; one in each since 2026-12-17, `tan_11_crates_top` the upper one's, at 232.95) | 2 |
 | 12 | 54 | `tan_12_spinnaker` | The Spinnaker's bar | 2 |
 | 7 | 51.8 | `tan_7_ballpit2` | In the ball pit, 0.6 m from its first one (the old lady's other one, the user, 2026-12-14) | 1 |
 | 12 | 72.6 | `tan_12_restroom` | The restrooms' counter by the Chapel, right of the tap (was `tan_12_cagneys`, balanced on Cagney's trolley; moved 2026-11-24, the user) | 1 |
@@ -478,7 +478,7 @@ bag, a solid), the photographer's flash (`FLASHES`; since 2026-12-12 the screen'
 (93 to 97.5 m: `atriumwoman` and `railman` strolling until the lunch; at their rail on deck 6 after it), `haz_mop_5`
 (103.7 to 105.3 m, the cleaner's wet floor), `haz_line_5` (111.8 to 123 m: `agent`, `line_a`, `line_b`, `line_c`
 browsing the posters), `cp_5_trunk` (125.2 m), `amb_rc_boy` (129.3 m) and his car `haz_car_5` (127.6 to 132 m),
-`haz_wine_5` (148.2 m, two crates on a dolly, a solid), `amb_cucina_waiter` at his cheese trolley and `haz_flare_5`
+`haz_wine_5` and `haz_wine_5_top` (148.2 m, two crates on a dolly, empty, breakable one at a time since 2026-12-17, the user; the dolly stays), `amb_cucina_waiter` at his cheese trolley and `haz_flare_5`
 (157.6 m); La Cucina's barrel moved to 153.7 m; the start place `atrium-floor` at 82.7 m.
 
 **Shore excursions, reservations 110-150 (the Excursion Hall).** (Its back one picture since 2026-12-15, `tools/build_excursion.py`: Shore
@@ -969,7 +969,7 @@ lobby doors on 9 and 10 are the gold ones).
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 232.38 | `haz_crates` | Stacked crates between the Garden Café's two palms, aft of her husband's table (off every carrying route: the cones go from the machine to him and to the kid, the coffee forward to the stairs; moved from 217.9 m, 2026-11-23, the user; two of the galley's crate, 20 px forward of 232.8, since 2026-12-06), `tan_11_crates` behind | Breakable | Crates |
+| 232.38 | `haz_crates_11`, `haz_crates_11_top` | Stacked crates between the Garden Café's two palms, aft of her husband's table (off every carrying route: the cones go from the machine to him and to the kid, the coffee forward to the stairs; moved from 217.9 m, 2026-11-23, the user; two of the galley's crate, 20 px forward of 232.8, since 2026-12-06), `tan_11_crates` behind | Breakable | Crates |
 | 211 | `src_coffee` | The coffee machines | `source(coffee)`: a hot cup on a tray; a "keep it hot" meter, 50 s | A cup |
 | 213 | `src_icecream` | The soft serve machine | `machine`: hold E; perfect, stub or toppled; empty from the start until `item_canister` is poured in (E), once, before the first cone (2026-12-17); its bubble the can; E with a cone and nothing to use it on tosses it down; a cone melts in 45 s; a cone is gull bait | The meter, three cones |
 | 213 | | A cone for herself | E at the machine with no errand open (after the table and the catch): she eats it where she stands; no secret (2026-12-05) | A clip |

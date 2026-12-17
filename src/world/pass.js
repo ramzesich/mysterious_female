@@ -146,7 +146,7 @@ export const pass = {
             s.reachCheckpoint('cp_galley');  // (the galley's door behind the pass: the lunch's way starts here, 2026-11-28)
             // The one hint of a new move (the user: "D to dash", both languages, and the controller's button), once the
             // scene has quite ended (`world.hint`).
-            w.hint('hint.dash');
+            w.hint(['hint.dash', 'hint.dash.cost']);
         };
 
         // She stops where she is and cries; the dash, with its own sound and rumble, comes after the pause.

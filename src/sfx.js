@@ -567,6 +567,8 @@ const ship = {
     creak: () => tone(300, 0.4, { type: 'sawtooth', path: [[0, 290], [0.5, 400], [1, 330]], vol: 0.05, lp: 1100, lq: 4, attack: 0.08, vib: [11, 9] }),
     // Something of wood or crockery going to pieces under the dash; and the same, generic.
     smash: () => { noise(0.2, { lo: [3000, 700], vol: 0.3 }); for (let i = 0; i < 4; i++) noise(0.03, { band: r(900, 2600), q: 3, vol: 0.14, t: r(0.02, 0.2) }); thud(140, 0.12, 0.14); },
+    // A crate giving way under her feet: the lid's crack, then its boards, one after another, knocking down.
+    giveWay: () => { noise(0.05, { band: 1500, q: 2, vol: 0.24 }); thud(170, 0.08, 0.12); for (let i = 0; i < 4; i++) { noise(0.035, { band: r(500, 1100), q: 3, vol: 0.13, t: 0.07 + i * 0.05 + r(0, 0.02) }); thud(r(130, 200), 0.05, 0.07, 0.07 + i * 0.05); } },
     // Crockery, fruit, a tray going over.
     crash: () => { noise(0.14, { hp: 1800, vol: 0.2 }); for (let i = 0; i < 6; i++) bell(r(1700, 3600), 0.12, 0.035, r(0, 0.26), [1, 2.3]); thud(170, 0.1, 0.1); },
     // Something soft going over: a cake, an ice cream cone.

@@ -316,6 +316,16 @@ export const CRATE = {
     specks: 9, wood: [0xddbe8a, 0xc59e71, 0x694c38, 0xa97e55],
     gravity: 900, spinMs: 90, lie: 650, speckLie: 150, fade: 250,
     tans: [[15, 60], [28, 300]], hop: 14, fly: 380, wait: 500,
+    // Deck 5's two of wine on their dolly, empty (the user, 2026-12-17: "non-tangerine crates ... Let's make them breakable too. But they're empty"): the upper's and
+    // the lower's pieces, from the top left of each one's rows of `thing:wine-crates`, and its wood.
+    wine: { top: [[3, 0, 5, 12], [18, 0, 20, 12], [5, 0, 11, 4], [5, 4, 11, 8], [5, 8, 11, 12], [11, 0, 18, 4], [11, 4, 18, 8], [11, 8, 18, 12]],
+            low: [[2, 0, 5, 11], [18, 0, 21, 11], [5, 0, 11, 4], [5, 4, 11, 8], [5, 8, 11, 11], [11, 0, 18, 4], [11, 4, 18, 8], [11, 8, 18, 11]],
+            wood: [0xcbbc97, 0xc2aa90, 0x7a6a3e, 0x9b8a5e] },
+    // Come down on (the user, 2026-12-17: "There's no feedback, she just goes through the crates"; "One crate at a time"; of a burst that threw her back up: "It looks
+    // like the crates explode under her feet"): it gives way. Ms she stands on its lid, knees bent, the crate shaking; then the lid cracks and she sinks through it,
+    // px/s, its boards pushed down under her (they lie up to `spread` px either side of its middle, on the floor and on a crate under it), its sides tipping over outward (ms, and px out where they lie), a little
+    // dust; ms with her knees bent on what is under it.
+    stomp: { holdMs: 100, sink: 105, spread: [11, 4], tipMs: 260, tipTo: 20, dust: 6, landMs: 130, rollAt: 170, roll: 4 },
 };
 
 // The Photo Gallery's cat photo (src/world/catphoto.js; the secrets' refinement 21, the user, 2026-12-06): ms she

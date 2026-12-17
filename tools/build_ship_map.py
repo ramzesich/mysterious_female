@@ -2369,23 +2369,15 @@ def build_objects():
 
 
 def promenade():
-    """Deck 6's promenade (§5.3), as one object for the game to draw and use: its span, the doors,
-    the enclosed ends, the boats hanging high in it on their davits and the white columns, as in the
-    user's side photo (2026-11-07). Each boat: x, its picture, its two hooks' x and each hook's eye's top in
-    the picture (tools/draw_lifeboat.py), measured there: the first row drawn in the hook's column. (One depth
-    for both, the lifeboats' aft cables stopped 5 px short of their rings and the tenders' ran through theirs:
-    the user, 2026-11-21, "the places where the boat cables are not attached properly".)"""
-    from PIL import Image
-    from draw_lifeboat import HOOKS, SIZES
+    """Deck 6's promenade (§5.3), as one object for the game to draw and use: its span, the doors, the enclosed ends,
+    the columns and the boats hanging in it (each its x and its picture: the lifeboats numbered 1 to 9 from the bow, 5
+    the one she climbs into). What stands between them (davits, cables, windows, railings) is tools/build_promenade.py's."""
     deck, (a, b) = PROMENADE["deck"], PROMENADE["span"]
+    number = iter((1, 3, 5, 7, 9))
     boats = []
     for m, kind in PROMENADE["boats"]:
-        (h1, h2), _ = HOOKS[kind]
-        w, h = SIZES[kind]
-        pic = Image.open(ROOT / "assets" / "ship" / f"{kind}.png").convert("RGBA")
-        xs = [round(h1 * w), round(h2 * w)]
-        eyes = [next(y for y in range(h) if pic.getpixel((x, y))[3]) for x in xs]
-        boats.append(f"{exact_x(m)}:{kind}:{xs[0]}:{xs[1]}:{eyes[0]}:{eyes[1]}")
+        n = next(number) if kind.startswith("lifeboat") else 0
+        boats.append(f"{exact_x(m)}:{f'lifeboat-{n}' if kind == 'lifeboat' else kind}")
     columns = [exact_x(m) for m in PROMENADE["columns"]]
     doors = [x_of(m) for m in PROMENADE["doors"]]
     for d in doors:
@@ -2395,8 +2387,6 @@ def promenade():
         prop("doors", ",".join(map(str, doors))),
         prop("enclosed", ",".join(f"{x_of(p)}:{x_of(q)}" for p, q in PROMENADE["enclosed"])),
         prop("boats", ",".join(boats)),
-        prop("portholes", ",".join(str(exact_x(m)) for m in PROMENADE["portholes"])),
-        prop("glazed", ",".join(f"{exact_x(p)}:{exact_x(q)}" for p, q in PROMENADE["glazed"])),
         prop("columns", ",".join(map(str, columns))),
     ])
 
@@ -2410,7 +2400,7 @@ def tile_layer(layer_id, name, grid):
 # The side's painted tiles (tools/shell_paint.py), after the placeholder ones in the tileset: their
 # pixels, kept from the map's build for the tileset's. The tileset is laid out in rows this wide.
 SHELL_TILES = []
-TILESET_COLS = 64
+TILESET_COLS = 128         # (64 until 2026-12-17: the side's soft patches give it thousands of tiles of its own)
 
 
 def build_map():
@@ -2881,7 +2871,11 @@ def livery_pieces(ext, solid):
     W, H = src.size
     ox, oy = ORIGIN
     import numpy as np
-    rgba = np.asarray(src)
+    import shell_paint
+    # (The hull's soft patches run on over the paint, as over the plating round it, 2026-12-17.
+    # Their own file stays flat.)
+    rgba = np.array(src)
+    rgba[..., :3] = shell_paint.weathered(rgba[..., :3].astype(np.float32), ox, oy)
     plain_to = col(LIVERY_END) * TILE
 
     def tile_owner(r, c):
@@ -2951,18 +2945,20 @@ def livery_pieces(ext, solid):
 def build_tileset():
     """The tileset: the placeholder tiles, then the side's painted ones (after build_map()), in rows
     of TILESET_COLS."""
+    from PIL import Image
+    import numpy as np
     import shell_paint
 
-    colours = [shell_paint.rgba(i) for i in range(len(shell_paint.PALETTE))]
-    tiles = [draw_tile(i) for i in range(1, TILE_COUNT + 1)]
-    tiles += [[[colours[i] for i in row] for row in block] for block in SHELL_TILES]
-    tiles += [[[CLEAR] * TILE for _ in range(TILE)]] * (-len(tiles) % TILESET_COLS)
-    rows = []
-    for k in range(0, len(tiles), TILESET_COLS):
-        rows += [[p for t in tiles[k:k + TILESET_COLS] for p in t[y]] for y in range(TILE)]
+    colours = np.array([shell_paint.rgba(i) for i in range(len(shell_paint.PALETTE))], np.uint8)
+    tiles = [np.array(draw_tile(i), np.uint8) for i in range(1, TILE_COUNT + 1)] + [colours[block] for block in SHELL_TILES]
+    sheet = np.zeros((-(-len(tiles) // TILESET_COLS) * TILE, TILESET_COLS * TILE, 4), np.uint8)
+    for k, t in enumerate(tiles):
+        y, x = k // TILESET_COLS * TILE, k % TILESET_COLS * TILE
+        sheet[y:y + TILE, x:x + TILE] = t
+    assert sheet.shape[0] <= 8192, ("the tileset past a texture's size", sheet.shape)
     out = ROOT / "assets" / "tiles" / "placeholder.png"
     out.parent.mkdir(parents=True, exist_ok=True)
-    write_png(out, TILESET_COLS * TILE, len(rows), rows)
+    Image.fromarray(sheet).save(out, optimize=True)
     return out
 
 
