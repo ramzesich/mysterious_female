@@ -1854,10 +1854,11 @@ export class ShipScene extends Phaser.Scene {
 
     // A flight in one of the stair halls (tools/build_halls.py, from the user's photos; 2026-12-17). Stairs are in the
     // background plane: she walks up them "behind" the floor slabs (§5.1). Two pictures, its steps with their shadow on
-    // the wall behind her, its rail, posts and glass in front of her while she climbs, behind her when she passes.
+    // the wall behind her, its rail, posts and glass in front of her while she climbs, behind her when she passes. (Its
+    // rail stops at the floor over it, where the next flight starts; up to deck 12, the last, it goes on over it: `front-top`.)
     hallFlight(f) {
         const way = f.top.x > f.bottom.x ? 'up' : 'down', x = Math.min(f.top.x, f.bottom.x) - 48;
-        for (const [part, depth] of [['back', DEPTH.stairs], ['front', DEPTH.balustrade]]) {
+        for (const [part, depth] of [['back', DEPTH.stairs], [f.name.endsWith('-12') ? 'front-top' : 'front', DEPTH.balustrade]]) {
             this.worldLayer.add(this.add.image(x, f.bottom.y - 172, `flight-${way}-${part}`).setOrigin(0).setDepth(depth));
         }
     }

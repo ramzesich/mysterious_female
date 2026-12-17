@@ -3,9 +3,9 @@ one step down; assets/source/people/carpenter-raw/, its README has the jobs) to 
 by src/world/carpenter.js.
 
 (Since 2026-12-17 the panel is the redecorated hall's own cloth, cut from its wall where it hangs, and he and it a step higher, in the
-middle of one of the wall's panels (the user's K1): run tools/build_halls.py first.)
+middle of one of the wall's panels (the user's K1): run tools/build_halls.py first. All of it 4 px lower the same day, his feet on the new steps.)
 
-A cell is 80 x 96 px, its top left at (5532, 432) in the world, one for each picture of the round: the man's frames (`man/`, cut off the
+A cell is 80 x 96 px, its top left at (5532, 436) in the world, one for each picture of the round: the man's frames (`man/`, cut off the
 generated ones), and the one panel, drawn here at each place and angle it takes so that its wood never changes. `LOOP`: his clip and
 its frame, the panel (its top left corner in the cell, clockwise degrees), how long (ms).
     python tools/build_carpenter.py"""
@@ -19,9 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / "assets" / "source" / "people" / "carpenter-raw", ROOT / "assets" / "ship" / "carpenter"
 CELL, COLS = 96, 8
 WIDE = 80                               # (the sheet's cells: nothing of them past it, and the lift's button clear of it)
-X0, Y0 = 5532, 432
+X0, Y0 = 5532, 436
 DOWN = (10, 8)                          # one step down from where his clips were made (the user: "He kinda looks up past the panel right now")
-HOLE = (5574, 450)                      # the opening behind the panel, in the middle of the hall's last panel of cloth
+HOLE = (5574, 454)                      # the opening behind the panel, in the middle of the hall's last panel of cloth
 HALL = (5376, 560)                      # the hall: its forward edge, deck 11's floor
 REST, LOW, UP = (42, 18, 0), (42, 18, 19), (44, 10, 18)
 LOOP = [("nod", i, REST, 130) for i in range(13)] + [("nod", 0, REST, 500)]

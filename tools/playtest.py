@@ -3239,7 +3239,7 @@ def scenario_halls(b):
     pics = js(b, f"{L}.filter(o => /^flight-/.test(o.texture?.key || '')).map(o => [o.texture.key, o.x, o.y, o.depth])")
     D = js(b, f"(D => [D.stairs, D.playerBehind, D.balustrade])({S}.DEPTH)")
     right = [n for n, x0, y0, x1, y1 in fl for part, z in (("back", D[0]), ("front", D[2]))
-             if [f"flight-{'up' if x1 > x0 else 'down'}-{part}", min(x0, x1) - 48, y0 - 172, z] not in pics]
+             if [f"flight-{'up' if x1 > x0 else 'down'}-{part}{'-top' if part == 'front' and n.endswith('-12') else ''}", min(x0, x1) - 48, y0 - 172, z] not in pics]
     ok &= check(len(fl) == 24 and len(pics) == 48 and not right and D[0] < D[1] < D[2], "every flight's steps behind her and its rail before her, on its own line", right[:3])
     # Her foot's line against the steps as drawn: their first px under it, at points along each of the two pictures.
     js(b, "(() => { window.__steps = {}; for (const w of ['up', 'down']) { const c = document.createElement('canvas'), i = window.__ship.textures.get(`flight-${w}-back`).getSourceImage();"
@@ -3247,6 +3247,13 @@ def scenario_halls(b):
     gaps = js(b, "['up', 'down'].map(w => { const { data: d, width: W, height: H } = window.__steps[w], out = []; for (let x = 60; x < 212; x += 4) { const k = (x - 48) / 176, line = 172 - 144 * (w === 'up' ? k : 1 - k);"
                  " let y = 0; while (y < H && d[(y * W + x) * 4 + 3] < 255) y++; out.push(Math.round(y - line)); } return [Math.min(...out), Math.max(...out)]; })")
     ok &= check(all(-11 <= lo and hi <= 5 for lo, hi in gaps), "the steps under the line she climbs, within a step", gaps)
+    # (The user, 2026-12-17: the steps "garbled", no two alike, and the rail of the flight below across the next one's first steps.)
+    from PIL import Image
+    art = {w: {k: Image.open(ROOT / f"assets/ship/halls/flight-{w}-{k}.png").convert("RGBA") for k in ("back", "front", "front-top")} for w in ("up", "down")}
+    one = lambda w, i: art[w]["back"].crop((x := 48 + 11 * i - 7 if w == "up" else 224 - 11 * i - 6, 172 - 9 * i, x + 14, 176 - 9 * i)).tobytes()
+    ok &= check(all(len({one(w, i) for i in range(1, 16)}) == 1 for w in art), "its fifteen steps all the same picture")
+    over = {k: sum(art[w][k].crop((0, 0, 240, 28)).getchannel("A").getbbox() is not None for w in art) for k in ("front", "front-top")}
+    ok &= check(over == {"front": 0, "front-top": 2}, "no rail up over the floor but on deck 12, the last", over)
     lift = js(b, f"(x => {L}.filter(o => Math.abs((o.getBounds?.().centerX ?? 0) - x) < 24 && Math.abs(o.y - {floor_y(9)}) < 100 && (/^lift-/.test(o.texture?.key || '') || o.text === '9')).map(o => [o.text || o.texture.key, o.depth]))({exact_x(102) + 288})")
     z = dict(lift)
     ok &= check(z.get("9", 0) > z.get("lift-frame", 99) > z.get("lift-leaf-l", 99) == z.get("lift-leaf-r", 0), "the lift's number over its frame, its doors behind it", lift)

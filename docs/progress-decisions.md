@@ -10170,3 +10170,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   funnel, the bow, the balconies and the ship from outside, set beside the finished places. The user's order, to start once deck 12 is closed: the funnel; Le Bistro and Los Lobos; the
   sun deck; the Internet Café; the Art Gallery; Tradewinds; optional, the bow and the cabin corridors. In `docs/plan-the-rest.md` §7k, with the pictures in `docs/overhaul-round-3/`.
   Nothing in the game changed; no tests needed.
+
+## 2026-12-17: the halls' stairs drawn evenly (the Refinement session)
+
+- **The user's:** "When we did the visual overhaul, the stairs themselves started to look garbled". The causes: the flight was one generated picture, its eighteen steps no two alike, 9.8 px along and so never on whole pixels; the rail of the flight below came up through the floor and across the next one's
+  first steps, on decks 5 to 11; dark steps under a double shadow.
+- **What it is now:** by rule, one step sixteen times over, 11 x 9 px, on the same line from the same foot to the same top. Three looks shown in the running game (A open steps, B closed, C a cream side cut to them): **"A looks closer to how it was on the ship. But make them a tiny bit thinner"**, 4 px of 5, 4
+  and 3. The rail and the brass posts in the generated ones' own colours, row by row, a post each third step; one shadow; the rail stops at the floor over it, but on deck 12, the last. No generations.
+- **Moved onto the new steps:** the stuck sofa and its two men (the young one's feet on the first two steps, whole again: nothing of them is cut off), the fan with his mug (feet on the third, sitting on the fourth), the carpenter with his panel and its hole, 4 px lower.
+- **Checked:** all twenty-seven halls photographed early in the story, the climb with real keys. `boot stairs halls atrium region1 region4.stairfan region4.sofa region6.carpenter deckshift ladder trunk region2.aftladder` and region 1's cases pass, the rest not run; `halls` now checks that the steps
+  are all one picture and that no rail stands over a floor. `check_overlaps` its two old lines (the sofa's sheet skipped: the empty px under the young man touched the floor line). Approved in play. On `refine`, not merged.

@@ -20,7 +20,7 @@ PixelLab, 60 generations, all `edit_image_pro_flash`, seed 3 but for the second 
 |---|---|---|
 | `wall` | The stairs' side, bare (its cloth came darker and greyer than the rough: brought back by rule) | 599ff8da-9167-4b98-9472-ef49360943bc |
 | `lift` | The lift's side (its veneer came redder: brought back) | 3b50a19c-e9c8-4a88-a76e-878a59e21b92 |
-| `flight` | A flight with its rail, on green (its carpet came a bright blue: the photo's dark navy by rule) | 573607d1-6a09-449b-ac97-9c0dcffe44f6 |
+| `flight` | A flight with its rail, on green (no longer used since 2026-12-17: its steps no two alike, "garbled"; the flight is by rule now, in this one's wood and brass) | 573607d1-6a09-449b-ac97-9c0dcffe44f6 |
 | `art_forward` | 48 pictures: brushwork on cream, tall teal washes | 52b3f282-4936-46d5-96b8-68e6386f6403 |
 | `art_midship` | 48: sea-glass green, tall fog, faded terracotta | 63c64b2f-1ab6-4872-8733-8484f295d11d |
 | `art_aft` | 48: smoky grey, tall rays of light, veined amber | 01d3eea0-1c19-48a3-a5e1-de67ff0794db |

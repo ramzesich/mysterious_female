@@ -14,7 +14,7 @@ export class StairFan {
         this.world = world;
         this.scene = s;
         this.def = def;                 // { x, y: the stairs' foot on its floor; way: the flight's, from its foot up; block; after: the block that must be gone first }
-        // (His feet on the third step, his bottom on the fourth: the steps are 8 px up and 176 / 18 along. Drawn facing aft.)
+        // (His feet on the third step, his bottom on the fourth: the steps are 9 px up and 11 along, his toes over the edge. Drawn facing aft.)
         this.pic = s.add.image(def.x + (def.way > 0 ? C.at[0] : -C.at[0] - 96), def.y - C.at[1], 'stairfan', 0).setOrigin(0).setFlipX(def.way > 0)
             .setDepth(s.DEPTH.playerBehind + 0.02);
         this.pic.hlLevel = { x: def.x, y: def.y, route: 'inside', washOwn: C.wash };

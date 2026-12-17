@@ -1694,7 +1694,7 @@ export const WASHIE = {
 };
 // The fan waiting on the aft stairs (the user, 2026-12-14, 10BH, and 2026-12-15, 11BY; src/world/stairfan.js): ms a frame, how many he rests
 // between two sighs, his picture's corner from the stairs' foot (px along and up), the sofa's wash.
-export const STAIRFAN = { frameMs: 100, rest: 12, at: [-6, 101], wash: 0.12 };
+export const STAIRFAN = { frameMs: 100, rest: 12, at: [0, 104], wash: 0.12 };
 // Deck 10's linen cart and the towel animals she folds at it (the user, 2026-12-13, 10T to 10W; src/world/towelart.js): the
 // seven in the user's order (the things atlas' `towelart-<name>`), each with how far ahead of her middle its near end is held,
 // px (the tall ones clear of her face, the low long ones in over her forearms); where she may stand at it (px from its middle, from and to) and how near E
