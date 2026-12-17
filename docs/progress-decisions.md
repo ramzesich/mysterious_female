@@ -10163,3 +10163,10 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Tests: the whole suite** (the user: the relevant tests, and "same for all the previous changes that were not tested"): **175 scenarios, 3,073 checks, all pass**, in 8 min 33 s: what the entries above leave as "the rest not run" is run. `check_overlaps` its two old lines (a balcony's washing over a cabin door, decks 8 and 10); `check_layers`
   nothing seen through; `check_corridors` NEW: 0 (the disc has its line there); `check_sits` all within bounds; `check_sound` fails on the Spinnaker's four songs as before (each 7.5 s long, the checker's whole window, so it finds no end), the three new sounds within bounds.
 - Not merged with `refine` (its session takes main when it wants).
+
+## 2026-12-17: the visual overhaul's third round planned (the Refinement session)
+
+- The user asked whether other places need the overhaul the halls, the venues, the promenade and the hull had. Every deck photographed end to end (`tools/walk.py`'s strips), the
+  funnel, the bow, the balconies and the ship from outside, set beside the finished places. The user's order, to start once deck 12 is closed: the funnel; Le Bistro and Los Lobos; the
+  sun deck; the Internet Café; the Art Gallery; Tradewinds; optional, the bow and the cabin corridors. In `docs/plan-the-rest.md` §7k, with the pictures in `docs/overhaul-round-3/`.
+  Nothing in the game changed; no tests needed.

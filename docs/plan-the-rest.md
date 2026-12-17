@@ -64,6 +64,7 @@ findings that decide something were checked again by hand (the list in §11).
 | 13 (§7h) | **Built 2026-11-25, in the balconies' remake (`docs/balconies-remake-log.md`).** The balconies' doors: the five ajar balcony doors (decks 8 to 10, region 7) do not look like doors at all; made to read as doors (added 2026-11-23) | The user's word | Small to medium | A few (a picture of a balcony door) |
 | 14 (§7i) | What is still drawn in code, generated: first the last three rooms (the lifeboat's inside generated without its portholes, they pasted back; **built 2026-11-25**), then the small placeholder props, the bubbles' pictograms, the venues' furniture and fittings, the decks' walls and carpets, and last the architecture (added 2026-11-25) | The user's word; the building session's survey of the code | Large | About 3,100 with fixes (the building session's estimate from its history), the architecture's 450 of it last and the least certain |
 | 15 (§7j) | **Built 2026-12-07 by the Refinement session** (about 190 generations): not to be built again. The Medical Center on deck 3, a room she can enter: three plain moments by E (a desk bell, an eye chart, a scale), and a strip of tablets on its counter, a pocket thing, there from the start: a second answer to the stage manager's wish beside his shelf's bottle; his bubble shows loose pills, not a bottle (added 2026-12-07) | The user's word; the Design session's options | Medium | About 50 to 80, a guess |
+| 16 (§7k) | The visual overhaul, the third round: the funnel; Le Bistro and Los Lobos; the sun deck; the Internet Café; the Art Gallery; Tradewinds; and, optional, the bow and the cabin corridors (added 2026-12-17). **Not begun: it starts once deck 12 is closed** | The user's order, from the Refinement session's look over the whole ship | Large | Not estimated; the promenade's round took 90 |
 | (§8) | Optional things | The log, the spec | Small each | A few each |
 
 The order is the three-uses plan's own, and the one the building session had named ("21 ...
@@ -2279,6 +2280,37 @@ first unless the user says otherwise.
 **The cost, a guess:** the room 20 to 35 (two parts, the looks), her three clips 10 to 20, the bell and the scale's
 pieces about 5, the strip's close-up and the icon about 10 to 15: 50 to 80 generations, and about a day and a half of
 building. `get_balance` says what is left when it starts.
+
+## 7k. Part 16: the visual overhaul, the third round (large; added 2026-12-17)
+
+The user, 2026-12-17, after the promenade and the hull: "check whether any other areas need visual overhaul that we recently did for a lot of places on the ship". The
+Refinement session looked over every deck from end to end, the bow, the funnel and the ship from outside, beside the places already redone; the user chose and ordered.
+
+**When:** "We will do that when the deck 12 is closed. ... We're not implementing any of that now." Nothing of it is begun before the user says deck 12 is closed.
+
+**The order (the user's):**
+
+| | Place | What looks behind the places already redone |
+|---|---|---|
+| 1 | **The funnel** (168 to 196 m; the horn's scene, region 8) | Its side flat navy with thin crossing lines; "NCL" in an ordinary computer font on plain bands; the pipes brown blocks; the stairway and its railing hairlines, beside the promenade's new ones. Its top's horn, telescope and toolbox are generated and stay |
+| 2 | **Le Bistro and Los Lobos** (deck 12, 202 to 214 m) | One dotted wall, one orange wall, a few pieces before each |
+| 3 | **The sun deck** (deck 12, 110 to 146 m) | Thin glazing, plain posts, loungers few and scattered |
+| 4 | **The Internet Café** (deck 6, 64 to 74 m) | Nearly empty: a pale wall, three desks, a printer |
+| 5 | **The Art Gallery** (deck 7, 130 to 150 m) | A bare white wall, small pictures far apart |
+| 6 | **Tradewinds** (deck 7, 172 to 186 m) | Small things in a row along a bare pale wall |
+| 7, **optional** | **The bow** (deck 7's mooring deck, 0.5 to 21.4 m; the finale) | Almost bare, its few fittings hidden behind the railing |
+| 8, **optional** | **The cabin corridors** (decks 4, 5, 6, 8, 9, 10, 826 m, with deck 4's gangway lobby) | One flat cream wall and flat orange doors on six decks. The user's photos `reference/photos/corridor.heic`, `cabin_door.heic`: wood doors in steel frames, round ceiling lights, a handrail, gold-framed pictures, a patterned carpet |
+
+**Pictures of each as it stood that day**, with finished places for comparison: `docs/overhaul-round-3/sheet-1.png`, `sheet-2.png` (numbered by the look's own list, not by this order).
+
+**Seen in the same look, offered and not chosen** (not to be begun without the user): the Stardust Lounge's seats and its balcony, Cagney's, the Sushi Bar, Teppanyaki, the Library,
+Magnum's, the casino, the Windjammer, La Cucina, the gift shops and photo studio, the Photo Gallery, the pool deck, the Chapel's lobby, Splash Academy, the massage room and the salon.
+
+**What holds for every place, from the rounds before:** one place at a time, its look approved on a rough of the place as the game shows it, then in the game; the layout and what is
+played there kept; the user's photos and the real ship first; no view into a far room behind a venue's wall; washes only 35, 20, 12 or 8%; everything placed checked by rule against
+what stands there; the hull stays flat, with no seams, joints or lines.
+
+**The cost:** to be asked with `get_balance` when it starts (86 generations were left on 2026-12-17; they refill on 2026-12-24).
 
 ## 8. Optional, each only on the user's word
 
