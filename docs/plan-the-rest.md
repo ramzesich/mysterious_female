@@ -65,6 +65,7 @@ findings that decide something were checked again by hand (the list in §11).
 | 14 (§7i) | What is still drawn in code, generated: first the last three rooms (the lifeboat's inside generated without its portholes, they pasted back; **built 2026-11-25**), then the small placeholder props, the bubbles' pictograms, the venues' furniture and fittings, the decks' walls and carpets, and last the architecture (added 2026-11-25) | The user's word; the building session's survey of the code | Large | About 3,100 with fixes (the building session's estimate from its history), the architecture's 450 of it last and the least certain |
 | 15 (§7j) | **Built 2026-12-07 by the Refinement session** (about 190 generations): not to be built again. The Medical Center on deck 3, a room she can enter: three plain moments by E (a desk bell, an eye chart, a scale), and a strip of tablets on its counter, a pocket thing, there from the start: a second answer to the stage manager's wish beside his shelf's bottle; his bubble shows loose pills, not a bottle (added 2026-12-07) | The user's word; the Design session's options | Medium | About 50 to 80, a guess |
 | 16 (§7k) | The visual overhaul, the third round: the funnel; Le Bistro and Los Lobos; the sun deck; the Internet Café; the Art Gallery; Tradewinds; and, optional, the bow and the cabin corridors (added 2026-12-17). **Not begun: it starts once deck 12 is closed** | The user's order, from the Refinement session's look over the whole ship | Large | Not estimated; the promenade's round took 90 |
+| 17 (§7l) | The stairs' blockers, one by one: 1 of 8 done (the security officer); **next the cleaner on deck 5 midship** (added 2026-12-17) | The user's, with the Refinement session | Medium | Most need new art: after the refill of 2026-12-24 |
 | (§8) | Optional things | The log, the spec | Small each | A few each |
 
 The order is the three-uses plan's own, and the one the building session had named ("21 ...
@@ -2311,6 +2312,42 @@ played there kept; the user's photos and the real ship first; no view into a far
 what stands there; the hull stays flat, with no seams, joints or lines.
 
 **The cost:** to be asked with `get_balance` when it starts (86 generations were left on 2026-12-17; they refill on 2026-12-24).
+
+## 7l. Part 17: the stairs' blockers, one by one (medium; added 2026-12-17; under way, the Refinement session)
+
+The user, 2026-12-17: "Next are the current stair blockers. We already did a good job on a few of them recently: a viking guy, sitting on the stairs, the guys pushing a sofa, the
+guy fixing the wall. Let's take a look at every stair blocker and see if they/their position make sense." **One by one, in the order of this list** (the user: "Why not do one by one in the
+order you listed?").
+
+**What was found:** in the ones the user likes someone is **on the steps**, and one sees why she cannot pass. In the rest a rope with a sign does the blocking, and the people or things
+stand beside the stairs. As they stood that day, as she meets each: `docs/stair-blockers/as-found-1.png` (1 to 4), `as-found-2.png` (5 to 8).
+
+| | Flight, until | What is there | State |
+|---|---|---|---|
+| 1 | Deck 5 forward, up to 6; until region 2 (`search`) | The security officer, on the second step, looking up | **Done 2026-12-17** (the user's B, then "one stair down. Don't make him turn or shake his head") |
+| 2 | Deck 5 midship, up to 6; until region 3 (`cleaner`) | The cleaner mops in front of the stairs (`haz_cleaner_5`, 106.2 m, a standing line, bounces her), the wet patch forward of them (103.7 to 105.3 m, `haz_mop_5`, she slips), the stairs dry; WET FLOOR on a rope at the foot, and at the top on deck 6, where there is nobody | **NEXT.** Half makes sense |
+| 3 | Deck 5 aft, up to 6; until region 3 (`rehearsal`) | A rope, REHEARSAL IN PROGRESS, nobody | Does not make sense |
+| 4 | The atrium, deck 5 to 6; until region 3 (`photographer`) | The photographer and the bride on its two arms, PHOTO SESSION on ropes at the foot and both tops | Makes sense; my word was to leave it, the user has not said |
+| 5 | Deck 7 forward, up to 8; until region 5 (`florist`) | Three vases on the floor beside the steps (77.45 to 78.4 m), DELIVERY on a rope; the florist busy at her two urns aft of it (`haz_florist_7`) | Half: the flowers are not in the way |
+| 6 | Deck 7 midship, up to 8; until region 4 (`auction`) | Two crates (the user's own picture, `crates-by-hand.png`) and a painting on an easel beside the steps (104.6 to 105.9 m), ART AUCTION on a rope, nobody | Half |
+| 7 | Deck 7 aft, up to 8; until region 4 (`scenery`) | Two painted flats (a sunset, a palm) leaning by the steps (197.3, 198.15 m), SCENERY MOVE on a rope, nobody | Half |
+| 8 | Deck 11 forward, up to 12; until the cake is delivered (`wedding`) | PRIVATE EVENT on a rope at the foot, nobody; at the top, on deck 12, the wedding's guests by the rope | From below no, from above yes |
+| | Deck 10 midship (`sofa`), deck 11 midship (`panel`), decks 10 and 11 aft (`fans10`, `fans`) | The stuck sofa, the carpenter, the Viking | Liked as they are; behind her since 2026-12-17 |
+
+**First ideas, shown to the user and not answered yet** (only 1 is settled; each is asked again when its turn comes): 2, the cleaner up on the stairs, scrubbing the carpeted steps, foam on
+them; 3, a trombone player from the show practising on the steps, his slide taking the whole way; 5, the florist's flowers on the steps themselves, a vase on each; 6, framed paintings along the steps and a gallery man with a
+clipboard counting them again and again; 7, a big painted palm with two legs under it, its man, who cannot see, going a step up and a step down; 8, the best man on the steps, going through all his pockets for the rings.
+
+**How each one goes:** what is there looked at in the running game, with what hangs on it (a glimpse, a hazard, a delivery's way); two or three ideas as roughs in place from what the game has; the user's choice; the art, if any, in the chat; built; its start link; the next. The user's
+answers are short and exact: nothing more than asked (no turning, no reactions unless asked for).
+
+**What holds for anyone on the steps** (from 1 and the four before): the hall's steps are 11 px along and 9 up, each carpeted slab's middle on the line from the flight's foot to its top (`step()` in `tools/build_halls.py`); a person is one of the people with `layer="flight"` (`tools/population.py`, `dy` 9 px a step, their
+feet's middle on the step's) or a mover at `DEPTH.playerBehind` less a little: **behind her**, since she comes up out of the floor in front of them, and the rail and its glass over both; their own colours unless the user says otherwise (12% was "too strong" on the officer; the sofa's men, the Viking and the carpenter have 12%); a
+block with no sign in `BLOCKS` (`tools/ship_layout.py`) has no rope and gives her the shrug alone.
+
+**Noticed and not asked for yet:** a rope's sign (WALL REPAIR, and the rest) is drawn over her while she comes up out of the floor, and behind her once she is on deck.
+
+**The cost:** the pool is empty (0.9 generations left at the day's end, 2026-12-17, 15.9 earlier that day; the officer took 2; it is shared with the Implementation session); it refills on 2026-12-24. Past it a job is paid from the credits ($19.82 left), not to be touched without the user's word. Most of 2 to 8 need new art: ask `get_balance`, and settle with the user what waits for the refill.
 
 ## 8. Optional, each only on the user's word
 

@@ -7,7 +7,7 @@
 // are in src/background.js and src/sea.js; her look with him in her arms is the ship scene's
 // (`holding`).
 
-import { PLAYER, VIEW, WIN, TITLE_BANDS, SECRETS, PICTURES, BOOKS } from '../config.js';
+import { PLAYER, CAMERA, VIEW, WIN, TITLE_BANDS, SECRETS, PICTURES, BOOKS } from '../config.js';
 import { pixelText } from '../pixeltext.js';
 import { sfx } from '../sfx.js';
 import { rumble } from '../rumble.js';
@@ -290,9 +290,8 @@ export const finale = {
             sfx.meow();
             await there;
             await w.wait(1700);
-            await pan(her.x, her.y - HALF, 2800);
-            cam.startFollow(her, true, 0.15, 0.15);
-            cam.setFollowOffset(0, HALF);
+            await pan(her.x, her.y - CAMERA.level, 2800);
+            s.followHer();
             this.turning = false;
             this.P.setFlag('sunset');
         });

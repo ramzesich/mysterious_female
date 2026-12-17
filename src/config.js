@@ -410,6 +410,11 @@ export const HORSESHOE = {
     walk: 60,           // and across the landing, px/s
 };
 
+// The camera's height over her (the user, 2026-12-17: "The game level when she is on the ground should be normalized"): its middle
+// `level` px over the floor whenever she is on one, however she came there; in the air it lets her go `drift` px up and down in all
+// before it follows (`keepLevel` in the ship scene). The level is where a jump always left it, so that jumps move it as before.
+export const CAMERA = { level: PLAYER.height / 2 + 12, drift: 24 };
+
 // Elevators (§5.1): the car's speed between decks and how long the doors take to slide.
 export const LIFT = {
     speed: 200,         // px/s, about 1.4 decks a second
@@ -1694,7 +1699,7 @@ export const WASHIE = {
 };
 // The fan waiting on the aft stairs (the user, 2026-12-14, 10BH, and 2026-12-15, 11BY; src/world/stairfan.js): ms a frame, how many he rests
 // between two sighs, his picture's corner from the stairs' foot (px along and up), the sofa's wash.
-export const STAIRFAN = { frameMs: 100, rest: 12, at: [-6, 101], wash: 0.12 };
+export const STAIRFAN = { frameMs: 100, rest: 12, at: [0, 104], wash: 0.12 };
 // Deck 10's linen cart and the towel animals she folds at it (the user, 2026-12-13, 10T to 10W; src/world/towelart.js): the
 // seven in the user's order (the things atlas' `towelart-<name>`), each with how far ahead of her middle its near end is held,
 // px (the tall ones clear of her face, the low long ones in over her forearms); where she may stand at it (px from its middle, from and to) and how near E

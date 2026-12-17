@@ -17,7 +17,6 @@ import { Gusts, PerchGull, windsock } from './outside.js';
 import { OldLady } from './oldlady.js';
 
 const M = 48;
-const HALF = PLAYER.height / 2;
 // A funnel gull's dive, px a second on average (speeding up as it comes): a fraction slower than the
 // 470 its old dive from just over her head made (the user, 2026-11-18).
 const FUNNEL_DIVE = 320;
@@ -1324,9 +1323,7 @@ export const topdeck = {
             man?.destroy();
             mask.destroy();
             delete open[11];
-            cam.startFollow(her, true, 0.15, 0.15);
-            cam.setFollowOffset(0, HALF);
-            cam.centerOn(her.x, her.y - HALF);
+            s.followHer();
             await w.tween({ targets: s.fade, alpha: 0, duration: 250 });
             s.herClip('her-scope-up');
             await new Promise(resolve => her.once('animationcomplete', resolve));

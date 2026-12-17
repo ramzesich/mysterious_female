@@ -10186,3 +10186,56 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - A teacher and two pupils on the sun deck (the user's choices: the three stepping into her lane together instead of only standing there, who they are, only the man wobbling at her dash, the spacing, the wind kept, a tangerine off them only
   while they are in her way). No windsock: behind the tall glass wall it looked wrong, and three who only stand are a wall to the cake.
   Details: `docs/part-11-round-3-log.md`, "55, the tai chi class". `region8.taichi` new; 37 scenarios pass, the rest not run.
+
+## 2026-12-17: the halls' stairs drawn evenly, and a closed flight met with the key held (the Refinement session)
+
+- **The user's:** "When we did the visual overhaul, the stairs themselves started to look garbled". The causes: the flight was one generated picture, its eighteen steps no two alike, 9.8 px along and so never on whole pixels; the rail of the flight below came up through the floor and across the next one's
+  first steps, on decks 5 to 11; dark steps under a double shadow.
+- **What it is now:** by rule, one step sixteen times over, 11 x 9 px, on the same line from the same foot to the same top. Three looks shown in the running game (A open steps, B closed, C a cream side cut to them): **"A looks closer to how it was on the ship. But make them a tiny bit thinner"**, 4 px of 5, 4
+  and 3. The rail and the brass posts in the generated ones' own colours, row by row, a post each third step; one shadow; the rail stops at the floor over it, but on deck 12, the last. No generations.
+- **Moved onto the new steps:** the stuck sofa and its two men (the young one's feet on the first two steps, whole again: nothing of them is cut off), the fan with his mug (feet on the third, sitting on the fourth), the carpenter with his panel and its hole, 4 px lower.
+- **A closed flight (the user, trying it: "a closed deck just stops us at the deck level. Then if we press up again, there goes a shrug"):** ↑ or ↓ held from a climb goes on over the open flights as before; a closed one only stops her; the shrug (and its sign's light, a card's padlock) is for a press at it.
+  `climbHeld` in the ship scene, set as she steps off a flight or a ladder, gone when the key is let go.
+- **Checked:** all twenty-seven halls photographed early in the story; the climb, the stop and the second press with real keys. `boot stairs halls atrium region1 region4.stairfan region4.sofa region6.carpenter deckshift ladder trunk region2.aftladder` and region 1's cases pass, the rest not run; `halls` now checks that the steps
+  are all one picture and that no rail stands over a floor; `stairs` the key held and pressed again. `check_overlaps` its two old lines (the sofa's sheet skipped: the empty px under the young man touched the floor line). Approved in play. On `refine`, not merged.
+
+## 2026-12-17: the camera level from deck to deck (the Refinement session)
+
+- **The user's:** "Since we changed the way the transitioning between decks works, I think the camera level gets off when we change decks."
+- **What it was:** the camera's dead zone, 24 px up and down (`CAM_DRIFT`): it came to rest 12 px low after every way up and 12 px high after every way down, up to 24 px from deck to deck, till her next jump. So before the deck change too; the camera then followed her all the way, now it makes one
+  move to the new deck, and a wrong stop shows.
+- **What it is:** `keepLevel` in the ship scene: on stairs, ladders, in lifts and trunks the camera follows her exactly (no dead zone), at the level it had over the floor she left, until it is at rest over the next; jumps and walking as before. Phaser's `setDeadzone` puts the camera straight on her: the zone's height is set
+  directly (`camDrift`).
+- **Checked:** the level measured up and down the stairs, one deck and two, in the core and glass lifts, on the funnel's ladder, in a trunk, after the outside view opened on the stairs: the same to a tenth of a px. `boot stairs deckshift lift atrium ladder trunk balcony bridge cabin deck3 region1 region2 region4 region5
+  region6 region8 region9 finale intro pause checkpoints` and their cases (95 scenarios) pass, the rest not run; `deckshift` checks the level now. Approved in play. On `refine`, not merged.
+
+## 2026-12-17: one level for the camera on the ground (the Refinement session)
+
+- **The user's,** told that the balconies' climbs and the hatch's scene still left the camera off: **"fix both in case of the balconies, and when coming out of the hatch. The game level when she is on the ground should be normalized."** It takes the place of the rule of the entry above (the level she left with, kept).
+- **What it is:** `CAMERA` in the config: its middle 41.5 px over the floor whenever she is on one, where a jump has always left it (so jumps and running move it exactly as before: compared frame by frame). `keepLevel` in the ship scene: exact on the ground, on stairs, ladders, in lifts and trunks; the dead zone only in the air and the
+  water; a scene keeps what she was in, the balconies' climbs with it; the shaft keeps its own.
+- **`followHer()` gives the camera back to her everywhere** (a checkpoint, the outside view, the intro's end, the look-outs, the sunset's scene, the horn, the wedding, the telescope, the loudspeaker, gag 21). Phaser's `startFollow` without its offset puts the camera straight on her feet's line: each of those scenes ended with a jump of 30 px
+  and a creep back to 12 px low. A new scene that takes the camera away pans back to `y - CAMERA.level` and calls it.
+- **Changed with it (said to the user):** set down somewhere, at the start and at a checkpoint, the picture is 12 px lower on the screen than it was; the intro's last shot with it.
+- **Checked:** every way between decks measured again, the hatch up, its scene and down, the balconies up and down; both start links walked. `boot deckshift region7 finale`, then `intro deck3 stairs lift atrium ladder trunk balcony bridge cabin pause checkpoints region1` to `region6`, `region8 region9 mishaps deliveries loads highlight gamepad
+  deck4 golden` and their cases (151 scenarios) pass, the rest not run; `intro` after its two checks took the new level. `deckshift`, `region7` and `finale` check the level. Approved in play. On `refine`, not merged.
+
+## 2026-12-17: the stairs' blockers looked over; the first, the security officer, on the stairs (the Refinement session)
+
+- **The user's:** "Let's take a look at every stair blocker and see if they/their position make sense." Twelve flights are shut; the sofa, the Viking (two) and the carpenter are liked; eight looked at, each photographed as she meets it. In seven of them a rope with a sign does the blocking. The whole list, the ideas and what holds for anyone on the steps:
+  `docs/plan-the-rest.md` §7l; one by one in that order.
+- **1, the search** (deck 5 forward): three roughs from his own pictures (A on his knees looking between the steps, B standing on them, C asleep on them): **B**, then **"Put him one stair down. Don't make him turn or shake his head. He just stands there, looking up (animation). We cannot use the stairs. That's it"**. On the second step, his net's foot on the
+  third, his head back, down for a second every eight (`upstairs` in `tools/cast.py`; PixMiniMax from his standing clip, 2 generations, its second half, where he turned to us, left out; the pole cut to the step: `assets/source/people/rival-raw/look-up/cut.py`). No rope, no sign; nothing stirs him; she shrugs.
+- **After the user's play:** "He should not obscure her" (he was drawn over her as she came up out of the floor): behind her now, Bumbot's run behind him; "His wash is too strong", then "Make him his own colors": no wash. **"Fix those"**: the sofa and its men, the Viking and the carpenter behind her too.
+- `?at=search5` (with `&did=bb1` Bumbot's run). `amb_search_5` in place of `riv_rope`; his head-shake there is gone.
+
+## 2026-12-17: the day's work merged into main (the Refinement session)
+
+- **What:** the halls' stairs drawn evenly; the shrug at a closed flight for a press there; one level for the camera over every floor; the security officer on deck 5's stairs, and whoever stands on a flight behind her. `main` had nothing new since the last merge: `main` goes on to `refine`.
+- **Tests: the whole suite** (the user: "Commit, test, record everything"): 175 scenarios, all pass, in 10 min 27 s; `check_overlaps` its two old lines. After it only dates in comments and documents were corrected (the 18th written for the 17th), the maps built again the same.
+- **Next:** `docs/plan-the-rest.md` §7l, the second blocker, the cleaner on deck 5 midship; the user stopped for the day.
+
+## 2026-12-17: deck 12's sunbather, birdwatcher and tai chi class merged with main's stairs and camera (the Implementation session, on the user's word)
+
+- Main's seven commits (the halls' stairs, the camera's level, the officer on deck 5's forward stairs) into `fill-ship`: only the built sheets and maps and this log conflicted; the sheets and maps built again from the merged sources, both
+  entries kept. 108 scenarios (`boot`, `region4` to `region9`, `finale`, `stairs`, `checkpoints`, `highlight`, `throw`, `golden`, `mishaps`, `sound`) pass, the rest not run; `check_overlaps` its two old lines; the horn's scene recorded again, as approved.

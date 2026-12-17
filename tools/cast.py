@@ -71,8 +71,10 @@ CAST = {
                  {"cut": {"flick": ("skim", [3, 4, 5, 5, 6, 7])}}),
     # (On the bridge, region 9: "swing" is the net brought down, cut from "swat"; a first try,
     # "lunge", ran with the net over his shoulder.)
-    "rival": ("c76f8ffa-277f-405f-ae3b-0268a53e2fb4", {"trip": 12, "peek": 5, "swing": 10, "charge": 16},
-              {"cut": {"swing": ("swat", [2, 3, 4, 5, 7, 8])}}),
+    "rival": ("c76f8ffa-277f-405f-ae3b-0268a53e2fb4", {"trip": 12, "peek": 5, "swing": 10, "charge": 16, "upstairs": 4},
+              # (`upstairs`: his head back, looking up the stairs he stands on; down a moment, and up again.)
+              {"cut": {"swing": ("swat", [2, 3, 4, 5, 7, 8]),
+                       "upstairs": ("gaze", [0, 1, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 6, 6, 5, 5, 4, 4, 5, 5, 6, 6, 7, 7, 6, 6, 5, 5, 4, 4, 3, 2, 1, 0, 0])}}),
     # (His `bite`: a tangerine to his mouth, a bite, the hand down, chewing: src/world/people.js `eat`.)
     # (`tip`: his hand from the cart's handle to his cap's brim, a nod, and back: 8c, she sat on his
     # bags; v3 from his pushing frame, 2026-11-17.)

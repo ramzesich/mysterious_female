@@ -4,7 +4,7 @@
 // pictures (`steps`, tools/build_carpenter.py). Behind the rope and its WALL REPAIR (`BLOCKS` in tools/ship_layout.py, `panel`), gone at the
 // horn with the hole behind the panel: the wall is whole again, and the picture that hangs there on every other deck is back on it
 // (the hall redecorated, the panel its own cloth: the user's K1, 2026-12-17). He is up on the stairs, in the background: no hit, no dash, and a
-// tangerine flies as if he were not there (the user). Drawn where she is on a flight (`playerBehind`), the glass railing in front of him.
+// tangerine flies as if he were not there (the user). Drawn just behind where she is on a flight (`playerBehind`), the glass railing in front of him.
 
 import { CARPENTER as C } from '../config.js';
 import { sfx } from '../sfx.js';
@@ -17,8 +17,8 @@ export class Carpenter {
         this.def = def;                 // { x, y: the stairs' foot on its floor; block }
         const m = this.meta = s.cache.json.get('carpenter-meta');
         this.hole = s.add.image(m.hole[0], m.hole[1], 'carpenter-opening').setOrigin(0).setDepth(D.decor + 0.06);
-        this.panel = s.add.image(m.at[0], m.at[1], 'carpenter', m.steps[0][1]).setOrigin(0).setDepth(D.playerBehind + 0.01);
-        this.pic = s.add.image(m.at[0], m.at[1], 'carpenter', m.steps[0][0]).setOrigin(0).setDepth(D.playerBehind + 0.02);
+        this.panel = s.add.image(m.at[0], m.at[1], 'carpenter', m.steps[0][1]).setOrigin(0).setDepth(D.playerBehind - 0.03);
+        this.pic = s.add.image(m.at[0], m.at[1], 'carpenter', m.steps[0][0]).setOrigin(0).setDepth(D.playerBehind - 0.02);
         this.items = [this.hole, this.panel, this.pic];
         world.add(this.items);
         // (A slight wash on him, as the sofa's two men's: the user, 2026-12-14; the panel keeps the wall's colours.)

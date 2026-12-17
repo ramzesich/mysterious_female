@@ -1,4 +1,4 @@
-import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAPS, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, DECK_SHIFT, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS, WASHIE } from '../config.js';
+import { VIEW, PLAYER, CAMERA, CRY, LUNGE, POCKET, MISHAPS, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, DECK_SHIFT, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS, WASHIE } from '../config.js';
 import { Controls } from '../controls.js';
 import { scenario } from '../world/mishaps.js';
 import { sfx } from '../sfx.js';
@@ -1804,7 +1804,7 @@ export class ShipScene extends Phaser.Scene {
             this.viewDeck = viewDeck;
             this.grounded = false;
             this.updateCutaway(0);
-            cam.centerOn(p.x, p.y - HALF);
+            cam.centerOn(p.x, p.y - CAMERA.level);
             cam.fadeIn(PROMENADE.fadeMs * 1.3, 0, 0, 0);
             this.mode = 'play';
             then?.();
@@ -1854,10 +1854,11 @@ export class ShipScene extends Phaser.Scene {
 
     // A flight in one of the stair halls (tools/build_halls.py, from the user's photos; 2026-12-17). Stairs are in the
     // background plane: she walks up them "behind" the floor slabs (§5.1). Two pictures, its steps with their shadow on
-    // the wall behind her, its rail, posts and glass in front of her while she climbs, behind her when she passes.
+    // the wall behind her, its rail, posts and glass in front of her while she climbs, behind her when she passes. (Its
+    // rail stops at the floor over it, where the next flight starts; up to deck 12, the last, it goes on over it: `front-top`.)
     hallFlight(f) {
         const way = f.top.x > f.bottom.x ? 'up' : 'down', x = Math.min(f.top.x, f.bottom.x) - 48;
-        for (const [part, depth] of [['back', DEPTH.stairs], ['front', DEPTH.balustrade]]) {
+        for (const [part, depth] of [['back', DEPTH.stairs], [f.name.endsWith('-12') ? 'front-top' : 'front', DEPTH.balustrade]]) {
             this.worldLayer.add(this.add.image(x, f.bottom.y - 172, `flight-${way}-${part}`).setOrigin(0).setDepth(depth));
         }
     }
@@ -2492,10 +2493,7 @@ export class ShipScene extends Phaser.Scene {
         cam.setBounds(0, -560, this.map.widthInPixels, this.map.heightInPixels + 560);   // above the map: the funnel's top
         // Centred on her at once (where following would take it anyway), and the horizon in its
         // place with it, so nothing glides after the switch (the user, 2026-11-08).
-        // (startFollow clears the follow offset: set again, or the camera sits half her height low.)
-        cam.startFollow(this.player, true, 0.15, 0.15);
-        cam.setFollowOffset(0, HALF);
-        cam.centerOn(this.player.x, this.player.y - HALF);
+        this.followHer();
         this.horizonOnScreen = undefined;
         this.player.setVisible(true);
         this.uiCam.setVisible(true);
@@ -2970,7 +2968,7 @@ export class ShipScene extends Phaser.Scene {
         const cam = this.cameras.main;
         cam.setZoom(VIEW.zoom);
         cam.setBounds(0, -560, this.map.widthInPixels, this.map.heightInPixels + 560);   // above the map: the funnel's top
-        cam.setDeadzone(40, 24);
+        cam.setDeadzone(40, CAMERA.drift);
         cam.ignore(this.uiLayer);
 
         // The sunset's light on the ship (§6.1.9): the whole picture multiplied by a warm colour,
@@ -3123,10 +3121,7 @@ export class ShipScene extends Phaser.Scene {
         this.lastGroundedAt = this.time.now;
         this.alert.setVisible(false);
 
-        const cam = this.cameras.main;
-        cam.startFollow(p, true, 0.15, 0.15);
-        cam.setFollowOffset(0, HALF);
-        cam.centerOn(p.x, p.y - HALF);
+        this.followHer();
         // The cut-away goes straight to her deck, rather than sliding over from the deck she left
         // (after a scare she stood in front of the hull for a moment, the user, 2026-11-06).
         this.viewDeck = this.route === 'inside' ? Math.round(this.deckAt(point.y)) : null;
@@ -3234,6 +3229,7 @@ export class ShipScene extends Phaser.Scene {
         this.closeTrunkDoors();
         this.closeLiftDoors();
         this.updateCutaway(dt);
+        this.keepLevel();
         this.updateBulkhead();
         this.progress.update();
 
@@ -3348,6 +3344,7 @@ export class ShipScene extends Phaser.Scene {
         if (!trunk && onFloor && input.activatePressed && this.world.carryBox.ditch()) return;
         if (hands && inside && onFloor && (input.up || input.down) && this.tryTrunk(input)) return;
         // Held, not just pressed, so holding ↓ carries her on down the next flight at a landing.
+        if (!input.up && !input.down) this.climbHeld = false;
         if (inside && onFloor && (input.up || input.down || input.left || input.right) && this.tryStairs(input)) return;
         if (hands && inside && (input.up || input.down) && this.tryLadder(input)) return;
         if (hands && (input.up || input.down) && this.world.tryLadder(input, onFloor)) return;
@@ -3824,6 +3821,7 @@ export class ShipScene extends Phaser.Scene {
         const p = this.player;
         this.mode = 'play';
         this.downLatch = true;          // (a ↓ held from the climb does not crawl her: verbs.js `updateCrawl`)
+        this.climbHeld = true;          // (nor does ↑ or ↓, still held, try a closed flight: `tryStairs`)
         p.setCrop();
         p.setDepth(DEPTH.player);
         this.pose('stand');
@@ -4155,7 +4153,7 @@ export class ShipScene extends Phaser.Scene {
     // passes with no door on it stays dark, the camera going on with her past it. `open`: how lit each deck is, 0 to 1; `cam`: the floor the camera is on, `at`
     // the deck it goes to.
     updateDeckShift(dt) {
-        const p = this.player, cam = this.cameras.main;
+        const p = this.player;
         const stairs = this.mode === 'stairs' && !this.flight.outside;
         const riding = this.mode === 'lift' && !!this.liftMove?.carriesHer, trunk = this.mode === 'trunk';
         let sh = this.deckShift;
@@ -4187,12 +4185,39 @@ export class ShipScene extends Phaser.Scene {
         sh.k = Math.min(1, sh.k + dt / DECK_SHIFT.s);
         if (stairs || trunk) {
             sh.cam = sh.from + ((lit === null ? p.y : this.deckFloors[at] * 16) - sh.from) * sh.k * sh.k * (3 - 2 * sh.k);
-            cam.followOffset.y = HALF + p.y - sh.cam;
         } else {
             sh.cam = p.y;
-            cam.followOffset.y = HALF;
             if (!riding && sh.open[lit] === 1) this.deckShift = null;
         }
+    }
+
+    // The camera's level over the floor, one everywhere (`CAMERA`; the user, 2026-12-17: "the camera level gets off when we change
+    // decks", "The game level when she is on the ground should be normalized"). Its dead zone left it 12 px low after a way up and
+    // 12 px high after a way down or a jump. On a floor, on stairs, ladders, in lifts and trunks it follows her exactly; in the air
+    // and the water with the dead zone. A scene of hers keeps what she was in (the climbs outside a balcony's rail too).
+    keepLevel() {
+        const p = this.player, cam = this.cameras.main;
+        if (cam._follow !== p || this.viewOverride != null) return;
+        if (this.route === 'duct') return this.camDrift(CAMERA.drift);      // (its own look down: world.js `updateDuct`)
+        if (this.mode === 'scripted') return;
+        const exact = ['stairs', 'ladder', 'trunk', 'lift'].includes(this.mode) || (['play', 'push'].includes(this.mode) && this.grounded);
+        this.camDrift(exact ? 0 : CAMERA.drift);
+        // (On stairs inside the camera is on a deck's floor, not on her: `updateDeckShift`.)
+        cam.followOffset.y = (exact ? CAMERA.level : HALF) + p.y - (this.deckShift?.cam ?? p.y);
+    }
+
+    // The camera given to her, or back to her after a scene of its own: on her at once, at its level.
+    followHer() {
+        this.cameras.main.startFollow(this.player, true, 0.15, 0.15, 0, CAMERA.level);
+        this.camDrift(0);
+    }
+
+    // (Its dead zone's height; not by `setDeadzone`, which puts the camera straight on her.)
+    camDrift(px) {
+        const cam = this.cameras.main;
+        if (cam.deadzone.height === px) return;
+        cam.deadzone.height = px;
+        Phaser.Geom.Rectangle.CenterOn(cam.deadzone, cam.midPoint.x, cam.midPoint.y);
     }
 
     updateCutaway(dt) {
@@ -4230,10 +4255,7 @@ export class ShipScene extends Phaser.Scene {
         // her mode still that of the stairs or the trunk she was taken from.)
         if (target != null && this.viewOverride == null) {
             if (dt > 0) this.updateDeckShift(dt);
-        } else if (this.deckShift) {
-            this.deckShift = null;
-            if (this.viewOverride == null) this.cameras.main.followOffset.y = HALF;
-        }
+        } else this.deckShift = null;
         const shift = this.deckShift;
         if (target === null || target === undefined) {
             this.viewDeck = null;
@@ -4743,6 +4765,8 @@ export class ShipScene extends Phaser.Scene {
 
     // --- Stairs ----------------------------------------------------------------------------
 
+    // (A key held from the climb goes on up or down an open flight; a closed one only stops her at its deck. Her shrug at it is
+    // for the key pressed there: the user, 2026-12-17.)
     tryStairs(input) {
         const p = this.player;
         const reach = PLAYER.stairsBoardReach;
@@ -4763,6 +4787,7 @@ export class ShipScene extends Phaser.Scene {
                 // (With Bumbot in her arms, not up the forward stairs from deck 8, the gala portraits on them: `upShut`.)
                 if (this.holding && f.name === this.world.data.finale?.home?.upShut) return true;
                 const res = this.progress.flightPasses(f, true);
+                if (!res.ok && this.climbHeld) return false;
                 if (!res.ok && f.lockSpec?.kind === 'block') this.world.story.onBlocked(f.lockSpec.id);
                 return res.ok ? this.enterStairs(f, 0) : this.showLock(res);
             }
@@ -4770,6 +4795,7 @@ export class ShipScene extends Phaser.Scene {
                 // (With Bumbot in her arms, not down the forward stairs from deck 7, off the way home: `downShut`.)
                 if (this.holding && f.name === this.world.data.finale?.home?.downShut) return true;
                 const res = this.progress.flightPasses(f, false);
+                if (!res.ok && this.climbHeld) return false;
                 return res.ok ? this.enterStairs(f, 1) : this.showLock(res);
             }
         }
@@ -5932,8 +5958,7 @@ export class ShipScene extends Phaser.Scene {
         p.setVisible(false);
         const spr = this.add.sprite(corners[0].x, corners[0].y, 'gags').setDepth(p.depth).setFlipX(flip);
         const cam = this.cameras.main;
-        cam.startFollow(p, true, 0.15, 0.15);
-        cam.setFollowOffset(0, HALF);
+        this.followHer();
         // (Phaser mirrors a frame in place, its origin still counted from the left of what is drawn: the
         // corner's column is counted from the right.)
         const origin = ([cx, cy]) => [(flip ? gm.cell - 1 - cx : cx) / gm.cell, cy / gm.cell];

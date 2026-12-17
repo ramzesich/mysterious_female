@@ -363,8 +363,7 @@ class Browser:
         mx, my = (r[0] + r[2] / 2) * s, (r[1] + r[3] / 2) * s
         out = OUT / f"{name}-z.png"
         img.crop((int(mx - w / 2 * k), int(my - h / 2 * k), int(mx + w / 2 * k), int(my + h / 2 * k)))            .resize((w * zoom, h * zoom), Image.NEAREST).save(out)
-        self.eval("(() => { const s = window.__ship, c = s.cameras.main; s.viewOverride = null;"
-                  " c.startFollow(s.player, true, 0.15, 0.15); c.setFollowOffset(0, s.player.height / 2); })()")
+        self.eval("(() => { const s = window.__ship; s.viewOverride = null; s.followHer(); })()")
         return out
 
     def close(self):
@@ -637,7 +636,7 @@ def scenario_intro(b):
     ok &= check(0 < mid[0] < 1 and abs((1 - mid[0]) - mid[1]) < 0.25, "the dark round deck 3 comes on as its side opens", mid)
     b.shot("intro-ship")
     corridor = at("corridor")
-    ok &= check(abs(corridor["z"] - 2) < 0.01 and abs(corridor["x"] - SPAWN_X) < 2 and abs(corridor["y"] - (D3 - 29.5)) < 1
+    ok &= check(abs(corridor["z"] - 2) < 0.01 and abs(corridor["x"] - SPAWN_X) < 2 and abs(corridor["y"] - (D3 - 41.5)) < 1
                 and b.eval(f"{S}.shellAlpha['3']") == 0 and b.eval(f"{S}.deckDim.shown") == 1,
                 "the camera zooms in on deck 3 and stops at the game's scale, on her cabin's door, the ship dim round the deck",
                 (corridor, b.eval(f"{S}.shellAlpha['3']"), b.eval(f"{S}.deckDim.shown")))
@@ -670,7 +669,7 @@ def scenario_intro(b):
     b.shot("intro-badge")
     at("turn", 0.9)
     ok &= check(b.eval(f"{S}.player.frame.name === {S}.herFrames.stand && {S}.player.flipX"), "and turns to go, to the left")
-    ok &= check(b.eval(f"{S}.cameras.cameras.length") == 4 and abs(b.eval(f"{S}.cameras.main.midPoint.y") - (D3 - 29.5)) < 1,
+    ok &= check(b.eval(f"{S}.cameras.cameras.length") == 4 and abs(b.eval(f"{S}.cameras.main.midPoint.y") - (D3 - 41.5)) < 1,
                 "the camera has not moved since it stopped: no close-up")
     b.eval(f"{I}.seek('turn', 0.5, false)")
     b.wait_for(f"!{I}", timeout=6)
@@ -987,13 +986,22 @@ def scenario_stairs(b):
     wait(3.0)
     s = b.state()
     ok = check(s["mode"] == "play" and s["y"] == D5, "holding up climbs to deck 5", s)
-    locked = blocked(b)
+    # (The key held from the climb only stops her at the closed deck: her shrug is for a press there; the user, 2026-12-17.)
+    ok &= check(not b.eval("window.__ship.lastBlocked") and not b.eval("window.__ship.shrugAt"), "the flight up is closed: still held, no shrug", b.eval("window.__ship.lastBlocked"))
+    b.key("up", False)
+    wait(0.1)
+    b.key("up", True)
+    wait(0.4)
+    last = js(b, "window.__ship.lastBlocked")
     said = b.eval("window.__ship.alert.visible && window.__ship.alert.text")
-    shrug = b.eval("(() => { const s = window.__ship; return s.time.now - (s.shrugAt ?? -1e9) < 3000; })()")
     b.shot("stairs-locked")
     b.key("up", False)
-    ok &= check(bool(locked) and "SEARCH" in locked, "and stops there: the flight up is roped off", locked)
-    ok &= check(shrug and not said, "nothing over her: she turns to us and shrugs, the sign lit", (shrug, said))
+    # (No rope and no sign: the security officer on the steps, looking up them; the user, 2026-12-17.)
+    ok &= check(last and last["shrug"] and not last["text"] and not said and b.state()["y"] == D5, "pressed again: she shrugs, nothing over her", (last, said))
+    off = js(b, "(p => [p.on, p.sprite.x, p.sprite.y, p.dir, p.sprite.anims.currentAnim.key, p.sprite.depth])(window.__ship.world.people.byId.amb_search_5)")
+    x0, y0 = flight_feet("stairs-forward-5-6")[0]
+    ok &= check(off[:5] == [True, x0 - 22, y0 - 18, -1, "people-rival-upstairs"] and not js(b, "window.__ship.progress.blockDrawings.filter(d => d.id === 'search').length"),
+                "the security officer stands on its second step, looking up, no rope", off)
     b.hold("down", 3.0)
     s = b.state()
     ok &= check(s["mode"] == "play" and s["y"] == D4, "holding down carries her back to deck 4", s)
@@ -2654,7 +2662,7 @@ def scenario_golden(b):
                save_list(b, "regions"))
     # Region 1: the guest stairs up are roped off; the crew trunk wants the Deck card.
     s = climb(b, "stairs-forward-5-6", 0.6)
-    ok &= check(s["y"] == D5 and "SEARCH" in blocked(b), "the forward stairs 5-6 are roped off for the search", blocked(b))
+    ok &= check(s["y"] == D5 and person(b, "amb_search_5")["on"], "the forward stairs 5-6 are shut, the security officer on them", s)
     go(b, 4, 125)
     # (A lock's message is not shown again within 0.9 s, `lockedUntil`: the stairs' was just shown.)
     b.wait_for("window.__ship.time.now >= (window.__ship.lockedUntil || 0)", 2)
@@ -2922,7 +2930,7 @@ def scenario_region1(b):
     b.teleport(person(b, "haz_waiter")["x"] + 50, D5)
     b.hold("left", 0.9)
     ok &= check(carrying(b) == "lunch", "and she passes him with the tray")
-    # The glimpse at the forward stairs; the rival shakes his head at his rope. From aft not through the lobby's door:
+    # The glimpse at the forward stairs, past the rival on them. From aft not through the lobby's door:
     # once she is through it (the user's A, 2026-12-11).
     go(b, 5, 84)
     hold_until(b, "left", lambda s: s["x"] <= 4432, timeout=3)
@@ -2932,8 +2940,8 @@ def scenario_region1(b):
     hold_until(b, "left", lambda s: "glimpse1" in flags(b) or s["x"] < 4380, timeout=3)
     ok &= check("glimpse1" in flags(b), "a glimpse: his tail up the forward stairs, once she is through the door", flags(b))
     s = climb(b, "stairs-forward-5-6", 0.5)
-    ok &= check(s["y"] == D5 and person(b, "riv_rope")["state"] == "acting", "the security officer shakes his head at his rope",
-                person(b, "riv_rope"))
+    ok &= check(s["y"] == D5 and person(b, "amb_search_5")["state"] == "idle" and b.eval("window.__ship.lastBlocked?.text") == "",
+                "no way past the security officer on them, the tray in her hands: he does not stir", person(b, "amb_search_5"))
     # Down the stairs with the tray, and to the officer.
     (x0, y0), _ = flight_feet("stairs-forward-4-5")
     _, (x1, y1) = flight_feet("stairs-forward-4-5")
@@ -3109,6 +3117,11 @@ def scenario_region1__excursion(b):
     return ok
 
 
+def cam_level(b):
+    """How high the camera's middle is over her feet, px: 41.5 whenever she is on the ground (`CAMERA`, `keepLevel`)."""
+    return round(b.eval("(s => s.player.y - s.cameras.main.scrollY - s.cameras.main.height / 2)(window.__ship)"), 1)
+
+
 def scenario_deckshift(b):
     """From deck to deck on the stairs and in the lifts by the dim alone (the user, 2026-12-17, "without switching to the
     outside"; `updateDeckShift`): in every frame one deck is lit and the ship's side is nowhere brighter than at rest; on the
@@ -3149,6 +3162,21 @@ def scenario_deckshift(b):
         ok &= check(all(len(v[4]) <= 1 for v in f) and f[0][4] == [19 - goal] and f[-1][4] == [goal] and not f[-1][5], "one deck lit at a time", [f[0][4], f[-1][4], f[-1][5]])
         ok &= check(f[-1][6] == rest[6], "and the camera over her as before", (f[-1][6], rest[6]))
         wait(0.4)
+    # (The camera's level over the floor, one everywhere; the user, 2026-12-17: it came to rest 12 px low after every way up and
+    # 12 px high after every way down.)
+    b.teleport(foot, floor_y(9))
+    wait(0.6)
+    levels = [cam_level(b)]
+    b.tap("space")
+    wait(1.3)
+    levels.append(cam_level(b))
+    for way, goal in (("up", 10), ("down", 9)):
+        b.key(way, True)
+        film(lambda v: v[3] == "play" and abs(v[2] - floor_y(goal)) < 2, 4)
+        b.key(way, False)
+        wait(1.2)
+        levels.append(cam_level(b))
+    ok &= check(set(levels) == {41.5}, "the camera at one level over the floor: set down, after a jump, up and down again", levels)
     # Let go as the light goes over, turned back; the outside view from the stairs.
     b.teleport(foot, floor_y(9))
     wait(0.6)
@@ -3241,7 +3269,7 @@ def scenario_halls(b):
     pics = js(b, f"{L}.filter(o => /^flight-/.test(o.texture?.key || '')).map(o => [o.texture.key, o.x, o.y, o.depth])")
     D = js(b, f"(D => [D.stairs, D.playerBehind, D.balustrade])({S}.DEPTH)")
     right = [n for n, x0, y0, x1, y1 in fl for part, z in (("back", D[0]), ("front", D[2]))
-             if [f"flight-{'up' if x1 > x0 else 'down'}-{part}", min(x0, x1) - 48, y0 - 172, z] not in pics]
+             if [f"flight-{'up' if x1 > x0 else 'down'}-{part}{'-top' if part == 'front' and n.endswith('-12') else ''}", min(x0, x1) - 48, y0 - 172, z] not in pics]
     ok &= check(len(fl) == 24 and len(pics) == 48 and not right and D[0] < D[1] < D[2], "every flight's steps behind her and its rail before her, on its own line", right[:3])
     # Her foot's line against the steps as drawn: their first px under it, at points along each of the two pictures.
     js(b, "(() => { window.__steps = {}; for (const w of ['up', 'down']) { const c = document.createElement('canvas'), i = window.__ship.textures.get(`flight-${w}-back`).getSourceImage();"
@@ -3249,6 +3277,13 @@ def scenario_halls(b):
     gaps = js(b, "['up', 'down'].map(w => { const { data: d, width: W, height: H } = window.__steps[w], out = []; for (let x = 60; x < 212; x += 4) { const k = (x - 48) / 176, line = 172 - 144 * (w === 'up' ? k : 1 - k);"
                  " let y = 0; while (y < H && d[(y * W + x) * 4 + 3] < 255) y++; out.push(Math.round(y - line)); } return [Math.min(...out), Math.max(...out)]; })")
     ok &= check(all(-11 <= lo and hi <= 5 for lo, hi in gaps), "the steps under the line she climbs, within a step", gaps)
+    # (The user, 2026-12-17: the steps "garbled", no two alike, and the rail of the flight below across the next one's first steps.)
+    from PIL import Image
+    art = {w: {k: Image.open(ROOT / f"assets/ship/halls/flight-{w}-{k}.png").convert("RGBA") for k in ("back", "front", "front-top")} for w in ("up", "down")}
+    one = lambda w, i: art[w]["back"].crop((x := 48 + 11 * i - 7 if w == "up" else 224 - 11 * i - 6, 172 - 9 * i, x + 14, 176 - 9 * i)).tobytes()
+    ok &= check(all(len({one(w, i) for i in range(1, 16)}) == 1 for w in art), "its fifteen steps all the same picture")
+    over = {k: sum(art[w][k].crop((0, 0, 240, 28)).getchannel("A").getbbox() is not None for w in art) for k in ("front", "front-top")}
+    ok &= check(over == {"front": 0, "front-top": 2}, "no rail up over the floor but on deck 12, the last", over)
     lift = js(b, f"(x => {L}.filter(o => Math.abs((o.getBounds?.().centerX ?? 0) - x) < 24 && Math.abs(o.y - {floor_y(9)}) < 100 && (/^lift-/.test(o.texture?.key || '') || o.text === '9')).map(o => [o.text || o.texture.key, o.depth]))({exact_x(102) + 288})")
     z = dict(lift)
     ok &= check(z.get("9", 0) > z.get("lift-frame", 99) > z.get("lift-leaf-l", 99) == z.get("lift-leaf-r", 0), "the lift's number over its frame, its doors behind it", lift)
@@ -9827,6 +9862,8 @@ def scenario_region7(b):
     seen = go(["up"])
     s = b.state()
     ok &= check(seen["started"] and s["mode"] == "play" and s["y"] == D10 and abs(s["x"] - part["x"]) < 14, "↑ and Space: up the partition's fin to the balcony above", s)
+    wait(0.4)
+    ok &= check(cam_level(b) == 41.5, "the camera at its level over it", cam_level(b))
     ok &= check(seen["low"] and seen["front"] and seen["split"],
                 "her picture's layers: behind the glass under the rail's top, in front of everything on the fin, cut at the rail between", seen | dict(cam=None))
     b.shot("region7-up")
@@ -13114,6 +13151,8 @@ def scenario_finale(b):
     ok &= check(b.eval("window.__ship.dusk") > 0.9, "the sky has turned", b.eval("window.__ship.dusk"))
     ok &= check(abs(b.eval("window.__ship.cameras.main.midPoint.y") - D7) < 80, "the camera is down at the tip of the bow")
     ok &= check(wait_flag(b, "sunset", 20), "and comes back to her", flags(b))
+    wait(0.1)
+    ok &= check(cam_level(b) == 41.5, "at once at its level over the floor", cam_level(b))
     ok &= check(b.state()["mode"] == "play" and b.eval(f"{S}.tipCat.visible") and abs(b.eval(f"{S}.tipCat.x") - Mo["catX"]) < 3,
                 "Bumbot sits at the tip", b.eval(f"[{S}.tipCat.x, {S}.tipCat.visible]"))
     ok &= check(b.eval(f"{S}.crossers.birds.every(g => g.sprite.visible)"), "two gulls cross the air under the balcony")

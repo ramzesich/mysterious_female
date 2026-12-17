@@ -282,7 +282,7 @@ FLIGHT_LOCKS = {
 # The blocks (population §2.6): what stands there, its sign, and what lifts it for good: ("region", n)
 # once region n opens, or ("flag", name) once that has happened.
 BLOCKS = {
-    "search": ("The security officer's rope", "SEARCH IN PROGRESS", ("region", 2)),
+    "search": ("The security officer, on the stairs", "", ("region", 2)),     # (no sign, no rope: `amb_search_5`; the user, 2026-12-17)
     "florist": ("The florist's buckets of flowers for the wedding", "DELIVERY", ("region", 5)),
     "auction": ("The Art Gallery's auction crates", "ART AUCTION", ("region", 4)),
     "scenery": ("The theatre's scenery flats", "SCENERY MOVE", ("region", 4)),

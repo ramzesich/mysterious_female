@@ -4,7 +4,7 @@
 // towel stack, the sprinkler, the door that flies open, the "Do Not Disturb" door. Pictures:
 // assets/sprites/things (tools/build_things.py).
 
-import { PLAYER, CRY, GAGS, VIEW, POPCORN, BALLOONS, PAINTING, MOP, HANDOVER } from '../config.js';
+import { PLAYER, CAMERA, CRY, GAGS, VIEW, POPCORN, BALLOONS, PAINTING, MOP, HANDOVER } from '../config.js';
 import { sfx } from '../sfx.js';
 
 const M = 48;
@@ -2676,11 +2676,10 @@ export class Lookout {
             this.k = goal > this.k ? Math.min(1, this.k + dt / LOOK.out) : Math.max(0, this.k - dt / LOOK.back);
             const f = 1 - Math.pow(0.85, dt * 60);
             this.from.x += (her.x - this.from.x) * f;
-            this.from.y += (her.y - this.from.y) * f;
+            this.from.y += (p.y - CAMERA.level - this.from.y) * f;
             if (this.k === 0) {
                 if (d.frame) this.unzoom();
-                cam.startFollow(p, true, 0.15, 0.15);
-                cam.setFollowOffset(0, PLAYER.height / 2);
+                s.followHer();
             } else {
                 const e = ease(this.k);
                 // (Zoomed: the zoom goes by its ratio, so the shrinking is even; the middle by the screen's share of the

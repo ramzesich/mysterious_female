@@ -16,11 +16,10 @@
 //     choice of three ways), and its six gulls go up one by one as he reaches them;
 //   - back to her: she shrugs, and is hers.
 // After that the cord gives a toot.
-import { PLAYER, HORN, HORN_FISTS, HORN_REST, OLDLADY } from '../config.js';
+import { CAMERA, HORN, HORN_FISTS, HORN_REST, OLDLADY } from '../config.js';
 import { sfx } from '../sfx.js';
 import { rumble } from '../rumble.js';
 
-const HALF = PLAYER.height / 2;
 const CLIP_COLS = 9;            // assets/ship/horn/clips.png: a clip to a row, cells of 96 x 112 (tools/build_horn.py)
 
 export const horn = {
@@ -223,11 +222,8 @@ export const horn = {
             // --- The camera: to the sun deck, on to the bow, back to her.
             pan('sun', H.sunAt, H.panSun, place(sunX));
             pan('bow', bowAt, H.panBow, place(bowX));
-            pan('back', backAt, H.panBack, { x: p.x, y: p.y - HALF });
-            once('follow', backAt + H.panBack, () => {
-                cam.startFollow(p, true, 0.15, 0.15);
-                cam.setFollowOffset(0, HALF);
-            });
+            pan('back', backAt, H.panBack, { x: p.x, y: p.y - CAMERA.level });
+            once('follow', backAt + H.panBack, () => s.followHer());
 
             // --- Bumbot through the sun deck: past the officer, over the sunbed; then through the bow's shot.
             const r = own.runner;

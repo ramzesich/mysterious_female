@@ -32,13 +32,12 @@
 // Nothing far off drifts in these views (in play the islands and clouds drift aft, the ship being
 // under way; this camera stands still): only the gulls fly and the water glitters.
 
-import { VIEW, PLAYER, IDLE, TITLE_BANDS } from './config.js';
+import { VIEW, CAMERA, IDLE, TITLE_BANDS } from './config.js';
 import { sfx } from './sfx.js';
 import { t, nextLanguage } from './lang.js';
 import { writeSave } from './save.js';
 import { pixelText } from './pixeltext.js';
 
-const HALF = PLAYER.height / 2;
 // The parts, in order, and the seconds each takes: a new game's, and a game's under way.
 export const PARTS = {
     // (The sea is held only a moment before the camera goes right: the user, on seeing it wait.)
@@ -280,7 +279,7 @@ export class Intro {
         let z = this.fit;
         let cx = this.sunX + step(smoother(this.p('right')) * PAN);
         let cy = this.sunY + step(smoother(this.p('down')) * (SUN_UP - HORIZON));
-        const to = this.full ? this.door() : { x: p.x, y: p.y - HALF };
+        const to = this.full ? this.door() : { x: p.x, y: p.y - CAMERA.level };
         // (Her few steps out: the camera goes with her, easing, and is on her as she stops.)
         if (this.full) to.x -= WALK.px * smooth(clamp01(this.p('walk') * (WALK.secs + WALK.stop) / WALK.secs));
         const dive = this.p(this.full ? 'dive' : 'near');
@@ -348,7 +347,7 @@ export class Intro {
     // The door marked CREW: where the camera stops, at the game's own framing of her standing there.
     door() {
         const d = this.s.world.rooms.crewcabin.def.doors[0];
-        return { x: d.outX, y: d.outY - HALF };
+        return { x: d.outX, y: d.outY - CAMERA.level };
     }
 
     // Her coming out: the door opens (`step` 0 to 1); she walks out of it to the left, the door
@@ -428,9 +427,7 @@ export class Intro {
         s.horizonOnScreen = undefined;
         cam.setZoom(VIEW.zoom);
         cam.setBounds(0, -560, s.map.widthInPixels, s.map.heightInPixels + 560);
-        cam.startFollow(p, true, 0.15, 0.15);
-        cam.setFollowOffset(0, HALF);
-        cam.centerOn(p.x, p.y - HALF);
+        s.followHer();
         if (through) s.updateCutaway(0);
         s.mode = 'play';
         s.grounded = true;
