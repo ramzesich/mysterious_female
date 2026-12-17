@@ -1163,7 +1163,7 @@ def build_objects():
     # (7a: deck 11, forward of the wet patch: walk aft onto it, the chair comes at her head on.)
     add(point("wet7a", "place", exact_x(148.5), floor_y(11)))
     # (The soft serve machine, deck 11's Great Outdoors: a cone to carry forward to the pool's gulls.)
-    add(point("icecream", "place", exact_x(215.4), floor_y(11)))
+    add(point("icecream", "place", exact_x(215.4), floor_y(11), [prop("passed", "cp_garden")]))
     add(point("walkway", "place", x_of(131), floor_y(7), [prop("route", "promenade")]))
     # Inside the reading nook behind the Library's bookcase (deck 6; its room's x0 9512, by its armchair): with
     # `&did=books_all,nook` it is open (the user, 2026-11-22).

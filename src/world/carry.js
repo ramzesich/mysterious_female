@@ -12,6 +12,9 @@ import { rumble } from '../rumble.js';
 import { t } from '../lang.js';
 import { VIEW } from '../config.js';
 
+// Tossing an ice cream down by E (`ditch`): how near whoever wants it, and a shut door, E is not that, px.
+const DITCH = { who: 110, door: 60 };
+
 // What a tray can hold: how it is drawn (a piece of the ship's atlas on the tray, or drawn here),
 // whether it runs out (`ms`: a melting cone, a cooling cup), whether it is too heavy to hop with.
 export const LOADS = {
@@ -207,12 +210,12 @@ export class Carry {
         this.clearFallen();
         const away = p.x >= fromX ? 1 : -1;
         const flying = this.items, kind = this.kind;
-        rumble('spill');
+        if (!opts.toss) rumble('spill');
         // (The steel canister rings; pillows land soft; anything else is crockery, or lands like it.)
         if (this.kind === 'canister') sfx.clang();
         else if (this.kind === 'pills') sfx.rattle();
         else if (LOADS[kind].soft) sfx.flump();
-        else if (['cake', 'cone', 'stub'].includes(this.kind)) sfx.splat();
+        else if (['cake', 'cone', 'stub'].includes(this.kind)) s.time.delayedCall(opts.toss ? 460 : 0, () => sfx.splat());
         else sfx.crash();
         this.items = [];
         this.kind = null;
@@ -238,7 +241,7 @@ export class Carry {
                         s.tweens.add({ targets: img, alpha: 0, delay: 700, duration: 300, onComplete: () => img.destroy() });
                     } }) });
         });
-        s.smash(p.x + away * 20, p.y - 8, false);      // (its own sound is above)
+        if (!opts.toss) s.smash(p.x + away * 20, p.y - 8, false);      // (its own sound is above)
         // A start, no more: she is knocked back a step. (`still`: a hit that plays its own gag as well, the trays.)
         if (!opts.still) {
             p.body.velocity.x = away * 120;
@@ -246,6 +249,19 @@ export class Carry {
             this.world.say(t('say.oops'), 700);
         }
         this.world.refresh();
+    }
+
+    // E with an ice cream and nothing there to use it on: she tosses it down in front of her (the user, 2026-12-17: "We can also ditch the ice cream cone at any
+    // time by pressing E"), a proper one or a stub, so that she can fill another. Not a step short of whoever wants it, nor of a shut door across the deck: E
+    // pressed a little early there would cost her the cone. True if E was an ice cream's.
+    ditch() {
+        if (this.kind !== 'cone' && this.kind !== 'stub') return false;
+        const s = this.scene, p = s.player, P = this.world.progress, near = (x, y, d) => Math.abs(p.x - x) < d && Math.abs(p.y - y) < 12;
+        const kid = this.world.people.byId.npc_kid, him = this.world.people.byId.npc_husband;
+        if (kid?.on && !P.has('kid_fed') && near(kid.x, kid.y, DITCH.who) || him?.on && near(him.x, him.y, DITCH.who)) return true;
+        if (s.route === 'inside' && s.bulkheads.some(b => !b.open && near(b.x, b.floor, DITCH.door))) return true;
+        this.spill(p.x - (p.flipX ? -1 : 1), true, null, { still: true, toss: true });
+        return true;
     }
 
     // A load she sees the world through (`view`: the vase's flowers): a picture the screen's size round its edges, on the

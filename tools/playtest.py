@@ -9160,18 +9160,14 @@ def scenario_region6(b):
         b.hold("right", 0.2)
         hops += 1
     ok &= check(b.state()["x"] > q["x1"] and b.state()["mode"] == "play", "hopped one by one, she is past it", (hops, b.state()))
-    # The cold room: the canister is not hers to take yet.
+    # The cold room: the ice cream mix stands there from the start (the user, 2026-12-17).
     door = js(b, f"{W}.rooms.coldroom.door")
     cold = js(b, f"{W}.rooms.coldroom.def.x0")
     b.teleport(door, D11)
     b.tap("e")
     wait(1.0)
     ok &= check(route(b) == "coldroom", "the cold room, with the Housekeeping card", route(b))
-    b.teleport(cold + 150, D11, "coldroom")
-    wait(0.3)
-    b.tap("e")
-    wait(0.3)
-    ok &= check(carrying(b) is None, "the canister stays on its shelf until the machine wants it")
+    ok &= check(js(b, f"{W}.shown({thing('item_canister')})"), "the ice cream mix on its shelf, from the start")
     b.shot("region6-coldroom")
     b.teleport(door, D11, "coldroom")
     b.tap("e")
@@ -9196,6 +9192,41 @@ def scenario_region6(b):
         wait(0.35)
         return js(b, f"{W}.story.lastSwirl")
 
+    # Empty from the start (the user, 2026-12-17): E at it, and the mix's can in its bubble; no cone yet.
+    swirl(1.5)
+    ok &= check(carrying(b) is None and b.state()["mode"] == "play" and js(b, f"{W}.story.mWish.visible") and js(b, f"{W}.story.mWish.opts.icon") == "canister",
+                "the machine is empty before the first cone: its bubble the mix's can")
+    b.shot("region6-empty")
+    b.teleport(L["husbandX"] - 40, D11)
+    wait(0.5)
+    ok &= check(js(b, f"{who('npc_husband')}.bubbleItems[0].visible") and js(b, f"{who('npc_husband')}.bubbleItems[1].texture.key") == "pict-softserve",
+                "her husband's bubble: an ice cream, from the start")
+    b.teleport(L["husbandX"] - 30, D11)
+    wait(0.3)
+    b.tap("e")
+    wait(0.3)
+    ok &= check("wave" in (js(b, f"{who('npc_husband')}.sprite.anims.currentAnim?.key") or ""), "E at him: he waves")
+    b.shot("region6-husband")
+    b.teleport(door, D11)
+    b.tap("e")
+    wait(1.0)
+    b.teleport(cold + 150, D11, "coldroom")
+    wait(0.3)
+    b.tap("e")
+    wait(0.3)
+    ok &= check(carrying(b) == "canister", "the ice cream mix's canister, from the cold room's shelf", carrying(b))
+    y0 = b.state()["y"]
+    b.hold("space", 0.3)
+    ok &= check(b.state()["y"] == y0, "too heavy to hop with")
+    b.teleport(door, D11, "coldroom")
+    b.tap("e")
+    wait(1.0)
+    b.teleport(L["machineX"] - 14, D11)
+    wait(0.3)
+    b.tap("e")
+    wait(1.0)
+    b.shot("region6-pour")
+    ok &= check(wait_flag(b, "refilled", 6) and carrying(b) is None, "poured into the machine: it has mix for good", flags(b))
     c0 = b.eval("(c => [c.whirr ?? 0, c.whirrDown ?? 0])(window.__sfx.counts)")
     ok &= check(swirl(0.9) == "stub" and carrying(b) == "stub", "E let go early: a stub", carrying(b))
     c1 = b.eval("(c => [c.whirr ?? 0, c.whirrDown ?? 0])(window.__sfx.counts)")
@@ -9243,38 +9274,12 @@ def scenario_region6(b):
     ok &= check(js(b, f"{W}.foodGulls.gull_pool.off()"), "from now on he keeps the gulls off the pool deck")
     wait(3.0)
     ok &= check(b.state()["mode"] == "play", "and never squirts her again", b.state())
-    # The machine has run empty; his bubble: the canister; the cold room; no hopping with it.
-    ok &= check(swirl(1.5) != "stub" and carrying(b) is None and b.state()["mode"] == "play", "the machine has run empty")
-    b.teleport(L["husbandX"] - 40, D11)
-    wait(0.5)
-    ok &= check(js(b, f"{who('npc_husband')}.bubbleItems[0].visible") and js(b, f"{who('npc_husband')}.bubbleItems[1].texture.key") == "pict-canister",
-                "her husband's bubble: the canister")
-    b.shot("region6-husband")
-    b.teleport(door, D11)
-    b.tap("e")
-    wait(1.0)
-    b.teleport(cold + 150, D11, "coldroom")
-    wait(0.3)
-    b.tap("e")
-    wait(0.3)
-    ok &= check(carrying(b) == "canister", "the ice cream mix's canister, from the cold room's shelf", carrying(b))
-    y0 = b.state()["y"]
-    b.hold("space", 0.3)
-    ok &= check(b.state()["y"] == y0, "too heavy to hop with")
-    b.teleport(door, D11, "coldroom")
-    b.tap("e")
-    wait(1.0)
-    b.teleport(L["machineX"] - 14, D11)
-    wait(0.3)
-    b.tap("e")
-    wait(1.0)
-    b.shot("region6-pour")
-    ok &= check(wait_flag(b, "refilled", 6) and carrying(b) is None, "poured into the machine: it has mix for good", flags(b))
+    # (It never runs empty again.)
     # A proper cone, and the table with him.
     ok &= check(swirl(1.75) == "cone" and carrying(b) == "cone", "a cone again")
     b.teleport(L["husbandX"] - 30, D11)
     wait(0.4)
-    ok &= check(js(b, f"{who('npc_husband')}.bubbleItems[1].texture.key") == "pict-softserve", "his bubble now: a soft serve")
+    ok &= check(js(b, f"{who('npc_husband')}.bubbleItems[1].texture.key") == "pict-softserve", "his bubble still an ice cream: not fed yet")
     b.tap("e")
     wait(3.0)
     b.shot("region6-table")
@@ -9282,6 +9287,9 @@ def scenario_region6(b):
     ok &= check(js(b, f"{S}.save.books['1']") == "held", "he gives her the first book, Atomic Habits")
     ok &= check(js(b, f"{thing('pic_cucina')}.items[0].visible"), "their photo is on La Cucina's wall now")
     b.shot("region6-picture")
+    wait_js(b, f"{S}.mode === 'play'", 10)
+    wait(0.3)
+    ok &= check(not js(b, f"{who('npc_husband')}.bubbleItems[0].visible"), "his first ice cream eaten, his bubble is gone")
     # Every perfect cone while he is at his table: they sit down together again; his book only the first time.
     wait_js(b, f"{S}.mode === 'play'", 10)
     ok &= check(swirl(1.75) == "cone" and carrying(b) == "cone", "another cone: hers to carry while he is at his table", carrying(b))
@@ -9314,6 +9322,53 @@ def scenario_region6(b):
     return ok
 
 
+def scenario_region6__toss(b):
+    """E with an ice cream and nothing there to use it on (the user, 2026-12-17): she tosses it down and can fill another; a stub at the machine too; not a step short of a shut
+    door, of the kid or of her husband, who get it at the next E; a door's E still the door's; any other load stays in her hands."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    ok = True
+    b.open("?reset&play&at=icecream&regions=8&did=bb5,refilled", start=None)
+    wait(1.0)
+    L = js(b, f"(L => ({{ x: L.machineX, y: L.y, him: {W}.people.byId.npc_husband.x }}))({W}.story.L)")
+    take = lambda kind: b.eval(f"{W}.carryBox.take('{kind}'); 1")
+    for kind in ("cone", "stub"):
+        b.teleport(L["x"] - 8, L["y"])
+        take(kind)
+        wait(0.3)
+        b.tap("e")
+        wait(0.2)
+        ok &= check(carrying(b) is None and b.state()["mode"] == "play" and not b.eval(f"{S}.lastMishap?.id"), f"E at the machine with a {kind}: down on the floor, no more")
+    b.key("e", True)
+    ok &= check(wait_js(b, f"!!({W}.story.swirl && {W}.story.swirl.ready)", 2), "and the next E fills another")
+    b.key("e", False)
+    wait(0.6)
+    b.eval(f"{W}.carryBox.drop(); 1")
+    door = b.eval(f"{S}.bulkheads.filter(k => k.floor === {L['y']} && !k.open && k.x > 7000 && k.x < {L['x']}).map(k => k.x).sort((p, q) => q - p)[0]")
+    b.teleport(door + 45, L["y"])
+    take("cone")
+    wait(0.3)
+    b.tap("e")
+    wait(0.2)
+    ok &= check(carrying(b) == "cone", "E a step short of a shut door: still hers")
+    b.teleport(door + 14, L["y"])
+    wait(0.3)
+    b.tap("e")
+    wait(0.3)
+    ok &= check(carrying(b) == "cone" and b.eval(f"{S}.bulkheads.some(k => k.x === {door} && k.open)"), "at the door: it opens, the cone still hers")
+    b.teleport(L["him"] - 80, L["y"])
+    wait(0.3)
+    b.tap("e")
+    wait(0.2)
+    ok &= check(carrying(b) == "cone", "a step short of her husband: still hers")
+    b.eval(f"{W}.carryBox.take('coffee'); 1")
+    b.teleport(door + 200, L["y"])
+    wait(0.3)
+    b.tap("e")
+    wait(0.2)
+    return ok & check(carrying(b) == "coffee", "a coffee stays in her hands", carrying(b))
+
+
 def scenario_region6__meters(b):
     """The Great Outdoors' two bars, the ice cream's and the coffee's (the user, 2026-12-07): grey, green, red, 28/6/6 px. Let
     go in the red, or the bar full to the top: the cone falls, or she is burnt; in the red with E still held, nothing yet. She
@@ -9321,7 +9376,7 @@ def scenario_region6__meters(b):
     S = "window.__ship"
     W = f"{S}.world"
     ok = True
-    b.open("?reset&play&at=icecream&regions=8")
+    b.open("?reset&play&at=icecream&regions=8&did=refilled")
     wait(1.0)
     x = js(b, f"{W}.story.L.machineX")
     crouch = js(b, f"{S}.cache.json.get('her-meta').anims['carry-crouch']")

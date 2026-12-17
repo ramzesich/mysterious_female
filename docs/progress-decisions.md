@@ -10060,3 +10060,10 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   panel bare, the gym's glass door opening over it now. The sea painting main had moved out of that door's way was the old hall's, gone with it.
 - **Tests:** `boot lang deck3 halls deckshift stairs lift trunk atrium balcony ladder region1 region6 region8 region9 mishaps highlight throw eaters golden checkpoints dash rooms keeps finale loads deliveries pause` and their cases (100 scenarios, 4 min 45 s) and `sound` pass;
   `check_overlaps` its two old lines; `check_sits` all within bounds; the rest not run.
+
+## 2026-12-17: the ice cream's order and the machine's refill (the Implementation session, `fill-ship`)
+
+- **What (findings 5 and 6 of the user's play of deck 11, by their own rules):** the machine is empty until the mix is poured in, once, before the first cone; then a cone for anyone, in any order. Her husband's bubble is an ice cream until his
+  first. The empty machine shows the mix's can. E tosses an ice cream down where there is nothing else for E. The refill made again: the can goes down into the machine.
+- **Changed with it:** the can on its shelf from the start; the machine's drawn light, its puff and its green burst gone.
+- **Tests (only what it touches, the user's word the same day):** `region6`, `region6.toss` (new), `region6.meters`, `boot` pass; the rest not run.
