@@ -3349,6 +3349,7 @@ export class ShipScene extends Phaser.Scene {
         if (!trunk && onFloor && input.activatePressed && this.world.carryBox.ditch()) return;
         if (hands && inside && onFloor && (input.up || input.down) && this.tryTrunk(input)) return;
         // Held, not just pressed, so holding ↓ carries her on down the next flight at a landing.
+        if (!input.up && !input.down) this.climbHeld = false;
         if (inside && onFloor && (input.up || input.down || input.left || input.right) && this.tryStairs(input)) return;
         if (hands && inside && (input.up || input.down) && this.tryLadder(input)) return;
         if (hands && (input.up || input.down) && this.world.tryLadder(input, onFloor)) return;
@@ -3825,6 +3826,7 @@ export class ShipScene extends Phaser.Scene {
         const p = this.player;
         this.mode = 'play';
         this.downLatch = true;          // (a ↓ held from the climb does not crawl her: verbs.js `updateCrawl`)
+        this.climbHeld = true;          // (nor does ↑ or ↓, still held, try a closed flight: `tryStairs`)
         p.setCrop();
         p.setDepth(DEPTH.player);
         this.pose('stand');
@@ -4744,6 +4746,8 @@ export class ShipScene extends Phaser.Scene {
 
     // --- Stairs ----------------------------------------------------------------------------
 
+    // (A key held from the climb goes on up or down an open flight; a closed one only stops her at its deck. Her shrug at it is
+    // for the key pressed there: the user, 2026-12-17.)
     tryStairs(input) {
         const p = this.player;
         const reach = PLAYER.stairsBoardReach;
@@ -4764,6 +4768,7 @@ export class ShipScene extends Phaser.Scene {
                 // (With Bumbot in her arms, not up the forward stairs from deck 8, the gala portraits on them: `upShut`.)
                 if (this.holding && f.name === this.world.data.finale?.home?.upShut) return true;
                 const res = this.progress.flightPasses(f, true);
+                if (!res.ok && this.climbHeld) return false;
                 if (!res.ok && f.lockSpec?.kind === 'block') this.world.story.onBlocked(f.lockSpec.id);
                 return res.ok ? this.enterStairs(f, 0) : this.showLock(res);
             }
@@ -4771,6 +4776,7 @@ export class ShipScene extends Phaser.Scene {
                 // (With Bumbot in her arms, not down the forward stairs from deck 7, off the way home: `downShut`.)
                 if (this.holding && f.name === this.world.data.finale?.home?.downShut) return true;
                 const res = this.progress.flightPasses(f, false);
+                if (!res.ok && this.climbHeld) return false;
                 return res.ok ? this.enterStairs(f, 1) : this.showLock(res);
             }
         }
