@@ -2240,25 +2240,8 @@ def build_objects():
     at12(69.75, "rose-glass", height("side-table-bg") - ON_SIDE_TABLE)
     # (The restrooms' door is the room's, `restroom` in tools/population.py: the user, 2026-11-24.)
     add(point("sign-restrooms", "sign", exact_x(72.6), floor_y(12) - 84, [prop("text", "Restrooms"), prop("style", "plaque")]))
-    # Champs Bar over the atrium's dome: the bar and its stools, sports on the TVs, the trophies,
-    # high tables by the windows.
-    decor("champs-doorway", "doorway", exact_x(82), exact_x(82), deck=12, text="Champs Bar")
-    # (The fridge by the planner and the cabinet aft of it, 2026-11-26: she stood in front of the cabinet, the user.)
-    at12(84.0, "beer-fridge")
-    at12(85.1, "trophy-cabinet")
-    for a, b in ((86.2, 90.4), (95.6, 101.0)):
-        add(area(f"champs-windows-{a}", "decor", exact_x(a), floor_y(12) - 104, exact_x(b) - exact_x(a), 56,
-                 [prop("kind", "bridgewindows")]))
-    around(12, 88.3, "bar-table-bg", "champs-stool-bg", on_top="beer-pint-bg")
-    # (The aft high table gave way to a sofa, his handheld on it (§4 2.1, 15; the user, 2026-11-21), a px into the
-    # floor; its fan moved to the bar's aft end on his own stool, so the bar's stool there is gone.)
-    at12(98.3, "sofa-champs", -1)
-    # (The bar bigger, its right end where the old one's was, 4955 px; its own tap and glasses on it. Its forward stool
-    # and the fan standing there gave way to a seated fan of the people's: the user, 2026-11-21.)
-    put(12, 0, "champs-bar-long-bg", x=4901)
-    at12(91.9, "sports-tv", 70)
-    at12(93.9, "sports-tv", 70)
-    decor("downlights-12-champs", "downlights", x_of(82), x_of(102), deck=12)
+    # Champs Bar over the atrium's dome, redecorated after the real bar (the user, 2026-12-17): its whole back, its counter, its
+    # sofa and its screen are one picture over the live sea (tools/build_champs.py, src/world/roompicture.js).
     # The sun deck, round the walk over the pools: loungers and a palm.
     # (The user's lounger, 2026-11-21: longer, no armrests, a long backrest; both 2 px down, the second 4 px
     # aft, as the user placed them. His folded t-shirt, thing 13, lies on the first.)

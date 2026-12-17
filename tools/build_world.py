@@ -623,10 +623,11 @@ def build_world():
                          door=door, flag=flag, route="inside", **({"dishes": dishes[0]} if dishes else {}), **opts))
     # Bliss's room (src/world/bliss.js; the user, 2026-12-15): its left edge, its floor, the crew door its rays cross.
     ents.append(dict(kind="bliss", id="bliss", x=B.exact_x(110), y=B.floor_y(6), route="inside", door=B.exact_x(BLISS_DOOR_M)))
-    # The rooms whose back is one still picture (src/world/roompicture.js): the Excursion Hall's, the Four Seasons' and the Seven Seas' (the user, 2026-12-15).
+    # The rooms whose back is one still picture (src/world/roompicture.js): the Excursion Hall's, the Four Seasons' and the Seven Seas' (the user, 2026-12-15), Champs Bar's (2026-12-17).
     ents.append(dict(kind="roompicture", id="excursion", x=B.exact_x(110), y=B.floor_y(5), route="inside"))
     ents.append(dict(kind="roompicture", id="seasons", x=B.exact_x(168), y=B.floor_y(5), route="inside"))
     ents.append(dict(kind="roompicture", id="sevenseas", x=B.exact_x(202), y=B.floor_y(5), route="inside"))
+    ents.append(dict(kind="roompicture", id="champs", x=B.exact_x(82), y=B.floor_y(12), route="inside"))
     # The stair and lift halls (src/world/halls.js, tools/build_halls.py; the user, 2026-12-17): which of each one's five panels
     # stay bare of a picture (the directory board's on decks 8 to 10; the first where a door swings into the hall over it, and
     # where the spa's sign hangs).

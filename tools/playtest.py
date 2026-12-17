@@ -10778,30 +10778,48 @@ def scenario_region8__tshirt(b):
     return ok
 
 
+def scenario_region8__champs(b):
+    """Champs Bar redecorated after the real bar (the user, 2026-12-17, 12N): its back one picture over the live sea, its two
+    windows open and nothing else of it; the old pieces and the yellow plate gone; the fans at the counter's two ends and
+    before the screen, clear of each other; the whole room walked from end to end."""
+    S = "window.__ship"
+    b.open("?reset&play&at=champs", start=None)
+    wait(0.5)
+    x0 = exact_x(82)
+    ok = check(js(b, f"(k => k && [k.x, k.y, k.width, k.height])({S}.worldLayer.list.find(o => o.texture?.key === 'champs-room'))") == [x0, D12 - 128, 960, 128], "the room is one picture")
+    glass = js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('champs-room').getSourceImage(); c.width = i.width; c.height = i.height;"
+                  " const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data, P = window.__ship.cache.json.get('champs').panes, n = P.map(() => 0); let out = 0;"
+                  " for (let y = 0; y < i.height; y++) for (let x = 0; x < i.width; x++) if (!d[(y * i.width + x) * 4 + 3]) {"
+                  " const k = P.findIndex(([a, t, w, h]) => x >= a && x < a + w && y >= t && y < t + h); k < 0 ? out++ : n[k]++; } return [n, out, P]; })()")
+    ok &= check(len(glass[0]) == 2 and all(0.85 * w * h < n < w * h for n, (_, _, w, h) in zip(glass[0], glass[2])) and glass[1] == 0, "its two windows are open to the sea between their mullions, and nothing else of it", glass[:2])
+    left = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && o.visible && o.x > {x0} && o.x < {x0 + 960} && o.y > {D12 - 126} && o.y < {D12 + 6} && o.frame.name !== 'rope-barrier').map(o => o.frame.name)")
+    plate = js(b, f"{S}.worldLayer.list.filter(o => (o.text || o.signText || '').startsWith('Champs')).length")
+    ok &= check(not left and plate == 0, "the old pieces and the plate by the door gone", (left, plate))
+    fans = js(b, f"['amb_champs_d', 'amb_champs_c', 'amb_champs_b'].map(id => {{ const p = {S}.world.people.byId[id]; return [Math.round(p.sprite.x) - {x0}, p.sprite.flipX]; }})")
+    ok &= check(fans == [[336, False], [556, True], [614, False]], "a fan at each end of the counter, facing it, the third before the screen", fans)
+    b.shot("region8-champs")
+    b.teleport(exact_x(101), D12)
+    s = hold_until(b, "left", lambda s: s["x"] < exact_x(84.4), 14)
+    ok &= check(s["x"] < exact_x(84.4) and s["mode"] == "play", "and she walks it from end to end", s["x"] - x0)
+    return ok
+
+
 def scenario_region8__handheld(b):
     """His handheld (§4 2.1, thing 15; deck 12, Champs): not on the sofa before the table scene; after it, on the left
-    seat cushion of the sofa in the aft high table's place (the user's), and E takes it, a thing of his. Champs as the
-    user set it, 2026-11-21: the bigger bar with its right end where the old one's was, the sofa under the aft windows,
-    the two seated fans at the bar's two ends."""
+    seat cushion of the sofa under the aft windows (the user's), and E takes it, a thing of his. (The sofa navy and part of the
+    room's picture since 2026-12-17.)"""
     S = "window.__ship"
     item = f"{S}.world.things.find(t => t.id === 'keep_handheld')"
-    pieces = ("JSON.stringify((() => { const out = {}; const walk = l => { for (const o of l) { if (o.list) walk(o.list);"
-              " const f = o.frame?.name; if (typeof f === 'string' && /^(champs-bar-long|sofa-champs)-/.test(f) && o.visible) {"
-              " const r = o.getBounds(); out[f] = [Math.round(r.x), Math.round(r.right), Math.round(r.bottom)]; } } };"
-              f" walk({S}.children.list); return out; }})())")
     b.open("?reset&play&at=deck12")
     wait(0.4)
     ok = check(not b.eval(f"!!({item}?.pick?.visible)"), "before the table scene: no handheld on the sofa")
-    got = json.loads(b.eval(pieces))
-    ok &= check(got.get("champs-bar-long-w20", [0, 0])[1] == 4956 and got.get("sofa-champs-w20", [0])[0] == 5156,
-                "the bigger bar's right end where the old one's was; the sofa under the aft windows", got)
-    fans = json.loads(b.eval(f"JSON.stringify(['amb_champs_c', 'amb_champs_d'].map(id => {{ const p = {S}.world.people.byId[id]; return p ? [Math.round(p.sprite.x), p.sprite.flipX] : null; }}))"))
-    ok &= check(fans == [[4972, True], [4832, False]] and not b.eval(f"!!{S}.world.people.byId.amb_champs_a"),
-                "the seated fans at the bar's two ends, facing it; the fan in stripes gone", fans)
     b.open("?reset&play&at=deck12&did=table")
     wait(0.4)
     pick = b.eval(f"[{item}.pick.visible, {item}.pick.x, {item}.pick.y]")
     ok &= check(pick == [True, exact_x(97.9167), D12 - 18], "after it: on the sofa's left seat cushion", pick)
+    seat = js(b, "(() => { const c = document.createElement('canvas'), i = window.__ship.textures.get('champs-room').getSourceImage(); c.width = i.width; c.height = i.height;"
+                 " const g = c.getContext('2d'); g.drawImage(i, 0, 0); return Array.from(g.getImageData(" + f"{exact_x(97.9167) - exact_x(82)}, 112, 1, 1).data); }})()")
+    ok &= check(seat[2] > seat[0] + 15, "the navy sofa under it", seat)
     b.close_up("handheld-sofa", exact_x(98.3), D12 - 24, 120, 60, 5)
     b.teleport(exact_x(97.9167), D12)
     wait(0.3)

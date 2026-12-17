@@ -741,7 +741,8 @@ PEOPLE = {
     # Sports Bar once they are off the stairs.
     # (The fan in stripes standing at the bar's forward stool gave way to a seated fan at the bar's forward end, facing it:
     # the user, 2026-11-21, when the bar grew.)
-    "amb_champs_d": dict(at=(12, 90.6667), who="champs_d", face=1, layer="back", dy=-2),
+    # (1.7 m forward at the longer counter's forward end: 2026-12-17.)
+    "amb_champs_d": dict(at=(12, 89.0), who="champs_d", face=1, layer="back", dy=-2),
     # (The two fans 15 px forward and 2 px down, the seated one at the bar's aft end facing it, off the high table that
     # gave way to the sofa: the user, 2026-11-21.)
     "amb_champs_b": dict(at=(12, 94.7917), who="champs_b", pose="back", layer="back", dy=-2),

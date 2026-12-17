@@ -1,5 +1,5 @@
-// A room whose whole back is one still picture (deck 5's Excursion Hall, Four Seasons and Seven Seas, the user, 2026-12-15;
-// tools/build_excursion.py, tools/build_seasons.py, tools/build_sevenseas.py): the
+// A room whose whole back is one still picture (deck 5's Excursion Hall, Four Seasons and Seven Seas, the user, 2026-12-15,
+// and deck 12's Champs Bar, 2026-12-17; tools/build_excursion.py, build_seasons.py, build_sevenseas.py, build_champs.py): the
 // texture `<id>-room`, its layout the json `<id>`: just over the live sea and sky (the ship scene's `windowView`), which show
 // through its empty panes. What stands in the room is the map's, in front of it. (Bliss and the Spinnaker, which have lights
 // and people of their own, are src/world/bliss.js and src/world/spinnaker.js.)
