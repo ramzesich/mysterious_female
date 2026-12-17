@@ -54,7 +54,7 @@ while she carries a tray spills the tray instead (never a scare) unless the tabl
 | `item_card_deck` | Deck card, blue | Deck 4, 66, the gangway officer | Given for his lunch | §6.1.5 |
 | `item_card_ent` | Entertainment card, red | Deck 6, 246, the stage manager | Given for his pills: the bottle (`item_pills`) or the strip (`item_strip`) | §6.1.5 |
 | `item_card_hk` | Housekeeping card, green | Deck 9, 170.9, the steward | Given for his round | §6.1.5 |
-| `item_card_off` | Officer's card, gold | Deck 12, 136, on the sun deck | Dropped by the rival at the horn; a glint; E | Every reader |
+| `item_card_off` | Officer's card, gold | Deck 12, 132.05, on the sun deck | Dropped by the rival at the horn; a glint; E | Every reader |
 | `item_dash` | The lunge (with the cry, which is hers from the start; the save's verb is still `dash`) | Deck 5, 247, the fruit bowl | The scream at near-catch 1 | §3.2 |
 | (`item_push`) | Pushing carts | (Nothing to get or learn: the steward's trolley and the linen room's cart are hers to push from the start; the user, 2026-12-13) | E at the cart's end, then walk | |
 | `item_crawl` | Crawling | Deck 9, the family's cabins: the children's fort (2026-12-13; at the linen room's near-catch before) | ↓ at either side of it, then on | The shaft, laundry lines, the pillow fort |
@@ -1021,8 +1021,8 @@ the 11-12 flight (the carpenter, "WALL REPAIR").
 | 111.25 | `keep_tshirt` | His navy t-shirt (13), folded on the first of two loungers (`sunlounger-long`, 111.0 and 112.8, the user's: longer, no armrests) | `pickup` after the table scene (`flag:table`); E; its close-up | |
 | 119-140 | the walk | A floor like any other: ↓ dropped her into the pool below until 2026-12-17 (the user: "It serves no purpose") | | |
 | 126.8-130.2 | `npc_oldlady` | **Made again, the user, 2026-12-14** (`src/world/oldlady.js`): the old lady lying on the ship's standard lounger with her book; her parasol past its foot, her bags at either end | An invisible wall round the lounger, to the sky, until `flag:horn`; glares within 4 m; bubble (a mojito) within 3.4 m; E with the mojito, from either side: she drinks it, `book_8` from her hand, asleep (`flag:lady`), the wall as before; a thrown tangerine bounces off her; in the horn's scene up and away forward, barefoot: `item_parasol` at 129.45, her bags stay, `book_8` lying on the lounger if not given | Her own sheet (`tools/build_oldlady.py`) |
-| 138 | `riv_sundeck` | The rival searching under the loungers | `glimpse(region 8)` until the horn's scene; as Bumbot shoots under him he is off his knees into the air, `item_card_off` out of his pocket to 134; then after him, over the sunbed | |
-| 140 | `amb_sunbathers` | Two on loungers | | |
+| 132.8 | `riv_sundeck` | The rival searching under the loungers | `glimpse(region 8)` until the horn's scene; as Bumbot shoots under him he is off his knees into the air, `item_card_off` out of his pocket to 132.05 (he stood at 134.75 until 2026-12-17: the user); then after him, over the sunbed | |
+| 136.15 | `amb_sun_12a` | A sunbather on the ship's standard lounger, made again at full size (12Z, the user, 2026-12-17), washed 20% | None, in the background: she walks past him | |
 
 **Sports 146-164.** 148-160 the court's cage; `haz_balls` at 150 and 158: `timed(4, 2, 2 m out)`
 alternating, a basketball bounces out, twice, and rolls back: "Bonked" (**since 2026-11-19**, the user: each hoop

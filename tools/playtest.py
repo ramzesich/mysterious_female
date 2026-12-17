@@ -11056,6 +11056,7 @@ def scenario_region8(b):
     ok &= check(wait_flag(b, "horn", 16), "the horn has sounded; she is hers again", flags(b)[-3:])
     ok &= check(not person(b, "npc_oldlady")["on"] and not person(b, "riv_sundeck")["on"], "the old lady and the security officer are gone",
                 (person(b, "npc_oldlady"), person(b, "riv_sundeck")))
+    wait(0.1)       # (the carpenter's picture goes on his next frame after the flag; the poll can land on the flag's own, 2026-12-17)
     ok &= check(landings()[1] == "lift-midship:true" and b.eval("window.__ship.progress.blockLifted('panel')") and not b.eval(f"{mover('blk_carpenter')}.state().on"),
                 "and the midship flight and its lift go up to deck 12: the carpenter has finished", landings())
     gone = b.eval(f"{W}.things.filter(t => t.id.startsWith('gull_bow')).every(t => !{W}.shown(t))")
@@ -11377,7 +11378,7 @@ def scenario_region8__horn(b):
     ok &= check(b.state()["mode"] == "scripted", "E at the cord: the scene", b.state())
     her = b.state()["x"]
     L = js(b, f"{W}.data.topdeck.lady")
-    sun, places = (L["x"] + L["rivalX"]) / 2, []
+    sun, places = L["viewX"], []
     pool = js(b, f"{W}.story.flocks.find(f => f.def.id === 'gull_bow_a').birds.map(q => q.x)")
     bow = (min(pool) + max(pool)) / 2        # (the kids' pool: the user, 2026-11-27, of the windscreen's rail)
     while now() < t0 + 16 and not (b.state()["mode"] == "play" and "horn" in flags(b)):

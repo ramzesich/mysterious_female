@@ -78,7 +78,7 @@ toot.
 
 ### What hangs on the scene
 
-- **The flag `horn`** (set at the scene's end): the Officer's card on the sun deck (`CARD_SPOTS["off"]`, 134 m);
+- **The flag `horn`** (set at the scene's end): the Officer's card on the sun deck (`CARD_SPOTS["off"]`, 134 m; 132.05 since 2026-12-17);
   `item_parasol` and `book_8` at the sunbed; `npc_oldlady`, her block `blk_oldlady`, `prop_lady_parasol` and
   `riv_sundeck` gone; the bow's two flocks gone; `npc_engineer_cord` gives way to `npc_engineer_read` (book 9);
   Bumbot off the horn (`hornCat`); the sun deck's gusts rock the cake after it (plan-the-rest §7f, 7); near-catch 6

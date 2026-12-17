@@ -753,7 +753,9 @@ PEOPLE = {
     # over her head at the lounger's head end, and what is asked of her.)
     "npc_oldlady": dict(at=(12, 128.5), who="oldlady", face=1, idle="read", until="flag:horn", dy=-6, bubble_dx=-26,
                         bubble=("cocktail", "!flag:lady", None, 3.4)),
-    "riv_sundeck": dict(at=(12, 134.75), who="rival", face=1, idle="peek", until="flag:horn"),
+    # (From 134.75 m: the user, 2026-12-17, "Move the rival to the left as well", "even more to the left": midway between the old lady's duffel and the
+    # sunbather's lounger. `LADY`'s `rival` and `card`, and `CARD_SPOTS` in tools/ship_layout.py, go with him.)
+    "riv_sundeck": dict(at=(12, 132.8), who="rival", face=1, idle="peek", until="flag:horn"),
     "amb_shuffle_a": dict(at=(12, 156.05), who="shuffle_a", face=1, layer="back"),
     # (54, 2026-12-17: they play, src/world/shuffle.js; she with a cue of her own, 1.1 m further aft, the lane as much longer.)
     "amb_shuffle_b": dict(at=(12, 160.35), who="shuffle_b", face=-1, layer="back"),
@@ -928,9 +930,10 @@ PROPS = {
     # The console table at the end of deck 9's officers' corridor, between its end wall and the captain's door (book 14 on
     # it): generated, the user's choice of four (2026-11-21, a half-moon one), 1 px down (the user's placing).
     "prop_console_9": (9, 27 + 30 / 48, "thing:console-table", -1, {}),
-    # Region 8. Two more sunbathers on the sun deck's loungers (the security officer looks under
-    # them); the old lady's parasol leaning on her sunbed while she is there (hers to take after).
-    "amb_sun_12a": (12, 136.7, "thing:sunbather-3", 0, dict(back=True)),
+    # Region 8. A sunbather on one of the sun deck's loungers, made again at full size on the ship's standard one (12Z, the user, 2026-12-17: "he
+    # looks small", "a little bit further to the left. He stays in the background": 20% washed, from 136.7 m, 2 px down as the deck's two empty
+    # loungers; assets/source/things/tries/sunbather-12/); the old lady's parasol leaning on her sunbed while she is there (hers to take after).
+    "amb_sun_12a": (12, 136.15, "thing:sunbather-12", -2, dict(back=True)),
     # (A second, smaller one at 138.8 m until 2026-12-14: the user, "Remove the small sunbather, she looks off".)
     "prop_lady_parasol": (12, 129.12 + 16 / 48, "thing:parasol-closed", 0, dict(until="flag:horn")),
     # Region 9. The cake's table in Cagney's; the guests in two of the Spinnaker's armchairs (each
@@ -2087,7 +2090,7 @@ ROUNDS = {"haz_steward_rounds": (8, [167.6, 171.6, 175.6], "steward_rounds")}   
 # The old lady's lounger across the sun deck's walk (`npc_oldlady`, src/world/oldlady.js): deck, its middle (m), and the invisible wall
 # round it until the horn (the user, 2026-12-14: "We cannot jump over, dash through, or pass in any other way"): half its width and its
 # height, px. What it shuts and the ways round it, checked: docs/part-11-round-3-log.md, "1b, the cocktail".
-LADY = dict(deck=12, m=128.5, half=48, tall=400, rival=134.75, card=134.0)
+LADY = dict(deck=12, m=128.5, half=48, tall=400, rival=132.8, card=132.05, view=131.625)     # (`view`: the middle of the horn's shot of the sun deck, as it was with the rival at 134.75)
 # Basketballs out of the sports court (`haz_balls`): id: (deck, the hoop (m), the way the ball
 # bounces: 1 aft, how far (m), every s, offset s). It comes off the rim (the tell), bounces twice
 # along the walk and rolls back: "Bonked".

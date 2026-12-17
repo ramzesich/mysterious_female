@@ -122,7 +122,7 @@ export const horn = {
 
         // --- Where everyone is.
         const seat = { x: cat.x, y: cat.y }, landX = Math.min(x0, this.cordAt.x) - H.cat.land;
-        const floor = L.y, sunX = (L.x + L.rivalX) / 2, half = cam.worldView.width / 2;
+        const floor = L.y, sunX = L.viewX, half = cam.worldView.width / 2;
         const flocks = ['gull_bow_a', 'gull_bow_b'].map(id => this.flocks.find(f => f.def.id === id));
         const perch = flocks[0]?.birds.map(b => b.x) ?? [3246, 3597];
         const bowX = (Math.min(...perch) + Math.max(...perch)) / 2;

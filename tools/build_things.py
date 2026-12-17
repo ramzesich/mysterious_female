@@ -30,8 +30,7 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
          "sunbather-1": 33, "sunbather-2": 20,
          # Region 7's balconies with someone on them: a man asleep on a lounger, a couple at breakfast.
          "balc-sunbather": 32, "balc-breakfast": 46,
-         # Region 8, deck 12's sun deck: two more, on loungers of their own.
-         "sunbather-3": 27, "sunbather-4": 22,
+         "sunbather-4": 22,
          # Region 9: the wedding cake, carried at her hands: its top about level with her head.
          # (Made again after the balance bar's own, the user's 12O, 2026-12-17: `wedding-cake/`.)
          "wedding-cake": 30,
@@ -197,6 +196,7 @@ OWN_COLOURS |= {"towel-basket", "returned-books", "library-stool", "binoculars-s
 OWN_COLOURS |= {"shop-rack", "shop-rack-clothes"}
 OWN_COLOURS |= {"desk-bell", "desk-bell-down", "eye-chart", "med-scale", "pills-strip"}     # (the Medical Center's desk bell, up and struck, its eye chart, tools/draw_eye_chart.py, its scale, its strip of tablets, 2026-12-07)
 OWN_COLOURS |= {"wedding-cake"}
+OWN_COLOURS |= {"sunbather-12"}     # (deck 12's sunbather, at his game size and washed already: tries/sunbather-12/finish.py, 2026-12-17)
 OWN_COLOURS |= {"desk-mic"}     # (Guest Services' paging microphone, the user, 2026-12-14: assets/source/guest-services/mic/)
 OWN_COLOURS |= {"housekeeping-cart", "towel-stack-swan"}     # (the steward on his rounds made again, his cart NZ and its towel stack OG, the user, 2026-12-11: assets/source/people/rounds-raw/)
 OWN_COLOURS |= {"linen-cart"} | {f"towelart-{n}" for n in ("elephant", "bear", "swan", "turtle", "dragon", "anteater", "alligator")}     # (deck 10's linen cart and the towel animals she folds at it, 10T and 10V, 2026-12-13: tries/towel-animals/)

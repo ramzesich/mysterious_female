@@ -4001,6 +4001,23 @@ her feet away, sat (1)**; the cake falls the way she does. `region8.shuffle` mad
 
 **54 approved in play (the user, 2026-12-17: "Approved").** Next: 69, the birdwatcher.
 
+### Before 69: the sunbather made again, the rival further left (approved 2026-12-17)
+
+**The user:** "let's start with regenerating the sunbather, because he looks small. And place the new one a little bit further to the left. He stays in the background"; "Move the rival to the
+left as well"; "even more to the left".
+
+- **The sunbather (12Z, `amb_sun_12a`):** the same kind of man on the ship's standard lounger, his head and body to her proportions: an edit of the old lady's approved reading still on the lounger
+  (her proportions held), not of the old picture enlarged (thinner, three-quarter: `not-used.png`). 10 generations, two tries. The lounger under him the game's own (`sunlounger-long-w20`); he and his
+  towel washed 20%. From 136.7 to 136.15 m, 2 px down as the deck's two empty loungers. `assets/source/things/tries/sunbather-12/` (`finish.py`; the old one `before.png`).
+- **The rival (`riv_sundeck`)** from 134.75 to 132.8 m, midway between the old lady's duffel and the lounger; the Officer's card with him, 134 to 132.05. The horn's shot of the sun deck kept where it was
+  (`LADY`'s `view`); its clock follows his place (about 0.1 s shorter). Recorded: `docs/part-11-round-3/deck12/horn-again.gif`.
+- `?at=sundeck` from 133 (on top of him) to 138.2 m.
+- **Tests:** `boot`, `region8` and its cases, `region9.glass`, `sound` pass, the rest not run; `check_overlaps` its two old lines. `region8`'s carpenter check looked on the flag's own frame, his
+  picture goes on the next: the test waits 0.1 s.
+
+**69, settled so far:** he follows the pool's real gull overhead, his binoculars up, not looking where he goes (the user: "Follow the real gull"); at the rail his back to us, out of her way; with the cake he carries on as
+usual. To ask: who he is and his look, the dash, a tangerine. Next free name **12AA**.
+
 ## Deck 10 (the Refinement session)
 
 **Begun 2026-12-12**, by the decks-in-turn rule above (the user: "Let's start working on deck 10. Collect everything that

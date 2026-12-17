@@ -10170,3 +10170,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   funnel, the bow, the balconies and the ship from outside, set beside the finished places. The user's order, to start once deck 12 is closed: the funnel; Le Bistro and Los Lobos; the
   sun deck; the Internet Café; the Art Gallery; Tradewinds; optional, the bow and the cabin corridors. In `docs/plan-the-rest.md` §7k, with the pictures in `docs/overhaul-round-3/`.
   Nothing in the game changed; no tests needed.
+
+## 2026-12-17: deck 12's sunbather made again, the rival on the sun deck further left
+
+- The user: the sunbather "looks small"; regenerated at full size on the ship's standard lounger (12Z), 136.15 m, in the background. The security officer on his knees there from 134.75 to 132.8 m, the Officer's
+  card with him to 132.05 m; the horn's scene keeps its shot. Details: `docs/part-11-round-3-log.md`, "Before 69". `boot`, `region8`, `region9.glass`, `sound` pass; the rest not run.
