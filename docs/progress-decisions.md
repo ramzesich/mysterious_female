@@ -10138,3 +10138,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   standing in nobody's way; a crate by a wall lets its tangerines out into the room whichever way she faces. The dash is as it was.
 - **Tests:** `region6.crates` (new), `boot region1 region6 loads region4.crawlstop throw` with their cases, `sound` pass; `region1.fill`'s check of the wine as a
   solid brought up to date. `check_overlaps` its two old lines; `check_sound` fails on the Spinnaker's four songs alone, as before. The rest not run. Approved in play.
+
+## 2026-12-17: the closing press, the wall's own side, the dash's price and the crates to main (the Refinement session, on the user's word)
+
+- **What:** `refine` to main, which had gained nothing since the last merge: no conflicts, the maps as their sources build them.
+- **Tests:** `boot lang deck3 gamepad pause sides promenade stairs lift trunk atrium balcony ladder pool deckshift halls overboard region1` to `region9 finale
+  mishaps highlight throw eaters golden checkpoints deliveries loads keeps` with their cases, 154 scenarios: all pass. `sound` alone, after the crates: passes.
