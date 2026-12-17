@@ -3256,6 +3256,8 @@ export class ShipScene extends Phaser.Scene {
         const p = this.player;
         // (Down on the two ladies' towel on deck 11 she is the towel's until it throws her: src/world/towelwar.js.)
         if (this.world.towelWar?.carries(dt, time)) return;
+        // (On the lid of a crate she has come down on, the moment before it bursts: `World.stompOn`.)
+        if (this.world.stomping(time)) return;
         const body = p.body;
         let onFloor = body.blocked.down || body.touching.down;
         // The sun cover's top is a curved floor she lands on from above and walks along, its height

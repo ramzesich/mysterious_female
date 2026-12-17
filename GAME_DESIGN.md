@@ -142,6 +142,10 @@ screen, the whole-ship view or a thing seen close counts for that alone, until i
 **She uses a thing, or sets it off, only on her own side of the wall** (Decided, the user, 2026-12-17): nothing inside answers E, or her standing still, from
 the promenade, the boat walkway, a balcony or another room, and nothing pulses there.
 
+**Crates break under her feet too** (Decided, the user, 2026-12-17): come down on, by a jump or a fall, a crate gives way as her dash breaks it: the lid holds her a moment, her
+knees bent, then she sinks through, its boards down under her, its sides tipping over ("explode under her feet" was turned down). One crate a jump: of a stack the next one
+holds her until she jumps on it again; the dash takes the stack whole. The galley's, deck 11's two (a tangerine in each), and deck 5's two of wine, empty, their dolly left.
+
 **A pause screen** (Decided, the user, 2026-12-10): Esc, or the controller's Menu; load from the last checkpoint, restart, the language; and, only once the ending is over, what she has found (until then no counts and no second line: the user, 2026-12-13; `docs/plan-pause.md`, `src/pause.js`). No map, at least for now.
 
 ### 3.2 Special move — "Кісюнічка!!!": the cry, and the lunge
@@ -1262,7 +1266,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **The book:** her husband's (above).
 - **Secrets:** **the hot tub** (E: she sits in it, steam rising, a relax idle; 15); the giant chess set (E: she moves a
   pawn; 14). (The table with him gives La Cucina's picture, §6.1.11.) Tangerines: the Garden Café's fruit counter (2),
-  Topsiders' bar (1), the Great Outdoors' service station behind stacked crates (breakable, 2: the galley's crates, broken the same way).
+  Topsiders' bar (1), the Great Outdoors' service station behind stacked crates (breakable, one in each of the two: the galley's crates, broken the same way).
 
 **Region 7: Outside (optional).**
 
@@ -1591,7 +1595,7 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 | 16 | The casino's jackpot | Deck 7 | It pays out (three tangerines) |
 | 17 | Los Lobos' piñata | Deck 12 | It breaks (the dash or a lob: two tangerines) |
 | 18 | The odd book | Deck 6, the Library | It opens the reading nook (only then) |
-| 19 | The galley's crate | Deck 5, inside the galley | It breaks into splinters (the dash: two tangerines, hers after a moment) |
+| 19 | The galley's crate | Deck 5, inside the galley | It breaks into splinters (the dash), or gives way under her (come down on): two tangerines, hers after a moment |
 | 21 | The cat photo | Deck 6, the Photo Gallery, 158.8 m | She has looked at it (standing under it a second, or ↑ there): Bumbot in it yawns and strolls out of the picture; empty until her next respawn |
 | 22 | The engraving | Deck 7, the lighting catwalk | E opens its close-up |
 | 24 | Cabin 8206's shower | Deck 8 | Her shower is over |

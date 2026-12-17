@@ -10124,3 +10124,17 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - The plate after the Seven Seas' scene said only "D to dash", while every dash takes a tangerine and with none D does nothing but blink the count. Now two lines,
   the user's words: "D to dash" / "Costs a tangerine", «D — ривок» / «Коштує одну мандаринку»; the same with B on the controller (`hint.dash.cost`).
 - **Tests:** `region1.pass` (checks both lines), `lang`, `boot` pass; the rest not run. Approved in play.
+
+## 2026-12-17: crates give way under her (the Refinement session)
+
+- **The user:** "A jump/fall on top of a tangerine crate must break it like a dash does"; then "We also have non-tangerine crates at some place. Let's make them
+  breakable too. But they're empty": deck 5's two of wine (deck 4's water is bottles in plastic; deck 7's auction crates keep the stairs shut: both left).
+- **Three takes.** (1) The dash's break as she fell through: "There's no feedback, she just goes through the crates as if nothing happened", "One crate at a time
+  please". (2) A stop on the lid, a burst to both sides, a shake of the screen, she thrown back up: "It looks like the crates explode under her feet". (3) Approved:
+  it gives way: a tenth of a second on the lid, knees bent (her `call` clip's frame 1), then she sinks through it at 105 px/s, the boards pushed down under her, the
+  sides tipping over outward to lie flat, the tangerine rolling out; a sound of its own (`giveWay`). On a stack she is let down onto the lower crate, which holds her
+  until she has jumped again.
+- **Built:** each crate of a stack its own breakable (deck 11's tangerines one in each, two as before); the wine's one picture cut by its rows, the dolly left
+  standing in nobody's way; a crate by a wall lets its tangerines out into the room whichever way she faces. The dash is as it was.
+- **Tests:** `region6.crates` (new), `boot region1 region6 loads region4.crawlstop throw` with their cases, `sound` pass; `region1.fill`'s check of the wine as a
+  solid brought up to date. `check_overlaps` its two old lines; `check_sound` fails on the Spinnaker's four songs alone, as before. The rest not run. Approved in play.

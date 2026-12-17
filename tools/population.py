@@ -236,7 +236,8 @@ TANGERINES = {
     # (Off the bare side table inside the buffet queue (plan-the-rest §7d, 4): in the green fruit bowl on the café's table at
     # 187.2 m, past the queue and the cold room's door; the user, 2026-11-25. Its place in the bowl: `SEATS`.)
     "tan_11_fruit": (11, 166.8, 2, 0, None),
-    "tan_11_crates": (11, 232.38, 2, 0, "broken:haz_crates_11"),     # (where the crates stand: 232.8 until 2026-12-06)
+    "tan_11_crates": (11, 232.38, 1, 0, "broken:haz_crates_11"),     # (where the crates stand: 232.8 until 2026-12-06)
+    "tan_11_crates_top": (11, 232.95, 1, 0, "broken:haz_crates_11_top"),     # (one in each crate since 2026-12-17; hops out aft or forward)
     # On the hot tub's canopy: dropped onto from deck 12 above, ↓ through its walk (no climb up its posts, 2026-12-03).
     "tan_11_canopy": (11, 132.5, 1, 90, None),
     "tan_10_tray": (10, 129.8, 1, 0, "flag:trays_10m"),
@@ -952,7 +953,7 @@ SOLIDS = {
     # a dolly, between the palm and La Cucina's door (the plan's 146.6 m is the palm). Pictures of their own size,
     # the dolly as tall as the service cart: a load lands on it.
     "haz_bag_5": (5, 84.6, "thing:cabin-bag"),
-    "haz_wine_5": (5, 148.2, "thing:wine-crates"),
+    # (Deck 5's wine is two crates she breaks since 2026-12-17: `haz_wine_5` in BREAKABLES.)
     # (Part 11's third round, the stretches still empty, 38, 40, 41; the user, 2026-11-29: "all". Things that cannot
     # hit a load, on the lunch's ways: clean table linen on a dolly in deck 5's aft lobby, come up by the lift; crates
     # of bottled water for the cabins on deck 4; bags waiting for the porter by deck 4's forward lift.)
@@ -980,7 +981,14 @@ BREAKABLES = {
     # at 217.9 m they stood between the soft serve machine and his table, and a cone cannot go over or through them).
     # (The galley's crate twice since 2026-12-06, the user: "the same crates with all the same mechanics", moved forward
     # "by one crate width", 20 px, from 232.8 m; the upper one on the lower one's posts, 1 px aft.)
-    "haz_crates_11": (11, 232.38, [("@crate-galley", 0, 0), ("@crate-galley", 1, 18)], {"splinters": True}),
+    # (Each a crate of its own since 2026-12-17, the user: "One crate at a time please": `up`, the px it stands over the floor, `on` the one under it, which takes it
+    # along in her dash; `slot`, its tangerine's place.)
+    "haz_crates_11": (11, 232.38, [("@crate-galley", 0, 0)], {"splinters": True}),
+    "haz_crates_11_top": (11, 232.38, [("@crate-galley", 1, 18)], {"splinters": True, "up": 18, "on": "haz_crates_11", "slot": 1}),
+    # The wine delivery's two on their dolly (deck 5, 148.2 m), empty (the user, 2026-12-17: "non-tangerine crates ... Let's make them breakable too. But they're
+    # empty"): one picture, `thing:wine-crates`, each its rows of it; the dolly stays.
+    "haz_wine_5": (5, 148.2, [("thing:wine-crates", 0, 6, (11, 22))], {"splinters": True, "up": 6, "cuts": "low", "stays": ("thing:wine-crates", (22, 28))}),
+    "haz_wine_5_top": (5, 148.2, [("thing:wine-crates", 0, 16, (0, 12))], {"splinters": True, "up": 17, "on": "haz_wine_5", "cuts": "top"}),
     # Los Lobos' pinata (`sec_pinata`), hung on a string at head height across the way (`hang`: px
     # up to its foot): under it on hands and knees, or the dash through it: its tangerines.
     "sec_pinata": (12, 210.75, [("pinata", 0, 40)], dict(hang=40, string=True)),
