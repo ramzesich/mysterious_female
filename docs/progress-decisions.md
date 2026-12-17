@@ -10092,3 +10092,15 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Tests:** `boot lang deck3 promenade stairs lift trunk atrium balcony ladder pool deckshift halls overboard region1 region2 region4 region6 region7 region8
   region9 finale mishaps highlight throw eaters golden checkpoints deliveries loads keeps` with their cases, 133 scenarios, and `sound` alone: all pass.
   `check_overlaps` its two old lines; `check_sits` all within bounds; the rest not run.
+
+## 2026-12-17: the press that closes a window is not the game's too (the Refinement session)
+
+- **The user, playing with the controller:** "when I close a hint window (by pressing B on my controller), that key also registers in the game and sends me in a
+  dash. Same thing when I pressed A in a menu, she jumped then in a game".
+- **Found:** the pause screen (B dashed, A on "Load from last checkpoint" jumped: the paused scene's controls had not seen the button go down, so on the way back
+  it was a new press); the whole-ship view and the porthole (closed and acted on in the same frame); cabin 8206's desk and Bumbot's bed seen close (she was not
+  held behind the picture). The brass hint plates, the close-ups, the books' row, the binoculars and the claw machine were clean, however long the press.
+- **Mended:** `controls.used()`: what is held as a window closes is no press until it is let go (Phaser keeps a paused scene's controller as it was when it
+  paused: read afresh there); the desk and the bed run in a `cut`.
+- **Tests:** `gamepad` (with a new check of each window, and that a fresh press still dashes and jumps), `pause`, `boot`, `deck4.porthole`, `keeps` pass; the rest
+  not run. Approved in play.

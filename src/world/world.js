@@ -2178,7 +2178,8 @@ export class World {
         for (const t of A.things.filter(t => found.includes(t.key)).sort((a, b) => a.z - b.z)) this.drawArranged(ctx, t, A.smooth !== false);
         tex.refresh();
         s.viewing = true;
-        this.library.panel(`${scene}-seen`, { scale: 2 }).then(() => { s.viewing = false; });
+        // (She held while it shows: the key that closes it is not also her jump or her dash.)
+        this.cut(() => this.library.panel(`${scene}-seen`, { scale: 2 }).then(() => { s.viewing = false; }));
         return true;
     }
 

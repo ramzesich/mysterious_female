@@ -3208,7 +3208,10 @@ export class ShipScene extends Phaser.Scene {
         // (Opened from a porthole by E: any movement key brings her back too, the user, 2026-11-23.)
         const moved = input.leftPressed || input.rightPressed || input.upPressed || input.downPressed || input.jumpPressed;
         if (input.outsidePressed || (this.overview && (input.escapePressed || (this.overview.porthole && moved)))) {
-            if (this.overview) this.leaveOverview(); else this.enterOverview();
+            if (this.overview) {
+                this.leaveOverview();
+                this.controls.used();       // (B and A are the dash and the jump too)
+            } else this.enterOverview();
         }
         if (this.overview) {
             this.updateOverview(input, dt);
@@ -6482,6 +6485,8 @@ export class ShipScene extends Phaser.Scene {
         sfx.freeze(false);
         // (Keys let go while paused were never seen by this scene: none is left held.)
         this.input.keyboard.resetKeys();
+        // (And the button that closed it is still down, unseen here till now: it is no press of the game's.)
+        this.controls.used();
         this.scene.stop('pause');
         this.scene.resume();
         if (then === 'load') this.pendingLoad = true;

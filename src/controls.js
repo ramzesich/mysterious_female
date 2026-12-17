@@ -77,6 +77,11 @@ export class Controls {
             zoomOut: k.zoomOut.isDown || k.zoomOutPad.isDown || button('LB'),
         };
 
+        // (After a window closed: what is held now was pressed for the window, `used`.)
+        if (this.swallow) {
+            this.prev = held;
+            this.swallow = false;
+        }
         const state = {};
         for (const name of Object.keys(held)) {
             state[name] = !!held[name];
@@ -88,5 +93,14 @@ export class Controls {
         this.prev = held;
         this.state = state;
         return state;
+    }
+
+    // The press that closed a window has done its work: nothing in the game acts on it, this frame or the next, until its button is let go and pressed again (the
+    // user, 2026-12-17: B that closed the pause screen sent her into a dash, A jumped).
+    used() {
+        for (const name of Object.keys(this.state)) if (name.endsWith('Pressed')) this.state[name] = false;
+        this.swallow = true;
+        // (A paused scene's controller stands as it was when it paused: read now, or the button would be seen to go down a frame later.)
+        this.scene.input.gamepad?.refreshPads();
     }
 }

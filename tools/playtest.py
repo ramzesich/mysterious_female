@@ -13010,6 +13010,45 @@ def scenario_gamepad(b):
         wait(1.0)
         ok &= check(b.eval(stage) in ("done", "none"), "Menu skips the intro", b.eval(stage))
 
+        # The press that closes a window is not the game's too (the user, 2026-12-17: B out of the pause screen dashed, A in it
+        # jumped): the pause screen, the whole ship, cabin 8206's desk; let go and pressed again, it is.
+        b.open("?reset&play&at=wake4&tangerines=infinite")
+        S = "window.__ship"
+        b.eval(f"{S}.save.verbs.push('dash')")
+        b.eval(f"(s => {{ window.__went = []; const cry = s.tryCry.bind(s); s.tryCry = t => {{ window.__went.push('dash'); cry(t); }};"
+               f" s.events.on('postupdate', () => {{ if (s.player.body.velocity.y < -100) window.__went.push('jump'); }}); }})({S})")
+        b.teleport(b.eval(f"{S}.world.things.find(t => t.id === 'look_wake').x") - 10, D4)
+        paused = "window.__game.scene.isActive('pause')"
+
+        def pause():
+            b.pad_tap("MENU"); wait(0.3)
+
+        def load():
+            pause()
+            b.pad_tap("DOWN"); wait(0.1)
+            b.pad_tap("A"); wait(0.1)
+
+        windows = [("the pause screen", pause, "B", paused), ("\"Load from last checkpoint\"", load, "A", paused),
+                   ("the whole ship", lambda: b.pad_tap("RS"), "B", f"!!{S}.overview"),
+                   ("the desk", lambda: b.eval(f"{S}.world.seenClose('desk')"), "B", f"!!{S}.viewing"),
+                   ("the desk", lambda: b.eval(f"{S}.world.seenClose('desk')"), "A", f"!!{S}.viewing")]
+        for what, opens, button, shown in windows:
+            for held in (0.1, 0.5):
+                opens(); wait(0.8)
+                was = b.eval(shown)
+                b.eval("window.__went.length = 0")
+                b.pad_tap(button, held); wait(0.8)
+                got = [was, b.eval(shown), b.eval("window.__went.length")]
+                ok &= check(got == [True, False, 0], f"{button} held {held} s closes {what}, and does nothing in the game", got)
+        hold_until(b, [], lambda s: s["mode"] == "play", 5); wait(0.5)
+        for button, does in (("B", "dash"), ("A", "jump")):
+            pause()
+            b.pad_tap("B"); wait(0.6)
+            b.eval("window.__went.length = 0")
+            b.pad_tap(button); wait(0.2)
+            ok &= check(does in b.eval("window.__went"), f"pressed again, {button} is her {does}", b.eval("window.__went.slice(0, 3)"))
+            wait(1.0)
+
         # A controller the browser puts in another slot still plays.
         b.fake_pad(False)
         b.fake_pad(index=1)
