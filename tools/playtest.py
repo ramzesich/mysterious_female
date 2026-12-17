@@ -363,8 +363,7 @@ class Browser:
         mx, my = (r[0] + r[2] / 2) * s, (r[1] + r[3] / 2) * s
         out = OUT / f"{name}-z.png"
         img.crop((int(mx - w / 2 * k), int(my - h / 2 * k), int(mx + w / 2 * k), int(my + h / 2 * k)))            .resize((w * zoom, h * zoom), Image.NEAREST).save(out)
-        self.eval("(() => { const s = window.__ship, c = s.cameras.main; s.viewOverride = null;"
-                  " c.startFollow(s.player, true, 0.15, 0.15); c.setFollowOffset(0, s.player.height / 2); })()")
+        self.eval("(() => { const s = window.__ship; s.viewOverride = null; s.followHer(); })()")
         return out
 
     def close(self):
@@ -637,7 +636,7 @@ def scenario_intro(b):
     ok &= check(0 < mid[0] < 1 and abs((1 - mid[0]) - mid[1]) < 0.25, "the dark round deck 3 comes on as its side opens", mid)
     b.shot("intro-ship")
     corridor = at("corridor")
-    ok &= check(abs(corridor["z"] - 2) < 0.01 and abs(corridor["x"] - SPAWN_X) < 2 and abs(corridor["y"] - (D3 - 29.5)) < 1
+    ok &= check(abs(corridor["z"] - 2) < 0.01 and abs(corridor["x"] - SPAWN_X) < 2 and abs(corridor["y"] - (D3 - 41.5)) < 1
                 and b.eval(f"{S}.shellAlpha['3']") == 0 and b.eval(f"{S}.deckDim.shown") == 1,
                 "the camera zooms in on deck 3 and stops at the game's scale, on her cabin's door, the ship dim round the deck",
                 (corridor, b.eval(f"{S}.shellAlpha['3']"), b.eval(f"{S}.deckDim.shown")))
@@ -670,7 +669,7 @@ def scenario_intro(b):
     b.shot("intro-badge")
     at("turn", 0.9)
     ok &= check(b.eval(f"{S}.player.frame.name === {S}.herFrames.stand && {S}.player.flipX"), "and turns to go, to the left")
-    ok &= check(b.eval(f"{S}.cameras.cameras.length") == 4 and abs(b.eval(f"{S}.cameras.main.midPoint.y") - (D3 - 29.5)) < 1,
+    ok &= check(b.eval(f"{S}.cameras.cameras.length") == 4 and abs(b.eval(f"{S}.cameras.main.midPoint.y") - (D3 - 41.5)) < 1,
                 "the camera has not moved since it stopped: no close-up")
     b.eval(f"{I}.seek('turn', 0.5, false)")
     b.wait_for(f"!{I}", timeout=6)
@@ -3113,6 +3112,11 @@ def scenario_region1__excursion(b):
     return ok
 
 
+def cam_level(b):
+    """How high the camera's middle is over her feet, px: 41.5 whenever she is on the ground (`CAMERA`, `keepLevel`)."""
+    return round(b.eval("(s => s.player.y - s.cameras.main.scrollY - s.cameras.main.height / 2)(window.__ship)"), 1)
+
+
 def scenario_deckshift(b):
     """From deck to deck on the stairs and in the lifts by the dim alone (the user, 2026-12-17, "without switching to the
     outside"; `updateDeckShift`): in every frame one deck is lit and the ship's side is nowhere brighter than at rest; on the
@@ -3153,21 +3157,21 @@ def scenario_deckshift(b):
         ok &= check(all(len(v[4]) <= 1 for v in f) and f[0][4] == [19 - goal] and f[-1][4] == [goal] and not f[-1][5], "one deck lit at a time", [f[0][4], f[-1][4], f[-1][5]])
         ok &= check(f[-1][6] == rest[6], "and the camera over her as before", (f[-1][6], rest[6]))
         wait(0.4)
-    # (The camera's level over the floor, the same on every deck; the user, 2026-12-17: it came to rest 12 px low after every way
-    # up and 12 px high after every way down.)
-    level = lambda: (lambda v: round(v[2] - v[1], 1))(js(b, look))
+    # (The camera's level over the floor, one everywhere; the user, 2026-12-17: it came to rest 12 px low after every way up and
+    # 12 px high after every way down.)
     b.teleport(foot, floor_y(9))
     wait(0.6)
+    levels = [cam_level(b)]
     b.tap("space")
     wait(1.3)
-    levels = [level()]
+    levels.append(cam_level(b))
     for way, goal in (("up", 10), ("down", 9)):
         b.key(way, True)
         film(lambda v: v[3] == "play" and abs(v[2] - floor_y(goal)) < 2, 4)
         b.key(way, False)
         wait(1.2)
-        levels.append(level())
-    ok &= check(max(levels) - min(levels) < 0.3, "the camera as high over each floor, up and down again", levels)
+        levels.append(cam_level(b))
+    ok &= check(set(levels) == {41.5}, "the camera at one level over the floor: set down, after a jump, up and down again", levels)
     # Let go as the light goes over, turned back; the outside view from the stairs.
     b.teleport(foot, floor_y(9))
     wait(0.6)
@@ -9853,6 +9857,8 @@ def scenario_region7(b):
     seen = go(["up"])
     s = b.state()
     ok &= check(seen["started"] and s["mode"] == "play" and s["y"] == D10 and abs(s["x"] - part["x"]) < 14, "↑ and Space: up the partition's fin to the balcony above", s)
+    wait(0.4)
+    ok &= check(cam_level(b) == 41.5, "the camera at its level over it", cam_level(b))
     ok &= check(seen["low"] and seen["front"] and seen["split"],
                 "her picture's layers: behind the glass under the rail's top, in front of everything on the fin, cut at the rail between", seen | dict(cam=None))
     b.shot("region7-up")
@@ -12929,6 +12935,8 @@ def scenario_finale(b):
     ok &= check(b.eval("window.__ship.dusk") > 0.9, "the sky has turned", b.eval("window.__ship.dusk"))
     ok &= check(abs(b.eval("window.__ship.cameras.main.midPoint.y") - D7) < 80, "the camera is down at the tip of the bow")
     ok &= check(wait_flag(b, "sunset", 20), "and comes back to her", flags(b))
+    wait(0.1)
+    ok &= check(cam_level(b) == 41.5, "at once at its level over the floor", cam_level(b))
     ok &= check(b.state()["mode"] == "play" and b.eval(f"{S}.tipCat.visible") and abs(b.eval(f"{S}.tipCat.x") - Mo["catX"]) < 3,
                 "Bumbot sits at the tip", b.eval(f"[{S}.tipCat.x, {S}.tipCat.visible]"))
     ok &= check(b.eval(f"{S}.crossers.birds.every(g => g.sprite.visible)"), "two gulls cross the air under the balcony")

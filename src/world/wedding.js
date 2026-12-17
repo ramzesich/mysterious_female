@@ -3,7 +3,7 @@
 // old scene's, kept** ("let's not remake the camera thing, I like that"); everyone walks by their own feet, the planner has both hands under the tray, the couple go arm in arm, and nobody fades: each
 // turns in at the door and goes on inside, behind its frame. Their clips: tools/build_wedding.py (assets/ship/wedding.png).
 
-import { PLAYER, WEDDING } from '../config.js';
+import { CAMERA, PLAYER, WEDDING } from '../config.js';
 import { sfx } from '../sfx.js';
 
 const HALF = PLAYER.height / 2;
@@ -177,11 +177,10 @@ export const wedding = {
             await Promise.all(going);
             tray.destroy();
             cake.destroy();
-            await pan(her.x, her.y - HALF, 1500);
+            await pan(her.x, her.y - CAMERA.level, 1500);
             s.viewOverride = null;
             s.dimHeld = false;
-            cam.startFollow(her, true, 0.15, 0.15);
-            cam.setFollowOffset(0, HALF);
+            s.followHer();
             for (const d of [near, far]) if (d) d.ajar = false;
             this.handing = false;
             P.setFlag('wedding');

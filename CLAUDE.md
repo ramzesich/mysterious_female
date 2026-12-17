@@ -566,6 +566,8 @@ The scene-level kinds of correction are in `docs/sequence-remake-plan.md`, the c
   (`balconyPic`); hide a lowest row by drawing under an edge, not by a crop.
 - `cam.startFollow()` clears the follow offset: set `setFollowOffset(0, HALF)` again. Blur (`addBlur`) darkens the
   edges: the camera 48 px bigger; size a camera before centring it. Scroll-factor-0 layouts run after the camera moves.
+- **The camera is given to her by `s.followHer()` only** (the user, 2026-12-17: one level over every floor, `CAMERA.level`); a scene pans back to `y - CAMERA.level` first. Phaser's `startFollow`
+  without its offset and `setDeadzone` both put the camera straight on her: a jump of the picture.
 - `Graphics.fillPoints` cannot fill an outline that crosses itself. A float meant to reach 1 stops short: snap it.
 - No `setTintFill`: `setTint(c).setTintMode(Phaser.TintModes.FILL)`. `Phaser.BlendModes.MULTIPLY` works.
 - Tweens keep a wall clock of their own: move a thing on `update` with `time.now`; kill a sprite's tweens before a scene

@@ -1,4 +1,4 @@
-import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAPS, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, DECK_SHIFT, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS, WASHIE } from '../config.js';
+import { VIEW, PLAYER, CAMERA, CRY, LUNGE, POCKET, MISHAPS, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, DECK_SHIFT, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS, WASHIE } from '../config.js';
 import { Controls } from '../controls.js';
 import { scenario } from '../world/mishaps.js';
 import { sfx } from '../sfx.js';
@@ -42,8 +42,6 @@ const approach = (value, target, step) =>
 
 const GAG_SHEETS = new Set(['gags', 'her-mishaps', 'towels', 'drill']);   // the sheets whose clips have a gag's sounds
 const HALF = PLAYER.height / 2;
-// How far up and down she goes before the camera follows, px in all (`keepLevel`).
-const CAM_DRIFT = 24;
 const LAMP_RISE = 81; // the checkpoint lamp sits just above the 74px door
 // Each cabin deck's framed pictures between its doors, in the order they hang (their art: `DECK_PICTURES` in
 // tools/build_ship_art.py). Deck 4 safety posters, 5 paintings of the ship, 6 old charts and port maps, 8 seascapes,
@@ -1806,7 +1804,7 @@ export class ShipScene extends Phaser.Scene {
             this.viewDeck = viewDeck;
             this.grounded = false;
             this.updateCutaway(0);
-            cam.centerOn(p.x, p.y - HALF);
+            cam.centerOn(p.x, p.y - CAMERA.level);
             cam.fadeIn(PROMENADE.fadeMs * 1.3, 0, 0, 0);
             this.mode = 'play';
             then?.();
@@ -2495,10 +2493,7 @@ export class ShipScene extends Phaser.Scene {
         cam.setBounds(0, -560, this.map.widthInPixels, this.map.heightInPixels + 560);   // above the map: the funnel's top
         // Centred on her at once (where following would take it anyway), and the horizon in its
         // place with it, so nothing glides after the switch (the user, 2026-11-08).
-        // (startFollow clears the follow offset: set again, or the camera sits half her height low.)
-        cam.startFollow(this.player, true, 0.15, 0.15);
-        cam.setFollowOffset(0, HALF);
-        cam.centerOn(this.player.x, this.player.y - HALF);
+        this.followHer();
         this.horizonOnScreen = undefined;
         this.player.setVisible(true);
         this.uiCam.setVisible(true);
@@ -2973,7 +2968,7 @@ export class ShipScene extends Phaser.Scene {
         const cam = this.cameras.main;
         cam.setZoom(VIEW.zoom);
         cam.setBounds(0, -560, this.map.widthInPixels, this.map.heightInPixels + 560);   // above the map: the funnel's top
-        cam.setDeadzone(40, CAM_DRIFT);
+        cam.setDeadzone(40, CAMERA.drift);
         cam.ignore(this.uiLayer);
 
         // The sunset's light on the ship (§6.1.9): the whole picture multiplied by a warm colour,
@@ -3126,16 +3121,11 @@ export class ShipScene extends Phaser.Scene {
         this.lastGroundedAt = this.time.now;
         this.alert.setVisible(false);
 
-        const cam = this.cameras.main;
-        cam.startFollow(p, true, 0.15, 0.15);
-        cam.setFollowOffset(0, HALF);
-        cam.centerOn(p.x, p.y - HALF);
+        this.followHer();
         // The cut-away goes straight to her deck, rather than sliding over from the deck she left
         // (after a scare she stood in front of the hull for a moment, the user, 2026-11-06).
         this.viewDeck = this.route === 'inside' ? Math.round(this.deckAt(point.y)) : null;
         this.deckShift = null;
-        this.camLevel = null;
-        this.camDrift(CAM_DRIFT);
         this.updateCutaway(0);
 
         if (!emerge) {
@@ -4201,33 +4191,31 @@ export class ShipScene extends Phaser.Scene {
         }
     }
 
-    // The camera's level over the floor, kept from deck to deck (the user, 2026-12-17: "the camera level gets off when we
-    // change decks"). In play it lets her go `CAM_DRIFT` px up and down before it follows, so that it came to rest 12 px low
-    // after every way up and 12 px high after every way down, till her next jump. On stairs, ladders, in lifts and trunks it
-    // follows her exactly, at the level it had over the floor she left, until it is at rest over the next.
+    // The camera's level over the floor, one everywhere (`CAMERA`; the user, 2026-12-17: "the camera level gets off when we change
+    // decks", "The game level when she is on the ground should be normalized"). Its dead zone left it 12 px low after a way up and
+    // 12 px high after a way down or a jump. On a floor, on stairs, ladders, in lifts and trunks it follows her exactly; in the air
+    // and the water with the dead zone. A scene of hers keeps what she was in (the climbs outside a balcony's rail too).
     keepLevel() {
-        const p = this.player, cam = this.cameras.main, mid = cam.scrollY + cam.height / 2;
-        const ours = cam._follow === p && this.viewOverride == null;
-        if (ours && (['stairs', 'ladder', 'trunk'].includes(this.mode) || (this.mode === 'lift' && this.liftMove?.carriesHer))) {
-            if (this.camLevel == null) {
-                // (Never the low one: a way up that is not one of these may have left it.)
-                this.camLevel = Phaser.Math.Clamp(this.takeoffY - mid, HALF, HALF + CAM_DRIFT / 2);
-                this.camDrift(0);
-            }
-        } else if (this.camLevel == null) return;
-        else if (!ours || (!this.deckShift && Math.abs(p.y - this.camLevel - mid) < 0.05)) {
-            this.camLevel = null;
-            this.camDrift(CAM_DRIFT);
-            if (ours) cam.followOffset.y = HALF;
-            return;
-        }
+        const p = this.player, cam = this.cameras.main;
+        if (cam._follow !== p || this.viewOverride != null) return;
+        if (this.route === 'duct') return this.camDrift(CAMERA.drift);      // (its own look down: world.js `updateDuct`)
+        if (this.mode === 'scripted') return;
+        const exact = ['stairs', 'ladder', 'trunk', 'lift'].includes(this.mode) || (['play', 'push'].includes(this.mode) && this.grounded);
+        this.camDrift(exact ? 0 : CAMERA.drift);
         // (On stairs inside the camera is on a deck's floor, not on her: `updateDeckShift`.)
-        cam.followOffset.y = this.camLevel + p.y - (this.deckShift?.cam ?? p.y);
+        cam.followOffset.y = (exact ? CAMERA.level : HALF) + p.y - (this.deckShift?.cam ?? p.y);
+    }
+
+    // The camera given to her, or back to her after a scene of its own: on her at once, at its level.
+    followHer() {
+        this.cameras.main.startFollow(this.player, true, 0.15, 0.15, 0, CAMERA.level);
+        this.camDrift(0);
     }
 
     // (Its dead zone's height; not by `setDeadzone`, which puts the camera straight on her.)
     camDrift(px) {
         const cam = this.cameras.main;
+        if (cam.deadzone.height === px) return;
         cam.deadzone.height = px;
         Phaser.Geom.Rectangle.CenterOn(cam.deadzone, cam.midPoint.x, cam.midPoint.y);
     }
@@ -5970,8 +5958,7 @@ export class ShipScene extends Phaser.Scene {
         p.setVisible(false);
         const spr = this.add.sprite(corners[0].x, corners[0].y, 'gags').setDepth(p.depth).setFlipX(flip);
         const cam = this.cameras.main;
-        cam.startFollow(p, true, 0.15, 0.15);
-        cam.setFollowOffset(0, HALF);
+        this.followHer();
         // (Phaser mirrors a frame in place, its origin still counted from the left of what is drawn: the
         // corner's column is counted from the right.)
         const origin = ([cx, cy]) => [(flip ? gm.cell - 1 - cx : cx) / gm.cell, cy / gm.cell];

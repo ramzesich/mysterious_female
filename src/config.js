@@ -410,6 +410,11 @@ export const HORSESHOE = {
     walk: 60,           // and across the landing, px/s
 };
 
+// The camera's height over her (the user, 2026-12-17: "The game level when she is on the ground should be normalized"): its middle
+// `level` px over the floor whenever she is on one, however she came there; in the air it lets her go `drift` px up and down in all
+// before it follows (`keepLevel` in the ship scene). The level is where a jump always left it, so that jumps move it as before.
+export const CAMERA = { level: PLAYER.height / 2 + 12, drift: 24 };
+
 // Elevators (§5.1): the car's speed between decks and how long the doors take to slide.
 export const LIFT = {
     speed: 200,         // px/s, about 1.4 decks a second

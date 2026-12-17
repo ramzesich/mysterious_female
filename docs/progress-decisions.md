@@ -10192,3 +10192,14 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   directly (`camDrift`).
 - **Checked:** the level measured up and down the stairs, one deck and two, in the core and glass lifts, on the funnel's ladder, in a trunk, after the outside view opened on the stairs: the same to a tenth of a px. `boot stairs deckshift lift atrium ladder trunk balcony bridge cabin deck3 region1 region2 region4 region5
   region6 region8 region9 finale intro pause checkpoints` and their cases (95 scenarios) pass, the rest not run; `deckshift` checks the level now. Approved in play. On `refine`, not merged.
+
+## 2026-12-17: one level for the camera on the ground (the Refinement session)
+
+- **The user's,** told that the balconies' climbs and the hatch's scene still left the camera off: **"fix both in case of the balconies, and when coming out of the hatch. The game level when she is on the ground should be normalized."** It takes the place of the rule of the entry above (the level she left with, kept).
+- **What it is:** `CAMERA` in the config: its middle 41.5 px over the floor whenever she is on one, where a jump has always left it (so jumps and running move it exactly as before: compared frame by frame). `keepLevel` in the ship scene: exact on the ground, on stairs, ladders, in lifts and trunks; the dead zone only in the air and the
+  water; a scene keeps what she was in, the balconies' climbs with it; the shaft keeps its own.
+- **`followHer()` gives the camera back to her everywhere** (a checkpoint, the outside view, the intro's end, the look-outs, the sunset's scene, the horn, the wedding, the telescope, the loudspeaker, gag 21). Phaser's `startFollow` without its offset puts the camera straight on her feet's line: each of those scenes ended with a jump of 30 px
+  and a creep back to 12 px low. A new scene that takes the camera away pans back to `y - CAMERA.level` and calls it.
+- **Changed with it (said to the user):** set down somewhere, at the start and at a checkpoint, the picture is 12 px lower on the screen than it was; the intro's last shot with it.
+- **Checked:** every way between decks measured again, the hatch up, its scene and down, the balconies up and down; both start links walked. `boot deckshift region7 finale`, then `intro deck3 stairs lift atrium ladder trunk balcony bridge cabin pause checkpoints region1` to `region6`, `region8 region9 mishaps deliveries loads highlight gamepad
+  deck4 golden` and their cases (151 scenarios) pass, the rest not run; `intro` after its two checks took the new level. `deckshift`, `region7` and `finale` check the level. Approved in play. On `refine`, not merged.

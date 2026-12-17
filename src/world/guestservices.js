@@ -2,7 +2,7 @@
 // every E, with empty hands (until the first time, an envelope in the receptionist's cloud: the flag `letter`): the receptionist turns to her, ducks under the counter, comes up with a plain envelope and
 // holds it out; Bumbusik takes it and it opens full screen; any key, and she hands it back, free as the receptionist puts it
 // away. No chime and no count. (Nothing but the letter itself says whom it is from.) The art: tools/build_guest_services.py.
-import { GUEST_SERVICES, PLAYER, VIEW } from '../config.js';
+import { GUEST_SERVICES, VIEW } from '../config.js';
 import { language } from '../lang.js';
 import { sfx } from '../sfx.js';
 
@@ -126,8 +126,7 @@ export const guestServices = {
             tap.destroy();
             cam.setZoom(VIEW.zoom);
             cam.setBounds(...bounds);
-            cam.startFollow(her, true, 0.15, 0.15);
-            cam.setFollowOffset(0, PLAYER.height / 2);
+            s.followHer();
             for (const p of folk) { p.held = false; w.people.idle(p); w.people.place(p); }
             this.squeal = false;
             s.pose('stand');
