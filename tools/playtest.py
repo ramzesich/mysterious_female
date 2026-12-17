@@ -3318,8 +3318,10 @@ def scenario_region1__pass(b):
     b.shot("pass-after")
     ok &= check(b.eval(f"{cat}.away && !{cat}.sprite.visible"), "he is away, off the screen")
     ok &= check("bb1" in flags(b) and "dash" in save_list(b, "verbs"), "the beat is set, the dash is hers", flags(b))
-    ok &= check("D to dash" not in early and wait_js(b, f"({S}.world.hintLog || []).includes('D to dash')", 2),
-                "once the scene has ended, a beat later, its hint: D to dash", (early, hints_shown(b)))
+    # (Two lines since 2026-12-17, the key and what it takes: the user's words.)
+    ok &= check(not any("D to dash" in h for h in early)
+                and wait_js(b, f"({S}.world.hintLog || []).includes('D to dash\\nCosts a tangerine')", 2),
+                "once the scene has ended, a beat later, its hint: D to dash, costs a tangerine", (early, hints_shown(b)))
     st = b.state()
     ok &= check(abs(st["y"] - cf) < 1 and b.eval(f"{S}.player.body.enable"), "she stands on the floor, hers again", st["y"] - cf)
     rest = b.eval(f"{S}.tangerines.filter(t => t.id.startsWith('tan_5_bowl')).map(t => [Math.round(t.sprite.x - {q}.x0), Math.round(t.sprite.y - {cf})])")

@@ -903,7 +903,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   lunch beside him from the start. 110 px from him she stops and cries, and after a little pause dashes at him ("She
   has to learn the dash here"); he looks back, turns and bolts along the counter behind her into the bowl, which falls
   off the end, its three tangerines rolling out; he leaps down and is off through the restaurant; she turns after
-  him, shrugs, and is free, one plate over her: "D to dash". Held 2.4 s.
+  him, shrugs, and is free, one plate: "D to dash", under it "Costs a tangerine" (the user, 2026-12-17). Held 2.4 s.
   She takes the covered tray off the counter (one tray: gone from it while she has it, a fresh one there if she spills
   it, none once he has his) and carries it the length of deck 5 to the forward stairs and down to the gangway (or down
   the midship stairs and along deck 4's forward half; deck 4's whole length is cut for a load by the feather's laundry

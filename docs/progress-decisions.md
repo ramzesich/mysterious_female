@@ -10118,3 +10118,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Tests:** every outdoor deck swept before and after (only these gone); a new scenario, `sides`: the 86 things each used from its own side, 43 tries from the
   wrong one, none (without the rule it fails); the whole suite, 171 scenarios: all pass but `finale`'s check of the bed seen close, which still expected her free
   behind the picture (the mend of the closing press, the entry above); corrected, passes. Approved in play.
+
+## 2026-12-17: the dash's hint says what it takes (the Refinement session)
+
+- The plate after the Seven Seas' scene said only "D to dash", while every dash takes a tangerine and with none D does nothing but blink the count. Now two lines,
+  the user's words: "D to dash" / "Costs a tangerine", «D — ривок» / «Коштує одну мандаринку»; the same with B on the controller (`hint.dash.cost`).
+- **Tests:** `region1.pass` (checks both lines), `lang`, `boot` pass; the rest not run. Approved in play.
