@@ -155,7 +155,7 @@ def interior():
 
 def open_door():
     """The chapel's door, held open, from the lobby: a wood frame, the amber glass leaf swung in at
-    the left, the room beyond: the cream wall, a downlight, a chair's cane back, the red carpet."""
+    the left, the room beyond: the cream wall, a downlight, the red carpet."""
     w, h = 30, 76
     door = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(door)
@@ -165,13 +165,7 @@ def open_door():
     r(3, 3, w - 4, h - 1, WALL)
     r(3, 3, w - 4, 5, WOOD)
     r(12, 6, 18, 7, LIGHT)
-    r(14, 40, 25, 41, "#ab947a")                                  # a cane chair's back beyond
-    r(15, 42, 24, 56, "#e6c98c")
-    for y in range(43, 56, 3):
-        r(15, y, 24, y, "#cfae6a")
-    r(14, 57, 25, 62, "#9babb2")
-    r(15, 63, 16, h - 4, WOOD_DARK)
-    r(23, 63, 24, h - 4, WOOD_DARK)
+    # (A cane chair's back stood in it, right where the wedding party goes in: out, 2026-12-17.)
     r(3, h - 3, w - 4, h - 1, CARPET)
     # The leaf, swung in: a narrow strip at the hinge, amber glass in its wood edge.
     for y in range(3, h):

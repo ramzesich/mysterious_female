@@ -867,6 +867,7 @@ def build_world():
         y=y12,
         lady=dict(x=B.exact_x(LADY["m"]), y=y12, half=LADY["half"], tall=LADY["tall"], rivalX=B.exact_x(LADY["rival"]),
                   cardX=B.exact_x(LADY["card"])),
+        shuffle=dict(a=B.exact_x(PEOPLE["amb_shuffle_a"]["at"][1]), b=B.exact_x(PEOPLE["amb_shuffle_b"]["at"][1]), y=B.floor_y(12)),
         balls=[dict(id=bid, x=B.exact_x(m), y=B.floor_y(deck), dir=way, reach=round(reach * 48), period=period, offset=offset)
                for bid, (deck, m, way, reach, period, offset) in BALLS.items()],
         court=dict(ballX=B.exact_x(COURT["ball"]), hoopX=B.exact_x(COURT["hoop"]), y=B.floor_y(COURT["deck"])),

@@ -3887,6 +3887,120 @@ Their screenshots: `docs/part-11-round-3/deck11/playtest-1/shot-1.png` to `shot-
 Played through by the user from `?play&at=aerobics11&cards=all&did=bb1` (and with `&regions=1,2,3,4,5,6,7,8`, the Sports Bar open). Its items all built, the six findings of its play-test done.
 In main but for the ice cream (`6f54027c`, on `fill-ship`). Next: deck 12's items, as one list for the user to cut from. Next free name on deck 11 **11EU**, on deck 12 **12O**.
 
+**Merged to main 2026-12-17, `247a3fe0`** (the user's word).
+
+## Deck 12 (2026-12-17)
+
+- **The list of eight was shown; the user: "Let's not cut anything for now. Don't worry about the generations. I have credits there. Let's start working on the weddings cake delivery."** So all stay: L4 the lamp, 53 the violinist,
+  68 the lobster, C the cake, 54 the disc, 69 the birdwatcher, 55 the tai chi, 56 Champs' fan. First: C. Next free name on this deck **12O**.
+
+### C, the wedding cake's delivery: as it is, played (2026-12-17)
+
+`deck12/cake_now.py`, `deck12/cake-now.png`. From 87.6 m she sees the planner's wish; back aft to Cagney's (167.75 m) and forward again with the cake, 84 m, three doors to open. The key simply held: 29 s, the wobble's highest 0.54 of 1
+(each door a stop and a start). A second cake stays on the table; the bubble's cake is not the cake's own picture; the scene after it 10.5 s, about nine with the camera away from her. The plan (rows 54, 55, 56, 68, 69) has everyone on the
+way stand aside for the cake.
+
+**The user: "Yes, let's make all of the points. A and B":** A, the deck gets in her way (the disc, the birdwatcher, the tai chi three and Champs' fan carry on as usual when she has the cake); B, she balances it; one cake, off its table while she carries
+it; the bubble shows the real one; the party's walk shorter. **"There's still a lot of work to do on the wedding and cake sequence. We will do the tests, commits and pushes when it is done fully"** (2026-12-17): nothing committed till then.
+
+Approved in play so far, in the working tree, UNCOMMITTED:
+- **The cake 12O** (of 12O to 12Q; after the balance bar's own; `assets/source/things/wedding-cake/`), in the world, her hands and the bubble (`build_popups.py`, `thing:<name>`); **its tray 12T** (silver, a lace doily; of 12R to 12U;
+  `assets/source/things/tray-cake/`), on the table, in her hands and the planner's.
+- **The balance** (`BALANCE`, `Carry.balance`, `src/world/carry.js`): walking leans it back, a step the way it leans rights it, standing rights it slowly; the key held, it goes over after about 20 m; 6 to 10 steps back bring it to the planner in
+  39 s (with stronger starts and stops it took 35 steps). Its hint plate, built, was taken out: **"it is not need here"**.
+- **Its fall** ("make the cake spill look more real"; `assets/source/things/cake-fall/`, `tools/build_cake_fall.py`, `FALL`, `Carry.topple`): a generated clip, the tiers apart off the tipping tray; she holds the tray, lets go, starts back; the mess lies
+  there until it is out of the picture.
+- **Tests** (the user: "You can run relevant tests for the work you're doing, though"; commits and pushes still wait): `region9` (its cake part made again: the table, the lean, the step back, the fall, the mess, the sigh, a knock, the way to the
+  planner) and its cases, `deliveries.bars`, `boot` pass, 2026-12-17. Left for the close: `highlight` (the cake on its table), `check_overlaps`.
+- Still to do: the party's walk; A's four people; whatever the user adds on the wedding. Next free name **12V**.
+
+### The party into the chapel, and the ceremony: recorded and gone through (2026-12-17)
+
+The user: the shorter walk turned down, **"let's not remake the camera thing, I like that. Instead, analyze it thoroughly, every move and every aspect, layering, everything. The way we already did before ... Right now, there are multiple issues with this
+sequence."** By `docs/sequence-remake-plan.md` (steps 1 to 3 and its kinds of correction), `docs/people-rules.md` and "Looking closely". `deck12/wedding_record.py` (a frame every 0.1 s, everyone's numbers), `deck12/wedding-faults.png`.
+**The camera's path stays.** Faults found, shown to the user, nothing changed yet:
+
+1. The hand-over: the planner never takes the tray (her idle, arms down, a clipboard); the cake slides 8 px; her arms stay out holding nothing for all 10.4 s (`carry-stand` kept through the cut).
+2. The planner walks with the cake before her and no hand on it (her walk's clipboard, one arm hanging).
+3. Champs' door swings its leaf over the PRIVATE EVENT stand, which fades out by itself; both doors open at 1.0 s with nobody at them, and shut by themselves at the end.
+4. The pace: all seven slide at 142 px/s, her run, on a walk whose planted foot goes back about 55 px/s.
+5. At the chapel's door each stops side-on before it and fades in 0.22 s over its frame (the bride, the hat, the cake wider than the opening). Nobody turns in, nobody is behind the frame.
+6. A chair stands in the doorway they go in by (the door's own picture); the room itself has none there.
+7. The other decks' dim drops as the camera leaves (`viewOverride`; `dimHeld` is the known mend) and comes back at the end.
+8. CHAPEL's plate smears while the camera moves (text, not `sign()`).
+9. Nobody reacts to the cake: the couple go on as before, then set off one by one, the groom before the bride.
+10. The camera holds on the empty lobby 0.4 s after the planner is gone.
+11. The chapel: no cake; planner and three guests 20 px apart, the hat over the old man's face, all at one side; the couple and the guests washed pale, the flowers in full colour.
+12. The kiss is two clips played through each other (his face behind hers, the bouquet through both).
+13. The hearts come after the kiss, five on one spot, a red smear. 14. No guest turns, claps or smiles: one sips.
+
+**The walk made again and APPROVED in play (2026-12-17), UNCOMMITTED until the whole sequence is done:** `src/world/wedding.js` (`weddingWalk`, `chapelDoor`, `signAside`; `WEDDING` in `src/config.js`), `tools/build_wedding.py`
+(`assets/ship/wedding.png`; sources and jobs `assets/source/people/wedding-raw/`, 27 generations). The old camera path kept, 14.3 s in all (10.4 before). The hand-over with both hands; the couple's cheer, arm in arm, he lets her in first; 80 px/s by each
+one's own planted foot; in at the door with their back to us, then on behind its frame; the stand shoved 28 px along by the door's leaf, gone by the time the camera is back ("Only the sign still stays"); `dimHeld`; the chair out of the doorway (`tools/draw_chapel.py`);
+CHAPEL as a `sign()` of a new look, `brass`. Found while building and mended: the lift's frame cut through whoever passed it (the party at `props` + 0.15); the couple jumped from washed to full colour (the whole party in full colour from the hand-over on).
+**The planner's mic:** "Remove that mic from her mouth, or generate something that makes it clearly look like a mic": taken off in all her pictures (`tools/no_mic.py`; `build_people.py` run, only her 20 cells changed). `region9` (new checks) and its cases, `boot` pass.
+Offered: the Restrooms plate beside it is still text and smears the same way. Next: the ceremony (faults 11 to 14), its design the user's.
+
+**The ceremony, its design the user's (2026-12-17):** "A" (she catches the bouquet) of A catch, B photograph, C watch; afterwards she takes it home, a close-up as she catches it and a vase with it in cabin 8206 at the end, none if she missed it ("Yes, let's do it like
+this"). **"But let's not make it a secret. If we cannot return to it, and collect it later, then it cannot be a secret, and it should not go to the table with counts"**: `sec_ceremony` out of `SECRETS`, twenty-four now. Laid out as **12V** (agreed): the kiss, held about
+3 s; the throw over her shoulder, the player free; three chances, the guests batting it on; missed, the old man has it. The pictures and the storyboard on its clock: `deck12/ceremony-board.png`, `.gif`, `bouquet-closeup.png`; sources and jobs
+`assets/source/people/ceremony-raw/README.md`; `tools/build_ceremony.py`. The planner stands left of the door, so that the bride has room to bend. Waiting for the user's word on the pictures; then the build (its clock from `ceremony_board.py`), then the vase.
+
+**The ceremony BUILT (2026-12-17; the pictures approved), UNCOMMITTED, waiting for the user's play:** `src/world/ceremony.js` (`CEREMONY` in `src/config.js`), mixed into the Story; `assets/ship/ceremony.png`, `bouquet.png`, `heart-small.png`, the close-up `bouquet`.
+Held 2.95 s; free as the bride turns; the bouquet leaves her hands at 3.9 s and is in the air 4.2 s. The catch: her feet 14 px or more off the floor, 18 px beside it, the bouquet 28 to 82 px over her feet; swept, 76 jumps from four places: 2 to 2.6 s of take-offs catch it at
+each. Flags `ceremony` (seen), `thrown` (over), `bouquet` (hers: for the vase). Leaving by the door ends it as a miss. The room whole in the picture (`lead` 42: the camera's dead zone takes 20 of it). Tests: `region9.ceremony` (new), `region9` and its cases, `finale`, `keeps`, `boot`
+pass. Link: `?play&at=chapel&did=bb1,bb5,engineer,horn,lady,cake_asked,wedding&regions=1,2,3,4,5,6,7,8`. Next: the vase in cabin 8206.
+
+**The user's play of the whole sequence (2026-12-17), mended:** "The cake hangs in the air": its tray was drawn behind the room's picture; over it now, on the table (25 px up, 291 px in). "I wanted to test the entire cake sequence": the start place `wedding12`
+(`docs/start-links.md`), walked with real keys to the bouquet, 104 s; the court's balls take the cake about 3 crossings in 10 unlooked. "Move the lady 1px down, make her unpassable (no bounce)": `dy=-1`, `plannerStands` (a wall 42 px wide to the ceiling till the party goes in).
+"Make me appear facing right": stepping into the Chapel she faces the altar, always. "When the lady with the cake enters the chapel (her back to the camera), her hand(s) is(are) down": two new poses with the tray, from behind and facing us (`back3`
+`69c65765-f9b7-4b4d-aae4-0f4b01302b89`, `front3` `b7354ea0-8571-4363-823f-4d72f48fcf12`; a third, `back8`, not used; 15 generations), and her carrying walk on inside.
+`back3` turned down in play ("Don't you see that her arms/hands are too low": its elbows were at her waist); now her own back picture, both arms bent forward, the elbows level with the tray (`wedding-raw/back_arms.py`, `tries/back-own.png`), the tray
+3 px lower only while her back is to us. "Move this hand a few px to the right, it is too far": her far hand under the tray 4 px nearer in all eight frames of her walk, the dark line between her hands out (`HAND`, `nearer` in `tools/build_wedding.py`).
+`planner-back.png`. `region9` and its cases, `boot` pass (before the hand, a picture only).
+
+**The drop from deck 12 to the pools, gone (the user, 2026-12-17):** "remove the jumps down from the deck 12 open area. It serves no purpose (but check me)". Checked: the stairs lead down at every point of the story, the pools are walked into from deck 11,
+and the canopy's tangerine (`tan_11_canopy`), noted here as reached only so, is taken by a jump under it from deck 11 (the user: "I have always collected the tangerine from the deck 11"; tried: they are right). `dropThrough`, `dropThroughWalk`, `dropFloorAt`
+taken out; ↓ there crouches her as anywhere. Tests `pool`, `falls` changed to it.
+
+**The cake on its table from the start (the user, 2026-12-17: "Yes, please"):** it had stood there only once she had come within 4.5 m of the planner (the rule of 2026-12-02), which nothing showed ("There is nothing indicating her asking her for it"), and she passes
+that table, empty, on her way down from the funnel before she meets the planner. Now it is there from the start, hers at any time; the flag `cake_asked` is gone.
+
+**The cake and the wedding approved in play (the user, 2026-12-17: "Approved").** Uncommitted until the whole sequence is done (the user). Next: the vase with the bouquet in cabin 8206.
+
+**The vase in cabin 8206 (2026-12-17):** three vases for one bouquet (12W glass, 12X porcelain, 12Y teal; 25 generations, `assets/source/things/tries/bouquet-vase/README.md`), 12Y with the user's own pixels (`assets/source/things/bouquet-vase-by-hand.png`, magenta empty,
+**never written by a tool**). `prop_bouquet_vase` on the desk left of the tangerines, from the catch on (so in the homecoming scene and after), only with the flag `bouquet`; counted nowhere, no E. (`room` on a prop: before its room's picture; behind it, it was there and unseen.)
+The desk seen close has no vase (told the user). Test `finale.vase`; `finale`, `keeps`, `boot` pass. Next choice 12Z. Next: A's four people on the cake's way.
+
+**The vase accepted; three words more (the user, 2026-12-17):** "give the flowers a little wash": 12% toward the cabin's wall (`WASH` in `tools/build_things.py`, for the by-hand pieces too; the user's file untouched). "Once we're inside the chapel as the ceremony starts, don't take
+the controls from us": she is free all through (held 2.95 s before); out during the kiss, nothing is spent and it begins anew when she is back (`cerOver(thrown)`). "I have changed my mind. Let's make the flowers a secret. But if we don't catch them, we have to be able to collect them later
+somehow ... What if they continue tossing them until we catch them?": proposed to the user, not built yet.
+
+**The bouquet thrown until she has it, the 25th secret (the user, 2026-12-17: "Yes, sounds good. The controls are approved"):** missed three times, the old man shows it off (1.5 s), lobs it back over them all (1.35 s; it can be caught then too) and the bride throws again, a round 8.6 s, no limit. Out of the
+door it waits; back in, she is about to throw (the kiss is seen once). Not caught by the ending, the party is in the chapel again after it and goes on. Caught: `sec_bouquet`, its chime as she lands (`sec_ceremony` is gone; `SECRETS` 25). The flag `thrown` gone. No new art: `old-gets` and `toss` 0.
+`CEREMONY.laughS`, `back`, `againS`, `inS`; `docs/part-11-round-3/deck12/toss-again.png`, `.gif`. Tests `region9.ceremony` (made over), `region9`, `finale`, `boot`.
+
+**Approved in play (the user, 2026-12-17: "Approved"): the repeated tossing, the bouquet the 25th secret.** Next: 54, the shuffleboard disc.
+
+### 54, the shuffleboard disc (2026-12-17)
+
+The user's answers: the same two play, a disc to and fro on a steady rhythm that takes no notice of her, with the cake too; run onto while it slides, **A, a plain slip** (as on the popcorn; not a ride on it); her dash: nothing, they play on; a tangerine on the lane: **the next push sends it along
+instead of the disc**, and it lies at the far end. New art: the lady's push with a cue (she had empty hands). `disc-place.png`: as it was (no disc ever moved).
+
+The look shown (`disc-mock.png`, `disc_mock.py`): her push (6 generations, `assets/source/people/shuffle_b-raw/README.md`), a red disc 9 x 4 px (the old were 4 px), the lane 1.1 m longer aft (155.6 to 160.5; she at 160.35, the cue rack 161.0, the golf bag to 163.65): the disc's own way between the two cues was 88 px, 141 now.
+
+Approved ("Yes. Give them the same wash") and built: `src/world/shuffle.js` (`Shuffleboard`), `SHUFFLE` in the config, the mishap `disc` (1). A round 6.05 s: 1.3 s of aim, his push, 1.45 s of sliding, the same from her side. Whatever slides stops at the next thing in its way and that slides on: so a tangerine on the
+lane is sent along to the far cue and pushed back if left; taken from a cue, there is another disc. Both washed 12%, as the basketball players (the user asked what theirs is). Walked through unlooked it catches her 10 or 11 times in 20, each way; the cake's low hop clears it from 16 to 70 px before it.
+`disc-play.gif`, `disc-slip.png`, `disc-wash.png`, `disc_sweep.py`. Sounds `discPush`, `discSlide`, `discClack` (unheard by me). Start place `shuffle12`. Test `region8.shuffle`.
+
+**Played (the user): "The tangerine mechanic is broken, and two pucks appear ... It either has to be done right, or we have to drop the entire tangerine mechanic. Also, if she faces the puck while running at it, she has to trip forward".** The disc had stopped where it struck the tangerine, so that a cue could be left with
+nothing, and a second disc came. Made again, simply: **one disc, always the whole lane; the players push only it**; a tangerine in its way is knocked on once, hard enough to roll off 28 px past the far player's feet, hers to pick up there. **The disc ahead of her: forward over it, on her belly (25a, the gym ball's); up from behind:
+her feet away, sat (1)**; the cake falls the way she does. `region8.shuffle` made over (tangerines at five places, two at once). `disc-tangerine.gif`, `disc-trip.gif`.
+
+**"If she is standing there and is hit by the puck, the same gag should play. Otherwise it makes no sense" (the user):** it meets her running or standing alike: at her front forward over it, her back to it sat; only a hop, a dash, or the disc at rest, is nothing. `disc-stand.png`.
+
+**54 approved in play (the user, 2026-12-17: "Approved").** Next: 69, the birdwatcher.
+
 ## Deck 10 (the Refinement session)
 
 **Begun 2026-12-12**, by the decks-in-turn rule above (the user: "Let's start working on deck 10. Collect everything that

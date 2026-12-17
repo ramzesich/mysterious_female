@@ -10071,3 +10071,15 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 ## 2026-12-17: deck 11 approved and closed (the Implementation session)
 
 - The user, after playing it through. Nothing changed in the game; a whole-deck link in `docs/start-links.md`, starting by the spa's lamp (from the reception a hit before any lamp sent her to deck 3).
+
+## 2026-12-17: deck 12 begun: the cake, the wedding, the ceremony, the shuffleboard (the Implementation session, `fill-ship`)
+
+- **The cake (row C; the user's 12O to 12T, approved in play):** a new cake and its silver tray, the bubble's the same; **balanced in her hands** (walking leans it back, a step the way it leans rights it); its fall a generated clip, the tiers apart; its hint taken out ("it is not need here"). On its table from the
+  start and hers at any time, the flag `cake_asked` gone (until then it appeared, unseen, when she came near the planner: the rule of 2026-12-02 given up for it by the user).
+- **The wedding:** the planner with no microphone, 1 px lower, not to be passed, no bounce; she takes the tray and the party walks into the Chapel, its camera kept ("I like that"); her hands on the tray from every side; the stand shoved aside.
+- **The ceremony (row 94; the user's 12U, 12V):** the kiss, the bouquet thrown and batted on, caught by a jump. First no secret ("If we cannot return to it ... it cannot be a secret"), then one, by the user's idea: **thrown again until she has it**, after the ending too; `sec_bouquet`, twenty-five secrets still. She is never held.
+  A vase with it (12Y, the user's own pixels, washed 12%) on cabin 8206's desk at the end.
+- **↓ over the pools drops her no more** (the user: "It serves no purpose"); the canopy's tangerine is taken by a jump from deck 11, as the user had always done (a note in the data said otherwise).
+- **The shuffleboard (row 54):** the two really play; the disc trips her running or standing. Its tangerine rule was first a chain of pushes that left two discs; made again with one disc and a plain knock.
+- **The documents' gaps filled, by a rule run over them:** the source files, tools and by-hand files `CLAUDE.md` did not name, and the ids and hits `docs/population.md` did not (its §2.10).
+- **Art:** about 130 generations.

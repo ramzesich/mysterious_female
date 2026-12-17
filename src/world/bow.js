@@ -288,6 +288,8 @@ export const bow = {
         if (!B) return;
         this.B = B;
         this.kidInBath();
+        this.setupCeremony();
+        this.plannerStands();
         w.movers.push(new Steam(w, B.steam));
         w.movers.push(this.pit = new BallPit(w, B.pit));
         // Splash Academy's kids: the pillow siege over the castle, and tag aft of it (src/world/splash.js).
@@ -375,11 +377,6 @@ export const bow = {
         const s = this.scene, w = this.world, P = this.P, B = this.B, her = s.player;
         if (!B) return;
         const play = s.mode === 'play';
-        // The planner shows what she is waiting for; from then on the cake is hers to take.
-        const pl = this.who('npc_planner');
-        if (pl?.on && play && !P.has('cake_asked') && s.route === 'inside' && Math.abs(her.y - pl.y) < 8 && Math.abs(her.x - pl.x) < 4.5 * M) {
-            P.setFlag('cake_asked');
-        }
         // A cake gone over: the pastry chef's sigh, the next time she stands before him.
         const has = w.carry?.kind === 'cake';
         if (this.hadCake && !has && !this.handing && !P.has('wedding')) this.sighDue = true;
@@ -397,8 +394,8 @@ export const bow = {
             if (close && !this.bowed) this.people.play(rec, 'bow');
             this.bowed = close || (this.bowed && Math.abs(her.x - rec.x) < 5 * M);
         }
-        // In the chapel, the first time after the party has gone in: the ceremony.
-        if (play && s.route === 'chapel' && P.has('wedding') && !P.has('ceremony') && !this.inCeremony) this.ceremony();
+        // In the chapel, the first time after the party has gone in: the ceremony (src/world/ceremony.js).
+        this.updateCeremony(dt, time);
     },
 
     // E at the wedding planner (population: `npc_planner`, `scn_wedding`): the cake from Cagney's.
@@ -408,119 +405,11 @@ export const bow = {
         if (!pl || P.has('wedding')) return false;
         if (w.carry?.kind !== 'cake') {
             if (w.carry) return false;
-            if (!P.has('cake_asked')) P.setFlag('cake_asked');
             w.nudge(pl);
             return true;
         }
-        pl.state = 'acting';
-        this.handing = true;
-        w.cut(async () => {
-            const her = s.player, D = s.DEPTH, W = this.B.wedding, cam = s.cameras.main;
-            const pan = (x, y, ms) => new Promise(resolve => cam.pan(x, y, ms, 'Sine.easeInOut', true, (_, k) => { if (k === 1) resolve(); }));
-            her.setFlipX(pl.x < her.x);
-            pl.dir = her.x < pl.x ? -1 : 1;
-            this.people.place(pl);
-            await w.wait(200);
-            w.carryBox.give();
-            const cake = s.add.image(her.x + (her.flipX ? -14 : 14), her.y - 34, 'things', 'wedding-cake').setOrigin(0.5, 1).setDepth(D.player + 0.05);
-            w.add([cake]);
-            sfx.give();
-            await w.tween({ targets: cake, x: pl.x + pl.dir * 13, y: pl.y - 30, duration: 420, ease: 'Sine.easeInOut' });
-            sfx.at(pl.x, pl.y).aah();
-            sfx.done();
-            w.sparkle(cake.x, cake.y - 20);
-            await w.wait(350);
-            // The rope off, the doors open, and in they go: the couple first, the guests, the planner
-            // last with the cake.
-            const ropes = P.blockDrawings.filter(d => d.id === 'wedding').flatMap(d => d.items);
-            s.tweens.add({ targets: ropes, alpha: 0, duration: 250 });
-            for (const id of W.doors) {
-                const d = s.bulkheads.find(b => b.id === id);
-                if (d) {
-                    d.ajar = true;
-                    s.setBulkheadOpen(d, true);
-                }
-            }
-            sfx.doorHeavy();
-            cam.stopFollow();
-            s.viewOverride = 12;
-            const party = ['amb_wed_d', 'amb_wed_c', 'amb_wed_b', 'amb_wed_a', 'amb_wed_groom', 'amb_wed_bride'].map(id => this.who(id)).filter(p => p?.on);
-            const walkIn = async (p, delay, carried) => {
-                p.state = 'acting';
-                await w.wait(delay);
-                p.dir = -1;
-                this.people.place(p);
-                this.people.anim(p, 'walk', { speed: 1.25 });
-                const place = () => {
-                    this.people.place(p);
-                    carried?.setPosition(p.x - 13, p.y - 30);
-                };
-                await w.tween({ targets: p, x: W.chapelX + 6, duration: Math.abs(p.x - W.chapelX) * 7, onUpdate: place });
-                await w.tween({ targets: [p.sprite, carried].filter(Boolean), alpha: 0, duration: 220 });
-                p.gone = true;
-                p.items.forEach(i => i.setVisible(false));
-                p.sprite.setAlpha(1);
-            };
-            const going = party.map((p, i) => walkIn(p, 400 + i * 300));
-            going.push(walkIn(pl, 400 + party.length * 300 + 200, cake));
-            sfx.bells();
-            await pan(W.lookX, W.y - HALF - 20, 1300);
-            await pan(W.chapelX + 150, W.y - HALF - 20, 2600);
-            await Promise.all(going);
-            cake.destroy();
-            await w.wait(300);
-            await pan(her.x, her.y - HALF, 1500);
-            s.viewOverride = null;
-            cam.startFollow(her, true, 0.15, 0.15);
-            cam.setFollowOffset(0, HALF);
-            for (const id of W.doors) {
-                const d = s.bulkheads.find(b => b.id === id);
-                if (d) d.ajar = false;
-            }
-            this.handing = false;
-            P.setFlag('wedding');
-            ropes.forEach(i => i.setAlpha(1));
-        });
+        this.weddingWalk(pl);       // (src/world/wedding.js)
         return true;
-    },
-
-    // The ceremony (population: `scn_ceremony`): the first time she steps into the chapel after the
-    // party. A kiss, hearts, confetti. (Its frame on the wall, `slot_chapel`, went on 2026-12-06: the Sushi Bar's now.)
-    ceremony() {
-        const s = this.scene, w = this.world, D = s.DEPTH;
-        this.inCeremony = true;
-        w.cut(async () => {
-            const bride = this.who('amb_cer_bride'), groom = this.who('amb_cer_groom'), a = this.who('amb_cer_a');
-            await w.wait(700);
-            if (!bride?.on || !groom?.on) {
-                this.P.setFlag('ceremony');
-                return;
-            }
-            const mid = (bride.x + groom.x) / 2, y = bride.y;
-            // Confetti from above, all the way through.
-            const confetti = s.time.addEvent({ delay: 70, loop: true, callback: () => {
-                const c = s.add.rectangle(mid + Phaser.Math.Between(-70, 70), y - 118, 2, 2, BALLS[Phaser.Math.Between(0, BALLS.length - 1)]).setDepth(D.fx);
-                w.add([c]);
-                s.tweens.add({ targets: c, y: y - 4, x: c.x + Phaser.Math.Between(-14, 14), angle: 360, duration: Phaser.Math.Between(1300, 2000), onComplete: () => c.destroy() });
-            } });
-            await w.wait(900);
-            this.people.play(groom, 'kiss');
-            await this.people.play(bride, 'kiss');
-            sfx.at(mid, y).kiss();
-            sfx.at(mid, y).bells();
-            sfx.at(mid, y).cheer(2.6);
-            for (let i = 0; i < 5; i++) {
-                const heart = s.add.text(mid + Phaser.Math.Between(-10, 10), y - 62, '♥', { fontFamily: 'Verdana, sans-serif', fontSize: '9px', color: '#e83b3b', resolution: 4 }).setOrigin(0.5).setDepth(D.fx);
-                w.add([heart]);
-                s.tweens.add({ targets: heart, y: heart.y - 26 - i * 4, x: heart.x + Phaser.Math.Between(-12, 12), alpha: 0, duration: 1300, delay: i * 160, onComplete: () => heart.destroy() });
-            }
-            if (a?.on) this.people.play(a, 'sip');
-            await w.wait(1900);
-            confetti.remove();
-            await w.wait(700);
-            this.P.setFlag('ceremony');
-            w.secretFound('sec_ceremony');
-        });
     },
 
     // The kid in the kids' pool's bubble bath: in front of its far rim and its foam, behind its water and its near wall

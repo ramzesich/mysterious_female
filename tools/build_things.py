@@ -33,7 +33,8 @@ SCALE = {"gull-perched": 20, "gull-up": 22, "gull-down": 10, "robot": 52,
          # Region 8, deck 12's sun deck: two more, on loungers of their own.
          "sunbather-3": 27, "sunbather-4": 22,
          # Region 9: the wedding cake, carried at her hands: its top about level with her head.
-         "wedding-cake": 25,
+         # (Made again after the balance bar's own, the user's 12O, 2026-12-17: `wedding-cake/`.)
+         "wedding-cake": 30,
          # The things to find, region 1 (docs/plan-three-uses.md §4.1): Bumbot's tennis ball, wool and
          # feather on a stick, her little flag of Ukraine on its stand.
          # (His ball is his rattle ball since 2026-12-02, from the user's photo (bumbot_1), 10 px by
@@ -195,6 +196,7 @@ OWN_COLOURS |= {"towel-basket", "returned-books", "library-stool", "binoculars-s
 # 2026-12-02, assets/source/things/tries/deck6/shop_rack_cut.py.)
 OWN_COLOURS |= {"shop-rack", "shop-rack-clothes"}
 OWN_COLOURS |= {"desk-bell", "desk-bell-down", "eye-chart", "med-scale", "pills-strip"}     # (the Medical Center's desk bell, up and struck, its eye chart, tools/draw_eye_chart.py, its scale, its strip of tablets, 2026-12-07)
+OWN_COLOURS |= {"wedding-cake"}
 OWN_COLOURS |= {"desk-mic"}     # (Guest Services' paging microphone, the user, 2026-12-14: assets/source/guest-services/mic/)
 OWN_COLOURS |= {"housekeeping-cart", "towel-stack-swan"}     # (the steward on his rounds made again, his cart NZ and its towel stack OG, the user, 2026-12-11: assets/source/people/rounds-raw/)
 OWN_COLOURS |= {"linen-cart"} | {f"towelart-{n}" for n in ("elephant", "bear", "swan", "turtle", "dragon", "anteater", "alligator")}     # (deck 10's linen cart and the towel animals she folds at it, 10T and 10V, 2026-12-13: tries/towel-animals/)
@@ -211,7 +213,9 @@ WASH = {"lifejacket-box": (0.20, (0xc9, 0xce, 0xd3)),
         "console-table": (0.35, (0xE9, 0xDF, 0xCC)),
         # (Splash Academy's castle taken down for the night, in the background (the user, 2026-11-27): 20%, deck 7's,
         # toward the room's sunny wall, #fbe9a6.)
-        "pillow-castle-down": (0.20, (0xfb, 0xe9, 0xa6))}
+        "pillow-castle-down": (0.20, (0xfb, 0xe9, 0xa6)),
+        # (The bouquet's vase on cabin 8206's desk: "give the flowers a little wash", the user, 2026-12-17: 12%, toward the cabin's wall.)
+        "bouquet-vase": (0.12, (0xec, 0xe3, 0xcf))}
 # Pictures the user drew by hand in Paint, on a white ground (white is empty) or a magenta one (`MAGENTA`): name -> its
 # file's stem. **Never written by a tool** (CLAUDE.md): his handheld (15), the user's own pixel edit of my 24 x 11,
 # 2026-11-21; Bumbot's cat sticks (3, the snack), the user's edit of his close-up shrunk to 7 x 14 by majority (the
@@ -223,8 +227,9 @@ WASH = {"lifejacket-box": (0.20, (0xc9, 0xce, 0xd3)),
 # His guitar pick (16): the user's own Paint edit of its world picture, 8 x 9, 2026-12-15, in its own colours.
 BY_HAND = {"handheld": "handheld-by-hand", "snack-tube": "snack-tube-by-hand", "flag-ua": "flag-ua-by-hand",
            "bookmark-book": "bookmark-book-by-hand", "coffee-saucer": "coffee-cup-by-hand",
-           "desk-bell": "desk-bell-by-hand", "guitar-pick": "guitar-pick-by-hand"}
-MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand", "coffee-cup-by-hand", "desk-bell-by-hand", "guitar-pick-by-hand"}
+           "desk-bell": "desk-bell-by-hand", "guitar-pick": "guitar-pick-by-hand",
+           "bouquet-vase": "bouquet-vase-by-hand"}     # (the wedding bouquet in its teal vase, cabin 8206's desk, 12Y and the user's own pixels, 2026-12-17: tries/bouquet-vase/)
+MAGENTA = {"snack-tube-by-hand", "flag-ua-by-hand", "bookmark-book-by-hand", "coffee-cup-by-hand", "desk-bell-by-hand", "guitar-pick-by-hand", "bouquet-vase-by-hand"}
 
 
 def by_hand(path):
@@ -349,11 +354,7 @@ def piece(path, name=None):
         img = outlined(img, OUTLINE[name])
     for (x, y), c in MEND.get(name, {}).items():
         img.putpixel((x, y), tuple(bytes.fromhex(c)) + (255,))
-    if name in WASH:
-        k, wall = WASH[name]
-        img.putdata([(*(round(c + (w - c) * k) for c, w in zip(p[:3], wall)), p[3]) if p[3] else p
-                     for p in img.get_flattened_data()])
-    return img
+    return washed(img, name)
 
 
 def outlined(img, colour):
@@ -370,9 +371,17 @@ def outlined(img, colour):
     return out
 
 
+def washed(img, name):
+    if name in WASH:
+        k, wall = WASH[name]
+        img.putdata([(*(round(c + (w - c) * k) for c, w in zip(p[:3], wall)), p[3]) if p[3] else p
+                     for p in img.get_flattened_data()])
+    return img
+
+
 def build():
     pieces = [(p.stem, piece(p)) for p in sorted(SRC.glob("*.png")) if p.stem not in SKIP and p.stem not in BY_HAND and p.stem not in BY_HAND.values()]
-    pieces += [(name, by_hand(SRC / f"{stem}.png")) for name, stem in BY_HAND.items()]
+    pieces += [(name, washed(by_hand(SRC / f"{stem}.png"), name)) for name, stem in BY_HAND.items()]
     # (A close-up the user finished by hand is read from their file, magenta empty: her massage pad's.)
     pieces += [(name, piece(CLOSEUPS / f"{src}.png" if (CLOSEUPS / f"{src}.png").exists() else CLOSEUPS / f"{src}-by-hand.png", name))
                for name, src in FROM_CLOSEUP.items()]

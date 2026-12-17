@@ -842,11 +842,12 @@ export const PAUSE = { titleY: 62, rules: [100, 226], rule: 0x7f708a, optionY: 1
 // cat portrait the twentieth, the same day: the chime as she turns to us and shrugs at it; deck 10 aft's towel animals the
 // twenty-first, the user, 2026-12-13: the chime with the first one's heart; the same day the Medical Center's bell, eye chart
 // and scale, twenty-four: the chime as she shrugs, as she shrugs, as she steps down from her reading; Guest Services' microphone
-// the twenty-fifth, 2026-12-14: as she shrugs.)
+// the twenty-fifth, 2026-12-14: as she shrugs. 2026-12-17: the Chapel's ceremony, watched, is none any more; its bouquet, caught, is, in its place:
+// thrown again until she has it, so that it can always be had.)
 export const SECRETS = ['sec_dance', 'sec_spotlight', 'sec_peek_sea', 'sec_court', 'sec_telescope', 'sec_piano',
     'sec_slide', 'sec_captain', 'sec_chess', 'sec_hottub', 'sec_jackpot', 'sec_pinata', 'sec_oddbook', 'sec_crate_galley',
-    'sec_cat_photo', 'sec_engraving', 'sec_shower', 'sec_ceremony', 'sec_chute', 'sec_cat_look',
-    'sec_towelart', 'sec_bell', 'sec_eye_chart', 'sec_scale', 'sec_mic'];
+    'sec_cat_photo', 'sec_engraving', 'sec_shower', 'sec_chute', 'sec_cat_look',
+    'sec_towelart', 'sec_bell', 'sec_eye_chart', 'sec_scale', 'sec_mic', 'sec_bouquet'];
 
 // The pictures (the user's photos and paintings in frames, §6.4): E opens one full screen, the same every time, no chime;
 // recorded as seen and counted on the win screen ("Pictures found") by this list, as the secrets are by theirs (the
@@ -882,6 +883,7 @@ export const LUNGE = {
 export const MISHAPS = {
     chips: {},              // the casino's spilled chips
     popcorn: {},            // the theatre's spilled popcorn (deck 6)
+    disc: {},               // the shuffleboard's disc, run onto while it slides (deck 12, 54)
     lead: {},               // the dog's lead (deck 4)
     trays: {},              // trays on the floor by a "Do Not Disturb" door
     papers: {},             // the paper rounds' papers (deck 5)
@@ -971,7 +973,7 @@ export const MISHAPS = {
 // that cannot (a tray in her hands spilled, a hit in the air).
 export const MISHAP_SCENES = {
     // (`slide`: s she slides on in her slip, from her speed to a stop, before she sits down: the user, 2026-11-27.)
-    '1': { word: 'slipped', react: 'slipback', down: 'sit', slide: 0.3 },     // she runs onto the chips, the popcorn
+    '1': { word: 'slipped', react: 'slipback', down: 'sit', slide: 0.3 },     // she runs onto the chips, the popcorn, the shuffleboard's disc
     '2': { word: 'tripped', down: 'belly' },     // into the dog's lead: down whatever she carries
     '3': { word: 'tripped', react: 'stumble', down: 'belly', gag: 'tray' },  // onto the trays: she rides one off (`Trays.ride`)
     '4a': { word: 'slipped', react: 'stumble', down: 'belly', gag: 'paperFront' },   // a paper at her front: her leg up behind, on her belly
@@ -1955,4 +1957,39 @@ export const CORK = {
     leave: ['cork-pop', 4], mouth: [18.5, 43.5],
     fly: { '-1': 0.35, '1': 0.22 }, meetPx: 40, bounceS: 0.2, bouncePx: 8, bounceUp: 6, tumbleMs: 40,
     coolMs: 2500, periodMs: 6000, nearK: 0.6,
+};
+
+// The wedding party's walk into the chapel (src/world/wedding.js; the user, 2026-12-17). `takeMs`, `cheerMs`: a frame of the planner's reach and of the couple's cheer; `giveMs` the tray across;
+// `beatMs` from the cheer's start to the camera's going; `guestMs` between one guest's setting off and the next; `plannerMs` hers; `turnMs` she faces us as she turns round. `speed` px/s for all,
+// `guestStep`, `pairStep`, `carryStep` how far each walk's planted foot goes back a frame, px (`walkFps` the people's sheet's own); `doorAhead` how far from the far door it opens for the first guest.
+// At the chapel: `turnAt` where they turn in, from the door's middle; `opening` the door's own, past its leaf; `brideAt`, `groomAt` where the two stand in their picture arm in arm, from its middle;
+// `backMs` their back to us, `inMs` the step in, `inUp` px up, `inside` how far on they go out of sight; `afterHerMs` the groom after his bride. `aside`, `asideMs`: the PRIVATE EVENT stand shoved along the wall by the door. `stands`: how wide the planner stands in her way, px.
+export const WEDDING = {
+    takeMs: 70, giveMs: 260, cheerMs: 75, beatMs: 250, guestMs: 280, plannerMs: 2150, turnMs: 110,
+    speed: 80, guestStep: 5.7, pairStep: 5.2, carryStep: 4.2, walkFps: 8, doorAhead: 70,
+    turnAt: 2, opening: [-7, 11], brideAt: 7, groomAt: -12, backMs: 110, inMs: 200, inUp: 2, inside: 34, afterHerMs: 420,
+    aside: 28, asideMs: 260, stands: 42,
+};
+
+// Deck 12's shuffleboard (src/world/shuffle.js; 54, the user, 2026-12-17). `aimMs`: each one's still moment before the push, the lane safe; `man`, `lady`: a frame of the push, ms, how far ahead of their middle the cue's
+// head is in each (hers in shuffle.json), how long their disc slides, s; `holdMs`, `backMs`: the lunge held, a frame of coming up again. `touch`: from the cue's head to a disc's middle; `apart`: a tangerine against it,
+// middle to middle; `past`: px behind the far player, where it rolls to once knocked; `live`: px/s, from which a disc trips her within `reach` px; `near`: px, they play with her that near.
+export const SHUFFLE = {
+    aimMs: 1300, man: { ms: 85, head: [28, 29, 30, 32, 33], slideS: 1.45 }, lady: { ms: 75, slideS: 1.25 }, holdMs: 350, backMs: 90,
+    touch: 5, apart: 10, past: 28, live: 25, reach: 10, near: 900,
+};
+
+// The ceremony in the Chapel (src/world/ceremony.js; 12V, the user, 2026-12-17), its clock the storyboard's (docs/part-11-round-3/deck12/ceremony_board.py), s. `at`: who stands where, px from the
+// room's left; `apart` either of the couple from their middle; `cake` on the side table, px up. `kiss`, `toss`: each clip's frames and how long each is held; the kiss till `throwAt` (she is free all through);
+// the bouquet leaves the bride's hands at `releaseAt` in her clip. `legs`: its flight, from, to (px, px up), its top, s: to the girl in mint, to the young man, to the old one. `reach`: how near the bouquet
+// is to be, beside her middle and over her feet (her hands are 70 px over them in her catching picture), and how far off the floor she is; `topUp`: no higher, her feet, with it in her hands. `catchLow`: how high her feet are drawn in her catching picture. `lead`: the picture shifted aft, so that the whole
+// room is in it (20 px of it the camera's own slack). `laughS`: the old man has it, they laugh; `back` his toss to the bride; `againS` later she throws again; `inS`: before her throw as Bumbusik comes back in, the kiss seen.
+export const CEREMONY = {
+    at: { planner: 28, old: 92, young: 118, mint: 146, couple: 202, hat: 259 }, apart: 11, cake: { x: 291, up: 25 },
+    kissAt: 0.6, kiss: [[0, 0.09], [1, 0.09], [2, 0.09], [3, 0.09], [4, 1.35], [6, 0.09], [7, 0.09], [8, 0.09]],
+    throwAt: 2.95, toss: [[0, 0.07], [1, 0.07], [2, 0.07], [3, 0.07], [4, 0.07], [5, 0.12], [6, 0.09], [7, 0.25], [8, 0.07], [9, 0.07], [10, 0.07], [11, 0.07], [12, 0.07], [13, 0.07], [14, 0.08], [15, 0.08], [16, 0.08], [17, 0.08], [18, 0.08], [19, 0.08]],
+    releaseAt: 10, turnS: 0.11,
+    legs: [{ from: [204, 74], to: [150, 72], top: 108, s: 1.5 }, { from: [150, 72], to: [122, 72], top: 106, s: 1.4 }, { from: [122, 72], to: [101, 46], top: 104, s: 1.3 }],
+    reach: { air: 14, x: 18, low: 28, high: 82, hands: 70, snap: 16 }, topUp: 38, catchLow: 7,
+    hearts: [-14, 10, -3, 16, -18, 4], idleMs: 160, joyMs: 85, holdMs: 500, lead: 42, laughS: 1.5, back: { from: [107, 50], to: [203, 34], top: 106, s: 1.35 }, againS: 0.35, inS: 1.2,
 };

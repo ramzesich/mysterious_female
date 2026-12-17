@@ -11,7 +11,7 @@ Each entity has an **id** for the layout file (`tools/ship_layout.py`) and the m
 `npc_` a person, `amb_` scenery people (no collision, no bubble), `haz_` a hazard or obstacle, `blk_`
 a block on a flight, `rdr_` a card reader on a door or flight, `door_` a one-way or scripted door,
 `tan_` a tangerine, `book_` a library book, `item_` another pickup, `src_` a tray source, `cp_` a
-checkpoint, `sec_` a secret (the twenty-five of GAME_DESIGN.md §6.1.11, the user, 2026-12-05; Guest Services' `sec_mic` 2026-12-14; the chute's `sec_chute` and the cat portrait's `sec_cat_look` 2026-12-09, the towel animals' `sec_towelart` and the Medical Center's `sec_bell`, `sec_eye_chart`, `sec_scale` 2026-12-13), `quirk_` a quirk that is
+checkpoint, `sec_` a secret (the twenty-five of GAME_DESIGN.md §6.1.11, the bouquet's `sec_bouquet` in the ceremony's place since 2026-12-17; the user, 2026-12-05; Guest Services' `sec_mic` 2026-12-14; the chute's `sec_chute` and the cat portrait's `sec_cat_look` 2026-12-09, the towel animals' `sec_towelart` and the Medical Center's `sec_bell`, `sec_eye_chart`, `sec_scale` 2026-12-13), `quirk_` a quirk that is
 none, `prop_` a thing only to look at, `slot_` a photo slot, `room_` an enterable room, `bb_` a Bumbot
 beat, `riv_` a rival appearance, `scn_` a scripted scene, `sign_` a sign, `gull_` and `gust_` the
 weather.
@@ -272,6 +272,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 
 | Hazard | Where | Scenarios | Gag | Sounds | Checked in |
 |---|---|---|---|---|---|
+| The shuffleboard's disc (54, 2026-12-17), sliding, she running or standing | 12 | 25a at her front; 1 at her back | none: the built trip and fall; the built slip (sit). A load spilled, the cake forward or back as she would go | `discPush`, `discSlide`, `discClack`, `slip` | `region8.shuffle` |
 | `haz_chips` (the slots' spills) | 7 | 1 | none: her slide, then the built fall (sit) | `slip` | `region3` |
 | `haz_popcorn` (the man with the tub's spills, 2026-11-27; on the Stardust balcony since 2026-12-05) | 7 | 1 | none: her slide, then the built fall (sit) | `popcornRustle`, `popcornSpill`, `slip` | `mishaps.popcorn` |
 | Deck 10's officer's cap, rolling (`haz_capofficer_10`, `cap`, 2026-12-13) | 10 | 25a, 25b | none: the built falls | `knock`, `oh` | `region9.cap` |
@@ -328,6 +329,59 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | Deck 10's bedmaker's sheet (`haz_bedsheet_10`, 10F, 2026-12-12), under it as it starts to fall (between its tip and 1 m short of her doorway; never with a load, never in her dash) | 10 | 43 | the sheet drapes over her, she staggers about as a ghost dragging it out of the bedmaker's hands, then her checkpoint (`src/world/bedsheet.js`, the ship scene's `thingGag`) | `whoosh`, `cloth` | `region4.sheet` |
 | The shaft's four spiders (`SHAFT["spiders"]`, 2026-12-07), crawled into or down on her | 9 | 42 | it jumps into her hair, she tears at it with both hands (`src/world/shaftwind.js`) | `scare`, `cloth` | `region4.wind` |
 | Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
+
+**Hits added since the table, by their name in `src/world/mishaps.js` (written up 2026-12-17):** `railgull` (a balcony rail's gull) 20; `funnelgull` 21; `crossgull` (across her glide) 22; `lampsparks` (the Stardust balcony's lamp, row 93) 29, the shock;
+`cable` (the blues guitarist's cable) 30; `cork` (Magnum's champagne) 33; `floristBack` (into the florist's back) 39b; `bulgeRun` (the bulge under the atrium walk's carpet, run onto) 40b; `vrgirlBack` (the VR girl's back) 41b; `waltz` (the waltzing couple) 45;
+`planeHead` (a cadets' paper plane on her head) 44, `plane` (into a cadet) 10f; `techroll` (the Internet Café's technician rolling on his chair) 9a head on, 9d into his back, 9e from behind.
+
+### 2.10 The ids the decks' tables do not name (written up 2026-12-17)
+
+Each is in `tools/population.py` by this id; its story is in the part-11 log or in its file's head.
+
+| Id | Deck, m | What |
+|---|---|---|
+| `haz_board_ride_4` | 4, 212.5 | A skateboard left outside a crew cabin: stepped on at a run she rides it (3) |
+| `haz_board_4` | 4, 188.3-190.2 | The electrician's power board: its sparks shock her (29) |
+| `haz_hurry_4` | 4, 207.6-211.6 | The housekeeper hurrying between two doors |
+| `haz_lost_4` | 4, 24.1-27.6 | The lost tourist with his map |
+| `haz_minibar_4` | 4, 85.2-87.6 | The minibar stewardess and her dolly of water |
+| `haz_pillows_4` | 4, 151.6-155.6 | Two children in pyjamas at a pillow fight |
+| `haz_rail_4` | 4, 137.0-138.2 | The garment rail she wades through |
+| `haz_towelman_4` | 4, 172.4-180.4 | The towel steward behind his pile |
+| `haz_cleaner_5_1` | 5, 103.7-105.3 | The cleaner of `haz_mop_5`'s wet floor |
+| `haz_papers_5b` | 5, 57.5-72.0 | The second paper round (4a, 4b) |
+| `haz_trays_5b`, `haz_trays_5c` | 5, 226.1 | Trays on the floor (3), until the officer's lunch |
+| `haz_assistant_6`, `haz_books_6`, `haz_stool_6` | 6, 169.95-178.8 | The Library's assistant shelving, the pile of returned books, the rolling stool (25a, 25b) |
+| `haz_reader_6` | 6, 170.8-177.0 | The newspaper reader whose sheet slides off (4a, 4b) |
+| `haz_dust_6` | 6, 164.2 | The Library's cleaner and her dust (32) |
+| `haz_basket_6`, `haz_rack_6` | 6, 127.9; 130.6 | The gift shop's towel basket and its dress rack |
+| `haz_studio_6`, `haz_modelguest_6` | 6, 131.7; 148.3 | The studio's photographer and the guest posing |
+| `haz_guitar_6`, `haz_blast_6` | 6, 144.1 | The Windjammer's blues guitarist: his cable (30), his solo's blast (31) |
+| `haz_couple_6`, `haz_walkers_6` | 6, 84.3; 194.5-203.5 | The couple at the atrium's rail; the strolling pair |
+| `haz_viking_6` | 6, 95.6-100.9 | The guest dressed as a Viking, marching |
+| `haz_sleeper_6` | 6, 55.4-62.65 | The sleepwalker in his duvet (`src/world/sleeper.js`) |
+| `haz_doorjet_6` | 6, 40.9-44.2 | The sticker door and the kid's water jet (row 87) |
+| `haz_tech_6` | 6, the Internet Café | The technician rolling between his desk and the printer |
+| `haz_usher_6` | 6, 212.8-219.4 | The theatre's usher with her torch |
+| `haz_popcorn2` | 6, 233.2 | The second guest's popcorn (1) |
+| `haz_cup_6` | 6, 221.0-224.5 | A rolling cola cup (25a, 25b) |
+| `haz_hose_6` | 6, the promenade, 149.0-152.0 | The hose and its wet deck |
+| `haz_chips_3` | 7, 166.79 | The casino's chip machine (1) |
+| `haz_cork_7` | 7, 111.2-115.0 | Magnum's barman's champagne cork (33) |
+| `haz_cart_8_186`, `haz_cart_10_237` | 8, 186; 10, 237.7 | Service carts, hopped |
+| `haz_dnd_8a1`, `haz_dnd_8a2`, `haz_trays_8a1` to `8a6` | 8, 204.9 on | The breakfast rush: two "Do Not Disturb" doors (23), six lots of trays (3) |
+| `haz_planes_9` | 9, 44.0-52.0 | Two cadets and their paper planes (44) |
+| `haz_waltz_9` | 9, 31.0-40.0 | The officer and his wife waltzing (45) |
+| `haz_line_10a`, `10b`, `10c` | 10, 125.4; 224.4; 99.4 | Washing lines across a balcony's partition |
+| `haz_trays_10a1`, `10a2` | 10, 205.4; 208.4 | Trays by a "Do Not Disturb" door |
+| `haz_crates_11` | 11, 232.4 | Two pine crates, broken or hopped |
+| `haz_balls_a`, `haz_balls_b` | 12, 146.9; 154.4 | The court's two hoops and their players (14a, 14b) |
+| `haz_flare_a`, `haz_flare_b` | 12, 185.4 on | Teppanyaki's two grills (19) |
+| `keep_flag`, `keep_wool`, `keep_owl`, `keep_pad`, `keep_plant`, `keep_snack` | 5, 140.7; 5, 24.2; the promenade, 140.6; 7, 240.3; cabin 6, 48 m; the dry store | Her flag; Bumbot's wool ball, owl; her massage pad, plant; his cat sticks |
+| `npc_bride`, `npc_groom` | 9, 135.0, 135.75 | The honeymooners, until their photo (`src/world/honeymoon.js`) |
+| `npc_guest_in` | `guest10` | The balcony guest, in again |
+| `npc_kid_tub` | 11, 132.96 | The kid in the hot tub, until near-catch 5 |
+| `npc_husband_home` | cabin 8206 | Her husband, at the end |
 
 ## 3. The decks, bow to stern
 
@@ -945,12 +999,12 @@ their own: `FLOCK_BIRDS`; the one on the slide's top gone 2026-12-05, the user);
 the user: "inside the bubble bath", the water over him from his ring's middle down: `kidInBath`, `BATH` in
 src/world/bow.js). The mushroom has no water hanging from its cap (2026-12-05, `assets/source/ship/mushroom-dry/`).
 
-**The chapel lobby 67-74.** 68.6 the chapel (built): `scn_ceremony` after the cake (a secret; its picture, `slot_chapel`, went to the Sushi Bar 2026-12-06)
+**The chapel lobby 67-74.** 68.6 the chapel (built): `scn_ceremony` after the cake (the bouquet, caught, a secret: thrown until she has it, 2026-12-17; its picture, `slot_chapel`, went to the Sushi Bar 2026-12-06)
 inside; (72 `cp_chapel` went, §2.5); `blk_wedding`: the planner at 76, four guests at 70-80 across the lobbies.
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 76 | `npc_planner` | The wedding planner with a clipboard | `static`; bubble (a cake) within 4 m; E with the cake box: `scn_wedding` | Idle, clipboard |
+| 83.25 | `npc_planner` | The wedding planner with a clipboard (no headset microphone since 2026-12-17) | Nobody passes her until the party goes in (42 px, to the ceiling, no bounce); bubble (the cake) within 4.5 m; E with the cake: `scn_wedding` | Idle, clipboard, walk, clap; her clips with the tray (`assets/ship/wedding.png`) |
 | 70-80 | `amb_wedding_guests` | Four guests chatting across the lobby | A block until `scn_wedding` | Shared bodies |
 
 **Champs Bar 82-102** (redecorated after the real bar, 2026-12-17: one picture, `tools/build_champs.py`). The fan with the foam
@@ -965,7 +1019,7 @@ the 11-12 flight (the carpenter, "WALL REPAIR").
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
 | 111.25 | `keep_tshirt` | His navy t-shirt (13), folded on the first of two loungers (`sunlounger-long`, 111.0 and 112.8, the user's: longer, no armrests) | `pickup` after the table scene (`flag:table`); E; its close-up | |
-| 119-140 | the walk | ↓ drops her through into the pool below (built) | | |
+| 119-140 | the walk | A floor like any other: ↓ dropped her into the pool below until 2026-12-17 (the user: "It serves no purpose") | | |
 | 126.8-130.2 | `npc_oldlady` | **Made again, the user, 2026-12-14** (`src/world/oldlady.js`): the old lady lying on the ship's standard lounger with her book; her parasol past its foot, her bags at either end | An invisible wall round the lounger, to the sky, until `flag:horn`; glares within 4 m; bubble (a mojito) within 3.4 m; E with the mojito, from either side: she drinks it, `book_8` from her hand, asleep (`flag:lady`), the wall as before; a thrown tangerine bounces off her; in the horn's scene up and away forward, barefoot: `item_parasol` at 129.45, her bags stay, `book_8` lying on the lounger if not given | Her own sheet (`tools/build_oldlady.py`) |
 | 138 | `riv_sundeck` | The rival searching under the loungers | `glimpse(region 8)` until the horn's scene; as Bumbot shoots under him he is off his knees into the air, `item_card_off` out of his pocket to 134; then after him, over the sunbed | |
 | 140 | `amb_sunbathers` | Two on loungers | | |
@@ -974,16 +1028,17 @@ the 11-12 flight (the carpenter, "WALL REPAIR").
 alternating, a basketball bounces out, twice, and rolls back: "Bonked" (**since 2026-11-19**, the user: each hoop
 has its player, a man in red at 146.9 m's and a woman in blue at 154.4 m's, standing 1.6 m out where the ball comes
 to rest, lightly washed: a jump shot through the ring every 5 s, half a round apart, the ball bouncing back to
-their feet, picked up, a dribble; "Bonked" from the throw to its second landing; 14a and 14b); 161-164 shuffleboard,
-`amb_shuffle` two players; `sec_court` (E at the ball lying by the court: she picks it up and shoots, her own clip
+their feet, picked up, a dribble; "Bonked" from the throw to its second landing; 14a and 14b); 155.6-160.5 the shuffleboard, its two
+players `amb_shuffle_a` (156.05) and `amb_shuffle_b` (160.35, with a cue) pushing one disc to and fro, a round 6.05 s (54, 2026-12-17;
+`src/world/shuffle.js`): it trips her running or standing (25a at her front, 1 at her back); the cue rack at 161.0, the golf bag at 163.65; `sec_court` (E at the ball lying by the court: she picks it up and shoots, her own clip
 `court-shot`; it goes in through the ring and rolls back to her toes; the hoop's player keeps her ball meanwhile).
 
 **Cagney's 164-174.** 165 `cp_technical`: the "TECHNICAL, CREW ONLY" door at the restaurants'
 forward end, the ladder behind it up to the roof (the plan's "by Teppanyaki" moved here: the funnel's
 base is solid and the stairway climbs its forward face, so the ladder must come up forward of it);
 `npc_engineer` stands at it (below); 166 `tan_12_cagneys`; 173 `src_cake`: Cagney's pass behind a crew
-door, `npc_pastrychef` (`static`, sighs when a cake is dropped), `source(cake)` once the planner has
-asked (and on its table only from then: 2026-12-02; its delivery is made over in deck 12's fill step, plan-the-rest §7f row C); `amb_cagneys` diners.
+door, `npc_pastrychef` (`static`, sighs when a cake is dropped), `source(cake)`, on its table
+from the start and hers at any time (the user, 2026-12-17; only once the planner had been met before); `amb_cagneys` diners.
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
@@ -1154,9 +1209,10 @@ Input locked unless said; each sets its save flag.
    pocket, the old lady up and away as he leaps her sunbed, the rival after him over it; on to the bow: he runs by the
    kids' pool and its gulls go up one by one; back to her: she shrugs. Flags: the card lies there, the sunbed is no
    block (her things stay), the gulls are gone.
-9. **`scn_wedding`:** E at the planner with the cake box: she takes it, the party walks into the
-   chapel over 5 s, the lobbies clear, `blk_wedding` lifts; **`scn_ceremony`:** E at the chapel's
-   door after: the ceremony seen from the back for 5 s, a secret (no frame on the wall since 2026-12-06).
+9. **`scn_wedding`** (made over 2026-12-17, `src/world/wedding.js`): E at the planner with the cake: she tucks her clipboard away and takes the tray, the couple cheer, the guests, the couple arm in arm and she with the cake
+   walk into the Chapel one by one, the camera with them, the stand shoved aside; the lobbies clear, `blk_wedding` lifts; **`scn_ceremony`** (made over the same day, `src/world/ceremony.js`): the first time inside after it,
+   she free all through: the kiss, then the bride's throw, the guests batting the bouquet on; caught by a jump, `sec_bouquet` and the flag `bouquet` (`prop_bouquet_vase` in cabin 8206 from the catch on); missed, tossed back and
+   thrown again, for as long as it takes, after the ending too.
    **`scn_guest`:** E at the balcony guest's balcony door from inside: he comes in, thanks,
    `book_7`; his balcony door is an entry for good.
 10. **`bb_6` near-catch 6 (the bridge; remade 2026-11-25, `docs/near-catch-6-remake-log.md`):** she enters at 40. He washes on the console's aft end, the alarm station beside him (one big red button, a beacon); behind him, in front of the console, the security officer, who ran up here at the horn, frozen mid-creep with his net raised; under the ceiling at the forward end the escape hatch, shut. At the sight of them she is taken: she goes down on her heels, holds out a hand and calls him softly ("Pss-pss-pss", never her cry); he gets up and hops onto the station, over its button, toward her hand; the officer hurries after him on tiptoe and swings; Bumbot springs, and **the hoop comes down on the alarm's button**: it goes down, the beacon lights, the alarm. The hatch's lid drops and its ladder comes down; Bumbot, back on the console behind the officer, runs, leaps onto the ladder and climbs it into the hatch. The officer tugs his net free and goes over backward, the net over his own head; he sits so until the end. She looks up after him and is hers after 6.3 s, facing the ladder. In a jump across the line she comes straight down there. Her way out: up the ladder into the hatch (the bridge kept open, her picture cut at the hatch's mouth) onto the balcony forward of the spa.

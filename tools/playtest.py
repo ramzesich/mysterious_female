@@ -1283,7 +1283,7 @@ def scenario_pool(b):
     b.open("?reset&play&cards=all")
     b.eval("window.__ship.cats.forEach(c => { c.gone = true; })")      # Bumbot's beat at the rim is not this test's
     a, z = POOLS[0]
-    # Deck 12's side walk over the pool area: along it, and down through it with ↓.
+    # Deck 12's side walk over the pool area: along it; ↓ drops her through it no more (the user, 2026-12-17).
     b.teleport(col(POOL_OPENING[0]) * TILE - 16, D12)
     b.hold("right", (x_of((a + z) / 2) - col(POOL_OPENING[0]) * TILE + 16) / 140)
     s = b.state()
@@ -1291,7 +1291,12 @@ def scenario_pool(b):
     b.tap("down")
     wait(1.0)
     s = b.state()
-    ok &= check(s["mode"] == "swim", "↓ drops her from it into the pool below", s)
+    ok &= check(s["mode"] == "play" and s["y"] == D12, "↓ does not drop her through it", s)
+    # Walking off the deck's edge into the water.
+    b.teleport(col(a) * TILE - 40, D11)
+    b.hold("right", 0.8)
+    s = b.state()
+    ok &= check(s["mode"] == "swim", "she walks straight into the pool", s)
     b.shot("pool-swimming")
     x0 = s["x"]
     b.hold("right", 1.0)
@@ -1306,10 +1311,6 @@ def scenario_pool(b):
     s = b.state()
     ok &= check(s["mode"] == "play" and s["y"] == D11 and col(z) * TILE < s["x"] < col(POOLS[1][0]) * TILE,
                 "jump climbs her out at the edge", s)
-    # Walking off the deck's edge into the water.
-    b.teleport(col(a) * TILE - 40, D11)
-    b.hold("right", 0.8)
-    ok &= check(b.state()["mode"] == "swim", "she can walk straight into a pool too", b.state())
     return ok
 
 
@@ -1531,26 +1532,18 @@ def scenario_idle(b):
 def scenario_falls(b):
     b.open("?reset&play")
     b.eval("window.__ship.cats.forEach(c => { c.gone = true; })")      # (Bumbot at the pool's rim would stop her)
-    # One deck: down through deck 12's walk onto deck 11's pool area, aft of the pools.
-    b.teleport(x_of(143.5), D12)
-    wait(0.3)
-    b.tap("down")
-    wait(1.2)
-    s = b.state()
-    ok = check(s["mode"] == "play" and s["y"] == D11, "a one-deck drop into the pool area is fine", s)
-    # (Between the pools she comes down on the hot tub's canopy: a roof she can stand on.)
-    b.teleport(x_of(132.5), D12)
-    wait(0.3)
-    b.tap("down")
-    wait(1.2)
-    s = b.state()
-    ok &= check(s["mode"] == "play" and s["y"] == D11 - 90, "over the hot tub she lands on its canopy", s)
-    # (Its tangerine is reached only so since 2026-12-03: no climb up the canopy's posts.)
+    # The hot tub canopy's tangerine: a jump under it from deck 11 (nothing drops her from deck 12 since 2026-12-17).
     had = len(save_list(b, "collected"))
-    fruit = exact_x(132.5)       # (the tangerine on the canopy: `tan_11_canopy`)
-    hold_until(b, "right" if s["x"] < fruit else "left", lambda s: abs(s["x"] - fruit) < 6, 3)
-    wait(0.2)
-    ok &= check(len(save_list(b, "collected")) == had + 1, "and walks to the tangerine on it", save_list(b, "collected")[-3:])
+    b.teleport(x_of(131.2), D11)
+    wait(0.3)
+    b.key("right", True)
+    for _ in range(6):
+        b.key("space", True); wait(0.35); b.key("space", False); wait(0.35)
+        if len(save_list(b, "collected")) > had:
+            break
+    b.key("right", False)
+    wait(0.5)
+    ok = check("tan_11_canopy" in save_list(b, "collected"), "a jump from deck 11 takes the tangerine on the hot tub's canopy", (b.state(), save_list(b, "collected")[-3:]))
     # Two decks: off deck 12's aft end, past deck 11, onto the deck 10 terrace below.
     b.teleport(x_of(245.5), D12)  # past deck 12's (233 m) and deck 11's (244 m) aft ends
     wait(0.6)
@@ -9435,7 +9428,7 @@ def scenario_deliveries__bars(b):
         ok &= check(got[0] == name and got[1] and abs(got[2] - 480) <= 2 and got[3] > 360 and got[4] < 540, f"{kind}: its bar under her, in the dark of the deck below", got)
         seen = []
         for left in (0.98, 0.5, 0.06):
-            b.eval(f"{W}.carryBox.wobble = {1 - left}" if ms is None else f"{W}.carryBox.until = {S}.time.now + {left * ms}")
+            b.eval(f"{W}.carryBox.lean = {1 - left}" if ms is None else f"{W}.carryBox.until = {S}.time.now + {left * ms}")
             wait(0.03)
             seen.append(js(b, measure))
         ok &= check(way * seen[0] < way * seen[1] < way * seen[2], f"{kind}: its colour {what}", seen)
@@ -10986,8 +10979,6 @@ def cake_for_the_planner(b):
     pl = person(b, "npc_planner")
     b.teleport(pl["x"] + 80, D12)
     wait(0.5)
-    if "cake_asked" not in flags(b):
-        return False
     src = b.eval("window.__ship.world.things.find(t => t.id === 'src_cake').x")
     b.teleport(src + 8, D12)
     wait(0.3)
@@ -11011,6 +11002,185 @@ def enter_region9(b):
     b.teleport(exact_x(95), D12)
     wait(0.4)
     b.eval("window.__ship.lockedUntil = 0; window.__ship.alert.setVisible(false)")
+
+
+def scenario_region9__ceremony(b):
+    """The ceremony in the Chapel (12V, the user, 2026-12-17; src/world/ceremony.js): she comes in by its door after the party; free all through, out of the door during the kiss it begins anew; a jump as
+    the bouquet comes over her catches it (the flag, the twenty-fifth secret); standing under it does not; missed, the old man tosses it back and the bride throws again, round after round, when she is back
+    by the door too, and after the ending."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    Q = f"{W}.story.cer"
+    ok = True
+    r = lambda: b.eval(f"{W}.story.cerR()")
+
+    def come_in(more=""):
+        b.open(f"?reset&play&at=technical&did=bb1,bb5,engineer,horn,lady,wedding{more}&regions=1,2,3,4,5,6,7,8", start=None)
+        wait(0.8)
+        b.teleport(b.eval(f"{W}.data.bow.wedding.chapelX") + 4, D12)
+        wait(0.3)
+        b.tap("e")
+        wait(1.5)
+
+    def catch(what):
+        """Under the girl in mint, a jump as the bouquet comes over."""
+        s = b.state()
+        at = b.eval(f"{Q}.x0")
+        hold_until(b, "right" if s["x"] < at + 128 else "left", lambda s: abs(s["x"] - at - 130) < 5, 3)
+        got = wait_js(b, f"{W}.story.cerR() > 4.95 && {W}.story.cerR() < 5.05", 14)
+        b.key("space", True)
+        got = got and wait_js(b, f"{W}.progress.has('bouquet')", 2)
+        b.key("space", False)
+        ok = check(got, f"a jump as it comes over her: caught ({what})", (b.state(), r()))
+        ok &= check(wait_js(b, f"{S}.mode === 'play'", 6) and b.eval(f"{S}.player.alpha") == 1 and b.state()["y"] == D12, "her joy, its close-up, hers again on the floor", b.state())
+        wait(0.3)
+        ok &= check(b.eval(f"{Q}.T") is None and b.eval(f"{Q}.figures.bride.visible") and not b.eval(f"{Q}.figures.old.visible"), "it is over, the bride's hands empty")
+        ok &= check("sec_bouquet" in save_list(b, "seen"), "a secret", save_list(b, "seen"))
+        return ok
+
+    come_in()
+    ok &= check(route(b) == "chapel" and b.state()["mode"] == "play" and b.eval(f"{Q}.figures.couple.visible && {Q}.cake.visible"), "in at the chapel's door: the kiss, the cake on its table, she is free", b.state())
+    ok &= check(not b.eval(f"{S}.player.flipX"), "she faces the altar")
+    # Out again during the kiss, and back: it begins anew.
+    b.tap("e")
+    wait(1.5)
+    ok &= check(route(b) == "inside" and "ceremony" not in flags(b), "out of the door during the kiss", (route(b), flags(b)[-2:]))
+    b.tap("e")
+    wait(1.5)
+    ok &= check(route(b) == "chapel" and b.eval(f"{Q}.figures.couple.visible") and r() < 2.5, "back in: the kiss from its start", r())
+    ok &= catch("the first round")
+    b.shot("region9-ceremony-caught")
+    # Missed: back to the bride, and again.
+    come_in()
+    at = b.eval(f"{Q}.x0")
+    hold_until(b, "right", lambda s: s["x"] > at + 128, 3)
+    ok &= check(wait_js(b, f"{W}.story.cerR() > 5.3 && {Q}.bouquet.visible", 6) and "bouquet" not in flags(b), "standing under it: not caught, batted on", r())
+    ok &= check(wait_js(b, f"{W}.story.cerR() > 8.6 && {Q}.figures.old.visible && !{Q}.bouquet.visible", 6), "missed three times: the old man has it", r())
+    ok &= check(wait_js(b, f"{W}.story.cerR() > 10.2 && {Q}.bouquet.visible", 4), "he tosses it back to the bride", r())
+    ok &= check(wait_js(b, f"{W}.story.cerR() < 4 && {Q}.shift > 5", 4) and b.eval(f"{Q}.figures.bride.visible") and b.state()["mode"] == "play", "and she throws again", r())
+    # Out and back between: she is about to throw, no second kiss.
+    b.teleport(b.eval(f"{W}.data.bow.wedding.chapelX") + 4, D12)
+    come = b.eval(f"{Q}.x0")
+    if route(b) != "inside":
+        b.tap("e")
+    wait(1.2)
+    ok &= check(b.eval(f"{Q}.T") is None, "out of the chapel: it waits", (route(b), b.eval(f"{Q}.T")))
+    b.tap("e")
+    wait(1.5)
+    ok &= check(route(b) == "chapel" and not b.eval(f"{Q}.figures.couple.visible") and r() < 3.6, "back in: the bride about to throw, no second kiss", (route(b), r()))
+    ok &= catch("after a round missed")
+    # Not caught at all before the ending: the party is in the chapel again after it, and goes on.
+    come_in(",ceremony,catch,home")
+    ok &= check(route(b) == "chapel" and b.eval(f"{Q}.T") is not None, "after the ending: the bride throws yet", (route(b), b.eval(f"{Q}.T")))
+    ok &= catch("after the ending")
+    ok &= check(not b.errors, "no errors", b.errors[:2])
+    return ok
+
+
+def scenario_region8__shuffle(b):
+    """Deck 12's shuffleboard (54, the user, 2026-12-17; src/world/shuffle.js): the two push one disc to and fro; run onto while it slides she trips forward over it (25a) if it is ahead of her, sits (1) if it
+    comes up from behind, standing in its way as well; running by it at rest, or a hop: nothing; the cake is spilled; a tangerine in its way is knocked on ahead of it, past the far player's feet, and there is one disc."""
+    S, ok = "window.__ship", True
+    W, H = f"{S}.world", f"{S}.world.story.shuffle"
+    st = lambda: b.eval(f"{H}.state()")
+    b.open("?reset&play&at=shuffle12&did=bb1,bb5,engineer,horn,lady&regions=1,2,3,4,5,6,7,8", start=None)
+    wait(0.6)
+    r0, r1 = st()["rest"]
+    mid = (r0 + r1) / 2
+    aim = lambda who: wait_js(b, f"{H}.turn === {who} && {H}.t < 100", 9)
+    slid = lambda who, v=60: wait_js(b, f"{H}.turn === {who} && {H}.t > 1400 && Math.abs({H}.v) > {v}", 9)
+    scene = lambda: b.eval(f"{S}.lastMishap?.id ?? null")
+
+    off = lambda: b.teleport(r1 + 100, D12)
+
+    def again():
+        """Hers again after a hit, and past its grace."""
+        b.key("left", False)
+        b.key("right", False)
+        up = wait_js(b, f"{S}.mode === 'play'", 9)
+        wait(2.6)
+        b.eval(f"{S}.lastMishap = null; 1")
+        return up
+
+    # A whole round, she off the lane.
+    b.teleport(r1 + 100, D12)
+    aim(0)
+    ok &= check(aim(1) and abs(st()["x"] - r1) < 3, "he pushes it: the disc at her cue", st())
+    ok &= check(aim(0) and abs(st()["x"] - r0) < 3, "she pushes it back", st())
+    k = js(b, f"[{W}.people.byId.amb_shuffle_a, {W}.people.byId.amb_shuffle_b].map(p => p.washK)")
+    ok &= check(all(abs(q - 0.12) < 0.005 for q in k), "both washed 12%, as the basketball players", k)
+    # Standing in its way, facing it and her back to it.
+    for left, want in ((True, "25a"), (False, "1")):
+        off()
+        aim(0)
+        b.teleport(mid, D12)
+        b.eval(f"{S}.player.setFlipX({'true' if left else 'false'}); 1")
+        ok &= check(wait_js(b, f"{S}.lastMishap?.id === '{want}'", 3), f"standing in its way, {'facing it: forward over it' if left else 'her back to it: sat'}", scene())
+        ok &= check(again(), "and is at her checkpoint", b.state())
+    # Run by while it lies.
+    off()
+    aim(0)
+    b.teleport(mid + 50, D12)
+    b.hold("left", 0.7)
+    ok &= check(b.state()["mode"] == "play" and not scene() and b.state()["x"] < mid - 30, "run along the lane while it lies: nothing", (scene(), b.state()["x"]))
+    # Run at it as it slides at her: forward over it, from either side.
+    for who, way, x in ((0, "left", mid + 60), (1, "right", mid - 60)):
+        off()
+        aim(who)
+        wait(0.9)
+        b.teleport(x + (60 if way == "left" else -60), D12)
+        b.key(way, True)
+        ok &= check(wait_js(b, f"{S}.lastMishap?.id === '25a'", 1.5), f"run at, going {way}: she trips forward over it", scene())
+        ok &= check(again(), "and is at her checkpoint", b.state())
+    # It comes up behind her as she sets off the same way, slower than it: her feet go.
+    off()
+    slid(0, 150)
+    b.teleport(st()["x"] + 20, D12)
+    b.eval(f"{S}.player.setFlipX(false); 1")
+    b.key("right", True)
+    ok &= check(wait_js(b, f"{S}.lastMishap?.what === 'disc'", 1), "it reaches her from behind", scene())
+    ok &= check(scene() == "1", "and she goes over backwards, sat", scene())
+    again()
+    # A hop over it.
+    off()
+    slid(0)
+    b.teleport(mid + 60, D12)
+    b.key("left", True)
+    wait_js(b, f"{S}.player.x - {H}.x < 46", 1.5)
+    b.key("space", True)
+    wait(0.4)
+    b.key("space", False)
+    wait(0.4)
+    b.key("left", False)
+    ok &= check(b.state()["mode"] == "play" and not scene(), "hopped: nothing", scene())
+    # With the cake.
+    b.eval(f"{W}.carryBox.take('cake'); 1")
+    off()
+    slid(0)
+    b.teleport(mid + 60, D12)
+    b.key("left", True)
+    ok &= check(wait_js(b, f"!{W}.carry", 1.5), "run at with the cake: it goes over", b.eval(f"{W}.carry?.kind ?? null"))
+    again()
+    # Tangerines on the lane, at its ends, in its middle, two at once: always off it in the end, knocked the way the disc goes, and one disc.
+    b.teleport(r1 + 130, D12)
+    for at in ([mid], [r0 + 3], [r1 - 2], [r0 + 40, mid + 20], [r1 - 30]):
+        b.eval(f"{S}.loose.all.slice().forEach(t => {S}.loose.remove(t)); 1")
+        aim(0)
+        for x in at:
+            b.eval(f"{S}.loose.make({{ x: {x}, y: {D12} - 3, route: 'inside' }}, true); 1")
+        for _ in range(4):
+            aim(1)
+            aim(0)
+        lie = js(b, f"{S}.loose.all.map(t => [Math.round(t.img.x), t.resting, Math.round(t.img.y)])")
+        discs = b.eval(f"{S}.worldLayer.list.filter(i => i.texture?.key === 'shuffle-disc').length")
+        ok &= check(len(lie) == len(at) and discs == 1 and all(q[1] and abs(q[2] - D12 + 3) < 2 and (q[0] > r1 + 50 or q[0] < r0 - 45) for q in lie), f"tangerines {[round(x - r0) for x in at]} px along it: past the far player, on the deck; one disc", (lie, discs, (r0, r1)))
+    n = b.state()["tangerines"]
+    b.teleport(js(b, f"{S}.loose.all.map(t => t.img.x)")[0], D12)
+    wait(0.8)
+    ok &= check(b.state()["tangerines"] == n + 1, "hers to pick up", b.state())
+    ok &= check(not b.errors, "no errors", b.errors[:2])
+    b.shot("region8-shuffle")
+    return ok
 
 
 def scenario_region8__horn(b):
@@ -11253,13 +11423,11 @@ def scenario_region9(b):
     B = b.eval(f"{W}.data.bow")
     seen = lambda: save_list(b, "seen")
     got = lambda tid: any(t == tid or t.startswith(tid + "#") for t in save_list(b, "collected"))
-    # The wedding: the door is roped off, the party beyond it; no cake to take before she is asked.
+    # The wedding: the door is roped off, the party beyond it; the cake on its table from the start.
     src = b.eval(f"{W}.things.find(t => t.id === 'src_cake').x")
     b.teleport(src + 8, D12)
     wait(0.3)
-    b.tap("e")
-    wait(0.3)
-    ok &= check(not carrying(b), "the cake is not hers to take before the planner has asked", carrying(b))
+    ok &= check(b.eval(f"{W}.things.find(t => t.id === 'src_cake').items.every(i => i.visible)"), "the cake on its table from the start, the planner not met yet (the user, 2026-12-17)")
     pl = person(b, "npc_planner")
     # (From the lobby's side: at Champs' side the planner is in reach, and E is hers.)
     b.teleport(exact_x(82) + 60, D12)
@@ -11270,54 +11438,113 @@ def scenario_region9(b):
     ok &= check(person(b, "amb_wed_bride")["on"] and not person(b, "amb_cer_bride")["on"], "the party waits in the lobby", person(b, "amb_wed_bride"))
     b.teleport(pl["x"] + 110, D12)
     wait(0.5)
-    ok &= check("cake_asked" in flags(b) and b.eval(f"{W}.people.byId.npc_planner.bubbleItems[0].visible"), "near the planner: her bubble, a cake", flags(b)[-3:])
+    ok &= check(b.eval(f"{W}.people.byId.npc_planner.bubbleItems[0].visible"), "near the planner: her bubble, a cake", flags(b)[-3:])
     b.teleport(pl["x"] + 34, D12)
     wait(0.3)
     b.tap("e")
     wait(0.5)
     ok &= check("wedding" not in flags(b) and b.state()["mode"] == "play", "E without it: nothing yet")
+    # No way past her, and no bounce (the user, 2026-12-17): run at, and jumped at.
+    b.teleport(pl["x"] + 90, D12)
+    b.key("left", True)
+    wait(0.9)
+    b.key("space", True)
+    wait(0.5)
+    b.key("space", False)
+    wait(0.8)
+    b.key("left", False)
+    ok &= check(20 < b.state()["x"] - pl["x"] < 46 and b.state()["mode"] == "play" and not b.eval(f"{S}.lastMishap"), "the planner: run at and jumped at, she is stopped before her, no bounce", (b.state()["x"] - pl["x"], b.eval(f"{S}.lastMishap?.id")))
     b.shot("region9-planner")
-    # The cake: every start and stop sets it swaying; too much and it goes over.
+    # The cake, balanced (the user, 2026-12-17): one cake, off its table while she has it; walked on it leans back till it goes over.
+    box = f"{W}.carryBox"
+    lean = lambda: b.eval(f"{box}.lean ?? 0")
+    on_table = lambda: b.eval(f"{W}.things.find(t => t.id === 'src_cake').items.some(i => i.visible)")
+    mess = lambda: b.eval(f"{S}.worldLayer.list.filter(i => i.texture?.key === 'cake-fall').map(i => [i.x, i.y, Number(i.frame.name), i.flipX])")
     b.teleport(src + 8, D12)
     wait(0.3)
+    ok &= check(on_table(), "the cake on its table")
     b.tap("e")
     wait(0.3)
-    ok &= check(carrying(b) == "cake", "E at the cake on its table: in her hands", carrying(b))
+    ok &= check(carrying(b) == "cake" and not on_table(), "E at the cake on its table: in her hands, the table empty", (carrying(b), on_table()))
     b.eval("window.__ship.lockedUntil = 0; window.__ship.alert.setVisible(false)")
-    sigh = False
-    for _ in range(5):
-        b.hold("right", 0.2)
-        wait(0.16)
-    end = now() + 2.5
+    # (In Champs: on the sun deck a gust adds to the lean, by its phase.)
+    b.teleport(exact_x(100.5), D12)
+    b.eval(f"{box}.lean = 0; 1")
+    b.key("left", True)
+    wait(2.0)
+    w1 = lean()
+    ok &= check(0.15 < w1 < 0.6, "walking left, it leans back little by little", w1)
+    b.key("left", False)
+    b.hold("right", 0.5)
+    w2 = lean()
+    ok &= check(abs(w2) < w1 - 0.1, "a step the way it leans rights it", (w1, w2))
+    wait(1.5)
+    ok &= check(abs(lean()) < 0.1, "standing still rights the rest", lean())
+    b.eval(f"{box}.lean = 0.9; 1")
+    b.key("left", True)
+    ok &= check(wait_js(b, f"!{W}.carry", 3), "the key held on: it goes over")
+    b.key("left", False)
+    ok &= check(b.state()["mode"] == "scripted" and len(mess()) == 1 and not mess()[0][3], "back over her as it leant, she held while it falls", (b.state()["mode"], mess()))
+    wait(1.4)
+    ok &= check(b.state()["mode"] == "play" and mess() and mess()[0][2] == 14, "she is hers again, the mess on the floor", (b.state()["mode"], mess()))
+    b.shot("region9-cake-fallen")
+    b.teleport(src + 8, D12)
+    wait(0.1)
+    sigh, end = False, now() + 2.5
     while now() < end and not sigh:
         sigh = b.eval(f"{W}.people.byId.npc_pastrychef.sprite.anims.currentAnim?.key") == "people-pastrychef-sigh"
         wait(0.05)
-    ok &= check(not carrying(b), "starts and stops in a row: it goes over", (carrying(b), b.eval(f"{W}.carryBox.wobble")))
     ok &= check(sigh, "the pastry chef sighs", b.eval(f"{W}.people.byId.npc_pastrychef.sprite.anims.currentAnim?.key"))
+    ok &= check(not mess(), "out of the picture the mess is gone", mess())
+    ok &= check(on_table(), "a fresh cake on the table")
     wait(1.8)
-    # Carried steadily it arrives: one go to the court, a wait while it settles, on to the planner.
+    # Knocked out of her hands: no hold, it goes over away from the knock. (Run by hand: whoever bumps her calls the same.)
+    b.tap("e")
+    wait(0.3)
+    b.teleport(exact_x(130), D12)
+    b.eval(f"{box}.spill({S}.player.x + 20); 1")
+    wait(0.1)
+    ok &= check(not carrying(b) and b.state()["mode"] == "play" and mess() and mess()[0][3], "knocked: it falls away from the knock, she is not held", (carrying(b), b.state()["mode"], mess()))
+    wait(1.5)
+    # Brought: the last stretch through Champs, a step back whenever it leans far.
     b.teleport(src + 8, D12)
     wait(0.3)
     b.tap("e")
     wait(0.3)
-    b.key("left", True)
-    wait(0.3)
-    w1 = b.eval(f"{W}.carryBox.wobble")
-    b.shot("region9-cake")
-    s = hold_until(b, "left", lambda s: s["x"] < exact_x(162), 6)
-    w2 = b.eval(f"{W}.carryBox.wobble")
-    ok &= check(carrying(b) == "cake" and 0.1 < w1 < 0.5, "setting off sets it swaying", w1)
-    ok &= check(carrying(b) == "cake" and w2 < w1, "a steady walk to the court settles it", (w1, w2))
-    wait(1.2)
-    b.teleport(pl["x"] + 200, D12)
-    wait(0.3)
-    s = hold_until(b, "left", lambda s: s["x"] < pl["x"] + 36, 6)
-    ok &= check(carrying(b) == "cake", "and on through Champs to the planner", (carrying(b), b.eval(f"{W}.carryBox.wobble")))
+    b.teleport(pl["x"] + 440, D12)
+    end = now() + 30
+    while now() < end and b.state()["x"] > pl["x"] + 36 and carrying(b) == "cake":
+        b.key("left", True)
+        wait(0.05)
+        if lean() > 0.6:
+            b.key("left", False)
+            b.key("right", True)
+            while lean() > 0.12 and now() < end:
+                wait(0.05)
+            b.key("right", False)
+    b.key("left", False)
+    ok &= check(carrying(b) == "cake" and b.state()["x"] <= pl["x"] + 40, "balanced through Champs to the planner", (carrying(b), lean(), b.state()["x"] - pl["x"]))
     wait(0.3)
     b.tap("e")
-    wait(3.5)
-    b.shot("region9-wedding")
+    # The walk, gone through and made again 2026-12-17 (src/world/wedding.js): her hands down once the planner has it; nobody fades;
+    # the other decks stay dark; the couple's own picture, and the planner's; the stand shoved along by the door.
+    wait(1.0)
+    dim = lambda: b.eval(f"{S}.deckDim.shown")
+    ok &= check(not carrying(b) and b.eval(f"{S}.player.frame.name") not in b.eval(f"{S}.cache.json.get('her-meta').anims['carry-stand']"), "the planner has the cake, her own hands are down", b.eval(f"{S}.player.frame.name"))
+    ok &= check(b.eval(f"{S}.worldLayer.list.filter(i => i.texture?.key === 'wedding' && i.visible).length") == 2, "the couple and the planner in their own pictures")
+    seen_alpha, least = [], 1
+    end = now() + 12
+    party = ["amb_wed_a", "amb_wed_b", "amb_wed_c", "amb_wed_d", "amb_wed_groom", "amb_wed_bride", "npc_planner"]
+    while now() < end and "wedding" not in flags(b):
+        seen_alpha += b.eval(f"[{','.join(repr(q) for q in party)}].map(id => {W}.people.byId[id].sprite).filter(i => i.visible).map(i => i.alpha)")
+        least = min(least, dim())
+        if abs(now() - (end - 8)) < 0.06: b.shot("region9-wedding")
+        wait(0.1)
+    ok &= check(seen_alpha and min(seen_alpha) == 1, "nobody fades at the chapel's door", min(seen_alpha or [0]))
+    ok &= check(least > 0.95, "the other decks stay dark all along", least)
     ok &= check(wait_flag(b, "wedding", 30), "E with the cake: the party files into the chapel", flags(b)[-3:])
+    stand = b.eval(f"{S}.worldLayer.list.filter(i => i.frame?.name === 'rope-barrier' && i.visible && Math.abs(i.x - {exact_x(82)}) < 80).map(i => i.x - {exact_x(82)})")
+    ok &= check(stand == [], "the PRIVATE EVENT stand is gone with the event", stand)
     ok &= check(not person(b, "amb_wed_bride")["on"] and not person(b, "npc_planner")["on"], "the lobby is clear")
     ok &= check(use_door(b, 12, 82, 1), "and Champs' door opens")
     b.hold("left", 1.0)
@@ -11331,10 +11558,11 @@ def scenario_region9(b):
     ok &= check(route(b) == "chapel" and person(b, "amb_cer_bride")["on"], "E at the chapel's door: the couple at the altar, the guests", route(b))
     b.shot("region9-ceremony")
     ok &= check(wait_flag(b, "ceremony", 12), "the ceremony: a kiss", flags(b)[-3:])
-    ok &= check("sec_ceremony" in save_list(b, "seen"), "a secret: recorded (no frame on the chapel's wall since 2026-12-06)")
+    ok &= check("sec_bouquet" not in save_list(b, "seen"), "watched only: no secret yet (it is the bouquet caught, `region9.ceremony`)")
     b.tap("e")
     wait(0.9)
     ok &= check(route(b) == "inside", "out again", route(b))
+    ok &= check("bouquet" not in flags(b) and b.state()["mode"] == "play", "out of the door with the bouquet in the air: not hers", flags(b)[-3:])
     # The Spinnaker: two tangerines on the bar, a few notes on the piano.
     b.teleport(exact_x(57), D12)
     hold_until(b, "left", lambda s: s["x"] < exact_x(54.8), 4)
@@ -12407,7 +12635,7 @@ def enter_region10(b):
     """A save at region 10's door: region 9 done (the wedding, the bridge's beat, the alarm), she
     stands on the bridge by the hatch's ladder."""
     enter_region9(b)
-    b.eval("(P => { ['cake_asked', 'wedding', 'ceremony', 'bb6', 'alarm'].forEach(f => P.setFlag(f)); })(window.__ship.progress)")
+    b.eval("(P => { ['wedding', 'ceremony', 'bb6', 'alarm'].forEach(f => P.setFlag(f)); })(window.__ship.progress)")
     wait(1.2)
     b.eval("window.__ship.world.refresh(); window.__ship.lockedUntil = 0; window.__ship.alert.setVisible(false)")
     b.teleport(b.eval("window.__ship.world.gates[0].x") + 40, D10)
@@ -12472,6 +12700,17 @@ def home_with_him(b):
     b.shot("finale-win")
     b.tap("e")
     return wait_flag(b, "home", 8)
+
+
+def scenario_finale__vase(b):
+    """The wedding bouquet in its vase on cabin 8206's desk (the user, 2026-12-17): there as she comes home with Bumbot and after, only if she caught it; seen, before the room's picture."""
+    W, ok = "window.__ship.world", True
+    vase = lambda: b.eval(f"(t => [t.img.visible, t.img.depth > window.__ship.worldLayer.list.find(i => i.texture?.key === 'cabin-8206').depth])({W}.things.find(t => t.id === 'prop_bouquet_vase'))")
+    for did, there in (("bouquet", False), ("catch", False), ("catch,bouquet", True), ("catch,home,bouquet", True)):
+        b.open(f"?reset&play&at=cabin&did={did}", start=None)
+        wait(1.0)
+        ok &= check(vase() == [there, True], f"the vase, {did}: {'there' if there else 'not there'}", vase())
+    return ok
 
 
 def scenario_finale(b):

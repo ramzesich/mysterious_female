@@ -1310,8 +1310,12 @@ def build_objects():
     # foot, the funnel's top.
     for name, m in (("terrace", 217), ("sundeck", 133), ("technical", 164.6), ("teppanyaki", 183)):
         add(point(name, "place", exact_x(m), floor_y(12)))
+    # (`wedding12`: in Champs, 4 m short of where the wedding planner sees her, Cagney's lamp counted as passed, as on her way down from the funnel: the whole cake sequence, the user, 2026-12-17.)
+    add(point("wedding12", "place", exact_x(92.5), floor_y(12), [prop("passed", "cp_technical")]))
     # Region 9's: by the wedding cake in Cagney's, in Splash Academy, at the captain's door.
-    add(point("cagneys", "place", exact_x(168.9), floor_y(12)))
+    # (Cagney's lamp, by the ladder she comes down, counted as passed.)
+    add(point("shuffle12", "place", exact_x(162.3), floor_y(12), [prop("passed", "cp_technical")]))      # (the shuffleboard, just aft of it: 54, 2026-12-17)
+    add(point("cagneys", "place", exact_x(168.9), floor_y(12), [prop("passed", "cp_technical")]))
     # (Just past Splash Academy's doorway from Entourage: 43 m was in the tag kids' lane, 2026-11-27.)
     add(point("kids", "place", exact_x(45.8), floor_y(7)))
     # (Deck 7's forward end, Splash Academy's forward wall: to walk the whole deck aft, the user's play-test, 2026-12-07.)
@@ -1363,14 +1367,14 @@ def build_objects():
 
     # Side walks (§5.3), level with their deck's floor so she simply runs along them (the user,
     # 2026-11-02): each deck from 6 to 10 across the atrium, and deck 12 over deck 11's pool area,
-    # which she can drop through into a pool. The atrium's dressing (pillars, skylight) is its own.
+    # a floor like any other (↓ dropped her through it into a pool until 2026-12-17, the user: it served no purpose). The atrium's dressing (pillars, skylight) is its own.
     lo, hi = ATRIUM["decks"]
     ax0, ax1 = col(ATRIUM["span"][0]) * TILE, col(ATRIUM["span"][1]) * TILE
     for d in range(lo + 1, hi + 1):
         add(area(f"sidewalk-atrium-{d}", "sidewalk", ax0, walk_y(d), ax1 - ax0, 0, [prop("style", "atrium")]))
     pa, pb = (col(m) * TILE for m in POOL_OPENING)
     add(area("sidewalk-pool", "sidewalk", pa, floor_y(12), pb - pa, 0, [
-        prop("style", "deck"), prop("dropThrough", True, "bool")]))
+        prop("style", "deck")]))
     add(area("atrium", "atrium", ax0, floor_y(hi + 1) + TILE, ax1 - ax0, floor_y(lo) - floor_y(hi + 1) - TILE, [
         prop("levels", ",".join(str(walk_y(d)) for d in range(lo + 1, hi + 1)))]))
     for deck, a, b in ALL_POOLS:
@@ -2258,13 +2262,11 @@ def build_objects():
     at12(154.4, "basketball-hoop", flip=True)
     at12(150.0, "basketball")
     at12(151.3, "volleyball")
-    decor("shuffle-12", "shuffle", exact_x(155.6), exact_x(159.4), deck=12)
-    at12(156.4, "shuffle-disc")
-    at12(156.8, "shuffle-disc")
-    at12(158.9, "shuffle-disc")
-    at12(159.8, "cue-rack")
+    # (The lane 1.1 m longer aft since 2026-12-17, the cue rack as much further, the golf bag past the flag; the disc is the game's: src/world/shuffle.js.)
+    decor("shuffle-12", "shuffle", exact_x(155.6), exact_x(160.5), deck=12)
+    at12(161.0, "cue-rack")
     # (A golf driving net was tried: it read as a football goal, the user. A putting flag instead.)
-    at12(160.9, "golf-bag")
+    at12(163.65, "golf-bag")
     at12(162.2, "putting-flag")
     at12(163.3, "golf-balls")
     # Cagney's Steakhouse: dark wood, the wine cabinet, booths at a white-cloth table, the carving

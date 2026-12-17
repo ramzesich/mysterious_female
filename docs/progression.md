@@ -80,8 +80,8 @@ he jumps the old lady's sunbed, and she flees, leaving her parasol and her bags 
 around him in a cloud. Bumbusik picks up the card and the parasol.
 
 **A wedding in the way.** At the front of the top deck a wedding party fills the lobby, and the wedding planner is
-missing one thing: the cake. Bumbusik carries it all the way from the kitchen aft, three tiers swaying at every step,
-past bouncing basketballs and through Champs, and hands it over. The party moves into the chapel and the way forward
+missing one thing: the cake. Bumbusik carries it all the way from the kitchen aft, three tiers leaning at every step,
+past a sliding shuffleboard disc and bouncing basketballs and through Champs, and hands it over. The party moves into the chapel and the way forward
 is clear. With the officer's card every gold door opens, down to the bridge.
 
 **The bridge.** Bumbot sits on the ship's console. Behind him the security officer is frozen mid-creep with his net.
@@ -218,9 +218,10 @@ Not needed for the finale: the balconies, the boat walkway and the hallways are 
 
 24. **The wedding** fills deck 12's forward lobby, and the stairs forward are blocked. The wedding planner's
     bubble shows a cake.
-25. The cake is in Cagney's kitchen (deck 12 aft). She carries it forward past the court's basketballs, the sun
-    deck and Champs. It sways with every start, stop, turn and landing, and goes over if it sways too far. The
-    party goes into the chapel, and the lobby clears.
+25. The cake stands on its table in Cagney's (deck 12 aft), by the ladder she comes down: hers at any time. She carries it forward
+    past the shuffleboard's disc, the court's basketballs, the sun deck and Champs, keeping it level: it leans back as she walks, and a step
+    the way it leans rights it; too far, and it goes over. The party goes into the Chapel, and the lobby clears. (In the Chapel the bride
+    throws her bouquet until Bumbusik catches it: a secret, and then a vase in cabin 8206.)
 26. The **Officer's card** opens the gold doors: down the forward stairs to deck 10's officers' corridor and the
     bridge's door.
 27. **Near-catch 6, on the bridge:** Bumbot sits on the console. She calls him softly and he comes toward her hand; the

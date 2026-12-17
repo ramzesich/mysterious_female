@@ -9,6 +9,7 @@
 const PICK = {
     chips: () => '1',
     popcorn: () => '1',
+    disc: f => f.front ? '25a' : '1',       // (over it forward; from behind, her feet away: the user, 2026-12-17)
     // (Deck 9's golfer's ball, or a tangerine he putts, rolling under her foot: OY, the user, 2026-12-12.)
     golfball: () => '1',
     lead: () => '2',

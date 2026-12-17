@@ -940,6 +940,10 @@ const things = {
     // The sofa stuck on the midship stairs: its frame creaking as it gives, its feet back on the step.
     sofaCreak: () => tone(210, 0.28, { type: 'sawtooth', path: [[0, 190], [0.6, 260], [1, 230]], vol: 0.04, lp: 900, lq: 4, attack: 0.06, vib: [13, 8] }),
     sofaThump: () => thud(88, 0.13, 0.2),
+    // The shuffleboard on deck 12: the cue's shove, the disc sliding off along the deck (`s` long), a disc against whatever lies in its way.
+    discPush: () => { thud(150, 0.07, 0.18); noise(0.05, { band: 700, vol: 0.1 }); },
+    discSlide: (s = 1.3) => noise(s, { band: [1500, 700], q: 1.2, vol: 0.12, attack: 0.03 }),
+    discClack: () => { thud(320, 0.04, 0.2); noise(0.025, { band: 1900, vol: 0.16 }); },
     // The carpenter's wall panel slipping off its corner on the stairs up from deck 11: a small dry knock of a board, its rattle after.
     panelKnock: () => { thud(230, 0.07, 0.16); tone(460, 0.06, { type: 'triangle', to: 390, vol: 0.06, lp: 1600 }); noise(0.02, { band: 1100, q: 1.2, vol: 0.12 }); thud(260, 0.05, 0.07, 0.11); },
     // The gags' things (§3 1.3, 2026-11-19; on their clips' frames, `GAGS[...].sounds`):

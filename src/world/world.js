@@ -697,17 +697,6 @@ export class World {
         this.movers.find(m => m.def === def)?.seen?.();
     }
 
-    // A balcony's floor at her feet that she can drop through: only where a floor of the route lies one deck under
-    // her to land on (a balcony, the walkway), or with the parasol, any floor of it under her to float down to (the
-    // user, 2026-11-21: "she shouldn't jump down" where no balcony is underneath; it had been the long fall).
-    dropFloorAt(x, y, floating = false) {
-        const at = this.platZones.find(z => z.plat.drop && x >= z.plat.x0 && x <= z.plat.x1 && Math.abs(y - z.plat.y) < 2)?.plat;
-        if (!at) return null;
-        const under = this.platZones.some(z => x >= z.plat.x0 && x <= z.plat.x1
-            && (floating ? z.plat.y > y + 2 : Math.abs(z.plat.y - (y + 144)) < 2));   // (a deck: 144 px)
-        return under ? at : null;
-    }
-
     // A ladder between routes, `down` from 0 (its lower part folded up behind the upper, its foot `LADDER.fold` px up)
     // to 1 (to the floor). The two parts' rails lie on each other and so do their rungs (every 8 px from the foot), so
     // folded it reads as one short ladder with a bar at its foot; the folded part's inner edges show a little.
@@ -842,7 +831,7 @@ export class World {
             g.fillRect(f.x1 - 2, top, 2, h);
         }
         this.add([back, far, front]);
-        const walk = { x0, x1: f.x1, y: f.y, dropThrough: false };
+        const walk = { x0, x1: f.x1, y: f.y };
         walk.zone = s.add.zone(x0, f.y, w, 6).setOrigin(0);
         walk.zone.walk = walk;
         s.physics.add.existing(walk.zone, true);
@@ -1349,8 +1338,9 @@ export class World {
             case 'prop': {
                 // A piece of the ship's atlas that the plan adds, in full colour: on the floor, `dy` up
                 // on something, in front of her or behind.
+                // (`room`: in a room behind a door, before the room's own picture: the bouquet's vase on cabin 8206's desk.)
                 // (`over`: a piece standing on another prop, drawn in front of it: the forward terrace's bowl on its table.)
-                const d = e.front ? D.player + 0.04 : e.back ? D.decor + 0.11 : depth - (e.over ? 0.019 : 0.02);
+                const d = e.front ? D.player + 0.04 : e.back ? D.decor + 0.11 : e.room ? depth : depth - (e.over ? 0.019 : 0.02);
                 const img = this.image(e.x, e.y - (e.dy ?? 0), e.frame).setOrigin(0.5, 1).setDepth(d).setFlipX(!!e.flip).setAngle(e.angle ?? 0);
                 if (e.front && !e.dy) s.withFoot(img);
                 this.add([img]);
@@ -1508,7 +1498,7 @@ export class World {
                 // only while she is in it (the maid's cabin's: `route`).
                 // (`floor`: a room's floor where the deck has none, the lighting booth's over the stage: loose tangerines
                 // land on it too, src/world/tangerine.js.)
-                const walk = { x0: e.x0, x1: e.x1, y: e.y, dropThrough: false, route: e.route === 'inside' ? null : e.route, floor: !!e.floor };
+                const walk = { x0: e.x0, x1: e.x1, y: e.y, route: e.route === 'inside' ? null : e.route, floor: !!e.floor };
                 walk.zone = s.add.zone(e.x0, e.y, e.x1 - e.x0, 6).setOrigin(0);
                 walk.zone.walk = walk;
                 s.physics.add.existing(walk.zone, true);
@@ -2697,6 +2687,28 @@ export class World {
 
     wait(ms) {
         return new Promise(resolve => this.scene.time.delayedCall(ms, resolve));
+    }
+
+    // `ms` of the scene's own time, `at(t)` each frame with the ms gone (the last time exactly `ms`).
+    clock(ms, at) {
+        const s = this.scene, from = s.time.now;
+        at(0);
+        return new Promise(resolve => {
+            const tick = () => {
+                const t = Math.min(ms, s.time.now - from);
+                at(t);
+                if (t < ms) return;
+                s.events.off('update', tick);
+                resolve();
+            };
+            s.events.on('update', tick);
+        });
+    }
+
+    // From `x0` to `x1` at `speed` px/s, whole px: `at(x, px gone)` each frame.
+    walked(x0, x1, speed, at) {
+        const far = Math.abs(x1 - x0), dir = Math.sign(x1 - x0);
+        return this.clock(far / speed * 1000, t => { const px = Math.min(far, t / 1000 * speed); at(Math.round(x0 + dir * px), px); });
     }
 
     tween(config) {

@@ -18,6 +18,9 @@ as she shrugs (`src/world/guestservices.js`); the letter there is none. Where th
 **When:** after the win screen and the game's ending mechanics and logic are done (the user: "We'll do those when we're
 done with the ending screen and the game ending mechanics/logics").
 
+**2026-12-17: the Chapel's ceremony, watched (`sec_ceremony`), is a secret no more; its bouquet, caught (`sec_bouquet`), is, in its place, twenty-five still** (the user: "Let's make the flowers a secret. But if we don't catch them, we have to be able to collect them later somehow ... What if they
+continue tossing them until we catch them?"): thrown again round after round, after the ending too (`src/world/ceremony.js`).
+
 **Where the list comes from:** `docs/secrets-review.md` (every thing that was, or had been called, a secret, with a link
 to each and the way there). The numbers below are its rows; the user marked each one.
 

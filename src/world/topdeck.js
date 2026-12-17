@@ -9,6 +9,7 @@
 
 import { PLAYER, GAGS, FLARE, HAND_OVER, HORN_FISTS, HORN_REST, COURT_SHOT, SCOPE } from '../config.js';
 import { sfx } from '../sfx.js';
+import { Shuffleboard } from './shuffle.js';
 import { rumble, rumbleNow } from '../rumble.js';
 import { t } from '../lang.js';
 import { writeSave } from '../save.js';
@@ -756,6 +757,7 @@ export const topdeck = {
         this.topdeckTextures();
         w.movers.push(this.oldLady = new OldLady(w, T.lady));
         for (const b of T.balls) w.movers.push(new Balls(w, b));
+        w.movers.push(this.shuffle = new Shuffleboard(w, T.shuffle));
         this.flares = T.flares.map(f => new Flare(w, f));
         w.movers.push(...this.flares);
         this.flocks = T.flocks.map(f => new Flock(w, f));

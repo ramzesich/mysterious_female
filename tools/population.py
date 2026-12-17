@@ -237,7 +237,7 @@ TANGERINES = {
     # 187.2 m, past the queue and the cold room's door; the user, 2026-11-25. Its place in the bowl: `SEATS`.)
     "tan_11_fruit": (11, 166.8, 2, 0, None),
     "tan_11_crates": (11, 232.38, 2, 0, "broken:haz_crates_11"),     # (where the crates stand: 232.8 until 2026-12-06)
-    # On the hot tub's canopy: dropped onto from deck 12 above, ↓ through its walk (no climb up its posts, 2026-12-03).
+    # On the hot tub's canopy: reached by a jump under it from deck 11 (her head reaches it; nothing drops her from deck 12 since 2026-12-17).
     "tan_11_canopy": (11, 132.5, 1, 90, None),
     "tan_10_tray": (10, 129.8, 1, 0, "flag:trays_10m"),
     # Region 7: in the ice bucket's tray on deck 8 (the steward's rounds go by it), on deck 9 aft's
@@ -753,8 +753,9 @@ PEOPLE = {
     "npc_oldlady": dict(at=(12, 128.5), who="oldlady", face=1, idle="read", until="flag:horn", dy=-6, bubble_dx=-26,
                         bubble=("cocktail", "!flag:lady", None, 3.4)),
     "riv_sundeck": dict(at=(12, 134.75), who="rival", face=1, idle="peek", until="flag:horn"),
-    "amb_shuffle_a": dict(at=(12, 156.05), who="shuffle_a", face=1, idle="push", layer="back"),
-    "amb_shuffle_b": dict(at=(12, 159.25), who="shuffle_b", face=-1, idle="idle", layer="back"),
+    "amb_shuffle_a": dict(at=(12, 156.05), who="shuffle_a", face=1, layer="back"),
+    # (54, 2026-12-17: they play, src/world/shuffle.js; she with a cue of her own, 1.1 m further aft, the lane as much longer.)
+    "amb_shuffle_b": dict(at=(12, 160.35), who="shuffle_b", face=-1, layer="back"),
     "npc_engineer": dict(at=(12, 166.2), who="engineer", face=1, idle="idle", until="flag:engineer",
                          bubble=("coffee", None, "flag:engineer", 4)),
     # (He stays at his door once he has had his coffee: the user, 2026-11-27, the horn's scene remade, "Remove the
@@ -787,7 +788,8 @@ PEOPLE = {
     # kids' pool; the spa's receptionist, masseuse, stylist and step class; an officer walking each
     # officers' corridor; the kids' club's counsellor; the security officer on the bridge, creeping
     # up on Bumbot from the forward end, and sat on its floor after.
-    "npc_planner": dict(at=(12, 83.25), who="planner", face=1, idle="idle", until="flag:wedding",
+    # (1 px down, and no way past her, no bounce: the user, 2026-12-17: `plannerStands` in src/world/wedding.js.)
+    "npc_planner": dict(at=(12, 83.25), who="planner", face=1, idle="idle", until="flag:wedding", dy=-1,
                         bubble=("cake", None, "flag:wedding", 4.5)),
     # (The couple clear of the stairway's door, 79.6 to 80.4 m: the groom stood in it, the user, 2026-11-26.)
     "amb_wed_groom": dict(at=(12, 80.65), who="wed_groom", face=1, idle="fuss", until="flag:wedding"),
@@ -796,13 +798,14 @@ PEOPLE = {
     "amb_wed_b": dict(at=(12, 78.3), who="wed_guest_b", face=1, until="flag:wedding"),
     "amb_wed_c": dict(at=(12, 77.2), who="wed_guest_c", face=-1, until="flag:wedding"),
     "amb_wed_d": dict(at=(12, 76.4), who="wed_guest_d", face=1, until="flag:wedding"),
-    "amb_cer_planner": dict(at=("chapel", 88), who="planner", face=1, idle="idle", after="flag:wedding"),
-    "amb_cer_a": dict(at=("chapel", 108), who="wed_guest_a", face=1, after="flag:wedding", until="flag:catch&!flag:home"),
-    "amb_cer_b": dict(at=("chapel", 128), who="wed_guest_b", face=1, after="flag:wedding", until="flag:catch&!flag:home"),
-    "amb_cer_c": dict(at=("chapel", 148), who="wed_guest_c", face=1, after="flag:wedding", until="flag:catch&!flag:home"),
-    "amb_cer_groom": dict(at=("chapel", 192), who="wed_groom", face=1, after="flag:wedding"),
-    "amb_cer_bride": dict(at=("chapel", 218), who="wed_bride", face=-1, idle="idle", after="flag:wedding"),
-    "amb_cer_d": dict(at=("chapel", 254), who="wed_guest_d", face=-1, after="flag:wedding", until="flag:catch&!flag:home"),
+    # (Where each stands at the ceremony, 12V, the user, 2026-12-17: `CEREMONY.at` in src/config.js has the same places.)
+    "amb_cer_planner": dict(at=("chapel", 28), who="planner", face=1, idle="idle", after="flag:wedding"),
+    "amb_cer_a": dict(at=("chapel", 92), who="wed_guest_a", face=1, after="flag:wedding", until="flag:catch&!flag:home"),
+    "amb_cer_b": dict(at=("chapel", 259), who="wed_guest_b", face=-1, after="flag:wedding", until="flag:catch&!flag:home"),
+    "amb_cer_c": dict(at=("chapel", 146), who="wed_guest_c", face=1, after="flag:wedding", until="flag:catch&!flag:home"),
+    "amb_cer_groom": dict(at=("chapel", 191), who="wed_groom", face=1, after="flag:wedding"),
+    "amb_cer_bride": dict(at=("chapel", 213), who="wed_bride", face=-1, idle="idle", after="flag:wedding"),
+    "amb_cer_d": dict(at=("chapel", 118), who="wed_guest_d", face=1, after="flag:wedding", until="flag:catch&!flag:home"),
     "npc_pastrychef": dict(at=(12, 168.5), who="pastrychef", face=-1, idle="idle"),
     # (Behind his counter, a picture of the room's: src/world/spinnaker.js.)
     "amb_barman_sp": dict(at=(12, 55.7), who="barman_sp", face=-1, idle="shine", layer="back"),
@@ -872,6 +875,9 @@ PROPS = {
     # label read as a tangerine).
     "eve_rope_8": (8, 78.95, "rope-barrier", 0, dict(after="flag:catch", until="flag:home")),
     "eve_cart_8": (8, 81.1, "thing:auction-cart", 0, dict(after="flag:catch", until="flag:home")),
+    # The wedding bouquet she caught (src/world/ceremony.js), in a vase on cabin 8206's desk as she comes home with Bumbot and ever after; none if she missed
+    # it (the user, 2026-12-17). Counted nowhere.
+    "prop_bouquet_vase": ("cabin", 105, "thing:bouquet-vase", 40, dict(after="flag:bouquet&flag:catch", room=True)),
     # Region 3. The microphone's cable the rival trips on; the painting of a black
     # cat on an easel (`prop_cat_painting`, Bumbot as a nobleman since 2026-12-07); the theatre's scenery flats across the aft flight up.
     "prop_cable": (6, 245.75, "@cable", 0, {}),
@@ -1064,11 +1070,11 @@ SOURCES = {
     # (On the shelf from the start: the machine is empty until it is filled, before the first cone, and once for good: the user,
     # 2026-12-17. The room's Housekeeping card is hers by then: the linen room on the only way up here asks for it too.)
     "item_canister": ("coldroom", 150, "canister", None, [("thing:canister", 30)], None, "flag:refilled", {"lift": True}),
-    # Region 9: the wedding cake on its table by the pastry chef, hers to take once the planner
-    # has shown what she wants, until the wedding has it.
-    # (On the round side table: its 21 px less 2, as everything on it, the user, 2026-11-22. There only once it is hers to
-    # take, the planner having asked for it: the user, 2026-12-02, "Place all of them there only when they are collectible".)
-    "src_cake": (12, 167.75, "cake", "region:8&flag:cake_asked", [("thing:wedding-cake", 19)], "flag:cake_asked", "flag:wedding"),
+    # Region 9: the wedding cake on its table by the pastry chef, until the wedding has it.
+    # (On the round side table: its 21 px less 2, as everything on it, the user, 2026-11-22. There from the start and hers
+    # at any time, the planner met or not: the user, 2026-12-17; only once she had been met before, since 2026-12-02. One cake: off its table while
+    # she carries it, a fresh one if it goes over: the user, 2026-12-17.)
+    "src_cake": (12, 167.75, "cake", None, [("tray-cake", 19), ("thing:wedding-cake", 24)], None, "flag:wedding", {"lift": True}),
     # The deliveries (plan-the-rest §5 3.2; `DELIVERIES`): each at its hallway's end by a lobby door, there from the start
     # until it is delivered (shown only once she had been through a lobby door, it "magically appears behind me": the
     # user, 2026-11-23). 1, the vase of flowers on its low table (the user's
@@ -2104,7 +2110,7 @@ TERRACE = dict(deck=12, gust=dict(every=7.0, blow=1.5, tell=0.7, drift=60), span
                towels=[(215.85, 24), (217.65, 24)], gull=(219.15, 59))
 # The sun deck (`gust_sundeck`; plan-the-rest §7f, 7): gusts as the aft terrace's over its open part, from the stair core to
 # the court (m), so that the hop over the old lady's sunbed is timed and the cake (after the horn) wobbles in them unless
-# she stands still (`SWAY.gust` in src/world/carry.js); towels over the two loungers' backrests the tell (m, px up: the
+# she stands still (`BALANCE.gust` in src/world/carry.js); towels over the two loungers' backrests the tell (m, px up: the
 # backrest's top, 33 px forward of the lounger's middle). The palm is left still (turned, its pot would tip with it).
 SUNDECK = dict(deck=12, gust=dict(every=7.0, blow=1.5, tell=0.7, drift=60), span=(110.5, 144.0),
                towels=[(111.02 - 33 / 48, 32), (112.9 - 33 / 48, 32)],

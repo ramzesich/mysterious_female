@@ -400,9 +400,8 @@ venue's position along the ship. Use it whenever a position or proportion needs 
     narrow next to its five levels, so the midship core stands 10 m further aft than on the profile.
   - **Side walks are level with their deck's floor**: she simply runs
     along them, the look kept (balcony fronts, the glass railing, the open space below).
-    **Deck 12's walk over the pools keeps the drop: ↓ there lets her down
-    through it** into a pool (the fun part). Nowhere else does ↓ drop her; in the atrium it only
-    ever takes the stairs.
+    **↓ drops her through no floor** (the user, 2026-12-17: deck 12's walk over the pools kept such a drop until then,
+    "It serves no purpose"); in the atrium it only ever takes the stairs.
   - **The double staircase goes round the two glass elevators, decks 5 to 6 only, as on the ship** (the user's stairs
     overhaul, 2026-12-11, from their photos: "I just want it to look more like on the ship"; before, four flights of the
     game's own zigzagged past one elevator from deck 5 to deck 9): one foot in the atrium's middle, two base steps
@@ -1367,11 +1366,15 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   25-40 m); deck 7's kids' clubs (21.4-74 m) through the forward lobby's gold door.
 - **The way in:** **the wedding.** The party fills deck 12's forward lobby and the chapel lobby; the
   **wedding planner** (crew, a clipboard) stands at the rope on Champs' side of the lobby's door, the bride and
-  groom with the guests behind its glass; her bubble shows a cake. Cagney's kitchen (deck 12, 164-174
-  m; a crew door to the pass) has the cake box: a three-tier cake on a tray that **sways** with every start, stop,
-  turn and landing and goes over if it sways too far (no clock: patience; the pastry chef sighs
-  and brings another). The way: the sports court's balls, the sun deck (the old lady is gone), Champs,
-  the lobby. The party goes into the chapel; the lobby clears. Then **the Officer's card** opens the
+  groom with the guests behind its glass; her bubble shows a cake; nobody passes her (no bounce). The three-tier cake stands on its
+  silver tray on Cagney's side table (deck 12, 167.75 m) from the start, hers at any time (the user, 2026-12-17). **She balances it**:
+  walking leans it back little by little, a step the way it leans rights it, standing rights it slowly; starts, stops, landings and the sun
+  deck's gusts add to it; too far, and it goes over, its tiers apart off the tray (the pastry chef sighs; there is another). The way: the
+  shuffleboard's disc, the sports court's balls, the sun deck (the old lady is gone), Champs, the lobby. The planner takes it, the couple
+  cheer, the party walks into the Chapel, she last with the cake; the PRIVATE EVENT stand is shoved aside; the lobby clears.
+  **In the Chapel, the ceremony** (she is free all through): the kiss, hearts, confetti; the bride throws her bouquet over her shoulder, the
+  guests bat it on; a jump as it comes over her catches it, the 25th secret; missed, the old man tosses it back and the bride throws
+  again, until she has it. It stands in a vase on cabin 8206's desk when she comes home with Bumbot. Then **the Officer's card** opens the
   gold doors: the forward core's lobbies on 11, 10 (the officers' corridor and the bridge's door at 40) and 9, and
   the kids' clubs' door on deck 7; the spa's "CLOSED" rope (its door at 74 m on deck 11) lifts at region 9.
 - **Bumbot:** **on the bridge, near-catch 6** (remade 2026-11-25, `docs/near-catch-6-remake-log.md`, `src/world/bridge.js`).
@@ -1382,7 +1385,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   pit in Entourage (a padded box she hops into and sinks to her waist and wades, slow, no scare; one tangerine among
   its balls); the Spinnaker and the officers' corridor are calm.
 - **The book:** **the captain's, on the bridge's chart table** (a sea story, book 10).
-- **Secrets:** **the chapel**'s ceremony (seen from the back, a moment; 26; then its picture on the wall, §6.1.11); the
+- **Secrets:** **the bride's bouquet**, caught in the Chapel (26); the
   Spinnaker's piano (E: she plays a few notes; 10); the kids' pool's slide (she rides it; 11); the captain's cabin door
   (a name plate, the user's in-joke; nobody answers her knock; 12). Tangerines: the spa's reception (1), the
   Spinnaker's bar (2), Splash Academy's snack table (1).
@@ -1586,7 +1589,7 @@ ceremony as built, its own check left to plan-the-rest's row 94; what each chang
 | 21 | The cat photo | Deck 6, the Photo Gallery, 158.8 m | She has looked at it (standing under it a second, or ↑ there): Bumbot in it yawns and strolls out of the picture; empty until her next respawn |
 | 22 | The engraving | Deck 7, the lighting catwalk | E opens its close-up |
 | 24 | Cabin 8206's shower | Deck 8 | Her shower is over |
-| 26 | The Chapel's ceremony | Deck 12 (after the cake) | It has been seen |
+| 26 | The bride's bouquet, caught | Deck 12, the Chapel (after the cake) | A jump as it comes over her (the user, 2026-12-17; watching the ceremony was the secret before). The bride throws it again until it is hers, on coming back and after the ending too; then in a vase in cabin 8206 |
 | 27 | The laundry chute | Deck 9, the linen room's hatch, to the laundry on deck 4 | She pops up in the cart of towels with a towel on her head (the user, 2026-12-09: "After the descent, when she pops up with a towel on her head, the chime plays (only first time)") |
 | 28 | The towel animals | Deck 10 aft, the linen cart, 241.05 m | The hand at the last cabin's door has taken her first one: the heart (the user, 2026-12-13: "Chime on the first use"). Each gives a tangerine, one animal until her next respawn |
 | 29 | The nurse's bell | Deck 3, the Medical Center's desk | Nobody comes: she turns to us and shrugs (the user, 2026-12-13: "every usable item in the Medical Center a secret") |

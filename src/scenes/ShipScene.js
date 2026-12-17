@@ -690,7 +690,7 @@ export class ShipScene extends Phaser.Scene {
                     break;
 
                 case 'sidewalk':
-                    this.buildSidewalk(o, prop(o, 'style', 'atrium'), prop(o, 'dropThrough', false));
+                    this.buildSidewalk(o, prop(o, 'style', 'atrium'));
                     break;
 
                 case 'pool':
@@ -1366,10 +1366,8 @@ export class ShipScene extends Phaser.Scene {
     buildChapel(o) {
         const x0 = o.x - CHAPEL.doorX;
         const door = this.add.image(o.x, o.y, 'chapel-door-open').setOrigin(0.5, 1).setDepth(DEPTH.props);
-        const plate = this.add.text(o.x + 21, o.y - 50, 'CHAPEL', {
-            fontFamily: 'Verdana, sans-serif', fontSize: '5px', fontStyle: 'bold', color: '#45293f',
-            backgroundColor: '#d9a43b', padding: { left: 2, right: 2, top: 1, bottom: 1 }, resolution: 4,
-        }).setOrigin(0, 0.5).setDepth(DEPTH.props);
+        // (In the signs' own pixel letters: as text it smeared whenever the camera moved, the user, 2026-12-17.)
+        const plate = sign(this, o.x + 21, o.y - 50, 'CHAPEL', 'brass').setOrigin(0, 0.5).setDepth(DEPTH.props);
         const room = this.add.image(x0, o.y - CHAPEL.height, 'chapel-room').setOrigin(0).setDepth(DEPTH.exterior + 0.12).setVisible(false);
         const dim = this.roomDim(room);
         this.worldLayer.add([door, plate, dim, room]);
@@ -2834,7 +2832,7 @@ export class ShipScene extends Phaser.Scene {
     // A side walk (§5.3): a walkway level with its deck's floor, across an open space, behind a
     // glass railing; she simply runs along it. Indoors in the atrium's colours, outdoors in the open
     // deck's. Deck 12's, over the pools, lets her drop through with ↓.
-    buildSidewalk(o, style, dropThrough) {
+    buildSidewalk(o, style) {
         const x0 = o.x;
         const x1 = o.x + o.width;
         const y = o.y;
@@ -2860,7 +2858,7 @@ export class ShipScene extends Phaser.Scene {
         for (let px = x0; px <= x1; px += 40) front.fillStyle(look.post, 1).fillRect(px, railTop, 1, SIDEWALK.railHeight + PLAYER.sink);
 
         // The walkway itself: floor from above.
-        const walk = { x0, x1, y, dropThrough, atrium: style === 'atrium' };
+        const walk = { x0, x1, y, atrium: style === 'atrium' };
         walk.zone = this.add.zone(x0, y, x1 - x0, 6).setOrigin(0);
         walk.zone.walk = walk;
         this.physics.add.existing(walk.zone, true);
@@ -3412,8 +3410,6 @@ export class ShipScene extends Phaser.Scene {
             this.postHint(onFloor);
             if (hands && onFloor && input.up && input.jumpPressed && this.tryPost()) return;
         }
-        // Through a side walk with ↓ (inside: deck 12's walk over the pools).
-        if (onFloor && this.route !== OUTSIDE && input.downPressed && this.dropThroughWalk()) return;
 
         if (input.dashPressed) this.tryCry(time);
         if (input.throwPressed && this.tryThrow(input, time, onFloor) && onFloor) return;
@@ -4150,23 +4146,6 @@ export class ShipScene extends Phaser.Scene {
     }
 
     // --- Side walks (§5.3) -----------------------------------------------------------------------
-
-    // ↓ on deck 12's walk over the pools: she lets go over the railing and drops (into a pool, if
-    // she is over one). Nowhere else: in the atrium ↓ only ever takes the stairs.
-    dropThroughWalk() {
-        const p = this.player;
-        const walk = this.route === OUTSIDE ? this.world.dropFloorAt(p.x, p.y, this.progress.knows('parasol'))
-            : this.walks.find(w => w.dropThrough && p.x >= w.x0 && p.x <= w.x1 && Math.abs(p.y - w.y) < 2);
-        if (!walk) return false;
-        this.droppingThrough = walk;
-        // (Outside with the parasol: over the balcony's rail, so that under it she floats on down
-        // past the balconies below, and lands on one when she closes it.)
-        this.overRail = this.route === OUTSIDE && this.progress.knows('parasol');
-        this.overRailAt = this.time.now;
-        p.body.velocity.y = -PLAYER.jumpVelocity * 0.35;
-        this.time.delayedCall(450, () => { if (this.droppingThrough === walk) this.droppingThrough = null; });
-        return true;
-    }
 
     // With the parasol, ↓ and jump on one of the atrium's walks: a hop over its glass railing, out
     // over the atrium. Under the open parasol she floats down in front of the walks below, all the

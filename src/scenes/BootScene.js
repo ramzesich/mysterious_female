@@ -50,6 +50,21 @@ export class BootScene extends Phaser.Scene {
         // (The tea's tray, generated: assets/source/things/tray-tea/, the user's A, 2026-12-12; loaded as the texture the tea's
         // load asks for, `tray-22`.)
         this.load.image('tray-22', 'assets/ship/tray-tea.png');
+        // (The wedding cake's tray, silver with a lace doily, generated: assets/source/things/tray-cake/, the user's 12T, 2026-12-17.)
+        this.load.image('tray-cake', 'assets/ship/tray-cake.png');
+        // (And its fall: tools/build_cake_fall.py.)
+        // (The party's walk into the chapel: tools/build_wedding.py, src/world/wedding.js.)
+        this.load.spritesheet('wedding', 'assets/ship/wedding.png', { frameWidth: 112, frameHeight: 84 });
+        this.load.json('wedding-meta', 'assets/ship/wedding.json');
+        // (The ceremony in the Chapel: tools/build_ceremony.py, src/world/ceremony.js.)
+        this.load.spritesheet('shuffle', 'assets/ship/shuffle.png', { frameWidth: 112, frameHeight: 96 });
+        this.load.json('shuffle-meta', 'assets/ship/shuffle.json');
+        this.load.image('shuffle-disc', 'assets/ship/shuffle-disc.png');
+        this.load.spritesheet('ceremony', 'assets/ship/ceremony.png', { frameWidth: 128, frameHeight: 104 });
+        this.load.json('ceremony-meta', 'assets/ship/ceremony.json');
+        this.load.spritesheet('bouquet', 'assets/ship/bouquet.png', { frameWidth: 15, frameHeight: 15 });
+        this.load.image('heart-small', 'assets/ship/heart-small.png');
+        this.load.spritesheet('cake-fall', 'assets/ship/cake-fall.png', { frameWidth: 96, frameHeight: 80 });
         this.load.image('door-glass-oneway-edge', 'assets/ship/door-glass-oneway-edge.png');
         // (A "Do Not Disturb" door shut with its sign on the lever's mount, and the sign alone, on the balconies'
         // partitions: `assets/source/ship/dnd-hanger/`.)

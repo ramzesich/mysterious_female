@@ -230,6 +230,7 @@ new one added there should be added here too.
 
 | Place | Link |
 |---|---|
+| `wedding12`: deck 12, Champs, 92.5 m, Cagney's lamp counted as passed: the whole cake sequence (aft to Cagney's, 167.75 m, E at the cake, on its table from the start; balanced back through the court and the sun deck, a step the way it leans; E at the planner; the party's walk; on left to the Chapel, 68.6 m, E: the kiss, the bouquet) | <http://localhost:8000/?play&at=wedding12&did=bb1,bb5,engineer,horn,lady&regions=1,2,3,4,5,6,7,8> |
 | `spinnaker`: the Spinnaker Lounge, half a metre forward of its piano (walk right till it pulses, E: the next of her four songs) | <http://localhost:8000/?play&at=spinnaker&cards=all> |
 | `chapel`: inside the Chapel | <http://localhost:8000/?play&at=chapel&cards=all> |
 | `champs`: Champs Bar | <http://localhost:8000/?play&at=champs&cards=all> |
@@ -237,6 +238,7 @@ new one added there should be added here too.
 | `sundeck`: the sun deck, 4.5 m aft of the old lady on her lounger (no `&cards=all`: every flag set, she is gone); with her mojito in hand `&carry=cocktail`: walk left, E | <http://localhost:8000/?play&at=sundeck&carry=cocktail> |
 | `court`: the sports court | <http://localhost:8000/?play&at=court&cards=all> |
 | `technical`: the technical ladder's foot, at Cagney's | <http://localhost:8000/?play&at=technical&cards=all> |
+| `shuffle12`: the shuffleboard, just aft of it (go left onto the lane) | <http://localhost:8000/?play&at=shuffle12&did=bb1,bb5,engineer,horn,lady&regions=1,2,3,4,5,6,7,8> |
 | `cagneys`: Cagney's, by the wedding cake | <http://localhost:8000/?play&at=cagneys&cards=all> |
 | `sushi`: the Sushi Bar | <http://localhost:8000/?play&at=sushi&cards=all> |
 | `teppanyaki`: Teppanyaki | <http://localhost:8000/?play&at=teppanyaki&cards=all> |

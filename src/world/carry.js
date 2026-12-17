@@ -3,9 +3,9 @@
 // `world.carry`), a low hop instead of a jump, and a bump from a hazard or a person spills it with a
 // clatter, never a scare: she fetches another where she got it, which always has more. Some loads
 // melt or cool (a bar under her, src/loadbar.js). E hands the thing over to whoever wants it.
-// A fragile load (the wedding cake, region 9) has no clock: it sways. Every start, stop, turn and
-// landing sets it swaying more, standing or walking steadily lets it settle, and swayed too far it
-// goes over: its bar is how steady it stands.
+// A fragile load (the wedding cake, region 9) has no clock: she balances it (the user, 2026-12-17). Walking on, it leans back
+// little by little; a step the way it leans rights it; stopped short it tips ahead; leant too far it goes over: its bar is
+// how steady it stands (`BALANCE`).
 
 import { sfx } from '../sfx.js';
 import { rumble } from '../rumble.js';
@@ -30,7 +30,8 @@ export const LOADS = {
     // (The old lady's mojito, the green one of her wish: the user, 2026-12-14; tools/build_oldlady.py.)
     // (Its round bar tray generated, the user's 11Z, 2026-12-14: assets/source/things/tray-mojito/.)
     cocktail: { draw: 'mojito', tray: 'mojito' },
-    cake: { thing: 'wedding-cake', fragile: true },
+    // (On a tray of its own, the user's 12T, 2026-12-17.)
+    cake: { thing: 'wedding-cake', tray: 'cake', fragile: true },
     canister: { thing: 'canister', heavy: true, bare: true },
     // The stage manager's pills (region 3): the bottle alone in her hands (the user, 2026-11-26), up the aft stairs to him.
     pills: { thing: 'pills-bottle', bare: true },
@@ -87,7 +88,7 @@ export function coneTexture(scene, h, lean = 0) {
 // her middle, px up from her feet], by her fists (the user, 2026-11-23: it hung in the air before her as she jumped).
 // (A tray whose top surface is a row under its handles' tips: what stands on it stands on that row. The vase's, the
 // user's A of 2026-12-11.)
-const TRAY_LIP = { 'tray-18': 1, 'tray-22': 2, 'tray-mojito': 3 };   // (the tea's: rows 0 and 1 its handles, its pot on its rim, row 2)
+const TRAY_LIP = { 'tray-18': 1, 'tray-22': 2, 'tray-mojito': 3, 'tray-cake': 1 };   // (the tea's: rows 0 and 1 its handles, its pot on its rim, row 2)
 const HOP_HOLDS = [['carry-rise', [7, 28]], ['carry-apex', [10, 19]], ['carry-fall', [11, 18]]];
 // On the atrium's double staircase (src/world/horseshoe.js; her clips `carry-stairs-up`, `carry-stairs-down`): the same, by
 // her fists there, her forearms level at her waist, 3 and 1 px nearer her than in her walk (measured in her sheet: 9 px
@@ -95,10 +96,29 @@ const HOP_HOLDS = [['carry-rise', [7, 28]], ['carry-apex', [10, 19]], ['carry-fa
 // or her front to us (`carry-stairs-up-away`, `carry-stairs-down-to`), the load is at her middle as in a lift.
 const STAIR_HOLDS = { up: [10, 33], down: [12, 32] };
 
-// A fragile load's sway: what each start or stop, turn on the move and landing adds (1: it goes
-// over), and how much settles in a second.
-// `gust`: a second of moving in a gust's blow (the sun deck's, plan-the-rest §7f, 7: standing still in it adds nothing).
-export const SWAY = { startStop: 0.26, turn: 0.42, landing: 0.5, settle: 0.24, gust: 0.45 };
+// A fragile load's balance (the user, 2026-12-17, "A and B"): its lean, -1 (over on the left) to 1 (over on the right), in the world's
+// directions, so that the way it leans is the way to step. A second of walking away from the lean adds `walk`, toward it takes
+// `right` off; standing takes `settle` off. Each start throws it back by `jerk`, each stop ahead by as much; a landing adds `landing` to the way
+// it leans. `gust`: a second of moving in a gust's blow (the sun deck's, plan-the-rest §7f, 7), aft, as it carries her. `warn`: from
+// here on it trembles, with a warning. (No hint: the user, 2026-12-17, "it is not need here".)
+export const BALANCE = { walk: 0.12, right: 0.9, settle: 0.2, jerk: 0.08, landing: 0.35, gust: 0.25, warn: 0.66 };
+// The cake's tiers as it leans: the rows where its middle and its bottom one begin, and how far the middle and the top one slide at 1, px.
+const TIERS = { rows: [12, 20], slide: [3, 7] };
+// Its fall (the user, 2026-12-17: "make the cake spill look more real"; a generated clip, tools/build_cake_fall.py): each frame's ms; the frame a knock starts
+// from; the one she lets the tray go at; how far back the tray has slid in the picture by each, px, taken out so that it stays in her hands; those the tiers and the tray come down at; where in the frame the tray's middle and the floor are; how far from what is
+// left of it, px, she must be for it to be behind her, and it goes once it is out of the picture by `gone`.
+const FALL = { ms: [70, 60, 60, 60, 60, 60, 55, 55, 50, 45, 50, 60, 60, 60, 60], knocked: 3, letGo: 8, slid: [0, 0, 1, 1, 2, 3, 4, 8, 12], splats: [9, 10], clang: 14, tray: 36, floor: 76, w: 96, h: 80, clear: 50, gone: 70 };
+function leaningCake(scene, k) {
+    const key = `cake-lean-${k}`, T = scene.textures;
+    if (T.exists(key)) return key;
+    const f = T.getFrame('things', 'wedding-cake'), n = TIERS.slide[1], w = f.cutWidth, h = f.cutHeight, [a, b] = TIERS.rows;
+    const tex = T.createCanvas(key, w + 2 * n, h), g = tex.getContext();
+    for (const [y0, y1, dx] of [[b, h, 0], [a, b, Math.round(TIERS.slide[0] * k / n)], [0, a, k]]) {
+        g.drawImage(f.source.image, f.cutX, f.cutY + y0, w, y1 - y0, n + dx, y0, w, y1 - y0);
+    }
+    tex.refresh();
+    return key;
+}
 
 export class Carry {
     constructor(world) {
@@ -169,7 +189,7 @@ export class Carry {
         const top = load.thing ? s.add.image(0, 0, 'things', load.thing)
             : load.frame ? s.add.image(0, 0, 'shipart', load.frame) : s.add.image(0, 0, `load-${load.draw}`);
         top.setOrigin(0.5, 1).setDepth(D.player + 0.012);
-        this.wobble = 0;
+        this.lean = 0;
         this.st = null;
         this.run = 0;
         this.items = [top];
@@ -210,6 +230,9 @@ export class Carry {
         this.clearFallen();
         const away = p.x >= fromX ? 1 : -1;
         const flying = this.items, kind = this.kind;
+        if (LOADS[kind].fragile) flying.at(-1).setTexture('things', LOADS[kind].thing);
+        // (Into water with it there is no floor for it.)
+        if (LOADS[kind].fragile && (s.grounded || !own)) return this.topple(own ? Math.sign(p.x - fromX) || 1 : away, own);
         if (!opts.toss) rumble('spill');
         // (The steel canister rings; pillows land soft; anything else is crockery, or lands like it.)
         if (this.kind === 'canister') sfx.clang();
@@ -249,6 +272,57 @@ export class Carry {
             this.world.say(t('say.oops'), 700);
         }
         this.world.refresh();
+    }
+
+    // The wedding cake goes over to `dir`: its tiers come apart off the tipping tray and smash on the floor, one after another, the tray after them. Gone over by
+    // itself (`own`), she stands with the tray till it is off it, lets go and starts back; knocked out of her hands, she goes on from the knock. What is left lies there
+    // until she has left it behind.
+    topple(dir, own) {
+        const s = this.scene, p = s.player, w = this.world, [tray] = this.items, floor = s.grounded ? p.y : (s.takeoffY ?? p.y);
+        const img = s.add.sprite(tray.x, floor, 'cake-fall', own ? 0 : FALL.knocked).setDepth(p.depth + 0.02);
+        img.setOrigin((dir > 0 ? FALL.tray : FALL.w - FALL.tray) / FALL.w, FALL.floor / FALL.h).setFlipX(dir < 0);
+        this.items.forEach(i => i.destroy());
+        this.items = [];
+        this.kind = null;
+        w.carry = null;
+        w.add([img]);
+        rumble('spill');
+        const from = s.time.now, at = [], x0 = img.x;
+        FALL.ms.reduce((t, ms, k) => (at[k] = t, k < (own ? 0 : FALL.knocked) ? t : t + ms), 0);
+        let k = -1, rests = false;
+        const tick = () => {
+            const t = s.time.now - from, n = at.findLastIndex((a, j) => a <= t && j >= (own ? 0 : FALL.knocked));
+            for (; k < n; k++) {
+                if (FALL.splats.includes(k + 1)) sfx.at(img.x + dir * 30, floor).splat();
+                if (k + 1 === FALL.clang) sfx.at(img.x, floor).clang();
+            }
+            img.setFrame(Math.max(n, 0)).setX(x0 + dir * FALL.slid[Math.max(0, Math.min(n, FALL.letGo))]);
+            rests ||= n === FALL.ms.length - 1;
+            // (In front of her while it falls and while she is in it; behind her once she has stepped clear, as any heap on the floor.)
+            if (rests && Math.abs(p.x - (img.x + dir * 12)) > FALL.clear) img.setDepth(s.DEPTH.player - 0.01);
+            const v = s.cameras.main.worldView, off = Math.abs(p.y - floor) > 40 && s.grounded || img.x < v.x - FALL.gone || img.x > v.right + FALL.gone;
+            img.setVisible(!s.overview);
+            if (rests && off) { s.events.off('postupdate', tick); img.destroy(); }
+        };
+        s.events.on('postupdate', tick);
+        if (own) {
+            w.cut(async () => {
+                w.say(t('say.ohno'), 900);
+                await w.wait(at[FALL.letGo]);
+                // (The tray lets go of: she starts back from it.)
+                if (s.anims.exists('her-start-back')) p.anims.play('her-start-back');
+                await w.wait(at.at(-1) - at[FALL.letGo] + 250);
+                s.pose('stand');
+            });
+            // (Her hands still out under the tray.)
+            p.anims.stop();
+            p.setTexture('her', s.cache.json.get('her-meta').anims['carry-stand'][0]);
+        } else {
+            p.body.velocity.x = dir * 120;
+            p.body.velocity.y = -90;
+            w.say(t('say.oops'), 700);
+        }
+        w.refresh();
     }
 
     // E with an ice cream and nothing there to use it on: she tosses it down in front of her (the user, 2026-12-17: "We can also ditch the ice cream cone at any
@@ -317,7 +391,7 @@ export class Carry {
             top -= img.texture.key.startsWith('tray') ? img.height - 1 - (TRAY_LIP[img.texture.key] ?? 0) : LOADS[this.kind].stack ? img.height : 0;
         }
         this.slides();
-        if (LOADS[this.kind].fragile && this.sway(x)) return;
+        if (LOADS[this.kind].fragile && this.balance()) return;
         // A hot cup or pot steams (less as it cools): a pot from its spout's tip (`spout`, px ahead of its middle and up).
         const load = LOADS[this.kind];
         if (load.hot && p.visible && s.time.now > (this.steamAt ?? 0)) {
@@ -399,10 +473,9 @@ export class Carry {
         return true;
     }
 
-    // A fragile load's sway (the cake): what her feet do sets it going, time settles it. True if
-    // it has gone over.
-    sway(x) {
-        const s = this.scene, p = s.player, dt = Math.min(0.05, s.game.loop.delta / 1000);
+    // A fragile load's balance (the cake, `BALANCE`): its lean by what her feet do, and its tiers drawn so. True if it has gone over.
+    balance() {
+        const s = this.scene, p = s.player, dt = Math.min(0.05, s.game.loop.delta / 1000), B = BALANCE;
         const vx = p.body.velocity.x, moving = Math.abs(vx) > 20, dir = Math.sign(vx);
         this.st ??= { moving, dir, since: 0, air: 0 };
         const st = this.st;
@@ -414,35 +487,39 @@ export class Carry {
                 st.moving = moving;
                 st.since = 0;
                 if (dir) st.dir = dir;
-                this.wobble += SWAY.startStop;
+                this.lean += (moving ? -1 : 1) * st.dir * B.jerk;
             } else if (moving && st.moving && dir !== st.dir) {
+                // (Turned on the move: a stop and a start at once.)
                 st.dir = dir;
-                this.wobble += SWAY.turn;
+                this.lean -= 2 * dir * B.jerk;
             }
+            if (moving) this.lean -= dir * (this.lean * dir > 0 ? B.right : B.walk) * dt;
+            else this.lean -= Math.sign(this.lean) * Math.min(Math.abs(this.lean), B.settle * dt);
             // (In a gust's blow, every moment she moves; standing still, nothing.)
-            if (moving && this.world.winds.some(g => g.phase(s.time.now) === 'blow' && g.out())) this.wobble += SWAY.gust * dt;
+            if (moving && this.world.winds.some(g => g.phase(s.time.now) === 'blow' && g.out())) this.lean += B.gust * dt;
             if (!s.grounded) st.air += dt;
             else {
-                if (st.air > 0.12) this.wobble += SWAY.landing;
+                if (st.air > 0.12) this.lean += (Math.sign(this.lean) || -st.dir) * B.landing;
                 st.air = 0;
             }
         }
-        this.wobble = Math.max(0, this.wobble - SWAY.settle * dt);
+        const k = Math.abs(this.lean);
         // (Its warning, once each time it passes two thirds of the way over.)
-        if (this.wobble > 0.66 && !this.warned) sfx.wobble();
-        this.warned = this.wobble > 0.66;
-        const top = this.items.at(-1), k = Math.min(1, this.wobble);
-        top.setAngle(Math.sin(s.time.now / (110 - 50 * k)) * 13 * k).setX(x + Math.sin(s.time.now / (110 - 50 * k)) * 2 * k);
-        if (this.wobble < 1) return false;
-        this.world.say(t('say.ohno'), 900);
-        this.spill(p.x - (p.flipX ? -1 : 1) * 10, true);
+        if (k > B.warn && !this.warned) sfx.wobble();
+        this.warned = k > B.warn;
+        // (The tiers, whole px; about to go over, the top one trembles. Her picture turned, the cake's is too.)
+        const n = TIERS.slide[1], shake = this.warned && Math.floor(s.time.now / 70) % 2 ? 1 : 0;
+        const px = Math.max(-n, Math.min(n, Math.round(this.lean * n) - Math.sign(this.lean) * shake));
+        this.items.at(-1).setTexture(leaningCake(s, p.flipX ? -px : px)).setOrigin(0.5, 1);
+        if (k < 1 || !s.grounded) return false;
+        this.spill(p.x - Math.sign(this.lean) * 10, true);
         return true;
     }
 
     // How much of a melting or cooling load is left, 1 to 0 (for a fragile one: how steady it
     // stands); null for one that keeps.
     left() {
-        if (this.kind && LOADS[this.kind].fragile) return Math.max(0, 1 - this.wobble);
+        if (this.kind && LOADS[this.kind].fragile) return Math.max(0, 1 - Math.abs(this.lean));
         if (!this.kind || !this.until) return null;
         const ms = LOADS[this.kind].ms;
         return Math.max(0, (this.until - this.scene.time.now) / ms);
