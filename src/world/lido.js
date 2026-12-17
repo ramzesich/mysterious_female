@@ -17,6 +17,9 @@ const M = 48;
 // (`aside`: px from the spout she crouches at, to one side, the cone's wafer in her hands: the user, 2026-12-07, "She should
 // hold it by the cone"; `rise`: where its tip is from her [px ahead, px up] in each frame of her standing up with it.)
 const SWIRL = { ms: 2400, none: 0.14, perfect: METER.good, over: METER.bad, aside: 13, rise: [[13, 12], [13, 19], [14, 25]] };
+// The mix's can into the machine (`loadMix`): the machine's own middle, px from its piece's; how far from it she stands; her pictures (`load-up`) with the can going up, [picture,
+// px ahead, its foot's px up, ms], a moment over the top, and down inside, [picture, px up, ms]: 28 px, its lid then under the machine's top.
+const LOADING = { mid: 2, ahead: 20, up: [[0, 18, 33, 130], [1, 20, 40, 130], [2, 20, 46, 130]], holdMs: 160, down: [[2, 40, 170], [1, 30, 220], [0, 18, 200]] };
 // Too much of it (`toppled`): ms she still has hold of the cone as it leans; the cone stands in its splat before the gull comes; what is left lies, then fades.
 const CONE_FALL = { held: 300, gull: 500, lie: 1500, fade: 700 };
 // The kiss at his table: her place from his middle (px), how many hearts, ms between them.
@@ -87,8 +90,7 @@ export const lido = {
         const K = this.kingMeta = s.cache.json.get('chess-king-meta');
         this.king = s.add.sprite(sq(CHESS.king) - Math.floor(K.width / 2) - K.left, L.y - CHESS.mat - K.foot, 'chess-king', done ? K.n - 1 : 0)
             .setOrigin(0, 0).setDepth(D.decor + 0.29);
-        // The machine: its light (green: it has mix), the cone under its spout, the swirl's meter.
-        this.mLight = s.add.rectangle(L.machineX + 9, L.y - 39, 3, 2, 0x1ebc73).setDepth(D.decor + 0.3);
+        // The machine: the cone under its spout, the swirl's meter.
         this.mCone = s.add.image(0, 0, coneTexture(s, 0)).setOrigin(0.5, 1).setDepth(D.props + 0.04).setVisible(false);
         this.mMeter = s.add.graphics().setDepth(D.fx + 0.4).setVisible(false);
         this.catG = s.add.graphics().setDepth(D.poolWater + 0.03);
@@ -110,7 +112,9 @@ export const lido = {
                 this.jumpGap[f.name] = cv.height - 1 - last;
             }
         }
-        w.add([this.lever, this.jetG, this.catG, this.pawn, this.king, this.mLight, this.mCone, this.mMeter]);
+        // (What it wants while it is empty, over it when E is pressed at it: the mix's can.)
+        this.mWish = s.popups.make('thought', () => ({ x: L.machineX, y: L.y - 42, top: L.y - 46 }), 2).setText('', { icon: 'canister', bob: true }).setVisible(false);
+        w.add([this.lever, this.jetG, this.catG, this.pawn, this.king, this.mCone, this.mMeter]);
         w.things.push({ id: 'src_icecream', x: L.machineX, y: L.y, route: 'inside', items: [], reach: 22, interact: () => this.machine() });
         w.things.push({ id: 'sec_chess', x: L.chessX, y: L.y, route: 'inside', items: [], reach: 26, until: 'seen:sec_chess', interact: () => this.chess() });
         w.things.push({ id: 'sec_hottub', x: L.tubX, y: L.y, route: 'inside', needs: 'bb5', items: [], reach: 22, interact: () => this.hotTub() });
@@ -125,19 +129,16 @@ export const lido = {
         this.refreshLido();
     },
 
-    // What shows by what has happened: the lever, the machine's light, his bubble's picture.
+    // What shows by what has happened: the lever.
     refreshLido() {
         const P = this.P, L = this.L;
         if (!L) return;
         if (this.lever && !this.tubBusy) this.lever.setFrame(P.has('drain') ? this.leverLay.frames - 1 : 0);
 
-        const empty = P.has('kid_fed') && !P.has('refilled');
-        this.mLight?.setFillStyle(empty ? 0xe83b3b : 0x1ebc73);
-        const h = this.who('npc_husband');
-        if (h?.bubbleItems) h.bubbleItems[1].setTexture(this.world.icon(P.has('refilled') ? 'softserve' : 'canister'));
     },
 
     updateLido(dt, time, input) {
+        this.mWish?.setVisible(time < (this.wishUntil ?? 0) && !this.P.has('refilled') && this.scene.mode === 'play' && this.scene.route === 'inside');
         const s = this.scene, L = this.L;
         if (!L) return;
         const her = s.player;
@@ -756,39 +757,16 @@ export const lido = {
     machine() {
         const s = this.scene, w = this.world, P = this.P, L = this.L, her = s.player;
         if (w.carry?.kind === 'canister') {
-            w.cut(async () => {
-                her.setFlipX(L.machineX < her.x);
-                if (s.anims.exists('her-pour')) her.anims.play('her-pour');
-                await w.wait(350);
-                w.carryBox.give();
-                const can = s.add.image(L.machineX - 2, L.y - 58, 'things', 'canister').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.05).setAngle(150);
-                w.add([can]);
-                sfx.pour();
-                s.time.delayedCall(650, () => sfx.pour());
-                for (let i = 0; i < 12; i++) {
-                    const d = s.add.rectangle(can.x + 2, can.y - 2, 2, 3, 0xfdf2e3).setDepth(s.DEPTH.fx);
-                    w.add([d]);
-                    s.tweens.add({ targets: d, y: L.y - 44, duration: 260, delay: i * 90, onComplete: () => d.destroy() });
-                }
-                await w.wait(1300);
-                can.destroy();
-                s.pose('stand');
-                sfx.done();
-                w.sparkle(L.machineX, L.y - 34, 0x1ebc73);
-                P.setFlag('refilled');
-            });
+            this.loadMix();
             return true;
         }
         if (w.carry) return false;
-        if (P.has('kid_fed') && !P.has('refilled')) {
-            // Empty: a cough, a puff. Her husband knows what it wants.
+        if (!P.has('refilled')) {
+            // Empty until it is filled, before the first cone (the user, 2026-12-17): a cough, a shake, and the mix's can in its bubble.
             sfx.at(L.machineX, L.y).cough();
-            const puff = s.add.image(L.machineX + 3, L.y - 24, 'dot').setTint(0xc7dcd0).setScale(2).setDepth(s.DEPTH.fx);
-            w.add([puff]);
-            s.tweens.add({ targets: puff, y: puff.y - 14, alpha: 0, scale: 4, duration: 600, onComplete: () => puff.destroy() });
-            s.tweens.add({ targets: this.mLight, alpha: 0.2, duration: 90, yoyo: true, repeat: 3 });
-            const h = this.who('npc_husband');
-            if (h) w.nudge(h);
+            this.machineShakes(3);
+            this.wishUntil = s.time.now + 2600;
+            sfx.at(L.machineX, L.y).bubble();
             return true;
         }
         // The swirl: hers to time. She steps to the machine's side (the side she came from), clear of its spout, crouches facing
@@ -837,6 +815,59 @@ export const lido = {
             }
         });
         return true;
+    },
+
+    // The mix goes into the machine (the user, 2026-12-17: "the can has to go inside the machine"): she lifts the can over its top in both hands and lets it down into it, behind
+    // its front, her hands down after it; it lands with a knock, the machine shakes and gurgles.
+    loadMix() {
+        const s = this.scene, w = this.world, L = this.L, her = s.player;
+        const mid = L.machineX + LOADING.mid, side = her.x < mid ? -1 : 1, stand = mid + side * LOADING.ahead;
+        w.cut(async () => {
+            if (Math.abs(her.x - stand) > 1) {
+                s.pose('run', 0.6);
+                her.setFlipX(stand < her.x);
+                await w.tween({ targets: her, x: stand, duration: Math.abs(stand - her.x) * 9 + 40 });
+            }
+            her.x = stand;
+            her.setFlipX(side > 0);
+            s.pose('stand');
+            await w.wait(120);
+            w.carryBox.give();
+            const frames = s.cache.json.get('her-meta').anims['load-up'], front = this.machinePic();
+            const at = f => { her.anims.stop(); her.setTexture('her', frames[f]); };
+            const can = s.add.image(her.x - side * 14, L.y - 31, 'things', 'canister').setOrigin(0.5, 1).setDepth(her.depth - 0.001);
+            w.add([can]);
+            for (const [f, ahead, up, ms] of LOADING.up) {
+                at(f);
+                await w.tween({ targets: can, x: her.x - side * ahead, y: L.y - up, duration: ms, ease: 'Sine.easeOut' });
+            }
+            await w.wait(LOADING.holdMs);
+            can.setDepth((front?.depth ?? s.DEPTH.decor) - 0.001);
+            for (const [f, up, ms] of LOADING.down) {
+                at(f);
+                await w.tween({ targets: can, y: L.y - up, duration: ms });
+            }
+            can.destroy();
+            sfx.at(mid, L.y).clang();
+            s.pose('stand');
+            this.machineShakes(6);
+            sfx.at(mid, L.y).pour();
+            await w.wait(650);
+            sfx.done();
+            this.P.setFlag('refilled');
+        });
+    },
+
+    machinePic() {
+        return this.machineImg ??= this.scene.worldLayer.list.find(o => /^ice-cream-machine/.test(o.frame?.name) && Math.abs(o.x - this.L.machineX) < 6);
+    },
+
+    // It shakes, a px to and fro.
+    machineShakes(times) {
+        const pic = this.machinePic();
+        if (!pic) return;
+        this.machineAt ??= pic.x;
+        for (let i = 0; i <= times; i++) this.scene.time.delayedCall(i * 60, () => pic.setX(this.machineAt + (i === times ? 0 : i % 2 ? -1 : 1)));
     },
 
     swirling(dt, time, input) {
@@ -962,7 +993,7 @@ export const lido = {
         const kind = w.carry?.kind;
         // A perfect cone: she sits down with him, every time while he is at his table (the user, 2026-11-23: "Feeding the
         // husband should work every time"); his book only the first time.
-        if (kind === 'cone' && P.has('refilled')) {
+        if (kind === 'cone') {
             this.tableScene(h);
             return true;
         }
@@ -977,10 +1008,10 @@ export const lido = {
             return true;
         }
         if (w.carry && kind !== 'stub' && kind !== 'cone') return false;
-        // Not fed yet, her hands empty: he waves (the user, 2026-11-23), and his bubble shows what he wants.
+        // Not fed yet, her hands empty: he waves (the user, 2026-11-23), his bubble an ice cream until his first one.
         if (!w.carry) this.people.play(h, 'wave');
-        // Not yet, or not that one: he shows again what is wanted (once the machine has run empty).
-        if (kind === 'stub' && P.has('refilled')) {
+        // Not that one.
+        if (kind === 'stub') {
             this.people.play(h, 'laugh');
             sfx.at(h.x, h.y).laugh();
         }

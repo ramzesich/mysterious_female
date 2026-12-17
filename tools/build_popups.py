@@ -36,7 +36,7 @@ LIFT = 3
 # The user's picks (2026-11-20), by candidate index in each sheet (the sheets number them from 1).
 FRAMES = {"speech": 8, "thought": 9, "shout": 1, "plate": 0}
 ICONS = {"padlock": 1, "ladder": 3, "hand": 7, "drop": 10, "snow": 13, "tray": 16, "pills": "pills/2.png", "book": 22,
-         "cart": 26, "softserve": 28, "camera": 31, "canister": 33, "door": 37, "cocktail": 40, "coffee": 43,
+         "cart": 26, "softserve": 28, "camera": 31, "canister": "thing", "door": 37, "cocktail": 40, "coffee": 43,
          "horn": 46, "cake": 50, "key": 52, "envelope": "envelope/2.png", "pad-a": 55, "pad-stick": 58}
 CARDS = ["deck", "ent", "hk", "off"]
 CARD_SIZE = (12, 18)
@@ -49,6 +49,12 @@ CHARS = ([chr(c) for c in range(0x20, 0x7F)] + [chr(c) for c in range(0x410, 0x4
 def crop(a):
     ys, xs = np.nonzero(a[:, :, 3])
     return a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+
+
+def thing(name):
+    """The thing itself, as the world shows it (the ice cream mix's can, the user, 2026-12-17: "the actual can, as it looks")."""
+    f = json.loads((OUT / "things.json").read_text(encoding="utf8"))["frames"][name]["frame"]
+    return crop(np.array(Image.open(OUT / "things.png").convert("RGBA").crop((f["x"], f["y"], f["x"] + f["w"], f["y"] + f["h"]))))
 
 
 def load(name, i):
@@ -233,7 +239,7 @@ def main():
     pieces += [("thought", cloud)] + [(f"thought-dot{i}", c) for i, c in enumerate(circles)]
     pieces += [("shout", shout), ("plate", plate)]
     for name, i in ICONS.items():
-        pieces.append((f"icon-{name}", crop(np.array(Image.open(TRIES / (i if isinstance(i, str) else f"icons/{i}.png")).convert("RGBA")))))
+        pieces.append((f"icon-{name}", thing(name) if i == "thing" else crop(np.array(Image.open(TRIES / (i if isinstance(i, str) else f"icons/{i}.png")).convert("RGBA")))))
     for c in CARDS:
         pieces.append((f"icon-card-{c}", card(c)))
     # (Not generated: the game's own tangerine, a wish's icon, 2026-11-20.)

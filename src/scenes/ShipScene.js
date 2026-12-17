@@ -3340,7 +3340,9 @@ export class ShipScene extends Phaser.Scene {
         if (inside && onFloor && input.activatePressed && this.callLift()) return;
         // (With Bumbot in her arms: no trunks, no ladders, no hop over a rail.)
         const hands = !this.holding;
-        if (hands && inside && onFloor && input.activatePressed) this.activateTrunkDoor();
+        const trunk = hands && inside && onFloor && input.activatePressed && this.activateTrunkDoor();
+        // (E with nothing here to use: an ice cream in her hands goes on the floor.)
+        if (!trunk && onFloor && input.activatePressed && this.world.carryBox.ditch()) return;
         if (hands && inside && onFloor && (input.up || input.down) && this.tryTrunk(input)) return;
         // Held, not just pressed, so holding ↓ carries her on down the next flight at a landing.
         if (inside && onFloor && (input.up || input.down || input.left || input.right) && this.tryStairs(input)) return;
@@ -4432,10 +4434,10 @@ export class ShipScene extends Phaser.Scene {
     // E at a trunk door opens it, if her cards and the trunk allow it from this side.
     activateTrunkDoor() {
         const door = this.trunkDoorAt(this.player.x, this.player.y);
-        if (!door || door.open) return;
+        if (!door || door.open) return false;
         if (this.world.carry) {
             this.world.say('🪜 ✋');           // a ladder: not with her hands full
-            return;
+            return true;
         }
         if (!this.hasCard(door.trunk.card)) {
             this.showLocked(door.trunk.card);
@@ -4445,6 +4447,7 @@ export class ShipScene extends Phaser.Scene {
         } else {
             this.openTrunkDoor(door);
         }
+        return true;
     }
 
     openTrunkDoor(door) {

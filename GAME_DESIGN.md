@@ -823,9 +823,10 @@ fits: the tango with the dancers, the sea with the captain, the chamber of secre
 she crouches with a cone in her hands, **hold E and the swirl grows; release in the green band** for a perfect cone, early
 for a stub, in the red (or filled to the top) and it topples onto the deck, ice cream first; the gull pulls the cone out of
 its splat. **The machine's bar and the coffee station's are the same** (Decided, the user, 2026-12-07): grey, green, red,
-28/6/6 px. A cone is a melting tray (about 45 seconds). It runs
-empty after the first cone until the mix's canister is fetched from the Garden Café's cold room
-(region 6); from then on it never runs out, and her husband keeps it. **A cone is gull bait:** a diving gull takes
+28/6/6 px. A cone is a melting tray (about 45 seconds). It is
+empty until the mix's canister is fetched from the Garden Café's cold room and poured in, once, before the first cone
+(region 6; the user, 2026-12-17): E at it shows the can in its bubble; from then on it never runs out, and her husband keeps it. E with a cone
+and nothing there to use it on tosses it down. **A cone is gull bait:** a diving gull takes
 the cone and leaves her be.
 
 **People.** Fellow crew are friendly and never scare her. Passengers and machinery are the
@@ -1198,7 +1199,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   gulls dive at food (the first use of a cone as bait, or of the covered stretch under deck 12's
   walk). He eats (his own clip with the cone, from a step away, she free at once), and from then on **he squirts the
   gulls** on the pool deck for her (they wheel in the sky over deck 12, and dive past its band). **The machine
-  runs empty** after that cone; **her husband's bubble shows the canister**: the mix is in the Garden
+  runs empty** after that cone (**until 2026-12-17: now it is empty until filled, before any cone, and his bubble is an ice cream until his first**); **her husband's bubble shows the canister**: the mix is in the Garden
   Café's cold room (a green crew door at 170.5 m); the canister is a heavy tray (no jumps at all),
   carried back past the buffet queue; E at the machine refills it, and **it never runs out again**:
   he keeps it. **A perfect cone for him:** she sits down with him and they eat looking at the wake (its photo slot,

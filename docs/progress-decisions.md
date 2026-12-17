@@ -10073,3 +10073,22 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Cost:** 90 generations.
 - **Tests:** `boot promenade region2 region7` and their cases pass; her climb into the boat, the ladder let down, the drill and the climb up the aft column filmed and looked at; the rest not run. Approved in play. On `refine`, not merged.
 - **Seen, not touched:** a burst of blue sparks for a moment on the wall by the "Walkers" sign (119.6 m), in the game before this too; its cause not found.
+
+## 2026-12-17: the ice cream's order and the machine's refill (the Implementation session, `fill-ship`)
+
+- **What (findings 5 and 6 of the user's play of deck 11, by their own rules):** the machine is empty until the mix is poured in, once, before the first cone; then a cone for anyone, in any order. Her husband's bubble is an ice cream until his
+  first. The empty machine shows the mix's can. E tosses an ice cream down where there is nothing else for E. The refill made again: the can goes down into the machine.
+- **Changed with it:** the can on its shelf from the start; the machine's drawn light, its puff and its green burst gone.
+- **Tests (only what it touches, the user's word the same day):** `region6`, `region6.toss` (new), `region6.meters`, `boot` pass; the rest not run.
+
+## 2026-12-17: deck 11 approved and closed (the Implementation session)
+
+- The user, after playing it through. Nothing changed in the game; a whole-deck link in `docs/start-links.md`, starting by the spa's lamp (from the reception a hit before any lamp sent her to deck 3).
+
+## 2026-12-17: the promenade and the hull merged with main's end of deck 11 (the Refinement session, on the user's word)
+
+- **What:** main (the ice cream's order, the mix's can, deck 11 closed) into `refine`, then `refine` to main. Both sides' entries kept here; the maps built again
+  and compared thing by thing with both sides: main's one change to the ship's map and its two to the world's, and all of `refine`'s, nothing else.
+- **Tests:** `boot lang deck3 promenade stairs lift trunk atrium balcony ladder pool deckshift halls overboard region1 region2 region4 region6 region7 region8
+  region9 finale mishaps highlight throw eaters golden checkpoints deliveries loads keeps` with their cases, 133 scenarios, and `sound` alone: all pass.
+  `check_overlaps` its two old lines; `check_sits` all within bounds; the rest not run.

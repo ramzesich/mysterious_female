@@ -700,7 +700,7 @@ PEOPLE = {
     # behind the table, `under`; 219.73 and 219.646 put them on the chair's px.)
     "npc_husband": dict(at=(11, 219.73), who="husband", face=1, idle="idle", until="flag:catch",
                         under="far", cover=[("patio-chair-arm-w20", 219.646, 0)],
-                        bubble=("canister", "flag:kid_fed", "flag:table", 5)),
+                        bubble=("softserve", None, "flag:table", 5)),
     # (The reader at the table before theirs is a line of one since 2026-12-15: `haz_reader_11`, QUEUES.)
     # (The couple at the last table: `HAT_PAIR` since 2026-12-15.)
     "amb_audience_2": dict(hear="shh", at=(6, 213.25), who="aud_lady", face=1, layer="back"),
@@ -1061,9 +1061,9 @@ SOURCES = {
     # stairs, past the second vacuum and under the stage's swinging lamp. One bottle, off the shelf while she has it; on
     # the shelf only once near-catch 3 is over, as the pickup was (the user, 2026-11-26).
     "item_pills": ("smcabin", 174, "pills", "flag:bb3", [("thing:pills-bottle", 51)], None, "flag:pills", {"lift": True}),
-    # (On the shelf only once it is hers to take, the kid fed: the user, 2026-12-02, "Place all of them there only when
-    # they are collectible".)
-    "item_canister": ("coldroom", 150, "canister", "flag:kid_fed", [("thing:canister", 30)], "flag:kid_fed", "flag:refilled", {"lift": True}),
+    # (On the shelf from the start: the machine is empty until it is filled, before the first cone, and once for good: the user,
+    # 2026-12-17. The room's Housekeeping card is hers by then: the linen room on the only way up here asks for it too.)
+    "item_canister": ("coldroom", 150, "canister", None, [("thing:canister", 30)], None, "flag:refilled", {"lift": True}),
     # Region 9: the wedding cake on its table by the pastry chef, hers to take once the planner
     # has shown what she wants, until the wedding has it.
     # (On the round side table: its 21 px less 2, as everything on it, the user, 2026-11-22. There only once it is hers to

@@ -230,6 +230,8 @@ HER = {
         "hair": [(f"hair-fix/{i}.png", "feet") for i in range(19)],
         # Her back to us at deck 10's linen cart, folding a towel animal (10U, the user, 2026-12-13; assets/source/her/towel-fold/).
         "towel-fold": [(f"towel-fold/{i}.png", "feet") for i in range(14)],
+        # Both hands up with the ice cream mix, over the machine's top (the user, 2026-12-17; assets/source/her/load-up/README.md): the game draws the can in them.
+        "load-up": [(f"load-up/{i}.png", "feet") for i in range(3)],
         # A way she cannot go, and a near-catch missed: she turns to us and shrugs (the user, 2026-11-24; `shrug/`, its
         # README: skeleton-v3, custom poses).
         "shrug": [(f"shrug/{i}.png", "feet") for i in range(8)],
