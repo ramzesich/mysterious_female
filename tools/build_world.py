@@ -17,7 +17,7 @@ from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCK_LIFT, FLOCKS, FU
 from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BLISS_DOOR_M, BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
-                        POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, HAT_PAIR, SNEEZER, WRONG_COLOUR, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_MORE, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
+                        POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, HAT_PAIR, SNEEZER, BARBELLS, WRONG_COLOUR, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_MORE, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
                         SEAT_SPOTS, SEATS, PICTURES, ENGRAVING, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TANGERINE_NUDGE, TRAPDOOR_LANDS, TRAPDOOR_M)
 from ship_layout import CHAPEL, EXTENT, FUNNEL, LINEN_ROOM, OUR_CABIN, PROMENADE, VENUES
 
@@ -359,6 +359,8 @@ def build_world():
         ents.append(dict(kind="hatpair", id=pid, x=B.exact_x(m), y=B.floor_y(deck), route="inside"))
     for pid, (deck, x) in WRONG_COLOUR.items():
         ents.append(dict(kind="wrongcolour", id=pid, x=x, y=B.floor_y(deck), route="inside"))
+    for pid, (deck, x) in BARBELLS.items():
+        ents.append(dict(kind="barbell", id=pid, x=x, y=B.floor_y(deck), route="inside"))
     for pid, (deck, x) in SNEEZER.items():
         ents.append(dict(kind="sneezer", id=pid, x=x, y=B.floor_y(deck), route="inside"))
     for pid, (deck, m, who, *opts) in POPCORN.items():
@@ -641,6 +643,10 @@ def build_world():
                 bare.add(2)                     # (the Art Gallery's easel stands before it)
             halls.append(dict(core=core, deck=deck, x=B.col(a) * B.TILE, y=B.floor_y(deck), bare=sorted(bare)))
     ents.append(dict(kind="halls", id="halls", x=halls[0]["x"], y=halls[0]["y"], route="inside", halls=halls))
+    # (And deck 11's aerobics studio's, the user, 2026-12-17, 11EJ; tools/build_aerobics.py.)
+    ents.append(dict(kind="roompicture", id="aerobics", x=B.exact_x(65), y=B.floor_y(11), route="inside"))
+    # (And its gym's, the user, 2026-12-17, 11EQ; tools/build_gym.py.)
+    ents.append(dict(kind="roompicture", id="gym", x=B.exact_x(82), y=B.floor_y(11), route="inside"))
     # The Spinnaker Lounge's room (src/world/spinnaker.js; the user, 2026-12-15): its left edge, its floor.
     ents.append(dict(kind="spinnaker", id="spinnaker", x=B.exact_x(44), y=B.floor_y(12), route="inside"))
     # Region 7's (src/world/outside.js).

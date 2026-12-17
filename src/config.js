@@ -952,6 +952,8 @@ export const MISHAPS = {
     vrgirl: {},             // the Arcade's girl boxing in a VR headset (deck 7; the play-test's 7), at her front
     vrgirlBack: {},         // the same at her back
     spider: {},             // a spider on its thread in the linen room's shaft (src/world/shaftwind.js)
+    band: {},               // the elastic band across deck 11's aerobics studio (src/world/band.js)
+    barbell: {},            // the barbell of deck 11's gym (src/world/barbell.js)
 };
 
 // The scenarios of a hit, numbered as in the plan's tables (§1.6). `word`: what she cries
@@ -1092,6 +1094,10 @@ export const MISHAP_SCENES = {
     '46': { word: 'bumped', react: 'reel', down: 'sit', gag: 'towelWar' },
     // The salon's man under the hood dryer (row 70; the user, 2026-12-15): his slice on her eyes as she sits down (`Sneezer.wear`), no butterflies.
     '47': { word: 'bumped', react: 'reel', down: 'sit', dazed: 'her-dazed-sit-plain' },
+    // Deck 11's elastic band across the aerobics studio (the user, 2026-12-17: 11EF; src/world/band.js): held at the waist, slung back onto her bottom.
+    '48': { word: 'slipped', react: 'reel', down: 'sit', gag: 'band' },
+    // Deck 11's barbell across the gym (the user, 2026-12-17: 11EK; src/world/barbell.js): up with it, kicking, down, and she sits dizzy.
+    '49': { word: 'slipped', react: 'reel', down: 'sit', gag: 'barbell' },
     // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
     // head. (Its vending machine's cans are the slip, 1.)
     '38': { word: 'bonked', react: 'reel', down: 'sit', gag: 'drone' },
@@ -1227,6 +1233,13 @@ export const GAGS = {
     bulgeRun: { holdMs: 200, airS: 0.45, up: 26, lieS: 2, way: 90 },
     // The Arcade's girl's punch (41; src/world/vrgirl.js, `thingGag`): `airMs` the jogger's throw to its landing, `fly` px; then the funnel
     // stairway's last scene, `way` px back from where she stood, `dazedMs`. No word (the approved preview).
+    // The elastic band's (48; src/world/band.js, `thingGag`): she runs on against it `runMs`, scrambles on the spot to `strainMs`, is slung back in `slingMs`
+    // (`rise` px up), sits `seatedMs`.
+    band: { holdMs: 300, strainMs: 1360, runMs: 920, scrambleMs: 70, easeMs: 220, downMs: 160, slingMs: 460, rise: 22, sitPx: 1, seatedMs: 1200 },
+    // The barbell's (49; src/world/barbell.js, `thingGag`): to her grip in `easeMs`, her kicks `kickMs` a picture, her sit's pictures `sitMs` (her seat is set in them:
+    // assets/source/gym/clean.py), then her dazed sit `dazedPx` lower, as everywhere, `dazedMs`.
+    // No word over her: it hid her hands on the bar.
+    barbell: { holdMs: 200, wordless: true, easeMs: 130, kickMs: 100, sitMs: 90, dazedMs: 1300, dazedPx: 3 },
     vrpunch: { holdMs: 200, airMs: 500, fly: 36, way: 39, dazedMs: 2300, wordless: true },
     cocktails: { fall: 'gag-cart-bounce', her: 18, wordless: true, holdMs: 1800, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },
     // The towel stack (18): its own clips with her in them, played by the stack (`TowelStack.ride` in
@@ -1909,6 +1922,32 @@ export const ENTOURAGE = {
     near: 620, clear: 36, gate: [56, 82], gateMs: 280, pocket: 34, high: [42, 96], dive: 0.35, diveH: [44, 58], follow: 0.5,
     flyFps: 9, oopsFps: 10,
     canNear: 430, waitMs: [700, 1500], shakeMs: 600, atHer: 0.65, outS: 0.36, roll: [30, 52], v: 105, lieS: 5,
+};
+
+// The aerobics studio's man with the elastic band (deck 11, 11EF; src/world/band.js), as in the approved preview; px from his middle (`x0`), px up from the
+// floor. His round: low `lowMs`, hauled up in `liftMs`, held `highMs`, down in `liftMs`. `bar`: its knot on the wall bars; `pull`, `tug`: his fists in each
+// frame of those clips, ahead and up; `hip`: his other hand while he eats; `half`: half of her that it meets, `forgive` px of it over her feet or under her
+// head let go by; `waist`: hers in each frame of `band-strain`, ahead and up; `far`: how far it stretches with her, going aft, going forward; `land`: where
+// she lands, slung back forward of it, aft of him.
+export const BAND = {
+    lowMs: 1200, liftMs: 550, highMs: 1500,
+    bar: [-59, 30], hip: [0, 18], half: 5, forgive: 3, far: [34, -116], land: [-90, 50],
+    pull: [[10, 17], [12, 21], [13, 26], [14, 33], [14, 38], [14, 43], [14, 43], [14, 43], [14, 43]],
+    tug: [[14, 43], [37, 41], [35, 41], [29, 40], [29, 40], [27, 40], [21, 40], [17, 41]],
+    waist: [[5, 28], [6, 27], [5, 26], [10, 25], [5, 24], [5, 23], [7, 23], [4, 23], [5, 23], [6, 23], [7, 23], [6, 23]],
+    light: 0x5ed6a0, dark: 0x1e7868, grip: 0x3c3c48,
+};
+
+// The gym's man with the barbell (deck 11, 11EK; src/world/barbell.js), as in the approved preview: ms of his round (`low` on the floor, `up`, `down` ms of each
+// picture of the lift; `holds` pictures of `holdMs` over his head; `rest` on the floor after she is down; `snatchMs`, `hoistMs` a picture at her cry, with her on it;
+// `shiftMs`, `biteMs` his hands' moves and his eating). `plate`: a plate's middle from his, its width, its height; `reach`: how near his middle she has it in her hands;
+// `forgive` px; `over`: from this height on it is over her head; `kickAt`: from this height on she hangs; `grip`: where she hangs from his middle; `take`: how near a tangerine is his;
+// `hand`: the fruit's middle in each picture of his eating, px in his picture.
+export const BARBELL = {
+    low: 1300, up: [0, 80, 80, 100, 260, 100, 120, 60, 60], down: [0, 80, 90, 110, 200, 200, 0, 80, 80], holds: 16, holdMs: 110, rest: 1500,
+    snatchMs: 40, hoistMs: 80, shiftMs: 80, biteMs: 120,
+    plate: [44, 14, 22], reach: 42, forgive: 6, over: 70, kickAt: 72, grip: 27, take: 16,
+    hand: [[86, 53], [65, 47], [57, 46], [56, 44], [56, 43], [57, 45], [65, 48], [84, 53]],
 };
 
 export const CORK = {

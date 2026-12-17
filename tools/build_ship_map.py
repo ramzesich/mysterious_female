@@ -170,7 +170,8 @@ OWN_DOORS = {(10, BRIDGE_WALL_M), (11, SPA_WALL_M)}
 # A door that swings its own way. The Library's aft door, into the stair lobby: Bumbot knocks the rope stand into it
 # from the Library's side and it swings away from the knock (near-catch 2 remade, 2026-11-24).
 # (And the Garden Café's into the aft lobby: the user, 2026-12-14, when Washie stood by it.)
-OWN_SWING = {(6, 194): 1, (11, 194): 1}
+# (And the gym's two, out of it: the forward one clear of the crew door beside it, the aft one of the man with the barbell: the user, 2026-12-17.)
+OWN_SWING = {(6, 194): 1, (11, 194): 1, (11, 82): -1, (11, 102): 1}
 
 
 def part_doors():
@@ -1258,6 +1259,10 @@ def build_objects():
     add(point("reader11", "place", exact_x(233.4), floor_y(11), [prop("route", "inside")]))
     # (`salon11`: the aerobics studio, the salon's doorway 2.6 m forward: the man under the hood dryer just past it.)
     add(point("salon11", "place", exact_x(67.6), floor_y(11), [prop("route", "inside")]))
+    # (`aerobics11`: the same studio, aft of its lamp: the man with the elastic band, the lamp lit on the way to him.)
+    add(point("aerobics11", "place", exact_x(73.2), floor_y(11), [prop("route", "inside")]))
+    # (`barbell11`: the gym, the man with the barbell 1.5 m aft, clear of the blue ball's roll; its lamp, 16 m forward, counted as passed.)
+    add(point("barbell11", "place", 5226, floor_y(11), [prop("route", "inside"), prop("passed", "cp_gym")]))
     # (`hatpair11`: past the reader, the couple and the sun hat at the last table 2.4 m aft.)
     add(point("hatpair11", "place", exact_x(238.6), floor_y(11), [prop("route", "inside")]))
     # (`towels10`: deck 10's aft end, between the standing cart at 237.7 m and the last cabin's door: the linen cart at 241.05 m,
@@ -2068,21 +2073,19 @@ def build_objects():
     for x, frame, flip in ((3216.5, "salon-station", True), (3355.5, "salon-station", False), (3351, "salon-chair", False), (3469, "manicure-table", False), (3557, "hood-dryer", False)):
         put(11, 0, frame + "-bg", x=x, flip=flip)
     # (The aerobics studio washed only slightly, as the gym and the theatre: the user, 2026-11-20.)
-    put(11, 66.6, "yoga-rack-lt")
-    # (67-70 m: the step class.)
-    # (Their middles in px: forward of where they stood for the checkpoint's door, its middle at 3946, between them and the
-    # cooler, which is clear of the glass door's leaf as it stands open, 3986 to 4026: the user, 2026-12-15.)
-    for x, frame in ((3853, "gym-bottle"), (3866, "yoga-mat"), (3882.5, "medicine-ball"), (3900.5, "dumbbells"),
-                     (3917, "kettlebell"), (3975, "water-dispenser")):
-        put(11, 0, frame + "-lt", x=x)
-    # The fitness centre over the atrium's dome: machines in a row before big windows.
-    add(area("fitness-windows", "decor", exact_x(83.2), floor_y(11) - 104, exact_x(100.8) - exact_x(83.2), 56,
-             [prop("kind", "bridgewindows")]))
-    for m, frame in ((84.4, "treadmill"), (86.6, "treadmill"), (88.8, "treadmill"), (90.8, "exercise-bike"),
-                     (92.6, "exercise-bike"), (94.6, "cross-trainer"), (96.8, "rowing-machine"),
-                     (99.0, "weight-bench"), (101.0, "dumbbell-rack")):
+    # Redecorated (the user, 2026-12-17: "too white", 11EJ): its back is one picture with four windows on the sea and the wall bars (tools/build_aerobics.py,
+    # `roompicture`); the mats 20 px forward, as near as the glass door's open leaf lets them; the small things off the floor onto a low shelf; the step class,
+    # one now (`amb_stepper_a`), the man with the elastic band (`haz_band_11`). The cooler is clear of the aft glass door's open leaf, 3986 to 4026.
+    put(11, 0, "yoga-rack-lt", x=3657)
+    put(11, 0, "gym-shelf-lt", x=3889)
+    put(11, 0, "water-dispenser-lt", x=3975)
+    # The fitness centre over the atrium's dome, redecorated after the user's photo of the real one (2026-12-17, 11EQ): its back is one picture, columns between tall
+    # windows, panelling, mirrors (tools/build_gym.py, `roompicture`); the silver weight machine where the second bike was; the dumbbells forward, where the weight
+    # bench was: its barbell is the man's now (`BARBELLS` in tools/population.py).
+    for x, frame in ((4531, "treadmill"), (4637, "treadmill"), (4742, "treadmill"), (4838, "exercise-bike"), (4927, "gym-stack"), (5021, "cross-trainer"),
+                     (5126, "rowing-machine"), (5214, "dumbbell-rack")):
         # (Washed only slightly, as the theatre's: the user, 2026-11-20.)
-        put(11, m, frame + "-lt")
+        put(11, 0, frame + "-lt", x=x)
     # The pool deck (the user's photos): the giant chess set, sun loungers and parasols, the hot tub
     # between the two pools, ladders into them, the towel cart and a shower, Topsiders' bar.
     decor("chess-11", "chess", exact_x(110.4), exact_x(114.4), deck=11)
@@ -2635,11 +2638,12 @@ def draw_tile(tile_id):
             rect(0, y, 15, y, hex_rgba("#dcbf96"))
         px[1][6] = px[9][13] = hex_rgba("#cfae82")
     elif tile_id == GYM_FLOOR:
-        # The gym: black rubber flooring, flecked.
+        # The gym: sand-coloured rubber flooring, flecked (the user's photo; its picture lays the same over it: tools/build_gym.py).
         rect(0, 0, 15, 15, hex_rgba("#8e98a3"))
-        rect(0, 0, 15, 3, hex_rgba("#313638"))
+        rect(0, 0, 15, 3, hex_rgba("#ba9a6c"))
+        rect(0, 0, 15, 0, hex_rgba("#ceb080"))
         for x, y in ((1, 1), (5, 2), (9, 1), (13, 2)):
-            px[y][x] = hex_rgba("#625565")
+            px[y][x] = hex_rgba("#a88a60")
         rect(0, 15, 15, 15, hex_rgba("#6f7882"))
     elif tile_id == CAFE_CARPET:
         # The Garden Café: a dark blue carpet with a small grey pattern (the user's photo).

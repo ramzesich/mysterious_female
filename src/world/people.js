@@ -61,6 +61,8 @@ const FISTS = {
     fitter: [[10, 33], [10, 39], [9, 44], [6, 48], [6, 48], [8, 46], [11, 41], [11, 36]],
     // (The Arcade's girl, 2026-12-07: set on a grid, assets/source/people/vrgirl-raw/README.md.)
     vrgirl: [[9, 25], [9, 28], [8, 29], [8, 29], [9, 29], [10, 28], [10, 26], [9, 25]],
+    // (Deck 11's man with the elastic band, 2026-12-17: his open hand set on a grid, the fruit's foot on his palm.)
+    bandman: [[13, 35], [15, 39], [9, 46], [8, 48], [7, 48], [10, 46], [13, 42], [13, 35]],
     // (Deck 8's steward polishing the handrail, kneeling, 2026-12-10: traced, frames 4 and 6 set on the skin map,
     // assets/source/people/polisher-raw/setup.py.)
     polisher: [[14, 26], [13, 29], [8, 35], [6, 36], [6, 37], [7, 35], [10, 35], [14, 29]],
@@ -79,7 +81,7 @@ const DECK6_EATERS = ['studio', 'modelguest', 'gallery_a', 'gallery_b', 'gallery
 const BITE_AT = { atriumwoman: [3, 5], railman: [3, 5], res_pacer: [3, 5], line_a: [3, 5], line_b: [3, 5], line_c: [3, 5],
                   cleaner: [3, 5], tourist: [3, 5], maitre: [3, 5], agent: [3, 5],
                   ...Object.fromEntries(DECK6_EATERS.map(w => [w, [3, 5]])), plaquewoman: [3, 6], plaqueman: [3, 6], fitter: [3, 5], vrgirl: [3, 5],
-                  polisher: [3, 6], capekid: [3, 5], scooter: [3, 6], guest10230: [3, 5], domeman: [3, 6], officer_10: [3, 5] };
+                  polisher: [3, 6], capekid: [3, 5], scooter: [3, 6], guest10230: [3, 5], domeman: [3, 6], officer_10: [3, 5], bandman: [3, 5] };
 // (The bitten pictures moved a little on some hands, px forward and down, by bite: the user, 2026-11-30: "Move the not
 // whole tangerine 1 px out (right) and 1 px up"; the man beside her: the half under his hand, lifted onto it.)
 const BITE_OFF = Object.fromEntries(['res_pacer', 'line_a', 'line_c', 'tourist'].map(w => [w, { 1: [1, -1], 2: [1, -1] }]));
@@ -90,7 +92,7 @@ BITE_OFF.guest10230 = { 2: [0, -2] };
 // Whose hand the fruit is drawn over, covering the palm (the user, 2026-11-16: the steward's sat
 // behind his palm); the others' fingers close over it.
 const FRUIT_OVER = new Set(['paperboy', 'paperwoman', 'atriumwoman', 'railman', 'res_pacer', 'guest10230', 'line_a', 'line_b', 'line_c', 'cleaner', 'tourist', 'maitre', 'agent',
-                            ...DECK6_EATERS, 'plaquewoman', 'plaqueman', 'fitter', 'vrgirl', 'polisher', 'capekid', 'scooter', 'domeman', 'officer_10']);
+                            ...DECK6_EATERS, 'plaquewoman', 'plaqueman', 'fitter', 'vrgirl', 'polisher', 'capekid', 'scooter', 'domeman', 'officer_10', 'bandman']);
 const BITES = ['tangerine', 'tangerine-bit1', 'tangerine-bit2'];
 const BUBBLE = { w: 22, h: 20, rise: 8 };
 

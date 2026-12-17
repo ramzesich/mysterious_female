@@ -10032,3 +10032,31 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   trunk ladder balcony bridge cabin region2` to `region6`, `region8 region9 finale loads deliveries mishaps checkpoints rooms highlight golden pause intro gamepad` and their cases (128 scenarios) pass, the rest not run. `balcony` had failed
   since near-catch 3's remake, with or without this: its hop starts that scene, and it looked after 0.8 s; it waits for her now.
   After the trunks: `boot deck3 deckshift trunk stairs lift atrium ladder balcony bridge region1` to `region4`, `checkpoints pause finale mishaps golden highlight` and their cases (83) pass. Approved in play. On `refine`, not merged.
+
+## 2026-12-17: the aerobics studio and its elastic band (the Implementation session, `fill-ship`)
+
+- **What (finding 3 of the user's play of deck 11; 11EF, A, 11EJ):** four windows on the sea, honey-coloured wood and wall bars where the wall was bare; the step class's man pulls an elastic band across her way, low to hop, high to crawl under; it slings her back (48).
+- **His answers (the user's):** nothing at her dash, she is through it; a tangerine he eats, the band down meanwhile.
+- **Mine, told at the play:** her "Whoa!"; three sounds (`bandPull`, `bandStretch`, `twang`); gone with the catch, as the others in her way.
+- **Moved for it:** the mats 20 px and the woman 38 px forward (the user's "more to the left"), the small things onto a shelf, the man's board gone.
+- **Tests:** `region9.band` (new); `boot lang region9 mishaps highlight throw eaters golden checkpoints dash rooms keeps finale` and their cases (53 scenarios) and `sound` pass; `check_overlaps` its two old lines; the rest not run. `check_sound`: the three within bounds; it fails on the Spinnaker's four piano songs, in main since 2026-12-15: it renders about 8 s of a sound and they are longer ("never ends"): the checker's, left for the user's word.
+
+## 2026-12-17: the gym and the man with the barbell (the Implementation session, `fill-ship`)
+
+- **What (finding 4 of the user's play of deck 11; 11EK, 11EQ, 11ET):** the gym after the user's photo of the real one; its man lifts a barbell over his head and sets it down across her way: under it while it is up, over it in two hops while it
+  rests; run into, she goes up with it, kicking, and down again sits dizzy (49).
+- **His answers (the user's):** her cry has him snatch it up; a tangerine he eats with one hand, the bar up in the other.
+- **Her seat's level (the user: "We're returning to the same mistake here, over and over again"):** `tools/check_sits.py`, run whenever a gag ends with her sat: every sit's seat row against the floor's, from the built sheets and the config.
+  All within bounds (the approved ones 0 to 2 px, the new one 0).
+- **Mine, told at the play:** the bar rests 1.3 s; the blue ball's roll 1.1 m shorter; no word over her; two sounds (`heave`, `barDown`); gone with the catch.
+- **Moved for it:** the crew door with its lamp and the clock to the middle of their panelling, both glass doors opening out of the gym (the user's); the weight bench and the second bike gone, the dumbbells forward, the lobby's sea painting 18 px aft.
+- **Tests:** `region9.barbell` (new); `boot lang deck3 region6 region9 mishaps highlight throw eaters golden checkpoints dash rooms keeps finale loads` and their cases (about 75 scenarios) and `sound` pass; the first run failed `boot`, `lang` and
+  `highlight`: the new start place's `lamp` clashed with a checkpoint's own (a game begun at one did not load); renamed `passed`. `check_overlaps` its two old lines; `check_sits` all within bounds; `check_sound`: the two within bounds, the
+  Spinnaker's four songs fail as before. The rest not run.
+
+## 2026-12-17: the halls, Champs Bar and the change of decks merged with main's aerobics studio and gym (the Refinement session, on the user's word)
+
+- **What:** main (the aerobics studio, the gym, the test runner's fix) into `refine`, then `refine` to main. The maps built again; compared with both sides entry by entry: every change of each, and one thing more by the halls' own rule: the midship hall on deck 11 has its first
+  panel bare, the gym's glass door opening over it now. The sea painting main had moved out of that door's way was the old hall's, gone with it.
+- **Tests:** `boot lang deck3 halls deckshift stairs lift trunk atrium balcony ladder region1 region6 region8 region9 mishaps highlight throw eaters golden checkpoints dash rooms keeps finale loads deliveries pause` and their cases (100 scenarios, 4 min 45 s) and `sound` pass;
+  `check_overlaps` its two old lines; `check_sits` all within bounds; the rest not run.

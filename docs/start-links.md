@@ -220,6 +220,8 @@ new one added there should be added here too.
 | `wet`: deck 11, aft of the wet patch and its deck chair (walk forward past the chair onto the tiles: she slides away from it) | <http://localhost:8000/?play&at=wet> |
 | `wet7a`: deck 11, 2.5 m forward of the wet patch (walk aft onto it: she slides into the chair, 7a) | <http://localhost:8000/?play&at=wet7a> |
 | `icecream`: deck 11's Great Outdoors, by the soft serve machine (E and hold, let go in the green: a cone; carry it forward to the kid on the aft pool deck, about 65 m, before it melts in 45 s; he is there once Bumbot's near-catch 5 at the hot tub is done, `did=bb5`) | <http://localhost:8000/?play&at=icecream&did=bb5> |
+| `aerobics11`: the spa's aerobics studio, 73.2 m, aft of its lamp (72.2 m, lit as she runs past it): run left to the man with the elastic band (67.2 to 69.8 m, 48: low a hop, high the crawl; 2026-12-17) | <http://localhost:8000/?play&at=aerobics11&cards=all> |
+| `barbell11`: the gym, 98.9 m, its lamp (82.6 m) counted as passed: the man with the barbell 1.5 m aft (49: under it while it is up, two hops while it rests; D, he snatches it up; F, he eats; 2026-12-17) | <http://localhost:8000/?play&at=barbell11&did=bb1&tangerines=infinite> |
 | `steam11`: deck 11's spa, inside the sauna forward of its stove (walk aft past the stove as its steam rises from the coals, or stand in it: 17) | <http://localhost:8000/?play&at=steam11> |
 | `jet11`: deck 11, at the pool attendant's hut on the aft pool's rim (walk aft at the kid: his jet in her face, 11a; past him, in her back, 11b; he is there once near-catch 5 is done, `did=bb5`) | <http://localhost:8000/?play&at=jet11&did=bb5> |
 

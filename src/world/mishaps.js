@@ -111,6 +111,10 @@ const PICK = {
     towelwar: () => '46',
     // Deck 11's man under the hood dryer: a slice of cucumber at her face (47; from behind it bounces off her: src/world/sneezer.js).
     cucumber: () => '47',
+    // Deck 11's elastic band across the aerobics studio: she is slung back (48).
+    band: () => '48',
+    // The gym's barbell: up with it, both hands on it (49).
+    barbell: () => '49',
     // The cadets' paper plane: at her head, in her hair (44); lower, she sits down (the bounce, 10f).
     planeHead: () => '44',
     plane: () => '10f',

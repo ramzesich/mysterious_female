@@ -95,6 +95,8 @@ clip.** A rule changes only on the user's word; a correction made on one person 
     both feet (the user, 2026-12-15, of deck 10's officer with his cap in the air). The tourist's map at every bump (`showsMap`, held by `afterGag`).
 25. **Her bottom touches the floor, not her bent feet**, in every gag that ends sitting (`sits`; the user, 2026-12-02:
     "This is how I was always correcting the sits"): her bottom's lowest row on the row her standing feet stand on.
+    **Measured by `python tools/check_sits.py`, not by eye** (the user, 2026-12-17: "We're returning to the same mistake here, over and over again"): run it for every gag that ends sat, before it is shown; a
+    gag whose mover draws her itself goes into its `OWN`.
 
 ## G. A hop over them, fair by what is drawn
 

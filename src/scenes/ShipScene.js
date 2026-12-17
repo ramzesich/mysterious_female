@@ -200,7 +200,10 @@ export class ShipScene extends Phaser.Scene {
         this.jumpBufferedAt = -Infinity;
         this.script = null;
 
-        this.spawnAt(this.initialSpawn());
+        const start = this.initialSpawn();
+        this.spawnAt(start);
+        // (A start place past its lamp, with `passed`: that lamp counts as passed, so that a hit there does not send her to deck 3.)
+        if (start.passed) this.reachCheckpoint(start.passed);
         // ?carry=lunch: she starts with that load in her hands (README; for testing a hand-over without the walk to it).
         this.world.carryBox.start(new URLSearchParams(location.search).get('carry'));
         // The ambience and her footsteps (src/world/soundscape.js).
@@ -601,7 +604,7 @@ export class ShipScene extends Phaser.Scene {
                     break;
 
                 case 'place':
-                    this.places[o.name] = { id: o.name, x: o.x, y: o.y, route: prop(o, 'route', 'inside') };
+                    this.places[o.name] = { id: o.name, x: o.x, y: o.y, route: prop(o, 'route', 'inside'), passed: prop(o, 'passed', null) };
                     break;
 
                 case 'progression':
