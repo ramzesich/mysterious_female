@@ -11336,6 +11336,123 @@ def scenario_region8__bird(b):
     return ok
 
 
+def scenario_region8__taichi(b):
+    """Deck 12's tai chi class (55, the user, 2026-12-17; src/world/taichi.js): at the rail out of her way and washed 20%, she runs by all three; stepping in they take
+    their colours back before they are in her way; run into, 10f, and they hold the pose until she is gone; each hopped in turn both ways out of a gust; her dash
+    goes through them and only the man wobbles; the cake gets by at the rail, or with "Excuse me!"; a tangerine bounces off them in the pose and flies by them at the rail; nobody steps in on top of her."""
+    S, ok = "window.__ship", True
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_taichi_12')"
+    st = lambda: b.eval(f"{Q}.state()")
+    wash = lambda: b.eval(f"{Q}.people.map(p => Math.round((p.washed ? p.washK : 0) * 100) / 100)")
+    scene = lambda: b.eval(f"{S}.lastMishap?.id ?? null")
+    b.open("?reset&play&at=taichi12&did=bb1,bb5,engineer,horn,lady&regions=1,2,3,4,5,6,7,8&tangerines=infinite", start=None)
+    wait(0.5)
+    xs = st()["x"]
+    at = lambda stage, more="true": wait_js(b, f"{Q}.stage === '{stage}' && {more}", 30)
+    put = lambda t: b.eval(f"{Q}.t = {t}; {Q}.graceUntil = 0; {Q}.wobble = undefined; 1")
+
+    def again():
+        for k in ("left", "right"):
+            b.key(k, False)
+        wait_js(b, f"{S}.mode === 'play'", 9)
+        b.eval(f"{S}.lastMishap = null; 1")
+
+    # Their round.
+    ok &= check(at("rail", f"{Q}.t > 1") and not any(st()["blocking"]) and wash() == [0.2] * 3, "at the rail: no bar to her, washed 20%", (st(), wash()))
+    ok &= check(at("in", f"{Q}.t > 3.4") and not any(st()["blocking"]) and wash() == [0] * 3, "stepping in: their colours back before they are in her way", (st(), wash()))
+    ok &= check(at("hold") and all(st()["blocking"]), "in the pose: in her way", st())
+    # Past all three at the rail, each way.
+    for way, start in (("left", xs[2] + 34), ("right", xs[0] - 34)):
+        b.teleport(start, D12)
+        put(0.1)
+        b.hold(way, 2.35)
+        x = b.state()["x"]
+        ok &= check((x < xs[0] - 20 if way == "left" else x > xs[2] + 20) and not scene(), f"{way}: she runs by all three at the rail", (x, scene(), st()))
+        again()
+    # Run into: the bounce; the pose held until she is gone.
+    b.teleport(xs[2] + 90, D12)
+    put(3.95)
+    b.key("left", True)
+    ok &= check(wait_js(b, f"{S}.lastMishap?.id === '10f'", 2), "run into: 10f", scene())
+    b.key("left", False)
+    wait(1.2)
+    ok &= check(st()["stage"] == "hold" and b.eval(f"{S}.mode") != "play", "they hold the pose while she is down", (st(), b.eval(f"{S}.mode")))
+    b.shot("region8-taichi-bump")
+    again()
+    # Each hopped in turn, out of a gust, both ways.
+    for way in ("left", "right"):
+        sg = -1 if way == "left" else 1
+        b.teleport((xs[2] if way == "left" else xs[0]) - sg * 110, D12)
+        wait_js(b, f"({S}.time.now / 1000) % 7 < 0.1", 9)
+        put(3.95)
+        b.eval(f"{Q}.hold0 = {Q}.t; 1")
+        b.key(way, True)
+        for x in (reversed(xs) if way == "left" else xs):
+            wait_js(b, f"({x} - {S}.player.x) * {sg} <= 58 && {S}.player.body.blocked.down", 3)
+            b.eval(f"{Q}.t = 4.2; 1")
+            b.key("space", True)
+            wait(0.3)
+            b.key("space", False)
+        wait(0.5)
+        x = b.state()["x"]
+        ok &= check((x < xs[0] - 20 if way == "left" else x > xs[2] + 20) and not scene(), f"{way}: each hopped in turn", (x, scene(), st()))
+        again()
+    # Her dash.
+    b.teleport(xs[2] + 60, D12)
+    put(3.95)
+    b.key("left", True)
+    wait(0.05)
+    b.tap("d")
+    ok &= check(wait_js(b, f"{Q}.wobble > 0.2", 2), "her dash: the man wobbles", st())
+    b.shot("region8-taichi-dash")
+    wait(0.9)
+    x = b.state()["x"]
+    ok &= check(x < xs[0] and not scene(), "through all three", (x, scene()))
+    again()
+    ok &= check(wait_js(b, f"{Q}.wobble === undefined && {Q}.stage === 'out'", 4), "and on with the round once he has his balance", st())
+    # The cake: by them at the rail; not in the pose; with "Excuse me!".
+    b.teleport(xs[2] + 30, D12)
+    b.eval(f"{S}.world.carryBox.take('cake'); 1")
+    put(3.95)
+    b.hold("left", 0.15)
+    wait(0.2)
+    ok &= check(all(st()["blocking"]) and b.state()["x"] > xs[2], "with the cake they carry on in her way", (st(), b.state()["x"]))
+    again()
+    if b.eval(f"{S}.world.carry?.kind") != "cake":
+        b.eval(f"{S}.world.carryBox.take('cake'); 1")
+    b.teleport(xs[2] + 40, D12)
+    put(3.95)
+    b.tap("d")
+    wait(0.05)
+    ok &= check(not any(st()["blocking"]), "\"Excuse me!\": she is let by", st())
+    b.eval(f"{S}.world.carryBox.drop?.(); {S}.lastMishap = null; 1")
+    again()
+    # A tangerine (once "Excuse me!" is over: while she is let by, so is the tangerine).
+    wait_js(b, f"{S}.time.now > ({Q}.criedUntil ?? 0)", 6)
+    b.teleport(xs[2] + 80, D12)
+    b.eval(f"{S}.player.setFlipX(true); 1")
+    put(3.95)
+    b.tap("f")
+    ok &= check(wait_js(b, f"{S}.loose.all.some(t => t.bouncedUntil)", 3) and wait_js(b, f"!{S}.loose.all.length", 6), "a tangerine bounces off, and back at her feet she has it again", b.eval(f"{S}.loose.all.map(t => [t.img.x, t.img.y, t.resting])"))
+    b.eval(f"[...{S}.loose.all].forEach(t => {S}.loose.claim(t).destroy()); 1")
+    b.teleport(xs[2] + 80, D12)
+    b.eval(f"{S}.player.setFlipX(true); 1")
+    put(0.2)
+    b.tap("f")
+    ok &= check(wait_js(b, f"{S}.loose.all.some(t => t.img.x < {xs[2]} - 25)", 3) and not b.eval(f"{S}.loose.all.some(t => t.bouncedUntil)"), "at the rail it flies by them", b.eval(f"{S}.loose.all.map(t => [t.img.x, t.bouncedUntil])"))
+    # Nobody steps in on top of her.
+    put(2.4)
+    wait(0.05)
+    b.teleport(xs[1], D12)
+    x0 = b.state()["x"]
+    wait(1.6)
+    ok &= check(st()["stage"] == "hold" and st()["blocking"] == [True, False, True] and abs(b.state()["x"] - x0) < 2 and not scene(), "she stands where the man steps in: he lets her be", (st(), b.state()["x"], x0))
+    b.hold("left", 0.4)
+    ok &= check(b.state()["x"] < x0 - 30 and st()["blocking"][1], "clear of him, he is in her way again", (st(), b.state()["x"]))
+    ok &= check(not b.errors, "no errors", b.errors[-2:])
+    return ok
+
+
 def scenario_region8__shuffle(b):
     """Deck 12's shuffleboard (54, the user, 2026-12-17; src/world/shuffle.js): the two push one disc to and fro; run onto while it slides she trips forward over it (25a) if it is ahead of her, sits (1) if it
     comes up from behind, standing in its way as well; running by it at rest, or a hop: nothing; the cake is spilled; a tangerine in its way is knocked on ahead of it, past the far player's feet, and there is one disc."""

@@ -483,6 +483,11 @@ CAST = {
     # Deck 12's birdwatcher (12AA, the user, 2026-12-17; assets/source/people/birdwatcher-raw/README.md), in his own colours; his frames set by
     # src/world/birdwatcher.js.
     "birdwatcher": ("", {"walk": 13, "level": 14, "offer": 12, "joy": 11}, {"own_colours": True}),
+    # Deck 12's tai chi class (12AB, 12AC, 12AD, the user, 2026-12-17; assets/source/people/taichi-raw/README.md), in their own colours; their frames set by
+    # src/world/taichi.js.
+    "taichi_teacher": ("", {"arms": 4, "step": 8, "hold": 4}, {"own_colours": True}),
+    "taichi_man": ("", {"arms": 4, "step": 9, "hold": 4, "wobble": 11}, {"own_colours": True}),
+    "taichi_woman": ("", {"arms": 4, "step": 10, "hold": 4}, {"own_colours": True}),
     "filmer": ("", {"film": 6, "step-r": 8, "step-l": 8, "look-r": 8, "look-l": 8}, {"own_colours": True}),
     # Deck 8's flamingo dad (row 62, the user, 2026-12-10; assets/source/people/flamingo-raw/README.md, setup.py): his towel on
     # his right shoulder in every view, so every side clip is made for each way and never mirrored (`-l`: facing left; his

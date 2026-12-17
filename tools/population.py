@@ -1805,6 +1805,9 @@ QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queu
           # rail, his back to us. His aft end is the user's, off the court, "a bit more space to securely wait for the basketball throws"; src/world/birdwatcher.js.
           # (Out of her way the deck's whole 20%, not the players' 12%, which hardly showed on his khaki: the user, 2026-12-17.)
           "haz_bird_12": (12, 140.35, 144.65, 1.25, ["birdwatcher"], {"browse": [[0, 206.4, 1.25, [0, 206.4]]], "bounce": True, "dy": -1, "bird": True, "until": "flag:catch"}),
+          # Deck 12's tai chi class on the sun deck (55; the user, 2026-12-17: a teacher and two pupils, 12AB to 12AD), 2.5 m apart ("a little bit closer to each
+          # other, but so that we could still jump over each one. The guy in the center stays where he is"), between the glass wall's posts; src/world/taichi.js.
+          "haz_taichi_12": (12, 116.5, 121.5, 0, ["taichi_teacher", "taichi_man", "taichi_woman"], {"stand": True, "gaps": [0, 120, 240], "bounce": True, "face": -1, "dy": -1, "taichi": True, "until": "flag:catch"}),
           "haz_twist_6": (6, 116.4, 116.6, 0, ["twist"], {"stand": True, "bounce": True, "dy": -1, "twist": True}),
           # Deck 11's man with the elastic band across the aerobics studio, tied to its wall bars (the user, 2026-12-17: 11EF, A); src/world/band.js.
           "haz_band_11": (11, 3846 / 48 - 10, 3846 / 48 - 10, 0, ["bandman"], {"browse": [[0, 0, 1, 0]], "band": True, "until": "flag:catch"}),

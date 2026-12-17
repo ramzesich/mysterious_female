@@ -10180,3 +10180,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - An old gentleman under the pool's real gull on the sun deck (the user's choices: the real gull, the old gentleman, his look after her dash, the tangerine offered to the gull). In her way walking, passable and washed 20% at the rail.
   Details: `docs/part-11-round-3-log.md`, "69, the birdwatcher". `region8.bird` new; 37 scenarios pass, the rest not run.
+
+## 2026-12-17: deck 12's tai chi class (plan row 55)
+
+- A teacher and two pupils on the sun deck (the user's choices: the three stepping into her lane together instead of only standing there, who they are, only the man wobbling at her dash, the spacing, the wind kept, a tangerine off them only
+  while they are in her way). No windsock: behind the tall glass wall it looked wrong, and three who only stand are a wall to the cake.
+  Details: `docs/part-11-round-3-log.md`, "55, the tai chi class". `region8.taichi` new; 37 scenarios pass, the rest not run.

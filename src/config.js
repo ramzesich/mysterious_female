@@ -1841,6 +1841,11 @@ export const FILMER = { filmFps: 6, filmMs: [2500, 4500], stepFps: 8, step: 12, 
 export const BIRD = { stride: 4.55, lead: 60, railMs: 600, near: 40, by: 20, wait: 700, lookFps: 14, lookMs: 1100,
                       offerFps: 12, flyMs: 550, rise: 26, palm: [17, 56], callMs: 1000, over: 4, reach: 70, pause: 250, joyFps: 11 };
 
+// Deck 12's tai chi class (55; src/world/taichi.js): their round, s: at the rail, the step in (and back), the pose; `solidFrom` s into the step they are in
+// her way, `freeFrom` s into the way back no longer; a breath in the pose; the man's wobble at her dash; a tangerine off them, px/s along and up.
+export const TAICHI = { rail: 3, step: 0.9, hold: 2, solidFrom: 0.55, freeFrom: 0.35, breath: 2, wobble: 1.5, offV: [40, 90],
+                        reach: 18, body: 10 };     // (px from their middle, past half her body: on the floor, to their stretched-out foot; in the air)
+
 export const CONGA = { speed: 29, gap: 18, herGap: 20, rad: 8, fps: 8, herFps: 11, shakeFps: 10, short: 40, over: 44, reach: 8,
                        grace: 4000, share: 3000 };
 export const TARP = { fps: 10, flutters: 2, out: [5, 24], gagFps: 12, front: 17, hit: 3, lands: 9, stack: [102, 250, 44], lull: 0.3, full: 7, near: 900 };

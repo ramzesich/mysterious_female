@@ -1312,6 +1312,8 @@ def build_objects():
         add(point(name, "place", exact_x(m), floor_y(12)))
     # (Between the sunbather and the birdwatcher; a hit of his sends her to the technical ladder's lamp, not to deck 3, 2026-12-17.)
     add(point("sundeck", "place", exact_x(138.2), floor_y(12), [prop("passed", "cp_technical")]))
+    # (The tai chi class, 3.8 m short of it coming from aft: 55, 2026-12-17.)
+    add(point("taichi12", "place", exact_x(125.3), floor_y(12), [prop("passed", "cp_technical")]))
     # (`wedding12`: in Champs, 4 m short of where the wedding planner sees her, Cagney's lamp counted as passed, as on her way down from the funnel: the whole cake sequence, the user, 2026-12-17.)
     add(point("wedding12", "place", exact_x(92.5), floor_y(12), [prop("passed", "cp_technical")]))
     # Region 9's: by the wedding cake in Cagney's, in Splash Academy, at the captain's door.

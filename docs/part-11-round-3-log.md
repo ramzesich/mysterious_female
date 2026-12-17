@@ -4031,6 +4031,27 @@ left as well"; "even more to the left".
 
 **Next:** 55, the tai chi three. Next free name **12AB**.
 
+### 55, the tai chi class: BUILT and APPROVED (2026-12-17)
+
+`deck12/taichi_place.py`, `deck12/taichi-place.png`: 115 to 127 m is bare. Two faults of the plan's row shown: three who only stand are a wall to the cake (a load's low hop does not clear a standing person, and by point A
+they carry on when she has it); a windsock behind the tall glass wall looks wrong. **The user: "Yes"** to the other way: **the three step into her lane together, hold a pose with their arms out, and step back to the rail, always in
+the same slow rhythm;** at the rail washed 20% and passable, the cake too; in her lane in full colour, hopped or waited for; their hands at chest height, so that a hop is fair; no windsock, the gusts as they are.
+
+- **Who** (the user's choice): "Teacher and two pupils": a slim older woman in a loose white tai chi suit leads; a big man in a Hawaiian shirt and shorts; a young woman in leggings and a top. 12AB, 12AC, 12AD.
+- **Her dash:** "Only the man wobbles" (he loses his balance on one leg and finds it again; the other two notice nothing).
+- **A tangerine:** "They don't want it": it bounces off them.
+- **The spacing:** "Move them a little bit closer to each other, but so that we could still jump over each one. The guy in the center stays where he is": 2.5 m, at 116.5, 119 and 121.5 m (swept with three standing people: as easy as 3 m,
+  2 m only with very early jumps). Between the glass wall's posts, so that the teacher's white is off them.
+- **The wind:** a jump toward the bow in a gust carries her about 40 px, not 126, and hops nobody. Offered: no push beside them. **"Keep the wind".**
+- **As built:** `src/world/taichi.js`, `TAICHI`, `haz_taichi_12`, `?at=taichi12`: 3 s at the rail, 0.9 s stepping in (their colours back at once, in her way 0.55 s later), 2 s in the pose, 0.9 s back. A hop from 48 to 88 px short clears
+  each, both ways; run into on the floor at 18 px past half her body (at 12 she sat down on a foot), in the air at 10. Whoever steps in on the spot she stands on lets her go first. The class waits in the pose for the man's wobble and for her
+  while she is down. The cake gets by at the rail, or with "Excuse me!". In the horn's scene they stand at the rail as the others run by.
+- **The user, in play:** "The only thing: the tangerine only bumps off them when they are not passable, otherwise it is not affected": so it is.
+- 45 generations (0.9 left till 2026-12-24) and 16 cents of the credits ($19.82 left): an edit costs about 2 cents, a clip about 1.
+- **Tests:** `region8.taichi` new; 37 scenarios (`boot region8 region9 throw highlight finale golden` and their cases) pass, the rest not run; `check_overlaps` its two old lines; `check_sits` within bounds.
+
+**Next:** 56, Champs' fan with the foam finger. Next free name **12AE**.
+
 ## Deck 10 (the Refinement session)
 
 **Begun 2026-12-12**, by the decks-in-turn rule above (the user: "Let's start working on deck 10. Collect everything that

@@ -1328,6 +1328,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   so his t-shirt, his handheld in Champs and the wedding planner wait for the horn too.
 - **The birdwatcher** (Decided, 2026-12-17): an old gentleman on the sun deck, to and fro under the pool's gull with his binoculars up; he bounces her as any passenger, she passes him while he stands at the rail;
   a tangerine he holds up for the gull.
+- **The tai chi class** (Decided, 2026-12-17): a teacher and two pupils on the sun deck, past the old lady, stepping into her lane together and back to the rail in one slow rhythm; she runs by them at the rail, hops them in their pose; her dash
+  makes only the big man lose his balance.
 - **People:** **the old lady** on the sun deck (128 m; made again from scratch, the user, 2026-12-14), lying on one of the ship's
   loungers across the walk with her book, a glare for whoever comes near. **Nobody passes her until the horn** (an invisible wall:
   "We cannot jump over, dash through, or pass in any other way"). Her mojito (optional: Topsiders' bar, one, on a round bar tray; off the
