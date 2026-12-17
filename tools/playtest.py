@@ -6743,6 +6743,143 @@ def scenario_region9__band(b):
     return ok & check(st()["gone"] and not hit(), "after the catch he is gone, the way free", (st()["gone"], hit()))
 
 
+def scenario_region9__barbell(b):
+    """Deck 11's gym made over and the man with the barbell across her way (the user, 2026-12-17: 11EK, 11EQ, 11ET; src/world/barbell.js): the room as approved, its crew door in the
+    middle of the panelling, its glass doors opening out of it; his round; run under while it is up, hopped in two while it rests, from either side; run into, up with it and down
+    onto her bottom, her seat on the floor's own row (49), back at the lamp; her cry has him snatch it up; a tangerine eaten with one hand, her way free; nothing of him from outside;
+    gone with the catch. And every sit of hers on the floor's row (`tools/check_sits.py`)."""
+    from PIL import Image
+    from check_sits import seat_row
+    S, D11, K = "window.__ship", floor_y(11), mover("haz_barbell_11")
+    X = 5300
+    st = lambda: b.eval(f"{K}.state()")
+    x = lambda: b.eval(f"{S}.player.x")
+    hit = lambda: b.eval(f"{S}.lastMishap?.id")
+
+    def until(f, limit=8):
+        t0 = now()
+        while now() - t0 < limit:
+            if f():
+                return True
+            b.advance(1 / 60)
+        return False
+
+    def stand(px):
+        wait_js(b, f"{S}.mode === 'play' && !{S}.respawning && !{S}.isSafe()", 15)
+        wait(0.4)
+        b.eval(f"{S}.lastMishap = null")
+        b.teleport(px, D11)
+        wait(1.1)
+
+    def at_start(mode):
+        until(lambda: st()["mode"] != mode)
+        return until(lambda: st()["mode"] == mode)
+
+    def door_aft():
+        b.eval(f"{S}.setBulkheadOpen({S}.bulkheads.find(k => k.id === 'part-door-11-102'), true); 1")
+
+    b.open("?reset&play&at=barbell11&did=bb1&tangerines=infinite", start=None)
+    wait(0.8)
+    ok = check(b.eval(f"{S}.save.lastCheckpoint") == "cp_gym" and not hit(), "the start beside him, the gym's lamp counted as passed")
+    has = b.eval(f"""(() => {{ const o = {{}}; for (const q of {S}.worldLayer.list) {{ const f = String(q.frame?.name); if (q.y === {D11} && q.x > 4416 && q.x < 5376 && /^(gym-stack|dumbbell-rack|weight-bench|exercise-bike)/.test(f)) o[f] = q.x; }} return o; }})()""")
+    ok &= check(has == {"exercise-bike-lt": 4838, "gym-stack-lt": 4927, "dumbbell-rack-lt": 5214}, "one bike, the silver machine, the dumbbells where the bench was, no bench", has)
+    ok &= check(b.eval(f"{S}.worldLayer.list.some(q => q.texture?.key === 'gym-room' && q.x === 4416)") and b.eval(f"{S}.checkpoints.find(c => c.id === 'cp_gym').x") == 4443, "the room's picture, the crew door in the middle of its panelling")
+    ok &= check(b.eval(f"['part-door-11-82', 'part-door-11-102'].map(i => {S}.bulkheads.find(k => k.id === i).swing)") == [-1, 1], "both glass doors open out of the gym")
+    # Under it while it is up, over it while it rests.
+    for key, s in (("right", 1), ("left", -1)):
+        stand(X - s * 72)
+        door_aft()
+        at_start("held")
+        b.key(key, True)
+        until(lambda: (x() - X) * s > 58 or hit(), 3)
+        b.key(key, False)
+        ok &= check(not hit() and (x() - X) * s > 50, f"under it, going {key}", (x(), hit()))
+        stand(X - (74 if s > 0 else -100))            # (clear of the blue ball's roll)
+        door_aft()
+        at_start("low")
+        b.key(key, True)
+        until(lambda: (x() - X) * s >= -72, 2)
+        b.key("space", True)
+        until(lambda: not b.eval(f"{S}.grounded"), 1); until(lambda: b.eval(f"{S}.grounded"), 2)
+        b.key("space", False); b.advance(0.03); b.key("space", True)
+        until(lambda: (x() - X) * s > 60 or hit(), 2)
+        b.key("space", False); b.key(key, False)
+        ok &= check(not hit() and (x() - X) * s > 55, f"over it in two hops, going {key}", (x(), hit()))
+        stand(X - (74 if s > 0 else -100))            # (clear of the blue ball's roll)
+        door_aft()
+        at_start("low")
+        b.key(key, True)
+        wait(0.55)
+        b.key(key, False)
+        ok &= check(not hit() and 50 < (X - x()) * s < 64, f"its plates stop her, going {key}", (x(), hit()))
+    # Into it, from either side.
+    for key, s in (("right", 1), ("left", -1)):
+        stand(X - s * 66)
+        until(lambda: st()["mode"] == "up" and st()["pic"][1] >= 1)
+        b.key(key, True)
+        until(hit, 3)
+        b.key(key, False)
+        ok &= check(hit() == "49", f"run into it, going {key}: 49", hit())
+        top = []
+        until(lambda: (top.append(st()["gag"]["y"]) or st()["mode"] == "drop"), 5)
+        ok &= check(min(top) < D11 - 4, "off her feet with it", min(top))
+        ok &= check(until(lambda: st()["gag"]["sat"], 3), "down again she lets go")
+        rows = set()
+
+        def seat():
+            g = st()["gag"]
+            if not g or not g["dazed"]:
+                return False
+            im, j = Image.open(ROOT / "assets/sprites/her.png").convert("RGBA"), json.loads((ROOT / "assets/sprites/her.json").read_text(encoding="utf8"))
+            c, f = j["cell"], int(g["frame"])
+            n = im.width // c
+            rows.add(g["y"] - D11 + seat_row(im.crop((f % n * c, f // n * c, f % n * c + c, f // n * c + c))) - c + 1)
+            return len(rows) and g["sheet"] == "her"
+        until(seat, 3)
+        ok &= check(rows == {0}, "sat with her seat on the floor's own row", rows)
+        if s > 0:
+            b.shot("region9-barbell")
+        until(lambda: st()["gag"] is None and b.eval(f"{S}.mode === 'play' && !{S}.respawning"), 8)
+        ok &= check(abs(x() - 4443) < 10, "back at the gym's lamp", x())
+    # Standing under it as it comes down.
+    stand(X + 6)
+    ok &= check(until(hit, 8) and hit() == "49", "stood under it, it has her on its way", hit())
+    until(lambda: st()["gag"] is None and b.eval(f"{S}.mode === 'play' && !{S}.respawning"), 10)
+    # Her cry.
+    stand(X - 74)
+    at_start("low")
+    b.key("right", True)
+    b.tap("d", 0.05)
+    ok &= check(until(lambda: st()["mode"] == "snatch", 1), "her cry: he snatches it up", st()["mode"])
+    until(lambda: x() > X + 55 or hit(), 3)
+    b.key("right", False)
+    ok &= check(not hit(), "and her dash is through", (x(), hit()))
+    wait(1)                                 # (out of her dash, stopped, before she is moved)
+    # A tangerine.
+    stand(X - 74)
+    b.tap("right", 0.03)
+    b.tap("f", 0.05)
+    ok &= check(until(lambda: st()["mode"] == "eat", 5), "a tangerine: the bar in one hand, he eats")
+    b.key("right", True)
+    until(lambda: x() > X + 55 or hit(), 3)
+    b.key("right", False)
+    ok &= check(not hit() and st()["mode"] == "eat", "her way free while he eats", (x(), hit()))
+    ok &= check(until(lambda: st()["mode"] == "low", 8) and not st()["fruit"], "then on with his round")
+    b.tap("o")
+    wait(1.5)
+    ok &= check(b.eval(f"{K}.pic.alpha") == 0, "nothing of him on the hull from outside")
+    b.tap("o")
+    wait(1.5)
+    b.eval(f"{S}.progress.setFlag('catch')")
+    wait(0.5)
+    b.eval(f"{S}.lastMishap = null")
+    b.teleport(X - 70, D11)
+    b.key("right", True)
+    until(lambda: x() > X + 55 or hit(), 4)
+    b.key("right", False)
+    return ok & check(st()["gone"] and not hit(), "after the catch he is gone, the way free", (st()["gone"], hit()))
+
+
 def scenario_region9__cap(b):
     """Deck 10's officer who tosses his cap (10AT, the Refinement session, 2026-12-13; src/world/capofficer.js), 54 to 70 m: he strolls,
     stops, takes the cap off and tosses it: once he catches it on his head, the next time he drops it, by turns, whatever she does; it
@@ -8594,7 +8731,7 @@ def scenario_region6(b):
     b.teleport(cp - 30, D11)
     b.hold("right", 0.4)
     ok &= check("cp_gym" in save_list(b, "activated"), "the gym's crew door: a checkpoint")
-    ok &= check(person(b, "amb_treadmill")["on"] and person(b, "amb_weights")["on"], "the gym's two: a runner on a treadmill, a man with dumbbells")
+    ok &= check(person(b, "amb_treadmill")["on"] and b.eval(f"!{mover('haz_barbell_11')}.gone"), "the gym's two: a runner on a treadmill, the man with the barbell (`region9.barbell`)")
     s = climb(b, "stairs-midship-11-12", 0.6)
     ok &= check(s["y"] == D11 and "WALL REPAIR" in blocked(b) and b.eval(f"{mover('blk_carpenter')}.state().on"), "the midship flight up: wall repair, and the carpenter", blocked(b))
     ok &= check(js(b, f"{S}.progress.blockLifted('sofa')") and not b.eval(f"{mover('blk_sofa')}.state().on"),

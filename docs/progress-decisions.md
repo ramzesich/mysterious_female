@@ -9998,3 +9998,16 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Mine, told at the play:** her "Whoa!"; three sounds (`bandPull`, `bandStretch`, `twang`); gone with the catch, as the others in her way.
 - **Moved for it:** the mats 20 px and the woman 38 px forward (the user's "more to the left"), the small things onto a shelf, the man's board gone.
 - **Tests:** `region9.band` (new); `boot lang region9 mishaps highlight throw eaters golden checkpoints dash rooms keeps finale` and their cases (53 scenarios) and `sound` pass; `check_overlaps` its two old lines; the rest not run. `check_sound`: the three within bounds; it fails on the Spinnaker's four piano songs, in main since 2026-12-15: it renders about 8 s of a sound and they are longer ("never ends"): the checker's, left for the user's word.
+
+## 2026-12-17: the gym and the man with the barbell (the Implementation session, `fill-ship`)
+
+- **What (finding 4 of the user's play of deck 11; 11EK, 11EQ, 11ET):** the gym after the user's photo of the real one; its man lifts a barbell over his head and sets it down across her way: under it while it is up, over it in two hops while it
+  rests; run into, she goes up with it, kicking, and down again sits dizzy (49).
+- **His answers (the user's):** her cry has him snatch it up; a tangerine he eats with one hand, the bar up in the other.
+- **Her seat's level (the user: "We're returning to the same mistake here, over and over again"):** `tools/check_sits.py`, run whenever a gag ends with her sat: every sit's seat row against the floor's, from the built sheets and the config.
+  All within bounds (the approved ones 0 to 2 px, the new one 0).
+- **Mine, told at the play:** the bar rests 1.3 s; the blue ball's roll 1.1 m shorter; no word over her; two sounds (`heave`, `barDown`); gone with the catch.
+- **Moved for it:** the crew door with its lamp and the clock to the middle of their panelling, both glass doors opening out of the gym (the user's); the weight bench and the second bike gone, the dumbbells forward, the lobby's sea painting 18 px aft.
+- **Tests:** `region9.barbell` (new); `boot lang deck3 region6 region9 mishaps highlight throw eaters golden checkpoints dash rooms keeps finale loads` and their cases (about 75 scenarios) and `sound` pass; the first run failed `boot`, `lang` and
+  `highlight`: the new start place's `lamp` clashed with a checkpoint's own (a game begun at one did not load); renamed `passed`. `check_overlaps` its two old lines; `check_sits` all within bounds; `check_sound`: the two within bounds, the
+  Spinnaker's four songs fail as before. The rest not run.

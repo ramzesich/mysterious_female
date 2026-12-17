@@ -172,7 +172,7 @@ user, 2026-11-28, built 2026-11-29: the lamp over the midships trunk's door on d
 | `cp_9_mid` | 9 | 190 | A crew door at the corridor's aft end | 4 |
 | `cp_10_officers` | 10 | 72 | The white crew door at the officers' corridor's aft end, 2 m past the glass door her Officer's card opens (L7, the Refinement session's 10BB, 2026-12-14): a hit by the officer who tosses his cap comes back here, not at Cagney's | 9 |
 | `cp_bridge` | 10 | 43 | The crew door by the bridge (the finale's retry) | 10 |
-| `cp_gym` | 11 | 82.7 | The crew door between the forward lobby and the gym's windows | 6 |
+| `cp_gym` | 11 | 82.6 | The crew door between the forward lobby and the gym's windows | 6 |
 | `cp_spa` | 11 | 72.21 | The white crew door inside the spa, forward of the water cooler (L8, 11DV, the user, 2026-12-15): off the forward stairs or the lift she never passes the gym's, and the sauna's steam sent her back to Cagney's | 9 |
 | `cp_pool` | 11 | 140.81 | The pool attendant's hut, wholly on the deck's wood (10 px aft, the user, 2026-11-26) | 6 |
 | `cp_garden` | 11 | 193.354 | The Garden Café's service door, its window run ending short of it (192 until 2026-12-14) | 6 |
@@ -291,7 +291,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | Splash Academy's tag (`haz_tag`) | 7 | 27 | the built sit, dazed with no butterflies | | `mishaps.stretches` |
 | Deck 10's two brothers in swim goggles (`kid`; `haz_goggles_10`, 227.6 to 231.6 m; row 66, 2026-12-12), run into as one runs | 10 | 27 | the built sit, dazed with no butterflies | | `region4.goggles` |
 | The Art Gallery's painting (`haz_painting`, 2026-11-28) | 7 | 28 | the built sit, dizzy; they drop the painting | `frameDrop`, `frameDown` | `region3.painting` |
-| The gym's balls (`haz_gymball_1`, purple, 90.6 to 94.2 m; `haz_gymball_2`, blue, 96.3 to 99.3 m; §7f) | 11 | 25a, 25b | at her front she trips forward onto her belly; at her back she sits (the built falls) | | `mishaps.stretches` |
+| The gym's balls (`haz_gymball_1`, purple, 90.6 to 94.2 m; `haz_gymball_2`, blue, 96.3 to 98.2 m since the man with the barbell; §7f) | 11 | 25a, 25b | at her front she trips forward onto her belly; at her back she sits (the built falls) | | `mishaps.stretches` |
 | The deck chair (`haz_deckchair`, `haz_wet`) | 11 | 7a; **7b unreachable** (it stands still) | face first onto it, she sleds on it | `scrape`, `creak`, `thump` | `region6` |
 | The porter's cart (`haz_porter`) | 4 | 8a, 8b, 8c, 8d | on her feet: bounced off his bags, pushed, tripped forward (the built fall), bounced off his back; in a jump onto his bags: draped over them (facing him) or sat on them and wheeled on (her back to him) | `cartBump`, `thump` | `region1`, `mishaps.porter` (the four on her feet, three jumps, his cart where it stood, his colours) |
 | The jogger (`haz_jogger`) | 6 | 9a, 9b, 9c, 9d | spun like a top, bowled back, shoved onto her belly, bounced off his back | `spin`, `thump`, `bellyFlop` | `region2`, `mishaps.jogger` |
@@ -307,6 +307,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | Bliss's old couple at the twist (`passenger`; `haz_twist_6`, deck 6, 116.5 m; 2026-12-15), run or jumped into; too tall to hop standing, hopped when low | 6 | 10f | she bounces off and sits; they dance on | `thump` | `region2.bliss`, `mishaps.stretches` |
 | The towel stacks (`haz_towels_9`; `haz_towels_4`, 169.6 m, §7f) | 4, 9 | 18 | buried, up in a towel turban | `towelFall`, `cloth`, `towelFlump` | `region4`, `mishaps.things`, `mishaps.stretches` |
 | The elastic band across the aerobics studio (`haz_band_11`, 70 m, 2026-12-17) | 11 | 48 | held at the waist, her feet scrambling, slung back onto her bottom | `bandPull`, `bandStretch`, `twang`, `thump` | `region9.band` |
+| The barbell across the gym (`haz_barbell_11`, 100.4 m, 2026-12-17) | 11 | 49 | both hands on it, up, kicking, down, sat dizzy; no word | `heave`, `barDown`, `yelp`, `thump` | `region9.barbell` |
 | The man under the hood dryer's cucumber slices (`haz_sneezer`, 64 m, 2026-12-15) | 11 | 47 | at her face: the built sit, a slice on her eyes; at her back they bounce off | `splat`, `breathIn`, `sneeze`, `plip` | `region9.sneezer` |
 | Teppanyaki's flares | 12 | 19 | sooty, blinking, a cough | `flare`, `yelpHot`, `herCough` | `region8` |
 | The gulls on the rails (the boat walkway's two, `WALKWAY_PERCH`, go up the moment she is near, §7f) | balconies, the walkway, 12 | 20 | on her head; with a tangerine, it takes one | `gullDive`, `flap` | `region7`, `region8`, `pocket`, `mishaps.gulls`, `mishaps.stretches` |
@@ -866,7 +867,7 @@ lobby doors on 9 and 10 are the gold ones).
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
 | 86 | `amb_treadmill` | A runner on a treadmill | A loop | |
-| 92 | `amb_weights` | A man with dumbbells | | |
+| 100.4 | `haz_barbell_11` | **The man with the barbell** (the user, 2026-12-17: 11EK; `BARBELL`, src/world/barbell.js), before the gym's mirrors, across her way | On the floor 1.3 s (two hops), over his head 1.8 s (run under); run into, she goes up with it and down (49); her cry: he snatches it up; eats a tangerine, the bar in one hand; until the catch | |
 | 96 | `item_socks` | The grip socks on the rack by the yoga mats | `pickup`; the glyph | An icon |
 
 **The pool deck 110-160.**

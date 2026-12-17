@@ -67,8 +67,8 @@ export class BootScene extends Phaser.Scene {
         for (const k of ['room', 'lens', 'ball']) this.load.image(`bliss-${k}`, `assets/ship/bliss/${k}.png`);
         this.load.json('bliss', 'assets/ship/bliss/bliss.json');
         // (The rooms whose back is one still picture, src/world/roompicture.js: the Excursion Hall's, tools/build_excursion.py, the
-        // Four Seasons', tools/build_seasons.py, the Seven Seas', tools/build_sevenseas.py, and deck 11's aerobics studio's, tools/build_aerobics.py.)
-        for (const id of ['excursion', 'seasons', 'sevenseas', 'aerobics']) {
+        // Four Seasons', tools/build_seasons.py, the Seven Seas', tools/build_sevenseas.py, deck 11's aerobics studio's, tools/build_aerobics.py, and its gym's, tools/build_gym.py.)
+        for (const id of ['excursion', 'seasons', 'sevenseas', 'aerobics', 'gym']) {
             this.load.image(`${id}-room`, `assets/ship/${id}/room.png`);
             this.load.json(id, `assets/ship/${id}/${id}.json`);
         }
@@ -361,6 +361,9 @@ export class BootScene extends Phaser.Scene {
         // The couple at the Great Outdoors' last table and the sun hat (tools/build_hat_pair.py).
         this.load.spritesheet('hatpair', 'assets/ship/hatpair/pair.png', { frameWidth: 96, frameHeight: 72 });
         this.load.json('hatpair-meta', 'assets/ship/hatpair/pair.json');
+        // The gym's man with the barbell (tools/build_gym.py).
+        this.load.spritesheet('barbell', 'assets/ship/gym/barbell.png', { frameWidth: 112, frameHeight: 104 });
+        this.load.json('barbell-meta', 'assets/ship/gym/barbell.json');
         // The salon's man under the hood dryer and his slices of cucumber (tools/build_salon.py).
         this.load.spritesheet('sneezer', 'assets/ship/salon/sneezer.png', { frameWidth: 96, frameHeight: 64 });
         this.load.spritesheet('cucumber', 'assets/ship/salon/slice.png', { frameWidth: 6, frameHeight: 6 });

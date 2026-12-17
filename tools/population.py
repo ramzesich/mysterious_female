@@ -162,7 +162,8 @@ CHECKPOINTS = {
     "cp_9_mid": (9, 190, "inside", True, None),
     # (On the strip of wall between the lobby's door and the gym's windows: at 84 m it stood on a
     # treadmill, in the windows.)
-    "cp_gym": (11, 82.72, "inside", False, None),
+    # (In the middle of the panelling it stands in, px 4443: the user, 2026-12-17.)
+    "cp_gym": (11, 4443 / 48 - 10, "inside", False, None),
     # (Inside the spa, L8 (part 11's third round; the user, 2026-12-15: "Yes", 11DV, then "swap it with the water cooler": forward of
     # the cooler, clear of the glass door's leaf as it stands open): off the forward stairs or the lift she never passes the
     # gym's, and the sauna's steam sent her back to Cagney's, on deck 12 at 165 m.)
@@ -681,7 +682,7 @@ PEOPLE = {
     # and 2 px higher on its belt since 2026-11-26 (the user: "shift her 2 pixels up, and change her depth to obscure the
     # treadmill"); its near handrail was drawn again across her until then.)
     "amb_treadmill": dict(at=(11, 86.6 + 0.21), who="runner", face=-1, idle="run", layer="back", dy=9),
-    "amb_weights": dict(at=(11, 99.95), who="lifter", face=-1, idle="curl", layer="back"),
+    # (The man with the dumbbells has a barbell across her way since 2026-12-17: `BARBELLS`.)
     "npc_kid_tub": dict(hear="own", at=(11, 132.96), who="kid", face=-1, layer="behind", until="flag:bb5"),
     "npc_kid": dict(hear="own", at=(11, 146.0), who="kid", face=-1, idle="idle", after="flag:bb5",
                     bubble=("softserve", "!flag:kid_fed", None, 5)),
@@ -1283,6 +1284,8 @@ CHIPS = {"haz_chips_3": (7, 166.79, 0.9)}
 HAT_PAIR = {"amb_hat_pair": (11, 241.0)}
 # The salon's man under the hood dryer (row 70; the user, 2026-12-15; `Sneezer` in src/world/sneezer.js). id: (deck, his picture's middle, px: tools/build_salon.py).
 SNEEZER = {"haz_sneezer": (11, 3552)}
+# Deck 11's man with the barbell across her way, at the gym's aft end (the user, 2026-12-17: 11EK; `Barbell` in src/world/barbell.js). id: (deck, his middle, px).
+BARBELLS = {"haz_barbell_11": (11, 5300)}
 # The salon's stylist and his client, the wrong colour (the user, 2026-12-15; `WrongColour` in src/world/wrongcolour.js). id: (deck, their pictures' left edge, px).
 WRONG_COLOUR = {"amb_wrong_colour": (11, 3168)}
 # The theatre's popcorn (part 11's item 12, 2026-11-27): the man with the tub tips it now and then, and it lies on the
@@ -1999,7 +2002,8 @@ ROLLERS = {"haz_suitcase_4": (4, 38.5, 45.5, 1.85),
            # clear of the socks on the treadmill (89.2 m) and short of the cross trainer; the blue aft of the yoga rack, in
            # front of the rower and the bench, short of the trainer (100 m). A hit is "Bumped", her sit-down (25).
            "haz_gymball_1": (11, 90.6, 94.2, 1.4, {"thing": "gymball", "look": "purple"}),
-           "haz_gymball_2": (11, 96.3, 99.3, 1.4, {"thing": "gymball", "look": "blue"}),
+           # (1.1 m shorter since the man with the barbell, so that she can stand and wait for his bar clear of it: 2026-12-17.)
+           "haz_gymball_2": (11, 96.3, 98.2, 1.4, {"thing": "gymball", "look": "blue"}),
            # Part 11's third round (36): La Cucina's wheel of parmesan, loose, rolling with the ship between the two
            # diners' tables (the user, 2026-11-29: "A wheel of parmesan"; "add a cut out triangle, like a cheese wheel
            # has"). `thing: "wheel"`: the balls' code, its own pictures (tools/build_cheese_wheel.py). 25a, 25b.

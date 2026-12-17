@@ -501,6 +501,9 @@ const her = {
     bandPull: () => tone(130, 0.4, { type: 'sawtooth', path: [[0, 120], [1, 190]], vol: 0.05, lp: 700, lq: 3, attack: 0.1, vib: [14, 5] }),
     bandStretch: () => tone(140, 1.2, { type: 'sawtooth', path: [[0, 130], [0.6, 330], [1, 380]], vol: 0.09, lp: 1000, lq: 4, attack: 0.08, vib: [17, 9] }),
     twang: () => { tone(220, 0.5, { type: 'triangle', path: [[0, 420], [0.1, 210], [1, 170]], vol: 0.2, vib: [26, 30] }); noise(0.03, { band: 1500, q: 1.2, vol: 0.14 }); },
+    // The gym's barbell: the man heaves at it; it is set down, its plates on the floor.
+    heave: () => voice([[0, 130], [0.35, 175], [1, 105]], 0.34, 0.07),
+    barDown: () => { clank(230, 0.4, 0.13); clank(310, 0.25, 0.06, 0.03); thud(80, 0.14, 0.3); },
     boing: () => tone(150, 0.3, { type: 'sine', path: [[0, 150], [0.25, 330], [1, 170]], vol: 0.168, vib: [17, 14] }),
     // Leaning into a cart: its wheels turning (one turn; called as it rolls).
     roll: () => { noise(0.12, { lo: 260, vol: 0.28, attack: 0.03 }); tone(r(900, 1100), 0.03, { type: 'sine', vol: 0.03, t: 0.05 }); },

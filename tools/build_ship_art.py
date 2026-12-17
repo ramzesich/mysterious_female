@@ -351,9 +351,10 @@ for _n in ("salon-station", "salon-chair", "hood-dryer", "manicure-table"):
     OWN.add(_n)
 # The spa's reception redecorated (the user, 2026-12-15, 11DX and 11EA; `spa-reception/README.md`): its counter, the towels' cabinet, the water dispenser on
 # its cabinet, the bamboo in a container seen straight on (Teppanyaki's on deck 12 too). In their own colours.
+# (The gym's silver weight machine, 2026-12-17, 11EQ: `assets/source/gym/README.md`.)
 # (The aerobics studio's low shelf with its small things, 2026-12-17: `assets/source/aerobics/README.md`.)
 # (Its slippers under the two bathrobes by the sauna too, 11EB: side on, 7 px tall; the sheet's own pair was 5 x 5 px, "too tiny": `spa-slippers/README.md`.)
-for _n in ("spa-counter", "spa-towel-cabinet", "spa-drinks", "bamboo-box", "spa-slippers", "gym-shelf"):
+for _n in ("spa-counter", "spa-towel-cabinet", "spa-drinks", "bamboo-box", "spa-slippers", "gym-shelf", "gym-stack"):
     PIECES[_n] = (_n, 0, None, {})
     OWN.add(_n)
 # The chairs the diners sit on, redrawn side-on (the user, 2026-11-26: the old ones "facing wrong direction"; their

@@ -72,6 +72,7 @@ import { Spinnaker } from './spinnaker.js';
 import { roomPicture } from './roompicture.js';
 import { Twist } from './twist.js';
 import { ElasticBand } from './band.js';
+import { Barbell } from './barbell.js';
 import { PillowSiege } from './splash.js';
 import { sign, SIGN_LOOKS } from '../signs.js';
 import { binocularView } from './binoculars.js';
@@ -1647,6 +1648,9 @@ export class World {
                 break;
             case 'wrongcolour':
                 this.movers.push(new WrongColour(this, e));
+                break;
+            case 'barbell':
+                this.movers.push(new Barbell(this, e));
                 break;
             case 'sneezer':
                 this.movers.push(new Sneezer(this, e));

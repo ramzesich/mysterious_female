@@ -3,6 +3,7 @@
 // texture `<id>-room`, its layout the json `<id>`: just over the live sea and sky (the ship scene's `windowView`), which show
 // through its empty panes. What stands in the room is the map's, in front of it. (Bliss and the Spinnaker, which have lights
 // and people of their own, are src/world/bliss.js and src/world/spinnaker.js.)
+// (`under` in the json: rows of the picture below the floor's line, the gym's own floor; its `height` is without them.)
 
 export function roomPicture(world, def) {
     const s = world.scene, L = s.cache.json.get(def.id), top = def.y - L.height;
