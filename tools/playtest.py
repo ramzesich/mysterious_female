@@ -1490,8 +1490,9 @@ def scenario_balcony(b):
     b.key("space", False)
     wait(1.0)
     b.key("right", False)
-    wait(0.8)
-    s = b.state()
+    # (The hop crosses near-catch 3's line since its remake, 2026-11-24: she comes down onto the stage and is the scene's
+    # for some 4 s.)
+    s = hold_until(b, [], lambda s: s["mode"] == "play" and s["y"] == floor_y(6), 8)
     b.shot("balcony-hop")
     return check(s["mode"] == "play" and s["y"] == floor_y(6) and s["x"] > x_of(STAGE),
                  "she hops the balcony railing and lands on the stage", s)
@@ -3029,6 +3030,81 @@ def scenario_region1__excursion(b):
     wait(1)
     b.shot("region1-excursion")
     return ok
+
+
+def scenario_deckshift(b):
+    """From deck to deck on the stairs and in the lifts by the dim alone (the user, 2026-12-17, "without switching to the
+    outside"; `updateDeckShift`): in every frame one deck is lit and the ship's side is nowhere brighter than at rest; on the
+    stairs the camera stays on her deck till the light goes over; a core lift passes the decks between in the dark, a glass
+    one lights each; the camera over her as before at the end, let go on the stairs or the outside view opened there too."""
+    S = "window.__ship"
+    dim = float(re.search(r"const ROOM_DIM = ([\d.]+)", (ROOT / "src/scenes/ShipScene.js").read_text(encoding="utf8")).group(1))
+    look = (f"(() => {{ const s = {S}, d = s.deckDim, p = s.player, c = s.cameras.main; const side = Math.max(...d.pieces.filter(q => q.x0 < p.x + 240 && q.x1 > p.x - 240)"
+            f".map(q => Math.min(...q.keys.map(k => s.shellAlpha[k])) * (1 - {dim} * d.shown * q.dim)));"
+            f" return [side, c.scrollY + c.height / 2, p.y, s.mode, [...new Set(Object.keys(s.shellAlpha).filter(k => s.shellAlpha[k] === 0).map(k => parseInt(k, 10)))], !!s.deckShift, c.followOffset.y]; }})()")
+
+    def film(done, limit):
+        out, end = [], now() + limit
+        while now() < end:
+            wait(1 / 60)
+            out.append(js(b, look))
+            if done(out[-1]):
+                break
+        return out
+
+    b.open("?reset&play&at=scooter9", start=None)
+    js(b, f"{S}.scareContact = () => false, 1")
+    wait(0.8)
+    rest = js(b, look)
+    ok = check(rest[0] <= 1 - dim + 0.005, "at rest the ship's side round her is dark", rest)
+    foot = js(b, f"{S}.flights.find(f => f.name === 'stairs-forward-9-10').bottom.x")
+    for way, goal in (("up", 10), ("down", 9)):
+        x = foot if way == "up" else js(b, f"{S}.flights.find(f => f.name === 'stairs-forward-9-10').top.x")
+        b.teleport(x, floor_y(19 - goal))
+        wait(0.6)
+        b.key(way, True)
+        f = film(lambda v: v[3] == "play" and abs(v[2] - floor_y(goal)) < 2, 4)
+        b.key(way, False)
+        ok &= check(f[-1][3] == "play" and max(v[0] for v in f) <= rest[0] + 0.005, f"{way} the stairs to deck {goal}: the ship's side never brighter than at rest", max(v[0] for v in f))
+        still = [v for v in f if (v[2] > floor_y(10) + 60 if way == "up" else v[2] < floor_y(10) + 50)]
+        ok &= check(len(still) > 20 and max(v[1] for v in still) - min(v[1] for v in still) < 14, "the camera on the deck she leaves until she is through its ceiling or its floor",
+                    (len(still), max(v[1] for v in still) - min(v[1] for v in still)))
+        ok &= check(all(len(v[4]) <= 1 for v in f) and f[0][4] == [19 - goal] and f[-1][4] == [goal] and not f[-1][5], "one deck lit at a time", [f[0][4], f[-1][4], f[-1][5]])
+        ok &= check(f[-1][6] == rest[6], "and the camera over her as before", (f[-1][6], rest[6]))
+        wait(0.4)
+    # Let go as the light goes over, turned back; the outside view from the stairs.
+    b.teleport(foot, floor_y(9))
+    wait(0.6)
+    hold_until(b, "up", lambda s: s["y"] < floor_y(10) + 50, 3)
+    f = film(lambda v: False, 0.7)
+    ok &= check(f[-1][3] == "stairs" and f[-1][4] == [10] and abs(f[-1][1] - (floor_y(10) - rest[6])) < 14, "let go there she stands half out of deck 10's floor, the view on deck 10", f[-1])
+    b.tap("o")
+    wait(0.4)
+    b.tap("o")
+    wait(0.8)
+    v = js(b, look)
+    ok &= check(v[4] == [10] and v[0] <= rest[0] + 0.005, "back from the outside view the same", v)
+    b.shot("deckshift-half")
+    b.key("down", True)
+    f = film(lambda v: v[3] == "play", 4)
+    b.key("down", False)
+    ok &= check(f[-1][3] == "play" and abs(f[-1][2] - floor_y(9)) < 2 and max(v[0] for v in f) <= rest[0] + 0.005 and f[-1][6] == rest[6], "turned back, down to deck 9 again", f[-1])
+    # (The forward glass one is Bumbot's until his glimpse in it: src/world/story.js.)
+    for name, between in (("lift-midship", []), ("lift-atrium-aft", [9])):
+        x = js(b, f"{S}.lifts.find(l => l.id === '{name}').x")
+        b.teleport(x, floor_y(8))
+        wait(0.6)
+        b.tap("e")
+        b.wait_for(f"{S}.liftRun && {S}.liftRun.choosing", timeout=12)
+        for _ in range(2):
+            b.tap("up")
+            wait(0.1)
+        b.tap("e")
+        f = film(lambda v: v[3] == "play", 6)
+        lit = sorted({d for v in f for d in v[4]})
+        ok &= check(f[-1][3] == "play" and lit == sorted([8, *between, 10]), f"{name}, deck 8 to 10: lit on the way", lit)
+        ok &= check(max(v[0] for v in f) <= rest[0] + 0.005 and f[-1][6] == rest[6], "the ship's side never brighter than at rest", max(v[0] for v in f))
+    return ok & check(not b.errors, "no JavaScript errors", b.errors[:3])
 
 
 def scenario_halls(b):

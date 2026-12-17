@@ -509,7 +509,13 @@ From her photos:
 off-white shell (plating `#e8eaec`, mostly white, a little grey) over every deck, its outline from
 NCL's profile and the user's photos, with no square corners. **The deck she is on is cut away**
 along its whole indoor length, like a cut-out in the wall; every other deck shows the outside.
-The cut-away **crossfades with her height** on stairs, ladders, trunks and elevators, and eases
+**On the stairs and in the elevators one deck is lit at a time, the rest dark, and the light goes from one to the next
+in 0.45 s by the dim alone** (the user, 2026-12-17: the ship's side coming and going over her at every deck was "too
+much going on"; `DECK_SHIFT` in `src/config.js`). On stairs the camera stays on her deck until her head has gone through
+its ceiling (down: through its floor), then goes over with the light, and she comes up out of the next deck's floor. In
+an elevator the doors shut, the deck goes dark, the decks passed stay dark and hers lights up as the car comes to it; the
+glass ones light each deck they pass, since she is seen in them. On ladders and in the trunks the cut-away still
+**crossfades with her height**, and eases
 when she lands on another deck. The ship's very front and back always show the wall: every
 indoor deck end stops short of the hull (2.7 m of structure, `STRUCTURE_COLS`), the cut's edge a
 little shaded. **The cut-out's edges are in shadow**: a soft dark gradient inside the opening

@@ -406,6 +406,12 @@ export const LIFT = {
     doorMs: 260,
 };
 
+// From deck to deck on stairs and in the lifts (§5.3; the user, 2026-12-17, "without switching to the outside"): one deck
+// is lit at a time, and the light goes from one to the next in `s` seconds, the decks dark but for it. On stairs it goes
+// over as her feet are `under` px from the upper deck's floor (her head out of sight through it, either way), the camera
+// with it; in a lift out of sight the deck she rides to lights up as the car is `near` px from it.
+export const DECK_SHIFT = { s: 0.45, under: 54, near: 80 };
+
 // Side walks (§5.3): the height of the glass railing in front of one.
 export const SIDEWALK = {
     railHeight: 22,

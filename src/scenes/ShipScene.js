@@ -1,4 +1,4 @@
-import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAPS, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS, WASHIE } from '../config.js';
+import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAPS, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, DECK_SHIFT, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS, WASHIE } from '../config.js';
 import { wire } from '../wire.js';
 import { Controls } from '../controls.js';
 import { scenario } from '../world/mishaps.js';
@@ -529,9 +529,9 @@ export class ShipScene extends Phaser.Scene {
                 // (Dropping out of the pool's hatch her head is still at the deck above's height: that deck is not hers.)
                 && (!this.dimHeld || c.keys.some(k => parseInt(k, 10) === Math.round(this.viewDeck)));
             // (A deck a look-out opens is dimmed as its hull still shows, hers or not, so that the hull and its dim fade
-            // together: `world.lookOpen`, the cut-away.)
-            const look = this.world?.lookOpen, looked = look && c.keys.some(k => look[k]);
-            const dim = looked ? Math.min(...c.keys.map(k => look[k] ? lookDim(this.shellAlpha[k]) : this.shellAlpha[k]))
+            // together: `world.lookOpen`, the cut-away. So are all of them while she goes from deck to deck: `deckShift`.)
+            const look = this.world?.lookOpen, looked = !!this.deckShift || (look && c.keys.some(k => look[k]));
+            const dim = looked ? Math.min(...c.keys.map(k => this.deckShift || look[k] ? lookDim(this.shellAlpha[k]) : this.shellAlpha[k]))
                 : hers ? 0 : Math.min(...c.keys.map(k => this.shellAlpha[k]));
             c.dim = smooth && !looked ? approach(c.dim, dim, dt * 8) : dim;
             c.gfx.setVisible(d.shown > 0 && c.dim > 0).setAlpha(d.shown * c.dim);
@@ -3180,6 +3180,7 @@ export class ShipScene extends Phaser.Scene {
         // The cut-away goes straight to her deck, rather than sliding over from the deck she left
         // (after a scare she stood in front of the hull for a moment, the user, 2026-11-06).
         this.viewDeck = this.route === 'inside' ? Math.round(this.deckAt(point.y)) : null;
+        this.deckShift = null;
         this.updateCutaway(0);
 
         if (!emerge) {
@@ -3217,7 +3218,8 @@ export class ShipScene extends Phaser.Scene {
         // stairs, ladders and lifts, over her feet); while she is in the air it holds still on the
         // screen, as far things do, so a jump doesn't move it (the user, 2026-11-08).
         const cam = this.cameras.main;
-        const ground = this.mode === 'play' || this.mode === 'scripted' ? this.takeoffY : this.player.y;
+        // (On stairs inside, over the deck the camera is on: `updateDeckShift`.)
+        const ground = this.mode === 'play' || this.mode === 'scripted' ? this.takeoffY : this.deckShift?.cam ?? this.player.y;
         const target = (ground - HORIZON_ABOVE - cam.scrollY - cam.height / 2) * cam.zoom + cam.height / 2;
         if (this.horizonOnScreen === undefined) this.horizonOnScreen = target;
         else if (!this.overview && (this.mode === 'play' ? this.grounded : this.mode !== 'scripted')) {
@@ -4207,6 +4209,49 @@ export class ShipScene extends Phaser.Scene {
         return y > floors[0][1] ? floors[0][0] : floors[floors.length - 1][0];
     }
 
+    // From deck to deck on the stairs and in the lifts (`DECK_SHIFT`; the user, 2026-12-17: the ship's side coming and
+    // going over her at every deck was "too much"): one deck lit, the rest dark, and the light going from one to the next
+    // by the dim alone, the side never seen undimmed. On stairs the camera stays on the lit deck and goes over with the
+    // light; in a lift it follows the car, a core's past decks left dark, the glass ones' lit each in its turn, since she
+    // is seen in them. `open`: how lit each deck is, 0 to 1; `cam`: the floor the camera is on.
+    updateDeckShift(dt) {
+        const p = this.player, cam = this.cameras.main;
+        const stairs = this.mode === 'stairs' && !this.flight.outside;
+        const riding = this.mode === 'lift' && !!this.liftMove?.carriesHer;
+        let sh = this.deckShift;
+        if (!sh) {
+            if (!stairs && !riding) return;
+            const deck = Math.round(this.deckAt(p.y)), y = this.deckFloors[deck] * 16;
+            sh = this.deckShift = { lit: deck, open: { [deck]: 1 }, cam: y, from: y, k: 1 };
+        }
+        let lit;
+        if (stairs) {
+            const { top, bottom } = this.flight;
+            lit = this.deckOfY(p.y <= top.y + DECK_SHIFT.under ? top.y : bottom.y);
+        } else if (riding && !this.liftMove.lift.glass) {
+            const to = this.liftMove.lift.floors[this.liftMove.to].y;
+            lit = Math.abs(to - p.y) < DECK_SHIFT.near ? this.deckOfY(to) : null;
+        } else lit = Math.round(this.deckAt(p.y));
+        if (lit !== sh.lit) {
+            sh.lit = lit;
+            sh.from = sh.cam;
+            sh.k = 0;
+        }
+        for (const deck of Object.keys(this.deckFloors)) {
+            const was = sh.open[deck] ?? 0, want = Number(deck) === lit ? 1 : 0;
+            if (was !== want) sh.open[deck] = approach(was, want, dt / DECK_SHIFT.s);
+        }
+        sh.k = Math.min(1, sh.k + dt / DECK_SHIFT.s);
+        if (stairs) {
+            sh.cam = sh.from + (this.deckFloors[lit] * 16 - sh.from) * sh.k * sh.k * (3 - 2 * sh.k);
+            cam.followOffset.y = HALF + p.y - sh.cam;
+        } else {
+            sh.cam = p.y;
+            cam.followOffset.y = HALF;
+            if (!riding && sh.open[lit] === 1) this.deckShift = null;
+        }
+    }
+
     updateCutaway(dt) {
         const p = this.player;
         const moving = this.mode === 'stairs' || this.mode === 'ladder' || this.mode === 'trunk'
@@ -4238,8 +4283,17 @@ export class ShipScene extends Phaser.Scene {
         // one by one, the parts of the side at the bow came and went, the user, 2026-11-18.)
         else if (this.airScare) target = this.viewDeck;
         else target = Math.round(this.deckAt(p.y));
+        // (Not with the view away from her, or the side closed for another reason.)
+        if (target != null && this.viewOverride == null) this.updateDeckShift(dt);
+        else if (this.deckShift) {
+            this.deckShift = null;
+            if (this.viewOverride == null) this.cameras.main.followOffset.y = HALF;
+        }
+        const shift = this.deckShift;
         if (target === null || target === undefined) {
             this.viewDeck = null;
+        } else if (shift) {
+            this.viewDeck = shift.lit ?? Math.round(this.deckAt(p.y));
         } else if (this.viewDeck === null || moving) {
             this.viewDeck = target;
         } else {
@@ -4252,14 +4306,18 @@ export class ShipScene extends Phaser.Scene {
         for (const deck of Object.keys(this.shellTiles)) {
             let alpha = this.viewDeck === null ? 1 : Phaser.Math.Clamp(Math.abs(parseInt(deck, 10) - this.viewDeck), 0, 1);
             const ownRoom = this.shellRooms.find(r => r.key === deck);
+            if (shift) {
+                const open = shift.open[parseInt(deck, 10)] ?? 0;
+                alpha = (1 - open) * (1 - ROOM_DIM) / ((1 - open) * (1 - ROOM_DIM) + open);
+            }
             if (LOCKED_PARTS.on && (ownRoom ? ownRoom !== room : room && String(room.deck) === deck)) alpha = 1;
             // (A look-out opens the deck its view is of, with the camera's way to it, and a drop under it the decks she
             // falls through: `world.lookOpen`, 0 to 1. A crossfade from the hull dimmed to the deck's inside, never the
             // hull undimmed (the user, 2026-11-23): the hull's alpha here, its dim in `updateDeckDim`.)
-            const look = this.viewDeck !== null && this.world?.lookOpen?.[deck];
+            const look = this.viewDeck !== null && !shift && this.world?.lookOpen?.[deck];
             if (look) alpha = Math.min(alpha, (1 - look) * (1 - ROOM_DIM) / ((1 - look) * (1 - ROOM_DIM) + look));
             // A room's shell and its deck's swap with a quick fade as she goes through its door.
-            if (dt > 0 && (ownRoom || this.shellRooms.some(r => String(r.deck) === deck))) {
+            if (dt > 0 && !shift && (ownRoom || this.shellRooms.some(r => String(r.deck) === deck))) {
                 alpha = approach(this.shellAlpha[deck], alpha, dt * 6);
             }
             if (Math.abs(alpha - this.shellAlpha[deck]) < 0.02 && alpha !== 0 && alpha !== 1) continue;

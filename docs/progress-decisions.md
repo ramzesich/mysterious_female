@@ -10016,3 +10016,16 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **For the Implementation session:** row 56 of the fill (the fan with the foam finger leaps back at a goal) still has him at 94.8 m before a screen, now 81 x 47 px and part of the room's picture: its flash is to be laid over it (room px 584 to 660 across, 34 to 76 down).
 - **Checked:** from the gym under it, the midship hall, the sun deck and outside: nothing of it shows; walked with real keys. 33 generations. New: `region8.champs`; `region8.handheld` follows the new sofa. `boot lang halls region8 region9 checkpoints highlight mishaps finale golden rooms` and
   their cases (52 scenarios) pass, the rest not run; `check_overlaps` its two old lines. Approved in play. On `refine`, not merged.
+
+## 2026-12-17: from deck to deck without the ship's side (the Refinement session)
+
+- **The user's:** "Now it transitions back and forth from outside to inside. It looks like too much is going on ... The transition would only work on the dimming and undimming, without switching to the outside"; on stairs "at some upper point, the camera shifts to the deck above, showing
+  us going up from the bottom".
+- **What it was:** the cut-away crossfaded with her height, so half way between two decks both were half shut and the undimmed white side stood over her, once a deck.
+- **What it is:** `updateDeckShift` in the ship scene, `DECK_SHIFT` in the config: one deck lit, the light going over in 0.45 s by the sum the look-outs use (the side's alpha and its dim together, so that it is never seen undimmed). Stairs: at 54 px under the upper deck's floor, one point both ways, the
+  camera and the windows' horizon with it. Core lifts: the decks between stay dark. Glass lifts: each lit in its turn. The atrium's double staircase by the same rule.
+- **Shown first** as films from a patched copy served to the test browser only; approved, built, approved in play.
+- **Left as they were, said to the user:** the ladders and the escape trunks, and every fall or scripted way between decks.
+- **Checked:** all 24 flights both ways and 15 rides in the five lifts, frame by frame: the side's brightness by her never over 0.12, what it is at rest (it was 0.88); let go and turned back at the swap; the outside view from the stairs. New: `deckshift` (it fails on the old code). `boot deckshift stairs lift atrium halls deck3
+  trunk ladder balcony bridge cabin region2` to `region6`, `region8 region9 finale loads deliveries mishaps checkpoints rooms highlight golden pause intro gamepad` and their cases (128 scenarios) pass, the rest not run. `balcony` had failed
+  since near-catch 3's remake, with or without this: its hop starts that scene, and it looked after 0.8 s; it waits for her now. Approved in play. On `refine`, not merged.
