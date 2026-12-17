@@ -40,6 +40,7 @@ import { HatPair } from './hatpair.js';
 import { Sneezer } from './sneezer.js';
 import { WrongColour } from './wrongcolour.js';
 import { Filmer } from './filmer.js';
+import { Birdwatcher } from './birdwatcher.js';
 import { Flamingo } from './flamingo.js';
 import { Guest } from './guest.js';
 import { DomeMan } from './domeman.js';
@@ -1528,8 +1529,8 @@ export class World {
                 // (`vrgirl`: the Arcade's, boxing in a VR headset: src/world/vrgirl.js.)
                 // (`polisher`, `filmer`: deck 8's steward polishing the handrail and the gent filming the atrium:
                 // src/world/polisher.js, src/world/filmer.js; `flamingo`, its flamingo dad: src/world/flamingo.js; `capekid`, deck 9's
-                // kid in a towel cape: src/world/capekid.js; `scooter`, deck 9's holiday granny on her scooter: src/world/scooter.js.)
-                this.movers.push(e.buffet ? new Buffet(this, e) : e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.barwaitress ? new BarWaitress(this, e) : e.reader11 ? new Reader11(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.flamingo ? new Flamingo(this, e) : e.guest ? new Guest(this, e) : e.domeman ? new DomeMan(this, e) : e.capofficer ? new CapOfficer(this, e) : e.capekid ? new CapeKid(this, e) : e.scooter ? new Scooter(this, e) : e.golfer ? new Golfer(this, e) : e.measurer ? new Measurer(this, e) : e.waltz ? new Waltz(this, e) : e.twist ? new Twist(this, e) : e.band ? new ElasticBand(this, e) : e.planes ? new PaperPlanes(this, e) : new Queue(this, e));
+                // kid in a towel cape: src/world/capekid.js; `scooter`, deck 9's holiday granny on her scooter: src/world/scooter.js; `bird`, deck 12's birdwatcher: src/world/birdwatcher.js.)
+                this.movers.push(e.buffet ? new Buffet(this, e) : e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.barwaitress ? new BarWaitress(this, e) : e.reader11 ? new Reader11(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.bird ? new Birdwatcher(this, e) : e.flamingo ? new Flamingo(this, e) : e.guest ? new Guest(this, e) : e.domeman ? new DomeMan(this, e) : e.capofficer ? new CapOfficer(this, e) : e.capekid ? new CapeKid(this, e) : e.scooter ? new Scooter(this, e) : e.golfer ? new Golfer(this, e) : e.measurer ? new Measurer(this, e) : e.waltz ? new Waltz(this, e) : e.twist ? new Twist(this, e) : e.band ? new ElasticBand(this, e) : e.planes ? new PaperPlanes(this, e) : new Queue(this, e));
                 break;
             case 'trays':
                 this.movers.push(new Trays(this, e));

@@ -1326,6 +1326,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   **Lifted now:** the fan on the aft stairs (11-12; the 10-11 flight is open since region 6): a shortcut, and **the Sports Bar opens**. **At the horn:** the carpenter (midship 11-12), and the
   midship elevator's deck 12 lights (the user, 2026-12-14): the stretch of deck 12 forward of the old lady is reached only past her lounger,
   so his t-shirt, his handheld in Champs and the wedding planner wait for the horn too.
+- **The birdwatcher** (Decided, 2026-12-17): an old gentleman on the sun deck, to and fro under the pool's gull with his binoculars up; he bounces her as any passenger, she passes him while he stands at the rail;
+  a tangerine he holds up for the gull.
 - **People:** **the old lady** on the sun deck (128 m; made again from scratch, the user, 2026-12-14), lying on one of the ship's
   loungers across the walk with her book, a glare for whoever comes near. **Nobody passes her until the horn** (an invisible wall:
   "We cannot jump over, dash through, or pass in any other way"). Her mojito (optional: Topsiders' bar, one, on a round bar tray; off the

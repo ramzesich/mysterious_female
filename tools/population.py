@@ -1801,6 +1801,10 @@ QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queu
           "haz_waltz_9": (9, 31.0, 40.0, 0.5, ["waltz"], {"stand": True, "bounce": True, "dy": -1, "waltz": True, "washBy": WASH_20}),
           # Bliss's old couple at the twist, between its speakers (the user, 2026-12-15, where the fog machine was): too tall to hop
           # standing, hopped when low; run or jumped into, 10f; src/world/twist.js.
+          # Deck 12's birdwatcher on the sun deck (69; the user, 2026-12-17: 12AA), under the pool's real gull, 1.25 m/s by his planted foot; at each end at the
+          # rail, his back to us. His aft end is the user's, off the court, "a bit more space to securely wait for the basketball throws"; src/world/birdwatcher.js.
+          # (Out of her way the deck's whole 20%, not the players' 12%, which hardly showed on his khaki: the user, 2026-12-17.)
+          "haz_bird_12": (12, 140.35, 144.65, 1.25, ["birdwatcher"], {"browse": [[0, 206.4, 1.25, [0, 206.4]]], "bounce": True, "dy": -1, "bird": True, "until": "flag:catch"}),
           "haz_twist_6": (6, 116.4, 116.6, 0, ["twist"], {"stand": True, "bounce": True, "dy": -1, "twist": True}),
           # Deck 11's man with the elastic band across the aerobics studio, tied to its wall bars (the user, 2026-12-17: 11EF, A); src/world/band.js.
           "haz_band_11": (11, 3846 / 48 - 10, 3846 / 48 - 10, 0, ["bandman"], {"browse": [[0, 0, 1, 0]], "band": True, "until": "flag:catch"}),

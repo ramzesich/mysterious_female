@@ -1308,8 +1308,10 @@ def build_objects():
     add(point("manager6", "place", exact_x(248.5 - 34 / 48), floor_y(6)))     # (by the stage manager, past the lamp and the trap door)
     # Region 8's: the aft terrace she climbs to, the sun deck by the old lady, the technical ladder's
     # foot, the funnel's top.
-    for name, m in (("terrace", 217), ("sundeck", 138.2), ("technical", 164.6), ("teppanyaki", 183)):
+    for name, m in (("terrace", 217), ("technical", 164.6), ("teppanyaki", 183)):
         add(point(name, "place", exact_x(m), floor_y(12)))
+    # (Between the sunbather and the birdwatcher; a hit of his sends her to the technical ladder's lamp, not to deck 3, 2026-12-17.)
+    add(point("sundeck", "place", exact_x(138.2), floor_y(12), [prop("passed", "cp_technical")]))
     # (`wedding12`: in Champs, 4 m short of where the wedding planner sees her, Cagney's lamp counted as passed, as on her way down from the funnel: the whole cake sequence, the user, 2026-12-17.)
     add(point("wedding12", "place", exact_x(92.5), floor_y(12), [prop("passed", "cp_technical")]))
     # Region 9's: by the wedding cake in Cagney's, in Splash Academy, at the captain's door.

@@ -2050,7 +2050,9 @@ def scenario_throw__funnel(b):
     b.tap("f")
     b.wait_for(f"{S}.loose.all[0]?.resting", timeout=8)
     t = b.eval(f"(t => [t.img.x, t.img.y + 3])({S}.loose.all[0])")
-    top = b.eval(f"{S}.treadTop({t[0]})")
+    # (By its whole width: its middle a px past a tread's edge, it still lies on that tread, not on the next one 9 px lower; 2026-12-17.)
+    tops = [q for q in (b.eval(f"{S}.treadTop({t[0] + dx})") for dx in (-4, 0, 4)) if q is not None]
+    top = min(tops, key=lambda q: abs(t[1] - q), default=None)
     ok = check(top is not None and abs(t[1] - top) <= 3 and t[1] < D12 - 100, "off the top, it bounces down the stairway and lies on a tread", (t, top))
     b.eval(f"{W}.taker = null")
     ok &= check(wait_js(b, f"!!{W}.taker", 4), "a gull comes down to it")
@@ -11238,6 +11240,99 @@ def scenario_region9__ceremony(b):
     ok &= check(route(b) == "chapel" and b.eval(f"{Q}.T") is not None, "after the ending: the bride throws yet", (route(b), b.eval(f"{Q}.T")))
     ok &= catch("after the ending")
     ok &= check(not b.errors, "no errors", b.errors[:2])
+    return ok
+
+
+def scenario_region8__bird(b):
+    """Deck 12's birdwatcher (69, the user, 2026-12-17; src/world/birdwatcher.js): under the pool's gull to and fro, at the rail at each end, washed 20% and no bar
+    to her there; walking, full colour, run into he bounces her (10f), hopped he does not; her dash goes through him and he looks after her; a tangerine he holds
+    up and the gull takes it, also once the kid has sent the gulls off; a load's "Excuse me!" passes him; standing by the court she is met by nothing."""
+    S, ok = "window.__ship", True
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_bird_12')"
+    st = lambda: b.eval(f"{Q}.state()")
+    wash = lambda: round(b.eval(f"{Q}.people[0].washK"), 2)
+    scene = lambda: b.eval(f"{S}.lastMishap?.id ?? null")
+    b.open("?reset&play&at=sundeck&did=bb1,bb5,engineer,horn,lady&regions=1,2,3,4,5,6,7,8&tangerines=infinite", start=None)
+    wait(0.5)
+    x0, x1 = b.eval(f"[{Q}.def.x0, {Q}.def.x1]")
+    # (She waits off his stretch: in his way he would stop short of her and turn.)
+    off = lambda: b.teleport(x0 - 110, D12)
+    on = lambda stage, way, more="true": off() or wait_js(b, f"{Q}.stage === '{stage}' && {Q}.way === {way} && {more}", 30)
+    P = f"{Q}.people[0].x"
+
+    def again():
+        for k in ("left", "right"):
+            b.key(k, False)
+        wait_js(b, f"{S}.mode === 'play'", 9)
+        b.eval(f"{S}.lastMishap = null; 1")
+
+    # His round.
+    ok &= check(on("rail", -1) and abs(st()["x"] - x1) < 1, "under the gull to his aft end, and at the rail", st())
+    wait(1.5)
+    ok &= check(not st()["blocking"] and wash() == 0.2, "there no bar to her, washed 20%", (st(), wash()))
+    ok &= check(on("walk", -1), "and back as the gull comes back", st())
+    wait(1)
+    ok &= check(st()["blocking"] and wash() == 0, "walking, in her way, in full colour", (st(), wash()))
+    # Past him at the rail; into him; over him.
+    ok &= check(on("rail", 1), "his forward end")
+    b.teleport(x0 - 60, D12)
+    b.hold("right", 0.7)
+    ok &= check(b.state()["x"] > x0 + 25 and not scene(), "she passes him at the rail", (b.state()["x"], scene()))
+    on("walk", -1, f"{P} < {x1 - 50}")
+    b.teleport(st()["x"] - 110, D12)
+    b.eval(f"{Q}.graceUntil = 0; 1")
+    b.key("right", True)
+    ok &= check(wait_js(b, f"{S}.lastMishap?.id === '10f'", 2), "run into: 10f", scene())
+    again()
+    on("walk", -1, f"{P} < {x1 - 50}")
+    b.teleport(st()["x"] - 140, D12)
+    b.eval(f"{Q}.graceUntil = 0; 1")
+    b.key("right", True)
+    wait_js(b, f"{P} - {S}.player.x < 60", 2)
+    b.key("space", True)
+    wait(0.45)
+    b.key("space", False)
+    wait(0.3)
+    ok &= check(not scene(), "a hop clears him", scene())
+    again()
+    # Her dash.
+    on("walk", 1, f"{P} < {x1 - 90}")
+    b.teleport(st()["x"] - 80, D12)
+    b.eval(f"{Q}.graceUntil = 0; 1")
+    b.key("right", True)
+    wait(0.1)
+    b.tap("d")
+    ok &= check(wait_js(b, f"{Q}.stage === 'look'", 1.5) and st()["dir"] == 1 and not scene(), "her dash: through him, and he looks after her, the way she went", (st(), scene()))
+    again()
+    ok &= check(wait_js(b, f"{Q}.stage === 'walk'", 4), "then on", st())
+    # A tangerine; and one once the kid has sent the gulls off.
+    for fed in (False, True):
+        if fed:
+            b.eval(f"{S}.world.setFlag?.('kid_fed') ?? {S}.progress.setFlag('kid_fed'); 1")
+        wait_js(b, f"{S}.world.foodGulls.gull_pool.state === 'idle'", 20)
+        on("walk", -1, f"{P} > {x0 + 120} && {P} < {x1 - 20}")
+        b.teleport(st()["x"] - 80, D12)
+        b.eval(f"{S}.player.setFlipX(false); 1")
+        b.tap("f")
+        ok &= check(wait_js(b, f"{Q}.stage === 'offer'", 3) and not st()["blocking"], "a tangerine: up on his palm, he out of her way" + (", the gulls sent off" if fed else ""), st())
+        ok &= check(wait_js(b, f"{Q}.stage === 'joy'", 9) and not st()["fruit"], "the gull takes it, and he is delighted", st())
+        ok &= check(wait_js(b, f"{Q}.stage === 'walk'", 5), "then on", st())
+    # With the mojito: "Excuse me!" and by him.
+    on("walk", -1, f"{P} < {x1 - 40}")
+    b.teleport(st()["x"] - 90, D12)
+    b.eval(f"{S}.world.carryBox.take('cocktail'); {Q}.graceUntil = 0; 1")
+    b.tap("d")
+    b.hold("right", 0.9)
+    ok &= check(not scene() and b.eval(f"{S}.world.carry?.kind") == "cocktail" and b.state()["x"] > st()["x"] + 10, "a load and \"Excuse me!\": by him with it", (scene(), b.state()["x"], st()))
+    b.eval(f"{S}.world.carryBox.drop?.(); {S}.lastMishap = null; 1")
+    # Waiting for the court's balls.
+    for m in (145.3, 146.0):
+        b.teleport(exact_x(m), D12)
+        at = b.state()["x"]
+        wait(14)
+        ok &= check(abs(b.state()["x"] - at) < 2 and not scene(), f"she can wait at {m} m", (b.state(), scene()))
+    b.shot("region8-bird")
+    ok &= check(not b.errors, "no errors", b.errors[-2:])
     return ok
 
 

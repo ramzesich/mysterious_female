@@ -1833,6 +1833,13 @@ export const POLISHER = { polishFps: 8, loops: [2, 4], shuffleFps: 8, step: 10, 
 // `stepFps`, turning back at his stretch's ends; a tangerine within `reach` px of his middle: he turns his tablet to it
 // (`look-l`, `look-r` at `lookFps`), once; her dash or her cry: he films her going the way she runs, out of her way meanwhile.
 export const FILMER = { filmFps: 6, filmMs: [2500, 4500], stepFps: 8, step: 12, lookFps: 8, reach: 72, near: 40 };
+// Deck 12's birdwatcher (the user, 2026-12-17: 12AA; src/world/birdwatcher.js). `stride`: px a frame of his walk, by his planted foot; `lead`: he sets off once the
+// gull is this far, px, short of its round's middle on its way back (so 2.5 s at each end); `railMs`: never less at the rail; `near`: she stands this near ahead of
+// him, to the rail. **Her dash:** he looks once she is `by` px short of him, or after `wait` ms; his clip at `lookFps` each way, `lookMs` held. **The
+// tangerine:** to his palm (px ahead of his middle, up) in `flyMs`, `rise` px over the straight way; the gull called at `callMs`, down to `over` px over
+// it, from up to `reach` px past its own stretch; `pause` with his palm empty, then his joy.
+export const BIRD = { stride: 4.55, lead: 60, railMs: 600, near: 40, by: 20, wait: 700, lookFps: 14, lookMs: 1100,
+                      offerFps: 12, flyMs: 550, rise: 26, palm: [17, 56], callMs: 1000, over: 4, reach: 70, pause: 250, joyFps: 11 };
 
 export const CONGA = { speed: 29, gap: 18, herGap: 20, rad: 8, fps: 8, herFps: 11, shakeFps: 10, short: 40, over: 44, reach: 8,
                        grace: 4000, share: 3000 };

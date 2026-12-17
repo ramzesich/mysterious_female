@@ -4015,8 +4015,21 @@ left as well"; "even more to the left".
 - **Tests:** `boot`, `region8` and its cases, `region9.glass`, `sound` pass, the rest not run; `check_overlaps` its two old lines. `region8`'s carpenter check looked on the flag's own frame, his
   picture goes on the next: the test waits 0.1 s.
 
-**69, settled so far:** he follows the pool's real gull overhead, his binoculars up, not looking where he goes (the user: "Follow the real gull"); at the rail his back to us, out of her way; with the cake he carries on as
-usual. To ask: who he is and his look, the dash, a tangerine. Next free name **12AA**.
+### 69, the birdwatcher: BUILT and APPROVED (2026-12-17)
+
+**The user:** "Follow the real gull"; an old gentleman; her dash: "Looks after her"; a tangerine: "Offers it to the gull"; with the cake he carries on as usual (point A).
+
+- **12AA**, approved at the first try; every picture's job in `assets/source/people/birdwatcher-raw/README.md`. 30 generations (about 46 left).
+- **The binoculars:** I judged the generated pair too small and drew a bigger one. "Please compare the sizes. You chose wrongly without even asking me. On the left is the correct size, that matches his binoculars when they're hung around his neck."
+  Put back as generated. In the joy clip they came twice as wide: both shown (A, B), B, the chest pair's own pixels, chosen.
+- **His round:** the gull's own (12 s): 3.4 s walking, 2.5 s at the rail. His aft end from 145.45 to 144.65 m: "Make him stop here. We need a bit more space to securely wait for the basketball throws"; she stands there between
+  him and the court, met by neither.
+- **The wash:** at first 12%, as the court's players: "Isn't he supposed to be washed when we can pass him?" It was there and hardly showed on his khaki; "Make him 20".
+- **Built:** `src/world/birdwatcher.js` (a `Queue` line of one), `BIRD`, `FoodGulls.grab` with `asked` (held up to it the gull comes also once the kid has sent them off). `?at=sundeck` counts the technical ladder's lamp as passed.
+- **Tests:** `region8.bird` new; 37 scenarios (`boot region6 region8 region9.glass mishaps.gulls highlight eaters throw finale golden` and their cases) pass, the rest not run; `check_overlaps` its two old lines; `check_corridors`
+  NEW: 0. `throw.funnel` failed once: a tangerine at rest on a tread by its edge, the test looked under its middle only; mended in the test.
+
+**Next:** 55, the tai chi three. Next free name **12AB**.
 
 ## Deck 10 (the Refinement session)
 

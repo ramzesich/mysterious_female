@@ -480,6 +480,9 @@ CAST = {
     # men's style (21298837), his tablet pose an edit of his front, his clips PixMiniMax from it
     # (assets/source/people/filmer-raw/README.md). Facing us, never turned; in his own colours (his face and hair went
     # grey-blue on the palette); his frames set by src/world/filmer.js.
+    # Deck 12's birdwatcher (12AA, the user, 2026-12-17; assets/source/people/birdwatcher-raw/README.md), in his own colours; his frames set by
+    # src/world/birdwatcher.js.
+    "birdwatcher": ("", {"walk": 13, "level": 14, "offer": 12, "joy": 11}, {"own_colours": True}),
     "filmer": ("", {"film": 6, "step-r": 8, "step-l": 8, "look-r": 8, "look-l": 8}, {"own_colours": True}),
     # Deck 8's flamingo dad (row 62, the user, 2026-12-10; assets/source/people/flamingo-raw/README.md, setup.py): his towel on
     # his right shoulder in every view, so every side clip is made for each way and never mirrored (`-l`: facing left; his

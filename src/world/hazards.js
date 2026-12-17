@@ -278,12 +278,13 @@ export class FoodGulls {
     // (`floor`: the floor it lies on, where its picture is not stood on its bottom: a spill's are turned about their middle.
     // `reach`: how far past its stretch it goes for it; the pool's for the kid's stub wherever he walks the rim. `up`: how far
     // over the floor it comes down to; `took`: what becomes of what lies there as it takes it, gone if none is given: the
-    // cone pulled out of its splat, `wafer`.)
-    grab(img, kind, floor = img.y, reach = 40, { up = 2, took = () => img.destroy() } = {}) {
+    // cone pulled out of its splat, `wafer`. `asked`: held up to it, as deck 12's birdwatcher does, also once the kid has sent
+    // them off.)
+    grab(img, kind, floor = img.y, reach = 40, { up = 2, took = () => img.destroy(), asked = false } = {}) {
         const d = this.def, s = this.scene, b = this.diver;
         // (From its perch or its round, from hanging over her for a dive, from the dive itself or on its way home; not while
         // it is off with something, nor down for a tangerine, nor once the kid has sent them off for good.)
-        if (!['idle', 'mark', 'dive', 'back'].includes(this.state) || this.off() || img.x < d.x0 - reach || img.x > d.x1 + reach
+        if (!['idle', 'mark', 'dive', 'back'].includes(this.state) || (this.off() && !asked) || img.x < d.x0 - reach || img.x > d.x1 + reach
             || Math.abs(floor - d.y) > 16) return false;
         b.sprite.setVisible(true);
         this.state = 'swoop';
@@ -403,7 +404,7 @@ export class FoodGulls {
                 this.prize = null;
                 took();
                 // (Where it lay, this very frame: it is moved with the bird only from the next.)
-                this.loot.setTexture(`load-${kind}`).setAngle(0).setPosition(b.x, b.y + 6).setVisible(true);
+                this.loot.setTexture(kind === 'tangerine' ? kind : `load-${kind}`).setAngle(0).setPosition(b.x, b.y + 6).setVisible(true);
                 this.grabbed = (this.grabbed ?? 0) + 1;
                 sfx.at(b.x, d.y).flap();
                 this.flyOff(time, 2800);

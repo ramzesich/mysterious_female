@@ -273,6 +273,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | Hazard | Where | Scenarios | Gag | Sounds | Checked in |
 |---|---|---|---|---|---|
 | The shuffleboard's disc (54, 2026-12-17), sliding, she running or standing | 12 | 25a at her front; 1 at her back | none: the built trip and fall; the built slip (sit). A load spilled, the cake forward or back as she would go | `discPush`, `discSlide`, `discClack`, `slip` | `region8.shuffle` |
+| The birdwatcher (`passenger`; `haz_bird_12`, the sun deck, 140.35 to 144.65 m; 69, 2026-12-17), run into as he walks under the gull | 12 | 10f | she bounces off and sits; he stands while she is down | `thump` | `region8.bird` |
 | `haz_chips` (the slots' spills) | 7 | 1 | none: her slide, then the built fall (sit) | `slip` | `region3` |
 | `haz_popcorn` (the man with the tub's spills, 2026-11-27; on the Stardust balcony since 2026-12-05) | 7 | 1 | none: her slide, then the built fall (sit) | `popcornRustle`, `popcornSpill`, `slip` | `mishaps.popcorn` |
 | Deck 10's officer's cap, rolling (`haz_capofficer_10`, `cap`, 2026-12-13) | 10 | 25a, 25b | none: the built falls | `knock`, `oh` | `region9.cap` |
@@ -1023,6 +1024,7 @@ the 11-12 flight (the carpenter, "WALL REPAIR").
 | 126.8-130.2 | `npc_oldlady` | **Made again, the user, 2026-12-14** (`src/world/oldlady.js`): the old lady lying on the ship's standard lounger with her book; her parasol past its foot, her bags at either end | An invisible wall round the lounger, to the sky, until `flag:horn`; glares within 4 m; bubble (a mojito) within 3.4 m; E with the mojito, from either side: she drinks it, `book_8` from her hand, asleep (`flag:lady`), the wall as before; a thrown tangerine bounces off her; in the horn's scene up and away forward, barefoot: `item_parasol` at 129.45, her bags stay, `book_8` lying on the lounger if not given | Her own sheet (`tools/build_oldlady.py`) |
 | 132.8 | `riv_sundeck` | The rival searching under the loungers | `glimpse(region 8)` until the horn's scene; as Bumbot shoots under him he is off his knees into the air, `item_card_off` out of his pocket to 132.05 (he stood at 134.75 until 2026-12-17: the user); then after him, over the sunbed | |
 | 136.15 | `amb_sun_12a` | A sunbather on the ship's standard lounger, made again at full size (12Z, the user, 2026-12-17), washed 20% | None, in the background: she walks past him | |
+| 140.35-144.65 | `haz_bird_12` | **An old birdwatcher** (12AA, the user, 2026-12-17, plan row 69): khaki hat and vest, binoculars up at the pool's real gull | Walks under it, 1.25 m/s, 3.4 s, in her way (10f; a hop clears him); 2.5 s at the rail at each end, his back to us, passable, washed 20%. She stands in his way: to the rail, and back. Her dash or "Excuse me!": he looks after her, passable. A tangerine: up on his palm, the gull takes it, two happy bounces. With the cake he carries on. Gone at the catch | Clips of his own |
 
 **Sports 146-164.** 148-160 the court's cage; `haz_balls` at 150 and 158: `timed(4, 2, 2 m out)`
 alternating, a basketball bounces out, twice, and rolls back: "Bonked" (**since 2026-11-19**, the user: each hoop

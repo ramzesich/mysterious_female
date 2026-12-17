@@ -10175,3 +10175,8 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - The user: the sunbather "looks small"; regenerated at full size on the ship's standard lounger (12Z), 136.15 m, in the background. The security officer on his knees there from 134.75 to 132.8 m, the Officer's
   card with him to 132.05 m; the horn's scene keeps its shot. Details: `docs/part-11-round-3-log.md`, "Before 69". `boot`, `region8`, `region9.glass`, `sound` pass; the rest not run.
+
+## 2026-12-17: deck 12's birdwatcher (plan row 69)
+
+- An old gentleman under the pool's real gull on the sun deck (the user's choices: the real gull, the old gentleman, his look after her dash, the tangerine offered to the gull). In her way walking, passable and washed 20% at the rail.
+  Details: `docs/part-11-round-3-log.md`, "69, the birdwatcher". `region8.bird` new; 37 scenarios pass, the rest not run.
