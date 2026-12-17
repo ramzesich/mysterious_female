@@ -4213,27 +4213,32 @@ export class ShipScene extends Phaser.Scene {
     // going over her at every deck was "too much"): one deck lit, the rest dark, and the light going from one to the next
     // by the dim alone, the side never seen undimmed. On stairs the camera stays on the lit deck and goes over with the
     // light; in a lift it follows the car, a core's past decks left dark, the glass ones' lit each in its turn, since she
-    // is seen in them. `open`: how lit each deck is, 0 to 1; `cam`: the floor the camera is on.
+    // is seen in them. In an escape trunk as on stairs, half way between two decks, out of sight both ways; a deck it
+    // passes with no door on it stays dark, the camera going on with her past it. `open`: how lit each deck is, 0 to 1; `cam`: the floor the camera is on, `at`
+    // the deck it goes to.
     updateDeckShift(dt) {
         const p = this.player, cam = this.cameras.main;
         const stairs = this.mode === 'stairs' && !this.flight.outside;
-        const riding = this.mode === 'lift' && !!this.liftMove?.carriesHer;
+        const riding = this.mode === 'lift' && !!this.liftMove?.carriesHer, trunk = this.mode === 'trunk';
         let sh = this.deckShift;
         if (!sh) {
-            if (!stairs && !riding) return;
+            if (!stairs && !riding && !trunk) return;
             const deck = Math.round(this.deckAt(p.y)), y = this.deckFloors[deck] * 16;
-            sh = this.deckShift = { lit: deck, open: { [deck]: 1 }, cam: y, from: y, k: 1 };
+            sh = this.deckShift = { lit: deck, at: deck, open: { [deck]: 1 }, cam: y, from: y, k: 1 };
         }
-        let lit;
+        let lit, at = Math.round(this.deckAt(p.y));
         if (stairs) {
             const { top, bottom } = this.flight;
-            lit = this.deckOfY(p.y <= top.y + DECK_SHIFT.under ? top.y : bottom.y);
+            lit = at = this.deckOfY(p.y <= top.y + DECK_SHIFT.under ? top.y : bottom.y);
+        } else if (trunk) {
+            lit = this.inTrunk.doors.some(d => this.deckOfY(d.y) === at) ? at : null;
         } else if (riding && !this.liftMove.lift.glass) {
             const to = this.liftMove.lift.floors[this.liftMove.to].y;
             lit = Math.abs(to - p.y) < DECK_SHIFT.near ? this.deckOfY(to) : null;
-        } else lit = Math.round(this.deckAt(p.y));
-        if (lit !== sh.lit) {
-            sh.lit = lit;
+        } else lit = at;
+        sh.lit = lit;
+        if (at !== sh.at) {
+            sh.at = at;
             sh.from = sh.cam;
             sh.k = 0;
         }
@@ -4242,8 +4247,8 @@ export class ShipScene extends Phaser.Scene {
             if (was !== want) sh.open[deck] = approach(was, want, dt / DECK_SHIFT.s);
         }
         sh.k = Math.min(1, sh.k + dt / DECK_SHIFT.s);
-        if (stairs) {
-            sh.cam = sh.from + (this.deckFloors[lit] * 16 - sh.from) * sh.k * sh.k * (3 - 2 * sh.k);
+        if (stairs || trunk) {
+            sh.cam = sh.from + ((lit === null ? p.y : this.deckFloors[at] * 16) - sh.from) * sh.k * sh.k * (3 - 2 * sh.k);
             cam.followOffset.y = HALF + p.y - sh.cam;
         } else {
             sh.cam = p.y;
@@ -4283,9 +4288,11 @@ export class ShipScene extends Phaser.Scene {
         // one by one, the parts of the side at the bow came and went, the user, 2026-11-18.)
         else if (this.airScare) target = this.viewDeck;
         else target = Math.round(this.deckAt(p.y));
-        // (Not with the view away from her, or the side closed for another reason.)
-        if (target != null && this.viewOverride == null) this.updateDeckShift(dt);
-        else if (this.deckShift) {
+        // (Not with the view away from her, or the side closed for another reason; nor as she is set down somewhere, dt 0,
+        // her mode still that of the stairs or the trunk she was taken from.)
+        if (target != null && this.viewOverride == null) {
+            if (dt > 0) this.updateDeckShift(dt);
+        } else if (this.deckShift) {
             this.deckShift = null;
             if (this.viewOverride == null) this.cameras.main.followOffset.y = HALF;
         }

@@ -514,8 +514,10 @@ in 0.45 s by the dim alone** (the user, 2026-12-17: the ship's side coming and g
 much going on"; `DECK_SHIFT` in `src/config.js`). On stairs the camera stays on her deck until her head has gone through
 its ceiling (down: through its floor), then goes over with the light, and she comes up out of the next deck's floor. In
 an elevator the doors shut, the deck goes dark, the decks passed stay dark and hers lights up as the car comes to it; the
-glass ones light each deck they pass, since she is seen in them. On ladders and in the trunks the cut-away still
-**crossfades with her height**, and eases
+glass ones light each deck they pass, since she is seen in them. In an escape trunk the light and the camera go over half
+way between two decks, where no door shows her; a deck it passes with no door on it stays dark, the camera going on with
+her. The two ladders between decks inside (the bridge's hatch, the funnel's) lead out into the open: the side closes once,
+at the top. The cut-away eases
 when she lands on another deck. The ship's very front and back always show the wall: every
 indoor deck end stops short of the hull (2.7 m of structure, `STRUCTURE_COLS`), the cut's edge a
 little shaded. **The cut-out's edges are in shadow**: a soft dark gradient inside the opening

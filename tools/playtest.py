@@ -26,6 +26,7 @@ import base64
 import concurrent.futures
 import functools
 import http.server
+import itertools
 import json
 import os
 import re
@@ -3036,7 +3037,7 @@ def scenario_deckshift(b):
     """From deck to deck on the stairs and in the lifts by the dim alone (the user, 2026-12-17, "without switching to the
     outside"; `updateDeckShift`): in every frame one deck is lit and the ship's side is nowhere brighter than at rest; on the
     stairs the camera stays on her deck till the light goes over; a core lift passes the decks between in the dark, a glass
-    one lights each; the camera over her as before at the end, let go on the stairs or the outside view opened there too."""
+    one lights each; the escape trunks door to door (the user, the same day); the camera over her as before at the end, let go on the stairs or the outside view opened there too."""
     S = "window.__ship"
     dim = float(re.search(r"const ROOM_DIM = ([\d.]+)", (ROOT / "src/scenes/ShipScene.js").read_text(encoding="utf8")).group(1))
     look = (f"(() => {{ const s = {S}, d = s.deckDim, p = s.player, c = s.cameras.main; const side = Math.max(...d.pieces.filter(q => q.x0 < p.x + 240 && q.x1 > p.x - 240)"
@@ -3104,6 +3105,41 @@ def scenario_deckshift(b):
         lit = sorted({d for v in f for d in v[4]})
         ok &= check(f[-1][3] == "play" and lit == sorted([8, *between, 10]), f"{name}, deck 8 to 10: lit on the way", lit)
         ok &= check(max(v[0] for v in f) <= rest[0] + 0.005 and f[-1][6] == rest[6], "the ship's side never brighter than at rest", max(v[0] for v in f))
+    # The escape trunks, every card hers: door to door, a deck with no door dark, the camera going on past it.
+    b.open("?reset&play&cards=all&at=fill6", start=None)
+    js(b, f"{S}.scareContact = () => false, 1")
+    for name, a, z, lights in (("trunk-midships", 6, 4, [4, 5, 6]), ("trunk-magnums", 7, 9, [7, 9])):
+        b.teleport(js(b, f"{S}.trunks.find(t => t.id === '{name}').x"), floor_y(a))
+        wait(0.6)
+        b.tap("e")
+        wait(0.4)
+        way = "up" if z > a else "down"
+        b.key(way, True)
+        f = film(lambda v: abs(v[2] - floor_y(z)) < 1, 6)
+        b.key(way, False)
+        lit = sorted({d for v in f for d in v[4]})
+        ok &= check(abs(f[-1][2] - floor_y(z)) < 1 and lit == lights and max(v[0] for v in f) <= rest[0] + 0.005, f"{name}, deck {a} to {z}: lit on the way, the ship's side dark", (lit, max(v[0] for v in f)))
+        dark = [v[1] for v in f if not v[4]]
+        still = max((sum(1 for _ in g) for k, g in itertools.groupby(round(y) for y in dark)), default=0)
+        ok &= check(still < 12, "the camera never stands still in the dark", still)
+        wait(0.3)
+        b.hold("right", 0.4)
+        wait(0.6)
+        v = js(b, look)
+        ok &= check(v[3] == "play" and v[4] == [z] and not v[5] and v[6] == rest[6], "out of its door there as ever", v)
+    # Taken back to her checkpoint out of a trunk and off the stairs.
+    for x, e in ((js(b, f"{S}.trunks.find(t => t.id === 'trunk-midships').x"), True), (js(b, f"{S}.flights.find(f => f.name === 'stairs-midship-4-5').bottom.x"), False)):
+        b.teleport(x, floor_y(5 if e else 4))
+        wait(0.6)
+        if e:
+            b.tap("e")
+            wait(0.4)
+        b.hold("up", 0.9)
+        was = b.state()["mode"]
+        js(b, f"{S}.respawn(), 1")
+        wait(1.5)
+        v = js(b, look)
+        ok &= check(was == ("trunk" if e else "stairs") and v[3] == "play" and len(v[4]) == 1 and not v[5] and v[6] == rest[6], f"back at her checkpoint from the {was}, the view hers", v)
     return ok & check(not b.errors, "no JavaScript errors", b.errors[:3])
 
 
