@@ -1253,6 +1253,8 @@ def build_objects():
     add(point("reader11", "place", exact_x(233.4), floor_y(11), [prop("route", "inside")]))
     # (`salon11`: the aerobics studio, the salon's doorway 2.6 m forward: the man under the hood dryer just past it.)
     add(point("salon11", "place", exact_x(67.6), floor_y(11), [prop("route", "inside")]))
+    # (`aerobics11`: the same studio, aft of its lamp: the man with the elastic band, the lamp lit on the way to him.)
+    add(point("aerobics11", "place", exact_x(73.2), floor_y(11), [prop("route", "inside")]))
     # (`hatpair11`: past the reader, the couple and the sun hat at the last table 2.4 m aft.)
     add(point("hatpair11", "place", exact_x(238.6), floor_y(11), [prop("route", "inside")]))
     # (`towels10`: deck 10's aft end, between the standing cart at 237.7 m and the last cabin's door: the linen cart at 241.05 m,
@@ -2074,13 +2076,12 @@ def build_objects():
     for x, frame, flip in ((3216.5, "salon-station", True), (3355.5, "salon-station", False), (3351, "salon-chair", False), (3469, "manicure-table", False), (3557, "hood-dryer", False)):
         put(11, 0, frame + "-bg", x=x, flip=flip)
     # (The aerobics studio washed only slightly, as the gym and the theatre: the user, 2026-11-20.)
-    put(11, 66.6, "yoga-rack-lt")
-    # (67-70 m: the step class.)
-    # (Their middles in px: forward of where they stood for the checkpoint's door, its middle at 3946, between them and the
-    # cooler, which is clear of the glass door's leaf as it stands open, 3986 to 4026: the user, 2026-12-15.)
-    for x, frame in ((3853, "gym-bottle"), (3866, "yoga-mat"), (3882.5, "medicine-ball"), (3900.5, "dumbbells"),
-                     (3917, "kettlebell"), (3975, "water-dispenser")):
-        put(11, 0, frame + "-lt", x=x)
+    # Redecorated (the user, 2026-12-17: "too white", 11EJ): its back is one picture with four windows on the sea and the wall bars (tools/build_aerobics.py,
+    # `roompicture`); the mats 20 px forward, as near as the glass door's open leaf lets them; the small things off the floor onto a low shelf; the step class,
+    # one now (`amb_stepper_a`), the man with the elastic band (`haz_band_11`). The cooler is clear of the aft glass door's open leaf, 3986 to 4026.
+    put(11, 0, "yoga-rack-lt", x=3657)
+    put(11, 0, "gym-shelf-lt", x=3889)
+    put(11, 0, "water-dispenser-lt", x=3975)
     # The fitness centre over the atrium's dome: machines in a row before big windows.
     add(area("fitness-windows", "decor", exact_x(83.2), floor_y(11) - 104, exact_x(100.8) - exact_x(83.2), 56,
              [prop("kind", "bridgewindows")]))

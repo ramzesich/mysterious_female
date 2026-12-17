@@ -471,6 +471,9 @@ HER_MISHAPS = {
         # Deck 4's electrician's discharge (46, the shock, a new gag, approved 2026-11-30): stiff and trembling, every other
         # frame of it in electric blue (built in, `shock/make.py`), down to sit with her hair frizzed and smoking; then her
         # dizzy loop so. On her sheet's canvas, placed where she stands (her middle, column 42).
+        # Deck 11's elastic band (48; the user, 2026-12-17): held at the waist, her feet scrambling on the spot (PixMiniMax from her run's frame 1 toward
+        # the bounce's first frame, which it then goes on with; assets/source/aerobics/README.md). On row 108 of its 112 px frames.
+        "band-strain": [(f"band-strain/{i}.png", 108) for i in range(12)],
         "shock": [(f"shock/clip/{i}.png", "feet") for i in range(16)],
         # The Windjammer's blast (the user's guitarist, 2026-12-01: "She's blown back by his solo"): leaning into it, her
         # hair streaming, pushed back, down to sit (PixMiniMax from her stand to her plain dazed sit; the generator's burst
@@ -494,7 +497,7 @@ HER_MISHAPS = {
     # picture) on the cell's middle.
     # The cart's: its middle (8a, 8c), or 18 px behind hers (8b, 8d: her middle is column 86, room
     # kept for her falling back).
-    "middle": {"card-grope": 48, "blast": 43, "cough": 42, "shock": 42, "shock-dazed": 42, "paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
+    "middle": {"band-strain": 72, "card-grope": 48, "blast": 43, "cough": 42, "shock": 42, "shock-dazed": 42, "paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
                "cart-push": 68, "cart-bounce": 68,
                "tray-sit": 108, "trolley-trip": 96,
                # (Her middle is column 48, as in her dazed clip; the dog reaches to 105: the cell's

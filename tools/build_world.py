@@ -627,6 +627,8 @@ def build_world():
     ents.append(dict(kind="roompicture", id="excursion", x=B.exact_x(110), y=B.floor_y(5), route="inside"))
     ents.append(dict(kind="roompicture", id="seasons", x=B.exact_x(168), y=B.floor_y(5), route="inside"))
     ents.append(dict(kind="roompicture", id="sevenseas", x=B.exact_x(202), y=B.floor_y(5), route="inside"))
+    # (And deck 11's aerobics studio's, the user, 2026-12-17, 11EJ; tools/build_aerobics.py.)
+    ents.append(dict(kind="roompicture", id="aerobics", x=B.exact_x(65), y=B.floor_y(11), route="inside"))
     # The Spinnaker Lounge's room (src/world/spinnaker.js; the user, 2026-12-15): its left edge, its floor.
     ents.append(dict(kind="spinnaker", id="spinnaker", x=B.exact_x(44), y=B.floor_y(12), route="inside"))
     # Region 7's (src/world/outside.js).

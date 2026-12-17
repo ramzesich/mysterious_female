@@ -819,8 +819,8 @@ PEOPLE = {
     "amb_masseur": dict(at=(11, 45.45), who="masseur", face=1, idle="mf-knead", layer="behind"),
     "amb_massage_guest": dict(at=(11, 45.45), who="massage_guest", face=1, layer="back"),
     # (The salon's stylist and his client: `WRONG_COLOUR` since 2026-12-15.)
-    "amb_stepper_a": dict(at=(11, 67.7), who="stepper_a", face=1, idle="board", layer="back"),
-    "amb_stepper_b": dict(at=(11, 69.3), who="stepper_b", face=1, idle="board", layer="back"),
+    # (The step class: its man pulls the elastic band since 2026-12-17, `haz_band_11`; she 38 px further forward, the user.)
+    "amb_stepper_a": dict(at=(11, 3692 / 48 - 10), who="stepper_a", face=1, idle="board", layer="back"),
     # (Deck 10's officer is an obstacle now, 10AT: `haz_capofficer_10`; the user, 2026-12-13.)
     # (Deck 9's officer on her round, 54 to 70 m, is a line of her own since part 11's deck 9, item 7: `haz_officer_9`.)
     # (Splash Academy's counsellor taken out with its toddlers, 2026-11-27, the user.)
@@ -1781,6 +1781,8 @@ QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queu
           # Bliss's old couple at the twist, between its speakers (the user, 2026-12-15, where the fog machine was): too tall to hop
           # standing, hopped when low; run or jumped into, 10f; src/world/twist.js.
           "haz_twist_6": (6, 116.4, 116.6, 0, ["twist"], {"stand": True, "bounce": True, "dy": -1, "twist": True}),
+          # Deck 11's man with the elastic band across the aerobics studio, tied to its wall bars (the user, 2026-12-17: 11EF, A); src/world/band.js.
+          "haz_band_11": (11, 3846 / 48 - 10, 3846 / 48 - 10, 0, ["bandman"], {"browse": [[0, 0, 1, 0]], "band": True, "until": "flag:catch"}),
           # And the two cadets throwing paper planes from their doorways (SA), he in the cabin door nearest 44 m, she in the
           # one nearest 52 m (`planeDoors`, m); src/world/planes.js.
           # (`clear`: the robot's old lane, 30.5 to 50 m, kept free of the corridor's carts and pictures as it was, the look

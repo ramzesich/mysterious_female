@@ -9990,3 +9990,11 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - **What:** main (the Spinnaker, the Four Seasons, the Seven Seas, the Excursion Hall) into `fill-ship`, then `fill-ship` to main. The ship's atlas and the maps built again; compared with both sides entry by entry: every change of each, nothing else.
 - **Tests:** `boot lang region1 region9 mishaps loads throw golden highlight checkpoints rooms finale` and their cases (63 scenarios) and `sound` pass; `check_overlaps` its two old lines; the rest not run.
+
+## 2026-12-17: the aerobics studio and its elastic band (the Implementation session, `fill-ship`)
+
+- **What (finding 3 of the user's play of deck 11; 11EF, A, 11EJ):** four windows on the sea, honey-coloured wood and wall bars where the wall was bare; the step class's man pulls an elastic band across her way, low to hop, high to crawl under; it slings her back (48).
+- **His answers (the user's):** nothing at her dash, she is through it; a tangerine he eats, the band down meanwhile.
+- **Mine, told at the play:** her "Whoa!"; three sounds (`bandPull`, `bandStretch`, `twang`); gone with the catch, as the others in her way.
+- **Moved for it:** the mats 20 px and the woman 38 px forward (the user's "more to the left"), the small things onto a shelf, the man's board gone.
+- **Tests:** `region9.band` (new); `boot lang region9 mishaps highlight throw eaters golden checkpoints dash rooms keeps finale` and their cases (53 scenarios) and `sound` pass; `check_overlaps` its two old lines; the rest not run. `check_sound`: the three within bounds; it fails on the Spinnaker's four piano songs, in main since 2026-12-15: it renders about 8 s of a sound and they are longer ("never ends"): the checker's, left for the user's word.

@@ -6623,6 +6623,7 @@ def scenario_region9__spalamp(b):
                 "the lamp's door, the cooler and the open leaf clear of each other", at)
     ok &= check(walk_to(b, 11, 71.4, limit=10) == "" and mine() == "cp_spa", "past the lamp inside the spa: it is lit", mine())
     b.shot("region9-spalamp")
+    b.teleport(exact_x(66), D11)            # (past the man with the elastic band: `region9.band`)
     r = walk_to(b, 11, 51.7, limit=30)
     ok &= check(r == "" or r.startswith("hit: 17"), "on to the sauna's stove", r)
     ok &= check(wait_js(b, f"{S}.lastMishap?.id === '17'", 8), "the steam has her", b.eval(f"{S}.lastMishap"))
@@ -6633,6 +6634,113 @@ def scenario_region9__spalamp(b):
     b.eval(f"{S}.lastMishap = null")
     wait(12)
     return ok & check(not b.eval(f"!!{S}.lastMishap"), "standing there twelve seconds, nothing reaches her", b.eval(f"{S}.lastMishap"))
+
+
+def scenario_region9__band(b):
+    """Deck 11's aerobics studio made over and the man with the elastic band in it (the user, 2026-12-17: 11EF, 11EJ; src/world/band.js): the room as approved; his round,
+    low and high; low hopped, high crawled under, from either side; run into, held at the waist and slung back the way she came, onto her bottom (48), back at the lamp; her
+    dash through it, he taking no notice; a tangerine eaten, her way free meanwhile; nothing of it from outside; gone with the catch."""
+    S, D11 = "window.__ship", floor_y(11)
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_band_11')"
+    st = lambda: b.eval(f"{Q}.state()")
+    x = lambda: b.eval(f"{S}.player.x")
+    hit = lambda: b.eval(f"{S}.lastMishap?.id")
+
+    def until(f, limit=8):
+        t0 = now()
+        while now() - t0 < limit:
+            if f():
+                return True
+            b.advance(0.02)
+        return False
+
+    def stand(px):
+        wait_js(b, f"{S}.mode === 'play' && !{S}.respawning && !{S}.isSafe()", 15)
+        wait(0.4)                           # (stopped first: moved on the run she is back where she ran)
+        b.eval(f"{S}.lastMishap = null")
+        b.teleport(px, D11)
+        wait(1.1)                           # (the second's grace after she is hers again)
+
+    def caught(key, start, side):
+        stand(start)
+        b.key(key, True)
+        got = until(lambda: hit(), 5)
+        b.key(key, False)
+        good = check(got and hit() == "48", f"run into it from {side}: 48", hit())
+        good &= check(until(lambda: (st()["gag"] or {}).get("slung"), 3), "held at the waist, then slung back")
+        far = x()
+        good &= check(until(lambda: (st()["gag"] or {}).get("sat"), 2), "onto her bottom")
+        back = x()
+        good &= check((far > 3846 > back) if key == "right" else (far < 3787 and back > 3862), "over the way she came, clear of him", (far, back))
+        until(lambda: st()["gag"] is None and b.eval(f"{S}.mode === 'play' && !{S}.respawning"), 8)
+        return good & check(abs(x() - 3946) < 10, "back at the studio's lamp", x())
+
+    b.open("?reset&play&at=aerobics11&cards=all&tangerines=infinite", start=None)
+    wait(0.8)
+    b.eval(f"{S}.reachCheckpoint('cp_spa')")
+    has = b.eval(f"""(() => {{ const o = {{}}; for (const q of {S}.worldLayer.list) {{ const f = String(q.frame?.name); if (q.y === {D11} && q.x > 3600 && q.x < 4030 && /^(yoga-rack|gym-shelf|water-dispenser|gym-bottle|dumbbells)/.test(f)) o[f] = q.x; }} return o; }})()""")
+    ok = check(has == {"yoga-rack-lt": 3657, "gym-shelf-lt": 3889, "water-dispenser-lt": 3975}, "the mats, the shelf and the cooler where approved, nothing on the floor", has)
+    ok &= check(b.eval(f"{S}.textures.exists('aerobics-room') && {S}.worldLayer.list.some(q => q.texture?.key === 'aerobics-room' && q.x === 3600)"), "the room's picture behind them")
+    stand(3740)
+    ok &= check(until(lambda: st()["low"]) and until(lambda: st()["high"]) and until(lambda: st()["low"]), "low, high, low again")
+    # Hopped while it is low, both ways.
+    for key, start, off, end in (("right", 3690, 3764, 3900), ("left", 3930, 3864, 3700)):
+        stand(start)
+        until(lambda: st()["high"]); until(lambda: st()["low"])
+        b.key(key, True)
+        until(lambda: (x() - off) * (1 if key == "right" else -1) >= 0, 3)
+        b.key("space", True)
+        until(lambda: (x() - end) * (1 if key == "right" else -1) >= 0 or hit(), 3)
+        b.key("space", False); b.key(key, False)
+        ok &= check(not hit(), f"hopped low, going {key}", (x(), hit()))
+        wait(0.5)
+    # Under it on hands and knees while it is high, both ways.
+    for key, start, end in (("right", 3758, 3866), ("left", 3872, 3762)):
+        stand(start)
+        until(lambda: st()["low"]); until(lambda: st()["high"])
+        b.key("down", True)
+        wait(0.1)
+        b.key(key, True)
+        until(lambda: (x() - end) * (1 if key == "right" else -1) >= 0 or hit(), 4)
+        b.key(key, False); b.key("down", False)
+        ok &= check(not hit(), f"crawled under, going {key}", (x(), hit()))
+        wait(0.5)
+    ok &= caught("right", 3700, "forward")
+    ok &= caught("left", 3925, "aft")
+    b.shot("region9-band")
+    # Her dash, through it, his round going on.
+    stand(3690)
+    b.key("right", True)
+    until(lambda: x() > 3750, 3)
+    b.tap("d", 0.05)
+    until(lambda: x() > 3880 or hit(), 3)
+    b.key("right", False)
+    ok &= check(not hit() and not st()["gag"], "her dash is through it", (x(), hit()))
+    # A tangerine: he eats it, the band down, she walks past.
+    stand(3734)
+    b.tap("right", 0.03)
+    b.tap("f", 0.05)
+    ok &= check(until(lambda: st()["eating"], 3), "a tangerine thrown to him: he eats it")
+    b.key("right", True)
+    until(lambda: x() > 3880 or hit(), 4)
+    b.key("right", False)
+    ok &= check(not hit() and st()["eating"], "her way free while he eats", (x(), hit()))
+    ok &= check(until(lambda: not st()["eating"], 12), "then on with his round")
+    stand(3930)
+    b.tap("o")
+    wait(1.5)
+    seen = b.eval(f"(q => [q.people[0].sprite.alpha, q.far.alpha, q.near.alpha])({Q})")
+    ok &= check(seen == [0, 0, 0], "nothing of him or his band on the hull from outside", seen)
+    b.tap("o")
+    wait(1.5)
+    b.eval(f"{S}.progress.setFlag('catch')")
+    wait(0.5)
+    b.eval(f"{S}.lastMishap = null")
+    b.teleport(3700, D11)
+    b.key("right", True)
+    until(lambda: x() > 3880 or hit(), 4)
+    b.key("right", False)
+    return ok & check(st()["gone"] and not hit(), "after the catch he is gone, the way free", (st()["gone"], hit()))
 
 
 def scenario_region9__cap(b):

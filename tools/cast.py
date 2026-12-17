@@ -468,6 +468,9 @@ CAST = {
     # assets/source/people/vrgirl-raw/README.md; at 0.68 as the other kids, in her own colours. Her frames are set from one clock by
     # src/world/vrgirl.js.
     "vrgirl": ("", {"bite": 6}, {"own_colours": True}),
+    # Deck 11's man with the elastic band (the user, 2026-12-17: 11EF, A: the step class's man, `stepper_b`, his poses edits of him, his clips PixMiniMax from
+    # them; assets/source/aerobics/README.md, people.py). In his own colours; his frames are set from one clock by src/world/band.js.
+    "bandman": ("", {"bite": 6}, {"own_colours": True}),
     # Deck 8's steward polishing the corridor's handrail on his knees (the user, 2026-12-10: KL, LL): the cabin steward's own
     # picture with a new face, his kneel and holding pose edits of it, his clips PixMiniMax from them
     # (assets/source/people/polisher-raw/README.md, setup.py). In his own colours (on the palette his hair went olive). His frames are set from one clock by
