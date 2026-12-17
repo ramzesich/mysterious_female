@@ -564,7 +564,7 @@ The scene-level kinds of correction are in `docs/sequence-remake-plan.md`, the c
   `this.make.graphics({ add: false })` in world space (it hid her sprite whole).
 - `flipX` crops wrong, and a cropped mirrored sprite draws unmirrored: a scale of -1 crops true but moves a physics body
   (`balconyPic`); hide a lowest row by drawing under an edge, not by a crop.
-- `cam.startFollow()` clears the follow offset: set `setFollowOffset(0, HALF)` again. Blur (`addBlur`) darkens the
+- Blur (`addBlur`) darkens the
   edges: the camera 48 px bigger; size a camera before centring it. Scroll-factor-0 layouts run after the camera moves.
 - **The camera is given to her by `s.followHer()` only** (the user, 2026-12-17: one level over every floor, `CAMERA.level`); a scene pans back to `y - CAMERA.level` first. Phaser's `startFollow`
   without its offset and `setDeadzone` both put the camera straight on her: a jump of the picture.
