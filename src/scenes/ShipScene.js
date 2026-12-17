@@ -1,5 +1,4 @@
 import { VIEW, PLAYER, CRY, LUNGE, POCKET, MISHAPS, MISHAP_SCENES, GAGS, HAND_OVER, TALLY, THROW, IDLE, BUMBOT, BUMBOT_ORDER, LIFT, SIDEWALK, SWIM, BED_JOY, PROMENADE, CUT_SHADOW, DECK_SHIFT, LOCKED_PARTS, LONG_FALL_MARGIN, SHOWER, VERBS, HOLDING, SHRUG, PROBE, FUNNEL_SMOKE, DECK_VEIL, CHESS, WASHIE } from '../config.js';
-import { wire } from '../wire.js';
 import { Controls } from '../controls.js';
 import { scenario } from '../world/mishaps.js';
 import { sfx } from '../sfx.js';
@@ -359,13 +358,15 @@ export class ShipScene extends Phaser.Scene {
         this.shellSlopes = JSON.parse(props.shellSlopes || '[]').map(s => {
             const g = this.add.graphics().setDepth(DEPTH.exterior);
             g.fillStyle(0xe8eaec, 1).fillPoints([{ x: s.x1, y: s.yTop }, { x: s.x0, y: s.yFloor }, { x: s.x1, y: s.yFloor }], true);
-            for (const [x, y, w, h, c] of s.marks || []) g.fillStyle(colour(c), 1).fillRect(x, y, w, h);
+            this.slopeMarks = (this.slopeMarks || []).concat({ deck: s.deck, end: s.end, gfx: this.marksPicture(s.marks, DEPTH.exterior + 0.001) });
             return { deck: s.deck, end: s.end, gfx: g, x0: Math.min(s.x0, s.x1), x1: Math.max(s.x0, s.x1), yTop: s.yTop, yFloor: s.yFloor };
         });
         // Under each slope, the floor's own row of the side copied over it, `PLAYER.sink` tall: where the
         // slope hides her (the stern terraces), her lowest row, drawn into the floor's row, is hidden too;
         // the picture is the same pixels, so nothing else changes. It fades and stands as its slope does.
-        for (const q of this.shellSlopes.slice()) {
+        const slopes = this.shellSlopes.slice();
+        this.shellSlopes.push(...this.slopeMarks.filter(m => m.gfx));
+        for (const q of slopes) {
             const foot = this.plateCopy(q.x0, q.yFloor, q.x1 - q.x0, PLAYER.sink, DEPTH.exterior);
             this.shellSlopes.push({ deck: q.deck, end: q.end, gfx: foot, foot: true });
         }
@@ -752,9 +753,7 @@ export class ShipScene extends Phaser.Scene {
                     // across it there as marks.
                     const plating = this.add.graphics().setDepth(DEPTH.solid - 0.05);
                     plating.fillStyle(0xe8eaec, 1).fillPoints([...stem, ...back], true);
-                    for (const [x, y, w, h, c] of JSON.parse(this.mapProps.stemMarks || '[]')) {
-                        plating.fillStyle(Phaser.Display.Color.HexStringToColor(c).color, 1).fillRect(x, y, w, h);
-                    }
+                    const marks = [this.marksPicture(JSON.parse(this.mapProps.stemMarks || '[]'), DEPTH.solid - 0.049)];
                     // The stern's counter (the user, 2026-11-14): under deck 3 the transom curves
                     // forward down to the waterline. Its smooth edge, aft of the hull's last tiles
                     // in each row, is drawn the same way, the plating's marks across it.
@@ -765,11 +764,9 @@ export class ShipScene extends Phaser.Scene {
                     if (edge.length) {
                         const inner = edge.map(q => ({ x: q.x - 40, y: q.y })).reverse();
                         plating.fillStyle(0xe8eaec, 1).fillPoints([...edge, ...inner], true);
-                        for (const [x, y, w, h, c] of JSON.parse(this.mapProps.sternMarks || '[]')) {
-                            plating.fillStyle(Phaser.Display.Color.HexStringToColor(c).color, 1).fillRect(x, y, w, h);
-                        }
+                        marks.push(this.marksPicture(JSON.parse(this.mapProps.sternMarks || '[]'), DEPTH.solid - 0.049));
                     }
-                    this.worldLayer.add(plating);
+                    this.worldLayer.add([plating, ...marks.filter(Boolean)]);
                     // Over the shell, under its windows and balconies.
                     for (const piece of String(prop(o, 'pieces', '')).split(',').filter(Boolean)) {
                         const [frame, x, y, owner] = piece.split(':');
@@ -946,6 +943,24 @@ export class ShipScene extends Phaser.Scene {
         this.progress.build(endWalls);
     }
 
+    // The painted pixels of a part of the side the game draws itself (the slopes, the stem, the stern's counter), as one
+    // picture: thousands of them since the hull is weathered (tools/shell_paint.py, 2026-12-17).
+    marksPicture(marks, depth) {
+        if (!marks?.length) return null;
+        const x0 = Math.min(...marks.map(m => m[0])), y0 = Math.min(...marks.map(m => m[1]));
+        const x1 = Math.max(...marks.map(m => m[0] + m[2])), y1 = Math.max(...marks.map(m => m[1] + m[3]));
+        const key = `marks:${x0}:${y0}`;
+        if (!this.textures.exists(key)) {
+            const tex = this.textures.createCanvas(key, x1 - x0, y1 - y0), ctx = tex.getContext();
+            for (const [x, y, w, h, c] of marks) {
+                ctx.fillStyle = c;
+                ctx.fillRect(x - x0, y - y0, w, h);
+            }
+            tex.refresh();
+        }
+        return this.add.image(x0, y0, key).setOrigin(0).setDepth(depth);
+    }
+
     // A piece of the ship's side drawn again (over her at a deck's end, over a wall she passes
     // behind): the side's own painted tiles there (step 11, tools/shell_paint.py), so its seams and
     // marks run on across it; plain plating where the side has no tile.
@@ -1023,77 +1038,46 @@ export class ShipScene extends Phaser.Scene {
         // there); only while she is out on it (inside, the deck below may be open there).
         pr.edge = this.plateCopy(pr.x0, floor, pr.x1 - pr.x0, 2, DEPTH.exterior + 0.135).setVisible(false);
         const enclosed = list('enclosed').map(pair => pair.split(':').map(Number));
-        // Each boat: its x, its picture, its two hooks' x in it and each one's eye's top below its top.
-        const boats = list('boats').map(s => {
-            const [x, key, h1, h2, e1, e2] = s.split(':');
-            return { x: Number(x), key, hooks: [Number(h1), Number(h2)], eyes: [Number(e1), Number(e2)] };
-        });
-        const columns = list('columns').map(Number);
-        const add = (deck, depth) => {
-            const g = this.add.graphics().setDepth(depth);
-            this.worldLayer.add(g);
-            this.shellSlopes.push({ deck, gfx: g });
-            return g;
+        // (What stands in it is the user's overhaul of 2026-12-17, tools/build_promenade.py: strips the length of the
+        // promenade, `L` where each lies, and a few pieces.)
+        const L = this.cache.json.get('promenade-layout');
+        const boats = list('boats').map(s => s.split(':'));
+        const keep = (item, deck, depth) => {
+            this.worldLayer.add(item.setDepth(depth));
+            this.shellSlopes.push({ deck, gfx: item });
+            return item;
         };
+        const add = (deck, depth) => keep(this.add.graphics(), deck, depth);
+        const strip = (name, deck, depth) => keep(this.add.image(L.x, L[name], `prom-${name}`).setOrigin(0), deck, depth);
         const behind = add(6, DEPTH.exterior + 0.08);
-        const front = add(6, DEPTH.player + 0.3);
-        const high = add([6, 7], DEPTH.exterior + 0.06);
-        // The walkway's railing: over her and what stands on the walkway, under the boats hanging outside it
-        // (the user, 2026-11-21: "behind the boats, but cover the player and the box with the book").
-        const walkRail = this.walkRail = add([6, 7], WALK_RAIL_DEPTH);
-        const columnsGfx = add([6, 7], DEPTH.player + 0.32);
+        // The walkway's edge, its brackets and its railing: over her and what stands on the walkway, under the boats
+        // hanging outside it (the user, 2026-11-21: "behind the boats, but cover the player and the box with the book").
+        this.walkRail = strip('walk', [6, 7], WALK_RAIL_DEPTH);
 
         // The deck underfoot, beige, and under the enclosed ends the wall in their shade.
         behind.fillStyle(0xab947a, 1).fillRect(pr.x0, floor - 3, pr.x1 - pr.x0, 3);
         for (const [a, b] of enclosed) behind.fillStyle(0xd5d9dc, 1).fillRect(a, floor - 128, b - a, 125);
+        for (const [x, y] of L.openings) keep(this.add.image(x, y, 'prom-opening').setOrigin(0), 6, DEPTH.exterior + 0.081);
         // The doors back in, on the wall.
-        for (const x of pr.doors) {
-            const door = this.add.image(x, floor, 'shipart', 'door-deck').setOrigin(0.5, 1).setDepth(DEPTH.exterior + 0.09);
-            this.worldLayer.add(door);
-            this.shellSlopes.push({ deck: 6, gfx: door });
-        }
+        for (const x of pr.doors) keep(this.add.image(x, floor, 'shipart', 'door-deck').setOrigin(0.5, 1), 6, DEPTH.exterior + 0.09);
 
-        // The enclosed ends: a white wall in front of her with large glassless openings.
-        const OPEN_W = 80, PIER = 24, SILL = 30, LINTEL = 100;
+        // The promenade's railing, its handrail of mahogany, and the enclosed ends: the hull's plating in front of her
+        // with large glassless openings. They are closed at their far ends (back in only through the doors): a wall she
+        // runs into at the end pier's inner edge, so she stops in the first opening, partly behind it.
+        strip('front', 6, DEPTH.player + 0.3);
+        const OPEN_W = 80, PIER = 24;
         for (const [a, b] of enclosed) {
-            front.fillStyle(0xe8eaec, 1).fillRect(a, floor - 128, b - a, 128 - LINTEL).fillRect(a, floor - SILL, b - a, SILL + PLAYER.sink);
-            this.plateSeams(front, a, floor - 128, b - a, 128 - LINTEL);
             const n = Math.floor((b - a - PIER) / (OPEN_W + PIER));
             const pier = (b - a - n * OPEN_W) / (n + 1);
-            // The promenade's ends are closed (back in only through the doors): a wall she runs into
-            // at the end pier's inner edge, so she stops in the first opening, partly behind it.
             if (a === pr.x0) this.addRouteWall(a + pier + PROMENADE.endStop, -1, floor, 'promenade');
             if (b === pr.x1) this.addRouteWall(b - pier - PROMENADE.endStop, 1, floor, 'promenade');
-            for (let i = 0; i <= n; i++) {
-                front.fillStyle(0xe8eaec, 1).fillRect(a + i * (OPEN_W + pier), floor - LINTEL, pier, LINTEL - SILL);
-                this.plateSeams(front, a + i * (OPEN_W + pier), floor - LINTEL, pier, LINTEL - SILL);
-            }
-            for (let i = 0; i < n; i++) {
-                const x = a + pier + i * (OPEN_W + pier);
-                front.fillStyle(0xc7dcd0, 1).fillRect(x, floor - LINTEL, OPEN_W, 2).fillRect(x, floor - SILL, OPEN_W, 2);
-            }
         }
-
-        // The open middle: a white railing with a wooden handrail, a life ring every few bays.
-        const ra = enclosed[0][1], rb = enclosed[enclosed.length - 1][0];
-        front.fillStyle(0xffffff, 1);
-        for (const y of [floor - 9, floor - 19]) front.fillRect(ra, y, rb - ra, 2);
-        for (let x = ra; x <= rb; x += 48) front.fillRect(x - 1, floor - 30, 3, 30 + PLAYER.sink);
-        front.fillStyle(0xab947a, 1).fillRect(ra, floor - 31, rb - ra, 3);
-        front.fillStyle(0x7f708a, 1).fillRect(ra, floor - 28, rb - ra, 1);
-        // Life rings hung from the handrail between two posts, about every 12 m along the open
-        // railing, clear of the doors; never on the enclosed ends' wall (the user, 2026-11-07).
-        for (let rx = ra + 24 + 4 * 48; rx < rb - 48; rx += 12 * 48) {
-            let x = rx;
-            while (pr.doors.some(d => Math.abs(x - d) < 60)) x += 48;
-            if (x > rb - 48) break;
-            const ring = this.add.image(x, floor - 28, 'shipart', 'life-ring').setOrigin(0.5, 0).setDepth(DEPTH.player + 0.31);
-            this.worldLayer.add(ring);
-            this.shellSlopes.push({ deck: 6, gfx: ring });
-        }
+        // Life rings hung from the handrail between two posts, about every 12 m along the open railing, clear of the doors
+        // and the davits' feet; never on the enclosed ends' wall (the user, 2026-11-07).
+        for (const x of L.rings) keep(this.add.image(x, floor - 28, 'shipart', 'life-ring').setOrigin(0.5, 0), 6, DEPTH.player + 0.31);
 
         // The opening is a shaded recess, two decks tall, its ends rounded (the user's side photo,
-        // 2026-11-07): its back wall in shade, round portholes on it and a glazed bay.
+        // 2026-11-07): its back wall in shade.
         const recess = add([6, 7], DEPTH.exterior + 0.055);
         recess.fillStyle(0xc9ced3, 1).fillRoundedRect(pr.x0, hang, pr.x1 - pr.x0, floor - hang, 22);
         // Its plating as the side's (step 11), in the recess's shade: the same seams, panel joints
@@ -1111,53 +1095,18 @@ export class ShipScene extends Phaser.Scene {
         recess.fillStyle(0xc3c9ce, 1).fillRect(pr.x0 + 6, hang + 11, pr.x1 - pr.x0 - 12, 5);
         recess.fillStyle(0xbdc3c9, 1).fillRect(pr.x0 + 2, top7 + 1, pr.x1 - pr.x0 - 4, 2);
         recess.fillStyle(0xc3c9ce, 1).fillRect(pr.x0 + 2, top7 + 3, pr.x1 - pr.x0 - 4, 2);
-        for (const x of list('portholes').map(Number)) {
-            recess.fillStyle(0x9babb2, 1).fillCircle(x, floor - 72, 12);
-            recess.fillStyle(0x323353, 1).fillCircle(x, floor - 72, 10);
-            recess.fillStyle(0x8fd3ff, 1).fillRect(x - 6, floor - 78, 3, 1);
+        // On it and before it, behind her: the windows, the davits standing on the deck, the boats' wire ropes, the rest.
+        strip('back', [6, 7], DEPTH.exterior + 0.0555);
+        // The columns from the deck up to deck 8's overhang. One within an enclosed end stands behind its wall, seen
+        // through its openings and over it (the user, 2026-11-07).
+        for (const x of list('columns').map(Number)) {
+            const walled = enclosed.some(([a, b]) => x > a && x < b);
+            keep(this.add.image(x - 9, hang, 'prom-column').setOrigin(0), [6, 7], DEPTH.player + (walled ? 0.29 : 0.32));
         }
-        for (const [a, b] of list('glazed').map(s => s.split(':').map(Number))) {
-            recess.fillStyle(0x9babb2, 1).fillRect(a, hang + 16, b - a, floor - hang - 20);
-            for (let x = a + 3; x < b - 3; x += 32) {
-                const w = Math.min(28, b - 3 - x);
-                recess.fillStyle(0x484a77, 1).fillRect(x, hang + 19, w, top7 - hang - 30);
-                recess.fillStyle(0x484a77, 1).fillRect(x, top7 + 6, w, floor - top7 - 10);
-                recess.fillStyle(0x8fd3ff, 0.5).fillRect(x + 3, hang + 22, 2, top7 - hang - 40);
-            }
-        }
-        // White columns from the deck up to deck 8's overhang; between them, behind the boats, the
-        // white walkway at deck 7's floor (the user's side photo, 2026-11-07). Each boat hangs high,
-        // under the overhang, from a short davit arm over each of its hooks, on its cables. All
-        // washed out a little, background like the boats (the user, 2026-11-06).
-        walkRail.fillStyle(0xf4f4f4, 1).fillRect(pr.x0, top7 - 6, pr.x1 - pr.x0, 6);
-        walkRail.fillStyle(0xc7dcd0, 1).fillRect(pr.x0, top7, pr.x1 - pr.x0, 1);
-        walkRail.fillStyle(0xf4f4f4, 1).fillRect(pr.x0, top7 - 30, pr.x1 - pr.x0, 2);
-        for (let x = pr.x0 + 24; x < pr.x1; x += 48) walkRail.fillRect(x, top7 - 30, 2, 24);
-        // A column within an enclosed end stands behind its wall, seen through its openings and over
-        // it (the user, 2026-11-07).
-        const behindWall = add([6, 7], DEPTH.player + 0.29);
-        for (const x of columns) {
-            const g = enclosed.some(([a, b]) => x > a && x < b) ? behindWall : columnsGfx;
-            g.fillStyle(0xf7f8f8, 1).fillRect(x - 5, hang, 10, floor - hang + PLAYER.sink);
-            g.fillStyle(0xd3e1da, 1).fillRect(x + 2, hang, 3, floor - hang);
-            g.fillStyle(0xe8eaec, 1).fillRect(x - 7, floor - 4, 14, 4);
-        }
-        const drop = 8;                              // the boats' tops under the overhang, their keels clear of the enclosed ends' walls
-        for (const { x, key, hooks, eyes } of boats) {
-            hooks.forEach((h, i) => {
-                const hook = x + h;
-                high.fillStyle(0xf7f8f8, 1).fillRect(hook - 14, hang, 28, 6);
-                high.fillStyle(0xd3e1da, 1).fillRect(hook - 14, hang + 5, 28, 1);
-                // (Steel wire rope, as on the drill's winch: src/wire.js.)
-                wire(high, hook, hang + 6, hang + drop + eyes[i] + 1);
-            });
-            // (In front of her on the walkway, as they hang outside its railing: the user, 2026-11-21, "She has to
-            // move behind the boats, obscured by them". The drill's boat is so already: src/world/outside.js.)
-            const boat = this.add.image(x, hang + drop, key).setOrigin(0).setDepth(BOAT_DEPTH);
-            (this.boatPics ??= []).push(boat);
-            this.worldLayer.add(boat);
-            this.shellSlopes.push({ deck: [6, 7], gfx: boat });
-        }
+        // The boats, high under the overhang, clear of the enclosed ends' walls. (In front of her on the walkway, as they
+        // hang outside its railing: the user, 2026-11-21, "She has to move behind the boats, obscured by them". The
+        // drill's boat is so already: src/world/outside.js.)
+        for (const [x, key] of boats) (this.boatPics ??= []).push(keep(this.add.image(Number(x), hang + 8, key).setOrigin(0), [6, 7], BOAT_DEPTH));
     }
 
     // An invisible wall at one end of the promenade or of cabin 8206, there only while she is on that

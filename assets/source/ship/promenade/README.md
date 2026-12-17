@@ -1,7 +1,7 @@
 # The promenade's and the boat walkway's fittings (the user, 2026-12-17)
 
 Each drawn flat by rule in its place (`rough-*.png`), redrawn by PixelLab (`edit_image_pro_flash`, seed 11), cut out by the
-rough's own outline (`*-cut.png`). Approved by the user over the whole length; not in the game yet.
+rough's own outline (`*-cut.png`). Approved by the user over the whole length, then in play.
 
 | Picture | PixelLab job | Generations | What |
 |---|---|---|---|
@@ -13,5 +13,4 @@ rough's own outline (`*-cut.png`). Approved by the user over the whole length; n
 
 `windows-joined.png` is the whole bay, its right-hand panes built from the finished ones with no reflection in them.
 Washed 12% toward the wall in the game. The rails, columns, walkway, brackets, pipe and station signs are drawn by rule.
-The layout (what stands where, what moved aside) and its check against everything there: `layout.py`; the drawing by rule
-and the laying out of the previews: `preview-draw.py`, `preview-place.py`.
+Laid out, checked and built by `tools/build_promenade.py`; the places are `PROMENADE`'s in `tools/ship_layout.py`.

@@ -1335,6 +1335,22 @@ def scenario_promenade(b):
     ok &= check(route() == "promenade" and s["x"] >= x_of(PROMENADE["span"][0]) and s["y"] == floor_y(6),
                 "its fore end is closed", (route(), s))
     b.shot("promenade-fore")
+    # Nothing that stands or hangs out here is on a davit, a porthole, a sign, a ladder (tools/build_promenade.py's boxes;
+    # the user, 2026-12-17, of a lamp half on a davit's leg: "They have to make sense"). People pass before them; the
+    # card's reader is its ladder's own, the drill's sign and the rope's card stood by their posts before.
+    boxes = json.loads((ROOT / "assets/ship/promenade/promenade.json").read_text(encoding="utf-8"))["boxes"]
+    things = json.loads(b.eval("""(() => { const s = window.__ship, E = s.DEPTH.exterior, P = s.DEPTH.player, o = [];
+        for (const c of s.worldLayer.list) { if (c.type !== 'Image' || c.depth < E + 0.085 || c.depth > P + 0.35) continue;
+            const r = c.getBounds(), k = c.texture.key, f = String(c.frame.name);
+            if (r.right < 5280 || r.x > 11580 || r.bottom < 1010 || r.y > 1290 || r.width > 160) continue;
+            if (k !== 'things' && !k.startsWith('sign:') || /hatch|shop-rack|^book/.test(f)) continue;
+            if (f.startsWith('gull') && !c.visible) continue;
+            o.push([k === 'things' ? f : k, r.x, r.y, r.right, r.bottom]); }
+        return JSON.stringify(o); })()"""))
+    fine = {("sign:bulletin:BOAT DRILL", "column"), ("sign:rope:MAINTENANCE", "davit-plinth")}
+    bad = [(t, q) for t in things for q in boxes if t[1] < q[3] + 2 and q[1] - 2 < t[3] and t[2] < q[4] and q[2] < t[4]
+           and (t[0], q[0]) not in fine and not (q[0] == "davit-foot" and t[0].startswith("gull"))]
+    ok &= check(len(things) > 15 and not bad, "every lamp, sign, gull and fitting clear of the davits, portholes and ladders", (len(things), bad))
     return ok
 
 

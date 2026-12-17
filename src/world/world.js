@@ -598,7 +598,10 @@ export class World {
         // card is used at its reader (the user's D6, 2026-12-02); and past the drill, one let down from above (`latch`:
         // part 11's P1).
         this.ladders = this.data.ladders.map(L => {
-            const g = s.add.graphics().setDepth(D.exterior + 0.09);
+            // (Its two pictures, tools/build_promenade.py: the part that slides, behind the fixed one.)
+            const g = s.add.container(0, 0).setDepth(D.exterior + 0.09);
+            g.low = s.add.image(L.x - 16, 0, 'prom-ladder-low').setOrigin(0, 1);
+            g.add([g.low, s.add.image(L.x - 16, L.y0 - 190, 'prom-ladder').setOrigin(0)]);
             this.add([g]);
             s.shellSlopes.push({ deck: [6, 7], gfx: g });
             const down = !L.latch || this.progress.flagSet(L.latch) ? 1 : 0;
@@ -710,24 +713,9 @@ export class World {
 
     // A ladder between routes, `down` from 0 (its lower part folded up behind the upper, its foot `LADDER.fold` px up)
     // to 1 (to the floor). The two parts' rails lie on each other and so do their rungs (every 8 px from the foot), so
-    // folded it reads as one short ladder with a bar at its foot; the folded part's inner edges show a little.
+    // folded it reads as one short ladder with a bar at its foot.
     drawLadder(g, L, down) {
-        const rails = (a, b) => g.fillStyle(0xe8eaec, 1).fillRect(L.x - 7, a, 2, b - a).fillRect(L.x + 5, a, 2, b - a);
-        const rungs = (a, b) => { for (let y = b - 6; y > a; y -= 8) g.fillStyle(0xc7dcd0, 1).fillRect(L.x - 6, y, 12, 2); };
-        g.clear();
-        if (!L.latch) {
-            rails(L.y1 - 6, L.y0);
-            rungs(L.y1, L.y0);
-            return;
-        }
-        const fold = LADDER.fold, foot = Math.round(L.y0 - fold * (1 - down)), lower = fold + 4;
-        // (The upper part to `fold` px over the floor, its rungs those of the whole ladder; the lower part from its foot.)
-        rails(L.y1 - 6, L.y0 - fold);
-        for (let y = L.y0 - 6; y > L.y1; y -= 8) if (y < L.y0 - fold) g.fillStyle(0xc7dcd0, 1).fillRect(L.x - 6, y, 12, 2);
-        rails(foot - lower, foot);
-        rungs(foot - lower, foot);
-        if (down < 1) g.fillStyle(0xb9c4c8, 1).fillRect(L.x - 5, foot - lower + 10, 1, lower - 12).fillRect(L.x + 4, foot - lower + 10, 1, lower - 12);
-        g.fillStyle(0xe8eaec, 1).fillRect(L.x - 7, foot - 2, 14, 2);
+        g.low.y = Math.round(L.y0 - LADDER.fold * (1 - down));
     }
 
     // A ladder let down: its lower part slides to the floor (`LADDER.slideMs`), from the moment she starts down it.

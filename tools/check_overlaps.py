@@ -65,7 +65,9 @@ SKIP_KEYS = {"people", "her", "her-towel", "her-cat", "bumbot", "tangerine", "do
              "tiles",         # (the ship's side drawn again over her on the balconies, 2026-11-21: plating, not a thing)
              # (The walkway's boats, outside the ship's side, drawn in front of her since 2026-11-21 and so out of the
              # outside route's depths: they fade with their decks, never seen with the furniture inside.)
-             "lifeboat", "lifeboat-round", "tender", "rescue-boat",
+             "lifeboat-1", "lifeboat-3", "lifeboat-round", "lifeboat-7", "lifeboat-9", "tender", "rescue-boat",
+             # (The promenade's strips the length of it, tools/build_promenade.py: checked by the `promenade` playtest.)
+             "prom-back", "prom-walk", "prom-front", "prom-column", "prom-opening", "prom-ladder", "prom-ladder-low",
              # (The jackpot machine's reels and lights, parts of its own picture drawn again over it (tools/build_jackpot.py,
              # 2026-12-06): read as small wall pictures over the pair; the pair itself, `jackpot-pair`, is counted.)
              "jackpot-reels", "jackpot-lights",

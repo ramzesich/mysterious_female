@@ -10060,3 +10060,16 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   panel bare, the gym's glass door opening over it now. The sea painting main had moved out of that door's way was the old hall's, gone with it.
 - **Tests:** `boot lang deck3 halls deckshift stairs lift trunk atrium balcony ladder region1 region6 region8 region9 mishaps highlight throw eaters golden checkpoints dash rooms keeps finale loads deliveries pause` and their cases (100 scenarios, 4 min 45 s) and `sound` pass;
   `check_overlaps` its two old lines; `check_sits` all within bounds; the rest not run.
+
+## 2026-12-17: the promenade, the boat walkway, the boats and the hull (the Refinement session)
+
+- **What (the user: "What bothers me the most are the ladders, railings, the boat walkway as a whole, the boats, the background windows"):** all of it made again after the user's photos. A rough of the whole stretch in the running game first, approved, then the pieces
+  generated on it one after another: the lifeboat, the tender and the rescue boat, then the davits, life rafts, windows, ovals and ladder. The rails, columns, walkway and signs by rule. The boats keep their outlines, rings and hatch, so her climb and the drill fit as they did.
+- **Placement (the user circled a lamp half on a davit's leg: "They have to make sense"):** everything there measured against everything new. Moved: two lamps (173.5 and 206.5 m), three ovals (156.4, 168.3, 200.9 m), three life rings' places, the gull of 200 m. The davits have no legs
+  over the walled ends (one would stand before the door at 111 m). The `promenade` playtest checks it in the game from now on.
+- **The hull (the user: "a little bit of a texture to the hull with its glassless windows"):** of three ideas "3", welds and weather; in the game its lines along the seams made storeys of the side ("somewhat like a building"), with the plates' joints "bricks". So flat, F3 of three: no
+  seams, no joints (there since step 11), only soft patches; the openings keep their steel edges, sills and a little rust. The patches come round every 48 m (the tileset 10,000 tiles; without that 55,000).
+- **The drill (the user's):** the winch's man, his wheel and his cable washed 20% as the officer is; its lamp too while it is off, in full colour the whole time it warns.
+- **Cost:** 90 generations.
+- **Tests:** `boot promenade region2 region7` and their cases pass; her climb into the boat, the ladder let down, the drill and the climb up the aft column filmed and looked at; the rest not run. Approved in play. On `refine`, not merged.
+- **Seen, not touched:** a burst of blue sparks for a moment on the wall by the "Walkers" sign (119.6 m), in the game before this too; its cause not found.

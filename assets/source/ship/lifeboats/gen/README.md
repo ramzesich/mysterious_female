@@ -2,7 +2,7 @@
 
 Each boat's old outline shaded by rule (`rough-*.png`, on a flat blue ground), redrawn in place by PixelLab
 (`edit_image_pro_flash`, seed 11, 9 generations each), then joined and cleaned by rule (`*-joined.png`, unwashed, no number).
-All approved by the user in the chat; not in the game yet.
+All approved by the user, in the chat and in play; built by `tools/build_promenade.py`.
 
 | Picture | PixelLab job | What |
 |---|---|---|
@@ -15,3 +15,4 @@ All approved by the user in the chat; not in the game yet.
 
 The tender's hull is the lifeboat's (`tender-hull.png`). Washed 12% toward the ship's white in the game; the lifeboats
 numbered 1, 3, 5, 7, 9 from the bow; the canopy's hue turned 9 degrees back to the approved red (`lifeboat-joined.png` has it).
+`hatch-*-old.png`: the roof hatch's pieces as they were cut from the old boat; the builder turns them to the new reds.

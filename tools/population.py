@@ -1150,7 +1150,7 @@ OWL_GULL = dict(at=("prom", 140.6), up=90, item="keep_owl", flag="owl_dropped")
 # Gulls perched on a rail (`gull_prom`): id: (where, m, px up to the rail's top). (The first moved from the deckhand's
 # water, 150.5 m, to 135.0 m, between the life ring and crew door 138: the user's D7, 2026-12-02, "Place the sitting gull,
 # that's currently at the puddle, here, where I stand".)
-GULLS = {"gull_prom_1": ("prom", 135.0, 31), "gull_prom_2": ("prom", 175, 31), "gull_prom_3": ("prom", 200, 31)}
+GULLS = {"gull_prom_1": ("prom", 135.0, 31), "gull_prom_2": ("prom", 175, 31), "gull_prom_3": ("prom", 202.31, 31)}     # (the third from 200 m: white on a white davit, 2026-12-17)
 # The pictures (population §2.4; counted on the win screen by the list `PICTURES` in src/config.js; their ids `pic_`, the
 # user, 2026-12-06: `slot_` "is a very misleading prefix"): id: (where, m or x, px up).
 # (The lifeboat's: where the forward oar's blade was, its top just under the oar's shaft: the user, 2026-11-21; 2 px lower,
@@ -2227,10 +2227,11 @@ PEOPLE.update({
 })
 # The promenade's wall lights (the user, 2026-11-20: "a few along the promenade, with our gull sitting on
 # top of one of them"): round and oval in turn, their middles 80 px up, clear of the doors, the portholes,
-# the window wall, the columns and the plating's butts (149.6, not 149: on a butt, the user).
+# the window wall, the columns and the plating's butts (149.6, not 149: on a butt, the user). (173.5 and 206.5 moved
+# forward off the davits' legs, the user, 2026-12-17: "They have to make sense".)
 PROPS.update({f"prop_lamp_prom_{i + 1}": ("prom", m, "thing:lamp-round" if k == "r" else "thing:lamp-oval", 69 if k == "r" else 72, {})
-              for i, (m, k) in enumerate([(118, "o"), (134.5, "o"), (140.6, "r"), (149.6, "o"), (165, "r"), (173.5, "o"),
-                                          (181.5, "r"), (190, "o"), (198.5, "r"), (206.5, "o")])})
+              for i, (m, k) in enumerate([(118, "o"), (134.5, "o"), (140.6, "r"), (149.6, "o"), (165, "r"), (173.135, "o"),
+                                          (181.5, "r"), (190, "o"), (198.5, "r"), (204.54, "o")])})
 PROPS.update({
     # The kids' club's fort, taken down for the night.
     # (Since 2026-11-27 the pillow castle taken down where it stood, its middle: try 1 of three with try 2's tube openings

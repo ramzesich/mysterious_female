@@ -10,9 +10,9 @@ user's side photo of the ship (2026-11-07), at their real size next to her (48 p
 Resurrect 64 colours only, a one-colour outline like the other pieces on board. Bow to the left.
 Each is drawn in a 300 x 100 design and scaled to its size, so the shapes keep their proportions.
 
-Writes assets/source/ship/lifeboats/<name>.png and the game's copies, assets/ship/<name>.png
-(lifeboat.png, tender.png, rescue-boat.png), washed out a little toward the ship's white plating:
-they are background, like every muted prop (the user, 2026-11-06). Run from the repo root:
+**Since 2026-12-17 the game's boats are generated ones on these outlines** (`tools/build_promenade.py`,
+`assets/source/ship/lifeboats/gen/`): this writes only the flat drawings they were made from,
+assets/source/ship/lifeboats/<name>.png, and keeps the boats' sizes and hooks (SIZES, HOOKS). Run from the repo root:
     python tools/draw_lifeboat.py [--preview out.png]
 """
 
@@ -204,13 +204,8 @@ if __name__ == "__main__":
     # the open hatch's own pixels, its opening covered in the canopy's reds, no dark lines, no handle).)
     boats = {"lifeboat": lifeboat(PORTHOLES), "tender": tender(), "rescue-boat": rescue_boat(),
              "lifeboat-round": lifeboat(PORTHOLES)}
-    closed = Image.open(ROOT / "assets" / "source" / "ship" / "lifeboat-hatch-closed.png").convert("RGBA")
     for name, im in boats.items():
         im.save(SOURCE / f"{name}.png")
-        game = washed(im)
-        if name == "lifeboat":
-            game.alpha_composite(closed, CLOSED_AT)
-        game.save(GAME / f"{name}.png")
         print(f"{name}: {im.size}")
     if "--preview" in sys.argv:
         out = sys.argv[sys.argv.index("--preview") + 1]

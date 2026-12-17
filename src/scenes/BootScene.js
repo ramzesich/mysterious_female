@@ -55,8 +55,11 @@ export class BootScene extends Phaser.Scene {
         // partitions: `assets/source/ship/dnd-hanger/`.)
         this.load.image('door-cabin-dnd', 'assets/ship/door-cabin-dnd.png');
         this.load.image('dnd-hanger', 'assets/ship/dnd-hanger.png');
-        this.load.image('lifeboat', 'assets/ship/lifeboat.png');
-        this.load.image('lifeboat-round', 'assets/ship/lifeboat-round.png');   // (the one she goes into, round windows)
+        for (const n of [1, 3, 7, 9]) this.load.image(`lifeboat-${n}`, `assets/ship/lifeboat-${n}.png`);
+        this.load.image('lifeboat-round', 'assets/ship/lifeboat-round.png');   // (number 5, the one she goes into)
+        // (The promenade and the boat walkway, strips the length of them and their pieces: tools/build_promenade.py, 2026-12-17.)
+        for (const k of ['back', 'walk', 'front', 'column', 'opening', 'ladder', 'ladder-low']) this.load.image(`prom-${k}`, `assets/ship/promenade/${k}.png`);
+        this.load.json('promenade-layout', 'assets/ship/promenade/promenade.json');
         this.load.image('tender', 'assets/ship/tender.png');
         // (The atrium's double staircase and its two glass lifts, tools/build_atrium.py, in their own colours.)
         for (const k of ['stairs-back', 'stairs-front', 'pier', 'tubes', 'car', 'car-front', 'leaf']) this.load.image(`atrium-${k}`, `assets/ship/atrium/${k}.png`);

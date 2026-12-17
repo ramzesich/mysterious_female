@@ -26,6 +26,7 @@ const POSTS = { x: [50, 201], top: 12 };
 const BOAT_FLOOR = { y: 41, x0: 12, x1: 240 };
 // The warning light: px from the winch's crewman's middle, its lens's middle under its top, how long it is on and off.
 const LAMP = { dx: 4, lens: 18, blinkMs: 200 };
+const WINCH_WASH = 0.2;             // the drill's winch, its man and its cable: the walkway's figures' wash
 const UNIT = 125;                   // a balcony, px
 const TOWELS = [0xf68181, 0x8fd3ff, 0xfbb954, 0xb9e04c, 0xffffff];
 const nearby = (s, d) => Math.abs(s.player.x - d.x) < 900 && Math.abs(s.player.y - d.y) < 320;
@@ -532,6 +533,8 @@ export class DrillBoat {
         this.winch = dm && s.add.sprite(def.winch, def.y + 1, 'drill', dm.winch[0]).setOrigin(dm.winchX / dm.cell, (dm.winchFloor + 1) / dm.cell)
             .setDepth(D.exterior + 0.135);
         this.winchFrames = dm?.winch ?? [];
+        // (He, his wheel and his cable washed as the officer who watches the drill is, the user, 2026-12-17: `restPicture`.)
+        for (const o of [this.winch, this.lamp]) if (o) o.hlLevel = { x: def.winch, y: def.y, route: OUT, washOwn: WINCH_WASH };
         // Its wire rope from the drum up to the ceiling (the user, 2026-11-21), through a plate there like the davits'.
         let rope = null;
         if (dm) {
@@ -539,7 +542,7 @@ export class DrillBoat {
             const rx = def.winch + dm.ropeX - dm.winchX;
             rope.fillStyle(0xf7f8f8, 1).fillRect(rx - 6, def.top + 16, 13, 4);
             rope.fillStyle(0xd3e1da, 1).fillRect(rx - 6, def.top + 19, 13, 1);
-            wire(rope, rx, def.top + 20, def.y + 1 - dm.cell + dm.ropeY + 1);
+            wire(rope, rx, def.top + 20, def.y + 1 - dm.cell + dm.ropeY + 1, WINCH_WASH);
         }
         const items = [arms, this.lamp, this.glow, this.falls, this.boat, this.shade, this.winch, rope].filter(Boolean);
         world.add(items);
@@ -623,6 +626,8 @@ export class DrillBoat {
         const lit = (a.tell || a.coming) && Math.floor(time / LAMP.blinkMs) % 2 === 0;
         this.lamp.setFrame(lit ? 'warning-light' : 'warning-light-off');
         this.glow.setVisible(lit);
+        // (Off and quiet it is washed with the winch's man; in its full colours the whole time it warns, the user, 2026-12-17.)
+        s.highlight?.restPicture(this.lamp, a.tell || a.coming ? 0 : 1, this.lamp.x, d.y);
         this.shade.setScale(0.5 + 0.5 * ease, 1).setAlpha(0.15 + 0.3 * ease);
         const g = this.falls.clear();
         for (const hx of this.hooks) wire(g, hx, d.top + 22, y + POSTS.top);
@@ -644,6 +649,7 @@ export class DrillBoat {
             if (moving) this.turn = (this.turn ?? 0) + (a.coming ? 1 : -1) * dt / 0.11;
             const n = this.winchFrames.length, i = ((Math.floor(this.turn ?? 0) % n) + n) % n;
             this.winch.setFrame(this.winchFrames[i]);
+            s.highlight?.restPicture(this.winch, 1, this.def.winch, d.y);
         }
         const half = this.w / 2 - 14 + PLAYER.bodyWidth / 2;
         // On its way up or down, its ends are a wall to her in a jump (the user, 2026-11-21: jumping into either end

@@ -5,18 +5,18 @@ then cut into the map's 16 px tiles, so the game draws it as it drew the flat pl
 layers, each tile fading with its deck's cut-away, nothing new to draw each frame.
 
 What is painted, after the user's side photo (reference/photos/side-full.jpg):
-- the plating in strakes: faint seams along the side every metre and a half, clear of every row
-  of windows, and the plates' butts across them, staggered strake by strake like brickwork; a
-  plate here and there a shade lighter or darker than the rest;
+- **the plating is flat** (the user, 2026-12-17, of the seams along it and the plates' joints: "They make the ship look
+  somewhat like a building", "Looks like bricks"): no seams, no joints, only broad, very soft patches a shade lighter
+  or darker over all of it, the sun livery too (`weather()`, a factor on each pixel's own colour);
 - shade under what stands out over the side: the forecastle's deck edge at the bow, the roofs;
 - weathering: faint streaks under some of the portholes and under the scuppers along the
   promenade's foot, under the overboard outlets low on the hull, and a dull band where the sea
   washes the side over the dark boot topping;
+- rust, faint, under the sills of the promenade's walled ends (`sill_rust()`);
 - what a hull carries: the scuppers and outlets themselves, two shell doors as outlines in the
   plating, the draught marks at the stem and the stern, the bow thrusters' marks, the load line.
 
-Nothing is painted over the livery (the user's placement): seams run under it and are hidden by
-it, and every mark keeps clear of its paint.
+Nothing but the patches is painted over the livery (the user's placement): every mark keeps clear of its paint.
 
 `paint()` gives the picture as palette indexes (0: the plating as it was) and what is plating;
 `cut()` turns it into tiles; `marks()` gives the painted pixels of a part the game draws itself
@@ -50,15 +50,75 @@ PALETTE = [
     "#e0e3e6",   # a butt between two plates: fainter than a seam along the side
     "#e3e3df",   # the faintest of a streak, where it thins out
 ]
+PLAIN = list(PALETTE)         # (`paint()` ends with the weathered colours in `PALETTE`)
 
-STRAKE = 72          # px between seams along the side
-SEAM_OVER_FLOOR = 36     # a seam this far over each deck's floor (and STRAKE further up): clear of the windows
-PLATE = 384          # px between butts on the hull, give or take: plates of eight metres
-LAP = PLATE // 2     # each strake's butts stand this far from the next strake's
-HOUSE = 3            # the superstructure's panels are this many times longer, and all one white
+# The shaded wall behind the promenade, which the game draws, keeps faint seams (`seams()`):
+STRAKE = 72              # px between them
+SEAM_OVER_FLOOR = 36     # one this far over each deck's floor
 
 
 STERN = 250                   # in `paint()`'s `extra`: the sliver along the stern's counter
+
+
+WEATHER = (2304, 1152)   # px the weather repeats after, along the side and up it (48 m: nobody sees so faint a thing come
+                         # round again, and its tiles are a fifth as many)
+_weather = []
+
+
+def noise(X, Y, sx, sy, seed):
+    """Smooth noise over the world's px, 0 to 1, coming round after `WEATHER`."""
+    nx, ny = round(WEATHER[0] / sx), round(WEATHER[1] / sy)
+    grid = np.random.default_rng(seed).random((ny, nx), np.float32)
+    fx, fy = X * (nx / WEATHER[0]), Y * (ny / WEATHER[1])
+    i, j = np.floor(fx).astype(np.int64), np.floor(fy).astype(np.int64)
+    u, v = (fx - i).astype(np.float32), (fy - j).astype(np.float32)
+    u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v)
+    g = lambda a, b: grid[b % ny, a % nx]
+    return (g(i, j) * (1 - u) + g(i + 1, j) * u) * (1 - v) + (g(i, j + 1) * (1 - u) + g(i + 1, j + 1) * u) * v
+
+
+def weather(x0, y0, w, h):
+    """The weather over a box of the world's px: the factor each pixel's colour is taken by, broad patches a shade
+    lighter or darker."""
+    if not _weather:
+        Y, X = np.mgrid[0:WEATHER[1], 0:WEATHER[0]]
+        _weather.append((1 + np.round((noise(X, Y, 48, 36, 4) - 0.5) * 4) / 4 * 0.012).astype(np.float32))
+    ys, xs = np.arange(y0, y0 + h) % WEATHER[1], np.arange(x0, x0 + w) % WEATHER[0]
+    return _weather[0][np.ix_(ys, xs)]
+
+
+def weathered(rgb, x0, y0):
+    """A picture's colours (h x w x 3) with the weather of where it stands in the world."""
+    return np.clip(np.round(rgb * weather(x0, y0, rgb.shape[1], rgb.shape[0])[..., None]), 0, 255)
+
+
+SILL = dict(up=30, drop=6, rust="#c99b6c", runs=((-4, 34), (3, 18), (82, 40), (71, 14)))
+
+
+def openings(B):
+    """The openings of the promenade's walled ends: (x, its top's y), each 80 x 70 px."""
+    floor, out = B.floor_y(B.PROMENADE["deck"]), []
+    for p, q in B.PROMENADE["enclosed"]:
+        a, b = B.x_of(p), B.x_of(q)
+        n = (b - a - 24) // 104
+        pier = (b - a - n * 80) / (n + 1)
+        out += [(round(a + pier + i * (80 + pier)), floor - 100) for i in range(n)]
+    return out
+
+
+def sill_rust(B, rgb, x0, y0):
+    """Rust down from the sills of those openings, into a picture standing at (x0, y0)."""
+    rust = np.array([int(SILL["rust"][i:i + 2], 16) for i in (1, 3, 5)], float)
+    h, w = rgb.shape[:2]
+    for ox, top in openings(B):
+        for dx, length in SILL["runs"]:
+            for k in range(length):
+                for i in range(2 if k < length / 2 else 1):
+                    x, y = ox + dx + i - x0, top + 70 + SILL["drop"] + k - y0
+                    if 0 <= x < w and 0 <= y < h:
+                        f = (1 - k / length) * 0.45 * 0.3
+                        rgb[y, x] = rgb[y, x] * (1 - f) + rust * f
+    return rgb
 
 
 def rgba(i):
@@ -72,9 +132,9 @@ def rnd(*key):
 
 
 def seams(B):
-    """The seams' lattice for the game, which draws a few white walls itself: the first seam's y,
+    """The seams' lattice for the game's shaded wall behind the promenade: the first seam's y,
     the pitch, the seam's colour and the lit edge's under it."""
-    return {"first": (B.floor_y(3) - SEAM_OVER_FLOOR) % STRAKE, "pitch": STRAKE, "seam": PALETTE[SEAM], "lit": PALETTE[LIGHT]}
+    return {"first": (B.floor_y(3) - SEAM_OVER_FLOOR) % STRAKE, "pitch": STRAKE, "seam": PLAIN[SEAM], "lit": PLAIN[LIGHT]}
 
 
 def paint(B, ext, solid, details, slopes):
@@ -108,7 +168,7 @@ def paint(B, ext, solid, details, slopes):
     extra[plating] = 0
     region = plating | (extra > 0)
 
-    # What stands on the side (a window, a balcony): seams' butts and marks keep clear of it.
+    # What stands on the side (a window, a balcony): marks keep clear of it.
     busy = np.zeros((H, W), bool)
     holes = []                                   # the round portholes: (x, y, r)
     for shapes in details.values():
@@ -134,44 +194,6 @@ def paint(B, ext, solid, details, slopes):
         if a < 0 or b < 0 or c > W or d > H:
             return False
         return bool(region[b:d, a:c].all()) and not busy[b:d, a:c].any() and not painted[b:d, a:c].any()
-
-    # --- The strakes: seams along the side, the plates' butts across them, a plate's own shade ---
-    seams = [y for y in range((B.floor_y(3) - SEAM_OVER_FLOOR) % STRAKE, water, STRAKE)]
-    tone = np.zeros((H, W), np.uint8)
-    butts = []
-    for j, (y0, y1) in enumerate(zip([-1] + seams, seams + [water])):
-        xs = []
-        n = 0
-        hull = y1 > B.floor_y(7)                 # the hull: up to the forecastle and the promenade
-        pitch = PLATE if hull else PLATE * HOUSE
-        while True:
-            x = x_bow - pitch + n * pitch + (pitch // 2 if j % 2 else 0) + TILE * (rnd("butt", j, n) % 7 - 3)
-            n += 1
-            if x >= W:
-                break
-            if x < 8:
-                continue
-            for _ in range(10):
-                # Not through a window, nor grazing one's side.
-                col_busy = busy[y0 + 1:y1, x]
-                grazing = (busy[y0 + 1:y1, x - 5:x + 6] != col_busy[:, None]).any()
-                if not grazing:
-                    break
-                x += 8
-            else:
-                continue
-            xs.append(x)
-        for n, (a, b) in enumerate(zip([0] + xs, xs + [W])):
-            r = rnd("tone", j, n) % 100
-            if hull and r < 26:
-                tone[y0 + 1:y1, a:b] = UP if r < 13 else DOWN
-        butts += [(x, y0 + 1, y1) for x in xs]
-    img[:] = tone
-    for x, y0, y1 in butts:
-        img[y0:y1, x] = BUTT
-    for y in seams:
-        img[y, :] = SEAM
-        img[y + 1, :] = np.where(tone[y + 1, :] == DOWN, BASE, LIGHT)      # the lower plate's lit edge
 
     # --- Shade under what stands out over the side --------------------------------------------
     # The forecastle's deck edge over the bow's flare; the roof's edge over deck 12's walls.
@@ -310,8 +332,23 @@ def paint(B, ext, solid, details, slopes):
         for k, w in enumerate((8, 6, 8, 6)):
             img[water - 30 + k * 6, lx + 16:lx + 16 + w] = MARK
 
-    img[~region] = 0
-    return img, tiles, extra
+    # --- The weather over all of it: each pixel's colour with its factor, the painter's few
+    # colours become the weathered ones (`PALETTE`, its first still the plating as it was). -------------
+    plain = np.array([[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in PALETTE], np.uint8)
+    rows, cols = np.nonzero(region.any(axis=1))[0], np.nonzero(region.any(axis=0))[0]
+    y0, y1, x0, x1 = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
+    rgb = sill_rust(B, weathered(plain[img[y0:y1, x0:x1]].astype(np.float32), x0, y0), x0, y0)
+    rgb = np.round(rgb).astype(np.int64)
+    code = (rgb[..., 0] << 16) | (rgb[..., 1] << 8) | rgb[..., 2]
+    base = int(PALETTE[BASE][1:], 16)
+    code[~region[y0:y1, x0:x1]] = base
+    shades = np.unique(code)
+    shades = np.concatenate([[base], shades[shades != base]])
+    order = np.argsort(shades)
+    out = np.zeros((H, W), np.uint16)
+    out[y0:y1, x0:x1] = order[np.searchsorted(shades[order], code)]
+    PALETTE[:] = [f"#{int(c):06x}" for c in shades]
+    return out, tiles, extra
 
 
 def livery(B, H, W):

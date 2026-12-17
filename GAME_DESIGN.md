@@ -554,27 +554,30 @@ marks); all round windows (deck 5's and the lower hull's, in line) are 24 px acr
   promenade the rooms are hidden and nothing on the deck is cut away (`route`, "inside" or
   "promenade"); the rooms' stairs, elevators, trunks and ladders are out of reach. **The promenade
   is two decks tall**: white columns between bays, **the lifeboats hanging high up** (deck 7's
-  level), a beige deck strip, a white railing with a wooden handrail and life rings in front of
-  her. Its fore and aft parts are enclosed by a wall with **large glassless window openings**,
-  drawn in front of her, so she is partly concealed there (a sill hiding her legs). Its ends are
+  level), a beige deck strip, a white railing with a mahogany handrail and life rings in front of
+  her. Its fore and aft parts are enclosed by a wall with **large glassless window openings**, rounded, steel-edged, each
+  with its sill, drawn in front of her, so she is partly concealed there (a sill hiding her legs). **Overhauled
+  2026-12-17 after the user's photos** (`tools/build_promenade.py`): the walkway a steel edge on brackets with the crew's
+  white railing; white davits standing on the deck under the big boats' hooks; tall windows two decks high, oval portholes,
+  assembly stations' signs, life rafts' racks on the walkway, hose boxes; ladders of steel with yellow grips. Its ends are
   closed: back in only through the doors. Its span, enclosed ends and doors: `PROMENADE` in
   `tools/ship_layout.py`. Only a few windows on the promenade's wall, none on deck 7 where the
   boats hang; deck 5's windows there are round. `?at=promenade` starts on it, `?at=library` inside.
 - **Lifeboats:** as the real ones (the user's photos), a **red-orange canopy roof over a white
-  hull**, hanging from white davits; drawn in code (`tools/draw_lifeboat.py`), every red lifeboat in
-  one design (round windows, the boarding hatch's outline), about five times her height. They hang
-  over the promenade's open middle at deck 7's level from davit arms on the white columns, and fade
-  when she is inside deck 6 or 7.
+  hull**, hanging from white davits; generated on their old outlines (2026-12-17, `tools/build_promenade.py`), every red
+  lifeboat in one design (round windows, the boarding hatch's outline), numbered 1, 3, 5, 7, 9 from the bow (5 the one she
+  climbs into), about five times her height; the two white tenders and the two orange rescue boats likewise. They hang at
+  deck 7's level from the davits (the rescue boats from the deck over them), and fade when she is inside deck 6 or 7.
 - **The sun livery** is the real one: generated with PixelLab from the user's side photo, centred
   about 40 m from the bow on deck 6, its ribbons running aft to about 142 m (`tools/build_livery.py`).
   **The user's own touches to it go into `assets/source/livery/livery-by-hand.png`**, a hand-edited
   copy of `livery.png` that the map builder uses in its place while it is there.
-- **The side is plated, not one flat white:** seams along it every metre and a half, between the
-  floors and the windows; the plates' butts staggered across them, a plate here and there a shade
-  off the rest; shade under the forecastle and the roofs; faint streaks under some portholes, under
-  the scuppers along the promenade's foot and the outlets low on the hull; a dull band over the boot
-  topping; two shell doors on deck 3, the draught marks, the bow thrusters' marks, the load line.
-  Painted by rules (`tools/shell_paint.py`) and cut into the map's tiles; nothing over the livery.
+- **The side is flat** (the user, 2026-12-17, of its seams and plates' joints: "They make the ship look somewhat like a
+  building", "Looks like bricks"; they had been there since step 11): no seams, no joints, only broad patches a shade
+  lighter or darker, hardly seen, over the livery too; shade under the forecastle and the roofs; faint streaks under some
+  portholes, under the scuppers along the promenade's foot and the outlets low on the hull, faint rust under the sills of
+  the promenade's walled ends; a dull band over the boot topping; two shell doors on deck 3, the draught marks, the bow
+  thrusters' marks, the load line. Painted by rules (`tools/shell_paint.py`) and cut into the map's tiles.
 
 ### 5.4 Scale
 
