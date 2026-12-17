@@ -10212,3 +10212,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   third, his head back, down for a second every eight (`upstairs` in `tools/cast.py`; PixMiniMax from his standing clip, 2 generations, its second half, where he turned to us, left out; the pole cut to the step: `assets/source/people/rival-raw/look-up/cut.py`). No rope, no sign; nothing stirs him; she shrugs.
 - **After the user's play:** "He should not obscure her" (he was drawn over her as she came up out of the floor): behind her now, Bumbot's run behind him; "His wash is too strong", then "Make him his own colors": no wash. **"Fix those"**: the sofa and its men, the Viking and the carpenter behind her too.
 - `?at=search5` (with `&did=bb1` Bumbot's run). `amb_search_5` in place of `riv_rope`; his head-shake there is gone.
+
+## 2026-12-17: the day's work merged into main (the Refinement session)
+
+- **What:** the halls' stairs drawn evenly; the shrug at a closed flight for a press there; one level for the camera over every floor; the security officer on deck 5's stairs, and whoever stands on a flight behind her. `main` had nothing new since the last merge: `main` goes on to `refine`.
+- **Tests: the whole suite** (the user: "Commit, test, record everything"): 175 scenarios, all pass, in 10 min 27 s; `check_overlaps` its two old lines. After it only dates in comments and documents were corrected (the 18th written for the 17th), the maps built again the same.
+- **Next:** `docs/plan-the-rest.md` §7l, the second blocker, the cleaner on deck 5 midship; the user stopped for the day.
