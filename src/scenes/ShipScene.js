@@ -42,6 +42,8 @@ const approach = (value, target, step) =>
 
 const GAG_SHEETS = new Set(['gags', 'her-mishaps', 'towels', 'drill']);   // the sheets whose clips have a gag's sounds
 const HALF = PLAYER.height / 2;
+// How far up and down she goes before the camera follows, px in all (`keepLevel`).
+const CAM_DRIFT = 24;
 const LAMP_RISE = 81; // the checkpoint lamp sits just above the 74px door
 // Each cabin deck's framed pictures between its doors, in the order they hang (their art: `DECK_PICTURES` in
 // tools/build_ship_art.py). Deck 4 safety posters, 5 paintings of the ship, 6 old charts and port maps, 8 seascapes,
@@ -2971,7 +2973,7 @@ export class ShipScene extends Phaser.Scene {
         const cam = this.cameras.main;
         cam.setZoom(VIEW.zoom);
         cam.setBounds(0, -560, this.map.widthInPixels, this.map.heightInPixels + 560);   // above the map: the funnel's top
-        cam.setDeadzone(40, 24);
+        cam.setDeadzone(40, CAM_DRIFT);
         cam.ignore(this.uiLayer);
 
         // The sunset's light on the ship (§6.1.9): the whole picture multiplied by a warm colour,
@@ -3132,6 +3134,8 @@ export class ShipScene extends Phaser.Scene {
         // (after a scare she stood in front of the hull for a moment, the user, 2026-11-06).
         this.viewDeck = this.route === 'inside' ? Math.round(this.deckAt(point.y)) : null;
         this.deckShift = null;
+        this.camLevel = null;
+        this.camDrift(CAM_DRIFT);
         this.updateCutaway(0);
 
         if (!emerge) {
@@ -3235,6 +3239,7 @@ export class ShipScene extends Phaser.Scene {
         this.closeTrunkDoors();
         this.closeLiftDoors();
         this.updateCutaway(dt);
+        this.keepLevel();
         this.updateBulkhead();
         this.progress.update();
 
@@ -4158,7 +4163,7 @@ export class ShipScene extends Phaser.Scene {
     // passes with no door on it stays dark, the camera going on with her past it. `open`: how lit each deck is, 0 to 1; `cam`: the floor the camera is on, `at`
     // the deck it goes to.
     updateDeckShift(dt) {
-        const p = this.player, cam = this.cameras.main;
+        const p = this.player;
         const stairs = this.mode === 'stairs' && !this.flight.outside;
         const riding = this.mode === 'lift' && !!this.liftMove?.carriesHer, trunk = this.mode === 'trunk';
         let sh = this.deckShift;
@@ -4190,12 +4195,41 @@ export class ShipScene extends Phaser.Scene {
         sh.k = Math.min(1, sh.k + dt / DECK_SHIFT.s);
         if (stairs || trunk) {
             sh.cam = sh.from + ((lit === null ? p.y : this.deckFloors[at] * 16) - sh.from) * sh.k * sh.k * (3 - 2 * sh.k);
-            cam.followOffset.y = HALF + p.y - sh.cam;
         } else {
             sh.cam = p.y;
-            cam.followOffset.y = HALF;
             if (!riding && sh.open[lit] === 1) this.deckShift = null;
         }
+    }
+
+    // The camera's level over the floor, kept from deck to deck (the user, 2026-12-17: "the camera level gets off when we
+    // change decks"). In play it lets her go `CAM_DRIFT` px up and down before it follows, so that it came to rest 12 px low
+    // after every way up and 12 px high after every way down, till her next jump. On stairs, ladders, in lifts and trunks it
+    // follows her exactly, at the level it had over the floor she left, until it is at rest over the next.
+    keepLevel() {
+        const p = this.player, cam = this.cameras.main, mid = cam.scrollY + cam.height / 2;
+        const ours = cam._follow === p && this.viewOverride == null;
+        if (ours && (['stairs', 'ladder', 'trunk'].includes(this.mode) || (this.mode === 'lift' && this.liftMove?.carriesHer))) {
+            if (this.camLevel == null) {
+                // (Never the low one: a way up that is not one of these may have left it.)
+                this.camLevel = Phaser.Math.Clamp(this.takeoffY - mid, HALF, HALF + CAM_DRIFT / 2);
+                this.camDrift(0);
+            }
+        } else if (this.camLevel == null) return;
+        else if (!ours || (!this.deckShift && Math.abs(p.y - this.camLevel - mid) < 0.05)) {
+            this.camLevel = null;
+            this.camDrift(CAM_DRIFT);
+            if (ours) cam.followOffset.y = HALF;
+            return;
+        }
+        // (On stairs inside the camera is on a deck's floor, not on her: `updateDeckShift`.)
+        cam.followOffset.y = this.camLevel + p.y - (this.deckShift?.cam ?? p.y);
+    }
+
+    // (Its dead zone's height; not by `setDeadzone`, which puts the camera straight on her.)
+    camDrift(px) {
+        const cam = this.cameras.main;
+        cam.deadzone.height = px;
+        Phaser.Geom.Rectangle.CenterOn(cam.deadzone, cam.midPoint.x, cam.midPoint.y);
     }
 
     updateCutaway(dt) {
@@ -4233,10 +4267,7 @@ export class ShipScene extends Phaser.Scene {
         // her mode still that of the stairs or the trunk she was taken from.)
         if (target != null && this.viewOverride == null) {
             if (dt > 0) this.updateDeckShift(dt);
-        } else if (this.deckShift) {
-            this.deckShift = null;
-            if (this.viewOverride == null) this.cameras.main.followOffset.y = HALF;
-        }
+        } else this.deckShift = null;
         const shift = this.deckShift;
         if (target === null || target === undefined) {
             this.viewDeck = null;

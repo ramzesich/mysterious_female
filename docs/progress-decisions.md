@@ -10182,3 +10182,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   `climbHeld` in the ship scene, set as she steps off a flight or a ladder, gone when the key is let go.
 - **Checked:** all twenty-seven halls photographed early in the story; the climb, the stop and the second press with real keys. `boot stairs halls atrium region1 region4.stairfan region4.sofa region6.carpenter deckshift ladder trunk region2.aftladder` and region 1's cases pass, the rest not run; `halls` now checks that the steps
   are all one picture and that no rail stands over a floor; `stairs` the key held and pressed again. `check_overlaps` its two old lines (the sofa's sheet skipped: the empty px under the young man touched the floor line). Approved in play. On `refine`, not merged.
+
+## 2026-12-17: the camera level from deck to deck (the Refinement session)
+
+- **The user's:** "Since we changed the way the transitioning between decks works, I think the camera level gets off when we change decks."
+- **What it was:** the camera's dead zone, 24 px up and down (`CAM_DRIFT`): it came to rest 12 px low after every way up and 12 px high after every way down, up to 24 px from deck to deck, till her next jump. So before the deck change too; the camera then followed her all the way, now it makes one
+  move to the new deck, and a wrong stop shows.
+- **What it is:** `keepLevel` in the ship scene: on stairs, ladders, in lifts and trunks the camera follows her exactly (no dead zone), at the level it had over the floor she left, until it is at rest over the next; jumps and walking as before. Phaser's `setDeadzone` puts the camera straight on her: the zone's height is set
+  directly (`camDrift`).
+- **Checked:** the level measured up and down the stairs, one deck and two, in the core and glass lifts, on the funnel's ladder, in a trunk, after the outside view opened on the stairs: the same to a tenth of a px. `boot stairs deckshift lift atrium ladder trunk balcony bridge cabin deck3 region1 region2 region4 region5
+  region6 region8 region9 finale intro pause checkpoints` and their cases (95 scenarios) pass, the rest not run; `deckshift` checks the level now. Approved in play. On `refine`, not merged.

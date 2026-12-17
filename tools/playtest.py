@@ -3153,6 +3153,21 @@ def scenario_deckshift(b):
         ok &= check(all(len(v[4]) <= 1 for v in f) and f[0][4] == [19 - goal] and f[-1][4] == [goal] and not f[-1][5], "one deck lit at a time", [f[0][4], f[-1][4], f[-1][5]])
         ok &= check(f[-1][6] == rest[6], "and the camera over her as before", (f[-1][6], rest[6]))
         wait(0.4)
+    # (The camera's level over the floor, the same on every deck; the user, 2026-12-17: it came to rest 12 px low after every way
+    # up and 12 px high after every way down.)
+    level = lambda: (lambda v: round(v[2] - v[1], 1))(js(b, look))
+    b.teleport(foot, floor_y(9))
+    wait(0.6)
+    b.tap("space")
+    wait(1.3)
+    levels = [level()]
+    for way, goal in (("up", 10), ("down", 9)):
+        b.key(way, True)
+        film(lambda v: v[3] == "play" and abs(v[2] - floor_y(goal)) < 2, 4)
+        b.key(way, False)
+        wait(1.2)
+        levels.append(level())
+    ok &= check(max(levels) - min(levels) < 0.3, "the camera as high over each floor, up and down again", levels)
     # Let go as the light goes over, turned back; the outside view from the stairs.
     b.teleport(foot, floor_y(9))
     wait(0.6)
