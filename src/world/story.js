@@ -142,10 +142,6 @@ export class Story {
             const e = this.who('npc_engineer');
             if (e?.on) this.world.nudge(e);
         }
-        if (id === 'search') {
-            const rival = this.who('riv_rope');
-            if (rival?.on && rival.state !== 'acting') this.people.play(rival, 'shake');
-        }
     }
 
     // --- Region 1 -----------------------------------------------------------------------------
@@ -217,7 +213,7 @@ export class Story {
         const footSide = (her.x - f.bottom.x) * (f.top.x - f.bottom.x) < 0;
         if (footSide && s.bulkheads.some(b => Math.abs(b.floor - f.bottom.y) < 2 && (b.x - her.x) * (b.x - f.bottom.x) < 0)) return;
         P.setFlag('glimpse1');
-        const cat = s.add.sprite(f.bottom.x, f.bottom.y, 'bumbot').setOrigin(0.5, 1).setDepth(s.DEPTH.playerBehind);
+        const cat = s.add.sprite(f.bottom.x, f.bottom.y, 'bumbot').setOrigin(0.5, 1).setDepth(s.DEPTH.playerBehind - 0.04);       // (behind the officer)
         cat.play('bumbot-run').setFlipX(f.top.x < f.bottom.x);
         s.worldLayer.add(cat);
         sfx.at(f.bottom.x, f.bottom.y).scramble();

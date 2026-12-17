@@ -992,13 +992,16 @@ def scenario_stairs(b):
     wait(0.1)
     b.key("up", True)
     wait(0.4)
-    locked = blocked(b)
+    last = js(b, "window.__ship.lastBlocked")
     said = b.eval("window.__ship.alert.visible && window.__ship.alert.text")
-    shrug = b.eval("(() => { const s = window.__ship; return s.time.now - (s.shrugAt ?? -1e9) < 3000; })()")
     b.shot("stairs-locked")
     b.key("up", False)
-    ok &= check(bool(locked) and "SEARCH" in locked, "pressed again: the flight up is roped off", locked)
-    ok &= check(shrug and not said, "nothing over her: she turns to us and shrugs, the sign lit", (shrug, said))
+    # (No rope and no sign: the security officer on the steps, looking up them; the user, 2026-12-17.)
+    ok &= check(last and last["shrug"] and not last["text"] and not said and b.state()["y"] == D5, "pressed again: she shrugs, nothing over her", (last, said))
+    off = js(b, "(p => [p.on, p.sprite.x, p.sprite.y, p.dir, p.sprite.anims.currentAnim.key, p.sprite.depth])(window.__ship.world.people.byId.amb_search_5)")
+    x0, y0 = flight_feet("stairs-forward-5-6")[0]
+    ok &= check(off[:5] == [True, x0 - 22, y0 - 18, -1, "people-rival-upstairs"] and not js(b, "window.__ship.progress.blockDrawings.filter(d => d.id === 'search').length"),
+                "the security officer stands on its second step, looking up, no rope", off)
     b.hold("down", 3.0)
     s = b.state()
     ok &= check(s["mode"] == "play" and s["y"] == D4, "holding down carries her back to deck 4", s)
@@ -2657,7 +2660,7 @@ def scenario_golden(b):
                save_list(b, "regions"))
     # Region 1: the guest stairs up are roped off; the crew trunk wants the Deck card.
     s = climb(b, "stairs-forward-5-6", 0.6)
-    ok &= check(s["y"] == D5 and "SEARCH" in blocked(b), "the forward stairs 5-6 are roped off for the search", blocked(b))
+    ok &= check(s["y"] == D5 and person(b, "amb_search_5")["on"], "the forward stairs 5-6 are shut, the security officer on them", s)
     go(b, 4, 125)
     # (A lock's message is not shown again within 0.9 s, `lockedUntil`: the stairs' was just shown.)
     b.wait_for("window.__ship.time.now >= (window.__ship.lockedUntil || 0)", 2)
@@ -2925,7 +2928,7 @@ def scenario_region1(b):
     b.teleport(person(b, "haz_waiter")["x"] + 50, D5)
     b.hold("left", 0.9)
     ok &= check(carrying(b) == "lunch", "and she passes him with the tray")
-    # The glimpse at the forward stairs; the rival shakes his head at his rope. From aft not through the lobby's door:
+    # The glimpse at the forward stairs, past the rival on them. From aft not through the lobby's door:
     # once she is through it (the user's A, 2026-12-11).
     go(b, 5, 84)
     hold_until(b, "left", lambda s: s["x"] <= 4432, timeout=3)
@@ -2935,8 +2938,8 @@ def scenario_region1(b):
     hold_until(b, "left", lambda s: "glimpse1" in flags(b) or s["x"] < 4380, timeout=3)
     ok &= check("glimpse1" in flags(b), "a glimpse: his tail up the forward stairs, once she is through the door", flags(b))
     s = climb(b, "stairs-forward-5-6", 0.5)
-    ok &= check(s["y"] == D5 and person(b, "riv_rope")["state"] == "acting", "the security officer shakes his head at his rope",
-                person(b, "riv_rope"))
+    ok &= check(s["y"] == D5 and person(b, "amb_search_5")["state"] == "idle" and b.eval("window.__ship.lastBlocked?.text") == "",
+                "no way past the security officer on them, the tray in her hands: he does not stir", person(b, "amb_search_5"))
     # Down the stairs with the tray, and to the officer.
     (x0, y0), _ = flight_feet("stairs-forward-4-5")
     _, (x1, y1) = flight_feet("stairs-forward-4-5")

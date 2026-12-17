@@ -532,12 +532,11 @@ PEOPLE = {
     # (At the folding table, 22 px aft of the wall shelf: in front of it she hid its tangerine; plan-the-rest §7d.)
     "amb_folder": dict(at=("laundry", 280), who="folder", face=1, idle="idle"),
     # Region 1, deck 5.
-    # (His `idle2`: his breathing with his hand on his net's pole, the user, 2026-11-29: "The rival here should hold
-    # his net, now it just stands in front of him". His old `idle` was a redraw, thinner, the net by itself; the
-    # promenade's rival still plays it, until deck 6's step. **Named `idle2`, an idle clip's name, so that it is on the
-    # idles' slow clock** (`PEOPLE_IDLE`, a frame a second: as `hold` it played at eight, the user: "looks too fast").)
-    # (Deck 5's standing people 1 px down, level with her and the Restaurant Reservations trio, the user, 2026-12-03: "All of the standing NPC's (except for the kid with his toy car) move one pixel down. Both their walking and standing states".)
-    "riv_rope": dict(at=(5, 81.05), who="rival", face=-1, idle="idle2", until="region:2", dy=-1),
+    # The security officer on deck 5's forward stairs, his first appearance: he stands on the second step, his net's foot on the third, looking
+    # up them, and is what keeps her from going up: no rope and no sign, nothing she does reaches him (the user, 2026-12-17: "He just stands
+    # there, looking up (animation). We cannot use the stairs. That's it"). He stood past the lift, the rope and its SEARCH IN PROGRESS
+    # across the stairs' foot, and shook his head at her. In his own colours (`in_way`; at 12% "too strong", the user).
+    "amb_search_5": dict(at=(5, 78.5417), who="rival", face=-1, idle="upstairs", layer="flight", dy=18, in_way=True, until="region:2"),
     # (`npc_`, in full colours, since 2026-12-14: she has a letter for her, QUIRKS' `gs_letter`; an envelope in her cloud
     # until she has handed it over once, the user.)
     "npc_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind", dy=-1,

@@ -526,7 +526,8 @@ an elevator the doors shut, the deck goes dark, the decks passed stay dark and h
 glass ones light each deck they pass, since she is seen in them. In an escape trunk the light and the camera go over half
 way between two decks, where no door shows her; a deck it passes with no door on it stays dark, the camera going on with
 her. The two ladders between decks inside (the bridge's hatch, the funnel's) lead out into the open: the side closes once,
-at the top. The cut-away eases
+at the top. **The camera is at one height over every floor she stands on, however she came there** (the user, 2026-12-17;
+`CAMERA` in `src/config.js`): where a jump leaves it; in the air it lets her go a little before it follows. The cut-away eases
 when she lands on another deck. The ship's very front and back always show the wall: every
 indoor deck end stops short of the hull (2.7 m of structure, `STRUCTURE_COLS`), the cut's edge a
 little shaded. **The cut-out's edges are in shadow**: a soft dark gradient inside the opening
@@ -732,8 +733,8 @@ step: `docs/progression.md`.
 #### 6.1.1 The premise (never stated on screen)
 
 A stowaway cat has been spotted at sea. The ship's **security officer**, a clumsy man with a net and a
-pet carrier, has the ship in a soft lockdown for his search: "SEARCH IN PROGRESS" ropes across the
-guest stairs, while the crew go about by their own ways, each department's card opening its own.
+pet carrier, has the ship in a soft lockdown for his search: he stands on the guest stairs himself,
+looking up them, while the crew go about by their own ways, each department's card opening its own.
 Bumbusik is crew, doing her colleagues' rounds for them, and she wants the cat for herself.
 **Every way on into the ship is a crew way** (a card, a trunk, a pantry), **a cat way** (a door he
 leaves open, a hatch he trips) **or an outside way** (the balconies, the boats); **the guest stairs
@@ -755,7 +756,7 @@ region 6). At the very end he is in the cabin when she brings the cat home.
 | **Department cards** | A coloured reader on a crew way: a crew door, a crew trunk, a crew room | Deck (blue), Entertainment (red), Housekeeping (green), Officer's (gold). Each opens things on several decks (§6.1.5). The Officer's card opens every reader. **Public stairs and public doors are never card-locked** (the user, 2026-11-11: a fire door can't appear on a public staircase, and an escape route never locks): they are roped off by people or the ship's routine (below). A card door may open freely from one side (the officers' corridors from inside). **Fire-exit doors** with a push bar on one side only are the one-way doors (docs/plan-three-uses.md, step 4a: shut, seen edge on, the bar's end and a door closer on the free side, nothing on the other; open, the leaf with a plain steel push bar across it; it swings away from its free side, as it is pushed; once she has come through from its free side it stays propped open for good, so it never opens from its plain side) |
 | **New ways to move** | A pickup, each explained once the first time it is hers | Five, through the game: the lunge (region 1; the cry is hers from the start), the Gdańsk winter swimmers' badge (2: no swimming without it, 2026-12-03), crawling (4), grip socks (6), the parasol (8). Each makes old places new, and each tames a hazard (§6.1.7) |
 | **Bumbot changes the ship** | A scripted scene | The doors he leaves open, the pool he drains, the alarm he trips (§6.1.8) |
-| **People and the ship's routine** | A person, a crowd or a thing on a flight, with a rope and a sign | A cleaner mopping, a photographer, a carpet being relaid, a sofa stuck on the stairs, a carpenter and his loose wall panel, a crowd of fans, a wedding party. Each block lifts on an event: the next region opening, or an errand done. The flight then stays open: that is how the guest stairs become shortcuts (§6.1.4) |
+| **People and the ship's routine** | A person, a crowd or a thing on a flight; the older ones with a rope and a sign, the newer on the steps themselves with neither (the user, 2026-12-17: `docs/plan-the-rest.md` §7l) | A cleaner mopping, a photographer, a carpet being relaid, a sofa stuck on the stairs, a carpenter and his loose wall panel, a crowd of fans, a wedding party. Each block lifts on an event: the next region opening, or an errand done. The flight then stays open: that is how the guest stairs become shortcuts (§6.1.4) |
 
 **Carrying.** Two classes of thing. **Pocket items** (cards, books, the Medical Center's strip of tablets) have no rules. **Trays**
 (a lunch, a cone, a coffee, a cocktail, a cake box, the ice cream mix's canister, the stage manager's pills, the
@@ -844,7 +845,9 @@ superpower. A person, hazard or idea may be met again, never one right after the
 `docs/plan-the-rest.md` §7f). Every request is **a speech
 bubble with a pictogram** (a tray, a cup, a pill bottle, a cake, a canister), never words, so the goal
 is never stated and nothing needs translating. People stand or walk where they plausibly would;
-blocks on flights have a rope and a sign.
+blocks on flights have a rope and a sign until each is gone over (`docs/plan-the-rest.md` §7l): then who or what is on the
+steps says why, with neither. On a blocked way ↑ or ↓ still held from a climb only stops her at that deck; her shrug is for
+the key pressed there (the user, 2026-12-17).
 
 **Hazards.** Every hazard has **a tell** (a handle turning before a door
 swings, a wet-floor sign in the muted background), **a response** (jump, wait, crawl, go round) and
@@ -928,13 +931,12 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   on the bag and the wine, hops the car as it comes at her, waits out the wet floor and the flame, and the passengers
   turn their backs (`loads` walks it). He eats and hands her his **Deck card**: she is
   doing his rounds now. As the midships crew trunk's reader lights, a glimpse: Bumbot's tail going up
-  the forward stairs, right past the security officer at his rope, who doesn't notice.
+  the forward stairs, right behind the security officer on them, who doesn't notice.
 - **The book:** in the shore excursions' brochure stand (deck 5): the first one,
   found before she knows what it is for; the HUD shows it, and the library explains it.
-- **Blocks:** the forward core's 5-6 flight (the security officer's "SEARCH IN PROGRESS" rope, **with
-  him at it** (the user, 2026-11-13): net in hand, peering up the stairs, his first appearance, so the
-  sign means something; if she tries the flight he shakes his head. Once region 2 opens he has moved
-  on. The way on is the midships crew trunk, blue); the midship core's 5-6 flight (a
+- **Blocks:** the forward core's 5-6 flight (**the security officer on it**, his first appearance: on its
+  second step, net in hand, looking up; no rope, no sign, and nothing she does stirs him (the user, 2026-12-17; the rope
+  with its "SEARCH IN PROGRESS" and he past the lift until then). Once region 2 opens he has moved on. The way on is the midships crew trunk, blue); the midship core's 5-6 flight (a
   cleaner mopping, a cone); the aft core's 5-6 flight (a rope, "REHEARSAL IN PROGRESS"); the atrium's
   staircase 5-6 (the photographer's session on it since 2026-12-12, he on its forward arm and the wedding's bride on its aft one;
   the rope with its sign at the foot and at each arm's top;
@@ -1423,7 +1425,7 @@ No flight is card-locked (the user, 2026-11-11). Routine blocks lift on the even
 | Flight | Forward core (74-82 m) | Midship core (102-110 m) | Aft core (194-202 m) | Atrium staircase (82-102 m) |
 |---|---|---|---|---|
 | 4-5 | Open | Open | Open | (floor on 5) |
-| 5-6 | "SEARCH IN PROGRESS" rope, lifts at region 2 | The cleaner, lifts at region 3 | "REHEARSAL" rope, lifts at region 3 | The photographer, lifts at region 3 (the double staircase, its only flight since 2026-12-11) |
+| 5-6 | The security officer standing on it, gone at region 2 | The cleaner, lifts at region 3 | "REHEARSAL" rope, lifts at region 3 | The photographer, lifts at region 3 (the double staircase, its only flight since 2026-12-11) |
 | 6-7 | Open | Open | Open | (none: the two glass elevators, 6 to 10) |
 | 7-8 | The florist's buckets of flowers for the wedding, lift at region 5 | The Art Gallery's auction crates, lift at region 4 | The theatre's scenery flats, lift at region 4 | (none) |
 | 8-9 | Open (lobby doors gold) | Open | Open | (none) |

@@ -3,15 +3,15 @@
 // with a rope). No rope and no sign: she sees why. A newcomer heaves it up from below, the sofa gives a little and slides
 // back; the old hand, sitting over it, scratches his head, then points the other way, the newcomer wiping his forehead and
 // listening; round again, all of it one clock (`SOFA` in src/config.js). Gone once the block is lifted. They are up on the
-// stairs, out of her reach: no dash, no tangerine (the user). Drawn where she is on a flight (`playerBehind`), the glass
-// railing in front of them (`balustrade`). The pictures: tools/build_sofa.py.
+// stairs, out of her reach: no dash, no tangerine (the user). Drawn just behind where she is on a flight (`playerBehind`:
+// she comes up out of the floor in front of them, the user, 2026-12-17), the glass railing in front of them all (`balustrade`). The pictures: tools/build_sofa.py.
 
 import { SOFA as C } from '../config.js';
 import { sfx } from '../sfx.js';
 
 export class StuckSofa {
     constructor(world, def) {
-        const s = world.scene, D = s.DEPTH.playerBehind;
+        const s = world.scene, D = s.DEPTH.playerBehind - 0.05;
         this.world = world;
         this.scene = s;
         this.def = def;                 // { x, y: the stairs' foot on its floor; block }

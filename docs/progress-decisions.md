@@ -10203,3 +10203,12 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Changed with it (said to the user):** set down somewhere, at the start and at a checkpoint, the picture is 12 px lower on the screen than it was; the intro's last shot with it.
 - **Checked:** every way between decks measured again, the hatch up, its scene and down, the balconies up and down; both start links walked. `boot deckshift region7 finale`, then `intro deck3 stairs lift atrium ladder trunk balcony bridge cabin pause checkpoints region1` to `region6`, `region8 region9 mishaps deliveries loads highlight gamepad
   deck4 golden` and their cases (151 scenarios) pass, the rest not run; `intro` after its two checks took the new level. `deckshift`, `region7` and `finale` check the level. Approved in play. On `refine`, not merged.
+
+## 2026-12-17: the stairs' blockers looked over; the first, the security officer, on the stairs (the Refinement session)
+
+- **The user's:** "Let's take a look at every stair blocker and see if they/their position make sense." Twelve flights are shut; the sofa, the Viking (two) and the carpenter are liked; eight looked at, each photographed as she meets it. In seven of them a rope with a sign does the blocking. The whole list, the ideas and what holds for anyone on the steps:
+  `docs/plan-the-rest.md` §7l; one by one in that order.
+- **1, the search** (deck 5 forward): three roughs from his own pictures (A on his knees looking between the steps, B standing on them, C asleep on them): **B**, then **"Put him one stair down. Don't make him turn or shake his head. He just stands there, looking up (animation). We cannot use the stairs. That's it"**. On the second step, his net's foot on the
+  third, his head back, down for a second every eight (`upstairs` in `tools/cast.py`; PixMiniMax from his standing clip, 2 generations, its second half, where he turned to us, left out; the pole cut to the step: `assets/source/people/rival-raw/look-up/cut.py`). No rope, no sign; nothing stirs him; she shrugs.
+- **After the user's play:** "He should not obscure her" (he was drawn over her as she came up out of the floor): behind her now, Bumbot's run behind him; "His wash is too strong", then "Make him his own colors": no wash. **"Fix those"**: the sofa and its men, the Viking and the carpenter behind her too.
+- `?at=search5` (with `&did=bb1` Bumbot's run). `amb_search_5` in place of `riv_rope`; his head-shake there is gone.

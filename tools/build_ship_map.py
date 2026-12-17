@@ -1292,6 +1292,8 @@ def build_objects():
     # (deck 5, aft of her basket), Shore excursions' desk (deck 5), the Stardust balcony's far end (deck 7).)
     for name, deck, m in [("store4", 4, 161.5), ("maid6", 6, 46.5), ("knit5", 5, 28.0), ("hall5", 5, 110.6), ("shore5", 5, 133.4), ("cucina", 5, 152.6), ("seasons", 5, 169.3), ("seas5", 5, 206.6),
                           ("balcony7", 7, 236.0),
+                          # (`search5`: deck 5's forward lift, the security officer on the stairs 1.9 m forward.)
+                          ("search5", 5, 80.9),
                           # (Deck 4's fill, part 11's third round, step 3b: a start just short of each new thing, walking
                           # aft unless said: the tourist (walk forward from aft of the luggage), the minibar stewardess, the
                           # rail (walk forward: it stands inside the first vacuum's round, which ends at 143.2 m), the pillow fight, the towel

@@ -193,7 +193,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 
 | Id | Where | Kind | Opens or lifts |
 |---|---|---|---|
-| `blk_search` | Forward core, flight 5-6 | The security officer's rope, "SEARCH IN PROGRESS", and the officer at it (`riv_rope`, deck 5) | Region 2 opens |
+| `blk_search` | Forward core, flight 5-6 | **The security officer on the second step**, looking up the stairs (`amb_search_5`, deck 5; the user, 2026-12-17); no rope, no sign | Region 2 opens |
 | `rdr_midships_trunk` | Decks 4 and 5, 125, the midships crew trunk's doors | Blue | The Deck card: region 1's way up into Bliss |
 | `haz_cleaner_5` (was `blk_cleaner`) | Midship core, flight 5-6 | The cleaner mopping, a cone, "WET FLOOR"; **in her way since 2026-11-29** (a standing line of one: a hop over her, 10f, her back to a load) | Region 3 opens |
 | `blk_rehearsal` | Aft core, flight 5-6 | A rope, "REHEARSAL IN PROGRESS" | Region 3 opens |
@@ -455,10 +455,10 @@ stairs and no lift come down to it.
 with a breakfast tray knocking at a door (ambient); 50 the trunk's upper door; 62 an open cabin door,
 a guest in a bathrobe at the window (`amb_robe_5`, a peek, no room).
 
-**The forward core 74-82.** `blk_search` across the 5-6 flight's foot; `riv_rope`: the rival security
-officer, net in hand, peering up the stairs from aft of the lift, under the DECK 5 plaque (81.05 m: by
-the rope he stood in front of the lift's door; the user, 2026-11-15) (`static`; he shakes his head when she tries the
-flight; no bubble); gone once region 2 opens (his next appearance is the stage's; `riv_prom` on the promenade was taken out, the user, 2026-12-05). Needs the rival's
+**The forward core 74-82.** `blk_search`, the 5-6 flight, shut by the rival security officer himself, `amb_search_5`: on its
+second step (78.54 m, 18 px up), his net's foot on the third, his head back, looking up the stairs, down for a second every
+eight; nothing stirs him, and she shrugs (the user, 2026-12-17; past the lift, behind a rope with "SEARCH IN PROGRESS", shaking his head, until then;
+`?at=search5`); gone once region 2 opens (his next appearance is the stage's; `riv_prom` on the promenade was taken out, the user, 2026-12-05). Needs the rival's
 character, built in step 1 (the user, 2026-11-13).
 
 **The atrium floor 82-102.** (Part 11, §7f, 2026-11-26: the second runaway suitcase, `haz_suitcase_5`, red, a guest's case by Guest Services between the glass lift and the palm, 93.4 to 97 m, only once the lunch is delivered: a tray's low hop does not clear it.) 
@@ -1132,7 +1132,7 @@ Input locked unless said; each sets its save flag.
    the counter's end (three tangerines roll to 244.1-245.3), leaps down and runs off the screen forward; she turns
    after him, turns to us, shrugs; play resumes after 2.4 s with one plate, "D to dash"; `src_lunch` is hers to take. Once, later, as she reaches
    the midships crew trunk with the card: `bb_glimpse_stairs`, a tail up the forward stairs right
-   past `riv_rope`, who doesn't notice.
+   behind the officer on them (`amb_search_5`), who doesn't notice.
 2. **`bb_lift` the glass elevator (deck 6's atrium walk; the forward one of the two since 2026-12-11):** the first time she stands within 10 m of
    the glass elevator, the car waits at deck 6 with Bumbot sitting in it, doors open; when she is
    within 4 m the doors close and the car rises to deck 9, seen through the glass, and comes back
