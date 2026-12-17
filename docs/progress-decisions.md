@@ -10067,3 +10067,7 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   first. The empty machine shows the mix's can. E tosses an ice cream down where there is nothing else for E. The refill made again: the can goes down into the machine.
 - **Changed with it:** the can on its shelf from the start; the machine's drawn light, its puff and its green burst gone.
 - **Tests (only what it touches, the user's word the same day):** `region6`, `region6.toss` (new), `region6.meters`, `boot` pass; the rest not run.
+
+## 2026-12-17: deck 11 approved and closed (the Implementation session)
+
+- The user, after playing it through. Nothing changed in the game; a whole-deck link in `docs/start-links.md`, starting by the spa's lamp (from the reception a hit before any lamp sent her to deck 3).

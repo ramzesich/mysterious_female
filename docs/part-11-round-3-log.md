@@ -3882,6 +3882,11 @@ Their screenshots: `docs/part-11-round-3/deck11/playtest-1/shot-1.png` to `shot-
 - "Maybe, the can has to go inside the machine": she lifts it over the top in both hands and lets it down inside, behind the front (`loadMix`; `assets/source/her/load-up/`, 6 generations).
 - New: `region6.toss`; `?at=icecream` counts the café's lamp as passed. `docs/part-11-round-3/deck11/icecream-*`. **All six findings of deck 11's play-test are done.**
 
+### DECK 11 APPROVED AND CLOSED (the user, 2026-12-17: "Deck 11 is approved and closed")
+
+Played through by the user from `?play&at=aerobics11&cards=all&did=bb1` (and with `&regions=1,2,3,4,5,6,7,8`, the Sports Bar open). Its items all built, the six findings of its play-test done.
+In main but for the ice cream (`6f54027c`, on `fill-ship`). Next: deck 12's items, as one list for the user to cut from. Next free name on deck 11 **11EU**, on deck 12 **12O**.
+
 ## Deck 10 (the Refinement session)
 
 **Begun 2026-12-12**, by the decks-in-turn rule above (the user: "Let's start working on deck 10. Collect everything that
