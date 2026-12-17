@@ -15638,7 +15638,9 @@ def run_parallel(names, jobs, real):
 
     results, done, shown = {}, {}, 0
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
-        for fut in concurrent.futures.as_completed([pool.submit(one, n) for n in names]):
+        # (The longest first, by their last times, so that none is left running alone at the end.)
+        times = load_last()["times"]
+        for fut in concurrent.futures.as_completed([pool.submit(one, n) for n in sorted(names, key=lambda n: -times.get(n, 10))]):
             name, text, ok, secs = fut.result()
             done[name] = (text, ok, secs)
             while shown < len(names) and names[shown] in done:
@@ -15668,7 +15670,8 @@ def main():
         if not names:
             print("nothing failed in the last run")
             return
-    names = expand(names) if names else list(SCENARIOS)
+    # (A child runs the one scenario it was given: expanded again there, every case ran twice, once in its group's process and once in its own; 2026-12-17.)
+    names = names if child else expand(names) if names else list(SCENARIOS)
     unknown = [n for n in names if n not in SCENARIOS]
     if unknown:
         print("no such scenario:", ", ".join(unknown))
