@@ -3977,12 +3977,21 @@ def scenario_region2(b):
                 and bool(last) and last["shrug"] and not last["text"] and not said and b.state()["y"] == vy,
                 "deck 7, the forward flight up: the florist's vases on its first six steps, behind her; the rope only at the top; a shrug, no words",
                 (vases, ropes, last, said))
-    for core, sign in (("midship", "ART AUCTION"),):
-        f = js(b, f"(f => [f.bottom.x, f.bottom.y])(window.__ship.flights.find(g => g.name === 'stairs-{core}-7-8'))")
-        b.teleport(f[0], f[1])
-        wait(2.6)       # (a shrug waits 2.5 s after the last, SHRUG.againMs: the forward foot was just tried)
-        b.hold("up", 0.5)
-        ok &= check(b.state()["y"] == f[1] and sign in blocked(b), f"deck 7, the {core} flight up: {sign}", blocked(b))
+    # (The midship one since 2026-12-18, §7l, 6: the auction's four boxes on its steps, each flat on its own, its back edge where the next
+    # step up ends, behind her; its ART AUCTION rope at deck 8's end only; the shrug alone too.)
+    (ax, ay), _ = flight_feet("stairs-midship-7-8")
+    boxes = b.eval(f"[2, 5, 8, 11].map(k => (t => (r => [t.img.visible, r.x, r.bottom, t.img.depth < {S}.DEPTH.player])(t.img.getBounds()))"
+                   f"({W}.things.find(t => t.id === 'prop_auction_box_' + k)))")
+    ropes = b.eval(f"{S}.progress.blockDrawings.filter(d => d.id === 'auction').map(d => d.items[0].y)")
+    b.teleport(ax, ay)
+    wait(2.6)       # (a shrug waits 2.5 s after the last, SHRUG.againMs: the forward foot was just tried)
+    was = b.eval(f"{S}.lastBlocked")
+    b.hold("up", 0.5)
+    last, said = b.eval(f"{S}.lastBlocked"), b.eval(f"{S}.alert.visible && {S}.alert.text")
+    ok &= check(boxes == [[True, ax - 11 * k - 3, ay - 9 * k, True] for k in (2, 5, 8, 11)] and ropes == [floor_y(8)]
+                and last != was and last["shrug"] and not last["text"] and not said and b.state()["y"] == ay,
+                "deck 7, the midship flight up: the auction's boxes flat on four of its steps, behind her; the rope only at the top; a shrug, no words",
+                (boxes, ropes, last, said))
     ok &= check(person(b, "haz_fitter_7_1")["on"], "the carpet fitter is at work")
     b.shot("region2-carpet")
     return ok

@@ -10286,3 +10286,19 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - A start place, `vases7` (deck 7, 80.9 m), walked as given. Tests: `boot`, `region2` (with its cases) pass, the rest not run; `region2`'s check
   of deck 7's forward flight now checks the six vases, the rope at the top and the shrug with no words. Pictures: `mock-5A.png`, `mock-5B.png`,
   `as-found-5.png`, `built-5.png`, `built-5-up.png`.
+
+## 2026-12-18: the stairs' blockers, 6: the auction's boxes on deck 7's midship steps (the Refinement session)
+
+- Mock-ups in hand were paintings on the steps; the user: "Let's put those crates on the steps". 6A, the two crates as they are on steps 2 and 5;
+  6B, four boxes on ten steps. The user: "6B, but they should be placed properly, carefully measure and check visually. Move the painting a bit to
+  the right".
+- **Measured:** a step's slab is 14 px, but the next one up ends 3 px before its middle: 11 px clear. The crates' 30 px cut through the step above
+  (the mock's fault) or would tip over the edge. And a crate is one tall one with a beam across its middle, not two boxes: cut in half the lower had no top
+  beam. So the boxes are cut from the user's `crates-by-hand.png` by whole rows and columns, 19 x 20, beams all round, none of its pixels changed
+  (`mend.py`); their back edge where the next step ends, their middle over their own. On steps 2, 5, 8 and 11, not 1, 4, 7 and 10: the rail's posts
+  stand between them. An odd width put two of the four 1 px off (rounding): an empty column makes it even. Checked by pixels in the running game.
+- **The tone:** "a slightly lower level of wash" (12% to 8%), then "their original tone": none. The rail's glass still lightens them, said to the user.
+- **The easel** 16 px aft (104.6 to 104.94 m), as far as its frame stays clear of the flight over it.
+- The ART AUCTION rope at deck 8's end only, ↑ at the foot the shrug alone. `auction-crates.png` gone from the game (its source kept). No generation.
+- Tests: `boot`, `region2` (with its cases; its check of this flight made again) pass, the rest not run; `check_overlaps` its two old lines (the easel's
+  empty corner against a wall picture let by, with its reason). Pictures: `as-found-6.png`, `mock-6A.png`, `mock-6B.png`, `built-6.png`, `built-6-zoom.png`.

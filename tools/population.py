@@ -882,10 +882,17 @@ PROPS = {
        for k in range(1, 7)},
     # (The auction's two crates one generated picture since 2026-12-06, the user: "Proper auction crates have to be generated
     # and placed there"; try 1, its stencils drawn again by pixels and its glasses touched up by the user in Paint:
-    # assets/source/things/tries/auction-crates/. Where the two code-drawn ones stood, 105.55 and 106.25 m.)
-    "prop_auction_1": (7, 105.9, "@auction-crates", 0, dict(until="region:4")),
-    # (The easel and the crates washed 12%, the user, 2026-12-07: "Give these props a bit of a background wash", GY of 12 and 20.)
-    "prop_auction_3": (7, 104.6, "easel-whale-lt", 0, dict(until="region:4")),
+    # assets/source/things/tries/auction-crates/.)
+    # (Since 2026-12-18, plan-the-rest §7l, 6, the user's 6B: four small boxes cut from that picture, on the midship flight's
+    # steps 2, 5, 8 and 11, behind her (`flight`); were the two crates on the floor beside it, 105.9 m. The foot is at
+    # 107.0 m, a step 11 px along and 9 up; a step is clear from 3 px before its middle, where the next one up ends: the
+    # box's back edge there, its middle over the step. The rail's posts stand between the boxes.)
+    **{f"prop_auction_box_{k}": (7, 107.0 + (7 - 11 * k) / 48, "@auction-box-glass" if i % 2 == 0 else "@auction-box-arrows", 9 * k,
+                                 dict(until="region:4", flight=True))
+       for i, k in enumerate((2, 5, 8, 11))},
+    # (The easel and the crates washed 12%, the user, 2026-12-07: "Give these props a bit of a background wash", GY of 12 and 20; the boxes none since 2026-12-18. The
+    # easel 16 px aft of where it was, 104.6, as the boxes went up: "Move the painting a bit to the right", 2026-12-18.)
+    "prop_auction_3": (7, 104.935, "easel-whale-lt", 0, dict(until="region:4")),
     # The way home's block 3 (the user, 2026-12-03): deck 8's forward lobby aft of the stairs, in front of the lift and the
     # aft door: the evening's art auction being set up, a rope with its card, the gallery cart of paintings aft of the lift
     # (the user's choice of three generated looks, `assets/source/things/tries/auction/`; the code-drawn crates' orange

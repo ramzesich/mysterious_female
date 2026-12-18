@@ -1177,8 +1177,8 @@ def build_objects():
     # 15, run aft at it once it is hoisted.)
     # (`guitar6`: deck 6, the Windjammer, 5.2 m forward of the blues guitarist (part 11's third round, step 5): walk
     # aft at him, his solo's blast on its clock, his cable aft of him.)
-    # (`auction7`: deck 7's midship lobby by the lift, the auction's crates and easel just forward of her, at the foot of
-    # the flight up they block until region 4: the secrets' refinement 19, 2026-12-06. On foot she comes through Magnum's.)
+    # (`auction7`: deck 7's midship lobby by the lift, the auction's easel just forward of her, its boxes on the steps of
+    # the flight up, which they block until region 4: the secrets' refinement 19, 2026-12-06; §7l, 6. On foot she comes through Magnum's.)
     for name, deck, m in [("chips7", 7, 148.5), ("jet11", 11, 140.8), ("light6", 6, 241.5), ("popcorn6", 6, 228.7), ("popcorn7", 7, 200.0), ("lamp7", 7, 224.0), ("towels9", 9, 144.5),
                           ("guitar6", 6, 138.9), ("auction7", 7, 109.0), ("entourage7", 7, 73.4), ("lobby7", 7, 74.6), ("carpet7", 7, 85.2), ("arcade7", 7, 190.1)]:
         add(point(name, "place", exact_x(m), floor_y(deck)))

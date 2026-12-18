@@ -29,6 +29,7 @@ from build_ship_map import PLAYABLE, floor_y
 
 # Pairs that are meant: (a frame or text's start, another's), in either order.
 ALLOWED = [
+    ("easel-whale", "halls-art"),         # deck 7's auction easel: only the empty corner of its picture meets the wall's (no px of it there, measured 2026-12-18)
     ("rope-barrier", "text:"),              # a block's sign hangs on its rope
     ("atrium-column", "reader"),            # decks 9 and 10: the forward door's card reader is on the column's middle (the user, 2026-12-12: "where they make most sense")
     ("handlers", "painting-"),              # the Art Gallery's two handlers carry their painting to and fro past the wall's pictures (item 10)

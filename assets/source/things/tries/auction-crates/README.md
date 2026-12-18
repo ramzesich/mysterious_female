@@ -22,3 +22,10 @@ written by a tool). `mend.py` makes the game's `assets/ship/auction-crates.png` 
 as `auction-crates`, placed as one prop (`prop_auction_1`, 105.9 m) where the two drawn ones stood, in full colour as
 the easel and the sign. Start place `auction7`. (**Washed 12% since 2026-12-07**, the user, with the
 easel: `mend.py`; the sign in full colour still.)
+
+**Since 2026-12-18 (the stairs' blockers, 6: "Let's put those crates on the steps") the game shows small boxes cut from it**,
+`assets/ship/auction-box-glass.png` and `auction-box-arrows.png`, 19 x 20 with an empty column on the right (an even width
+lands on whole px): `mend.py` leaves out whole rows and columns of the user's picture and changes none of its pixels, so that
+a box stands on a step, which gives 11 px. No wash (the user: "Give the crates their original tone"); the rail's glass in front
+of them lightens them a little, as everything on the stairs. The whole picture, `assets/ship/auction-crates.png`, is gone from
+the game. Placed as `prop_auction_box_2`, `_5`, `_8`, `_11` (tools/population.py).
