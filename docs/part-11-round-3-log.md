@@ -4077,7 +4077,23 @@ beside her 17.) Asked one at a time: the **same two, done properly**; the barten
 - 32 cents ($19.36 left). Sources: `assets/source/people/champs_bar-raw/`.
 - **Tests:** `boot`, `region8.fan` (with the three in it), `region8.champs` pass, the rest not run; `check_overlaps` its two old lines.
 
-**Next:** L4, the lamp at the terrace's door (213.8 m), a mock-up first. Next free name **12AG**.
+### L4, the lamp at the terrace's door, with Le Bistro and Los Lobos made again: BUILT and APPROVED (2026-12-18)
+
+The lamp was mocked up three ways in the running game (`deck12/lamp_mock.py`: 12AG on the wall's outer face, 12AH on its inner one, 12AI on its edge); before one was chosen the user: **"This place (Los Lobos), and the adjacent place
+to the left, they both have to be redesigned. They look bad now. So let's do all of that, together with the lamp. Please find some photos of the places."** (So plan §7k's second place is done here, ahead of its turn, on the user's word.)
+
+- **The photos:** nine of this very ship's two rooms, in a public gallery (cruisedeckplans.com, r=3733 and r=3732), kept in the shared folder's git-ignored `reference/restaurants-12/`; none was sent anywhere.
+- **The looks,** drawn flat at the game's size (`assets/source/restaurants/roughs.py`, `deck12/restaurants-rough.png`): 12AJ the couple before the smoked mirrors, Los Lobos white with two skulls and the skeleton lady; **12AK, the user's:** the
+  couple's table at the window, a laid one before the mirrors; Los Lobos in dark wood, a window on the sea over the booths, one skull. Washed 20% ("Yes", of 12 and 20).
+- **As built:** `tools/build_restaurants.py`, each room's back one picture (`roompicture`), its name and its ends by rule; the floors the map's tiles (a diamond carpet, `BISTRO_CARPET`; a herringbone, `CANTINA_FLOOR`); the window's table and its
+  two chairs pieces of their own, for whoever sits there. Gone with the old rooms: the zinc bar, the chandelier, the flower painting, the cantina's bar, flags, chilies, cactus, and their three people, the couple (she read as a child,
+  their wicker chairs part of their pictures) and the waiter in the sombrero: **who comes in their place is to be asked, the couple first.** The pinata hangs where it did.
+- **The lamp** (`cp_12_terrace`, 214.25 m, 12AG): the balconies' ceiling lamp in profile on the wall's outer face over the door (`wall` in `addCheckpoint`), lit as she comes to the door from the climb. Walked before and after: a flare's hit
+  (191 m) sent her to deck 11's café at 193 m; now she is back a step aft of the terrace's door.
+- 16 cents ($19.20 left; 0 generations till 2026-12-24): four redraws, two used (each a little of the other try).
+- **Tests:** `region8.terrace` new; with it 17 scenarios (`boot region8 throw checkpoints` and their cases) pass, the rest not run; `check_overlaps` its two old lines.
+
+**Next:** the two rooms' people, one question at a time: Le Bistro's couple (and the violinist, 53), then who serves in Los Lobos; then 68, the lobster. Next free name **12AL**.
 
 ## Deck 10 (the Refinement session)
 

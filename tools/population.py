@@ -180,6 +180,10 @@ CHECKPOINTS = {
     # way down was Cagney's, on deck 12 at 165 m: a hit by the officer who tosses his cap cost her all of that again.)
     "cp_10_officers": (10, 72, "inside", False, None),
     "cp_bridge": (10, 43, "inside", True, None),
+    # (Deck 12's aft terrace, L4 (part 11's third round; the user, 2026-12-18: "Ok", and with the two restaurants made again): on the
+    # outer face of the wall across the deck, over the terrace's door, where she arrives from the climb; she comes back a step aft of
+    # the door. Teppanyaki's flare sent her back down to deck 11's café, 193 m, and up the whole climb. `wall:<metre>`: the face.)
+    "cp_12_terrace": (12, 214.25, "inside", False, "wall:214"),
 }
 
 # --- Tangerines (population §2.3) ------------------------------------------------------------------
@@ -779,9 +783,7 @@ PEOPLE = {
     "amb_teppan_2": dict(at=(12, 185.92 + 0.17), who="teppan_2", face=-1, layer="back"),
     "amb_teppan_3": dict(at=(12, 189.88 - 0.17), who="teppan_3", face=1, layer="back"),
     "amb_teppan_4": dict(at=(12, 190.92 + 0.17), who="teppan_4", face=-1, layer="back"),
-    "amb_bistro_her": dict(at=(12, 205.88 - 0.1), who="bistro_her", face=1, layer="back"),
-    "amb_bistro_him": dict(at=(12, 206.71 + 0.1), who="bistro_him", face=-1, layer="back"),
-    "amb_lobos_waiter": dict(at=(12, 209.55), who="lobos_waiter", face=-1, idle="shake", layer="back"),
+    # (Le Bistro's couple and Los Lobos' waiter in the sombrero went with the old rooms, 2026-12-18; whoever comes is the user's next.)
     "amb_sportsbar_a": dict(at=(11, 205.9), who="fan_a", face=1, idle="cheer", after="region:8", layer="back"),
     # (The one in the middle with her back to us, under the big screen: the user, 2026-12-15.)
     "amb_sportsbar_b": dict(at=(11, 206.75), who="fan_b", face=1, idle="watch", after="region:8", layer="back"),

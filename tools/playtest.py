@@ -11373,6 +11373,51 @@ def scenario_region8__bird(b):
     return ok
 
 
+def scenario_region8__terrace(b):
+    """Deck 12's lamp on the terrace's wall (L4) and the two restaurants made again (12AK; the user, 2026-12-18): off the climb, up to
+    the terrace's door, it is lit, in profile on the wall's outer face; on through Los Lobos, under the pinata, and Le Bistro, each
+    with its picture and its window on the sea; a flare puts her back at the lamp, on deck 12, and nothing reaches her there."""
+    S = "window.__ship"
+    mine = lambda: b.eval(f"{S}.save.lastCheckpoint")
+    b.open("?reset&play&at=terrace&cards=all", start=None)
+    wait(0.6)
+    ok = check(mine() != "cp_12_terrace", "on the terrace, off the climb: the lamp dark", mine())
+    hold_until(b, "left", lambda st: st["x"] < 10767, 5)
+    at = b.eval(f"(() => {{ const c = {S}.checkpoints.find(c => c.id === 'cp_12_terrace'); return [c.lamp.x, c.lamp.angle, c.lamp.texture.key, c.door] }})()")
+    ok &= check(mine() == "cp_12_terrace" and at == [10752, -90, "lamp-ceiling-on", None], "at the door it is lit, on the wall's outer face", (mine(), at))
+    b.shot("region8-terrace")
+    rooms = b.eval(f"""(() => {{ const o = {{}}; for (const q of {S}.worldLayer.list) if (/^(bistro|lobos)-room$/.test(q.texture?.key)) o[q.texture.key] = [q.x, q.y]; return o; }})()""")
+    ok &= check(rooms == {"bistro-room": [10176, 288], "lobos-room": [10464, 288]}, "both rooms' pictures in their places", rooms)
+    b.tap("e")
+    wait(0.3)
+    hold_until(b, "left", lambda st: st["x"] < exact_x(211.5), 6)
+    b.key("down", True)
+    wait(0.2)
+    hold_until(b, "left", lambda st: st["x"] < exact_x(210.1), 8)
+    b.key("down", False)
+    wait(0.3)
+    for m in (208, 202):
+        hold_until(b, "left", lambda st: st["x"] < exact_x(m) + 20, 10)
+        b.tap("e")
+        wait(0.3)
+    hold_until(b, "left", lambda st: st["x"] < exact_x(201), 6)
+    ok &= check(b.state()["x"] < exact_x(201), "under the pinata and through both rooms by key", b.state())
+    b.eval(f"{S}.lastMishap = null")
+    for _ in range(6):
+        b.teleport(exact_x(194), D12)
+        wait(1.3)
+        hold_until(b, "left", lambda st: b.eval(f"!!{S}.lastMishap") or st["x"] < exact_x(184), 9)
+        if b.eval(f"!!{S}.lastMishap"):
+            break
+    ok &= check(b.eval(f"{S}.lastMishap?.id") == "19", "a flare has her", b.eval(f"{S}.lastMishap"))
+    wait_js(b, f"!{S}.respawning && {S}.mode === 'play'", 16)
+    s = b.state()
+    ok &= check(abs(s["x"] - 10764) < 10 and s["y"] == D12, "she comes back at the terrace's lamp, on deck 12", s)
+    b.eval(f"{S}.lastMishap = null")
+    wait(12)
+    return ok & check(not b.eval(f"!!{S}.lastMishap"), "standing there twelve seconds, nothing reaches her", b.eval(f"{S}.lastMishap"))
+
+
 def scenario_region8__fan(b):
     """Champs' fan with the foam finger (56, the user, 2026-12-18; src/world/fan.js): watching she is out of her way and washed 20%; she crouches in full colour before the
     goal; the goal's sign and flash, her leap; from her landing she is in the way: 10f, hopped both ways, dashed through (the foam finger after her, each way); a tangerine

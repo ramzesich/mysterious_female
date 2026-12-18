@@ -174,6 +174,7 @@ user, 2026-11-28, built 2026-11-29: the lamp over the midships trunk's door on d
 | `cp_bridge` | 10 | 43 | The crew door by the bridge (the finale's retry) | 10 |
 | `cp_gym` | 11 | 82.6 | The crew door between the forward lobby and the gym's windows | 6 |
 | `cp_spa` | 11 | 72.21 | The white crew door inside the spa, forward of the water cooler (L8, 11DV, the user, 2026-12-15): off the forward stairs or the lift she never passes the gym's, and the sauna's steam sent her back to Cagney's | 9 |
+| `cp_12_terrace` | 12 | 214.25 | On the outer face of the wall over the terrace's door, where she arrives from the climb (L4, the user, 2026-12-18): Teppanyaki's flare sent her back down to deck 11's café |
 | `cp_pool` | 11 | 140.81 | The pool attendant's hut, wholly on the deck's wood (10 px aft, the user, 2026-11-26) | 6 |
 | `cp_garden` | 11 | 193.354 | The Garden Café's service door, its window run ending short of it (192 until 2026-12-14) | 6 |
 | `cp_technical` | 12 | 165 | A mahogany door at Cagney's forward end, the roof ladder's foot | 8 |
@@ -1063,8 +1064,8 @@ flourish starts so that the flame is up as she gets there; stopped, she passes i
 
 **The aft lobby 194-202.** `blk_fans` from below.
 
-**Le Bistro 202-208.** `amb_bistro` diners. **Los Lobos 208-214.** 211 `sec_pinata`: the piñata hung
-from the ceiling; the dash breaks it: `tan_12_pinata`; `amb_lobos` a waiter with maracas (ambient).
+**Le Bistro 202-208.** (Made again 2026-12-18 after the real room, as Los Lobos: `tools/build_restaurants.py`; the old couple and the waiter gone, the new people to be asked.) **Los Lobos 208-214.** 211 `sec_pinata`: the piñata hung
+from the ceiling; the dash breaks it: `tan_12_pinata`.
 
 **The aft terrace 214-220.** `gust_terrace` (every 7 s); 220 the rail: hop onto the sun cover and
 down to the Great Outdoors (built); `gull_terrace` at 218 perched.

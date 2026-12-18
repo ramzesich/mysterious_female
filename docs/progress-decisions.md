@@ -10251,3 +10251,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **What:** the same two at full size with open faces, on chrome stools in strict profile, each with a movement between goals and one at a goal; a big bearded bartender rubbing a mug and holding it to the light. `beside` in `src/world/fan.js`.
 - **Other than asked, shown and approved:** the man's short grey beard; he eats and she sips between goals; the three go on after the catch, when the fan and the match are gone.
 - **Tests:** `boot`, `region8.fan`, `region8.champs` pass, the rest not run; `check_overlaps` its two old lines.
+
+## 2026-12-18: Le Bistro and Los Lobos made again after the real ones, and the lamp at the terrace's door (the Implementation session, on the user's word)
+
+- **What:** both rooms after the ship's own photos (12AK), each one picture over the live sea, washed 20%; the lamp L4 on the terrace's wall, so that a flare no longer costs her the climb. `tools/build_restaurants.py`; the log's section.
+- **Other than planned:** plan §7k's second place (the overhaul's third round) came here, with the lamp, at the user's asking; the old rooms' three people went with them, the new ones to be asked.
+- **Tests:** `boot`, `region8`, `throw`, `checkpoints` and their cases, 17 scenarios, pass, `region8.terrace` new; the rest not run; `check_overlaps` its two old lines.

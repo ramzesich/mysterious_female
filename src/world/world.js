@@ -1256,6 +1256,7 @@ export class World {
                 const cp = e.bare ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null, rise: 108, lamp: 'lamp-ceiling' })
                     : e.trunk ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null, rise: TRUNK_LAMP_RISE })
                     : e.over ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null })
+                    : e.wall ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null, rise: TRUNK_LAMP_RISE, lamp: 'lamp-ceiling', wall: e.wall })
                     : s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: e.door || 'door-crew' });
                 const deck = e.bare ? s.deckOfY(e.y) : [6, 7];
                 if (e.route === OUTSIDE) cp.items.forEach(i => s.shellSlopes.push({ deck, gfx: i }));
