@@ -15926,6 +15926,168 @@ def scenario_loads__aft(b):
     return ok
 
 
+def deck12_ways(b, asks=True):
+    """What a careful player waits for along deck 12 going forward, as `walk_to` takes it: (waits, who is asked aside). Teppanyaki's two flames (the lull after one, seen from 1.3 m aft), the shuffleboard (run as the disc
+    comes to rest), the court's two balls (no ball in the air for the next second and a half), then "Excuse me!!!" at the birdwatcher, the tai chi and Champs' fan, a tangerine each; `asks` False, her pocket empty: the
+    birdwatcher let go to his rail, the class to theirs, the fan back to the match."""
+    S = MS
+    flare = lambda i: f"(f => f.phase({S}.time.now)[0] === 'calm' && {S}.time.now < f.coolUntil - 1500)({S}.world.story.flares[{i}])"
+    X = b.eval(f"{S}.world.data.topdeck.flares.slice(0, 2).map(f => f.x)")
+    ball = lambda mid: (f"(m => {{ const c = m.clock({S}.time.now); for (let u = 0; u < 1.6; u += 0.04) if (m.at((c + u) % m.def.period)?.hits) return false; return true; }})"
+                        f"({S}.world.movers.find(m => m.def?.id === '{mid}'))")
+    r1 = b.eval(f"{S}.world.story.shuffle.state().rest[1]")
+    m = lambda x: (x - 480) / 48
+    return ([(m(X[1] + 62), flare(1), 14), (m(X[0] + 62), flare(0), 14), (m(r1 + 24), f"{S}.world.story.shuffle.t < 80", 9),
+             (155.5, ball("haz_balls_b"), 9), (149.5, ball("haz_balls_a"), 9)] + ([] if asks else [
+                (145.9, f"(m => m.stage === 'rail' && {S}.time.now - m.t0 < 400)({S}.world.movers.find(m => m.def?.id === 'haz_bird_12'))", 30),
+                (122.6, f"{S}.world.movers.find(m => m.def?.id === 'haz_taichi_12').t < 0.4", 15), (95.9, f"{S}.world.movers.find(m => m.def?.id === 'haz_fan_12').t < 0.4", 15)]),
+            ["haz_bird_12_1", "haz_taichi_12_1", "haz_taichi_12_2", "haz_taichi_12_3", "haz_fan_12_1"] if asks else [])
+
+
+def scenario_loads__icecream(b):
+    """5, deck 11's ice cream (region 6; the user, 2026-12-18: "check that all deliveries on the decks 11 and 12 work well"): the mix out of the cold room, aft through the buffet's queue, the Garden Cafe's doors and the
+    Sports Bar past its waitress to the machine; a cone to her husband before the gull has it; a cone the whole way forward to the kid at the hot tub before it melts. Every step a real key."""
+    S, W = MS, f"{MS}.world"
+    b.open("?reset&play")
+    enter_region6(b)
+    L = b.eval(f"{W}.data.lido")
+    door = room(b, "coldroom")["doors"][0]
+    b.teleport(b.eval(f"{W}.things.find(t => t.id === 'item_canister').x"), D11, "coldroom")
+    wait(0.5)
+    b.tap("e")
+    wait(0.3)
+    ok = check(carrying(b) == "canister", "the mix off the cold room's shelf", carrying(b))
+    hold_until(b, "right" if door["x"] > b.state()["x"] else "left", lambda s: abs(s["x"] - door["x"]) < 8, 6)
+    b.tap("e")
+    ok &= check(wait_js(b, f"{S}.route === 'inside' && {S}.mode === 'play'", 4) and carrying(b) == "canister", "out of the cold room with it", (route(b), carrying(b)))
+    why = walk_to(b, 11, (L["machineX"] - 14 - 480) / 48, limit=80, excuse=["haz_barwaitress_11_1"])
+    ok &= check(why == "" and carrying(b) == "canister", "through the queue, the doors and the Sports Bar to the machine", why)
+    b.tap("e")
+    ok &= check(wait_flag(b, "refilled", 8) and carrying(b) is None, "poured in", flags(b))
+
+    def cone():
+        b.teleport(L["machineX"] - 14, D11)
+        wait(0.4)
+        b.key("e", True)
+        if wait_js(b, f"!!({W}.story.swirl && {W}.story.swirl.ready)", 1.5): wait(1.75)
+        b.key("e", False)
+        wait(0.35)
+        return carrying(b) == "cone"
+    wait_js(b, f"{S}.mode === 'play'", 6)
+    b.eval(f"{S}.progress.setFlag('bb5'); {W}.refresh(); 1")
+    ok &= check(cone(), "a proper cone")
+    kid = f"{W}.people.byId.npc_kid"
+    # (Stopped a step short of him wherever his round has him.)
+    wait(0.2)
+    why = walk_to(b, 11, 148.6, limit=80, excuse=["haz_barwaitress_11_1"])
+    ok &= check(why == "" and carrying(b) == "cone", "forward through the Sports Bar, the doors, the queue and over the wet floor to the pool", (why, b.eval(f"{W}.carryBox.left?.()")))
+    if why == "":
+        hold_until(b, "left", lambda s: abs(s["x"] - js(b, f"{kid}.x")) < 34 or s["x"] < L["kidA"], 6)
+        ok &= check(carrying(b) == "cone", "to the kid, the cone still hers", (b.state()["x"], js(b, f"{kid}.x"), b.eval(f"{S}.lastMishap")))
+        b.tap("e")
+        ok &= check(wait_flag(b, "kid_fed", 12), "and it is his", flags(b))
+    ok &= check(cone(), "another")
+    why = walk_to(b, 11, (L["husbandX"] - 30 - 480) / 48, limit=10)
+    ok &= check(why == "" and carrying(b) == "cone", "aft to her husband, the gull too late", why)
+    b.tap("e")
+    ok &= check(wait_flag(b, "table", 14), "they eat together", flags(b))
+    ok &= check(not b.errors, "no errors", b.errors[:2])
+    return ok
+
+
+def scenario_loads__coffee(b):
+    """6, the engineer's coffee (region 8): poured at the Great Outdoors, forward through the Sports Bar to the aft stairs, up them, through Teppanyaki, the Sushi Bar and Cagney's to his ladder, still hot."""
+    S, W = MS, f"{MS}.world"
+    b.open("?reset&play")
+    enter_region8(b)
+    b.teleport(b.eval(f"{W}.things.find(t => t.id === 'src_coffee').x") - 6, D11)
+    wait(0.4)
+    ok = check(pour_coffee(b), "a full cup")
+    (fx, _), _ = flight_feet("stairs-aft-11-12")
+    why = walk_to(b, 11, (fx - 480) / 48, limit=40, excuse=["haz_barwaitress_11_1"])
+    ok &= check(why == "" and stairs_to(b, 12, at=fx) and carrying(b) == "coffee", "forward to the aft stairs and up them", (why, her(b)))
+    waits, excuse = deck12_ways(b)
+    e = person(b, "npc_engineer")
+    why = walk_to(b, 12, (e["x"] + 34 - 480) / 48, waits=waits[:2], limit=60)
+    ok &= check(why == "" and carrying(b) == "coffee", "past both flames, the sushi bar and the open kitchen to him", (why, b.eval(f"{S}.lastMishap")))
+    left = b.eval(f"{W}.carryBox.left?.()")
+    ok &= check(left and left > 0.25, "still hot, with time to spare", left)
+    b.tap("e")
+    ok &= check(wait_flag(b, "engineer", 16) and carrying(b) is None, "he drinks it", flags(b)[-3:])
+    ok &= check(not b.errors, "no errors", b.errors[:2])
+    return ok
+
+
+def scenario_loads__mojito(b, asks=True):
+    """7, the old lady's mojito (region 8): off Topsiders' bar, aft through the buffet to the aft stairs (the midship ones are shut), up, and forward along the whole of deck 12 to her sunbed, nothing spilled."""
+    S, W = MS, f"{MS}.world"
+    b.open("?reset&play")
+    enter_region8(b)
+    b.eval(f"{S}.progress.setFlag('engineer'); {W}.refresh(); 1")
+    b.teleport(b.eval(f"{W}.things.find(t => t.id === 'src_cocktail').x") - 4, D11)
+    wait(0.4)
+    b.tap("e")
+    wait(0.3)
+    ok = check(carrying(b) == "cocktail", "a mojito", carrying(b))
+    (fx, _), _ = flight_feet("stairs-aft-11-12")
+    why = walk_to(b, 11, (fx - 480) / 48, limit=80)
+    ok &= check(why == "" and stairs_to(b, 12, at=fx) and carrying(b) == "cocktail", "aft through the buffet to the aft stairs and up them", (why, her(b)))
+    waits, excuse = deck12_ways(b, asks)
+    b.eval(f"{S}.save.tangerines = {9 if asks else 0}; 1")
+    L = b.eval(f"{W}.data.topdeck.lady")
+    why = walk_to(b, 12, (L["x"] + L["half"] + 14 - 480) / 48, waits=waits, excuse=excuse, limit=120)
+    ok &= check(why == "" and carrying(b) == "cocktail", "the flames, the disc and the balls waited for, the birdwatcher " + ("asked aside" if asks else "waited for, no tangerine in her pocket") + ": to her sunbed", (why, b.eval(f"{S}.lastMishap")))
+    b.tap("e")
+    ok &= check(wait_flag(b, "lady", 20) and carrying(b) is None, "she drinks it", flags(b)[-3:])
+    ok &= check(not b.errors, "no errors", b.errors[:2])
+    return ok
+
+
+def scenario_loads__mojito_empty(b):
+    """7b, the same with no tangerine for an "Excuse me!"."""
+    return scenario_loads__mojito(b, asks=False)
+
+
+def scenario_loads__cake_empty(b):
+    """8b, the cake with no tangerine for an "Excuse me!"."""
+    return scenario_loads__cake(b, asks=False)
+
+
+def scenario_loads__cake(b, asks=True):
+    """8, the wedding cake (region 9): off Cagney's counter and forward along deck 12 to the planner, balanced the whole way by a step back whenever it leans far."""
+    S, W = MS, f"{MS}.world"
+    b.open("?reset&play")
+    enter_region9(b)
+    b.teleport(b.eval(f"{W}.things.find(t => t.id === 'src_cake').x") + 8, D12)
+    wait(0.4)
+    b.tap("e")
+    wait(0.3)
+    ok = check(carrying(b) == "cake", "the cake off the counter", carrying(b))
+    waits, excuse = deck12_ways(b, asks)
+    b.eval(f"{S}.save.tangerines = {9 if asks else 0}; 1")
+    lean, far = (lambda: b.eval(f"{W}.carryBox.lean ?? 0")), [0.0]
+
+    def steady(b, s):
+        k = lean()
+        far[0] = max(far[0], abs(k))
+        if k < 0.55 or not s["down"]: return
+        # (Righting it she has her eyes on the cake: "Excuse me!!!" first, whoever is coming.)
+        if asks: b.tap("d")
+        b.key("left", False)
+        b.key("right", True)
+        end = now() + 2
+        while lean() > 0.12 and carrying(b) and now() < end: wait(0.05)
+        b.key("right", False)
+        b.key("left", True)
+    pl = person(b, "npc_planner")
+    why = walk_to(b, 12, (pl["x"] + 38 - 480) / 48, waits=waits[2:], excuse=excuse, limit=200, each=steady)
+    ok &= check(why == "" and carrying(b) == "cake", "the disc and the balls waited for, the birdwatcher, the tai chi and the fan " + ("asked aside" if asks else "waited for, no tangerine in her pocket") + ": to the planner", (why, b.eval(f"{S}.lastMishap"), far[0]))
+    b.tap("e")
+    ok &= check(wait_flag(b, "wedding", 30) and carrying(b) is None, "she has it", flags(b)[-3:])
+    ok &= check(not b.errors, "no errors", b.errors[:2])
+    return ok
+
+
 def scenario_loads__pills(b):
     """2, the pills (region 3): out of the stage manager's cabin on deck 4, forward to the aft stairs, up two flights,
     aft through the foyer and down the theatre's aisle to him. On the way: deck 4's second vacuum (a wait in the

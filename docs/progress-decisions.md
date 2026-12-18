@@ -10478,4 +10478,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Corrected in play:** "the background people are too big. The flame is misplaced." Seated they were 62 to 67 px, now 50 to 54 (Cagney's couple 52, she 59 standing), by rule, the counters 7 px lower with them; the flame's foot stands on the hot plate and it stays within its ends (it hung by its middle, half way down the counter; La Cucina's pan as it was).
 - **Lesson:** a room's people are measured seated against an approved seated pair before their clips are made; the flame's old drawing was never looked at against the new counter.
 - **Tests:** after the correction `boot region8` and its cases, `eaters` (18) pass; before it, 40 scenarios with `region9`, `region1.fill`, `highlight`, `throw.sardines`; the rest not run.
-- **68, the lobster in Cagney's: dropped** (the user, 2026-12-18). Deck 12's own step has nothing left; on its bow part the plan still has row 58 (a couple at their dance lesson, the Spinnaker) and the lamp L9, in the group "the bow's decks".
+- **68, the lobster in Cagney's: dropped** (the user, 2026-12-18). **58, the dancing couple in the Spinnaker: dropped too.** Left of the bow's decks: the lamps L5, L6 and L9 (decks 7, 9, 12), the user's "tomorrow" (2026-12-19).
+
+## 2026-12-18: decks 11 and 12 checked: the deliveries walked whole, the overlaps (the Implementation session, the user's word)
+
+- **The gap:** only decks 4 to 10's loads had a walk from end to end (`loads`); decks 11 and 12's were checked in pieces, she set down by hand between them. **New, every step a real key:** `loads.icecream` (the mix from the cold room to the machine; a cone to the kid, half melted as she gets there; a
+  cone to her husband), `loads.coffee` (62% of its heat left at the engineer), `loads.mojito`, `loads.cake` (balanced), and the last two again with no tangerine in her pocket (`loads.mojito_empty`, `loads.cake_empty`): "Excuse me!" costs one, so the birdwatcher, the tai chi and the fan must be passable by
+  waiting as well. They are. What she waits for on deck 12: `deck12_ways` in `tools/playtest.py`; **a new thing on that way adds its line there.** Nothing in the game had to be changed.
+- **Tests:** `loads deliveries region6 region8 region9 golden` with their cases, 60 scenarios, pass; the new walks at five seeds, 20 of 20.
+- **Overlaps:** `check_overlaps.py` nothing on decks 11 and 12 (its two old lines, decks 8 and 10); `check_layers.py 11 12` nothing seen through; both decks looked at from end to end: nothing. The low rail across people's knees from 115 to 145 m is the railing on our side, over the pool's opening.
+- **The user playtests next.**
