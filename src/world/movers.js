@@ -531,7 +531,10 @@ export class Popcorn {
 // pool deck's (`WetPatch.drawPuddle`: on the floor's face, a darker rim, glints). `look`: its colours (`MELT`; water by
 // default); `thing`: a picture of the things atlas lying in it (deck 7's dropped popsicle, row 92, 2026-12-05: the
 // seller's own popsicle laid on its side, in lime, "so it won't look like blood", its melt the paler lime, the user's AF);
-// `glints`: its own glints ([px in, width, px down]) for a puddle too small for the swan's.
+// `glints`: its own glints ([px in, width, px down]) for a puddle too small for the swan's. `drip`: a drop falls into its
+// middle from that many px over the floor, by turns (the cleaner's mop on the midship stairs, leaking through the open
+// steps; the user, 2026-12-18: "The leak should be beneath her mop"); a sixtieth's frame of it is a 1 x 2 px drop.
+const DRIP = { fallMs: 600, everyMs: 900 };
 const MELT = { water: [0x4d9be6, 0x8fd3ff, 0x4d65b4], lime: [0x91db69, 0xcddf6c, 0x1ebc73] };
 export class Mop {
     constructor(world, def) {
@@ -554,6 +557,8 @@ export class Mop {
         // (What lies in it: on the floor's face, 3 px forward of its middle, its foot 2 px down the face.)
         this.pic = def.thing ? s.add.image(mid - 3, y + 2, 'things', def.thing).setOrigin(0.5, 1).setDepth(D.props + 0.05).setAlpha(0) : null;
         world.add([g, ...(this.pic ? [this.pic] : [])]);
+        this.drip = def.drip ? s.add.graphics().setDepth(D.props + 0.05) : null;
+        if (this.drip) world.add([this.drip]);
         this.t0 = null;
         this.state = 'dry';
     }
@@ -574,10 +579,17 @@ export class Mop {
         if (d.until && this.world.cond(d.until)) {
             this.g.setVisible(false);
             this.pic?.setVisible(false);
+            this.drip?.setVisible(false);
             return;
         }
         if (!nearby(s, d)) return;
         this.t0 ??= time;
+        if (this.drip) {
+            // (Falling as a thing falls, from the step's underside to the puddle's top.)
+            const k = (((time - this.t0) % DRIP.everyMs) + DRIP.everyMs) % DRIP.everyMs / DRIP.fallMs, top = d.y - d.drip;
+            this.drip.clear();
+            if (k < 1) this.drip.fillStyle(MELT.water[1], 1).fillRect(Math.round(d.x) - 1, Math.round(top + (d.y - 1 - top) * k * k), 1, 2);
+        }
         const [state, k] = this.phase(time);
         // (Her turn to the strip and back: she mops it, then goes on with the floor by her stand.)
         if (c?.on && state !== this.state) {

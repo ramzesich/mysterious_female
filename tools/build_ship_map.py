@@ -1470,7 +1470,8 @@ def build_objects():
                 prop("region", n, "int"), prop("deck", deck, "int"), prop("route", route)]))
     add(point("progression", "progression", 0, 0, [
         prop("cards", json.dumps(CARDS)),
-        prop("blocks", json.dumps({k: {"what": w, "sign": s, "lift": lock_text(lift)} for k, (w, s, lift) in BLOCKS.items()}))]))
+        prop("blocks", json.dumps({k: {"what": w, "sign": s, "lift": lock_text(lift), **({"only": rest[0]} if rest else {})}
+                                   for k, (w, s, lift, *rest) in BLOCKS.items()}))]))
     for card, (deck, m, needs) in CARD_SPOTS.items():
         # (The Officer's card lies on the deck where it was dropped; a card with no giver yet, on a table.)
         add(point(f"card-{card}", "card", exact_x(m), floor_y(deck), [prop("card", card), prop("needs", needs or ""),

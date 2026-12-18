@@ -10239,3 +10239,23 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - Main's seven commits (the halls' stairs, the camera's level, the officer on deck 5's forward stairs) into `fill-ship`: only the built sheets and maps and this log conflicted; the sheets and maps built again from the merged sources, both
   entries kept. 108 scenarios (`boot`, `region4` to `region9`, `finale`, `stairs`, `checkpoints`, `highlight`, `throw`, `golden`, `mishaps`, `sound`) pass, the rest not run; `check_overlaps` its two old lines; the horn's scene recorded again, as approved.
+
+## 2026-12-18: the stairs' blockers, 2: the cleaner on the midship stairs (the Refinement session)
+
+- `refine` first brought up to `main` (2993a5e3, deck 12's sunbather, birdwatcher and tai chi class), a fast-forward.
+- The user: "Yes" to the cleaner up on the stairs, "And there's some leak onto the floor, making the puddle. The cleaner stops bouncing us"; on mock-up 2A
+  (her own mop clip on the steps): "The leak should be beneath her mop", "The mop placement should match the stairs", "The wet floor sign is moved in place
+  of the rope", "The rope is removed"; on 2B: the stand where they circled, "make the puddle a little bit wider"; 2C built.
+- **The cleaner** (`amb_clean_5`, 106.0833 m, `layer="flight"`, `dy` 36): on the fourth step of deck 5's midship flight, facing up, behind her as the
+  officer, in her own colours, nothing she does stirs her. Her clip `mop-stairs` is her `mop` with the mop's head set on the step above by rule
+  (`assets/source/people/cleaner-raw/mop_stairs.py`: lifted 9 px, its sweep kept to that step, the handle redrawn from her gloves), no generation: the
+  PixelLab pool is at 0.9 until 2026-12-24.
+- **The puddle** (`haz_mop_5`, now `still`): 48 px under the mop's head (the user: wider than the mock's 36), leaked through the open steps, wet for good;
+  a drop falls into it from the step's underside (`drip` on a `Mop`, src/world/movers.js). Her old strip forward of the stairs, mopped by turns, is gone.
+- **The yellow WET FLOOR stand** (`prop_wetfloor`): 109.2 m to 105.0 m, where the user circled it, forward of the puddle.
+- **The rope**: only at the top, on deck 6 (a fourth field in `BLOCKS`, `"top"`, read by src/progression.js as `only`).
+- What follows from it, said to the user: a tangerine no longer reaches her (out of `eaters`), and the lunch, the one load along deck 5, hops the
+  puddle where it waited for the strip to dry: 26 to 44 px short of its middle with the tray (an 18 px window; the plates' 24), swept with
+  `tools/walk.py sweep 5 105.8542 --load lunch`. Asked whether to make it easier, the user approved it as built.
+- Tests: `boot`, `stairs`, `region1.fill`, `region1.gone`, `loads`, `eaters`, `region4.sofa`, `region4.stairfan`, `mishaps.popsicle` (14 with their
+  cases) pass, the rest not run; `check_overlaps` its two old lines. Pictures: `docs/stair-blockers/mock-2A.png` to `mock-2C.png`, `built-2.png`.

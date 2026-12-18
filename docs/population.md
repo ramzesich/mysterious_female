@@ -195,7 +195,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 |---|---|---|---|
 | `blk_search` | Forward core, flight 5-6 | **The security officer on the second step**, looking up the stairs (`amb_search_5`, deck 5; the user, 2026-12-17); no rope, no sign | Region 2 opens |
 | `rdr_midships_trunk` | Decks 4 and 5, 125, the midships crew trunk's doors | Blue | The Deck card: region 1's way up into Bliss |
-| `haz_cleaner_5` (was `blk_cleaner`) | Midship core, flight 5-6 | The cleaner mopping, a cone, "WET FLOOR"; **in her way since 2026-11-29** (a standing line of one: a hop over her, 10f, her back to a load) | Region 3 opens |
+| `amb_clean_5` (was `haz_cleaner_5`, `blk_cleaner`) | Midship core, flight 5-6 | **The cleaner on the fourth step**, facing up, mopping the step above (`mop-stairs`; the user, 2026-12-18), behind her, out of her way; under the mop her puddle (`haz_mop_5`), forward of it the yellow WET FLOOR stand (105.0 m); no rope at the foot, "WET FLOOR" on a rope at the top (deck 6). From 2026-11-29 to 2026-12-18 she stood in her way at the foot, a standing line of one | Region 3 opens |
 | `blk_rehearsal` | Aft core, flight 5-6 | A rope, "REHEARSAL IN PROGRESS" | Region 3 opens |
 | `amb_photo_5`, `amb_posed_5` (were `haz_photo_5`, `haz_posed_5`; `blk_photographer`) | The atrium's stairs, 5-6: **on the double staircase itself since 2026-12-12** (the user): the photographer on the forward arm's sixth step of sixteen, the wedding's bride on the aft arm's, facing each other, behind the near balustrade; the rope with its sign at the foot and at each arm's top on deck 6; the session's screen with its two flashes forward of the staircase at 88.375 m, 1 px down, standing idle | The photographer photographing the bride on the staircase, his camera's flash every 6 s only to be seen (`flashes[1]`, `show`); out of her reach, in full colour; the floor under them a free walk | Region 3 opens (`lifted:photographer`, so under `?cards=all` too): nobody on the staircase; the photographer (87.25 m) and the old lady (89.42 m) either side of the screen, in her way, `haz_photo_5`, `haz_posed_5`; until the catch |
 | `blk_florist` | Forward core, flight 7-8 | The florist's buckets of flowers for the wedding, "DELIVERY" | Region 5 opens |
@@ -265,7 +265,7 @@ with two). A start place by each: `docs/start-links.md`.
 **Part 11's third round, deck 5 (2026-11-29), all checked by `region1.fill`, none on her and two:** `passenger` (the two
 strolling `haz_stroll_5`, the four at the posters `haz_line_5`): 10f (`gag-cart-bounce`) however she meets them (until the user's play of 2026-11-29 a head-on meeting
 with one walking was 9a, the spin: "the spin will be played when only someone runs into her, or something approximately
-her size or bigger, moves relatively fast into her. And the lamp in the theater"); `mop` (`haz_mop_5`): 1, the built slip; `car` (`haz_car_5`): 25a at her front, 25b at her
+her size or bigger, moves relatively fast into her. And the lamp in the theater"); `mop` (`haz_mop_5`, the cleaner's puddle since 2026-12-18): 1, the built slip; `car` (`haz_car_5`): 25a at her front, 25b at her
 back, the built falls; `haz_flare_5`: 19, as Teppanyaki's. A load: spilled by the car, the wet floor and the flame; the
 passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's screen once its stairs are open; before that
 `flashes[1]`, the photographer's camera up on the staircase, is only to be seen).
@@ -350,7 +350,7 @@ Each is in `tools/population.py` by this id; its story is in the part-11 log or 
 | `haz_pillows_4` | 4, 151.6-155.6 | Two children in pyjamas at a pillow fight |
 | `haz_rail_4` | 4, 137.0-138.2 | The garment rail she wades through |
 | `haz_towelman_4` | 4, 172.4-180.4 | The towel steward behind his pile |
-| `haz_cleaner_5_1` | 5, 103.7-105.3 | The cleaner of `haz_mop_5`'s wet floor |
+| `amb_clean_5` | 5, 106.08 (the midship stairs' fourth step) | The cleaner whose mop leaks `haz_mop_5`'s puddle (until 2026-12-18 `haz_cleaner_5_1`, on the floor) |
 | `haz_papers_5b` | 5, 57.5-72.0 | The second paper round (4a, 4b) |
 | `haz_trays_5b`, `haz_trays_5c` | 5, 226.1 | Trays on the floor (3), until the officer's lunch |
 | `haz_assistant_6`, `haz_books_6`, `haz_stool_6` | 6, 169.95-178.8 | The Library's assistant shelving, the pile of returned books, the rolling stool (25a, 25b) |
@@ -478,7 +478,7 @@ character, built in step 1 (the user, 2026-11-13).
 **Part 11's third round on deck 5 (built 2026-11-29; `docs/part-11-round-3-log.md`):** `haz_bag_5` (84.6 m, a cabin
 bag, a solid), the photographer's flash (`FLASHES`; since 2026-12-12 the screen's two lamps, 87.73 to 89.02 m, once the atrium's stairs are open, and before that his camera's up on the staircase, only to be seen), `haz_stroll_5`
 (93 to 97.5 m: `atriumwoman` and `railman` strolling until the lunch; at their rail on deck 6 after it), `haz_mop_5`
-(103.7 to 105.3 m, the cleaner's wet floor), `haz_line_5` (111.8 to 123 m: `agent`, `line_a`, `line_b`, `line_c`
+(105.35 to 106.35 m since 2026-12-18, the puddle under the cleaner's mop on the midship stairs; 103.7 to 105.3 m and mopped by turns before), `haz_line_5` (111.8 to 123 m: `agent`, `line_a`, `line_b`, `line_c`
 browsing the posters), `cp_5_trunk` (125.2 m), `amb_rc_boy` (129.3 m) and his car `haz_car_5` (127.6 to 132 m),
 `haz_wine_5` and `haz_wine_5_top` (148.2 m, two crates on a dolly, empty, breakable one at a time since 2026-12-17, the user; the dolly stays), `amb_cucina_waiter` at his cheese trolley and `haz_flare_5`
 (157.6 m); La Cucina's barrel moved to 153.7 m; the start place `atrium-floor` at 82.7 m.

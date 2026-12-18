@@ -90,7 +90,9 @@ export class Progression {
                 // either: the stuck sofa, src/world/sofa.js.)
                 if (!this.blocks[f.lockSpec.id]?.sign) continue;
                 // (The atrium's double staircase has three: its foot and each arm's top, `ends`.)
-                for (const end of f.ends ?? [f.bottom, f.top]) this.ropeAt(end.x, end.y, f.lockSpec.id);
+                // (`only`: the one end with a rope, the cleaner's midship stairs' top, 2026-12-18: at the foot she is on the steps.)
+                const only = this.blocks[f.lockSpec.id].only;
+                for (const end of f.ends ?? (only ? [f[only]] : [f.bottom, f.top])) this.ropeAt(end.x, end.y, f.lockSpec.id);
             }
         }
         for (const b of s.bulkheads) {
