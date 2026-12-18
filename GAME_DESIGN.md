@@ -391,7 +391,7 @@ venue's position along the ship. Use it whenever a position or proportion needs 
 - **The gangway is on deck 4, forward**, beside the forward stairs.
 - **Floors and open spaces (Decided):** corridors and rooms have solid floors. Two places open up
   through the decks, as on the real ship, and both work the same way, as **side walks**:
-  - **The atrium** is a real open space, its floor on deck 5 (Guest Services, the Atrium Café;
+  - **The atrium** is a real open space, its floor on deck 5 (Guest Services, whose letters for her take turns, one at each E, since 2026-12-18, the Atrium Café;
     the Atlantic Deck), open up through the decks above to a
     domed skylight: oval balconies with cream fronts and glass-and-brass railings, burl-wood
     columns with a gold foot band, the two glass elevators in the middle (§5.1), the double

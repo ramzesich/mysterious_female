@@ -1,7 +1,7 @@
-// Guest Services (deck 5's atrium; the user, 2026-12-14): the letter left for her at the desk. From the start, again at
-// every E, with empty hands (until the first time, an envelope in the receptionist's cloud: the flag `letter`): the receptionist turns to her, ducks under the counter, comes up with a plain envelope and
+// Guest Services (deck 5's atrium; the user, 2026-12-14): the letters left for her at the desk. From the start, at every E
+// the next of them, round and round, as her songs at the piano (`letters` in the config; the user, 2026-12-18), with empty hands (until the first time, an envelope in the receptionist's cloud: the flag `letter`): the receptionist turns to her, ducks under the counter, comes up with a plain envelope and
 // holds it out; Bumbusik takes it and it opens full screen; any key, and she hands it back, free as the receptionist puts it
-// away. No chime and no count. (Nothing but the letter itself says whom it is from.) The art: tools/build_guest_services.py.
+// away. No chime and no count. (Nothing but a letter itself says whom it is from.) The art: tools/build_guest_services.py.
 import { GUEST_SERVICES, VIEW } from '../config.js';
 import { language } from '../lang.js';
 import { sfx } from '../sfx.js';
@@ -13,6 +13,7 @@ export const guestServices = {
         const frames = s.cache.json.get('her-meta').anims['bell-tap'];
         if (w.carry || s.holding || s.towel || !desk) return false;
         thing.used = true;          // (no E until the envelope is put away)
+        const { page = language(), scale } = this.mail = G.letters[(G.letters.indexOf(this.mail) + 1) % G.letters.length];
         const sp = desk.sprite, floor = thing.y;
         const counter = s.worldLayer.list.find(o => o.texture?.key === 'atrium-counter');
         // (Her own picture gives way to the clip's, laid over the counter, whose first frame is she turned to Bumbusik.)
@@ -39,7 +40,7 @@ export const guestServices = {
             this.P.setFlag('letter');
             for (const [k, ms] of G.back) await reach(k, ms, true);
             give.setFrame(0);
-            await w.library.panel(`guest-letter-${language()}`, { scale: 3 });
+            await w.library.panel(`guest-letter-${page}`, { scale });
             // Handed back: the same the other way.
             await reach(G.back.at(-1)[0], 260, true);
             give.setFrame(meta.empty);

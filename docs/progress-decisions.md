@@ -10365,3 +10365,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   `region2`, `region9`, `region4.sofa`, `region4.stairfan` (31 with their cases) pass, the rest not run; `check_overlaps` its two old lines. Pictures in
   `docs/stair-blockers/`: `as-found-8.png`, `-top.png`, `mock-8A.png` to `8C`, `built-8*.png`, `stairs-layers-all.png`.
 - **The stairs' blockers are done, all eight.**
+
+## 2026-12-18: Guest Services' letters take turns; the second, a child's drawing (the Refinement session)
+
+- The user: "I want to add other letters for the player to receive at the guest services. They are to rotate the way her piano melodies do." So each E at
+  the desk gives the next one, round and round, the S.O.S Pets Israel letter first on every load (`GUEST_SERVICES.letter.letters` in `src/config.js`;
+  a new letter is a line at its end and its picture). The clip, the handing back and the cloud (gone after the first letter) as they were.
+- **The second letter** is a child's birthday drawing from a photo the user gave, "same in both languages": made into 193 x 254 px by rule on this
+  computer (`assets/source/guest-services/vase/make.py`), its writing traced stroke by stroke with its crossed-out letters, shown at 2x. No generation,
+  the photo sent nowhere and not in the repository. The photo cuts off the vase's left side and foot, and so does the letter.
+- Tests: `boot`, `region2.letter` (the rotation, both languages) pass, the rest not run.

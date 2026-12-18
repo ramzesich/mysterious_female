@@ -130,11 +130,11 @@ export class BootScene extends Phaser.Scene {
         // Her playing at the Spinnaker's piano (tools/build_piano_play.py).
         this.load.spritesheet('piano-play', 'assets/ship/piano/play.png', { frameWidth: 128, frameHeight: 128 });
         this.load.json('piano-play-meta', 'assets/ship/piano/play.json');
-        // Guest Services' letter (tools/build_guest_services.py; src/world/guestservices.js).
+        // Guest Services' letters (tools/build_guest_services.py; src/world/guestservices.js).
         this.load.spritesheet('guest-give', 'assets/ship/guest-services/give.png', { frameWidth: 128, frameHeight: 96 });
         this.load.spritesheet('guest-tap', 'assets/ship/guest-services/tap.png', { frameWidth: 96, frameHeight: 96 });
         this.load.image('guest-envelope', 'assets/ship/guest-services/envelope.png');
-        for (const l of ['en', 'ua']) this.load.image(`guest-letter-${l}`, `assets/ship/guest-services/letter-${l}.png`);
+        for (const l of ['en', 'ua', 'vase']) this.load.image(`guest-letter-${l}`, `assets/ship/guest-services/letter-${l}.png`);
         this.load.json('guest-services', 'assets/ship/guest-services/guest.json');
         // The lighting booth's bar of lamps (tools/build_lamp_bar.py).
         this.load.image('lampbar-truss', 'assets/ship/lamp-bar/truss.png');

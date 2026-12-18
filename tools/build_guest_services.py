@@ -13,6 +13,8 @@ From `assets/source/guest-services/` (its README has the jobs) into `assets/ship
 - `letter-en.png`, `letter-ua.png`: the open letter, one of each language, its text set in the books' lettering from
   `letter-en.txt` and `letter-ua.txt` (one line of the file a line of the letter, an empty one a gap). **The texts are the
   user's own.** The sheet is made taller than it was generated, for its twelve lines (`TALLER`).
+- `letter-vase.png`: the second letter (the user, 2026-12-18), the same in both languages: a child's birthday drawing, `letter-vase.png` there as
+  it is (made from the user's photo by `vase/make.py` there).
 """
 import json
 from pathlib import Path
@@ -124,6 +126,7 @@ def letters():
             if line:
                 pixelzone.text(p, (LEFT, FIRST + i * LEADING), line, INK)
         p.save(OUT / f"letter-{lang}.png")
+    Image.open(SRC / "letter-vase.png").save(OUT / "letter-vase.png")
 
 
 if __name__ == "__main__":
