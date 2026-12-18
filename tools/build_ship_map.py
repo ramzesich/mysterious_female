@@ -1300,6 +1300,8 @@ def build_objects():
                           ("vases7", 7, 80.9),
                           # (`scenery7`: 1.9 m aft of deck 7's aft stairs, the theatre's paintings on their steps, 2026-12-18.)
                           ("scenery7", 7, 200.9),
+                          # (`wedding11`: 1.9 m aft of deck 11's forward stairs, dressed for the wedding, 2026-12-18.)
+                          ("wedding11", 11, 80.9),
                           # (Deck 4's fill, part 11's third round, step 3b: a start just short of each new thing, walking
                           # aft unless said: the tourist (walk forward from aft of the luggage), the minibar stewardess, the
                           # rail (walk forward: it stands inside the first vacuum's round, which ends at 143.2 m), the pillow fight, the towel

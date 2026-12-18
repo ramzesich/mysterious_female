@@ -1018,6 +1018,47 @@ def scenario_stairs(b):
     return ok
 
 
+
+def scenario_stairs__layers(b):
+    """Where a hall's flight comes up to a floor the next one up starts: while she is on the lower one, the next one's rail, what hangs on it and
+    the rope at its foot are behind her, and in their own places again once she is off it (the user, 2026-12-18). At deck 11's forward
+    stairs, dressed for the wedding (plan-the-rest §7l, 8), and on every other flight."""
+    b.open("?reset&play")
+    S, W, D = "window.__ship", "window.__ship.world", "window.__ship.DEPTH"
+    (wx, wy), _ = flight_feet("stairs-forward-11-12")
+    items = (f"(s => [s.flights.find(f => f.name === 'stairs-forward-11-12').rail, {W}.things.find(t => t.id === 'prop_wedding_rail').img, "
+             f"...s.progress.blockDrawings.find(d => d.id === 'wedding' && d.items[0].y === {wy}).items])({S})")
+    depths = lambda: b.eval(f"{items}.map(i => i.depth)")
+    dressed = b.eval(f"[2, 5].map(k => (t => (r => [t.img.visible, r.x, r.bottom])(t.img.getBounds()))({W}.things.find(t => t.id === 'prop_wedding_stand_' + k)))")
+    ok = check(dressed == [[True, wx - 11 * k + 4 - 12.5, wy - 9 * k] for k in (2, 5)] and b.eval(f"{items}[1].visible"),
+               "deck 11's forward flight up, dressed for the wedding: the Chapel's flowers on two of its steps, bows on its rail", dressed)
+    own = depths()
+    b.teleport(wx, wy)
+    b.hold("up", 0.5)
+    last = b.eval(f"{S}.lastBlocked")
+    ok &= check(last and last["shrug"] and last["text"] == "PRIVATE EVENT" and b.state()["y"] == wy, "up at its foot: a shrug, the sign lit", last)
+    b.hold("down", 0.3)
+    on, her = depths(), b.eval(f"{S}.player.depth")
+    ok &= check(b.state()["mode"] == "stairs" and all(d < her for d in on) and min(on) > b.eval(f"{D}.playerBehind - 0.02") and on == sorted(on),
+                "down from there: the next flight's rail, its bows and the rope behind her, in their own order, over what stands on its steps", (on, her))
+    hold_until(b, "up", lambda s: s["mode"] == "play", 3)
+    wait(0.1)
+    ok &= check(depths() == own and b.eval(f"{S}.player.depth") > max(own), "up again: each back in its own place", (depths(), own))
+    wrong = b.eval(f"""(s => {{ const out = [], was = s.flights.filter(f => f.rail).map(f => f.rail.depth);
+        for (const f of s.flights.filter(f => f.rail)) {{
+            const next = s.flights.find(g => g !== f && g.rail && g.bottom.x === f.top.x && g.bottom.y === f.top.y);
+            s.enterStairs(f, 0.9); s.stairLayers();
+            if (f.rail.depth <= s.player.depth || (next && next.rail.depth >= s.player.depth)) out.push(f.name);
+        }}
+        s.leaveLadderOrStairs(); s.stairLayers();
+        if (s.flights.filter(f => f.rail).some((f, i) => f.rail.depth !== was[i])) out.push('not given back');
+        return out; }})({S})""")
+    ok &= check(wrong == [], "on every flight: behind its own rail, in front of the next one's; given back after", wrong)
+    b.eval(f"{S}.progress.setFlag('wedding')")
+    wait(0.5)
+    ok &= check(b.eval(f"{W}.things.filter(t => /^prop_wedding/.test(t.id)).map(t => t.img.visible)") == [False] * 3, "the party in the Chapel: the stairs' dress gone with the rope")
+    return ok
+
 def scenario_ladder(b):
     b.open("?reset&play")
     # (The technical ladder is chained off until the engineer has had his coffee: region 8.)

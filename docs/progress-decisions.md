@@ -10346,3 +10346,22 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - A start place, `scenery7` (deck 7, 200.9 m), walked as given. No generation. Tests: `boot`, `region2` (with its cases, a check of this flight new in it)
   pass, the rest not run; `check_overlaps` its two old lines. Pictures: `as-found-7.png`, `mock-7A.png`, `mock-7B.png` (and its GIF), `built-7.png`,
   `built-7-zoom.png`.
+
+## 2026-12-18: the stairs' blockers, 8, the last: the wedding's stairs; her layer on every hall's stairs (the Refinement session)
+
+- **Deck 11's forward flight up to 12:** from below a rope alone; the top, with the couple and their guests, left as it is. Mock-ups from the game's
+  own art: 8A, the Chapel's flower stands on steps 2 and 5; 8B, its white bows on the rail with a ribbon; 8C, both. The user: 8C, "I approve the
+  placement". The ribbon is drawn by rule; its last stretch, to the foot, left out (it crossed the card). A prop's `flight="rail"` puts it just over the
+  handrail. All until `lifted:wedding`, as the rope.
+- **The user, with a picture:** "But she cannot be behind the upper stairway railing while she's going down." So in every hall: the next flight's foot is
+  where hers ends, and all rails were over her, its rope's card too (noticed before, not asked). `stairLayers` (src/scenes/ShipScene.js): while she is on a
+  flight the next one's rail, what hangs on it and the ropes at its foot go behind her, over what stands on its steps; by her own depth, so any way off
+  the stairs gives them back.
+- "See that you don't break other layering, check from the outside the hull as well": the game frozen, the rule on and off, 24 flights, eight places on
+  each, locked and with every card, and the whole ship from outside from each: only px of hers change, none from outside. It caught the first version:
+  on the flights up to deck 12, whose own rail goes on over the floor, the card at the top went behind that rail; the rule leaves them alone now. (A first
+  comparison was worthless: the game moved on a frame between its two shots. Pause the scene and let go of the camera's follow.)
+- A start place, `wedding11` (deck 11, 80.9 m), walked as given. No generation. Tests: `boot`, `stairs` (with the new `stairs.layers`), `region1.fill`,
+  `region2`, `region9`, `region4.sofa`, `region4.stairfan` (31 with their cases) pass, the rest not run; `check_overlaps` its two old lines. Pictures in
+  `docs/stair-blockers/`: `as-found-8.png`, `-top.png`, `mock-8A.png` to `8C`, `built-8*.png`, `stairs-layers-all.png`.
+- **The stairs' blockers are done, all eight.**

@@ -1439,7 +1439,7 @@ No flight is card-locked (the user, 2026-11-11). Routine blocks lift on the even
 | 8-9 | Open (lobby doors gold) | Open | Open | (none) |
 | 9-10 | Open (lobby doors gold) | Open | Open | (none) |
 | 10-11 | Open | The stuck sofa, gone at region 6 | A fan sitting on the stairs, gone at region 6 (since 2026-12-15) | |
-| 11-12 | The wedding party, lifts at region 9 | Wet paint, lifts at the horn (since 2026-12-14) | The same fan, moved up a flight; gone at region 8 | |
+| 11-12 | The wedding: its flowers on the steps, bows on the rail; lifts at region 9 | Wet paint, lifts at the horn (since 2026-12-14) | The same fan, moved up a flight; gone at region 8 | |
 
 The other vertical ways: the forward-cabins trunk (4-5, 50 m, free); the midships crew trunk (4-5-6,
 125 m, blue: region 1's way on); the theatre's trunk (6 to 4, 240 m, one-way then

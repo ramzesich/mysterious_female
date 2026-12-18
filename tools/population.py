@@ -968,6 +968,12 @@ PROPS = {
     "amb_sun_12a": (12, 136.15, "thing:sunbather-12", -2, dict(back=True)),
     # (A second, smaller one at 138.8 m until 2026-12-14: the user, "Remove the small sunbather, she looks off".)
     "prop_lady_parasol": (12, 129.12 + 16 / 48, "thing:parasol-closed", 0, dict(until="flag:horn")),
+    # (Since 2026-12-18, plan-the-rest §7l, 8, the user's 8C: deck 11's forward flight up dressed for the wedding: the Chapel's
+    # flower stands on its steps 2 and 5, set as deck 7's paintings, and its white bows with a ribbon on the handrail, one picture,
+    # assets/source/things/tries/wedding-rail/make.py (`flight="rail"`: just over the rail, behind her on the floor). Gone with its rope,
+    # once the party is in the Chapel. The foot at 79.0 m.)
+    **{f"prop_wedding_stand_{k}": (11, 79.0 + (4 - 11 * k) / 48, "flower-pedestal", 9 * k, dict(until="lifted:wedding", flight=True)) for k in (2, 5)},
+    "prop_wedding_rail": (11, 79.0 - 66 / 48, "@wedding-rail", 43, dict(until="lifted:wedding", flight="rail")),
     # Region 9. The cake's table in Cagney's; the guests in two of the Spinnaker's armchairs (each
     # drawn in an armchair of its own, in a built one's place); a bench on its balcony; in the spa a
     # guest on the second massage table and a client in the second salon chair; three toddlers at
