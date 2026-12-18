@@ -788,8 +788,8 @@ PEOPLE = {
     "amb_sushi_chef": dict(at=(12, 178.0), who="sushi_chef", face=-1, idle="slice", layer="behind",
                            bubble=("tangerine", None, "flag:sushi", 3)),
     # (On the bar's stools, redrawn side-on and moved in to the counter, 2026-11-26: tools/build_ship_map.py.)
-    "amb_sushi_a": dict(at=(12, 178.0 - 34 / 48), who="sushi_teal", face=1, layer="back", dy=1),
-    "amb_sushi_b": dict(at=(12, 178.0 + 37 / 48), who="sushi_green", face=-1, layer="back"),
+    "amb_sushi_a": dict(at=(12, 178.0 - 71 / 48), who="sushi_teal", face=1, layer="back", dy=1),
+    "amb_sushi_b": dict(at=(12, 178.0 + 73 / 48), who="sushi_green", face=-1, layer="back"),
     "amb_teppan_chef_a": dict(at=(12, 185.4), who="teppan_chef_a", face=1, idle="idle", layer="behind"),
     "amb_teppan_chef_b": dict(at=(12, 190.4), who="teppan_chef_b", face=-1, idle="idle", layer="behind"),
     "amb_teppan_1": dict(at=(12, 184.88 - 0.17), who="teppan_1", face=1, layer="back"),

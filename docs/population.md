@@ -1055,7 +1055,7 @@ from the start and hers at any time (the user, 2026-12-17; only once the planner
 | 165 | `npc_engineer` | The engineer at the technical door | `static`; bubble (a steaming cup) within 4 m; E with the hot coffee: he drinks, hands her `book_9`, waves her up, unhooks the ladder's chain and goes back to his door (`scn_engineer`); he stays there (`npc_engineer_break`; since 2026-11-27, the user: "Remove the engineer from there") | Idle, drink, wave, walk |
 
 **The Sushi Bar 174-182.** `amb_sushi_chef` behind the counter; two diners; at 180.04 m on the wall right of the counter one
-of the pictures, `pic_sushi` (Bumbot and the crab sticks, 2026-12-06). (No sign secret: dropped.) His cloud shows a tangerine once she is near: Bumbot's tin of sardines (7) is his for one, by E or a throw that reaches him (then on his case, `keep_sardines`; 2026-11-20). The nigiri stand behind him, by the sake set.
+of the pictures, `pic_sushi` (Bumbot and the crab sticks, 2026-12-06). (No sign secret: dropped.) His cloud shows a tangerine once she is near: Bumbot's tin of sardines (7) is his for one, by E or a throw that reaches him (then on his case, `keep_sardines`; 2026-11-20). (Made again 2026-12-18 as the ship's own bar, `tools/build_sushi.py`: the striped counter and its glass case, the two diners at its ends, 176.52 and 179.52 m, the window's table; the shoji screen, the lanterns, the nigiri, the sake set and the bonsai's table went.)
 
 **Teppanyaki 182-194.** 186-190 `haz_flare`: the chef (`amb_teppan_chef`) flares the grill
 `timed(6, 1, 186-190)`: "Singed"; the flourish is the tell. **The chef answers her coming**

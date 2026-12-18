@@ -44,8 +44,8 @@ COLS = SEA + LENGTH * PER_M + SEA
  KIDS_WALL, TEEN_WALL, CASINO_WALL, ARCADE_WALL, KIDS_CARPET, CASINO_CARPET, ARCADE_CARPET,
  BALCONY_RAIL, BRIDGE_WALL, BRIDGE_FLOOR, SPA_WALL, SAUNA_WALL, GYM_FLOOR, CAFE_WALL, CAFE_CARPET,
  SPINNAKER_CARPET, SUSHI_WALL, TEPPAN_WALL, BISTRO_WALL, CANTINA_WALL, CANTINA_FLOOR,
- CREW_FLOOR, SEVENSEAS_CARPET, BISTRO_CARPET) = range(1, 76)
-TILE_COUNT = 75
+ CREW_FLOOR, SEVENSEAS_CARPET, BISTRO_CARPET, SUSHI_CARPET) = range(1, 77)
+TILE_COUNT = 76
 
 # The furnished rooms' own walls and carpets (the user's photos, §5.3): the wall, and the carpet.
 # La Cucina's first metres are the grey-blue wall its marble portico stands on.
@@ -84,7 +84,7 @@ ROOM_LOOK = {
     "Chapel lobby": (DINING_WALL, LOBBY_CARPET),
     "Champs Bar": (CAFE_WALL, WOOD_FLOOR),
     "Cagney's Steakhouse": (WALNUT, DINING_CARPET),
-    "Sushi Bar": (SUSHI_WALL, WOOD_FLOOR),
+    "Sushi Bar": (SUSHI_WALL, SUSHI_CARPET),
     "Teppanyaki": (TEPPAN_WALL, WOOD_FLOOR),
     "Le Bistro": (BISTRO_WALL, BISTRO_CARPET),
     "Los Lobos Cantina": (CANTINA_WALL, CANTINA_FLOOR),
@@ -2290,22 +2290,10 @@ def build_objects():
     # Cagney's Steakhouse, made again round its open kitchen (the user, 2026-12-18: "It makes zero sense now", 12AV): its back is one picture
     # (`roompicture`, tools/build_cagneys.py) with its sign, its lamps, its counter and the shaft the funnel's technical ladder comes down (167.2);
     # the booth at the window and its table are the couple's own pictures (`amb_cagneys_her`, `amb_cagneys_him`). The carving trolley went.
-    # The Sushi Bar: shoji screens, the counter with its fish, stools, red lanterns, a bonsai.
-    decor("sushi-doorway", "doorway", exact_x(174), exact_x(174), deck=12, text="Sushi Bar")
-    at12(175.2, "shoji-screen")
-    at12(178.0, "sushi-counter")
-    # (Behind the chef, by the sake set: his hands reach over the case's bare front when he trades her the
-    # sardines, 7; the user, 2026-11-20.)
-    at12(178.3, "nigiri", height("sushi-counter-bg"))
-    at12(178.5, "sake-set", height("sushi-counter-bg"))
-    # (Its two diners sit on these stools, in at the counter, 2026-11-26: at 1.3 m from its middle they ate
-    # with their chopsticks in the air, the user.)
-    at12(178.0 - 0.78, "sushi-stool")
-    at12(178.0 + 0.78, "sushi-stool", flip=True)
-    for m in (176.5, 179.5):
-        hang12(m, "paper-lantern")
-    at12(181.0, "side-table")
-    at12(181.0, "bonsai", height("side-table-bg") - ON_SIDE_TABLE)
+    # The Sushi Bar, made again as the ship's own (the user, 2026-12-18: 12BE, 12BH): its back is one picture (`roompicture`,
+    # tools/build_sushi.py) with its lit sign, the canopy, the striped counter and its glass case, the stools its two diners sit on
+    # and the window's table. The shoji screen, the lanterns, the nigiri, the sake set, the side table and its bonsai went.
+    decor("sushi-doorway", "doorway", exact_x(174), exact_x(174), deck=12, text="")
     # Teppanyaki: the griddles, diners round them, a lantern, a fan on the wall.
     decor("teppan-doorway", "doorway", exact_x(182), exact_x(182), deck=12, text="Teppanyaki")
     # (More of it, the user: it looked empty.) The host's menu stand, a shoji screen between the
@@ -2661,11 +2649,16 @@ def draw_tile(tile_id):
             px[y][x] = hex_rgba("#cec4a4")
         rect(0, 15, 15, 15, hex_rgba("#6f7882"))
     elif tile_id == SUSHI_WALL:
-        # The Sushi Bar: shoji panels, white paper in a light wood grid.
-        rect(0, 0, 15, 15, hex_rgba("#f4efe2"))
-        rect(0, 0, 0, 15, hex_rgba("#c28d5a"))
-        rect(8, 0, 8, 15, hex_rgba("#d4a874"))
-        rect(0, 7, 15, 7, hex_rgba("#d4a874"))
+        # The Sushi Bar: the slate of its panels (its room is one picture over it: tools/build_sushi.py).
+        rect(0, 0, 15, 15, hex_rgba("#4e5058"))
+    elif tile_id == SUSHI_CARPET:
+        # The Sushi Bar: a near-black carpet with rust-red twigs (the photos of the real room; the user's 12BE, 12BH, 2026-12-18).
+        rect(0, 0, 15, 15, hex_rgba("#8e98a3"))
+        rect(0, 0, 15, 3, hex_rgba("#2c2228"))
+        rect(0, 0, 15, 0, hex_rgba("#3a2e34"))
+        for x, y, c in ((2, 2, "#a05434"), (3, 1, "#a05434"), (4, 1, "#80422e"), (9, 2, "#80422e"), (10, 1, "#a05434"), (13, 3, "#80422e")):
+            px[y][x] = hex_rgba(c)
+        rect(0, 15, 15, 15, hex_rgba("#6f7882"))
     elif tile_id == TEPPAN_WALL:
         # Teppanyaki: deep red lacquer panels with black seams.
         rect(0, 0, 15, 15, hex_rgba("#7a2a2a"))

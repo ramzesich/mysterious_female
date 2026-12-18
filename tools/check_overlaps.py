@@ -35,6 +35,7 @@ ALLOWED = [
     ("handlers", "painting-"),              # the Art Gallery's two handlers carry their painting to and fro past the wall's pictures (item 10)
     ("balloons", "door-cabin-ajar"),        # the party's balloons lie across its open door's foot, tumbled out of it (item 14, the user's)
     ("lobos-room", "blender-him"), ("lobos-room", "pinata"),               # the pinata hangs before Los Lobos' plain panel (the user's 12AK, 2026-12-18)
+    ("sushi-room", "thumb-pic_sushi"),      # Bumbot's picture hangs on the Sushi Bar's own panel under its lamp (the user's 12BH, 2026-12-18)
     ("pool-hut", "door-crew"),              # the pool attendant's hut: the door is the hut's own
     ("deco-lamp", "cocktail-table"), ("deco-lamp", "magnums-sitters"),   # Magnum's lamps stand on their tables (row 32, the user's place), by the sitters' canvases
     ("stage-back", "stage-lamp"),           # near-catch 3's lantern hangs over the stage's picture (the user, 2026-12-06: "Yes, add")

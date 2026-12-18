@@ -10461,3 +10461,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Tests:** `boot highlight checkpoints stairs loads region6` to `region9 mishaps finale` with their cases, 92 scenarios, pass; the rest not run. `tools/check_overlaps.py` lists the same two as before
   (balcony washing against cabin doors inside, decks 8 and 10).
 - **Next, the user's order:** the Art Gallery's two painting handlers washed a little; the Internet Café's overhaul; Tradewinds'; then the Art Gallery shown to the user. (They no longer wait for deck 12.)
+
+## 2026-12-18: the Sushi Bar made again (the Implementation session, on the user's word)
+
+- **What:** the user's "visual overhaul to the next two dining locations: sushi bar and teppanyaki": 12BE (the ship's own bar), 12BH (washed 8%). `assets/source/sushi/README.md`. The look approved in play; **its chef and two diners are being made again**, on loops, the trade to stay as it is.
+- **Other than planned:** not in the plan (§7k had it "offered and not chosen").
+- **Tests:** `region8.sushi` (new), `boot`, `throw.sardines`, `highlight`, `region8.cagneys` pass, the rest not run. `check_overlaps` its two old lines.
