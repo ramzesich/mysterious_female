@@ -6282,7 +6282,7 @@ def enter_region8(b):
     """A save at region 8's door: region 7 done (the guest let in, the hallways open), she has climbed
     the sun cover onto deck 12's aft terrace."""
     enter_region7(b)
-    b.eval("(P => { ['guest', 'riv_walkway'].forEach(f => P.setFlag(f)); P.open('regions', 7); P.open('regions', 8); })(window.__ship.progress)")
+    b.eval("(P => { ['guest'].forEach(f => P.setFlag(f)); P.open('regions', 7); P.open('regions', 8); })(window.__ship.progress)")
     wait(1.2)
     b.eval("window.__ship.world.refresh(); window.__ship.lockedUntil = 0; window.__ship.alert.setVisible(false)")
     b.teleport(exact_x(216.6), floor_y(12))
@@ -9263,7 +9263,6 @@ def scenario_region6(b):
     ok &= check(b.state()["y"] == D11 and "cp_pool" in save_list(b, "activated"), "out of the second pool at the pool attendant's hut: a checkpoint", b.state())
     # The kid: his jet; the dash sends him off.
     kid = who("npc_kid")
-    ok &= check(person(b, "riv_loungers")["on"], "the security officer on his knees at a lounger")
     b.eval(f"{kid}.x = {L['kidA'] + 190}; {kid}.dir = -1; {kid}.mode = 'patrol'; {kid}.nextSquirt = 0; {kid}.pauseUntil = 0")
     b.teleport(L["kidA"] + 70, D11)
     ok &= check(scared(b, "Aaah", 4), "in front of the kid within four metres: splashed", alert(b))
@@ -10226,8 +10225,7 @@ def scenario_region7(b):
     wait(0.8)
     ok &= check(b.state()["y"] == D8, "and up the column again, onto deck 8's balcony", b.state())
     # The drill: just hoisted, she runs under it (the lull); running at it after, she sets it off and it
-    # comes down on her well under it (15: on all fours, the boat down to her back, she crawls out); and the security
-    # officer at the tender.
+    # comes down on her well under it (15: on all fours, the boat down to her back, she crawls out).
     d = js(b, f"{W}.data.drill")
     DR = f"{W}.story.drill"
     # (She came down to the walkway by the balconies, out of deck 8's balcony cabin's balcony door, its lamp hers: her
@@ -10260,13 +10258,6 @@ def scenario_region7(b):
                 "and she crawls away on all fours the way she was facing", js(b, f"(g => g && [g.anims.currentAnim.key, g.x])({DG})"))
     s = hold_until(b, [], lambda s: s["mode"] == "play", 6)
     ok &= check(route(b) == "promenade", "(she comes to outside)", (route(b), s))
-    rv = person(b, "riv_walkway")
-    ok &= check(rv["on"], "the security officer looks into a tender on the walkway", rv)
-    b.teleport(rv["x"] - 200, D7, "promenade")
-    wait(0.5)
-    b.shot("region7-rival")
-    b.hold("right", 0.6)
-    ok &= check(wait_flag(b, "riv_walkway", 6), "seen, he hurries off aft", flags(b))
     # The station's ladder down to the promenade.
     gate = js(b, f"{W}.ladders[0]")
     b.teleport(gate["x"], gate["y1"], "promenade")
@@ -10886,7 +10877,7 @@ def scenario_region8(b):
     engineer's book, the telescope, and the glide down the atrium."""
     enter_region7(b)
     # (She has met Washie: set down at his café's door she would be his first, `region6.washie`.)
-    b.eval("(P => { ['guest', 'riv_walkway', 'washie'].forEach(f => P.setFlag(f)); P.open('regions', 7); })(window.__ship.progress)")
+    b.eval("(P => { ['guest', 'washie'].forEach(f => P.setFlag(f)); P.open('regions', 7); })(window.__ship.progress)")
     wait(1.0)
     b.eval("window.__ship.lockedUntil = 0; window.__ship.alert.setVisible(false)")
     W, T = "window.__ship.world", "window.__ship.world.data.topdeck"

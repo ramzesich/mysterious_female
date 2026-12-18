@@ -861,7 +861,7 @@ def build_world():
     ly = B.floor_y(LIDO["deck"])
     pools = [dict(x0=B.col(a) * B.TILE, x1=B.col(b) * B.TILE) for a, b in B.POOLS]
     lido = dict(y=ly, leverX=B.exact_x(LIDO["lever"]), ladderX=B.exact_x(LIDO["ladder"]), tubX=B.exact_x(LIDO["tub"]),
-                kidA=B.exact_x(LIDO["kid"][0]), kidB=B.exact_x(LIDO["kid"][1]), loungerX=B.exact_x(LIDO["lounger"]),
+                kidA=B.exact_x(LIDO["kid"][0]), kidB=B.exact_x(LIDO["kid"][1]),
                 chessX=B.exact_x(LIDO["chess"]), machineX=B.exact_x(LIDO["machine"]), husbandX=B.exact_x(LIDO["husband"]),
                 tableX=B.exact_x(LIDO["table"]),
                 pools=pools, tankY=ly + B.POOL_DEPTH, drainX=B.exact_x(LIDO["drain"]))

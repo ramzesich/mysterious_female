@@ -691,8 +691,8 @@ PEOPLE = {
     # 2026-12-05.)
     "amb_birthday": dict(at=(8, 71.95), who="partygirl", face=-1, idle="dance", layer="back", wash_by=0.5, until="flag:catch"),
     # Region 6 (Lido, deck 11). The gym's two; the kid with the water pistol, in the hot tub until
-    # Bumbot's beat and on the aft pool deck after (the story moves him: src/world/lido.js); the
-    # security officer on his knees at a lounger; Topsiders' barman; the fans on the
+    # Bumbot's beat and on the aft pool deck after (the story moves him: src/world/lido.js); (the
+    # security officer on his knees at a lounger was taken out: the user, 2026-12-18); Topsiders' barman; the fans on the
     # flights up; her husband at the first table by the ice cream machine; guests at the far tables.
     # (The treadmills' consoles are at their forward ends: she faces it, on the belt behind it; in front of the machine
     # and 2 px higher on its belt since 2026-11-26 (the user: "shift her 2 pixels up, and change her depth to obscure the
@@ -702,7 +702,6 @@ PEOPLE = {
     "npc_kid_tub": dict(hear="own", at=(11, 132.96), who="kid", face=-1, layer="behind", until="flag:bb5"),
     "npc_kid": dict(hear="own", at=(11, 146.0), who="kid", face=-1, idle="idle", after="flag:bb5",
                     bubble=("softserve", "!flag:kid_fed", None, 5)),
-    "riv_loungers": dict(at=(11, 143.95), who="rival", face=1, idle="peek", layer="back", after="region:6", until="region:8"),
     "amb_barman_top": dict(at=(11, 155.65 + 6 / 48), who="barman_top", face=-1, idle="shake", layer="behind"),
     # (First in the queue for the Sports Bar, facing its door, against the wall, clear of the lift's doors: the user, 2026-12-15, 11BY;
     # washed 12%, as the third on the stairs and all three in the bar, not the lobby's 20%.)
@@ -739,15 +738,12 @@ PEOPLE = {
     "amb_balcony_1": dict(at=(7, 219.4), who="aud_girl", face=1, layer="back"),
     "amb_balcony_2": dict(hear="♥", at=(7, 231.76), who="aud_granny", face=1, layer="back"),
     # Region 7 (Outside). The guest locked out on his own balcony, deck 10 aft (in his cabin once
-    # she has let him in: the story walks him in); the security officer looking into a tender on the
-    # boat walkway (a glimpse: the story takes him away); the boat drill's two.
+    # she has let him in: the story walks him in); the boat drill's two. (The security officer looking into a tender on the
+    # boat walkway was taken out: the user, 2026-12-18.)
     "npc_balcony_guest": dict(at=("b10", 236.2), who="balcony_guest", face=-1, idle="idle", until="flag:guest",
                               bubble=("padlock", None, "flag:guest", 5)),     # (a lock alone: the user, 2026-12-14; his round: src/world/lockedout.js)
     # (In, 16 px aft of where he stood: the wall lamp sat on his head, the user, 2026-11-26.)
     "npc_guest_in": dict(at=("guest10", 212), who="balcony_guest", face=-1, idle="idle", after="flag:guest"),
-    # (In the gap between two tenders, turned to the stern of the one he looks into: at 207.6 m he stood half behind its
-    # hull, the user, 2026-11-26.)
-    "riv_walkway": dict(at=("walkway", 208.35), who="rival", face=-1, idle="peek", after="region:7", until="flag:riv_walkway"),
     # (The winch's crewman is the drill's own since 2026-11-21: one picture of him and his winch, `DRILL["winch"]`.)
     "amb_drill_officer": dict(at=("walkway", 192.6), who="drill_officer", face=-1, idle="idle", layer="back"),
     # Region 8 (deck 12 from Champs aft, the funnel). Champs' three at the TVs; the old lady on her
@@ -1621,12 +1617,12 @@ PLATFORMS = {"plat_canopy": (11, 130.92, 134.03, 90),
              "plat_booth": ("lighting", 160, 480, 0)}
 # The pool's beat (`bb5`, src/world/lido.js): the drain lever's housing on the first pool's aft rim,
 # the ladder Bumbot comes out by, the hot tub the kid squirts from, the kid's beat on the aft pool
-# deck after (from m, to m), the lounger the security officer peers under, the chess set.
+# deck after (from m, to m), the chess set.
 # (The pool's scene remade, the user, 2026-11-24, docs/pool-remake-log.md: the hot tub 22 px further aft, so that the
 # drain's lever has room to be thrown over toward it; `lever`, where its stand is bolted to the deck; `drain`, the grate
 # in the tank's floor at its aft end, where the water goes; `hatch`, the maintenance hatch in the tank's floor, near
 # enough to the aft rim to be in view as the water leaves it, and clear of the tray on deck 10's floor under it.)
-LIDO = dict(deck=11, lever=131.73, ladder=130.5, tub=132.96, kid=(142.6, 149.3), lounger=142.45, chess=112.4,
+LIDO = dict(deck=11, lever=131.73, ladder=130.5, tub=132.96, kid=(142.6, 149.3), chess=112.4,
             machine=214.6, husband=219.52, table=220.0, drain=129.8125, hatch=128.5)
 # A wet patch she slides on without the socks, the pool shower over it running, and a deck chair that
 # stands at its aft end, its front legs in the puddle (`haz_wet`, `haz_deckchair`): id: (deck, from m,

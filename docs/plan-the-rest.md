@@ -2349,6 +2349,14 @@ block with no sign in `BLOCKS` (a thing on a step is a prop with `flight`, at th
 
 **The cost:** the pool is empty (0.9 generations left at the day's end, 2026-12-17, 15.9 earlier that day; the officer took 2; it is shared with the Implementation session); it refills on 2026-12-24. Past it a job is paid from the credits ($19.82 left), not to be touched without the user's word. Most of 2 to 8 need new art: ask `get_balance`, and settle with the user what waits for the refill.
 
+## 7m. Part 18: the rival's places, then the kid with his squirt (small; added 2026-12-18, the Refinement session)
+
+1. **The rival off deck 11 and the boat walkway:** done 2026-12-18.
+2. **The rival on the sun deck (`riv_sundeck`): a new animation** (the user: "He needs a new animation"): now he goes down on his knees and up again every
+   two seconds. What he does is the user's to choose; the horn's scene starts from him on his hands and knees (`peek`'s fifth frame, then `start`).
+3. **The kid with his squirt, deck 11 (`npc_kid`):** after the rival (the user: "after the rival we're working on the kid with his squirt"). What is wanted
+   is not said yet: ask.
+
 ## 8. Optional, each only on the user's word
 
 - **The Library's rolling ladder** (`sec_ladder`, `docs/population.md`): pushed along the

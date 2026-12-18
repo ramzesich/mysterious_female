@@ -1218,7 +1218,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   he keeps it. **A perfect cone for him:** she sits down with him and they eat looking at the wake (its photo slot,
   the two of them at La Cucina's window table, hangs on La Cucina's wall on deck 5 from the start: "The picture always
   hangs there"), and **he gives her the book** (*Atomic Habits*) he borrowed from the
-  library. The rival, searching under the loungers: a glimpse, and the kid squirts him too.
+  library. (The rival searching under the loungers here, squirted by the kid, was taken out: the user, 2026-12-18.)
 - **The Sports Bar (Decided, the user, 2026-12-15; `src/world/sportsbar.js`, `src/world/stairfan.js`):** made again after the user's photos of the real one
   (cherry wood, the long bar with its brass rail, the big screen over the cabinet of sports gear, the buttoned black bench, pale green chairs). **It is closed
   until she has been on deck 12:** the screens and lights off, the shutter down, the stools and chairs up; **three fans wait for it** (the user: "If there is a
@@ -1307,8 +1307,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   his balcony door becomes an entry too, and his thanks is **the book** he was reading out there. A
   sunbather behind a "Do Not Disturb" sign (entering his balcony: the startled scare). **The boat
   drill** on the walkway: two crew lowering a lifeboat on its davits, the boat swinging out across the
-  walkway and back (a timed obstacle; a rope and a "DRILL" sign). The rival on the walkway, looking
-  into another boat.
+  walkway and back (a timed obstacle; a rope and a "DRILL" sign). (The rival looking
+  into another boat was taken out: the user, 2026-12-18.)
 - **Hazards:** **gusts** (every few seconds a gust sweeps aft along the ship's side: the towels on the
   rails flap first, then a line of spray; in the air she is pushed aft about a metre: jump between
   gusts); **gulls** perched on the rails, a swoop when she lingers (it rising over her tells); **laundry
@@ -1486,7 +1486,7 @@ or a thing are below; everyone else, where they are and what they do: `docs/popu
 | The engineer | Deck 12's technical door (he stays there) | Errand: the way up the funnel | His coffee from the station by the ice cream (hot; filled full there, 2026-12-06: E anywhere at the station, she crouches with a cup under an urn's tap and holds E, the meter grey, green, red as the ice cream's; let go in the green, a full cup; in the grey, a cup he refuses and is gone; in the red, or filled to the top, it overflows: her burnt gag, the cup broken, a little smoke off her hand, then her checkpoint) | His book, the ladder's chain unhooked |
 | The balcony guest | Deck 10 aft, on his balcony | Errand | His door opened from inside | His balcony door; a book |
 | The wedding planner | Deck 12's forward lobby | Errand | The cake from Cagney's (tray) | The lobby clears |
-| **The rival security officer** | Regions 1 (at his search rope), 3, 6, 7, 8, 9 | The comic rival: his blunders open the ship | | His card, at the horn |
+| **The rival security officer** | Regions 1 (on deck 5's forward stairs), 3, 4, 8, 9 | The comic rival: his blunders open the ship | | His card, at the horn |
 
 #### 6.1.7 The hazards and obstacles
 

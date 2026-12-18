@@ -107,7 +107,6 @@ export class Story {
         this.updateLido(dt, time, input);
         this.updateCoffee(dt, time, input);
         this.updateScale(dt);
-        this.updateOutside(dt, time, input);
         this.updateTopdeck(dt, time, input);
         this.updateBow(dt, time, input);
         this.updateBridge(dt, time);

@@ -773,43 +773,6 @@ export const outside = {
         this.ajar?.guest10?.forEach(i => i.setTexture(this.P.has('guest') ? 'guest-door-open' : 'guest-door-shut'));
     },
 
-    updateOutside(dt, time) {
-        const s = this.scene, w = this.world, her = s.player;
-        if (!w.data.balcony) return;
-        this.rivalOnWalkway(time);
-    },
-
-    // The security officer on the boat walkway, looking into a tender (population: `riv_walkway`):
-    // once, as she comes along; he sees her, salutes, and hurries off aft.
-    rivalOnWalkway(time) {
-        const s = this.scene, r = this.who('riv_walkway'), her = s.player;
-        if (!r?.on || this.rivWalking || s.route !== OUT || s.mode !== 'play') return;
-        if (Math.abs(her.y - r.y) > 6 || Math.abs(her.x - r.x) > 3.4 * M) return;
-        this.rivWalking = true;
-        r.state = 'acting';
-        r.dir = her.x < r.x ? -1 : 1;
-        this.people.place(r);
-        r.sprite.anims.stop();
-        r.sprite.setFrame(r.meta.stand);
-        const bang = s.add.text(r.x, r.y - 64, '!', {
-            fontFamily: 'Verdana, sans-serif', fontSize: '12px', fontStyle: 'bold', color: '#2e222f', stroke: '#ffffff', strokeThickness: 3, resolution: 4,
-        }).setOrigin(0.5, 1).setDepth(s.DEPTH.fx);
-        this.world.add([bang]);
-        sfx.at(r.x, r.y).oh();
-        s.time.delayedCall(700, () => {
-            bang.destroy();
-            r.dir = 1;
-            this.people.place(r);
-            this.people.anim(r, 'walk', { speed: 1.8 });
-            const end = r.x + 7 * M;
-            s.tweens.add({
-                targets: r, x: end, duration: 2100,
-                onUpdate: () => { this.people.place(r); r.sprite.setAlpha(Math.min(1, (end - r.x) / 60)); },
-                onComplete: () => { this.P.setFlag('riv_walkway'); },
-            });
-        });
-    },
-
     // She opens his balcony door from inside (population: `scn_guest`): he comes in, thanks her,
     // and gives her the book he was reading out there: the seventh. His balcony door stays ajar.
     guestIn() {

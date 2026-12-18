@@ -537,20 +537,8 @@ export const lido = {
             sfx.at(k.x, k.y).oh();
             return;
         }
-        // A cone for him: he waits for it, turned to her; not on the spot of the security officer on his knees at a
-        // lounger, but a step clear of him first (the user, 2026-11-19: the two of them in one place, the eating hidden).
+        // A cone for him: he waits for it, turned to her.
         if (!fed && cone && playing && level && Math.abs(dx) < 6 * M) {
-            // (He kneels facing `front`, his net and head 30 px before his middle, his legs 42 behind; the kid 10 px clear.)
-            const riv = this.who('riv_loungers'), front = riv?.sprite.flipX ? -1 : 1;
-            const rel = riv?.on ? (k.x - riv.x) * front : Infinity;
-            if (rel > -46 && rel < 40) {
-                let away = rel >= -6 ? front : -front;
-                const to = riv.x + away * (away === front ? 40 : 46);
-                if (to < L.kidA || to > L.kidB) away = -away;
-                face(away);
-                step(KID.walk);
-                return;
-            }
             face(dx < 0 ? -1 : 1);
             stand();
             return;
@@ -567,19 +555,7 @@ export const lido = {
             sfx.at(k.x, k.y).giggle();
             return;
         }
-        // The security officer on his knees at a lounger gets it too, now and then; and, once the
-        // kid is on her side, the gulls overhead.
-        const riv = this.who('riv_loungers');
-        if (riv?.on && riv.state !== 'acting' && time > (k.nextRival ?? 6000) && (riv.x - k.x) * k.dir > 20 && Math.abs(riv.x - k.x) < 110) {
-            k.nextRival = time + 14000;
-            k.pauseUntil = time + 700;
-            stand();
-            this.jet(k.x + k.dir * NOZZLE.level[0], k.y + NOZZLE.level[1], riv.x, riv.y - 20, 380);
-            sfx.at(k.x, k.y).jet();
-            s.time.delayedCall(200, () => sfx.at(riv.x, riv.y).grumble());
-            this.people.play(riv, 'shake');
-            return;
-        }
+        // Once he is on her side, at the gulls overhead.
         if (fed && time > (k.nextGull ?? 0)) {
             k.nextGull = time + 6400;
             this.kidGulls(k);

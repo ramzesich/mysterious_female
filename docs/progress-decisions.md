@@ -10393,3 +10393,14 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   `turns` in the save: the last letter and the last song at the Spinnaker's piano, by name, written as each is given or played (`nextTurn`, `tookTurn` in
   `src/save.js`). A new game starts both again; with the save off (`DEV_FRESH`) so does every load, but with `?real`.
 - Tests: `boot`, `region2.letter`, the new `region2.turns` (both over loads), `region9.spinnaker` pass, the rest not run.
+
+## 2026-12-18: the rival taken off deck 11 and the boat walkway (the Refinement session)
+
+- The user saw all his eight places on one sheet: "Let's remove him from 5, and from the 6A/B." So `riv_loungers` (deck 11, under a lounger, regions 6
+  and 7; with it the kid's squirt at him and the kid keeping clear of his spot with the cone) and `riv_walkway` (looking into a tender; his "!" and his
+  hurry aft, `rivalOnWalkway`) are gone. The loungers and the umbrella on deck 11 stay. The user had never seen the walkway's: he was there only once
+  region 7 was open, and was gone within 3 s of noticing her.
+- He is left in six places: deck 5's forward stairs, the stage, the galley, the laundry, the sun deck with the horn's scene, the bridge.
+- **Next, the user's order:** his new animation on the sun deck ("7: He needs a new animation": he goes down on his knees and up again every two
+  seconds; what he does instead is still open), **then the kid with his squirt** on deck 11.
+- Tests: `boot`, `region6`, `region7`, `mishaps.jet`, `region8.horn` with their cases, 26 scenarios, pass; the rest not run.
