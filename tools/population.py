@@ -875,9 +875,11 @@ PROPS = {
     # doorway is the last frame of the stand's own fall, src/world/quiet.js.)
     # What stands in the way on deck 7's flights up: the carpet's roll, the florist's flowers for
     # the wedding, the auction's crates and a canvas.
-    "prop_florist_1": (7, 78.4, "flower-vase", 0, dict(until="region:5")),
-    "prop_florist_2": (7, 77.95, "rose-vase", 0, dict(until="region:5")),
-    "prop_florist_3": (7, 77.45, "flower-vase", 0, dict(until="region:5", flip=True)),
+    # (Since 2026-12-18, plan-the-rest §7l, 5, the user's 5A: the florist's vases on the forward flight's first six steps
+    # themselves, flowers and roses by turns, behind her as anyone on a flight (`flight`); were three on the floor beside it.
+    # Its foot at 79.0 m, a step 11 px along and 9 up.)
+    **{f"prop_florist_{k}": (7, 79.0 - 11 * k / 48, "rose-vase" if k % 2 == 0 else "flower-vase", 9 * k, dict(until="region:5", flight=True))
+       for k in range(1, 7)},
     # (The auction's two crates one generated picture since 2026-12-06, the user: "Proper auction crates have to be generated
     # and placed there"; try 1, its stencils drawn again by pixels and its glasses touched up by the user in Paint:
     # assets/source/things/tries/auction-crates/. Where the two code-drawn ones stood, 105.55 and 106.25 m.)

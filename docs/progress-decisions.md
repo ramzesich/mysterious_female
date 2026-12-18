@@ -10273,3 +10273,16 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   shrug alone. `region1.fill` presses ↑ at both feet and checks no words.
 - A start place, `rehearsal5` (deck 5, 201.0 m), walked as given. Tests: `boot`, `stairs`, `region1.fill`, `region3` pass, the rest not run.
   Pictures: `docs/stair-blockers/mock-3A.png`, `built-3.png` (and their GIFs).
+
+## 2026-12-18: the stairs' blockers, 4 and 5: the photo session left, the florist's vases on the steps (the Refinement session)
+
+- **4, the atrium's photo session:** shown to the user as it is, shut and open (`docs/stair-blockers/as-found-4-shut.png`, `-shut-flash.png`,
+  `-open.png`): "It's fine". Left as it was.
+- **5, deck 7's forward flight up to 8:** mock-ups from the game's own vases, 5A (a vase on each of the first six steps) and 5B (every other
+  step); the user took 5A. The three vases on the floor beside the flight went; `prop_florist_1` to `_6` stand on steps 1 to 6 (79.0 m less
+  11 px a step, 9 px up), `flower-vase` and `rose-vase` by turns, until region 5. A prop's new `flight` (src/world/world.js) puts it at the depth
+  of the people on a flight, `DEPTH.playerBehind - 0.02`: behind her. The DELIVERY rope at deck 8's end only (`BLOCKS`' `"top"`): ↑ at the
+  foot, the shrug alone. The florist and her urns as they were.
+- A start place, `vases7` (deck 7, 80.9 m), walked as given. Tests: `boot`, `region2` (with its cases) pass, the rest not run; `region2`'s check
+  of deck 7's forward flight now checks the six vases, the rope at the top and the shrug with no words. Pictures: `mock-5A.png`, `mock-5B.png`,
+  `as-found-5.png`, `built-5.png`, `built-5-up.png`.
