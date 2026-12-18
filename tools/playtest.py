@@ -2986,7 +2986,9 @@ def scenario_region1(b):
     ok &= check(b.state()["x"] < exact_x(90), "and is hopped", b.state())
     # The way on: the crew trunk opens with his card; the guest stairs stay roped.
     s = climb(b, "stairs-midship-5-6", 0.5)
-    ok &= check(s["y"] == D5 and "WET FLOOR" in blocked(b), "the midship stairs: the cleaner's wet floor", blocked(b))
+    # (The cleaner stands on them since 2026-12-18: at their foot the shrug alone, no words, as in `region1.fill`.)
+    last = b.eval("window.__ship.lastBlocked")
+    ok &= check(s["y"] == D5 and bool(last) and last["shrug"] and not last["text"], "the midship stairs, the cleaner on them: no way up, a shrug", (s, last))
     go(b, 4, 125)
     b.tap("e")
     b.hold("up", 5.0)
@@ -11396,6 +11398,210 @@ def scenario_region8__bird(b):
     return ok
 
 
+def scenario_region8__terrace(b):
+    """Deck 12's lamp on the terrace's wall (L4) and the two restaurants made again (12AK; the user, 2026-12-18): off the climb, up to
+    the terrace's door, it is lit, in profile on the wall's outer face; on through Los Lobos, under the pinata, and Le Bistro, each
+    with its picture and its window on the sea, the anniversary couple at Le Bistro's window hand in hand, then his kiss, whatever she
+    cries or throws; a flare puts her back at the lamp, on deck 12, and nothing reaches her there."""
+    S = "window.__ship"
+    mine = lambda: b.eval(f"{S}.save.lastCheckpoint")
+    b.open("?reset&play&at=terrace&cards=all", start=None)
+    wait(0.6)
+    ok = check(mine() != "cp_12_terrace", "on the terrace, off the climb: the lamp dark", mine())
+    hold_until(b, "left", lambda st: st["x"] < 10767, 5)
+    at = b.eval(f"(() => {{ const c = {S}.checkpoints.find(c => c.id === 'cp_12_terrace'); return [c.lamp.x, c.lamp.angle, c.lamp.texture.key, c.door] }})()")
+    ok &= check(mine() == "cp_12_terrace" and at == [10752, -90, "lamp-ceiling-on", None], "at the door it is lit, on the wall's outer face", (mine(), at))
+    b.shot("region8-terrace")
+    rooms = b.eval(f"""(() => {{ const o = {{}}; for (const q of {S}.worldLayer.list) if (/^(bistro|lobos)-room$/.test(q.texture?.key)) o[q.texture.key] = [q.x, q.y]; return o; }})()""")
+    ok &= check(rooms == {"bistro-room": [10176, 288], "lobos-room": [10464, 288]}, "both rooms' pictures in their places", rooms)
+    b.tap("e")
+    wait(0.3)
+    hold_until(b, "left", lambda st: st["x"] < exact_x(211.5), 6)
+    b.key("down", True)
+    wait(0.2)
+    hold_until(b, "left", lambda st: st["x"] < exact_x(210.1), 8)
+    b.key("down", False)
+    wait(0.3)
+    for m in (208, 202):
+        hold_until(b, "left", lambda st: st["x"] < exact_x(m) + 20, 10)
+        b.tap("e")
+        wait(0.3)
+    hold_until(b, "left", lambda st: st["x"] < exact_x(201), 6)
+    ok &= check(b.state()["x"] < exact_x(201), "under the pinata and through both rooms by key", b.state())
+    pair = lambda: b.eval(f"(p => [p.sprite.x, p.sprite.flipX, p.sprite.anims.currentAnim.key.split('-').pop()])({S}.world.people.list.find(p => p.id === 'amb_bistro_pair'))")
+    b.teleport(exact_x(204.3), D12)
+    ok &= check(wait_js(b, f"{S}.world.people.list.find(p => p.id === 'amb_bistro_pair').sprite.anims.currentAnim.key.endsWith('kiss')", 8), "the couple at the window: he kisses her hand", pair())
+    ok &= check(wait_js(b, f"{S}.world.people.list.find(p => p.id === 'amb_bistro_pair').sprite.anims.currentAnim.key.endsWith('hold')", 4), "and they are hand in hand again", pair())
+    b.eval(f"{S}.save.tangerines = 2; {S}.refreshHud(); 1")
+    b.hold("right", 0.1)
+    b.tap("f")
+    wait(0.8)
+    past = b.eval(f"{S}.loose.all.map(t => Math.round(t.img.x))")
+    b.tap("d")                              # (through it, hers again)
+    wait(0.5)
+    ok &= check(pair() == [10382, False, "hold"] and len(past) == 1 and past[0] > 10350, "a tangerine and her cry: nothing to them, the tangerine on past them", (pair(), past))
+    b.eval(f"{S}.lastMishap = null")
+    for _ in range(6):
+        b.teleport(exact_x(194), D12)
+        wait(1.3)
+        hold_until(b, "left", lambda st: b.eval(f"!!{S}.lastMishap") or st["x"] < exact_x(184), 9)
+        if b.eval(f"!!{S}.lastMishap"):
+            break
+    ok &= check(b.eval(f"{S}.lastMishap?.id") == "19", "a flare has her", b.eval(f"{S}.lastMishap"))
+    wait_js(b, f"!{S}.respawning && {S}.mode === 'play'", 16)
+    s = b.state()
+    ok &= check(abs(s["x"] - 10764) < 10 and s["y"] == D12, "she comes back at the terrace's lamp, on deck 12", s)
+    b.eval(f"{S}.lastMishap = null")
+    wait(12)
+    return ok & check(not b.eval(f"!!{S}.lastMishap"), "standing there twelve seconds, nothing reaches her", b.eval(f"{S}.lastMishap"))
+
+
+def scenario_region8__fan(b):
+    """Champs' fan with the foam finger (56, the user, 2026-12-18; src/world/fan.js): watching she is out of her way and washed 20%; she crouches in full colour before the
+    goal; the goal's sign and flash, her leap; from her landing she is in the way: 10f, hopped both ways, dashed through (the foam finger after her, each way); a tangerine
+    thrown at her then goes back, one at her back flies by, a lob goes over her; never down on top of her; the cake gets by while she watches, or with "Excuse me!"."""
+    S, ok, X = "window.__ship", True, exact_x(94.7917)
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_fan_12')"
+    st = lambda: b.eval(f"{Q}.state()")
+    wash = lambda: b.eval(f"(p => Math.round((p.washed ? p.washK : 0) * 100) / 100)({Q}.p)")
+    scene = lambda: b.eval(f"{S}.lastMishap?.id ?? null")
+    b.open("?reset&play&at=fan12&did=bb1,bb5&regions=1,2,3,4,5,6,7,8&tangerines=infinite", start=None)
+    wait(0.5)
+    M = st()["marks"]
+    put = lambda t: b.eval(f"{Q}.t = {t}; {Q}.graceUntil = 0; {Q}.act = null; {Q}.p.lets = false; 1")
+
+    def again():
+        for k in ("left", "right", "space", "up"):
+            b.key(k, False)
+        wait_js(b, f"{S}.mode === 'play'", 9)
+        b.eval(f"[...{S}.loose.all].forEach(t => {S}.loose.remove(t)); {S}.lastMishap = null; 1")
+
+    # Her round, watched from the side.
+    at = lambda who, clip: b.eval(f"(p => p.meta.anims.{clip}.indexOf(+p.sprite.frame.name))({S}.world.people.byId.{who})")
+    man = lambda: at("amb_champs_c", "cheer")
+    put(1)
+    wait(0.5)
+    a = st()
+    wait(0.4)
+    ok &= check(a["stage"] == "watch" and not a["blocking"] and wash() == 0.2 and st()["ball"][:2] != a["ball"][:2] and man() < 0 and at("amb_champs_c", "eat") > 0, "watching: no bar to her, washed 20%, the ball on its way, the man at his wings", (a, wash(), man()))
+    # (From the tell's start: her colours ease back over it.)
+    put(M["tell"] - 0.02)
+    wait(0.42)
+    ok &= check(st()["stage"] == "tell" and not st()["blocking"] and not st()["sign"], "the tell before the goal", st())
+    wait(0.1)
+    ok &= check(st()["sign"] and st()["flash"] and st()["goals"] >= 1 and not st()["blocking"] and st()["y"] < D12 - 8 and wash() == 0, "the goal: the sign, the flash, she is in the air in her own colours", (st(), wash()))
+    b.shot("region8-fan-goal")
+    wait(0.6)
+    ok &= check(st()["blocking"] and st()["y"] == D12 + 1 and man() > 0 and at("amb_champs_d", "raise") > 0, "landed: in her way, on the floor, the man's fist and the woman's beer up", (st(), man()))
+    # The bartender, on a clock of his own: the mug rubbed, then held up to the light; behind the counter.
+    b.eval(f"{Q}.mugT = 0.5; 1")
+    wait(0.1)
+    rub = at("amb_barman_champs", "rub")
+    b.eval(f"{Q}.mugT = 5; 1")
+    wait(0.1)
+    ok &= check(rub > 0 and at("amb_barman_champs", "look") > 4 and b.eval(f"{Q}.counter.depth > {S}.world.people.byId.amb_barman_champs.sprite.depth"), "the bartender rubs his mug and holds it up, behind the counter", (rub, at("amb_barman_champs", "look")))
+    wait_js(b, f"{Q}.stage === 'watch' && {Q}.t > 0.5", 5)
+    ok &= check(not st()["blocking"] and wash() == 0.2, "back at the screen, out of the way", (st(), wash()))
+    # Run by while she watches; run into; hopped; both ways.
+    for way, sg in (("left", -1), ("right", 1)):
+        b.teleport(X - sg * 90, D12)
+        put(0.1)
+        b.hold(way, 1.2)
+        ok &= check((b.state()["x"] - X) * sg > 30 and not scene(), f"{way}: run by while she watches", (b.state()["x"], scene()))
+        again()
+        b.teleport(X - sg * 100, D12)
+        wait(1.1)
+        put(M["up"])
+        b.key(way, True)
+        ok &= check(wait_js(b, f"{S}.lastMishap?.id === '10f'", 2), f"{way}: run into as she cheers, 10f", scene())
+        b.key(way, False)
+        wait(0.8)
+        ok &= check(st()["stage"] == "cheer", "she cheers on while she is down", st())
+        again()
+        b.teleport(X - sg * 120, D12)
+        wait(1.1)
+        put(M["up"])
+        b.key(way, True)
+        wait_js(b, f"({Q}.t = {M['up']}, ({X} - {S}.player.x) * {sg} <= 62)", 3)
+        b.key("space", True)
+        wait(0.3)
+        b.key("space", False)
+        b.eval(f"{Q}.t = {M['up']}; 1")
+        wait(0.4)
+        ok &= check((b.state()["x"] - X) * sg > 20 and not scene(), f"{way}: hopped", (b.state()["x"], scene()))
+        again()
+        # Her dash.
+        b.teleport(X - sg * 60, D12)
+        wait(1.1)
+        put(M["up"] - 0.3)
+        b.key(way, True)
+        wait(0.05)
+        b.tap("d")
+        want = "pointl" if sg < 0 else "pointr"
+        ok &= check(wait_js(b, f"{Q}.act?.clip === '{want}'", 2) and not scene(), f"{way}: dashed through, the foam finger after her", (st(), scene()))
+        b.key(way, False)
+        wait(1.2)
+        again()
+
+        def throw(dist, t, up=False):
+            """A tangerine thrown at her: [how it lies from her at last, her answer]."""
+            b.teleport(X - sg * (dist + 6), D12)
+            wait(1)
+            b.hold(way, 0.05)
+            put(t)
+            if up:
+                b.key("up", True)
+            b.tap("f")
+            acts = set()
+            for _ in range(80):
+                b.advance(1 / 60)
+                acts.add(st()["act"])
+            at = b.eval(f"(t => t && t.img.x - {X})({S}.loose.all.at(-1))")
+            again()
+            return (at or 0) * sg, acts - {None}
+
+        bat = "batr" if sg < 0 else "batl"
+        for d in (80, 120):
+            got = throw(d, M["land"] + 0.2)
+            ok &= check(got[0] <= 0 and got[1] == {bat}, f"{way}: a tangerine from {d} px as she cheers is batted back", got)
+        got = throw(80, 0.3)
+        ok &= check(got[0] > 40 and not got[1], f"{way}: one at her back flies by", got)
+        got = throw(120, M["land"] + 0.2, up=True)
+        ok &= check(got[0] > 20 and not got[1], f"{way}: a lob goes over her", got)
+    # She stands where the fan lands: let by.
+    put(0.1)
+    b.teleport(X + 6, D12)
+    wait(1.1)
+    put(M["goal"])
+    wait(0.8)
+    ok &= check(st()["stage"] == "cheer" and not st()["blocking"] and abs(b.state()["x"] - X - 6) < 2 and not scene(), "never down on top of her", (st(), b.state()["x"]))
+    again()
+    # The cake: by while she watches; "Excuse me!" as she cheers.
+    for t, cry in ((0.1, False), (M["up"], True)):
+        b.teleport(X + 80, D12)
+        wait(1.1)
+        b.eval(f"{S}.world.carryBox.take('cake'); 1")
+        put(t)
+        b.key("left", True)
+        if cry:
+            b.tap("d")
+        t0 = now()
+        while b.state()["x"] > X - 24 and now() - t0 < 4 and not scene():
+            b.advance(1 / 30)
+            b.eval(f"{S}.world.carryBox.lean = 0; 1")
+        ok &= check(b.state()["x"] <= X - 24 and not scene(), "the cake gets by " + ('with "Excuse me!"' if cry else "while she watches"), (b.state()["x"], scene(), st()))
+        again()
+        b.eval(f"{S}.world.carryBox.drop?.(); 1")
+    # After the catch: the fan and the match gone, the bar's others at their own.
+    b.eval(f"{S}.save.flags.push('catch'); {S}.world.refresh(); 1")
+    wait(0.5)
+    a = at("amb_champs_d", "sip"), at("amb_barman_champs", "rub"), at("amb_barman_champs", "look")
+    wait(1.6)
+    c = at("amb_champs_d", "sip"), at("amb_barman_champs", "rub"), at("amb_barman_champs", "look")
+    ok &= check(not b.eval(f"{Q}.p.sprite.visible") and not st()["ball"][2] and a != c and c[0] >= 0, "after the catch the fan is gone, the others go on", (a, c, st()))
+    return ok
+
+
 def scenario_region8__taichi(b):
     """Deck 12's tai chi class (55, the user, 2026-12-17; src/world/taichi.js): at the rail out of her way and washed 20%, she runs by all three; stepping in they take
     their colours back before they are in her way; run into, 10f, and they hold the pose until she is gone; each hopped in turn both ways out of a gust; her dash
@@ -11813,8 +12019,8 @@ def scenario_region8__champs(b):
     left = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && o.visible && o.x > {x0} && o.x < {x0 + 960} && o.y > {D12 - 126} && o.y < {D12 + 6} && o.frame.name !== 'rope-barrier').map(o => o.frame.name)")
     plate = js(b, f"{S}.worldLayer.list.filter(o => (o.text || o.signText || '').startsWith('Champs')).length")
     ok &= check(not left and plate == 0, "the old pieces and the plate by the door gone", (left, plate))
-    fans = js(b, f"['amb_champs_d', 'amb_champs_c', 'amb_champs_b'].map(id => {{ const p = {S}.world.people.byId[id]; return [Math.round(p.sprite.x) - {x0}, p.sprite.flipX]; }})")
-    ok &= check(fans == [[336, False], [556, True], [614, False]], "a fan at each end of the counter, facing it, the third before the screen", fans)
+    fans = js(b, f"['amb_champs_d', 'amb_champs_c', 'haz_fan_12_1'].map(id => {{ const p = {S}.world.people.byId[id]; return [Math.round(p.sprite.x) - {x0}, p.sprite.flipX]; }})")
+    ok &= check(fans == [[340, False], [551, True], [614, False]], "a fan at each end of the counter, facing it, the third before the screen", fans)
     b.shot("region8-champs")
     b.teleport(exact_x(101), D12)
     s = hold_until(b, "left", lambda s: s["x"] < exact_x(84.4), 14)

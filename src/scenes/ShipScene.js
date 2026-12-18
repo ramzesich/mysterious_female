@@ -1565,8 +1565,9 @@ export class ShipScene extends Phaser.Scene {
     // A checkpoint (§5.5): a door with its lamp, on a deck or on a balcony. `door`: its picture, the white crew door
     // or a place's own (the theatre's padded ones, the panelled rooms' wood ones: plan-the-rest §7e), lit as its
     // `-ajar` twin; `door: null`: at a door that is drawn already (a room's, cabin 8206's, a trunk's): the lamp only.
-    // `lamp`: its picture (`lamp-ceiling` on a balcony, hung from the recess's ceiling), lit as its `-on` twin.
-    addCheckpoint(id, x, y, { route = 'inside', door = 'door-crew', rise = LAMP_RISE, lamp: lampKey = 'lamp' } = {}) {
+    // `lamp`: its picture (`lamp-ceiling` on a balcony, hung from the recess's ceiling), lit as its `-on` twin. `wall`: on the
+    // face of a wall across the deck, seen in profile, that many px from x (deck 12's terrace: the ceiling's lamp turned).
+    addCheckpoint(id, x, y, { route = 'inside', door = 'door-crew', rise = LAMP_RISE, lamp: lampKey = 'lamp', wall = 0 } = {}) {
         const depth = route === 'inside' ? DEPTH.props : DEPTH.exterior + 0.1;
         const items = [];
         const sprite = door ? this.add.image(x, y, 'shipart', door).setOrigin(0.5, 1).setDepth(depth) : null;
@@ -1576,14 +1577,19 @@ export class ShipScene extends Phaser.Scene {
         // (A lamp on a balcony's ceiling lights only under the ceiling: its glow cut at the ceiling's edge, the lamp's top,
         // and the lamp hung by its top, so that its pop at the lighting grows downward; on the hull over it no light can
         // be: the user, 2026-12-10.)
-        const ceiling = lampKey === 'lamp-ceiling';
+        const ceiling = lampKey === 'lamp-ceiling' && !wall;
+        if (wall) {
+            const out = -Math.sign(wall), half = glow.width / 2;
+            lamp.setAngle(-90 * out).setX(x + wall);
+            glow.setX(x + wall).setCrop(out > 0 ? half - 2 : 0, 0, half + 2, glow.height);
+        }
         if (ceiling) {
             lamp.setOrigin(0.5, 0).setY(y - rise - lamp.height / 2);
             glow.setCrop(0, glow.height / 2 - lamp.height / 2, glow.width, glow.height);
         }
         items.push(glow, lamp);
         this.worldLayer.add(items);
-        const cp = { id, x, y, route, door: sprite, frame: door, rise, lamp, lampKey, ceiling, glow, active: false, items };
+        const cp = { id, x, y, route, door: sprite, frame: door, rise, lamp, lampKey, ceiling, wall, glow, active: false, items };
         this.checkpoints.push(cp);
         if (this.save.lastCheckpoint === id) this.lightCheckpoint(cp, false);
         return cp;
@@ -5128,11 +5134,12 @@ export class ShipScene extends Phaser.Scene {
         this.tweens.add({ targets: c.lamp, scale: 1.8, duration: 160, yoyo: true, ease: 'Quad.easeOut' });
         for (let i = 0; i < 14; i++) {
             // (Under a ceiling, a fan downward only.)
-            const angle = c.ceiling ? (Math.PI * i) / 13 : (Math.PI * 2 * i) / 14;
-            const spark = this.add.image(c.x, c.y - c.rise, 'dot').setTint(0x7dffa0).setDepth(DEPTH.fx);
+            // (On a wall's face, away from the wall.)
+            const angle = c.ceiling ? (Math.PI * i) / 13 : c.wall ? Math.PI * (i / 13 - 0.5) + (c.wall > 0 ? Math.PI : 0) : (Math.PI * 2 * i) / 14;
+            const spark = this.add.image(c.lamp.x, c.y - c.rise, 'dot').setTint(0x7dffa0).setDepth(DEPTH.fx);
             this.worldLayer.add(spark);
             this.tweens.add({
-                targets: spark, x: c.x + Math.cos(angle) * 22, y: c.y - c.rise + Math.sin(angle) * 22, alpha: 0,
+                targets: spark, x: c.lamp.x + Math.cos(angle) * 22, y: c.y - c.rise + Math.sin(angle) * 22, alpha: 0,
                 duration: 500, ease: 'Quad.easeOut', onComplete: () => spark.destroy(),
             });
         }

@@ -241,6 +241,7 @@ new one added there should be added here too.
 | `deck12`: the sun deck, over the pools | <http://localhost:8000/?play&at=deck12&cards=all> |
 | `sundeck`: the sun deck, between the sunbather and the sports court, 9.7 m aft of the old lady on her lounger (no `&cards=all`: every flag set, she is gone); with her mojito in hand `&carry=cocktail`: walk left, E | <http://localhost:8000/?play&at=sundeck&carry=cocktail> |
 | `taichi12`: the sun deck, 3.8 m aft of the tai chi class, after the horn: walk left; D and F to try the dash and a tangerine | <http://localhost:8000/?play&at=taichi12&did=bb1,bb5,engineer,horn,lady&regions=1,2,3,4,5,6,7,8&tangerines=infinite> |
+| `fan12`: Champs, 3.2 m aft of the fan with the foam finger: walk left; D and F to try the dash and a tangerine while she cheers a goal | <http://localhost:8000/?play&at=fan12&did=bb1,bb5&regions=1,2,3,4,5,6,7,8&tangerines=infinite> |
 | `court`: the sports court | <http://localhost:8000/?play&at=court&cards=all> |
 | `technical`: the technical ladder's foot, at Cagney's | <http://localhost:8000/?play&at=technical&cards=all> |
 | `shuffle12`: the shuffleboard, just aft of it (go left onto the lane) | <http://localhost:8000/?play&at=shuffle12&did=bb1,bb5,engineer,horn,lady&regions=1,2,3,4,5,6,7,8> |

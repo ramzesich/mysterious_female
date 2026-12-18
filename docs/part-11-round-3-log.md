@@ -4050,7 +4050,60 @@ the same slow rhythm;** at the rail washed 20% and passable, the cake too; in he
 - 45 generations (0.9 left till 2026-12-24) and 16 cents of the credits ($19.82 left): an edit costs about 2 cents, a clip about 1.
 - **Tests:** `region8.taichi` new; 37 scenarios (`boot region8 region9 throw highlight finale golden` and their cases) pass, the rest not run; `check_overlaps` its two old lines; `check_sits` within bounds.
 
-**Next:** 56, Champs' fan with the foam finger. Next free name **12AE**.
+### 56, Champs' fan with the foam finger: BUILT and APPROVED (2026-12-18)
+
+`deck12/fan_place.py`, `deck12/fan-place.png`: the bar as it is since its redecoration. The plan's "leaps back into her lane" hardly shows in a side view (3 px down and a change of wash): a rough from her own pictures
+(`deck12/fan-rough.png`), **12AE** her back to us throughout, **12AF** she spins round to us in the leap. **The user: "Ok, but generate all the animations properly"** (12AF, the same fan; the plan's "he" reads as a young woman).
+
+- **Her dash:** "Foam finger follows": she points it after Bumbusik, then goes back to cheering. **A tangerine:** "Bats it back, but only when she is an obstacle. When she is passable, the tangerine moves inaffected".
+- **As built:** `src/world/fan.js`, `FAN`, `haz_fan_12` (in `amb_champs_b`'s place), `?at=fan12`; one clock of 6.4 s: 3.2 s watching (passable, washed 20%), the ball on the screen on its way; 0.45 s of crouching in full colour, the tell; the
+  goal (three flashes, a "GOAL!" sign, mine, approved; a roar, `sfx.goal`); 0.43 s in the air, spinning; in her way from the landing, 1.5 s of cheering; the turn back, free 0.29 s into it. The man in green on the stool cheers at the
+  goals only. A hop from 44 to 88 px short clears her, both ways. She cheers on while she points, bats, or whoever bounced off her is down; she never comes down on top of her. With the cake she carries on (point A); "Excuse me!" lets her by.
+- **A tangerine's height where the foam finger meets it** is worked out from its flight: at her arm's level or low it is batted back, over 50 px it flies on over her head.
+- In her own colours (on the palette her ponytail was greenish). Her feet stay on the floor line throughout (in the preview 3 px up while she watches: on the skirting board).
+- 5 of the day's generations and 14 cents ($19.68 left; 0 generations till 2026-12-24).
+- **Tests:** `region8.fan` new; with it `boot`, `region8.champs`, `region8.handheld` pass, the rest not run; `check_overlaps` its two old lines; `check_sound` measures the roar within bounds and still fails the Spinnaker's four `pianoSong`s, as before.
+
+### Champs' guests made again and its bartender: BUILT and APPROVED (2026-12-18)
+
+The user, after 56: "We need to regenerate the two persons sitting at the bar, they look small and bad. And we need to put a new bartender behind the bar", cleaning glasses. (The build had shrunk the two to 0.8: heads of 14 px
+beside her 17.) Asked one at a time: the **same two, done properly**; the bartender a **big bearded man** (bald, ginger beard, navy polo, cream apron); at a goal **the woman yes, the bartender no**.
+
+- **The user's corrections:** "The bar stools have to be in profile, not at an angle" (the generated seats, rings and bases were ovals: mended by rule, `champs_bar-raw/stools.py`); "move them 1px up"; the counter's own three stools stay
+  as they are ("No"); the man's basket of wings, asked about in a still, "with the animation it looks fine".
+- **As built:** `beside` in `src/world/fan.js`, `FAN.bar`: on the match's clock the man (93.48 m) eats a wing and punches the air at a goal, the woman (89.08 m) sips and raises her beer; the bartender (`amb_barman_champs`, 90.35 m), on a clock of
+  his own, rubs a mug twice and holds it up to the light. He stands 10 px up behind the counter so that his hands show; the counter is drawn again over him (the room is one picture). Washed 20% as the bar. After the catch the fan
+  and the match are gone and the three go on.
+- 32 cents ($19.36 left). Sources: `assets/source/people/champs_bar-raw/`.
+- **Tests:** `boot`, `region8.fan` (with the three in it), `region8.champs` pass, the rest not run; `check_overlaps` its two old lines.
+
+### L4, the lamp at the terrace's door, with Le Bistro and Los Lobos made again: BUILT and APPROVED (2026-12-18)
+
+The lamp was mocked up three ways in the running game (`deck12/lamp_mock.py`: 12AG on the wall's outer face, 12AH on its inner one, 12AI on its edge); before one was chosen the user: **"This place (Los Lobos), and the adjacent place
+to the left, they both have to be redesigned. They look bad now. So let's do all of that, together with the lamp. Please find some photos of the places."** (So plan §7k's second place is done here, ahead of its turn, on the user's word.)
+
+- **The photos:** nine of this very ship's two rooms, in a public gallery (cruisedeckplans.com, r=3733 and r=3732), kept in the shared folder's git-ignored `reference/restaurants-12/`; none was sent anywhere.
+- **The looks,** drawn flat at the game's size (`assets/source/restaurants/roughs.py`, `deck12/restaurants-rough.png`): 12AJ the couple before the smoked mirrors, Los Lobos white with two skulls and the skeleton lady; **12AK, the user's:** the
+  couple's table at the window, a laid one before the mirrors; Los Lobos in dark wood, a window on the sea over the booths, one skull. Washed 20% ("Yes", of 12 and 20).
+- **As built:** `tools/build_restaurants.py`, each room's back one picture (`roompicture`), its name and its ends by rule; the floors the map's tiles (a diamond carpet, `BISTRO_CARPET`; a herringbone, `CANTINA_FLOOR`); the window's table and its
+  two chairs pieces of their own, for whoever sits there. Gone with the old rooms: the zinc bar, the chandelier, the flower painting, the cantina's bar, flags, chilies, cactus, and their three people, the couple (she read as a child,
+  their wicker chairs part of their pictures) and the waiter in the sombrero: **who comes in their place is to be asked, the couple first.** The pinata hangs where it did.
+- **The lamp** (`cp_12_terrace`, 214.25 m, 12AG): the balconies' ceiling lamp in profile on the wall's outer face over the door (`wall` in `addCheckpoint`), lit as she comes to the door from the climb. Walked before and after: a flare's hit
+  (191 m) sent her to deck 11's café at 193 m; now she is back a step aft of the terrace's door.
+- 16 cents ($19.20 left; 0 generations till 2026-12-24): four redraws, two used (each a little of the other try).
+- **Tests:** `region8.terrace` new; with it 17 scenarios (`boot region8 throw checkpoints` and their cases) pass, the rest not run; `check_overlaps` its two old lines.
+
+### Le Bistro's couple: BUILT and APPROVED (2026-12-18)
+
+Asked one at a time: **"2"**, an elderly couple on their anniversary (of the old pair done properly, them, a first date); **"1"**, old-school elegance (a silver bun, burgundy velvet, pearls; bald, a white moustache, a black suit, a red bow tie and a rose:
+nobody aboard looks so, the ten older people laid side by side first); hands held, then his kiss on hers; her dash, **nothing at all**; a tangerine, **it rolls by**.
+
+- **As built:** `amb_bistro_pair` (206.3 m), one picture of the two with their table and chairs (`assets/source/people/anniversary-raw/`), full-size grown-ups, washed 20% as the room: five seconds hand in hand, the kiss, round and round; `hear: "own"`.
+- **The user's correction:** "Remove her laugh after the kiss, it looks terrible. Leave the rest as shown": gone.
+- The window's table and chairs are theirs now, no pieces of the map. 9 cents ($19.11 left).
+- **Tests:** `boot`, `region8.terrace` (with them in it) pass, the rest not run; `check_overlaps` its two old lines.
+
+**Next:** 53, the violinist who plays for them, then who serves in Los Lobos; then 68, the lobster. Next free name **12AL**.
 
 ## Deck 10 (the Refinement session)
 

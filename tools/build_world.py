@@ -189,6 +189,10 @@ def build_world():
             # (Over a room's door, at its middle: the lamp only, as a room's own checkpoint.)
             d = next(d for r in rooms for d in r["doors"] if d.get("id") == door[5:])
             cp.update(x=d["outX"], over=True)
+        elif door and door.startswith("wall:"):
+            # (On the outer face of the wall across the deck, over its door: the lamp in profile, at this metre, which she
+            # passes and comes back to a step from.)
+            cp["wall"] = B.exact_x(float(door[5:])) - x
         elif door:
             cp["door"] = door
         ents.append(cp)
@@ -647,6 +651,9 @@ def build_world():
     ents.append(dict(kind="roompicture", id="aerobics", x=B.exact_x(65), y=B.floor_y(11), route="inside"))
     # (And its gym's, the user, 2026-12-17, 11EQ; tools/build_gym.py.)
     ents.append(dict(kind="roompicture", id="gym", x=B.exact_x(82), y=B.floor_y(11), route="inside"))
+    # (And deck 12's Le Bistro and Los Lobos, the user, 2026-12-18, 12AK; tools/build_restaurants.py.)
+    ents.append(dict(kind="roompicture", id="bistro", x=B.exact_x(202), y=B.floor_y(12), route="inside"))
+    ents.append(dict(kind="roompicture", id="lobos", x=B.exact_x(208), y=B.floor_y(12), route="inside"))
     # The Spinnaker Lounge's room (src/world/spinnaker.js; the user, 2026-12-15): its left edge, its floor.
     ents.append(dict(kind="spinnaker", id="spinnaker", x=B.exact_x(44), y=B.floor_y(12), route="inside"))
     # Region 7's (src/world/outside.js).

@@ -1851,6 +1851,18 @@ export const BIRD = { stride: 4.55, lead: 60, railMs: 600, near: 40, by: 20, wai
 export const TAICHI = { rail: 3, step: 0.9, hold: 2, solidFrom: 0.55, freeFrom: 0.35, breath: 2, wobble: 1.5, offV: [40, 90],
                         reach: 18, body: 10 };     // (px from their middle, past half her body: on the floor, to their stretched-out foot; in the air)
 
+// Champs' fan with the foam finger (56, the user, 2026-12-18; src/world/fan.js). Her round: `watch` s at the screen, `tell` s of crouching, the leap (the clip's frames
+// `offAt` to `landAt`, `rise` px over the floor each), `cheer` s in the way from her landing, the turn, out of the way `freeAt` frames into it. `screen`: the
+// pitch on the bar's screen [x, y, w, h] in the world; `way`: the ball's, [part of the time to the goal, px along, px down]. The bar's others (`bar`): the man in green eats a wing from
+// `eat` s on and his fist goes up `fist` s after the goal for `fistS`; the blonde woman sips from `sip` s on and raises her beer `beer` s after the goal for `beerS`, held from her
+// frame `held` of the raise; the bartender, on a clock of his own, rubs his mug `rubs` times, then holds it up to the light, `light` s at its highest. `counter`: the
+// counter's top row in the room's picture, drawn again over him from there down, [its left edge, its right]. A tangerine: met `glove` px from her middle at the swing's frame `batAt` (over `armHigh` px, the first), sent back at `batV`.
+export const FAN = { watch: 3.2, tell: 0.45, cheer: 1.5, watchFps: 5, fps: 14, offAt: 5, landAt: 11, rise: [15, 23, 26, 28, 22, 11], freeAt: 4, reach: 14, body: 10,
+                     screen: [5000, 322, 77, 43], signS: 1.5,
+                     way: [[0, 40, 21], [0.14, 30, 12], [0.27, 46, 7], [0.41, 38, 27], [0.55, 52, 31], [0.68, 48, 15], [0.79, 62, 10], [0.89, 60, 26], [1, 75, 21]],
+                     glove: 34, batAt: [2, 3], batFps: 15, batHigh: 50, armHigh: 26, batV: [150, 70],
+                     bar: { eat: 0.5, fist: 0.15, fistS: 1.6, sip: 1.3, beer: 0.3, beerS: 1.7, held: 5, rubs: 2, light: 0.6, counter: 90, span: [330, 563] } };
+
 export const CONGA = { speed: 29, gap: 18, herGap: 20, rad: 8, fps: 8, herFps: 11, shakeFps: 10, short: 40, over: 44, reach: 8,
                        grace: 4000, share: 3000 };
 export const TARP = { fps: 10, flutters: 2, out: [5, 24], gagFps: 12, front: 17, hit: 3, lands: 9, stack: [102, 250, 44], lull: 0.3, full: 7, near: 900 };

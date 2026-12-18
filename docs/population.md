@@ -174,6 +174,7 @@ user, 2026-11-28, built 2026-11-29: the lamp over the midships trunk's door on d
 | `cp_bridge` | 10 | 43 | The crew door by the bridge (the finale's retry) | 10 |
 | `cp_gym` | 11 | 82.6 | The crew door between the forward lobby and the gym's windows | 6 |
 | `cp_spa` | 11 | 72.21 | The white crew door inside the spa, forward of the water cooler (L8, 11DV, the user, 2026-12-15): off the forward stairs or the lift she never passes the gym's, and the sauna's steam sent her back to Cagney's | 9 |
+| `cp_12_terrace` | 12 | 214.25 | On the outer face of the wall over the terrace's door, where she arrives from the climb (L4, the user, 2026-12-18): Teppanyaki's flare sent her back down to deck 11's café |
 | `cp_pool` | 11 | 140.81 | The pool attendant's hut, wholly on the deck's wood (10 px aft, the user, 2026-11-26) | 6 |
 | `cp_garden` | 11 | 193.354 | The Garden Café's service door, its window run ending short of it (192 until 2026-12-14) | 6 |
 | `cp_technical` | 12 | 165 | A mahogany door at Cagney's forward end, the roof ladder's foot | 8 |
@@ -275,6 +276,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | The shuffleboard's disc (54, 2026-12-17), sliding, she running or standing | 12 | 25a at her front; 1 at her back | none: the built trip and fall; the built slip (sit). A load spilled, the cake forward or back as she would go | `discPush`, `discSlide`, `discClack`, `slip` | `region8.shuffle` |
 | The birdwatcher (`passenger`; `haz_bird_12`, the sun deck, 140.35 to 144.65 m; 69, 2026-12-17), run into as he walks under the gull | 12 | 10f | she bounces off and sits; he stands while she is down | `thump` | `region8.bird` |
 | The tai chi class (`passenger`; `haz_taichi_12`, the sun deck, 116.5, 119 and 121.5 m; 55, 2026-12-17), run into in their pose | 12 | 10f | she bounces off and sits; they hold the pose while she is down | `thump` | `region8.taichi` |
+| Champs' fan with the foam finger (`passenger`; `haz_fan_12`, 94.8 m; 56, 2026-12-18), run into as she cheers a goal | 12 | 10f | she bounces off and sits; the fan cheers on while she is down | `thump` | `region8.fan` |
 | `haz_chips` (the slots' spills) | 7 | 1 | none: her slide, then the built fall (sit) | `slip` | `region3` |
 | `haz_popcorn` (the man with the tub's spills, 2026-11-27; on the Stardust balcony since 2026-12-05) | 7 | 1 | none: her slide, then the built fall (sit) | `popcornRustle`, `popcornSpill`, `slip` | `mishaps.popcorn` |
 | Deck 10's officer's cap, rolling (`haz_capofficer_10`, `cap`, 2026-12-13) | 10 | 25a, 25b | none: the built falls | `knock`, `oh` | `region9.cap` |
@@ -1009,9 +1011,12 @@ inside; (72 `cp_chapel` went, §2.5); `blk_wedding`: the planner at 76, four gue
 | 83.25 | `npc_planner` | The wedding planner with a clipboard (no headset microphone since 2026-12-17) | Nobody passes her until the party goes in (42 px, to the ceiling, no bounce); bubble (the cake) within 4.5 m; E with the cake: `scn_wedding` | Idle, clipboard, walk, clap; her clips with the tray (`assets/ship/wedding.png`) |
 | 70-80 | `amb_wedding_guests` | Four guests chatting across the lobby | A block until `scn_wedding` | Shared bodies |
 
-**Champs Bar 82-102** (redecorated after the real bar, 2026-12-17: one picture, `tools/build_champs.py`). The fan with the foam
-finger before the screen (`amb_champs_b` 94.79), and two seated at the counter's two ends facing it (`amb_champs_c` 93.58 with
-his wings and his cheer, `amb_champs_d` 89.0 with a pint, a still); a navy sofa under the aft windows (98.3, part of the
+**Champs Bar 82-102** (redecorated after the real bar, 2026-12-17: one picture, `tools/build_champs.py`). **The fan with the foam
+finger before the screen (`haz_fan_12` 94.79; 12AF, the user, 2026-12-18, plan row 56)**: a round of 6.4 s: she watches, her back to us, passable, washed 20%; as the
+ball nears the goal she crouches in full colour; the goal (flashes, "GOAL!", a roar): she leaps, spinning round to us, and cheers in the way 1.5 s (10f; a hop clears her);
+turns back. Dashed through then, she points the foam finger after Bumbusik; a tangerine thrown at her then she bats back, else it flies by. Gone at the catch. Two guests at the counter's
+two ends facing it, made again at full size, their stools in profile (the user, 2026-12-18): the man in green (`amb_champs_c` 93.48), his wings, his fist up at each goal; the blonde woman (`amb_champs_d`
+89.08), a sip, her beer up at each goal. **The bartender** (`amb_barman_champs` 90.35), big, bald, a ginger beard: he rubs a mug, holds it up to the light, and takes no notice of the goals; a navy sofa under the aft windows (98.3, part of the
 picture); **`keep_handheld` at 97.92**, his handheld (15) on its
 left seat cushion, `pickup` after the table scene (`flag:table`); E; its close-up (the user, 2026-11-21); the midship lobby 102-110 with `blk_carpenter` on
 the 11-12 flight (the carpenter, "WALL REPAIR").
@@ -1059,8 +1064,8 @@ flourish starts so that the flame is up as she gets there; stopped, she passes i
 
 **The aft lobby 194-202.** `blk_fans` from below.
 
-**Le Bistro 202-208.** `amb_bistro` diners. **Los Lobos 208-214.** 211 `sec_pinata`: the piñata hung
-from the ceiling; the dash breaks it: `tan_12_pinata`; `amb_lobos` a waiter with maracas (ambient).
+**Le Bistro 202-208.** (Made again 2026-12-18 after the real room, as Los Lobos: `tools/build_restaurants.py`; the old couple and the waiter gone.) 206.3 `amb_bistro_pair`: an elderly couple on their anniversary at the window, hand in hand, every five seconds he kisses hers; nothing disturbs them. **Los Lobos 208-214.** 211 `sec_pinata`: the piñata hung
+from the ceiling; the dash breaks it: `tan_12_pinata`.
 
 **The aft terrace 214-220.** `gust_terrace` (every 7 s); 220 the rail: hop onto the sun cover and
 down to the Great Outdoors (built); `gull_terrace` at 218 perched.

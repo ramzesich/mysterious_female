@@ -44,8 +44,8 @@ COLS = SEA + LENGTH * PER_M + SEA
  KIDS_WALL, TEEN_WALL, CASINO_WALL, ARCADE_WALL, KIDS_CARPET, CASINO_CARPET, ARCADE_CARPET,
  BALCONY_RAIL, BRIDGE_WALL, BRIDGE_FLOOR, SPA_WALL, SAUNA_WALL, GYM_FLOOR, CAFE_WALL, CAFE_CARPET,
  SPINNAKER_CARPET, SUSHI_WALL, TEPPAN_WALL, BISTRO_WALL, CANTINA_WALL, CANTINA_FLOOR,
- CREW_FLOOR, SEVENSEAS_CARPET) = range(1, 75)
-TILE_COUNT = 74
+ CREW_FLOOR, SEVENSEAS_CARPET, BISTRO_CARPET) = range(1, 76)
+TILE_COUNT = 75
 
 # The furnished rooms' own walls and carpets (the user's photos, §5.3): the wall, and the carpet.
 # La Cucina's first metres are the grey-blue wall its marble portico stands on.
@@ -86,7 +86,7 @@ ROOM_LOOK = {
     "Cagney's Steakhouse": (WALNUT, DINING_CARPET),
     "Sushi Bar": (SUSHI_WALL, WOOD_FLOOR),
     "Teppanyaki": (TEPPAN_WALL, WOOD_FLOOR),
-    "Le Bistro": (BISTRO_WALL, DINING_CARPET),
+    "Le Bistro": (BISTRO_WALL, BISTRO_CARPET),
     "Los Lobos Cantina": (CANTINA_WALL, CANTINA_FLOOR),
 }
 # (Bliss's wooden dance floor was tried: one carpet reads better, the user.)
@@ -1320,6 +1320,8 @@ def build_objects():
     add(point("sundeck", "place", exact_x(138.2), floor_y(12), [prop("passed", "cp_technical")]))
     # (The tai chi class, 3.8 m short of it coming from aft: 55, 2026-12-17.)
     add(point("taichi12", "place", exact_x(125.3), floor_y(12), [prop("passed", "cp_technical")]))
+    # (Champs' fan, 3.2 m short of her coming from aft: 56, 2026-12-18.)
+    add(point("fan12", "place", exact_x(98.0), floor_y(12), [prop("passed", "cp_technical")]))
     # (`wedding12`: in Champs, 4 m short of where the wedding planner sees her, Cagney's lamp counted as passed, as on her way down from the funnel: the whole cake sequence, the user, 2026-12-17.)
     add(point("wedding12", "place", exact_x(92.5), floor_y(12), [prop("passed", "cp_technical")]))
     # Region 9's: by the wedding cake in Cagney's, in Splash Academy, at the captain's door.
@@ -2323,22 +2325,9 @@ def build_objects():
     at12(191.9 - 3.5 / 48, "bonsai", height("side-table-bg") - ON_SIDE_TABLE)
     at12(191.9 + 5.5 / 48, "iron-teapot", height("side-table-bg") - ON_SIDE_TABLE)
     at12(193.0, "bamboo-box")          # (its container straight on, as the spa's: the user, 2026-12-15)
-    # Le Bistro: its zinc bar, a candlelit table for two, a painting, a chandelier.
-    decor("bistro-doorway", "doorway", exact_x(202), exact_x(202), deck=12, text="Le Bistro")
-    at12(203.7, "bistro-bar")
-    around(12, 206.3, "bistro-table-bg", "bistro-chair-bg")
-    at12(206.3, "painting-flowers", 66)
-    hang12(206.3, "chandelier")
-    # Los Lobos Cantina: the tiled bar and the tequila barrel, a painted table, flags strung under
-    # the ceiling, a pinata, a cactus.
-    decor("lobos-doorway", "doorway", exact_x(208), exact_x(208), deck=12, text="Los Lobos")
-    decor("bunting-12", "bunting", exact_x(208.2), exact_x(213.8), deck=12)
-    at12(209.5, "cantina-bar")
-    at12(209.5, "margarita", height("cantina-bar-bg"))
-    around(12, 211.9, "mexican-table-bg", "mexican-chair-bg", on_top="tacos-bg")
-    at12(210.4, "chili-string", 70)
-    # (The pinata hangs in the way, the game's own: tools/population.py `PINATA`.)
-    at12(213.4, "saguaro")
+    # Le Bistro and Los Lobos, redecorated after the real ones (the user, 2026-12-18, 12AK): each one's back is one picture over the
+    # live sea, its name in it (tools/build_restaurants.py, src/world/roompicture.js). The table at Le Bistro's window is in its
+    # couple's picture (`amb_bistro_pair`). (The pinata hangs in the way, the game's own: tools/population.py `BREAKABLES`.)
     # The aft terrace over the Great Outdoors: deck chairs by the glass windscreen.
     at12(215.6, "deck-chair")
     at12(217.4, "deck-chair")
@@ -2694,11 +2683,20 @@ def draw_tile(tile_id):
         for x, y in ((2, 4), (9, 2), (13, 9), (5, 12), (11, 14)):
             px[y][x] = hex_rgba("#d97f42")
     elif tile_id == CANTINA_FLOOR:
-        # Los Lobos: terracotta floor tiles.
+        # Los Lobos: a herringbone of brown boards, its blocks' ends (the photos of the real room; the user's 12AK, 2026-12-18).
         rect(0, 0, 15, 15, hex_rgba("#8e98a3"))
-        rect(0, 0, 15, 3, hex_rgba("#b8583a"))
-        rect(0, 0, 15, 0, hex_rgba("#cd683d"))
-        px[1][7] = px[2][7] = px[1][15] = px[2][15] = hex_rgba("#7a3a26")
+        rect(0, 0, 7, 3, hex_rgba("#70422e")), rect(8, 0, 15, 3, hex_rgba("#8c583c"))
+        rect(0, 0, 15, 0, hex_rgba("#3a2824"))
+        for x in (0, 8):
+            rect(x, 0, x, 3, hex_rgba("#3a2824"))
+        rect(0, 15, 15, 15, hex_rgba("#6f7882"))
+    elif tile_id == BISTRO_CARPET:
+        # Le Bistro: black with diamonds of dark teal and putty, seen at their front edge (as Los Lobos' floor).
+        rect(0, 0, 15, 15, hex_rgba("#8e98a3"))
+        rect(0, 0, 15, 3, hex_rgba("#22222a"))
+        for x0, c in ((0, "#968e7e"), (8, "#103e4c")):
+            for y in range(4):
+                rect(x0 + 3 - y + 1, y, x0 + 3 + y + 1, y, hex_rgba(c))
         rect(0, 15, 15, 15, hex_rgba("#6f7882"))
     elif tile_id == BRIDGE_WALL:
         # The bridge: pale grey-blue steel panels, a seam on each.

@@ -316,11 +316,8 @@ CAST = {
     "shuffle_a": ("6f8f13f9-7b6d-41de-950f-a548cd4f1449", {"push": 6}, {}),
     "shuffle_b": ("a52e43f1-5bb8-437c-856e-c650ccfc8a5b", {"idle": 4}, {}),
     "champs_a": ("0f1e2f4d-b920-48a0-af67-78c769d69054", {}, {}),
-    "champs_b": ("3d41e4f4-0058-47d8-bf6a-03c3e82226b4", {}, {}),
-    "champs_c": ("65193a43-d567-4270-85ef-74b2632f7861", {"cheer": 8}, {"scale": 0.8}),
-    # (A second seated fan, an edit of champs_c's first frame, "a different person in exactly the same pose" on his
-    # stool (edit_image_pro_flash 0d2de307-d910-5109-955a-c851f27158f2, try 2 of three; `champs_d/tries/`); a still.)
-    "champs_d": ("0d2de307-d910-5109-955a-c851f27158f2", {}, {"scale": 0.8}),
+    # (champs_b, the fan before the screen: `champs_fan` below since 2026-12-18, her clips made from its pictures.)
+    # (champs_c and champs_d, the two seated at the counter, shrunk to 0.8: `champs_man` and `champs_woman` below since 2026-12-18.)
     # (Cagney's two in its booths and the Sushi Bar's two on its stools: the diners' note above.)
     "cagneys_pearl": ("85d702a0-3d77-5c4d-9bc8-6e58706f41ac", {}, {"scale": 0.8}),
     "cagneys_tweed": ("5608b643-1b11-585a-b2ad-08752db150f9", {}, {"scale": 0.8}),
@@ -490,6 +487,12 @@ CAST = {
     "taichi_teacher": ("", {"arms": 4, "step": 8, "hold": 4}, {"own_colours": True}),
     "taichi_man": ("", {"arms": 4, "step": 9, "hold": 4, "wobble": 11}, {"own_colours": True}),
     "taichi_woman": ("", {"arms": 4, "step": 10, "hold": 4}, {"own_colours": True}),
+    # Champs' fan with the foam finger (56, the user, 2026-12-18; assets/source/people/champs_fan-raw/README.md), in her own colours; her frames set by src/world/fan.js.
+    "champs_fan": ("", {"watch": 5, "leap": 14, "cheer": 14, "turn": 14, "pointl": 14, "pointr": 14, "batl": 15, "batr": 15}, {"own_colours": True}),
+    # The bar's two guests and its bartender (the user, 2026-12-18; assets/source/people/champs_bar-raw/README.md), in their own colours; their frames set by src/world/fan.js.
+    "champs_man": ("", {"eat": 7, "cheer": 8}, {"own_colours": True}),
+    "champs_woman": ("", {"sip": 8, "raise": 10}, {"own_colours": True}),
+    "champs_tender": ("", {"rub": 8, "look": 7}, {"own_colours": True}),
     "filmer": ("", {"film": 6, "step-r": 8, "step-l": 8, "look-r": 8, "look-l": 8}, {"own_colours": True}),
     # Deck 8's flamingo dad (row 62, the user, 2026-12-10; assets/source/people/flamingo-raw/README.md, setup.py): his towel on
     # his right shoulder in every view, so every side clip is made for each way and never mirrored (`-l`: facing left; his
@@ -554,4 +557,7 @@ CAST = {
     # The Spinnaker's two guests (spin_lady-raw/, the user, 2026-12-15), their frames set by src/world/spinnaker.js.
     "spin_lady": ("", {"page": 10, "look": 9}, {"own_colours": True}),
     "spin_man": ("", {"sip": 9}, {"own_colours": True}),
+    # Le Bistro's couple on their anniversary (the user, 2026-12-18), one picture of the two with their table and chairs
+    # (anniversary-raw/clips.py): `hold` five seconds hand in hand, `kiss` he kisses her hand.
+    "anniversary": ("", {"hold": 0.2, "kiss": 7.5}, {"own_colours": True}),
 }

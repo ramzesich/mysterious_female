@@ -86,8 +86,9 @@ export class BootScene extends Phaser.Scene {
         this.load.json('bliss', 'assets/ship/bliss/bliss.json');
         // (The rooms whose back is one still picture, src/world/roompicture.js: the Excursion Hall's, tools/build_excursion.py, the
         // Four Seasons', tools/build_seasons.py, the Seven Seas', tools/build_sevenseas.py, deck 11's aerobics studio's,
-        // tools/build_aerobics.py, its gym's, tools/build_gym.py, and Champs Bar's, tools/build_champs.py.)
-        for (const id of ['excursion', 'seasons', 'sevenseas', 'aerobics', 'gym', 'champs']) {
+        // tools/build_aerobics.py, its gym's, tools/build_gym.py, Champs Bar's, tools/build_champs.py, and Le Bistro's and Los Lobos',
+        // tools/build_restaurants.py.)
+        for (const id of ['excursion', 'seasons', 'sevenseas', 'aerobics', 'gym', 'champs', 'bistro', 'lobos']) {
             this.load.image(`${id}-room`, `assets/ship/${id}/room.png`);
             this.load.json(id, `assets/ship/${id}/${id}.json`);
         }

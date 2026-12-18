@@ -10240,6 +10240,30 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - Main's seven commits (the halls' stairs, the camera's level, the officer on deck 5's forward stairs) into `fill-ship`: only the built sheets and maps and this log conflicted; the sheets and maps built again from the merged sources, both
   entries kept. 108 scenarios (`boot`, `region4` to `region9`, `finale`, `stairs`, `checkpoints`, `highlight`, `throw`, `golden`, `mishaps`, `sound`) pass, the rest not run; `check_overlaps` its two old lines; the horn's scene recorded again, as approved.
 
+## 2026-12-18: Champs' fan with the foam finger (part 11, 56; the Implementation session, on the user's word)
+
+- **What:** the still fan before Champs' screen comes alive: a match on the screen, a goal every 6.4 s, her leap round into her way, a second and a half of cheering, back to the match; the dash's and the tangerine's answers the user's. `src/world/fan.js`.
+- **Other than planned:** she spins round to us (a step straight toward us hardly shows in a side view); she carries on with the cake about (point A of deck 12); a "GOAL!" sign besides the flash; the man in green beside her cheers at the goals only.
+- **Tests:** `boot`, `region8.fan`, `region8.champs`, `region8.handheld` pass, the rest not run; `check_overlaps` its two old lines.
+
+## 2026-12-18: Champs' two guests made again, a bartender behind its counter (the Implementation session, on the user's word)
+
+- **What:** the same two at full size with open faces, on chrome stools in strict profile, each with a movement between goals and one at a goal; a big bearded bartender rubbing a mug and holding it to the light. `beside` in `src/world/fan.js`.
+- **Other than asked, shown and approved:** the man's short grey beard; he eats and she sips between goals; the three go on after the catch, when the fan and the match are gone.
+- **Tests:** `boot`, `region8.fan`, `region8.champs` pass, the rest not run; `check_overlaps` its two old lines.
+
+## 2026-12-18: Le Bistro and Los Lobos made again after the real ones, and the lamp at the terrace's door (the Implementation session, on the user's word)
+
+- **What:** both rooms after the ship's own photos (12AK), each one picture over the live sea, washed 20%; the lamp L4 on the terrace's wall, so that a flare no longer costs her the climb. `tools/build_restaurants.py`; the log's section.
+- **Other than planned:** plan §7k's second place (the overhaul's third round) came here, with the lamp, at the user's asking; the old rooms' three people went with them, the new ones to be asked.
+- **Tests:** `boot`, `region8`, `throw`, `checkpoints` and their cases, 17 scenarios, pass, `region8.terrace` new; the rest not run; `check_overlaps` its two old lines.
+
+## 2026-12-18: Le Bistro's couple on their anniversary (the Implementation session, on the user's word)
+
+- **What:** an elderly couple at the window's table in place of the old pair, hand in hand, his kiss on hers every five seconds; neither her dash nor a tangerine reaches them. `amb_bistro_pair`; the log's section.
+- **Turned down:** her laugh after the kiss.
+- **Tests:** `boot`, `region8.terrace` pass, the rest not run; `check_overlaps` its two old lines.
+
 ## 2026-12-18: the stairs' blockers, 2: the cleaner on the midship stairs (the Refinement session)
 
 - `refine` first brought up to `main` (2993a5e3, deck 12's sunbather, birdwatcher and tai chi class), a fast-forward.
@@ -10286,6 +10310,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - A start place, `vases7` (deck 7, 80.9 m), walked as given. Tests: `boot`, `region2` (with its cases) pass, the rest not run; `region2`'s check
   of deck 7's forward flight now checks the six vases, the rope at the top and the shrug with no words. Pictures: `mock-5A.png`, `mock-5B.png`,
   `as-found-5.png`, `built-5.png`, `built-5-up.png`.
+
+## 2026-12-18: deck 12's Champs, Le Bistro and Los Lobos merged with main's stair blockers, and into main (the Implementation session, on the user's word)
+
+- Main's three commits (the cleaner, the dancers, the florist's vases on the stairs) into `fill-ship`: only the built people's sheet, heads and maps and this log conflicted; built again from the merged sources, every change of either side found
+  in the new maps, both entries kept.
+- **Tests:** 138 scenarios (`boot stairs checkpoints loads eaters region1` to `region6 region8 region9 finale highlight throw golden mishaps sound` and their cases); one failed, on main alone too: `region1` still looked for "WET FLOOR" over her at the
+  foot of the cleaner's stairs, where the approved way is the shrug alone; the check brought to it, and `region1` passes. The rest not run. `check_overlaps` its two old lines.
 
 ## 2026-12-18: the stairs' blockers, 6: the auction's boxes on deck 7's midship steps (the Refinement session)
 

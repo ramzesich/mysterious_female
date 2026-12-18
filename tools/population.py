@@ -180,6 +180,10 @@ CHECKPOINTS = {
     # way down was Cagney's, on deck 12 at 165 m: a hit by the officer who tosses his cap cost her all of that again.)
     "cp_10_officers": (10, 72, "inside", False, None),
     "cp_bridge": (10, 43, "inside", True, None),
+    # (Deck 12's aft terrace, L4 (part 11's third round; the user, 2026-12-18: "Ok", and with the two restaurants made again): on the
+    # outer face of the wall across the deck, over the terrace's door, where she arrives from the climb; she comes back a step aft of
+    # the door. Teppanyaki's flare sent her back down to deck 11's café, 193 m, and up the whole climb. `wall:<metre>`: the face.)
+    "cp_12_terrace": (12, 214.25, "inside", False, "wall:214"),
 }
 
 # --- Tangerines (population §2.3) ------------------------------------------------------------------
@@ -755,11 +759,13 @@ PEOPLE = {
     # (The fan in stripes standing at the bar's forward stool gave way to a seated fan at the bar's forward end, facing it:
     # the user, 2026-11-21, when the bar grew.)
     # (1.7 m forward at the longer counter's forward end: 2026-12-17.)
-    "amb_champs_d": dict(at=(12, 89.0), who="champs_d", face=1, layer="back", dy=-2),
+    # (Made again at full size, their stools in profile, and the bartender behind the counter, 10 px up to show his hands: the user, 2026-12-18. src/world/fan.js sets their frames.)
+    "amb_champs_d": dict(at=(12, 4756 / 48 - 10), who="champs_woman", face=1, layer="back", dy=-1),
+    "amb_barman_champs": dict(at=(12, 4817 / 48 - 10), who="champs_tender", face=1, layer="behind", dy=10),
     # (The two fans 15 px forward and 2 px down, the seated one at the bar's aft end facing it, off the high table that
     # gave way to the sofa: the user, 2026-11-21.)
-    "amb_champs_b": dict(at=(12, 94.7917), who="champs_b", pose="back", layer="back", dy=-2),
-    "amb_champs_c": dict(at=(12, 93.5833), who="champs_c", face=-1, idle="cheer", layer="back", dy=-2),
+    # (The fan before the screen is `haz_fan_12` in `QUEUES` since 2026-12-18: src/world/fan.js, which sets the man in green's cheer by the goals too.)
+    "amb_champs_c": dict(at=(12, 4967 / 48 - 10), who="champs_man", face=-1, layer="back", dy=-1),
     # (Made again from scratch, the user, 2026-12-14: what is seen of her is src/world/oldlady.js's own sheet, this her place, her wish,
     # over her head at the lounger's head end, and what is asked of her.)
     "npc_oldlady": dict(at=(12, 128.5), who="oldlady", face=1, idle="read", until="flag:horn", dy=-6, bubble_dx=-26,
@@ -789,9 +795,10 @@ PEOPLE = {
     "amb_teppan_2": dict(at=(12, 185.92 + 0.17), who="teppan_2", face=-1, layer="back"),
     "amb_teppan_3": dict(at=(12, 189.88 - 0.17), who="teppan_3", face=1, layer="back"),
     "amb_teppan_4": dict(at=(12, 190.92 + 0.17), who="teppan_4", face=-1, layer="back"),
-    "amb_bistro_her": dict(at=(12, 205.88 - 0.1), who="bistro_her", face=1, layer="back"),
-    "amb_bistro_him": dict(at=(12, 206.71 + 0.1), who="bistro_him", face=-1, layer="back"),
-    "amb_lobos_waiter": dict(at=(12, 209.55), who="lobos_waiter", face=-1, idle="shake", layer="back"),
+    # (Le Bistro's couple on their anniversary at the window, with their table and chairs (the user, 2026-12-18): hand in hand, every
+    # five seconds he kisses hers. Only eyes for each other: neither her cry nor a tangerine reaches them, `hear`. The old pair and
+    # Los Lobos' waiter in the sombrero went with the old rooms.)
+    "amb_bistro_pair": dict(at=(12, 206.3), who="anniversary", face=1, layer="back", idle="hold", cycle=[("hold", 1), ("kiss", 1)], hear="own"),
     "amb_sportsbar_a": dict(at=(11, 205.9), who="fan_a", face=1, idle="cheer", after="region:8", layer="back"),
     # (The one in the middle with her back to us, under the big screen: the user, 2026-12-15.)
     "amb_sportsbar_b": dict(at=(11, 206.75), who="fan_b", face=1, idle="watch", after="region:8", layer="back"),
@@ -1831,6 +1838,8 @@ QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queu
           # Deck 12's tai chi class on the sun deck (55; the user, 2026-12-17: a teacher and two pupils, 12AB to 12AD), 2.5 m apart ("a little bit closer to each
           # other, but so that we could still jump over each one. The guy in the center stays where he is"), between the glass wall's posts; src/world/taichi.js.
           "haz_taichi_12": (12, 116.5, 121.5, 0, ["taichi_teacher", "taichi_man", "taichi_woman"], {"stand": True, "gaps": [0, 120, 240], "bounce": True, "face": -1, "dy": -1, "taichi": True, "until": "flag:catch"}),
+          # Champs' fan with the foam finger (56; the user, 2026-12-18: 12AF), before the bar's screen: at each goal she leaps round into her way; src/world/fan.js.
+          "haz_fan_12": (12, 94.7917, 94.7917, 0, ["champs_fan"], {"stand": True, "bounce": True, "dy": -1, "fan": True, "roomX": (82 + 10) * 48, "until": "flag:catch"}),
           "haz_twist_6": (6, 116.4, 116.6, 0, ["twist"], {"stand": True, "bounce": True, "dy": -1, "twist": True}),
           # Deck 11's man with the elastic band across the aerobics studio, tied to its wall bars (the user, 2026-12-17: 11EF, A); src/world/band.js.
           "haz_band_11": (11, 3846 / 48 - 10, 3846 / 48 - 10, 0, ["bandman"], {"browse": [[0, 0, 1, 0]], "band": True, "until": "flag:catch"}),
