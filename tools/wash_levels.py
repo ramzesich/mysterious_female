@@ -18,6 +18,7 @@ DECKS = {3: 20, 4: 20, 5: 20, 6: 20, 7: 20, 8: 35, 9: 35, 10: 20, 11: 20, 12: 20
 PLACES = [
     (6, 64, 74, 12),        # the Internet Cafe's desks, chairs and people; its wall's picture at 20% (the user, 2026-12-18, of 20%, 12% and 8%)
     (6, 160, 194, 12),      # the Library
+    (7, 172, 186, 12),      # Tradewinds' things and its shopper; its wall's picture at 20% (2026-12-18, as the Internet Cafe's)
     (7, 110, 130, 8),       # Magnum's, the dark wood bar, at 8% (the user, 2026-12-05: 12% before, then its own colours, then
                             # with the new pianist "Let's make the props 8%")
     (11, 55, 65, 12),       # the spa's salon, made again (the user, 2026-12-15: "Let's make all 12%")

@@ -10478,3 +10478,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - 24 cents of credits (the month's generations are used up until 2026-12-24); the user: small sums are spent without asking, and reported.
 - Tests: `boot`, `region2` with its cases (the new `region2.cafe`), `highlight`, `sides`, 13 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
 - **Next:** Tradewinds (deck 7), then the Art Gallery shown to the user.
+
+## 2026-12-18: deck 7's Tradewinds, its wall made again (the Refinement session)
+
+- The third round's sixth place (plan §7k). After the ship's own shops: light cherry wood pillars, lit cabinets of perfume, bottles, gifts and handbags, emerald panels hung with clothes, the black
+  TRADEWINDS board over the till; **7F** of two roughs, "but let's give the wood a lighter tone" (`tools/build_tradewinds.py`, `assets/source/tradewinds/`).
+- The user circled the lower panels, cut by the pillars: whole panels in each bay now, every pillar the same.
+- The wall 20%, the things on the floor and the shopper 12%, as in the Internet Café. The tall glass shelves at 177.3 m are gone, lost against the wall's own.
+- 37 cents of credits.
+- Tests: `boot`, `region3` with its cases (the perfume, the carton), `highlight`, 15 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
+- **Next, the user:** "Let's repopulate it with the props that make sense both visually and in terms of placement"; then the Art Gallery shown.

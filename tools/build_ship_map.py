@@ -1955,7 +1955,8 @@ def build_objects():
     around(7, 162.4, "blackjack-bg", "casino-stool-bg")
     put(7, 170.6, "atm-bg")
     # Tradewinds duty-free: shelves of liquor and perfume, watches, chocolates, sunglasses, the till.
-    decor("tradewinds-doorway", "doorway", exact_x(172), exact_x(172), deck=7, text="Tradewinds")
+    # (Its back is one picture since 2026-12-18, the user's 7F: the cherry wood, the lit cabinets, the clothes and the name on its board, `roompicture`,
+    # tools/build_tradewinds.py. What stands here stands before it; the tall glass shelves at 177.3 m went, lost against the wall's own.)
     # (Laid out again for the duty-free carton on its cart in the shop's middle, 180.5 m, row 31, the user, 2026-12-06:
     # "put the carton further to the middle, and move the lady further to the forward end of this shop. Things can just be
     # swapped around", then the till and the carton swapped. The shopper's group (the perfume display, she at 173.8 m, the
@@ -1966,7 +1967,6 @@ def build_objects():
     put(7, 173.0, "jewellery-counter-bg")
     put(7, 174.6, "perfume-display-bg")
     put(7, 175.9, "liquor-shelf-bg")
-    put(7, 177.3, "shop-shelves-bg")
     put(7, 179.0, "till-bg")
     put(7, 181.6, "sunglasses-stand-bg")
     put(7, 182.7, "shop-basket-bg")
