@@ -44,7 +44,7 @@ def fetch(name, facing="east"):
 # fetch would overwrite them with the character's own, so they are fetched only by name.
 # (The steward's `tug` is a picture of him with his jammed trolley, made by hand from PixMiniMax:
 # assets/source/people/steward-raw/README.md.)
-BY_HAND = {"cagneys_lady", "cagneys_gent", "anniversary", "beehive", "violinist", "go_reader", "balcony_guest", "twist", "bliss_lady", "spin_lady", "spin_man", "officer_10", "domeman", "hidegirl", "waltz", "cadet_m", "cadet_f", "scooter", "golfer", "officer_9", "capekid", "flamingo", "polisher", "filmer", "birdwatcher", "taichi_teacher", "taichi_man", "taichi_woman", "champs_fan", "champs_man", "champs_woman", "champs_tender", "conga_bowtie", "conga_yellow", "conga_dungarees", "dog", "dogowner", "steward", "viking", "technician", "sleepwalker", "kid", "roulettelady",
+BY_HAND = {"sushi_master", "sushi_tourist", "sushi_expert", "cagneys_lady", "cagneys_gent", "anniversary", "beehive", "violinist", "go_reader", "balcony_guest", "twist", "bliss_lady", "spin_lady", "spin_man", "officer_10", "domeman", "hidegirl", "waltz", "cadet_m", "cadet_f", "scooter", "golfer", "officer_9", "capekid", "flamingo", "polisher", "filmer", "birdwatcher", "taichi_teacher", "taichi_man", "taichi_woman", "champs_fan", "champs_man", "champs_woman", "champs_tender", "conga_bowtie", "conga_yellow", "conga_dungarees", "dog", "dogowner", "steward", "viking", "technician", "sleepwalker", "kid", "roulettelady",
            # (The rail couple, 2026-12-03: her front is another try's, their `bite` cleaned: couple6-remake/.)
            "atriumwoman", "railman",
            # (Splash Academy's siege, 2026-11-27: their `throw` cut from a PixMiniMax clip, `splash_king-raw/throw2/`.)
@@ -55,9 +55,8 @@ BY_HAND = {"cagneys_lady", "cagneys_gent", "anniversary", "beehive", "violinist"
            "aud_popcorn", "aud_gent", "aud_lady", "aud_girl", "aud_granny",
            # (Champs' second seated fan, an edit of the first's frame, 2026-11-21.)
            "champs_d",
-           # (The diners, the surfer and the sushi bar's two, new people with no chair of their own, 2026-11-26.)
+           # (The diners, the surfer, new people with no chair of their own, 2026-11-26.)
            "cucina_lilac", "cucina_mustard", "seas_navy", "seas_white", "seas_green", "seas_burgundy", "surfer_braids",
-           "sushi_teal", "sushi_green",
            # (The steward on his rounds, his push and carry cut from PixMiniMax loops, 2026-12-11: rounds-raw/cut.py.)
            "steward_rounds",
            # (The massage scene's two, 2026-11-22: frames cleaned by hand, `masseur-raw/`, `massage_guest-raw/`.)

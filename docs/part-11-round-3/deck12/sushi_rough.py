@@ -23,7 +23,8 @@ def find():
     """Bumbot's picture out of the shot: its dark frame's box round x 290."""
     p = now.convert("RGB"); xs = [x for x in range(270, 330) if p.getpixel((x, 136 - 66))[2] < 110 and sum(p.getpixel((x, 136 - 66))) < 260]; x0, x1 = min(xs), max(xs); ys = [y for y in range(40, 110) if sum(p.getpixel((x0, y))) < 260]; return now.crop((x0, min(ys), x1 + 1, max(ys) + 1))
 PIC = find(); print(PIC.size)
-L = (("now", now), ("12BE   the ship's own: striped counter and canopy, dark panels, yellow stools, a window table", scene(roughs.ship(), ((92, 52, 48), (140, 78, 60)))), ("12BF   a timber bar: a round sea window, a lit shelf of bottles, a split curtain to the galley", scene(roughs.timber(), ((146, 98, 64), (188, 138, 92)))))
-s = Image.new("RGB", (1212, 3 * 474), "white"); d = ImageDraw.Draw(s)
-for i, (t, im) in enumerate(L): d.text((6, i * 474 + 2), t, "black", F); s.paste(im.convert("RGB").resize((1212, 444), 0), (0, i * 474 + 28))
-s.save(OUT / "sushi-rough.png")
+if __name__ == "__main__":      # (the old three are no longer in the sheet: run from 7147816d)
+    L = (("now", now), ("12BE   the ship's own: striped counter and canopy, dark panels, yellow stools, a window table", scene(roughs.ship(), ((92, 52, 48), (140, 78, 60)))), ("12BF   a timber bar: a round sea window, a lit shelf of bottles, a split curtain to the galley", scene(roughs.timber(), ((146, 98, 64), (188, 138, 92)))))
+    s = Image.new("RGB", (1212, 3 * 474), "white"); d = ImageDraw.Draw(s)
+    for i, (t, im) in enumerate(L): d.text((6, i * 474 + 2), t, "black", F); s.paste(im.convert("RGB").resize((1212, 444), 0), (0, i * 474 + 28))
+    s.save(OUT / "sushi-rough.png")

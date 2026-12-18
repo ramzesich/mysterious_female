@@ -10464,6 +10464,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 ## 2026-12-18: the Sushi Bar made again (the Implementation session, on the user's word)
 
-- **What:** the user's "visual overhaul to the next two dining locations: sushi bar and teppanyaki": 12BE (the ship's own bar), 12BH (washed 8%). `assets/source/sushi/README.md`. The look approved in play; **its chef and two diners are being made again**, on loops, the trade to stay as it is.
+- **What:** the user's "visual overhaul to the next two dining locations: sushi bar and teppanyaki": 12BE (the ship's own bar), 12BH (washed 8%). `assets/source/sushi/README.md`. Approved in play. Then 12% (12BL): "the colors are too strong".
+- **Its three people made again** on loops, the user's choice: an old master, a tourist whose sushi slips, a woman who eats on beside her plates (`assets/source/people/sushi-raw/README.md`). The trade as it was, its hands measured again; she stands 48 px before him (36 before), the flamingo on the longer case's corner.
+- **His thought cloud lies over the sign's middle until he has his tangerine:** the user's choice (12BJ).
+- **`src/highlight.js`:** someone with a wish is washed when marked `wash_by`; only he is. The rule to ask before changing that file is taken back (the user).
 - **Other than planned:** not in the plan (§7k had it "offered and not chosen").
-- **Tests:** `region8.sushi` (new), `boot`, `throw.sardines`, `highlight`, `region8.cagneys` pass, the rest not run. `check_overlaps` its two old lines.
+- **Tests:** `region8.sushi` (new), `boot`, `throw.sardines`, `highlight`, `eaters`, `region8.cagneys` pass, the rest not run. `check_overlaps` its two old lines.

@@ -314,21 +314,14 @@ CAST = {
     "teppan_chef_a": ("64b21a54-a081-444c-8ab3-c911eb069453", {"flourish": 10},
                       {"cut": {"flourish": ("flourish2", [1, 2, 3, 4, 5, 6, 7, 8])}}),
     "teppan_chef_b": ("2598efbb-c8a0-4125-a731-7c43ec6f8a26", {"flourish": 10}, {}),
-    # (His trade for the tin of sardines, 7: take, give, catch, each a PixMiniMax clip toward an edit of his
-    # own frame, and each played back down again; sources in `sushi-chef-trade/`. Since 2026-12-02 he gives Bumbot's
-    # flamingo, kept in its own colours in `give` (`sushi-chef-trade/flamingo.py`; the tin's were kept before).)
-    "sushi_chef": ("1114fd50-c3d7-43f8-9641-0aa91b6f4e49", {"slice": 10, "take": 14, "take-back": 14, "give": 12,
-                                                            "give-back": 14, "catch": 22, "catch-back": 14},
-                   {"own": {"give": ["2c2522", "2c2b2e", "3e2d2b", "451c1e", "453331", "4a484a", "4b2124", "4f3d3a", "5b2427", "773436", "944144", "957e6c", "9b4446", "9e8774", "a44a4c", "a48d79", "ac4d4f", "ac947f", "b29a86", "b45253", "b6a08b", "bb5556", "bca691", "bd5b5b", "c25c5c", "c46262", "c6b4a0", "c8b8a6", "ca6362", "cbbdad", "d5736e", "da726e", "db7571", "dc7a74", "f29486", "f2dcc3", "f4e1ca", "f59c8e", "f99b8c"]}}),
+    # (The Sushi Bar's first chef, sushi_chef 1114fd50, and his trade: `sushi-chef-trade/`; `sushi_master` below since 2026-12-18.)
     "lobos_waiter": ("0d3e8eeb-65c4-42e6-8367-ee902890f063", {"shake": 9}, {}),
     "shuffle_a": ("6f8f13f9-7b6d-41de-950f-a548cd4f1449", {"push": 6}, {}),
     "shuffle_b": ("a52e43f1-5bb8-437c-856e-c650ccfc8a5b", {"idle": 4}, {}),
     "champs_a": ("0f1e2f4d-b920-48a0-af67-78c769d69054", {}, {}),
     # (champs_b, the fan before the screen: `champs_fan` below since 2026-12-18, her clips made from its pictures.)
     # (champs_c and champs_d, the two seated at the counter, shrunk to 0.8: `champs_man` and `champs_woman` below since 2026-12-18.)
-    # (Cagney's two in its booths and the Sushi Bar's two on its stools: the diners' note above.)
-    "sushi_teal": ("b184b9dd-281a-59dc-87a2-ca5fa4ddc989", {}, {"scale": 0.8}),
-    "sushi_green": ("9ea2e599-aa07-5330-a559-f00ca5c1cb08", {}, {"scale": 0.8}),
+    # (Cagney's two in its booths: the diners' note above. The Sushi Bar's two stills, sushi_teal b184b9dd and sushi_green 9ea2e599, went 2026-12-18.)
     "bistro_her": ("566ef581-e206-4bc1-a9e5-918e67ac899d", {}, {"scale": 0.8}),
     "bistro_him": ("5c3df12a-4623-482f-adeb-053a4ba12f6c", {}, {"scale": 0.8}),
     "teppan_1": ("5b40cf7b-a23f-41f6-b508-0c35c43fcf42", {}, {"scale": 0.72}),
@@ -572,6 +565,11 @@ CAST = {
     # (Cagney's couple at dinner, each with their seat, he with the table: the user, 2026-12-18, 12BC; assets/source/people/cagneys-raw/.)
     "cagneys_lady": ("", {"hold": 0.45, "swirl": 7, "sip": 8}, {"canvas": True, "own_colours": True}),
     "cagneys_gent": ("", {"hold": 1.4, "cut": 8, "bite": 8}, {"canvas": True, "own_colours": True}),
+    # (The Sushi Bar's three, the user, 2026-12-18; sushi-raw/clips.py. The old master behind its case, what it hides a plain block: `press` he squints at his piece and presses
+    # it again, `set` he nods, puts it away and comes up with a new one; his trade for Bumbot's flamingo, `SUSHI` in src/world/topdeck.js. The tourist with his stool and plate: `slip`, `eat`. The expert with hers and her tower of plates.)
+    "sushi_master": ("", {"press": 10, "set": 10, "take": 14, "take-back": 14, "give": 12, "give-back": 14, "catch": 22, "catch-back": 14}, {"canvas": True, "own_colours": True}),
+    "sushi_tourist": ("", {"slip": 10, "eat": 10}, {"canvas": True, "own_colours": True}),
+    "sushi_expert": ("", {"eat": 10}, {"canvas": True, "own_colours": True}),
     "beehive": ("", {"hold": 0.2, "sip": 8}, {"canvas": True, "own_colours": True}),
     "violinist": ("", {"walk": 9, "play": 8, "note": 12, "bat": 15}, {"canvas": True, "own_colours": True}),
 }

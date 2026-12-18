@@ -384,8 +384,8 @@ ITEMS = {
     # `sushi()` in src/world/topdeck.js), or, for a tangerine thrown at him, set on his glass case's top at his
     # front, where his hand held it, for her to take (the user, 2026-11-20). Since 2026-12-02 his flamingo; on the case its
     # own picture, sitting on the corner with its legs hanging down past the case's end (`hang`: 7 px under its top; the
-    # user's option 3, its legs a tone darker: `assets/source/closeups/tries/flamingo/case.py`).
-    "keep_sardines": (12, 177.552, "keep:cat:sardines", "flag:sushi_tin", 40, "thing:sardine-case", {"hang": 7}),
+    # user's option 3, its legs a tone darker: `assets/source/closeups/tries/flamingo/case.py`). (The longer case's corner since 2026-12-18.)
+    "keep_sardines": (12, 174 + 162.5 / 48, "keep:cat:sardines", "flag:sushi_tin", 40, "thing:sardine-case", {"hang": 7}),
     # His navy t-shirt (13; in the plan's ice cream spoon's place, the user, 2026-11-21), folded on the first of the
     # sun deck's two loungers over the pools (deck 12, `sunlounger-long`), pressed a little into its slats: only after
     # the table scene, as all four of his ("not lying there before it"); deck 12 opens only by the wall jump past his
@@ -785,11 +785,12 @@ PEOPLE = {
     "amb_cagneys_her": dict(at=(12, 164 + 382 / 48), who="cagneys_lady", face=1, layer="back", idle="hold", cycle=[("hold", 1), ("swirl", 1), ("hold", 1), ("sip", 1)], hear="own"),
     "amb_cagneys_him": dict(at=(12, 164 + 438 / 48), who="cagneys_gent", face=1, layer="back", idle="hold", cycle=[("cut", 1), ("hold", 1), ("bite", 1), ("hold", 1)], hear="own"),
     # (His cloud shows a tangerine once she is near, until he has one: the tin of sardines is his for it, 7.)
-    "amb_sushi_chef": dict(at=(12, 178.0), who="sushi_chef", face=-1, idle="slice", layer="behind",
+    "amb_sushi_chef": dict(at=(12, 178.0), who="sushi_master", face=-1, layer="behind", dy=10, idle="press", cycle=[("press", 1), ("set", 1)], hear="own", wash_by=1,
                            bubble=("tangerine", None, "flag:sushi", 3)),
-    # (On the bar's stools, redrawn side-on and moved in to the counter, 2026-11-26: tools/build_ship_map.py.)
-    "amb_sushi_a": dict(at=(12, 178.0 - 71 / 48), who="sushi_teal", face=1, layer="back", dy=1),
-    "amb_sushi_b": dict(at=(12, 178.0 + 73 / 48), who="sushi_green", face=-1, layer="back"),
+    # (The three made again, the user, 2026-12-18: an old master, 10 px up behind his case; a tourist whose sushi slips from his chopsticks; a woman who eats on beside her tower
+    # of plates. Her dash: nothing; a tangerine rolls by the two.)
+    "amb_sushi_a": dict(at=(12, 174 + 132 / 48), who="sushi_tourist", face=1, layer="back", idle="slip", cycle=[("slip", 2), ("eat", 1)], hear="own"),
+    "amb_sushi_b": dict(at=(12, 174 + 252 / 48), who="sushi_expert", face=1, layer="back", idle="eat", hear="own"),
     "amb_teppan_chef_a": dict(at=(12, 185.4), who="teppan_chef_a", face=1, idle="idle", layer="behind"),
     "amb_teppan_chef_b": dict(at=(12, 190.4), who="teppan_chef_b", face=-1, idle="idle", layer="behind"),
     "amb_teppan_1": dict(at=(12, 184.88 - 0.17), who="teppan_1", face=1, layer="back"),

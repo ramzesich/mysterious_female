@@ -86,7 +86,7 @@ const ROOM_WALLS = { 'cabin-8206': 0xece3cf, 'linen-room': 0xdfe8e2 };   // (dra
 // Cucina, Bliss, Cagney's). In full colour: whoever her body meets (a person's `touch`, a line's `blocking` frame by
 // frame, a mover's own figures, `inWay`), while they are in her way (stood aside, serving a table or at a picture
 // with their back to us they are washed, eased over PEOPLE_EASE); whoever she has business with (`npc_`, anyone with
-// a wish over their head); the rival (but on the sun deck, by his `washBy`: 12%, the user, 2026-12-18); anyone in a doorway (the room's dark's).
+// a wish over their head, but one marked `washBy`: the Sushi Bar's old master, the user, 2026-12-18); the rival (but on the sun deck, by his `washBy`: 12%, the user, 2026-12-18); anyone in a doorway (the room's dark's).
 const PEOPLE_EASE = 220;    // ms, a figure's wash coming or going as they get in or out of her way
 // (Someone eating a tangerine out of her way, a part of their place's wash, the tangerine in their hand as washed: the
 // user, 2026-11-30: "make the wash slightly less, the sudden change in tone looks weird; the tangerine should take the
@@ -412,7 +412,7 @@ export class Highlight {
         // cadets, the user, 2026-12-13.)
         if (p.door && !p.washInDoor) return true;
         if (p.asleep) return false;         // (the pool deck's kid in his chair: no business with him any more)
-        if (BUSINESS.test(p.id) || (RIVAL.test(p.id) && !p.washBy) || p.bubble) return true;
+        if (BUSINESS.test(p.id) || (RIVAL.test(p.id) && !p.washBy) || (p.bubble && !p.washBy)) return true;
         if (p.blocking !== undefined) return !!p.blocking;
         if (p.inWay !== undefined) return !!p.inWay;
         return !!p.touch && !p.aside && !p.busy;

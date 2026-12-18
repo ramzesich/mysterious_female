@@ -28,18 +28,19 @@ const onFloor = body => body.blocked.down || body.touching.down;
 
 // The sushi chef's trade (§4 2.1, thing 7, the user's, 2026-11-20): a tangerine for Bumbot's tin of sardines (his
 // flamingo since 2026-12-02, `sardine-tin` and `tin` by name).
-// Measured in his built frames (px ahead of his middle, px up from his feet, facing east): his palm's top in
-// `take` (the tangerine sits on it), his fist in `catch` (the tangerine behind it), the tin's left and its
-// bottom in `give`'s last frame (the world's tin, `thing:sardine-tin`, takes over there exactly). She stands
-// `spot` px before him, on his front, to hand it over (the nigiri stand behind him since).
+// Measured in his built frames (px ahead of his middle, px up from his feet, facing east; the old master's since
+// 2026-12-18, `assets/source/people/sushi-raw/clips.py` prints them): his palm's top at the end of `take` (the tangerine sits on it) and
+// through `take-back`, his fist in `catch` (the tangerine behind it) and through `catch-back`, the tin's left and its
+// bottom in `give`'s last frame (the world's tin, `thing:sardine-tin`, takes over there exactly); `under`: lower than that it is behind the case.
+// She stands `spot` px before him, on his front, to hand it over.
 const SUSHI = {
-    id: 'amb_sushi_chef', item: 'keep_sardines', keep: 'keep:cat:sardines', spot: 36, reach: 46,
-    palm: [[11, 48], [22, 32], [14, 32], [24, 42], [24, 42], [24, 42], [24, 42], [24, 42], [24, 42]],
-    fist: [[11, 47], [10, 37], [10, 50], [19, 61], [15, 61], [14, 61], [14, 61], [14, 61], [14, 61]],
-    tin: { left: 19, w: 10, bottom: 36 },     // (Bumbot's flamingo since 2026-12-02, its legs hanging off his hand: `sushi-chef-trade/flamingo.py`)
+    id: 'amb_sushi_chef', item: 'keep_sardines', keep: 'keep:cat:sardines', spot: 48, reach: 58,
+    palm: [24, 42], palmBack: [[24, 42], [24, 38], [17, 33], [12, 20], [12, 20]],
+    fist: [[14, 66], [14, 66], [14, 68], [14, 66], [14, 66], [14, 66], [14, 66]], fistBack: [[14, 66], [9, 33], [8, 20], [8, 20]], under: 28,
+    tin: { left: 19, w: 10, bottom: 35 },     // (Bumbot's flamingo since 2026-12-02, its legs hanging off his hand)
     // A throw that reaches him: within `hitX` px of his middle, between `top` and `low` px over his feet
     // (above the glass case: the case itself is not him).
-    hitX: 22, top: 70, low: 38,
+    hitX: 22, top: 80, low: 38,
 };
 
 // Basketballs on the sports court (population: `haz_balls`), each hoop's own player shooting at it (the user,
@@ -1003,14 +1004,14 @@ export const topdeck = {
             her.off('animationupdate', show);
             fruit.setVisible(true);
             sfx.give();
-            const palm = this.sushiAt(c, SUSHI.palm.at(-1));
+            const palm = this.sushiAt(c, SUSHI.palm);
             await w.tween({ targets: fruit, x: palm.x, y: palm.y - 6, duration: 320, ease: 'Sine.easeInOut' });
             fruit.setOrigin(0.5, 1).setPosition(palm.x, palm.y).setDepth(c.sprite.depth - 0.001);
             this.P.setFlag('sushi');
             s.pose('stand');
             await w.wait(250);
             // Down behind the case with it, and up again with the tin.
-            await this.sushiCarry(c, 'take-back', fruit, [...SUSHI.palm].reverse(), [0.5, 1], 0, 42);
+            await this.sushiCarry(c, 'take-back', fruit, SUSHI.palmBack, [0.5, 1], 0, SUSHI.under);
             fruit.destroy();
             await w.wait(350);
             await this.people.play(c, 'give', { stay: true });
@@ -1046,7 +1047,7 @@ export const topdeck = {
         (async () => {
             await this.sushiCarry(c, 'catch', fruit, SUSHI.fist, [0.5, 0.5], 3);
             await w.wait(400);
-            await this.sushiCarry(c, 'catch-back', fruit, [...SUSHI.fist].reverse(), [0.5, 0.5], 0, 55);
+            await this.sushiCarry(c, 'catch-back', fruit, SUSHI.fistBack, [0.5, 0.5], 0, SUSHI.under);
             fruit.destroy();
             // To the case's front (his own way), and the tin set down on it.
             c.dir = -1;
