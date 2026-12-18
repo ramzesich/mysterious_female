@@ -10467,3 +10467,14 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - The user: the two handlers washed a little "when they are passable, when they put their painting down". Put down or dropped, the two and the painting are washed as the gallery's props are
   (20%, over 0.22 s); in full colour again as they begin to lift it, and while they carry it (`GalleryPainting` in `src/world/movers.js`, by `restPicture`). It is everyone's rule on the ship; they had been left out of it.
 - Tests: `boot`, `region3.painting` pass, the rest not run.
+
+## 2026-12-18: deck 6's Internet Café made again, its girl's loop (the Refinement session)
+
+- The third round's fourth place (plan §7k), on the user's word, without waiting for deck 12. After the Norwegian Sun's own café: burl wood walls, three curtained windows on the live sea, the lit
+  ceiling, the indigo banner, the island in its gold frame; **6C** of two roughs (`tools/build_cafe6.py`, `assets/source/cafe6/`). Nothing she plays on moved.
+- **The girl has a loop** (the user): she types, nodding to her headphones, and every 8 s laughs at the screen, a hand to her mouth (`assets/source/people/surfer_braids-raw/`).
+- **The desks, chairs, printer and people 12%** (the user, of 20%, 12% and 8%: "their wash has to become less strong"), the wall's picture 20%.
+- **Not asked, shown and approved:** the jammed printer's smoke is pale now, its dark greys were lost on the wood (`src/world/tech.js`).
+- 24 cents of credits (the month's generations are used up until 2026-12-24); the user: small sums are spent without asking, and reported.
+- Tests: `boot`, `region2` with its cases (the new `region2.cafe`), `highlight`, `sides`, 13 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
+- **Next:** Tradewinds (deck 7), then the Art Gallery shown to the user.

@@ -16,6 +16,7 @@ before this entire update"): their pictures, extinguishers, exit signs and carts
 DECKS = {3: 20, 4: 20, 5: 20, 6: 20, 7: 20, 8: 35, 9: 35, 10: 20, 11: 20, 12: 20}
 # Places with their own level: (deck, from m, to m, level), as tools/ship_layout.py's VENUES has them.
 PLACES = [
+    (6, 64, 74, 12),        # the Internet Cafe's desks, chairs and people; its wall's picture at 20% (the user, 2026-12-18, of 20%, 12% and 8%)
     (6, 160, 194, 12),      # the Library
     (7, 110, 130, 8),       # Magnum's, the dark wood bar, at 8% (the user, 2026-12-05: 12% before, then its own colours, then
                             # with the new pianist "Let's make the props 8%")

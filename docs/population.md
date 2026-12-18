@@ -528,7 +528,8 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 | 26 | `tan_6_high` | On the fire-hose cabinet's top, 2.2 m up | Reached from the robot's roof | |
 | 48 | `amb_maid` | A cabin being made up, its door open, a stewardess inside | A peek | A character |
 
-**The Internet Café 64-74.** `amb_surfer` at a terminal.
+**The Internet Café 64-74** (made again 2026-12-18 after the ship's own, 6C: `tools/build_cafe6.py`). `amb_surfer` at the second terminal: she types, nodding to her
+headphones, and every 8 s laughs at the screen, a hand to her mouth. `haz_tech_6` rolls between his desk and the jammed printer. The desks, chairs and people 12%, the wall 20%.
 
 **The atrium walk 82-102.** `amb_couple_6` at the balcony rail; the forward glass elevator's car (`bb_lift`,
 §9.2); the double staircase's two arms come up either side of the two elevators (no stairs up to 7 here since 2026-12-11).

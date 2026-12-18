@@ -660,6 +660,8 @@ def build_world():
     ents.append(dict(kind="roompicture", id="bistro", x=B.exact_x(202), y=B.floor_y(12), route="inside"))
     ents.append(dict(kind="roompicture", id="lobos", x=B.exact_x(208), y=B.floor_y(12), route="inside"))
     # (And its Cagney's, the user, 2026-12-18, 12AV, 12AZ; tools/build_cagneys.py.)
+    # (And deck 6's Internet Cafe, the user, 2026-12-18, 6C; tools/build_cafe6.py.)
+    ents.append(dict(kind="roompicture", id="cafe6", x=B.exact_x(64), y=B.floor_y(6), route="inside"))
     ents.append(dict(kind="roompicture", id="cagneys", x=B.exact_x(164), y=B.floor_y(12), route="inside"))
     # The Spinnaker Lounge's room (src/world/spinnaker.js; the user, 2026-12-15): its left edge, its floor.
     ents.append(dict(kind="spinnaker", id="spinnaker", x=B.exact_x(44), y=B.floor_y(12), route="inside"))

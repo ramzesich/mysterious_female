@@ -13,7 +13,7 @@
 // The jammed printer (row 84, the user's sequence, 2026-12-03: "1. The printer blinks its red light and starts to emit
 // black smoke (but a little bit, neither dense, nor volumous) 2. The IT guy rolls over, thumps it 3. The printer shows
 // green light, the smoke stops 4. The IT guys rolls back"): on his clock, `TECH.jam` s before he swivels away from his
-// desk; its own light pixel blinks red, thin wisps rise from its top (by rule, the soot's greys); his `thump` clip, the
+// desk; its own light pixel blinks red, thin wisps rise from its top (by rule); his `thump` clip, the
 // printer shaking as his fist lands, the light green (and the smoke stopping) from then until he is back at his desk.
 // The smoke does nothing to her ("Nothing"). Drawn only while she is inside on deck 6, near.
 //
@@ -26,7 +26,8 @@ import { sfx } from '../sfx.js';
 const CHAIR = 2;            // (his cell's middle is 2 px forward of the chair's)
 // The printer's picture (`printer-small`, 22 x 15): its light at (19, 9), its paper slot's middle at x 11.
 const PRINTER = { light: [19, 9], slot: 11 };
-const SOOT = [0x2e222f, 0x3e3546, 0x625565];
+// (Pale since 2026-12-18: the soot's dark greys were lost on the cafe's burl wood, tools/build_cafe6.py.)
+const SMOKE = [0xc7dcd0, 0x9babb2, 0xe2d6be];
 const JAMMED = new Set(['turn', 'push', 'glide', 'feet', 'turnk']);
 const MENDED = new Set(['pushBack', 'glideBack']);
 
@@ -41,8 +42,8 @@ export class TechRound {
         this.p = world.people.add({ id: `${def.id}_1`, who: 'technician', x: def.desk - CHAIR, y: def.y, route: 'inside', face: 1,
                                     owned: true, layer: 'back' });
         // The desks' near parts drawn again over him (at the printer's the whole desk).
-        this.covers = [s.add.image(def.desk + 26, def.y, 'shipart', 'cafe-desk-under-w20'),
-                       s.add.image(def.printer + 26, def.y, 'shipart', 'cafe-desk-bare-w20')]
+        this.covers = [s.add.image(def.desk + 26, def.y, 'shipart', 'cafe-desk-under-lt'),
+                       s.add.image(def.printer + 26, def.y, 'shipart', 'cafe-desk-bare-lt')]
             .map(o => o.setOrigin(0.5, 1).setDepth(D.decor + 0.125));
         world.add(this.covers);
         // The printer's light and smoke, over him and the desk.
@@ -158,7 +159,7 @@ export class TechRound {
         for (const w of this.wisps) {
             const a = (time - w.born) / T.wispLife;
             const x = left + PRINTER.slot - 2 + (w.i % 3) * 2 + Math.sin(time / 260 + w.i) * (1 + a * 2) - a * 3;
-            g.fillStyle(SOOT[w.i % 3], 0.5 * (1 - a)).fillCircle(x, top - 1 - a * T.wispRise, 1.5 + a * 2.5);
+            g.fillStyle(SMOKE[w.i % 3], 0.6 * (1 - a)).fillCircle(x, top - 1 - a * T.wispRise, 1.5 + a * 2.5);
         }
     }
 

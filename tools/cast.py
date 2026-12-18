@@ -132,7 +132,9 @@ CAST = {
     "railwoman": ("123c4f2e-bcb8-4651-a3b7-0c4910048c62", {}, {}),
     # On the Internet Cafe's own office chair at its middle terminal (the diners' note above). (A first surfer,
     # 2c479d41-d01d-46ea-90c3-36cb855461c8, came out a grey figure with a monitor in the air.)
-    "surfer_braids": ("cb667334-c2c7-58a5-b78f-3f60f37e3d51", {}, {"scale": 0.8}),
+    # (Her round since 2026-12-18, the user: "the girl has to have an animation loop": she types, nodding to her headphones, and every 8 s laughs at
+    # the screen: assets/source/people/surfer_braids-raw/cut.py, its `ROUND`; at the game's size, no longer shrunk here.)
+    "surfer_braids": ("cb667334-c2c7-58a5-b78f-3f60f37e3d51", {"round": 8}, {"cut": {"round": ("online", [0, 3, 4, 7, 9, 10, 13, 0, 0, 3, 4, 7, 8, 10, 12, 0, 1, 2, 5, 6, 9, 10, 13, 0, 0, 3, 5, 6, 9, 10, 12, 0, 0, 3, 4, 7, 9, 10, 13, 0, 0, 3, 4, 7, 8, 10, 12, 0, 1, 2, 5, 6, 9, 10, 13, 0, 0, 3, 5, 6, 9, 10, 12, 0, 0, 0, 14, 14, 15, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 18, 0, 0])}}),
     # (The deck 6 rail couple, deck 5's strollers before the lunch, made again on 2026-12-03, the user: "We need to
     # regenerate this pair, all their sprites. Right now they look disproportional"; their circled choice: her side view
     # of one try, her front of the other, him whole. Sources: assets/source/people/couple6-remake/ (its README); the

@@ -1686,7 +1686,8 @@ def build_objects():
     # Deck 6, after NCL's plan and the user's photos (§5.3). Clear of its trunk doors (118, 125, 240),
     # and the promenade doors (111, 138, 162, 186).
     # The Internet Café, at the end of the cabin corridor by the forward lobby.
-    decor("cafe-doorway", "doorway", x_of(64) - 8, x_of(64) - 8, deck=6, text="Internet Café")
+    # (Its back is one picture since 2026-12-18, the user's 6C: the burl wood, the windows, the ceiling and the name on its banner, `roompicture`,
+    # tools/build_cafe6.py. What stands here stands before it.)
     # (Four stations, a chair with its desk 26 px aft of it, 84 px apart and centred between the café's forward wall and
     # L10's crew door, 51 px free at each end; the last is the printer's desk, where the technician's chair stops (83):
     # the user, 2026-12-03, on 83's roughs, "the printer desk spaced evenly with the other desks", "all the desks have to

@@ -2288,6 +2288,7 @@ The user, 2026-12-17, after the promenade and the hull: "check whether any other
 Refinement session looked over every deck from end to end, the bow, the funnel and the ship from outside, beside the places already redone; the user chose and ordered.
 
 **When:** "We will do that when the deck 12 is closed. ... We're not implementing any of that now." Nothing of it is begun before the user says deck 12 is closed.
+**Since 2026-12-18 (the user):** the Refinement session goes on with the Internet Café, then Tradewinds, then the Art Gallery is shown to the user, without waiting for deck 12.
 
 **The order (the user's):**
 
@@ -2296,7 +2297,7 @@ Refinement session looked over every deck from end to end, the bow, the funnel a
 | 1 | **The funnel** (168 to 196 m; the horn's scene, region 8) | Its side flat navy with thin crossing lines; "NCL" in an ordinary computer font on plain bands; the pipes brown blocks; the stairway and its railing hairlines, beside the promenade's new ones. Its top's horn, telescope and toolbox are generated and stay |
 | 2 | **Le Bistro and Los Lobos** (deck 12, 202 to 214 m): **DONE 2026-12-18** by the Implementation session, with the lamp L4, on the user's word (12AK; the fill's log); their people too (the anniversary couple, the violinist and the extravagant lady, the bartender with his blender) | One dotted wall, one orange wall, a few pieces before each |
 | 3 | **The sun deck** (deck 12, 110 to 146 m) | Thin glazing, plain posts, loungers few and scattered |
-| 4 | **The Internet Café** (deck 6, 64 to 74 m) | Nearly empty: a pale wall, three desks, a printer |
+| 4 | **The Internet Café** (deck 6, 64 to 74 m): **DONE 2026-12-18** by the Refinement session, with the girl's loop (6C; `tools/build_cafe6.py`) | Nearly empty: a pale wall, three desks, a printer |
 | 5 | **The Art Gallery** (deck 7, 130 to 150 m) | A bare white wall, small pictures far apart |
 | 6 | **Tradewinds** (deck 7, 172 to 186 m) | Small things in a row along a bare pale wall |
 | 7, **optional** | **The bow** (deck 7's mooring deck, 0.5 to 21.4 m; the finale) | Almost bare, its few fittings hidden behind the railing |

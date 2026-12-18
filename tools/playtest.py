@@ -3572,6 +3572,35 @@ def scenario_region2__fill(b):
     return ok
 
 
+def scenario_region2__cafe(b):
+    """Deck 6's Internet Cafe made again (the user, 2026-12-18: 6C; tools/build_cafe6.py): its wall in its place, three panes of live sea; its desks, chairs and
+    people washed 12%; the girl's round (she types and nods, then laughs) while she stays out of the way; the technician still makes his."""
+    S = "window.__ship"
+    b.open("?reset&play&at=cafe6", start=None)
+    wait(1)
+    x0 = exact_x(64)
+    q = b.eval(f"""(() => {{ const s = {S}, all = []; const w = l => l.forEach(o => {{ if (o.list && o.type !== 'Text') w(o.list); else all.push(o); }}); w(s.children.list);
+        const near = all.filter(o => o.texture?.key === 'shipart' && !o.hlCopy && /^(cafe-desk|office-chair|footrest|printer-small)/.test(o.frame.name) && Math.abs(o.y - {D6}) < 60 && o.x > {x0} && o.x < {x0} + 480);
+        return {{ room: all.filter(o => o.texture?.key === 'cafe6-room').map(o => [o.x, o.y]), panes: s.cache.json.get('cafe6').panes.length, props: near.length, light: near.filter(o => /-lt$/.test(o.frame.name)).length,
+            old: all.filter(o => o.type === 'Text' && o.text === 'Internet Café').length }}; }})()""")
+    ok = check(q["room"] == [[x0, D6 - 128]] and q["panes"] == 3 and not q["old"], "the wall's one picture in its place, three windows, the old plate gone", q)
+    ok &= check(q["props"] >= 10 and q["light"] == q["props"], "its desks, chairs and printer all at 12%", q)
+    girl = f"{S}.world.people.byId.amb_surfer"
+    b.teleport(exact_x(69.9), D6)
+    seen, legs, wash, t0 = set(), set(), 0, now()
+    while now() - t0 < 12:
+        wait(0.1)
+        f = b.eval(f"(p => [p.sprite.anims.currentAnim.key, p.sprite.frame.name, p.meta.anims.online.indexOf(+p.sprite.frame.name), p.washK])({girl})")
+        seen.add(f[2]); wash = f[3]
+        legs.add(b.eval(f"{S}.world.movers.find(m => m.covers && m.wisps).p.leg"))
+    ok &= check(seen == set(range(19)) - {11}, "the girl types, nods and laughs", sorted(seen))
+    ok &= check(abs(wash - 0.12) < 0.01, "washed 12%", wash)
+    ok &= check({"type", "glide", "thump", "glideBack"} <= legs, "the technician makes his round", sorted(legs))
+    b.shot("region2-cafe")
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    return ok
+
+
 def scenario_region2__aftladder(b):
     """The promenade's aft end (part 11's P1, plan-the-rest §7f): the ladder up to the walkway past the drill, folded up
     out of her reach (↑ under it: a shrug, no climb) until she comes down it from the walkway (its lower part slides to
