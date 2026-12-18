@@ -10462,6 +10462,63 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   (balcony washing against cabin doors inside, decks 8 and 10).
 - **Next, the user's order:** the Art Gallery's two painting handlers washed a little; the Internet Café's overhaul; Tradewinds'; then the Art Gallery shown to the user. (They no longer wait for deck 12.)
 
+## 2026-12-18: the Art Gallery's painting put down is washed (the Refinement session)
+
+- The user: the two handlers washed a little "when they are passable, when they put their painting down". Put down or dropped, the two and the painting are washed as the gallery's props are
+  (20%, over 0.22 s); in full colour again as they begin to lift it, and while they carry it (`GalleryPainting` in `src/world/movers.js`, by `restPicture`). It is everyone's rule on the ship; they had been left out of it.
+- Tests: `boot`, `region3.painting` pass, the rest not run.
+
+## 2026-12-18: deck 6's Internet Café made again, its girl's loop (the Refinement session)
+
+- The third round's fourth place (plan §7k), on the user's word, without waiting for deck 12. After the Norwegian Sun's own café: burl wood walls, three curtained windows on the live sea, the lit
+  ceiling, the indigo banner, the island in its gold frame; **6C** of two roughs (`tools/build_cafe6.py`, `assets/source/cafe6/`). Nothing she plays on moved.
+- **The girl has a loop** (the user): she types, nodding to her headphones, and every 8 s laughs at the screen, a hand to her mouth (`assets/source/people/surfer_braids-raw/`).
+- **The desks, chairs, printer and people 12%** (the user, of 20%, 12% and 8%: "their wash has to become less strong"), the wall's picture 20%.
+- **Not asked, shown and approved:** the jammed printer's smoke is pale now, its dark greys were lost on the wood (`src/world/tech.js`).
+- 24 cents of credits (the month's generations are used up until 2026-12-24); the user: small sums are spent without asking, and reported.
+- Tests: `boot`, `region2` with its cases (the new `region2.cafe`), `highlight`, `sides`, 13 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
+- **Next:** Tradewinds (deck 7), then the Art Gallery shown to the user.
+
+## 2026-12-18: deck 7's Tradewinds, its wall made again (the Refinement session)
+
+- The third round's sixth place (plan §7k). After the ship's own shops: light cherry wood pillars, lit cabinets of perfume, bottles, gifts and handbags, emerald panels hung with clothes, the black
+  TRADEWINDS board over the till; **7F** of two roughs, "but let's give the wood a lighter tone" (`tools/build_tradewinds.py`, `assets/source/tradewinds/`).
+- The user circled the lower panels, cut by the pillars: whole panels in each bay now, every pillar the same.
+- The wall 20%, the things on the floor and the shopper 12%, as in the Internet Café. The tall glass shelves at 177.3 m are gone, lost against the wall's own.
+- 37 cents of credits.
+- Tests: `boot`, `region3` with its cases (the perfume, the carton), `highlight`, 15 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
+- **Next, the user:** "Let's repopulate it with the props that make sense both visually and in terms of placement"; then the Art Gallery shown.
+
+## 2026-12-18: Tradewinds filled again (the Refinement session)
+
+- The user, of the shop with its new wall: "we haven't finished. Let's repopulate it with the props that make sense both visually and in terms of placement"; then "Let's go with 7J". Nine small stands out, the gift basket
+  with its tangerine kept; each new thing under the cabinet it belongs to: the testers' table; folded T-shirts and a mannequin; crates of bottles; the checkout; a tower of sunglasses, straw hats; a jewellery case, two suitcases
+  (`assets/source/tradewinds/props.py`, `cut.py`; the ship's atlas, `tw-*`, 12%). All background: nothing new in her way.
+- **The perfume tester turned round** (`face=-1`): she faces the testers' table; her place, her spray and its clock as they were.
+- 8 cents of credits.
+- Tests: `boot`, `region3` with its cases (the perfume, the carton), `highlight`, `golden`, 16 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
+- **Next, the user's order:** the Art Gallery shown to the user.
+
+## 2026-12-18: deck 7's Art Gallery decorated (the Refinement session)
+
+- The third round's fifth place (plan §7k). Shown as it stood, the user: "Not too many changes. Maybe a slightly darker tone, and bigger pictures"; then, of three tones: "Let's generate and decorate it properly. But don't give
+  it the dark wood tone as in the photos, just because we already have too much of it." **7N** of two roughs: sage walls in white mouldings, large pictures in gold, silver and black frames under brass lamps, two lit niches
+  (`tools/build_artgallery.py`, `assets/source/artgallery/`). The six old pictures drawn anew and bigger, three small ones added (palms, fruit, an autumn avenue); the four spotlights and the old plate gone.
+- Nothing she meets there moved. What stands on the floor 12%, the wall 20%, as in the café and Tradewinds; so the carriers' painting put down is washed 12% too (20% this morning).
+- 53 cents of credits.
+- Tests: `boot`, `region3` with its cases (the portrait, the painting), `highlight`, 15 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
+- **Of the third round are left** the funnel and the sun deck, and, optional, the bow and the cabin corridors.
+
+## 2026-12-18: the still people, La Cucina's two first (the Refinement session)
+
+- The user asked for the background people without loops on one enumerated sheet (decks 3 to 11; nobody with a hazard of their own): `docs/still-people.png`. They chose 14 of them, their loops and the order of work: plan §7n.
+- **La Cucina's lady in lilac and man in mustard made again** (5ZK, approved as stills, then as loops): the same two people, 8 px taller, in the style of Cagney's couple, in their own colours; she props her chin on her hand,
+  gazes out, sighs, sits up (14.6 s); he drums his fingers and leans to look for the waiter (9.9 s). `assets/source/people/cucina-raw/`; `cucina_lady`, `cucina_man` in the cast; no `cover`: their hands lie on the table.
+- Who has a loop is read in the data (`idle`, `cycle` in `maps/world.json`, the clips in `assets/sprites/people.json`), not by watching everyone in the running game (the user: "too expensive and slows down my gameplay testing").
+- 8 cents of credits.
+- Tests: `boot`, `region1` with its cases (the new `region1.cucina`), 10 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before. Not yet seen in play by the user.
+- **Next:** the Seven Seas forward: the turban in the lady in green's seat, the man in burgundy made again.
+
 ## 2026-12-18: the Sushi Bar made again (the Implementation session, on the user's word)
 
 - **What:** the user's "visual overhaul to the next two dining locations: sushi bar and teppanyaki": 12BE (the ship's own bar), 12BH (washed 8%). `assets/source/sushi/README.md`. Approved in play. Then 12% (12BL): "the colors are too strong".
@@ -10488,3 +10545,11 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Tests:** `loads deliveries region6 region8 region9 golden` with their cases, 60 scenarios, pass; the new walks at five seeds, 20 of 20.
 - **Overlaps:** `check_overlaps.py` nothing on decks 11 and 12 (its two old lines, decks 8 and 10); `check_layers.py 11 12` nothing seen through; both decks looked at from end to end: nothing. The low rail across people's knees from 115 to 145 m is the railing on our side, over the pool's opening.
 - **The user playtests next.**
+
+## 2026-12-18: the Sushi Bar, Teppanyaki and the walked deliveries merged with main's venues, and into main (the Implementation session, on the user's word)
+
+- Main's six commits (the Internet Cafe, Tradewinds, the Art Gallery, its handlers, La Cucina's two diners) into `fill-ship`. This log, `BootScene.js`, `fetch_people.py`, the people's sheet, its heads and the two maps conflicted: both sides kept, the sheets and the maps built again. Both maps and every
+  frame of every person compared with the side it came from: nothing lost, nothing added.
+- **Tests:** 99 scenarios (`boot lang highlight eaters throw checkpoints loads deliveries region2 region3 region6 region8 region9 golden finale` with their cases): one failed, `loads.cake`, the new test's own fault (she had said "Excuse me!" to nobody till her tangerines were gone); mended, 10 of 10 seeds.
+  The rest not run. `check_overlaps` its two old lines.
+- **NEXT (2026-12-19):** the lamps L5 (deck 7), L6 (deck 9) and L9 (deck 12), `docs/plan-the-rest.md`'s row "L5 to L9"; the user playtests decks 11 and 12; then whether deck 12 is closed is theirs to say. The turban and plumed-hat ladies still wait for a place. Next free name on deck 12: **12BR**.

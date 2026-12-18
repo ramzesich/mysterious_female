@@ -492,7 +492,7 @@ with the three others since 2026-11-29, and nobody stands at the desk. `book_6` 
 brochure stand's bottom row, the middle pocket, its foot behind the pocket's lip (the user, 2026-11-23; till then on a
 table at the Atrium Café, book 1's place).
 
-**La Cucina 150-168.** `amb_cucina_diners` (two at a table); `rdr_pantry_5a` at 167.
+**La Cucina 150-168.** `amb_cucina_her` and `amb_cucina_him`, each at a table with a loop of their own (2026-12-18, plan §7n); `rdr_pantry_5a` at 167.
 
 **The pantry 167-169 (`room_pantry`).** A passage with shelves, crates; doors at both ends (green);
 a shortcut past the waiter; built as a short room. Drawn by hand.
@@ -528,7 +528,8 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 | 26 | `tan_6_high` | On the fire-hose cabinet's top, 2.2 m up | Reached from the robot's roof | |
 | 48 | `amb_maid` | A cabin being made up, its door open, a stewardess inside | A peek | A character |
 
-**The Internet Café 64-74.** `amb_surfer` at a terminal.
+**The Internet Café 64-74** (made again 2026-12-18 after the ship's own, 6C: `tools/build_cafe6.py`). `amb_surfer` at the second terminal: she types, nodding to her
+headphones, and every 8 s laughs at the screen, a hand to her mouth. `haz_tech_6` rolls between his desk and the jammed printer. The desks, chairs and people 12%, the wall 20%.
 
 **The atrium walk 82-102.** `amb_couple_6` at the balcony rail; the forward glass elevator's car (`bb_lift`,
 §9.2); the double staircase's two arms come up either side of the two elevators (no stairs up to 7 here since 2026-12-11).
@@ -636,7 +637,7 @@ between two plaques of its half, their backs to us at each; walking, they bounce
 (125.6), facing us; **`haz_cocktails_7`, the cocktail waiter** between them (row 32, 2026-12-07): serving, his back to us, passable; walking, a bounce (35),
 his tray onto her head (from behind, onto the floor) and the glasses smashed.
 
-**The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: Bumbot painted as a Renaissance nobleman, on an
+**The Art Gallery 130-150** (decorated 2026-12-18, 7N, a sage salon: `tools/build_artgallery.py`; its nine pictures, two niches and plate are the wall's; what stands before it 12%). Decor; `prop_cat_painting` at 140: Bumbot painted as a Renaissance nobleman, on an
 easel; a second still in front of it, or ↑ (`sec_cat_look`; a secret since 2026-12-09, the user: its chime the first time, as she shrugs): she looks at it, her back to us, scratches her head,
 turns to us and shrugs, as at the Medical Center's eye chart (`eyeChart` in `src/world/medical.js`; until 2026-12-07 a double-take). `haz_painting` (part 11's item 10,
 2026-11-28): two art handlers carry a lighthouse painting to and fro, 134.2 to 145.5 m, setting it down against the wall
@@ -652,7 +653,7 @@ she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build
 | 162.4 | `haz_cards_7` | The angry poker player (row 50, 2026-12-07): the cowboy (`amb_player_cowboy`) at the card table, his back to us | as she comes within 200 px: 0.8 s of shaking and steam, he slams the table and 13 cards fly up and come down within about 2.5 m either side; then he turns and throws up to three at her, low (hop it) or high (stay down), to 157.0 m forward and 165.6 m aft; sighs, 3.5 s before the next. Each card in the air hits her, lying on the floor none | `CardSharp`, `CARDSHARPS` |
 | 166-171 | `amb_tables` | The croupier and two players at roulette and blackjack (at roulette since 2026-12-06 a new lady, `roulettelady`: the casino lady plays the chip machine) | `static` | Characters |
 
-**Tradewinds 172-186.** `tan_7_tradewinds` at 182.7 in a gift basket; `amb_shopper` at 173.8, between the jewellery counter (173.0) and the perfume display (174.6) at the shop's forward end, **`haz_perfume_7`, the perfume tester** (row 23, 2026-12-06): about every 3.7 s the bottle at arm's length, the spray back at her and a cloud over her 28 px each way; caught in it, the dust's coughing fit (32); while the carton rolls by she holds it and faces us tapping her foot, stopped in front of her it blocks her; **`haz_carton_7`**, the duty-free carton on its wheeled cart at 180.5 (row 31, 2026-12-06): every hop onto it rolls it 2.5 m the way of the hop, she held standing on it until it almost stops; the glass doors at 172 and 186 its only limits, where from its top E opens the door (laid out again for it: the counter 173.0, the perfume 174.6, the liquor 175.9, the shelves 177.3, the till 179.0, the sunglasses 181.6, the basket 182.7, the handbags 183.8, the chocolates 185.0).
+**Tradewinds 172-186** (its wall made again 2026-12-18 after the ship's own shops, 7F: `tools/build_tradewinds.py`; its things and the shopper 12%). On its floor, each under the cabinet it belongs to (7J): the testers' table, folded T-shirts, a mannequin, crates of bottles, the checkout, sunglasses, the gift basket, straw hats, a jewellery case, two suitcases. `tan_7_tradewinds` at 182.7 in a gift basket; `amb_shopper` at 173.8, facing the testers' table forward of her (172.9) under the PERFUME cabinet, **`haz_perfume_7`, the perfume tester** (row 23, 2026-12-06): about every 3.7 s the bottle at arm's length, the spray back at her and a cloud over her 28 px each way; caught in it, the dust's coughing fit (32); while the carton rolls by she holds it and faces us tapping her foot, stopped in front of her it blocks her; **`haz_carton_7`**, the duty-free carton on its wheeled cart at 180.5 (row 31, 2026-12-06): every hop onto it rolls it 2.5 m the way of the hop, she held standing on it until it almost stops; the glass doors at 172 and 186 its only limits, where from its top E opens the door (laid out again for it: the counter 173.0, the perfume 174.6, the liquor 175.9, the shelves 177.3, the till 179.0, the sunglasses 181.6, the basket 182.7, the handbags 183.8, the chocolates 185.0).
 
 **The Arcade 186-194.** Made over 2026-12-07 (`tools/build_arcade.py`): two cabinets (187.0, 190.9), the claw machine (`arc_claw`, 188.0 since 2026-12-09: its own picture, E plays it on its close-up, a mini game whose prize is Bumbot's toy car, `keep:cat:car`; src/world/claw.js), a sunset on the wall; `amb_teen` at the first cabinet; `haz_vrgirl_7`, 191.2 to 192.9 m, a girl boxing in a VR headset (41, 41b; passable in her breather; a tangerine punched back, or eaten in the breather; until the catch); `cp_7_aft` at 189.15 (since 2026-11-26).
 

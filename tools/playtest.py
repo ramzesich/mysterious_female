@@ -3097,6 +3097,29 @@ def scenario_region1__seasons(b):
     return ok
 
 
+def scenario_region1__cucina(b):
+    """La Cucina's two diners, made again with a loop each (the user, 2026-12-18; assets/source/people/cucina-raw/): each of their clips in its turn, in their
+    own colours at their tables; her cry goes by them."""
+    P = "window.__ship.world.people.byId"
+    b.open("?reset&play")
+    b.teleport(exact_x(166.2), floor_y(5))      # (aft of the rolling cheese, which would have her)
+    clip = lambda n: b.eval(f"{P}.{n}.sprite.anims.currentAnim.key.split('-').pop()")
+    seen, t0 = {"her": set(), "him": set()}, now()
+    while now() - t0 < 17:
+        for k in seen:
+            seen[k].add(clip(f"amb_cucina_{k}"))
+        wait(0.1)
+    b.close_up("region1-cucina", exact_x(161.9), floor_y(5) - 45, 300, 110, 3, 5)
+    ok = check(seen["her"] == {"hold", "up", "rest", "lift", "gaze", "sigh", "down"}, "the lady: her chin on her hand, a gaze, a sigh, up again", sorted(seen["her"]))
+    ok &= check(seen["him"] == {"hold", "drum", "lean", "look", "back"}, "the man: he drums his fingers, leans to look for the waiter, sinks back", sorted(seen["him"]))
+    ok &= check(abs(b.state()["x"] - exact_x(166.2)) < 4, "she has stood there all the while", b.state())
+    b.eval(f"window.__ship.world.shout({exact_x(163.5)}, {floor_y(5)}, 'inside')")
+    wait(0.1)
+    ok &= check(all(b.eval(f"{P}.amb_cucina_{k}.state") == "idle" for k in seen), "her cry goes by them")
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    return ok
+
+
 def scenario_region1__sevenseas(b):
     """The Seven Seas redecorated (the user, 2026-12-15): its back one picture over the live sea, a window at each of the six
     tables; every prop of the room at 12%, its two seated diners too and no more (they were washed twice at first, "too
@@ -3569,6 +3592,35 @@ def scenario_region2__fill(b):
     freed = wait_js(b, f"!{S}.viewing && {S}.mode === 'play'", 6)
     b.eval("window.__skipCloseups = true")
     ok &= check(again and freed, "a second look: the view, put down, and no second badge", (again, freed, her(b)))
+    return ok
+
+
+def scenario_region2__cafe(b):
+    """Deck 6's Internet Cafe made again (the user, 2026-12-18: 6C; tools/build_cafe6.py): its wall in its place, three panes of live sea; its desks, chairs and
+    people washed 12%; the girl's round (she types and nods, then laughs) while she stays out of the way; the technician still makes his."""
+    S = "window.__ship"
+    b.open("?reset&play&at=cafe6", start=None)
+    wait(1)
+    x0 = exact_x(64)
+    q = b.eval(f"""(() => {{ const s = {S}, all = []; const w = l => l.forEach(o => {{ if (o.list && o.type !== 'Text') w(o.list); else all.push(o); }}); w(s.children.list);
+        const near = all.filter(o => o.texture?.key === 'shipart' && !o.hlCopy && /^(cafe-desk|office-chair|footrest|printer-small)/.test(o.frame.name) && Math.abs(o.y - {D6}) < 60 && o.x > {x0} && o.x < {x0} + 480);
+        return {{ room: all.filter(o => o.texture?.key === 'cafe6-room').map(o => [o.x, o.y]), panes: s.cache.json.get('cafe6').panes.length, props: near.length, light: near.filter(o => /-lt$/.test(o.frame.name)).length,
+            old: all.filter(o => o.type === 'Text' && o.text === 'Internet Café').length }}; }})()""")
+    ok = check(q["room"] == [[x0, D6 - 128]] and q["panes"] == 3 and not q["old"], "the wall's one picture in its place, three windows, the old plate gone", q)
+    ok &= check(q["props"] >= 10 and q["light"] == q["props"], "its desks, chairs and printer all at 12%", q)
+    girl = f"{S}.world.people.byId.amb_surfer"
+    b.teleport(exact_x(69.9), D6)
+    seen, legs, wash, t0 = set(), set(), 0, now()
+    while now() - t0 < 12:
+        wait(0.1)
+        f = b.eval(f"(p => [p.sprite.anims.currentAnim.key, p.sprite.frame.name, p.meta.anims.online.indexOf(+p.sprite.frame.name), p.washK])({girl})")
+        seen.add(f[2]); wash = f[3]
+        legs.add(b.eval(f"{S}.world.movers.find(m => m.covers && m.wisps).p.leg"))
+    ok &= check(seen == set(range(19)) - {11}, "the girl types, nods and laughs", sorted(seen))
+    ok &= check(abs(wash - 0.12) < 0.01, "washed 12%", wash)
+    ok &= check({"type", "glide", "thump", "glideBack"} <= legs, "the technician makes his round", sorted(legs))
+    b.shot("region2-cafe")
+    ok &= check(not b.errors, "no errors", b.errors[:3])
     return ok
 
 
@@ -4431,8 +4483,12 @@ def scenario_region3__painting(b):
     ok = check(st()[0] == "carry", "the two carry the painting", st())
     # To the aft end: set down, rest, picked up the other way.
     carrying(d[1] - 20, 1)
+    washed = lambda: b.eval(f"(m => [m.pic, m.men].map(o => Math.round(100 * ({S}.highlight.rest.get(o)?.over.alpha ?? 0))))({M})")
+    ok &= check(washed() == [0, 0], "carried, the two and the painting in full colour", washed())
     ok &= check(wait_js(b, f"{M}.state === 'rest'", 4), "at the aft end they set it down and rest", st())
-    ok &= check(wait_js(b, f"{M}.state === 'carry' && {M}.dir < 0", 8), "then pick it up and carry it back", st())
+    wait(0.3)
+    ok &= check(washed() == [12, 12], "put down, they and it are washed as the gallery's props", washed())
+    ok &= check(wait_js(b, f"{M}.state === 'carry' && {M}.dir < 0", 8) and washed() == [0, 0], "then pick it up, in full colour, and carry it back", (st(), washed()))
     # Her cry: set down where they are.
     carrying(exact_x(139), 1)
     b.teleport(exact_x(139) + 130, d[2], "inside"); wait(0.2)
@@ -16033,7 +16089,7 @@ def scenario_loads__mojito(b, asks=True):
     why = walk_to(b, 11, (fx - 480) / 48, limit=80)
     ok &= check(why == "" and stairs_to(b, 12, at=fx) and carrying(b) == "cocktail", "aft through the buffet to the aft stairs and up them", (why, her(b)))
     waits, excuse = deck12_ways(b, asks)
-    b.eval(f"{S}.save.tangerines = {9 if asks else 0}; 1")
+    b.eval(f"{S}.save.tangerines = {15 if asks else 0}; 1")
     L = b.eval(f"{W}.data.topdeck.lady")
     why = walk_to(b, 12, (L["x"] + L["half"] + 14 - 480) / 48, waits=waits, excuse=excuse, limit=120)
     ok &= check(why == "" and carrying(b) == "cocktail", "the flames, the disc and the balls waited for, the birdwatcher " + ("asked aside" if asks else "waited for, no tangerine in her pocket") + ": to her sunbed", (why, b.eval(f"{S}.lastMishap")))
@@ -16064,15 +16120,15 @@ def scenario_loads__cake(b, asks=True):
     wait(0.3)
     ok = check(carrying(b) == "cake", "the cake off the counter", carrying(b))
     waits, excuse = deck12_ways(b, asks)
-    b.eval(f"{S}.save.tangerines = {9 if asks else 0}; 1")
+    b.eval(f"{S}.save.tangerines = {15 if asks else 0}; 1")
     lean, far = (lambda: b.eval(f"{W}.carryBox.lean ?? 0")), [0.0]
 
     def steady(b, s):
         k = lean()
         far[0] = max(far[0], abs(k))
         if k < 0.55 or not s["down"]: return
-        # (Righting it she has her eyes on the cake: "Excuse me!!!" first, whoever is coming.)
-        if asks: b.tap("d")
+        # (Righting it she has her eyes on the cake: "Excuse me!!!" first, if anyone is near: a tangerine each, and said to nobody they were all gone by the fan.)
+        if b.eval(f"{json.dumps(excuse)}.some(i => (p => p?.on && Math.abs(p.x - {s['x']}) < 130)({S}.world.people.byId[i]))"): b.tap("d")
         b.key("left", False)
         b.key("right", True)
         end = now() + 2

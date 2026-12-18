@@ -55,8 +55,8 @@ BY_HAND = {"teppan_him", "teppan_her", "teppan_girl", "teppan_dad", "teppan_lank
            "aud_popcorn", "aud_gent", "aud_lady", "aud_girl", "aud_granny",
            # (Champs' second seated fan, an edit of the first's frame, 2026-11-21.)
            "champs_d",
-           # (The diners, the surfer, new people with no chair of their own, 2026-11-26.)
-           "cucina_lilac", "cucina_mustard", "seas_navy", "seas_white", "seas_green", "seas_burgundy", "surfer_braids",
+            # (The diners, the surfer, new people with no chair of their own, 2026-11-26.)
+            "cucina_lady", "cucina_man", "seas_navy", "seas_white", "seas_green", "seas_burgundy", "surfer_braids",
            # (The steward on his rounds, his push and carry cut from PixMiniMax loops, 2026-12-11: rounds-raw/cut.py.)
            "steward_rounds",
            # (The massage scene's two, 2026-11-22: frames cleaned by hand, `masseur-raw/`, `massage_guest-raw/`.)

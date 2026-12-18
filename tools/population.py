@@ -591,10 +591,13 @@ PEOPLE = {
     # of the backrest's inner edge, the thighs on the seat, the knees under the table; on the Seven Seas' chairs redrawn
     # side-on (each chair's place: `around()` in
     # tools/build_ship_map.py, a px is 1/48 m). They had chairs of their own drawn over the room's, the user, 2026-11-26.)
-    "amb_cucina_her": dict(at=(5, 159.8 - 16 / 48), who="cucina_lilac", face=1, layer="back",
-                           cover=[("cucina-table", 159.8, 0)]),
-    "amb_cucina_him": dict(at=(5, 164.1 + 16 / 48), who="cucina_mustard", face=-1, layer="back",
-                           cover=[("cucina-table", 164.1, 0)]),
+    # (Made again, each with a loop of their own (the user, 2026-12-18: "The NPC's that we're redoing, have to be redone properly"): she props her elbow
+    # on the table, her chin on her hand, gazes out, sighs, sits up; he drums his fingers and leans to look for the waiter. Their hands lie on the
+    # table, so they are in front of it, no `cover`. Nothing reaches them, neither her cry nor a tangerine, as Cagney's couple.)
+    "amb_cucina_her": dict(at=(5, 159.8 - 20 / 48), who="cucina_lady", face=1, layer="back", idle="hold", hear="own",
+                           cycle=[("hold", 1), ("up", 1), ("rest", 1), ("lift", 1), ("gaze", 1), ("sigh", 1), ("rest", 1), ("down", 1)]),
+    "amb_cucina_him": dict(at=(5, 164.1 + 20 / 48), who="cucina_man", face=1, layer="back", idle="hold", hear="own",
+                           cycle=[("hold", 1), ("drum", 3), ("hold", 1), ("lean", 1), ("look", 1), ("back", 1)]),
     # (The waiter's two diners, tables 2 and 4 of the Seven Seas' forward part, sat as the two above: the user, 2026-11-28.)
     "amb_7s_green": dict(at=(5, 175.4 - 16 / 48), who="seas_green", face=1, layer="back",
                          cover=[("velvet-chair-arm", 175.4 - 19 / 48, 0), ("seas-table-flowers-w20", 175.4, 0)]),
@@ -611,8 +614,8 @@ PEOPLE = {
     # 4 px up and 2 back, the user's, her feet on a footrest, the desk's legs drawn again over them. The Seven Seas' two have their table drawn again in front of them, `cover`, as her husband his chair's arm.)
     # (Her chair at 73 m less 282 px since 2026-12-03, the café's desks closer together and centred, the user; it was
     # at 67.6 m: `tools/build_ship_map.py`.)
-    "amb_surfer": dict(hear="shh", at=(6, 73 - (282 - 8) / 48), who="surfer_braids", face=1, layer="back", dy=4,
-                       cover=[("office-chair-arm-w20", 73 - (282 - 2) / 48, 19), ("cafe-desk-under-w20", 73 - (282 - 26) / 48, 0)]),
+    "amb_surfer": dict(hear="shh", at=(6, 73 - (282 - 8) / 48), who="surfer_braids", face=1, layer="back", dy=4, idle="round",
+                       cover=[("office-chair-arm-lt", 73 - (282 - 2) / 48, 19), ("cafe-desk-under-lt", 73 - (282 - 26) / 48, 0)]),
     # (The couple at the atrium's rail are `haz_couple_6` in QUEUES since 2026-12-03, row 82.)
     # Part 11's third round, deck 5: the boy whose car it is, by the wall map (20); La Cucina's waiter at his cheese
     # trolley, facing the lady's table (21: his `flourish` is the flare's tell).
@@ -735,7 +738,7 @@ PEOPLE = {
     # (The casino lady plays the chip machine since 2026-12-06 (src/world/chips.js); a new lady in her seat, the user's B.)
     "amb_player_lady": dict(at=(7, 157.29), who="roulettelady", face=1, layer="back"),
     "amb_player_cowboy": dict(at=(7, 162.4), who="cowboy", pose="back", layer="back"),
-    "amb_shopper": dict(hear="♥", at=(7, 173.8), who="shopper", face=1, idle="idle", layer="back"),
+    "amb_shopper": dict(hear="♥", at=(7, 173.8), who="shopper", face=-1, idle="idle", layer="back"),
     "amb_teen": dict(at=(7, 187.0), who="teen", pose="back", layer="back"),
     "amb_balcony_1": dict(at=(7, 219.4), who="aud_girl", face=1, layer="back"),
     "amb_balcony_2": dict(hear="♥", at=(7, 231.76), who="aud_granny", face=1, layer="back"),
@@ -920,7 +923,7 @@ PROPS = {
     # Region 3. The microphone's cable the rival trips on; the painting of a black
     # cat on an easel (`prop_cat_painting`, Bumbot as a nobleman since 2026-12-07); the theatre's scenery flats across the aft flight up.
     "prop_cable": (6, 245.75, "@cable", 0, {}),
-    "prop_cat_painting": (7, 140.0, "easel-cat-w20", 0, dict(back=True)),
+    "prop_cat_painting": (7, 140.0, "easel-cat-lt", 0, dict(back=True)),
     # (The flats generated since 2026-12-09, deck 7's play-test, 8: "these two paintings have to be generated and look good";
     # the user's pick of two tries each, assets/source/things/tries/flats/, washed 20% as the props round them.)
     # (Since 2026-12-18, plan-the-rest §7l, 7, the user: "Just place the paintings on the stairs as we did with the flowers and

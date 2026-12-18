@@ -87,8 +87,9 @@ export class BootScene extends Phaser.Scene {
         // (The rooms whose back is one still picture, src/world/roompicture.js: the Excursion Hall's, tools/build_excursion.py, the
         // Four Seasons', tools/build_seasons.py, the Seven Seas', tools/build_sevenseas.py, deck 11's aerobics studio's,
         // tools/build_aerobics.py, its gym's, tools/build_gym.py, Champs Bar's, tools/build_champs.py, and Le Bistro's and Los Lobos',
-        // tools/build_restaurants.py, Cagney's, tools/build_cagneys.py, the Sushi Bar's, tools/build_sushi.py, and Teppanyaki's, tools/build_teppanyaki.py.)
-        for (const id of ['excursion', 'seasons', 'sevenseas', 'aerobics', 'gym', 'champs', 'bistro', 'lobos', 'cagneys', 'sushi', 'teppanyaki']) {
+        // tools/build_restaurants.py, Cagney's, tools/build_cagneys.py, the Sushi Bar's, tools/build_sushi.py, Teppanyaki's, tools/build_teppanyaki.py,
+        // deck 6's Internet Cafe's, tools/build_cafe6.py, deck 7's Tradewinds', tools/build_tradewinds.py, and its Art Gallery's, tools/build_artgallery.py.)
+        for (const id of ['excursion', 'seasons', 'sevenseas', 'aerobics', 'gym', 'champs', 'bistro', 'lobos', 'cagneys', 'sushi', 'teppanyaki', 'cafe6', 'tradewinds', 'artgallery']) {
             this.load.image(`${id}-room`, `assets/ship/${id}/room.png`);
             this.load.json(id, `assets/ship/${id}/${id}.json`);
         }

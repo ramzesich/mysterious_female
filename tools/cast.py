@@ -105,8 +105,10 @@ CAST = {
     # fetch_people.py's `BY_HAND`. The old ones' characters, kept on PixelLab: diner_red 6dc96ff4, diner_suit 126b575d,
     # diner_teal f2700aec, diner_linen 89dfbeac, surfer 33bd2921, cagneys_her c3fb03be, cagneys_him cbf3d679,
     # sushi_a ab3f381b, sushi_b e0b56bbe.)
-    "cucina_lilac": ("f33e61b3-9bd2-590e-b6ff-9032baee82ad", {}, {"scale": 0.8}),
-    "cucina_mustard": ("9736d722-a4f7-5635-8bc5-759c3a83ad48", {}, {"scale": 0.8}),
+    # (La Cucina's two made again with a loop each, the user, 2026-12-18: cucina-raw/README.md, its CLIPS and CYCLE are these numbers; the
+    # old two, `cucina_lilac` f33e61b3 and `cucina_mustard` 9736d722, kept in their folders, the source of the new ones' rough.)
+    "cucina_lady": ("", {"hold": 0.25, "up": 8, "rest": 0.4, "lift": 7, "gaze": 0.28, "sigh": 4, "down": 8}, {"canvas": True, "own_colours": True}),
+    "cucina_man": ("", {"hold": 0.4, "drum": 10, "lean": 8, "look": 0.5, "back": 7}, {"canvas": True, "own_colours": True}),
     "seas_navy": ("838401ac-f9b9-580a-9dc1-a6bbecd645c8", {}, {"scale": 0.8}),
     "seas_white": ("7672e5cd-9721-5a0d-a32c-ff13cf817580", {}, {"scale": 0.8}),
     # (The waiter's two diners at tables 2 and 4, the user, 2026-11-28: edits of the two above, "a different person in
@@ -132,7 +134,9 @@ CAST = {
     "railwoman": ("123c4f2e-bcb8-4651-a3b7-0c4910048c62", {}, {}),
     # On the Internet Cafe's own office chair at its middle terminal (the diners' note above). (A first surfer,
     # 2c479d41-d01d-46ea-90c3-36cb855461c8, came out a grey figure with a monitor in the air.)
-    "surfer_braids": ("cb667334-c2c7-58a5-b78f-3f60f37e3d51", {}, {"scale": 0.8}),
+    # (Her round since 2026-12-18, the user: "the girl has to have an animation loop": she types, nodding to her headphones, and every 8 s laughs at
+    # the screen: assets/source/people/surfer_braids-raw/cut.py, its `ROUND`; at the game's size, no longer shrunk here.)
+    "surfer_braids": ("cb667334-c2c7-58a5-b78f-3f60f37e3d51", {"round": 8}, {"cut": {"round": ("online", [0, 3, 4, 7, 9, 10, 13, 0, 0, 3, 4, 7, 8, 10, 12, 0, 1, 2, 5, 6, 9, 10, 13, 0, 0, 3, 5, 6, 9, 10, 12, 0, 0, 3, 4, 7, 9, 10, 13, 0, 0, 3, 4, 7, 8, 10, 12, 0, 1, 2, 5, 6, 9, 10, 13, 0, 0, 3, 5, 6, 9, 10, 12, 0, 0, 0, 14, 14, 15, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 16, 17, 18, 0, 0])}}),
     # (The deck 6 rail couple, deck 5's strollers before the lunch, made again on 2026-12-03, the user: "We need to
     # regenerate this pair, all their sprites. Right now they look disproportional"; their circled choice: her side view
     # of one try, her front of the other, him whole. Sources: assets/source/people/couple6-remake/ (its README); the

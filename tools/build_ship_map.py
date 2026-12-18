@@ -1686,7 +1686,8 @@ def build_objects():
     # Deck 6, after NCL's plan and the user's photos (§5.3). Clear of its trunk doors (118, 125, 240),
     # and the promenade doors (111, 138, 162, 186).
     # The Internet Café, at the end of the cabin corridor by the forward lobby.
-    decor("cafe-doorway", "doorway", x_of(64) - 8, x_of(64) - 8, deck=6, text="Internet Café")
+    # (Its back is one picture since 2026-12-18, the user's 6C: the burl wood, the windows, the ceiling and the name on its banner, `roompicture`,
+    # tools/build_cafe6.py. What stands here stands before it.)
     # (Four stations, a chair with its desk 26 px aft of it, 84 px apart and centred between the café's forward wall and
     # L10's crew door, 51 px free at each end; the last is the printer's desk, where the technician's chair stops (83):
     # the user, 2026-12-03, on 83's roughs, "the printer desk spaced evenly with the other desks", "all the desks have to
@@ -1932,18 +1933,14 @@ def build_objects():
     # (The decanter that stood on the floor at 128.6 m taken out, the user, 2026-12-05: "remove this huge bottle from the floor".)
     # The Art Gallery: white, paintings on the walls and on easels, benches, a dancer in marble,
     # spotlights on a track.
-    decor("gallery-doorway", "doorway", exact_x(130), exact_x(130), deck=7, text="Art Gallery")
+    # (Its back is one picture since 2026-12-18, the user's 7N: the sage walls, the pictures under their lamps, the niches and the name on its plate, `roompicture`,
+    # tools/build_artgallery.py: the six small pictures, the four spotlights and the old plate went into it. What stands here stands before it.)
     for m, easel in ((132.4, "easel-captain-bg"), (147.4, "easel-sunset-bg")):    # (and the cat's, `prop_cat_painting`, 140 m)
         put(7, m, easel)
-    for i, m in enumerate((134.2, 135.9, 137.6, 142.0, 143.7, 145.4)):
-        put(7, m, ("painting-abstract-bg", "painting-blue-bg", "painting-harbour-bg", "painting-sea-bg",
-                   "painting-flowers-bg", "painting-ship-bg")[i], 50)
     for m in (135.9, 143.7):
         put(7, m, "gallery-bench-bg")
     put(7, 138.8, "dancer-statue-bg")
     put(7, 149.2, "bronze-sculpture-bg")
-    for m in (134.2, 137.6, 142.0, 145.4):
-        put(7, m, "track-spot-bg", DECK_PITCH - TILE - height("track-spot-bg"))
     # The Sun Club Casino: deep red and gold, rows of slot machines, the roulette and blackjack
     # tables with stools, a jackpot sign, the ATM.
     decor("casino-doorway", "doorway", exact_x(150), exact_x(150), deck=7, text="Sun Club Casino")
@@ -1953,24 +1950,16 @@ def build_objects():
     around(7, 158.0, "roulette-bg", "casino-stool-bg")
     around(7, 162.4, "blackjack-bg", "casino-stool-bg")
     put(7, 170.6, "atm-bg")
-    # Tradewinds duty-free: shelves of liquor and perfume, watches, chocolates, sunglasses, the till.
-    decor("tradewinds-doorway", "doorway", exact_x(172), exact_x(172), deck=7, text="Tradewinds")
-    # (Laid out again for the duty-free carton on its cart in the shop's middle, 180.5 m, row 31, the user, 2026-12-06:
-    # "put the carton further to the middle, and move the lady further to the forward end of this shop. Things can just be
-    # swapped around", then the till and the carton swapped. The shopper's group (the perfume display, she at 173.8 m, the
-    # jewellery counter) at the forward end, as it stood; the rest spread aft. They were: the shelves 173.6, the liquor
-    # 175.4, the perfume 176.6, the counter 178.2, the till 179.6, the sunglasses 181.0, the basket 182.2, the handbags 183.6.)
-    # (Row 23, the user, 2026-12-06: "swap the two props around her": the jewellery counter forward of her, the perfume
-    # display aft, the way she faces.)
-    put(7, 173.0, "jewellery-counter-bg")
-    put(7, 174.6, "perfume-display-bg")
-    put(7, 175.9, "liquor-shelf-bg")
-    put(7, 177.3, "shop-shelves-bg")
-    put(7, 179.0, "till-bg")
-    put(7, 181.6, "sunglasses-stand-bg")
+    # Tradewinds duty-free.
+    # (Its back is one picture since 2026-12-18, the user's 7F: the cherry wood, the lit cabinets, the clothes and the name on its board, `roompicture`,
+    # tools/build_tradewinds.py. What stands here stands before it; the tall glass shelves at 177.3 m went, lost against the wall's own.)
+    # Each thing under the cabinet it belongs to (the user, 2026-12-18: "repopulate it with the props that make sense both visually and in terms of placement", 7J;
+    # assets/source/tradewinds/props.py): the testers' table, the shopper at it; folded T-shirts and a mannequin under the clothes; crates under the bottles; the checkout under
+    # the board; the sunglasses, the basket with its tangerine and the hats under the clothes aft; the jewellery case and two suitcases under the handbags. They were nine small
+    # stands. Clear of them in front: the duty-free carton on its cart, 180.5 m (row 31).
+    for name, px in (("perfume", 44), ("tees", 155), ("mannequin", 206), ("crates", 240), ("checkout", 332), ("glasses", 474), ("hats", 544), ("showcase", 597.5), ("luggage", 652)):
+        put(7, 0, f"tw-{name}-bg", x=exact_x(172) + px)
     put(7, 182.7, "shop-basket-bg")
-    put(7, 183.8, "handbag-shelf-bg")
-    put(7, 185.0, "chocolates-bg")
     # The Arcade: night blue. Made over, 2026-12-07 (the user: "it looks awful and holds nothing of interest"; tools/build_arcade.py):
     # two bright cabinets, `amb_teen` at the first, a claw machine, an eighties sunset on the wall; its old cabinets (one of them
     # through the glass door) and the pinball out.

@@ -2288,6 +2288,7 @@ The user, 2026-12-17, after the promenade and the hull: "check whether any other
 Refinement session looked over every deck from end to end, the bow, the funnel and the ship from outside, beside the places already redone; the user chose and ordered.
 
 **When:** "We will do that when the deck 12 is closed. ... We're not implementing any of that now." Nothing of it is begun before the user says deck 12 is closed.
+**Since 2026-12-18 (the user):** the Refinement session goes on with the Internet Café, then Tradewinds, then the Art Gallery is shown to the user, without waiting for deck 12.
 
 **The order (the user's):**
 
@@ -2296,9 +2297,9 @@ Refinement session looked over every deck from end to end, the bow, the funnel a
 | 1 | **The funnel** (168 to 196 m; the horn's scene, region 8) | Its side flat navy with thin crossing lines; "NCL" in an ordinary computer font on plain bands; the pipes brown blocks; the stairway and its railing hairlines, beside the promenade's new ones. Its top's horn, telescope and toolbox are generated and stay |
 | 2 | **Le Bistro and Los Lobos** (deck 12, 202 to 214 m): **DONE 2026-12-18** by the Implementation session, with the lamp L4, on the user's word (12AK; the fill's log); their people too (the anniversary couple, the violinist and the extravagant lady, the bartender with his blender) | One dotted wall, one orange wall, a few pieces before each |
 | 3 | **The sun deck** (deck 12, 110 to 146 m) | Thin glazing, plain posts, loungers few and scattered |
-| 4 | **The Internet Café** (deck 6, 64 to 74 m) | Nearly empty: a pale wall, three desks, a printer |
-| 5 | **The Art Gallery** (deck 7, 130 to 150 m) | A bare white wall, small pictures far apart |
-| 6 | **Tradewinds** (deck 7, 172 to 186 m) | Small things in a row along a bare pale wall |
+| 4 | **The Internet Café** (deck 6, 64 to 74 m): **DONE 2026-12-18** by the Refinement session, with the girl's loop (6C; `tools/build_cafe6.py`) | Nearly empty: a pale wall, three desks, a printer |
+| 5 | **The Art Gallery** (deck 7, 130 to 150 m): **DONE 2026-12-18** by the Refinement session (7N; `tools/build_artgallery.py`) | A bare white wall, small pictures far apart |
+| 6 | **Tradewinds** (deck 7, 172 to 186 m): **DONE 2026-12-18** by the Refinement session, its wall (7F; `tools/build_tradewinds.py`) and its things (7J) | Small things in a row along a bare pale wall |
 | 7, **optional** | **The bow** (deck 7's mooring deck, 0.5 to 21.4 m; the finale) | Almost bare, its few fittings hidden behind the railing |
 | 8, **optional** | **The cabin corridors** (decks 4, 5, 6, 8, 9, 10, 826 m, with deck 4's gangway lobby) | One flat cream wall and flat orange doors on six decks. The user's photos `reference/photos/corridor.heic`, `cabin_door.heic`: wood doors in steel frames, round ceiling lights, a handrail, gold-framed pictures, a patterned carpet |
 
@@ -2354,6 +2355,32 @@ block with no sign in `BLOCKS` (a thing on a step is a prop with `flight`, at th
 1. **The rival off deck 11 and the boat walkway:** done 2026-12-18.
 2. **The rival on the sun deck (`riv_sundeck`): a new animation:** done 2026-12-18 (7A, `search`, washed 12%).
 3. **The kid with his squirt, deck 11 (`npc_kid`):** done 2026-12-18 (his squirt to the ground; asleep in the low chair once he has had his ice cream).
+
+## 7n. Part 19: the still people get loops (medium; added 2026-12-18, the Refinement session; **La Cucina done**)
+
+The user asked for every background person with no animation loop, decks 3 to 11 (pure scenery only: nobody with a hazard of their own): `docs/still-people.png`, 19 tiles, 66 people, 49 of them the theatre's
+audience. **Of it they chose tiles 1 to 5, 7, 12, 13 and 19**; the loops below "Looks right. Let's do step by step: one game location at a time"; "The NPC's that we're redoing, have to be redone properly. If needed,
+from scratch"; and the two spare extravagant ladies (`assets/source/people/extravagant-raw/`, `clean/turban/`, `clean/hat/`) take the still ladies' seats in the Seven Seas, mirrored if needed ("Yes" to 5ZE and 5ZI of the
+rough `extravagant-raw/seats.png`).
+
+| # | Place | Who | Loop | State |
+|---|---|---|---|---|
+| 1 | Deck 5, La Cucina (159.8, 164.1 m) | the lady in lilac; the man in mustard | her chin on her hand, a gaze, a sigh, up; he drums his fingers, leans to look for the waiter | **DONE 2026-12-18** (5ZK) |
+| 2 | Deck 5, the Seven Seas forward (tables at 175.4 and 184.2 m) | **the turban** for the lady in green (5ZE); the man in burgundy made again | her sip of wine (made); he nods off, wakes with a start, straightens up | **next** |
+| 3 | Deck 5, the Seven Seas aft (213.0 and 221.8 m) | **the plumed hat** for the lady in navy (5ZI); the man in white made again | her sip (made); he checks his watch (new), straightens his bow tie, looks up hopefully | |
+| 4 | Deck 6, the Windjammer (139 to 146 m) | the guitarist's four | 7A taps his knee and nods; 7B sways, sips her cocktail; 7C taps his foot, a swig of beer; 7D sways with her eyes closed, sips | |
+| 5 | Deck 7, the casino's roulette (157.3, 158 m) | the old lady; the croupier | the croupier spins the wheel, waits, sweeps the chips in; the old lady leans in, then slumps back as she loses (these two in step) | |
+| 6 | Deck 7, the Arcade (187 m) | the teen, his back to us | the stick and the buttons, he leans with the game, now and then throws up his arms | |
+| 7 | Deck 11, the spa's reception (35.8 m) | the receptionist | she writes in her book (new, with a pen), looks up, tucks her hair back; her `bow` stays | |
+
+**How each is done** (La Cucina's way, `assets/source/people/cucina-raw/README.md`): a rough of the game's own furniture on green with the person as they were at 0.92 of their source (the build had shrunk them to 0.8);
+`edit_image_pro_flash`, `method="reference"`, the style `cagneys-raw/pair.png`; the still shown in its place and approved; PixMiniMax clips back to their start; each frame the still's own pixels but for what moves; shown
+as a GIF in its place and approved; into the cast (`canvas`, `own_colours`), the population with a `cycle` and `hear="own"`; a check in the region's scenarios. Neighbours on rounds of different lengths. Washed as their place.
+Nothing reaches them: no cry, no tangerine, no dash. What to mind in the Seven Seas: the two ladies' pictures have Le Bistro's table and teal chairs in them, to be taken out (their gowns made whole where the cloth covered
+them); the waiter serves and clears tables 2 and 4 (`haz_waiter`'s `serve`, the plate at the vase's level), the cloth and the armrests are drawn over the sitters today (`cover`); the ladies sit about 10 px taller than the
+old sitters. The next free label on deck 5 is **5ZL**.
+
+**Still and not chosen:** Bliss's DJ, the theatre's audience (stalls and balcony), the evening's photographer and his lady on deck 8's stairs.
 
 ## 8. Optional, each only on the user's word
 
