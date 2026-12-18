@@ -1223,6 +1223,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   library. (The rival searching under the loungers here, squirted by the kid, was taken out: the user, 2026-12-18.)
 - **Deck 6's Internet Café (Decided, the user, 2026-12-18; `tools/build_cafe6.py`):** made again after the ship's own: burl wood, three curtained windows on the live sea, the indigo banner.
   Its girl types, nods to her headphones and laughs at the screen; the technician and his jammed printer as they were.
+- **Deck 7's Tradewinds (Decided, the user, 2026-12-18; `tools/build_tradewinds.py`):** made again after the ship's own shops: light cherry wood, lit cabinets, clothes on emerald panels, the board over
+  the checkout; what stands on its floor is under the cabinet it belongs to. The perfume tester faces the testers' table; the carton on its cart as it was.
 - **The Sports Bar (Decided, the user, 2026-12-15; `src/world/sportsbar.js`, `src/world/stairfan.js`):** made again after the user's photos of the real one
   (cherry wood, the long bar with its brass rail, the big screen over the cabinet of sports gear, the buttoned black bench, pale green chairs). **It is closed
   until she has been on deck 12:** the screens and lights off, the shutter down, the stools and chairs up; **three fans wait for it** (the user: "If there is a

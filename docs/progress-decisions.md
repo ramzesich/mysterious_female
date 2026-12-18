@@ -10488,3 +10488,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - 37 cents of credits.
 - Tests: `boot`, `region3` with its cases (the perfume, the carton), `highlight`, 15 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
 - **Next, the user:** "Let's repopulate it with the props that make sense both visually and in terms of placement"; then the Art Gallery shown.
+
+## 2026-12-18: Tradewinds filled again (the Refinement session)
+
+- The user, of the shop with its new wall: "we haven't finished. Let's repopulate it with the props that make sense both visually and in terms of placement"; then "Let's go with 7J". Nine small stands out, the gift basket
+  with its tangerine kept; each new thing under the cabinet it belongs to: the testers' table; folded T-shirts and a mannequin; crates of bottles; the checkout; a tower of sunglasses, straw hats; a jewellery case, two suitcases
+  (`assets/source/tradewinds/props.py`, `cut.py`; the ship's atlas, `tw-*`, 12%). All background: nothing new in her way.
+- **The perfume tester turned round** (`face=-1`): she faces the testers' table; her place, her spray and its clock as they were.
+- 8 cents of credits.
+- Tests: `boot`, `region3` with its cases (the perfume, the carton), `highlight`, `golden`, 16 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
+- **Next, the user's order:** the Art Gallery shown to the user.

@@ -2299,7 +2299,7 @@ Refinement session looked over every deck from end to end, the bow, the funnel a
 | 3 | **The sun deck** (deck 12, 110 to 146 m) | Thin glazing, plain posts, loungers few and scattered |
 | 4 | **The Internet Café** (deck 6, 64 to 74 m): **DONE 2026-12-18** by the Refinement session, with the girl's loop (6C; `tools/build_cafe6.py`) | Nearly empty: a pale wall, three desks, a printer |
 | 5 | **The Art Gallery** (deck 7, 130 to 150 m) | A bare white wall, small pictures far apart |
-| 6 | **Tradewinds** (deck 7, 172 to 186 m): **its wall made again 2026-12-18** by the Refinement session (7F; `tools/build_tradewinds.py`); its things on the floor are next | Small things in a row along a bare pale wall |
+| 6 | **Tradewinds** (deck 7, 172 to 186 m): **DONE 2026-12-18** by the Refinement session, its wall (7F; `tools/build_tradewinds.py`) and its things (7J) | Small things in a row along a bare pale wall |
 | 7, **optional** | **The bow** (deck 7's mooring deck, 0.5 to 21.4 m; the finale) | Almost bare, its few fittings hidden behind the railing |
 | 8, **optional** | **The cabin corridors** (decks 4, 5, 6, 8, 9, 10, 826 m, with deck 4's gangway lobby) | One flat cream wall and flat orange doors on six decks. The user's photos `reference/photos/corridor.heic`, `cabin_door.heic`: wood doors in steel frames, round ceiling lights, a handrail, gold-framed pictures, a patterned carpet |
 

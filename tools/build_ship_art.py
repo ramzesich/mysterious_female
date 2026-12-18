@@ -372,7 +372,10 @@ for _big in ("cucina-chair", "cucina-table", "seas-table-flowers", "seas-table-d
 # The Internet Café's printer, smaller, on a desk of its own (the user, 2026-12-03: "This printer needs to be smaller, and
 # sit on an office desk table"): the café's desk with its monitor and PC taken out (`cafe-desk-bare/make.py`) and a
 # generated printer, the user's try 6 (`printer-small/README.md`).
-for _cafe in ("cafe-desk-bare", "printer-small", *CAFE):
+# (And Tradewinds' nine, in their own colours, the user, 2026-12-18, 7J: assets/source/tradewinds/cut.py.)
+TRADEWINDS = ("tw-perfume", "tw-tees", "tw-mannequin", "tw-crates", "tw-checkout", "tw-glasses", "tw-hats", "tw-showcase", "tw-luggage")
+OWN |= set(TRADEWINDS)
+for _cafe in ("cafe-desk-bare", "printer-small", *CAFE, *TRADEWINDS):
     PIECES[_cafe] = (_cafe, 0, None, {})
 # Shore excursions' fourth poster (the user, 2026-11-29, of the fourth of those who browse its wall, who stood at the
 # orchid: "hang another picture for her to admire, right to the flower"; their choice of four tries, the sailing

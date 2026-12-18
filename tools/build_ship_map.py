@@ -1954,24 +1954,16 @@ def build_objects():
     around(7, 158.0, "roulette-bg", "casino-stool-bg")
     around(7, 162.4, "blackjack-bg", "casino-stool-bg")
     put(7, 170.6, "atm-bg")
-    # Tradewinds duty-free: shelves of liquor and perfume, watches, chocolates, sunglasses, the till.
+    # Tradewinds duty-free.
     # (Its back is one picture since 2026-12-18, the user's 7F: the cherry wood, the lit cabinets, the clothes and the name on its board, `roompicture`,
     # tools/build_tradewinds.py. What stands here stands before it; the tall glass shelves at 177.3 m went, lost against the wall's own.)
-    # (Laid out again for the duty-free carton on its cart in the shop's middle, 180.5 m, row 31, the user, 2026-12-06:
-    # "put the carton further to the middle, and move the lady further to the forward end of this shop. Things can just be
-    # swapped around", then the till and the carton swapped. The shopper's group (the perfume display, she at 173.8 m, the
-    # jewellery counter) at the forward end, as it stood; the rest spread aft. They were: the shelves 173.6, the liquor
-    # 175.4, the perfume 176.6, the counter 178.2, the till 179.6, the sunglasses 181.0, the basket 182.2, the handbags 183.6.)
-    # (Row 23, the user, 2026-12-06: "swap the two props around her": the jewellery counter forward of her, the perfume
-    # display aft, the way she faces.)
-    put(7, 173.0, "jewellery-counter-bg")
-    put(7, 174.6, "perfume-display-bg")
-    put(7, 175.9, "liquor-shelf-bg")
-    put(7, 179.0, "till-bg")
-    put(7, 181.6, "sunglasses-stand-bg")
+    # Each thing under the cabinet it belongs to (the user, 2026-12-18: "repopulate it with the props that make sense both visually and in terms of placement", 7J;
+    # assets/source/tradewinds/props.py): the testers' table, the shopper at it; folded T-shirts and a mannequin under the clothes; crates under the bottles; the checkout under
+    # the board; the sunglasses, the basket with its tangerine and the hats under the clothes aft; the jewellery case and two suitcases under the handbags. They were nine small
+    # stands. Clear of them in front: the duty-free carton on its cart, 180.5 m (row 31).
+    for name, px in (("perfume", 44), ("tees", 155), ("mannequin", 206), ("crates", 240), ("checkout", 332), ("glasses", 474), ("hats", 544), ("showcase", 597.5), ("luggage", 652)):
+        put(7, 0, f"tw-{name}-bg", x=exact_x(172) + px)
     put(7, 182.7, "shop-basket-bg")
-    put(7, 183.8, "handbag-shelf-bg")
-    put(7, 185.0, "chocolates-bg")
     # The Arcade: night blue. Made over, 2026-12-07 (the user: "it looks awful and holds nothing of interest"; tools/build_arcade.py):
     # two bright cabinets, `amb_teen` at the first, a claw machine, an eighties sunset on the wall; its old cabinets (one of them
     # through the glass door) and the pinball out.
