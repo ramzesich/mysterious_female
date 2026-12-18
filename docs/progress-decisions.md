@@ -10239,3 +10239,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - Main's seven commits (the halls' stairs, the camera's level, the officer on deck 5's forward stairs) into `fill-ship`: only the built sheets and maps and this log conflicted; the sheets and maps built again from the merged sources, both
   entries kept. 108 scenarios (`boot`, `region4` to `region9`, `finale`, `stairs`, `checkpoints`, `highlight`, `throw`, `golden`, `mishaps`, `sound`) pass, the rest not run; `check_overlaps` its two old lines; the horn's scene recorded again, as approved.
+
+## 2026-12-18: Champs' fan with the foam finger (part 11, 56; the Implementation session, on the user's word)
+
+- **What:** the still fan before Champs' screen comes alive: a match on the screen, a goal every 6.4 s, her leap round into her way, a second and a half of cheering, back to the match; the dash's and the tangerine's answers the user's. `src/world/fan.js`.
+- **Other than planned:** she spins round to us (a step straight toward us hardly shows in a side view); she carries on with the cake about (point A of deck 12); a "GOAL!" sign besides the flash; the man in green beside her cheers at the goals only.
+- **Tests:** `boot`, `region8.fan`, `region8.champs`, `region8.handheld` pass, the rest not run; `check_overlaps` its two old lines.

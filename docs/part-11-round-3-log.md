@@ -4050,7 +4050,21 @@ the same slow rhythm;** at the rail washed 20% and passable, the cake too; in he
 - 45 generations (0.9 left till 2026-12-24) and 16 cents of the credits ($19.82 left): an edit costs about 2 cents, a clip about 1.
 - **Tests:** `region8.taichi` new; 37 scenarios (`boot region8 region9 throw highlight finale golden` and their cases) pass, the rest not run; `check_overlaps` its two old lines; `check_sits` within bounds.
 
-**Next:** 56, Champs' fan with the foam finger. Next free name **12AE**.
+### 56, Champs' fan with the foam finger: BUILT and APPROVED (2026-12-18)
+
+`deck12/fan_place.py`, `deck12/fan-place.png`: the bar as it is since its redecoration. The plan's "leaps back into her lane" hardly shows in a side view (3 px down and a change of wash): a rough from her own pictures
+(`deck12/fan-rough.png`), **12AE** her back to us throughout, **12AF** she spins round to us in the leap. **The user: "Ok, but generate all the animations properly"** (12AF, the same fan; the plan's "he" reads as a young woman).
+
+- **Her dash:** "Foam finger follows": she points it after Bumbusik, then goes back to cheering. **A tangerine:** "Bats it back, but only when she is an obstacle. When she is passable, the tangerine moves inaffected".
+- **As built:** `src/world/fan.js`, `FAN`, `haz_fan_12` (in `amb_champs_b`'s place), `?at=fan12`; one clock of 6.4 s: 3.2 s watching (passable, washed 20%), the ball on the screen on its way; 0.45 s of crouching in full colour, the tell; the
+  goal (three flashes, a "GOAL!" sign, mine, approved; a roar, `sfx.goal`); 0.43 s in the air, spinning; in her way from the landing, 1.5 s of cheering; the turn back, free 0.29 s into it. The man in green on the stool cheers at the
+  goals only. A hop from 44 to 88 px short clears her, both ways. She cheers on while she points, bats, or whoever bounced off her is down; she never comes down on top of her. With the cake she carries on (point A); "Excuse me!" lets her by.
+- **A tangerine's height where the foam finger meets it** is worked out from its flight: at her arm's level or low it is batted back, over 50 px it flies on over her head.
+- In her own colours (on the palette her ponytail was greenish). Her feet stay on the floor line throughout (in the preview 3 px up while she watches: on the skirting board).
+- 5 of the day's generations and 14 cents ($19.68 left; 0 generations till 2026-12-24).
+- **Tests:** `region8.fan` new; with it `boot`, `region8.champs`, `region8.handheld` pass, the rest not run; `check_overlaps` its two old lines; `check_sound` measures the roar within bounds and still fails the Spinnaker's four `pianoSong`s, as before.
+
+**Next:** L4, the lamp at the terrace's door (213.8 m), a mock-up first. Next free name **12AG**.
 
 ## Deck 10 (the Refinement session)
 

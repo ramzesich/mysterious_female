@@ -718,6 +718,9 @@ const people = {
     // Hands: clapping for `s` seconds; with voices on top.
     clap: (s = 1.6) => applause(s, 0.2),
     cheer: (s = 2.2) => { applause(s, 0.18); for (let i = 0; i < 4; i++) voice([[0, r(330, 420)], [0.5, r(520, 680)], [1, r(420, 520)]], r(0.5, 0.9), 0.035, r(0, s * 0.4)); },
+    // A goal on the bar's screen (Champs, deck 12): the crowd's roar out of the television, swelling and sinking, a few voices in it.
+    goal: () => { noise(1.9, { band: [420, 760], q: 0.7, vol: 0.3, attack: 0.12, release: 1.1 }); noise(1.6, { band: 1500, q: 0.9, vol: 0.12, t: 0.05, attack: 0.2, release: 1 });
+                  for (let i = 0; i < 4; i++) voice([[0, r(260, 330)], [0.3, r(420, 520)], [1, r(340, 400)]], r(0.8, 1.2), 0.03, r(0, 0.25)); },
     // A kiss.
     kiss: () => { tone(1300, 0.06, { type: 'sine', to: 2500, vol: 0.112 }); tone(2100, 0.2, { type: 'sine', vol: 0.048, t: 0.08 }); },
     // An officer's whistle.

@@ -1332,6 +1332,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   a tangerine he holds up for the gull.
 - **The tai chi class** (Decided, 2026-12-17): a teacher and two pupils on the sun deck, past the old lady, stepping into her lane together and back to the rail in one slow rhythm; she runs by them at the rail, hops them in their pose; her dash
   makes only the big man lose his balance.
+- **Champs' fan with the foam finger** (Decided, 2026-12-18): she watches the match on the bar's screen; at each goal she leaps round into her way and cheers a second and a half, then goes back to the match; run by while she watches, hopped or
+  dashed through while she cheers (she points the foam finger after her); a tangerine thrown at her then she bats back.
 - **People:** **the old lady** on the sun deck (128 m; made again from scratch, the user, 2026-12-14), lying on one of the ship's
   loungers across the walk with her book, a glare for whoever comes near. **Nobody passes her until the horn** (an invisible wall:
   "We cannot jump over, dash through, or pass in any other way"). Her mojito (optional: Topsiders' bar, one, on a round bar tray; off the
