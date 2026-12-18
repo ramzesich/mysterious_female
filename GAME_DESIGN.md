@@ -1435,7 +1435,7 @@ No flight is card-locked (the user, 2026-11-11). Routine blocks lift on the even
 | 4-5 | Open | Open | Open | (floor on 5) |
 | 5-6 | The security officer standing on it, gone at region 2 | The cleaner mopping its steps, lifts at region 3 | The dancers rehearsing on it, lift at region 3 | The photographer, lifts at region 3 (the double staircase, its only flight since 2026-12-11) |
 | 6-7 | Open | Open | Open | (none: the two glass elevators, 6 to 10) |
-| 7-8 | The florist's vases on its steps, lift at region 5 | The Art Gallery's auction boxes on its steps, lift at region 4 | The theatre's scenery flats, lift at region 4 | (none) |
+| 7-8 | The florist's vases on its steps, lift at region 5 | The Art Gallery's auction boxes on its steps, lift at region 4 | The theatre's scenery paintings on its steps, lift at region 4 | (none) |
 | 8-9 | Open (lobby doors gold) | Open | Open | (none) |
 | 9-10 | Open (lobby doors gold) | Open | Open | (none) |
 | 10-11 | Open | The stuck sofa, gone at region 6 | A fan sitting on the stairs, gone at region 6 (since 2026-12-15) | |

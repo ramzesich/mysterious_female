@@ -915,8 +915,12 @@ PROPS = {
     "prop_cat_painting": (7, 140.0, "easel-cat-w20", 0, dict(back=True)),
     # (The flats generated since 2026-12-09, deck 7's play-test, 8: "these two paintings have to be generated and look good";
     # the user's pick of two tries each, assets/source/things/tries/flats/, washed 20% as the props round them.)
-    "prop_flat_1": (7, 198.15, "thing:flat-palm", 0, dict(until="region:4")),
-    "prop_flat_2": (7, 197.3, "thing:flat-sun", 0, dict(until="region:4")),
+    # (Since 2026-12-18, plan-the-rest §7l, 7, the user: "Just place the paintings on the stairs as we did with the flowers and
+    # with the crates. Leave the rope Scenery Move": the palm on the aft flight's second step, the sunset on its fifth (from the fifth and the eighth, the user: "one stair lower", three times), behind
+    # her (`flight`), between the rail's posts; were on the floor beside it, 198.15 and 197.3 m.
+    # The foot is at 199.0 m; each one's back edge where the next step up ends, 3 px before its own step's middle.)
+    "prop_flat_1": (7, 199.0 + (8 - 11 * 2) / 48, "thing:flat-palm", 9 * 2, dict(until="region:4", flight=True)),
+    "prop_flat_2": (7, 199.0 + (8 - 11 * 5) / 48, "thing:flat-sun", 9 * 5, dict(until="region:4", flight=True)),
     # Region 4. The wet-floor sign under the sprinkler; the "Do Not Disturb" card. (The towel
     # animals across the midship flight up from deck 10 went 2026-12-13: the stuck sofa, `SOFAS`.)
     "prop_wet_9": (9, 146.2, "wet-floor-sign-bg", 0, dict(back=True)),

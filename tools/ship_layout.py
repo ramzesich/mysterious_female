@@ -285,7 +285,7 @@ BLOCKS = {
     "search": ("The security officer, on the stairs", "", ("region", 2)),     # (no sign, no rope: `amb_search_5`; the user, 2026-12-17)
     "florist": ("The florist's vases on the stairs", "DELIVERY", ("region", 5), "top"),     # (the vases on the steps, the rope at deck 8's end: §7l, 5)
     "auction": ("The Art Gallery's auction boxes on the stairs", "ART AUCTION", ("region", 4), "top"),     # (the boxes on the steps, the rope at deck 8's end: §7l, 6)
-    "scenery": ("The theatre's scenery flats", "SCENERY MOVE", ("region", 4)),
+    "scenery": ("The theatre's scenery paintings on the stairs", "SCENERY MOVE", ("region", 4)),     # (on the steps; the rope kept at both ends, the user: §7l, 7)
     "magnums": ("A rope at Magnum's door", "CLOSED", ("region", 3)),
     "spa": ("A rope at the spa's door", "CLOSED", ("region", 9)),
     # (Its rope at the top only, on deck 6: at the foot the cleaner on the steps and the yellow stand, the user, 2026-12-18. A fourth field

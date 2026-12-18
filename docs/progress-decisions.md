@@ -10333,3 +10333,16 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - The ART AUCTION rope at deck 8's end only, ↑ at the foot the shrug alone. `auction-crates.png` gone from the game (its source kept). No generation.
 - Tests: `boot`, `region2` (with its cases; its check of this flight made again) pass, the rest not run; `check_overlaps` its two old lines (the easel's
   empty corner against a wall picture let by, with its reason). Pictures: `as-found-6.png`, `mock-6A.png`, `mock-6B.png`, `built-6.png`, `built-6-zoom.png`.
+
+## 2026-12-18: the stairs' blockers, 7: the scenery's paintings on deck 7's aft steps (the Refinement session)
+
+- `main` merged into `refine` first (Champs' guests and bartender, Le Bistro and Los Lobos; the maps built again, `boot` and `region2` pass).
+- Mock-ups 7A and 7B: the paintings carried up by stagehands hidden behind them, two legs and two gloves to be seen. The user: "They cannot be 'on
+  their way up', standing there all the time. Just place the paintings on the stairs as we did with the flowers and with the crates. Leave the rope
+  Scenery Move".
+- **The palm and the sunset** (`prop_flat_1`, `_2`) stand on the aft flight 7-8, behind her, until region 4: first on steps 5 and 8, then "one stair lower"
+  three times: 2 and 5. Both cut to 22 px wide by whole columns (26 and 34 before: wider than a step can hold), their 20% wash kept. The back edge where the
+  next step up ends, as the auction's boxes. SCENERY MOVE at the foot and at deck 8's end as before; its card covers 4 px of the palm's corner (said).
+- A start place, `scenery7` (deck 7, 200.9 m), walked as given. No generation. Tests: `boot`, `region2` (with its cases, a check of this flight new in it)
+  pass, the rest not run; `check_overlaps` its two old lines. Pictures: `as-found-7.png`, `mock-7A.png`, `mock-7B.png` (and its GIF), `built-7.png`,
+  `built-7-zoom.png`.

@@ -3994,6 +3994,19 @@ def scenario_region2(b):
                 and last != was and last["shrug"] and not last["text"] and not said and b.state()["y"] == ay,
                 "deck 7, the midship flight up: the auction's boxes flat on four of its steps, behind her; the rope only at the top; a shrug, no words",
                 (boxes, ropes, last, said))
+    # (The aft one since 2026-12-18, §7l, 7: the theatre's two paintings on its steps 2 and 5, placed as the boxes; its SCENERY MOVE rope kept
+    # at the foot too, where the sign lights with the shrug.)
+    (cx, cy), _ = flight_feet("stairs-aft-7-8")
+    flats = b.eval(f"[1, 2].map(k => (t => (r => [t.img.visible, r.x, r.bottom, t.img.depth < {S}.DEPTH.player])(t.img.getBounds()))"
+                   f"({W}.things.find(t => t.id === 'prop_flat_' + k)))")
+    b.teleport(cx, cy)
+    wait(2.6)
+    was = b.eval(f"{S}.lastBlocked")
+    b.hold("up", 0.5)
+    last, said = b.eval(f"{S}.lastBlocked"), b.eval(f"{S}.alert.visible && {S}.alert.text")
+    ok &= check(flats == [[True, cx - 11 * k - 3, cy - 9 * k, True] for k in (2, 5)] and last != was and last["shrug"]
+                and last["text"] == "SCENERY MOVE" and not said and b.state()["y"] == cy,
+                "deck 7, the aft flight up: the palm and the sunset flat on two of its steps, behind her; a shrug, the sign at its foot lit", (flats, last, said))
     ok &= check(person(b, "haz_fitter_7_1")["on"], "the carpet fitter is at work")
     b.shot("region2-carpet")
     return ok
