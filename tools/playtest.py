@@ -14955,6 +14955,29 @@ def scenario_region1__fill(b):
                 and abs(under[0] - (fx - 55)) <= 1 and under[1] == "wet" and round(under[2]) == 48 and not b.eval(f"!!{P}.haz_cleaner_5_1"),
                 "the cleaner on the midship stairs' fourth step, mopping, behind her; the puddle 48 px under her mop, wet; the rope only at the top",
                 (cl, ropes, under))
+    b.teleport(fx, D5)
+    wait(0.3)
+    b.tap("up")
+    wait(0.3)
+    last, said = b.eval(f"{S}.lastBlocked"), b.eval(f"{S}.alert.visible && {S}.alert.text")
+    ok &= check(bool(last) and last["shrug"] and not last["text"] and not said and b.state()["y"] == D5, "up at the cleaner's foot: a shrug, no words", (last, said))
+
+    # Deck 5's aft stairs (§7l, 3, 2026-12-18): the dancers rehearsing on them, he on the second step facing up, she on the fifth facing
+    # down, behind her; the rope only at the top; up at the foot, the shrug alone.
+    (ax, ay), _ = flight_feet("stairs-aft-5-6")
+    b.teleport(ax + 60, D5)
+    wait(0.5)
+    dn = b.eval(f"['amb_rehearse_him', 'amb_rehearse_her'].map(id => (p => [p.on, p.sprite.x, p.sprite.y, p.dir, p.sprite.anims.currentAnim.key, p.sprite.depth < {S}.DEPTH.player])({P}[id]))")
+    ropes = b.eval(f"{S}.progress.blockDrawings.filter(d => d.id === 'rehearsal').map(d => d.items[0].y)")
+    b.teleport(ax, D5)
+    wait(2.6)       # (a shrug waits 2.5 s after the last, SHRUG.againMs: the cleaner's foot was just tried)
+    b.tap("up")
+    wait(0.3)
+    last = b.eval(f"{S}.lastBlocked")
+    said = b.eval(f"{S}.alert.visible && {S}.alert.text")
+    ok &= check(dn == [[True, ax - 22, ay - 18, -1, "people-dancer_him-dance", True], [True, ax - 55, ay - 45, 1, "people-dancer_her-dance", True]]
+                and ropes == [floor_y(6)] and bool(last) and last["shrug"] and not last["text"] and not said and b.state()["y"] == D5,
+                "the dancers rehearse on the aft stairs, facing each other, behind her; the rope only at the top; up at the foot, a shrug, no words", (dn, ropes, last, said))
 
     def onto_wet():
         b.teleport(exact_x(107.2), D5)

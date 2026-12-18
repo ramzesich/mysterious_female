@@ -543,6 +543,12 @@ PEOPLE = {
     # not bounce her ("The cleaner stops bouncing us"). Until 2026-12-18 she stood in her way at their foot (a standing line of one,
     # `haz_cleaner_5`), turning round by turns to mop a strip forward of them that dried.
     "amb_clean_5": dict(at=(5, 106.0833), who="cleaner", face=-1, idle="mop-stairs", layer="flight", dy=36, in_way=True, until="region:3"),
+    # Deck 5's aft stairs (plan-the-rest §7l, 3; the user, 2026-12-18, mock-up 3A, "Swap them"): the show's two dancers rehearsing their number on
+    # them, their own `dance`, facing each other, he on the second step facing up, she on the fifth facing down; behind her as the officer, nothing
+    # she does stirs them; no rope at the foot, REHEARSAL IN PROGRESS on deck 6's end only. Off to the stage when region 3 opens (they are on it
+    # meanwhile too, `amb_dancer_her`, 50 m away and never in the same view). Until 2026-12-18 a rope alone, nobody.
+    "amb_rehearse_him": dict(at=(5, 199.0 - 22 / 48), who="dancer_him", face=-1, idle="dance", layer="flight", dy=18, in_way=True, until="region:3"),
+    "amb_rehearse_her": dict(at=(5, 199.0 - 55 / 48), who="dancer_her", face=1, idle="dance", layer="flight", dy=45, in_way=True, until="region:3"),
     # (`npc_`, in full colours, since 2026-12-14: she has a letter for her, QUIRKS' `gs_letter`; an envelope in her cloud
     # until she has handed it over once, the user.)
     "npc_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind", dy=-1,

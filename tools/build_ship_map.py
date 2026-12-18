@@ -1294,6 +1294,8 @@ def build_objects():
                           ("balcony7", 7, 236.0),
                           # (`search5`: deck 5's forward lift, the security officer on the stairs 1.9 m forward.)
                           ("search5", 5, 80.9),
+                          # (`rehearsal5`: 2 m aft of deck 5's aft stairs, the show's dancers rehearsing on them, 2026-12-18.)
+                          ("rehearsal5", 5, 201.0),
                           # (Deck 4's fill, part 11's third round, step 3b: a start just short of each new thing, walking
                           # aft unless said: the tourist (walk forward from aft of the luggage), the minibar stewardess, the
                           # rail (walk forward: it stands inside the first vacuum's round, which ends at 143.2 m), the pillow fight, the towel

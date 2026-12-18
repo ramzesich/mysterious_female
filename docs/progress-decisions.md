@@ -10259,3 +10259,17 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   `tools/walk.py sweep 5 105.8542 --load lunch`. Asked whether to make it easier, the user approved it as built.
 - Tests: `boot`, `stairs`, `region1.fill`, `region1.gone`, `loads`, `eaters`, `region4.sofa`, `region4.stairfan`, `mishaps.popsicle` (14 with their
   cases) pass, the rest not run; `check_overlaps` its two old lines. Pictures: `docs/stair-blockers/mock-2A.png` to `mock-2C.png`, `built-2.png`.
+
+## 2026-12-18: the stairs' blockers, 3: the dancers rehearse on deck 5's aft stairs (the Refinement session)
+
+- (The user first asked for the two people at a bar to be made again and a new bartender with a loop of polishing glasses, then interrupted it:
+  "Let's proceed to the rehearsal". Which bar was not settled; nothing was made.)
+- Mock-up 3A from art the game has: the show's two dancers (near-catch 3's) rehearsing their number on the aft flight 5-6, their own `dance` (their
+  feet stay planted, each on one step). The user: "Swap them, and proceed": he on the second step facing up (`amb_rehearse_him`), she on the
+  fifth facing down (`amb_rehearse_her`), `layer="flight"`, behind her, until region 3 (they are on the stage meanwhile too, 50 m away, never in
+  one view). No rope at the foot, REHEARSAL IN PROGRESS at the top on deck 6 (`BLOCKS`' fourth field `"top"`, as the cleaner's).
+- **A fault of the cleaner's commit, mended:** at the ropeless foot, ↑ wrote the block's sign over her with the shrug (the sign out of sight,
+  `blockedBy`'s old way), where I had told the user it was the shrug alone. `flightPasses` now answers plain at the end `only` does not name: the
+  shrug alone. `region1.fill` presses ↑ at both feet and checks no words.
+- A start place, `rehearsal5` (deck 5, 201.0 m), walked as given. Tests: `boot`, `stairs`, `region1.fill`, `region3` pass, the rest not run.
+  Pictures: `docs/stair-blockers/mock-3A.png`, `built-3.png` (and their GIFs).

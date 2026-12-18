@@ -291,7 +291,7 @@ BLOCKS = {
     # (Its rope at the top only, on deck 6: at the foot the cleaner on the steps and the yellow stand, the user, 2026-12-18. A fourth field
     # names the one end that has a rope.)
     "cleaner": ("The cleaner mopping the stairs", "WET FLOOR", ("region", 3), "top"),
-    "rehearsal": ("A rope", "REHEARSAL IN PROGRESS", ("region", 3)),
+    "rehearsal": ("The show's dancers rehearsing on the stairs", "REHEARSAL IN PROGRESS", ("region", 3), "top"),     # (a rope alone until 2026-12-18)
     "photographer": ("The photographer's backdrop", "PHOTO SESSION", ("region", 3)),
     "carpet": ("A roll of carpet, the fitter", "CARPET WORKS", ("region", 4)),
     "sofa": ("A sofa stuck on the stairs, two men at it", "", ("region", 6)),     # (no sign, no rope: src/world/sofa.js; towel animals until 2026-12-13)

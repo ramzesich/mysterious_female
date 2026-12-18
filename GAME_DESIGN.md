@@ -938,7 +938,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   second step, net in hand, looking up; no rope, no sign, and nothing she does stirs him (the user, 2026-12-17; the rope
   with its "SEARCH IN PROGRESS" and he past the lift until then). Once region 2 opens he has moved on. The way on is the midships crew trunk, blue); the midship core's 5-6 flight (the
   cleaner on its fourth step mopping the one above, her puddle under the mop, the yellow WET FLOOR stand forward of it, no rope at the foot, WET FLOOR
-  on a rope at its top on deck 6; the user, 2026-12-18); the aft core's 5-6 flight (a rope, "REHEARSAL IN PROGRESS"); the atrium's
+  on a rope at its top on deck 6; the user, 2026-12-18); the aft core's 5-6 flight (the show's two dancers rehearsing their number on its steps, no rope at the foot, "REHEARSAL IN
+  PROGRESS" on a rope at its top; the user, 2026-12-18); the atrium's
   staircase 5-6 (the photographer's session on it since 2026-12-12, he on its forward arm and the wedding's bride on its aft one;
   the rope with its sign at the foot and at each arm's top;
   with no glass elevator down to deck 5 since 2026-12-11, nothing in the atrium goes round it until region 3).
@@ -1430,7 +1431,7 @@ No flight is card-locked (the user, 2026-11-11). Routine blocks lift on the even
 | Flight | Forward core (74-82 m) | Midship core (102-110 m) | Aft core (194-202 m) | Atrium staircase (82-102 m) |
 |---|---|---|---|---|
 | 4-5 | Open | Open | Open | (floor on 5) |
-| 5-6 | The security officer standing on it, gone at region 2 | The cleaner mopping its steps, lifts at region 3 | "REHEARSAL" rope, lifts at region 3 | The photographer, lifts at region 3 (the double staircase, its only flight since 2026-12-11) |
+| 5-6 | The security officer standing on it, gone at region 2 | The cleaner mopping its steps, lifts at region 3 | The dancers rehearsing on it, lift at region 3 | The photographer, lifts at region 3 (the double staircase, its only flight since 2026-12-11) |
 | 6-7 | Open | Open | Open | (none: the two glass elevators, 6 to 10) |
 | 7-8 | The florist's buckets of flowers for the wedding, lift at region 5 | The Art Gallery's auction crates, lift at region 4 | The theatre's scenery flats, lift at region 4 | (none) |
 | 8-9 | Open (lobby doors gold) | Open | Open | (none) |

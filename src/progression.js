@@ -229,7 +229,12 @@ export class Progression {
         const lock = flight.lockSpec;
         if (!lock || this.openAll) return { ok: true };
         if (lock.kind === 'card' && !up) return { ok: true };
-        return this.passes(lock, 0, flight.name);
+        const res = this.passes(lock, 0, flight.name);
+        // (At the end of a block with no rope, `only` naming the other, what stands on the steps says it: the shrug alone, no words over her;
+        // the cleaner's and the dancers' stairs, 2026-12-18.)
+        const only = lock.kind === 'block' && this.blocks[lock.id]?.only;
+        if (!res.ok && only && only !== (up ? 'bottom' : 'top')) return { ok: false, plain: true };
+        return res;
     }
 
     // A door in a wall across the deck, opened with E from `side`.
