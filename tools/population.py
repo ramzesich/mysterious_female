@@ -129,6 +129,8 @@ SHAFT = dict(deck=9, drop_deck=8, m_out=66.1667, mouth=(4, 13), slope=(-6, -62),
 # A checkpoint stays only if a scare sends her back to it and taking it away would cost her hazards to do again; the
 # nine that went (§7e): deck 6 forward, deck 4 aft, the boat walkway's station, the officers' corridor, deck 10's guest
 # cabin both sides, the Chapel's lobby, the funnel's top, deck 9's balcony cabin's corridor side.
+# A lamp hung lower over its door than the rest, px: Cagney's, clear of the sign over it (the user, 2026-12-18).
+LAMPS_LOWER = {"cp_technical": 2}
 CHECKPOINTS = {
     "cp_gangway": (4, 72, "inside", False, None),
     # (Centred in the panelling between its pillar and the promenade door, which it stays beside: the promenade's

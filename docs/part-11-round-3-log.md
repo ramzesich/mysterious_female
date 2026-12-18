@@ -4176,6 +4176,7 @@ the cake here": on the counter (**1**; 2, Le Bistro). The wash: 20% "too strong"
   the carving trolley gone; the engineer, the ladder, the checkpoint's door where they were. Places `(12, 164, 174)` 8% in `tools/wash_levels.py`, `-w8` twins for the booth, its table and plate.
 - **"The stairs block is broken: When I'm holding up, the sound goes trrrrrrrrr, and the engineer's bubble goes up and up":** older than the room. `ladderShut` answered every frame the key was held, and each answer began another hop of his cloud from where the last
   had it (136 px up in 3 s). Answered once a press now; `nudge` one hop at a time, for everyone's cloud.
+- **"Move the lamp (the one under the sign) two px down":** the checkpoint's, 79 px over the floor, this one only (`LAMPS_LOWER` in `tools/population.py`).
 - The ladder's sign in the ship's own lettering (`chain` in `src/signs.js`), its chain brighter: offered, taken with "Approved".
 - **Tests:** `region8.cagneys` (new), `boot`, `highlight`, `region8`, `region9` and their cases pass; `check_overlaps` its two old lines. Next label **12BB**.
 

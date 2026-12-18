@@ -1567,7 +1567,8 @@ export class ShipScene extends Phaser.Scene {
     // `-ajar` twin; `door: null`: at a door that is drawn already (a room's, cabin 8206's, a trunk's): the lamp only.
     // `lamp`: its picture (`lamp-ceiling` on a balcony, hung from the recess's ceiling), lit as its `-on` twin. `wall`: on the
     // face of a wall across the deck, seen in profile, that many px from x (deck 12's terrace: the ceiling's lamp turned).
-    addCheckpoint(id, x, y, { route = 'inside', door = 'door-crew', rise = LAMP_RISE, lamp: lampKey = 'lamp', wall = 0 } = {}) {
+    addCheckpoint(id, x, y, { route = 'inside', door = 'door-crew', rise = LAMP_RISE, lamp: lampKey = 'lamp', wall = 0, lower = 0 } = {}) {
+        rise -= lower;          // (hung that much nearer its door: Cagney's, under its sign)
         const depth = route === 'inside' ? DEPTH.props : DEPTH.exterior + 0.1;
         const items = [];
         const sprite = door ? this.add.image(x, y, 'shipart', door).setOrigin(0.5, 1).setDepth(depth) : null;

@@ -16,7 +16,7 @@ from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, 
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCK_LIFT, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
 from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BLISS_DOOR_M, BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
-from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
+from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, LAMPS_LOWER, CHIPS, FLAG_GIVES, FLASH,
                         POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, HAT_PAIR, SNEEZER, BARBELLS, WRONG_COLOUR, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_MORE, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
                         SEAT_SPOTS, SEATS, PICTURES, ENGRAVING, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TANGERINE_NUDGE, TRAPDOOR_LANDS, TRAPDOOR_M)
 from ship_layout import CHAPEL, EXTENT, FUNNEL, LINEN_ROOM, OUR_CABIN, PROMENADE, VENUES
@@ -182,6 +182,8 @@ def build_world():
     for cid, (deck, m, route, slot, door) in CHECKPOINTS.items():
         x = slot_x(deck, m) if slot else B.exact_x(m)
         cp = dict(kind="checkpoint", id=cid, x=x, y=B.floor_y(deck), route=route_of(route))
+        if cid in LAMPS_LOWER:
+            cp["lower"] = LAMPS_LOWER[cid]
         if door and door.startswith("trunk:"):
             # (Over a trunk's own door, at its x: the lamp only, above its arrows.)
             cp.update(x=B.x_of(m), trunk=door[6:])
