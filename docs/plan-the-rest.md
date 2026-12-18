@@ -2294,7 +2294,7 @@ Refinement session looked over every deck from end to end, the bow, the funnel a
 | | Place | What looks behind the places already redone |
 |---|---|---|
 | 1 | **The funnel** (168 to 196 m; the horn's scene, region 8) | Its side flat navy with thin crossing lines; "NCL" in an ordinary computer font on plain bands; the pipes brown blocks; the stairway and its railing hairlines, beside the promenade's new ones. Its top's horn, telescope and toolbox are generated and stay |
-| 2 | **Le Bistro and Los Lobos** (deck 12, 202 to 214 m): **DONE 2026-12-18** by the Implementation session, with the lamp L4, on the user's word (12AK; the fill's log); their people to come | One dotted wall, one orange wall, a few pieces before each |
+| 2 | **Le Bistro and Los Lobos** (deck 12, 202 to 214 m): **DONE 2026-12-18** by the Implementation session, with the lamp L4, on the user's word (12AK; the fill's log); their people too (the anniversary couple, the violinist and the extravagant lady, the bartender with his blender) | One dotted wall, one orange wall, a few pieces before each |
 | 3 | **The sun deck** (deck 12, 110 to 146 m) | Thin glazing, plain posts, loungers few and scattered |
 | 4 | **The Internet Café** (deck 6, 64 to 74 m) | Nearly empty: a pale wall, three desks, a printer |
 | 5 | **The Art Gallery** (deck 7, 130 to 150 m) | A bare white wall, small pictures far apart |

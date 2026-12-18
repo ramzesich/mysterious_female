@@ -10323,3 +10323,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **What:** a concert violinist plays from table to table, in the way only as she walks; an extravagant lady sips her wine at the second table; the couple kiss while the violinist is away. `src/world/violinist.js`; the log's section.
 - **Other than planned:** a woman, two tables, and a real recording (CC0, one violin) in place of generated music, which never came without other instruments.
 - **Tests:** `boot`, `sound`, `region8.violin` (new), `region8.terrace`, `region8.fan`, `region5.choir`, `throw` pass, the rest not run; `check_overlaps` its two old lines.
+
+## 2026-12-18: Los Lobos' bartender and his blender with no lid (the Implementation session, on the user's word)
+
+- **What:** a flair bartender flips his bottle; as she comes he presses his blender's button, and it bursts over the two of them (the gag 50, green to her waist). `src/world/blender.js`; the log's section.
+- **Other than planned:** the user asked for someone who serves; the spill was their idea, after Magnum's champagne. The obstacle on that stretch stays the pinata; the drink comes down beside it.
+- **Tests:** `region8.blender` (new), `boot`, `sound`, `lang`, `throw`, `region8` and its cases pass, the rest not run; `check_sound` its four old songs.

@@ -956,6 +956,7 @@ export const MISHAPS = {
     dust: {},               // the Library's cleaner's dust (deck 6's fill, 60)
     hose: {},               // the deckhand's water on the promenade's planks (deck 6's fill, 75)
     cork: {},               // Magnum's champagne cork in the air (deck 7's fill, 88)
+    blender: {},            // Los Lobos' blender with no lid, its drink coming down in front of the bar (deck 12; the user, 2026-12-18)
     coffee: {},             // the Great Outdoors' coffee overflowing her cup (deck 11; the user, 2026-12-06)
     cocktails: {},          // Magnum's cocktail waiter run into (deck 7, row 32)
     card: {},               // the casino's poker player's thrown card (deck 7, row 50)
@@ -1115,6 +1116,8 @@ export const MISHAP_SCENES = {
     '48': { word: 'slipped', react: 'reel', down: 'sit', gag: 'band' },
     // Deck 11's barbell across the gym (the user, 2026-12-17: 11EK; src/world/barbell.js): up with it, kicking, down, and she sits dizzy.
     '49': { word: 'slipped', react: 'reel', down: 'sit', gag: 'barbell' },
+    // Los Lobos' blender with no lid (deck 12; the user, 2026-12-18; src/world/blender.js): green from her head to her waist, she looks at her hands.
+    '50': { word: 'drenched', react: 'shiver', gag: 'blender' },
     // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
     // head. (Its vending machine's cans are the slip, 1.)
     '38': { word: 'bonked', react: 'reel', down: 'sit', gag: 'drone' },
@@ -1288,6 +1291,8 @@ export const GAGS = {
     // The sprinkler (16): from her run she slides to a stop over `slideMs`; soaked, she stands
     // `holdWetMs`, sneezes (its sound `sneezeAtMs` in), and squelches off at `walkV` px/s for `walkMs`.
     sprinkler: { holdMs: 150, slideMs: 330, holdWetMs: 250, sneezeAtMs: 450, walkV: 26, walkMs: 2300 },  // (walkMs 1300 until 2026-11-19, the user: "it cuts off a bit too soon")
+    // Los Lobos' blender (50, `Blender.ride`): caught (`frameMs` a picture; from her run she slides to a stop over `slideMs`), then dripping (`dripMs` a picture); no word over her (the user).
+    blender: { wordless: true, holdMs: 250, slideMs: 330, frameMs: 72, dripMs: 110 },
     // The steam (17): a burst wraps her for `coverMs` (from her run she slides to a stop over
     // `slideMs`; set `clear` px clear of the sauna's door) and thins over `clearMs`, her hair a huge puff; she stands `holdPuffMs`, fans herself,
     // swoons and sits (her plop `plopAtMs` into it; 1 px lower as she sits, the user, 2026-12-15).
@@ -1996,6 +2001,20 @@ export const BARBELL = {
     snatchMs: 40, hoistMs: 80, shiftMs: 80, biteMs: 120,
     plate: [44, 14, 22], reach: 42, forgive: 6, over: 70, kickAt: 72, grip: 27, take: 16,
     hand: [[86, 53], [65, 47], [57, 46], [56, 44], [56, 43], [57, 45], [65, 48], [84, 53]],
+};
+
+// Los Lobos' bartender and his blender (deck 12, 12AT; the user, 2026-12-18; src/world/blender.js), as in the approved preview (docs/part-11-round-3/deck12/
+// blender_preview.py). Px from the room's left edge: `dx` his canvas' left, `mid` the middle of the floor the drink comes down on, `zone` its ends, `pinata` where
+// the pinata's crawl begins; `jug` the blender's and `palm` his hand's place on his canvas. `hit`: the pictures of the burst and the fall it wets her in;
+// `splat`: those the floor and his head are struck in; `air`: the toss's pictures with the bottle in the air; `down` px he goes under the counter. `crawlMs`:
+// longer under the pinata than at a run. `room`: its ends, where his own clock runs, its first round `firstMs` after she is in. `hears`: how near her cry startles him; `catch`: a tangerine's reach to him, px either side, from and to px over the floor.
+export const BLENDER = {
+    dx: 16, mid: 72, zone: [22, 122], pinata: 146, jug: 76, palm: [67, 64],
+    tossMs: 72, restMs: 500, air: [3, 12], pressMs: 62, judderMs: 480, shakeMs: 50, burst: 7, burstMs: 62, fallMs: 76, greenMs: 1100, reachMs: 160,
+    sinkMs: 360, underMs: 500, down: 36, hit: [10, 14], splat: [13, 16], crawlMs: 260,
+    coolMs: 2500, periodMs: 6000, firstMs: 3000, room: [4, 280], nearK: 0.6, hears: 150,
+    fumble: [60, 90, 90, 90, 90, 90, 90, 500, 160, 110, 110, 110],
+    catch: [26, 26, 104], arc: 14, catchMs: 360, lookMs: 200, squeezeMs: 110, fullMs: 300, nodMs: 830, nodStepMs: 240,
 };
 
 export const CORK = {

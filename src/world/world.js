@@ -62,6 +62,7 @@ import { TechRound } from './tech.js';
 import { Sleeper } from './sleeper.js';
 import { DoorJet } from './doorjet.js';
 import { Cork } from './cork.js';
+import { Blender } from './blender.js';
 import { CardSharp } from './cards.js';
 import { Entourage } from './entourage.js';
 import { Tarp } from './tarp.js';
@@ -1739,6 +1740,9 @@ export class World {
                 break;
             case 'doorjet':
                 this.movers.push(new DoorJet(this, e));
+                break;
+            case 'blender':
+                this.movers.push(new Blender(this, e));
                 break;
             case 'cork':
                 this.movers.push(new Cork(this, e));

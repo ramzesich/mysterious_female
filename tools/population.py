@@ -1457,6 +1457,9 @@ MAGNUMS_SITTERS = dict(deck=7, seats=[(121.2, -1, 0, 0.5, 5.5), (125.6, -1, 1, 2
 # The casino's angry poker player (row 50 made over, src/world/cards.js `CardSharp`, `CARDS` in src/config.js; the user,
 # 2026-12-07): who, and where his thrown cards come down forward and aft of him (aft, short of the chip machine's), m.
 CARDSHARPS = {"haz_cards_7": dict(deck=7, who="amb_player_cowboy", fore=157.0, aft=165.6)}
+# Los Lobos' bartender and his blender with no lid (deck 12; the user, 2026-12-18: 12AT, "A blender with no lid"; src/world/blender.js): the room's left edge, m, and the
+# pinata on the way to him from the terrace.
+BLENDERS = {"haz_blender_12": dict(deck=12, room=208, pinata="sec_pinata")}
 CORKS = {"haz_cork_7": dict(deck=7, barman="amb_barman_mag", fore=111.2, aft=115.0, after="region:3")}
 # The Stardust balcony's stage tech on his ladder (row 93; the user, 2026-12-06: "an electrician on a ladder, fixing a
 # lamp above? Sparks flying down, and an electricity discharge from above shocks us. The discharge has to look a bit

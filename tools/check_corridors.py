@@ -166,6 +166,8 @@ for e in w["ents"]:
         add(d, i, "H", "slip", "popcorn tipped on the floor", (x + POPCORN[0] / 48, x + POPCORN[1] / 48), 0.5, e=e)
     elif k == "wet":
         add(d, i, "H", "slip", "the wet patch", lane, 0.5, e=e)
+    elif k == "blender":        # (Los Lobos' blender: the floor in front of the bar its drink comes down on, `BLENDER.zone`)
+        add(d, i, "H", "puff", "Los Lobos' blender", (x + 22 / 48, x + 122 / 48), 0.5, e=e)
     elif k == "perfume":        # (row 23: the shopper's cloud round her, 28 px each way; she coughs where it caught her)
         add(d, i, "H", "puff", "the perfume tester's cloud", (x - 0.6, x + 0.6), 0.5, e=e)
     elif k == "sprinkler":      # its rain, and 2 m the way she came: she squelches back 60 px (`GAGS.sprinkler`)

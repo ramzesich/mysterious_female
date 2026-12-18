@@ -4155,6 +4155,17 @@ confirmed. Strips of the four stretches as they stand: made by `tools/walk.py st
 Open: 10A, 10B or 10C for the linen rack (a new generated rack of fresh linen; deck 4's uniform rail; deck 6's dress
 rack).
 
+### Los Lobos' bartender and his blender with no lid: BUILT and APPROVED (2026-12-18)
+
+Who serves: **"1"**, a flair bartender (of him, a margarita lady, a guacamole chef). Her dash: **nearly drops the bottle**; a tangerine: **squeezes it into a drink** (asked twice: "Wait, ask again"). "Is he an obstacle?" No: "it's ok. Maybe he can
+spill something on us. I'm thinking about the champagne barman, so maybe we could do something similar here". Of a shaker's lid popping off, an open bottle wetting the floor, and a blender with no lid: **the blender**. **12AT** of two looks (12AU, a red bandana).
+
+- **Shown first:** the looks behind the bar (`tender-looks.png`), the beats as stills (`blender-rough.png`), the whole scene over the game's view (`blender-preview.gif`, `blender-dash.gif`); each "Yes". In play: **"Just remove her bubble from her blender gag, and I approve"**.
+- **As built:** `src/world/blender.js`, `BLENDER`, `haz_blender_12`, the gag 50 (`GAGS.blender`, no word over her). He flips his bottle; pressed, the blender judders 0.5 s, bursts, the drink down on 208.5 to 210.5 m (its window 0.4 s), he green, ducks with it and is back clean in 2.5 s.
+  The button answers her coming, from the terrace's door (the pinata's crawl counted in) and from Le Bistro; his own clock only while she is in the room. Her cry within 150 px startles him, and no button then. One tangerine while its glass stands.
+- **Mine, mended:** the generated ground on magenta (see the source's README); a press on his own clock while she stood on the terrace, so that she came in on him wiping up.
+- **Tests:** `region8.blender` (new), `boot`, `sound`, `lang`, `throw`, `region8` with its cases, `region8.violin`, `region8.terrace` (the blender held still there) pass; `check_sound` its four old songs. 72 cents; about $17.65 left. Next label **12AV**.
+
 ### 10F, the bedmaker's sheet: BUILT and APPROVED (2026-12-12)
 
 **The first item** (rows 25 and 64, the bedmaker's darting vacuum and a rack of linen) was looked at again: the user,

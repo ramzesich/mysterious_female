@@ -919,6 +919,12 @@ const things = {
     // cork's light tick where it lands.
     corkPop: () => { noise(0.012, { vol: 0.7 }); tone(560, 0.05, { type: 'sine', to: 280, vol: 0.12 }); noise(0.55, { hp: 3500, vol: 0.06, attack: 0.04, t: 0.03 }); },
     corkTick: () => { thud(900, 0.03, 0.05); noise(0.015, { band: 2400, vol: 0.05 }); },
+    // Los Lobos' blender with no lid (deck 12): its motor for `s` seconds, growling up under the rattle of its jug; the drink bursting out of it; the thing set
+    // down on the counter full again; a tangerine's juice into a glass.
+    blenderRun: (s = 0.9) => { tone(96, s, { type: 'sawtooth', path: [[0, 70], [0.25, 150], [1, 205]], vol: 0.055, lp: 1100, attack: 0.04, release: 0.12, trem: [38, 0.45] }); noise(s, { band: 1900, q: 1.2, vol: 0.06, attack: 0.05, release: 0.12 }); for (let i = 0, n = Math.round(s * 22); i < n; i++) noise(0.01, { band: 3200, q: 2, vol: 0.05, t: i / 22 }); },
+    blenderBurst: () => { noise(0.5, { lo: [[0, 400], [0.2, 2300], [1, 500]], vol: 0.26, attack: 0.03 }); thud(170, 0.16, 0.2); for (let i = 0; i < 6; i++) bloop(r(300, 720), 0.045, 0.05 + i * r(0.04, 0.07)); },
+    blenderDown: () => { thud(210, 0.07, 0.18); noise(0.02, { band: 1500, vol: 0.1 }); bell(2100, 0.12, 0.02, 0.01, [1, 2.3]); },
+    juice: () => { noise(0.55, { band: [1300, 2300], q: 1.6, vol: 0.09, attack: 0.05, release: 0.15 }); for (let i = 0; i < 4; i++) bloop(r(650, 1100), 0.025, 0.1 + i * r(0.08, 0.12)); },
     popcornSpill: () => { for (let i = 0; i < 10; i++) noise(0.02, { band: r(1500, 2600), q: 2, vol: 0.1, t: r(0, 0.35) }); },
     slot: () => run([hz(84), hz(88), hz(91), hz(96)].sort(() => Math.random() - 0.5), 0.07, { vol: 0.0455, len: 1.8 }),
     // The jackpot (deck 7, the secrets' refinement 16): its reels whirring for `s` seconds (a quick ticking over a low

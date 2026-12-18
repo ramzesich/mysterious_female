@@ -335,7 +335,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 
 **Hits added since the table, by their name in `src/world/mishaps.js` (written up 2026-12-17):** `railgull` (a balcony rail's gull) 20; `funnelgull` 21; `crossgull` (across her glide) 22; `lampsparks` (the Stardust balcony's lamp, row 93) 29, the shock;
-`cable` (the blues guitarist's cable) 30; `cork` (Magnum's champagne) 33; `floristBack` (into the florist's back) 39b; `bulgeRun` (the bulge under the atrium walk's carpet, run onto) 40b; `vrgirlBack` (the VR girl's back) 41b; `waltz` (the waltzing couple) 45;
+`cable` (the blues guitarist's cable) 30; `cork` (Magnum's champagne) 33; `blender` (Los Lobos' blender) 50; `floristBack` (into the florist's back) 39b; `bulgeRun` (the bulge under the atrium walk's carpet, run onto) 40b; `vrgirlBack` (the VR girl's back) 41b; `waltz` (the waltzing couple) 45;
 `planeHead` (a cadets' paper plane on her head) 44, `plane` (into a cadet) 10f; `techroll` (the Internet Café's technician rolling on his chair) 9a head on, 9d into his back, 9e from behind.
 
 ### 2.10 The ids the decks' tables do not name (written up 2026-12-17)
@@ -372,6 +372,7 @@ Each is in `tools/population.py` by this id; its story is in the part-11 log or 
 | `haz_hose_6` | 6, the promenade, 149.0-152.0 | The hose and its wet deck |
 | `haz_chips_3` | 7, 166.79 | The casino's chip machine (1) |
 | `haz_cork_7` | 7, 111.2-115.0 | Magnum's barman's champagne cork (33) |
+| `haz_blender_12` | 12, 208.5-210.5 | Los Lobos' bartender's blender with no lid (50): its drink in front of the bar |
 | `haz_cart_8_186`, `haz_cart_10_237` | 8, 186; 10, 237.7 | Service carts, hopped |
 | `haz_dnd_8a1`, `haz_dnd_8a2`, `haz_trays_8a1` to `8a6` | 8, 204.9 on | The breakfast rush: two "Do Not Disturb" doors (23), six lots of trays (3) |
 | `haz_planes_9` | 9, 44.0-52.0 | Two cadets and their paper planes (44) |

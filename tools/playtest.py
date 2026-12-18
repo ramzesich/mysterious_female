@@ -11404,6 +11404,8 @@ def scenario_region8__terrace(b):
     b.shot("region8-terrace")
     rooms = b.eval(f"""(() => {{ const o = {{}}; for (const q of {S}.worldLayer.list) if (/^(bistro|lobos)-room$/.test(q.texture?.key)) o[q.texture.key] = [q.x, q.y]; return o; }})()""")
     ok &= check(rooms == {"bistro-room": [10176, 288], "lobos-room": [10464, 288]}, "both rooms' pictures in their places", rooms)
+    # (The bartender's blender held still: `region8.blender` is his.)
+    b.eval(f"{S}.world.movers.find(m => m.def?.id === 'haz_blender_12').update = () => {{}}")
     b.tap("e")
     wait(0.3)
     hold_until(b, "left", lambda st: st["x"] < exact_x(211.5), 6)
@@ -11436,6 +11438,77 @@ def scenario_region8__terrace(b):
     b.eval(f"{S}.lastMishap = null")
     wait(12)
     return ok & check(not b.eval(f"!!{S}.lastMishap"), "standing there twelve seconds, nothing reaches her", b.eval(f"{S}.lastMishap"))
+
+
+def scenario_region8__blender(b):
+    """Los Lobos' bartender and his blender with no lid (the user, 2026-12-18: 12AT; src/world/blender.js): out on the terrace he flips his bottle; as she comes in
+    he presses the button, and the drink comes down on her past the pinata: the green gag, no word over her, her checkpoint; from Le Bistro the same; standing by
+    the booth it bursts now and then and never reaches her; her dash startles him and nothing hits her; a tangerine squeezed into a glass, one at a time; with a
+    tray in her hands it is spilled."""
+    S = "window.__ship"
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_blender_12')"
+    st = lambda: b.eval(f"{Q}.state()")
+    room = exact_x(208)
+    mode = lambda m, t=10: wait_js(b, f"{Q}.state().mode === '{m}'", t)
+    back = lambda: wait_js(b, f"!{S}.respawning && {S}.mode === 'play'", 14) and b.eval(f"{S}.lastMishap = null; 1")
+    b.open("?reset&play&at=terrace&cards=all", start=None)
+    hold_until(b, "left", lambda s: s["x"] < 10766, 4)
+    wait(4)
+    ok = check(st()["mode"] == "toss", "out on the terrace: he flips his bottle", st())
+    b.tap("e")
+    wait(0.2)
+    hold_until(b, "left", lambda s: s["x"] < exact_x(211.4), 5)
+    ok &= check(st()["mode"] == "round", "she comes in: the button", st())
+    b.key("down", True)
+    wait(0.15)
+    hold_until(b, "left", lambda s: s["x"] < exact_x(210.1), 5)
+    b.key("down", False)
+    hold_until(b, "left", lambda s: s["x"] < exact_x(208.3) or b.eval(f"!!{S}.lastMishap"), 4)
+    wait(0.6)
+    ok &= check(b.eval(f"{S}.lastMishap?.id") == "50" and st()["gag"] and not b.eval(f"{S}.alert.visible"), "the drink on her past the pinata: green, no word over her", [b.eval(f"{S}.lastMishap"), st()])
+    b.shot("region8-blender")
+    back()
+    ok &= check(abs(b.state()["x"] - exact_x(214.25)) < 30 and not st()["gag"], "back at the terrace's lamp", b.state()["x"])
+    # From Le Bistro (its violinist at the far table, out of her way).
+    mode("toss")
+    b.teleport(exact_x(204.6), D12)
+    wait(3)
+    b.eval(f"{S}.world.movers.find(m => m.def?.id === 'haz_violin_12').go('lady'); 1")
+    hold_until(b, "right", lambda s: s["x"] > room - 22, 5)
+    b.tap("e")
+    hold_until(b, "right", lambda s: s["x"] > room + 100 or b.eval(f"!!{S}.lastMishap"), 4)
+    ok &= check(b.eval(f"{S}.lastMishap?.id") == "50", "from Le Bistro: the same", [b.eval(f"{S}.lastMishap"), st()])
+    back()
+    # By the booth: it bursts by itself, and never on her.
+    mode("toss")
+    b.teleport(exact_x(211.6), D12)
+    ok &= check(wait_js(b, f"{Q}.state().juice", 14) and mode("toss") and b.eval(f"!{S}.lastMishap"), "stood by the booth: it bursts by itself, clear of her", b.eval(f"{S}.lastMishap"))
+    # Her dash: the bottle nearly dropped.
+    b.eval(f"{S}.save.tangerines = 9; {S}.refreshHud(); 1")
+    b.teleport(room + 14, D12)
+    b.key("right", True)
+    wait(0.08)
+    b.tap("d")
+    slip = mode("fumble", 2)
+    b.key("right", False)
+    wait(0.8)
+    ok &= check(slip and b.eval(f"!{S}.lastMishap"), "her dash past him: the bottle hops, nothing on her", st())
+    # A tangerine: squeezed; with the glass there, no other.
+    mode("toss")
+    b.eval(f"{Q}.next = 1e12; 1")
+    b.teleport(room + 14, D12)
+    b.hold("right", 0.03)
+    wait_js(b, f"{Q}.state().frame < 3", 4)
+    b.tap("f")
+    ok &= check(mode("serve", 2) and wait_js(b, f"{Q}.state().glass && {Q}.state().mode === 'toss'", 6), "a tangerine: squeezed into a glass, which stays", st())
+    b.tap("f")
+    ok &= check(not mode("serve", 1.5), "with a glass there he wants no other", st())
+    # With a tray in her hands: spilled.
+    b.eval(f"{S}.world.carryBox.take('lunch'); {S}.lastMishap = null; {Q}.next = 0; 1")
+    b.teleport(room + 60, D12)
+    ok &= check(wait_js(b, f"{Q}.state().juice", 14) and wait_js(b, f"!{S}.world.carry", 2), "a tray in her hands: spilled", st())
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    return ok
 
 
 def scenario_region8__violin(b):

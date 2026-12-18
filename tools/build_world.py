@@ -10,7 +10,7 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BEDSHEETS, BLASTS, CARPENTERS, DINERS, WASHIE, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HIDERS, HURRIES, SHUTTLES, SOFAS, SPORTSBARS, STAIRFANS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
+from population import (BEDSHEETS, BLENDERS, BLASTS, CARPENTERS, DINERS, WASHIE, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HIDERS, HURRIES, SHUTTLES, SOFAS, SPORTSBARS, STAIRFANS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCK_LIFT, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
@@ -446,6 +446,9 @@ def build_world():
     for jid, dj in DOORJETS.items():
         ents.append(dict(kind="doorjet", id=jid, x=slot_x(dj["deck"], dj["door"]), y=B.floor_y(dj["deck"]), route="inside",
                          land=round(B.exact_x(dj["land"]))))
+    # (Los Lobos' bartender and his blender, src/world/blender.js `Blender`.)
+    for bid, bl in BLENDERS.items():
+        ents.append(dict(kind="blender", id=bid, x=B.exact_x(bl["room"]), y=B.floor_y(bl["deck"]), route="inside", pinata=bl["pinata"]))
     # (Magnum's champagne, 88, src/world/cork.js `Cork`: its barman, the cork's two landings.)
     for cid, ck in CORKS.items():
         ents.append(dict(kind="cork", id=cid, barman=ck["barman"], x=round(B.exact_x((ck["fore"] + ck["aft"]) / 2)),

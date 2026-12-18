@@ -85,6 +85,7 @@ const PICK = {
     cap: f => f.front ? '25a' : '25b',
     dust: () => '32',
     cork: () => '33',            // Magnum's champagne cork (deck 7's fill, 88)
+    blender: () => '50',         // Los Lobos' blender with no lid (deck 12, the user, 2026-12-18)
     coffee: () => '34',          // the coffee station's overflow (deck 11, the user, 2026-12-06)
     cocktails: () => '35',       // Magnum's cocktail waiter (row 32)
     // The casino's poker player (row 50): his thrown card, his outburst's.

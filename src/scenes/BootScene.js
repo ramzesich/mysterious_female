@@ -438,6 +438,12 @@ export class BootScene extends Phaser.Scene {
         this.load.image('golf-ball', 'assets/ship/golf/ball.png');
         this.load.image('golf-cup-mouth', 'assets/ship/golf/cup-mouth.png');
         this.load.image('golf-cup-body', 'assets/ship/golf/cup-body.png');
+        // Los Lobos' bartender with his blender, the drink, her gag under it, the glass he leaves (tools/build_blender.py).
+        this.load.spritesheet('blender-him', 'assets/ship/blender/him.png', { frameWidth: 84, frameHeight: 82 });
+        this.load.spritesheet('blender-juice', 'assets/ship/blender/juice.png', { frameWidth: 128, frameHeight: 128 });
+        this.load.spritesheet('blender-her', 'assets/ship/blender/her.png', { frameWidth: 96, frameHeight: 96 });
+        this.load.image('blender-glass', 'assets/ship/blender/glass.png');
+        this.load.json('blender', 'assets/ship/blender/blender.json');
         // Magnum's pianist at his grand piano, his playing loop (tools/build_pianist.py).
         this.load.spritesheet('pianist', 'assets/ship/pianist.png', { frameWidth: 96, frameHeight: 64 });
         this.load.json('pianist-meta', 'assets/ship/pianist.json');
