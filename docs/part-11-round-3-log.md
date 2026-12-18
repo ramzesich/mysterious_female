@@ -4103,7 +4103,23 @@ nobody aboard looks so, the ten older people laid side by side first); hands hel
 - The window's table and chairs are theirs now, no pieces of the map. 9 cents ($19.11 left).
 - **Tests:** `boot`, `region8.terrace` (with them in it) pass, the rest not run; `check_overlaps` its two old lines.
 
-**Next:** 53, the violinist who plays for them, then who serves in Los Lobos; then 68, the lobster. Next free name **12AL**.
+### 53, Le Bistro's violinist, and an extravagant lady at the other table: BUILT and APPROVED (2026-12-18)
+
+Who: **"2"**, a concert violinist, a young woman with a long red braid, her eyes closed (of a fiddler in a red sash, her, an old maestro); **12AL** of two looks. Her dash: **a wrong note**; a tangerine: **batted back with her bow**. Her music asked
+about clumsily, the user: "We already have music in the game".
+
+- **Where she stops:** shown first beside the couple's table, on either side of it (stopped before it she hides their hands): **"It does not look right. She should stop at the tables. Sit another person at the other table, left chair. She is an
+  extravagant lady, with the animation of sipping wine"**. Three ladies shown, 12AN a turban, 12AO a plumed hat, 12AP a lilac beehive: **"12AP. Make the animations for all of them, I like them all. We'll find appropriate places for the other two"**: the
+  turban and the hat, their sips done, wait in `assets/source/people/extravagant-raw/clean/`. Then "more to the center of the left table": **12AR**, 16 px.
+- **As built:** `src/world/violinist.js`, `VIOLIN`, `haz_violin_12` (10296 to 10387 px, 30 px/s): 4 s at each table, her back to us, out of the way and washed; 3 s across, in the way (10f). Stood in her way she turns back. The couple's kiss is hers
+  to time, while she is at the lady's table. `amb_bistro_lady`, one picture with her table and both chairs (the laid table gone from the room's picture): a sip every seven seconds, nothing disturbs her, as the couple.
+- **The music:** four generated takes, "The music is lovely, but there are more instruments than just a violin, on all of your tracks"; six more asked for one violin alone had them too (measured: `assets/source/sound/violin/alone.py`). In their
+  place a CC0 recording of one violinist, Bach's Allemande from the second partita; of two passages **"violin-k, because it sounds more slow and fitting the scene. Can you try to make the loop sound good?"**: looped where its long C sharp leads back
+  to its first D, at a change of bow (`cut.py`). `sfx.loop` takes a part and a level, `sfx.reaches` how much of it reaches her. New effects `wrongNote`, `bowFlick`.
+- 74 cents in all with the ladies and the turned-down music ($18.37 left, about; 0 generations till 2026-12-24).
+- **Tests:** `region8.violin` new; `boot`, `sound`, `region8.terrace` (it walked into her), `region8.fan`, `region5.choir`, `throw` and their cases pass, the rest not run; `check_overlaps` its two old lines.
+
+**Next:** who serves in Los Lobos; then 68, the lobster. Two ladies wait for a place (the turban, the plumed hat). Next free name **12AT**.
 
 ## Deck 10 (the Refinement session)
 
@@ -4138,6 +4154,38 @@ his family's two cabins, 227.6 to 231.6 m; (11) S, the end's secret, a towel ani
 confirmed. Strips of the four stretches as they stand: made by `tools/walk.py strip 10 ...` (kept outside the repo).
 Open: 10A, 10B or 10C for the linen rack (a new generated rack of fresh linen; deck 4's uniform rail; deck 6's dress
 rack).
+
+### Los Lobos' bartender and his blender with no lid: BUILT and APPROVED (2026-12-18)
+
+Who serves: **"1"**, a flair bartender (of him, a margarita lady, a guacamole chef). Her dash: **nearly drops the bottle**; a tangerine: **squeezes it into a drink** (asked twice: "Wait, ask again"). "Is he an obstacle?" No: "it's ok. Maybe he can
+spill something on us. I'm thinking about the champagne barman, so maybe we could do something similar here". Of a shaker's lid popping off, an open bottle wetting the floor, and a blender with no lid: **the blender**. **12AT** of two looks (12AU, a red bandana).
+
+- **Shown first:** the looks behind the bar (`tender-looks.png`), the beats as stills (`blender-rough.png`), the whole scene over the game's view (`blender-preview.gif`, `blender-dash.gif`); each "Yes". In play: **"Just remove her bubble from her blender gag, and I approve"**.
+- **As built:** `src/world/blender.js`, `BLENDER`, `haz_blender_12`, the gag 50 (`GAGS.blender`, no word over her). He flips his bottle; pressed, the blender judders 0.5 s, bursts, the drink down on 208.5 to 210.5 m (its window 0.4 s), he green, ducks with it and is back clean in 2.5 s.
+  The button answers her coming, from the terrace's door (the pinata's crawl counted in) and from Le Bistro; his own clock only while she is in the room. Her cry within 150 px startles him, and no button then. One tangerine while its glass stands.
+- **Mine, mended:** the generated ground on magenta (see the source's README); a press on his own clock while she stood on the terrace, so that she came in on him wiping up.
+- **Tests:** `region8.blender` (new), `boot`, `sound`, `lang`, `throw`, `region8` with its cases, `region8.violin`, `region8.terrace` (the blender held still there) pass; `check_sound` its four old songs. 72 cents; about $17.65 left. Next label **12AV**.
+
+### Cagney's made again: BUILT and APPROVED (2026-12-18)
+
+The user, shown it before the lobster: "Cagney's needs serious rework. It makes zero sense now. The confectioner/pastry cook just stands with his cake in the middle of nothing, then there is a ladder and some worker. It all looks absolutely broken."
+**12AV** (one restaurant round its open kitchen; 12AW a wall across), "but don't use our book/letter font for the sign"; the cake: "A steakhouse serving a cake. That was a weird choice of the Design session. But honestly, I don't see where we could put
+the cake here": on the counter (**1**; 2, Le Bistro). The wash: 20% "too strong", of 8% and 12% **12AZ, 8%**. "Move the engineer 1px down". In play: "Approved".
+
+- **As built:** `tools/build_cagneys.py`, `assets/source/cagneys/` (its README), `roompicture` `cagneys` with a `front` (the counter over the chef). The booth at the window (172.73 m); the chef 169.58 m behind the counter, the cake on it at 168.71 m; the side table and
+  the carving trolley gone; the engineer, the ladder, the checkpoint's door where they were. Places `(12, 164, 174)` 8% in `tools/wash_levels.py`, `-w8` twins for the booth, its table and plate.
+- **"The stairs block is broken: When I'm holding up, the sound goes trrrrrrrrr, and the engineer's bubble goes up and up":** older than the room. `ladderShut` answered every frame the key was held, and each answer began another hop of his cloud from where the last
+  had it (136 px up in 3 s). Answered once a press now; `nudge` one hop at a time, for everyone's cloud.
+- **"Move the lamp (the one under the sign) two px down":** the checkpoint's, 79 px over the floor, this one only (`LAMPS_LOWER` in `tools/population.py`).
+- The ladder's sign in the ship's own lettering (`chain` in `src/signs.js`), its chain brighter: offered, taken with "Approved".
+- **Tests:** `region8.cagneys` (new), `boot`, `highlight`, `region8`, `region9` and their cases pass; `check_overlaps` its two old lines. Next label **12BB**.
+
+### Cagney's couple at dinner: BUILT and APPROVED (2026-12-18)
+
+The user, of the two stills in the booth: "These two has to be regenerated and receive proper animation loops". **The same two, at dinner**; her dash: **nothing**; a tangerine: **it rolls by**. **12BC** of three redraws. "Yes" to the loops, "Yes" in play.
+
+- **As built:** `amb_cagneys_her` (`cagneys_lady`: holds, swirls, holds, sips; about 8 s), `amb_cagneys_him` (`cagneys_gent`: cuts, eats, his eyes shut as he chews; about 7 s), each one picture with their seat, he with the table; `hear="own"`. `assets/source/people/cagneys-raw/` (its README).
+- **Tests:** `region8.cagneys` (their clips in it), `boot` and the people's `eaters` pass. 16 cents. Next label **12BE**.
 
 ### 10F, the bedmaker's sheet: BUILT and APPROVED (2026-12-12)
 

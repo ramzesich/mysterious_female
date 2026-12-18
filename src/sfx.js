@@ -718,6 +718,11 @@ const people = {
     // Hands: clapping for `s` seconds; with voices on top.
     clap: (s = 1.6) => applause(s, 0.2),
     cheer: (s = 2.2) => { applause(s, 0.18); for (let i = 0; i < 4; i++) voice([[0, r(330, 420)], [0.5, r(520, 680)], [1, r(420, 520)]], r(0.5, 0.9), 0.035, r(0, s * 0.4)); },
+    // Le Bistro's violinist dashed through (deck 12): the bow slips, two strings scraped up and apart, a scratch of hair on them.
+    wrongNote: () => { tone(587, 0.34, { type: 'sawtooth', path: [[0, 587], [0.3, 940], [1, 1210]], vol: 0.085, attack: 0.012, release: 0.12, vib: [31, 26] });
+        tone(622, 0.3, { type: 'sawtooth', path: [[0, 622], [0.5, 760], [1, 700]], vol: 0.06, t: 0.02, attack: 0.012, release: 0.12 }); noise(0.26, { band: [2600, 4200], q: 2.2, vol: 0.1, attack: 0.01 }); },
+    // Her bow flicked out, a tangerine off it.
+    bowFlick: () => { noise(0.12, { band: [2400, 1200], q: 1.2, vol: 0.14, attack: 0.02 }); tone(330, 0.09, { type: 'sine', to: 210, vol: 0.12, t: 0.05 }); },
     // A goal on the bar's screen (Champs, deck 12): the crowd's roar out of the television, swelling and sinking, a few voices in it.
     goal: () => { noise(1.9, { band: [420, 760], q: 0.7, vol: 0.3, attack: 0.12, release: 1.1 }); noise(1.6, { band: 1500, q: 0.9, vol: 0.12, t: 0.05, attack: 0.2, release: 1 });
                   for (let i = 0; i < 4; i++) voice([[0, r(260, 330)], [0.3, r(420, 520)], [1, r(340, 400)]], r(0.8, 1.2), 0.03, r(0, 0.25)); },
@@ -914,6 +919,12 @@ const things = {
     // cork's light tick where it lands.
     corkPop: () => { noise(0.012, { vol: 0.7 }); tone(560, 0.05, { type: 'sine', to: 280, vol: 0.12 }); noise(0.55, { hp: 3500, vol: 0.06, attack: 0.04, t: 0.03 }); },
     corkTick: () => { thud(900, 0.03, 0.05); noise(0.015, { band: 2400, vol: 0.05 }); },
+    // Los Lobos' blender with no lid (deck 12): its motor for `s` seconds, growling up under the rattle of its jug; the drink bursting out of it; the thing set
+    // down on the counter full again; a tangerine's juice into a glass.
+    blenderRun: (s = 0.9) => { tone(96, s, { type: 'sawtooth', path: [[0, 70], [0.25, 150], [1, 205]], vol: 0.055, lp: 1100, attack: 0.04, release: 0.12, trem: [38, 0.45] }); noise(s, { band: 1900, q: 1.2, vol: 0.06, attack: 0.05, release: 0.12 }); for (let i = 0, n = Math.round(s * 22); i < n; i++) noise(0.01, { band: 3200, q: 2, vol: 0.05, t: i / 22 }); },
+    blenderBurst: () => { noise(0.5, { lo: [[0, 400], [0.2, 2300], [1, 500]], vol: 0.26, attack: 0.03 }); thud(170, 0.16, 0.2); for (let i = 0; i < 6; i++) bloop(r(300, 720), 0.045, 0.05 + i * r(0.04, 0.07)); },
+    blenderDown: () => { thud(210, 0.07, 0.18); noise(0.02, { band: 1500, vol: 0.1 }); bell(2100, 0.12, 0.02, 0.01, [1, 2.3]); },
+    juice: () => { noise(0.55, { band: [1300, 2300], q: 1.6, vol: 0.09, attack: 0.05, release: 0.15 }); for (let i = 0; i < 4; i++) bloop(r(650, 1100), 0.025, 0.1 + i * r(0.08, 0.12)); },
     popcornSpill: () => { for (let i = 0; i < 10; i++) noise(0.02, { band: r(1500, 2600), q: 2, vol: 0.1, t: r(0, 0.35) }); },
     slot: () => run([hz(84), hz(88), hz(91), hz(96)].sort(() => Math.random() - 0.5), 0.07, { vol: 0.0455, len: 1.8 }),
     // The jackpot (deck 7, the secrets' refinement 16): its reels whirring for `s` seconds (a quick ticking over a low
@@ -1109,8 +1120,10 @@ export const sfx = {
         return muted;
     },
     // A recording looped at her ear (through the master: M mutes it) until `stop()`, faded in over `fadeIn` s and out in
-    // 0.08 s. Not loaded yet, it starts once it is, unless stopped by then.
-    loop(url, gain = 1, fadeIn = 0.2) {
+    // 0.08 s. Not loaded yet, it starts once it is, unless stopped by then. `part`: only a part of it, round and round, s (a seamless
+    // loop kept with its own end before it and its beginning after it: the coding puts a little silence at a recording's head).
+    // `level(v)`: its gain from now on (Le Bistro's violinist, by how near she is).
+    loop(url, gain = 1, fadeIn = 0.2, part = null) {
         const r = recording(url);
         let src = null, g = null, stopped = false;
         const start = buf => {
@@ -1124,11 +1137,17 @@ export const sfx = {
             g.gain.setValueAtTime(0, t);
             g.gain.linearRampToValueAtTime(gain, t + fadeIn);
             src.connect(g).connect(a.master);
-            src.start(t);
+            if (part) Object.assign(src, { loopStart: part.from, loopEnd: part.from + part.length });
+            src.start(t, part?.from ?? 0);
             looping.add(url);
         };
         if (r.buf) start(r.buf); else r.wait?.then(start);
         return {
+            get gain() { return gain; },
+            level(v) {
+                gain = v;
+                if (g && src) g.gain.setTargetAtTime(v, g.context.currentTime, 0.08);
+            },
             stop() {
                 stopped = true;
                 looping.delete(url);
@@ -1141,6 +1160,15 @@ export const sfx = {
                 src = null;
             },
         };
+    },
+    // How much of a recording at (x, y) reaches her ears, 0 to 1: whole within `full` px, none from `from` on, through a shut door or a
+    // wall as the effects are (one muffles it, two silence it), from her own deck only.
+    reaches(x, y, full, from) {
+        if (!ear.set) return 0;
+        const deck = ear.deck !== null ? ear.deckOf(y) : null, way = ear.between?.({ x, y }) ?? null;
+        if ((deck !== null && deck !== ear.deck && !way?.across) || way?.walls >= 2) return 0;
+        const k = 1 - Math.max(0, Math.min(1, (Math.abs(x - ear.x) - full) / (from - full)));
+        return k * k * (way?.walls === 1 ? SOUND.muffle.level : 1);
     },
     // (Fetched ahead, so that it is ready when asked for: as she nears the thing that plays it.)
     preload: url => { recording(url); },

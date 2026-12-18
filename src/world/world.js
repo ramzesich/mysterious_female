@@ -43,6 +43,7 @@ import { Filmer } from './filmer.js';
 import { Birdwatcher } from './birdwatcher.js';
 import { TaiChi } from './taichi.js';
 import { Fan } from './fan.js';
+import { Violinist } from './violinist.js';
 import { Flamingo } from './flamingo.js';
 import { Guest } from './guest.js';
 import { DomeMan } from './domeman.js';
@@ -61,6 +62,7 @@ import { TechRound } from './tech.js';
 import { Sleeper } from './sleeper.js';
 import { DoorJet } from './doorjet.js';
 import { Cork } from './cork.js';
+import { Blender } from './blender.js';
 import { CardSharp } from './cards.js';
 import { Entourage } from './entourage.js';
 import { Tarp } from './tarp.js';
@@ -651,15 +653,13 @@ export class World {
                 // In plain sight, a chain across its foot with a sign on it (the technical ladder).
                 const chain = s.add.graphics().setDepth(D.props + 0.02);
                 for (let x = -12; x <= 12; x += 3) {
-                    chain.fillStyle(Math.abs(x) % 2 ? 0x625565 : 0x9babb2, 1).fillRect(g.x + x - 1, g.y1 - 36 + Math.round(4 - (x * x) / 36), 2, 2);
+                    chain.fillStyle(Math.abs(x) % 2 ? 0x9babb2 : 0xffffff, 1).fillRect(g.x + x - 1, g.y1 - 36 + Math.round(4 - (x * x) / 36), 2, 2);
                 }
-                chain.fillStyle(0x625565, 1).fillRect(g.x - 14, g.y1 - 44, 2, 12).fillRect(g.x + 12, g.y1 - 44, 2, 12);
-                const sign = s.add.text(g.x, g.y1 - 23, g.sign ?? '', {
-                    fontFamily: 'Verdana, sans-serif', fontSize: '4px', fontStyle: 'bold', color: '#ffffff', backgroundColor: '#ae2334', align: 'center',
-                    padding: { x: 1, y: 1 }, resolution: 4,
-                }).setOrigin(0.5).setDepth(D.props + 0.03);
-                this.add([chain, sign]);
-                return { ...g, tiles, extra: [chain, sign] };
+                chain.fillStyle(0xc7dcd0, 1).fillRect(g.x - 14, g.y1 - 44, 2, 12).fillRect(g.x + 12, g.y1 - 44, 2, 12);
+                // (Bright on the shaft's dark steel, and its sign in the ship's own lettering: the user, 2026-12-18.)
+                const card = sign(s, g.x, g.y1 - 23, g.sign ?? '', 'chain').setOrigin(0.5).setDepth(D.props + 0.03);
+                this.add([chain, card]);
+                return { ...g, tiles, extra: [chain, card] };
             }
             // (`art`: the hatch's lid and ladder are a scene's own pictures: the bridge's, src/world/bridge.js.)
             if (g.art) return { ...g, tiles };
@@ -786,7 +786,11 @@ export class World {
     ladderShut(x, y) {
         if (this.carry) return true;
         const gate = this.gates.find(g => Math.abs(x - g.x) < 9 && y >= g.y0 - 6 && y <= g.y1 + 6 && !this.progress.flagSet(g.needs));
-        if (gate?.sign) {
+        // (Asked each frame while the key is held: answered once a press, or its sounds ran together and the engineer's cloud hopped
+        // away upward, the user, 2026-12-18.)
+        const now = this.scene.time.now, held = now - (this.shutAt ?? -1e9) < 100;
+        if (gate) this.shutAt = now;
+        if (gate?.sign && !held) {
             // (Its sign on the chain says it already: she shrugs and it lights up; a hidden hatch's has none to show.)
             this.scene.blockedBy(gate.extra?.[1]?.visible ? gate.extra[1] : null, `🚧 ${gate.sign.replace('\n', ': ')}`);
             this.story.onBlocked(gate.needs);
@@ -1257,7 +1261,7 @@ export class World {
                     : e.trunk ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null, rise: TRUNK_LAMP_RISE })
                     : e.over ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null })
                     : e.wall ? s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: null, rise: TRUNK_LAMP_RISE, lamp: 'lamp-ceiling', wall: e.wall })
-                    : s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: e.door || 'door-crew' });
+                    : s.addCheckpoint(e.id, e.x, e.y, { route: e.route, door: e.door || 'door-crew', lower: e.lower });
                 const deck = e.bare ? s.deckOfY(e.y) : [6, 7];
                 if (e.route === OUTSIDE) cp.items.forEach(i => s.shellSlopes.push({ deck, gfx: i }));
                 break;
@@ -1534,8 +1538,8 @@ export class World {
                 // (`polisher`, `filmer`: deck 8's steward polishing the handrail and the gent filming the atrium:
                 // src/world/polisher.js, src/world/filmer.js; `flamingo`, its flamingo dad: src/world/flamingo.js; `capekid`, deck 9's
                 // kid in a towel cape: src/world/capekid.js; `scooter`, deck 9's holiday granny on her scooter: src/world/scooter.js; `bird`, deck 12's birdwatcher: src/world/birdwatcher.js; `taichi`, deck 12's
-                // tai chi class: src/world/taichi.js; `fan`, Champs' fan with the foam finger: src/world/fan.js.)
-                this.movers.push(e.buffet ? new Buffet(this, e) : e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.barwaitress ? new BarWaitress(this, e) : e.reader11 ? new Reader11(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.bird ? new Birdwatcher(this, e) : e.taichi ? new TaiChi(this, e) : e.fan ? new Fan(this, e) : e.flamingo ? new Flamingo(this, e) : e.guest ? new Guest(this, e) : e.domeman ? new DomeMan(this, e) : e.capofficer ? new CapOfficer(this, e) : e.capekid ? new CapeKid(this, e) : e.scooter ? new Scooter(this, e) : e.golfer ? new Golfer(this, e) : e.measurer ? new Measurer(this, e) : e.waltz ? new Waltz(this, e) : e.twist ? new Twist(this, e) : e.band ? new ElasticBand(this, e) : e.planes ? new PaperPlanes(this, e) : new Queue(this, e));
+                // tai chi class: src/world/taichi.js; `fan`, Champs' fan with the foam finger: src/world/fan.js; `violin`, Le Bistro's violinist: src/world/violinist.js.)
+                this.movers.push(e.buffet ? new Buffet(this, e) : e.viking ? new VikingRound(this, e) : e.cocktails ? new Cocktails(this, e) : e.florist ? new Florist(this, e) : e.barwaitress ? new BarWaitress(this, e) : e.reader11 ? new Reader11(this, e) : e.fitter ? new Fitter(this, e) : e.vrgirl ? new VrGirl(this, e) : e.polisher ? new Polisher(this, e) : e.filmer ? new Filmer(this, e) : e.bird ? new Birdwatcher(this, e) : e.taichi ? new TaiChi(this, e) : e.fan ? new Fan(this, e) : e.violin ? new Violinist(this, e) : e.flamingo ? new Flamingo(this, e) : e.guest ? new Guest(this, e) : e.domeman ? new DomeMan(this, e) : e.capofficer ? new CapOfficer(this, e) : e.capekid ? new CapeKid(this, e) : e.scooter ? new Scooter(this, e) : e.golfer ? new Golfer(this, e) : e.measurer ? new Measurer(this, e) : e.waltz ? new Waltz(this, e) : e.twist ? new Twist(this, e) : e.band ? new ElasticBand(this, e) : e.planes ? new PaperPlanes(this, e) : new Queue(this, e));
                 break;
             case 'trays':
                 this.movers.push(new Trays(this, e));
@@ -1738,6 +1742,9 @@ export class World {
                 break;
             case 'doorjet':
                 this.movers.push(new DoorJet(this, e));
+                break;
+            case 'blender':
+                this.movers.push(new Blender(this, e));
                 break;
             case 'cork':
                 this.movers.push(new Cork(this, e));
@@ -2660,9 +2667,11 @@ export class World {
     // Someone who wants something shows it again: their bubble hops.
     nudge(person) {
         const s = this.scene;
-        if (!person.bubbleItems) return;
+        // (One hop at a time: a second begun in the first starts from where that has it, and the cloud climbs.)
+        if (!person.bubbleItems || person.nudging) return;
+        person.nudging = true;
         sfx.at(person.x, person.y).bubble();
-        s.tweens.add({ targets: person.bubbleItems, y: '-=5', duration: 110, yoyo: true, repeat: 1 });
+        s.tweens.add({ targets: person.bubbleItems, y: '-=5', duration: 110, yoyo: true, repeat: 1, onComplete: () => { person.nudging = false; }, onStop: () => { person.nudging = false; } });
     }
 
     // A scripted moment: her input is off while `fn` runs (an async function), then play goes on.

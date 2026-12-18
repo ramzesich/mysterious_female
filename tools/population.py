@@ -129,6 +129,8 @@ SHAFT = dict(deck=9, drop_deck=8, m_out=66.1667, mouth=(4, 13), slope=(-6, -62),
 # A checkpoint stays only if a scare sends her back to it and taking it away would cost her hazards to do again; the
 # nine that went (§7e): deck 6 forward, deck 4 aft, the boat walkway's station, the officers' corridor, deck 10's guest
 # cabin both sides, the Chapel's lobby, the funnel's top, deck 9's balcony cabin's corridor side.
+# A lamp hung lower over its door than the rest, px: Cagney's, clear of the sign over it (the user, 2026-12-18).
+LAMPS_LOWER = {"cp_technical": 2}
 CHECKPOINTS = {
     "cp_gangway": (4, 72, "inside", False, None),
     # (Centred in the panelling between its pillar and the promenade door, which it stays beside: the promenade's
@@ -772,13 +774,16 @@ PEOPLE = {
     "amb_shuffle_a": dict(at=(12, 156.05), who="shuffle_a", face=1, layer="back"),
     # (54, 2026-12-17: they play, src/world/shuffle.js; she with a cue of her own, 1.1 m further aft, the lane as much longer.)
     "amb_shuffle_b": dict(at=(12, 160.35), who="shuffle_b", face=-1, layer="back"),
-    "npc_engineer": dict(at=(12, 166.2), who="engineer", face=1, idle="idle", until="flag:engineer",
+    # (Both of him 1 px down, as everyone in her way: the user, 2026-12-18.)
+    "npc_engineer": dict(at=(12, 166.2), who="engineer", face=1, dy=-1, idle="idle", until="flag:engineer",
                          bubble=("coffee", None, "flag:engineer", 4)),
     # (He stays at his door once he has had his coffee: the user, 2026-11-27, the horn's scene remade, "Remove the
     # engineer from there". He stood by the cord with a cloud of a horn, and read on the top after it.)
-    "npc_engineer_break": dict(at=(12, 166.2), who="engineer", face=1, idle="idle", after="flag:engineer"),
-    "amb_cagneys_her": dict(at=(12, 169.4), who="cagneys_pearl", face=1, layer="back"),
-    "amb_cagneys_him": dict(at=(12, 170.6), who="cagneys_tweed", face=-1, layer="back"),
+    "npc_engineer_break": dict(at=(12, 166.2), who="engineer", face=1, dy=-1, idle="idle", after="flag:engineer"),
+    # (Cagney's couple at dinner in their booth at the window, made again with it and the table (the user, 2026-12-18: 12BC): she swirls her wine and sips, he cuts his
+    # steak and eats, each in their own time. Nothing reaches them, neither her cry nor a tangerine.)
+    "amb_cagneys_her": dict(at=(12, 164 + 382 / 48), who="cagneys_lady", face=1, layer="back", idle="hold", cycle=[("hold", 1), ("swirl", 1), ("hold", 1), ("sip", 1)], hear="own"),
+    "amb_cagneys_him": dict(at=(12, 164 + 438 / 48), who="cagneys_gent", face=1, layer="back", idle="hold", cycle=[("cut", 1), ("hold", 1), ("bite", 1), ("hold", 1)], hear="own"),
     # (His cloud shows a tangerine once she is near, until he has one: the tin of sardines is his for it, 7.)
     "amb_sushi_chef": dict(at=(12, 178.0), who="sushi_chef", face=-1, idle="slice", layer="behind",
                            bubble=("tangerine", None, "flag:sushi", 3)),
@@ -795,6 +800,9 @@ PEOPLE = {
     # five seconds he kisses hers. Only eyes for each other: neither her cry nor a tangerine reaches them, `hear`. The old pair and
     # Los Lobos' waiter in the sombrero went with the old rooms.)
     "amb_bistro_pair": dict(at=(12, 206.3), who="anniversary", face=1, layer="back", idle="hold", cycle=[("hold", 1), ("kiss", 1)], hear="own"),
+    # (The extravagant lady at the other table, its left chair (12AP), with her table: a sip of wine every seven seconds; she takes no notice either. The
+    # couple's kiss is the violinist's to time since she is there, `haz_violin_12`, src/world/violinist.js.)
+    "amb_bistro_lady": dict(at=(12, 10290 / 48 - 10), who="beehive", face=1, layer="back", idle="hold", cycle=[("hold", 1), ("sip", 1)], hear="own"),
     "amb_sportsbar_a": dict(at=(11, 205.9), who="fan_a", face=1, idle="cheer", after="region:8", layer="back"),
     # (The one in the middle with her back to us, under the big screen: the user, 2026-12-15.)
     "amb_sportsbar_b": dict(at=(11, 206.75), who="fan_b", face=1, idle="watch", after="region:8", layer="back"),
@@ -823,7 +831,8 @@ PEOPLE = {
     "amb_cer_groom": dict(at=("chapel", 191), who="wed_groom", face=1, after="flag:wedding"),
     "amb_cer_bride": dict(at=("chapel", 213), who="wed_bride", face=-1, idle="idle", after="flag:wedding"),
     "amb_cer_d": dict(at=("chapel", 118), who="wed_guest_d", face=1, after="flag:wedding", until="flag:catch&!flag:home"),
-    "npc_pastrychef": dict(at=(12, 168.5), who="pastrychef", face=-1, idle="idle"),
+    # (Behind Cagney's counter, 10 px up as Champs' bartender, the cake on it before him: the user, 2026-12-18.)
+    "npc_pastrychef": dict(at=(12, 164 + 268 / 48), who="pastrychef", face=-1, idle="idle", layer="behind", dy=10),
     # (Behind his counter, a picture of the room's: src/world/spinnaker.js.)
     "amb_barman_sp": dict(at=(12, 55.7), who="barman_sp", face=-1, idle="shine", layer="back"),
     # The Spinnaker's two guests on the seats in its picture (redrawn to her proportions, 2026-12-15, with loops of their own: she turns
@@ -970,11 +979,10 @@ PROPS = {
     # once the party is in the Chapel. The foot at 79.0 m.)
     **{f"prop_wedding_stand_{k}": (11, 79.0 + (4 - 11 * k) / 48, "flower-pedestal", 9 * k, dict(until="lifted:wedding", flight=True)) for k in (2, 5)},
     "prop_wedding_rail": (11, 79.0 - 66 / 48, "@wedding-rail", 43, dict(until="lifted:wedding", flight="rail")),
-    # Region 9. The cake's table in Cagney's; the guests in two of the Spinnaker's armchairs (each
+    # Region 9. The guests in two of the Spinnaker's armchairs (each
     # drawn in an armchair of its own, in a built one's place); a bench on its balcony; in the spa a
     # guest on the second massage table and a client in the second salon chair; three toddlers at
     # Splash Academy's play kitchen.
-    "prop_cake_table": (12, 167.75, "side-table", 0, {}),
     # (The Spinnaker's two guests are people of their own since 2026-12-15: `amb_lounge_her`, `amb_lounge_him` in PEOPLE.)
     "prop_bench_12": (12, 37.0, "gallery-bench", 0, dict(back=True)),
     # (Splash Academy's three toddlers at the play kitchen taken out, 2026-11-27, the user: its kids to be made again
@@ -1118,8 +1126,8 @@ SOURCES = {
     # Region 9: the wedding cake on its table by the pastry chef, until the wedding has it.
     # (On the round side table: its 21 px less 2, as everything on it, the user, 2026-11-22. There from the start and hers
     # at any time, the planner met or not: the user, 2026-12-17; only once she had been met before, since 2026-12-02. One cake: off its table while
-    # she carries it, a fresh one if it goes over: the user, 2026-12-17.)
-    "src_cake": (12, 167.75, "cake", None, [("tray-cake", 19), ("thing:wedding-cake", 24)], None, "flag:wedding", {"lift": True}),
+    # she carries it, a fresh one if it goes over: the user, 2026-12-17. On Cagney's counter, 45 px up, since the room was made again: 2026-12-18, "1".)
+    "src_cake": (12, 164 + 226 / 48, "cake", None, [("tray-cake", 45), ("thing:wedding-cake", 50)], None, "flag:wedding", {"lift": True}),
     # The deliveries (plan-the-rest §5 3.2; `DELIVERIES`): each at its hallway's end by a lobby door, there from the start
     # until it is delivered (shown only once she had been through a lobby door, it "magically appears behind me": the
     # user, 2026-11-23). 1, the vase of flowers on its low table (the user's
@@ -1467,6 +1475,9 @@ MAGNUMS_SITTERS = dict(deck=7, seats=[(121.2, -1, 0, 0.5, 5.5), (125.6, -1, 1, 2
 # The casino's angry poker player (row 50 made over, src/world/cards.js `CardSharp`, `CARDS` in src/config.js; the user,
 # 2026-12-07): who, and where his thrown cards come down forward and aft of him (aft, short of the chip machine's), m.
 CARDSHARPS = {"haz_cards_7": dict(deck=7, who="amb_player_cowboy", fore=157.0, aft=165.6)}
+# Los Lobos' bartender and his blender with no lid (deck 12; the user, 2026-12-18: 12AT, "A blender with no lid"; src/world/blender.js): the room's left edge, m, and the
+# pinata on the way to him from the terrace.
+BLENDERS = {"haz_blender_12": dict(deck=12, room=208, pinata="sec_pinata")}
 CORKS = {"haz_cork_7": dict(deck=7, barman="amb_barman_mag", fore=111.2, aft=115.0, after="region:3")}
 # The Stardust balcony's stage tech on his ladder (row 93; the user, 2026-12-06: "an electrician on a ladder, fixing a
 # lamp above? Sparks flying down, and an electricity discharge from above shocks us. The discharge has to look a bit
@@ -1845,6 +1856,8 @@ QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queu
           # other, but so that we could still jump over each one. The guy in the center stays where he is"), between the glass wall's posts; src/world/taichi.js.
           "haz_taichi_12": (12, 116.5, 121.5, 0, ["taichi_teacher", "taichi_man", "taichi_woman"], {"stand": True, "gaps": [0, 120, 240], "bounce": True, "face": -1, "dy": -1, "taichi": True, "until": "flag:catch"}),
           # Champs' fan with the foam finger (56; the user, 2026-12-18: 12AF), before the bar's screen: at each goal she leaps round into her way; src/world/fan.js.
+          # Le Bistro's violinist (53; the user, 2026-12-18: 12AL, 12AR), from the lady's table to the couple's and back, 30 px/s; src/world/violinist.js.
+          "haz_violin_12": (12, 10296 / 48 - 10, 10387 / 48 - 10, 0.625, ["violinist"], {"browse": [[0, 91, 0.625, [0, 91]]], "bounce": True, "dy": -1, "violin": True, "until": "flag:catch"}),
           "haz_fan_12": (12, 94.7917, 94.7917, 0, ["champs_fan"], {"stand": True, "bounce": True, "dy": -1, "fan": True, "roomX": (82 + 10) * 48, "until": "flag:catch"}),
           "haz_twist_6": (6, 116.4, 116.6, 0, ["twist"], {"stand": True, "bounce": True, "dy": -1, "twist": True}),
           # Deck 11's man with the elastic band across the aerobics studio, tied to its wall bars (the user, 2026-12-17: 11EF, A); src/world/band.js.

@@ -10,13 +10,13 @@ import json
 import build_ship_map as B
 from wash_levels import frame as wash_frame
 from population import (BINOCULARS, DUSTERS, HOSES, READERS)
-from population import (BEDSHEETS, BLASTS, CARPENTERS, DINERS, WASHIE, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HIDERS, HURRIES, SHUTTLES, SOFAS, SPORTSBARS, STAIRFANS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
+from population import (BEDSHEETS, BLENDERS, BLASTS, CARPENTERS, DINERS, WASHIE, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HIDERS, HURRIES, SHUTTLES, SOFAS, SPORTSBARS, STAIRFANS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
 from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCK_LIFT, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
 from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BLISS_DOOR_M, BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
-from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, CHIPS, FLAG_GIVES, FLASH,
+from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, LAMPS_LOWER, CHIPS, FLAG_GIVES, FLASH,
                         POSTS, GULLS, ITEMS, JACKPOTS, CLAW_MACHINES, HAT_PAIR, SNEEZER, BARBELLS, WRONG_COLOUR, POPCORN, BALLOON_DRIFT, GALLERY_PAINTING, LIBRARY, LIGHTS, LOOKOUTS, PEOPLE, PORTHOLES, PROPS, PUSHABLES, PUSH_MORE, PUSH_WALL, QUIRKS, ROBOTS, ROOMS, SHAFT, SIGNS,
                         SEAT_SPOTS, SEATS, PICTURES, ENGRAVING, SOLIDS, SOURCES, STAGE, SWITCHES, TANGERINES, TANGERINE_NUDGE, TRAPDOOR_LANDS, TRAPDOOR_M)
 from ship_layout import CHAPEL, EXTENT, FUNNEL, LINEN_ROOM, OUR_CABIN, PROMENADE, VENUES
@@ -182,6 +182,8 @@ def build_world():
     for cid, (deck, m, route, slot, door) in CHECKPOINTS.items():
         x = slot_x(deck, m) if slot else B.exact_x(m)
         cp = dict(kind="checkpoint", id=cid, x=x, y=B.floor_y(deck), route=route_of(route))
+        if cid in LAMPS_LOWER:
+            cp["lower"] = LAMPS_LOWER[cid]
         if door and door.startswith("trunk:"):
             # (Over a trunk's own door, at its x: the lamp only, above its arrows.)
             cp.update(x=B.x_of(m), trunk=door[6:])
@@ -446,6 +448,9 @@ def build_world():
     for jid, dj in DOORJETS.items():
         ents.append(dict(kind="doorjet", id=jid, x=slot_x(dj["deck"], dj["door"]), y=B.floor_y(dj["deck"]), route="inside",
                          land=round(B.exact_x(dj["land"]))))
+    # (Los Lobos' bartender and his blender, src/world/blender.js `Blender`.)
+    for bid, bl in BLENDERS.items():
+        ents.append(dict(kind="blender", id=bid, x=B.exact_x(bl["room"]), y=B.floor_y(bl["deck"]), route="inside", pinata=bl["pinata"]))
     # (Magnum's champagne, 88, src/world/cork.js `Cork`: its barman, the cork's two landings.)
     for cid, ck in CORKS.items():
         ents.append(dict(kind="cork", id=cid, barman=ck["barman"], x=round(B.exact_x((ck["fore"] + ck["aft"]) / 2)),
@@ -654,6 +659,8 @@ def build_world():
     # (And deck 12's Le Bistro and Los Lobos, the user, 2026-12-18, 12AK; tools/build_restaurants.py.)
     ents.append(dict(kind="roompicture", id="bistro", x=B.exact_x(202), y=B.floor_y(12), route="inside"))
     ents.append(dict(kind="roompicture", id="lobos", x=B.exact_x(208), y=B.floor_y(12), route="inside"))
+    # (And its Cagney's, the user, 2026-12-18, 12AV, 12AZ; tools/build_cagneys.py.)
+    ents.append(dict(kind="roompicture", id="cagneys", x=B.exact_x(164), y=B.floor_y(12), route="inside"))
     # The Spinnaker Lounge's room (src/world/spinnaker.js; the user, 2026-12-15): its left edge, its floor.
     ents.append(dict(kind="spinnaker", id="spinnaker", x=B.exact_x(44), y=B.floor_y(12), route="inside"))
     # Region 7's (src/world/outside.js).

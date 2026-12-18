@@ -10318,6 +10318,18 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Tests:** 138 scenarios (`boot stairs checkpoints loads eaters region1` to `region6 region8 region9 finale highlight throw golden mishaps sound` and their cases); one failed, on main alone too: `region1` still looked for "WET FLOOR" over her at the
   foot of the cleaner's stairs, where the approved way is the shrug alone; the check brought to it, and `region1` passes. The rest not run. `check_overlaps` its two old lines.
 
+## 2026-12-18: Le Bistro's violinist and its extravagant lady (the Implementation session, on the user's word)
+
+- **What:** a concert violinist plays from table to table, in the way only as she walks; an extravagant lady sips her wine at the second table; the couple kiss while the violinist is away. `src/world/violinist.js`; the log's section.
+- **Other than planned:** a woman, two tables, and a real recording (CC0, one violin) in place of generated music, which never came without other instruments.
+- **Tests:** `boot`, `sound`, `region8.violin` (new), `region8.terrace`, `region8.fan`, `region5.choir`, `throw` pass, the rest not run; `check_overlaps` its two old lines.
+
+## 2026-12-18: Los Lobos' bartender and his blender with no lid (the Implementation session, on the user's word)
+
+- **What:** a flair bartender flips his bottle; as she comes he presses his blender's button, and it bursts over the two of them (the gag 50, green to her waist). `src/world/blender.js`; the log's section.
+- **Other than planned:** the user asked for someone who serves; the spill was their idea, after Magnum's champagne. The obstacle on that stretch stays the pinata; the drink comes down beside it.
+- **Tests:** `region8.blender` (new), `boot`, `sound`, `lang`, `throw`, `region8` and its cases pass, the rest not run; `check_sound` its four old songs.
+
 ## 2026-12-18: the stairs' blockers, 6: the auction's boxes on deck 7's midship steps (the Refinement session)
 
 - Mock-ups in hand were paintings on the steps; the user: "Let's put those crates on the steps". 6A, the two crates as they are on steps 2 and 5;
@@ -10428,3 +10440,24 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - His art: `assets/source/people/kid2-raw/nap/` (11KC of two), 0.24 dollars of credits, with the user's yes.
 - Tests: `boot`, `region6` with its cases (the new `region6.nap`), `mishaps.jet`, `region8.bird` pass, the rest not run. `tools/check_overlaps.py` lists two
   (balcony washing against cabin doors inside, decks 8 and 10): both in `main` at 8d35ae47 already, not looked into further.
+
+## 2026-12-18: Le Bistro's violinist and Los Lobos' blender merged with main's stair blockers and letters, and into main (the Implementation session, on the user's word)
+
+- Main's seven commits (the auction's boxes, the paintings, the wedding's stairs, Guest Services' letters) into `fill-ship`: only this log and the built `maps/world.json` conflicted; the maps built again from the merged sources, every change of either side found in them.
+- **Tests:** 150 scenarios (`boot lang stairs checkpoints loads region1` to `region9 finale highlight throw golden mishaps keeps sound` and their cases) pass; the rest not run.
+
+## 2026-12-18: Cagney's made again; a held key at the technical ladder (the Implementation session, on the user's word)
+
+- **What:** one restaurant round its open kitchen, the pastry chef and the wedding cake at its counter, the technical ladder in the kitchen's service shaft (12AV, 8%). The log's section.
+- **Other than planned:** not in the plan (§7k had it "offered and not chosen"); the user's word on seeing it. The cake starts 1 m further aft than before.
+- **A fault mended:** ↑ held at the chained ladder answered every frame; once a press now, and no cloud hops away upward.
+- **Tests:** `region8.cagneys` (new), `boot`, `highlight`, `region8`, `region9` pass, the rest not run.
+- **Its couple made again** with their booth and table, each on a loop of their own (12BC): the same log's section. `region8.cagneys` has their clips.
+
+## 2026-12-18: the rival and the kid merged with main's deck 12, and into main (the Refinement session, on the user's word)
+
+- Main's violinist, blender and Cagney's into `refine`. Only this log, the people's sheet, its heads and the two maps conflicted: both sides' entries kept, the sheet, the heads and the maps
+  built again from the merged sources. Every value of the maps and every frame of every person compared with the side it came from: none lost.
+- **Tests:** `boot highlight checkpoints stairs loads region6` to `region9 mishaps finale` with their cases, 92 scenarios, pass; the rest not run. `tools/check_overlaps.py` lists the same two as before
+  (balcony washing against cabin doors inside, decks 8 and 10).
+- **Next, the user's order:** the Art Gallery's two painting handlers washed a little; the Internet Café's overhaul; Tradewinds'; then the Art Gallery shown to the user. (They no longer wait for deck 12.)

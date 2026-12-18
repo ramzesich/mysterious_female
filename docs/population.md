@@ -335,7 +335,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 
 **Hits added since the table, by their name in `src/world/mishaps.js` (written up 2026-12-17):** `railgull` (a balcony rail's gull) 20; `funnelgull` 21; `crossgull` (across her glide) 22; `lampsparks` (the Stardust balcony's lamp, row 93) 29, the shock;
-`cable` (the blues guitarist's cable) 30; `cork` (Magnum's champagne) 33; `floristBack` (into the florist's back) 39b; `bulgeRun` (the bulge under the atrium walk's carpet, run onto) 40b; `vrgirlBack` (the VR girl's back) 41b; `waltz` (the waltzing couple) 45;
+`cable` (the blues guitarist's cable) 30; `cork` (Magnum's champagne) 33; `blender` (Los Lobos' blender) 50; `floristBack` (into the florist's back) 39b; `bulgeRun` (the bulge under the atrium walk's carpet, run onto) 40b; `vrgirlBack` (the VR girl's back) 41b; `waltz` (the waltzing couple) 45;
 `planeHead` (a cadets' paper plane on her head) 44, `plane` (into a cadet) 10f; `techroll` (the Internet Café's technician rolling on his chair) 9a head on, 9d into his back, 9e from behind.
 
 ### 2.10 The ids the decks' tables do not name (written up 2026-12-17)
@@ -372,6 +372,7 @@ Each is in `tools/population.py` by this id; its story is in the part-11 log or 
 | `haz_hose_6` | 6, the promenade, 149.0-152.0 | The hose and its wet deck |
 | `haz_chips_3` | 7, 166.79 | The casino's chip machine (1) |
 | `haz_cork_7` | 7, 111.2-115.0 | Magnum's barman's champagne cork (33) |
+| `haz_blender_12` | 12, 208.5-210.5 | Los Lobos' bartender's blender with no lid (50): its drink in front of the bar |
 | `haz_cart_8_186`, `haz_cart_10_237` | 8, 186; 10, 237.7 | Service carts, hopped |
 | `haz_dnd_8a1`, `haz_dnd_8a2`, `haz_trays_8a1` to `8a6` | 8, 204.9 on | The breakfast rush: two "Do Not Disturb" doors (23), six lots of trays (3) |
 | `haz_planes_9` | 9, 44.0-52.0 | Two cadets and their paper planes (44) |
@@ -1042,7 +1043,7 @@ players `amb_shuffle_a` (156.05) and `amb_shuffle_b` (160.35, with a cue) pushin
 `src/world/shuffle.js`): it trips her running or standing (25a at her front, 1 at her back); the cue rack at 161.0, the golf bag at 163.65; `sec_court` (E at the ball lying by the court: she picks it up and shoots, her own clip
 `court-shot`; it goes in through the ring and rolls back to her toes; the hoop's player keeps her ball meanwhile).
 
-**Cagney's 164-174.** 165 `cp_technical`: the "TECHNICAL, CREW ONLY" door at the restaurants'
+**Cagney's 164-174.** (Made again 2026-12-18 round its open kitchen, `tools/build_cagneys.py`: the chef behind its counter at 169.58, `src_cake` on it at 168.71, the couple's booth at the window, 172.73; the side table and the trolley gone.) 165 `cp_technical`: the "TECHNICAL, CREW ONLY" door at the restaurants'
 forward end, the ladder behind it up to the roof (the plan's "by Teppanyaki" moved here: the funnel's
 base is solid and the stairway climbs its forward face, so the ladder must come up forward of it);
 `npc_engineer` stands at it (below); 166 `tan_12_cagneys`; 173 `src_cake`: Cagney's pass behind a crew
@@ -1064,7 +1065,7 @@ flourish starts so that the flame is up as she gets there; stopped, she passes i
 
 **The aft lobby 194-202.** `blk_fans` from below.
 
-**Le Bistro 202-208.** (Made again 2026-12-18 after the real room, as Los Lobos: `tools/build_restaurants.py`; the old couple and the waiter gone.) 206.3 `amb_bistro_pair`: an elderly couple on their anniversary at the window, hand in hand, every five seconds he kisses hers; nothing disturbs them. **Los Lobos 208-214.** 211 `sec_pinata`: the piñata hung
+**Le Bistro 202-208.** (Made again 2026-12-18 after the real room, as Los Lobos: `tools/build_restaurants.py`; the old couple and the waiter gone.) 206.3 `amb_bistro_pair`: an elderly couple on their anniversary at the window, hand in hand, he kisses hers while the violinist is at the other table; nothing disturbs them. 204.4 `amb_bistro_lady`: an extravagant lady in a lilac beehive sips her wine. 204.5 to 206.4 `haz_violin_12`: a violinist from table to table, in her way only as she walks (`src/world/violinist.js`). **Los Lobos 208-214.** 211 `sec_pinata`: the piñata hung
 from the ceiling; the dash breaks it: `tan_12_pinata`.
 
 **The aft terrace 214-220.** `gust_terrace` (every 7 s); 220 the rail: hop onto the sun cover and

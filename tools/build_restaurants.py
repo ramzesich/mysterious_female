@@ -45,13 +45,15 @@ def widened(g, left, right, lights):
     return a
 
 
-def bistro():
+def bistro(bare=True):
     g = tried("bistro-s11")
     g[91:100, 74] = g[91:100, 73]                                   # (the lamp's green on the chair's back)
     g[88:H, 116:129] = g[88:H, 69:82][:, ::-1]                      # the aft chair: the forward one turned (its leg splayed)
     g[112:H, 129:132] = g[112:H, 132:133]
     g[H - 1] = g[H - 2]                                             # (its feet on the floor)
     a = widened(g, lambda x: 2, lambda x: 254, (34, 14))
+    if bare:                                                        # (the laid table is in its lady's picture, `amb_bistro_lady`: the dado carried on)
+        a[91:, 84:140], a[91:, 140:146], a[88:91, 80:146] = a[91:, 24:80].copy(), a[91:, 60:66].copy(), a[88:91, 114:115].copy()
     a[:14, :CUT], a[:14, CUT + 256:] = g[:14, 1:CUT + 1][:, ::-1], g[:14, 255 - CUT:255][:, ::-1]
     for x in range(CUT):                                            # (the aft lamp's light dies away along the wall)
         k = (x + 1) / CUT
@@ -112,7 +114,7 @@ def rooms(wash=WASH):
 def place(wash=WASH):
     """The couple's chairs and their table, cut from the laid one: the chair (its back forward) and the table, each on its own (what the couple's
     picture was made on: `assets/source/people/anniversary-raw/rough.py`)."""
-    g = np.array(bistro())[88:, CUT + 66:CUT + 132].astype(int)     # (its left edge: 66 of the generated picture)
+    g = np.array(bistro(False))[88:, CUT + 66:CUT + 132].astype(int)     # (its left edge: 66 of the generated picture)
     r_, g_, b_ = g[..., 0], g[..., 1], g[..., 2]
     dark, teal = g.max(2) < 62, (b_ > r_ + 24) & (g_ > r_ + 18)
     chair = (dark | teal)
