@@ -694,7 +694,7 @@ every person, hazard and thing in them is placed in `docs/population.md`.
   out of her way (at a picture, at a table, stood aside) is washed over a fifth of a second
   (`restPeople` in `src/highlight.js`).
   **Those who stand in her way** are standing lines who bounce her (10f), are cleared over the head
-  and turn their backs to a load: on deck 5 the photographer and the lady he photographs (by the session's screen, once the atrium's stairs are open), the cleaner,
+  and turn their backs to a load: on deck 5 the photographer and the lady he photographs (by the session's screen, once the atrium's stairs are open),
   the Seven Seas' host, the wife and the clerk at Restaurant Reservations (one hop over the two); on
   deck 4 the lady in her bathrobe; the two paper rounds' stewards on the forward corridor. Left as
   they were: the boy with the remote (his car passes in front of him) and La Cucina's waiter. The
@@ -710,7 +710,7 @@ every person, hazard and thing in them is placed in `docs/population.md`.
   washed as they are, so it is just one of them unless she is paying attention.
 - **Passengers and machinery are the obstacles.** No crew member hunts or scares her: the security
   officer is her comic rival, a cat-hunter whose blunders open the ship; crew at work may stand in
-  her way as the passengers do (the cleaner, the paper rounds' stewards, above).
+  her way as the passengers do (the paper rounds' stewards, above; the cleaner did until 2026-12-18, she is on the midship stairs since).
 - **"Washie, washie, happy, happy!"** (built 2026-12-14): the crewman with the sanitizer at the Garden Café's door from the pool deck (at its
   aft door, his real place, until the room was mirrored the same day, so that she meets him coming in), the
   user's and the player's own joke: their first meeting, the duet, a tangerine washed, his song over her idles after; heard
@@ -921,8 +921,8 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   of the staircase, 88.375 m; once they are open nobody is on the staircase, he stands forward of the screen and the old
   lady aft of it, both in her way, and in front of the screen its two lamps' flash poses her and shows her photo,
   nothing with a load; until the catch, when both are on deck 8's stairs), deck 6's couple strolling on the atrium floor (93 to 97.5 m; until
-  the lunch is delivered, then at their rail), the cleaner's wet floor (103.7 to 105.3 m: she turns round and mops it,
-  it shines, it dries; run onto wet, a slip; until region 3), four passengers along Shore excursions' posters (111.8 to
+  the lunch is delivered, then at their rail), the puddle under the cleaner's mop (105.35 to 106.35 m, since 2026-12-18: she mops the midship stairs' fourth step and it leaks through
+  the open steps, wet for good, a drop falling into it; run onto it, a slip; a load hops it; until region 3), four passengers along Shore excursions' posters (111.8 to
   123 m: at a picture their backs to us and out of her way, walking they bounce her; the man who stood at the desk
   among them), the lamp over the midships trunk's door (125.2 m, a checkpoint), a boy's remote-control car (127.6 to
   132 m; a trip; her cry stands it 3 s), a wine delivery on a dolly by La Cucina's door (148.2 m; a hop), and pasta
@@ -936,8 +936,10 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   found before she knows what it is for; the HUD shows it, and the library explains it.
 - **Blocks:** the forward core's 5-6 flight (**the security officer on it**, his first appearance: on its
   second step, net in hand, looking up; no rope, no sign, and nothing she does stirs him (the user, 2026-12-17; the rope
-  with its "SEARCH IN PROGRESS" and he past the lift until then). Once region 2 opens he has moved on. The way on is the midships crew trunk, blue); the midship core's 5-6 flight (a
-  cleaner mopping, a cone); the aft core's 5-6 flight (a rope, "REHEARSAL IN PROGRESS"); the atrium's
+  with its "SEARCH IN PROGRESS" and he past the lift until then). Once region 2 opens he has moved on. The way on is the midships crew trunk, blue); the midship core's 5-6 flight (the
+  cleaner on its fourth step mopping the one above, her puddle under the mop, the yellow WET FLOOR stand forward of it, no rope at the foot, WET FLOOR
+  on a rope at its top on deck 6; the user, 2026-12-18); the aft core's 5-6 flight (the show's two dancers rehearsing their number on its steps, no rope at the foot, "REHEARSAL IN
+  PROGRESS" on a rope at its top; the user, 2026-12-18); the atrium's
   staircase 5-6 (the photographer's session on it since 2026-12-12, he on its forward arm and the wedding's bride on its aft one;
   the rope with its sign at the foot and at each arm's top;
   with no glass elevator down to deck 5 since 2026-12-11, nothing in the atrium goes round it until region 3).
@@ -1431,9 +1433,9 @@ No flight is card-locked (the user, 2026-11-11). Routine blocks lift on the even
 | Flight | Forward core (74-82 m) | Midship core (102-110 m) | Aft core (194-202 m) | Atrium staircase (82-102 m) |
 |---|---|---|---|---|
 | 4-5 | Open | Open | Open | (floor on 5) |
-| 5-6 | The security officer standing on it, gone at region 2 | The cleaner, lifts at region 3 | "REHEARSAL" rope, lifts at region 3 | The photographer, lifts at region 3 (the double staircase, its only flight since 2026-12-11) |
+| 5-6 | The security officer standing on it, gone at region 2 | The cleaner mopping its steps, lifts at region 3 | The dancers rehearsing on it, lift at region 3 | The photographer, lifts at region 3 (the double staircase, its only flight since 2026-12-11) |
 | 6-7 | Open | Open | Open | (none: the two glass elevators, 6 to 10) |
-| 7-8 | The florist's buckets of flowers for the wedding, lift at region 5 | The Art Gallery's auction crates, lift at region 4 | The theatre's scenery flats, lift at region 4 | (none) |
+| 7-8 | The florist's vases on its steps, lift at region 5 | The Art Gallery's auction crates, lift at region 4 | The theatre's scenery flats, lift at region 4 | (none) |
 | 8-9 | Open (lobby doors gold) | Open | Open | (none) |
 | 9-10 | Open (lobby doors gold) | Open | Open | (none) |
 | 10-11 | Open | The stuck sofa, gone at region 6 | A fan sitting on the stairs, gone at region 6 (since 2026-12-15) | |

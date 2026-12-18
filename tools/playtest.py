@@ -2986,7 +2986,9 @@ def scenario_region1(b):
     ok &= check(b.state()["x"] < exact_x(90), "and is hopped", b.state())
     # The way on: the crew trunk opens with his card; the guest stairs stay roped.
     s = climb(b, "stairs-midship-5-6", 0.5)
-    ok &= check(s["y"] == D5 and "WET FLOOR" in blocked(b), "the midship stairs: the cleaner's wet floor", blocked(b))
+    # (The cleaner stands on them since 2026-12-18: at their foot the shrug alone, no words, as in `region1.fill`.)
+    last = b.eval("window.__ship.lastBlocked")
+    ok &= check(s["y"] == D5 and bool(last) and last["shrug"] and not last["text"], "the midship stairs, the cleaner on them: no way up, a shrug", (s, last))
     go(b, 4, 125)
     b.tap("e")
     b.hold("up", 5.0)
@@ -3964,9 +3966,23 @@ def scenario_region2(b):
     ok &= check(3 in save_list(b, "regions"), "through it: region 3", b.state())
     # Deck 7's lobbies: the ways up are busy, each with its own thing.
     # (The atrium's own flight up from deck 7 and its CARPET WORKS rope went with the game's flights there, 2026-12-11.)
-    for core, sign in (("forward", "DELIVERY"), ("midship", "ART AUCTION")):
+    # (The forward one since 2026-12-18, plan-the-rest §7l, 5: the florist's six vases on its first steps, behind her; its DELIVERY rope at
+    # deck 8's end only; up at its foot, the shrug alone.)
+    S, W = "window.__ship", "window.__ship.world"
+    (vx, vy), _ = flight_feet("stairs-forward-7-8")
+    vases = b.eval(f"[1, 2, 3, 4, 5, 6].map(k => (t => [t.img.visible, t.img.x, t.img.y, t.img.depth < {S}.DEPTH.player])({W}.things.find(t => t.id === 'prop_florist_' + k)))")
+    ropes = b.eval(f"{S}.progress.blockDrawings.filter(d => d.id === 'florist').map(d => d.items[0].y)")
+    b.teleport(vx, vy)
+    b.hold("up", 0.5)
+    last, said = b.eval(f"{S}.lastBlocked"), b.eval(f"{S}.alert.visible && {S}.alert.text")
+    ok &= check(vases == [[True, vx - 11 * k, vy - 9 * k, True] for k in range(1, 7)] and ropes == [floor_y(8)]
+                and bool(last) and last["shrug"] and not last["text"] and not said and b.state()["y"] == vy,
+                "deck 7, the forward flight up: the florist's vases on its first six steps, behind her; the rope only at the top; a shrug, no words",
+                (vases, ropes, last, said))
+    for core, sign in (("midship", "ART AUCTION"),):
         f = js(b, f"(f => [f.bottom.x, f.bottom.y])(window.__ship.flights.find(g => g.name === 'stairs-{core}-7-8'))")
         b.teleport(f[0], f[1])
+        wait(2.6)       # (a shrug waits 2.5 s after the last, SHRUG.againMs: the forward foot was just tried)
         b.hold("up", 0.5)
         ok &= check(b.state()["y"] == f[1] and sign in blocked(b), f"deck 7, the {core} flight up: {sign}", blocked(b))
     ok &= check(person(b, "haz_fitter_7_1")["on"], "the carpet fitter is at work")
@@ -10403,7 +10419,7 @@ def scenario_checkpoints(b):
 
 def scenario_eaters(b):
     """A tangerine thrown at them (the user, 2026-11-30): deck 5's two strollers, the pacer, the three at Shore excursions'
-    posters and the cleaner, and deck 4's tourist take it into their hand and eat it where they stand (their `bite`, three
+    posters (the cleaner too until 2026-12-18: on the midship stairs since, out of its way), and deck 4's tourist take it into their hand and eat it where they stand (their `bite`, three
     bites), out of her way meanwhile, then go on; the tourist, done, holds his map out to her while she is near, no
     checkpoint; the minibar stewardess and the towel steward turn their backs as at a door, passable, the tangerine gone.
     (The housekeeper's quicker run was taken out, the user: "Let the tangerine just roll by".)"""
@@ -10429,7 +10445,7 @@ def scenario_eaters(b):
     for mid, k, label in (("haz_stroll_5", 0, "the woman strolling in the atrium"), ("haz_stroll_5", 1, "the man strolling beside her"),
                           ("haz_pacer_5", 0, "the man pacing on his phone"), ("haz_line_5", 1, "the woman with the leaflet at the posters"),
                           ("haz_line_5", 2, "the man in the white hat"), ("haz_line_5", 3, "the woman with the ponytail"),
-                          ("haz_cleaner_5", 0, "the cleaner"), ("haz_line_5", 0, "Shore excursions' agent"),
+                          ("haz_line_5", 0, "Shore excursions' agent"),
                           ("haz_host_5", 0, "the maitre d' at the Seven Seas")):
         P = f"{mv(mid)}.people[{k}]"
         b.eval(f"(p => {{ p.waitUntil = 1e12; p.lookUntil = 0; p.walkUntil = 0; }})({P})")
@@ -15144,38 +15160,74 @@ def scenario_region1__fill(b):
         b.key("right", False)
     ok &= both(b, "head-on into one strolling at her: the bounce, no spin (10f)", into_stroller, "10f", "^gag-cart-bounce")
 
-    # 18: the wet floor.
+    # 18: the wet floor. Since 2026-12-18 (plan-the-rest §7l, 2) the puddle the cleaner's mop leaks onto the floor through the midship
+    # stairs' open steps, wet for good, under her on their fourth step (the user: "The leak should be beneath her mop"); no rope at their
+    # foot, its WET FLOOR at their top on deck 6 only; she does not bounce her.
     mop = mv("haz_mop_5")
-    b.teleport(exact_x(102.9), D5)
-    ok &= check(wait_js(b, f"{mop}.state === 'tell'", 9) and b.eval(f"{W}.people.byId.haz_cleaner_5_1.sprite.flipX"),
-                "the tell: the cleaner turns round to the strip and mops it", b.eval(f"[{mop}.state, {W}.people.byId.haz_cleaner_5_1.sprite.flipX]"))
+    P = f"{W}.people.byId"
+    (fx, fy5), _ = flight_feet("stairs-midship-5-6")
+    b.teleport(exact_x(108.4), D5)
+    wait(0.5)
+    cl = b.eval(f"(p => [p.on, p.sprite.x, p.sprite.y, p.dir, p.sprite.anims.currentAnim.key, p.sprite.depth < {S}.DEPTH.player])({P}.amb_clean_5)")
+    ropes = b.eval(f"{S}.progress.blockDrawings.filter(d => d.id === 'cleaner').map(d => d.items[0].y)")
+    under = b.eval(f"[{mop}.def.x, {mop}.state, {mop}.def.x1 - {mop}.def.x0]")
+    ok &= check(cl == [True, fx - 44, fy5 - 36, -1, "people-cleaner-mop-stairs", True] and ropes == [floor_y(6)]
+                and abs(under[0] - (fx - 55)) <= 1 and under[1] == "wet" and round(under[2]) == 48 and not b.eval(f"!!{P}.haz_cleaner_5_1"),
+                "the cleaner on the midship stairs' fourth step, mopping, behind her; the puddle 48 px under her mop, wet; the rope only at the top",
+                (cl, ropes, under))
+    b.teleport(fx, D5)
+    wait(0.3)
+    b.tap("up")
+    wait(0.3)
+    last, said = b.eval(f"{S}.lastBlocked"), b.eval(f"{S}.alert.visible && {S}.alert.text")
+    ok &= check(bool(last) and last["shrug"] and not last["text"] and not said and b.state()["y"] == D5, "up at the cleaner's foot: a shrug, no words", (last, said))
+
+    # Deck 5's aft stairs (§7l, 3, 2026-12-18): the dancers rehearsing on them, he on the second step facing up, she on the fifth facing
+    # down, behind her; the rope only at the top; up at the foot, the shrug alone.
+    (ax, ay), _ = flight_feet("stairs-aft-5-6")
+    b.teleport(ax + 60, D5)
+    wait(0.5)
+    dn = b.eval(f"['amb_rehearse_him', 'amb_rehearse_her'].map(id => (p => [p.on, p.sprite.x, p.sprite.y, p.dir, p.sprite.anims.currentAnim.key, p.sprite.depth < {S}.DEPTH.player])({P}[id]))")
+    ropes = b.eval(f"{S}.progress.blockDrawings.filter(d => d.id === 'rehearsal').map(d => d.items[0].y)")
+    b.teleport(ax, D5)
+    wait(2.6)       # (a shrug waits 2.5 s after the last, SHRUG.againMs: the cleaner's foot was just tried)
+    b.tap("up")
+    wait(0.3)
+    last = b.eval(f"{S}.lastBlocked")
+    said = b.eval(f"{S}.alert.visible && {S}.alert.text")
+    ok &= check(dn == [[True, ax - 22, ay - 18, -1, "people-dancer_him-dance", True], [True, ax - 55, ay - 45, 1, "people-dancer_her-dance", True]]
+                and ropes == [floor_y(6)] and bool(last) and last["shrug"] and not last["text"] and not said and b.state()["y"] == D5,
+                "the dancers rehearse on the aft stairs, facing each other, behind her; the rope only at the top; up at the foot, a shrug, no words", (dn, ropes, last, said))
 
     def onto_wet():
-        b.teleport(exact_x(102.9), D5)
-        wait_js(b, f"{mop}.state === 'wet' && {mop}.phase({S}.time.now)[1] > 1800", 9)
-        b.key("right", True)
+        b.teleport(exact_x(107.2), D5)
+        b.key("left", True)
         wait(0.8)
-        b.key("right", False)
-    ok &= both(b, "run onto the wet floor (1)", onto_wet, "1", None)
+        b.key("left", False)
+    ok &= both(b, "run onto the puddle (1)", onto_wet, "1", None)
     b.eval(f"{S}.lastMishap = null")
-    b.teleport(exact_x(104.5), D5)
-    wait_js(b, f"{mop}.state === 'wet'", 9)
+    b.teleport(exact_x(105.85), D5)
     wait(1.0)
-    ok &= check(b.eval(f"!{S}.lastMishap") and b.state()["mode"] == "play", "standing on it wet: nothing")
-    b.teleport(exact_x(102.9), D5)
-    wait_js(b, f"{mop}.state === 'dry' && {mop}.phase({S}.time.now)[1] < 0.3", 9)
-    # (To the strip's aft end: the cleaner stands in her way 0.8 m on, since 2026-11-29.)
-    s = hold_until(b, "right", lambda q: q["x"] >= exact_x(105.3), 3)
-    ok &= check(b.eval(f"!{S}.lastMishap") and s["x"] >= exact_x(105.3), "run over it dry: nothing", b.eval(f"{S}.lastMishap"))
+    ok &= check(not b.eval(f"{S}.lastMishap") and b.state()["mode"] == "play", "standing in it: nothing")
+    b.teleport(exact_x(107.6), D5)
+    wait(0.3)
+    hold_until(b, "left", lambda q: q["x"] <= exact_x(106.3542) + 20, 3)
+    b.key("left", True)
+    b.key("space", True)
+    wait(0.3)
+    b.key("space", False)
+    s = hold_until(b, "left", lambda q: q["x"] <= exact_x(104.9), 3)
+    b.key("left", False)
+    ok &= check(not b.eval(f"{S}.lastMishap") and s["x"] <= exact_x(104.9), "a jump over it: nothing", b.eval(f"{S}.lastMishap"))
 
-    # Those who stood there and did nothing stand in her way (the user, 2026-11-29): the cleaner, the Seven Seas' host.
+    # Those who stood there and did nothing stand in her way (the user, 2026-11-29): the Seven Seas' host (the cleaner too until 2026-12-18).
     # Over their heads she is clear; run into, 10f; a load near and they turn their backs.
     # (The photographer and the one he photographs are off the floor since 2026-12-12, the user: on the double
     # staircase's two arms, he on the forward one, the wedding's bride on the aft one, each on its sixth step, behind
     # the near balustrade; the floor under them is a free walk.)
     P = f"{W}.people.byId"
-    ok &= check(b.eval(f"!{P}.amb_poser_him && !{P}.amb_poser_her && !{P}.haz_posed_5_1.sprite.visible && !{P}.haz_photo_5_1.sprite.visible && !!{P}.haz_cleaner_5_1?.on"),
-                "the cleaner is a line of one; the photographer and the lady are off the floor, the gentleman is gone")
+    ok &= check(b.eval(f"!{P}.amb_poser_him && !{P}.amb_poser_her && !{P}.haz_posed_5_1.sprite.visible && !{P}.haz_photo_5_1.sprite.visible"),
+                "the photographer and the lady are off the floor, the gentleman is gone")
     on_arms = b.eval(f"""(() => {{ const sh = {S}.shoe, D = {S}.DEPTH; return [['amb_photo_5', -1, 'photographer'], ['amb_posed_5', 1, 'wed_bride']].map(([id, d, who]) => {{
         const p = {P}[id], q = sh.point({{ seg: 'arm', d, u: 6 }});
         return !!p?.on && p.who === who && Math.abs(p.sprite.x - q.x) <= 1 && p.sprite.y === q.y + 1 && p.sprite.depth === D.onFrontStairs && p.sprite.flipX === (d > 0); }}); }})()""")
@@ -15404,6 +15456,7 @@ def scenario_rooms(b):
 # (A take-off is seen up to a twentieth of a second late, 7 px at her run: each is set that much early in its window.)
 HOP = 44 / 48       # a load's hop over a lot of plates: 28 to 52 px short of its middle clears it (swept, 2026-11-29)
 ONTO = 34 / 48      # ... and onto a standing cart: 12 to 44 px short of its middle
+PUDDLE = 35 / 48    # ... and over the cleaner's puddle (48 px) on deck 5: 26 to 44 px short of its middle (swept, 2026-12-18)
 OVER = 36 / 48      # ... and over the stage's open hatch, 20 px wide: her hop with a load is 61 px long
 
 
@@ -15425,7 +15478,7 @@ def scenario_loads(b):
     # Part 11's third round, deck 5, in the order she meets them going forward: La Cucina's flare (she waits aft of it
     # for the lull after a flame, and is through before the next), the wine (onto it), the boy's car (she waits for it
     # to come at her and hops it), the three at the desk and the two strolling (they turn their backs), the wet floor
-    # (she waits for it to dry), the flash (nothing with a load), the bag (onto it).
+    # (since 2026-12-18 the puddle under the cleaner's mop, hopped: 26 to 44 px short of its middle clears it, swept), the flash (nothing with a load), the bag (onto it).
     mv = lambda mid: f"{S}.world.movers.find(m => m.def && m.def.id === '{mid}')"
     solid = lambda sid: (b.eval(f"[...{S}.world.solids, ...{S}.world.breakables].find(t => t.id === '{sid}').zone.x") - 480) / 48
     fl, car, mop, wheel = mv("haz_flare_5"), mv("haz_car_5"), mv("haz_mop_5"), mv("haz_wheel_5")
@@ -15433,14 +15486,13 @@ def scenario_loads(b):
     # (The wheel of parmesan: she waits aft of its roll for it to be coming at her, in the forward half, and hops it.)
     rolling = f"(m => Math.sin(m.phase) > 0.3 && m.x < m.mid)({wheel})"
     coming = f"(c => c.way > 0 && {S}.time.now >= c.haltUntil && c.x > {exact_x(128.6)} && c.x < {exact_x(130.6)})({car})"
-    dry = f"(q => q.state === 'dry' && q.phase({S}.time.now)[1] < 0.7)({mop})"
     why = walk_to(b, 5, (hx + 4 - 480) / 48, limit=240, excuse=["haz_waiter"],
                   hops=[(x - 480) / 48 + HOP for x in plates] + [solid("haz_wine_5") + ONTO, solid("haz_bag_5") + ONTO, solid("haz_linen_5") + ONTO,
-                        177.3 + HOP],
-                  waits=[(164.6, rolling, 14), (160.9, lull, 20), (132.9, coming, 20), (106.9, dry, 12)], live_hops=[(f"{car}.x", 44), (f"{wheel}.x", 40)])
+                        177.3 + HOP, 105.8542 + PUDDLE],
+                  waits=[(164.6, rolling, 14), (160.9, lull, 20), (132.9, coming, 20)], live_hops=[(f"{car}.x", 44), (f"{wheel}.x", 40)])
     ok &= check(why == "" and carrying(b) == "lunch",
                 "the lunch along deck 5 to the forward stairs' head: the plates hopped, the waiter asked aside, the flame waited out, onto the wine, "
-                "the car hopped, the line and the strollers letting her by, the wet floor waited out, onto the bag", why)
+                "the car hopped, the line and the strollers letting her by, the puddle hopped, onto the bag", why)
     ok &= check(stairs_to(b, 4, at=hx) and carrying(b) == "lunch", "down the forward stairs with it", her(b))
     # (The porter's round ends 1.6 m short of the officer: she waits by the door for him to be on his way forward.)
     porter = f"(p => p.dir < 0 && p.x < {exact_x(61)})({S}.world.people.byId.haz_porter)"
@@ -15950,7 +16002,7 @@ def scenario_region1__gone(b):
     ok = True
     for who, ids, x, end, flags in (
             ("the couple on deck 5, after the lunch", ["haz_stroll_5_1", "haz_stroll_5_2"], 95.0, "progress.setFlag('lunch')", ""),
-            ("the cleaner, region 3 open", ["haz_cleaner_5_1"], 105.0, "progress.open('regions', 3)", ""),
+            ("the cleaner on the midship stairs, region 3 open", ["amb_clean_5"], 106.5, "progress.open('regions', 3)", ""),
             ("the photographer and the lady, after the catch", ["haz_photo_5_1", "haz_posed_5_1"], 88.0, "progress.setFlag('catch')", "&cards=all"),
             ("deck 10's guest, with his tea", ["haz_guest_10_1"], 177.0, "progress.setFlag('dlv_tea')", "")):
         b.open(f"?reset&play&at=atrium-floor{flags}", start=None)

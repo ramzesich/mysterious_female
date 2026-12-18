@@ -1294,6 +1294,10 @@ def build_objects():
                           ("balcony7", 7, 236.0),
                           # (`search5`: deck 5's forward lift, the security officer on the stairs 1.9 m forward.)
                           ("search5", 5, 80.9),
+                          # (`rehearsal5`: 2 m aft of deck 5's aft stairs, the show's dancers rehearsing on them, 2026-12-18.)
+                          ("rehearsal5", 5, 201.0),
+                          # (`vases7`: 1.9 m aft of deck 7's forward stairs, the florist's vases on their steps, 2026-12-18.)
+                          ("vases7", 7, 80.9),
                           # (Deck 4's fill, part 11's third round, step 3b: a start just short of each new thing, walking
                           # aft unless said: the tourist (walk forward from aft of the luggage), the minibar stewardess, the
                           # rail (walk forward: it stands inside the first vacuum's round, which ends at 143.2 m), the pillow fight, the towel
@@ -1472,7 +1476,8 @@ def build_objects():
                 prop("region", n, "int"), prop("deck", deck, "int"), prop("route", route)]))
     add(point("progression", "progression", 0, 0, [
         prop("cards", json.dumps(CARDS)),
-        prop("blocks", json.dumps({k: {"what": w, "sign": s, "lift": lock_text(lift)} for k, (w, s, lift) in BLOCKS.items()}))]))
+        prop("blocks", json.dumps({k: {"what": w, "sign": s, "lift": lock_text(lift), **({"only": rest[0]} if rest else {})}
+                                   for k, (w, s, lift, *rest) in BLOCKS.items()}))]))
     for card, (deck, m, needs) in CARD_SPOTS.items():
         # (The Officer's card lies on the deck where it was dropped; a card with no giver yet, on a table.)
         add(point(f"card-{card}", "card", exact_x(m), floor_y(deck), [prop("card", card), prop("needs", needs or ""),

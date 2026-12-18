@@ -283,13 +283,15 @@ FLIGHT_LOCKS = {
 # once region n opens, or ("flag", name) once that has happened.
 BLOCKS = {
     "search": ("The security officer, on the stairs", "", ("region", 2)),     # (no sign, no rope: `amb_search_5`; the user, 2026-12-17)
-    "florist": ("The florist's buckets of flowers for the wedding", "DELIVERY", ("region", 5)),
+    "florist": ("The florist's vases on the stairs", "DELIVERY", ("region", 5), "top"),     # (the vases on the steps, the rope at deck 8's end: §7l, 5)
     "auction": ("The Art Gallery's auction crates", "ART AUCTION", ("region", 4)),
     "scenery": ("The theatre's scenery flats", "SCENERY MOVE", ("region", 4)),
     "magnums": ("A rope at Magnum's door", "CLOSED", ("region", 3)),
     "spa": ("A rope at the spa's door", "CLOSED", ("region", 9)),
-    "cleaner": ("The cleaner mopping", "WET FLOOR", ("region", 3)),
-    "rehearsal": ("A rope", "REHEARSAL IN PROGRESS", ("region", 3)),
+    # (Its rope at the top only, on deck 6: at the foot the cleaner on the steps and the yellow stand, the user, 2026-12-18. A fourth field
+    # names the one end that has a rope.)
+    "cleaner": ("The cleaner mopping the stairs", "WET FLOOR", ("region", 3), "top"),
+    "rehearsal": ("The show's dancers rehearsing on the stairs", "REHEARSAL IN PROGRESS", ("region", 3), "top"),     # (a rope alone until 2026-12-18)
     "photographer": ("The photographer's backdrop", "PHOTO SESSION", ("region", 3)),
     "carpet": ("A roll of carpet, the fitter", "CARPET WORKS", ("region", 4)),
     "sofa": ("A sofa stuck on the stairs, two men at it", "", ("region", 6)),     # (no sign, no rope: src/world/sofa.js; towel animals until 2026-12-13)

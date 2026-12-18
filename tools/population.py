@@ -541,6 +541,18 @@ PEOPLE = {
     # there, looking up (animation). We cannot use the stairs. That's it"). He stood past the lift, the rope and its SEARCH IN PROGRESS
     # across the stairs' foot, and shook his head at her. In his own colours (`in_way`; at 12% "too strong", the user).
     "amb_search_5": dict(at=(5, 78.5417), who="rival", face=-1, idle="upstairs", layer="flight", dy=18, in_way=True, until="region:2"),
+    # Deck 5's midship stairs (plan-the-rest §7l, 2; the user, 2026-12-18): the cleaner on their fourth step, facing up them, her mop on the step
+    # above (`mop-stairs`, assets/source/people/cleaner-raw/mop_stairs.py), behind her as the officer; no rope at the foot, the yellow WET FLOOR
+    # stand there instead (`prop_wetfloor`), and under the mop the puddle it leaks onto the floor through the open steps (`haz_mop_5`). She does
+    # not bounce her ("The cleaner stops bouncing us"). Until 2026-12-18 she stood in her way at their foot (a standing line of one,
+    # `haz_cleaner_5`), turning round by turns to mop a strip forward of them that dried.
+    "amb_clean_5": dict(at=(5, 106.0833), who="cleaner", face=-1, idle="mop-stairs", layer="flight", dy=36, in_way=True, until="region:3"),
+    # Deck 5's aft stairs (plan-the-rest §7l, 3; the user, 2026-12-18, mock-up 3A, "Swap them"): the show's two dancers rehearsing their number on
+    # them, their own `dance`, facing each other, he on the second step facing up, she on the fifth facing down; behind her as the officer, nothing
+    # she does stirs them; no rope at the foot, REHEARSAL IN PROGRESS on deck 6's end only. Off to the stage when region 3 opens (they are on it
+    # meanwhile too, `amb_dancer_her`, 50 m away and never in the same view). Until 2026-12-18 a rope alone, nobody.
+    "amb_rehearse_him": dict(at=(5, 199.0 - 22 / 48), who="dancer_him", face=-1, idle="dance", layer="flight", dy=18, in_way=True, until="region:3"),
+    "amb_rehearse_her": dict(at=(5, 199.0 - 55 / 48), who="dancer_her", face=1, idle="dance", layer="flight", dy=45, in_way=True, until="region:3"),
     # (`npc_`, in full colours, since 2026-12-14: she has a letter for her, QUIRKS' `gs_letter`; an envelope in her cloud
     # until she has handed it over once, the user.)
     "npc_reception": dict(at=(5, 99.55), who="receptionist", face=-1, idle="idle", layer="behind", dy=-1,
@@ -854,7 +866,8 @@ PROPS = {
     # stairs for the way home.)
     # (1 px down, the user, 2026-12-12: "Move it 1px down (both states, open and closed)"; its lamps' light with it.)
     "prop_backdrop": (5, 88.375, "photo-backdrop", -1, dict(until="flag:catch")),
-    "prop_wetfloor": (5, 109.2, "wet-floor-sign-bg", 0, dict(until="region:3", back=True)),
+    # (Forward of the cleaner's puddle, where the user put it, 2026-12-18; at 109.2 m, by the lift, until then.)
+    "prop_wetfloor": (5, 105.0, "wet-floor-sign-bg", 0, dict(until="region:3", back=True)),
     "prop_coffee_cafe": (5, 85.72, "coffee-cup", 23, {}),
     # (The atrium café's fruit bowl, smaller than the tangerine before it and hidden by it, taken away: the user, 2026-12-14.)
     "prop_bowl_7s": (5, 247.1875, "fruit-bowl", 33, {}),      # (on the pass's counter's forward end, 33 px up)
@@ -869,9 +882,11 @@ PROPS = {
     # doorway is the last frame of the stand's own fall, src/world/quiet.js.)
     # What stands in the way on deck 7's flights up: the carpet's roll, the florist's flowers for
     # the wedding, the auction's crates and a canvas.
-    "prop_florist_1": (7, 78.4, "flower-vase", 0, dict(until="region:5")),
-    "prop_florist_2": (7, 77.95, "rose-vase", 0, dict(until="region:5")),
-    "prop_florist_3": (7, 77.45, "flower-vase", 0, dict(until="region:5", flip=True)),
+    # (Since 2026-12-18, plan-the-rest §7l, 5, the user's 5A: the florist's vases on the forward flight's first six steps
+    # themselves, flowers and roses by turns, behind her as anyone on a flight (`flight`); were three on the floor beside it.
+    # Its foot at 79.0 m, a step 11 px along and 9 up.)
+    **{f"prop_florist_{k}": (7, 79.0 - 11 * k / 48, "rose-vase" if k % 2 == 0 else "flower-vase", 9 * k, dict(until="region:5", flight=True))
+       for k in range(1, 7)},
     # (The auction's two crates one generated picture since 2026-12-06, the user: "Proper auction crates have to be generated
     # and placed there"; try 1, its stencils drawn again by pixels and its glasses touched up by the user in Paint:
     # assets/source/things/tries/auction-crates/. Where the two code-drawn ones stood, 105.55 and 106.25 m.)
@@ -1249,10 +1264,13 @@ FLASHES = [(*FLASH, {"lamps": [(132.2, 6, 21, 8, 16), (135.0, -6, 21, 8, 16)]}),
                                      "lamps": [(88.375, -19, 34.5, 2, 9), (88.375, 19, 34.5, 2, 9)]})]
 # Part 11's third round (18): the cleaner's wet floor. id: (deck, from m, to m, the cleaner whose mop is its tell[,
 # {"until"}]): she turns round and mops the strip behind her, it shines wet, it dries (`MOP` in src/config.js).
-# (The cleaner is the standing line `haz_cleaner_5`'s one, in her way: the user, 2026-11-29. `haz_puddle_5`: the Seven
+# (The cleaner was the standing line `haz_cleaner_5`'s one, in her way: the user, 2026-11-29, until 2026-12-18. `haz_puddle_5`: the Seven
 # Seas' ice swan drips, a puddle in front of it that nobody mops, `still`: 37 of the third round; 29 px, half a load's
 # hop.)
-MOPS = {"haz_mop_5": (5, 103.7, 105.3, "haz_cleaner_5_1", {"until": "region:3"}),
+# (Since 2026-12-18 `haz_mop_5` is the puddle under the cleaner's mop on the midship stairs' fourth step, leaked through the open steps, wet
+# for good: 48 px (the user: "a little bit wider" than 36), its middle under the mop's head, 55 px forward of the stairs' foot; `drip`: a drop
+# falls into it from the step's underside, that many px over the floor. With a load it is hopped, its slip zone 48 px of the hop's 67.)
+MOPS = {"haz_mop_5": (5, 105.3542, 106.3542, None, {"until": "region:3", "still": True, "glints": [[10, 6, 1], [28, 5, 2]], "drip": 41}),
         "haz_puddle_5": (5, 177.0, 177.6, None, {"still": True}),
         # (Row 92, 2026-12-05: a popsicle dropped from the seller's tray on the Stardust balcony, between the little girl's
         # seat and the next (the user: "between her seat and the seat next to her"), the seller's own popsicle on its side
@@ -1679,8 +1697,7 @@ QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queu
                                                                "after": "lifted:photographer", "until": "flag:catch"}),
           "haz_posed_5": (5, 89.4167, 89.6167, 0, ["lady"], {"stand": True, "gaps": [0], "bounce": True, "face": -1, "dy": -1,
                                                            "after": "lifted:photographer", "until": "flag:catch"}),
-          "haz_cleaner_5": (5, 106.1, 106.3, 0, ["cleaner"], {"stand": True, "gaps": [0], "bounce": True, "face": 1, "idle": "mop", "dy": -1,
-                                                             "until": "region:3"}),
+          # (The cleaner, `haz_cleaner_5`, stood here at the midship stairs' foot until 2026-12-18: she is on their steps, `amb_clean_5`.)
           "haz_host_5": (5, 205.3, 205.5, 0, ["maitre"], {"stand": True, "gaps": [0], "bounce": True, "face": -1, "dy": -1}),
           # Deck 6's blues guitarist (the user, 2026-12-01: "Between bar and sofa", placed by the user in the editor):
           # she passes in front of him, he never bumps her (`pass`; the user: "Does he also bump me? That isn't supposed

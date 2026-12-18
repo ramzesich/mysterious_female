@@ -10263,3 +10263,57 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **What:** an elderly couple at the window's table in place of the old pair, hand in hand, his kiss on hers every five seconds; neither her dash nor a tangerine reaches them. `amb_bistro_pair`; the log's section.
 - **Turned down:** her laugh after the kiss.
 - **Tests:** `boot`, `region8.terrace` pass, the rest not run; `check_overlaps` its two old lines.
+
+## 2026-12-18: the stairs' blockers, 2: the cleaner on the midship stairs (the Refinement session)
+
+- `refine` first brought up to `main` (2993a5e3, deck 12's sunbather, birdwatcher and tai chi class), a fast-forward.
+- The user: "Yes" to the cleaner up on the stairs, "And there's some leak onto the floor, making the puddle. The cleaner stops bouncing us"; on mock-up 2A
+  (her own mop clip on the steps): "The leak should be beneath her mop", "The mop placement should match the stairs", "The wet floor sign is moved in place
+  of the rope", "The rope is removed"; on 2B: the stand where they circled, "make the puddle a little bit wider"; 2C built.
+- **The cleaner** (`amb_clean_5`, 106.0833 m, `layer="flight"`, `dy` 36): on the fourth step of deck 5's midship flight, facing up, behind her as the
+  officer, in her own colours, nothing she does stirs her. Her clip `mop-stairs` is her `mop` with the mop's head set on the step above by rule
+  (`assets/source/people/cleaner-raw/mop_stairs.py`: lifted 9 px, its sweep kept to that step, the handle redrawn from her gloves), no generation: the
+  PixelLab pool is at 0.9 until 2026-12-24.
+- **The puddle** (`haz_mop_5`, now `still`): 48 px under the mop's head (the user: wider than the mock's 36), leaked through the open steps, wet for good;
+  a drop falls into it from the step's underside (`drip` on a `Mop`, src/world/movers.js). Her old strip forward of the stairs, mopped by turns, is gone.
+- **The yellow WET FLOOR stand** (`prop_wetfloor`): 109.2 m to 105.0 m, where the user circled it, forward of the puddle.
+- **The rope**: only at the top, on deck 6 (a fourth field in `BLOCKS`, `"top"`, read by src/progression.js as `only`).
+- What follows from it, said to the user: a tangerine no longer reaches her (out of `eaters`), and the lunch, the one load along deck 5, hops the
+  puddle where it waited for the strip to dry: 26 to 44 px short of its middle with the tray (an 18 px window; the plates' 24), swept with
+  `tools/walk.py sweep 5 105.8542 --load lunch`. Asked whether to make it easier, the user approved it as built.
+- Tests: `boot`, `stairs`, `region1.fill`, `region1.gone`, `loads`, `eaters`, `region4.sofa`, `region4.stairfan`, `mishaps.popsicle` (14 with their
+  cases) pass, the rest not run; `check_overlaps` its two old lines. Pictures: `docs/stair-blockers/mock-2A.png` to `mock-2C.png`, `built-2.png`.
+
+## 2026-12-18: the stairs' blockers, 3: the dancers rehearse on deck 5's aft stairs (the Refinement session)
+
+- (The user first asked for the two people at a bar to be made again and a new bartender with a loop of polishing glasses, then interrupted it:
+  "Let's proceed to the rehearsal". Which bar was not settled; nothing was made.)
+- Mock-up 3A from art the game has: the show's two dancers (near-catch 3's) rehearsing their number on the aft flight 5-6, their own `dance` (their
+  feet stay planted, each on one step). The user: "Swap them, and proceed": he on the second step facing up (`amb_rehearse_him`), she on the
+  fifth facing down (`amb_rehearse_her`), `layer="flight"`, behind her, until region 3 (they are on the stage meanwhile too, 50 m away, never in
+  one view). No rope at the foot, REHEARSAL IN PROGRESS at the top on deck 6 (`BLOCKS`' fourth field `"top"`, as the cleaner's).
+- **A fault of the cleaner's commit, mended:** at the ropeless foot, ↑ wrote the block's sign over her with the shrug (the sign out of sight,
+  `blockedBy`'s old way), where I had told the user it was the shrug alone. `flightPasses` now answers plain at the end `only` does not name: the
+  shrug alone. `region1.fill` presses ↑ at both feet and checks no words.
+- A start place, `rehearsal5` (deck 5, 201.0 m), walked as given. Tests: `boot`, `stairs`, `region1.fill`, `region3` pass, the rest not run.
+  Pictures: `docs/stair-blockers/mock-3A.png`, `built-3.png` (and their GIFs).
+
+## 2026-12-18: the stairs' blockers, 4 and 5: the photo session left, the florist's vases on the steps (the Refinement session)
+
+- **4, the atrium's photo session:** shown to the user as it is, shut and open (`docs/stair-blockers/as-found-4-shut.png`, `-shut-flash.png`,
+  `-open.png`): "It's fine". Left as it was.
+- **5, deck 7's forward flight up to 8:** mock-ups from the game's own vases, 5A (a vase on each of the first six steps) and 5B (every other
+  step); the user took 5A. The three vases on the floor beside the flight went; `prop_florist_1` to `_6` stand on steps 1 to 6 (79.0 m less
+  11 px a step, 9 px up), `flower-vase` and `rose-vase` by turns, until region 5. A prop's new `flight` (src/world/world.js) puts it at the depth
+  of the people on a flight, `DEPTH.playerBehind - 0.02`: behind her. The DELIVERY rope at deck 8's end only (`BLOCKS`' `"top"`): ↑ at the
+  foot, the shrug alone. The florist and her urns as they were.
+- A start place, `vases7` (deck 7, 80.9 m), walked as given. Tests: `boot`, `region2` (with its cases) pass, the rest not run; `region2`'s check
+  of deck 7's forward flight now checks the six vases, the rope at the top and the shrug with no words. Pictures: `mock-5A.png`, `mock-5B.png`,
+  `as-found-5.png`, `built-5.png`, `built-5-up.png`.
+
+## 2026-12-18: deck 12's Champs, Le Bistro and Los Lobos merged with main's stair blockers, and into main (the Implementation session, on the user's word)
+
+- Main's three commits (the cleaner, the dancers, the florist's vases on the stairs) into `fill-ship`: only the built people's sheet, heads and maps and this log conflicted; built again from the merged sources, every change of either side found
+  in the new maps, both entries kept.
+- **Tests:** 138 scenarios (`boot stairs checkpoints loads eaters region1` to `region6 region8 region9 finale highlight throw golden mishaps sound` and their cases); one failed, on main alone too: `region1` still looked for "WET FLOOR" over her at the
+  foot of the cleaner's stairs, where the approved way is the shrug alone; the check brought to it, and `region1` passes. The rest not run. `check_overlaps` its two old lines.
