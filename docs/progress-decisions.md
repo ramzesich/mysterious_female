@@ -10478,3 +10478,4 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Corrected in play:** "the background people are too big. The flame is misplaced." Seated they were 62 to 67 px, now 50 to 54 (Cagney's couple 52, she 59 standing), by rule, the counters 7 px lower with them; the flame's foot stands on the hot plate and it stays within its ends (it hung by its middle, half way down the counter; La Cucina's pan as it was).
 - **Lesson:** a room's people are measured seated against an approved seated pair before their clips are made; the flame's old drawing was never looked at against the new counter.
 - **Tests:** after the correction `boot region8` and its cases, `eaters` (18) pass; before it, 40 scenarios with `region9`, `region1.fill`, `highlight`, `throw.sardines`; the rest not run.
+- **68, the lobster in Cagney's: dropped** (the user, 2026-12-18). Nothing planned is left to build on deck 12.
