@@ -10415,3 +10415,16 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   `src/highlight.js`. In the horn's scene the wash is eased off just before he is off his knees.
 - Tests: `boot`, `region8` with its cases (his clip and his wash checked), pass; the rest not run.
 - **Next: the kid with his squirt, deck 11.** What is wanted is to be asked.
+
+## 2026-12-18: the kid on deck 11, his squirt and his sleep (the Refinement session)
+
+- **His squirt reaches the ground** (the user): level off the nozzle, curving down onto the deck 3 m off, a splash up off it; on her it ends (`jet`'s `falls`,
+  `jetStop`). Its reach, its tell and what clears it as they were.
+- **The gull-shooting is gone** (the user: "This gull-shooting animation (without the actual gulls) makes no sense"; the gulls wheel 100 px over the
+  picture). **He sleeps instead:** his ice cream eaten, he walks to the low chair, sits down in it, awake a moment, and is asleep for good
+  (`kidOnDeck`, `kidNap`, `kidAsleep` in `src/world/lido.js`; the person `kid_nap`), washed 20% as the chair is. "After the ending, he is asleep there
+  anyway, ice-cream or not": from `home` on. Nothing she does wakes him. The pool's two gulls stay off once he has had it, as before.
+- **The chair** is the one that was there, moved to the right of the parasol and mirrored (the user). A full-size lounger was offered and turned down.
+- His art: `assets/source/people/kid2-raw/nap/` (11KC of two), 0.24 dollars of credits, with the user's yes.
+- Tests: `boot`, `region6` with its cases (the new `region6.nap`), `mishaps.jet`, `region8.bird` pass, the rest not run. `tools/check_overlaps.py` lists two
+  (balcony washing against cabin doors inside, decks 8 and 10): both in `main` at 8d35ae47 already, not looked into further.

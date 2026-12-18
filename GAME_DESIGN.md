@@ -1210,8 +1210,10 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   dash scares him off); his bubble: a soft serve. Only a perfect cone will do (a stub and he squirts
   her anyway); it melts in about 45 seconds, and the way back crosses the pool deck's open gap, where
   gulls dive at food (the first use of a cone as bait, or of the covered stretch under deck 12's
-  walk). He eats (his own clip with the cone, from a step away, she free at once), and from then on **he squirts the
-  gulls** on the pool deck for her (they wheel in the sky over deck 12, and dive past its band). **The machine
+  walk). He eats (his own clip with the cone, from a step away, she free at once), and then **he walks to the low chair
+  by the parasol and falls asleep in it for good** (the user, 2026-12-18; he squirted at the gulls until then, none of them in the picture), and the pool
+  deck's gulls stay off (they wheel in the sky over deck 12, and dive past its band until then). After the ending he is asleep there, ice cream or not.
+  His squirt comes down to the deck. **The machine
   runs empty** after that cone (**until 2026-12-17: now it is empty until filled, before any cone, and his bubble is an ice cream until his first**); **her husband's bubble shows the canister**: the mix is in the Garden
   Café's cold room (a green crew door at 170.5 m); the canister is a heavy tray (no jumps at all),
   carried back past the buffet queue; E at the machine refills it, and **it never runs out again**:
@@ -1481,7 +1483,7 @@ or a thing are below; everyone else, where they are and what they do: `docs/popu
 | The steward | Deck 9's corridor | Errand; gone for good after it | A push at his trolley, past three doors | The Housekeeping card |
 | **The honeymoon couple** | Deck 9's corridor, at their door | A one-press errand | Their picture taken | A book |
 | **Her husband (the user)** | The Great Outdoors' entrance, by the ice cream machine; cabin 8206 at the end | The machine's keeper; the quiet moment | The mix's canister; a perfect cone | The machine never empty; a book |
-| The kid with the water pistol | The pool deck | Hazard, then ally | A perfect cone (melting tray) | Gulls squirted off the pool deck |
+| The kid with the water pistol | The pool deck | Hazard, then asleep (optional) | A perfect cone (melting tray) | No more squirts, the gulls off the pool deck |
 | The old lady | The sun deck, deck 12 | Nobody passes her (an invisible wall, 2026-12-14); up and away as Bumbot leaps her lounger (the horn's scene) | A mojito (optional, tray) | Her book; her parasol after the horn (her book too, if she never had her mojito) |
 | The engineer | Deck 12's technical door (he stays there) | Errand: the way up the funnel | His coffee from the station by the ice cream (hot; filled full there, 2026-12-06: E anywhere at the station, she crouches with a cup under an urn's tap and holds E, the meter grey, green, red as the ice cream's; let go in the green, a full cup; in the grey, a cup he refuses and is gone; in the red, or filled to the top, it overflows: her burnt gag, the cup broken, a little smoke off her hand, then her checkpoint) | His book, the ladder's chain unhooked |
 | The balcony guest | Deck 10 aft, on his balcony | Errand | His door opened from inside | His balcony door; a book |

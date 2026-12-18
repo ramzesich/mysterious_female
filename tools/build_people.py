@@ -35,6 +35,8 @@ OFF_THE_FLOOR = {"run", "jump", "shriek", "bounce", "step", "steps", "lunge", "k
                  ("sleepwalker", "doze"), ("sleepwalker", "home"), ("vrgirl", "win"),
                  "dance", "clap", "cheer", "bolt", "fleeing",
                  ("rival", "swat"), ("rival", "swing"),
+                 # (The kid into his chair and asleep in it: his feet leave the floor as he leans back.)
+                 ("kid_nap", "sit"), ("kid_nap", "sleep"),
                  # (The golfer's juggle at her dash: his startled hop, its height kept.)
                  ("golfer", "juggle"),
                  # (The birdwatcher's two happy bounces.)

@@ -863,7 +863,7 @@ def build_world():
     lido = dict(y=ly, leverX=B.exact_x(LIDO["lever"]), ladderX=B.exact_x(LIDO["ladder"]), tubX=B.exact_x(LIDO["tub"]),
                 kidA=B.exact_x(LIDO["kid"][0]), kidB=B.exact_x(LIDO["kid"][1]),
                 chessX=B.exact_x(LIDO["chess"]), machineX=B.exact_x(LIDO["machine"]), husbandX=B.exact_x(LIDO["husband"]),
-                tableX=B.exact_x(LIDO["table"]),
+                tableX=B.exact_x(LIDO["table"]), kidChairX=LIDO["chair"],
                 pools=pools, tankY=ly + B.POOL_DEPTH, drainX=B.exact_x(LIDO["drain"]))
 
     # Region 8's (src/world/topdeck.js): the old lady's sunbed, the court's balls, the flares, the

@@ -25,9 +25,11 @@ const CONE_FALL = { held: 300, gull: 500, lie: 1500, fade: 700 };
 // The kiss at his table: her place from his middle (px), how many hearts, ms between them.
 const KISS = { dx: 6, hearts: 7, every: 450 };
 const KID = { walk: 46, run: 150, sees: 4 * M, jet: 3 * M, every: 2500, tell: 480, hide: 10000, fruit: 15000 };
-// (His gun's nozzle from his feet: level, and tilted up at the gulls; measured in the built sheet, the kid made again
+// (His gun's nozzle from his feet, held level; measured in the built sheet, the kid made again
 // 2026-12-05, `assets/source/people/kid2-raw/`. The old pistol's was 13 ahead, 25 up.)
-const NOZZLE = { level: [22, -21], up: [13, -45] };
+const NOZZLE = { level: [22, -21] };
+// Asleep in the low chair (the user, 2026-12-18): his middle from the chair's in the clips made there, and where he stands before it, px toward the parasol.
+const NAP = { x: -8, stand: -15 };
 // Near-catch 5's scene (docs/pool-remake-log.md). The hot tub: the rows of its picture from `rim` down are its near
 // wall, drawn again in front of whoever is in it; the kid stands in it `in` px over the deck, `duck` px lower right
 // down out of sight, `peek` px lower with his cap showing over the near rim; his pistol's muzzle from his feet.
@@ -435,9 +437,12 @@ export const lido = {
         s.tweens.add({ targets: tub.sprite, y: this.tubBase() - (TUB.duck - TUB.peek), duration: 320, yoyo: true, hold: 700, ease: 'Sine.easeInOut' });
     },
 
-    // A jet from a water pistol: drops along a line for a moment.
-    jet(x0, y0, x1, y1, ms) {
+    // A jet from a water pistol: drops along a line for a moment. `falls`: it leaves the nozzle level and comes down to (x1, y1) on
+    // the ground, splashing up off it (the kid's on the deck: the user, 2026-12-18, "His squirt has to reach the ground"; it ended in
+    // the air); on whoever it hits it ends (`jetStop`, their x).
+    jet(x0, y0, x1, y1, ms, falls = false) {
         const s = this.scene, g = this.jetG, t0 = s.time.now;
+        this.jetStop = null;
         const ev = s.time.addEvent({ delay: 16, loop: true, callback: () => {
             const k = (s.time.now - t0) / ms;
             g.clear();
@@ -448,16 +453,20 @@ export const lido = {
             // A stream 2 px thick, a point every 2 px of it: light blue over mid blue, white glints, so
             // that it reads against the pale sky and sea in the windows (the user chose it from six,
             // 2026-11-19; it was light blue and white dots).
-            const reach = Math.min(1, k * 3), n = Math.max(4, Math.ceil(Math.abs(x1 - x0) * reach / 2));
+            const stop = this.jetStop === null ? 1 : Phaser.Math.Clamp((this.jetStop - x0) / (x1 - x0), 0.02, 1);
+            const reach = Math.min(stop, k * 3), n = Math.max(4, Math.ceil(Math.abs(x1 - x0) * reach / 2));
+            const at = f => y0 + (y1 - y0) * (falls ? f * f : f) + (falls ? 0 : Math.sin(f * Math.PI) * -5);
             for (let i = 0; i <= n; i++) {
                 const f = (i / n) * reach;
-                const x = x0 + (x1 - x0) * f, y = y0 + (y1 - y0) * f + Math.sin(f * Math.PI) * -5;
+                const x = x0 + (x1 - x0) * f, y = at(f);
                 g.fillStyle(0x8fd3ff, 1).fillRect(x - 1, y, 2, 1);
                 g.fillStyle(0x4d9be6, 1).fillRect(x - 1, y + 1, 2, 1);
                 if (i % 6 < 2) g.fillStyle(0xffffff, 1).fillRect(x - 1, y, 2, 1);
             }
+            const ex = x0 + (x1 - x0) * reach, ey = at(reach), up = falls && stop === 1;        // (off the ground: up only)
             if (k > 0.33) for (let i = 0; i < 5; i++) {
-                g.fillStyle(i % 2 ? 0xffffff : 0x4d9be6, 1).fillRect(x1 + Math.cos(i * 1.7 + k * 20) * 6, y1 + Math.sin(i * 2.1 + k * 17) * 5, 2, 2);
+                const dy = Math.sin(i * 2.1 + k * 17) * 5;
+                g.fillStyle(i % 2 ? 0xffffff : 0x4d9be6, 1).fillRect(ex + Math.cos(i * 1.7 + k * 20) * 6, up ? ey - 1 - Math.abs(dy) : ey + dy, 2, 2);
             }
         } });
     },
@@ -468,10 +477,26 @@ export const lido = {
     // front of him within four metres, every two and a half seconds: he brings the pistol up (the
     // tell), then a jet three metres long: "Splashed"; over the jet, or behind him, she is safe. The
     // dash sends him running to the far end, where he keeps his back turned ten seconds. With a cone
-    // in her hands he stands and waits for it. Fed, he squirts the gulls instead.
+    // in her hands he stands and waits for it. Fed, he goes to sleep in the low chair by the parasol.
     kidOnDeck(dt, time) {
         const k = this.who('npc_kid'), s = this.scene, w = this.world, L = this.L, P = this.P;
-        if (!k?.on || k.state === 'acting') return;
+        if (!k?.on || k.state === 'acting' || k.asleep) return;
+        // (Asleep in his chair: once he has had his ice cream he walks over to it; from the ending on, ice cream or not; a game loaded so, at once.)
+        if (P.has('home') || (P.has('kid_fed') && !k.toChair)) return this.kidAsleep(k);
+        if (k.toChair) {
+            const to = L.kidChairX + NAP.stand, d = to - k.x;
+            if (Math.abs(d) > KID.walk * dt) {
+                k.dir = Math.sign(d);
+                k.x += k.dir * KID.walk * dt;
+                k.pose = 'walk';
+                this.people.anim(k, 'walk');
+                this.people.place(k);
+                return;
+            }
+            k.toChair = false;
+            this.kidNap(k);
+            return;
+        }
         const her = s.player, dx = her.x - k.x;
         const playing = s.mode === 'play' && s.route === 'inside';
         const level = Math.abs(her.y - k.y) < 40;
@@ -511,12 +536,13 @@ export const lido = {
             k.pauseUntil = time + 420;
             k.nextSquirt = time + KID.every;
             const end = k.x + k.dir * KID.jet;
-            this.jet(k.x + k.dir * NOZZLE.level[0], k.y + NOZZLE.level[1], end, k.y + NOZZLE.level[1] + 3, 380);
+            this.jet(k.x + k.dir * NOZZLE.level[0], k.y + NOZZLE.level[1], end, k.y - 1, 380, true);
             sfx.at(k.x, k.y).jet();
             s.time.delayedCall(110, () => {
                 const ahead = (her.x - k.x) * k.dir;
                 const hit = s.mode === 'play' && s.route === 'inside' && ahead > 4 && ahead < KID.jet && her.y > k.y - 20 && Math.abs(her.y - k.y) < 40;
                 if (!hit || P.has('kid_fed')) return;
+                this.jetStop = her.x - k.dir * 5;
                 sfx.splashSmall();
                 if (w.carry) return w.carryBox.spill(k.x, false, 'jet');
                 // With none on her, the wet gag (16's, the user, 2026-11-19), and she squelches off
@@ -555,12 +581,6 @@ export const lido = {
             sfx.at(k.x, k.y).giggle();
             return;
         }
-        // Once he is on her side, at the gulls overhead.
-        if (fed && time > (k.nextGull ?? 0)) {
-            k.nextGull = time + 6400;
-            this.kidGulls(k);
-            return;
-        }
         step(KID.walk);
         if (k.x <= L.kidA || k.x >= L.kidB) {
             face(k.x <= L.kidA ? 1 : -1);
@@ -568,33 +588,11 @@ export const lido = {
         }
     },
 
-    // At the gulls overhead, once he is on her side: the gun tilted up (`raise`), a squirt up into the sky with his smirk
-    // (`squirtup`, the jet from its nozzle), the gun lowered (`raise` played back). (The user, 2026-12-05: the gun held
-    // level; tilted up for the gulls.)
-    async kidGulls(k) {
-        const s = this.scene, w = this.world, R = k.meta.anims.raise;
-        k.state = 'acting';
-        k.pose = 'gulls';
-        await this.people.play(k, 'raise', { stay: true });
-        const shot = this.people.play(k, 'squirtup', { stay: true });
-        await w.wait(180);
-        this.jet(k.x + k.dir * NOZZLE.up[0], k.y + NOZZLE.up[1], k.x + k.dir * 46, k.y - 118, 420);
-        sfx.at(k.x, k.y).jet();
-        await shot;
-        for (let i = R.length - 1; i >= 0; i--) {
-            k.sprite.setFrame(R[i]);
-            await w.wait(100);
-        }
-        k.state = 'idle';
-        k.pose = null;
-        k.pauseUntil = s.time.now + 300;
-    },
-
     // Her cry draws his fire: he turns and squirts at her at once (in a lunge he runs and hides
     // instead: kidOnDeck). Once he is on her side, nothing.
     kidHeard(cry) {
         const k = this.who('npc_kid'), s = this.scene, her = s.player;
-        if (!k?.on || k.state === 'acting' || this.P.has('kid_fed') || s.isLunging()) return;
+        if (!k?.on || k.asleep || k.state === 'acting' || this.P.has('kid_fed') || s.isLunging()) return;
         if (k.mode === 'flee' || k.mode === 'hide' || k.mode === 'tell' || !this.world.hears(k.x, k.y)) return;
         k.dir = her.x < k.x ? -1 : 1;
         this.people.place(k);
@@ -609,7 +607,7 @@ export const lido = {
     // (docs/plan-three-uses.md §2). Spent.
     kidOffered(t) {
         const k = this.who('npc_kid'), s = this.scene;
-        if (!t.thrown || !k?.on || k.state === 'acting' || k.mode === 'flee' || !s.loose.near(t, k.x, k.y, 14, 50)) return false;
+        if (!t.thrown || !k?.on || k.asleep || k.toChair || k.state === 'acting' || k.mode === 'flee' || !s.loose.near(t, k.x, k.y, 14, 50)) return false;
         // (Caught at his front, facing where it came from; then his back to her.)
         k.dir = t.img.body.velocity.x > 0 ? -1 : 1;
         k.mode = 'patrol';
@@ -637,7 +635,7 @@ export const lido = {
     // hid him while he ate, and could not move).
     feedKid() {
         const k = this.near('npc_kid', 44), w = this.world, s = this.scene;
-        if (!k || this.P.has('kid_fed') || k.mode === 'flee') return false;
+        if (!k || k.asleep || this.P.has('kid_fed') || k.mode === 'flee') return false;
         const kind = w.carry?.kind;
         if (kind !== 'cone' && kind !== 'stub') {
             if (w.carry) return false;
@@ -678,6 +676,29 @@ export const lido = {
         return true;
     },
 
+    // Down into the low chair from its foot, awake a moment, asleep; and asleep there for good (`asleep`: washed as the chair is, src/highlight.js).
+    async kidNap(k) {
+        this.kidInChair(k);
+        await this.people.play(k, 'down', { stay: true });
+        this.kidAsleep(k);
+    },
+
+    kidInChair(k) {
+        k.who = 'kid_nap';
+        k.meta = this.scene.cache.json.get('people-meta').people.kid_nap;
+        k.x = this.L.kidChairX + NAP.x;
+        k.dir = -1;
+        this.people.place(k);
+    },
+
+    kidAsleep(k) {
+        k.toChair = false;
+        this.kidInChair(k);
+        k.asleep = true;
+        k.state = 'idle';
+        this.people.anim(k, 'asleep');
+    },
+
     // The kid with what she gave him: a stub turned down, or a proper swirl eaten.
     async kidHas(k, img, kind, state) {
         const w = this.world, s = this.scene;
@@ -708,10 +729,12 @@ export const lido = {
         // then a bite of the cone. `assets/source/people/kid2-raw/README.md`; the old one's `kid-eat-cone/`.)
         img.destroy();
         // (Fed from the moment he has it: his bubble asking for one goes, and the machine has given its last.)
+        k.toChair = true;
         this.P.setFlag('kid_fed');
-        const eating = this.people.play(k, 'eat', { times: 1 });
+        const eating = this.people.play(k, 'eat', { stay: true });
         for (const f of [3, 6, 12]) s.time.delayedCall(f / 7 * 1000, () => sfx.at(k.x, k.y).munch());
         await eating;
+        this.people.idle(k);
         k.state = 'acting';
         for (let i = 0; i < 3; i++) {
             const heart = s.add.text(k.x + (i - 1) * 8, k.y - 50, '♥', { fontFamily: 'Verdana, sans-serif', fontSize: '9px', color: '#e83b3b', resolution: 4 })

@@ -15,7 +15,7 @@ import random
 import struct
 import zlib
 from pathlib import Path
-from population import BUFFET, DINERS, PEOPLE, LIBRARY
+from population import BUFFET, DINERS, LIDO, PEOPLE, LIBRARY
 from wash_levels import frame as wash_frame, table as wash_table
 
 # Where the theatre's audience sit, per deck (m): their pictures have their own seats, so none is set there.
@@ -2115,8 +2115,9 @@ def build_objects():
     # (By the first pool, at 116.43, the two ladies at their towel, a lounger behind them: population, `TOWELWARS`.)
     # (The one at 141.4 m went: the pool attendant's hut moved aft onto the wood; the one at 144.6 to the middle of the
     # gap between the hut and the security officer, the parasol over it: the user, 2026-11-26.)
-    for m in (142.45, 147.8):
-        at11(m, "sunlounger")
+    # (The first one aft of the parasol since 2026-12-18, mirrored: the kid sleeps in it, `LIDO["chair"]`.)
+    put(11, 0, "sunlounger-bg", x=LIDO["chair"], flip=True)
+    at11(147.8, "sunlounger")
     at11(143.0, "parasol")
     at11(132.96, "hot-tub")      # (22 px aft of where it first stood: the drain lever's throw, tools/population.py `LIDO`)
     decor("hot-tub-canopy", "canopy", exact_x(131.1), exact_x(133.9), deck=11)

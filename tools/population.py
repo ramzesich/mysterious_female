@@ -701,7 +701,7 @@ PEOPLE = {
     # (The man with the dumbbells has a barbell across her way since 2026-12-17: `BARBELLS`.)
     "npc_kid_tub": dict(hear="own", at=(11, 132.96), who="kid", face=-1, layer="behind", until="flag:bb5"),
     "npc_kid": dict(hear="own", at=(11, 146.0), who="kid", face=-1, idle="idle", after="flag:bb5",
-                    bubble=("softserve", "!flag:kid_fed", None, 5)),
+                    bubble=("softserve", "!flag:kid_fed&!flag:home", None, 5)),
     "amb_barman_top": dict(at=(11, 155.65 + 6 / 48), who="barman_top", face=-1, idle="shake", layer="behind"),
     # (First in the queue for the Sports Bar, facing its door, against the wall, clear of the lift's doors: the user, 2026-12-15, 11BY;
     # washed 12%, as the third on the stairs and all three in the bar, not the lobby's 20%.)
@@ -1617,12 +1617,12 @@ PLATFORMS = {"plat_canopy": (11, 130.92, 134.03, 90),
              "plat_booth": ("lighting", 160, 480, 0)}
 # The pool's beat (`bb5`, src/world/lido.js): the drain lever's housing on the first pool's aft rim,
 # the ladder Bumbot comes out by, the hot tub the kid squirts from, the kid's beat on the aft pool
-# deck after (from m, to m), the chess set.
+# deck after (from m, to m), the low chair he sleeps in (px, its middle), the chess set.
 # (The pool's scene remade, the user, 2026-11-24, docs/pool-remake-log.md: the hot tub 22 px further aft, so that the
 # drain's lever has room to be thrown over toward it; `lever`, where its stand is bolted to the deck; `drain`, the grate
 # in the tank's floor at its aft end, where the water goes; `hatch`, the maintenance hatch in the tank's floor, near
 # enough to the aft rim to be in view as the water leaves it, and clear of the tray on deck 10's floor under it.)
-LIDO = dict(deck=11, lever=131.73, ladder=130.5, tub=132.96, kid=(142.6, 149.3), chess=112.4,
+LIDO = dict(deck=11, lever=131.73, ladder=130.5, tub=132.96, kid=(142.6, 149.3), chair=7384, chess=112.4,
             machine=214.6, husband=219.52, table=220.0, drain=129.8125, hatch=128.5)
 # A wet patch she slides on without the socks, the pool shower over it running, and a deck chair that
 # stands at its aft end, its front legs in the puddle (`haz_wet`, `haz_deckchair`): id: (deck, from m,

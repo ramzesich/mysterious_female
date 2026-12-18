@@ -411,6 +411,7 @@ export class Highlight {
         // (A figure cut to a doorway is the room's, in full colour; but for one washed in it too, `washInDoor`: deck 9's
         // cadets, the user, 2026-12-13.)
         if (p.door && !p.washInDoor) return true;
+        if (p.asleep) return false;         // (the pool deck's kid in his chair: no business with him any more)
         if (BUSINESS.test(p.id) || (RIVAL.test(p.id) && !p.washBy) || p.bubble) return true;
         if (p.blocking !== undefined) return !!p.blocking;
         if (p.inWay !== undefined) return !!p.inWay;

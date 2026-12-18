@@ -229,7 +229,7 @@ new one added there should be added here too.
 | `aerobics11`, the whole deck: left past the lamp and through the spa to its forward end, then back and aft to the Great Outdoors (from `spa` a hit before the first lamp sends her to deck 3; `&regions=1,2,3,4,5,6,7,8`: the Sports Bar open) | <http://localhost:8000/?play&at=aerobics11&cards=all&did=bb1> |
 | `barbell11`: the gym, 98.9 m, its lamp (82.6 m) counted as passed: the man with the barbell 1.5 m aft (49: under it while it is up, two hops while it rests; D, he snatches it up; F, he eats; 2026-12-17) | <http://localhost:8000/?play&at=barbell11&did=bb1&tangerines=infinite> |
 | `steam11`: deck 11's spa, inside the sauna forward of its stove (walk aft past the stove as its steam rises from the coals, or stand in it: 17) | <http://localhost:8000/?play&at=steam11> |
-| `jet11`: deck 11, at the pool attendant's hut on the aft pool's rim (walk aft at the kid: his jet in her face, 11a; past him, in her back, 11b; he is there once near-catch 5 is done, `did=bb5`) | <http://localhost:8000/?play&at=jet11&did=bb5> |
+| `jet11`: deck 11, at the pool attendant's hut on the aft pool's rim (walk aft at the kid: his jet in her face, 11a; past him, in her back, 11b; he is there once near-catch 5 is done, `did=bb5`). With a cone in her hands `&did=bb5,refilled&carry=cone`: E at him, he eats it and goes to sleep in the low chair; asleep there after the ending, `&did=bb5,catch,home` | <http://localhost:8000/?play&at=jet11&did=bb5> |
 
 ## Deck 12
 

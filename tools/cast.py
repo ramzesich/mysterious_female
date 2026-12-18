@@ -214,8 +214,13 @@ CAST = {
     # again 2026-12-05 (the user: "I don't like the kid's look ... The water gun has to be hold horizontally"): try B, a
     # pro character in the Splash Academy king's style, his clips PixMiniMax from his east view, kept by hand (`BY_HAND`
     # in tools/fetch_people.py); `assets/source/people/kid2-raw/README.md`. The old one (`59b5cce6`) in `old-kid/` there.
-    "kid": ("aadbd9aa-8895-4efb-bdde-f5c9ea240ff7", {"idle": 4, "walk": 8, "squirt": 11, "eat": 7, "raise": 10, "squirtup": 11},
+    "kid": ("aadbd9aa-8895-4efb-bdde-f5c9ea240ff7", {"idle": 4, "walk": 8, "squirt": 11, "eat": 7},
             {"scale": 0.76, "canvas": True}),
+    # (The same kid asleep in the pool deck's low chair, at the game's size: assets/source/people/kid2-raw/nap/; 11KC, the user, 2026-12-18. `down`: into
+    # it from its foot, awake a moment, his head sinking; `asleep`: a breath every 2.8 s.)
+    "kid_nap": ("", {"down": 10, "asleep": 4},
+                {"cut": {"down": ("sit", [0, 1, 2, 3, 4, 5, 6, 7] + [8] * 14 + [12] * 4 + [13] * 2 + [14]),
+                         "asleep": ("sleep", [0, 0, 0, 0, 1, 2, 3, 3, 3, 2, 1])}}),
     "bedmaker": ("76a0ee8f-2daf-428c-8a0f-c83445dfbd73", {"make": 4}, {}),     # (8 read frantic: the user, 2026-11-20)
     # (Deck 10's man photographing the dome, made an obstacle 2026-12-13, the user: 10AE he leans back and shuffles backwards
     # with his camera up at it, 10AJ the long lens. Edits and PixMiniMax clips of the old character's picture, kept by hand:

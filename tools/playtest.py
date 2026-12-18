@@ -9462,9 +9462,17 @@ def scenario_region6(b):
     ok &= check(b.state()["mode"] == "play" and k[0] == "acting" and abs(b.state()["x"] - k[1]) >= 20,
                 "the cone in his hand, she is free, a step from him, while he eats", (b.state(), k))
     ok &= check(wait_flag(b, "kid_fed", 8) and carrying(b) is None, "a proper cone for the kid: he eats it", flags(b))
-    ok &= check(js(b, f"{W}.foodGulls.gull_pool.off()"), "from now on he keeps the gulls off the pool deck")
-    wait(3.0)
-    ok &= check(b.state()["mode"] == "play", "and never squirts her again", b.state())
+    ok &= check(js(b, f"{W}.foodGulls.gull_pool.off()"), "from now on the pool deck's gulls are kept off")
+    # (Asleep for good in the low chair by the parasol, 11KC; he squirted at the gulls until then: the user, 2026-12-18.)
+    ok &= check(wait_js(b, f"{kid}.sprite.anims.currentAnim.key === 'people-kid_nap-down'", 12), "he walks over to the low chair and sits down in it", js(b, f"[{kid}.who, {kid}.x]"))
+    ok &= check(wait_js(b, f"{kid}.asleep", 5), "and falls asleep", js(b, f"{kid}.state"))
+    wait(1.0)
+    k = js(b, f"[{kid}.sprite.anims.currentAnim.key, {kid}.x - {L['kidChairX']}, Math.round({kid}.washK * 100), {kid}.bubbleItems[0].visible]")
+    ok &= check(k == ["people-kid_nap-asleep", -8, 20, False], "in the chair, breathing, washed as it is, his wish gone", k)
+    b.teleport(L["kidChairX"] - 60, D11)
+    b.tap("d")
+    wait(2.0)
+    ok &= check(b.state()["mode"] == "play" and js(b, f"{kid}.asleep && {kid}.x === {L['kidChairX']} - 8"), "her cry and her dash leave him asleep; he never squirts her again", b.state())
     # (It never runs empty again.)
     # A proper cone, and the table with him.
     ok &= check(swirl(1.75) == "cone" and carrying(b) == "cone", "a cone again")
@@ -9510,6 +9518,29 @@ def scenario_region6(b):
     ok &= check("haz_crates_11" in save_list(b, "broken") and js(b, f"{S}.tangerines.some(t => t.id.startsWith('tan_11_crates'))"),
                 "the dash goes through the crates: two tangerines were behind them", save_list(b, "broken"))
     wait(0.5)
+    return ok
+
+
+def scenario_region6__nap(b):
+    """The kid asleep in the low chair by the parasol after the ending, ice cream or not, and in a game loaded once he has had it (the user, 2026-12-18);
+    his squirt comes down to the deck."""
+    S, W = "window.__ship", "window.__ship.world"
+    kid = f"{W}.people.byId['npc_kid']"
+    ok = True
+    for did, says in (("bb5,catch,home", "after the ending, never given an ice cream"), ("bb5,kid_fed", "loaded once he has had it")):
+        b.open(f"?reset&play&at=jet11&did={did}")
+        wait(1.0)
+        k = js(b, f"[{kid}.asleep, {kid}.sprite.anims.currentAnim.key, {kid}.x - {W}.data.lido.kidChairX, {kid}.bubbleItems[0].visible]")
+        ok &= check(k == [True, "people-kid_nap-asleep", -8, False], f"{says}: asleep in his chair, no wish over him", k)
+    b.open("?reset&play&at=jet11&did=bb5")
+    wait(0.4)
+    y = js(b, f"{W}.data.lido.y")
+    b.teleport(7500 - 175, y)
+    b.eval(f"(l => {{ const jet = l.jet; l.jet = function (...a) {{ window.__jet = a; return jet.apply(this, a); }}; }})({W}.story)")
+    b.eval(f"(k => {{ k.x = 7500; k.dir = -1; k.mode = 'patrol'; k.pose = null; k.nextSquirt = 0; k.pauseUntil = 0; {W}.people.place(k); }})({kid})")
+    ok &= check(wait_js(b, "!!window.__jet", 3), "he squirts at her")
+    j = js(b, "window.__jet")
+    ok &= check(j[3] == y - 1 and j[5] is True and b.state()["mode"] == "play", "the water comes down onto the deck, short of her", j)
     return ok
 
 
