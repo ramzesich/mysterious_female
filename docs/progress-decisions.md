@@ -10245,3 +10245,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **What:** the still fan before Champs' screen comes alive: a match on the screen, a goal every 6.4 s, her leap round into her way, a second and a half of cheering, back to the match; the dash's and the tangerine's answers the user's. `src/world/fan.js`.
 - **Other than planned:** she spins round to us (a step straight toward us hardly shows in a side view); she carries on with the cake about (point A of deck 12); a "GOAL!" sign besides the flash; the man in green beside her cheers at the goals only.
 - **Tests:** `boot`, `region8.fan`, `region8.champs`, `region8.handheld` pass, the rest not run; `check_overlaps` its two old lines.
+
+## 2026-12-18: Champs' two guests made again, a bartender behind its counter (the Implementation session, on the user's word)
+
+- **What:** the same two at full size with open faces, on chrome stools in strict profile, each with a movement between goals and one at a goal; a big bearded bartender rubbing a mug and holding it to the light. `beside` in `src/world/fan.js`.
+- **Other than asked, shown and approved:** the man's short grey beard; he eats and she sips between goals; the three go on after the catch, when the fan and the match are gone.
+- **Tests:** `boot`, `region8.fan`, `region8.champs` pass, the rest not run; `check_overlaps` its two old lines.

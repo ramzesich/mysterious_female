@@ -1013,8 +1013,9 @@ inside; (72 `cp_chapel` went, §2.5); `blk_wedding`: the planner at 76, four gue
 **Champs Bar 82-102** (redecorated after the real bar, 2026-12-17: one picture, `tools/build_champs.py`). **The fan with the foam
 finger before the screen (`haz_fan_12` 94.79; 12AF, the user, 2026-12-18, plan row 56)**: a round of 6.4 s: she watches, her back to us, passable, washed 20%; as the
 ball nears the goal she crouches in full colour; the goal (flashes, "GOAL!", a roar): she leaps, spinning round to us, and cheers in the way 1.5 s (10f; a hop clears her);
-turns back. Dashed through then, she points the foam finger after Bumbusik; a tangerine thrown at her then she bats back, else it flies by. Gone at the catch. And two seated at the counter's two ends facing it (`amb_champs_c` 93.58 with
-his wings, his fist up at each goal, `amb_champs_d` 89.0 with a pint, a still); a navy sofa under the aft windows (98.3, part of the
+turns back. Dashed through then, she points the foam finger after Bumbusik; a tangerine thrown at her then she bats back, else it flies by. Gone at the catch. Two guests at the counter's
+two ends facing it, made again at full size, their stools in profile (the user, 2026-12-18): the man in green (`amb_champs_c` 93.48), his wings, his fist up at each goal; the blonde woman (`amb_champs_d`
+89.08), a sip, her beer up at each goal. **The bartender** (`amb_barman_champs` 90.35), big, bald, a ginger beard: he rubs a mug, holds it up to the light, and takes no notice of the goals; a navy sofa under the aft windows (98.3, part of the
 picture); **`keep_handheld` at 97.92**, his handheld (15) on its
 left seat cushion, `pickup` after the table scene (`flag:table`); E; its close-up (the user, 2026-11-21); the midship lobby 102-110 with `blk_carpenter` on
 the 11-12 flight (the carpenter, "WALL REPAIR").

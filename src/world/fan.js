@@ -1,5 +1,5 @@
-// Champs' fan with the foam finger (part 11's deck 12, 56; the user, 2026-12-18: 12AF, "generate all the animations properly"). One clock for her, the match on the
-// bar's screen and the man in green beside her: she watches, her back to us, out of her way and washed as the bar's props (`FAN.watch` s); as the ball nears the
+// Champs Bar's people (`beside`: its two guests and its bartender, the user, 2026-12-18) and its fan with the foam finger (part 11's deck 12, 56; the user, 2026-12-18: 12AF, "generate all the animations properly"). One clock for her, the match on the
+// bar's screen and the two guests at the counter: she watches, her back to us, out of her way and washed as the bar's props (`FAN.watch` s); as the ball nears the
 // goal she crouches, in full colour (`tell` s); the goal, the screen's flash and its sign, a roar; she leaps, spinning round to us, and from her landing on she is in
 // Bumbusik's way (10f; a hop clears her), bouncing on the spot, arms up (`cheer` s from the landing); then she turns back to the screen, out of the way from `freeAt`
 // frames into the turn. Never down on top of her: whoever stands where she lands is let by first. Dashed through while she is in the way, she points the foam
@@ -24,7 +24,10 @@ export class Fan extends Queue {
         this.ball = s.add.rectangle(x, y, 2, 2, 0xffffff).setOrigin(0).setDepth(at);
         this.flash = s.add.rectangle(x, y, w, h, 0xfffac8, 0.66).setOrigin(0).setDepth(at + 0.0001).setVisible(false);
         this.sign = s.add.image(x + Math.round(w / 2), y + 8, this.goalSign()).setOrigin(0.5, 0).setDepth(at + 0.0002).setVisible(false);
-        world.add([this.ball, this.flash, this.sign]);
+        // (The counter again over the bartender, from its top down: it is part of the room's one picture, behind him.)
+        const room = s.cache.json.get('champs'), [a, b] = C.bar.span;
+        this.counter = s.add.image(Math.round(def.roomX), def.y - room.height, 'champs-room').setOrigin(0).setDepth(s.DEPTH.decor + 0.11).setCrop(a, C.bar.counter, b - a, room.height - C.bar.counter);
+        world.add([this.ball, this.flash, this.sign, this.counter]);
         if (this.p) this.show('watch', 0);
     }
 
@@ -100,13 +103,17 @@ export class Fan extends Queue {
         const onFloor = her.body.blocked.down || her.body.touching.down;
         d.reach = onFloor && her.body.velocity.x * (p.x - her.x) > 0 ? C.reach : C.body;
         this.match();
-        this.beside();
+        this.beside(dt);
         if (p.blocking) this.hold(p, time);
     }
 
     update(dt, time) {
         super.update(dt, time);
-        if (this.gone) for (const o of [this.ball, this.flash, this.sign]) o.setVisible(false);
+        if (!this.gone || !this.p) return;
+        // (The match over, after the catch: the bar's others go on as between goals.)
+        for (const o of [this.ball, this.flash, this.sign]) o.setVisible(false);
+        this.t = (this.t + dt) % C.watch;
+        this.beside(dt);
     }
 
     goal() {
@@ -128,15 +135,35 @@ export class Fan extends Queue {
         this.ball.setPosition(x + Math.round(a[1] + (b[1] - a[1]) * f), y + Math.round(a[2] + (b[2] - a[2]) * f));
     }
 
-    // The man in green on the stool: at his wings until the goal, then his fist up, twice.
-    beside() {
-        const p = this.world.people.byId.amb_champs_c;
-        if (!p?.on) return;
-        if (p.state !== 'acting') { p.state = 'acting'; p.owned = true; }
-        const A = p.meta.anims.cheer, u = this.t - this.marks.goal - C.manLate, n = A.length;
-        const i = u < 0 || u >= C.manS ? 0 : u < C.manS - 2 / C.manFps ? (Math.floor(u * C.manFps) < 3 ? Math.floor(u * C.manFps) + 1 : 4 + Math.floor(u * C.manFps) % 3) : n - 2;
-        p.sprite.anims.stop();
-        p.sprite.setFrame(A[i]);
+    // The bar's others, out of her way: the two guests on the match's clock, the bartender on his own (he takes no notice of the goals).
+    beside(dt) {
+        const t = this.t, goal = this.marks.goal, B = C.bar, P = this.world.people;
+        const set = (id, frames) => {
+            const p = P.byId[id];
+            if (!p?.on) return;
+            if (p.state !== 'acting') { p.state = 'acting'; p.owned = true; }
+            const [clip, i] = frames(p.meta.fps, p.meta.anims), A = p.meta.anims[clip];
+            p.sprite.anims.stop();
+            p.sprite.setFrame(A[Math.max(0, Math.min(A.length - 1, Math.floor(i)))]);
+        };
+        // (A wing from the basket while the match goes on; at the goal his fist.)
+        set('amb_champs_c', (fps, A) => {
+            const u = t - goal - B.fist;
+            return u >= 0 && u < B.fistS ? ['cheer', u / B.fistS * A.cheer.length] : ['eat', t < goal ? (t - B.eat) * fps.eat : 0];
+        });
+        // (A sip; at the goal her beer up, a little to and fro at its highest, and down.)
+        set('amb_champs_d', (fps, A) => {
+            const u = t - goal - B.beer, n = Math.floor(u * fps.raise), down = Math.floor(B.beerS * fps.raise) - (A.raise.length - B.held - 2);
+            if (u >= 0 && u < B.beerS) return ['raise', n < B.held ? n : n < down ? B.held + (n - B.held) % 2 : B.held + 2 + n - down];
+            const v = (t - B.sip) * fps.sip;
+            return ['sip', v < A.sip.length ? v : 0];
+        });
+        set('amb_barman_champs', (fps, A) => {
+            const rub = B.rubs * A.rub.length / fps.rub, look = A.look.length / fps.look, top = (A.look.length / 2 - 0.5) / fps.look;
+            this.mugT = ((this.mugT ?? 0) + dt) % (rub + look + B.light);
+            const v = this.mugT - rub;
+            return v < 0 ? ['rub', (this.mugT * fps.rub) % A.rub.length] : ['look', (v < top ? v : Math.max(top, v - B.light)) * fps.look];
+        });
     }
 
     // Dashed through while she is in the way: the foam finger after her.

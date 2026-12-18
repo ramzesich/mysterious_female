@@ -11394,12 +11394,13 @@ def scenario_region8__fan(b):
         b.eval(f"[...{S}.loose.all].forEach(t => {S}.loose.remove(t)); {S}.lastMishap = null; 1")
 
     # Her round, watched from the side.
-    man = lambda: b.eval(f"(p => p.meta.anims.cheer.indexOf(+p.sprite.frame.name))({S}.world.people.byId.amb_champs_c)")
+    at = lambda who, clip: b.eval(f"(p => p.meta.anims.{clip}.indexOf(+p.sprite.frame.name))({S}.world.people.byId.{who})")
+    man = lambda: at("amb_champs_c", "cheer")
     put(1)
     wait(0.5)
     a = st()
     wait(0.4)
-    ok &= check(a["stage"] == "watch" and not a["blocking"] and wash() == 0.2 and st()["ball"][:2] != a["ball"][:2] and man() == 0, "watching: no bar to her, washed 20%, the ball on its way, the man at his wings", (a, wash(), man()))
+    ok &= check(a["stage"] == "watch" and not a["blocking"] and wash() == 0.2 and st()["ball"][:2] != a["ball"][:2] and man() < 0 and at("amb_champs_c", "eat") > 0, "watching: no bar to her, washed 20%, the ball on its way, the man at his wings", (a, wash(), man()))
     # (From the tell's start: her colours ease back over it.)
     put(M["tell"] - 0.02)
     wait(0.42)
@@ -11408,7 +11409,14 @@ def scenario_region8__fan(b):
     ok &= check(st()["sign"] and st()["flash"] and st()["goals"] >= 1 and not st()["blocking"] and st()["y"] < D12 - 8 and wash() == 0, "the goal: the sign, the flash, she is in the air in her own colours", (st(), wash()))
     b.shot("region8-fan-goal")
     wait(0.6)
-    ok &= check(st()["blocking"] and st()["y"] == D12 + 1 and man() > 0, "landed: in her way, on the floor, the man's fist up", (st(), man()))
+    ok &= check(st()["blocking"] and st()["y"] == D12 + 1 and man() > 0 and at("amb_champs_d", "raise") > 0, "landed: in her way, on the floor, the man's fist and the woman's beer up", (st(), man()))
+    # The bartender, on a clock of his own: the mug rubbed, then held up to the light; behind the counter.
+    b.eval(f"{Q}.mugT = 0.5; 1")
+    wait(0.1)
+    rub = at("amb_barman_champs", "rub")
+    b.eval(f"{Q}.mugT = 5; 1")
+    wait(0.1)
+    ok &= check(rub > 0 and at("amb_barman_champs", "look") > 4 and b.eval(f"{Q}.counter.depth > {S}.world.people.byId.amb_barman_champs.sprite.depth"), "the bartender rubs his mug and holds it up, behind the counter", (rub, at("amb_barman_champs", "look")))
     wait_js(b, f"{Q}.stage === 'watch' && {Q}.t > 0.5", 5)
     ok &= check(not st()["blocking"] and wash() == 0.2, "back at the screen, out of the way", (st(), wash()))
     # Run by while she watches; run into; hopped; both ways.
@@ -11501,6 +11509,13 @@ def scenario_region8__fan(b):
         ok &= check(b.state()["x"] <= X - 24 and not scene(), "the cake gets by " + ('with "Excuse me!"' if cry else "while she watches"), (b.state()["x"], scene(), st()))
         again()
         b.eval(f"{S}.world.carryBox.drop?.(); 1")
+    # After the catch: the fan and the match gone, the bar's others at their own.
+    b.eval(f"{S}.save.flags.push('catch'); {S}.world.refresh(); 1")
+    wait(0.5)
+    a = at("amb_champs_d", "sip"), at("amb_barman_champs", "rub"), at("amb_barman_champs", "look")
+    wait(1.6)
+    c = at("amb_champs_d", "sip"), at("amb_barman_champs", "rub"), at("amb_barman_champs", "look")
+    ok &= check(not b.eval(f"{Q}.p.sprite.visible") and not st()["ball"][2] and a != c and c[0] >= 0, "after the catch the fan is gone, the others go on", (a, c, st()))
     return ok
 
 
@@ -11922,7 +11937,7 @@ def scenario_region8__champs(b):
     plate = js(b, f"{S}.worldLayer.list.filter(o => (o.text || o.signText || '').startsWith('Champs')).length")
     ok &= check(not left and plate == 0, "the old pieces and the plate by the door gone", (left, plate))
     fans = js(b, f"['amb_champs_d', 'amb_champs_c', 'haz_fan_12_1'].map(id => {{ const p = {S}.world.people.byId[id]; return [Math.round(p.sprite.x) - {x0}, p.sprite.flipX]; }})")
-    ok &= check(fans == [[336, False], [556, True], [614, False]], "a fan at each end of the counter, facing it, the third before the screen", fans)
+    ok &= check(fans == [[340, False], [551, True], [614, False]], "a fan at each end of the counter, facing it, the third before the screen", fans)
     b.shot("region8-champs")
     b.teleport(exact_x(101), D12)
     s = hold_until(b, "left", lambda s: s["x"] < exact_x(84.4), 14)

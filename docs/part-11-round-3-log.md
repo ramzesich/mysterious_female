@@ -4064,6 +4064,19 @@ the same slow rhythm;** at the rail washed 20% and passable, the cake too; in he
 - 5 of the day's generations and 14 cents ($19.68 left; 0 generations till 2026-12-24).
 - **Tests:** `region8.fan` new; with it `boot`, `region8.champs`, `region8.handheld` pass, the rest not run; `check_overlaps` its two old lines; `check_sound` measures the roar within bounds and still fails the Spinnaker's four `pianoSong`s, as before.
 
+### Champs' guests made again and its bartender: BUILT and APPROVED (2026-12-18)
+
+The user, after 56: "We need to regenerate the two persons sitting at the bar, they look small and bad. And we need to put a new bartender behind the bar", cleaning glasses. (The build had shrunk the two to 0.8: heads of 14 px
+beside her 17.) Asked one at a time: the **same two, done properly**; the bartender a **big bearded man** (bald, ginger beard, navy polo, cream apron); at a goal **the woman yes, the bartender no**.
+
+- **The user's corrections:** "The bar stools have to be in profile, not at an angle" (the generated seats, rings and bases were ovals: mended by rule, `champs_bar-raw/stools.py`); "move them 1px up"; the counter's own three stools stay
+  as they are ("No"); the man's basket of wings, asked about in a still, "with the animation it looks fine".
+- **As built:** `beside` in `src/world/fan.js`, `FAN.bar`: on the match's clock the man (93.48 m) eats a wing and punches the air at a goal, the woman (89.08 m) sips and raises her beer; the bartender (`amb_barman_champs`, 90.35 m), on a clock of
+  his own, rubs a mug twice and holds it up to the light. He stands 10 px up behind the counter so that his hands show; the counter is drawn again over him (the room is one picture). Washed 20% as the bar. After the catch the fan
+  and the match are gone and the three go on.
+- 32 cents ($19.36 left). Sources: `assets/source/people/champs_bar-raw/`.
+- **Tests:** `boot`, `region8.fan` (with the three in it), `region8.champs` pass, the rest not run; `check_overlaps` its two old lines.
+
 **Next:** L4, the lamp at the terrace's door (213.8 m), a mock-up first. Next free name **12AG**.
 
 ## Deck 10 (the Refinement session)

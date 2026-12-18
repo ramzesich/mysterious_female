@@ -743,11 +743,13 @@ PEOPLE = {
     # (The fan in stripes standing at the bar's forward stool gave way to a seated fan at the bar's forward end, facing it:
     # the user, 2026-11-21, when the bar grew.)
     # (1.7 m forward at the longer counter's forward end: 2026-12-17.)
-    "amb_champs_d": dict(at=(12, 89.0), who="champs_d", face=1, layer="back", dy=-2),
+    # (Made again at full size, their stools in profile, and the bartender behind the counter, 10 px up to show his hands: the user, 2026-12-18. src/world/fan.js sets their frames.)
+    "amb_champs_d": dict(at=(12, 4756 / 48 - 10), who="champs_woman", face=1, layer="back", dy=-1),
+    "amb_barman_champs": dict(at=(12, 4817 / 48 - 10), who="champs_tender", face=1, layer="behind", dy=10),
     # (The two fans 15 px forward and 2 px down, the seated one at the bar's aft end facing it, off the high table that
     # gave way to the sofa: the user, 2026-11-21.)
     # (The fan before the screen is `haz_fan_12` in `QUEUES` since 2026-12-18: src/world/fan.js, which sets the man in green's cheer by the goals too.)
-    "amb_champs_c": dict(at=(12, 93.5833), who="champs_c", face=-1, idle="cheer", layer="back", dy=-2),
+    "amb_champs_c": dict(at=(12, 4967 / 48 - 10), who="champs_man", face=-1, layer="back", dy=-1),
     # (Made again from scratch, the user, 2026-12-14: what is seen of her is src/world/oldlady.js's own sheet, this her place, her wish,
     # over her head at the lounger's head end, and what is asked of her.)
     "npc_oldlady": dict(at=(12, 128.5), who="oldlady", face=1, idle="read", until="flag:horn", dy=-6, bubble_dx=-26,
@@ -1808,7 +1810,7 @@ QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queu
           # other, but so that we could still jump over each one. The guy in the center stays where he is"), between the glass wall's posts; src/world/taichi.js.
           "haz_taichi_12": (12, 116.5, 121.5, 0, ["taichi_teacher", "taichi_man", "taichi_woman"], {"stand": True, "gaps": [0, 120, 240], "bounce": True, "face": -1, "dy": -1, "taichi": True, "until": "flag:catch"}),
           # Champs' fan with the foam finger (56; the user, 2026-12-18: 12AF), before the bar's screen: at each goal she leaps round into her way; src/world/fan.js.
-          "haz_fan_12": (12, 94.7917, 94.7917, 0, ["champs_fan"], {"stand": True, "bounce": True, "dy": -1, "fan": True, "until": "flag:catch"}),
+          "haz_fan_12": (12, 94.7917, 94.7917, 0, ["champs_fan"], {"stand": True, "bounce": True, "dy": -1, "fan": True, "roomX": (82 + 10) * 48, "until": "flag:catch"}),
           "haz_twist_6": (6, 116.4, 116.6, 0, ["twist"], {"stand": True, "bounce": True, "dy": -1, "twist": True}),
           # Deck 11's man with the elastic band across the aerobics studio, tied to its wall bars (the user, 2026-12-17: 11EF, A); src/world/band.js.
           "haz_band_11": (11, 3846 / 48 - 10, 3846 / 48 - 10, 0, ["bandman"], {"browse": [[0, 0, 1, 0]], "band": True, "until": "flag:catch"}),
