@@ -4166,6 +4166,19 @@ spill something on us. I'm thinking about the champagne barman, so maybe we coul
 - **Mine, mended:** the generated ground on magenta (see the source's README); a press on his own clock while she stood on the terrace, so that she came in on him wiping up.
 - **Tests:** `region8.blender` (new), `boot`, `sound`, `lang`, `throw`, `region8` with its cases, `region8.violin`, `region8.terrace` (the blender held still there) pass; `check_sound` its four old songs. 72 cents; about $17.65 left. Next label **12AV**.
 
+### Cagney's made again: BUILT and APPROVED (2026-12-18)
+
+The user, shown it before the lobster: "Cagney's needs serious rework. It makes zero sense now. The confectioner/pastry cook just stands with his cake in the middle of nothing, then there is a ladder and some worker. It all looks absolutely broken."
+**12AV** (one restaurant round its open kitchen; 12AW a wall across), "but don't use our book/letter font for the sign"; the cake: "A steakhouse serving a cake. That was a weird choice of the Design session. But honestly, I don't see where we could put
+the cake here": on the counter (**1**; 2, Le Bistro). The wash: 20% "too strong", of 8% and 12% **12AZ, 8%**. "Move the engineer 1px down". In play: "Approved".
+
+- **As built:** `tools/build_cagneys.py`, `assets/source/cagneys/` (its README), `roompicture` `cagneys` with a `front` (the counter over the chef). The booth at the window (172.73 m); the chef 169.58 m behind the counter, the cake on it at 168.71 m; the side table and
+  the carving trolley gone; the engineer, the ladder, the checkpoint's door where they were. Places `(12, 164, 174)` 8% in `tools/wash_levels.py`, `-w8` twins for the booth, its table and plate.
+- **"The stairs block is broken: When I'm holding up, the sound goes trrrrrrrrr, and the engineer's bubble goes up and up":** older than the room. `ladderShut` answered every frame the key was held, and each answer began another hop of his cloud from where the last
+  had it (136 px up in 3 s). Answered once a press now; `nudge` one hop at a time, for everyone's cloud.
+- The ladder's sign in the ship's own lettering (`chain` in `src/signs.js`), its chain brighter: offered, taken with "Approved".
+- **Tests:** `region8.cagneys` (new), `boot`, `highlight`, `region8`, `region9` and their cases pass; `check_overlaps` its two old lines. Next label **12BB**.
+
 ### 10F, the bedmaker's sheet: BUILT and APPROVED (2026-12-12)
 
 **The first item** (rows 25 and 64, the bedmaker's darting vacuum and a rack of linen) was looked at again: the user,

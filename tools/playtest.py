@@ -11503,6 +11503,41 @@ def scenario_region8__terrace(b):
     return ok & check(not b.eval(f"!!{S}.lastMishap"), "standing there twelve seconds, nothing reaches her", b.eval(f"{S}.lastMishap"))
 
 
+def scenario_region8__cagneys(b):
+    """Cagney's made again round its open kitchen (the user, 2026-12-18: 12AV, 12AZ; tools/build_cagneys.py): its picture in place, its counter over the chef, the cake on
+    it and taken from it; the technical ladder's chain: the up key held three seconds is one answer, and the engineer's cloud comes back down (it hopped away upward)."""
+    S = "window.__ship"
+    b.open("?reset&play&at=cagneys", start=None)
+    wait(1)
+    q = b.eval(f"""(() => {{ const L = {S}.worldLayer.list, room = L.filter(o => o.texture?.key === 'cagneys-room'), w = {S}.world, chef = w.people.byId.npc_pastrychef.sprite;
+        return {{ at: room.map(o => [o.x, o.y]), over: room.some(o => o.depth > chef.depth) && room.some(o => o.depth < chef.depth), cake: w.things.find(t => t.id === 'src_cake').items.map(i => i.y) }}; }})()""")
+    ok = check(q["at"] == [[exact_x(164), D12 - 128]] * 2 and q["over"], "the room's picture in its place, the counter over the chef", q)
+    ok &= check(all(D12 - 52 < y < D12 - 40 for y in q["cake"]), "the cake on the counter", q)
+    cloud = f"{S}.world.people.byId.npc_engineer.bubbleItems[0].y"
+    b.teleport(b.eval(f"{S}.world.gates.find(g => g.needs === 'engineer').x"), D12)
+    wait(0.5)
+    b.key("up", True)
+    ys = []
+    for _ in range(30):
+        wait(0.1)
+        ys.append(b.eval(cloud))
+    rest = b.eval(cloud)
+    b.key("up", False)
+    last = b.eval(f"{S}.lastBlocked")
+    ok &= check(min(ys) > -8 and abs(rest) < 0.5 and "TECHNICAL" in last["text"], "the up key held at the chained ladder: one answer, the engineer's cloud back in its place", (min(ys), rest, last))
+    wait(0.5)
+    b.tap("up")
+    wait(0.1)
+    ok &= check(b.eval(f"{S}.lastBlocked.at") > last["at"], "pressed again, it answers again")
+    b.shot("region8-cagneys")
+    b.teleport(exact_x(164) + 226, D12)
+    wait(0.3)
+    b.tap("e")
+    ok &= check(wait_js(b, f"{S}.world.carry?.kind === 'cake'", 3), "the cake taken from the counter")
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    return ok
+
+
 def scenario_region8__blender(b):
     """Los Lobos' bartender and his blender with no lid (the user, 2026-12-18: 12AT; src/world/blender.js): out on the terrace he flips his bottle; as she comes in
     he presses the button, and the drink comes down on her past the pinata: the green gag, no word over her, her checkpoint; from Le Bistro the same; standing by

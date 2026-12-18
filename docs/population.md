@@ -1043,7 +1043,7 @@ players `amb_shuffle_a` (156.05) and `amb_shuffle_b` (160.35, with a cue) pushin
 `src/world/shuffle.js`): it trips her running or standing (25a at her front, 1 at her back); the cue rack at 161.0, the golf bag at 163.65; `sec_court` (E at the ball lying by the court: she picks it up and shoots, her own clip
 `court-shot`; it goes in through the ring and rolls back to her toes; the hoop's player keeps her ball meanwhile).
 
-**Cagney's 164-174.** 165 `cp_technical`: the "TECHNICAL, CREW ONLY" door at the restaurants'
+**Cagney's 164-174.** (Made again 2026-12-18 round its open kitchen, `tools/build_cagneys.py`: the chef behind its counter at 169.58, `src_cake` on it at 168.71, the couple's booth at the window, 172.73; the side table and the trolley gone.) 165 `cp_technical`: the "TECHNICAL, CREW ONLY" door at the restaurants'
 forward end, the ladder behind it up to the roof (the plan's "by Teppanyaki" moved here: the funnel's
 base is solid and the stairway climbs its forward face, so the ladder must come up forward of it);
 `npc_engineer` stands at it (below); 166 `tan_12_cagneys`; 173 `src_cake`: Cagney's pass behind a crew

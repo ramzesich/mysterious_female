@@ -2304,7 +2304,7 @@ Refinement session looked over every deck from end to end, the bow, the funnel a
 
 **Pictures of each as it stood that day**, with finished places for comparison: `docs/overhaul-round-3/sheet-1.png`, `sheet-2.png` (numbered by the look's own list, not by this order).
 
-**Seen in the same look, offered and not chosen** (not to be begun without the user): the Stardust Lounge's seats and its balcony, Cagney's, the Sushi Bar, Teppanyaki, the Library,
+**Seen in the same look, offered and not chosen** (not to be begun without the user): the Stardust Lounge's seats and its balcony, ~~Cagney's~~ (made again 2026-12-18, the user's word), the Sushi Bar, Teppanyaki, the Library,
 Magnum's, the casino, the Windjammer, La Cucina, the gift shops and photo studio, the Photo Gallery, the pool deck, the Chapel's lobby, Splash Academy, the massage room and the salon.
 
 **What holds for every place, from the rounds before:** one place at a time, its look approved on a rough of the place as the game shows it, then in the game; the layout and what is

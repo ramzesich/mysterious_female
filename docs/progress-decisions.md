@@ -10410,3 +10410,10 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 
 - Main's seven commits (the auction's boxes, the paintings, the wedding's stairs, Guest Services' letters) into `fill-ship`: only this log and the built `maps/world.json` conflicted; the maps built again from the merged sources, every change of either side found in them.
 - **Tests:** 150 scenarios (`boot lang stairs checkpoints loads region1` to `region9 finale highlight throw golden mishaps keeps sound` and their cases) pass; the rest not run.
+
+## 2026-12-18: Cagney's made again; a held key at the technical ladder (the Implementation session, on the user's word)
+
+- **What:** one restaurant round its open kitchen, the pastry chef and the wedding cake at its counter, the technical ladder in the kitchen's service shaft (12AV, 8%). The log's section.
+- **Other than planned:** not in the plan (§7k had it "offered and not chosen"); the user's word on seeing it. The cake starts 1 m further aft than before.
+- **A fault mended:** ↑ held at the chained ladder answered every frame; once a press now, and no cloud hops away upward.
+- **Tests:** `region8.cagneys` (new), `boot`, `highlight`, `region8`, `region9` pass, the rest not run.

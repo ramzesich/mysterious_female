@@ -26,9 +26,8 @@ PLACES = [
     (5, 202, 255, 12),      # the Seven Seas, as its room's picture and its diners (the user, 2026-12-15: "all the props in the Seven Seas")
     (5, 150, 168, 0),       # La Cucina in its own colours (the user, 2026-11-26)
     (12, 44, 57.5, 12),     # the Spinnaker Lounge, as its room's picture (the user, 2026-12-15, of its own colours, 12% and 20%)
-    # Cagney's in its own colours (the user, 2026-11-26: "Make all background props in Cagney's their original color
-    # tone"), aft of the door at its forward end (164.8 to 165.2 m), which keeps the wash of the props forward of it.
-    (12, 165.3, 174, 0),
+    # Cagney's at 8%, as its room's picture, its door too (the user, 2026-12-18, of its own colours, 8%, 12% and 20%; in its own since 2026-11-26).
+    (12, 164, 174, 8),
 ]
 # The balconies outside decks 8 to 10 (the outside route).
 BALCONIES = 20

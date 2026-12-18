@@ -38,6 +38,7 @@ export const SIGN_LOOKS = {
     card: { face: '#fdcbb0', ink: '#45293f', rim: '#cd683d' },                      // a card on a door
     brass: { face: '#d9a43b', ink: '#45293f', rim: '#a8732a', light: '#f3cd74' },   // a venue's plate beside its door (the Chapel's: the user, 2026-12-17)
     buffet: { face: '#1f4a3c', ink: '#ffffff', rim: '#9babb2', light: '#3d7a62' },  // a stall's, hung from the Garden Café's ceiling
+    chain: { face: '#ae2334', ink: '#ffffff', rim: '#6e2727' },                     // the technical ladder's, on its chain (the user, 2026-12-18)
     lit: { face: '#2e222f', ink: '#ffffff', rim: '#625565' },                       // a lit box over a desk (Guest Services)
 };
 

@@ -776,13 +776,14 @@ PEOPLE = {
     "amb_shuffle_a": dict(at=(12, 156.05), who="shuffle_a", face=1, layer="back"),
     # (54, 2026-12-17: they play, src/world/shuffle.js; she with a cue of her own, 1.1 m further aft, the lane as much longer.)
     "amb_shuffle_b": dict(at=(12, 160.35), who="shuffle_b", face=-1, layer="back"),
-    "npc_engineer": dict(at=(12, 166.2), who="engineer", face=1, idle="idle", until="flag:engineer",
+    # (Both of him 1 px down, as everyone in her way: the user, 2026-12-18.)
+    "npc_engineer": dict(at=(12, 166.2), who="engineer", face=1, dy=-1, idle="idle", until="flag:engineer",
                          bubble=("coffee", None, "flag:engineer", 4)),
     # (He stays at his door once he has had his coffee: the user, 2026-11-27, the horn's scene remade, "Remove the
     # engineer from there". He stood by the cord with a cloud of a horn, and read on the top after it.)
-    "npc_engineer_break": dict(at=(12, 166.2), who="engineer", face=1, idle="idle", after="flag:engineer"),
-    "amb_cagneys_her": dict(at=(12, 169.4), who="cagneys_pearl", face=1, layer="back"),
-    "amb_cagneys_him": dict(at=(12, 170.6), who="cagneys_tweed", face=-1, layer="back"),
+    "npc_engineer_break": dict(at=(12, 166.2), who="engineer", face=1, dy=-1, idle="idle", after="flag:engineer"),
+    "amb_cagneys_her": dict(at=(12, 164 + 390 / 48), who="cagneys_pearl", face=1, layer="back"),
+    "amb_cagneys_him": dict(at=(12, 164 + 448 / 48), who="cagneys_tweed", face=-1, layer="back"),
     # (His cloud shows a tangerine once she is near, until he has one: the tin of sardines is his for it, 7.)
     "amb_sushi_chef": dict(at=(12, 178.0), who="sushi_chef", face=-1, idle="slice", layer="behind",
                            bubble=("tangerine", None, "flag:sushi", 3)),
@@ -830,7 +831,8 @@ PEOPLE = {
     "amb_cer_groom": dict(at=("chapel", 191), who="wed_groom", face=1, after="flag:wedding"),
     "amb_cer_bride": dict(at=("chapel", 213), who="wed_bride", face=-1, idle="idle", after="flag:wedding"),
     "amb_cer_d": dict(at=("chapel", 118), who="wed_guest_d", face=1, after="flag:wedding", until="flag:catch&!flag:home"),
-    "npc_pastrychef": dict(at=(12, 168.5), who="pastrychef", face=-1, idle="idle"),
+    # (Behind Cagney's counter, 10 px up as Champs' bartender, the cake on it before him: the user, 2026-12-18.)
+    "npc_pastrychef": dict(at=(12, 164 + 268 / 48), who="pastrychef", face=-1, idle="idle", layer="behind", dy=10),
     # (Behind his counter, a picture of the room's: src/world/spinnaker.js.)
     "amb_barman_sp": dict(at=(12, 55.7), who="barman_sp", face=-1, idle="shine", layer="back"),
     # The Spinnaker's two guests on the seats in its picture (redrawn to her proportions, 2026-12-15, with loops of their own: she turns
@@ -977,11 +979,10 @@ PROPS = {
     # once the party is in the Chapel. The foot at 79.0 m.)
     **{f"prop_wedding_stand_{k}": (11, 79.0 + (4 - 11 * k) / 48, "flower-pedestal", 9 * k, dict(until="lifted:wedding", flight=True)) for k in (2, 5)},
     "prop_wedding_rail": (11, 79.0 - 66 / 48, "@wedding-rail", 43, dict(until="lifted:wedding", flight="rail")),
-    # Region 9. The cake's table in Cagney's; the guests in two of the Spinnaker's armchairs (each
+    # Region 9. The guests in two of the Spinnaker's armchairs (each
     # drawn in an armchair of its own, in a built one's place); a bench on its balcony; in the spa a
     # guest on the second massage table and a client in the second salon chair; three toddlers at
     # Splash Academy's play kitchen.
-    "prop_cake_table": (12, 167.75, "side-table", 0, {}),
     # (The Spinnaker's two guests are people of their own since 2026-12-15: `amb_lounge_her`, `amb_lounge_him` in PEOPLE.)
     "prop_bench_12": (12, 37.0, "gallery-bench", 0, dict(back=True)),
     # (Splash Academy's three toddlers at the play kitchen taken out, 2026-11-27, the user: its kids to be made again
@@ -1125,8 +1126,8 @@ SOURCES = {
     # Region 9: the wedding cake on its table by the pastry chef, until the wedding has it.
     # (On the round side table: its 21 px less 2, as everything on it, the user, 2026-11-22. There from the start and hers
     # at any time, the planner met or not: the user, 2026-12-17; only once she had been met before, since 2026-12-02. One cake: off its table while
-    # she carries it, a fresh one if it goes over: the user, 2026-12-17.)
-    "src_cake": (12, 167.75, "cake", None, [("tray-cake", 19), ("thing:wedding-cake", 24)], None, "flag:wedding", {"lift": True}),
+    # she carries it, a fresh one if it goes over: the user, 2026-12-17. On Cagney's counter, 45 px up, since the room was made again: 2026-12-18, "1".)
+    "src_cake": (12, 164 + 226 / 48, "cake", None, [("tray-cake", 45), ("thing:wedding-cake", 50)], None, "flag:wedding", {"lift": True}),
     # The deliveries (plan-the-rest §5 3.2; `DELIVERIES`): each at its hallway's end by a lobby door, there from the start
     # until it is delivered (shown only once she had been through a lobby door, it "magically appears behind me": the
     # user, 2026-11-23). 1, the vase of flowers on its low table (the user's

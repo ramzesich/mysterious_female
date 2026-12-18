@@ -1390,7 +1390,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
 - **The way in:** **the wedding.** The party fills deck 12's forward lobby and the chapel lobby; the
   **wedding planner** (crew, a clipboard) stands at the rope on Champs' side of the lobby's door, the bride and
   groom with the guests behind its glass; her bubble shows a cake; nobody passes her (no bounce). The three-tier cake stands on its
-  silver tray on Cagney's side table (deck 12, 167.75 m) from the start, hers at any time (the user, 2026-12-17). **She balances it**:
+  silver tray on Cagney's kitchen counter (deck 12, 168.7 m; on a side table until 2026-12-18) from the start, hers at any time (the user, 2026-12-17). **She balances it**:
   walking leans it back little by little, a step the way it leans rights it, standing rights it slowly; starts, stops, landings and the sun
   deck's gusts add to it; too far, and it goes over, its tiers apart off the tray (the pastry chef sighs; there is another). The way: the
   shuffleboard's disc, the sports court's balls, the sun deck (the old lady is gone), Champs, the lobby. The planner takes it, the couple
