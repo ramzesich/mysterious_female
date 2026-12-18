@@ -336,10 +336,6 @@ PIECES["patio-chair-arm"] = ("patio-chair-arm", 0, None, {})   # (drawn in front
 # The parasol over the Great Outdoors' reader, its pole 28 px longer (the user, 2026-12-15, 11CV; `parasol-tall/README.md`).
 PIECES["parasol-tall"] = ("parasol-tall", 0, None, {})
 OWN.add("parasol-tall")
-# Le Bistro's table in its cloth and its chair, each on its own (the user, 2026-12-18, 12AK; cut by tools/build_restaurants.py).
-for _n in ("bistro-table-cloth", "bistro-chair-teal"):
-    PIECES[_n] = (_n, 0, None, {})
-    OWN.add(_n)
 # The candle on her table (the user, 2026-12-15, 11DA; `table-candle/README.md`).
 PIECES["table-candle"] = ("table-candle", 0, None, {})
 OWN.add("table-candle")

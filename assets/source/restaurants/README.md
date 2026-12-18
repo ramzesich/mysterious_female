@@ -15,4 +15,4 @@ PixelLab, all `edit_image_pro_flash`, 16 cents in all:
 | `lobos-s11.png` | The room | 0a659f11-8f0b-4a97-92a0-99aa0812cc2f |
 | `lobos-s3.png` | Its skull, its lamp before the window, its plain panel | 79832f47-ead2-4f41-9755-55f521ee4e84 |
 
-The laid table and its chair are cut out of the finished room for the window's place: `assets/source/ship/bistro-table-cloth/`, `bistro-chair-teal/`.
+The laid table and its chair, cut out of the finished room (`place()` in the builder), are what the window's couple was made on: `assets/source/people/anniversary-raw/`.

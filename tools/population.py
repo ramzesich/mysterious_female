@@ -783,7 +783,10 @@ PEOPLE = {
     "amb_teppan_2": dict(at=(12, 185.92 + 0.17), who="teppan_2", face=-1, layer="back"),
     "amb_teppan_3": dict(at=(12, 189.88 - 0.17), who="teppan_3", face=1, layer="back"),
     "amb_teppan_4": dict(at=(12, 190.92 + 0.17), who="teppan_4", face=-1, layer="back"),
-    # (Le Bistro's couple and Los Lobos' waiter in the sombrero went with the old rooms, 2026-12-18; whoever comes is the user's next.)
+    # (Le Bistro's couple on their anniversary at the window, with their table and chairs (the user, 2026-12-18): hand in hand, every
+    # five seconds he kisses hers. Only eyes for each other: neither her cry nor a tangerine reaches them, `hear`. The old pair and
+    # Los Lobos' waiter in the sombrero went with the old rooms.)
+    "amb_bistro_pair": dict(at=(12, 206.3), who="anniversary", face=1, layer="back", idle="hold", cycle=[("hold", 1), ("kiss", 1)], hear="own"),
     "amb_sportsbar_a": dict(at=(11, 205.9), who="fan_a", face=1, idle="cheer", after="region:8", layer="back"),
     # (The one in the middle with her back to us, under the big screen: the user, 2026-12-15.)
     "amb_sportsbar_b": dict(at=(11, 206.75), who="fan_b", face=1, idle="watch", after="region:8", layer="back"),

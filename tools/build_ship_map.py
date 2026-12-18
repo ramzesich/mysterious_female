@@ -2321,12 +2321,8 @@ def build_objects():
     at12(191.9 + 5.5 / 48, "iron-teapot", height("side-table-bg") - ON_SIDE_TABLE)
     at12(193.0, "bamboo-box")          # (its container straight on, as the spa's: the user, 2026-12-15)
     # Le Bistro and Los Lobos, redecorated after the real ones (the user, 2026-12-18, 12AK): each one's back is one picture over the
-    # live sea, its name in it (tools/build_restaurants.py, src/world/roompicture.js). Le Bistro's table at the window stands by
-    # itself, so that whoever sits there has the chairs behind and the cloth before them. (The pinata hangs in the way, the game's
-    # own: tools/population.py `BREAKABLES`.)
-    put(12, 0, "bistro-chair-teal-bg", x=exact_x(202) + 179)
-    put(12, 0, "bistro-chair-teal-bg", x=exact_x(202) + 233, flip=True)
-    put(12, 0, "bistro-table-cloth-bg", x=exact_x(202) + 206)
+    # live sea, its name in it (tools/build_restaurants.py, src/world/roompicture.js). The table at Le Bistro's window is in its
+    # couple's picture (`amb_bistro_pair`). (The pinata hangs in the way, the game's own: tools/population.py `BREAKABLES`.)
     # The aft terrace over the Great Outdoors: deck chairs by the glass windscreen.
     at12(215.6, "deck-chair")
     at12(217.4, "deck-chair")

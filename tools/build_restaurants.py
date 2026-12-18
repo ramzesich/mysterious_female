@@ -110,7 +110,8 @@ def rooms(wash=WASH):
 
 
 def place(wash=WASH):
-    """The couple's chairs and their table, cut from the laid one: the chair (its back forward) and the table, each on its own."""
+    """The couple's chairs and their table, cut from the laid one: the chair (its back forward) and the table, each on its own (what the couple's
+    picture was made on: `assets/source/people/anniversary-raw/rough.py`)."""
     g = np.array(bistro())[88:, CUT + 66:CUT + 132].astype(int)     # (its left edge: 66 of the generated picture)
     r_, g_, b_ = g[..., 0], g[..., 1], g[..., 2]
     dark, teal = g.max(2) < 62, (b_ > r_ + 24) & (g_ > r_ + 18)
@@ -145,8 +146,3 @@ if __name__ == "__main__":
         im.save(OUT / name / "room.png")
         (OUT / name / f"{name}.json").write_text(json.dumps({"width": W, "height": H, "wash": WASH, "panes": panes}, separators=(",", ":")) + "\n", encoding="utf8")
         print(name, im.size, "pane", panes)
-    for name, im in zip(("bistro-chair-teal", "bistro-table-cloth"), place(0)):           # (the map's pieces: tools/build_ship_art.py)
-        d = SRC.parent / "ship" / name
-        d.mkdir(parents=True, exist_ok=True)
-        im.crop(im.getbbox()).save(d / "frame_0.png")
-        print(name, im.getbbox())

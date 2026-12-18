@@ -11376,7 +11376,8 @@ def scenario_region8__bird(b):
 def scenario_region8__terrace(b):
     """Deck 12's lamp on the terrace's wall (L4) and the two restaurants made again (12AK; the user, 2026-12-18): off the climb, up to
     the terrace's door, it is lit, in profile on the wall's outer face; on through Los Lobos, under the pinata, and Le Bistro, each
-    with its picture and its window on the sea; a flare puts her back at the lamp, on deck 12, and nothing reaches her there."""
+    with its picture and its window on the sea, the anniversary couple at Le Bistro's window hand in hand, then his kiss, whatever she
+    cries or throws; a flare puts her back at the lamp, on deck 12, and nothing reaches her there."""
     S = "window.__ship"
     mine = lambda: b.eval(f"{S}.save.lastCheckpoint")
     b.open("?reset&play&at=terrace&cards=all", start=None)
@@ -11402,6 +11403,18 @@ def scenario_region8__terrace(b):
         wait(0.3)
     hold_until(b, "left", lambda st: st["x"] < exact_x(201), 6)
     ok &= check(b.state()["x"] < exact_x(201), "under the pinata and through both rooms by key", b.state())
+    pair = lambda: b.eval(f"(p => [p.sprite.x, p.sprite.flipX, p.sprite.anims.currentAnim.key.split('-').pop()])({S}.world.people.list.find(p => p.id === 'amb_bistro_pair'))")
+    b.teleport(exact_x(204.3), D12)
+    ok &= check(wait_js(b, f"{S}.world.people.list.find(p => p.id === 'amb_bistro_pair').sprite.anims.currentAnim.key.endsWith('kiss')", 8), "the couple at the window: he kisses her hand", pair())
+    ok &= check(wait_js(b, f"{S}.world.people.list.find(p => p.id === 'amb_bistro_pair').sprite.anims.currentAnim.key.endsWith('hold')", 4), "and they are hand in hand again", pair())
+    b.eval(f"{S}.save.tangerines = 2; {S}.refreshHud(); 1")
+    b.hold("right", 0.1)
+    b.tap("f")
+    wait(0.8)
+    past = b.eval(f"{S}.loose.all.map(t => Math.round(t.img.x))")
+    b.tap("d")                              # (through it, hers again)
+    wait(0.5)
+    ok &= check(pair() == [10382, False, "hold"] and len(past) == 1 and past[0] > 10350, "a tangerine and her cry: nothing to them, the tangerine on past them", (pair(), past))
     b.eval(f"{S}.lastMishap = null")
     for _ in range(6):
         b.teleport(exact_x(194), D12)

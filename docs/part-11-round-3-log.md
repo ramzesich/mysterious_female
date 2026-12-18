@@ -4093,7 +4093,17 @@ to the left, they both have to be redesigned. They look bad now. So let's do all
 - 16 cents ($19.20 left; 0 generations till 2026-12-24): four redraws, two used (each a little of the other try).
 - **Tests:** `region8.terrace` new; with it 17 scenarios (`boot region8 throw checkpoints` and their cases) pass, the rest not run; `check_overlaps` its two old lines.
 
-**Next:** the two rooms' people, one question at a time: Le Bistro's couple (and the violinist, 53), then who serves in Los Lobos; then 68, the lobster. Next free name **12AL**.
+### Le Bistro's couple: BUILT and APPROVED (2026-12-18)
+
+Asked one at a time: **"2"**, an elderly couple on their anniversary (of the old pair done properly, them, a first date); **"1"**, old-school elegance (a silver bun, burgundy velvet, pearls; bald, a white moustache, a black suit, a red bow tie and a rose:
+nobody aboard looks so, the ten older people laid side by side first); hands held, then his kiss on hers; her dash, **nothing at all**; a tangerine, **it rolls by**.
+
+- **As built:** `amb_bistro_pair` (206.3 m), one picture of the two with their table and chairs (`assets/source/people/anniversary-raw/`), full-size grown-ups, washed 20% as the room: five seconds hand in hand, the kiss, round and round; `hear: "own"`.
+- **The user's correction:** "Remove her laugh after the kiss, it looks terrible. Leave the rest as shown": gone.
+- The window's table and chairs are theirs now, no pieces of the map. 9 cents ($19.11 left).
+- **Tests:** `boot`, `region8.terrace` (with them in it) pass, the rest not run; `check_overlaps` its two old lines.
+
+**Next:** 53, the violinist who plays for them, then who serves in Los Lobos; then 68, the lobster. Next free name **12AL**.
 
 ## Deck 10 (the Refinement session)
 

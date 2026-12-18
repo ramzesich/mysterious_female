@@ -557,4 +557,7 @@ CAST = {
     # The Spinnaker's two guests (spin_lady-raw/, the user, 2026-12-15), their frames set by src/world/spinnaker.js.
     "spin_lady": ("", {"page": 10, "look": 9}, {"own_colours": True}),
     "spin_man": ("", {"sip": 9}, {"own_colours": True}),
+    # Le Bistro's couple on their anniversary (the user, 2026-12-18), one picture of the two with their table and chairs
+    # (anniversary-raw/clips.py): `hold` five seconds hand in hand, `kiss` he kisses her hand.
+    "anniversary": ("", {"hold": 0.2, "kiss": 7.5}, {"own_colours": True}),
 }
