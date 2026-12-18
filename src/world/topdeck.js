@@ -274,12 +274,14 @@ export class Flare {
         this.g = s.add.graphics().setDepth(D.player + 0.04);
         // (Its glow on the wall behind, by the flame's own size: `tall`.)
         const tall = def.tall ?? 1;
-        // (A pan's, on a restaurant's dark wall, is round: the grills' rectangle showed there as a lit box.)
-        this.glow = (def.tall ? s.add.ellipse(def.x, def.y - 58 * tall - (def.up ?? 31) + 31, def.half * 2 + 70 * tall, 110 * tall, 0xf9c22b, 0)
-            : s.add.rectangle(def.x, def.y - 64, def.half * 2 + 90, 128, 0xf9c22b, 0)).setDepth(D.decor + 0.3);
+        // (A pan's, on a restaurant's dark wall, is round: the grills' rectangle showed there as a lit box. A grill's, on Teppanyaki's dark wall since 2026-12-18,
+        // in rings one in another, so that it has no edge.)
+        const rings = def.tall ? 1 : 7;
+        this.glows = Array.from({ length: rings }, (_, i) => s.add.ellipse(def.x, def.y - 58 * tall - (def.up ?? 31) + 31, (def.half * 2 + 70 * tall) * (1 - i * 0.1), 110 * tall * (1 - i * 0.1), 0xf9c22b, 0).setDepth(D.decor + 0.3));
+        this.glow = { setFillStyle: (c, a) => this.glows.forEach(o => o.setFillStyle(rings > 1 ? 0xf79617 : c, rings > 1 ? a * 0.28 : a)) };
         // (The smoke that wraps her, 19: over her and over the flame.)
         this.sg = s.add.graphics().setDepth(D.player + 0.05);
-        world.add([this.g, this.glow, this.sg]);
+        world.add([this.g, ...this.glows, this.sg]);
         this.hitAt = 0;
         // (When the next flourish starts, ms of the scene's clock: the clock's own first, as the
         // grills took turns before, `offset` s apart; and when the lull after the last one ends.)
@@ -296,7 +298,7 @@ export class Flare {
         this.next = Math.max(this.next, now) + FLARE.lateMs;
         this.coolUntil = Math.max(this.coolUntil, now + FLARE.lateMs);
         const chef = this.world.people.byId[d.chef];
-        if (chef?.on) this.world.pop(chef.x, chef.y - PLAYER.height - 6, 'alert', 1000);
+        if (chef?.on) this.world.pop(chef.x, chef.y - (chef.dy ?? 0) - PLAYER.height - 6, 'alert', 1000);
     }
 
     // 19, the ship scene's `thingGag` (`gags` sheet, tools/build_gags.py): a puff of black smoke
@@ -368,6 +370,20 @@ export class Flare {
         }
     }
 
+    onPlate(g, time, env, top) {
+        const d = this.def;
+        for (const [colour, alpha, sx, high] of [[0xe83b3b, 1, 1, 54], [0xf79617, 0.9, 0.82, 43], [0xf9c22b, 0.95, 0.62, 31], [0xfbff86, 1, 0.38, 19]]) {
+            g.fillStyle(colour, alpha);
+            for (let i = 0; i < 9; i++) {
+                const f = (i - 4) / 4, lick = Math.sin(time / 55 + i * 1.9), r = d.plate * sx * 0.24;
+                const x = d.x + f * (d.plate * sx - r), h = Math.max(3, high * (1 - Math.abs(f) ** 1.7 * 0.62 + lick * 0.08) * env);
+                // A tongue: a round foot cut level on the plate, its sides drawn in to a point.
+                const b = top + 1, m = Math.min(r, h * 0.45);
+                g.fillPoints([[-r * 0.8, 0], [-r, -m * 0.55], [-r * 0.82, -m * 1.1], [-r * 0.66, -h * 0.76], [lick * 1.5, -h], [r * 0.66, -h * 0.76], [r * 0.82, -m * 1.1], [r, -m * 0.55], [r * 0.8, 0]].map(([u, v]) => ({ x: x + u, y: b + v })), true);
+            }
+        }
+    }
+
     // 'calm', 'tell' (how far into it, 0-1) or 'on' (0-1).
     phase(time) {
         const d = this.def, t = (time - this.next) / 1000;
@@ -425,8 +441,12 @@ export class Flare {
         // The flame: up fast, hanging, and gone.
         const env = k < 0.18 ? k / 0.18 : k > 0.75 ? Math.max(0, (1 - k) / 0.25) : 1;
         this.glow.setFillStyle(0xf9c22b, 0.22 * env);
+        // (`plate`: half the hot plate, px. A grill's flame stands on it, every tongue's foot on the plate and none past its ends: the user, 2026-12-18, "The flame is misplaced";
+        // it hung by its middle and reached half way down the counter.)
+        if (d.plate) this.onPlate(g, time, env, top);
         const w = d.half * env, cy = top - 23 * tall;
         const blob = (colour, alpha, sx, sy, dy) => {
+            if (d.plate) return;
             g.fillStyle(colour, alpha);
             for (let i = 0; i < 9; i++) {
                 const f = (i - 4) / 4, lick = Math.sin(time / 55 + i * 1.9) * 7;
@@ -437,7 +457,11 @@ export class Flare {
         blob(0xf79617, 0.9, 0.8, 0.82, 5);
         blob(0xf9c22b, 0.95, 0.6, 0.62, 10);
         blob(0xfbff86, 1, 0.36, 0.4, 15);
-        if (k < 0.1 && !this.lit) sfx.at(d.x, d.y).flare();
+        if (k < 0.1 && !this.lit) {
+            sfx.at(d.x, d.y).flare();
+            // (`guests`: what those at the grill do at every flame: the girl cheers, her dad leans back.)
+            for (const [id, clip] of Object.entries(d.guests ?? {})) { const q = this.world.people.byId[id]; if (q?.on && q.state === 'idle') this.world.people.play(q, clip); }
+        }
         this.lit = k < 0.9;
         if (env < 0.7 || s.mode !== 'play' || s.route !== 'inside' || time < this.hitAt) return;
         if (Math.abs(p.x - d.x) > d.half - 8 || Math.abs(p.y - d.y) > 90 || p.y < d.y - 100) return;
@@ -747,6 +771,60 @@ export class Flock {
     }
 }
 
+// Teppanyaki's shrimp (population: `SHRIMP`; the user, 2026-12-18): each time the right grill's chef comes to the toss in her round (`flip`) a shrimp leaves her spatula, by turns to the friend
+// on her right, who catches it in her mouth, and over her shoulder to the one on her left, who snaps at it and gets it on the forehead; it drops to the floor by his chair and is gone. Nobody
+// else's business: it never meets her. Places in px from the grill's middle and up from the floor, measured in their frames (assets/source/people/teppan-raw/clips.py).
+const TOSS = { at: 7, from: [19, 40], mouth: [63, 43], brow: [-51, 46], floor: [-66, 3], flyMs: 500, apex: 20, overMs: 600, over: 27, dropMs: 420, lieMs: 1500 };
+const SHRIMP_PX = [[1, 0, 1], [2, 0, 1], [0, 1, 1], [1, 1, 2], [2, 1, 1], [3, 1, 1], [0, 2, 1], [1, 2, 3], [3, 2, 2], [1, 3, 3], [4, 3, 3], [4, 2, 1]];
+const SHRIMP_INK = { 1: 0xf69676, 2: 0xffceb4, 3: 0xce5c4e };
+export class ShrimpToss {
+    constructor(world, def) {
+        const s = world.scene;
+        this.world = world;
+        this.scene = s;
+        this.def = def;             // { x, y, chef, left, right }
+        this.g = s.add.graphics().setDepth(s.DEPTH.decor + 0.14);
+        world.add([this.g]);
+        this.turn = 0;
+        this.was = -1;
+        this.fly = null;            // { to: 'right' | 'left', t }
+        this.caught = this.missed = 0;
+    }
+
+    draw(x, y, flip, alpha = 1) {
+        for (const [u, v, c] of SHRIMP_PX) this.g.fillStyle(SHRIMP_INK[c], alpha).fillRect(Math.round(x) + (flip ? 2 - u : u - 2), Math.round(y) + v - 2, 1, 1);
+    }
+
+    update(dt) {
+        const s = this.scene, d = this.def, P = this.world.people, g = this.g.clear();
+        if (!near(s, d.x, d.y, 700, 200) || !onDeck(s, d.y)) { this.fly = null; return; }
+        const chef = P.byId[d.chef], a = chef?.on ? chef.sprite.anims : null;
+        const i = a?.currentAnim?.key.endsWith('-flip') && a.isPlaying ? a.currentFrame.index - 1 : -1;
+        if (i >= TOSS.at && this.was >= 0 && this.was < TOSS.at && !this.fly) {
+            const to = this.turn++ % 2 ? 'left' : 'right', q = P.byId[d[to]];
+            this.fly = { to, t: 0 };
+            if (q?.on && q.state === 'idle') P.play(q, to === 'right' ? 'catch' : 'snap');
+        }
+        this.was = i;
+        const f = this.fly;
+        if (!f) return;
+        f.t += dt * 1000;
+        const arc = ([x0, y0], [x1, y1], k, up) => [d.x + x0 + (x1 - x0) * k, d.y - (y0 + (y1 - y0) * k + up * 4 * k * (1 - k))];
+        const spin = Math.floor(f.t / 90) % 2 > 0;
+        if (f.to === 'right') {
+            if (f.t < TOSS.flyMs) this.draw(...arc(TOSS.from, TOSS.mouth, f.t / TOSS.flyMs, TOSS.apex), spin);
+            else { this.caught += 1; this.fly = null; }
+            return;
+        }
+        if (f.t < TOSS.overMs) return this.draw(...arc(TOSS.from, TOSS.brow, f.t / TOSS.overMs, TOSS.over), spin);
+        if (!f.hit) { f.hit = true; this.missed += 1; }      // (silent: a tick is the flame's tell)
+        const u = f.t - TOSS.overMs;
+        if (u < TOSS.dropMs) { const k = u / TOSS.dropMs; return this.draw(d.x + TOSS.brow[0] + (TOSS.floor[0] - TOSS.brow[0]) * k, d.y - (TOSS.brow[1] + 26 * k - (TOSS.brow[1] - TOSS.floor[1] + 26) * k * k), spin); }
+        if (u < TOSS.dropMs + TOSS.lieMs) return this.draw(d.x + TOSS.floor[0], d.y - TOSS.floor[1], false, Math.min(1, (TOSS.dropMs + TOSS.lieMs - u) / 300));
+        this.fly = null;
+    }
+}
+
 // --- The region's part of the story (mixed into the Story) --------------------------------------
 
 export const topdeck = {
@@ -760,6 +838,7 @@ export const topdeck = {
         w.movers.push(this.shuffle = new Shuffleboard(w, T.shuffle));
         this.flares = T.flares.map(f => new Flare(w, f));
         w.movers.push(...this.flares);
+        if (T.shrimp) w.movers.push(this.shrimp = new ShrimpToss(w, T.shrimp));
         this.flocks = T.flocks.map(f => new Flock(w, f));
         w.movers.push(...this.flocks);
 

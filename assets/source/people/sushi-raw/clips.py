@@ -8,6 +8,11 @@ from PIL import Image
 H = Path(__file__).resolve().parent; R = H.parents[3]; sys.path.insert(0, str(H.parent / "lobos-raw"))
 from cut import parts
 from still import G, INK
+sys.path.insert(0, str(R / "tools"))
+from house_style import house
+def styled(a):
+    """The game's palette, plum outlines (the user, 2026-12-18: one style), on what is not the ground."""
+    g = np.abs(a.astype(int) - np.array(G)).sum(-1) < 12; o = np.array(house(Image.fromarray(np.dstack((a, np.where(g, 0, 255))).astype(np.uint8))))[..., :3].astype(int); o[g] = G; return o
 Gr = np.array(G); SET = {n: np.array(Image.open(H / f"set-{n}.png").convert("RGB")) for n in ("chef", "man", "lady", "palm", "catch")}
 ground = lambda a: np.abs(a.astype(int) - Gr).sum(-1) < 12
 def pal(a): return np.unique(a[~ground(a)].reshape(-1, 3), axis=0).astype(int)
@@ -41,8 +46,8 @@ def chef(clip, i):
     if clip == "catch" and i in (2, 3): a[:33, :38] = G
     a[:, 68:] = G; a = specks(a, 14); return a
 def nod(a): b = a.copy(); b[26:46, 38:60] = a[25:45, 38:60]; b[25, 38:60] = G; return b
-def cell_chef(a):
-    a = a.copy(); a[55:86, 36:60] = BODY; r = np.dstack((a, np.where(ground(a), 0, 255))).astype(np.uint8)[6:86, 8:88]; return Image.fromarray(r[:, ::-1])
+def cell_chef(a, bird=None):
+    a = styled(a); a = with_bird(a, bird) if bird else a.copy(); a[55:86, 36:60] = BODY; r = np.dstack((a, np.where(ground(a), 0, 255))).astype(np.uint8)[6:86, 8:88]; return Image.fromarray(r[:, ::-1])
 def flamingo():
     from PIL import ImageOps
     return np.array(Image.open(R / "assets/source/things/sardine-case.png").convert("RGBA"))      # (facing west, as he gives)
@@ -83,7 +88,7 @@ def man(i, piece="held"):
     if p: nigiri(a, *p)
     return a
 def cell_side(a, x0=0):
-    r = np.dstack((a, np.where(ground(a), 0, 255))).astype(np.uint8); c = np.zeros((80, 80, 4), np.uint8); c[8:80, 4:76] = r; return Image.fromarray(c)
+    a = styled(a); r = np.dstack((a, np.where(ground(a), 0, 255))).astype(np.uint8); c = np.zeros((80, 80, 4), np.uint8); c[8:80, 4:76] = r; return Image.fromarray(c)
 # ---- the expert
 def lady(i):
     s = SET["lady"]
@@ -100,7 +105,7 @@ def build():
     press = c("press", *[0] * 6, 1, 2, 2, 3, 3, 4, 5, 6, 7, 8, 9, 9, 10, 11, 12, 13, 13, 14, 15, 15, 16, 17, 18, 19, *[0] * 4)
     s0, n = chef("palm", 0), nod(chef("palm", 0)); up = c("palm", 2, 3, 4)
     OUT["sushi_master"] = dict(press=press, set=[cell_chef(q) for q in (s0, s0, s0, n, n, s0, n, n, s0, s0)] + up + [up[2]] * 7 + up[::-1] + [cell_chef(s0)] * 5,
-        take=c("palm", 0, 2, 3, 4, 6, 7, 12, 12, 12), **{"take-back": c("palm", 12, 7, 6, 4, 4)}, give=c("palm", 4, 4) + [cell_chef(with_bird(chef("palm", i), i)) for i in (6, 7, 12, 12)], **{"give-back": c("palm", 12, 7, 6, 4, 4, 3, 2, 0)},
+        take=c("palm", 0, 2, 3, 4, 6, 7, 12, 12, 12), **{"take-back": c("palm", 12, 7, 6, 4, 4)}, give=c("palm", 4, 4) + [cell_chef(chef("palm", i), i) for i in (6, 7, 12, 12)], **{"give-back": c("palm", 12, 7, 6, 4, 4, 3, 2, 0)},
         catch=c("catch", 2, 6, 7, 8, 12, 12, 12), **{"catch-back": c("catch", 12, 6, 4, 4)})
     # his try: up with great care, open wide, and out it shoots, over his hand, onto the plate; he looks at it, and takes it up again
     fly = [(37, 23), (39, 20), (41, 20), (42, 23), (43, 28), (43, 34), (42, 37)]; D = (42, 37)

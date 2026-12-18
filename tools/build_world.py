@@ -13,7 +13,7 @@ from population import (BINOCULARS, DUSTERS, HOSES, READERS)
 from population import (BEDSHEETS, BLENDERS, BLASTS, CARPENTERS, DINERS, WASHIE, DARTERS, LAMPS, DND, GLIMPSE_BALCONY, LINEN, LOWS, OPENDOORS, HIDERS, HURRIES, SHUTTLES, SOFAS, SPORTSBARS, STAIRFANS, TOWELCARTS, SIEGES, SPARKERS, SPRINKLERS, STACKS, SWINGDOORS, TECHS, WADES, SLEEPERS, DOORJETS, TOWELWARS, CARDSHARPS, CORKS, PIANIST, MAGNUMS_SITTERS, TARPS, CONGAS, CHOIRS, HAMMOCKS, DOLLIES, PERFUMES, PEOPLE)
 from population import FLASHES, FOODGULLS, LIDO, MOPS, PLATFORMS, QUEUES, TRAYS, WETS
 from population import BALCONY_CPS, BALCONY_SET, DRILL, GUSTS, OCCUPIED, PERCH, ROUNDS, WALKWAY_PERCH, WALKWAY_RAIL
-from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCK_LIFT, FLOCKS, FUNNEL_TOP, LADY, SUNDECK, TERRACE
+from population import BALLS, COURT, FLARES, FLOCK_BIRDS, FLOCK_LIFT, FLOCKS, FUNNEL_TOP, LADY, SHRIMP, SUNDECK, TERRACE
 from population import OWL_GULL, BOW, FINALE, PROM_AFT
 from population import BLISS_DOOR_M, BREAKFASTS, CLIMB, DESK_FLAGS, DOGS, KEEPS, KNITTER, ROLLERS, SKIMMERS
 from population import (BEAT_LIFT, DELIVERIES, BEATS, BREAKABLES, CATCH_M, CHECKPOINTS, LAMPS_LOWER, CHIPS, FLAG_GIVES, FLASH,
@@ -663,6 +663,8 @@ def build_world():
     ents.append(dict(kind="roompicture", id="cagneys", x=B.exact_x(164), y=B.floor_y(12), route="inside"))
     # (And its Sushi Bar, the user, 2026-12-18, 12BE, 12BH; tools/build_sushi.py.)
     ents.append(dict(kind="roompicture", id="sushi", x=B.exact_x(174), y=B.floor_y(12), route="inside"))
+    # (And its Teppanyaki, the user, 2026-12-18, 12BO; tools/build_teppanyaki.py.)
+    ents.append(dict(kind="roompicture", id="teppanyaki", x=B.exact_x(182), y=B.floor_y(12), route="inside"))
     # The Spinnaker Lounge's room (src/world/spinnaker.js; the user, 2026-12-15): its left edge, its floor.
     ents.append(dict(kind="spinnaker", id="spinnaker", x=B.exact_x(44), y=B.floor_y(12), route="inside"))
     # Region 7's (src/world/outside.js).
@@ -889,6 +891,7 @@ def build_world():
         court=dict(ballX=B.exact_x(COURT["ball"]), hoopX=B.exact_x(COURT["hoop"]), y=B.floor_y(COURT["deck"])),
         flares=[dict(id=fid, x=B.exact_x(m), y=B.floor_y(deck), half=round(half * 48), period=period, on=on, offset=offset,
                      chef=chef, **(opts[0] if opts else {})) for fid, (deck, m, half, period, on, offset, chef, *opts) in FLARES.items()],
+        shrimp=dict(x=B.exact_x(SHRIMP["m"]), y=B.floor_y(SHRIMP["deck"]), **{k: SHRIMP[k] for k in ("chef", "left", "right")}),
         terrace=dict(gust=TERRACE["gust"], x0=B.exact_x(TERRACE["span"][0]), x1=B.exact_x(TERRACE["span"][1]),
                      top=y12 - 260, bottom=B.floor_y(11), y=y12,
                      towels=[dict(x=B.exact_x(m), y=y12 - up, tint=i + 1) for i, (m, up) in enumerate(TERRACE["towels"])],

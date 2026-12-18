@@ -10470,3 +10470,11 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **`src/highlight.js`:** someone with a wish is washed when marked `wash_by`; only he is. The rule to ask before changing that file is taken back (the user).
 - **Other than planned:** not in the plan (§7k had it "offered and not chosen").
 - **Tests:** `region8.sushi` (new), `boot`, `throw.sardines`, `highlight`, `eaters`, `region8.cagneys` pass, the rest not run. `check_overlaps` its two old lines.
+
+## 2026-12-18: Teppanyaki made again, and one style for new people (the Implementation session, on the user's word)
+
+- **What:** 12BO, the ship's own of today, washed 12% (`assets/source/teppanyaki/README.md`); its six people made again on loops (`assets/source/people/teppan-raw/README.md`): a girl who cheers and her dad who leans back at every flame, two friends who catch and miss the chef's shrimp, the same two chefs. Approved in play.
+- **One style** (the user: "Why can't we stick to a single style?"): every new person in the style of Cagney's couple; nobody already in the game is redone. The Sushi Bar's three by rule onto the game's palette with plum outlines (`tools/house_style.py`).
+- **Corrected in play:** "the background people are too big. The flame is misplaced." Seated they were 62 to 67 px, now 50 to 54 (Cagney's couple 52, she 59 standing), by rule, the counters 7 px lower with them; the flame's foot stands on the hot plate and it stays within its ends (it hung by its middle, half way down the counter; La Cucina's pan as it was).
+- **Lesson:** a room's people are measured seated against an approved seated pair before their clips are made; the flame's old drawing was never looked at against the new counter.
+- **Tests:** after the correction `boot region8` and its cases, `eaters` (18) pass; before it, 40 scenarios with `region9`, `region1.fill`, `highlight`, `throw.sardines`; the rest not run.

@@ -11595,6 +11595,29 @@ def scenario_region8__sushi(b):
     return ok
 
 
+def scenario_region8__teppanyaki(b):
+    """Teppanyaki made again (the user, 2026-12-18: 12BO; tools/build_teppanyaki.py): its picture in place, its two counters over their chefs; at the left grill's flame the girl cheers and
+    her dad leans back, and both go back to eating; the right grill's chef tosses shrimp by turns: caught, missed."""
+    S = "window.__ship"
+    W = f"{S}.world.story"
+    b.open("?reset&play&at=teppanyaki", start=None)
+    b.teleport(exact_x(187.8), D12)
+    wait(0.6)
+    q = b.eval(f"""(() => {{ const L = {S}.worldLayer.list, room = L.filter(o => o.texture?.key === 'teppanyaki-room'), P = {S}.world.people.byId, ch = ['a', 'b'].map(k => P['amb_teppan_chef_' + k].sprite.depth);
+        return {{ at: room.map(o => [o.x, o.y]), over: ch.map(c => room.filter(o => o.depth > c).length), old: L.filter(o => /^(shoji|teppanyaki-grill|dining-chair|paper-|menu-lectern)/.test(o.frame?.name ?? '') && o.x > {exact_x(182)} && o.x < {exact_x(194)}).length }}; }})()""")
+    ok = check(q["at"] == [[exact_x(182), D12 - 128]] * 3 and q["over"] == [2, 2] and q["old"] == 0, "the room's picture in its place, its counters over the chefs, none of the old furniture", q)
+    clip = lambda n: b.eval(f"{S}.world.people.byId.{n}.sprite.anims.currentAnim.key.split('-').pop()")
+    ok &= check(wait_js(b, f"{W}.flares[0].lit", 10), "the left grill flames")
+    wait(0.2)
+    ok &= check((clip("amb_teppan_1"), clip("amb_teppan_2")) == ("cheer", "lean"), "the girl cheers, her dad leans back", (clip("amb_teppan_1"), clip("amb_teppan_2")))
+    b.shot("region8-teppanyaki")
+    wait(2.2)
+    ok &= check((clip("amb_teppan_1"), clip("amb_teppan_2")) == ("eat", "eat"), "and both eat on", (clip("amb_teppan_1"), clip("amb_teppan_2")))
+    ok &= check(wait_js(b, f"{W}.shrimp.caught > 0 && {W}.shrimp.missed > 0", 30), "shrimp by turns: one caught, one missed", b.eval(f"[{W}.shrimp.caught, {W}.shrimp.missed]"))
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    return ok
+
+
 def scenario_region8__blender(b):
     """Los Lobos' bartender and his blender with no lid (the user, 2026-12-18: 12AT; src/world/blender.js): out on the terrace he flips his bottle; as she comes in
     he presses the button, and the drink comes down on her past the pinata: the green gag, no word over her, her checkpoint; from Le Bistro the same; standing by

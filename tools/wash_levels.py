@@ -29,6 +29,7 @@ PLACES = [
     # Cagney's at 8%, as its room's picture, its door too (the user, 2026-12-18, of its own colours, 8%, 12% and 20%; in its own since 2026-11-26).
     (12, 164, 174, 8),
     (12, 174, 182, 12),     # the Sushi Bar, as its room's picture (the user, 2026-12-18: 12BL, of 8%, "the colors are too strong", 12% and 20%)
+    (12, 182, 194, 12),     # Teppanyaki, as its room's picture and the Sushi Bar next door (2026-12-18)
 ]
 # The balconies outside decks 8 to 10 (the outside route).
 BALCONIES = 20

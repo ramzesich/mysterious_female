@@ -309,11 +309,7 @@ CAST = {
                 {"scale": 0.8, "cut": {"dozing": ("doze", [6, 7, 8, 7]), "fleeing": ("bolt", [7, 8])}}),
     "engineer": ("819d8399-a91f-48d5-a2b1-47dfd0691eff", {"idle": 4, "walk": 8, "drink": 6, "wave": 8, "climb": 9, "read": 4, "reading": 3},
                  {"cut": {"reading": ("read", [4, 5, 6, 7, 8, 7, 6, 5])}}),
-    # (The first chef's "flourish" is his second, "flourish2": in the first he turned to face us and
-    # sparks were drawn into the frames.)
-    "teppan_chef_a": ("64b21a54-a081-444c-8ab3-c911eb069453", {"flourish": 10},
-                      {"cut": {"flourish": ("flourish2", [1, 2, 3, 4, 5, 6, 7, 8])}}),
-    "teppan_chef_b": ("2598efbb-c8a0-4125-a731-7c43ec6f8a26", {"flourish": 10}, {}),
+    # (Teppanyaki's first chefs, teppan_chef_a 64b21a54, teppan_chef_b 2598efbb, and its four stills, teppan_1 5b40cf7b, teppan_2 d53dac58, teppan_3 4e0eae20, teppan_4 42920244: the six below since 2026-12-18.)
     # (The Sushi Bar's first chef, sushi_chef 1114fd50, and his trade: `sushi-chef-trade/`; `sushi_master` below since 2026-12-18.)
     "lobos_waiter": ("0d3e8eeb-65c4-42e6-8367-ee902890f063", {"shake": 9}, {}),
     "shuffle_a": ("6f8f13f9-7b6d-41de-950f-a548cd4f1449", {"push": 6}, {}),
@@ -324,10 +320,6 @@ CAST = {
     # (Cagney's two in its booths: the diners' note above. The Sushi Bar's two stills, sushi_teal b184b9dd and sushi_green 9ea2e599, went 2026-12-18.)
     "bistro_her": ("566ef581-e206-4bc1-a9e5-918e67ac899d", {}, {"scale": 0.8}),
     "bistro_him": ("5c3df12a-4623-482f-adeb-053a4ba12f6c", {}, {"scale": 0.8}),
-    "teppan_1": ("5b40cf7b-a23f-41f6-b508-0c35c43fcf42", {}, {"scale": 0.72}),
-    "teppan_2": ("d53dac58-6a4f-4439-8030-3226887dba5c", {}, {"scale": 0.8}),
-    "teppan_3": ("4e0eae20-2959-4b1b-abeb-a9f188b22326", {}, {"scale": 0.8}),
-    "teppan_4": ("42920244-2e84-460a-ab33-36635732b3b1", {}, {"scale": 0.8}),
     # Region 9 (The bow). The wedding party in deck 12's forward lobbies: the planner, the couple,
     # four guests; Cagney's pastry chef; the Spinnaker's barman; the kids' pool's two; the spa's
     # receptionist, masseuse, stylist and step class; the officers of decks 9 and 10; the kids'
@@ -570,6 +562,10 @@ CAST = {
     "sushi_master": ("", {"press": 10, "set": 10, "take": 14, "take-back": 14, "give": 12, "give-back": 14, "catch": 22, "catch-back": 14}, {"canvas": True, "own_colours": True}),
     "sushi_tourist": ("", {"slip": 10, "eat": 10}, {"canvas": True, "own_colours": True}),
     "sushi_expert": ("", {"eat": 10}, {"canvas": True, "own_colours": True}),
+    # (Teppanyaki's six, the user, 2026-12-18; teppan-raw/clips.py: the two chefs behind their counters, their four guests with their chairs and plates.)
+    "teppan_him": ("", {"chop": 9, "flourish": 10}, {"canvas": True, "own_colours": True}), "teppan_her": ("", {"hold": 8, "flip": 12, "flourish": 10}, {"canvas": True, "own_colours": True}),
+    "teppan_girl": ("", {"eat": 8, "cheer": 11}, {"canvas": True, "own_colours": True}), "teppan_dad": ("", {"eat": 8, "lean": 11}, {"canvas": True, "own_colours": True}),
+    "teppan_lanky": ("", {"hold": 6, "snap": 10}, {"canvas": True, "own_colours": True}), "teppan_strong": ("", {"hold": 5, "catch": 10}, {"canvas": True, "own_colours": True}),
     "beehive": ("", {"hold": 0.2, "sip": 8}, {"canvas": True, "own_colours": True}),
     "violinist": ("", {"walk": 9, "play": 8, "note": 12, "bat": 15}, {"canvas": True, "own_colours": True}),
 }

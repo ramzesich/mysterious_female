@@ -791,12 +791,14 @@ PEOPLE = {
     # of plates. Her dash: nothing; a tangerine rolls by the two.)
     "amb_sushi_a": dict(at=(12, 174 + 132 / 48), who="sushi_tourist", face=1, layer="back", idle="slip", cycle=[("slip", 2), ("eat", 1)], hear="own"),
     "amb_sushi_b": dict(at=(12, 174 + 252 / 48), who="sushi_expert", face=1, layer="back", idle="eat", hear="own"),
-    "amb_teppan_chef_a": dict(at=(12, 185.4), who="teppan_chef_a", face=1, idle="idle", layer="behind"),
-    "amb_teppan_chef_b": dict(at=(12, 190.4), who="teppan_chef_b", face=-1, idle="idle", layer="behind"),
-    "amb_teppan_1": dict(at=(12, 184.88 - 0.17), who="teppan_1", face=1, layer="back"),
-    "amb_teppan_2": dict(at=(12, 185.92 + 0.17), who="teppan_2", face=-1, layer="back"),
-    "amb_teppan_3": dict(at=(12, 189.88 - 0.17), who="teppan_3", face=1, layer="back"),
-    "amb_teppan_4": dict(at=(12, 190.92 + 0.17), who="teppan_4", face=-1, layer="back"),
+    # (Teppanyaki's six made again, the user, 2026-12-18, in the style of Cagney's couple; assets/source/people/teppan-raw/. The same two chefs, 12 px up behind their counters: he chops, she tosses shrimp (`SHRIMP`),
+    # their flourish the flame's tell as before. Left a girl and her dad: at every flame she cheers and he leans back (`guests` of `FLARES`); right two friends: she catches every shrimp, he misses. Her dash: nothing; a tangerine rolls by.)
+    "amb_teppan_chef_a": dict(at=(12, 185.4), who="teppan_him", face=1, idle="chop", layer="behind", dy=12, hear="own"),
+    "amb_teppan_chef_b": dict(at=(12, 190.4), who="teppan_her", face=1, idle="hold", cycle=[("hold", 2), ("flip", 1)], layer="behind", dy=12, hear="own"),
+    "amb_teppan_1": dict(at=(12, 182 + 114 / 48), who="teppan_girl", face=1, layer="back", idle="eat", hear="own"),
+    "amb_teppan_2": dict(at=(12, 182 + 215 / 48), who="teppan_dad", face=1, layer="back", idle="eat", hear="own"),
+    "amb_teppan_3": dict(at=(12, 182 + 351 / 48), who="teppan_lanky", face=1, layer="back", idle="hold", hear="own"),
+    "amb_teppan_4": dict(at=(12, 182 + 455 / 48), who="teppan_strong", face=1, layer="back", idle="hold", hear="own"),
     # (Le Bistro's couple on their anniversary at the window, with their table and chairs (the user, 2026-12-18): hand in hand, every
     # five seconds he kisses hers. Only eyes for each other: neither her cry nor a tangerine reaches them, `hear`. The old pair and
     # Los Lobos' waiter in the sombrero went with the old rooms.)
@@ -2158,12 +2160,14 @@ LADY = dict(deck=12, m=128.5, half=48, tall=400, rival=132.8, card=132.05, view=
 BALLS = {"haz_balls_a": (12, 146.9, 1, 1.6, 5.0, 0.0), "haz_balls_b": (12, 154.4, -1, 1.6, 5.0, 2.5)}
 # The court's quirk (`sec_court`): a ball lying at the court's side (m); E: she shoots at the hoop (m).
 COURT = dict(deck=12, ball=150.65, hoop=154.4)
+# Teppanyaki's shrimp (`ShrimpToss`, src/world/topdeck.js; the user, 2026-12-18: "the shrimp catchers"): the right grill's chef tosses one each time she comes to her `flip`, by turns to the friend who catches and to the one who misses.
+SHRIMP = dict(deck=12, m=190.4, chef="amb_teppan_chef_b", left="amb_teppan_3", right="amb_teppan_4")
 # Teppanyaki's flares (`haz_flare`): id: (deck, the grill (m), half the flame's reach (m), every s,
 # for s, offset s, the chef whose flourish is the tell). "Singed"; a tray is spilled.
 # (The flame's reach 0.8 m, about the grill's own width: the user, 2026-11-18, "too big, make them less
 # wide"; it was 1.25 m.)
-FLARES = {"haz_flare_a": (12, 185.4, 0.8, 6.0, 1.0, 0.0, "amb_teppan_chef_a"),
-          "haz_flare_b": (12, 190.4, 0.8, 6.0, 1.0, 3.0, "amb_teppan_chef_b"),
+FLARES = {"haz_flare_a": (12, 185.4, 0.8, 6.0, 1.0, 0.0, "amb_teppan_chef_a", {"up": 28, "plate": 28, "guests": {"amb_teppan_1": "cheer", "amb_teppan_2": "lean"}}),
+          "haz_flare_b": (12, 190.4, 0.8, 6.0, 1.0, 3.0, "amb_teppan_chef_b", {"up": 28, "plate": 28}),
           # Part 11's third round (21): pasta flamed at the table in La Cucina (deck 5), in the waiter's pan over his
           # cheese trolley, by the lady's window table. `up`: the plate the flame stands on, px over the floor (his pan; a
           # grill's is 31); `tall`: the flame's height against a grill's. A pan's flame, not a grill's: 1 m wide, 0.6 as tall

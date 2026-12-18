@@ -1057,7 +1057,7 @@ from the start and hers at any time (the user, 2026-12-17; only once the planner
 **The Sushi Bar 174-182.** `amb_sushi_chef` behind the counter; two diners; at 180.04 m on the wall right of the counter one
 of the pictures, `pic_sushi` (Bumbot and the crab sticks, 2026-12-06). (No sign secret: dropped.) His cloud shows a tangerine once she is near: Bumbot's tin of sardines (7) is his for one, by E or a throw that reaches him (then on his case, `keep_sardines`; 2026-11-20). (Made again 2026-12-18 as the ship's own bar, `tools/build_sushi.py`: the striped counter and its glass case, the window's table; its three new people: the old master behind the case (`sushi_master`), the tourist at 176.75 m and the woman in black at 179.25 m, on loops, nothing to her dash, a tangerine rolls by the two; the shoji screen, the lanterns, the nigiri, the sake set and the bonsai's table went.)
 
-**Teppanyaki 182-194.** 186-190 `haz_flare`: the chef (`amb_teppan_chef`) flares the grill
+**Teppanyaki 182-194.** (Made again 2026-12-18, 12BO: at the left grill, 185.4, `amb_teppan_1` and `_2`, a girl who cheers and her dad who leans back at every flame; at the right, 190.4, `_3` misses and `_4` catches the chef's shrimp; a dash or a tangerine does nothing to them.) 186-190 `haz_flare`: the chef (`amb_teppan_chef`) flares the grill
 `timed(6, 1, 186-190)`: "Singed"; the flourish is the tell. **The chef answers her coming**
 (2026-11-18, the user: run past them, they went up behind her): she runs at a quiet grill and his
 flourish starts so that the flame is up as she gets there; stopped, she passes in the lull after it

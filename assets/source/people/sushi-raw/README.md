@@ -17,3 +17,5 @@ In the game `../sushi_master/` (10 px up behind the case, facing east in the she
 
 `still.py`: the still, by hand where the generator failed (his burger a piece of sushi, both pairs of chopsticks: she seemed to play a flute). `clips.py`: the clips, the piece that slips laid by rule, the flamingo on his palm; it prints the trade's
 measures for `SUSHI` in `src/world/topdeck.js`. After a change: `still.py`, `ends.py`, `clips.py`, then `tools/build_people.py`, `tools/build_ship_map.py`, `tools/build_heads.py`. The old chef's trade: `../sushi-chef-trade/`.
+
+**Their style** (2026-12-18, one style for the ship's people): every frame goes through `tools/house_style.py` in `clips.py` (`styled`): the game's palette, plum outlines for the black ones; the flamingo keeps its colours.

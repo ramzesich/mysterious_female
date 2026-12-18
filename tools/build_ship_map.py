@@ -44,8 +44,8 @@ COLS = SEA + LENGTH * PER_M + SEA
  KIDS_WALL, TEEN_WALL, CASINO_WALL, ARCADE_WALL, KIDS_CARPET, CASINO_CARPET, ARCADE_CARPET,
  BALCONY_RAIL, BRIDGE_WALL, BRIDGE_FLOOR, SPA_WALL, SAUNA_WALL, GYM_FLOOR, CAFE_WALL, CAFE_CARPET,
  SPINNAKER_CARPET, SUSHI_WALL, TEPPAN_WALL, BISTRO_WALL, CANTINA_WALL, CANTINA_FLOOR,
- CREW_FLOOR, SEVENSEAS_CARPET, BISTRO_CARPET, SUSHI_CARPET) = range(1, 77)
-TILE_COUNT = 76
+ CREW_FLOOR, SEVENSEAS_CARPET, BISTRO_CARPET, SUSHI_CARPET, TEPPAN_FLOOR) = range(1, 78)
+TILE_COUNT = 77
 
 # The furnished rooms' own walls and carpets (the user's photos, §5.3): the wall, and the carpet.
 # La Cucina's first metres are the grey-blue wall its marble portico stands on.
@@ -85,7 +85,7 @@ ROOM_LOOK = {
     "Champs Bar": (CAFE_WALL, WOOD_FLOOR),
     "Cagney's Steakhouse": (WALNUT, DINING_CARPET),
     "Sushi Bar": (SUSHI_WALL, SUSHI_CARPET),
-    "Teppanyaki": (TEPPAN_WALL, WOOD_FLOOR),
+    "Teppanyaki": (TEPPAN_WALL, TEPPAN_FLOOR),
     "Le Bistro": (BISTRO_WALL, BISTRO_CARPET),
     "Los Lobos Cantina": (CANTINA_WALL, CANTINA_FLOOR),
 }
@@ -2294,23 +2294,10 @@ def build_objects():
     # tools/build_sushi.py) with its lit sign, the canopy, the striped counter and its glass case, the stools its two diners sit on
     # and the window's table. The shoji screen, the lanterns, the nigiri, the sake set, the side table and its bonsai went.
     decor("sushi-doorway", "doorway", exact_x(174), exact_x(174), deck=12, text="")
-    # Teppanyaki: the griddles, diners round them, a lantern, a fan on the wall.
-    decor("teppan-doorway", "doorway", exact_x(182), exact_x(182), deck=12, text="Teppanyaki")
-    # (More of it, the user: it looked empty.) The host's menu stand, a shoji screen between the
-    # griddles, lanterns, fans on the wall, sake, a bonsai and a teapot, bamboo.
-    at12(182.9, "menu-lectern")
-    for m, top in ((185.4, "fried-rice-bg"), (190.4, "rice-bowl-bg")):
-        around(12, m, "teppanyaki-grill-bg", "dining-chair-bg", on_top=top)
-        at12(m + 0.45, "sake-set", height("teppanyaki-grill-bg"))
-    at12(187.9, "shoji-screen")
-    for m in (184.3, 187.9, 191.6):
-        hang12(m, "paper-lantern")
-    for m in (184.3, 191.6):
-        at12(m, "paper-fan", 62)
-    at12(191.9, "side-table")
-    # (The bonsai at the top's left end, the teapot at its right: the round side table is 18 px wide since 2026-11-22.)
-    at12(191.9 - 3.5 / 48, "bonsai", height("side-table-bg") - ON_SIDE_TABLE)
-    at12(191.9 + 5.5 / 48, "iron-teapot", height("side-table-bg") - ON_SIDE_TABLE)
+    # Teppanyaki, made again as the ship's own of today (the user, 2026-12-18: 12BO): its back is one picture (`roompicture`, tools/build_teppanyaki.py) with its lit sign, the two
+    # counters under their lattice hoods and the blossom panels; the diners' chairs and plates are in their own pictures. The menu stand, the shoji screen, the lanterns, the fans, the
+    # side table, the bonsai and the teapot went; the bamboo stays.
+    decor("teppan-doorway", "doorway", exact_x(182), exact_x(182), deck=12, text="")
     at12(193.0, "bamboo-box")          # (its container straight on, as the spa's: the user, 2026-12-15)
     # Le Bistro and Los Lobos, redecorated after the real ones (the user, 2026-12-18, 12AK): each one's back is one picture over the
     # live sea, its name in it (tools/build_restaurants.py, src/world/roompicture.js). The table at Le Bistro's window is in its
@@ -2660,10 +2647,16 @@ def draw_tile(tile_id):
             px[y][x] = hex_rgba(c)
         rect(0, 15, 15, 15, hex_rgba("#6f7882"))
     elif tile_id == TEPPAN_WALL:
-        # Teppanyaki: deep red lacquer panels with black seams.
-        rect(0, 0, 15, 15, hex_rgba("#7a2a2a"))
-        rect(0, 0, 0, 15, hex_rgba("#2e222f"))
-        rect(1, 0, 1, 15, hex_rgba("#8a3232"))
+        # Teppanyaki: the slate of its panels (its room is one picture over it: tools/build_teppanyaki.py).
+        rect(0, 0, 15, 15, hex_rgba("#4e5260"))
+    elif tile_id == TEPPAN_FLOOR:
+        # Teppanyaki: small pale stone tiles (the photos of the real room; the user's 12BO, 2026-12-18).
+        rect(0, 0, 15, 15, hex_rgba("#8e98a3"))
+        rect(0, 0, 15, 3, hex_rgba("#c4baa8"))
+        rect(0, 0, 15, 0, hex_rgba("#ded6c6"))
+        for x in (0, 8):
+            rect(x, 1, x, 3, hex_rgba("#a89e8e"))
+        rect(0, 15, 15, 15, hex_rgba("#6f7882"))
     elif tile_id == BISTRO_WALL:
         # Le Bistro: warm golden damask.
         rect(0, 0, 15, 15, hex_rgba("#d9b77a"))
