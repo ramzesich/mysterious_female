@@ -492,7 +492,7 @@ with the three others since 2026-11-29, and nobody stands at the desk. `book_6` 
 brochure stand's bottom row, the middle pocket, its foot behind the pocket's lip (the user, 2026-11-23; till then on a
 table at the Atrium Café, book 1's place).
 
-**La Cucina 150-168.** `amb_cucina_diners` (two at a table); `rdr_pantry_5a` at 167.
+**La Cucina 150-168.** `amb_cucina_her` and `amb_cucina_him`, each at a table with a loop of their own (2026-12-18, plan §7n); `rdr_pantry_5a` at 167.
 
 **The pantry 167-169 (`room_pantry`).** A passage with shelves, crates; doors at both ends (green);
 a shortcut past the waiter; built as a short room. Drawn by hand.

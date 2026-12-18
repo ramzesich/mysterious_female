@@ -10508,3 +10508,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - 53 cents of credits.
 - Tests: `boot`, `region3` with its cases (the portrait, the painting), `highlight`, 15 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
 - **Of the third round are left** the funnel and the sun deck, and, optional, the bow and the cabin corridors.
+
+## 2026-12-18: the still people, La Cucina's two first (the Refinement session)
+
+- The user asked for the background people without loops on one enumerated sheet (decks 3 to 11; nobody with a hazard of their own): `docs/still-people.png`. They chose 14 of them, their loops and the order of work: plan §7n.
+- **La Cucina's lady in lilac and man in mustard made again** (5ZK, approved as stills, then as loops): the same two people, 8 px taller, in the style of Cagney's couple, in their own colours; she props her chin on her hand,
+  gazes out, sighs, sits up (14.6 s); he drums his fingers and leans to look for the waiter (9.9 s). `assets/source/people/cucina-raw/`; `cucina_lady`, `cucina_man` in the cast; no `cover`: their hands lie on the table.
+- Who has a loop is read in the data (`idle`, `cycle` in `maps/world.json`, the clips in `assets/sprites/people.json`), not by watching everyone in the running game (the user: "too expensive and slows down my gameplay testing").
+- 8 cents of credits.
+- Tests: `boot`, `region1` with its cases (the new `region1.cucina`), 10 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before. Not yet seen in play by the user.
+- **Next:** the Seven Seas forward: the turban in the lady in green's seat, the man in burgundy made again.

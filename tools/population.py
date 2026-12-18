@@ -591,10 +591,13 @@ PEOPLE = {
     # of the backrest's inner edge, the thighs on the seat, the knees under the table; on the Seven Seas' chairs redrawn
     # side-on (each chair's place: `around()` in
     # tools/build_ship_map.py, a px is 1/48 m). They had chairs of their own drawn over the room's, the user, 2026-11-26.)
-    "amb_cucina_her": dict(at=(5, 159.8 - 16 / 48), who="cucina_lilac", face=1, layer="back",
-                           cover=[("cucina-table", 159.8, 0)]),
-    "amb_cucina_him": dict(at=(5, 164.1 + 16 / 48), who="cucina_mustard", face=-1, layer="back",
-                           cover=[("cucina-table", 164.1, 0)]),
+    # (Made again, each with a loop of their own (the user, 2026-12-18: "The NPC's that we're redoing, have to be redone properly"): she props her elbow
+    # on the table, her chin on her hand, gazes out, sighs, sits up; he drums his fingers and leans to look for the waiter. Their hands lie on the
+    # table, so they are in front of it, no `cover`. Nothing reaches them, neither her cry nor a tangerine, as Cagney's couple.)
+    "amb_cucina_her": dict(at=(5, 159.8 - 20 / 48), who="cucina_lady", face=1, layer="back", idle="hold", hear="own",
+                           cycle=[("hold", 1), ("up", 1), ("rest", 1), ("lift", 1), ("gaze", 1), ("sigh", 1), ("rest", 1), ("down", 1)]),
+    "amb_cucina_him": dict(at=(5, 164.1 + 20 / 48), who="cucina_man", face=1, layer="back", idle="hold", hear="own",
+                           cycle=[("hold", 1), ("drum", 3), ("hold", 1), ("lean", 1), ("look", 1), ("back", 1)]),
     # (The waiter's two diners, tables 2 and 4 of the Seven Seas' forward part, sat as the two above: the user, 2026-11-28.)
     "amb_7s_green": dict(at=(5, 175.4 - 16 / 48), who="seas_green", face=1, layer="back",
                          cover=[("velvet-chair-arm", 175.4 - 19 / 48, 0), ("seas-table-flowers-w20", 175.4, 0)]),

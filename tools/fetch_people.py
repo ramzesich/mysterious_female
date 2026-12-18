@@ -56,7 +56,7 @@ BY_HAND = {"cagneys_lady", "cagneys_gent", "anniversary", "beehive", "violinist"
            # (Champs' second seated fan, an edit of the first's frame, 2026-11-21.)
            "champs_d",
            # (The diners, the surfer and the sushi bar's two, new people with no chair of their own, 2026-11-26.)
-           "cucina_lilac", "cucina_mustard", "seas_navy", "seas_white", "seas_green", "seas_burgundy", "surfer_braids",
+           "cucina_lady", "cucina_man", "seas_navy", "seas_white", "seas_green", "seas_burgundy", "surfer_braids",
            "sushi_teal", "sushi_green",
            # (The steward on his rounds, his push and carry cut from PixMiniMax loops, 2026-12-11: rounds-raw/cut.py.)
            "steward_rounds",

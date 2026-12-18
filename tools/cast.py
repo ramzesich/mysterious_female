@@ -105,8 +105,10 @@ CAST = {
     # fetch_people.py's `BY_HAND`. The old ones' characters, kept on PixelLab: diner_red 6dc96ff4, diner_suit 126b575d,
     # diner_teal f2700aec, diner_linen 89dfbeac, surfer 33bd2921, cagneys_her c3fb03be, cagneys_him cbf3d679,
     # sushi_a ab3f381b, sushi_b e0b56bbe.)
-    "cucina_lilac": ("f33e61b3-9bd2-590e-b6ff-9032baee82ad", {}, {"scale": 0.8}),
-    "cucina_mustard": ("9736d722-a4f7-5635-8bc5-759c3a83ad48", {}, {"scale": 0.8}),
+    # (La Cucina's two made again with a loop each, the user, 2026-12-18: cucina-raw/README.md, its CLIPS and CYCLE are these numbers; the
+    # old two, `cucina_lilac` f33e61b3 and `cucina_mustard` 9736d722, kept in their folders, the source of the new ones' rough.)
+    "cucina_lady": ("", {"hold": 0.25, "up": 8, "rest": 0.4, "lift": 7, "gaze": 0.28, "sigh": 4, "down": 8}, {"canvas": True, "own_colours": True}),
+    "cucina_man": ("", {"hold": 0.4, "drum": 10, "lean": 8, "look": 0.5, "back": 7}, {"canvas": True, "own_colours": True}),
     "seas_navy": ("838401ac-f9b9-580a-9dc1-a6bbecd645c8", {}, {"scale": 0.8}),
     "seas_white": ("7672e5cd-9721-5a0d-a32c-ff13cf817580", {}, {"scale": 0.8}),
     # (The waiter's two diners at tables 2 and 4, the user, 2026-11-28: edits of the two above, "a different person in

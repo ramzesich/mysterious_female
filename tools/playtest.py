@@ -3097,6 +3097,29 @@ def scenario_region1__seasons(b):
     return ok
 
 
+def scenario_region1__cucina(b):
+    """La Cucina's two diners, made again with a loop each (the user, 2026-12-18; assets/source/people/cucina-raw/): each of their clips in its turn, in their
+    own colours at their tables; her cry goes by them."""
+    P = "window.__ship.world.people.byId"
+    b.open("?reset&play")
+    b.teleport(exact_x(166.2), floor_y(5))      # (aft of the rolling cheese, which would have her)
+    clip = lambda n: b.eval(f"{P}.{n}.sprite.anims.currentAnim.key.split('-').pop()")
+    seen, t0 = {"her": set(), "him": set()}, now()
+    while now() - t0 < 17:
+        for k in seen:
+            seen[k].add(clip(f"amb_cucina_{k}"))
+        wait(0.1)
+    b.close_up("region1-cucina", exact_x(161.9), floor_y(5) - 45, 300, 110, 3, 5)
+    ok = check(seen["her"] == {"hold", "up", "rest", "lift", "gaze", "sigh", "down"}, "the lady: her chin on her hand, a gaze, a sigh, up again", sorted(seen["her"]))
+    ok &= check(seen["him"] == {"hold", "drum", "lean", "look", "back"}, "the man: he drums his fingers, leans to look for the waiter, sinks back", sorted(seen["him"]))
+    ok &= check(abs(b.state()["x"] - exact_x(166.2)) < 4, "she has stood there all the while", b.state())
+    b.eval(f"window.__ship.world.shout({exact_x(163.5)}, {floor_y(5)}, 'inside')")
+    wait(0.1)
+    ok &= check(all(b.eval(f"{P}.amb_cucina_{k}.state") == "idle" for k in seen), "her cry goes by them")
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    return ok
+
+
 def scenario_region1__sevenseas(b):
     """The Seven Seas redecorated (the user, 2026-12-15): its back one picture over the live sea, a window at each of the six
     tables; every prop of the room at 12%, its two seated diners too and no more (they were washed twice at first, "too
