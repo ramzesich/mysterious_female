@@ -768,7 +768,7 @@ PEOPLE = {
                         bubble=("cocktail", "!flag:lady", None, 3.4)),
     # (From 134.75 m: the user, 2026-12-17, "Move the rival to the left as well", "even more to the left": midway between the old lady's duffel and the
     # sunbather's lounger. `LADY`'s `rival` and `card`, and `CARD_SPOTS` in tools/ship_layout.py, go with him.)
-    "riv_sundeck": dict(at=(12, 132.8), who="rival", face=1, idle="peek", until="flag:horn"),
+    "riv_sundeck": dict(at=(12, 132.8), who="rival", face=1, idle="search", wash_by=0.6, until="flag:horn"),     # (washed 12%, the user, 2026-12-18)
     "amb_shuffle_a": dict(at=(12, 156.05), who="shuffle_a", face=1, layer="back"),
     # (54, 2026-12-17: they play, src/world/shuffle.js; she with a cue of her own, 1.1 m further aft, the lane as much longer.)
     "amb_shuffle_b": dict(at=(12, 160.35), who="shuffle_b", face=-1, layer="back"),

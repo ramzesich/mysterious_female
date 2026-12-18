@@ -2352,9 +2352,8 @@ block with no sign in `BLOCKS` (a thing on a step is a prop with `flight`, at th
 ## 7m. Part 18: the rival's places, then the kid with his squirt (small; added 2026-12-18, the Refinement session)
 
 1. **The rival off deck 11 and the boat walkway:** done 2026-12-18.
-2. **The rival on the sun deck (`riv_sundeck`): a new animation** (the user: "He needs a new animation"): now he goes down on his knees and up again every
-   two seconds. What he does is the user's to choose; the horn's scene starts from him on his hands and knees (`peek`'s fifth frame, then `start`).
-3. **The kid with his squirt, deck 11 (`npc_kid`):** after the rival (the user: "after the rival we're working on the kid with his squirt"). What is wanted
+2. **The rival on the sun deck (`riv_sundeck`): a new animation:** done 2026-12-18 (7A, `search`, washed 12%).
+3. **The kid with his squirt, deck 11 (`npc_kid`): next** (the user: "after the rival we're working on the kid with his squirt"). What is wanted
    is not said yet: ask.
 
 ## 8. Optional, each only on the user's word

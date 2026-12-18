@@ -86,13 +86,13 @@ const ROOM_WALLS = { 'cabin-8206': 0xece3cf, 'linen-room': 0xdfe8e2 };   // (dra
 // Cucina, Bliss, Cagney's). In full colour: whoever her body meets (a person's `touch`, a line's `blocking` frame by
 // frame, a mover's own figures, `inWay`), while they are in her way (stood aside, serving a table or at a picture
 // with their back to us they are washed, eased over PEOPLE_EASE); whoever she has business with (`npc_`, anyone with
-// a wish over their head); the rival; anyone in a doorway (the room's dark's).
+// a wish over their head); the rival (but on the sun deck, by his `washBy`: 12%, the user, 2026-12-18); anyone in a doorway (the room's dark's).
 const PEOPLE_EASE = 220;    // ms, a figure's wash coming or going as they get in or out of her way
 // (Someone eating a tangerine out of her way, a part of their place's wash, the tangerine in their hand as washed: the
 // user, 2026-11-30: "make the wash slightly less, the sudden change in tone looks weird; the tangerine should take the
 // same wash".)
 const EATING_WASH = 0.6;
-const BUSINESS = /^(npc|riv)_/;
+const BUSINESS = /^npc_/, RIVAL = /^riv_/;
 const FIGURES = /^(people|bumbot|her|court|reading|drill|gags|towels)/;
 // Things whose picture is a map piece (their own `items` hold none, or a small thing on it): the piece's name
 // without its wash's suffix (or a texture's key), found where the thing stands.
@@ -411,7 +411,7 @@ export class Highlight {
         // (A figure cut to a doorway is the room's, in full colour; but for one washed in it too, `washInDoor`: deck 9's
         // cadets, the user, 2026-12-13.)
         if (p.door && !p.washInDoor) return true;
-        if (BUSINESS.test(p.id) || p.bubble) return true;
+        if (BUSINESS.test(p.id) || (RIVAL.test(p.id) && !p.washBy) || p.bubble) return true;
         if (p.blocking !== undefined) return !!p.blocking;
         if (p.inWay !== undefined) return !!p.inWay;
         return !!p.touch && !p.aside && !p.busy;

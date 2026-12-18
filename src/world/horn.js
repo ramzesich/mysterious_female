@@ -244,6 +244,8 @@ export const horn = {
             // --- The officer: off his knees into the air as Bumbot shoots past him, his card out of his pocket; a look
             // after him; after him, over the sunbed.
             // (He goes on forward as the camera passes him on its way to the bow.)
+            // (Washed 12% until then; in his full colours as he is off his knees, eased by src/highlight.js's `restPeople`.)
+            once('officerFull', startAt - 240, () => { if (rival) rival.washBy = 0; });
             if (rival && T >= startAt && T < bowThere) {
                 const o = own.officer, mine = on => { o.setVisible(on); rival.sprite.setVisible(!on); };
                 if (T < startAt + 9 * H.startMs) {

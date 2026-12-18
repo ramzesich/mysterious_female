@@ -10404,3 +10404,14 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Next, the user's order:** his new animation on the sun deck ("7: He needs a new animation": he goes down on his knees and up again every two
   seconds; what he does instead is still open), **then the kid with his squirt** on deck 11.
 - Tests: `boot`, `region6`, `region7`, `mishaps.jet`, `region8.horn` with their cases, 26 scenarios, pass; the rest not run.
+
+## 2026-12-18: the rival on the sun deck, searching (the Refinement session)
+
+- The user: "He needs a new animation" (he went down on his knees and up again every two seconds), and of three ideas "7A": he stays on his hands and
+  knees, looks along the floor, turns to us, lifts his head and listens, a round of 8.5 s (`search` in `tools/cast.py`). Two PixMiniMax clips from his
+  kneeling frame back to itself (`assets/source/people/rival-raw/search/`, its `cut.py`), on credits with the user's yes, 0.19 dollars. The horn's scene
+  still starts from that same frame (`peek`'s), so nothing in it changed.
+- **Washed 12%** ("Wash him 12"; he was in full colour as the rival is everywhere, the sunbather beside him 20%): `wash_by` on his line, the rule in
+  `src/highlight.js`. In the horn's scene the wash is eased off just before he is off his knees.
+- Tests: `boot`, `region8` with its cases (his clip and his wash checked), pass; the rest not run.
+- **Next: the kid with his squirt, deck 11.** What is wanted is to be asked.

@@ -11026,6 +11026,8 @@ def scenario_region8(b):
     s = b.state()
     ok &= check(abs(s["x"] - (L["x"] + L["half"] + 7)) < 3, "the old lady's lounger is across the walk", s["x"] - L["x"])
     ok &= check(person(b, "riv_sundeck")["on"], "the security officer is at the loungers", person(b, "riv_sundeck"))
+    rk = js(b, f"(p => [p.sprite.anims.currentAnim.key, Math.round(p.washK * 100)])({W}.people.byId['riv_sundeck'])")
+    ok &= check(rk == ["people-rival-search", 12], "on his hands and knees, searching, washed 12%", rk)
     b.shot("region8-lady")
     wait(2.4)
     b.eval("window.__ship.lockedUntil = 0")
