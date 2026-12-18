@@ -621,17 +621,15 @@ THEATRE = {"theatre-seat-side", "speaker-stack"} | {f"audience-{k}" for k in ran
 MUTE_W8 = 0.08
 MAGNUMS = {"back-bar", "bar-counter", "chrome-stool", "marble-table", "leather-club-chair", "deco-lamp", "painting-sea",
            "painting-flowers", "brass-ceiling-lamp", "club-armchair", "cocktail-table"}
-# (And for Cagney's booth, its table and plate: the user, 2026-12-18, 12AZ.)
-CAGNEYS = {"steak-booth", "table-dinner", "steak-plate"}
 
 
 def twins(pieces, name):
     """The lighter twins of a piece: "-lt" (12%) and "-w20" (20%), which `tools/wash_levels.py` gives each place
     in the map and the world (the user's levels, 2026-11-20), but for doors and railings, which keep "-bg"; and
-    "-w6" for the theatre's, "-w8" for Magnum's and Cagney's."""
+    "-w6" for the theatre's, "-w8" for Magnum's."""
     if name in THEATRE:
         pieces[f"{name}-w6"] = muted(pieces[name], MUTE_W6)
-    if name in MAGNUMS | CAGNEYS:
+    if name in MAGNUMS:
         pieces[f"{name}-w8"] = muted(pieces[name], MUTE_W8)
     if name in LIGHT or not name.startswith(WASH_KEEP):
         pieces[f"{name}-lt"] = muted(pieces[name], MUTE_LIGHT)

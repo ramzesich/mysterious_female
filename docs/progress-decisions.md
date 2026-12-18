@@ -10417,3 +10417,4 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Other than planned:** not in the plan (§7k had it "offered and not chosen"); the user's word on seeing it. The cake starts 1 m further aft than before.
 - **A fault mended:** ↑ held at the chained ladder answered every frame; once a press now, and no cloud hops away upward.
 - **Tests:** `region8.cagneys` (new), `boot`, `highlight`, `region8`, `region9` pass, the rest not run.
+- **Its couple made again** with their booth and table, each on a loop of their own (12BC): the same log's section. `region8.cagneys` has their clips.

@@ -4180,6 +4180,13 @@ the cake here": on the counter (**1**; 2, Le Bistro). The wash: 20% "too strong"
 - The ladder's sign in the ship's own lettering (`chain` in `src/signs.js`), its chain brighter: offered, taken with "Approved".
 - **Tests:** `region8.cagneys` (new), `boot`, `highlight`, `region8`, `region9` and their cases pass; `check_overlaps` its two old lines. Next label **12BB**.
 
+### Cagney's couple at dinner: BUILT and APPROVED (2026-12-18)
+
+The user, of the two stills in the booth: "These two has to be regenerated and receive proper animation loops". **The same two, at dinner**; her dash: **nothing**; a tangerine: **it rolls by**. **12BC** of three redraws. "Yes" to the loops, "Yes" in play.
+
+- **As built:** `amb_cagneys_her` (`cagneys_lady`: holds, swirls, holds, sips; about 8 s), `amb_cagneys_him` (`cagneys_gent`: cuts, eats, his eyes shut as he chews; about 7 s), each one picture with their seat, he with the table; `hear="own"`. `assets/source/people/cagneys-raw/` (its README).
+- **Tests:** `region8.cagneys` (their clips in it), `boot` and the people's `eaters` pass. 16 cents. Next label **12BE**.
+
 ### 10F, the bedmaker's sheet: BUILT and APPROVED (2026-12-12)
 
 **The first item** (rows 25 and 64, the bedmaker's darting vacuum and a rack of linen) was looked at again: the user,

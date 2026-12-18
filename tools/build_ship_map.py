@@ -2288,9 +2288,7 @@ def build_objects():
     at12(163.3, "golf-balls")
     # Cagney's Steakhouse, made again round its open kitchen (the user, 2026-12-18: "It makes zero sense now", 12AV): its back is one picture
     # (`roompicture`, tools/build_cagneys.py) with its sign, its lamps, its counter and the shaft the funnel's technical ladder comes down (167.2);
-    # the booth at the window is what stands before it. The carving trolley went.
-    # (Its booths 2 px into the floor, the floor over them: the user, 2026-11-26.)
-    around(12, 164 + 419 / 48, "table-dinner-bg", "steak-booth-bg", on_top="steak-plate-bg", chair_dy=-2)
+    # the booth at the window and its table are the couple's own pictures (`amb_cagneys_her`, `amb_cagneys_him`). The carving trolley went.
     # The Sushi Bar: shoji screens, the counter with its fish, stools, red lanterns, a bonsai.
     decor("sushi-doorway", "doorway", exact_x(174), exact_x(174), deck=12, text="Sushi Bar")
     at12(175.2, "shoji-screen")

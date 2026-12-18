@@ -784,8 +784,10 @@ PEOPLE = {
     # (He stays at his door once he has had his coffee: the user, 2026-11-27, the horn's scene remade, "Remove the
     # engineer from there". He stood by the cord with a cloud of a horn, and read on the top after it.)
     "npc_engineer_break": dict(at=(12, 166.2), who="engineer", face=1, dy=-1, idle="idle", after="flag:engineer"),
-    "amb_cagneys_her": dict(at=(12, 164 + 390 / 48), who="cagneys_pearl", face=1, layer="back"),
-    "amb_cagneys_him": dict(at=(12, 164 + 448 / 48), who="cagneys_tweed", face=-1, layer="back"),
+    # (Cagney's couple at dinner in their booth at the window, made again with it and the table (the user, 2026-12-18: 12BC): she swirls her wine and sips, he cuts his
+    # steak and eats, each in their own time. Nothing reaches them, neither her cry nor a tangerine.)
+    "amb_cagneys_her": dict(at=(12, 164 + 382 / 48), who="cagneys_lady", face=1, layer="back", idle="hold", cycle=[("hold", 1), ("swirl", 1), ("hold", 1), ("sip", 1)], hear="own"),
+    "amb_cagneys_him": dict(at=(12, 164 + 438 / 48), who="cagneys_gent", face=1, layer="back", idle="hold", cycle=[("cut", 1), ("hold", 1), ("bite", 1), ("hold", 1)], hear="own"),
     # (His cloud shows a tangerine once she is near, until he has one: the tin of sardines is his for it, 7.)
     "amb_sushi_chef": dict(at=(12, 178.0), who="sushi_chef", face=-1, idle="slice", layer="behind",
                            bubble=("tangerine", None, "flag:sushi", 3)),

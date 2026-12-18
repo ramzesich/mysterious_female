@@ -11534,6 +11534,14 @@ def scenario_region8__cagneys(b):
     wait(0.3)
     b.tap("e")
     ok &= check(wait_js(b, f"{S}.world.carry?.kind === 'cake'", 3), "the cake taken from the counter")
+    # The couple at dinner: each of their clips in its turn, and her cry goes by them.
+    b.teleport(exact_x(171.5), D12)
+    clip = lambda n: b.eval(f"{S}.world.people.byId.{n}.sprite.anims.currentAnim.key.split('-').pop()")
+    seen, t0 = set(), now()
+    while now() - t0 < 12:
+        seen |= {("her", clip("amb_cagneys_her")), ("him", clip("amb_cagneys_him"))}
+        wait(0.3)
+    ok &= check(seen == {("her", "hold"), ("her", "swirl"), ("her", "sip"), ("him", "hold"), ("him", "cut"), ("him", "bite")}, "the couple at dinner: she swirls and sips, he cuts and eats", sorted(seen))
     ok &= check(not b.errors, "no errors", b.errors[:3])
     return ok
 

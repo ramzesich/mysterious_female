@@ -319,8 +319,6 @@ CAST = {
     # (champs_b, the fan before the screen: `champs_fan` below since 2026-12-18, her clips made from its pictures.)
     # (champs_c and champs_d, the two seated at the counter, shrunk to 0.8: `champs_man` and `champs_woman` below since 2026-12-18.)
     # (Cagney's two in its booths and the Sushi Bar's two on its stools: the diners' note above.)
-    "cagneys_pearl": ("85d702a0-3d77-5c4d-9bc8-6e58706f41ac", {}, {"scale": 0.8}),
-    "cagneys_tweed": ("5608b643-1b11-585a-b2ad-08752db150f9", {}, {"scale": 0.8}),
     "sushi_teal": ("b184b9dd-281a-59dc-87a2-ca5fa4ddc989", {}, {"scale": 0.8}),
     "sushi_green": ("9ea2e599-aa07-5330-a559-f00ca5c1cb08", {}, {"scale": 0.8}),
     "bistro_her": ("566ef581-e206-4bc1-a9e5-918e67ac899d", {}, {"scale": 0.8}),
@@ -563,6 +561,9 @@ CAST = {
     # Its extravagant lady at the other table (12AP; extravagant-raw/clips.py), with the table and both its chairs: `hold` her glass held up, `sip`.
     # (Two more of her kind wait there for a place of their own: a turban and a plumed hat.) Its violinist (12AL; violinist-raw/clips.py), her
     # frames set by src/world/violinist.js: `walk` gliding as she plays, `play` from behind, `note` the bow slips, `bat` its flick.
+    # (Cagney's couple at dinner, each with their seat, he with the table: the user, 2026-12-18, 12BC; assets/source/people/cagneys-raw/.)
+    "cagneys_lady": ("", {"hold": 0.45, "swirl": 7, "sip": 8}, {"canvas": True, "own_colours": True}),
+    "cagneys_gent": ("", {"hold": 1.4, "cut": 8, "bite": 8}, {"canvas": True, "own_colours": True}),
     "beehive": ("", {"hold": 0.2, "sip": 8}, {"canvas": True, "own_colours": True}),
     "violinist": ("", {"walk": 9, "play": 8, "note": 12, "bat": 15}, {"canvas": True, "own_colours": True}),
 }
