@@ -799,6 +799,9 @@ PEOPLE = {
     # five seconds he kisses hers. Only eyes for each other: neither her cry nor a tangerine reaches them, `hear`. The old pair and
     # Los Lobos' waiter in the sombrero went with the old rooms.)
     "amb_bistro_pair": dict(at=(12, 206.3), who="anniversary", face=1, layer="back", idle="hold", cycle=[("hold", 1), ("kiss", 1)], hear="own"),
+    # (The extravagant lady at the other table, its left chair (12AP), with her table: a sip of wine every seven seconds; she takes no notice either. The
+    # couple's kiss is the violinist's to time since she is there, `haz_violin_12`, src/world/violinist.js.)
+    "amb_bistro_lady": dict(at=(12, 10290 / 48 - 10), who="beehive", face=1, layer="back", idle="hold", cycle=[("hold", 1), ("sip", 1)], hear="own"),
     "amb_sportsbar_a": dict(at=(11, 205.9), who="fan_a", face=1, idle="cheer", after="region:8", layer="back"),
     # (The one in the middle with her back to us, under the big screen: the user, 2026-12-15.)
     "amb_sportsbar_b": dict(at=(11, 206.75), who="fan_b", face=1, idle="watch", after="region:8", layer="back"),
@@ -1832,6 +1835,8 @@ QUEUES = {"haz_queue": (11, 173.0625, 185.604, 0.7, ["queue_a", "queue_b", "queu
           # other, but so that we could still jump over each one. The guy in the center stays where he is"), between the glass wall's posts; src/world/taichi.js.
           "haz_taichi_12": (12, 116.5, 121.5, 0, ["taichi_teacher", "taichi_man", "taichi_woman"], {"stand": True, "gaps": [0, 120, 240], "bounce": True, "face": -1, "dy": -1, "taichi": True, "until": "flag:catch"}),
           # Champs' fan with the foam finger (56; the user, 2026-12-18: 12AF), before the bar's screen: at each goal she leaps round into her way; src/world/fan.js.
+          # Le Bistro's violinist (53; the user, 2026-12-18: 12AL, 12AR), from the lady's table to the couple's and back, 30 px/s; src/world/violinist.js.
+          "haz_violin_12": (12, 10296 / 48 - 10, 10387 / 48 - 10, 0.625, ["violinist"], {"browse": [[0, 91, 0.625, [0, 91]]], "bounce": True, "dy": -1, "violin": True, "until": "flag:catch"}),
           "haz_fan_12": (12, 94.7917, 94.7917, 0, ["champs_fan"], {"stand": True, "bounce": True, "dy": -1, "fan": True, "roomX": (82 + 10) * 48, "until": "flag:catch"}),
           "haz_twist_6": (6, 116.4, 116.6, 0, ["twist"], {"stand": True, "bounce": True, "dy": -1, "twist": True}),
           # Deck 11's man with the elastic band across the aerobics studio, tied to its wall bars (the user, 2026-12-17: 11EF, A); src/world/band.js.

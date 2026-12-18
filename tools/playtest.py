@@ -11392,8 +11392,7 @@ def scenario_region8__bird(b):
 def scenario_region8__terrace(b):
     """Deck 12's lamp on the terrace's wall (L4) and the two restaurants made again (12AK; the user, 2026-12-18): off the climb, up to
     the terrace's door, it is lit, in profile on the wall's outer face; on through Los Lobos, under the pinata, and Le Bistro, each
-    with its picture and its window on the sea, the anniversary couple at Le Bistro's window hand in hand, then his kiss, whatever she
-    cries or throws; a flare puts her back at the lamp, on deck 12, and nothing reaches her there."""
+    with its picture and its window on the sea; a flare puts her back at the lamp, on deck 12, and nothing reaches her there."""
     S = "window.__ship"
     mine = lambda: b.eval(f"{S}.save.lastCheckpoint")
     b.open("?reset&play&at=terrace&cards=all", start=None)
@@ -11413,24 +11412,16 @@ def scenario_region8__terrace(b):
     hold_until(b, "left", lambda st: st["x"] < exact_x(210.1), 8)
     b.key("down", False)
     wait(0.3)
-    for m in (208, 202):
-        hold_until(b, "left", lambda st: st["x"] < exact_x(m) + 20, 10)
-        b.tap("e")
-        wait(0.3)
+    hold_until(b, "left", lambda st: st["x"] < exact_x(208) + 20, 10)
+    b.tap("e")
+    wait(0.3)
+    ok &= check(hold_until(b, "left", lambda st: st["x"] < exact_x(208) - 12, 3) is not False and b.state()["x"] < exact_x(208), "under the pinata and through Los Lobos by key", b.state())
+    b.teleport(10230, D12)                  # (past Le Bistro's violinist, `region8.violin`)
+    hold_until(b, "left", lambda st: st["x"] < exact_x(202) + 20, 3)
+    b.tap("e")
+    wait(0.3)
     hold_until(b, "left", lambda st: st["x"] < exact_x(201), 6)
-    ok &= check(b.state()["x"] < exact_x(201), "under the pinata and through both rooms by key", b.state())
-    pair = lambda: b.eval(f"(p => [p.sprite.x, p.sprite.flipX, p.sprite.anims.currentAnim.key.split('-').pop()])({S}.world.people.list.find(p => p.id === 'amb_bistro_pair'))")
-    b.teleport(exact_x(204.3), D12)
-    ok &= check(wait_js(b, f"{S}.world.people.list.find(p => p.id === 'amb_bistro_pair').sprite.anims.currentAnim.key.endsWith('kiss')", 8), "the couple at the window: he kisses her hand", pair())
-    ok &= check(wait_js(b, f"{S}.world.people.list.find(p => p.id === 'amb_bistro_pair').sprite.anims.currentAnim.key.endsWith('hold')", 4), "and they are hand in hand again", pair())
-    b.eval(f"{S}.save.tangerines = 2; {S}.refreshHud(); 1")
-    b.hold("right", 0.1)
-    b.tap("f")
-    wait(0.8)
-    past = b.eval(f"{S}.loose.all.map(t => Math.round(t.img.x))")
-    b.tap("d")                              # (through it, hers again)
-    wait(0.5)
-    ok &= check(pair() == [10382, False, "hold"] and len(past) == 1 and past[0] > 10350, "a tangerine and her cry: nothing to them, the tangerine on past them", (pair(), past))
+    ok &= check(b.state()["x"] < exact_x(201), "and out of Le Bistro", b.state())
     b.eval(f"{S}.lastMishap = null")
     for _ in range(6):
         b.teleport(exact_x(194), D12)
@@ -11445,6 +11436,75 @@ def scenario_region8__terrace(b):
     b.eval(f"{S}.lastMishap = null")
     wait(12)
     return ok & check(not b.eval(f"!!{S}.lastMishap"), "standing there twelve seconds, nothing reaches her", b.eval(f"{S}.lastMishap"))
+
+
+def scenario_region8__violin(b):
+    """Le Bistro's people (53; the user, 2026-12-18; src/world/violinist.js): the violinist plays at the extravagant lady's table, out of her way,
+    the couple kissing meanwhile, walks across, in her way, plays at the couple's, and back; her music while she is near, not through the wrong
+    note; dashed through, the wrong note, and on; a tangerine at her walking batted back, at a table it flies by; run into, 10f; stood in her
+    way she turns back; the lady sips her wine; after the catch she is gone, the couple and the lady go on."""
+    S = "window.__ship"
+    Q = f"{S}.world.movers.find(m => m.def?.id === 'haz_violin_12')"
+    st = lambda: b.eval(f"{Q}.state()")
+    lady = f"{S}.world.people.byId.amb_bistro_lady.sprite"
+    b.open("?reset&play&at=bistro&cards=all", start=None)
+    b.teleport(exact_x(203), D12)
+    wait(0.3)
+    b.eval(f"{Q}.go('lady'); 1")
+    wait(1)
+    s = st()
+    ok = check(s["x"] == 10296 and s["stage"] == "lady" and not s["blocking"] and s["dir"] == -1 and s["kissing"], "at the lady's table, out of her way; the couple's kiss", s)
+    ok &= check(s["playing"] and abs(s["level"] - 0.5) < 0.01, "her music, near her", s)
+    ok &= check(wait_js(b, f"{lady}.anims.currentAnim.key.endsWith('sip')", 8), "the lady sips her wine")
+    ok &= check(wait_js(b, f"{Q}.state().stage === 'walk'", 5) and st()["blocking"] and st()["way"] == 1, "across, in her way", st())
+    ok &= check(wait_js(b, f"{Q}.state().stage === 'couple'", 5) and st()["x"] == 10387 and not st()["blocking"] and not st()["kissing"], "at the couple's table, no kiss behind her", st())
+    b.shot("region8-violin")
+    # A tangerine at her table flies by; walking she bats it back.
+    b.eval(f"{S}.save.tangerines = 9; {S}.refreshHud(); 1")
+    throw = lambda gap: (b.teleport(b.eval(f"{Q}.p.x") - gap, D12), b.hold("right", 0.06), b.tap("f"))
+    throw(90)
+    ok &= check(not wait_js(b, f"!!{Q}.act", 0.9), "a tangerine at her table: it goes by her", st())
+    b.eval(f"[...{S}.loose.all].forEach(t => {S}.loose.remove(t)); 1")
+    wait_js(b, f"{Q}.state().stage === 'walk'", 8)
+    wait(0.3)
+    throw(110)
+    ok &= check(wait_js(b, f"{Q}.state().act === 'bat'", 1.5) and wait_js(b, f"{S}.loose.all.some(t => t.img.body?.velocity.x < -60)", 1), "walking, she bats it back, her eyes shut", st())
+    b.eval(f"[...{S}.loose.all].forEach(t => {S}.loose.remove(t)); 1")
+    # Dashed through: the wrong note.
+    wait_js(b, f"{Q}.state().stage === 'walk' && {Q}.state().way > 0 && !{Q}.act && {Q}.p.x > 10305", 14)
+    b.eval(f"{S}.lastMishap = null")
+    b.teleport(b.eval(f"{Q}.p.x") - 70, D12)
+    b.hold("right", 0.12)
+    b.key("right", True)
+    b.tap("d")
+    note = wait_js(b, f"{Q}.state().act === 'note'", 2)
+    b.key("right", False)
+    wait(0.2)
+    s = st()
+    ok &= check(note and s["dir"] == 1 and not s["blocking"] and not s["playing"] and not b.eval(f"!!{S}.lastMishap"), "dashed through: the wrong note, her eyes after her, the music broken off", s)
+    ok &= check(wait_js(b, f"!{Q}.act && {Q}.state().playing", 2), "and she plays on", st())
+    # Stood in her way: she turns back. Run into: 10f.
+    wait_js(b, f"{Q}.state().stage === 'lady'", 14)
+    b.teleport(10350, D12)
+    ok &= check(wait_js(b, f"{Q}.state().stage === 'walk'", 6) and wait_js(b, f"{Q}.state().way === -1", 3) and b.eval(f"!{S}.lastMishap"), "stood in her way: back to the table she came from", st())
+    wait_js(b, f"{Q}.state().stage === 'lady' && {Q}.t < 1", 6)
+    b.teleport(exact_x(203), D12)
+    wait_js(b, f"{Q}.state().stage === 'walk'", 6)
+    wait(0.5)
+    b.teleport(b.eval(f"{Q}.p.x") - 60, D12)
+    wait(0.05)
+    b.hold("right", 0.9)
+    ok &= check(b.eval(f"{S}.lastMishap?.id") == "10f", "run into: the bounce", b.eval(f"{S}.lastMishap"))
+    wait_js(b, f"!{S}.respawning && {S}.mode === 'play'", 12)
+    b.teleport(exact_x(182), D12)
+    wait(0.3)
+    ok &= check(not st()["playing"], "out of earshot no music", st())
+    # After the catch.
+    b.open("?reset&play&at=bistro&cards=all&did=catch", start=None)
+    b.teleport(exact_x(203), D12)
+    kiss = wait_js(b, f"{Q}.kissing", 8)
+    ok &= check(kiss and not st()["on"] and not st()["playing"] and b.eval(f"{lady}.visible"), "after the catch she is gone, the couple and the lady go on", st())
+    return ok
 
 
 def scenario_region8__fan(b):
@@ -13610,7 +13670,7 @@ def scenario_sound(b):
     # Every effect the code names is one that exists.
     names = set(sum(b.eval(f"Object.values({S}.groups)"), []))
     api = {"at", "listen", "speaker", "ambience", "toggle", "unlock", "render", "counts", "log", "groups", "layers", "demos", "muted",
-           "enabled", "running", "hold", "loop", "preload", "looping",   # (loop, preload: the recordings, src/world/choir.js)
+           "enabled", "running", "hold", "loop", "reaches", "preload", "looping",   # (loop, reaches, preload: the recordings, src/world/choir.js, violinist.js)
            "freeze"}   # (the pause screen's: everything held still, 2026-12-10)
     used = {}
     for path in (ROOT / "src").rglob("*.js"):

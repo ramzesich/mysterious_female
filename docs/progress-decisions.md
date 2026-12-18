@@ -10317,3 +10317,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   in the new maps, both entries kept.
 - **Tests:** 138 scenarios (`boot stairs checkpoints loads eaters region1` to `region6 region8 region9 finale highlight throw golden mishaps sound` and their cases); one failed, on main alone too: `region1` still looked for "WET FLOOR" over her at the
   foot of the cleaner's stairs, where the approved way is the shrug alone; the check brought to it, and `region1` passes. The rest not run. `check_overlaps` its two old lines.
+
+## 2026-12-18: Le Bistro's violinist and its extravagant lady (the Implementation session, on the user's word)
+
+- **What:** a concert violinist plays from table to table, in the way only as she walks; an extravagant lady sips her wine at the second table; the couple kiss while the violinist is away. `src/world/violinist.js`; the log's section.
+- **Other than planned:** a woman, two tables, and a real recording (CC0, one violin) in place of generated music, which never came without other instruments.
+- **Tests:** `boot`, `sound`, `region8.violin` (new), `region8.terrace`, `region8.fan`, `region5.choir`, `throw` pass, the rest not run; `check_overlaps` its two old lines.

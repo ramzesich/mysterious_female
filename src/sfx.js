@@ -718,6 +718,11 @@ const people = {
     // Hands: clapping for `s` seconds; with voices on top.
     clap: (s = 1.6) => applause(s, 0.2),
     cheer: (s = 2.2) => { applause(s, 0.18); for (let i = 0; i < 4; i++) voice([[0, r(330, 420)], [0.5, r(520, 680)], [1, r(420, 520)]], r(0.5, 0.9), 0.035, r(0, s * 0.4)); },
+    // Le Bistro's violinist dashed through (deck 12): the bow slips, two strings scraped up and apart, a scratch of hair on them.
+    wrongNote: () => { tone(587, 0.34, { type: 'sawtooth', path: [[0, 587], [0.3, 940], [1, 1210]], vol: 0.085, attack: 0.012, release: 0.12, vib: [31, 26] });
+        tone(622, 0.3, { type: 'sawtooth', path: [[0, 622], [0.5, 760], [1, 700]], vol: 0.06, t: 0.02, attack: 0.012, release: 0.12 }); noise(0.26, { band: [2600, 4200], q: 2.2, vol: 0.1, attack: 0.01 }); },
+    // Her bow flicked out, a tangerine off it.
+    bowFlick: () => { noise(0.12, { band: [2400, 1200], q: 1.2, vol: 0.14, attack: 0.02 }); tone(330, 0.09, { type: 'sine', to: 210, vol: 0.12, t: 0.05 }); },
     // A goal on the bar's screen (Champs, deck 12): the crowd's roar out of the television, swelling and sinking, a few voices in it.
     goal: () => { noise(1.9, { band: [420, 760], q: 0.7, vol: 0.3, attack: 0.12, release: 1.1 }); noise(1.6, { band: 1500, q: 0.9, vol: 0.12, t: 0.05, attack: 0.2, release: 1 });
                   for (let i = 0; i < 4; i++) voice([[0, r(260, 330)], [0.3, r(420, 520)], [1, r(340, 400)]], r(0.8, 1.2), 0.03, r(0, 0.25)); },
@@ -1109,8 +1114,10 @@ export const sfx = {
         return muted;
     },
     // A recording looped at her ear (through the master: M mutes it) until `stop()`, faded in over `fadeIn` s and out in
-    // 0.08 s. Not loaded yet, it starts once it is, unless stopped by then.
-    loop(url, gain = 1, fadeIn = 0.2) {
+    // 0.08 s. Not loaded yet, it starts once it is, unless stopped by then. `part`: only a part of it, round and round, s (a seamless
+    // loop kept with its own end before it and its beginning after it: the coding puts a little silence at a recording's head).
+    // `level(v)`: its gain from now on (Le Bistro's violinist, by how near she is).
+    loop(url, gain = 1, fadeIn = 0.2, part = null) {
         const r = recording(url);
         let src = null, g = null, stopped = false;
         const start = buf => {
@@ -1124,11 +1131,17 @@ export const sfx = {
             g.gain.setValueAtTime(0, t);
             g.gain.linearRampToValueAtTime(gain, t + fadeIn);
             src.connect(g).connect(a.master);
-            src.start(t);
+            if (part) Object.assign(src, { loopStart: part.from, loopEnd: part.from + part.length });
+            src.start(t, part?.from ?? 0);
             looping.add(url);
         };
         if (r.buf) start(r.buf); else r.wait?.then(start);
         return {
+            get gain() { return gain; },
+            level(v) {
+                gain = v;
+                if (g && src) g.gain.setTargetAtTime(v, g.context.currentTime, 0.08);
+            },
             stop() {
                 stopped = true;
                 looping.delete(url);
@@ -1141,6 +1154,15 @@ export const sfx = {
                 src = null;
             },
         };
+    },
+    // How much of a recording at (x, y) reaches her ears, 0 to 1: whole within `full` px, none from `from` on, through a shut door or a
+    // wall as the effects are (one muffles it, two silence it), from her own deck only.
+    reaches(x, y, full, from) {
+        if (!ear.set) return 0;
+        const deck = ear.deck !== null ? ear.deckOf(y) : null, way = ear.between?.({ x, y }) ?? null;
+        if ((deck !== null && deck !== ear.deck && !way?.across) || way?.walls >= 2) return 0;
+        const k = 1 - Math.max(0, Math.min(1, (Math.abs(x - ear.x) - full) / (from - full)));
+        return k * k * (way?.walls === 1 ? SOUND.muffle.level : 1);
     },
     // (Fetched ahead, so that it is ready when asked for: as she nears the thing that plays it.)
     preload: url => { recording(url); },

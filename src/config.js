@@ -1863,6 +1863,13 @@ export const FAN = { watch: 3.2, tell: 0.45, cheer: 1.5, watchFps: 5, fps: 14, o
                      glove: 34, batAt: [2, 3], batFps: 15, batHigh: 50, armHigh: 26, batV: [150, 70],
                      bar: { eat: 0.5, fist: 0.15, fistS: 1.6, sip: 1.3, beer: 0.3, beerS: 1.7, held: 5, rubs: 2, light: 0.6, counter: 90, span: [330, 563] } };
 
+// Le Bistro's violinist (53, the user, 2026-12-18; src/world/violinist.js): `stay` s at each table, her walk between them (`v` on her line), her clips' paces; `near` px:
+// she turns back short of her standing in her way; the couple's kiss `kissAt` s after she is at the other table, every `kissRest` s once she is gone; the bow's flick
+// meets a tangerine `batAt` frames in, `bow` px before her middle, at a height of `batHigh` px, and sends it off at `batV`. Her music: `loop`, where in the recording it
+// begins (it has a little of its end before that and of its beginning after) and how long it is, s; whole within `full` px of her, gone at `from`.
+export const VIOLIN = { stay: 4, playFps: 8, walkFps: 9, noteFps: 12, near: 40, kissAt: 0.5, kissRest: 5, batFps: 15, batAt: 6, bow: 34, batHigh: [14, 58], batV: [150, 70],
+                        src: 'assets/sound/violin.mp3', loop: [0.25, 33.97], gain: 0.5, full: 120, from: 480 };
+
 export const CONGA = { speed: 29, gap: 18, herGap: 20, rad: 8, fps: 8, herFps: 11, shakeFps: 10, short: 40, over: 44, reach: 8,
                        grace: 4000, share: 3000 };
 export const TARP = { fps: 10, flutters: 2, out: [5, 24], gagFps: 12, front: 17, hit: 3, lands: 9, stack: [102, 250, 44], lull: 0.3, full: 7, near: 900 };

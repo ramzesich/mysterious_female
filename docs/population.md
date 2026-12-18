@@ -1064,7 +1064,7 @@ flourish starts so that the flame is up as she gets there; stopped, she passes i
 
 **The aft lobby 194-202.** `blk_fans` from below.
 
-**Le Bistro 202-208.** (Made again 2026-12-18 after the real room, as Los Lobos: `tools/build_restaurants.py`; the old couple and the waiter gone.) 206.3 `amb_bistro_pair`: an elderly couple on their anniversary at the window, hand in hand, every five seconds he kisses hers; nothing disturbs them. **Los Lobos 208-214.** 211 `sec_pinata`: the piñata hung
+**Le Bistro 202-208.** (Made again 2026-12-18 after the real room, as Los Lobos: `tools/build_restaurants.py`; the old couple and the waiter gone.) 206.3 `amb_bistro_pair`: an elderly couple on their anniversary at the window, hand in hand, he kisses hers while the violinist is at the other table; nothing disturbs them. 204.4 `amb_bistro_lady`: an extravagant lady in a lilac beehive sips her wine. 204.5 to 206.4 `haz_violin_12`: a violinist from table to table, in her way only as she walks (`src/world/violinist.js`). **Los Lobos 208-214.** 211 `sec_pinata`: the piñata hung
 from the ceiling; the dash breaks it: `tan_12_pinata`.
 
 **The aft terrace 214-220.** `gust_terrace` (every 7 s); 220 the rail: hop onto the sun cover and

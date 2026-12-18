@@ -560,4 +560,9 @@ CAST = {
     # Le Bistro's couple on their anniversary (the user, 2026-12-18), one picture of the two with their table and chairs
     # (anniversary-raw/clips.py): `hold` five seconds hand in hand, `kiss` he kisses her hand.
     "anniversary": ("", {"hold": 0.2, "kiss": 7.5}, {"own_colours": True}),
+    # Its extravagant lady at the other table (12AP; extravagant-raw/clips.py), with the table and both its chairs: `hold` her glass held up, `sip`.
+    # (Two more of her kind wait there for a place of their own: a turban and a plumed hat.) Its violinist (12AL; violinist-raw/clips.py), her
+    # frames set by src/world/violinist.js: `walk` gliding as she plays, `play` from behind, `note` the bow slips, `bat` its flick.
+    "beehive": ("", {"hold": 0.2, "sip": 8}, {"canvas": True, "own_colours": True}),
+    "violinist": ("", {"walk": 9, "play": 8, "note": 12, "bat": 15}, {"canvas": True, "own_colours": True}),
 }
