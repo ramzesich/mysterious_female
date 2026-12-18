@@ -15883,7 +15883,7 @@ def scenario_region2__bliss(b):
 def scenario_region2__letter(b):
     """Guest Services' letter (deck 5; the user, 2026-12-14): an envelope in the receptionist's cloud until she has handed
     it over once; E, the letter full screen; a key, it is handed back and she is free; every E after the next letter, round and
-    round (the second a drawing, the same in both languages; 2026-12-18), no cloud; no pulse, no chime; nothing with a load; the Ukrainian page in Ukrainian."""
+    round (the second a drawing, the third a note on an envelope, both the same in both languages; 2026-12-18), no cloud; no pulse, no chime; nothing with a load; the Ukrainian page in Ukrainian."""
     S = MS
     thing = f"{S}.world.things.find(t => t.id === 'gs_letter')"
     desk = f"{S}.world.people.byId.npc_reception"
@@ -15899,7 +15899,7 @@ def scenario_region2__letter(b):
         wait(0.4)
         ok &= check(b.eval(f"({S}.highlight.state().flatMap(q => q.parts)).length") == 0, "nothing at the counter pulses")
         chimes = b.eval("window.__sfx.counts.secret || 0")
-        for turn, want in (("the first E", want), ("the second E", "guest-letter-vase"), ("the third E", want)):
+        for turn, want in (("the first E", want), ("the second E", "guest-letter-vase"), ("the third E", "guest-letter-sunset"), ("the fourth E", want)):
             b.tap("e")
             ok &= check(wait_js(b, f"{desk}.sprite.alpha === 0 && {S}.mode === 'scripted'", 1), f"{turn}: the receptionist's clip in her place")
             wait_js(b, f"({S}.world.library.panels || 0) > 0", 6)

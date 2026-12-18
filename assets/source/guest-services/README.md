@@ -29,3 +29,8 @@ Built by `tools/build_guest_services.py`. 45 generations with the tries.
 
 No generation. `letter-vase.png`: a child's birthday drawing, by `vase/make.py` from the user's photo (`reference/letters/vase.jpg`, git-ignored: never
 committed or sent anywhere). The same in both languages. The build copies it as it is.
+
+## The third letter (2026-12-18)
+
+No generation. `letter-sunset.png`: a note on an opened envelope, by `sunset/make.py` from the user's photo (`reference/letters/sunset.jpg`, git-ignored:
+never committed or sent anywhere). The same in both languages.

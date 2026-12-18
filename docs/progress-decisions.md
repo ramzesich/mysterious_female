@@ -10375,3 +10375,11 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   computer (`assets/source/guest-services/vase/make.py`), its writing traced stroke by stroke with its crossed-out letters, shown at 2x. No generation,
   the photo sent nowhere and not in the repository. The photo cuts off the vase's left side and foot, and so does the letter.
 - Tests: `boot`, `region2.letter` (the rotation, both languages) pass, the rest not run.
+
+## 2026-12-18: Guest Services' third letter, a note on an opened envelope (the Refinement session)
+
+- The user's photo, "another letter": made by rule on this computer (`assets/source/guest-services/sunset/make.py`), the ink taken off the paper and
+  shrunk by itself in three strengths, so that the cursive stays readable; only the heart under the exclamation mark drawn again. Shown as A, the whole
+  envelope, and B, closer, its tip and foot cut off; the user: "B". 413 x 261 px at 2x, third in the round, the same in both languages. No generation,
+  the photo sent nowhere and not in the repository.
+- Tests: `boot`, `region2.letter` (four E's, both languages) pass, the rest not run.

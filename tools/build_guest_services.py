@@ -15,6 +15,7 @@ From `assets/source/guest-services/` (its README has the jobs) into `assets/ship
   user's own.** The sheet is made taller than it was generated, for its twelve lines (`TALLER`).
 - `letter-vase.png`: the second letter (the user, 2026-12-18), the same in both languages: a child's birthday drawing, `letter-vase.png` there as
   it is (made from the user's photo by `vase/make.py` there).
+- `letter-sunset.png`: the third (the same day), the same in both languages: a note on an opened envelope, by `sunset/make.py`.
 """
 import json
 from pathlib import Path
@@ -126,7 +127,8 @@ def letters():
             if line:
                 pixelzone.text(p, (LEFT, FIRST + i * LEADING), line, INK)
         p.save(OUT / f"letter-{lang}.png")
-    Image.open(SRC / "letter-vase.png").save(OUT / "letter-vase.png")
+    for name in ("vase", "sunset"):
+        Image.open(SRC / f"letter-{name}.png").save(OUT / f"letter-{name}.png")
 
 
 if __name__ == "__main__":

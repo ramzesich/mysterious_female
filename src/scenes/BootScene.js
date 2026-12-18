@@ -134,7 +134,7 @@ export class BootScene extends Phaser.Scene {
         this.load.spritesheet('guest-give', 'assets/ship/guest-services/give.png', { frameWidth: 128, frameHeight: 96 });
         this.load.spritesheet('guest-tap', 'assets/ship/guest-services/tap.png', { frameWidth: 96, frameHeight: 96 });
         this.load.image('guest-envelope', 'assets/ship/guest-services/envelope.png');
-        for (const l of ['en', 'ua', 'vase']) this.load.image(`guest-letter-${l}`, `assets/ship/guest-services/letter-${l}.png`);
+        for (const l of ['en', 'ua', 'vase', 'sunset']) this.load.image(`guest-letter-${l}`, `assets/ship/guest-services/letter-${l}.png`);
         this.load.json('guest-services', 'assets/ship/guest-services/guest.json');
         // The lighting booth's bar of lamps (tools/build_lamp_bar.py).
         this.load.image('lampbar-truss', 'assets/ship/lamp-bar/truss.png');
