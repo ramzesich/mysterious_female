@@ -10461,3 +10461,9 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Tests:** `boot highlight checkpoints stairs loads region6` to `region9 mishaps finale` with their cases, 92 scenarios, pass; the rest not run. `tools/check_overlaps.py` lists the same two as before
   (balcony washing against cabin doors inside, decks 8 and 10).
 - **Next, the user's order:** the Art Gallery's two painting handlers washed a little; the Internet Café's overhaul; Tradewinds'; then the Art Gallery shown to the user. (They no longer wait for deck 12.)
+
+## 2026-12-18: the Art Gallery's painting put down is washed (the Refinement session)
+
+- The user: the two handlers washed a little "when they are passable, when they put their painting down". Put down or dropped, the two and the painting are washed as the gallery's props are
+  (20%, over 0.22 s); in full colour again as they begin to lift it, and while they carry it (`GalleryPainting` in `src/world/movers.js`, by `restPicture`). It is everyone's rule on the ship; they had been left out of it.
+- Tests: `boot`, `region3.painting` pass, the rest not run.

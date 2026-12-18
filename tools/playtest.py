@@ -4431,8 +4431,12 @@ def scenario_region3__painting(b):
     ok = check(st()[0] == "carry", "the two carry the painting", st())
     # To the aft end: set down, rest, picked up the other way.
     carrying(d[1] - 20, 1)
+    washed = lambda: b.eval(f"(m => [m.pic, m.men].map(o => Math.round(100 * ({S}.highlight.rest.get(o)?.over.alpha ?? 0))))({M})")
+    ok &= check(washed() == [0, 0], "carried, the two and the painting in full colour", washed())
     ok &= check(wait_js(b, f"{M}.state === 'rest'", 4), "at the aft end they set it down and rest", st())
-    ok &= check(wait_js(b, f"{M}.state === 'carry' && {M}.dir < 0", 8), "then pick it up and carry it back", st())
+    wait(0.3)
+    ok &= check(washed() == [20, 20], "put down, they and it are washed as the gallery's props", washed())
+    ok &= check(wait_js(b, f"{M}.state === 'carry' && {M}.dir < 0", 8) and washed() == [0, 0], "then pick it up, in full colour, and carry it back", (st(), washed()))
     # Her cry: set down where they are.
     carrying(exact_x(139), 1)
     b.teleport(exact_x(139) + 130, d[2], "inside"); wait(0.2)

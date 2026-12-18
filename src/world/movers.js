@@ -3481,6 +3481,7 @@ export class GalleryPainting {
         this.state = 'carry';
         this.play('walkE');
         this.hitAt = 0;
+        this.washK = 0;
         // (In their place from the start: until she first came near they stood at the world's corner, (0, 0), in the sky
         // the intro's view from afar shows; the user circled them there, 2026-11-30.)
         this.place(this.frame(s.time.now));
@@ -3567,6 +3568,11 @@ export class GalleryPainting {
         }
         // (The painting's middle is the canvas's column 63.5: its left column at 41, 46 wide.)
         this.place(this.frame(time));
+        // (Put down, she walks by them: the two and the painting washed as the gallery's props are, as everyone out of her
+        // way is; in full colour again as they begin to lift it. The user, 2026-12-18.)
+        const down = this.state === 'down' || this.state === 'rest';
+        this.washK = Phaser.Math.Clamp(this.washK + (down ? 1 : -1) * dt * 1000 / P.washMs, 0, 1);
+        for (const o of [this.pic, this.men]) s.highlight?.restPicture(o, this.washK, this.x, d.y);
         // Into them while they carry it: on the floor, the one on her side; in the air, only the painting, and over its
         // top she is clear.
         // (Only on its own deck: within 100 px either way it hit her through the floor from deck 6 in a jump, 144 px
