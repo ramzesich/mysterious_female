@@ -10383,3 +10383,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   envelope, and B, closer, its tip and foot cut off; the user: "B". 413 x 261 px at 2x, third in the round, the same in both languages. No generation,
   the photo sent nowhere and not in the repository.
 - Tests: `boot`, `region2.letter` (four E's, both languages) pass, the rest not run.
+
+## 2026-12-18: her husband's letter, the first at Guest Services; the rotations kept in the save (the Refinement session)
+
+- The user's own text in both languages, "we'll start with this one in the game": the first letter on a new game, the Shprotik one after it, then the
+  drawing and the envelope. On the Shprotik letter's sheet, its three parts each in a third of the folds, a red heart last (`letter-husband-en.txt`,
+  `-ua.txt`; `husbands()` in `tools/build_guest_services.py`). Two spellings corrected on the user's word («відеогра», «експериментуй»). No generation.
+- The user: "the letter rotation and the music rotation should also be part of the save. Meaning, that the rotation continues on load, not restarts."
+  `turns` in the save: the last letter and the last song at the Spinnaker's piano, by name, written as each is given or played (`nextTurn`, `tookTurn` in
+  `src/save.js`). A new game starts both again; with the save off (`DEV_FRESH`) so does every load, but with `?real`.
+- Tests: `boot`, `region2.letter`, the new `region2.turns` (both over loads), `region9.spinnaker` pass, the rest not run.

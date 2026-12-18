@@ -34,3 +34,7 @@ committed or sent anywhere). The same in both languages. The build copies it as 
 
 No generation. `letter-sunset.png`: a note on an opened envelope, by `sunset/make.py` from the user's photo (`reference/letters/sunset.jpg`, git-ignored:
 never committed or sent anywhere). The same in both languages.
+
+## Her husband's letter, the first she is given (2026-12-18)
+
+No generation. `letter-husband-en.txt`, `letter-husband-ua.txt`: **the user's own text**, two spellings corrected on their word; ♥ the red heart.

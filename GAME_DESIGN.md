@@ -1728,7 +1728,7 @@ furniture, balanced on a thing, in the air or behind someone (`SEATS` in `tools/
   is in `src/lang.js` in both; the ship's own signs and plates and her «Кісюнічка!!!» stay as they are. The welcome
   screen's LANGUAGE button switches it; `?lang=ua` for a session.
 - **Sound:** effects only, all synthesised (`src/sfx.js`); the one music is Magnum's pianist's (2026-12-05). M mutes.
-- **Save:** written at every checkpoint to the browser's localStorage; off while the game is made (`DEV_FRESH` in
+- **Save:** written at every checkpoint to the browser's localStorage (with it, where Guest Services' letters and her songs at the piano have got to, the user, 2026-12-18); off while the game is made (`DEV_FRESH` in
   `src/config.js`, set to false before the gift).
 
 ### 7.2 Stack

@@ -13,9 +13,11 @@ From `assets/source/guest-services/` (its README has the jobs) into `assets/ship
 - `letter-en.png`, `letter-ua.png`: the open letter, one of each language, its text set in the books' lettering from
   `letter-en.txt` and `letter-ua.txt` (one line of the file a line of the letter, an empty one a gap). **The texts are the
   user's own.** The sheet is made taller than it was generated, for its twelve lines (`TALLER`).
-- `letter-vase.png`: the second letter (the user, 2026-12-18), the same in both languages: a child's birthday drawing, `letter-vase.png` there as
+- `letter-husband-en.png`, `-ua.png`: her husband's letter, the first she is given (the user's own text, 2026-12-18), from
+  `letter-husband-en.txt` and `-ua.txt` in the same way, its three parts each in a third of the folded sheet, a red heart for ♥.
+- `letter-vase.png`: a drawing (the user, 2026-12-18), the same in both languages: a child's birthday drawing, `letter-vase.png` there as
   it is (made from the user's photo by `vase/make.py` there).
-- `letter-sunset.png`: the third (the same day), the same in both languages: a note on an opened envelope, by `sunset/make.py`.
+- `letter-sunset.png`: another (the same day), the same in both languages: a note on an opened envelope, by `sunset/make.py`.
 """
 import json
 from pathlib import Path
@@ -37,6 +39,7 @@ INK, LEFT, FIRST, LEADING, LINES, WIDE = "#3e3546", 18, 24, 12, 12, 206
 # The sheet made 11 px taller than it was generated, for its twelve lines (the user, 2026-12-14): at each row, so many of the
 # rows over it once more, in a plain stretch, so that both folds fall between the paragraphs.
 TALLER = ((140, 7), (45, 4))
+HEART = (".XX.XX.", "XoXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X...")
 
 
 def own(im, bare):
@@ -117,6 +120,27 @@ def paper():
     return Image.fromarray(p)
 
 
+def husbands():
+    """Her husband's letter: the greeting over the upper fold, the signature under the lower one (a line lower in Ukrainian,
+    whose middle has a line more, the sheet as tall: 12 plain rows put in over that fold and taken out under it)."""
+    for lang in ("en", "ua"):
+        p = paper()
+        if lang == "ua":
+            a = np.array(p)
+            p = Image.fromarray(np.concatenate([a[:92], a[80:92], a[92:132], a[144:]]))
+        for i, line in enumerate((SRC / f"letter-husband-{lang}.txt").read_text(encoding="utf8").rstrip("\n").split("\n")):
+            y = 50 + i * LEADING
+            if line == "♥":
+                for j, row in enumerate(HEART):
+                    for k, v in enumerate(row):
+                        if v != ".":
+                            p.putpixel((LEFT + k, y + 4 + j), (232, 59, 59, 255) if v == "X" else (251, 185, 180, 255))
+            elif line:
+                assert pixelzone.mask(line).width <= WIDE, f"letter-husband-{lang}.txt: too long a line: {line}"
+                pixelzone.text(p, (LEFT, y), line, INK)
+        p.save(OUT / f"letter-husband-{lang}.png")
+
+
 def letters():
     for lang in ("en", "ua"):
         lines = (SRC / f"letter-{lang}.txt").read_text(encoding="utf8").rstrip("\n").split("\n")
@@ -136,4 +160,5 @@ if __name__ == "__main__":
     give()
     tap()
     letters()
+    husbands()
     print("wrote", OUT.relative_to(ROOT), sorted(p.name for p in OUT.iterdir()))

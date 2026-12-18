@@ -13271,7 +13271,7 @@ def scenario_region9__spinnaker(b):
         while b.state()["mode"] != "play" and now() - t0 < 16:
             wait(0.2)
         n1 = js(b, f"[{L}.state().notes, window.__sfx.counts.pianoSong || 0]")
-        heard.append(b.eval(f"{S}.world.story.song.name"))
+        heard.append(b.eval(f"{S}.save.turns.song"))
         shown.append([st["level"] == 1, st["tints"] != rest["tints"], n1[0] - n0[0] == len(songs[k % 4]["tune"]), n1[1] - n0[1]])
     ok &= check(heard == [songs[k % 4]["name"] for k in range(5)], "E: the next song each time, and round again", heard)
     ok &= check(all(q == [True, True, True, 1] for q in shown), "the lamps alive, their colours moving on, a strike for each note, the song one sound", shown)
@@ -15883,14 +15883,14 @@ def scenario_region2__bliss(b):
 def scenario_region2__letter(b):
     """Guest Services' letter (deck 5; the user, 2026-12-14): an envelope in the receptionist's cloud until she has handed
     it over once; E, the letter full screen; a key, it is handed back and she is free; every E after the next letter, round and
-    round (the second a drawing, the third a note on an envelope, both the same in both languages; 2026-12-18), no cloud; no pulse, no chime; nothing with a load; the Ukrainian page in Ukrainian."""
+    round (her husband's first, the Shprotik letter, a drawing, a note on an envelope, those two the same in both languages; 2026-12-18), no cloud; no pulse, no chime; nothing with a load; the Ukrainian page in Ukrainian."""
     S = MS
     thing = f"{S}.world.things.find(t => t.id === 'gs_letter')"
     desk = f"{S}.world.people.byId.npc_reception"
     page = lambda: b.eval(f"({S}.uiLayer.list.find(o => String(o.texture?.key).startsWith('guest-letter'))?.texture.key) ?? ''")
     cloud = lambda: bool(b.eval(f"{desk}.bubbleItems[0].visible"))
     ok = True
-    for q, want in (("", "guest-letter-en"), ("&lang=ua", "guest-letter-ua")):
+    for q, lang in (("", "en"), ("&lang=ua", "ua")):
         b.open(f"?reset&play&at=guest5{q}", start=None)
         wait(0.8)
         x = b.eval(f"({thing}).x")
@@ -15899,7 +15899,8 @@ def scenario_region2__letter(b):
         wait(0.4)
         ok &= check(b.eval(f"({S}.highlight.state().flatMap(q => q.parts)).length") == 0, "nothing at the counter pulses")
         chimes = b.eval("window.__sfx.counts.secret || 0")
-        for turn, want in (("the first E", want), ("the second E", "guest-letter-vase"), ("the third E", "guest-letter-sunset"), ("the fourth E", want)):
+        for turn, want in (("the first E", f"guest-letter-husband-{lang}"), ("the second E", f"guest-letter-{lang}"), ("the third E", "guest-letter-vase"),
+                           ("the fourth E", "guest-letter-sunset"), ("the fifth E", f"guest-letter-husband-{lang}")):
             b.tap("e")
             ok &= check(wait_js(b, f"{desk}.sprite.alpha === 0 && {S}.mode === 'scripted'", 1), f"{turn}: the receptionist's clip in her place")
             wait_js(b, f"({S}.world.library.panels || 0) > 0", 6)
@@ -15918,6 +15919,61 @@ def scenario_region2__letter(b):
     b.tap("e")
     wait(0.5)
     ok &= check(b.state()["mode"] == "play" and b.eval(f"{desk}.sprite.alpha") == 1, "with the lunch in her hands: nothing")
+    return ok
+
+
+def scenario_region2__turns(b):
+    """What goes round and round goes on from where it was after a load (the user, 2026-12-18): Guest Services' letters and her songs at
+    the Spinnaker's piano, by the save; a new game starts both again."""
+    S = MS
+    page = lambda: b.eval(f"({S}.uiLayer.list.find(o => String(o.texture?.key).startsWith('guest-letter'))?.texture.key) ?? ''")
+
+    def letters(n):
+        x, got = b.eval(f"{S}.world.things.find(t => t.id === 'gs_letter').x"), []
+        hold_until(b, "right", lambda s: s["x"] >= x - 20, 5)
+        wait(0.4)
+        for _ in range(n):
+            b.tap("e")
+            wait_js(b, f"({S}.world.library.panels || 0) > 0", 6)
+            wait(0.6)
+            got.append(page().replace("guest-letter-", ""))
+            b.tap("e")
+            wait_js(b, f"{S}.mode === 'play' && !{S}.world.things.find(t => t.id === 'gs_letter').used", 5)
+            wait(0.2)
+        return got
+
+    def songs(n):
+        b.teleport(exact_x(53.02) - 5, D12)
+        wait(0.4)
+        got = []
+        for _ in range(n):
+            b.tap("e")
+            wait(1.6)
+            got.append(b.eval(f"{S}.save.turns.song"))
+            wait_js(b, f"{S}.mode === 'play'", 20)
+            wait(0.3)
+        return got
+    b.open("?reset&play&at=guest5", start=None)
+    wait(0.8)
+    got = letters(2)
+    ok = check(got == ["husband-en", "en"], "a new game: her husband's letter first, then the Shprotik one", got)
+    b.open("?play&at=guest5", start=None)
+    wait(0.8)
+    got = letters(3)
+    ok &= check(got == ["vase", "sunset", "husband-en"], "loaded again: on from the drawing, and round", got)
+    b.open("?play&at=spinnaker", start=None)
+    wait(0.8)
+    got = songs(2)
+    ok &= check(got == ["Jingle Bells", "Feliz Navidad"], "her songs from the first", got)
+    b.open("?play&at=spinnaker", start=None)
+    wait(0.8)
+    got = songs(1)
+    ok &= check(got == ["Outlander"], "loaded again: the third song", got)
+    ok &= check(b.eval(f"{S}.save.turns.letter") == "husband-{lang}", "the letters' place kept beside it", b.eval(f"{S}.save.turns.letter"))
+    b.open("?reset&play&at=guest5", start=None)
+    wait(0.8)
+    got = letters(1)
+    ok &= check(got == ["husband-en"] and js(b, f"{S}.save.turns.song") is None, "a new game: both from the first again", got)
     return ok
 
 
