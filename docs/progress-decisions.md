@@ -10498,3 +10498,13 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - 8 cents of credits.
 - Tests: `boot`, `region3` with its cases (the perfume, the carton), `highlight`, `golden`, 16 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
 - **Next, the user's order:** the Art Gallery shown to the user.
+
+## 2026-12-18: deck 7's Art Gallery decorated (the Refinement session)
+
+- The third round's fifth place (plan §7k). Shown as it stood, the user: "Not too many changes. Maybe a slightly darker tone, and bigger pictures"; then, of three tones: "Let's generate and decorate it properly. But don't give
+  it the dark wood tone as in the photos, just because we already have too much of it." **7N** of two roughs: sage walls in white mouldings, large pictures in gold, silver and black frames under brass lamps, two lit niches
+  (`tools/build_artgallery.py`, `assets/source/artgallery/`). The six old pictures drawn anew and bigger, three small ones added (palms, fruit, an autumn avenue); the four spotlights and the old plate gone.
+- Nothing she meets there moved. What stands on the floor 12%, the wall 20%, as in the café and Tradewinds; so the carriers' painting put down is washed 12% too (20% this morning).
+- 53 cents of credits.
+- Tests: `boot`, `region3` with its cases (the portrait, the painting), `highlight`, 15 scenarios, pass; the rest not run. `tools/check_overlaps.py`: the same two as before.
+- **Of the third round are left** the funnel and the sun deck, and, optional, the bow and the cabin corridors.

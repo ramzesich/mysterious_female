@@ -1933,18 +1933,14 @@ def build_objects():
     # (The decanter that stood on the floor at 128.6 m taken out, the user, 2026-12-05: "remove this huge bottle from the floor".)
     # The Art Gallery: white, paintings on the walls and on easels, benches, a dancer in marble,
     # spotlights on a track.
-    decor("gallery-doorway", "doorway", exact_x(130), exact_x(130), deck=7, text="Art Gallery")
+    # (Its back is one picture since 2026-12-18, the user's 7N: the sage walls, the pictures under their lamps, the niches and the name on its plate, `roompicture`,
+    # tools/build_artgallery.py: the six small pictures, the four spotlights and the old plate went into it. What stands here stands before it.)
     for m, easel in ((132.4, "easel-captain-bg"), (147.4, "easel-sunset-bg")):    # (and the cat's, `prop_cat_painting`, 140 m)
         put(7, m, easel)
-    for i, m in enumerate((134.2, 135.9, 137.6, 142.0, 143.7, 145.4)):
-        put(7, m, ("painting-abstract-bg", "painting-blue-bg", "painting-harbour-bg", "painting-sea-bg",
-                   "painting-flowers-bg", "painting-ship-bg")[i], 50)
     for m in (135.9, 143.7):
         put(7, m, "gallery-bench-bg")
     put(7, 138.8, "dancer-statue-bg")
     put(7, 149.2, "bronze-sculpture-bg")
-    for m in (134.2, 137.6, 142.0, 145.4):
-        put(7, m, "track-spot-bg", DECK_PITCH - TILE - height("track-spot-bg"))
     # The Sun Club Casino: deep red and gold, rows of slot machines, the roulette and blackjack
     # tables with stools, a jackpot sign, the ATM.
     decor("casino-doorway", "doorway", exact_x(150), exact_x(150), deck=7, text="Sun Club Casino")

@@ -88,8 +88,9 @@ export class BootScene extends Phaser.Scene {
         // Four Seasons', tools/build_seasons.py, the Seven Seas', tools/build_sevenseas.py, deck 11's aerobics studio's,
         // tools/build_aerobics.py, its gym's, tools/build_gym.py, Champs Bar's, tools/build_champs.py, and Le Bistro's and Los Lobos',
         // tools/build_restaurants.py, Cagney's, tools/build_cagneys.py, deck 6's Internet Cafe's,
-        // tools/build_cafe6.py, and deck 7's Tradewinds', tools/build_tradewinds.py.)
-        for (const id of ['excursion', 'seasons', 'sevenseas', 'aerobics', 'gym', 'champs', 'bistro', 'lobos', 'cagneys', 'cafe6', 'tradewinds']) {
+        // tools/build_cafe6.py, deck 7's Tradewinds', tools/build_tradewinds.py,
+        // and its Art Gallery's, tools/build_artgallery.py.)
+        for (const id of ['excursion', 'seasons', 'sevenseas', 'aerobics', 'gym', 'champs', 'bistro', 'lobos', 'cagneys', 'cafe6', 'tradewinds', 'artgallery']) {
             this.load.image(`${id}-room`, `assets/ship/${id}/room.png`);
             this.load.json(id, `assets/ship/${id}/${id}.json`);
         }

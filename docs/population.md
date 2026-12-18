@@ -637,7 +637,7 @@ between two plaques of its half, their backs to us at each; walking, they bounce
 (125.6), facing us; **`haz_cocktails_7`, the cocktail waiter** between them (row 32, 2026-12-07): serving, his back to us, passable; walking, a bounce (35),
 his tray onto her head (from behind, onto the floor) and the glasses smashed.
 
-**The Art Gallery 130-150.** Decor; `prop_cat_painting` at 140: Bumbot painted as a Renaissance nobleman, on an
+**The Art Gallery 130-150** (decorated 2026-12-18, 7N, a sage salon: `tools/build_artgallery.py`; its nine pictures, two niches and plate are the wall's; what stands before it 12%). Decor; `prop_cat_painting` at 140: Bumbot painted as a Renaissance nobleman, on an
 easel; a second still in front of it, or ↑ (`sec_cat_look`; a secret since 2026-12-09, the user: its chime the first time, as she shrugs): she looks at it, her back to us, scratches her head,
 turns to us and shrugs, as at the Medical Center's eye chart (`eyeChart` in `src/world/medical.js`; until 2026-12-07 a double-take). `haz_painting` (part 11's item 10,
 2026-11-28): two art handlers carry a lighthouse painting to and fro, 134.2 to 145.5 m, setting it down against the wall

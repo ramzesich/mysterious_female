@@ -917,7 +917,7 @@ PROPS = {
     # Region 3. The microphone's cable the rival trips on; the painting of a black
     # cat on an easel (`prop_cat_painting`, Bumbot as a nobleman since 2026-12-07); the theatre's scenery flats across the aft flight up.
     "prop_cable": (6, 245.75, "@cable", 0, {}),
-    "prop_cat_painting": (7, 140.0, "easel-cat-w20", 0, dict(back=True)),
+    "prop_cat_painting": (7, 140.0, "easel-cat-lt", 0, dict(back=True)),
     # (The flats generated since 2026-12-09, deck 7's play-test, 8: "these two paintings have to be generated and look good";
     # the user's pick of two tries each, assets/source/things/tries/flats/, washed 20% as the props round them.)
     # (Since 2026-12-18, plan-the-rest §7l, 7, the user: "Just place the paintings on the stairs as we did with the flowers and
