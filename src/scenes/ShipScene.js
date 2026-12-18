@@ -1865,8 +1865,30 @@ export class ShipScene extends Phaser.Scene {
     hallFlight(f) {
         const way = f.top.x > f.bottom.x ? 'up' : 'down', x = Math.min(f.top.x, f.bottom.x) - 48;
         for (const [part, depth] of [['back', DEPTH.stairs], [f.name.endsWith('-12') ? 'front-top' : 'front', DEPTH.balustrade]]) {
-            this.worldLayer.add(this.add.image(x, f.bottom.y - 172, `flight-${way}-${part}`).setOrigin(0).setDepth(depth));
+            const pic = this.add.image(x, f.bottom.y - 172, `flight-${way}-${part}`).setOrigin(0).setDepth(depth);
+            this.worldLayer.add(pic);
+            if (depth === DEPTH.balustrade) f.rail = pic;
         }
+    }
+
+    // Where a flight comes up to a floor the next one up starts, farther from us: while she is on the lower one the next one's
+    // rail, what hangs on it (a prop's `flight: 'rail'`) and the ropes at its foot are behind her (they were over her as she came
+    // up out of the floor or went down into it: the user, 2026-12-18). By her own depth, each frame: every way off the stairs
+    // gives them back their own depths.
+    stairLayers() {
+        const f = this.player.depth === DEPTH.playerBehind && this.flight?.rail ? this.flight : null;
+        if (f === this.layeredFor) return;
+        this.layeredFor = f;
+        for (const [item, depth] of this.underHer ?? []) if (item.active) item.setDepth(depth);
+        this.underHer = [];
+        const { x, y } = f?.top ?? {}, next = f && this.flights.find(g => g !== f && g.rail && g.bottom.x === x && g.bottom.y === y);
+        if (!next) return;              // (up to deck 12, the last: its own rail goes on over the floor, a rope there in front of it)
+        const hung = this.world.things.filter(h => h.flight === 'rail' && h.y === y && Math.abs(h.x - x) < 200).map(h => h.img);
+        const ropes = this.progress.blockDrawings.filter(d => Math.abs(d.items[0].x - x) < 48 && d.items[0].y === y).flatMap(d => d.items);
+        [next.rail, ...hung, ...ropes].forEach((item, i) => {
+            this.underHer.push([item, item.depth]);
+            item.setDepth(DEPTH.playerBehind - 0.01 + i * 0.001);      // (over who and what is on its steps, `playerBehind - 0.02`)
+        });
     }
 
     // The funnel's stairway, step by step: its treads and side face, its rail in front of her.
@@ -3239,6 +3261,7 @@ export class ShipScene extends Phaser.Scene {
         this.updateBulkhead();
         this.progress.update();
 
+        this.stairLayers();
         // Inside a trunk or an elevator she is out of everyone's way.
         if (this.mode === 'play' || this.mode === 'ladder' || this.mode === 'stairs') this.checkPickups();
         if (this.mode === 'play' || this.mode === 'ladder' || this.mode === 'stairs') this.checkCheckpoints();

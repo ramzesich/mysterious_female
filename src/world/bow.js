@@ -11,7 +11,7 @@ import { PLAYER, GAGS, SLIDE_RIDE, SWIM } from '../config.js';
 import { sfx, SPINNAKER_SONGS } from '../sfx.js';
 import { rumble } from '../rumble.js';
 import { t } from '../lang.js';
-import { writeSave } from '../save.js';
+import { nextTurn, tookTurn, writeSave } from '../save.js';
 import { PillowSiege, Tag } from './splash.js';
 
 
@@ -447,15 +447,15 @@ export const bow = {
     },
 
     // E at the Spinnaker's grand piano (population: `sec_piano`): one of her songs (`SPINNAKER_SONGS` in src/sfx.js; the user, 2026-12-15), the
-    // next one each time, round and round ("play the songs in a loop, rather than randomly"). She steps to its keys and plays standing, striking them (the secrets' refinement 10, the user,
+    // next one each time, round and round ("play the songs in a loop, rather than randomly"), on from the last one after a load too. She steps to its keys and plays standing, striking them (the secrets' refinement 10, the user,
     // 2026-12-05): her own clip made at this piano, from her stand back to it, played where it was made (tools/build_piano_play.py), her own
     // picture hidden while it plays. The bandstand's lamps come alive with her notes (src/world/spinnaker.js).
     piano() {
         const s = this.scene, w = this.world, her = s.player, B = this.B.piano, P = s.cache.json.get('piano-play-meta');
         if (w.carry || this.playing) return false;
         this.playing = true;
-        const pick = SPINNAKER_SONGS[(SPINNAKER_SONGS.indexOf(this.song) + 1) % SPINNAKER_SONGS.length], ms = pick.beat * 1000;
-        this.song = pick;
+        const pick = nextTurn(this.P.save, 'song', SPINNAKER_SONGS, 'name'), ms = pick.beat * 1000;
+        tookTurn(this.P.save, 'song', pick.name);
         // When each note falls, for her hands and the lamps (the song itself is one sound, `pianoSong`).
         let at = 0;
         const notes = pick.tune.map(([, beats]) => { const n = at * ms; at += beats; return n; }), length = at * ms;

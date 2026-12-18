@@ -116,7 +116,8 @@ export class BootScene extends Phaser.Scene {
         // The holders of the bars of what melts, cools or sways in her hands (tools/build_bars.py).
         for (const n of ['icecream', 'coffee', 'tea', 'cake']) this.load.image(`bar-${n}`, `assets/ship/bars/${n}.png`);
         this.load.json('bars', 'assets/ship/bars/bars.json');
-        this.load.image('auction-crates', 'assets/ship/auction-crates.png');   // (deck 7's auction crates: assets/source/things/tries/auction-crates/mend.py)   // (the galley's crate: assets/source/things/tries/crate-galley/make.py)
+        this.load.image('wedding-rail', 'assets/ship/wedding-rail.png');       // (deck 11's handrail dressed: assets/source/things/tries/wedding-rail/make.py)
+        for (const n of ['glass', 'arrows']) this.load.image(`auction-box-${n}`, `assets/ship/auction-box-${n}.png`);   // (deck 7's auction boxes: assets/source/things/tries/auction-crates/mend.py)   // (the galley's crate: assets/source/things/tries/crate-galley/make.py)
         // The funnel's top: the horn on its post, its cord, the engineer's toolbox (tools/build_funnel_top.py).
         for (const n of ['horn', 'cord-rope', 'cord-handle', 'toolbox', 'telescope']) this.load.image(`funnel-${n}`, `assets/ship/funnel-top/${n}.png`);
         this.load.json('funnel-top', 'assets/ship/funnel-top/funnel-top.json');
@@ -129,11 +130,11 @@ export class BootScene extends Phaser.Scene {
         // Her playing at the Spinnaker's piano (tools/build_piano_play.py).
         this.load.spritesheet('piano-play', 'assets/ship/piano/play.png', { frameWidth: 128, frameHeight: 128 });
         this.load.json('piano-play-meta', 'assets/ship/piano/play.json');
-        // Guest Services' letter (tools/build_guest_services.py; src/world/guestservices.js).
+        // Guest Services' letters (tools/build_guest_services.py; src/world/guestservices.js).
         this.load.spritesheet('guest-give', 'assets/ship/guest-services/give.png', { frameWidth: 128, frameHeight: 96 });
         this.load.spritesheet('guest-tap', 'assets/ship/guest-services/tap.png', { frameWidth: 96, frameHeight: 96 });
         this.load.image('guest-envelope', 'assets/ship/guest-services/envelope.png');
-        for (const l of ['en', 'ua']) this.load.image(`guest-letter-${l}`, `assets/ship/guest-services/letter-${l}.png`);
+        for (const l of ['husband-en', 'husband-ua', 'en', 'ua', 'vase', 'sunset']) this.load.image(`guest-letter-${l}`, `assets/ship/guest-services/letter-${l}.png`);
         this.load.json('guest-services', 'assets/ship/guest-services/guest.json');
         // The lighting booth's bar of lamps (tools/build_lamp_bar.py).
         this.load.image('lampbar-truss', 'assets/ship/lamp-bar/truss.png');

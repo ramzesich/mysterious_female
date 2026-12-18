@@ -391,7 +391,7 @@ venue's position along the ship. Use it whenever a position or proportion needs 
 - **The gangway is on deck 4, forward**, beside the forward stairs.
 - **Floors and open spaces (Decided):** corridors and rooms have solid floors. Two places open up
   through the decks, as on the real ship, and both work the same way, as **side walks**:
-  - **The atrium** is a real open space, its floor on deck 5 (Guest Services, the Atrium Café;
+  - **The atrium** is a real open space, its floor on deck 5 (Guest Services, whose letters for her take turns, one at each E, since 2026-12-18, the Atrium Café;
     the Atlantic Deck), open up through the decks above to a
     domed skylight: oval balconies with cream fronts and glass-and-brass railings, burl-wood
     columns with a gold foot band, the two glass elevators in the middle (§5.1), the double
@@ -1435,11 +1435,11 @@ No flight is card-locked (the user, 2026-11-11). Routine blocks lift on the even
 | 4-5 | Open | Open | Open | (floor on 5) |
 | 5-6 | The security officer standing on it, gone at region 2 | The cleaner mopping its steps, lifts at region 3 | The dancers rehearsing on it, lift at region 3 | The photographer, lifts at region 3 (the double staircase, its only flight since 2026-12-11) |
 | 6-7 | Open | Open | Open | (none: the two glass elevators, 6 to 10) |
-| 7-8 | The florist's vases on its steps, lift at region 5 | The Art Gallery's auction crates, lift at region 4 | The theatre's scenery flats, lift at region 4 | (none) |
+| 7-8 | The florist's vases on its steps, lift at region 5 | The Art Gallery's auction boxes on its steps, lift at region 4 | The theatre's scenery paintings on its steps, lift at region 4 | (none) |
 | 8-9 | Open (lobby doors gold) | Open | Open | (none) |
 | 9-10 | Open (lobby doors gold) | Open | Open | (none) |
 | 10-11 | Open | The stuck sofa, gone at region 6 | A fan sitting on the stairs, gone at region 6 (since 2026-12-15) | |
-| 11-12 | The wedding party, lifts at region 9 | Wet paint, lifts at the horn (since 2026-12-14) | The same fan, moved up a flight; gone at region 8 | |
+| 11-12 | The wedding: its flowers on the steps, bows on the rail; lifts at region 9 | Wet paint, lifts at the horn (since 2026-12-14) | The same fan, moved up a flight; gone at region 8 | |
 
 The other vertical ways: the forward-cabins trunk (4-5, 50 m, free); the midships crew trunk (4-5-6,
 125 m, blue: region 1's way on); the theatre's trunk (6 to 4, 240 m, one-way then
@@ -1728,7 +1728,7 @@ furniture, balanced on a thing, in the air or behind someone (`SEATS` in `tools/
   is in `src/lang.js` in both; the ship's own signs and plates and her «Кісюнічка!!!» stay as they are. The welcome
   screen's LANGUAGE button switches it; `?lang=ua` for a session.
 - **Sound:** effects only, all synthesised (`src/sfx.js`); the one music is Magnum's pianist's (2026-12-05). M mutes.
-- **Save:** written at every checkpoint to the browser's localStorage; off while the game is made (`DEV_FRESH` in
+- **Save:** written at every checkpoint to the browser's localStorage (with it, where Guest Services' letters and her songs at the piano have got to, the user, 2026-12-18); off while the game is made (`DEV_FRESH` in
   `src/config.js`, set to false before the gift).
 
 ### 7.2 Stack

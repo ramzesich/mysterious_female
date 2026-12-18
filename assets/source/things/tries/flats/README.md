@@ -11,3 +11,6 @@ the generator cut in the palms' white sky and writes the two chosen, washed 20%,
 | `palm-2` | `5ed3c8f7-4745-430c-ae4b-01f071859d34` | |
 | `sun-1` | `e909d5f5-5e5a-435c-b018-ecad9ff4d78a` | |
 | `sun-2` | `978b359a-a230-4020-acac-12ed16ab8478` | **used** (`flat-sun`) |
+
+**Since 2026-12-18 both are 22 px wide** (26 and 34 as generated), by whole columns left out in `mend.py` (`OUT`), no pixel changed: they stand on the
+steps of deck 7's aft flight (the stairs' blockers, 7), and a step gives 11 px.

@@ -10329,3 +10329,84 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **What:** a flair bartender flips his bottle; as she comes he presses his blender's button, and it bursts over the two of them (the gag 50, green to her waist). `src/world/blender.js`; the log's section.
 - **Other than planned:** the user asked for someone who serves; the spill was their idea, after Magnum's champagne. The obstacle on that stretch stays the pinata; the drink comes down beside it.
 - **Tests:** `region8.blender` (new), `boot`, `sound`, `lang`, `throw`, `region8` and its cases pass, the rest not run; `check_sound` its four old songs.
+
+## 2026-12-18: the stairs' blockers, 6: the auction's boxes on deck 7's midship steps (the Refinement session)
+
+- Mock-ups in hand were paintings on the steps; the user: "Let's put those crates on the steps". 6A, the two crates as they are on steps 2 and 5;
+  6B, four boxes on ten steps. The user: "6B, but they should be placed properly, carefully measure and check visually. Move the painting a bit to
+  the right".
+- **Measured:** a step's slab is 14 px, but the next one up ends 3 px before its middle: 11 px clear. The crates' 30 px cut through the step above
+  (the mock's fault) or would tip over the edge. And a crate is one tall one with a beam across its middle, not two boxes: cut in half the lower had no top
+  beam. So the boxes are cut from the user's `crates-by-hand.png` by whole rows and columns, 19 x 20, beams all round, none of its pixels changed
+  (`mend.py`); their back edge where the next step ends, their middle over their own. On steps 2, 5, 8 and 11, not 1, 4, 7 and 10: the rail's posts
+  stand between them. An odd width put two of the four 1 px off (rounding): an empty column makes it even. Checked by pixels in the running game.
+- **The tone:** "a slightly lower level of wash" (12% to 8%), then "their original tone": none. The rail's glass still lightens them, said to the user.
+- **The easel** 16 px aft (104.6 to 104.94 m), as far as its frame stays clear of the flight over it.
+- The ART AUCTION rope at deck 8's end only, ↑ at the foot the shrug alone. `auction-crates.png` gone from the game (its source kept). No generation.
+- Tests: `boot`, `region2` (with its cases; its check of this flight made again) pass, the rest not run; `check_overlaps` its two old lines (the easel's
+  empty corner against a wall picture let by, with its reason). Pictures: `as-found-6.png`, `mock-6A.png`, `mock-6B.png`, `built-6.png`, `built-6-zoom.png`.
+
+## 2026-12-18: the stairs' blockers, 7: the scenery's paintings on deck 7's aft steps (the Refinement session)
+
+- `main` merged into `refine` first (Champs' guests and bartender, Le Bistro and Los Lobos; the maps built again, `boot` and `region2` pass).
+- Mock-ups 7A and 7B: the paintings carried up by stagehands hidden behind them, two legs and two gloves to be seen. The user: "They cannot be 'on
+  their way up', standing there all the time. Just place the paintings on the stairs as we did with the flowers and with the crates. Leave the rope
+  Scenery Move".
+- **The palm and the sunset** (`prop_flat_1`, `_2`) stand on the aft flight 7-8, behind her, until region 4: first on steps 5 and 8, then "one stair lower"
+  three times: 2 and 5. Both cut to 22 px wide by whole columns (26 and 34 before: wider than a step can hold), their 20% wash kept. The back edge where the
+  next step up ends, as the auction's boxes. SCENERY MOVE at the foot and at deck 8's end as before; its card covers 4 px of the palm's corner (said).
+- A start place, `scenery7` (deck 7, 200.9 m), walked as given. No generation. Tests: `boot`, `region2` (with its cases, a check of this flight new in it)
+  pass, the rest not run; `check_overlaps` its two old lines. Pictures: `as-found-7.png`, `mock-7A.png`, `mock-7B.png` (and its GIF), `built-7.png`,
+  `built-7-zoom.png`.
+
+## 2026-12-18: the stairs' blockers, 8, the last: the wedding's stairs; her layer on every hall's stairs (the Refinement session)
+
+- **Deck 11's forward flight up to 12:** from below a rope alone; the top, with the couple and their guests, left as it is. Mock-ups from the game's
+  own art: 8A, the Chapel's flower stands on steps 2 and 5; 8B, its white bows on the rail with a ribbon; 8C, both. The user: 8C, "I approve the
+  placement". The ribbon is drawn by rule; its last stretch, to the foot, left out (it crossed the card). A prop's `flight="rail"` puts it just over the
+  handrail. All until `lifted:wedding`, as the rope.
+- **The user, with a picture:** "But she cannot be behind the upper stairway railing while she's going down." So in every hall: the next flight's foot is
+  where hers ends, and all rails were over her, its rope's card too (noticed before, not asked). `stairLayers` (src/scenes/ShipScene.js): while she is on a
+  flight the next one's rail, what hangs on it and the ropes at its foot go behind her, over what stands on its steps; by her own depth, so any way off
+  the stairs gives them back.
+- "See that you don't break other layering, check from the outside the hull as well": the game frozen, the rule on and off, 24 flights, eight places on
+  each, locked and with every card, and the whole ship from outside from each: only px of hers change, none from outside. It caught the first version:
+  on the flights up to deck 12, whose own rail goes on over the floor, the card at the top went behind that rail; the rule leaves them alone now. (A first
+  comparison was worthless: the game moved on a frame between its two shots. Pause the scene and let go of the camera's follow.)
+- A start place, `wedding11` (deck 11, 80.9 m), walked as given. No generation. Tests: `boot`, `stairs` (with the new `stairs.layers`), `region1.fill`,
+  `region2`, `region9`, `region4.sofa`, `region4.stairfan` (31 with their cases) pass, the rest not run; `check_overlaps` its two old lines. Pictures in
+  `docs/stair-blockers/`: `as-found-8.png`, `-top.png`, `mock-8A.png` to `8C`, `built-8*.png`, `stairs-layers-all.png`.
+- **The stairs' blockers are done, all eight.**
+
+## 2026-12-18: Guest Services' letters take turns; the second, a child's drawing (the Refinement session)
+
+- The user: "I want to add other letters for the player to receive at the guest services. They are to rotate the way her piano melodies do." So each E at
+  the desk gives the next one, round and round, the S.O.S Pets Israel letter first on every load (`GUEST_SERVICES.letter.letters` in `src/config.js`;
+  a new letter is a line at its end and its picture). The clip, the handing back and the cloud (gone after the first letter) as they were.
+- **The second letter** is a child's birthday drawing from a photo the user gave, "same in both languages": made into 193 x 254 px by rule on this
+  computer (`assets/source/guest-services/vase/make.py`), its writing traced stroke by stroke with its crossed-out letters, shown at 2x. No generation,
+  the photo sent nowhere and not in the repository. The photo cuts off the vase's left side and foot, and so does the letter.
+- Tests: `boot`, `region2.letter` (the rotation, both languages) pass, the rest not run.
+
+## 2026-12-18: Guest Services' third letter, a note on an opened envelope (the Refinement session)
+
+- The user's photo, "another letter": made by rule on this computer (`assets/source/guest-services/sunset/make.py`), the ink taken off the paper and
+  shrunk by itself in three strengths, so that the cursive stays readable; only the heart under the exclamation mark drawn again. Shown as A, the whole
+  envelope, and B, closer, its tip and foot cut off; the user: "B". 413 x 261 px at 2x, third in the round, the same in both languages. No generation,
+  the photo sent nowhere and not in the repository.
+- Tests: `boot`, `region2.letter` (four E's, both languages) pass, the rest not run.
+
+## 2026-12-18: her husband's letter, the first at Guest Services; the rotations kept in the save (the Refinement session)
+
+- The user's own text in both languages, "we'll start with this one in the game": the first letter on a new game, the Shprotik one after it, then the
+  drawing and the envelope. On the Shprotik letter's sheet, its three parts each in a third of the folds, a red heart last (`letter-husband-en.txt`,
+  `-ua.txt`; `husbands()` in `tools/build_guest_services.py`). Two spellings corrected on the user's word («відеогра», «експериментуй»). No generation.
+- The user: "the letter rotation and the music rotation should also be part of the save. Meaning, that the rotation continues on load, not restarts."
+  `turns` in the save: the last letter and the last song at the Spinnaker's piano, by name, written as each is given or played (`nextTurn`, `tookTurn` in
+  `src/save.js`). A new game starts both again; with the save off (`DEV_FRESH`) so does every load, but with `?real`.
+- Tests: `boot`, `region2.letter`, the new `region2.turns` (both over loads), `region9.spinnaker` pass, the rest not run.
+
+## 2026-12-18: Le Bistro's violinist and Los Lobos' blender merged with main's stair blockers and letters, and into main (the Implementation session, on the user's word)
+
+- Main's seven commits (the auction's boxes, the paintings, the wedding's stairs, Guest Services' letters) into `fill-ship`: only this log and the built `maps/world.json` conflicted; the maps built again from the merged sources, every change of either side found in them.
+- **Tests:** 150 scenarios (`boot lang stairs checkpoints loads region1` to `region9 finale highlight throw golden mishaps keeps sound` and their cases) pass; the rest not run.

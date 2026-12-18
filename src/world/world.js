@@ -1334,8 +1334,8 @@ export class World {
                 // on something, in front of her or behind.
                 // (`room`: in a room behind a door, before the room's own picture: the bouquet's vase on cabin 8206's desk.)
                 // (`over`: a piece standing on another prop, drawn in front of it: the forward terrace's bowl on its table.)
-                // (`flight`: on a hall flight's step, behind her as the people there: deck 7's forward vases.)
-                const d = e.front ? D.player + 0.04 : e.back ? D.decor + 0.11 : e.flight ? D.playerBehind - 0.02 : e.room ? depth : depth - (e.over ? 0.019 : 0.02);
+                // (`flight`: on a hall flight's step, behind her as the people there: deck 7's forward vases; `flight: 'rail'`: on its handrail, deck 11's bows.)
+                const d = e.front ? D.player + 0.04 : e.back ? D.decor + 0.11 : e.flight === 'rail' ? D.balustrade + 0.01 : e.flight ? D.playerBehind - 0.02 : e.room ? depth : depth - (e.over ? 0.019 : 0.02);
                 const img = this.image(e.x, e.y - (e.dy ?? 0), e.frame).setOrigin(0.5, 1).setDepth(d).setFlipX(!!e.flip).setAngle(e.angle ?? 0);
                 if (e.front && !e.dy) s.withFoot(img);
                 this.add([img]);

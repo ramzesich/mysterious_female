@@ -186,9 +186,12 @@ export const COFFEE = { ms: 2400, none: 0.05, full: METER.good, over: METER.bad,
 
 // Guest Services (src/world/guestservices.js; the user, 2026-12-14). The letter: she stands `at` px aft of the counter's middle; the
 // receptionist's clip by its frames [frame, ms]; Bumbusik's reach by her bell's clip: her hand out (`out`) and back with the
-// envelope (`back`), in her fist (`fist`: by the clip's frame, px ahead of her middle, px up to the envelope's foot).
+// envelope (`back`), in her fist (`fist`: by the clip's frame, px ahead of her middle, px up to the envelope's foot). `letters`: what is in
+// it, the next one each time, round and round (the user, 2026-12-18; her husband's first): `page` its picture (`guest-letter-<page>`, `{lang}`
+// the game's language), `scale` the size it is seen at.
 export const GUEST_SERVICES = {
     letter: {
+        letters: [{ page: 'husband-{lang}', scale: 3 }, { page: '{lang}', scale: 3 }, { page: 'vase', scale: 2 }, { page: 'sunset', scale: 2 }],
         at: 30, give: [[0, 260], [1, 110], [2, 110], [3, 110], [5, 330], [8, 110], [9, 110], [10, 110], [11, 260]],
         out: [[0, 90], [5, 90], [3, 160]], back: [[3, 110], [5, 90], [6, 320]], fist: { 3: [25, 40], 5: [22, 41], 6: [18, 37] },
     },

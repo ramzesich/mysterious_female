@@ -892,10 +892,17 @@ PROPS = {
        for k in range(1, 7)},
     # (The auction's two crates one generated picture since 2026-12-06, the user: "Proper auction crates have to be generated
     # and placed there"; try 1, its stencils drawn again by pixels and its glasses touched up by the user in Paint:
-    # assets/source/things/tries/auction-crates/. Where the two code-drawn ones stood, 105.55 and 106.25 m.)
-    "prop_auction_1": (7, 105.9, "@auction-crates", 0, dict(until="region:4")),
-    # (The easel and the crates washed 12%, the user, 2026-12-07: "Give these props a bit of a background wash", GY of 12 and 20.)
-    "prop_auction_3": (7, 104.6, "easel-whale-lt", 0, dict(until="region:4")),
+    # assets/source/things/tries/auction-crates/.)
+    # (Since 2026-12-18, plan-the-rest §7l, 6, the user's 6B: four small boxes cut from that picture, on the midship flight's
+    # steps 2, 5, 8 and 11, behind her (`flight`); were the two crates on the floor beside it, 105.9 m. The foot is at
+    # 107.0 m, a step 11 px along and 9 up; a step is clear from 3 px before its middle, where the next one up ends: the
+    # box's back edge there, its middle over the step. The rail's posts stand between the boxes.)
+    **{f"prop_auction_box_{k}": (7, 107.0 + (7 - 11 * k) / 48, "@auction-box-glass" if i % 2 == 0 else "@auction-box-arrows", 9 * k,
+                                 dict(until="region:4", flight=True))
+       for i, k in enumerate((2, 5, 8, 11))},
+    # (The easel and the crates washed 12%, the user, 2026-12-07: "Give these props a bit of a background wash", GY of 12 and 20; the boxes none since 2026-12-18. The
+    # easel 16 px aft of where it was, 104.6, as the boxes went up: "Move the painting a bit to the right", 2026-12-18.)
+    "prop_auction_3": (7, 104.935, "easel-whale-lt", 0, dict(until="region:4")),
     # The way home's block 3 (the user, 2026-12-03): deck 8's forward lobby aft of the stairs, in front of the lift and the
     # aft door: the evening's art auction being set up, a rope with its card, the gallery cart of paintings aft of the lift
     # (the user's choice of three generated looks, `assets/source/things/tries/auction/`; the code-drawn crates' orange
@@ -911,8 +918,12 @@ PROPS = {
     "prop_cat_painting": (7, 140.0, "easel-cat-w20", 0, dict(back=True)),
     # (The flats generated since 2026-12-09, deck 7's play-test, 8: "these two paintings have to be generated and look good";
     # the user's pick of two tries each, assets/source/things/tries/flats/, washed 20% as the props round them.)
-    "prop_flat_1": (7, 198.15, "thing:flat-palm", 0, dict(until="region:4")),
-    "prop_flat_2": (7, 197.3, "thing:flat-sun", 0, dict(until="region:4")),
+    # (Since 2026-12-18, plan-the-rest §7l, 7, the user: "Just place the paintings on the stairs as we did with the flowers and
+    # with the crates. Leave the rope Scenery Move": the palm on the aft flight's second step, the sunset on its fifth (from the fifth and the eighth, the user: "one stair lower", three times), behind
+    # her (`flight`), between the rail's posts; were on the floor beside it, 198.15 and 197.3 m.
+    # The foot is at 199.0 m; each one's back edge where the next step up ends, 3 px before its own step's middle.)
+    "prop_flat_1": (7, 199.0 + (8 - 11 * 2) / 48, "thing:flat-palm", 9 * 2, dict(until="region:4", flight=True)),
+    "prop_flat_2": (7, 199.0 + (8 - 11 * 5) / 48, "thing:flat-sun", 9 * 5, dict(until="region:4", flight=True)),
     # Region 4. The wet-floor sign under the sprinkler; the "Do Not Disturb" card. (The towel
     # animals across the midship flight up from deck 10 went 2026-12-13: the stuck sofa, `SOFAS`.)
     "prop_wet_9": (9, 146.2, "wet-floor-sign-bg", 0, dict(back=True)),
@@ -960,6 +971,12 @@ PROPS = {
     "amb_sun_12a": (12, 136.15, "thing:sunbather-12", -2, dict(back=True)),
     # (A second, smaller one at 138.8 m until 2026-12-14: the user, "Remove the small sunbather, she looks off".)
     "prop_lady_parasol": (12, 129.12 + 16 / 48, "thing:parasol-closed", 0, dict(until="flag:horn")),
+    # (Since 2026-12-18, plan-the-rest §7l, 8, the user's 8C: deck 11's forward flight up dressed for the wedding: the Chapel's
+    # flower stands on its steps 2 and 5, set as deck 7's paintings, and its white bows with a ribbon on the handrail, one picture,
+    # assets/source/things/tries/wedding-rail/make.py (`flight="rail"`: just over the rail, behind her on the floor). Gone with its rope,
+    # once the party is in the Chapel. The foot at 79.0 m.)
+    **{f"prop_wedding_stand_{k}": (11, 79.0 + (4 - 11 * k) / 48, "flower-pedestal", 9 * k, dict(until="lifted:wedding", flight=True)) for k in (2, 5)},
+    "prop_wedding_rail": (11, 79.0 - 66 / 48, "@wedding-rail", 43, dict(until="lifted:wedding", flight="rail")),
     # Region 9. The cake's table in Cagney's; the guests in two of the Spinnaker's armchairs (each
     # drawn in an armchair of its own, in a built one's place); a bench on its balcony; in the spa a
     # guest on the second massage table and a client in the second salon chair; three toddlers at

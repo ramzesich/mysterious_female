@@ -1018,6 +1018,47 @@ def scenario_stairs(b):
     return ok
 
 
+
+def scenario_stairs__layers(b):
+    """Where a hall's flight comes up to a floor the next one up starts: while she is on the lower one, the next one's rail, what hangs on it and
+    the rope at its foot are behind her, and in their own places again once she is off it (the user, 2026-12-18). At deck 11's forward
+    stairs, dressed for the wedding (plan-the-rest §7l, 8), and on every other flight."""
+    b.open("?reset&play")
+    S, W, D = "window.__ship", "window.__ship.world", "window.__ship.DEPTH"
+    (wx, wy), _ = flight_feet("stairs-forward-11-12")
+    items = (f"(s => [s.flights.find(f => f.name === 'stairs-forward-11-12').rail, {W}.things.find(t => t.id === 'prop_wedding_rail').img, "
+             f"...s.progress.blockDrawings.find(d => d.id === 'wedding' && d.items[0].y === {wy}).items])({S})")
+    depths = lambda: b.eval(f"{items}.map(i => i.depth)")
+    dressed = b.eval(f"[2, 5].map(k => (t => (r => [t.img.visible, r.x, r.bottom])(t.img.getBounds()))({W}.things.find(t => t.id === 'prop_wedding_stand_' + k)))")
+    ok = check(dressed == [[True, wx - 11 * k + 4 - 12.5, wy - 9 * k] for k in (2, 5)] and b.eval(f"{items}[1].visible"),
+               "deck 11's forward flight up, dressed for the wedding: the Chapel's flowers on two of its steps, bows on its rail", dressed)
+    own = depths()
+    b.teleport(wx, wy)
+    b.hold("up", 0.5)
+    last = b.eval(f"{S}.lastBlocked")
+    ok &= check(last and last["shrug"] and last["text"] == "PRIVATE EVENT" and b.state()["y"] == wy, "up at its foot: a shrug, the sign lit", last)
+    b.hold("down", 0.3)
+    on, her = depths(), b.eval(f"{S}.player.depth")
+    ok &= check(b.state()["mode"] == "stairs" and all(d < her for d in on) and min(on) > b.eval(f"{D}.playerBehind - 0.02") and on == sorted(on),
+                "down from there: the next flight's rail, its bows and the rope behind her, in their own order, over what stands on its steps", (on, her))
+    hold_until(b, "up", lambda s: s["mode"] == "play", 3)
+    wait(0.1)
+    ok &= check(depths() == own and b.eval(f"{S}.player.depth") > max(own), "up again: each back in its own place", (depths(), own))
+    wrong = b.eval(f"""(s => {{ const out = [], was = s.flights.filter(f => f.rail).map(f => f.rail.depth);
+        for (const f of s.flights.filter(f => f.rail)) {{
+            const next = s.flights.find(g => g !== f && g.rail && g.bottom.x === f.top.x && g.bottom.y === f.top.y);
+            s.enterStairs(f, 0.9); s.stairLayers();
+            if (f.rail.depth <= s.player.depth || (next && next.rail.depth >= s.player.depth)) out.push(f.name);
+        }}
+        s.leaveLadderOrStairs(); s.stairLayers();
+        if (s.flights.filter(f => f.rail).some((f, i) => f.rail.depth !== was[i])) out.push('not given back');
+        return out; }})({S})""")
+    ok &= check(wrong == [], "on every flight: behind its own rail, in front of the next one's; given back after", wrong)
+    b.eval(f"{S}.progress.setFlag('wedding')")
+    wait(0.5)
+    ok &= check(b.eval(f"{W}.things.filter(t => /^prop_wedding/.test(t.id)).map(t => t.img.visible)") == [False] * 3, "the party in the Chapel: the stairs' dress gone with the rope")
+    return ok
+
 def scenario_ladder(b):
     b.open("?reset&play")
     # (The technical ladder is chained off until the engineer has had his coffee: region 8.)
@@ -3979,12 +4020,34 @@ def scenario_region2(b):
                 and bool(last) and last["shrug"] and not last["text"] and not said and b.state()["y"] == vy,
                 "deck 7, the forward flight up: the florist's vases on its first six steps, behind her; the rope only at the top; a shrug, no words",
                 (vases, ropes, last, said))
-    for core, sign in (("midship", "ART AUCTION"),):
-        f = js(b, f"(f => [f.bottom.x, f.bottom.y])(window.__ship.flights.find(g => g.name === 'stairs-{core}-7-8'))")
-        b.teleport(f[0], f[1])
-        wait(2.6)       # (a shrug waits 2.5 s after the last, SHRUG.againMs: the forward foot was just tried)
-        b.hold("up", 0.5)
-        ok &= check(b.state()["y"] == f[1] and sign in blocked(b), f"deck 7, the {core} flight up: {sign}", blocked(b))
+    # (The midship one since 2026-12-18, §7l, 6: the auction's four boxes on its steps, each flat on its own, its back edge where the next
+    # step up ends, behind her; its ART AUCTION rope at deck 8's end only; the shrug alone too.)
+    (ax, ay), _ = flight_feet("stairs-midship-7-8")
+    boxes = b.eval(f"[2, 5, 8, 11].map(k => (t => (r => [t.img.visible, r.x, r.bottom, t.img.depth < {S}.DEPTH.player])(t.img.getBounds()))"
+                   f"({W}.things.find(t => t.id === 'prop_auction_box_' + k)))")
+    ropes = b.eval(f"{S}.progress.blockDrawings.filter(d => d.id === 'auction').map(d => d.items[0].y)")
+    b.teleport(ax, ay)
+    wait(2.6)       # (a shrug waits 2.5 s after the last, SHRUG.againMs: the forward foot was just tried)
+    was = b.eval(f"{S}.lastBlocked")
+    b.hold("up", 0.5)
+    last, said = b.eval(f"{S}.lastBlocked"), b.eval(f"{S}.alert.visible && {S}.alert.text")
+    ok &= check(boxes == [[True, ax - 11 * k - 3, ay - 9 * k, True] for k in (2, 5, 8, 11)] and ropes == [floor_y(8)]
+                and last != was and last["shrug"] and not last["text"] and not said and b.state()["y"] == ay,
+                "deck 7, the midship flight up: the auction's boxes flat on four of its steps, behind her; the rope only at the top; a shrug, no words",
+                (boxes, ropes, last, said))
+    # (The aft one since 2026-12-18, §7l, 7: the theatre's two paintings on its steps 2 and 5, placed as the boxes; its SCENERY MOVE rope kept
+    # at the foot too, where the sign lights with the shrug.)
+    (cx, cy), _ = flight_feet("stairs-aft-7-8")
+    flats = b.eval(f"[1, 2].map(k => (t => (r => [t.img.visible, r.x, r.bottom, t.img.depth < {S}.DEPTH.player])(t.img.getBounds()))"
+                   f"({W}.things.find(t => t.id === 'prop_flat_' + k)))")
+    b.teleport(cx, cy)
+    wait(2.6)
+    was = b.eval(f"{S}.lastBlocked")
+    b.hold("up", 0.5)
+    last, said = b.eval(f"{S}.lastBlocked"), b.eval(f"{S}.alert.visible && {S}.alert.text")
+    ok &= check(flats == [[True, cx - 11 * k - 3, cy - 9 * k, True] for k in (2, 5)] and last != was and last["shrug"]
+                and last["text"] == "SCENERY MOVE" and not said and b.state()["y"] == cy,
+                "deck 7, the aft flight up: the palm and the sunset flat on two of its steps, behind her; a shrug, the sign at its foot lit", (flats, last, said))
     ok &= check(person(b, "haz_fitter_7_1")["on"], "the carpet fitter is at work")
     b.shot("region2-carpet")
     return ok
@@ -13341,7 +13404,7 @@ def scenario_region9__spinnaker(b):
         while b.state()["mode"] != "play" and now() - t0 < 16:
             wait(0.2)
         n1 = js(b, f"[{L}.state().notes, window.__sfx.counts.pianoSong || 0]")
-        heard.append(b.eval(f"{S}.world.story.song.name"))
+        heard.append(b.eval(f"{S}.save.turns.song"))
         shown.append([st["level"] == 1, st["tints"] != rest["tints"], n1[0] - n0[0] == len(songs[k % 4]["tune"]), n1[1] - n0[1]])
     ok &= check(heard == [songs[k % 4]["name"] for k in range(5)], "E: the next song each time, and round again", heard)
     ok &= check(all(q == [True, True, True, 1] for q in shown), "the lamps alive, their colours moving on, a strike for each note, the song one sound", shown)
@@ -15952,15 +16015,15 @@ def scenario_region2__bliss(b):
 
 def scenario_region2__letter(b):
     """Guest Services' letter (deck 5; the user, 2026-12-14): an envelope in the receptionist's cloud until she has handed
-    it over once; E, the letter full screen; a key, it is handed back and she is free; every E after the same, no cloud;
-    no pulse, no chime; nothing with a load; the Ukrainian page in Ukrainian."""
+    it over once; E, the letter full screen; a key, it is handed back and she is free; every E after the next letter, round and
+    round (her husband's first, the Shprotik letter, a drawing, a note on an envelope, those two the same in both languages; 2026-12-18), no cloud; no pulse, no chime; nothing with a load; the Ukrainian page in Ukrainian."""
     S = MS
     thing = f"{S}.world.things.find(t => t.id === 'gs_letter')"
     desk = f"{S}.world.people.byId.npc_reception"
     page = lambda: b.eval(f"({S}.uiLayer.list.find(o => String(o.texture?.key).startsWith('guest-letter'))?.texture.key) ?? ''")
     cloud = lambda: bool(b.eval(f"{desk}.bubbleItems[0].visible"))
     ok = True
-    for q, want in (("", "guest-letter-en"), ("&lang=ua", "guest-letter-ua")):
+    for q, lang in (("", "en"), ("&lang=ua", "ua")):
         b.open(f"?reset&play&at=guest5{q}", start=None)
         wait(0.8)
         x = b.eval(f"({thing}).x")
@@ -15969,7 +16032,8 @@ def scenario_region2__letter(b):
         wait(0.4)
         ok &= check(b.eval(f"({S}.highlight.state().flatMap(q => q.parts)).length") == 0, "nothing at the counter pulses")
         chimes = b.eval("window.__sfx.counts.secret || 0")
-        for turn in ("the first E", "E again"):
+        for turn, want in (("the first E", f"guest-letter-husband-{lang}"), ("the second E", f"guest-letter-{lang}"), ("the third E", "guest-letter-vase"),
+                           ("the fourth E", "guest-letter-sunset"), ("the fifth E", f"guest-letter-husband-{lang}")):
             b.tap("e")
             ok &= check(wait_js(b, f"{desk}.sprite.alpha === 0 && {S}.mode === 'scripted'", 1), f"{turn}: the receptionist's clip in her place")
             wait_js(b, f"({S}.world.library.panels || 0) > 0", 6)
@@ -15988,6 +16052,61 @@ def scenario_region2__letter(b):
     b.tap("e")
     wait(0.5)
     ok &= check(b.state()["mode"] == "play" and b.eval(f"{desk}.sprite.alpha") == 1, "with the lunch in her hands: nothing")
+    return ok
+
+
+def scenario_region2__turns(b):
+    """What goes round and round goes on from where it was after a load (the user, 2026-12-18): Guest Services' letters and her songs at
+    the Spinnaker's piano, by the save; a new game starts both again."""
+    S = MS
+    page = lambda: b.eval(f"({S}.uiLayer.list.find(o => String(o.texture?.key).startsWith('guest-letter'))?.texture.key) ?? ''")
+
+    def letters(n):
+        x, got = b.eval(f"{S}.world.things.find(t => t.id === 'gs_letter').x"), []
+        hold_until(b, "right", lambda s: s["x"] >= x - 20, 5)
+        wait(0.4)
+        for _ in range(n):
+            b.tap("e")
+            wait_js(b, f"({S}.world.library.panels || 0) > 0", 6)
+            wait(0.6)
+            got.append(page().replace("guest-letter-", ""))
+            b.tap("e")
+            wait_js(b, f"{S}.mode === 'play' && !{S}.world.things.find(t => t.id === 'gs_letter').used", 5)
+            wait(0.2)
+        return got
+
+    def songs(n):
+        b.teleport(exact_x(53.02) - 5, D12)
+        wait(0.4)
+        got = []
+        for _ in range(n):
+            b.tap("e")
+            wait(1.6)
+            got.append(b.eval(f"{S}.save.turns.song"))
+            wait_js(b, f"{S}.mode === 'play'", 20)
+            wait(0.3)
+        return got
+    b.open("?reset&play&at=guest5", start=None)
+    wait(0.8)
+    got = letters(2)
+    ok = check(got == ["husband-en", "en"], "a new game: her husband's letter first, then the Shprotik one", got)
+    b.open("?play&at=guest5", start=None)
+    wait(0.8)
+    got = letters(3)
+    ok &= check(got == ["vase", "sunset", "husband-en"], "loaded again: on from the drawing, and round", got)
+    b.open("?play&at=spinnaker", start=None)
+    wait(0.8)
+    got = songs(2)
+    ok &= check(got == ["Jingle Bells", "Feliz Navidad"], "her songs from the first", got)
+    b.open("?play&at=spinnaker", start=None)
+    wait(0.8)
+    got = songs(1)
+    ok &= check(got == ["Outlander"], "loaded again: the third song", got)
+    ok &= check(b.eval(f"{S}.save.turns.letter") == "husband-{lang}", "the letters' place kept beside it", b.eval(f"{S}.save.turns.letter"))
+    b.open("?reset&play&at=guest5", start=None)
+    wait(0.8)
+    got = letters(1)
+    ok &= check(got == ["husband-en"] and js(b, f"{S}.save.turns.song") is None, "a new game: both from the first again", got)
     return ok
 
 

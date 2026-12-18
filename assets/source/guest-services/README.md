@@ -24,3 +24,17 @@ Built by `tools/build_guest_services.py`. 45 generations with the tries.
   glass door.
 - `counter-with-card.png`: the counter as the letter's clip was made with it, its card holder since taken off (the user).
 - For the counter's empty spot, not used: an orchid `66764278`, sweets `aec95525`, a model ship `73062027`, a lamp `e2427df3`.
+
+## The second letter (2026-12-18)
+
+No generation. `letter-vase.png`: a child's birthday drawing, by `vase/make.py` from the user's photo (`reference/letters/vase.jpg`, git-ignored: never
+committed or sent anywhere). The same in both languages. The build copies it as it is.
+
+## The third letter (2026-12-18)
+
+No generation. `letter-sunset.png`: a note on an opened envelope, by `sunset/make.py` from the user's photo (`reference/letters/sunset.jpg`, git-ignored:
+never committed or sent anywhere). The same in both languages.
+
+## Her husband's letter, the first she is given (2026-12-18)
+
+No generation. `letter-husband-en.txt`, `letter-husband-ua.txt`: **the user's own text**, two spellings corrected on their word; ♥ the red heart.

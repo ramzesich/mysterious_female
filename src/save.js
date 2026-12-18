@@ -12,9 +12,10 @@ function emptySave() {
     // the things she has found (`keeps`, "keep:<whose>:<name>", docs/plan-three-uses.md §4.1); the tangerines knocked off
     // their place before she had them (`spilled`: in `collected` so that they are not put back, not counted as found until
     // she picks them up, src/world/hazards.js's `fruitOff`); the tangerines `given` her, over and over, for what she does (how
-    // many: one for each towel animal, src/world/towelart.js; counted as found).
+    // many: one for each towel animal, src/world/towelart.js; counted as found); the `turns` of what goes round and round (Guest Services'
+    // `letter`s, her `song`s at the Spinnaker's piano): the last one of each, by its name (the user, 2026-12-18).
     return { activated: [], collected: [], broken: [], opened: [], cards: [], regions: [], flags: [], verbs: [], books: {}, bookOrder: [], read: [],
-             items: [], seen: [], tangerines: 0, loose: [], keeps: [], spilled: [], given: 0, lastCheckpoint: null };
+             items: [], seen: [], tangerines: 0, loose: [], keeps: [], spilled: [], given: 0, turns: {}, lastCheckpoint: null };
 }
 
 export function loadSave() {
@@ -34,4 +35,15 @@ export function loadSave() {
 export function writeSave(save) {
     if (devFresh()) return;
     localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+}
+
+/** What goes round and round: the one of `list` after the last she had (`turns` in the save), told apart by its `name` field. */
+export function nextTurn(save, kind, list, name) {
+    return list[(list.findIndex(q => q[name] === save.turns[kind]) + 1) % list.length];
+}
+
+/** She has had it: the next time, on this load or another, the one after it. */
+export function tookTurn(save, kind, name) {
+    save.turns[kind] = name;
+    writeSave(save);
 }
