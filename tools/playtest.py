@@ -11578,9 +11578,9 @@ def scenario_region8__sushi(b):
     wait(0.6)
     q = b.eval(f"""(() => {{ const L = {S}.worldLayer.list, room = L.filter(o => o.texture?.key === 'sushi-room'), p = {S}.world.people.byId.amb_sushi_chef;
         return {{ at: room.map(o => [o.x, o.y]), over: room.filter(o => o.depth > p.sprite.depth).length, under: room.filter(o => o.depth < p.sprite.depth).length,
-            cloud: p.bubbleItems[0].visible && 2 * p.bubbleItems[1].y - p.bubbleItems[0].y, old: L.filter(o => /^(shoji|sushi-counter|sushi-stool|nigiri)/.test(o.frame?.name ?? '') && o.x < {exact_x(182)} && o.x > {exact_x(174)}).length }}; }})()""")
+            cloud: p.bubbleItems[0].visible && {S}.popups.list.find(o => o.visible && o.opts?.icon && o.box)?.box.y, old: L.filter(o => /^(shoji|sushi-counter|sushi-stool|nigiri)/.test(o.frame?.name ?? '') && o.x < {exact_x(182)} && o.x > {exact_x(174)}).length }}; }})()""")
     ok = check(q["at"] == [[exact_x(174), D12 - 128]] * 3 and q["over"] == 2 and q["under"] == 1, "the room's picture in its place, the counter and the case over the chef", q)
-    ok &= check(q["cloud"] and q["cloud"] >= D12 - 128 + 25, "his cloud clear of the sign", q)
+    ok &= check(q["cloud"] and q["cloud"] - 2 > D12 - 128 + 24, "his cloud, at the top of its bob, under the sign's letters", q)
     ok &= check(q["old"] == 0, "none of the old furniture", q)
     b.shot("region8-sushi")
     ok &= check(not b.errors, "no errors", b.errors[:3])
