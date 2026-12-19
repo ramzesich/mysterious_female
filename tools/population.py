@@ -747,9 +747,10 @@ PEOPLE = {
     "amb_barman_mag": dict(at=(7, 113.6), who="barman", face=1, idle="idle", layer="back",
                            cover=[("bar-counter-bg", 113.6, 0), ("chrome-stool-bg", 113.6, 0)]),
     # (Magnum's pianist is one picture with his piano since 2026-12-05: `PIANIST` below, tools/build_pianist.py.)
-    "amb_croupier": dict(at=(7, 158.0), who="croupier", pose="front", layer="behind"),
-    # (The casino lady plays the chip machine since 2026-12-06 (src/world/chips.js); a new lady in her seat, the user's B.)
-    "amb_player_lady": dict(at=(7, 157.29), who="roulettelady", face=1, layer="back"),
+    # (The croupier and the old lady at the roulette, made again at its new table, one picture on one clock so that they are always in step: the bet laid, the wheel spun, she leans in, loses, slumps; the user,
+    # 2026-12-19, plan 7n's place 5; assets/source/people/roulette-raw/clips.py, whose middle column stands here. The wheel's handle is theirs. Nothing reaches them.)
+    "amb_croupier": dict(at=(7, (8055 - 480) / 48), who="roulette_pair", face=1, layer="back", idle="hold", hear="own",
+                         cycle=[("hold", 1), ("bet", 1), ("spin", 1), ("turn", 3), ("slow", 1), ("stop", 1), ("lose", 1), ("sad", 1), ("up", 1)]),
     "amb_player_cowboy": dict(at=(7, 162.4), who="cowboy", pose="back", layer="back"),
     "amb_shopper": dict(hear="♥", at=(7, 173.8), who="shopper", face=-1, idle="idle", layer="back"),
     "amb_teen": dict(at=(7, 187.0), who="teen", pose="back", layer="back"),

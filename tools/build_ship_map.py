@@ -1939,14 +1939,15 @@ def build_objects():
         put(7, m, "gallery-bench-bg")
     put(7, 138.8, "dancer-statue-bg")
     put(7, 149.2, "bronze-sculpture-bg")
-    # The Sun Club Casino: deep red and gold, rows of slot machines, the roulette and blackjack
-    # tables with stools, a jackpot sign, the ATM.
-    decor("casino-doorway", "doorway", exact_x(150), exact_x(150), deck=7, text="Sun Club Casino")
+    # The Sun Club Casino: rows of slot machines, the roulette and the card table, a jackpot sign, the ATM.
+    # (Made again after the ship's own, the user, 2026-12-19: its back one picture, its name on it, `roompicture`, tools/build_casino.py, 7W, each bay's
+    # middle the middle of what stands here: a piece moved here is moved there (`PIL` in assets/source/casino/walls.py); the tables and their chairs, 7T.)
+    decor("casino-doorway", "doorway", exact_x(150), exact_x(150), deck=7, text="")
     for m in (151.9, 153.1, 154.3, 165.6, 166.8, 168.0):
         put(7, m, "slot-pair-bg")
     put(7, 153.1, "jackpot-sign-bg", 72)
-    around(7, 158.0, "roulette-bg", "casino-stool-bg")
-    around(7, 162.4, "blackjack-bg", "casino-stool-bg")
+    for name, x, turned in (("chair", 8026.5, False), ("chair", 8123.5, True), ("roulette", 8076, False), ("chair", 8237.5, False), ("chair", 8312.5, True), ("blackjack", 8275.5, False)):
+        put(7, 0, f"cs-{name}-bg", flip=turned, x=x)
     put(7, 170.6, "atm-bg")
     # Tradewinds duty-free.
     # (Its back is one picture since 2026-12-18, the user's 7F: the cherry wood, the lit cabinets, the clothes and the name on its board, `roompicture`,

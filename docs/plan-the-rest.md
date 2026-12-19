@@ -2306,7 +2306,7 @@ Refinement session looked over every deck from end to end, the bow, the funnel a
 **Pictures of each as it stood that day**, with finished places for comparison: `docs/overhaul-round-3/sheet-1.png`, `sheet-2.png` (numbered by the look's own list, not by this order).
 
 **Seen in the same look, offered and not chosen** (not to be begun without the user): the Stardust Lounge's seats and its balcony, ~~Cagney's~~ (made again 2026-12-18, the user's word), ~~the Sushi Bar~~ (the same), ~~Teppanyaki~~ (the same), the Library,
-Magnum's, the casino, the Windjammer, La Cucina, the gift shops and photo studio, the Photo Gallery, the pool deck, the Chapel's lobby, Splash Academy, the massage room and the salon.
+Magnum's, ~~the casino~~ (made again 2026-12-19, the user's word), the Windjammer, La Cucina, the gift shops and photo studio, the Photo Gallery, the pool deck, the Chapel's lobby, Splash Academy, the massage room and the salon.
 
 **What holds for every place, from the rounds before:** one place at a time, its look approved on a rough of the place as the game shows it, then in the game; the layout and what is
 played there kept; the user's photos and the real ship first; no view into a far room behind a venue's wall; washes only 35, 20, 12 or 8%; everything placed checked by rule against
@@ -2356,7 +2356,7 @@ block with no sign in `BLOCKS` (a thing on a step is a prop with `flight`, at th
 2. **The rival on the sun deck (`riv_sundeck`): a new animation:** done 2026-12-18 (7A, `search`, washed 12%).
 3. **The kid with his squirt, deck 11 (`npc_kid`):** done 2026-12-18 (his squirt to the ground; asleep in the low chair once he has had his ice cream).
 
-## 7n. Part 19: the still people get loops (medium; added 2026-12-18, the Refinement session; **La Cucina, both parts of the Seven Seas and the Windjammer done**)
+## 7n. Part 19: the still people get loops (medium; added 2026-12-18, the Refinement session; **La Cucina, both parts of the Seven Seas, the Windjammer and the roulette done**)
 
 The user asked for every background person with no animation loop, decks 3 to 11 (pure scenery only: nobody with a hazard of their own): `docs/still-people.png`, 19 tiles, 66 people, 49 of them the theatre's
 audience. **Of it they chose tiles 1 to 5, 7, 12, 13 and 19**; the loops below "Looks right. Let's do step by step: one game location at a time"; "The NPC's that we're redoing, have to be redone properly. If needed,
@@ -2369,8 +2369,8 @@ rough `extravagant-raw/seats.png`).
 | 2 | Deck 5, the Seven Seas forward (tables at 175.4 and 184.2 m) | **the turban** for the lady in green (5ZE); the man in burgundy made again | her sip of wine (made); he nods off, wakes with a start, straightens up | **DONE 2026-12-19** (5ZM; `assets/source/people/seas-raw/README.md`) |
 | 3 | Deck 5, the Seven Seas aft (213.0 and 221.8 m) | **the plumed hat** for the lady in navy (5ZI); the man in white made again | her sip (made); he checks his watch (new), straightens his bow tie, looks up hopefully | **DONE 2026-12-19**, swapped (he at 213.0 m, she at 221.8 m; 5ZO; `assets/source/people/seasaft-raw/README.md`) |
 | 4 | Deck 6, the Windjammer (139 to 146 m) | the guitarist's four | 7A taps his knee and nods; 7B sways, sips her cocktail; 7C taps his foot, a swig of beer; 7D sways with her eyes closed, sips | **DONE 2026-12-19** (6G: the same pictures, in their own colours; `assets/source/people/windjammer-raw/README.md`) |
-| 5 | Deck 7, the casino's roulette (157.3, 158 m) | the old lady; the croupier | the croupier spins the wheel, waits, sweeps the chips in; the old lady leans in, then slumps back as she loses (these two in step) | **next** |
-| 6 | Deck 7, the Arcade (187 m) | the teen, his back to us | the stick and the buttons, he leans with the game, now and then throws up his arms | |
+| 5 | Deck 7, the casino's roulette (157.3, 158 m) | the old lady; the croupier | the croupier spins the wheel, waits, sweeps the chips in; the old lady leans in, then slumps back as she loses (these two in step) | **DONE 2026-12-19**, with the casino's tables, chairs and walls made again (7T, 7W; `assets/source/people/roulette-raw/README.md`, `assets/source/casino/README.md`) |
+| 6 | Deck 7, the Arcade (187 m) | the teen, his back to us | the stick and the buttons, he leans with the game, now and then throws up his arms | **next** |
 | 7 | Deck 11, the spa's reception (35.8 m) | the receptionist | she writes in her book (new, with a pen), looks up, tucks her hair back; her `bow` stays | |
 
 **How each is done** (La Cucina's way, `assets/source/people/cucina-raw/README.md`): a rough of the game's own furniture on green with the person as they were at 0.92 of their source (the build had shrunk them to 0.8);

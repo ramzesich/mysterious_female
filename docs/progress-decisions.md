@@ -10591,3 +10591,17 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **The trip on the guitarist's cable (30) is taken out** (the user, in play: "It's unclear why I fall there. Let's just remove it"): the cable lies there as a picture only; his solo's blast (31) as it was. The number 30 is not used again.
 - **Tests:** `boot`, `region2.windjammer` (new: the four loops through, their seats, their wash, her run over the cable): pass; the rest not run.
 - **NEXT:** place 5, the roulette's two (deck 7, 157.3 and 158 m). Next free name on deck 6: **6H**.
+
+## 2026-12-19: the casino made again, and the roulette's round (the Refinement session; plan 7n, place 5)
+
+- It began as the two still people at the roulette; the user, at their stills: "I think we should take the idea of 7R further. The tables and the chairs are implemented poorly. Let's do everything propely", then
+  "7T. Let's also remake the walls/background here", then "7U. Make it less loaded with detail in the background. Also, check carefully the tiling and how the items are placed on the walls". Each stop approved in
+  turn: the tables 7T, the walls 7U then 7W, the round, the play. About 45 cents; $14.52 of credits left, which another session uses too.
+- **The layout is a rule, not an eye's:** the pillars stand so that each bay's middle is the middle of what stands in it; the ceiling's glass a whole number of panes a bay; the frames end over the machines and the
+  heads; everything hung on one line. One bay was painted, the 22 m are built from it, so no wall is blotched and no pillar differs.
+- **The two people are one picture on one clock** (`roulette_pair`): two persons on loops of the same length drift apart. The wheel turns by rule (its handle, pockets, ball), and the bet is seen: it goes out and comes back.
+- **Tables by rough first:** drawn flat in strict side view at real sizes, then painted in place: no ovals. The card table keeps its place, width and height, since the card player slams it.
+- The yellow plate "Sun Club Casino" gave way to the lit sign on the wall. The slot machines' small red lamps nearly disappear on the red wall: said to the user, left as they are.
+- **Tests:** `boot`, `region3.casino` (new), `region3.cards`: pass; the rest not run. `check_overlaps` its two old lines. Looked at from decks 6 and 8: nothing seen through. The game against the approved picture: the same
+  px for px but the shade under the ceiling, as in every room.
+- **NEXT:** place 6, the Arcade's teen (deck 7, 187 m). Next free name on deck 7: **7X**.

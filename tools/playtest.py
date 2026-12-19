@@ -5121,6 +5121,27 @@ def scenario_mishaps__entourage(b):
     return ok
 
 
+def scenario_region3__casino(b):
+    """Deck 7's casino made again (the user, 2026-12-19, 7T, 7W): its back one picture, the two tables with a chair at each end facing them, the roulette's two on one clock through their whole round."""
+    S = "window.__ship"
+    b.open("?reset&play&at=chips7", start=None)
+    x0, F = exact_x(150), floor_y(7)
+    ok = check(js(b, f"(k => k && [k.x, k.y, k.width, k.height])({S}.worldLayer.list.find(o => o.texture?.key === 'casino-room'))") == [x0, F - 128, 1056, 128], "the room is one picture")
+    put = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && /^(cs-|roulette|blackjack|casino-stool)/.test(o.frame.name) && Math.abs(o.y - {F}) < 4).map(o => [o.frame.name, o.x, o.flipX])")
+    ok &= check(sorted(put) == sorted([["cs-chair-w20", 8026.5, False], ["cs-chair-w20", 8123.5, True], ["cs-roulette-w20", 8076, False], ["cs-chair-w20", 8237.5, False], ["cs-chair-w20", 8312.5, True], ["cs-blackjack-w20", 8275.5, False]]),
+                "the two tables, a chair at each end facing them, none of the old ones", put)
+    want, seen, t0 = ["bet", "hold", "lose", "sad", "slow", "spin", "stop", "turn", "up"], set(), now()
+    while now() - t0 < 13:
+        seen.add(b.eval(f"{S}.world.people.byId.amb_croupier.sprite.anims.currentAnim.key.split('-').pop()"))
+        wait(0.1)
+    ok &= check(sorted(seen) == want, "the roulette's round goes through: the bet, the spin, the loss, the sigh", sorted(seen))
+    k = js(b, f"{S}.highlight.figureLevel({S}.world.people.byId.amb_croupier).k")
+    ok &= check(abs(k - 0.2) < 0.001, "the two washed 20%, as the room", k)
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    b.shot("region3-casino")
+    return ok
+
+
 def scenario_region3__cards(b):
     """The casino's angry poker player (row 50 made over, 2026-12-07): as she comes he shakes, slams the table, his cards up
     and down round him; out of their reach no hit; then a high card over her head standing, a low one onto her shins: thrown

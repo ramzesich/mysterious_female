@@ -378,7 +378,10 @@ OWN |= set(TRADEWINDS)
 # (And the gangway lobby's four, in their own colours, the user, 2026-12-19, 4A: tools/build_gangway.py.)
 GANGWAY = ("gw-desk", "gw-scanner", "gw-trays", "gw-banner")
 OWN |= set(GANGWAY)
-for _cafe in ("cafe-desk-bare", "printer-small", *CAFE, *TRADEWINDS, *GANGWAY):
+# (And the casino's tables and chair, in their own colours, the user, 2026-12-19, 7T: assets/source/casino/furniture.py. The ones drawn by hand, `roulette`, `blackjack` and `casino-stool`, stand nowhere now.)
+CASINO = ("cs-roulette", "cs-blackjack", "cs-chair")
+OWN |= set(CASINO)
+for _cafe in ("cafe-desk-bare", "printer-small", *CAFE, *TRADEWINDS, *GANGWAY, *CASINO):
     PIECES[_cafe] = (_cafe, 0, None, {})
 # Shore excursions' fourth poster (the user, 2026-11-29, of the fourth of those who browse its wall, who stood at the
 # orchid: "hang another picture for her to admire, right to the flower"; their choice of four tries, the sailing
