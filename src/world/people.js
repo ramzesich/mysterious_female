@@ -102,6 +102,8 @@ const BUBBLE = { w: 22, h: 20, rise: 8 };
 const CLIP_SOUNDS = {
     'engineer-sip': [[2, 'sip'], [13, 'sip']],
     'wed_guest_a-sip': [[7, 'sip']],
+    // (The kid's toes into the kids' pool.)
+    'poolkid_a-dip': [[11, 'plop']],
     'husband-eat': [[4, 'lick']],
     // (The gangway officer's lunch, `OFFICER_LUNCH.seq`'s places: a bite of the sandwich, the bite again, his jaw.)
     'officer-lunching': [[10, 'munch'], [16, 'munch'], [22, 'munch']],

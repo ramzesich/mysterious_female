@@ -850,7 +850,9 @@ PEOPLE = {
     # a page and looks up now and then, he sips his coffee); src/world/spinnaker.js sets their frames.
     "amb_lounge_her": dict(at=(12, 44 + 43 / 48), who="spin_lady", face=1, dy=-1, hear="own"),
     "amb_lounge_him": dict(at=(12, 44 + 184 / 48), who="spin_man", face=1, dy=-1, hear="own"),
-    "amb_poolkid_a": dict(at=(12, 58.05), who="poolkid_a", face=1, idle="hop", layer="back"),
+    # (At the pool's very rim, the water 8 px before him: his toes in it, a start and a shiver, a hop of joy, and a rest between each.)
+    "amb_poolkid_a": dict(at=(12, 58.5), who="poolkid_a", face=1, idle="rest", layer="back",
+                          cycle=[("rest", 1), ("wait", 1), ("rest", 1), ("dip", 1), ("rest", 2), ("joy", 1)]),
     # (In the kids' pool's bubble bath, not under the mushroom since 2026-12-05: the user, "inside the bubble bath ...
     # visible from his ring up", the water over him from his ring's middle down: `kidInBath` in src/world/bow.js.)
     "amb_poolkid_b": dict(at=(12, 66.1), who="poolkid_b", face=-1, idle="hop", layer="back"),

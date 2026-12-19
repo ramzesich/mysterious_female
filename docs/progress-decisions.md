@@ -10595,3 +10595,10 @@ Approved by the user. Pictures: `docs/part-11-round-3/deck12/playtest-3/cake-and
 
 - **Lesson:** a load's end is one path (`give`, `spill`): `drop` alone leaves the world not told.
 - **Tests:** `loads.cake_bounced` (new), `boot region8 region9 mishaps deliveries` with their cases, `loads.*` (67 scenarios) pass; the rest not run. **Next free name 12BU.**
+
+## 2026-12-19: the play-test's fourth finding, the kid at the kids' pool (deck 12, `fill-ship`)
+
+Approved by the user. The boy who hopped without a break is made again, the same boy at his own size: he waits, dips his toes in the cold water and shivers, hops and claps, a rest of 2.5 to 5 s between each; half a metre aft, at the rim, his bucket behind him. `assets/source/people/poolkid-raw/README.md`; `docs/part-11-round-3/deck12/playtest-3/pool-kid.gif`.
+
+- **Lessons:** a small child is drawn at the game's size on a 64 px canvas, never shrunk from a bigger one; the set's flat water and floor give the clip its action (the foot stops at the water by itself).
+- **Tests:** `boot`, `region9` with its cases, `region8.horn` pass; the rest not run. $14.71 left. **Next free name 12BU.**

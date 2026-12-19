@@ -41,6 +41,8 @@ OFF_THE_FLOOR = {"run", "jump", "shriek", "bounce", "step", "steps", "lunge", "k
                  ("golfer", "juggle"),
                  # (The birdwatcher's two happy bounces.)
                  ("birdwatcher", "joy"),
+                 # (The kid at the kids' pool: his hop.)
+                 ("poolkid_a", "joy"),
                  # (Deck 10's officer: his steps as generated, the far foot 2 px higher than the near one's.)
                  ("officer_10", "walk"), ("officer_10", "chase"), ("officer_10", "miss"),
                  # (The girl at hide-and-seek: her start at the dash, its hop kept.)

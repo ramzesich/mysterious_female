@@ -374,7 +374,8 @@ CAST = {
     # assets/source/people/officer_10-raw/README.md, setup.py writes his folder. In his own colours: on the palette his skin went grey and red.)
     "officer_10": ("38a6dad3-4a22-46ef-902d-b6acc1a11204", {"walk": 11, "bite": 6}, {"own_colours": True}),
     "counsellor": ("2a5a0882-b53f-4069-af2a-92b877c3305a", {"cheer": 9}, {"cut": {"cheer": ("clap", [3, 4, 5, 6, 7, 8, 7, 6, 5, 4])}}),
-    "poolkid_a": ("7638cecb-28a1-4d16-b1ca-f32388314e3b", {"hop": 9}, {"scale": 0.62, "cut": {"hop": ("jump", [3, 4, 5, 6, 7, 8])}}),
+    # (Made again 2026-12-19, the user: "Give this kid a proper animation. He's just jumping there endlessly, without a break": his old character 7638cecb; `poolkid-raw/`.)
+    "poolkid_a": ("", {"rest": 8, "wait": 8, "dip": 9, "joy": 10}, {"own_colours": True}),
     "poolkid_b": ("8c73e72a-ca99-49ed-861f-12b4314638de", {"hop": 9}, {"scale": 0.66, "cut": {"hop": ("bounce", [3, 4, 5, 6, 7, 8])}}),
     # Splash Academy's kids (plan-the-rest §7f, the user, 2026-11-27: the toddlers and the counsellor out, "1 and 2"):
     # the pillow siege's king (aft of the castle) and knight (forward of it), and the two playing tag between the doorway

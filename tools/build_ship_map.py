@@ -2247,7 +2247,7 @@ def build_objects():
     # The slide stands on the deck, the foot of its chute on the pool's rim (the user: it was off); the mushroom has no
     # water hanging from its cap (2026-12-05, `assets/source/ship/mushroom-dry/`).
     pool_a, pool_b = ALL_POOLS[-1][1:]
-    at12(58.3, "bucket-spade")
+    at12(57.9, "bucket-spade")      # (behind the kid at the rim, 2026-12-19)
     at12(60.4, "rubber-duck-2", -4)
     put(12, 0, "kids-slide-bg", -1, x=col(pool_b) * TILE + width("kids-slide-bg") // 2)   # (1 px lower: the user, 2026-12-05)
     at12(64.7, "mushroom-fountain")
