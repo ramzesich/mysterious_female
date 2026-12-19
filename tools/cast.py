@@ -113,8 +113,10 @@ CAST = {
     "seas_white": ("7672e5cd-9721-5a0d-a32c-ff13cf817580", {}, {"scale": 0.8}),
     # (The waiter's two diners at tables 2 and 4, the user, 2026-11-28: edits of the two above, "a different person in
     # exactly the same sitting pose"; assets/source/people/waiter-raw/diners/.)
-    "seas_green": ("4496ae8c-ef80-5615-8418-356d27424f79", {}, {"scale": 0.8}),
-    "seas_burgundy": ("bdec6854-b10d-5e87-ac2d-741e228afe88", {}, {"scale": 0.8}),
+    # (The forward room's two, made again with loops, the user, 2026-12-19, 5ZM, plan 7n; assets/source/people/seas-raw/clips.py: the lady in the turban for the one in green,
+    # whose folder `seas_green` is kept, and the man in burgundy, `seas_burgundy` before.)
+    "seas_turban": ("", {"hold": 0.2, "sip": 8}, {"canvas": True, "own_colours": True}),
+    "seas_burgundy2": ("", {"hold": 0.35, "drowse": 4, "sleep": 0.8, "start": 10, "settle": 5}, {"canvas": True, "own_colours": True}),
     # Region 2.
     "librarian": ("c7f368e7-11e5-4d3b-b5dd-112c8f71a53a", {"shelve": 7, "idle": 4, "shush": 6, "flinch": 12}, {}),
     "jogger": ("26773aee-c797-4c20-950d-47db78465fda", {"run": 12, "sorry": 10, "scratch": 5},

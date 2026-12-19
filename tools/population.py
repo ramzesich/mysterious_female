@@ -599,10 +599,13 @@ PEOPLE = {
                            cycle=[("hold", 1), ("up", 1), ("rest", 1), ("lift", 1), ("gaze", 1), ("sigh", 1), ("rest", 1), ("down", 1)]),
     "amb_cucina_him": dict(at=(5, 164.1 + 20 / 48), who="cucina_man", face=1, layer="back", idle="hold", hear="own",
                            cycle=[("hold", 1), ("drum", 3), ("hold", 1), ("lean", 1), ("look", 1), ("back", 1)]),
-    # (The waiter's two diners, tables 2 and 4 of the Seven Seas' forward part, sat as the two above: the user, 2026-11-28.)
-    "amb_7s_green": dict(at=(5, 175.4 - 16 / 48), who="seas_green", face=1, layer="back",
+    # (The waiter's two diners, tables 2 and 4 of the Seven Seas' forward part, 2026-11-28; made again, each with a loop of their own, the user, 2026-12-19, 5ZM: the extravagant
+    # lady in the turban sips her wine; the man in burgundy nods off, wakes with a start, sits up. Their pictures' middle is their table's; the armchair's near arm and the table
+    # over them. Nothing reaches them, as La Cucina's two.)
+    "amb_7s_green": dict(at=(5, 175.4), who="seas_turban", face=1, layer="back", idle="hold", hear="own", cycle=[("hold", 1), ("sip", 1)],
                          cover=[("velvet-chair-arm", 175.4 - 19 / 48, 0), ("seas-table-flowers-w20", 175.4, 0)]),
-    "amb_7s_burgundy": dict(at=(5, 184.2 + 17 / 48), who="seas_burgundy", face=-1, layer="back",
+    "amb_7s_burgundy": dict(at=(5, 184.2), who="seas_burgundy2", face=1, layer="back", idle="hold", hear="own",
+                            cycle=[("hold", 1), ("drowse", 1), ("sleep", 2), ("start", 1), ("settle", 1)],
                             cover=[("velvet-chair-arm", 184.2 + 19 / 48, 0, True), ("seas-table-flowers-w20", 184.2, 0)]),
     "amb_7s_her": dict(at=(5, 213.0 - 16 / 48), who="seas_navy", face=1, layer="back",
                        cover=[("seas-table-dinner-lt", 213.0, 0)]),

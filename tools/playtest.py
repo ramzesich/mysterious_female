@@ -3093,6 +3093,18 @@ def scenario_region1__seasons(b):
                   " for (let k = 0; k < d.length; k += 4) { const x = (k / 4) % i.width % 128, y = Math.floor(k / 4 / i.width) % 96;"
                   " if (d[k + 3] && d[k + 1] > d[k] + 20 && d[k + 1] > d[k + 2] + 20 && !(x >= 48 && x <= 66 && y >= 44 && y <= 67)) n++; } return n; })()")
     ok &= check(green == 0, "no green of its set left on the waiter", green)
+    # (The two made again with a loop each, the user, 2026-12-19; assets/source/people/seas-raw/.)
+    clip = lambda who: b.eval(f"{S}.world.people.byId.{who}.sprite.anims.currentAnim.key.split('-').pop()")
+    seen, t0 = {"amb_7s_green": set(), "amb_7s_burgundy": set()}, now()
+    while now() - t0 < 12:
+        for who in seen:
+            seen[who].add(clip(who))
+        wait(0.1)
+    ok &= check(seen["amb_7s_green"] == {"hold", "sip"}, "the lady in the turban sips her wine", sorted(seen["amb_7s_green"]))
+    ok &= check(seen["amb_7s_burgundy"] == {"hold", "drowse", "sleep", "start", "settle"}, "the man in burgundy nods off, wakes with a start, sits up", sorted(seen["amb_7s_burgundy"]))
+    washed = js(b, f"['amb_7s_green', 'amb_7s_burgundy'].map(k => {S}.highlight.figureLevel({S}.world.people.byId[k]).k)")
+    ok &= check(all(abs(k - 0.2) < 0.001 for k in washed), "both washed 20%, as the room", washed)
+    ok &= check(not b.errors, "no errors", b.errors[:3])
     b.shot("region1-seasons")
     return ok
 

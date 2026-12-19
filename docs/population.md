@@ -504,7 +504,7 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 |---|---|---|---|---|
 | 169 | `rdr_pantry_5b` | The pantry's other door | Green | |
 | 170-192 | `haz_waiter` | The waiter with a tray, the only one in the game | `loop(170, 192, 1.5)`; forward he serves table 2's diner, aft table 4's, the next visit clears it (2026-11-28); bumped into: 10f, he steadies his tray; with her tray a spill | Walk with tray, his serve clip |
-| 175.4, 184.2 | `amb_7s_green`, `amb_7s_burgundy` | The waiter's two diners (2026-11-28) | Seated, the table drawn again over them | |
+| 175.4, 184.2 | `amb_7s_green`, `amb_7s_burgundy` | The waiter's two diners (2026-11-28; made again 2026-12-19, 5ZM) | The lady in the turban sips her wine every 7 s; the man in burgundy nods off, wakes with a start, sits up, every 10 s. The armchair's near arm and the table drawn again over them | |
 | 180 | | The ice swan | A background piece (its E, her shiver, taken out: the user, 2026-12-05) | |
 | 190 | `tan_5_dessert` | The dessert cart | | |
 

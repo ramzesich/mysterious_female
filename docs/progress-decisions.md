@@ -10564,3 +10564,12 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **The wall by rule from the drawn one's rows:** a large plain wall comes blotched from the generator; its joints, rail and lamp are the drawn ones.
 - **Tests:** `boot`, `region1` with its cases, `mishaps.porter`, `checkpoints`: pass; the rest not run. `check_overlaps` its two old lines. Looked at from deck 5 and from outside: nothing seen through.
 - **NEXT:** plan §7n, the Seven Seas forward (the turban, the man in burgundy). Next free name on deck 4: **4B**.
+
+## 2026-12-19: the Seven Seas forward's two, each with a loop (the Refinement session; plan 7n, place 2)
+
+- The extravagant lady in the turban for the lady in green (her sip, made 2026-12-18; Le Bistro's table and chairs taken out of her pictures); the man in burgundy made again: he nods off, wakes with a start, sits up.
+  The stills 5ZM, the loops and the play approved by the user, one after the other. 20 cents (two tries of his clip; the first had his eyes open as he slept). $15.45 of credits left.
+- **The armchair's near arm and the table stay drawn over them**, so nothing of their laps had to be mended, and the waiter's serve goes on as it was: looked at at both tables, the plate clear of their hands.
+- Nothing reaches them: no cry, no tangerine, as La Cucina's two.
+- **Tests:** `boot`, `region1` with its cases (`region1.seasons` watches both loops through): pass; the rest not run. `check_overlaps` its two old lines.
+- **NEXT:** place 3, the Seven Seas aft (the plumed hat at 213.0 m; the man in white at 221.8 m made again). Next free name on deck 5: **5ZN**.
