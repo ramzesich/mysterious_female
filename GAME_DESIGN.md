@@ -1270,7 +1270,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   Bar's crowd spilling onto the aft stairs (a block).
 - **Blocks:** the midship core's 11-12 flight ("WALL REPAIR": a carpenter on the stairs whose wall panel will not stay in, until the horn; the user, 2026-12-14, in place of the painter); the aft core's 10-11 and 11-12
   flights (a fan waiting for the Sports Bar to open, sitting on the stairs, no rope: below); the forward core's 11-12 flight (the wedding party in deck 12's
-  forward lobby); the spa's door at 74 m (a "CLOSED" rope, until region 9). **Lifted now:** the stuck sofa
+  forward lobby); the spa's door at 74 m (a "FULLY BOOKED" rope, until region 9). **Lifted now:** the stuck sofa
   (midship 10-11).
 - **The ways on:** **region 7**, the balcony cabin on deck 9 or the boat walkway, with the socks;
   **region 8**, with the socks, up either post of the canvas sun cover (226 or 233 m, ↑ and Space) onto the
@@ -1409,7 +1409,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   guests bat it on; a jump as it comes over her catches it, the 25th secret; missed, the old man tosses it back and the bride throws
   again, until she has it. It stands in a vase on cabin 8206's desk when she comes home with Bumbot. Then **the Officer's card** opens the
   gold doors: the forward core's lobbies on 11, 10 (the officers' corridor and the bridge's door at 40) and 9, and
-  the kids' clubs' door on deck 7; the spa's "CLOSED" rope (its door at 74 m on deck 11) lifts at region 9.
+  the kids' clubs' door on deck 7; the spa's "FULLY BOOKED" rope (its door at 74 m on deck 11) lifts at region 9.
 - **Bumbot:** **on the bridge, near-catch 6** (remade 2026-11-25, `docs/near-catch-6-remake-log.md`, `src/world/bridge.js`).
   He washes on the console's aft end, the alarm station beside him (one big red button, a beacon); behind him, in front of the console, the security officer, who ran up here at the horn, frozen mid-creep with his net raised; under the ceiling at the forward end the escape hatch, shut. At the sight of them she is taken: she goes down on her heels, holds out a hand and calls him softly ("Pss-pss-pss", never her cry); he gets up and hops onto the station, over its button, toward her hand; the officer hurries after him on tiptoe and swings; Bumbot springs, and **the hoop comes down on the alarm's button**: it goes down, the beacon lights, the alarm. The hatch's lid drops and its ladder comes down; Bumbot, back on the console behind the officer, runs, leaps onto the ladder and climbs it into the hatch. The officer tugs his net free and goes over backward, the net over his own head; he sits so until the end. It is the one near-catch where he answers her: the ending is his coming to her when she stands still.
 - **Hazards:** the sauna's steam puffing from its door every few seconds (a "fogged" scare, she fans
@@ -1470,7 +1470,7 @@ lighting the decks she can reach.
 | Officer's | Gold | Dropped by the rival at the horn (region 8) | Every reader: the officers' corridors on decks 9 and 10, the bridge's door, the kids' clubs' staff door |
 
 Public doors are roped, not carded (2026-11-11): Magnum's door from deck 7's midship lobby ("CLOSED",
-lifts at region 3) and the spa's door ("CLOSED", lifts at region 9).
+lifts at region 3) and the spa's door ("FULLY BOOKED", lifts at region 9).
 
 #### 6.1.6 The people
 

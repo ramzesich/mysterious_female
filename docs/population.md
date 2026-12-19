@@ -224,7 +224,7 @@ atrium 82-102. The build's lists are in `tools/ship_layout.py` (`FLIGHT_LOCKS`, 
 | `rdr_linen` | Deck 9, 115.4 (one cabin door aft of 111.4 since 2026-11-23), the linen room's crew door | Green | The linen room (the shaft) |
 | `rdr_chute` | Deck 9, the linen room's hatch | Green | The chute |
 | `rdr_coldroom` | Deck 11, 170.5, the Garden Café's cold room | Green | `room_coldroom` |
-| `blk_spa` | Deck 11, 74, the spa's door | A rope, "CLOSED" | Region 9 opens |
+| `blk_spa` | Deck 11, 74, the spa's door | A rope, "FULLY BOOKED" ("CLOSED" until 2026-12-19: there are people in it) | Region 9 opens |
 | `rdr_bridge` | Deck 10, 40, the bridge's door | Gold | The bridge |
 | `door_library_aft` | Deck 6, 194 | Shut by `blk_quiet` (a rope, "QUIET PLEASE"); it swings aft, into the stair lobby (2026-11-24) | Bumbot knocks the rope stand into it (`bb_2`): open for good, the stand lying in its doorway |
 | `door_8_fwd_lobby` | Deck 8, 74 | `oneway(the corridor)` | The duct drops her inside |
@@ -919,7 +919,7 @@ along the Spinnaker balcony's front above bars the jump down from deck 12 (§6.1
 | 65-74 | the aerobics studio | **Made over 2026-12-17** (the user: "too white", 11EJ; `tools/build_aerobics.py`): four windows on the live sea over honey-coloured panelling, wall bars between them, the mats at 66.2, a low shelf with the small things at 71.0 | Built | |
 | 66.9 | `amb_stepper_a` | The step class, one now | Up onto her board and down, a loop | |
 | 70.1 | `haz_band_11` | **The man with the elastic band** (the user, 2026-12-17: 11EF; `BAND`, src/world/band.js), tied to the wall bars (67.9), across her way | Low 1.2 s (hop), high 1.5 s (crawl), 0.55 s between; run into, she is held at the waist and slung back (48); nothing at her dash; eats a tangerine, the band down; until the catch | |
-| 74 | `blk_spa` | The spa's door, a "CLOSED" rope until region 9 | | Built door |
+| 74 | `blk_spa` | The spa's door, a "FULLY BOOKED" rope until region 9 | | Built door |
 
 **The forward lobby 74-82.** `cp_gym` at 80; `rdr_fwd_11` none (the flight from 10 is open; the
 lobby doors on 9 and 10 are the gold ones).
