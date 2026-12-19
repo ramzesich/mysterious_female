@@ -3151,10 +3151,19 @@ def scenario_region1__sevenseas(b):
     ok &= check(len(tables) == 6 and all(abs(t - w) <= 1 for t, w in zip(tables, (318, 528, 740, 950, 1739, 1949))), "the six tables on their old places, a window behind each", tables)
     ok &= check(len(put) >= 22 and all(f.endswith("-lt") for f, _ in put), "every prop at 12%", put)
     people = js(b, f"(() => {{ const H = {S}.highlight, P = {S}.world.people.byId; return ['amb_7s_her', 'amb_7s_him'].map(k => H.figureLevel(P[k]).k); }})()")
-    raw = js(b, "(() => ['seas_navy', 'seas_white'].map(w => { const s = window.__ship, p = s.world.people.byId[w === 'seas_navy' ? 'amb_7s_her' : 'amb_7s_him'].sprite, f = p.frame, c = document.createElement('canvas'); c.width = f.cutWidth; c.height = f.cutHeight;"
-                " const g = c.getContext('2d'); g.drawImage(f.source.image, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0;"
-                " for (let i = 0; i < d.length; i += 4) if (d[i + 3] && d[i] === 46 && d[i + 1] === 34 && d[i + 2] === 47) n++; return n; }))()")
-    ok &= check(all(abs(k - 0.12) < 0.001 for k in people) and min(raw) > 20, "the two diners at 12%, once: the sheet's own colours under it", (people, raw))
+    ok &= check(all(abs(k - 0.12) < 0.001 for k in people), "the two diners at 12%", people)
+    # (Made again with a loop each, the user, 2026-12-19, and swapped; assets/source/people/seasaft-raw/.)
+    clip = lambda who: b.eval(f"{S}.world.people.byId.{who}.sprite.anims.currentAnim.key.split('-').pop()")
+    seen, t0 = {"amb_7s_her": set(), "amb_7s_him": set()}, now()
+    while now() - t0 < 14:
+        for who in seen:
+            seen[who].add(clip(who))
+        wait(0.05)
+    ok &= check(seen["amb_7s_him"] == {"hold", "lift", "read", "lower", "reach", "tie", "rest", "up", "hope", "back"}, "the man in white reads his watch, straightens his bow tie, looks up", sorted(seen["amb_7s_him"]))
+    ok &= check(seen["amb_7s_her"] == {"hold", "sip"}, "the lady in the plumed hat sips her wine", sorted(seen["amb_7s_her"]))
+    at = js(b, f"['amb_7s_him', 'amb_7s_her'].map(k => (p => [Math.round(p.x - {x0}), p.sprite.flipX])({S}.world.people.byId[k]))")
+    ok &= check(at == [[528, True], [950, True]], "he at the first table, she two tables aft, facing each other", at)
+    ok &= check(not b.errors, "no errors", b.errors[:3])
     name = js(b, f"(o => o && o.depth)({S}.worldLayer.list.find(o => o.text === 'Seven Seas'))")
     back = js(b, f"{S}.worldLayer.list.find(o => o.texture?.key === 'sevenseas-room').depth")
     ok &= check(name and name > back, "the room's name over its wall", (name, back))

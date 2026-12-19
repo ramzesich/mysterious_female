@@ -10573,3 +10573,12 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - Nothing reaches them: no cry, no tangerine, as La Cucina's two.
 - **Tests:** `boot`, `region1` with its cases (`region1.seasons` watches both loops through): pass; the rest not run. `check_overlaps` its two old lines.
 - **NEXT:** place 3, the Seven Seas aft (the plumed hat at 213.0 m; the man in white at 221.8 m made again). Next free name on deck 5: **5ZN**.
+
+## 2026-12-19: the Seven Seas aft's two, each with a loop (the Refinement session; plan 7n, place 3)
+
+- The extravagant lady in the plumed hat for the lady in navy; the man in white made again: he reads his watch, straightens his bow tie, looks up hopefully. **Swapped** on the user's word while the stills were being
+  made: he sits at 213.0 m, she at 221.8 m, each turned, so that they face each other two tables apart.
+- The stills 5ZO, the loops and the play approved, one after the other. About 17 cents (his first still came out as the style picture's bald man). $15.11 of credits left, which another session uses too.
+- **Her plume whole again:** the cleaned frames of 2026-12-18 had cut it off at the picture's side; taken from the raw ones.
+- **Tests:** `boot`, `region1` with its cases (`region1.sevenseas` watches both loops through, and that they face each other): pass; the rest not run. `check_overlaps` its two old lines.
+- **NEXT:** place 4, the Windjammer's four listeners (deck 6, 139 to 146 m). Next free name on deck 5: **5ZP**.

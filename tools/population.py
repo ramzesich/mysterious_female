@@ -607,10 +607,13 @@ PEOPLE = {
     "amb_7s_burgundy": dict(at=(5, 184.2), who="seas_burgundy2", face=1, layer="back", idle="hold", hear="own",
                             cycle=[("hold", 1), ("drowse", 1), ("sleep", 2), ("start", 1), ("settle", 1)],
                             cover=[("velvet-chair-arm", 184.2 + 19 / 48, 0, True), ("seas-table-flowers-w20", 184.2, 0)]),
-    "amb_7s_her": dict(at=(5, 213.0 - 16 / 48), who="seas_navy", face=1, layer="back",
+    # (The aft part's two, made again, each with a loop of their own, the user, 2026-12-19, 5ZO, and swapped, "Please swap these two": the man in white at the first table reads his watch,
+    # straightens his bow tie, looks up hopefully; the extravagant lady in the plumed hat sips her wine, facing him. Both turned, their pictures' middle their table's, the table over them.)
+    "amb_7s_him": dict(at=(5, 213.0), who="seas_white2", face=-1, layer="back", idle="hold", hear="own",
+                       cycle=[("hold", 1), ("lift", 1), ("read", 1), ("lower", 1), ("hold", 1), ("reach", 1), ("tie", 2), ("rest", 1), ("up", 1), ("hope", 1), ("back", 1)],
                        cover=[("seas-table-dinner-lt", 213.0, 0)]),
-    "amb_7s_him": dict(at=(5, 221.8 + 17 / 48), who="seas_white", face=-1, layer="back",
-                      cover=[("seas-table-dinner-lt", 221.8, 0)]),
+    "amb_7s_her": dict(at=(5, 221.8), who="seas_hat", face=-1, layer="back", idle="hold", hear="own", cycle=[("hold", 1), ("sip", 1)],
+                       cover=[("seas-table-dinner-lt", 221.8, 0)]),
     # Region 2, deck 6: the cabins, the Internet Cafe, the atrium walk, Bliss, the shops, the Windjammer.
     # (Twice her bed-making, then she stretches her back, in a loop: `cycle`, the user, 2026-11-20.)
     "amb_maid": dict(at=("maid6", 150), who="maid", face=1, idle="make", cycle=[("make", 2), ("stretch", 1)]),

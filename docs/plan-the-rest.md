@@ -2356,7 +2356,7 @@ block with no sign in `BLOCKS` (a thing on a step is a prop with `flight`, at th
 2. **The rival on the sun deck (`riv_sundeck`): a new animation:** done 2026-12-18 (7A, `search`, washed 12%).
 3. **The kid with his squirt, deck 11 (`npc_kid`):** done 2026-12-18 (his squirt to the ground; asleep in the low chair once he has had his ice cream).
 
-## 7n. Part 19: the still people get loops (medium; added 2026-12-18, the Refinement session; **La Cucina and the Seven Seas forward done**)
+## 7n. Part 19: the still people get loops (medium; added 2026-12-18, the Refinement session; **La Cucina and both parts of the Seven Seas done**)
 
 The user asked for every background person with no animation loop, decks 3 to 11 (pure scenery only: nobody with a hazard of their own): `docs/still-people.png`, 19 tiles, 66 people, 49 of them the theatre's
 audience. **Of it they chose tiles 1 to 5, 7, 12, 13 and 19**; the loops below "Looks right. Let's do step by step: one game location at a time"; "The NPC's that we're redoing, have to be redone properly. If needed,
@@ -2367,8 +2367,8 @@ rough `extravagant-raw/seats.png`).
 |---|---|---|---|---|
 | 1 | Deck 5, La Cucina (159.8, 164.1 m) | the lady in lilac; the man in mustard | her chin on her hand, a gaze, a sigh, up; he drums his fingers, leans to look for the waiter | **DONE 2026-12-18** (5ZK) |
 | 2 | Deck 5, the Seven Seas forward (tables at 175.4 and 184.2 m) | **the turban** for the lady in green (5ZE); the man in burgundy made again | her sip of wine (made); he nods off, wakes with a start, straightens up | **DONE 2026-12-19** (5ZM; `assets/source/people/seas-raw/README.md`) |
-| 3 | Deck 5, the Seven Seas aft (213.0 and 221.8 m) | **the plumed hat** for the lady in navy (5ZI); the man in white made again | her sip (made); he checks his watch (new), straightens his bow tie, looks up hopefully | **next** |
-| 4 | Deck 6, the Windjammer (139 to 146 m) | the guitarist's four | 7A taps his knee and nods; 7B sways, sips her cocktail; 7C taps his foot, a swig of beer; 7D sways with her eyes closed, sips | |
+| 3 | Deck 5, the Seven Seas aft (213.0 and 221.8 m) | **the plumed hat** for the lady in navy (5ZI); the man in white made again | her sip (made); he checks his watch (new), straightens his bow tie, looks up hopefully | **DONE 2026-12-19**, swapped (he at 213.0 m, she at 221.8 m; 5ZO; `assets/source/people/seasaft-raw/README.md`) |
+| 4 | Deck 6, the Windjammer (139 to 146 m) | the guitarist's four | 7A taps his knee and nods; 7B sways, sips her cocktail; 7C taps his foot, a swig of beer; 7D sways with her eyes closed, sips | **next** |
 | 5 | Deck 7, the casino's roulette (157.3, 158 m) | the old lady; the croupier | the croupier spins the wheel, waits, sweeps the chips in; the old lady leans in, then slumps back as she loses (these two in step) | |
 | 6 | Deck 7, the Arcade (187 m) | the teen, his back to us | the stick and the buttons, he leans with the game, now and then throws up his arms | |
 | 7 | Deck 11, the spa's reception (35.8 m) | the receptionist | she writes in her book (new, with a pen), looks up, tucks her hair back; her `bow` stays | |
@@ -2378,7 +2378,7 @@ rough `extravagant-raw/seats.png`).
 as a GIF in its place and approved; into the cast (`canvas`, `own_colours`), the population with a `cycle` and `hear="own"`; a check in the region's scenarios. Neighbours on rounds of different lengths. Washed as their place.
 Nothing reaches them: no cry, no tangerine, no dash. What to mind in the Seven Seas: the two ladies' pictures have Le Bistro's table and teal chairs in them, to be taken out (their gowns made whole where the cloth covered
 them); the waiter serves and clears tables 2 and 4 (`haz_waiter`'s `serve`, the plate at the vase's level), the cloth and the armrests are drawn over the sitters today (`cover`); the ladies sit about 10 px taller than the
-old sitters. The next free label on deck 5 is **5ZN**.
+old sitters. The next free label on deck 5 is **5ZP**.
 
 **Still and not chosen:** Bliss's DJ, the theatre's audience (stalls and balcony), the evening's photographer and his lady on deck 8's stairs.
 

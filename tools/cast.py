@@ -109,8 +109,10 @@ CAST = {
     # old two, `cucina_lilac` f33e61b3 and `cucina_mustard` 9736d722, kept in their folders, the source of the new ones' rough.)
     "cucina_lady": ("", {"hold": 0.25, "up": 8, "rest": 0.4, "lift": 7, "gaze": 0.28, "sigh": 4, "down": 8}, {"canvas": True, "own_colours": True}),
     "cucina_man": ("", {"hold": 0.4, "drum": 10, "lean": 8, "look": 0.5, "back": 7}, {"canvas": True, "own_colours": True}),
-    "seas_navy": ("838401ac-f9b9-580a-9dc1-a6bbecd645c8", {}, {"scale": 0.8}),
-    "seas_white": ("7672e5cd-9721-5a0d-a32c-ff13cf817580", {}, {"scale": 0.8}),
+    # (The Seven Seas' aft two, made again with loops, the user, 2026-12-19, 5ZO, plan 7n; assets/source/people/seasaft-raw/clips.py: the lady in the plumed hat for the one in navy, whose
+    # folder `seas_navy` is kept, and the man in white, `seas_white` before.)
+    "seas_hat": ("", {"hold": 0.2, "sip": 8}, {"canvas": True, "own_colours": True}),
+    "seas_white2": ("", {"hold": 0.4, "lift": 8, "read": 0.7, "lower": 8, "reach": 8, "tie": 5, "rest": 8, "up": 7, "hope": 0.45, "back": 6}, {"canvas": True, "own_colours": True}),
     # (The waiter's two diners at tables 2 and 4, the user, 2026-11-28: edits of the two above, "a different person in
     # exactly the same sitting pose"; assets/source/people/waiter-raw/diners/.)
     # (The forward room's two, made again with loops, the user, 2026-12-19, 5ZM, plan 7n; assets/source/people/seas-raw/clips.py: the lady in the turban for the one in green,

@@ -513,7 +513,7 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
 | 205.3 | `haz_host_5` (was `amb_host`) | The host at the welcome counter, **in her way** (the user, 2026-11-29: "Yes, the host is an obstacle too") | A standing line of one: a hop, 10f, his back to a load | A character |
-| 210-240 | `amb_diners_7s` | Three tables of diners | `static` | Characters |
+| 213.0, 221.8 | `amb_7s_him`, `amb_7s_her` | Two diners two tables apart, facing each other (made again 2026-12-19, 5ZO, swapped) | The man in white reads his watch, straightens his bow tie, looks up hopefully, every 12 s; the lady in the plumed hat sips her wine every 7 s. The table drawn again over them | Built |
 | 247.2 | `prop_bowl_7s`, `tan_5_bowl_1` to `_3` | The fruit bowl on the pass's counter's forward end, knocked off it by Bumbot | Its clip of the fall; three tangerines roll to 244.1, 244.7 and 245.3 during `bb_1` | |
 | 249.4 | `src_lunch` | The pass's counter by the galley's door (246.8 to 249.6 m): the officer's lunch under its cloche, there from the start | `source(lunch)` hers after `bb_1`; off the counter while she carries it, a fresh one if she is left without it, none after `lunch` | A tray |
 | 250 | `bb_1` | Bumbot eating the lunch on the counter | `scene` §9.1 | His `eating` |
