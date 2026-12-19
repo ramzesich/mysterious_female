@@ -377,7 +377,7 @@ export class Entourage {
             this.flash.setVisible(false);
             this.machine.x = this.machineX;
             this.pilot.setFrame(17);
-            this.img.setFrame(0).setPosition(d.pilot[0] - 46, d.y - 4).setDepth(s.DEPTH.decor + 0.12);
+            this.img.setFrame(0).setPosition(d.pilot[0] - 86, d.y - 4).setDepth(s.DEPTH.decor + 0.12);
             for (const c of this.cans) c.img.destroy();
             this.cans = [];
             return;

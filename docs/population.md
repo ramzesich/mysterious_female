@@ -170,6 +170,8 @@ user, 2026-11-28, built 2026-11-29: the lamp over the midships trunk's door on d
 | `cp_8206` | 8 | 43.3 | The lamp over cabin 8206's door | 5 |
 | `cp_9_arrive` | 9 | 118 | The lamp over the crew trunk's own door, above its arrows; lit as she steps out | 4 |
 | `cp_9_mid` | 9 | 190 | A crew door at the corridor's aft end | 4 |
+| `cp_7_entourage` | 7 | 72.67 | The white crew door in Entourage by its glass door (L5, 12BR, the user, 2026-12-19): the drone's, the cans' and the kids' hits come back here; the drone's pilot 0.85 m further forward for it | 9 |
+| `cp_9_officers` | 9 | 72 | The white crew door at the officers' corridor's aft end, as deck 10's (L6, 12BS, the user, 2026-12-19): the measuring officer's, the planes' and the waltz's hits | 9 |
 | `cp_10_officers` | 10 | 72 | The white crew door at the officers' corridor's aft end, 2 m past the glass door her Officer's card opens (L7, the Refinement session's 10BB, 2026-12-14): a hit by the officer who tosses his cap comes back here, not at Cagney's | 9 |
 | `cp_bridge` | 10 | 43 | The crew door by the bridge (the finale's retry) | 10 |
 | `cp_gym` | 11 | 82.6 | The crew door between the forward lobby and the gym's windows | 6 |
@@ -621,7 +623,7 @@ respawn or a reload (src/world/catphoto.js). The browsers (`haz_gallery`) keep o
 | 60 (Entourage) | `haz_ballpit` | The ball pit, 50-58, across Entourage | She sinks to the waist and wades at half speed; no scare; a jump gets her out at its ends | Drawn |
 | 57.7 | `keep_feather` | Bumbot's feather toy on the air hockey table (since 2026-12-09, the user: in his car's place, mirrored; it had been on deck 4's climb's shelf): its handle along the top left of the post, its tip past the forward edge, the cord and feathers hanging off that end | E from the floor; the car goes into the Arcade's claw machine | `flip` in `ITEMS` |
 | 58.9-63.1 | `haz_entourage` | The jammed vending machine at 61.0 (2026-12-07): it shudders 0.6 s, then spits a can either way, 2.1 m at most | A can, rolling or lying, trips her (1); a hop clears it; until the catch | Generated |
-| 65.0-71.5 | `haz_entourage` | The racing drone, flown through two rings (66.5, 70.3) by a girl in a beanbag (72.3), its route random | It meets her standing or in a jump (38); never lower than her crawl; until the catch | Generated |
+| 65.0-71.5 | `haz_entourage` | The racing drone, flown through two rings (66.5, 70.3) by a girl in a beanbag (71.45; 72.3 until 2026-12-19), its route random | It meets her standing or in a jump (38); never lower than her crawl; until the catch | Generated |
 | 54.6, 63.2-64.6, 68.4 | decor | Foosball; a snack table and two stools; the drone's camera on the TV, a beanbag | | |
 | 74 | `rdr_entourage` | The door to the forward lobby | Gold | |
 | 75.5-80.95 | `haz_florist_7` | The florist, carrying one huge bouquet to and fro between two marble urns, unable to decide (2026-12-07) | In her way walking, too tall to hop (39, 39b); at an urn, her back to us, washed and passable; until the catch, the bouquet then in the forward urn | Generated |

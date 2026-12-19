@@ -7010,6 +7010,34 @@ def scenario_region9__lamp(b):
     return ok
 
 
+def scenario_region9__bowlamps(b):
+    """The lamps by the glass doors into the bow of decks 7 and 9 (L5, L6; the user, 2026-12-19): in from the lobby with real keys each is lit, its door clear of the glass one standing open; a hit further in (the drone, a
+    cadet's plane) and she is back there; and standing where she comes back nothing reaches her."""
+    S, ok = "window.__ship", True
+    b.open("?reset&play&at=lobby7&cards=all&did=bb1,bb5,engineer,horn,lady", start=None)
+    wait(0.5)
+    mine = lambda: b.eval(f"{S}.save.lastCheckpoint")
+    for deck, cid, m, to, what in ((7, "cp_7_entourage", 72.6667, 69.0, "the drone"), (9, "cp_9_officers", 72.0, 48.0, "the officer or a cadet's plane")):
+        b.teleport(exact_x(75.2), floor_y(deck))
+        wait(0.4)
+        why = walk_to(b, deck, m - 0.6, limit=8)
+        ok &= check(why == "" and mine() == cid, f"deck {deck}: in at the glass door, the lamp is lit", (why, mine()))
+        b.eval(f"{S}.lastMishap = null")
+        end = now() + 60
+        while now() < end and not b.eval(f"!!{S}.lastMishap"):
+            s = b.state()
+            b.hold("left" if s["x"] > exact_x(to) else "right", 0.3)
+        ok &= check(b.eval(f"!!{S}.lastMishap") and wait_js(b, f"{S}.mode === 'play' && !{S}.respawning", 16), f"{what} gets her", b.eval(f"{S}.lastMishap"))
+        wait(0.3)
+        s = b.state()
+        ok &= check(s["y"] == floor_y(deck) and abs(s["x"] - exact_x(m)) < 40, "and she is back at the lamp", ((s["x"] - 480) / 48, s["y"]))
+        b.eval(f"{S}.lastMishap = null")
+        wait(25)
+        ok &= check(not b.eval(f"!!{S}.lastMishap") and abs(b.state()["x"] - s["x"]) < 2, "standing there 25 s nothing reaches her", b.eval(f"{S}.lastMishap"))
+    ok &= check(not b.errors, "no errors", b.errors[:2])
+    return ok
+
+
 def scenario_region9__spalamp(b):
     """Deck 11's lamp inside the spa (L8, 11DV; the user, 2026-12-15): down the forward stairs from deck 12 with Cagney's lamp her
     last (she never passes the gym's), in at the spa's glass door, its leaf clear of the cooler and of the lamp's door; past the

@@ -10553,3 +10553,10 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Tests:** 99 scenarios (`boot lang highlight eaters throw checkpoints loads deliveries region2 region3 region6 region8 region9 golden finale` with their cases): one failed, `loads.cake`, the new test's own fault (she had said "Excuse me!" to nobody till her tangerines were gone); mended, 10 of 10 seeds.
   The rest not run. `check_overlaps` its two old lines.
 - **NEXT (2026-12-19):** the lamps L5 (deck 7), L6 (deck 9) and L9 (deck 12), `docs/plan-the-rest.md`'s row "L5 to L9"; the user playtests decks 11 and 12; then whether deck 12 is closed is theirs to say. The turban and plumed-hat ladies still wait for a place. Next free name on deck 12: **12BR**.
+
+## 2026-12-19: the lamps at the bow's glass doors, decks 7 and 9 (L5, L6; the Implementation session, `fill-ship`)
+
+- **Built, approved:** the white crew door with its lamp, as decks 10's and 11's: 12BR deck 7 (72.67 m, in Entourage), 12BS deck 9 (72 m). **Moved for it:** the drone's pilot and her beanbag 0.85 m forward (71.45 m), as the glass door's open leaf lay over the new door; the drone after the catch 40 px further from her, clear
+  of the pink ring's foot. `docs/part-11-round-3/deck12/bow-lamps.png`.
+- **L9, deck 12: left out** (the user's yes): with 58 dropped nothing forward of that lobby sends her back; a checkpoint stays only if a scare sends her back to it (plan-the-rest 7e).
+- **Tests:** `region9.bowlamps` (new: lit coming in, a hit brings her back, 25 s there untouched), `boot mishaps.entourage checkpoints region9.officer region9.spalamp` pass, the rest not run; `check_overlaps` its two old lines. **Next free name 12BT.**

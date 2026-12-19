@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC, OUT = ROOT / "assets/source/entourage", ROOT / "assets/ship/entourage"
 WALL, WASH = (11, 74, 80), 0.12
 # Where things stand, m (the user's approved layout); px over the floor of their bottom row (negative: under it).
-AT = dict(band=(65.75, 73.0), machine=61.0, tv=(68.4, 52), rings=[("mint", 66.5, 36), ("pink", 70.3, 34)], pilot=(72.3, -1))
+AT = dict(band=(65.75, 73.0), machine=61.0, tv=(68.4, 52), rings=[("mint", 66.5, 36), ("pink", 70.3, 34)], pilot=(71.45, -1))      # (the pilot at 72.3 until 2026-12-19: the checkpoint's crew door stands between her and the glass door)
 
 
 def pic(n):

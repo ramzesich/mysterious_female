@@ -181,6 +181,11 @@ CHECKPOINTS = {
     # the glass door the Officer's card opens, the twin of the bridge's at the corridor's other end. The last lamp on her
     # way down was Cagney's, on deck 12 at 165 m: a hit by the officer who tosses his cap cost her all of that again.)
     "cp_10_officers": (10, 72, "inside", False, None),
+    # (Deck 7's teen club, L5, and deck 9's officers' corridor, L6 (part 11's third round; the user, 2026-12-19): the white crew door
+    # by the glass door she comes in at, as decks 10's and 11's: the drone's, the cans', the kids' hits, and the measuring officer's, the
+    # planes' and the waltz's, sent her back to the last lamp she had passed on another deck.)
+    "cp_7_entourage": (7, 72.6667, "inside", False, None),
+    "cp_9_officers": (9, 72, "inside", False, None),
     "cp_bridge": (10, 43, "inside", True, None),
     # (Deck 12's aft terrace, L4 (part 11's third round; the user, 2026-12-18: "Ok", and with the two restaurants made again): on the
     # outer face of the wall across the deck, over the terrace's door, where she arrives from the climb; she comes back a step aft of
