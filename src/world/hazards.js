@@ -86,9 +86,9 @@ export class WetPatch {
         this.drawWater(time);
         const onFloor = p.body.blocked.down || p.body.touching.down;
         const on = here(s, d) && Math.abs(p.y - d.y) < 2 && onFloor && p.x > d.x0 && p.x < d.x1;
-        const socks = this.world.progress.knows('socks');
+        // (Whatever she has found: the grip socks held her here until 2026-12-19, and they lie in the gym on her way to it, so that nobody slid; the user: "There used to be a fun gag". She is in her shoes here.)
         // Sliding: the way she was going as she stepped on, until the patch ends or she is in the air.
-        if (on && !socks) {
+        if (on) {
             if (!this.slip) {
                 this.slip = p.body.velocity.x < -5 ? -1 : p.body.velocity.x > 5 ? 1 : (p.flipX ? -1 : 1);
                 sfx.slip();

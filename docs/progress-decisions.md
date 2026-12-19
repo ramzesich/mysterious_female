@@ -10560,3 +10560,16 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   of the pink ring's foot. `docs/part-11-round-3/deck12/bow-lamps.png`.
 - **L9, deck 12: left out** (the user's yes): with 58 dropped nothing forward of that lobby sends her back; a checkpoint stays only if a scare sends her back to it (plan-the-rest 7e).
 - **Tests:** `region9.bowlamps` (new: lit coming in, a hit brings her back, 25 s there untouched), `boot mishaps.entourage checkpoints region9.officer region9.spalamp` pass, the rest not run; `check_overlaps` its two old lines. **Next free name 12BT.**
+
+## 2026-12-19: the user's play-test of decks 11 and 12, the first findings (the Implementation session, `fill-ship`)
+
+Its start: `?start=deck11` (`src/starts.js`): her first step on deck 11 with what she has by then, twelve tangerines. All approved:
+
+1. **The spa's rope says FULLY BOOKED,** not CLOSED: there are people in it ("if it's closed, why is there someone training").
+2. **The wet patch slides her with the grip socks found too.** They lie in the gym on the way to it, so that nobody could meet gag 7a ("There used to be a fun gag"); she wears them on the balconies only.
+3. **The gym's balls have a gag of their own** (51, 12BT; the user's: balancing on it, on her back, legs up, the ball rolling off ahead, no bubble): `Roller.ride`, `GAGS.gymball`, `assets/source/her-mishaps/gym-ball/README.md`; 0.14 dollars. `mishaps.gymball`.
+4. **The sun cover:** she went up and down by up to 3 px in every frame as she ran on it: her height was corrected in her picture and her body, and the physics added her body's step to her picture again. Her body's last place is set with it now. `region8.cover`.
+5. **Los Lobos' pinata** comes down by any tangerine that meets it or its string, not only a lob. From forward of it at a distance the bartender still has the fruit first (his own gag).
+
+- **Lessons:** a gag on a way is walked with what she has by then (the socks); a lying figure is set by her back's row, never by her lowest pixel (her hair); a kind shared by several movers (`Roller`: the suitcase's `kind` was the ball's default) is tested on all of them.
+- **Tests:** 55 scenarios (`boot region5 region7 region8 mishaps` and cases, `loads.icecream loads.coffee`), `region6`, `region1`, `throw`, `sound` pass; the rest not run. `check_sits` within bounds. **Next free name 12BU.**

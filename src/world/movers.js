@@ -6,6 +6,7 @@
 
 import { PLAYER, CAMERA, CRY, GAGS, VIEW, POPCORN, BALLOONS, PAINTING, MOP, HANDOVER } from '../config.js';
 import { sfx } from '../sfx.js';
+import { rumble } from '../rumble.js';
 
 const M = 48;
 
@@ -1359,6 +1360,7 @@ export class Roller {
             this.away = false;
             this.sprite.setVisible(true);
         }
+        if (this.gag) return this.balance(time);
         if (!nearby(s, d) || this.parked) return;
         if (this.car) return this.drive(dt, time);
         const was = Math.sin(this.phase);
@@ -1396,6 +1398,8 @@ export class Roller {
             this.resume(to, 1400);
         } else if (this.world.carry) {
             this.world.carryBox.spill(this.x, false, this.ball || this.stool ? this.kind : 'suitcase', { vx: Math.sin(this.phase) * 50 });
+        } else if (this.ball && this.kind === 'gymball') {
+            s.scareContact(this.x, 'gymball', { ride: this.ride() });
         } else if (this.ball || this.stool) {
             // (No gag of its own: at her front a trip forward onto her belly, 25a; at her back on her bottom, 25b.)
             s.scareContact(this.x, this.kind, { vx: Math.sin(this.phase) * this.half * 2 * Math.PI / this.period });
@@ -1411,6 +1415,62 @@ export class Roller {
         }
     }
 }
+// A gym ball under her feet (51, the ship scene's `thingGag`; the user, 2026-12-19; `GAGS.gymball`): all of it from one clock, her pictures drawn without a ball, this one under them.
+Roller.prototype.ride = function () {
+    return {
+        now: true,
+        play: (done) => {
+            const s = this.scene, p = s.player, d = this.def, m = s.cache.json.get('her-mishaps-meta').anims['ball-balance'], dir = p.flipX ? -1 : 1;
+            const pic = s.add.sprite(p.x, d.y, 'her').setOrigin(0.5, 1).setFlipX(dir < 0).setDepth(p.depth);
+            s.worldLayer.add(pic);
+            s.behindShell(pic, d.x0, d.y);
+            this.parked = true;
+            // (It rolls no further than its dash would send it, nor into the next thing aft.)
+            const end = s.stopShort(this.x, dir > 0 ? d.x1 + M : d.x0 - 3 * M, d.y, this.halfW);
+            this.gag = { t0: s.time.now, pic, m, dir, done, end, x0: p.x, up0: Math.max(0, d.y - p.y), at: this.x };
+            sfx.at(this.x, d.y).bounce();
+            this.balance(s.time.now);
+        },
+        show: () => {
+            this.gag?.pic.destroy();
+            this.gag = null;
+            this.resume(this.x, 0);
+        },
+    };
+};
+Roller.prototype.balance = function (time) {
+    const s = this.scene, g = this.gag, G = GAGS.gymball, d = this.def, u = time - g.t0, v = u - G.hopMs, foot = d.y + PLAYER.sink;
+    if (v < 0) {
+        // Onto it, in her jump's own pictures.
+        const h = u / G.hopMs, x = g.x0 + (g.at - g.x0) * h, A = s.cache.json.get('her-meta').anims;
+        g.pic.setTexture('her', A[h < 0.5 ? 'rise' : 'apex'][0]).setPosition(Math.round(x), Math.round(foot - g.up0 * (1 - h) - G.up * h - G.rise * 4 * h * (1 - h)));
+        return;
+    }
+    let i = 0, t = v;
+    while (i < G.play.length - 1 && t >= G.play[i][1]) t -= G.play[i++][1];
+    const f = G.play[i][0], off = G.play.findIndex(q => q[0] === 14), slip = G.play.slice(0, off).reduce((a, q) => a + q[1], 0);
+    const sway = G.sway * Math.sin(Math.min(v, slip) / 150) * Math.min(1, v / 300), k = Math.max(0, v - slip) / 1000, K = Math.min(k, G.roll[0] / G.roll[1]);
+    let x = g.at + g.dir * (sway + G.roll[0] * K - G.roll[1] * K * K / 2);
+    if ((x - g.end) * g.dir > 0) x = g.end;
+    this.x = Math.round(x);
+    this.sprite.setX(this.x).setFrame(this.B.frame(d.look, this.x - d.x0));
+    const her = Math.round(g.at + g.dir * sway);
+    g.pic.setTexture('her-mishaps', g.m[f]).setPosition(her, foot);
+    const p = s.player;
+    p.body.x += her - p.x;
+    p.x = her;
+    // Its sounds, each once as its picture comes: a gasp at each tip, her cry as it goes, the floor.
+    if (f !== g.was) {
+        if (f === 5 && g.was === 4 || f === 13) sfx.at(her, d.y).oh();
+        if (f === 14) { sfx.yelp(); sfx.at(her, d.y).slip(); }
+        if (f === 21) { sfx.at(her, d.y).thump(); rumble('bump'); }
+        g.was = f;
+    }
+    if (v >= G.play.reduce((a, q) => a + q[1], 0) && !g.ended) {
+        g.ended = true;
+        g.done();
+    }
+};
 // The boy's car (part 11's third round, 20): 19 px long, 10 px to its roof (its antenna is a thin wire she passes);
 // `pause` ms at each end of its run.
 Roller.CAR = { half: 9, hop: 11, pause: 600, halt: 3000 };

@@ -481,6 +481,9 @@ HER_MISHAPS = {
         "bar-up": [(f"barbell/up/{i}.png", 90) for i in range(7)],
         "bar-kick": [(f"barbell/kick/{i}.png", 90) for i in range(8)],
         "bar-sit": [(f"barbell/sit/{i}.png", 90) for i in range(6)],
+        # Deck 11's gym balls (51; the user, 2026-12-19): balancing on one (0 to 5 tipping forward, 6 to 13 swinging back), the fall (14 to 24), her legs swaying in the air
+        # (25 to 32). Cut and on the palette already (gym-ball/cut.py, its README); the canvas's foot is the floor, her soles on the ball's top 24 px over it.
+        "ball-balance": [(f"gym-ball/clip/{i:02d}.png", 105) for i in range(33)],
         "shock": [(f"shock/clip/{i}.png", "feet") for i in range(16)],
         # The Windjammer's blast (the user's guitarist, 2026-12-01: "She's blown back by his solo"): leaning into it, her
         # hair streaming, pushed back, down to sit (PixMiniMax from her stand to her plain dazed sit; the generator's burst
@@ -504,7 +507,7 @@ HER_MISHAPS = {
     # picture) on the cell's middle.
     # The cart's: its middle (8a, 8c), or 18 px behind hers (8b, 8d: her middle is column 86, room
     # kept for her falling back).
-    "middle": {"bar-up": 32, "bar-kick": 32, "bar-sit": 32, "band-strain": 72, "card-grope": 48, "blast": 43, "cough": 42, "shock": 42, "shock-dazed": 42, "paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
+    "middle": {"ball-balance": 52, "bar-up": 32, "bar-kick": 32, "bar-sit": 32, "band-strain": 72, "card-grope": 48, "blast": 43, "cough": 42, "shock": 42, "shock-dazed": 42, "paper-behind": 36, "paper-front": 28, "cart-kick": 70, "cart-land-drape": 70, "cart-land-sit": 52,
                "cart-push": 68, "cart-bounce": 68,
                "tray-sit": 108, "trolley-trip": 96,
                # (Her middle is column 48, as in her dazed clip; the dog reaches to 105: the cell's

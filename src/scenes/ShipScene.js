@@ -3295,9 +3295,12 @@ export class ShipScene extends Phaser.Scene {
         const landing = was <= top + 2 && p.y >= top - 1;
         const following = this.onCover && top - p.y >= 0 && top - p.y <= 6;
         if (!onFloor && top !== null && this.route === 'inside' && body.velocity.y >= 0 && (landing || following)) {
-            const dy = top - p.y;
-            p.y += dy;
-            body.y += dy;
+            // (Her body set there as well, its last place too: the physics moves her picture by what her body has moved since then, after this, and
+            // it moved her by the same step a second time, so that she hung a px or three over or under the cover, the other way each frame; the user, 2026-12-19: "she is wobbling up
+            // and down (sometimes violently)".)
+            p.y = top;
+            body.position.y = body.prev.y = body.prevFrame.y = top - body.height;
+            body.updateCenter();
             body.velocity.y = 0;
             onFloor = true;
         }

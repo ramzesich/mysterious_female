@@ -52,7 +52,7 @@ const PICK = {
     dnd: () => '23',
     balcony: () => '24',
     // A gym ball: at her front she trips over it, forward; at her back it bumps her onto her bottom (the user).
-    gymball: f => f.front ? '25a' : '25b',
+    gymball: () => '51',       // (25a, 25b until 2026-12-19)
     // A passenger run into (the user, 2026-11-28: "all of the passengers bounce her"): she bounces off and sits (10f,
     // as off the waiter), walking or standing, front or back. **The spin (9a) is not for one who walks** (the user's
     // play, 2026-11-29: "the spin will be played when only someone runs into her, or something approximately her size

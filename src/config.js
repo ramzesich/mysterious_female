@@ -1121,6 +1121,9 @@ export const MISHAP_SCENES = {
     '49': { word: 'slipped', react: 'reel', down: 'sit', gag: 'barbell' },
     // Los Lobos' blender with no lid (deck 12; the user, 2026-12-18; src/world/blender.js): green from her head to her waist, she looks at her hands.
     '50': { word: 'drenched', react: 'shiver', gag: 'blender' },
+    // The gym's balls (deck 11; the user, 2026-12-19: "Make her balance on the ball funnily, then lose her balance and fall on her back, legs up, while the ball is rolling forward from
+    // underneath her"; `Roller.ride`): up on it, tipping and swinging, on her back with her legs in the air.
+    '51': { word: 'slipped', react: 'reel', down: 'sit', gag: 'gymball' },
     // Entourage's racing drone (deck 7's play-test, 3; src/world/entourage.js): in her hair, spun like a top, sat with it on her
     // head. (Its vending machine's cans are the slip, 1.)
     '38': { word: 'bonked', react: 'reel', down: 'sit', gag: 'drone' },
@@ -1262,6 +1265,14 @@ export const GAGS = {
     // The barbell's (49; src/world/barbell.js, `thingGag`): to her grip in `easeMs`, her kicks `kickMs` a picture, her sit's pictures `sitMs` (her seat is set in them:
     // assets/source/gym/clean.py), then her dazed sit `dazedPx` lower, as everywhere, `dazedMs`.
     // No word over her: it hid her hands on the bar.
+    // The gym ball's (51, `Roller.ride` in src/world/movers.js), as in its preview (assets/source/her-mishaps/gym-ball/preview.py): a hop onto it (`hopMs`, `up` px, `rise` over that), then
+    // its pictures, [frame of `ball-balance`, ms] each; from the first 14 the ball is off from under her (`roll`: px/s and how it slows, px/s/s), and from `lie` on her legs sway.
+    // `sway` px the ball goes to and fro under her. No word over her (the user).
+    gymball: { holdMs: 150, wordless: true, hopMs: 170, up: 24, rise: 14, sway: 4, roll: [150, 90], lie: 25,
+               play: [[0, 75], [1, 75], [2, 75], [3, 75], [4, 75], [5, 210], [6, 65], [7, 65], [8, 65], [9, 65], [10, 65], [11, 65], [12, 65], [13, 170],
+                      [12, 60], [11, 60], [10, 60], [9, 60], [8, 60], [7, 60], [6, 60], [5, 150], [6, 55], [7, 55], [8, 55], [9, 55], [10, 55], [11, 55], [12, 55], [13, 260],
+                      [14, 60], [15, 65], [16, 65], [17, 65], [18, 65], [19, 65], [20, 65], [21, 90], [22, 70], [23, 80], [24, 120],
+                      [25, 95], [26, 95], [27, 95], [28, 95], [29, 95], [30, 95], [31, 95], [32, 95], [25, 95], [26, 95], [27, 95], [28, 95], [29, 95], [30, 95], [31, 95], [32, 95]] },
     barbell: { holdMs: 200, wordless: true, easeMs: 130, kickMs: 100, sitMs: 90, dazedMs: 1300, dazedPx: 3 },
     vrpunch: { holdMs: 200, airMs: 500, fly: 36, way: 39, dazedMs: 2300, wordless: true },
     cocktails: { fall: 'gag-cart-bounce', her: 18, wordless: true, holdMs: 1800, sits: { 'gag-cart-bounce': [3, 2] }, sounds: { 'gag-cart-bounce': { 5: 'thump' } } },

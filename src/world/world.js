@@ -3936,17 +3936,19 @@ export class World {
         this.popping = null;
     }
 
-    // A lobbed tangerine that meets a thing hung up (the piñata) brings it down: three for one
-    // (docs/plan-three-uses.md §2). Anything else breakable it only bounces off.
+    // A thrown tangerine that meets a thing hung up (the piñata) brings it down (docs/plan-three-uses.md §2), however it was thrown: a lob only until 2026-12-19, the user:
+    // "Any hit with a tangerine should work here". The fruit is 4 px from its middle, and its bounce off has begun by now. Anything else breakable it only bounces off.
     lobbedInto(t) {
-        if (!t.thrown || !t.lob) return false;
+        if (!t.thrown) return false;
         const x = t.img.x, y = t.img.y;
         // (A thing to find up on a shelf was knocked down to the floor by a lob until 2026-12-02; the user: "No need
         // for that, she has to jump to the shelf.")
         for (const b of this.breakables) {
             if (!b.hang || b.done || b.route !== t.route) continue;
             const z = b.zone.body;
-            if (x < z.left - 4 || x > z.right + 4 || y < z.top - 4 || y > z.bottom + 4) continue;
+            // (Its string too, from its back to the ceiling: a throw in a jump goes over it.)
+            const string = b.string && Math.abs(x - b.x) < 9 && y < z.top && y > b.y - ROOM.height;
+            if (!string && (x < z.left - 9 || x > z.right + 9 || y < z.top - 9 || y > z.bottom + 9)) continue;
             this.scene.loose.remove(t);
             this.breakThing(b);
             return true;

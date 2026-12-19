@@ -1958,6 +1958,23 @@ def scenario_throw(b):
     ok &= check(b.eval(f"{S}.tangerines.filter(t => t.id.startsWith('tan_12_pinata')).length") == 2,
                 "and its two tangerines are there", b.eval(f"{S}.tangerines.map(t => t.id).filter(i => i.startsWith('tan_12'))"))
 
+    # (Any throw that meets it, or the string it hangs on, not only a lob: the user, 2026-12-19. F from the floor, F in a jump; from far off a roll goes under it; from forward of it at a distance the bartender has it first.)
+    for how, off in (("F", 40), ("F", -40), ("in a jump", 70), ("far", 120)):
+        b.open("?reset&play&at=terrace&cards=deck&did=bb1&regions=8&tangerines=infinite", start=None)
+        b.eval(f"{S}.scareContact = () => null; 1")
+        px = b.eval(f"{pin}.x")
+        b.teleport(px + off, D12)
+        b.eval(f"{S}.player.setFlipX({'true' if off > 0 else 'false'})")
+        wait(0.2)
+        if how == "in a jump":
+            b.key("space", True)
+            wait(0.2)
+            b.key("space", False)
+        b.tap("f")
+        wait(1.8)
+        ok &= check(b.eval(f"!{pin} || !!{pin}.done") == (how != "far"), f"a plain throw, {how}, {abs(off)} px {'aft' if off > 0 else 'forward'}: " + ("down it comes" if how != "far" else "under it"), off)
+    b.open("?reset&play&cards=all")
+
     # Bumbot at his first spot: he bats it straight back to her, and his beat is what it was.
     cat = f"{S}.cats.find(c => c.name === 'bb1')"
     cx, cf = b.eval(f"[{cat}.sprite.x, {cat}.floor]")
@@ -4957,6 +4974,50 @@ def scenario_mishaps__vrgirl(b):
     b.open("?reset&play&at=arcade7&did=catch", start=None)
     wait(1.0)
     ok &= check(st()["gone"] and not b.eval(f"{Q}.people[0].sprite.visible"), "after the catch she is gone", st())
+    return ok
+
+
+def scenario_mishaps__gymball(b):
+    """The gym's balls (deck 11, 51; the user, 2026-12-19): whichever way one meets her, running, standing or coming down on it, she is up on it, balances, and is on her back with her legs in the air while it rolls
+    off ahead of her, no word over her; her back on the floor's own row; then her lamp, and the ball back on its round; a hop clears it and her dash sends it off as before."""
+    S, W = MS, f"{MS}.world"
+    ok = True
+    pic = f"{S}.worldLayer.list.find(o => o.texture?.key === 'her-mishaps' && o.visible)"
+    for mid, act, way in (("haz_gymball_1", "run", 1), ("haz_gymball_1", "run", -1), ("haz_gymball_2", "stand", 1), ("haz_gymball_1", "drop", 1)):
+        GB = f"{W}.movers.find(m => m.def?.id === '{mid}')"
+        b.open("?play&reset&at=gym", start=None)
+        wait(0.4)
+        b.eval(f"{S}.reachCheckpoint('cp_gym'); {S}.lastMishap = null; {GB}.phase = {1.2 if way > 0 else 4.3}; {GB}.x = {GB}.mid - {GB}.half * Math.cos({GB}.phase); 1")
+        x = b.eval(f"{GB}.x")
+        b.teleport(x if act == "drop" else x - way * (70 if act == "run" else 34), D11 - (70 if act == "drop" else 0))
+        b.eval(f"{S}.safeUntil = 0; {S}.player.setFlipX({'true' if way < 0 else 'false'})")
+        if act == "run": b.key("right" if way > 0 else "left", True)
+        if act == "stand": b.eval(f"{GB}.phase = {4.0 if way > 0 else 1.0}")
+        got = wait_js(b, f"{S}.lastMishap?.id === '51'", 6)
+        for k in ("right", "left"): b.key(k, False)
+        what = {"run": "run into going " + ("aft" if way > 0 else "forward"), "stand": "standing as it comes", "drop": "come down on from the air"}[act]
+        ok &= check(got and not b.eval(f"{S}.alert.visible"), f"{mid}, {what}: the gag, no word", b.eval(f"[{S}.lastMishap?.id, {S}.alert.visible]"))
+        ok &= check(wait_js(b, f"{GB}.gag?.was === 5", 3), "up on it, tipping forward")
+        ok &= check(b.eval(f"(o => Math.abs(o.x - {GB}.x) <= 1 && o.y === {D11} + 1)({pic})"), "on its top", b.eval(f"(o => [o.x, o.y, {GB}.x])({pic})"))
+        if act == "run" and way > 0: b.shot("mishaps-gymball")
+        at = b.eval(f"{GB}.x")
+        ok &= check(wait_js(b, f"{GB}.gag?.was >= 25", 5), "on her back, her legs swaying")
+        d = b.eval(f"[{GB}.x, {pic}.x, {pic}.flipX]")
+        ok &= check((d[0] - d[1]) * (-1 if d[2] else 1) > 20, "the ball has rolled off ahead of her", d)
+        if act == "run" and way > 0: b.shot("mishaps-gymball-lie")
+        ok &= check(wait_js(b, f"{S}.mode === 'play' && !{S}.respawning", 12) and abs(b.state()["x"] - 4443) < 40 and not b.eval(f"!!{GB}.gag"), "her lamp", b.state()["x"])
+        ok &= check(wait_js(b, f"!{GB}.parked", 12), "the ball on its round again", b.eval(f"{GB}.x"))
+    # (Her back's row: the lowest row of the frame as wide as she is, on the cell's last.)
+    import numpy as np
+    from PIL import Image
+    m = json.loads((ROOT / "assets/sprites/her-mishaps.json").read_text(encoding="utf8"))
+    sheet, c = np.array(Image.open(ROOT / "assets/sprites/her-mishaps.png").convert("RGBA"))[..., 3] > 0, m["cell"]
+    rows = []
+    for n in m["anims"]["ball-balance"][24:]:
+        f = sheet[n // m["cols"] * c:n // m["cols"] * c + c, n % m["cols"] * c:n % m["cols"] * c + c]
+        rows.append(c - 1 - max(y for y in range(c) if f[y].sum() >= 40))
+    ok &= check(set(rows) == {0}, "lying, her back is on the floor's own row in every picture", rows)
+    ok &= check(not b.errors, "no errors", b.errors[:2])
     return ok
 
 
@@ -9371,17 +9432,10 @@ def scenario_region6(b):
     b.eval(f"{kid}.gone = true; {W}.refresh()")
     b.teleport(wet["x0"] - 60, D11)
     wait(0.3)
-    b.hold("right", 0.6)
-    x1 = b.state()["x"]
-    wait(0.3)
-    ok &= check(abs(b.state()["x"] - x1) < 12 and b.state()["mode"] == "play", "in the grip socks the wet tiles hold her", (x1, b.state()))
-    b.teleport(wet["x0"] - 60, D11)
-    b.eval(f"{S}.save.verbs = {S}.save.verbs.filter(v => v !== 'socks')")
-    wait(0.4)
     b.hold("right", 0.55)
     x1 = b.state()["x"]
     wait(0.2)
-    ok &= check(b.state()["x"] - x1 > 18, "without them she slides on across them", (x1, b.state()))
+    ok &= check(b.state()["x"] - x1 > 18 and "socks" in save_list(b, "verbs"), "the grip socks found, she slides on across the wet tiles all the same (the user, 2026-12-19)", (x1, b.state(), save_list(b, "verbs")))
     ok &= check(scared(b, "Oops", 2), "and she slides into the deck chair standing at its end: bumped", alert(b))
     # (7a, head on with none on her: face first onto it, and she sleds on it the way she dived.)
     sled = "(() => { const g = window.__ship.worldLayer.list.find(o => o.anims && o.anims.currentAnim && o.anims.currentAnim.key === 'gags-sledge'); return g ? Math.round(g.x) : null; })()"
@@ -9414,7 +9468,7 @@ def scenario_region6(b):
     wait(1.2)
     s = b.state()
     ok &= check(s["mode"] == "play" and s["x"] < wet["x0"] + 10, "from aft she slides forward across it, the chair behind her", s)
-    b.eval(f"{S}.progress.learn('socks'); {kid}.gone = false; {W}.refresh()")
+    b.eval(f"{kid}.gone = false; {W}.refresh()")
     wait(3.3)
     # The Garden Cafe: the queue.
     q = js(b, f"{W}.data.ents.find(e => e.kind === 'queue')")
@@ -11557,6 +11611,26 @@ def scenario_region8__bird(b):
         ok &= check(abs(b.state()["x"] - at) < 2 and not scene(), f"she can wait at {m} m", (b.state(), scene()))
     b.shot("region8-bird")
     ok &= check(not b.errors, "no errors", b.errors[-2:])
+    return ok
+
+
+def scenario_region8__cover(b):
+    """Deck 11's sun cover run along, both ways (the user, 2026-12-19: "she is wobbling up and down (sometimes violently)"): her feet on its top in every frame, never up and down again from one to the next."""
+    S = "window.__ship"
+    b.open("?reset&play&at=diner&cards=all&did=bb1,bb5", start=None)
+    wait(0.8)
+    x0, n, y0 = b.eval(f"[{S}.cover.x0, {S}.cover.surface.length, {S}.cover.surface[0]]")
+    b.eval(f"window.__L = []; {S}.events.on('postupdate', () => {{ const s = {S}, p = s.player; window.__L.push([p.y, s.coverTopAt(p.x)]); }}); 1")
+    ok = True
+    for key, x in (("right", x0 + 60), ("left", x0 + n - 40)):
+        b.teleport(x, y0 - 6)
+        wait(0.6)
+        b.eval("window.__L.length = 0; 1")
+        b.hold(key, 2.4)
+        L = [q for q in b.eval("window.__L") if q[1] is not None]
+        turns = sum((L[i][0] - L[i - 1][0]) * (L[i - 1][0] - L[i - 2][0]) < 0 for i in range(2, len(L)))
+        off = max(abs(y - t) for y, t in L)
+        ok &= check(len(L) > 100 and turns == 0 and off <= 1, f"along it going {key}: on its top all the way, no wobble", (len(L), turns, off))
     return ok
 
 
@@ -14946,15 +15020,15 @@ def scenario_mishaps__stretches(b):
     ok &= both(b, "deck 4's second vacuum (5a)", want="5a", **run("&at=deck4-aft", "right", vac), clip="^gag-vacuum", within=6)
     ok &= both(b, "deck 5's red suitcase (6a)", want="6a", **run("&did=lunch&at=atrium-floor", "left", case), clip="^gag-redcase", within=6)
     ok &= both(b, "the Seven Seas' trays (3)", want="3", **run("&at=pass5", "left", trays), clip="^gags-tray-ride", within=6)
-    # (The gym's purple ball (8), run into as it rolls aft at her: at her front, she trips forward onto her belly, 25a.)
+    # (The gym's purple ball (8), run into as it rolls aft at her: up on it, balancing, on her back, 51: `mishaps.gymball`.)
     GB = f"{W}.movers.find(m => m.def?.id === 'haz_gymball_1')"
     gym = lambda: (b.eval(f"{GB}.phase = Math.PI / 2 - 0.5"),
                    at(b.eval(f"{GB}.mid - {GB}.half * Math.cos(Math.PI / 2 - 0.5)") + 46, D11, True))
-    ok &= both(b, "the gym's ball, at her front (25a)", want="25a", **run("&at=gym", "left", gym), clip=None, within=6)
-    # (Rolled into her back as she stands facing aft, ahead of it: on her bottom, 25b.)
+    ok &= both(b, "the gym's ball, at her front (51)", want="51", **run("&at=gym", "left", gym), clip=None, within=8)
+    # (Rolled into her back as she stands facing aft, ahead of it: the same.)
     back = lambda: (b.eval(f"{GB}.phase = Math.PI / 2 - 0.5"),
                     at(b.eval(f"{GB}.mid - {GB}.half * Math.cos(Math.PI / 2 - 0.5)") + 30, D11, False))
-    ok &= both(b, "the gym's ball, at her back (25b)", want="25b", act=back, clip=None, within=6, fresh=lambda: b.open("?play&reset&at=gym"))
+    ok &= both(b, "the gym's ball, at her back (51)", want="51", act=back, clip=None, within=8, fresh=lambda: b.open("?play&reset&at=gym"))
     # (The night watch (9), deck 10's officers' corridor: his tray, run into going forward to the bridge (3), its clatter
     # opening his door; his door, E at it (23), he in its doorway, shrieking.)
     DN = f"{W}.movers.find(m => m.def?.id === 'haz_dnd_10f')"
