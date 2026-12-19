@@ -1,3 +1,4 @@
+import './starts.js';        // (first: it writes `?start=` out into the flags the rest read)
 import { VIEW, PLAYER } from './config.js';
 import { BootScene } from './scenes/BootScene.js';
 import { ShipScene } from './scenes/ShipScene.js';

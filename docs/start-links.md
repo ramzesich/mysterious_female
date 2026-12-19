@@ -214,6 +214,7 @@ new one added there should be added here too.
 
 | Place | Link |
 |---|---|
+| **Decks 11 and 12 played through as in the game** (2026-12-19): her first step on deck 11, at the forward stairs, with the Deck, Entertainment and Housekeeping cards, the dash, the crawl, the swimmers' badge and twelve tangerines | <http://localhost:8000/?start=deck11> |
 | `sunset`: the balcony forward of the spa, where the last glide starts | <http://localhost:8000/?play&at=sunset&cards=all> |
 | `spa`: the spa's reception | <http://localhost:8000/?play&at=spa&cards=all> |
 | `gym`: the fitness centre | <http://localhost:8000/?play&at=gym&cards=all> |

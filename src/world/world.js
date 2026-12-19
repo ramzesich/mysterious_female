@@ -183,6 +183,9 @@ export class World {
         for (const n of (new URLSearchParams(location.search).get('regions') ?? '').split(',').map(Number)) {
             if (n && !this.save.regions.includes(n)) this.save.regions.push(n);
         }
+        // ?tangerines=12: that many in her pocket from the start (README; `infinite` is the ship scene's).
+        const purse = Number(new URLSearchParams(location.search).get('tangerines'));
+        if (purse > 0 && Number.isInteger(purse) && !this.save.tangerines) this.save.tangerines = purse;
         // ?items=strip: those in her pocket from the start (README; for testing the stage manager's tablets).
         for (const i of (new URLSearchParams(location.search).get('items') ?? '').split(',')) {
             if (i && !this.save.items.includes(i)) this.save.items.push(i);
