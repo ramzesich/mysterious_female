@@ -109,12 +109,16 @@ CAST = {
     # old two, `cucina_lilac` f33e61b3 and `cucina_mustard` 9736d722, kept in their folders, the source of the new ones' rough.)
     "cucina_lady": ("", {"hold": 0.25, "up": 8, "rest": 0.4, "lift": 7, "gaze": 0.28, "sigh": 4, "down": 8}, {"canvas": True, "own_colours": True}),
     "cucina_man": ("", {"hold": 0.4, "drum": 10, "lean": 8, "look": 0.5, "back": 7}, {"canvas": True, "own_colours": True}),
-    "seas_navy": ("838401ac-f9b9-580a-9dc1-a6bbecd645c8", {}, {"scale": 0.8}),
-    "seas_white": ("7672e5cd-9721-5a0d-a32c-ff13cf817580", {}, {"scale": 0.8}),
+    # (The Seven Seas' aft two, made again with loops, the user, 2026-12-19, 5ZO, plan 7n; assets/source/people/seasaft-raw/clips.py: the lady in the plumed hat for the one in navy, whose
+    # folder `seas_navy` is kept, and the man in white, `seas_white` before.)
+    "seas_hat": ("", {"hold": 0.2, "sip": 8}, {"canvas": True, "own_colours": True}),
+    "seas_white2": ("", {"hold": 0.4, "lift": 8, "read": 0.7, "lower": 8, "reach": 8, "tie": 5, "rest": 8, "up": 7, "hope": 0.45, "back": 6}, {"canvas": True, "own_colours": True}),
     # (The waiter's two diners at tables 2 and 4, the user, 2026-11-28: edits of the two above, "a different person in
     # exactly the same sitting pose"; assets/source/people/waiter-raw/diners/.)
-    "seas_green": ("4496ae8c-ef80-5615-8418-356d27424f79", {}, {"scale": 0.8}),
-    "seas_burgundy": ("bdec6854-b10d-5e87-ac2d-741e228afe88", {}, {"scale": 0.8}),
+    # (The forward room's two, made again with loops, the user, 2026-12-19, 5ZM, plan 7n; assets/source/people/seas-raw/clips.py: the lady in the turban for the one in green,
+    # whose folder `seas_green` is kept, and the man in burgundy, `seas_burgundy` before.)
+    "seas_turban": ("", {"hold": 0.2, "sip": 8}, {"canvas": True, "own_colours": True}),
+    "seas_burgundy2": ("", {"hold": 0.35, "drowse": 4, "sleep": 0.8, "start": 10, "settle": 5}, {"canvas": True, "own_colours": True}),
     # Region 2.
     "librarian": ("c7f368e7-11e5-4d3b-b5dd-112c8f71a53a", {"shelve": 7, "idle": 4, "shush": 6, "flinch": 12}, {}),
     "jogger": ("26773aee-c797-4c20-950d-47db78465fda", {"run": 12, "sorry": 10, "scratch": 5},
@@ -180,7 +184,8 @@ CAST = {
     # b14c307c-c551-4381-85e9-74b5610b95cd. The tries: assets/source/stage/dancers/.)
     "dancer_her": ("9baa6f8b-6aa3-40a8-907d-4d3daf0c6313", {"dance": 9, "idle": 4, "startle": 12}, {}),
     "dancer_him": ("319870d1-ce90-41d9-b074-5c8039a85f04", {"dance": 9, "idle": 4, "startle": 12}, {}),
-    "croupier": ("935328d2-d98f-44de-889a-bf04e9e86b6d", {}, {}),
+    # (The roulette's two, one picture: the croupier, `croupier` before (her character 935328d2-d98f-44de-889a-bf04e9e86b6d), and the old lady, `roulettelady` before, their folders kept; the user, 2026-12-19, plan 7n; assets/source/people/roulette-raw/clips.py.)
+    "roulette_pair": ("", {"hold": 0.7, "bet": 8, "spin": 8, "turn": 10, "slow": 6, "stop": 8, "lose": 7, "sad": 0.7, "up": 6}, {"canvas": True, "own_colours": True}),
     # (The angry poker player since 2026-12-07, row 50: his clips PixMiniMax from his own stills, assets/source/people/cowboy-raw/;
     # in his own colours, the user: on the palette his hat went mint. Set from one clock by src/world/cards.js.)
     "cowboy": ("a381231b-4fde-43e6-b9fd-f90f6a6b51f0", {"boil": 12, "slam": 14, "turn": 14, "low": 12, "high": 12, "sigh": 8}, {"own_colours": True}),
@@ -196,9 +201,6 @@ CAST = {
     # ("pianist", f3cc44c3-8f12-4e1f-95af-3e95eb44c59f: Magnum's old pianist, gone 2026-12-05 for one picture of him at his
     # piano, tools/build_pianist.py.)
     "casinolady": ("1e62b76d-ee89-41aa-adba-a443c7b5d23f", {}, {"scale": 0.8}),
-    # (The roulette lady since 2026-12-06: the casino lady went to the chip machine's stool, the user's word, "New lady at
-    # roulette"; her side picture edited into another lady, the same pose and stool (B): slotlady-raw/README.md.)
-    "roulettelady": ("", {}, {"scale": 0.8}),
     # (The theatre's audience, 2026-11-19, the user: all in the one seat, the empty seats', and lightly washed as the
     # theatre's pieces: their pictures are at the game's size now, `assets/source/people/audience-seated/`; their
     # PixelLab ones in their own chairs kept as `stand-own-chair.png`.)
@@ -406,10 +408,11 @@ CAST = {
     # riff (`play`, his idle) and his lean back into the solo (`solo`, the tell), PixMiniMax from his stand; his audience,
     # edits of the theatre's chairless sitters (assets/source/people/tries-deck6/README.md has the jobs).
     "guitarist": ("2a246b7d-5762-4f22-afec-51cc9540665c", {"play": 7, "solo": 6}, {}),
-    "wj_guest": ("", {}, {}),
-    "wj_burgundy": ("", {}, {}),
-    "wj_wine": ("", {}, {}),
-    "wj_beer": ("", {}, {}),
+    # (The same four with a loop each, in their own colours, the user, 2026-12-19, 6G, plan 7n; assets/source/people/windjammer-raw/clips.py. Their old folders, `wj_guest` and so on, are kept: the stills.)
+    "wj_guest2": ("", {"hold": 1, "sway": 2.5, "sip": 7}, {"canvas": True, "own_colours": True}),
+    "wj_burgundy2": ("", {"hold": 0.8, "pat": 4.5}, {"canvas": True, "own_colours": True}),
+    "wj_wine2": ("", {"hold": 0.6, "sway": 4, "sip": 7}, {"canvas": True, "own_colours": True}),
+    "wj_beer2": ("", {"hold": 0.8, "tap": 9, "swig": 7}, {"canvas": True, "own_colours": True}),
     "housekeeper": ("", {"run": 14}, {}),
     # Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02): by hand from the approved tries
     # (assets/source/people/tries-deck6/cast_deck6.py; their characters and jobs in its README). 59 the library

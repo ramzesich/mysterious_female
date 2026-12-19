@@ -1623,7 +1623,7 @@ the step's look, as always. "As its row" is this round's table above.
 | **Deck 6** (**DONE 2026-12-05**, the user: "Deck 6 is done"; then its last leftovers, the Stardust Lounge's portal generated (`tools/build_marquee.py`), the promenade rival's glimpse taken out, the rolling cup 14 px with the user's Paint touches: "deck 6 is done for good"; its forward part built on `fill-ship` and merged) (**BUILT 2026-12-02** from the approved preview, merged; the user's twelve issues D1 to D12 one at a time, D1 to D5 approved and merged, D6 to D8 approved and merged, D9 approved and merged, D10 to the Design session (**planned and approved 2026-12-02: "Deck 6 forward of the trunk" below; M1, M2, 80 to 87, L10 and the robot join this step, which is not closed until they are built**), D11 approved (on `fill-ship`), D12 answered (the detour kept); all twelve approved and merged; **deck 6 not approved: the empty stretch from the fog machine (120.1 m) forward to 20 m is filled first** (planned and approved 2026-12-02: "Deck 6 forward of the trunk" below), then deck 7: `docs/part-11-round-3-log.md`, "Step 5: the user's issues from their play of deck 6") | | | | | |
 | L3 | Deck 6, 125.2 m | **A lamp over the midships trunk's door** ("Ok"): she arrives by it, and a bounce on her way to the Library sends her back down to deck 4 or 5 | `CHECKPOINTS`, `trunk:midships` | | |
 | 28 | Deck 6, 129.6 m | As its row | | | |
-| G (added, built) | Deck 6, the Windjammer, 142.0 to 145.3 m | **The blues guitarist** (the user, 2026-12-01: "In the Windjammer bar, let's add a guitar player"; electric, "Middle-aged bald man, playing hard blues solos"; "Between bar and sofa"): every 6 s his lean back into a solo, then its blast along the floor forward of him: she is blown back (31, her new gag); his cable's floor run trips her (30); she passes in front of him. His audience in the armchairs and on the sofa; the bar and its stools 0.5 m forward. **Built, played and approved 2026-12-01**; placed by the user in the editor | `QUEUES` `haz_guitar_6`, `BLASTS` (`Blaster`) | None comes here | 31, 30 |
+| G (added, built) | Deck 6, the Windjammer, 142.0 to 145.3 m | **The blues guitarist** (the user, 2026-12-01: "In the Windjammer bar, let's add a guitar player"; electric, "Middle-aged bald man, playing hard blues solos"; "Between bar and sofa"): every 6 s his lean back into a solo, then its blast along the floor forward of him: she is blown back (31, her new gag); his cable's floor run tripped her (30; **taken out 2026-12-19**, the user: "It's unclear why I fall there"); she passes in front of him. His audience in the armchairs and on the sofa; the bar and its stools 0.5 m forward. **Built, played and approved 2026-12-01**; placed by the user in the editor | `QUEUES` `haz_guitar_6`, `BLASTS` (`Blaster`) | None comes here | 31 |
 | N2 (dropped) | Deck 6, the Windjammer | **The barmaid stays behind her bar** (the user, 2026-12-01: "Drop her round": it crossed the guitarist). Was: | | | |
 | N2 (changed) | Deck 6, the Windjammer, 140 to 147 m | **The barmaid** walks between the armchairs' table and the sofa's table, sets a glass down at each with her back to us and takes it on her next visit (the waiter's serve and clear); walking, she bounces her | `QUEUES` `browse`, not `PEOPLE`; her tray: she turns her back to a tangerine | None comes here | The bounce (10f) |
 | 33 (added to) | Deck 6, the Photo Gallery | As its row; each of the three eats a tangerine; their walk at their feet's pace (`slide`) | | | |
@@ -2301,12 +2301,12 @@ Refinement session looked over every deck from end to end, the bow, the funnel a
 | 5 | **The Art Gallery** (deck 7, 130 to 150 m): **DONE 2026-12-18** by the Refinement session (7N; `tools/build_artgallery.py`) | A bare white wall, small pictures far apart |
 | 6 | **Tradewinds** (deck 7, 172 to 186 m): **DONE 2026-12-18** by the Refinement session, its wall (7F; `tools/build_tradewinds.py`) and its things (7J) | Small things in a row along a bare pale wall |
 | 7, **optional** | **The bow** (deck 7's mooring deck, 0.5 to 21.4 m; the finale) | Almost bare, its few fittings hidden behind the railing |
-| 8, **optional** | **The cabin corridors** (decks 4, 5, 6, 8, 9, 10, 826 m, with deck 4's gangway lobby) | One flat cream wall and flat orange doors on six decks. The user's photos `reference/photos/corridor.heic`, `cabin_door.heic`: wood doors in steel frames, round ceiling lights, a handrail, gold-framed pictures, a patterned carpet |
+| 8, **optional** | **The cabin corridors** (decks 4, 5, 6, 8, 9, 10, 826 m; deck 4's gangway lobby, 60 to 74 m, **DONE 2026-12-19** by the Refinement session, 4A; `tools/build_gangway.py`) | One flat cream wall and flat orange doors on six decks. The user's photos `reference/photos/corridor.heic`, `cabin_door.heic`: wood doors in steel frames, round ceiling lights, a handrail, gold-framed pictures, a patterned carpet |
 
 **Pictures of each as it stood that day**, with finished places for comparison: `docs/overhaul-round-3/sheet-1.png`, `sheet-2.png` (numbered by the look's own list, not by this order).
 
 **Seen in the same look, offered and not chosen** (not to be begun without the user): the Stardust Lounge's seats and its balcony, ~~Cagney's~~ (made again 2026-12-18, the user's word), ~~the Sushi Bar~~ (the same), ~~Teppanyaki~~ (the same), the Library,
-Magnum's, the casino, the Windjammer, La Cucina, the gift shops and photo studio, the Photo Gallery, the pool deck, the Chapel's lobby, Splash Academy, the massage room and the salon.
+Magnum's, ~~the casino~~ (made again 2026-12-19, the user's word), the Windjammer, La Cucina, the gift shops and photo studio, the Photo Gallery, the pool deck, the Chapel's lobby, Splash Academy, the massage room and the salon.
 
 **What holds for every place, from the rounds before:** one place at a time, its look approved on a rough of the place as the game shows it, then in the game; the layout and what is
 played there kept; the user's photos and the real ship first; no view into a far room behind a venue's wall; washes only 35, 20, 12 or 8%; everything placed checked by rule against
@@ -2356,7 +2356,7 @@ block with no sign in `BLOCKS` (a thing on a step is a prop with `flight`, at th
 2. **The rival on the sun deck (`riv_sundeck`): a new animation:** done 2026-12-18 (7A, `search`, washed 12%).
 3. **The kid with his squirt, deck 11 (`npc_kid`):** done 2026-12-18 (his squirt to the ground; asleep in the low chair once he has had his ice cream).
 
-## 7n. Part 19: the still people get loops (medium; added 2026-12-18, the Refinement session; **La Cucina done**)
+## 7n. Part 19: the still people get loops (medium; added 2026-12-18, the Refinement session; **La Cucina, both parts of the Seven Seas, the Windjammer and the roulette done**)
 
 The user asked for every background person with no animation loop, decks 3 to 11 (pure scenery only: nobody with a hazard of their own): `docs/still-people.png`, 19 tiles, 66 people, 49 of them the theatre's
 audience. **Of it they chose tiles 1 to 5, 7, 12, 13 and 19**; the loops below "Looks right. Let's do step by step: one game location at a time"; "The NPC's that we're redoing, have to be redone properly. If needed,
@@ -2366,11 +2366,11 @@ rough `extravagant-raw/seats.png`).
 | # | Place | Who | Loop | State |
 |---|---|---|---|---|
 | 1 | Deck 5, La Cucina (159.8, 164.1 m) | the lady in lilac; the man in mustard | her chin on her hand, a gaze, a sigh, up; he drums his fingers, leans to look for the waiter | **DONE 2026-12-18** (5ZK) |
-| 2 | Deck 5, the Seven Seas forward (tables at 175.4 and 184.2 m) | **the turban** for the lady in green (5ZE); the man in burgundy made again | her sip of wine (made); he nods off, wakes with a start, straightens up | **next** |
-| 3 | Deck 5, the Seven Seas aft (213.0 and 221.8 m) | **the plumed hat** for the lady in navy (5ZI); the man in white made again | her sip (made); he checks his watch (new), straightens his bow tie, looks up hopefully | |
-| 4 | Deck 6, the Windjammer (139 to 146 m) | the guitarist's four | 7A taps his knee and nods; 7B sways, sips her cocktail; 7C taps his foot, a swig of beer; 7D sways with her eyes closed, sips | |
-| 5 | Deck 7, the casino's roulette (157.3, 158 m) | the old lady; the croupier | the croupier spins the wheel, waits, sweeps the chips in; the old lady leans in, then slumps back as she loses (these two in step) | |
-| 6 | Deck 7, the Arcade (187 m) | the teen, his back to us | the stick and the buttons, he leans with the game, now and then throws up his arms | |
+| 2 | Deck 5, the Seven Seas forward (tables at 175.4 and 184.2 m) | **the turban** for the lady in green (5ZE); the man in burgundy made again | her sip of wine (made); he nods off, wakes with a start, straightens up | **DONE 2026-12-19** (5ZM; `assets/source/people/seas-raw/README.md`) |
+| 3 | Deck 5, the Seven Seas aft (213.0 and 221.8 m) | **the plumed hat** for the lady in navy (5ZI); the man in white made again | her sip (made); he checks his watch (new), straightens his bow tie, looks up hopefully | **DONE 2026-12-19**, swapped (he at 213.0 m, she at 221.8 m; 5ZO; `assets/source/people/seasaft-raw/README.md`) |
+| 4 | Deck 6, the Windjammer (139 to 146 m) | the guitarist's four | 7A taps his knee and nods; 7B sways, sips her cocktail; 7C taps his foot, a swig of beer; 7D sways with her eyes closed, sips | **DONE 2026-12-19** (6G: the same pictures, in their own colours; `assets/source/people/windjammer-raw/README.md`) |
+| 5 | Deck 7, the casino's roulette (157.3, 158 m) | the old lady; the croupier | the croupier spins the wheel, waits, sweeps the chips in; the old lady leans in, then slumps back as she loses (these two in step) | **DONE 2026-12-19**, with the casino's tables, chairs and walls made again (7T, 7W; `assets/source/people/roulette-raw/README.md`, `assets/source/casino/README.md`) |
+| 6 | Deck 7, the Arcade (187 m) | the teen, his back to us | the stick and the buttons, he leans with the game, now and then throws up his arms | **next** |
 | 7 | Deck 11, the spa's reception (35.8 m) | the receptionist | she writes in her book (new, with a pen), looks up, tucks her hair back; her `bow` stays | |
 
 **How each is done** (La Cucina's way, `assets/source/people/cucina-raw/README.md`): a rough of the game's own furniture on green with the person as they were at 0.92 of their source (the build had shrunk them to 0.8);
@@ -2378,7 +2378,7 @@ rough `extravagant-raw/seats.png`).
 as a GIF in its place and approved; into the cast (`canvas`, `own_colours`), the population with a `cycle` and `hear="own"`; a check in the region's scenarios. Neighbours on rounds of different lengths. Washed as their place.
 Nothing reaches them: no cry, no tangerine, no dash. What to mind in the Seven Seas: the two ladies' pictures have Le Bistro's table and teal chairs in them, to be taken out (their gowns made whole where the cloth covered
 them); the waiter serves and clears tables 2 and 4 (`haz_waiter`'s `serve`, the plate at the vase's level), the cloth and the armrests are drawn over the sitters today (`cover`); the ladies sit about 10 px taller than the
-old sitters. The next free label on deck 5 is **5ZL**.
+old sitters. The next free label on deck 5 is **5ZP**.
 
 **Still and not chosen:** Bliss's DJ, the theatre's audience (stalls and balcony), the evening's photographer and his lady on deck 8's stairs.
 

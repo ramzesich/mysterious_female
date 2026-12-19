@@ -1181,7 +1181,7 @@ def build_objects():
     # 12a/12b, `&did=bb3`, walk aft under it; the towel stack, 18, aft of it (forward of it the darting vacuum comes first), run forward past it; the drill's boat,
     # 15, run aft at it once it is hoisted.)
     # (`guitar6`: deck 6, the Windjammer, 5.2 m forward of the blues guitarist (part 11's third round, step 5): walk
-    # aft at him, his solo's blast on its clock, his cable aft of him.)
+    # aft at him, his solo's blast on its clock.)
     # (`auction7`: deck 7's midship lobby by the lift, the auction's easel just forward of her, its boxes on the steps of
     # the flight up, which they block until region 4: the secrets' refinement 19, 2026-12-06; §7l, 6. On foot she comes through Magnum's.)
     for name, deck, m in [("chips7", 7, 148.5), ("jet11", 11, 140.8), ("light6", 6, 241.5), ("popcorn6", 6, 228.7), ("popcorn7", 7, 200.0), ("lamp7", 7, 224.0), ("towels9", 9, 144.5),
@@ -1369,7 +1369,6 @@ def build_objects():
             x1 = col(EXTENT[deck][1]) * TILE
             add(area(f"stern-terrace-{deck}", "outdoors", wb * TILE, floor_y(deck), x1 - wb * TILE, 0,
                      [prop("deck", deck, "int")]))
-    add(area("shell-door", "decor", x_of(62), floor_y(4) - 80, 3 * TILE + 8, 80, [prop("kind", "shelldoor")]))
 
     # Stairs: in each core, flights zigzag from deck 4 up to deck 12. Each is a two-point polyline
     # from its lower end to its upper end; holding the key carries her on through a landing.
@@ -1578,15 +1577,14 @@ def build_objects():
         add(area(f"bridge-windows-{a}", "decor", exact_x(a), floor_y(10) - 104, exact_x(b) - exact_x(a), 56,
                  [prop("kind", "bridgewindows")]))
 
-    # The gangway lobby, deck 4 (the user's photo): cream panelling, an exit sign over the shell door,
-    # fire equipment; its ends are walls with doors, as between all the ship's parts. (The
-    # photo's runner mat is left out: from the side a floor mat is only a sliver.)
-    add(area("gangway-lobby", "decor", x_of(60), floor_y(4), x_of(74) - x_of(60), 0, [prop("kind", "gangway")]))
-    put(4, 62.85, "exit-sign-bg", 92)
-    put(4, 65.3, "picture-ship-bg", 44)
+    # The gangway lobby, deck 4, made again after the user's photo (the user, 2026-12-19: 4A): its back one picture, the panels, the ceiling and the side door with the live sky in its
+    # portholes (`roompicture`, tools/build_gangway.py). At sea: the door shut, the bag scanner off. The way out's sign points at the door; the officer's desk and the ship's picture
+    # beside him, clear of his head (he stands at 65.6 m); the fire point; the scanner, its trays; the banner by the checkpoint's door (72 m); the plant by the stairs. Its ends
+    # are walls with doors, as between all the ship's parts.
+    for name, px, dy in (("exit-sign", 66, 92), ("picture-ship", 226, 62), ("gw-desk", 231.5, 0), ("extinguisher", 342, 14), ("gw-scanner", 424, 0), ("gw-trays", 500, 0),
+                         ("gw-banner", 534, 0), ("plant", 628, 0)):
+        put(4, 0, f"{name}-bg", dy, x=exact_x(60) + px)
     put(4, 66.6, "hose-cabinet-bg", 18)
-    put(4, 68.7, "plant-bg")
-    put(4, 70.1, "extinguisher-bg", 14)
     # Deck 3's crew corridor (the user, 2026-11-14), plainer than the guests' decks: painted panels
     # over a green dado, pipes and a cable tray under the deck above, tube lights, a steel handrail
     # (the game draws these: `crewdeck`); the Medical Center's plaque (NCL's plan; its door is the plan's room's,
@@ -1946,14 +1944,15 @@ def build_objects():
         put(7, m, "gallery-bench-bg")
     put(7, 138.8, "dancer-statue-bg")
     put(7, 149.2, "bronze-sculpture-bg")
-    # The Sun Club Casino: deep red and gold, rows of slot machines, the roulette and blackjack
-    # tables with stools, a jackpot sign, the ATM.
-    decor("casino-doorway", "doorway", exact_x(150), exact_x(150), deck=7, text="Sun Club Casino")
+    # The Sun Club Casino: rows of slot machines, the roulette and the card table, a jackpot sign, the ATM.
+    # (Made again after the ship's own, the user, 2026-12-19: its back one picture, its name on it, `roompicture`, tools/build_casino.py, 7W, each bay's
+    # middle the middle of what stands here: a piece moved here is moved there (`PIL` in assets/source/casino/walls.py); the tables and their chairs, 7T.)
+    decor("casino-doorway", "doorway", exact_x(150), exact_x(150), deck=7, text="")
     for m in (151.9, 153.1, 154.3, 165.6, 166.8, 168.0):
         put(7, m, "slot-pair-bg")
     put(7, 153.1, "jackpot-sign-bg", 72)
-    around(7, 158.0, "roulette-bg", "casino-stool-bg")
-    around(7, 162.4, "blackjack-bg", "casino-stool-bg")
+    for name, x, turned in (("chair", 8026.5, False), ("chair", 8123.5, True), ("roulette", 8076, False), ("chair", 8237.5, False), ("chair", 8312.5, True), ("blackjack", 8275.5, False)):
+        put(7, 0, f"cs-{name}-bg", flip=turned, x=x)
     put(7, 170.6, "atm-bg")
     # Tradewinds duty-free.
     # (Its back is one picture since 2026-12-18, the user's 7F: the cherry wood, the lit cabinets, the clothes and the name on its board, `roompicture`,

@@ -515,7 +515,7 @@ def build_world():
     for bid, bl in BLASTS.items():
         y = B.floor_y(bl["deck"])
         ents.append(dict(kind="blaster", id=bid, x=B.exact_x(bl["at"]), y=y, route="inside", line=bl["line"], amp=list(bl["amp"]),
-                         cable=list(bl["cable"]), z0=B.exact_x(bl["zone"][0]), z1=B.exact_x(bl["zone"][1]), trip=list(bl["trip"]),
+                         cable=list(bl["cable"]), z0=B.exact_x(bl["zone"][0]), z1=B.exact_x(bl["zone"][1]),
                          tell=bl["tell"], burst=bl["burst"], tail=bl.get("tail", 0), period=bl["period"], offset=bl["offset"]))
     # (Deck 6's fill: 60, the Library's cleaner and her dust, `Duster`; 75, the deckhand's hose, `Hose`; 76, the reader's
     # paper, `Reader`; 13, the binoculars on the sill, by E. src/world/movers.js.)
@@ -666,6 +666,10 @@ def build_world():
     ents.append(dict(kind="roompicture", id="tradewinds", x=B.exact_x(172), y=B.floor_y(7), route="inside"))
     # (And its Art Gallery, the user, 2026-12-18, 7N; tools/build_artgallery.py.)
     ents.append(dict(kind="roompicture", id="artgallery", x=B.exact_x(130), y=B.floor_y(7), route="inside"))
+    # (And deck 7's casino, the user, 2026-12-19, 7W; tools/build_casino.py.)
+    ents.append(dict(kind="roompicture", id="casino", x=B.exact_x(150), y=B.floor_y(7), route="inside"))
+    # (And deck 4's gangway lobby, the user, 2026-12-19, 4A; tools/build_gangway.py.)
+    ents.append(dict(kind="roompicture", id="gangway", x=B.exact_x(60), y=B.floor_y(4), route="inside"))
     ents.append(dict(kind="roompicture", id="cagneys", x=B.exact_x(164), y=B.floor_y(12), route="inside"))
     # (And its Sushi Bar, the user, 2026-12-18, 12BE, 12BH; tools/build_sushi.py.)
     ents.append(dict(kind="roompicture", id="sushi", x=B.exact_x(174), y=B.floor_y(12), route="inside"))

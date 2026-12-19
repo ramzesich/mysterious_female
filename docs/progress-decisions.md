@@ -10554,6 +10554,59 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
   The rest not run. `check_overlaps` its two old lines.
 - **NEXT (2026-12-19):** the lamps L5 (deck 7), L6 (deck 9) and L9 (deck 12), `docs/plan-the-rest.md`'s row "L5 to L9"; the user playtests decks 11 and 12; then whether deck 12 is closed is theirs to say. The turban and plumed-hat ladies still wait for a place. Next free name on deck 12: **12BR**.
 
+## 2026-12-19: the gangway lobby made again (the Refinement session)
+
+- The user asked of a screenshot what its empty space was: deck 4's lobby, bare from 67 m to the stairs. Shown as it stood beside their own photo of the real one; "Let's think how we can decorate it a bit better".
+- **4A:** the idea is the security point at sea, so the side door is shut and the scanner off. A flat rough judged in the running game first, then drawn (three pictures, 12 cents), then shown in place, then built.
+  Out after the rough: cones of light on the wall (they read as a stage's), a yellow and black frame round the door (the loudest thing in the room: a strip along its foot now). The carpet stays as it was.
+- **"WELCOME ABOARD", not the photo's "EXIT THIS WAY"**: a sign with a way on it could be read as a hint. The way out's sign stands forward of the side door now, so that its arrow points at it.
+- The ship's picture moved from behind the officer's head; the extinguisher to the hose cabinet; the plant to the stairs' end. The checkpoint's door 3 px aft, clear of the banner (the user).
+- **The wall by rule from the drawn one's rows:** a large plain wall comes blotched from the generator; its joints, rail and lamp are the drawn ones.
+- **Tests:** `boot`, `region1` with its cases, `mishaps.porter`, `checkpoints`: pass; the rest not run. `check_overlaps` its two old lines. Looked at from deck 5 and from outside: nothing seen through.
+- **NEXT:** plan §7n, the Seven Seas forward (the turban, the man in burgundy). Next free name on deck 4: **4B**.
+
+## 2026-12-19: the Seven Seas forward's two, each with a loop (the Refinement session; plan 7n, place 2)
+
+- The extravagant lady in the turban for the lady in green (her sip, made 2026-12-18; Le Bistro's table and chairs taken out of her pictures); the man in burgundy made again: he nods off, wakes with a start, sits up.
+  The stills 5ZM, the loops and the play approved by the user, one after the other. 20 cents (two tries of his clip; the first had his eyes open as he slept). $15.45 of credits left.
+- **The armchair's near arm and the table stay drawn over them**, so nothing of their laps had to be mended, and the waiter's serve goes on as it was: looked at at both tables, the plate clear of their hands.
+- Nothing reaches them: no cry, no tangerine, as La Cucina's two.
+- **Tests:** `boot`, `region1` with its cases (`region1.seasons` watches both loops through): pass; the rest not run. `check_overlaps` its two old lines.
+- **NEXT:** place 3, the Seven Seas aft (the plumed hat at 213.0 m; the man in white at 221.8 m made again). Next free name on deck 5: **5ZN**.
+
+## 2026-12-19: the Seven Seas aft's two, each with a loop (the Refinement session; plan 7n, place 3)
+
+- The extravagant lady in the plumed hat for the lady in navy; the man in white made again: he reads his watch, straightens his bow tie, looks up hopefully. **Swapped** on the user's word while the stills were being
+  made: he sits at 213.0 m, she at 221.8 m, each turned, so that they face each other two tables apart.
+- The stills 5ZO, the loops and the play approved, one after the other. About 17 cents (his first still came out as the style picture's bald man). $15.11 of credits left, which another session uses too.
+- **Her plume whole again:** the cleaned frames of 2026-12-18 had cut it off at the picture's side; taken from the raw ones.
+- **Tests:** `boot`, `region1` with its cases (`region1.sevenseas` watches both loops through, and that they face each other): pass; the rest not run. `check_overlaps` its two old lines.
+- **NEXT:** place 4, the Windjammer's four listeners (deck 6, 139 to 146 m). Next free name on deck 5: **5ZP**.
+
+## 2026-12-19: the Windjammer's four listeners, each with a loop; the guitarist's cable trips nobody (the Refinement session; plan 7n, place 4)
+
+- The man in burgundy pats his knee and nods; the lady in coral sways and sips her cocktail; the man with the beer taps his foot and takes a swig; the blonde lady sways with her eyes closed and sips her wine.
+  The stills 6G, the loops and the play approved by the user, one after the other. 15 cents; $14.96 of credits left, which another session uses too.
+- **Not drawn again:** unlike the dining rooms' people they were never shrunk by the build; the game's palette alone dulled them (a blue shirt gone grey). They keep their own colours now.
+- **The trip on the guitarist's cable (30) is taken out** (the user, in play: "It's unclear why I fall there. Let's just remove it"): the cable lies there as a picture only; his solo's blast (31) as it was. The number 30 is not used again.
+- **Tests:** `boot`, `region2.windjammer` (new: the four loops through, their seats, their wash, her run over the cable): pass; the rest not run.
+- **NEXT:** place 5, the roulette's two (deck 7, 157.3 and 158 m). Next free name on deck 6: **6H**.
+
+## 2026-12-19: the casino made again, and the roulette's round (the Refinement session; plan 7n, place 5)
+
+- It began as the two still people at the roulette; the user, at their stills: "I think we should take the idea of 7R further. The tables and the chairs are implemented poorly. Let's do everything propely", then
+  "7T. Let's also remake the walls/background here", then "7U. Make it less loaded with detail in the background. Also, check carefully the tiling and how the items are placed on the walls". Each stop approved in
+  turn: the tables 7T, the walls 7U then 7W, the round, the play. About 45 cents; $14.52 of credits left, which another session uses too.
+- **The layout is a rule, not an eye's:** the pillars stand so that each bay's middle is the middle of what stands in it; the ceiling's glass a whole number of panes a bay; the frames end over the machines and the
+  heads; everything hung on one line. One bay was painted, the 22 m are built from it, so no wall is blotched and no pillar differs.
+- **The two people are one picture on one clock** (`roulette_pair`): two persons on loops of the same length drift apart. The wheel turns by rule (its handle, pockets, ball), and the bet is seen: it goes out and comes back.
+- **Tables by rough first:** drawn flat in strict side view at real sizes, then painted in place: no ovals. The card table keeps its place, width and height, since the card player slams it.
+- The yellow plate "Sun Club Casino" gave way to the lit sign on the wall. The slot machines' small red lamps nearly disappear on the red wall: said to the user, left as they are.
+- **Tests:** `boot`, `region3.casino` (new), `region3.cards`: pass; the rest not run. `check_overlaps` its two old lines. Looked at from decks 6 and 8: nothing seen through. The game against the approved picture: the same
+  px for px but the shade under the ceiling, as in every room.
+- **NEXT:** place 6, the Arcade's teen (deck 7, 187 m). Next free name on deck 7: **7X**.
+
+
 ## 2026-12-19: the lamps at the bow's glass doors, decks 7 and 9 (L5, L6; the Implementation session, `fill-ship`)
 
 - **Built, approved:** the white crew door with its lamp, as decks 10's and 11's: 12BR deck 7 (72.67 m, in Entourage), 12BS deck 9 (72 m). **Moved for it:** the drone's pilot and her beanbag 0.85 m forward (71.45 m), as the glass door's open leaf lay over the new door; the drone after the catch 40 px further from her, clear

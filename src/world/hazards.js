@@ -984,8 +984,8 @@ export class Queue {
             if (!p.aside && !P.anim(p, p.idleOverride ?? d.idle ?? 'idle')) p.sprite.setFrame(p.meta.stand);
             p.moving = 0;
             P.place(p);
-            // (`pass`: never in her way, she passes in front: the Windjammer's guitarist, whose blast and cable are the
-            // hazards there; the user, 2026-12-01: "Does he also bump me? That isn't supposed to happen". Out of her way,
+            // (`pass`: never in her way, she passes in front: the Windjammer's guitarist, whose blast is the
+            // hazard there; the user, 2026-12-01: "Does he also bump me? That isn't supposed to happen". Out of her way,
             // so washed: "he, the cable, and the amp", then "in the middle of before and now", 10%, by the Blaster's own
             // copy of him; so no `blocking`, and the people's rule leaves him be.)
             if (d.pass) { p.blocking = undefined; continue; }

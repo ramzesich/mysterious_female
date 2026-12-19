@@ -1224,8 +1224,13 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   Its girl types, nods to her headphones and laughs at the screen; the technician and his jammed printer as they were.
 - **Deck 7's Art Gallery (Decided, the user, 2026-12-18; `tools/build_artgallery.py`):** a salon, sage walls in white mouldings, nine pictures in gold, silver and black frames, the large ones under brass lamps,
   the dancer and the bronze in lit niches; no dark wood ("we already have too much of it"). The easels, Bumbot's portrait, the benches and the two carriers as they were.
-- **The still people get loops (Decided, the user, 2026-12-18; `docs/plan-the-rest.md` §7n):** fourteen of the background's people, each made again and given a small loop of their own, a place at a time; La Cucina's two are done, the
-  two extravagant ladies go to the Seven Seas. Nothing reaches them, neither her cry nor a tangerine.
+- **The still people get loops (Decided, the user, 2026-12-18; `docs/plan-the-rest.md` §7n):** fourteen of the background's people, each made again and given a small loop of their own, a place at a time; La Cucina's two, the Seven
+  Seas' four (the two extravagant ladies among them) the Windjammer's four and the roulette's two are done. Nothing reaches them, neither her cry nor a tangerine.
+- **Deck 4's gangway lobby (Decided, the user, 2026-12-19; `tools/build_gangway.py`):** made again after the user's photo: the security point at sea, its steel side door shut (the live sky in its portholes), the
+  officer's desk and card reader, the bag scanner off, a "WELCOME ABOARD" banner. Scenery only: the porter, the officer's lunch and the checkpoint as they were.
+- **Deck 7's casino (Decided, the user, 2026-12-19; `tools/build_casino.py`):** made again after the ship's own Sun Club: red lacquer in plain gilded frames, marble pillars with gold tops, long panes of amber glass
+  along the ceiling, lit signs over the games; ivory and gold tables with emerald leather, casino chairs. Few things, each bay centred on what stands in it. The croupier and the old lady play a round after round;
+  the card player, the machines, the jackpot and the cash machine as they were.
 - **Deck 7's Tradewinds (Decided, the user, 2026-12-18; `tools/build_tradewinds.py`):** made again after the ship's own shops: light cherry wood, lit cabinets, clothes on emerald panels, the board over
   the checkout; what stands on its floor is under the cabinet it belongs to. The perfume tester faces the testers' table; the carton on its cart as it was.
 - **The Sports Bar (Decided, the user, 2026-12-15; `src/world/sportsbar.js`, `src/world/stairfan.js`):** made again after the user's photos of the real one

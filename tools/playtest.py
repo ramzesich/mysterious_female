@@ -3110,6 +3110,18 @@ def scenario_region1__seasons(b):
                   " for (let k = 0; k < d.length; k += 4) { const x = (k / 4) % i.width % 128, y = Math.floor(k / 4 / i.width) % 96;"
                   " if (d[k + 3] && d[k + 1] > d[k] + 20 && d[k + 1] > d[k + 2] + 20 && !(x >= 48 && x <= 66 && y >= 44 && y <= 67)) n++; } return n; })()")
     ok &= check(green == 0, "no green of its set left on the waiter", green)
+    # (The two made again with a loop each, the user, 2026-12-19; assets/source/people/seas-raw/.)
+    clip = lambda who: b.eval(f"{S}.world.people.byId.{who}.sprite.anims.currentAnim.key.split('-').pop()")
+    seen, t0 = {"amb_7s_green": set(), "amb_7s_burgundy": set()}, now()
+    while now() - t0 < 12:
+        for who in seen:
+            seen[who].add(clip(who))
+        wait(0.1)
+    ok &= check(seen["amb_7s_green"] == {"hold", "sip"}, "the lady in the turban sips her wine", sorted(seen["amb_7s_green"]))
+    ok &= check(seen["amb_7s_burgundy"] == {"hold", "drowse", "sleep", "start", "settle"}, "the man in burgundy nods off, wakes with a start, sits up", sorted(seen["amb_7s_burgundy"]))
+    washed = js(b, f"['amb_7s_green', 'amb_7s_burgundy'].map(k => {S}.highlight.figureLevel({S}.world.people.byId[k]).k)")
+    ok &= check(all(abs(k - 0.2) < 0.001 for k in washed), "both washed 20%, as the room", washed)
+    ok &= check(not b.errors, "no errors", b.errors[:3])
     b.shot("region1-seasons")
     return ok
 
@@ -3156,10 +3168,19 @@ def scenario_region1__sevenseas(b):
     ok &= check(len(tables) == 6 and all(abs(t - w) <= 1 for t, w in zip(tables, (318, 528, 740, 950, 1739, 1949))), "the six tables on their old places, a window behind each", tables)
     ok &= check(len(put) >= 22 and all(f.endswith("-lt") for f, _ in put), "every prop at 12%", put)
     people = js(b, f"(() => {{ const H = {S}.highlight, P = {S}.world.people.byId; return ['amb_7s_her', 'amb_7s_him'].map(k => H.figureLevel(P[k]).k); }})()")
-    raw = js(b, "(() => ['seas_navy', 'seas_white'].map(w => { const s = window.__ship, p = s.world.people.byId[w === 'seas_navy' ? 'amb_7s_her' : 'amb_7s_him'].sprite, f = p.frame, c = document.createElement('canvas'); c.width = f.cutWidth; c.height = f.cutHeight;"
-                " const g = c.getContext('2d'); g.drawImage(f.source.image, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0;"
-                " for (let i = 0; i < d.length; i += 4) if (d[i + 3] && d[i] === 46 && d[i + 1] === 34 && d[i + 2] === 47) n++; return n; }))()")
-    ok &= check(all(abs(k - 0.12) < 0.001 for k in people) and min(raw) > 20, "the two diners at 12%, once: the sheet's own colours under it", (people, raw))
+    ok &= check(all(abs(k - 0.12) < 0.001 for k in people), "the two diners at 12%", people)
+    # (Made again with a loop each, the user, 2026-12-19, and swapped; assets/source/people/seasaft-raw/.)
+    clip = lambda who: b.eval(f"{S}.world.people.byId.{who}.sprite.anims.currentAnim.key.split('-').pop()")
+    seen, t0 = {"amb_7s_her": set(), "amb_7s_him": set()}, now()
+    while now() - t0 < 14:
+        for who in seen:
+            seen[who].add(clip(who))
+        wait(0.05)
+    ok &= check(seen["amb_7s_him"] == {"hold", "lift", "read", "lower", "reach", "tie", "rest", "up", "hope", "back"}, "the man in white reads his watch, straightens his bow tie, looks up", sorted(seen["amb_7s_him"]))
+    ok &= check(seen["amb_7s_her"] == {"hold", "sip"}, "the lady in the plumed hat sips her wine", sorted(seen["amb_7s_her"]))
+    at = js(b, f"['amb_7s_him', 'amb_7s_her'].map(k => (p => [Math.round(p.x - {x0}), p.sprite.flipX])({S}.world.people.byId[k]))")
+    ok &= check(at == [[528, True], [950, True]], "he at the first table, she two tables aft, facing each other", at)
+    ok &= check(not b.errors, "no errors", b.errors[:3])
     name = js(b, f"(o => o && o.depth)({S}.worldLayer.list.find(o => o.text === 'Seven Seas'))")
     back = js(b, f"{S}.worldLayer.list.find(o => o.texture?.key === 'sevenseas-room').depth")
     ok &= check(name and name > back, "the room's name over its wall", (name, back))
@@ -3638,6 +3659,38 @@ def scenario_region2__cafe(b):
     ok &= check({"type", "glide", "thump", "glideBack"} <= legs, "the technician makes his round", sorted(legs))
     b.shot("region2-cafe")
     ok &= check(not b.errors, "no errors", b.errors[:3])
+    return ok
+
+
+def scenario_region2__windjammer(b):
+    """The Windjammer's four listeners (deck 6, 139 to 146 m; the user, 2026-12-19, plan 7n's place 4), each with a loop of their own, on their seats' floor, washed as the bar."""
+    S = "window.__ship"
+    b.open("?reset&play&at=guitar6", start=None)
+    want = {"amb_wj_burgundy": {"hold", "pat"}, "amb_wj_guest": {"hold", "sway", "sip"}, "amb_wj_beer": {"hold", "tap", "swig"}, "amb_wj_wine": {"hold", "sway", "sip"}}
+    seen, t0 = {w: set() for w in want}, now()
+    while now() - t0 < 13:
+        for who in seen:
+            seen[who].add(b.eval(f"{S}.world.people.byId.{who}.sprite.anims.currentAnim.key.split('-').pop()"))
+        wait(0.1)
+    ok = check(seen == want, "each of the four goes through their loop", {k: sorted(v) for k, v in seen.items()})
+    at = js(b, f"{json.dumps(list(want))}.map(k => {S}.world.people.byId[k]).map(p => [p.sprite.x, p.sprite.y, p.sprite.flipX])")
+    ok &= check(at == [[7165, 1280, False], [7198, 1280, True], [7477, 1280, True], [7500, 1280, True]], "on their seats, facing the music or each other", at)
+    over = js(b, f"['amb_wj_burgundy', 'amb_wj_guest'].map(k => {S}.world.people.byId[k]).every(p => p.coverPics.length === 1 && p.coverPics[0].depth > p.sprite.depth)")
+    ok &= check(over, "the two club chairs over the two who sit in them", over)
+    washed = js(b, f"{json.dumps(list(want))}.map(k => {S}.highlight.figureLevel({S}.world.people.byId[k]).k)")
+    ok &= check(all(abs(k - 0.2) < 0.001 for k in washed), "all four washed 20%, as the bar", washed)
+    # (The guitarist's cable no longer trips her, the user, 2026-12-19: past him once his solo is over, no hop.)
+    solo = lambda: b.eval(f"{S}.world.people.byId.haz_guitar_6_1.idleOverride") == "solo"
+    hold_until(b, "right", lambda s: s["x"] >= exact_x(140.9), 5)
+    t0 = now()
+    while not solo() and now() - t0 < 8:
+        wait(0.05)
+    while solo() and now() - t0 < 14:
+        wait(0.05)
+    s = hold_until(b, "right", lambda s: s["x"] >= exact_x(146) or s["mode"] != "play", 5)
+    ok &= check(s["x"] >= exact_x(146) and s["mode"] == "play", "she runs over the guitarist's cable", s)
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    b.shot("region2-windjammer")
     return ok
 
 
@@ -5126,6 +5179,27 @@ def scenario_mishaps__entourage(b):
     wait(0.5)
     q = json.loads(b.eval(f"JSON.stringify({Q}.state())"))
     ok &= check(int(q["pilot"]) == 17 and not q["cans"] and b.eval(f"{Q}.img.y") > D7 - 8, "after the catch: her beanbag empty, the drone on the floor", q)
+    return ok
+
+
+def scenario_region3__casino(b):
+    """Deck 7's casino made again (the user, 2026-12-19, 7T, 7W): its back one picture, the two tables with a chair at each end facing them, the roulette's two on one clock through their whole round."""
+    S = "window.__ship"
+    b.open("?reset&play&at=chips7", start=None)
+    x0, F = exact_x(150), floor_y(7)
+    ok = check(js(b, f"(k => k && [k.x, k.y, k.width, k.height])({S}.worldLayer.list.find(o => o.texture?.key === 'casino-room'))") == [x0, F - 128, 1056, 128], "the room is one picture")
+    put = js(b, f"{S}.worldLayer.list.filter(o => o.texture?.key === 'shipart' && /^(cs-|roulette|blackjack|casino-stool)/.test(o.frame.name) && Math.abs(o.y - {F}) < 4).map(o => [o.frame.name, o.x, o.flipX])")
+    ok &= check(sorted(put) == sorted([["cs-chair-w20", 8026.5, False], ["cs-chair-w20", 8123.5, True], ["cs-roulette-w20", 8076, False], ["cs-chair-w20", 8237.5, False], ["cs-chair-w20", 8312.5, True], ["cs-blackjack-w20", 8275.5, False]]),
+                "the two tables, a chair at each end facing them, none of the old ones", put)
+    want, seen, t0 = ["bet", "hold", "lose", "sad", "slow", "spin", "stop", "turn", "up"], set(), now()
+    while now() - t0 < 13:
+        seen.add(b.eval(f"{S}.world.people.byId.amb_croupier.sprite.anims.currentAnim.key.split('-').pop()"))
+        wait(0.1)
+    ok &= check(sorted(seen) == want, "the roulette's round goes through: the bet, the spin, the loss, the sigh", sorted(seen))
+    k = js(b, f"{S}.highlight.figureLevel({S}.world.people.byId.amb_croupier).k")
+    ok &= check(abs(k - 0.2) < 0.001, "the two washed 20%, as the room", k)
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    b.shot("region3-casino")
     return ok
 
 

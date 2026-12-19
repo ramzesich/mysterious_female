@@ -132,7 +132,8 @@ SHAFT = dict(deck=9, drop_deck=8, m_out=66.1667, mouth=(4, 13), slope=(-6, -62),
 # A lamp hung lower over its door than the rest, px: Cagney's, clear of the sign over it (the user, 2026-12-18).
 LAMPS_LOWER = {"cp_technical": 2}
 CHECKPOINTS = {
-    "cp_gangway": (4, 72, "inside", False, None),
+    # (3 px aft of 72 m, clear of the banner beside it: the user, 2026-12-19.)
+    "cp_gangway": (4, 72 + 3 / 48, "inside", False, None),
     # (Centred in the panelling between its pillar and the promenade door, which it stays beside: the promenade's
     # scares come back here.)
     "cp_library": (6, 160.9, "inside", False, "door-walnut"),
@@ -603,15 +604,21 @@ PEOPLE = {
                            cycle=[("hold", 1), ("up", 1), ("rest", 1), ("lift", 1), ("gaze", 1), ("sigh", 1), ("rest", 1), ("down", 1)]),
     "amb_cucina_him": dict(at=(5, 164.1 + 20 / 48), who="cucina_man", face=1, layer="back", idle="hold", hear="own",
                            cycle=[("hold", 1), ("drum", 3), ("hold", 1), ("lean", 1), ("look", 1), ("back", 1)]),
-    # (The waiter's two diners, tables 2 and 4 of the Seven Seas' forward part, sat as the two above: the user, 2026-11-28.)
-    "amb_7s_green": dict(at=(5, 175.4 - 16 / 48), who="seas_green", face=1, layer="back",
+    # (The waiter's two diners, tables 2 and 4 of the Seven Seas' forward part, 2026-11-28; made again, each with a loop of their own, the user, 2026-12-19, 5ZM: the extravagant
+    # lady in the turban sips her wine; the man in burgundy nods off, wakes with a start, sits up. Their pictures' middle is their table's; the armchair's near arm and the table
+    # over them. Nothing reaches them, as La Cucina's two.)
+    "amb_7s_green": dict(at=(5, 175.4), who="seas_turban", face=1, layer="back", idle="hold", hear="own", cycle=[("hold", 1), ("sip", 1)],
                          cover=[("velvet-chair-arm", 175.4 - 19 / 48, 0), ("seas-table-flowers-w20", 175.4, 0)]),
-    "amb_7s_burgundy": dict(at=(5, 184.2 + 17 / 48), who="seas_burgundy", face=-1, layer="back",
+    "amb_7s_burgundy": dict(at=(5, 184.2), who="seas_burgundy2", face=1, layer="back", idle="hold", hear="own",
+                            cycle=[("hold", 1), ("drowse", 1), ("sleep", 2), ("start", 1), ("settle", 1)],
                             cover=[("velvet-chair-arm", 184.2 + 19 / 48, 0, True), ("seas-table-flowers-w20", 184.2, 0)]),
-    "amb_7s_her": dict(at=(5, 213.0 - 16 / 48), who="seas_navy", face=1, layer="back",
+    # (The aft part's two, made again, each with a loop of their own, the user, 2026-12-19, 5ZO, and swapped, "Please swap these two": the man in white at the first table reads his watch,
+    # straightens his bow tie, looks up hopefully; the extravagant lady in the plumed hat sips her wine, facing him. Both turned, their pictures' middle their table's, the table over them.)
+    "amb_7s_him": dict(at=(5, 213.0), who="seas_white2", face=-1, layer="back", idle="hold", hear="own",
+                       cycle=[("hold", 1), ("lift", 1), ("read", 1), ("lower", 1), ("hold", 1), ("reach", 1), ("tie", 2), ("rest", 1), ("up", 1), ("hope", 1), ("back", 1)],
                        cover=[("seas-table-dinner-lt", 213.0, 0)]),
-    "amb_7s_him": dict(at=(5, 221.8 + 17 / 48), who="seas_white", face=-1, layer="back",
-                      cover=[("seas-table-dinner-lt", 221.8, 0)]),
+    "amb_7s_her": dict(at=(5, 221.8), who="seas_hat", face=-1, layer="back", idle="hold", hear="own", cycle=[("hold", 1), ("sip", 1)],
+                       cover=[("seas-table-dinner-lt", 221.8, 0)]),
     # Region 2, deck 6: the cabins, the Internet Cafe, the atrium walk, Bliss, the shops, the Windjammer.
     # (Twice her bed-making, then she stretches her back, in a loop: `cycle`, the user, 2026-11-20.)
     "amb_maid": dict(at=("maid6", 150), who="maid", face=1, idle="make", cycle=[("make", 2), ("stretch", 1)]),
@@ -640,12 +647,18 @@ PEOPLE = {
     # take-windjammer): the man in burgundy and the guest in coral in the club chairs at the round table, "obscured by
     # the armchairs, but they should obscure the table" (the chairs drawn again over them; the aft one is the mirrored
     # chair); on the sofa, facing him, the man with the beer and the lady with the wine in front of him.
-    "amb_wj_burgundy": dict(at=(6, 139.2708), who="wj_burgundy", face=1, layer="back", dy=-1,
+    # (Each with a loop of their own, the user, 2026-12-19, 6G: he pats his knee and nods; she sways, sips her cocktail; he taps his foot, a swig of beer; she sways with her eyes closed, sips her wine.
+    # The same four pictures, in their own colours. Nothing reaches them, neither her cry nor a tangerine.)
+    "amb_wj_burgundy": dict(at=(6, 139.2708), who="wj_burgundy2", face=1, layer="back", idle="hold", hear="own",
+                            cycle=[("pat", 4), ("hold", 1), ("pat", 2), ("hold", 2)],
                             cover=[("club-chair-side-bg", 139.125, 0)]),
-    "amb_wj_guest": dict(at=(6, 139.9583), who="wj_guest", face=-1, layer="back",
+    "amb_wj_guest": dict(at=(6, 139.9583), who="wj_guest2", face=-1, layer="back", idle="hold", hear="own",
+                         cycle=[("sway", 3), ("hold", 1), ("sip", 1), ("hold", 1)],
                          cover=[("club-chair-side-bg", 140.0833, 0, True)]),
-    "amb_wj_beer": dict(at=(6, 145.7708), who="wj_beer", face=-1, layer="back", dy=-1),
-    "amb_wj_wine": dict(at=(6, 146.25), who="wj_wine", face=-1, layer="back"),
+    "amb_wj_beer": dict(at=(6, 145.7708), who="wj_beer2", face=-1, layer="back", idle="hold", hear="own",
+                        cycle=[("tap", 6), ("hold", 1), ("swig", 1), ("hold", 1)]),
+    "amb_wj_wine": dict(at=(6, 146.25), who="wj_wine2", face=-1, layer="back", idle="hold", hear="own",
+                        cycle=[("sway", 2), ("hold", 1), ("sip", 1), ("hold", 1)]),
 
     # The Library: she stands behind her desk; her bubble while any book is in her pocket.
     "npc_librarian": dict(hear="own", at=(6, 192.3), who="librarian", face=-1, idle="idle", layer="behind",
@@ -739,9 +752,10 @@ PEOPLE = {
     "amb_barman_mag": dict(at=(7, 113.6), who="barman", face=1, idle="idle", layer="back",
                            cover=[("bar-counter-bg", 113.6, 0), ("chrome-stool-bg", 113.6, 0)]),
     # (Magnum's pianist is one picture with his piano since 2026-12-05: `PIANIST` below, tools/build_pianist.py.)
-    "amb_croupier": dict(at=(7, 158.0), who="croupier", pose="front", layer="behind"),
-    # (The casino lady plays the chip machine since 2026-12-06 (src/world/chips.js); a new lady in her seat, the user's B.)
-    "amb_player_lady": dict(at=(7, 157.29), who="roulettelady", face=1, layer="back"),
+    # (The croupier and the old lady at the roulette, made again at its new table, one picture on one clock so that they are always in step: the bet laid, the wheel spun, she leans in, loses, slumps; the user,
+    # 2026-12-19, plan 7n's place 5; assets/source/people/roulette-raw/clips.py, whose middle column stands here. The wheel's handle is theirs. Nothing reaches them.)
+    "amb_croupier": dict(at=(7, (8055 - 480) / 48), who="roulette_pair", face=1, layer="back", idle="hold", hear="own",
+                         cycle=[("hold", 1), ("bet", 1), ("spin", 1), ("turn", 3), ("slow", 1), ("stop", 1), ("lose", 1), ("sad", 1), ("up", 1)]),
     "amb_player_cowboy": dict(at=(7, 162.4), who="cowboy", pose="back", layer="back"),
     "amb_shopper": dict(hear="♥", at=(7, 173.8), who="shopper", face=-1, idle="idle", layer="back"),
     "amb_teen": dict(at=(7, 187.0), who="teen", pose="back", layer="back"),
@@ -1544,13 +1558,13 @@ SPARKERS = {"haz_board_4": dict(deck=4, board=186.5 + 119 / 48, top=78, at=189.2
 # wall and his cable, each picture's top left in world px as the user placed them (docs/editor/take-windjammer; the cable
 # drawn by rule, docs/part-11-round-3/deck6_cable_rule.py, its floor run 3 px over its first drawing); every `period` s his
 # lean back into the solo (`tell`), then the blast sweeping the floor forward of him (`zone`, m) for `burst` s: in it,
-# blown back (31, her `blast`); his cable's floor run (`trip`, px), run onto: tripped (30). The amp at the background's
+# blown back (31, her `blast`). (His cable tripped her, 30, until 2026-12-19: "It's unclear why I fall there", the user; it only lies there now.) The amp at the background's
 # depth (the user: "the amp layering fix: reverse it"), the cable in front of the floor.
 # (2026-12-02, the user: "Reduce a bit the delay between solos, and make the sound wave a bit earlier with his bend": the
 # blast 0.4 s into his lean, he is bent back from 0.33 s; `tail`: his solo held on after the blast while his clip comes
 # upright; a solo every 5 s.)
 BLASTS = {"haz_blast_6": dict(deck=6, line="haz_guitar_6_1", at=144.1458, amp=(7425, 1256), cable=(7401, 1252), zone=(142.0, 144.1),
-                              trip=(7406, 7423), tell=0.4, burst=1.2, tail=0.6, period=5.0, offset=0.0)}
+                              tell=0.4, burst=1.2, tail=0.6, period=5.0, offset=0.0)}
 # The faces the theatre usher's torch lights (`haz_usher_6`'s `light`): world px, the middle of each sitter's skin between
 # 40 and 60 px over the floor in the game's own picture of the rows (docs/part-11-round-3/deck6_usher_faces.py); the
 # sitter at 218.96 m is the seat's dealt one (tools/build_ship_map.py `USHER_SEATS`, never empty): measured again if the

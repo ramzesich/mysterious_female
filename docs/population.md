@@ -337,7 +337,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 
 **Hits added since the table, by their name in `src/world/mishaps.js` (written up 2026-12-17):** `railgull` (a balcony rail's gull) 20; `funnelgull` 21; `crossgull` (across her glide) 22; `lampsparks` (the Stardust balcony's lamp, row 93) 29, the shock;
-`cable` (the blues guitarist's cable) 30; `cork` (Magnum's champagne) 33; `blender` (Los Lobos' blender) 50; `floristBack` (into the florist's back) 39b; `bulgeRun` (the bulge under the atrium walk's carpet, run onto) 40b; `vrgirlBack` (the VR girl's back) 41b; `waltz` (the waltzing couple) 45;
+`cork` (Magnum's champagne) 33; `blender` (Los Lobos' blender) 50; `floristBack` (into the florist's back) 39b; `bulgeRun` (the bulge under the atrium walk's carpet, run onto) 40b; `vrgirlBack` (the VR girl's back) 41b; `waltz` (the waltzing couple) 45;
 `planeHead` (a cadets' paper plane on her head) 44, `plane` (into a cadet) 10f; `techroll` (the Internet Café's technician rolling on his chair) 9a head on, 9d into his back, 9e from behind.
 
 ### 2.10 The ids the decks' tables do not name (written up 2026-12-17)
@@ -362,7 +362,7 @@ Each is in `tools/population.py` by this id; its story is in the part-11 log or 
 | `haz_dust_6` | 6, 164.2 | The Library's cleaner and her dust (32) |
 | `haz_basket_6`, `haz_rack_6` | 6, 127.9; 130.6 | The gift shop's towel basket and its dress rack |
 | `haz_studio_6`, `haz_modelguest_6` | 6, 131.7; 148.3 | The studio's photographer and the guest posing |
-| `haz_guitar_6`, `haz_blast_6` | 6, 144.1 | The Windjammer's blues guitarist: his cable (30), his solo's blast (31) |
+| `haz_guitar_6`, `haz_blast_6` | 6, 144.1 | The Windjammer's blues guitarist: his solo's blast (31); his cable no longer trips her (30 taken out, the user, 2026-12-19) |
 | `haz_couple_6`, `haz_walkers_6` | 6, 84.3; 194.5-203.5 | The couple at the atrium's rail; the strolling pair |
 | `haz_viking_6` | 6, 95.6-100.9 | The guest dressed as a Viking, marching |
 | `haz_sleeper_6` | 6, 55.4-62.65 | The sleepwalker in his duvet (`src/world/sleeper.js`) |
@@ -423,11 +423,12 @@ stairs and no lift come down to it.
 | 93.2 | | The way out's sign, toward the ladder | Dressing | Atlas |
 | 95.6 | `trunk-crew` | The service ladder's door, up to deck 4 (it comes out among deck 4's cabins, between the forward and the midship stairs) | An escape trunk, decks 3 and 4, no card | Built |
 
-**The gangway lobby 60-74 (the start until 2026-11-14).**
+**The gangway lobby 60-74 (the start until 2026-11-14).** Made again 2026-12-19 after the user's photo (4A, `tools/build_gangway.py`): cream panels and a low ceiling, the steel side
+door shut at sea with the live sky in its portholes, the officer's desk with its card reader, the bag scanner and its trays, the orange banner, the plant by the stairs. All scenery.
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 72 | `cp_gangway` | The crew door | Checkpoint | Built |
+| 72.06 | `cp_gangway` | The crew door (3 px aft of 72 m, clear of the banner) | Checkpoint | Built |
 | 66 | `npc_officer` | The gangway security officer at his post by the shell door | `static`; bubble (a tray) within 4 m; E with the lunch tray: she steps to arm's length, his palm comes up under the tray and has it, he lifts the lid (gone behind him), eats the sandwich, the tray gone, his arm down (4 s: `OFFICER_LUNCH`, his `take` and `lunch` clips; the user's F9, 2026-11-29), hands `item_card_deck` (`scn_card_deck`) | Idle, take, lunch, hand over |
 | 67 | spawn | Her start | As built | |
 | 62-72 | `haz_porter` | The porter pushing a loaded luggage cart | `loop(62, 72, 1.0)`; a bump: "Bumped"; hop it (the cart is 1 m high) | The porter, the cart |
@@ -505,7 +506,7 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 |---|---|---|---|---|
 | 169 | `rdr_pantry_5b` | The pantry's other door | Green | |
 | 170-192 | `haz_waiter` | The waiter with a tray, the only one in the game | `loop(170, 192, 1.5)`; forward he serves table 2's diner, aft table 4's, the next visit clears it (2026-11-28); bumped into: 10f, he steadies his tray; with her tray a spill | Walk with tray, his serve clip |
-| 175.4, 184.2 | `amb_7s_green`, `amb_7s_burgundy` | The waiter's two diners (2026-11-28) | Seated, the table drawn again over them | |
+| 175.4, 184.2 | `amb_7s_green`, `amb_7s_burgundy` | The waiter's two diners (2026-11-28; made again 2026-12-19, 5ZM) | The lady in the turban sips her wine every 7 s; the man in burgundy nods off, wakes with a start, sits up, every 10 s. The armchair's near arm and the table drawn again over them | |
 | 180 | | The ice swan | A background piece (its E, her shiver, taken out: the user, 2026-12-05) | |
 | 190 | `tan_5_dessert` | The dessert cart | | |
 
@@ -514,7 +515,7 @@ a shortcut past the waiter; built as a short room. Drawn by hand.
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
 | 205.3 | `haz_host_5` (was `amb_host`) | The host at the welcome counter, **in her way** (the user, 2026-11-29: "Yes, the host is an obstacle too") | A standing line of one: a hop, 10f, his back to a load | A character |
-| 210-240 | `amb_diners_7s` | Three tables of diners | `static` | Characters |
+| 213.0, 221.8 | `amb_7s_him`, `amb_7s_her` | Two diners two tables apart, facing each other (made again 2026-12-19, 5ZO, swapped) | The man in white reads his watch, straightens his bow tie, looks up hopefully, every 12 s; the lady in the plumed hat sips her wine every 7 s. The table drawn again over them | Built |
 | 247.2 | `prop_bowl_7s`, `tan_5_bowl_1` to `_3` | The fruit bowl on the pass's counter's forward end, knocked off it by Bumbot | Its clip of the fall; three tangerines roll to 244.1, 244.7 and 245.3 during `bb_1` | |
 | 249.4 | `src_lunch` | The pass's counter by the galley's door (246.8 to 249.6 m): the officer's lunch under its cloche, there from the start | `source(lunch)` hers after `bb_1`; off the counter while she carries it, a fresh one if she is left without it, none after `lunch` | A tray |
 | 250 | `bb_1` | Bumbot eating the lunch on the counter | `scene` §9.1 | His `eating` |
@@ -552,7 +553,7 @@ chairs and their table, two columns, two paintings, the BLISS sign, the stage wi
 poses for 1 s, the screen whites softly and one of her nine photos shows in its gold frame (no scare). The flash comes from the
 two softboxes' faces (`lamps` in `tools/population.py`: they warm as the tell, burst, light the place; 2026-12-02).
 
-**The Windjammer 136-150.** `amb_barman_wj`; `amb_model_ship` a guest with the model ship; `tan_6_windjammer` at 142.
+**The Windjammer 136-150.** `amb_barman_wj`; the guitarist's four listeners, each on a loop of their own (2026-12-19: `amb_wj_burgundy` pats his knee, `amb_wj_guest` sways and sips, `amb_wj_beer` taps his foot, a swig, `amb_wj_wine` sways with her eyes closed, sips); `amb_model_ship` a guest with the model ship; `tan_6_windjammer` at 142.
 
 **The Photo Gallery 150-160.** Decor; `sec_cat_photo` (the secrets' refinement 21, 2026-12-06): the upper photo of
 its last column, 158.8 m, is Bumbot sitting on a deck. Standing under it a second, or ↑ there: she looks at it, her back
@@ -653,7 +654,7 @@ she sits dizzy (28); a well-timed hop clears it (`GalleryPainting`, `tools/build
 | 166 | `haz_chips` | The chip machine (the two either side of the jackpot's pair taken out, the user, 2026-12-06): the casino lady (who played roulette) on the pair's stool, her back to us, pulls its right lever (`src/world/chips.js`, `SLOT`) | her pull, the reels stop one by one; half her pulls win, at random: three green sevens, the lights, 60 chips poured out of the tray (behind her) over the 1.8 m in front of the pair, each a bounce and a roll; 4 s on the floor, then gone; her next pull 1.5 s after the reels' stop (a loss) or the chips' going (a win). Running on them, a slip ("Slipped"); a tangerine is nothing to her | Drawn by the jackpot's pieces; her clip `assets/source/people/slotlady-raw/` |
 | 153 | `sec_jackpot` | The jackpot machine (the pair under the MONEY JACKPOT sign, its right one) | E once: she pulls its lever from its side, its reels stop on three tangerines, lights and bells, `tan_7_jackpot` out of its tray (refinement 16, 2026-12-06; src/world/jackpot.js) | Its pulse (its glint taken off, 2026-12-06) |
 | 162.4 | `haz_cards_7` | The angry poker player (row 50, 2026-12-07): the cowboy (`amb_player_cowboy`) at the card table, his back to us | as she comes within 200 px: 0.8 s of shaking and steam, he slams the table and 13 cards fly up and come down within about 2.5 m either side; then he turns and throws up to three at her, low (hop it) or high (stay down), to 157.0 m forward and 165.6 m aft; sighs, 3.5 s before the next. Each card in the air hits her, lying on the floor none | `CardSharp`, `CARDSHARPS` |
-| 166-171 | `amb_tables` | The croupier and two players at roulette and blackjack (at roulette since 2026-12-06 a new lady, `roulettelady`: the casino lady plays the chip machine) | `static` | Characters |
+| 158, 162.4 | `amb_croupier`, `amb_player_cowboy` | The croupier and the old lady at the roulette, one picture (made again 2026-12-19 with the tables, the chairs and the room, 7T, 7W); the angry card player at the second table (`haz_cards_7`) | Their round of 12 s: the bet, the spin, she leans in, loses, slumps | Characters |
 
 **Tradewinds 172-186** (its wall made again 2026-12-18 after the ship's own shops, 7F: `tools/build_tradewinds.py`; its things and the shopper 12%). On its floor, each under the cabinet it belongs to (7J): the testers' table, folded T-shirts, a mannequin, crates of bottles, the checkout, sunglasses, the gift basket, straw hats, a jewellery case, two suitcases. `tan_7_tradewinds` at 182.7 in a gift basket; `amb_shopper` at 173.8, facing the testers' table forward of her (172.9) under the PERFUME cabinet, **`haz_perfume_7`, the perfume tester** (row 23, 2026-12-06): about every 3.7 s the bottle at arm's length, the spray back at her and a cloud over her 28 px each way; caught in it, the dust's coughing fit (32); while the carton rolls by she holds it and faces us tapping her foot, stopped in front of her it blocks her; **`haz_carton_7`**, the duty-free carton on its wheeled cart at 180.5 (row 31, 2026-12-06): every hop onto it rolls it 2.5 m the way of the hop, she held standing on it until it almost stops; the glass doors at 172 and 186 its only limits, where from its top E opens the door (laid out again for it: the counter 173.0, the perfume 174.6, the liquor 175.9, the shelves 177.3, the till 179.0, the sunglasses 181.6, the basket 182.7, the handbags 183.8, the chocolates 185.0).
 
