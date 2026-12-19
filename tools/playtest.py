@@ -3645,6 +3645,38 @@ def scenario_region2__cafe(b):
     return ok
 
 
+def scenario_region2__windjammer(b):
+    """The Windjammer's four listeners (deck 6, 139 to 146 m; the user, 2026-12-19, plan 7n's place 4), each with a loop of their own, on their seats' floor, washed as the bar."""
+    S = "window.__ship"
+    b.open("?reset&play&at=guitar6", start=None)
+    want = {"amb_wj_burgundy": {"hold", "pat"}, "amb_wj_guest": {"hold", "sway", "sip"}, "amb_wj_beer": {"hold", "tap", "swig"}, "amb_wj_wine": {"hold", "sway", "sip"}}
+    seen, t0 = {w: set() for w in want}, now()
+    while now() - t0 < 13:
+        for who in seen:
+            seen[who].add(b.eval(f"{S}.world.people.byId.{who}.sprite.anims.currentAnim.key.split('-').pop()"))
+        wait(0.1)
+    ok = check(seen == want, "each of the four goes through their loop", {k: sorted(v) for k, v in seen.items()})
+    at = js(b, f"{json.dumps(list(want))}.map(k => {S}.world.people.byId[k]).map(p => [p.sprite.x, p.sprite.y, p.sprite.flipX])")
+    ok &= check(at == [[7165, 1280, False], [7198, 1280, True], [7477, 1280, True], [7500, 1280, True]], "on their seats, facing the music or each other", at)
+    over = js(b, f"['amb_wj_burgundy', 'amb_wj_guest'].map(k => {S}.world.people.byId[k]).every(p => p.coverPics.length === 1 && p.coverPics[0].depth > p.sprite.depth)")
+    ok &= check(over, "the two club chairs over the two who sit in them", over)
+    washed = js(b, f"{json.dumps(list(want))}.map(k => {S}.highlight.figureLevel({S}.world.people.byId[k]).k)")
+    ok &= check(all(abs(k - 0.2) < 0.001 for k in washed), "all four washed 20%, as the bar", washed)
+    # (The guitarist's cable no longer trips her, the user, 2026-12-19: past him once his solo is over, no hop.)
+    solo = lambda: b.eval(f"{S}.world.people.byId.haz_guitar_6_1.idleOverride") == "solo"
+    hold_until(b, "right", lambda s: s["x"] >= exact_x(140.9), 5)
+    t0 = now()
+    while not solo() and now() - t0 < 8:
+        wait(0.05)
+    while solo() and now() - t0 < 14:
+        wait(0.05)
+    s = hold_until(b, "right", lambda s: s["x"] >= exact_x(146) or s["mode"] != "play", 5)
+    ok &= check(s["x"] >= exact_x(146) and s["mode"] == "play", "she runs over the guitarist's cable", s)
+    ok &= check(not b.errors, "no errors", b.errors[:3])
+    b.shot("region2-windjammer")
+    return ok
+
+
 def scenario_region2__aftladder(b):
     """The promenade's aft end (part 11's P1, plan-the-rest §7f): the ladder up to the walkway past the drill, folded up
     out of her reach (↑ under it: a shrug, no climb) until she comes down it from the walkway (its lower part slides to

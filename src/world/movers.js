@@ -3138,13 +3138,13 @@ export class LampSparker {
 // `haz_guitar_6`: he bounces her, his riff his idle); this is his amp at the wall, his cable (drawn by rule as the user
 // described it: tools' deck6_cable_rule.py) and his clock: every `period` s he leans back into a solo (`tell`, his clip
 // `solo`), then the blast sweeps the floor forward of him from `z1` to `z0` (`burst`), drawn as waves rolling along the
-// floor; in it, on her feet or low, she is blown back (31, her gag `blast`). His cable's floor run (`trip`, px) trips her
-// when she runs onto it (30, her built trip). A load is spilt. Drawn only while she is on its deck, inside.
+// floor; in it, on her feet or low, she is blown back (31, her gag `blast`). A load is spilt. Drawn only while she is on its
+// deck, inside. (His cable only lies there: its trip, 30, was taken out, the user, 2026-12-19, "It's unclear why I fall there".)
 // (He, his amp and his cable washed 10% toward the wash's own cream, src/highlight.js's WALL: the user, 2026-12-01, "he,
 // the cable, and the amp", then "in the middle of before and now"; toward the dark wall they hardly changed.)
 const WASH_WALL = 0xe9dfcc, WASH = 0.1;
-// Her trip over his cable (30): her own trip and lie, carried forward as she goes down so that her feet stay where they
-// met the cable (the user: "the feet should stay at that spot ... she should fall forward. That's how people trip"); in her
+// Her trip over a thing on the floor: her own trip and lie, carried forward as she goes down so that her feet stay where they
+// met it (the user: "the feet should stay at that spot ... she should fall forward. That's how people trip"); in her
 // sheet's frames her feet are 25 px behind her middle once she lies.
 export const TRIP_FEET = { 'her-tripfall': [0, 8, 16, 25, 25, 25, 25, 25], 'her-dazed-lie': [25, 25, 25, 25, 25, 25] };
 export class Blaster {
@@ -3152,7 +3152,7 @@ export class Blaster {
         const s = world.scene, D = s.DEPTH;
         this.world = world;
         this.scene = s;
-        this.def = def;             // { x: him, y, line, amp: [x, y], cable: [x, y], z0, z1, trip: [x0, x1], period, tell, burst, offset }
+        this.def = def;             // { x: him, y, line, amp: [x, y], cable: [x, y], z0, z1, period, tell, burst, offset }
         // (The amp at the background's depth, behind the floor's edge; the cable in front of the floor: the user's layering.)
         this.amp = s.add.image(def.amp[0], def.amp[1], 'things', 'guitar-amp').setOrigin(0, 0).setDepth(D.decor + 0.1);
         this.cable = s.add.image(def.cable[0], def.cable[1], 'things', 'guitar-cable').setOrigin(0, 0).setDepth(D.props + 0.01);
@@ -3212,19 +3212,11 @@ export class Blaster {
         if (!near) return;
         if (ph === 'burst') this.waves(t / d.burst);
         if (s.mode !== 'play' || time < (this.hitAt ?? 0)) return;
-        const onFloor = Math.abs(p.y - d.y) <= 2 && (p.body.blocked.down || p.body.touching.down);
         // In the blast, on her feet or low: blown back (over 40 px up, its waves pass under her).
         if (ph === 'burst' && p.x >= d.z0 && p.x <= d.z1 && d.y - p.y < 40) {
             this.hitAt = time + 1500;
             if (this.world.carry) return this.world.carryBox.spill(p.x, false, 'blast');
             return s.scareContact(d.x, 'blast', { ride: this.ride() });
-        }
-        // His cable's floor run, run onto: tripped.
-        if (onFloor && p.x >= d.trip[0] && p.x <= d.trip[1] && Math.abs(p.body.velocity.x) > 30) {
-            this.hitAt = time + 1500;
-            if (this.world.carry) return this.world.carryBox.spill(p.x, false, 'cable');
-            const dir = Math.sign(p.body.velocity.x);
-            return s.scareContact(p.x - dir * 10, 'cable', { vx: 0, dir, ride: this.tripRide(dir) });
         }
     }
 
@@ -3240,35 +3232,6 @@ export class Blaster {
                 g.fillStyle(y % 3 ? 0xfff0d8 : 0xffffff, a).fillRect(Math.round(x0 - bow), d.y - y, 1, 1);
             }
         }
-    }
-
-    // Her trip over his cable (`thingGag`): her own trip, then lying dazed, facing the way she ran, her picture carried
-    // forward frame by frame (`TRIP_FEET`) so that her feet stay on the spot; drawn 1 px under her foot, 2 once she lies,
-    // as her built falls are.
-    tripRide(dir) {
-        const s = this.scene, g = GAGS.cableTrip;
-        let pic = null;
-        return {
-            play: (done) => {
-                const p = s.player, x0 = p.x, y0 = p.y;
-                pic = s.add.sprite(x0, y0 + 1, 'her').setOrigin(0.5, 1).setFlipX(dir < 0).setDepth(p.depth);
-                s.worldLayer.add(pic);
-                pic.on('animationupdate', (a, f) => {
-                    const k = TRIP_FEET[a.key]?.[f.index - 1] ?? 25;
-                    pic.x = x0 + dir * k;
-                    pic.y = y0 + (k >= 25 ? 2 : 1);
-                });
-                pic.play('her-tripfall');
-                pic.once('animationcomplete-her-tripfall', () => {
-                    pic.play('her-dazed-lie');
-                    s.time.delayedCall(g.dazedMs, done);
-                });
-            },
-            show: () => {
-                pic?.destroy();
-                pic = null;
-            },
-        };
     }
 
     // Her gag (`thingGag`): her own clip where she stands, pushed back from him over its first frames, then her plain

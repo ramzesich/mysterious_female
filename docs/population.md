@@ -335,7 +335,7 @@ passengers let it by. The flash is no hit: her pose (`flashes[2]`, the atrium's 
 | Magnum's cocktail waiter (`haz_cocktails_7`, row 32) | 7 | 35 | the bounce, no word; head on his tray lands on her head, from behind on the floor; the glasses smash; he scratches his head | `thump`, `whoosh`, `crash`, `headBonk`, `trayClang` | `region3.cocktails` |
 
 **Hits added since the table, by their name in `src/world/mishaps.js` (written up 2026-12-17):** `railgull` (a balcony rail's gull) 20; `funnelgull` 21; `crossgull` (across her glide) 22; `lampsparks` (the Stardust balcony's lamp, row 93) 29, the shock;
-`cable` (the blues guitarist's cable) 30; `cork` (Magnum's champagne) 33; `blender` (Los Lobos' blender) 50; `floristBack` (into the florist's back) 39b; `bulgeRun` (the bulge under the atrium walk's carpet, run onto) 40b; `vrgirlBack` (the VR girl's back) 41b; `waltz` (the waltzing couple) 45;
+`cork` (Magnum's champagne) 33; `blender` (Los Lobos' blender) 50; `floristBack` (into the florist's back) 39b; `bulgeRun` (the bulge under the atrium walk's carpet, run onto) 40b; `vrgirlBack` (the VR girl's back) 41b; `waltz` (the waltzing couple) 45;
 `planeHead` (a cadets' paper plane on her head) 44, `plane` (into a cadet) 10f; `techroll` (the Internet Café's technician rolling on his chair) 9a head on, 9d into his back, 9e from behind.
 
 ### 2.10 The ids the decks' tables do not name (written up 2026-12-17)
@@ -360,7 +360,7 @@ Each is in `tools/population.py` by this id; its story is in the part-11 log or 
 | `haz_dust_6` | 6, 164.2 | The Library's cleaner and her dust (32) |
 | `haz_basket_6`, `haz_rack_6` | 6, 127.9; 130.6 | The gift shop's towel basket and its dress rack |
 | `haz_studio_6`, `haz_modelguest_6` | 6, 131.7; 148.3 | The studio's photographer and the guest posing |
-| `haz_guitar_6`, `haz_blast_6` | 6, 144.1 | The Windjammer's blues guitarist: his cable (30), his solo's blast (31) |
+| `haz_guitar_6`, `haz_blast_6` | 6, 144.1 | The Windjammer's blues guitarist: his solo's blast (31); his cable no longer trips her (30 taken out, the user, 2026-12-19) |
 | `haz_couple_6`, `haz_walkers_6` | 6, 84.3; 194.5-203.5 | The couple at the atrium's rail; the strolling pair |
 | `haz_viking_6` | 6, 95.6-100.9 | The guest dressed as a Viking, marching |
 | `haz_sleeper_6` | 6, 55.4-62.65 | The sleepwalker in his duvet (`src/world/sleeper.js`) |
@@ -551,7 +551,7 @@ chairs and their table, two columns, two paintings, the BLISS sign, the stage wi
 poses for 1 s, the screen whites softly and one of her nine photos shows in its gold frame (no scare). The flash comes from the
 two softboxes' faces (`lamps` in `tools/population.py`: they warm as the tell, burst, light the place; 2026-12-02).
 
-**The Windjammer 136-150.** `amb_barman_wj`; `amb_model_ship` a guest with the model ship; `tan_6_windjammer` at 142.
+**The Windjammer 136-150.** `amb_barman_wj`; the guitarist's four listeners, each on a loop of their own (2026-12-19: `amb_wj_burgundy` pats his knee, `amb_wj_guest` sways and sips, `amb_wj_beer` taps his foot, a swig, `amb_wj_wine` sways with her eyes closed, sips); `amb_model_ship` a guest with the model ship; `tan_6_windjammer` at 142.
 
 **The Photo Gallery 150-160.** Decor; `sec_cat_photo` (the secrets' refinement 21, 2026-12-06): the upper photo of
 its last column, 158.8 m, is Bumbot sitting on a deck. Standing under it a second, or ↑ there: she looks at it, her back

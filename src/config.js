@@ -927,7 +927,6 @@ export const MISHAPS = {
     sparks: {},             // deck 4's electrician's power board, its discharge (46)
     lampsparks: {},         // the Stardust balcony's stage tech's lamp, its discharge (row 93)
     blast: {},              // deck 6's blues guitarist's solo, its blast (the user's, 2026-12-01)
-    cable: {},              // his cable's floor run
     runner: {},             // deck 4's housekeeper in a hurry (47)
     techroll: {},           // deck 6's cafe technician rolling in his chair (83)
     railgull: {},           // the gulls on the balcony rails
@@ -1059,9 +1058,8 @@ export const MISHAP_SCENES = {
     // Deck 4's electrician's board (46; the user, 2026-11-30: "we're struck with electricity (new gag)"): her shock, stiff
     // and trembling, flickering electric blue, down to sit with her hair frizzed and smoking (`Sparker.ride`).
     '29': { word: 'zapped', react: 'yelp', down: 'sit', gag: 'shock' },
-    // Deck 6's blues guitarist (the user, 2026-12-01: "She's blown back by his solo, and also she can trip over his
-    // cable"): his cable run onto, her built trip and fall (as 10e); his solo's blast, her own clip `blast`.
-    '30': { word: 'tripped', react: 'stumble', down: 'belly', downMs: 1200, gag: 'cableTrip' },
+    // Deck 6's blues guitarist (the user, 2026-12-01: "She's blown back by his solo"): his solo's blast, her own clip `blast`.
+    // (30, her trip over his cable, was taken out: the user, 2026-12-19.)
     '31': { word: 'blasted', react: 'reel', down: 'sit', gag: 'blast' },
     // Deck 6's Library, the cleaner's dust (60; the user, 2026-12-02: "Maybe she shouldn't sit after coughing. More sense
     // would make her just violently coughing and then respawning"): a fit of coughing standing in it, her own clip `cough`,
@@ -1312,8 +1310,6 @@ export const GAGS = {
     // same ground level as in the rest of the cases"): her seat row (the lowest 10 px wide) 1 px under the floor line,
     // as the shock's: the clip's seated frames (from 11) have it on their cell's row 109 of 112, as the shock's, so 3 px;
     // her plain dazed sit on row 81 of 84, so 3 px, as the pillow's `sink`.
-    // Her trip over his cable (30): her feet kept on the spot as she falls forward (src/world/movers.js `TRIP_FEET`).
-    cableTrip: { holdMs: 0, dazedMs: 1600 },
     blast: { holdMs: 200, dazedMs: 1600, back: 40, sits: { 'gag-blast': [11, 3], 'her-dazed-sit-plain': [0, 3] } },
     // Her coughing fit in the dust (32): standing, 1 px under her foot as her own picture (`PLAYER.sink`), then her
     // checkpoint, her last frame held through the screen's fade as every gag's is; no word over her (`wordless`: the user,

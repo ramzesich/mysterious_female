@@ -10582,3 +10582,12 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Her plume whole again:** the cleaned frames of 2026-12-18 had cut it off at the picture's side; taken from the raw ones.
 - **Tests:** `boot`, `region1` with its cases (`region1.sevenseas` watches both loops through, and that they face each other): pass; the rest not run. `check_overlaps` its two old lines.
 - **NEXT:** place 4, the Windjammer's four listeners (deck 6, 139 to 146 m). Next free name on deck 5: **5ZP**.
+
+## 2026-12-19: the Windjammer's four listeners, each with a loop; the guitarist's cable trips nobody (the Refinement session; plan 7n, place 4)
+
+- The man in burgundy pats his knee and nods; the lady in coral sways and sips her cocktail; the man with the beer taps his foot and takes a swig; the blonde lady sways with her eyes closed and sips her wine.
+  The stills 6G, the loops and the play approved by the user, one after the other. 15 cents; $14.96 of credits left, which another session uses too.
+- **Not drawn again:** unlike the dining rooms' people they were never shrunk by the build; the game's palette alone dulled them (a blue shirt gone grey). They keep their own colours now.
+- **The trip on the guitarist's cable (30) is taken out** (the user, in play: "It's unclear why I fall there. Let's just remove it"): the cable lies there as a picture only; his solo's blast (31) as it was. The number 30 is not used again.
+- **Tests:** `boot`, `region2.windjammer` (new: the four loops through, their seats, their wash, her run over the cable): pass; the rest not run.
+- **NEXT:** place 5, the roulette's two (deck 7, 157.3 and 158 m). Next free name on deck 6: **6H**.

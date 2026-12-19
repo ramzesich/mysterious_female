@@ -515,7 +515,7 @@ def build_world():
     for bid, bl in BLASTS.items():
         y = B.floor_y(bl["deck"])
         ents.append(dict(kind="blaster", id=bid, x=B.exact_x(bl["at"]), y=y, route="inside", line=bl["line"], amp=list(bl["amp"]),
-                         cable=list(bl["cable"]), z0=B.exact_x(bl["zone"][0]), z1=B.exact_x(bl["zone"][1]), trip=list(bl["trip"]),
+                         cable=list(bl["cable"]), z0=B.exact_x(bl["zone"][0]), z1=B.exact_x(bl["zone"][1]),
                          tell=bl["tell"], burst=bl["burst"], tail=bl.get("tail", 0), period=bl["period"], offset=bl["offset"]))
     # (Deck 6's fill: 60, the Library's cleaner and her dust, `Duster`; 75, the deckhand's hose, `Hose`; 76, the reader's
     # paper, `Reader`; 13, the binoculars on the sill, by E. src/world/movers.js.)

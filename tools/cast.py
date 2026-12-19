@@ -409,10 +409,11 @@ CAST = {
     # riff (`play`, his idle) and his lean back into the solo (`solo`, the tell), PixMiniMax from his stand; his audience,
     # edits of the theatre's chairless sitters (assets/source/people/tries-deck6/README.md has the jobs).
     "guitarist": ("2a246b7d-5762-4f22-afec-51cc9540665c", {"play": 7, "solo": 6}, {}),
-    "wj_guest": ("", {}, {}),
-    "wj_burgundy": ("", {}, {}),
-    "wj_wine": ("", {}, {}),
-    "wj_beer": ("", {}, {}),
+    # (The same four with a loop each, in their own colours, the user, 2026-12-19, 6G, plan 7n; assets/source/people/windjammer-raw/clips.py. Their old folders, `wj_guest` and so on, are kept: the stills.)
+    "wj_guest2": ("", {"hold": 1, "sway": 2.5, "sip": 7}, {"canvas": True, "own_colours": True}),
+    "wj_burgundy2": ("", {"hold": 0.8, "pat": 4.5}, {"canvas": True, "own_colours": True}),
+    "wj_wine2": ("", {"hold": 0.6, "sway": 4, "sip": 7}, {"canvas": True, "own_colours": True}),
+    "wj_beer2": ("", {"hold": 0.8, "tap": 9, "swig": 7}, {"canvas": True, "own_colours": True}),
     "housekeeper": ("", {"run": 14}, {}),
     # Deck 6's fill (part 11's third round, step 5; the preview approved 2026-12-02): by hand from the approved tries
     # (assets/source/people/tries-deck6/cast_deck6.py; their characters and jobs in its README). 59 the library
