@@ -812,7 +812,7 @@ export class ShipScene extends Phaser.Scene {
                     this.buildBulkhead(o, prop(o, 'x0', o.x - 600), prop(o, 'key', ''), prop(o, 'text', ''),
                         prop(o, 'sub', ''), prop(o, 'leaf', 'door-crew'), prop(o, 'colour', '#ae2334'),
                         { width: prop(o, 'width', BULKHEAD.width), swing: prop(o, 'swing', -1), wall: prop(o, 'wall', ''), frame: prop(o, 'frame', ''),
-                          lock: prop(o, 'lock', ''), signUp: prop(o, 'sign_up', 0),
+                          lock: prop(o, 'lock', ''), signUp: prop(o, 'sign_up', 0), over: prop(o, 'over', false),
                           readers: [prop(o, 'readerFwd', -20), prop(o, 'readerAft', 20)] });
                     break;
 
@@ -1336,7 +1336,7 @@ export class ShipScene extends Phaser.Scene {
     // deck 11: `key`), from outside it is out of sight and inside it only it is cut open (the user,
     // 2026-11-06). The sauna's two ends are such walls too, cedar, with glass doors.
 
-    buildBulkhead(o, x0, key, text, sub, leaf, colour, { width = BULKHEAD.width, swing = -1, wall = '', frame = '', lock = '', signUp = 0, readers = [-20, 20] } = {}) {
+    buildBulkhead(o, x0, key, text, sub, leaf, colour, { width = BULKHEAD.width, swing = -1, wall = '', frame = '', lock = '', signUp = 0, readers = [-20, 20], over = false } = {}) {
         const x = o.x, floor = o.y, w = width;
         const ceiling = floor - this.deckPitch + 16;
         const head = floor - DOOR.height - 2;
@@ -1385,7 +1385,7 @@ export class ShipScene extends Phaser.Scene {
             open.fillStyle(0xffffff, 0.6).fillRect(lx + 6, head + 8, 2, 30);
             open.fillStyle(grip, 1).fillRect(swing < 0 ? lx + 3 : lx + 22, floor - 40, 3, 10);
         } else {
-            open = this.add.image(edge, floor, 'shipart', leaf).setOrigin(swing < 0 ? 1 : 0, 1).setDepth(DEPTH.decor + 0.2).setVisible(false);
+            open = this.add.image(edge, floor, 'shipart', leaf).setOrigin(swing < 0 ? 1 : 0, 1).setDepth(over ? DEPTH.props + 0.005 : DEPTH.decor + 0.2).setVisible(false);
         }
         const parts = [g, shut, open];
         // Its sign on the outer side.
@@ -1405,7 +1405,7 @@ export class ShipScene extends Phaser.Scene {
         }
         this.worldLayer.add(parts);
         const deck = key.split(':')[0];
-        const b = { id: o.name, x, w, x0, floor, key, deck, lock, swing, open: false, shut, wall: g, openDoor: open, zone };
+        const b = { id: o.name, x, w, x0, floor, key, deck, lock, swing, open: false, shut, wall: g, openDoor: open, zone, over };
         // (Where its card readers stand, px from the wall, forward and aft: 20 px but where the map says otherwise, on an
         // atrium column's middle.)
         b.readerAt = readers;
@@ -1535,6 +1535,14 @@ export class ShipScene extends Phaser.Scene {
             // (One left ajar stays so: the Library's aft door, after Bumbot.)
             // (Nor one a person is going through: `holdDoor`.)
             if (b.open && !b.ajar && !b.held?.size && !(onDeck && Math.abs(p.x - b.x) < BULKHEAD.shutAway)) this.setBulkheadOpen(b, false);
+            // (A leaf over the checkpoint's door beside it, `over`: of that door only what is past the leaf's edge; its ajar picture is a px or two
+            // taller than the leaf.)
+            if (b.over) {
+                b.leafOver ??= this.checkpoints.find(c => c.door && Math.abs(c.y - b.floor) <= 4 && Math.abs(c.x - b.openDoor.getCenter().x) < 60)?.door;
+                const leaf = b.openDoor.getBounds(), d = b.leafOver?.getBounds();
+                if (d && b.open) b.leafOver.setCrop(Math.max(0, leaf.right - d.x), 0, d.width, d.height);
+                else b.leafOver?.setCrop();
+            }
         }
         this.fadeBulkheads();
     }
@@ -5635,6 +5643,9 @@ export class ShipScene extends Phaser.Scene {
     // built fall on its side stands in (`down`), or she runs off.
     mishap(sc, fromX, ride = null) {
         const p = this.player;
+        // (A load in her hands at a hit that plays its gag goes down as at any other: it had vanished with the gag's first frame; the
+        // user's cake and the birdwatcher, 2026-12-19.)
+        if (this.world.carry) this.world.carryBox.spill(fromX, false, null, { still: true });
         if (this.mode === 'play' && !ride?.now && this.throwBack(sc, fromX, ride)) return;
         // (`ride.now`: a gag that plays from where she is in the air, at once: thrown back off the flamingo dad's ring in a
         // jump; held for her landing she "slides down, and then bounces back", the user, 2026-12-10.)
@@ -6557,7 +6568,7 @@ export class ShipScene extends Phaser.Scene {
                 this.gagEnd?.();                     // a gag's picture gone, the thing back in its place
                 this.gagEnd = null;
                 this.world.respawned();              // (what a respawn puts back: the cat photo's Bumbot)
-                this.world.carryBox.drop();          // a tray is not hers to keep through a scare
+                if (this.world.carry) this.world.carryBox.give();          // a tray is not hers to keep through a scare: gone, a fresh one where it came from
                 this.tweens.killTweensOf(this.player);
                 this.herDrop(0);
                 this.airScare = false;

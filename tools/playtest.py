@@ -16228,6 +16228,33 @@ def scenario_loads__cake_empty(b):
     return scenario_loads__cake(b, asks=False)
 
 
+def scenario_loads__cake_bounced(b):
+    """8c, the cake and the birdwatcher (the user's play, 2026-12-19: "got bounced, respawned, and the cake didn't reappear"): it falls at the bounce, and a fresh one is on Cagney's counter once she is back."""
+    S, W = MS, f"{MS}.world"
+    b.open("?reset&play")
+    enter_region9(b)
+    cake = f"{W}.things.find(t => t.id === 'src_cake')"
+    b.teleport(b.eval(f"{cake}.x") + 8, D12)
+    wait(0.4)
+    b.tap("e")
+    wait(0.3)
+    ok = check(carrying(b) == "cake" and not js(b, f"{cake}.items.some(i => i.visible)"), "the cake off the counter", carrying(b))
+    bird = f"{W}.movers.find(m => m.def?.id === 'haz_bird_12')"
+    b.teleport(js(b, f"{bird}.def.x1") + 60, D12)
+    wait_js(b, f"{bird}.stage === 'walk'", 40)
+    hit = lambda: js(b, f"{S}.lastMishap?.id") == "10f"
+    side = "left" if js(b, f"{bird}.people[0].x") < b.state()["x"] else "right"
+    b.key(side, True)
+    end = now() + 6
+    while now() < end and not hit():
+        wait(0.03)
+    b.key(side, False)
+    ok &= check(hit() and carrying(b) is None and js(b, f"{W}.scene.children.list.length > 0 && {S}.worldLayer.list.some(o => o.texture?.key === 'cake-fall')"), "into the birdwatcher: bounced, the cake down with her", (js(b, f"{S}.lastMishap"), carrying(b)))
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && !{S}.respawning", 8) and js(b, f"{cake}.items.every(i => i.visible)"), "back at her checkpoint: a fresh cake on the counter")
+    ok &= check(not b.errors, "no errors", b.errors[:2])
+    return ok
+
+
 def scenario_loads__cake(b, asks=True):
     """8, the wedding cake (region 9): off Cagney's counter and forward along deck 12 to the planner, balanced the whole way by a step back whenever it leans far."""
     S, W = MS, f"{MS}.world"

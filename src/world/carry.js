@@ -232,7 +232,7 @@ export class Carry {
         const flying = this.items, kind = this.kind;
         if (LOADS[kind].fragile) flying.at(-1).setTexture('things', LOADS[kind].thing);
         // (Into water with it there is no floor for it.)
-        if (LOADS[kind].fragile && (s.grounded || !own)) return this.topple(own ? Math.sign(p.x - fromX) || 1 : away, own);
+        if (LOADS[kind].fragile && (s.grounded || !own)) return this.topple(own ? Math.sign(p.x - fromX) || 1 : away, own, opts.still);
         if (!opts.toss) rumble('spill');
         // (The steel canister rings; pillows land soft; anything else is crockery, or lands like it.)
         if (this.kind === 'canister') sfx.clang();
@@ -277,7 +277,7 @@ export class Carry {
     // The wedding cake goes over to `dir`: its tiers come apart off the tipping tray and smash on the floor, one after another, the tray after them. Gone over by
     // itself (`own`), she stands with the tray till it is off it, lets go and starts back; knocked out of her hands, she goes on from the knock. What is left lies there
     // until she has left it behind.
-    topple(dir, own) {
+    topple(dir, own, still = false) {
         const s = this.scene, p = s.player, w = this.world, [tray] = this.items, floor = s.grounded ? p.y : (s.takeoffY ?? p.y);
         const img = s.add.sprite(tray.x, floor, 'cake-fall', own ? 0 : FALL.knocked).setDepth(p.depth + 0.02);
         img.setOrigin((dir > 0 ? FALL.tray : FALL.w - FALL.tray) / FALL.w, FALL.floor / FALL.h).setFlipX(dir < 0);
@@ -317,7 +317,7 @@ export class Carry {
             // (Her hands still out under the tray.)
             p.anims.stop();
             p.setTexture('her', s.cache.json.get('her-meta').anims['carry-stand'][0]);
-        } else {
+        } else if (!still) {
             p.body.velocity.x = dir * 120;
             p.body.velocity.y = -90;
             w.say(t('say.oops'), 700);

@@ -174,6 +174,11 @@ OWN_DOORS = {(10, BRIDGE_WALL_M), (11, SPA_WALL_M)}
 OWN_SWING = {(6, 194): 1, (11, 194): 1, (11, 82): -1, (11, 102): 1}
 
 
+# The walls across a deck whose open leaf is drawn over the checkpoint's door beside it (Cagney's forward end, the technical door: the user,
+# 2026-12-19, "Make the door obscure the checkpoint door").
+LEAF_OVER = {(12, 164)}
+
+
 def part_doors():
     """Every boundary between two indoor parts of a deck, (deck, metres, swing): a wall with a door
     in it (the user, 2026-11-07). The door swings open away from a stair lobby, else aft; a one-way
@@ -2223,7 +2228,7 @@ def build_objects():
     for deck, passages in DOOR_PASSAGES.items():
         for m, swing in passages.items():
             add(point(f"deck-door-{deck}-{m}", "bulkhead", passage_wall_col(deck, m) * TILE + TILE // 2, floor_y(deck), [
-                prop("leaf", "door-deck"), prop("swing", swing, "int")]))
+                prop("leaf", "door-deck"), prop("swing", swing, "int"), *([prop("over", True, "bool")] if (deck, m) in LEAF_OVER else [])]))
     # The Spinnaker's balcony, the curved open deck in front of the lounge (NCL's plan; the user,
     # 2026-11-07): palms behind the white bulwark (loungers were lower than it, out of sight); the
     # lounge's doors open onto it.

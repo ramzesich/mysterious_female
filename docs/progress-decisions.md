@@ -10584,3 +10584,14 @@ All approved by the user. Pictures: `docs/part-11-round-3/deck12/playtest-3/`.
 
 - **Lessons:** before a fitting is drawn, look for the same fitting already approved elsewhere on the ship and use its pictures: the walkway's ladder had the same deck's height to the pixel. A clip of two people at one thing, started from the game's own frames and pinned to its start, gives the whole handover in one go. A repaint by reference: tight pictures (a big empty ground comes back as smoke), one person's several poses in one picture, then measured against the old still (2 to 4 px taller here).
 - **Tests:** `boot`, `region8` with its cases, `loads.coffee` pass (new checks: the cup off the saucer and back; her hands on the ladder, the sky lit); the rest not run. `check_overlaps` only its 2 old lines. Cost 34 cents, $15.11 left. **Next free name 12BU.**
+
+## 2026-12-19: the play-test's third findings (deck 12, `fill-ship`)
+
+Approved by the user. Pictures: `docs/part-11-round-3/deck12/playtest-3/cake-and-door.png`, `cake.gif`.
+
+1. **Cagney's deck door, open, covers the technical checkpoint's door** beside it (`LEAF_OVER` in `tools/build_ship_map.py`, `over` on the wall's door): the leaf over it, and of the door only what is past the leaf's edge. The Library's forward glass door meets its checkpoint's door by 6 px: left.
+2. **The cake lost to the birdwatcher is back on the counter.** A respawn dropped the load without showing its source again (unseen, still hers by E); now it is given up as anywhere else (`respawn`, `carryBox.give`). The same for every lifted load.
+3. **A load goes down at the bounce itself.** People's bounce (10f) and every hit that plays its gag had kept it unseen until the respawn; `mishap` now spills it (`still`: no knock of its own), the cake by its own fall over her.
+
+- **Lesson:** a load's end is one path (`give`, `spill`): `drop` alone leaves the world not told.
+- **Tests:** `loads.cake_bounced` (new), `boot region8 region9 mishaps deliveries` with their cases, `loads.*` (67 scenarios) pass; the rest not run. **Next free name 12BU.**
