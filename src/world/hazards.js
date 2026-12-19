@@ -13,7 +13,7 @@ const here = (s, d) => s.route === (d.route ?? 'inside') && s.mode === 'play' &&
 const nearby = (s, d) => Math.abs(s.player.x - d.x) < 900 && Math.abs(s.player.y - d.y) < 300;
 
 // What a gull will dive at.
-export const FOOD = ['cone', 'stub', 'lunch', 'cake'];
+export const FOOD = ['cone', 'lunch', 'cake'];
 
 // A wet patch by the pool showers (population: `haz_wet`, `haz_deckchair`): the shower over it runs, its tray brims
 // over, and a puddle lies across the floor under it (drawn on the floor's face, as if seen a little from above: seen
@@ -359,7 +359,7 @@ export class FoodGulls {
                 if (got) {
                     const kind = this.world.carry.kind;
                     this.world.carryBox.give();
-                    this.loot.setTexture(kind === 'stub' ? 'load-stub' : kind === 'cone' ? 'load-cone' : 'tray').setVisible(true);
+                    this.loot.setTexture(kind === 'cone' ? 'load-cone' : 'tray').setVisible(true);
                     this.world.say(t('say.hey'), 900);
                     this.stolen = (this.stolen ?? 0) + 1;
                 }

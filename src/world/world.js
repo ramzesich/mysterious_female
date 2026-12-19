@@ -1495,6 +1495,20 @@ export class World {
                 // src/world/coffee.js.)
                 const source = { ...e, items, lifted, x: e.pour ?? e.x, reach: e.reach ?? 22, interact: () => {
                     if (e.pour) return this.story.coffeeStation(source);
+                    // (`back`: E at its place with it puts it back there: the mix's can on the cold room's shelf; the user, 2026-12-19.)
+                    if (e.back && this.carry?.kind === e.gives) {
+                        const [was] = this.carryBox.items, home = items[0], fly = this.image(was.x, was.y, `thing:${was.frame.name}`).setOrigin(0.5, 1).setDepth(was.depth).setFlipX(was.flipX);
+                        this.add([fly]);
+                        s.player.setFlipX(home.x < s.player.x);
+                        this.carryBox.give();
+                        home.setVisible(false);
+                        s.tweens.add({ targets: fly, x: home.x, y: home.y, duration: 220, ease: 'Sine.easeInOut', onComplete: () => {
+                            fly.destroy();
+                            if (this.carry?.kind !== e.gives) home.setVisible(true);
+                            sfx.at(home.x, home.y).thump();
+                        } });
+                        return true;
+                    }
                     // (`when`: there to see, but hers to take only then.)
                     if (this.carry || (e.when && !this.cond(e.when))) return false;
                     this.carryBox.take(e.gives);

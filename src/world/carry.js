@@ -13,19 +13,19 @@ import { t } from '../lang.js';
 import { VIEW } from '../config.js';
 
 // Tossing an ice cream down by E (`ditch`): how near whoever wants it, and a shut door, E is not that, px.
-const DITCH = { who: 110, door: 60 };
+// (`lady`: past the end of the old lady's lounger.)
+const DITCH = { who: 110, door: 60, lady: 70 };
 
 // What a tray can hold: how it is drawn (a piece of the ship's atlas on the tray, or drawn here),
 // whether it runs out (`ms`: a melting cone, a cooling cup), whether it is too heavy to hop with.
 export const LOADS = {
     lunch: { draw: 'cloche' },
     cone: { draw: 'cone', ms: 45000, bare: true },
-    stub: { draw: 'stub', ms: 45000, bare: true },
+    // (Not filled: in her hands only while she looks into it at the machine, then down on the floor, `looksPuzzled`.)
+    stub: { draw: 'stub', bare: true },
     // The coffee (the Great Outdoors' station, src/world/coffee.js): the user's cup on its saucer, no tray (their own Paint
-    // edit, `coffee-saucer`); full, or not full (`coffee-short`, the same picture: the engineer refuses it); `coffee-pour`
-    // the cup under the tap while it fills. Its steam from the coffee's middle (`spout`).
+    // edit, `coffee-saucer`); `coffee-pour` the cup under the tap while it fills, and not filled, as the stub. Its steam from the coffee's middle (`spout`).
     coffee: { thing: 'coffee-saucer', bare: true, ms: 50000, hot: true, spout: [0, 8] },
-    'coffee-short': { thing: 'coffee-saucer', bare: true, ms: 50000, hot: true, spout: [0, 8] },
     'coffee-pour': { thing: 'coffee-saucer', bare: true },
     // (The old lady's mojito, the green one of her wish: the user, 2026-12-14; tools/build_oldlady.py.)
     // (Its round bar tray generated, the user's 11Z, 2026-12-14: assets/source/things/tray-mojito/.)
@@ -239,6 +239,7 @@ export class Carry {
         else if (this.kind === 'pills') sfx.rattle();
         else if (LOADS[kind].soft) sfx.flump();
         else if (['cake', 'cone', 'stub'].includes(this.kind)) s.time.delayedCall(opts.toss ? 460 : 0, () => sfx.splat());
+        else if (opts.toss) s.time.delayedCall(460, () => sfx.crash());
         else sfx.crash();
         this.items = [];
         this.kind = null;
@@ -325,14 +326,16 @@ export class Carry {
         w.refresh();
     }
 
-    // E with an ice cream and nothing there to use it on: she tosses it down in front of her (the user, 2026-12-17: "We can also ditch the ice cream cone at any
-    // time by pressing E"), a proper one or a stub, so that she can fill another. Not a step short of whoever wants it, nor of a shut door across the deck: E
-    // pressed a little early there would cost her the cone. True if E was an ice cream's.
+    // E with an ice cream or the old lady's mojito (the user, 2026-12-19; a fresh one is on Topsiders' bar at once) and nothing there to use it on: she tosses it down in front of her (the user, 2026-12-17: "We can also ditch the ice cream cone at any
+    // time by pressing E"), so that she can fill another. Not a step short of whoever wants it, nor of a shut door across the deck: E
+    // pressed a little early there would cost her the cone. True if E was such a load's.
     ditch() {
-        if (this.kind !== 'cone' && this.kind !== 'stub') return false;
+        if (this.kind !== 'cone' && this.kind !== 'cocktail') return false;
         const s = this.scene, p = s.player, P = this.world.progress, near = (x, y, d) => Math.abs(p.x - x) < d && Math.abs(p.y - y) < 12;
         const kid = this.world.people.byId.npc_kid, him = this.world.people.byId.npc_husband;
-        if (kid?.on && !P.has('kid_fed') && near(kid.x, kid.y, DITCH.who) || him?.on && near(him.x, him.y, DITCH.who)) return true;
+        const lady = this.world.people.byId.npc_oldlady, half = this.world.data.topdeck?.lady.half ?? 0;
+        if (this.kind === 'cocktail' ? lady?.on && near(lady.x, lady.y, half + DITCH.lady)
+            : kid?.on && !P.has('kid_fed') && near(kid.x, kid.y, DITCH.who) || him?.on && near(him.x, him.y, DITCH.who)) return true;
         if (s.route === 'inside' && s.bulkheads.some(b => !b.open && near(b.x, b.floor, DITCH.door))) return true;
         this.spill(p.x - (p.flipX ? -1 : 1), true, null, { still: true, toss: true });
         return true;
@@ -405,7 +408,7 @@ export class Carry {
             // Melted, or gone cold: it is no use now.
             const kind = this.kind;
             this.drop();
-            this.world.say(kind === 'cone' || kind === 'stub' ? '💧' : '❄', 900);
+            this.world.say(kind === 'cone' ? '💧' : '❄', 900);
             this.world.refresh();
         }
     }

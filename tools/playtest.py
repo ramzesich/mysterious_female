@@ -9557,18 +9557,21 @@ def scenario_region6(b):
     b.shot("region6-pour")
     ok &= check(wait_flag(b, "refilled", 6) and carrying(b) is None, "poured into the machine: it has mix for good", flags(b))
     c0 = b.eval("(c => [c.whirr ?? 0, c.whirrDown ?? 0])(window.__sfx.counts)")
-    ok &= check(swirl(0.9) == "stub" and carrying(b) == "stub", "E let go early: a stub", carrying(b))
+    # (Not filled, or not at all, it never leaves the machine: she looks into it, puzzled, and drops it: the user, 2026-12-19.)
+    ok &= check(swirl(0.9) == "stub", "E let go early: a stub", carrying(b))
     c1 = b.eval("(c => [c.whirr ?? 0, c.whirrDown ?? 0])(window.__sfx.counts)")
     ok &= check(c1[0] - c0[0] == 1 and c1[1] - c0[1] == 1, "its motor one held sound while E is held, and its run-down at the let-go", (c0, c1))
+    puzzled = js(b, f"{S}.cache.json.get('her-meta').anims['puzzled-cone']")
+    ok &= check(wait_js(b, f"{puzzled}.includes(Number({S}.player.frame.name)) && {W}.carry?.kind === 'stub'", 2), "she looks into it")
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && !{W}.carry", 4), "and drops it: her hands free", carrying(b))
+    b.eval(f"{W}.carryBox.take('cone'); 1")
     b.eval(f"{kid}.x = {L['kidA'] + 120}; {kid}.mode = 'patrol'")
     b.teleport(L["kidA"] + 90, D11)
     wait(0.5)
     ok &= check(js(b, f"{kid}.pose") == "stand" and js(b, f"{kid}.bubbleItems[0].visible"), "with a cone in her hands the kid waits for it, his bubble a soft serve")
-    b.tap("e")
-    wait(3.2)
-    ok &= check("kid_fed" not in flags(b) and carrying(b) is None and b.state()["mode"] == "play", "a stub: he drops it on the deck", flags(b))
-    ok &= check(wait_js(b, f"{W}.foodGulls.gull_pool.grabbed === 1", 3), "and a pool gull is down for it and off with it")
-    b.shot("region6-stub")
+    # (And a gull of the pool's has it, if she stands about with it; back on its perch before the next.)
+    ok &= check(wait_js(b, f"!{W}.carry && {W}.foodGulls.gull_pool.stolen === 1", 8), "standing about by the pool with it: a pool gull has the cone", carrying(b))
+    wait_js(b, f"{W}.foodGulls.gull_pool.state === 'idle'", 14)
     b.eval(f"{kid}.nextSquirt = {S}.time.now + 60000")
     ok &= check(swirl(3.2) == "toppled" and carrying(b) is None, "held too long: it goes over")
     ok &= check(wait_js(b, f"{W}.foodGulls.gull_go.grabbed === 1", 2), "and the gull is down for it and off with it")
@@ -9763,7 +9766,7 @@ def scenario_region6__crates(b):
 
 
 def scenario_region6__toss(b):
-    """E with an ice cream and nothing there to use it on (the user, 2026-12-17): she tosses it down and can fill another; a stub at the machine too; not a step short of a shut
+    """E with an ice cream and nothing there to use it on (the user, 2026-12-17): she tosses it down and can fill another; not a step short of a shut
     door, of the kid or of her husband, who get it at the next E; a door's E still the door's; any other load stays in her hands."""
     S = "window.__ship"
     W = f"{S}.world"
@@ -9772,18 +9775,16 @@ def scenario_region6__toss(b):
     wait(1.0)
     L = js(b, f"(L => ({{ x: L.machineX, y: L.y, him: {W}.people.byId.npc_husband.x }}))({W}.story.L)")
     take = lambda kind: b.eval(f"{W}.carryBox.take('{kind}'); 1")
-    for kind in ("cone", "stub"):
-        b.teleport(L["x"] - 8, L["y"])
-        take(kind)
-        wait(0.3)
-        b.tap("e")
-        wait(0.2)
-        ok &= check(carrying(b) is None and b.state()["mode"] == "play" and not b.eval(f"{S}.lastMishap?.id"), f"E at the machine with a {kind}: down on the floor, no more")
+    b.teleport(L["x"] - 8, L["y"])
+    take("cone")
+    wait(0.3)
+    b.tap("e")
+    wait(0.2)
+    ok &= check(carrying(b) is None and b.state()["mode"] == "play" and not b.eval(f"{S}.lastMishap?.id"), "E at the machine with a cone: down on the floor, no more")
     b.key("e", True)
     ok &= check(wait_js(b, f"!!({W}.story.swirl && {W}.story.swirl.ready)", 2), "and the next E fills another")
     b.key("e", False)
-    wait(0.6)
-    b.eval(f"{W}.carryBox.drop(); 1")
+    ok &= check(wait_js(b, f"{S}.mode === 'play' && !{W}.carry", 5), "let go at once, an empty cone: looked into and dropped", carrying(b))
     door = b.eval(f"{S}.bulkheads.filter(k => k.floor === {L['y']} && !k.open && k.x > 7000 && k.x < {L['x']}).map(k => k.x).sort((p, q) => q - p)[0]")
     b.teleport(door + 45, L["y"])
     take("cone")
@@ -9807,6 +9808,50 @@ def scenario_region6__toss(b):
     b.tap("e")
     wait(0.2)
     return ok & check(carrying(b) == "coffee", "a coffee stays in her hands", carrying(b))
+
+
+def scenario_region6__putback(b):
+    """E puts the mix's can back on the cold room's shelf; E with the old lady's mojito and nobody there to have it tosses it down, a fresh one on the bar at once; not a step short of her (the user, 2026-12-19)."""
+    S = "window.__ship"
+    W = f"{S}.world"
+    thing = lambda i: f"{W}.things.find(t => t.id === '{i}')"
+    b.open("?reset&play&at=icecream&regions=8&did=bb5", start=None)
+    wait(1.0)
+    x = js(b, f"{thing('item_canister')}.x")
+    ok = True
+    for k in range(2):
+        b.teleport(x + 4, D11, "coldroom")
+        wait(0.4)
+        b.tap("e")
+        wait(0.3)
+        ok &= check(carrying(b) == "canister" and not js(b, f"{thing('item_canister')}.items[0].visible"), "the can off its shelf", carrying(b))
+        b.hold("left", 0.3)
+        b.tap("e")
+        wait(0.3)
+        ok &= check(carrying(b) == "canister", "E away from its place: still in her hands")
+        b.teleport(x - 4, D11, "coldroom")
+        wait(0.3)
+        b.tap("e")
+        wait(0.6)
+        ok &= check(carrying(b) is None and js(b, f"{thing('item_canister')}.items[0].visible"), "E at its place: back on the shelf", carrying(b))
+    bar = f"{thing('src_cocktail')}.items.map(i => i.visible)"
+    b.teleport(js(b, f"{thing('src_cocktail')}.x") - 4, D11)
+    wait(0.4)
+    b.tap("e")
+    wait(0.3)
+    ok &= check(carrying(b) == "cocktail" and not any(js(b, bar)), "the mojito off the bar", carrying(b))
+    L = js(b, f"{W}.data.topdeck.lady")
+    b.teleport(L["x"] + L["half"] + 55, D12)
+    wait(0.4)
+    b.tap("e")
+    wait(0.3)
+    ok &= check(carrying(b) == "cocktail" and b.state()["mode"] == "play", "a step short of the old lady: still in her hands", carrying(b))
+    b.teleport(L["x"] + L["half"] + 200, D12)
+    wait(0.4)
+    b.tap("e")
+    wait(0.3)
+    ok &= check(carrying(b) is None and b.state()["mode"] == "play" and all(js(b, bar)), "elsewhere: down on the floor, a fresh one on the bar", (carrying(b), js(b, bar)))
+    return ok & check(not b.errors, "no errors", b.errors[:2])
 
 
 def scenario_region6__meters(b):
@@ -9840,7 +9885,7 @@ def scenario_region6__meters(b):
     wait_js(b, f"{W}.foodGulls.gull_go.state === 'idle'", 14)
     # The coffee: the grey, the green, the red.
     src = js(b, f"{W}.things.find(t => t.id === 'src_coffee').x")
-    for to, what in (("short", "let go in the grey: a cup not full"), ("full", "in the green: a full one")):
+    for to, what in (("short", "let go in the grey: not full, she looks into it and drops it"), ("full", "in the green: a full one")):
         b.teleport(src - 6, D11)
         wait(0.4)
         ok &= check(pour_coffee(b, to), what, carrying(b))
@@ -10447,7 +10492,9 @@ def pour_coffee(b, to="full"):
     ready = wait_js(b, f"!!({P} && {P}.ready)", 4)
     wait_js(b, f"!{P} || !{P}.ready || {P}.k >= {k}", 6)
     b.key("e", False)
-    want = json.dumps({"full": "coffee", "short": "coffee-short", "red": None, "over": None}[to])
+    want = json.dumps({"full": "coffee", "short": None, "red": None, "over": None}[to])
+    if to == "short" and not (ready and wait_js(b, "window.__ship.cache.json.get('her-meta').anims['puzzled-cup'].includes(Number(window.__ship.player.frame.name))", 3)):
+        return False
     return ready and wait_js(b, f"!{P} && (window.__ship.world.carry ? window.__ship.world.carry.kind : null) === {want}", 3)
 
 

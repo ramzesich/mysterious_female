@@ -4,7 +4,7 @@
 // and its swirl; the cone for the kid, the canister, the table with her husband; the chess set, the
 // hot tub. Places come from maps/world.json (`lido`).
 
-import { PLAYER, SWIM, POOL, CHESS, HOT_TUB, METER } from '../config.js';
+import { PLAYER, SWIM, POOL, CHESS, HOT_TUB, METER, PUZZLED } from '../config.js';
 import { sfx } from '../sfx.js';
 import { t } from '../lang.js';
 import { writeSave } from '../save.js';
@@ -501,7 +501,7 @@ export const lido = {
         const playing = s.mode === 'play' && s.route === 'inside';
         const level = Math.abs(her.y - k.y) < 40;
         const fed = P.has('kid_fed');
-        const cone = w.carry && (w.carry.kind === 'cone' || w.carry.kind === 'stub');
+        const cone = w.carry?.kind === 'cone';
         const face = dir => { k.dir = dir; this.people.place(k); };
         const stand = () => { if (k.pose !== 'stand') { k.pose = 'stand'; this.people.idle(k); } };
         const step = (speed, clipSpeed = 1) => {
@@ -628,21 +628,19 @@ export const lido = {
         return true;
     },
 
-    // E at him with what she has made: a stub he hands back to the deck, with a face; a proper
-    // swirl he eats, and from then on he is on her side. She hands it over from a step away (if she
+    // E at him with the cone she has made (a proper swirl: one not filled never leaves the machine, 2026-12-19):
+    // he eats it, and from then on he is on her side. She hands it over from a step away (if she
     // is closer, she steps back first, so that she does not stand over him), and is free as soon as
-    // it is in his hand: he eats, or turns the stub down, by himself (the user, 2026-11-19: she
+    // it is in his hand: he eats by himself (the user, 2026-11-19: she
     // hid him while he ate, and could not move).
     feedKid() {
         const k = this.near('npc_kid', 44), w = this.world, s = this.scene;
         if (!k || k.asleep || this.P.has('kid_fed') || k.mode === 'flee') return false;
-        const kind = w.carry?.kind;
-        if (kind !== 'cone' && kind !== 'stub') {
+        if (w.carry?.kind !== 'cone') {
             if (w.carry) return false;
             w.nudge(k);
             return true;
         }
-        const state = k.state;
         k.state = 'acting';
         w.cut(async () => {
             const her = s.player, GAP = 24;
@@ -662,16 +660,15 @@ export const lido = {
             k.state = 'acting';
             await w.wait(200);
             w.carryBox.give();
-            const img = s.add.image(her.x + (her.flipX ? -12 : 12), her.y - 31, kind === 'cone' ? 'load-cone' : 'load-stub').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.05);
+            const img = s.add.image(her.x + (her.flipX ? -12 : 12), her.y - 31, 'load-cone').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.05);
             w.add([img]);
             sfx.give();
-            // (A proper cone into his fist as his eating clip's first frame holds it: 10 px before his middle, its tip
-            // 21 px up (the kid made again, 2026-12-05); a stub to his hand.)
-            const to = kind === 'cone' ? { x: k.x + k.dir * 10, y: k.y - 21 } : { x: k.x + k.dir * 9, y: k.y - 22 };
-            await w.tween({ targets: img, ...to, duration: 340, ease: 'Sine.easeInOut' });
+            // (Into his fist as his eating clip's first frame holds it: 10 px before his middle, its tip
+            // 21 px up (the kid made again, 2026-12-05).)
+            await w.tween({ targets: img, x: k.x + k.dir * 10, y: k.y - 21, duration: 340, ease: 'Sine.easeInOut' });
             img.setDepth(k.sprite.depth + 0.01);
             // (In his hand: she is free; what he does with it goes on by itself.)
-            this.kidHas(k, img, kind, state);
+            this.kidHas(k, img);
         });
         return true;
     },
@@ -699,32 +696,9 @@ export const lido = {
         this.people.anim(k, 'asleep');
     },
 
-    // The kid with what she gave him: a stub turned down, or a proper swirl eaten.
-    async kidHas(k, img, kind, state) {
+    // The kid with the cone she gave him: eaten.
+    async kidHas(k, img) {
         const w = this.world, s = this.scene;
-        if (kind === 'stub') {
-            // He looks at it, and at her.
-            await w.wait(500);
-            for (let i = 0; i < 2; i++) {
-                k.dir = -k.dir;
-                this.people.place(k);
-                await w.wait(170);
-                k.dir = -k.dir;
-                this.people.place(k);
-                await w.wait(170);
-            }
-            await w.tween({ targets: img, y: k.y - 1, x: img.x + k.dir * 8, angle: 100, duration: 300, ease: 'Quad.easeIn' });
-            sfx.at(img.x, k.y).plop();
-            // (A pool gull is down for it and off with it, as the Great Outdoors' with a cone; the user, 2026-11-27. It had sat
-            // on it and pecked while it faded.)
-            if (!w.foodGulls?.gull_pool?.grab(img, 'stub', k.y, 400)) {
-                s.tweens.add({ targets: img, alpha: 0, delay: 900, duration: 500, onComplete: () => img.destroy() });
-            }
-            k.state = state === 'acting' ? 'idle' : state;
-            k.pose = null;
-            k.nextSquirt = s.time.now + 3000;
-            return;
-        }
         // (His eating clip has the cone in his fist, his gun tucked under his other arm: licks, the swirl smaller,
         // then a bite of the cone. `assets/source/people/kid2-raw/README.md`; the old one's `kid-eat-cone/`.)
         img.destroy();
@@ -808,12 +782,31 @@ export const lido = {
             // With every errand done and him away from his table (from the catch on, after the ending too), it is hers: she
             // eats it where she stands (not a secret). While he is at his table every cone can be his (the user,
             // 2026-11-23).
-            if (box.kind && this.P.has('table') && this.P.has('catch')) {
+            if (kind === 'stub') await this.looksPuzzled('cone');
+            else if (box.kind && this.P.has('table') && this.P.has('catch')) {
                 box.drop();
-                this.forHerself(kind);
+                this.forHerself();
             }
         });
         return true;
+    },
+
+    // What she has not filled, a cup of coffee or a cone (`what`), empty or in part: she looks into it, puzzled, then at us, and drops it
+    // (the user, 2026-12-19; `PUZZLED` in the config): another is hers to fill at once.
+    async looksPuzzled(what) {
+        const s = this.scene, w = this.world, her = s.player, box = w.carryBox, A = PUZZLED[what];
+        const frames = s.cache.json.get('her-meta').anims[A.clip];
+        for (const [f, ms] of A.play) {
+            her.anims.stop();
+            her.setTexture('her', frames[f]);
+            box.crouchHold = A.at[f];
+            box.update();
+            await w.wait(ms);
+        }
+        box.crouchHold = null;
+        box.spill(her.x - (her.flipX ? -1 : 1), true, null, { still: true, toss: true });
+        s.pose('stand');
+        await w.wait(250);
     },
 
     // The mix goes into the machine (the user, 2026-12-17: "the can has to go inside the machine"): she lifts the can over its top in both hands and lets it down into it, behind
@@ -912,8 +905,7 @@ export const lido = {
         this.swirl = null;
         this.mMeter.setVisible(false);
         this.mCone.setVisible(false);
-        if (k < SWIRL.none) return sw.resolve('none');
-        if (!this.P.save.seen.includes('swirl')) {
+        if (k >= SWIRL.none && !this.P.save.seen.includes('swirl')) {
             this.P.save.seen.push('swirl');
             writeSave(this.P.save);
         }
@@ -927,7 +919,7 @@ export const lido = {
             this.world.carryBox.inHand = true;
             this.world.carryBox.take(kind);
             // (A stub as high as it was filled.)
-            if (kind === 'stub') this.world.carryBox.items[0].setTexture(coneTexture(s, Math.max(1, rows)));
+            if (kind === 'stub') this.world.carryBox.items[0].setTexture(coneTexture(s, k < SWIRL.none ? 0 : Math.max(1, rows)));
         }
         sw.resolve(kind);
     },
@@ -964,10 +956,10 @@ export const lido = {
         s.events.on('postupdate', step);
     },
 
-    forHerself(kind) {
+    forHerself() {
         const s = this.scene, w = this.world, her = s.player;
         w.cut(async () => {
-            const img = s.add.image(her.x + (her.flipX ? -9 : 9), her.y - 33, kind === 'cone' ? 'load-cone' : 'load-stub').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.05);
+            const img = s.add.image(her.x + (her.flipX ? -9 : 9), her.y - 33, 'load-cone').setOrigin(0.5, 1).setDepth(s.DEPTH.player + 0.05);
             w.add([img]);
             // (Her clip holds her hand to her mouth: the cone is drawn in it.)
             if (s.anims.exists('her-lick')) {
@@ -1001,19 +993,11 @@ export const lido = {
                 this.kiss(h);
                 return true;
             }
-            if (kind !== 'stub') return false;
-            this.people.play(h, 'laugh');
-            sfx.at(h.x, h.y).laugh();
-            return true;
+            return false;
         }
-        if (w.carry && kind !== 'stub' && kind !== 'cone') return false;
+        if (w.carry) return false;
         // Not fed yet, her hands empty: he waves (the user, 2026-11-23), his bubble an ice cream until his first one.
-        if (!w.carry) this.people.play(h, 'wave');
-        // Not that one.
-        if (kind === 'stub') {
-            this.people.play(h, 'laugh');
-            sfx.at(h.x, h.y).laugh();
-        }
+        this.people.play(h, 'wave');
         w.nudge(h);
         return true;
     },

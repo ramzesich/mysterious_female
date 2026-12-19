@@ -1135,7 +1135,7 @@ SOURCES = {
     "item_pills": ("smcabin", 174, "pills", "flag:bb3", [("thing:pills-bottle", 51)], None, "flag:pills", {"lift": True}),
     # (On the shelf from the start: the machine is empty until it is filled, before the first cone, and once for good: the user,
     # 2026-12-17. The room's Housekeeping card is hers by then: the linen room on the only way up here asks for it too.)
-    "item_canister": ("coldroom", 150, "canister", None, [("thing:canister", 30)], None, "flag:refilled", {"lift": True}),
+    "item_canister": ("coldroom", 150, "canister", None, [("thing:canister", 30)], None, "flag:refilled", {"lift": True, "back": True}),
     # Region 9: the wedding cake on its table by the pastry chef, until the wedding has it.
     # (On the round side table: its 21 px less 2, as everything on it, the user, 2026-11-22. There from the start and hers
     # at any time, the planner met or not: the user, 2026-12-17; only once she had been met before, since 2026-12-02. One cake: off its table while

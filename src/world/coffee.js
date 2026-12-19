@@ -4,7 +4,7 @@
 // its tap (her `carry-crouch`'s lowest frame, the cup at her fists: the user, "since she is holding the cup in her hand,
 // while it's being filled, the cup's level can be lower"), and fills it while E is held. The meter beside her, as the
 // swirl's (src/world/meter.js): grey, green, red. Let go in the grey: a
-// cup not full (`coffee-short`, which the engineer refuses: the cup is gone); in the green: a full one (`coffee`). In
+// cup not full (she looks into it, puzzled, and drops it: the user, 2026-12-19; the engineer had refused it, "very unclear"); in the green: a full one (`coffee`). In
 // the red, or the bar full to the top: it overflows ("she drops the cup, it shatters, she is burnt gag, respawn"): the cup falls and breaks,
 // and her hit (`MISHAPS.coffee`). The cup is the user's own (`assets/source/things/coffee-cup-by-hand.png`).
 import { COFFEE } from '../config.js';
@@ -42,13 +42,10 @@ export const coffee = {
             if (end === 'over') return this.coffeeOver(q);
             for (const k of [2, 1, 0]) { at(k); await w.wait(CROUCH_MS); }
             w.carryBox.crouchHold = null;
-            if (end === 'none') {
-                w.carryBox.drop();
-                w.refresh();
-            } else {
-                w.carryBox.take(end === 'full' ? 'coffee' : 'coffee-short');
-                if (end === 'full') sfx.done();
-            }
+            if (end === 'full') {
+                w.carryBox.take('coffee');
+                sfx.done();
+            } else await this.looksPuzzled('cup');
             this.pour = null;
         });
         return true;
@@ -73,7 +70,7 @@ export const coffee = {
             return q.resolve('over');
         }
         q.ready = false;
-        q.resolve(q.k < COFFEE.none ? 'none' : q.k < COFFEE.full ? 'short' : 'full');
+        q.resolve(q.k < COFFEE.full ? 'short' : 'full');
     },
 
     // A puff of smoke at (x, y), rising and drifting a little back from the way she faces, growing and fading; drawn by rule

@@ -4,7 +4,7 @@
 // to hot as an ice cream melts (the user), along `BARS.heat`; the cake's is green while it stands steady, yellow, then red.
 import { BARS, VIEW } from './config.js';
 
-const KIND = { cone: 'icecream', stub: 'icecream', coffee: 'coffee', 'coffee-short': 'coffee', tea: 'tea', cake: 'cake' };
+const KIND = { cone: 'icecream', coffee: 'coffee', tea: 'tea', cake: 'cake' };
 const mix = (a, b, k) => [16, 8, 0].reduce((c, s) => c | Math.round(((a >> s) & 255) + (((b >> s) & 255) - ((a >> s) & 255)) * k) << s, 0);
 
 // The colour at k along a row of colours, 0 the first to 1 the last.

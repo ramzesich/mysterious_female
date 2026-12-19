@@ -159,6 +159,9 @@ HER = {
         # Down to pick a pillow up with the stack on her forearms (delivery 3; the user, 2026-11-23): her carry-stand
         # squatting, back straight, forearms level (`carry-crouch/`, its README); played down and back up.
         "carry-crouch": [(f"carry-crouch/mended/{i}.png", "feet") for i in range(3)],
+        # Her puzzled look into a cup or a cone she has not filled (the user, 2026-12-19): `puzzled/clips.py`; the thing is the game's.
+        "puzzled-cup": [(f"puzzled/cup/{i}.png", "feet") for i in range(14)],
+        "puzzled-cone": [(f"puzzled/cone/{i}.png", "feet") for i in range(14)],
         # A start: she recoils from what bumped her (skeleton-v3's hit move), before she runs off.
         "hit": [(f"hit/{i}.png", "feet") for i in range(6)],
         # Her falls (the user, 2026-11-16; skeleton-v3 poses): a slip onto her bottom and a trip flat on

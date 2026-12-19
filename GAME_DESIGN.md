@@ -830,13 +830,13 @@ fits: the tango with the dancers, the sea with the captain, the chamber of secre
 2026-11-18: "Good"). Book 11's author is written as on her Hebrew copy (the user gave the spelling).
 
 **Ice cream (his machine).** The soft serve machine at the Great Outdoors' entrance is worked by her:
-she crouches with a cone in her hands, **hold E and the swirl grows; release in the green band** for a perfect cone, early
-for a stub, in the red (or filled to the top) and it topples onto the deck, ice cream first; the gull pulls the cone out of
+she crouches with a cone in her hands, **hold E and the swirl grows; release in the green band** for a perfect cone; early (or at
+once) and she looks into it, puzzled, and drops it, the coffee's cup the same (the user, 2026-12-19); in the red (or filled to the top) and it topples onto the deck, ice cream first; the gull pulls the cone out of
 its splat. **The machine's bar and the coffee station's are the same** (Decided, the user, 2026-12-07): grey, green, red,
 28/6/6 px. A cone is a melting tray (about 45 seconds). It is
 empty until the mix's canister is fetched from the Garden Café's cold room and poured in, once, before the first cone
 (region 6; the user, 2026-12-17): E at it shows the can in its bubble; from then on it never runs out, and her husband keeps it. E with a cone
-and nothing there to use it on tosses it down. **A cone is gull bait:** a diving gull takes
+(or the old lady's mojito, 2026-12-19) and nothing there to use it on tosses it down; the mix's can goes back on its shelf by E there. **A cone is gull bait:** a diving gull takes
 the cone and leaves her be.
 
 **People.** Fellow crew are friendly and never scare her. Passengers and machinery are the
@@ -1207,8 +1207,7 @@ Positions are in metres from the bow and approximate; the build sets them exactl
   hand, looking at the wake. **The ice cream machine** is worked by her (§6.1.2: the swirl). The first
   cone is for **the kid with the water pistol**, who patrols the pool deck's aft half (135-160 m) and
   squirts when she is in front of him within a few metres (the "splashed" scare; hop over him, or the
-  dash scares him off); his bubble: a soft serve. Only a perfect cone will do (a stub and he squirts
-  her anyway); it melts in about 45 seconds, and the way back crosses the pool deck's open gap, where
+  dash scares him off); his bubble: a soft serve. It melts in about 45 seconds, and the way back crosses the pool deck's open gap, where
   gulls dive at food (the first use of a cone as bait, or of the covered stretch under deck 12's
   walk). He eats (his own clip with the cone, from a step away, she free at once), and then **he walks to the low chair
   by the parasol and falls asleep in it for good** (the user, 2026-12-18; he squirted at the gulls until then, none of them in the picture), and the pool

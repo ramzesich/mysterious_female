@@ -10602,3 +10602,15 @@ Approved by the user. The boy who hopped without a break is made again, the same
 
 - **Lessons:** a small child is drawn at the game's size on a 64 px canvas, never shrunk from a bigger one; the set's flat water and floor give the clip its action (the foot stops at the water by itself).
 - **Tests:** `boot`, `region9` with its cases, `region8.horn` pass; the rest not run. $14.71 left. **Next free name 12BU.**
+
+## 2026-12-19: the play-test's fifth findings: what is not filled, the mojito, the mix (decks 11 and 12, `fill-ship`)
+
+Approved by the user. Pictures: `docs/part-11-round-3/deck12/playtest-3/not-filled.png`, `puzzled-cup.gif`, `puzzled-cone.gif`.
+
+1. **A cup or a cone let go of too early, or at once, never leaves its machine:** she looks into it, puzzled, then at us, and drops it ("It was very unclear when I almost filled the coffee, but the engineer rejected it"). `looksPuzzled`, `PUZZLED`; `assets/source/her/puzzled/README.md`.
+   Gone with it, since nothing else took them: the load `coffee-short`, the engineer's refusal, the kid's turning a stub down, her husband's laugh at it, the stub's melting bar. The `stub` is in her hands for the look only.
+2. **E drops the old lady's mojito** as it does a cone, a fresh one on Topsiders' bar at once; not within 70 px of her lounger's end, nor by a shut door.
+3. **E at the cold room's shelf puts the mix's can back** (`back` on its source).
+
+- **Lesson:** a failure is shown where it is made, not where it is refused later. A new check that stands her about with food sets the gulls off for the next: wait for them to be back.
+- **Tests:** `region6.putback` (new), `region6`, `.toss`, `.meters` changed with the behaviour; `boot region6 region8 region9 loads.* deliveries sound keeps golden` pass (`golden` before 2 and 3); the rest not run. $14.52 left. **Next free name 12BU.**

@@ -1013,12 +1013,6 @@ export const topdeck = {
     engineerCoffee() {
         const e = this.near('npc_engineer', 46), w = this.world, s = this.scene, F = this.T.funnel;
         if (!e || this.P.has('engineer')) return false;
-        // (A cup not full: he will not have it; it is gone (the user, 2026-12-06: "The cup disappears when he refuses").)
-        if (w.carry?.kind === 'coffee-short') {
-            w.carryBox.give();
-            w.nudge(e);
-            return true;
-        }
         if (w.carry?.kind !== 'coffee') {
             if (w.carry) return false;
             w.nudge(e);

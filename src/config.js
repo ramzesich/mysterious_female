@@ -178,11 +178,21 @@ export const METER = { grey: 28, green: 6, red: 6, good: 28 / 40, bad: 34 / 40 }
 export const BARS = { y: 452, heat: [0x4d9be6, 0x8fd3ff, 0xdff3ee, 0xfbe8a0, 0xf9c22b, 0xf79617, 0xe83b3b], cake: [0xe83b3b, 0xf79617, 0xf9c22b, 0x91db69, 0x1ebc73] };
 
 // The Great Outdoors' coffee station (src/world/coffee.js; the user, 2026-12-06): a full meter in `ms` of E held; under
-// `none` no cup, under `full` a cup not full (the grey), to `over` a full one (the green), past it (let go in the red, or the bar
+// `full` a cup not full (the grey), to `over` a full one (the green), past it (let go in the red, or the bar
 // full) the overflow. `taps`: px of the station's two urns' taps from its middle (its picture's columns 18.5 and 32.5 of 49);
 // `meterAside`: the meter's middle from the tap, on the far side from her; the pouring's sound every `pourEveryMs`.
 // `puffMs`, `puffLife`: her burnt gag's smoke off her hand, a puff every so often, each this long.
-export const COFFEE = { ms: 2400, none: 0.05, full: METER.good, over: METER.bad, taps: [-6, 8], meterAside: 22, pourEveryMs: 520, puffMs: 120, puffLife: 900 };
+export const COFFEE = { ms: 2400, full: METER.good, over: METER.bad, taps: [-6, 8], meterAside: 22, pourEveryMs: 520, puffMs: 120, puffLife: 900 };
+
+// A cup or a cone let go of too early (the user, 2026-12-19: "let her just look quizzically into the empty (or half-full) cone/cup, and
+// ditch it"; `looksPuzzled` in src/world/lido.js): her clip's frames [frame, ms], and where the thing is in each of the clip's own
+// frames, [px ahead of her middle, px up] (assets/source/her/puzzled/clips.py prints them).
+export const PUZZLED = {
+    cup: { clip: 'puzzled-cup', play: [[0, 90], [1, 90], [2, 100], [3, 110], [4, 240], [5, 130], [6, 280], [8, 240], [10, 120], [11, 520], [13, 100]],
+        at: [[14, 32], [14, 34], [13, 35], [13, 35], [13, 35], [13, 35], [13, 35], [13, 35], [13, 35], [13, 35], [13, 35], [13, 35], [13, 35], [14, 33]] },
+    cone: { clip: 'puzzled-cone', play: [[0, 90], [1, 110], [2, 120], [4, 260], [5, 200], [7, 280], [8, 130], [10, 140], [11, 560], [13, 100]],
+        at: [[14, 32], [14, 33], [14, 33], [14, 33], [14, 33], [14, 33], [14, 33], [14, 33], [14, 33], [14, 33], [14, 33], [14, 33], [14, 33], [14, 31]] },
+};
 
 // Guest Services (src/world/guestservices.js; the user, 2026-12-14). The letter: she stands `at` px aft of the counter's middle; the
 // receptionist's clip by its frames [frame, ms]; Bumbusik's reach by her bell's clip: her hand out (`out`) and back with the
