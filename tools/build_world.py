@@ -666,6 +666,8 @@ def build_world():
     ents.append(dict(kind="roompicture", id="tradewinds", x=B.exact_x(172), y=B.floor_y(7), route="inside"))
     # (And its Art Gallery, the user, 2026-12-18, 7N; tools/build_artgallery.py.)
     ents.append(dict(kind="roompicture", id="artgallery", x=B.exact_x(130), y=B.floor_y(7), route="inside"))
+    # (And deck 4's gangway lobby, the user, 2026-12-19, 4A; tools/build_gangway.py.)
+    ents.append(dict(kind="roompicture", id="gangway", x=B.exact_x(60), y=B.floor_y(4), route="inside"))
     ents.append(dict(kind="roompicture", id="cagneys", x=B.exact_x(164), y=B.floor_y(12), route="inside"))
     # (And its Sushi Bar, the user, 2026-12-18, 12BE, 12BH; tools/build_sushi.py.)
     ents.append(dict(kind="roompicture", id="sushi", x=B.exact_x(174), y=B.floor_y(12), route="inside"))

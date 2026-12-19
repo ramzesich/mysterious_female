@@ -10553,3 +10553,14 @@ locations, mechanics, or dimensions. Let's start with the background. I want to 
 - **Tests:** 99 scenarios (`boot lang highlight eaters throw checkpoints loads deliveries region2 region3 region6 region8 region9 golden finale` with their cases): one failed, `loads.cake`, the new test's own fault (she had said "Excuse me!" to nobody till her tangerines were gone); mended, 10 of 10 seeds.
   The rest not run. `check_overlaps` its two old lines.
 - **NEXT (2026-12-19):** the lamps L5 (deck 7), L6 (deck 9) and L9 (deck 12), `docs/plan-the-rest.md`'s row "L5 to L9"; the user playtests decks 11 and 12; then whether deck 12 is closed is theirs to say. The turban and plumed-hat ladies still wait for a place. Next free name on deck 12: **12BR**.
+
+## 2026-12-19: the gangway lobby made again (the Refinement session)
+
+- The user asked of a screenshot what its empty space was: deck 4's lobby, bare from 67 m to the stairs. Shown as it stood beside their own photo of the real one; "Let's think how we can decorate it a bit better".
+- **4A:** the idea is the security point at sea, so the side door is shut and the scanner off. A flat rough judged in the running game first, then drawn (three pictures, 12 cents), then shown in place, then built.
+  Out after the rough: cones of light on the wall (they read as a stage's), a yellow and black frame round the door (the loudest thing in the room: a strip along its foot now). The carpet stays as it was.
+- **"WELCOME ABOARD", not the photo's "EXIT THIS WAY"**: a sign with a way on it could be read as a hint. The way out's sign stands forward of the side door now, so that its arrow points at it.
+- The ship's picture moved from behind the officer's head; the extinguisher to the hose cabinet; the plant to the stairs' end. The checkpoint's door 3 px aft, clear of the banner (the user).
+- **The wall by rule from the drawn one's rows:** a large plain wall comes blotched from the generator; its joints, rail and lamp are the drawn ones.
+- **Tests:** `boot`, `region1` with its cases, `mishaps.porter`, `checkpoints`: pass; the rest not run. `check_overlaps` its two old lines. Looked at from deck 5 and from outside: nothing seen through.
+- **NEXT:** plan §7n, the Seven Seas forward (the turban, the man in burgundy). Next free name on deck 4: **4B**.

@@ -132,7 +132,8 @@ SHAFT = dict(deck=9, drop_deck=8, m_out=66.1667, mouth=(4, 13), slope=(-6, -62),
 # A lamp hung lower over its door than the rest, px: Cagney's, clear of the sign over it (the user, 2026-12-18).
 LAMPS_LOWER = {"cp_technical": 2}
 CHECKPOINTS = {
-    "cp_gangway": (4, 72, "inside", False, None),
+    # (3 px aft of 72 m, clear of the banner beside it: the user, 2026-12-19.)
+    "cp_gangway": (4, 72 + 3 / 48, "inside", False, None),
     # (Centred in the panelling between its pillar and the promenade door, which it stays beside: the promenade's
     # scares come back here.)
     "cp_library": (6, 160.9, "inside", False, "door-walnut"),

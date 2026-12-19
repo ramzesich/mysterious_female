@@ -1364,7 +1364,6 @@ def build_objects():
             x1 = col(EXTENT[deck][1]) * TILE
             add(area(f"stern-terrace-{deck}", "outdoors", wb * TILE, floor_y(deck), x1 - wb * TILE, 0,
                      [prop("deck", deck, "int")]))
-    add(area("shell-door", "decor", x_of(62), floor_y(4) - 80, 3 * TILE + 8, 80, [prop("kind", "shelldoor")]))
 
     # Stairs: in each core, flights zigzag from deck 4 up to deck 12. Each is a two-point polyline
     # from its lower end to its upper end; holding the key carries her on through a landing.
@@ -1573,15 +1572,14 @@ def build_objects():
         add(area(f"bridge-windows-{a}", "decor", exact_x(a), floor_y(10) - 104, exact_x(b) - exact_x(a), 56,
                  [prop("kind", "bridgewindows")]))
 
-    # The gangway lobby, deck 4 (the user's photo): cream panelling, an exit sign over the shell door,
-    # fire equipment; its ends are walls with doors, as between all the ship's parts. (The
-    # photo's runner mat is left out: from the side a floor mat is only a sliver.)
-    add(area("gangway-lobby", "decor", x_of(60), floor_y(4), x_of(74) - x_of(60), 0, [prop("kind", "gangway")]))
-    put(4, 62.85, "exit-sign-bg", 92)
-    put(4, 65.3, "picture-ship-bg", 44)
+    # The gangway lobby, deck 4, made again after the user's photo (the user, 2026-12-19: 4A): its back one picture, the panels, the ceiling and the side door with the live sky in its
+    # portholes (`roompicture`, tools/build_gangway.py). At sea: the door shut, the bag scanner off. The way out's sign points at the door; the officer's desk and the ship's picture
+    # beside him, clear of his head (he stands at 65.6 m); the fire point; the scanner, its trays; the banner by the checkpoint's door (72 m); the plant by the stairs. Its ends
+    # are walls with doors, as between all the ship's parts.
+    for name, px, dy in (("exit-sign", 66, 92), ("picture-ship", 226, 62), ("gw-desk", 231.5, 0), ("extinguisher", 342, 14), ("gw-scanner", 424, 0), ("gw-trays", 500, 0),
+                         ("gw-banner", 534, 0), ("plant", 628, 0)):
+        put(4, 0, f"{name}-bg", dy, x=exact_x(60) + px)
     put(4, 66.6, "hose-cabinet-bg", 18)
-    put(4, 68.7, "plant-bg")
-    put(4, 70.1, "extinguisher-bg", 14)
     # Deck 3's crew corridor (the user, 2026-11-14), plainer than the guests' decks: painted panels
     # over a green dado, pipes and a cable tray under the deck above, tube lights, a steel handrail
     # (the game draws these: `crewdeck`); the Medical Center's plaque (NCL's plan; its door is the plan's room's,

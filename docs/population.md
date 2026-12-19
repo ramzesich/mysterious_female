@@ -421,11 +421,12 @@ stairs and no lift come down to it.
 | 93.2 | | The way out's sign, toward the ladder | Dressing | Atlas |
 | 95.6 | `trunk-crew` | The service ladder's door, up to deck 4 (it comes out among deck 4's cabins, between the forward and the midship stairs) | An escape trunk, decks 3 and 4, no card | Built |
 
-**The gangway lobby 60-74 (the start until 2026-11-14).**
+**The gangway lobby 60-74 (the start until 2026-11-14).** Made again 2026-12-19 after the user's photo (4A, `tools/build_gangway.py`): cream panels and a low ceiling, the steel side
+door shut at sea with the live sky in its portholes, the officer's desk with its card reader, the bag scanner and its trays, the orange banner, the plant by the stairs. All scenery.
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 72 | `cp_gangway` | The crew door | Checkpoint | Built |
+| 72.06 | `cp_gangway` | The crew door (3 px aft of 72 m, clear of the banner) | Checkpoint | Built |
 | 66 | `npc_officer` | The gangway security officer at his post by the shell door | `static`; bubble (a tray) within 4 m; E with the lunch tray: she steps to arm's length, his palm comes up under the tray and has it, he lifts the lid (gone behind him), eats the sandwich, the tray gone, his arm down (4 s: `OFFICER_LUNCH`, his `take` and `lunch` clips; the user's F9, 2026-11-29), hands `item_card_deck` (`scn_card_deck`) | Idle, take, lunch, hand over |
 | 67 | spawn | Her start | As built | |
 | 62-72 | `haz_porter` | The porter pushing a loaded luggage cart | `loop(62, 72, 1.0)`; a bump: "Bumped"; hop it (the cart is 1 m high) | The porter, the cart |

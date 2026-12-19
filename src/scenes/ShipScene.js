@@ -919,9 +919,7 @@ export class ShipScene extends Phaser.Scene {
                     if (prop(o, 'kind') === 'sauna') this.drawSauna(decorGfx, o);
                     if (prop(o, 'kind') === 'showerbox') this.drawShowerBox(o);
                     if (prop(o, 'kind') === 'cafewall') this.drawCafeWall(o, String(prop(o, 'signs', '')), String(prop(o, 'screens', '')), prop(o, 'screen', ''));
-                    if (prop(o, 'kind') === 'gangway') this.drawGangway(decorGfx, o);
                     if (prop(o, 'kind') === 'crewdeck') this.drawCrewDeck(o);
-                    if (prop(o, 'kind') === 'shelldoor') this.drawShellDoor(decorGfx, o);
                     if (prop(o, 'kind') === 'portico') this.drawPortico(decorGfx, o, prop(o, 'text', ''));
                     if (prop(o, 'kind') === 'dinewindows') this.drawDiningWindows(decorGfx, o, prop(o, 'xs', ''));
                     if (prop(o, 'kind') === 'downlights') this.drawDownlights(decorGfx, o);
@@ -1932,15 +1930,6 @@ export class ShipScene extends Phaser.Scene {
         }
     }
 
-    // The gangway lobby (the user's photo): cream panelling, a heavy fire door held open against
-    // the wall at either end, and a dark blue runner mat on the carpet by the shell door.
-    drawGangway(g, o) {
-        const top = o.y - this.deckPitch + 16;
-        for (let x = o.x + 24; x < o.x + o.width - 16; x += 32) this.wallGfx.fillStyle(0xe3dccb, 1).fillRect(x, top, 1, o.y - top);
-        // (A fire door held open at each end was drawn here; the lobby's ends are walls with real
-        // doors now, as between every part of the ship: the user, 2026-11-07.)
-    }
-
     // --- Deck 5's rooms (§5.3, the user's photos) ------------------------------------------------
 
     // La Cucina's entrance: a white marble portico, two columns under a pediment with its name.
@@ -2606,17 +2595,6 @@ export class ShipScene extends Phaser.Scene {
             g.fillStyle(0x9babb2, 1).fillRect(x, top + 18, 32, 2);
             g.fillStyle(0xfbff86, 1).fillRect(x + 2, top + 20, 28, 1);
         }
-    }
-
-    drawShellDoor(g, o) {
-        g.fillStyle(0xd9cdb6, 1);
-        g.fillRect(o.x, o.y, o.width, o.height);
-        g.lineStyle(2, 0xb9ab90, 1);
-        g.strokeRect(o.x + 2, o.y + 2, o.width - 4, o.height - 2);
-        g.lineBetween(o.x + o.width / 2, o.y + 2, o.x + o.width / 2, o.y + o.height);
-        g.fillStyle(0xa9c8d8, 1);
-        g.fillCircle(o.x + o.width / 4, o.y + 16, 4);
-        g.fillCircle(o.x + (o.width * 3) / 4, o.y + 16, 4);
     }
 
     // A cabin corridor, as in the user's photos (§5.3): a white ceiling with round downlights, a
