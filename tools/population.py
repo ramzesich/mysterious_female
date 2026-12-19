@@ -793,7 +793,7 @@ PEOPLE = {
     "amb_cagneys_her": dict(at=(12, 164 + 382 / 48), who="cagneys_lady", face=1, layer="back", idle="hold", cycle=[("hold", 1), ("swirl", 1), ("hold", 1), ("sip", 1)], hear="own"),
     "amb_cagneys_him": dict(at=(12, 164 + 438 / 48), who="cagneys_gent", face=1, layer="back", idle="hold", cycle=[("cut", 1), ("hold", 1), ("bite", 1), ("hold", 1)], hear="own"),
     # (His cloud shows a tangerine once she is near, until he has one: the tin of sardines is his for it, 7.)
-    "amb_sushi_chef": dict(at=(12, 178.0), who="sushi_master", face=-1, layer="behind", dy=10, idle="press", cycle=[("press", 1), ("set", 1)], hear="own", wash_by=1,
+    "amb_sushi_chef": dict(at=(12, 178.0), who="sushi_master", face=-1, layer="behind", dy=10, idle="press", cycle=[("press", 1), ("set", 1)], hear="own", wash_by=0.67,     # (8%: the user, 2026-12-19, "make the chef's wash a bit less")
                            bubble=("tangerine", None, "flag:sushi", 3)),
     # (The three made again, the user, 2026-12-18: an old master, 10 px up behind his case; a tourist whose sushi slips from his chopsticks; a woman who eats on beside her tower
     # of plates. Her dash: nothing; a tangerine rolls by the two.)

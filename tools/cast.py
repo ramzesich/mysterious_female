@@ -311,8 +311,8 @@ CAST = {
     # game draws her sunbed under her); the diners are drawn seated on chairs of their own.
     "oldlady": ("78fa84ea-9f20-4f85-81f5-5043cd294920", {"read": 4, "glare": 9, "doze": 4, "bolt": 11, "dozing": 2, "fleeing": 9},
                 {"scale": 0.8, "cut": {"dozing": ("doze", [6, 7, 8, 7]), "fleeing": ("bolt", [7, 8])}}),
-    "engineer": ("819d8399-a91f-48d5-a2b1-47dfd0691eff", {"idle": 4, "walk": 8, "drink": 6, "wave": 8, "climb": 9, "read": 4, "reading": 3},
-                 {"cut": {"reading": ("read", [4, 5, 6, 7, 8, 7, 6, 5])}}),
+    "engineer": ("819d8399-a91f-48d5-a2b1-47dfd0691eff", {"idle": 4, "walk": 8, "take": 10, "sip": 8, "back": 10, "give": 10, "give-back": 10, "point": 9, "wave": 8, "climb": 9, "read": 4, "reading": 3},
+                 {"own": {c: ["f9f9fb", "fefefe", "bdc7d7", "a8b3ca", "b3bdd0", "97a2bb", "737c9d", "151542"] for c in ("take", "sip", "back")}, "cut": {"reading": ("read", [4, 5, 6, 7, 8, 7, 6, 5])}}),
     # (Teppanyaki's first chefs, teppan_chef_a 64b21a54, teppan_chef_b 2598efbb, and its four stills, teppan_1 5b40cf7b, teppan_2 d53dac58, teppan_3 4e0eae20, teppan_4 42920244: the six below since 2026-12-18.)
     # (The Sushi Bar's first chef, sushi_chef 1114fd50, and his trade: `sushi-chef-trade/`; `sushi_master` below since 2026-12-18.)
     "lobos_waiter": ("0d3e8eeb-65c4-42e6-8367-ee902890f063", {"shake": 9}, {}),

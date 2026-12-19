@@ -18,4 +18,14 @@ In the game `../sushi_master/` (10 px up behind the case, facing east in the she
 `still.py`: the still, by hand where the generator failed (his burger a piece of sushi, both pairs of chopsticks: she seemed to play a flute). `clips.py`: the clips, the piece that slips laid by rule, the flamingo on his palm; it prints the trade's
 measures for `SUSHI` in `src/world/topdeck.js`. After a change: `still.py`, `ends.py`, `clips.py`, then `tools/build_people.py`, `tools/build_ship_map.py`, `tools/build_heads.py`. The old chef's trade: `../sushi-chef-trade/`.
 
-**Their style** (2026-12-18, one style for the ship's people): every frame goes through `tools/house_style.py` in `clips.py` (`styled`): the game's palette, plum outlines for the black ones; the flamingo keeps its colours.
+**Painted again** (the user, 2026-12-19: "the barman and the eaters should be redone in the same style as the people in the adjacent dining areas. The animations and everything should be the same"; "approved"): the same stills repainted after
+Cagney's couple (`paint.py`), the clips made again from them with the same words and seed, the old timing (`clips.py`), in their own painted colours. The old master washed 8% (`wash_by` 0.67: "a bit less"). About 25 cents.
+
+| File in `tries/` | Used | Job |
+|---|---|---|
+| `paint/all-s3.png` (of `in-all.png`; `method="reference"`, `paint/ref.png`) | the tourist, the expert | 7b90aa77-f1b5-4c6f-ba0c-32630236a6b1 |
+| `paint/chef-s3.png` (of `in-chef.png`: his three poses in one picture, so one man) | the master | aabf0952-dbbf-4ea0-872f-50e55e10b257 |
+| `paint/chef-s11.png`, `paint/s3.png`, `paint/s11.png` (of `in.png`: a big empty ground came back as smoke) | no | 00901543-62e6-4be0-95ba-b67e4ecf602e, c764c01d-5555-4a9f-8299-b0d874494b21, 3f0c5511-4071-45ec-8360-3e883a3d11e5 |
+| `press/`, `man/`, `lady/`, `palm/`, `catch/` (over the old ones) | the clips | b54e32ec-2540-4b09-971c-746951e2839e, 603cbbc5-f2bf-4703-a7ea-dcbbd4c30ec7, 64bf7f2c-fd05-4680-b154-98f918bc6742, 693a6955-96a0-400d-8353-246b91613bec, 36f92cb4-4a2a-4c0d-b7c8-f662c6c0e34d |
+
+After a change: `still.py`, `ends.py` (into `tries/plain/`), `paint.py`, `clips.py`, then the builds above.

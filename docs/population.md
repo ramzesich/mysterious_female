@@ -1055,7 +1055,7 @@ from the start and hers at any time (the user, 2026-12-17; only once the planner
 
 | m | Id | What | Behaviour | Needs |
 |---|---|---|---|---|
-| 165 | `npc_engineer` | The engineer at the technical door | `static`; bubble (a steaming cup) within 4 m; E with the hot coffee: he drinks, hands her `book_9`, waves her up, unhooks the ladder's chain and goes back to his door (`scn_engineer`); he stays there (`npc_engineer_break`; since 2026-11-27, the user: "Remove the engineer from there") | Idle, drink, wave, walk |
+| 165 | `npc_engineer` | The engineer at the technical door | `static`; bubble (a steaming cup) within 4 m; E with the hot coffee: he takes the cup off her saucer, drinks, puts it back empty, hands her `book_9`, points up, unhooks the ladder's chain and goes back to his door (`scn_engineer`); he stays there (`npc_engineer_break`; since 2026-11-27, the user: "Remove the engineer from there") | Idle, take, sip, back, give, point, walk (2026-12-19) |
 
 **The Sushi Bar 174-182.** `amb_sushi_chef` behind the counter; two diners; at 180.04 m on the wall right of the counter one
 of the pictures, `pic_sushi` (Bumbot and the crab sticks, 2026-12-06). (No sign secret: dropped.) His cloud shows a tangerine once she is near: Bumbot's tin of sardines (7) is his for one, by E or a throw that reaches him (then on his case, `keep_sardines`; 2026-11-20). (Made again 2026-12-18 as the ship's own bar, `tools/build_sushi.py`: the striped counter and its glass case, the window's table; its three new people: the old master behind the case (`sushi_master`), the tourist at 176.75 m and the woman in black at 179.25 m, on loops, nothing to her dash, a tangerine rolls by the two; the shoji screen, the lanterns, the nigiri, the sake set and the bonsai's table went.)
@@ -1214,8 +1214,8 @@ Input locked unless said; each sets its save flag.
    Their photo hangs on La Cucina's wall (`pic_cucina`, deck 5) from the start since 2026-12-02 (from this scene on
    till then; till 2026-11-23 a frame that came on the table at the same moment as the book).
 8. **`scn_engineer`:** E at the technical door with the hot coffee (filled full at the Great Outdoors' station since
-   2026-12-06, `src/world/coffee.js`: a cup not full, `coffee-short`, he refuses and it is gone): he drinks, hands her `book_9`, waves
-   her up, unhooks the ladder's chain and goes back to his door. **`scn_horn`** (remade 2026-11-27,
+   2026-12-06, `src/world/coffee.js`: a cup not full, `coffee-short`, he refuses and it is gone): he takes the cup off her saucer, drinks, puts it back, hands her `book_9`, points
+   up, unhooks the ladder's chain and goes back to his door. **`scn_horn`** (remade 2026-11-27,
    `docs/horn-remake-log.md`; `src/world/horn.js`, `HORN` in the config): E at the cord, nobody else on the top: the
    pull, a blast of 1.5 s (the shake, the smoke, her hands over her ears), Bumbot off the horn's bar in a fright and
    away; the camera pans to the sun deck: Bumbot through, the rival off his knees into the air and his card out of his

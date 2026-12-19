@@ -39,4 +39,4 @@ def still():
 BOX = dict(chef=(48, 32, 144, 128), man=(0, 56, 72, 128), lady=(120, 56, 192, 128))         # each one's set for the clips, x0, y0, x1, y1
 if __name__ == "__main__":
     im = Image.fromarray(still()); im.save(H / "still.png")
-    for n, b in BOX.items(): im.crop(b).save(H / f"set-{n}.png")
+    for n, b in BOX.items(): im.crop(b).save(H / f"tries/plain/set-{n}.png")      # (painted over since: paint.py)

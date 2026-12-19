@@ -195,6 +195,7 @@ OWN_COLOURS |= {"towel-basket", "returned-books", "library-stool", "binoculars-s
 # 2026-12-02, assets/source/things/tries/deck6/shop_rack_cut.py.)
 OWN_COLOURS |= {"shop-rack", "shop-rack-clothes"}
 OWN_COLOURS |= {"desk-bell", "desk-bell-down", "eye-chart", "med-scale", "pills-strip"}     # (the Medical Center's desk bell, up and struck, its eye chart, tools/draw_eye_chart.py, its scale, its strip of tablets, 2026-12-07)
+OWN_COLOURS |= {"coffee-saucer-bare", "coffee-saucer-empty"}     # (her saucer while the engineer has the cup, and with it drunk: tools by rule, assets/source/people/engineer-raw/cut.py, 2026-12-19)
 OWN_COLOURS |= {"wedding-cake"}
 OWN_COLOURS |= {"sunbather-12"}     # (deck 12's sunbather, at his game size and washed already: tries/sunbather-12/finish.py, 2026-12-17)
 OWN_COLOURS |= {"desk-mic"}     # (Guest Services' paging microphone, the user, 2026-12-14: assets/source/guest-services/mic/)

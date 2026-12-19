@@ -9,10 +9,7 @@ H = Path(__file__).resolve().parent; R = H.parents[3]; sys.path.insert(0, str(H.
 from cut import parts
 from still import G, INK
 sys.path.insert(0, str(R / "tools"))
-from house_style import house
-def styled(a):
-    """The game's palette, plum outlines (the user, 2026-12-18: one style), on what is not the ground."""
-    g = np.abs(a.astype(int) - np.array(G)).sum(-1) < 12; o = np.array(house(Image.fromarray(np.dstack((a, np.where(g, 0, 255))).astype(np.uint8))))[..., :3].astype(int); o[g] = G; return o
+styled = lambda a: a                                                                    # (their own painted colours, as the dining rooms' beside them: the user, 2026-12-19; `tools/house_style.py` on them till then)
 Gr = np.array(G); SET = {n: np.array(Image.open(H / f"set-{n}.png").convert("RGB")) for n in ("chef", "man", "lady", "palm", "catch")}
 ground = lambda a: np.abs(a.astype(int) - Gr).sum(-1) < 12
 def pal(a): return np.unique(a[~ground(a)].reshape(-1, 3), axis=0).astype(int)
@@ -45,9 +42,13 @@ def chef(clip, i):
     if clip == "catch" and i == 7: a[23:, :30] = G; a[:, :25] = G                          # (the blur of his hand)
     if clip == "catch" and i in (2, 3): a[:33, :38] = G
     a[:, 68:] = G; a = specks(a, 14); return a
-def nod(a): b = a.copy(); b[26:46, 38:60] = a[25:45, 38:60]; b[25, 38:60] = G; return b
+def nod(a): b = a.copy(); b[24:46, 38:60] = a[23:45, 38:60]; return b
+def warm(a):
+    """The green ground's light off his white jacket (teal) and off his arm (olive)."""
+    a = a.copy(); R, g, b = a[..., 0], a[..., 1], a[..., 2]; m = ~ground(a); teal = m & (g > R + 6) & (b < g + 26); v = a[teal].mean(-1); a[teal] = np.stack((v * 1.12, v * 1.07, v), -1).clip(0, 255)
+    olive = m & (g > R * 0.86) & (g - b > 36); a[olive] = np.stack((np.full(olive.sum(), 232), np.full(olive.sum(), 168), np.full(olive.sum(), 128)), -1); return a
 def cell_chef(a, bird=None):
-    a = styled(a); a = with_bird(a, bird) if bird else a.copy(); a[55:86, 36:60] = BODY; r = np.dstack((a, np.where(ground(a), 0, 255))).astype(np.uint8)[6:86, 8:88]; return Image.fromarray(r[:, ::-1])
+    a = warm(a); a = with_bird(a, bird) if bird else a.copy(); a[55:86, 36:60] = BODY; r = np.dstack((a, np.where(ground(a), 0, 255))).astype(np.uint8)[6:86, 8:88]; return Image.fromarray(r[:, ::-1])
 def flamingo():
     from PIL import ImageOps
     return np.array(Image.open(R / "assets/source/things/sardine-case.png").convert("RGBA"))      # (facing west, as he gives)
@@ -62,7 +63,7 @@ def with_bird(a, i):
 def fit():
     s, a = SET["man"].astype(float), raw("man", 19).astype(float); m = ~ground(SET["man"]) & ~ground(a.astype(int)); m[:, 36:] = False; m[:8] = False; return [np.polyfit(a[m][:, c], s[m][:, c], 1) for c in range(3)]
 FIT = fit()
-TIP = {3: ((39, 30, 39, 24), (41, 30, 40, 24), (38, 21)), 10: ((38, 28, 38, 21), (39, 28, 40, 21), None)}
+TIP = {3: ((39, 30, 39, 24), (41, 30, 40, 24), (38, 21))}
 STK, STKD = (226, 176, 112), (168, 112, 68)
 PIECE = {0: (42, 34), 1: (42, 33), 2: (40, 30), 3: (38, 21), 4: (35, 27), 5: (32, 25)}
 def line(a, l, c):
@@ -71,18 +72,25 @@ def line(a, l, c):
 def man(i, piece="held"):
     """His raw frame i; `piece`: held in the sticks, None, or (x, y) where it flies."""
     s = SET["man"]; i = 0 if i == 20 else i
-    if i == 0: a = s.astype(int).copy(); a[34:37, 42:46] = G
+    if i == 0: a = s.astype(int).copy(); a[30:38, 42:47] = G
     else:
         a = raw("man", i); m = ~ground(a)
         for c in range(3): a[..., c] = np.where(m, np.clip(np.polyval(FIT[c], a[..., c]), 0, 255), a[..., c])
         a = snap(a, pal(s)); a[:, 46:] = G
         if i in PIECE: x, y = PIECE[i]; a[y:y + 3, x:x + 4] = G
         if i in (18, 19): a[34:40, 41:46] = G
+        Y, X = np.mgrid[:a.shape[0], :a.shape[1]]; pale = ~ground(a) & (a.min(-1) > 150) & (a.max(-1) - a.min(-1) < 52) & (X >= 33) & (Y > 14) & (Y < 37)      # (its own piece, not where ours is; the tips of the sticks, left white)
+        if i >= 12: a[26:38, 42:] = G
+        if i in (1, 2, 3, 4, 5):
+            for q in parts(pale):
+                y0, y1, x0, x1 = min(p[0] for p in q) - 3, max(p[0] for p in q), min(p[1] for p in q) - 1, max(p[1] for p in q) + 1; f = (Y >= y0) & (Y <= y1) & (X >= x0) & (X <= x1) & (a[..., 0] > 200) & (a[..., 2] < 120) & (X > 34); a[f] = G
+            a[pale] = G
+        elif i >= 9: a[pale & (X < 42)] = STK
         if i in TIP: a[:28 if i == 3 else 24, 36:46] = G; line(a, TIP[i][0], STK); line(a, TIP[i][1], STKD)
         a = onto(a, s, 100, 3) if i in (1, 2, 3, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19) else a; a[40:, 33:46] = s[40:, 33:46] if i not in (6, 7, 8) else a[40:, 33:46]; a[46:, :] = s[46:, :]
         if i > 0: a[34:37, 42:46] = np.where(ground(s)[34:37, 42:46, None] | True, np.where(np.abs(a[34:37, 42:46] - s[34:37, 42:46]).sum(-1)[..., None] < 12, Gr, a[34:37, 42:46]), G)
     # (the counter is the room's own: only his plate and its two pieces kept)
-    k = np.zeros(a.shape[:2], bool); k[42:, 33:] = True; a[k] = G; a[40, 38:58] = G; a[40, 40:57] = (236, 238, 240); a[41, 41:56] = (150, 158, 170); a[41, 40] = a[41, 56] = G; a[35:40, 46:] = G; nigiri(a, 47, 37); nigiri(a, 52, 37, "O", "o"); a[37, 52:56] = (200, 60, 56); a[37, 53] = (226, 110, 96)
+    k = np.zeros(a.shape[:2], bool); k[42:, 33:] = True; a[k] = G; a[40, 38:58] = G; a[40, 40:57] = (236, 238, 240); a[41, 41:56] = (150, 158, 170); a[41, 36:41] = a[41, 56:60] = G; a[35:40, 46:] = G; nigiri(a, 47, 37); nigiri(a, 52, 37, "O", "o"); a[37, 52:56] = (200, 60, 56); a[37, 53] = (226, 110, 96)
     a[:, 58:] = G; a = specks(a, 3)
     p = PIECE.get(i) if piece == "held" else piece
     if p: nigiri(a, *p)

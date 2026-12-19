@@ -501,7 +501,7 @@ export class ShipScene extends Phaser.Scene {
             if (b > a) g.fillGradientStyle(0x0d0b14, 0x0d0b14, 0x0d0b14, 0x0d0b14, 1, 1, 0, 0).fillRect(X0, a, X1 - X0, b - a);
             veils[deck] = { g, bottom: b, shown: 0 };
         }
-        this.deckDim = { outer, pieces, shown: 0, veils };
+        this.deckDim = { outer, pieces, shown: 0, veils, top };
     }
 
     // Each frame, with the cut-away. Never over her: a piece she is in stays clear (she is drawn
@@ -518,7 +518,11 @@ export class ShipScene extends Phaser.Scene {
         const smooth = dt > 0 && this.route === 'inside';
         // (`dimOverride`: the intro brings the dark on with the opening of deck 3's side.)
         d.shown = this.dimOverride != null ? this.dimOverride : smooth ? approach(d.shown, on, dt * 6) : on;
-        d.outer.setVisible(d.shown > 0).setAlpha(d.shown);
+        // (Up the ladder to the roof what is above deck 12 lights up by her height, whole as her head comes out, and goes dark
+        // again the same way down: it is never over her; the user, 2026-12-19.)
+        const roof = this.mode === 'ladder' && this.ladder?.grab ? Phaser.Math.Clamp((p.y - PLAYER.height - d.top) / DECK_VEIL.climb, 0, 1)
+            : p.y <= this.world.roofY + 2 ? 0 : 1;
+        d.outer.setVisible(d.shown > 0).setAlpha(d.shown * roof);
         // (Dropping out of the shaft, under her until all of her is on deck 8: `world.shaftFalling`.)
         const low = !!this.world?.shaftFalling?.();
         if (low !== !!d.low) {
@@ -3782,6 +3786,8 @@ export class ShipScene extends Phaser.Scene {
             topY: top * tile.height,
             bottomY: (bottom + 1) * tile.height,
         };
+        // (Up to the roof its rails go on past the last rung, to the grips: her hands climb them until they are at their tops, src/world/topdeck.js.)
+        this.ladder.grab = this.ladder.topY === this.world.roofY;
 
         this.mode = 'ladder';
         p.body.enable = false;
@@ -3805,10 +3811,10 @@ export class ShipScene extends Phaser.Scene {
         // Her hands reach to about head height. Once that is above the last rung there is nothing
         // to grab, so her hands come down: climbing out of the hatch, or starting down into it.
         // (Not on a ladder that goes on out of the picture, the lifeboat's: she climbs it all the way.)
-        const handsAboveLadder = !L.out && p.y - PLAYER.height * 0.85 < L.topY;
+        const handsAboveLadder = L.grab ? p.y < L.topY + 10 : !L.out && p.y - PLAYER.height * 0.85 < L.topY;
         if (handsAboveLadder) {
             // Her hands stay on the hatch rim as she rises: head, shoulder, then waist height.
-            const risen = (L.topY - (p.y - PLAYER.height * 0.85)) / (PLAYER.height * 0.85);
+            const risen = L.grab ? 0.99 : (L.topY - (p.y - PLAYER.height * 0.85)) / (PLAYER.height * 0.85);
             const frames = this.climbOutFrames;
             this.pose('climb-out');
             p.setFrame(frames[Math.min(frames.length - 1, Math.floor(risen * frames.length))]);

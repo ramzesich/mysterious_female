@@ -100,7 +100,7 @@ const BUBBLE = { w: 22, h: 20, rise: 8 };
 // Sounds on a clip's own frames (`<who>-<clip>`: [frame from 0, effect]), heard from where they are: a sip where the cup
 // is at the mouth, a lick where the cone is (part 5: eating and drinking were silent).
 const CLIP_SOUNDS = {
-    'engineer-drink': [[4, 'sip']],
+    'engineer-sip': [[2, 'sip'], [13, 'sip']],
     'wed_guest_a-sip': [[7, 'sip']],
     'husband-eat': [[4, 'lick']],
     // (The gangway officer's lunch, `OFFICER_LUNCH.seq`'s places: a bite of the sandwich, the bite again, his jaw.)

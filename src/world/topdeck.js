@@ -26,6 +26,13 @@ const near = (s, x, y, dx = 900, dy = 320) => Math.abs(s.player.x - x) < dx && M
 const onDeck = (s, y) => s.player.y <= y + 4 && s.player.y > y - 140;
 const onFloor = body => body.blocked.down || body.touching.down;
 
+// The roof's edge the technical ladder goes up behind (`build`, below): px down to deck 12's back wall, and its colours, as the game draws them there.
+const ROOF_EDGE = { h: 25, roof: 0xe8eaec, ceiling: 0xeae2d3 };
+
+// The engineer's coffee (`engineerCoffee`): px she stands before him; the frame of `take` the cup leaves her saucer in, of `back` it is
+// on it again; his book in `give`: from the frame, [px ahead of his middle, px up from his foot] of its edge nearer him and its top.
+const ENGINEER = { stand: 32, lifts: 5, sets: 4, book: [[6, [4, 46]], [7, [13, 46]]] };
+
 // The sushi chef's trade (§4 2.1, thing 7, the user's, 2026-11-20): a tangerine for Bumbot's tin of sardines (his
 // flamingo since 2026-12-02, `sardine-tin` and `tin` by name).
 // Measured in his built frames (px ahead of his middle, px up from his feet, facing east; the old master's since
@@ -889,6 +896,32 @@ export const topdeck = {
         sock(f.foot[0] - 138, F.roofY, 3);
         w.movers.push(this.funnelWind = new FunnelWind(w, F, this.funnelGusts));
 
+        // The technical ladder is the boat walkway's own (tools/build_promenade.py; the user, 2026-12-19: "Take a look at the boat walkway
+        // ladders"): one straight steel ladder from deck 12's floor, behind the roof's edge, its yellow grips over the roof. The map's
+        // tiles of it are what she climbs, unseen.
+        const midX = F.ladderX, floorY = F.roofY + 144, S = ROOF_EDGE;
+        for (let y = F.roofY + 8; y < floorY; y += 16) s.ladderLayer.getTileAtWorldXY(midX, y)?.setAlpha(0);
+        s.solidLayer.getTileAtWorldXY(midX, F.roofY + 8)?.setAlpha(0);
+        const steel = (key, top, depth, from, to) => {
+            const im = s.add.image(midX - 16, top, key).setOrigin(0).setDepth(depth);
+            return im.setCrop(0, from - top, im.width, to - from);
+        };
+        const grips = steel('prom-ladder', floorY - 190, D.exterior + 0.05, floorY - 190, F.roofY);
+        const run = steel('prom-ladder', floorY - 190, D.ladders + 0.01, F.roofY + S.h, floorY - 74), low = steel('prom-ladder-low', floorY - 76, D.ladders, floorY - 76, floorY);
+        // (The roof whole where the ladder's tile was.)
+        w.add([s.add.rectangle(midX, F.roofY, 16, 16, S.roof).setOrigin(0.5, 0).setDepth(D.solid + 0.01)]);
+        // (The roof's edge again over her while she is on it: its white, then deck 12's ceiling.)
+        const edge = s.add.graphics().setDepth(D.player + 0.02).setVisible(false), under = s.add.graphics().setDepth(D.player + 0.021).setVisible(false);
+        edge.fillStyle(S.roof, 1).fillRect(midX - 20, F.roofY, 40, 16);
+        under.fillStyle(S.ceiling, 1).fillRect(midX - 20, F.roofY + 16, 40, S.h - 16);
+        w.add([grips, run, low, edge, under]);
+        w.movers.push({ update: () => {
+            const on = s.mode === 'ladder' && !!s.ladder?.grab;
+            edge.setVisible(on);
+            // (The ceiling only while any of her is behind it: the ship's side has not begun to shut then.)
+            under.setVisible(on && s.player.y > F.roofY + 16);
+        } });
+
         // On the top: the horn on its post, its cord; the engineer's toolbox and lunch box; the
         // lookout telescope at the aft rail.
         // (Generated, the user's choice of tries, 2026-11-27: tools/build_funnel_top.py; they were drawn in code.)
@@ -973,8 +1006,10 @@ export const topdeck = {
         return true;
     },
 
-    // E at the engineer with his coffee, still hot (population: `scn_engineer`): he drinks, waves
-    // gives her his book, waves her up, unhooks the ladder's chain and goes back to his door, where he stays.
+    // E at the engineer with his coffee, still hot (population: `scn_engineer`): she holds it out to him, he takes the cup off its saucer
+    // by its handle, drinks and puts it back empty; his book out of his overalls, hers from his hand; he points up, unhooks the
+    // ladder's chain and goes back to his door, where he stays. (Every hand on what it holds, the user, 2026-12-19: "The coffee handoff
+    // animation should be done properly"; his clips assets/source/people/engineer-raw/cut.py.)
     engineerCoffee() {
         const e = this.near('npc_engineer', 46), w = this.world, s = this.scene, F = this.T.funnel;
         if (!e || this.P.has('engineer')) return false;
@@ -992,33 +1027,51 @@ export const topdeck = {
         e.state = 'acting';
         w.cut(async () => {
             const her = s.player;
-            her.setFlipX(e.x < her.x);
+            const sp = e.sprite, box = w.carryBox, cup = box.items.at(-1);
+            // (At a clip's frame `i`, from 0.)
+            const at = (i, then) => {
+                const see = (anim, f) => { if (f.index - 1 >= i) { sp.off('animationupdate', see); then(); } };
+                sp.on('animationupdate', see);
+            };
             e.dir = her.x < e.x ? -1 : 1;
             this.people.place(e);
-            await w.wait(200);
-            w.carryBox.give();
-            const cup = s.add.image(her.x + (her.flipX ? -14 : 14), her.y - 31, 'things', 'coffee-saucer').setOrigin(0.5, 1).setFlipX(her.flipX).setDepth(s.DEPTH.player + 0.05);
-            w.add([cup]);
-            sfx.give();
-            await w.tween({ targets: cup, x: e.x + e.dir * 11, y: e.y - 36, duration: 380, ease: 'Sine.easeInOut' });
-            cup.setVisible(!e.meta.anims.drink);
-            await this.people.play(e, 'drink', { times: 2 });
-            cup.destroy();
-            e.state = 'acting';
+            // (His now: it goes no colder, and steams no more off a bare saucer.)
+            box.until = null;
+            await this.stepTo(e.x + e.dir * ENGINEER.stand, e.dir > 0);
+            box.steamAt = Infinity;
+            at(ENGINEER.lifts, () => { cup.setFrame('coffee-saucer-bare'); sfx.give(); });
+            await this.people.play(e, 'take', { stay: true });
+            await this.people.play(e, 'sip', { stay: true });
+            at(ENGINEER.sets, () => { cup.setFrame('coffee-saucer-empty'); sfx.at(her.x, her.y).clink(); });
+            await this.people.play(e, 'back', { stay: true });
             const steam = s.add.text(e.x + e.dir * 4, e.y - 66, '♨', { fontFamily: 'Verdana, sans-serif', fontSize: '10px', color: '#cd683d', resolution: 4 }).setOrigin(0.5).setDepth(s.DEPTH.fx);
             w.add([steam]);
             sfx.at(e.x, e.y).aah();
             s.tweens.add({ targets: steam, y: steam.y - 14, alpha: 0, duration: 900, onComplete: () => steam.destroy() });
-            await w.wait(300);
+            await w.tween({ targets: box.items, alpha: 0, delay: 250, duration: 200 });
+            box.give();
+            box.steamAt = 0;
+            s.pose('stand');
             // His thanks: the book he has been reading, the ninth (the user, 2026-11-27: "let him give us his book when we
             // bring him the coffee"; he lent it on the funnel's top, after the horn).
             if (!this.P.has('book9')) {
-                await w.handOver(e, '@book-9', () => w.giveBook(9));
+                const book = s.add.image(0, 0, 'book-9').setOrigin(0).setVisible(false).setDepth(sp.depth - 0.001);
+                w.add([book]);
+                const out = ([dx, up]) => book.setPosition(Math.round(sp.x) + (e.dir > 0 ? dx : -dx - book.width), Math.round(sp.y) - up).setVisible(true);
+                ENGINEER.book.forEach(([i, spot]) => at(i, () => out(spot)));
+                await this.people.play(e, 'give', { stay: true });
+                // (Hers from his hand as the old lady's: src/world/honeymoon.js.)
+                await this.takesBook(book, [book.x, book.y], -e.dir, () => {
+                    sfx.at(e.x, e.y).give();
+                    this.people.play(e, 'give-back', { stay: true });
+                });
+                await w.received(book, '@book-9');
+                await new Promise(done => w.giveBook(9, done));
                 this.P.setFlag('book9');
                 e.state = 'acting';
             }
             sfx.done();
-            await this.people.play(e, 'wave');
+            await this.people.play(e, 'point');
             e.state = 'acting';
             // The chain off its hook, and back to his door (he stays down here: the user, 2026-11-27).
             const gate = w.gates.find(g => g.needs === 'engineer'), home = e.x, dir0 = e.face ?? 1;

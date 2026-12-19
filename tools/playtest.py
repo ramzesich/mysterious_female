@@ -11184,9 +11184,18 @@ def scenario_region8(b):
     b.shot("region8-engineer")
     wait(0.4)
     b.teleport(F["ladderX"], D12)
-    b.hold("up", 3.0)
+    # (Her hands on its rails all the way, never her climb out of a hatch, and nothing dark over her as she comes out: the user, 2026-12-19.)
+    b.key("up", True)
+    air, dark = 0, 0
+    for _ in range(60):
+        wait(0.05)
+        q = js(b, "(s => [s.climbOutFrames.includes(Number(s.player.frame.name)), s.player.y, s.deckDim.outer.alpha])(window.__ship)")
+        air += bool(q[0]) and q[1] > F["roofY"] + 12
+        dark += q[1] < F["roofY"] + 40 and q[2] > 0.05
+    b.key("up", False)
     s = b.state()
     ok &= check(s["y"] == F["roofY"] and s["mode"] == "play", "the chain is off: up the ladder to the roof", s)
+    ok &= check(air == 0 and dark == 0, "her hands on its rails, the sky lit round her", (air, dark))
     # The old lady, before the horn: nobody passes her (the invisible wall, the user, 2026-12-14); her mojito. (`region8.lady` has the rest.)
     L = b.eval(f"{T}.lady")
     b.teleport(L["x"] + 130, D12)
@@ -16171,6 +16180,14 @@ def scenario_loads__coffee(b):
     left = b.eval(f"{W}.carryBox.left?.()")
     ok &= check(left and left > 0.25, "still hot, with time to spare", left)
     b.tap("e")
+    # (The cup off her saucer in his hand, and back on it empty, she still holding it: the user, 2026-12-19.)
+    seen = []
+    while now() and len(seen) < 3 and carrying(b) == "coffee":
+        f = b.eval(f"{W}.carryBox.items.at(-1)?.frame.name")
+        if f and (not seen or seen[-1] != f):
+            seen.append(f)
+        wait(0.05)
+    ok &= check(seen == ["coffee-saucer", "coffee-saucer-bare", "coffee-saucer-empty"], "he takes the cup off her saucer and puts it back empty", seen)
     ok &= check(wait_flag(b, "engineer", 16) and carrying(b) is None, "he drinks it", flags(b)[-3:])
     ok &= check(not b.errors, "no errors", b.errors[:2])
     return ok

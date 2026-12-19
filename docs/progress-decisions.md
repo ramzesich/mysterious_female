@@ -10573,3 +10573,14 @@ Its start: `?start=deck11` (`src/starts.js`): her first step on deck 11 with wha
 
 - **Lessons:** a gag on a way is walked with what she has by then (the socks); a lying figure is set by her back's row, never by her lowest pixel (her hair); a kind shared by several movers (`Roller`: the suitcase's `kind` was the ball's default) is tested on all of them.
 - **Tests:** 55 scenarios (`boot region5 region7 region8 mishaps` and cases, `loads.icecream loads.coffee`), `region6`, `region1`, `throw`, `sound` pass; the rest not run. `check_sits` within bounds. **Next free name 12BU.**
+
+## 2026-12-19: the play-test's second findings (decks 11 and 12, `fill-ship`)
+
+All approved by the user. Pictures: `docs/part-11-round-3/deck12/playtest-3/`.
+
+1. **The engineer's coffee:** he takes the cup off her saucer by its handle, drinks twice, puts it back empty; his book goes from his hand to hers as the old lady's (`takesBook`); he points up the ladder (it was a wave). `engineerCoffee`, `ENGINEER` in `src/world/topdeck.js`; his clips `assets/source/people/engineer-raw/README.md`.
+2. **The ladder to the funnel is the boat walkway's own** (`prom-ladder`, `prom-ladder-low`), whole, from deck 12's floor to its yellow grips over the roof; she goes up behind the roof's edge (drawn over her again while she climbs), her hands on it all the way; nothing dark over her as she comes out (`ladder.grab`, the dim's `roof`). The map's ladder tiles are there unseen. The first try, the old ladder's rails run on and flared to her hands, "looks terrible".
+3. **The Sushi Bar's three painted again** in the style of Cagney's and Teppanyaki, the same people, places, sizes, clips and timing; the old master washed 8% (12%: "a bit less").
+
+- **Lessons:** before a fitting is drawn, look for the same fitting already approved elsewhere on the ship and use its pictures: the walkway's ladder had the same deck's height to the pixel. A clip of two people at one thing, started from the game's own frames and pinned to its start, gives the whole handover in one go. A repaint by reference: tight pictures (a big empty ground comes back as smoke), one person's several poses in one picture, then measured against the old still (2 to 4 px taller here).
+- **Tests:** `boot`, `region8` with its cases, `loads.coffee` pass (new checks: the cup off the saucer and back; her hands on the ladder, the sky lit); the rest not run. `check_overlaps` only its 2 old lines. Cost 34 cents, $15.11 left. **Next free name 12BU.**
